@@ -108,10 +108,15 @@ public final class TinkersModifiers {
     public static final ModifierId LISTENING = new ModifierId(ExileTinkers.id("listening"));
     public static final ModifierId DENYING = new ModifierId(ExileTinkers.id("denying"));
     public static final ModifierId WINGBEAT = new ModifierId(ExileTinkers.id("wingbeat"));
+    /** The Starborn Plate as plating (Ian 2026-12-14, #3509): {@link LodestarModifier}, a sneaking wearer draws in every
+     * foe that sees them. */
+    public static final ModifierId LODESTAR = new ModifierId(ExileTinkers.id("lodestar"));
     /** The Wither's and the Ender Dragon's Dissonant-only drops (#3455): {@link TithingModifier},
      * {@link AnchorlineModifier}. */
     public static final ModifierId TITHING = new ModifierId(ExileTinkers.id("tithing"));
     public static final ModifierId ANCHORLINE = new ModifierId(ExileTinkers.id("anchorline"));
+    /** Kaplan's Dissonant-only drop (#1942, Ian 2026-12-13): {@link SmoulderModifier}. */
+    public static final ModifierId SMOULDER = new ModifierId(ExileTinkers.id("smoulder"));
     /** The four Meridian Keepers' Dissonant-only drops (#3455): Winds' {@link CrosswindModifier} (the plan's
      * "Windward", a name the Harrier's drop holds), Tides' {@link UndertowModifier}, Suns' {@link GlareModifier} and
      * the Meridian's {@link LampbearerModifier}. */
@@ -201,8 +206,10 @@ public final class TinkersModifiers {
         event.registerStatic(LISTENING, new ListeningModifier());
         event.registerStatic(DENYING, new DenyingModifier());
         event.registerStatic(WINGBEAT, new WingbeatModifier());
+        event.registerStatic(LODESTAR, new LodestarModifier());
         event.registerStatic(TITHING, new TithingModifier());
         event.registerStatic(ANCHORLINE, new AnchorlineModifier());
+        event.registerStatic(SMOULDER, new SmoulderModifier());
         event.registerStatic(CROSSWIND, new CrosswindModifier());
         event.registerStatic(UNDERTOW, new UndertowModifier());
         event.registerStatic(GLARE, new GlareModifier());

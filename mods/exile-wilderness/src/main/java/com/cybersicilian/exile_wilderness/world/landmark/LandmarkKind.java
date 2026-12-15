@@ -166,7 +166,24 @@ public enum LandmarkKind {
     CIDER_PRESS("cider_press", LandmarkNames.Culture.SETTLER, List.of("%s Cider Press"), 5, 4, 5, Siting.WAYSIDE_FLAT, BiomeLandmarks::ciderPress),
     REED_CUTTERS_JETTY("reed_cutters_jetty", LandmarkNames.Culture.SETTLER, List.of("%s Jetty"), 5, 5, 5, new Siting(2, 2, false), BiomeLandmarks::reedCuttersJetty),
     SARGASSO_DRIFT_WRECK("sargasso_drift_wreck", LandmarkNames.Culture.SETTLER, List.of("The %s Hulk", "%s Drift Wreck"), 7, 7, 5, new Siting(96, 3, false), BiomeLandmarks::sargassoDriftWreck),
-    TRENCH_WHALE_CACHE("trench_whale_cache", LandmarkNames.Culture.HOLLOWED, List.of("The %s Fall", "%s Abyssal Cache"), 7, 7, 5, new Siting(160, 3, false), BiomeLandmarks::trenchWhaleCache);
+    TRENCH_WHALE_CACHE("trench_whale_cache", LandmarkNames.Culture.HOLLOWED, List.of("The %s Fall", "%s Abyssal Cache"), 7, 7, 5, new Siting(160, 3, false), BiomeLandmarks::trenchWhaleCache),
+    // Places at sea and on the coast (docs/oceans.md): one per sea or coast biome that had none, and the Lighthouse.
+    /** Kelp Forest: a cutters' raft moored over the kelp, its drying rack hung with kelp. Stands on the water. */
+    KELP_CUTTERS_RAFT("kelp_cutters_raft", LandmarkNames.Culture.SETTLER, List.of("%s Kelp Raft"), 4, 3, 5, new Siting(64, 0, false), SeaLandmarks::kelpCuttersRaft),
+    /** Shoals: a fish weir, two lines of stakes that run the fish into a pen, and the weir keeper's stage. */
+    FISH_WEIR("fish_weir", LandmarkNames.Culture.SETTLER, List.of("%s Weir"), 8, 8, 5, new Siting(24, 0, false), SeaLandmarks::fishWeir),
+    /** Ice Shelf: an ice fishers' camp round a hole kept open under a tripod, a windbreak and a sledge. */
+    ICE_FISHERS_CAMP("ice_fishers_camp", LandmarkNames.Culture.SETTLER, List.of("%s Ice Camp"), 4, 3, 5, new Siting(96, 0, false), SeaLandmarks::iceFishersCamp),
+    /** Vent Field: an Artificer diving bell left on the sea floor, air still in it, its hoist chain up to a float. */
+    SUNK_BELL("sunk_bell", LandmarkNames.Culture.ARTIFICER, List.of("The %s Bell", "%s Sunk Bell"), 4, 3, 9, new Siting(96, 4, false), SeaLandmarks::sunkBell),
+    /** Tidal Flats: a clam diggers' stage on stilts over the mud, baskets and a drying rack. */
+    CLAM_DIGGERS_STAGE("clam_diggers_stage", LandmarkNames.Culture.SETTLER, List.of("%s Clam Stage"), 4, 5, 5, new Siting(2, 2, false), SeaLandmarks::clamDiggersStage),
+    /** Salt Marsh: a glasswort burners' pit, the ash raked into heaps for the soda. */
+    GLASSWORT_BURNERS_PIT("glasswort_burners_pit", LandmarkNames.Culture.SETTLER, List.of("%s Ash Pit"), 4, 4, 5, new Siting(1, 2, false), SeaLandmarks::glasswortBurnersPit),
+    /** Black Sand Coast: an iron-sand sluice, a stepped trough with riffles and a heap of washed sand. */
+    IRON_SAND_SLUICE("iron_sand_sluice", LandmarkNames.Culture.SETTLER, List.of("%s Sluice"), 5, 4, 5, Siting.WAYSIDE_FLAT, SeaLandmarks::ironSandSluice),
+    /** The Lighthouse (docs/worldgen.md, the landmark table): a settlers' light on the shore, the keeper's log inside. */
+    LIGHTHOUSE("lighthouse", LandmarkNames.Culture.SETTLER, List.of("%s Light", "Lighthouse of %s"), 4, 6, 20, new Siting(0, 3, true), SeaLandmarks::lighthouse);
 
     /**
      * How a kind picks its spot and whether it is announced. wetDepth: how deep water may stand over the ground (0:
@@ -176,6 +193,17 @@ public enum LandmarkKind {
     record Siting(int wetDepth, int maxSlope, boolean announce) {
         static final Siting WAYSIDE_FLAT = new Siting(0, 2, false);
         static final Siting WAYSIDE_HIGH = new Siting(0, 0, false);
+    }
+
+    /**
+     * Whether this kind lies on the sea floor: its origin is then the ground under the water, not the water's top
+     * ({@link LandmarkStructure}). A kind that stands in water on stilts or floats on it stays on the surface.
+     */
+    boolean seabed() {
+        return switch (this) {
+            case FOUNDERED_BARGE, DROWNED_QUARTER, DROWNED_RESONATOR, SARGASSO_DRIFT_WRECK, TRENCH_WHALE_CACHE, SUNK_BELL -> true;
+            default -> false;
+        };
     }
 
     /** Lays the blocks. Called once per chunk the landmark touches; must be deterministic in its random source. */

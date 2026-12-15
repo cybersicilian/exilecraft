@@ -92,6 +92,7 @@ public final class RegionFeatures {
      * many threads at once, and claims no name, so features and links answer afterwards as they would have without it.
      */
     public void prepare(Region.Key key) {
+        reader.lakePoints(outline(key), ahead::warm);
         draft(key).waterPoints().forEach(p -> ahead.warm(p.x(), p.z()));
         extra(key);
         for (Region.Key other : outline(key).neighbours()) {

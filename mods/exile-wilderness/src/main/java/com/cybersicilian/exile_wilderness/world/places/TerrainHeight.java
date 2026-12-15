@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_wilderness.world.drainage.LandSurface;
+import com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator;
+import com.google.common.collect.MapMaker;
+import java.util.concurrent.ConcurrentMap;
 import javax.annotation.Nullable;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -32,9 +36,17 @@ public final class TerrainHeight {
     @Nullable
     private final NoiseGeneratorSettings bare;
     private final Aquifer.FluidPicker fluids;
-    /** A new world's quicker reading of the top (WayworksGenerator#quickTerrain, #3452), or null for the full fill. */
+    /**
+     * A new world's quicker reading of the top (WayworksGenerator#quickTerrain, #3452), or null for the full fill. Read
+     * only through {@link #probe}: each thread gets its own copy with column caches (LandSurface#forThread), which
+     * works each column's 2-D noise out once rather than at every height tried, and reads flat-cached functions at
+     * y = 0 as chunk fill does (the shared reading takes them at whatever height it tries, which strays on ridged
+     * mountains).
+     */
     @Nullable
-    private final com.cybersicilian.exile_wilderness.world.drainage.LandSurface quick;
+    private final LandSurface quick;
+    /** Each thread's copy of {@link #quick}, dropped with its thread or with this reading (as Drainage keeps its probes). */
+    private final ConcurrentMap<Thread, LandSurface> probes = new MapMaker().weakKeys().makeMap();
     private final ColumnCache tops = new ColumnCache(TILES, this::top);
     /** This thread's open noise cells, the latest first. */
     private final ThreadLocal<NoiseColumn[]> open = ThreadLocal.withInitial(() -> new NoiseColumn[OPEN]);
@@ -43,8 +55,7 @@ public final class TerrainHeight {
         this.generator = generator;
         this.random = random;
         this.heights = heights;
-        this.quick = com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator.quickTerrain(generator)
-                ? com.cybersicilian.exile_wilderness.world.drainage.LandSurface.of(generator, random, heights) : null;
+        this.quick = WayworksGenerator.quickTerrain(generator) ? LandSurface.of(generator, random, heights) : null;
         NoiseGeneratorSettings s = NoiseColumn.settings(generator);
         if (s != null) {
             this.bare = new NoiseGeneratorSettings(s.noiseSettings(), s.defaultBlock(), s.defaultFluid(), s.noiseRouter(),
@@ -83,7 +94,12 @@ public final class TerrainHeight {
 
     /** The y above the top solid block: by surface search on a world that asks for it, else by the full column. */
     private int top(int x, int z) {
-        return quick != null ? quick.surface(x, z) + 1 : scan(x, z, false);
+        return quick != null ? probe().surface(x, z) + 1 : scan(x, z, false);
+    }
+
+    /** This thread's copy of {@link #quick}, with its own column caches. */
+    private LandSurface probe() {
+        return probes.computeIfAbsent(Thread.currentThread(), t -> quick.forThread());
     }
 
     private int scan(int x, int z, boolean belowRoof) {

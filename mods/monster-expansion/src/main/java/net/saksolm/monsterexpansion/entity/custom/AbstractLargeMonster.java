@@ -537,6 +537,7 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
             NeoForge.EVENT_BUS.post(preDamageEvent);
             amount = preDamageEvent.getRawAmount();
             weaponElementDamage = preDamageEvent.getElementalDamage();
+            float partScale = preDamageEvent.getPartScale(); // the parts' share alone (Exile's Disjoint, #3459)
             Map<String, Float> damageToApplyToParts = new HashMap<>();
             float totalRawDamageForMainHP = 0.0F;
             float totalElementDamageForMainHP = 0.0F;
@@ -549,7 +550,7 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
                float rawDamageToPart = amount * rawMultiplier;
                float elementDamageToPart = weaponElementDamage * elementMultiplier;
                float totalDamageToPart = rawDamageToPart + elementDamageToPart;
-               damageToApplyToParts.put(partName, totalDamageToPart);
+               damageToApplyToParts.put(partName, totalDamageToPart * partScale);
                float currentCombinedMultiplier = rawMultiplier + elementMultiplier;
                if (currentCombinedMultiplier > highestCombinedMultiplier) {
                   highestCombinedMultiplier = currentCombinedMultiplier;

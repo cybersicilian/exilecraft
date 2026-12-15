@@ -1,0 +1,10 @@
+{
+  "parent": "bellsandwhistles:block/copper_bogie_steps",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "exile_compat:block/train_parts/lead/ladder_lead_hoop",
+    "1": "exile_compat:block/train_parts/lead/hand_rails_lead",
+    "2": "exile_compat:block/train_parts/lead/steps_lead",
+    "particle": "exile_compat:block/train_parts/lead/hand_rails_lead"
+  }
+}

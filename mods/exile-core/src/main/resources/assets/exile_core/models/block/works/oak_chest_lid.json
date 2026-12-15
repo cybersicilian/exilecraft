@@ -2,6 +2,7 @@
   "parent": "exile_core:block/pack_chest_lid",
   "textures": {
     "side": "exile_core:block/oak_crate_side",
-    "top": "exile_core:block/oak_crate_top"
+    "top": "exile_core:block/oak_crate_top",
+    "boards": "exile_core:block/store/oak_boards"
   }
 }

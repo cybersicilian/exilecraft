@@ -294,6 +294,8 @@ System,"Food, calories, cooking and spoilage",50,Antigravity,Refresh the kitchen
 System,"Food, calories, cooking and spoilage",50,Antigravity,"Meat and fish family: cured, smoked, jerky per meat",#3127
 System,"Food, calories, cooking and spoilage",50,Antigravity,Close the #84 kitchen follow-ups and Crabber's/Dusty follow-ups,#1792
 System,"Food, calories, cooking and spoilage",50,Your build,"Run the food GameTests (larder, keg, beverage, cooking pot) and record results",
+System,"Food, calories, cooking and spoilage",50,Your call,"DONE Ian 2026-12-14: late tables get verbs of their own (Jaw Walk, Light Bones), no Act 7 table, a Moon Table with Moon meat, one dish per Reach (docs/late-tables.md; uncompiled)",#3500
+System,"Food, calories, cooking and spoilage",50,Claude lane,"Build the Moon Table (meat on two Moon fauna, two dishes, a pressure verb of its own); the Reach dishes after #3299-#3302",#3500
 System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-11: ""Magnets: nickel; charge: certus""",#1386
 System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-12: ""Make a magnet accessible in that act"" (Act 3 lodestone magnet, cheaper from nickel)",#1386
 System,"Forging, Tinkers, materials, ores and gems",50,Your call,"DONE Ian 2026-12-12: ""You can stay over the material limit"" (gear cap a target; cuts dropped)",#3416

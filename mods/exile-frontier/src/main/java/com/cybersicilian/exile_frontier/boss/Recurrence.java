@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile.rules.boss.Tempered;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
@@ -78,6 +79,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * bore ({@link #loadStarseed}). A run that is lost, abandoned or stopped gives the Starseed back at the arena; a run
  * that is won spends it, so a second Recurrence takes a second Starseed. An operator can still start one with
  * {@code /recurrence start}, and that run's arena is where they stand (it wants open sky).
+ *
+ * <p>A rung whose boss has a returned form is fought in that form ({@link #returned}): the Mossback Engine's rung is
+ * the Starborn Mossback Engine, with its Lodestar (Ian, 2026-12-14). Its broken legs still drop no Starborn Plate.
  *
  * <p>A rung whose verb needs its home ground brings it along (#2950): the Regent stamps its flues, the Mossback Engine
  * stands the shrine's four piers ({@link MossbackPiers}), and the Splinter Matriarch strings her web on crystal posts
@@ -257,6 +261,7 @@ public final class Recurrence extends SavedData {
             engine.setCentre(arena);
             standProps(level, MossbackPiers.boxes(arena), () -> MossbackPiers.build(level, arena));
         }
+        returned(mob);
         mob.getPersistentData().putBoolean(TAG, true);
         mob.setPersistenceRequired();
         ServerPlayer target = nearest(level);
@@ -268,6 +273,18 @@ public final class Recurrence extends SavedData {
         setDirty();
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, mob.getX(), mob.getY() + 1.0, mob.getZ(), 80, 1.5, 2.0, 1.5, 0.05);
         level.playSound(null, mob.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.HOSTILE, 3.0F, 0.6F);
+    }
+
+    /**
+     * A rung whose boss has a returned form is fought in it (Ian, 2026-12-14; {@link Tempered#recurs}): the Mossback
+     * Engine comes Starborn, the Lodestar and all, whatever the world's flags say. Called before the rung joins the
+     * world. Like every rung it drops nothing, its Starborn Plates included ({@link Tempering#partBroke} reads
+     * {@link #TAG}). The form {@code mob} is now in.
+     */
+    public static Tempered.Form returned(Mob mob) {
+        Tempered.Form form = Tempered.recurs(mob instanceof MossbackEngineEntity);
+        if (form.tempered() && mob instanceof MossbackEngineEntity engine) engine.temper();
+        return form;
     }
 
     /**

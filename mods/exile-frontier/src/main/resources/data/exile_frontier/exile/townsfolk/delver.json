@@ -16,7 +16,7 @@
     ]
   },
   "bound": {
-    "structure": "minecraft:ancient_city",
+    "structure": "exile_wilderness:hushed_city",
     "hook": "exile_frontier:free_captive"
   },
   "goods": [],

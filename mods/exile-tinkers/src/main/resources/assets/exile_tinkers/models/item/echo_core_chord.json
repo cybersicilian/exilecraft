@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in: Echo Glass's sprite until the core has its own (docs/sprite-style.md; #3454, #3485).",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_tinkers:item/echo_glass"
+  }
+}

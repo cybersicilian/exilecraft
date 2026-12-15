@@ -355,8 +355,9 @@ Seamless has no host variants for our tin stone, so it wears a cassiterite overl
 | Iron | 1 | -24 to 72, peak 24 | 9 | 10 | Create's brass tier, the smeltery's first casts |
 | Zinc (Create) | 1 | -16 to 64, peak 24 | 9 | 6 | Brass. Placed only when Create is loaded |
 | Redstone | 1 | -64 to 16, peak -32 | 8 | 5 | The wiring carrier (#22) |
-| Tin (tin stone, cassiterite) | 1 | -16 to 80, stone only | 9 | 7 | Bronze. Exile Wilderness's block (#7); breaks into cassiterite dust, smelted to tin |
+| Tin (tin stone, cassiterite) | 1 | -16 to 80, peak 32; deepslate tin stone where a vein reaches the deepslate | 9 | 7 | Bronze. Exile Wilderness's blocks (#7, #1826); breaks into cassiterite dust, smelted to tin |
 | Gold | 2 | -64 to 32, peak -16 | 9 | 4 | Shardglass parts and Resonance contacts |
+| Silver (Immersive Engineering) | 2 | -48 to 40, peak -4 | 7 | 3 | Mirrors and wards, undead bane. Silver glance; IE's ore and raw silver, its own placement off (Ian, 2026-12-13, #1826). The cupel still parts silver from lead (#1125). Rich deposits in andesite and limestone country |
 | Lapis | 3 | -64 to 32, peak -16 | 7 | 2 | Pigment and first multiblock lenses |
 | Diamond | 6 | -64 to -40, deepslate only | 8 | 3 | The Deep Dark rung: echo resonators and enchanting tiers |
 | Emerald | none | not placed | | | Emeralds leave the pack with emerald trading |
@@ -366,6 +367,7 @@ Seamless has no host variants for our tin stone, so it wears a cassiterite overl
 | Ancient debris | 5 | Nether, 8 to 24, any Nether stone, never exposed to air | 3 | 2 | Deep Nether, an Act 5 pick (#41) |
 | Echo-bearing deepslate (Exile Wilderness) | 6 | -64 to -32, deepslate only | 5 | 2 | Echo shards mined, not only looted: the Hushed rung (#782) |
 | Enderite-bearing end stone (Exile Wilderness) | 8 | outer End (not the main island), whole height, end stone only, half of air-exposed blocks discarded | 4 | 16 | Enderite, the Act 8 gear metal: Displace heads (#1073) |
+| Monazite (Electrodynamics' thorium ore) | 8 | -40 to 24, stone and deepslate | 4 | one chunk in 6 | Thorium, the breeding fuel. The rarest Overworld ore: thorium's common road is the uranium leach's byproduct (Ian, 2026-12-13, #2782). Breaks into monazite sand, leached to thorianite |
 
 Rubber trees (#7) are Exile Wilderness's: a straight jungle tree of rubber logs under jungle leaves, one in three
 jungle chunks (`tools/gen_rubber.py`). A wild log weeps latex; a bowl held to it takes a Bowl of Latex (Act 0), and it
@@ -418,11 +420,11 @@ rock frays into the old stone over 11 blocks; a chunk already whole is never cha
 | Stone | 2 | Coal, iron | Rock Crystal, Pyrite (any stone) |
 | Granite | 3 | Tin, gold | Spessartine, Smoky Quartz, Tourmaline (Heathmoor tors); Moonstone (Fogwood coast); Heliodor, Morganite, Cat's Eye, Kunzite (pegmatites) |
 | Diorite | 2 | Copper, gold, nickel | none |
-| Andesite | 2 | Copper, redstone | none |
+| Andesite | 2 | Copper, redstone, silver | none |
 | Tuff | 2 | Redstone, diamond | none |
 | Smooth basalt | 2 | Iron, nickel, diamond | Sunstone (cinder cones); Fire Opal, Peridot (the Nether's basalt deltas) |
 | Sandstone | 2 | Coal, copper, lead | Ammolite (sandstone fossils) |
-| Limestone (Create) | 3 | Zinc, lead, lapis | Amazonite (Sinkwater Karst); Fluorite (Chalk Downs veins) |
+| Limestone (Create) | 3 | Zinc, lead, silver, lapis | Amazonite (Sinkwater Karst); Fluorite (Chalk Downs veins) |
 | Shale (Quark) | 2 | Coal, zinc | Jet (coal's heart) |
 | Cragstone (Blooming Nature) | 2 | Iron, gold, lapis | none |
 
@@ -458,19 +460,31 @@ structure's content stays where the ledger put it.
 | Monument | **Drowned Resonator**: an Artificer hall of prismarine on the deep sea floor round a resonator column banded in copper | Artificer | Hardlands (5), deep oceans | Guardians (spawn overrides), three elder guardians, eight gold blocks sealed under the floor, a sponge room; no chests, as vanilla's | Built, uncompiled |
 | Trial chambers | Folded into the delves: the rising (#3155) | | Frontier (3; ominous 5) | Waves, a key each, a vault, in the delve | Set off (Ian, 2026-12-10); no landmark of its own |
 | Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal: a gatehouse over a newel stair to a vault with twelve frames round a lava well, the stronghold's corridor and library chests, the order's record, silverfish in the walls. Three in the Hardlands; eyes of ender fly to the nearest (LandmarkLocate). Strongholds are gone (Ian, 2026-12-01: "Ditch strongholds"; YUNG's Better Strongholds cut). Its guardian (a boss arena; the frames take eyes once it falls, replacing the Wither flag; Ian, 2026-11-29) is still to come; the frames' lock is built (`SealedGateLock`, #1543) and waits for the Wither until a guardian is named in `#exile_frontier:sealed_gate_guardians` | Built (guardian planned) |
-| Ancient city | **Hushed City**: deepslate houses round an empty plaza in a cavern it carves for itself at y -40 (the structure's `floor_y`) | Artificer | Hardlands (6), the deep dark | The plaza is the Warden's arena (#2292, the bosses' bell); sensors and shriekers on the ways in (they summon, as vanilla's, until the bell lands); the keeper's house: a plate in the door, a dart trap in each jamb (faces showing) and a skull before it; city and ice-box chests | Built, uncompiled |
+| Ancient city | **Hushed City**: deepslate houses round an empty plaza in a cavern it carves for itself at y -40 (the structure's `floor_y`) | Artificer | Hardlands (6), the deep dark | The plaza is the Warden's arena (#2292, the bosses' bell); on its north the listening frame, a closed ring of reinforced deepslate the Sift is sung open in, its eight sonorous consoles in a row before it (#3202); sensors and shriekers on the ways in (they summon, as vanilla's, until the bell lands); the keeper's house: a plate in the door, a dart trap in each jamb (faces showing) and a skull before it; city and ice-box chests | Built, uncompiled |
 | Mineshafts | **Old Workings**: an Artificer pit head (timber frame, winch and chain) over a 24-deep shaft, four railed galleries off its foot | Artificer | every ring (1), not announced | Mineshaft chests at the gallery ends; a cave spider nest whose webs thicken for eight blocks before it | Built, uncompiled |
 | Villages | Settlements | Settler | by ring | Commons towns | #131 |
 | Bastion remnant | **Gilded Hold**: a Hollowed hold of blackstone shot with gold, a rampart round a keep, sited on the Nether's floor under the roof (the structure's `floor_scan`) | Hollowed | the Nether (5) | Piglins, two brutes, two hoglins in a pen; the treasure, hoglin-stable, bridge and two other bastion chests; the hoard behind a dart run (plates across the keep, a trap at each end with its face showing, a skull on the plates) | Built, uncompiled; vanilla's `nether_complexes` lists the fortress alone (with Incendium, whose placement it keeps) |
 | End city | **Mooring Spire**: a purpur spire of four floors on an end-stone footing, a gangway from its roof walk to a moored ship (`world/landmark/EndBuilders`); sited on the End's islands, never over the void | Starwatch | the End (8) | Shulkers on each floor and the ship; `end_city_treasure` chests; the ship's stern holds the Lootr elytra chest (`lootr:chests/elytra`, a wing membrane, #936) | **Built** 2026-12-13, not compiled; `minecraft:end_cities` off (frequency 0) |
 | Fortress | Nether kind | | Acts 4 to 7 | Wither altar | **Kept**: YUNG's Better Fortresses stays (agent default, #3431): it holds the Wither's altar (#2293), and a rebuild would only move it |
 
+**What pointed at a vanilla structure follows its rebuild** (#157, 2026-12-15). Switching a set off leaves every
+hook keyed on the old id pointing at nothing, so each moves with it: shipwreck maps lead to the Smuggler's Cache
+(`#minecraft:on_treasure_maps`), eyes of ender to the Sealed Gate (`#minecraft:eye_of_ender_located`), the Delver's
+charts and his captivity to the Hushed City (`#exile_frontier:delver_maps`, read by `ChartDeep` and `DelverCaptive`);
+Tide's monument catches (Aquathorn, monument treasure, Battlegill) bite in the Drowned Resonator and the Wrecker at the
+Foundered Barge (overrides in Exile Wilderness `data/tide` and `data/fishofthieves`); the bestiary names the rebuild as
+a vanilla mob's home (`tools/progression/generators/vanilla/bestiary.json`); and a rebuild takes its original's
+mob-level floor (`gen_place_bands.py` reads the ledger's `replaced_by`). Each list keeps the vanilla id too, so the
+mods still work without Exile Wilderness. Still keyed on vanilla ids with no rebuild to point at: Tide's Windbass and
+trial-chamber treasure (trial chambers live on only in the delves), and modded mobs that spawn by their own mod's hook
+on a vanilla structure (Goety's vizier and necromancer, Bok's Butterflies' peacemakers): #3527.
+
 **Cultures.** Artificer (the old order who built the Foundry), Starwatch (the astronomers), Settler (the survivors)
 and **Hollowed**, the raiders. Vanilla's illagers are the Hollowed, who serve the Hollow Star, the pack's last enemy.
 Their watchtowers, halls and forts all carry that one thread. Each culture names its people in its own tongue (docs/naming.md).
 
 **Other mods' structures** keep their buildings and join ours (#158). Boss lairs and ruins from Cataclysm, Mowzie's,
-Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt, are
+Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt (only the fortress now), are
 on `data/exile_wilderness/landmarks/adopted.json`. Each gets a generated name in a culture, the same discovery title and
 the same map record. The tour then checks every one against the palette. One that clashes gets a processor list
 (block swaps) or is cut, and each one moves into its act's ring. The YUNG's jars leave the roster as their rebuilds
@@ -1092,7 +1106,7 @@ Ledger mark (#130).
 | Toll bridge | Settling (2) | Rivers | Settler | A broken crossing and the toll keeper's ledger |
 | Glasshouse | Frontier (3) | Jungle, lush | Artificer | A ruined conservatory of alchemy plants: rare ingredients and an alchemist's treatise |
 | Smeltery outworks | Frontier (3 to 4) | Mountains, badlands | Artificer | Where the Foundry's ore came in. Ore hints, Create parts |
-| Lighthouse | Frontier (4) | Coasts | Settler | Its lamp lens is a Resonance focus |
+| **Lighthouse** (built, not compiled; `docs/oceans.md`) | Every ring; useful from Frontier (4) | Beaches and stony shores | Settler | A signal fire that still smokes and the keeper's log, which charts three places. Its lamp lens as a Resonance focus is #3503 |
 | Waystation | Frontier (4) | Desert | Settler | A caravan stop on the old road. Trade maps |
 | Archive of the Artificers | Hardlands (5) | Mountains | Artificer | A library: treatises (+1 skill) and the Resonance lore |
 | Frozen airship | Hardlands (6) | Snow | Artificer | Iced into a slope. Engine parts, an early flight lore line |

@@ -23,6 +23,8 @@ import org.jetbrains.annotations.Nullable;
  * own tell, breaks the block under the feet of a player who stands that high, until they stand no higher than
  * {@link #TOWER}. Only what was put there breaks: never soul sand or soil, bone (the hall's rib pillars), or anything
  * a wither could not break.
+ * That reading is for a fight away from a hall; in the Weighing Hall what was put there is a fight block, one a player
+ * set in this fight ({@link AnuGuard}).
  */
 final class AnuHeight {
     /** A rise he steps over on foot, the most he floats up, and the tower height his bolt takes down, in blocks. */
@@ -119,9 +121,10 @@ final class AnuHeight {
         });
     }
 
-    /** Whether the block at {@code pos} is one a player put there, as far as the hall can tell: not its own stuff. */
-    private static boolean placed(ServerLevel level, BlockPos pos) {
+    /** Whether the block at {@code pos} is one a player put there: a fight block in his hall, else read off the block. */
+    private boolean placed(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
+        if (anu.hall() != null) return !state.isAir() && anu.guard().placed(pos);
         return !state.isAir() && state.getDestroySpeed(level, pos) >= 0.0F && !state.is(BlockTags.WITHER_IMMUNE)
                 && !state.is(Blocks.SOUL_SAND) && !state.is(Blocks.SOUL_SOIL) && !state.is(Blocks.BONE_BLOCK);
     }

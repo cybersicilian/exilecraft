@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGameTest.Shelf;
 import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -68,10 +69,17 @@ public final class SelenarchShelfGameTest {
                 .thenSucceed();
     }
 
+    /**
+     * A fight block stands {@link SelenarchGuard#CRUMBLE} ticks, longer than the ram waits on an empty Shelf
+     * ({@link SelenarchEntity#RESET}) before it goes back to its star, so somebody has to be on the Shelf for the
+     * wait: a survival player it counts as present but can't take as a target (invulnerable), so it starts no blow.
+     */
     @GameTest(template = "empty", timeoutTicks = SelenarchGuard.CRUMBLE + 120, batch = "selenarch_fight_block")
     public static void fightBlockCrumblesOnItsTime(GameTestHelper helper) {
         Shelf shelf = Shelf.open(helper, 0.0);
         BlockPos block = helper.absolutePos(new BlockPos(8, 1, 8));
+        TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(-4, 0, -4))), "shelf_stander")
+                .setInvulnerable(true);
         helper.startSequence()
                 .thenWaitUntil(shelf::standing)
                 .thenExecute(() -> {

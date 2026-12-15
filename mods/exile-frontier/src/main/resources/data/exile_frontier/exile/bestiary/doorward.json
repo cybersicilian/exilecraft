@@ -1,0 +1,61 @@
+{
+  "entity": "exile_frontier:doorward",
+  "kind": "monster",
+  "act": 8,
+  "acts": [
+    8,
+    8
+  ],
+  "role": "bruiser",
+  "level": 700,
+  "habitat": [
+    "#exile_frontier:artificer_halls"
+  ],
+  "drops": "exile_frontier:entities/doorward",
+  "weaknesses": [
+    "lightning"
+  ],
+  "resistances": [
+    "blades",
+    "fire"
+  ],
+  "lore": "exile_frontier.bestiary.doorward.lore",
+  "behaviour": "exile_frontier.bestiary.doorward.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

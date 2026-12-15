@@ -236,7 +236,7 @@ it will not send that pair together again this fight. The group has to read the 
 | Nethersteel plate off its booms (gunmetal is nethersteel's form, DESIGN-CALLS C8) | 14 to 18 ingots | 6 to 8 |
 | Trophy part: **Wrecking ball**, a nethersteel sledge-hammer head with its own model | One | Never |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |
-| Exile Core coins | 2 platinum per player | 1 platinum |
+| Exile Core coins | 2 diamond beads per player | 1 diamond bead |
 | Pincer modifier (Dissonant and Hollow only) | One | One, 25% chance |
 
 No finished gear. The tally board takes a new work order for a repeat.

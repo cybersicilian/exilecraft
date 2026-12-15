@@ -173,8 +173,10 @@ class GameTestLog {
             // (not here at the next run: with EXILE_GAMETEST_SLOTS above one, two runs write at once).
             OutputStream log = new FileOutputStream(file)
             JavaExec exec = (JavaExec) run
-            exec.standardOutput = new TeeStream(exec.standardOutput, log)
-            exec.errorOutput = new TeeStream(exec.errorOutput, log)
+            // Gradle 9 leaves a JavaExec's streams unset (null) until it runs, and a tee over null broke the run's
+            // output pipe at its first line, so the game hung on a full stdout: fall back to this process's own.
+            exec.standardOutput = new TeeStream(exec.standardOutput ?: System.out, log)
+            exec.errorOutput = new TeeStream(exec.errorOutput ?: System.err, log)
             Logging.getLogger('exile-slot').lifecycle("gametest: this run's log is ${file}")
         } catch (Exception e) {
             Logging.getLogger('exile-slot').warn("gametest: no log of its own for ${run.path} (${e.message}); console only.")

@@ -100,8 +100,18 @@ public class ViseBlock extends BaseEntityBlock implements Part.Parted {
             }
             return ItemInteractionResult.SUCCESS;
         }
+        if (com.cybersicilian.exile_tinkers.registry.TinkersItems.echoCoreOf(stack) >= 0) { // an Echo Core (#3454)
+            if (!level.isClientSide && player instanceof ServerPlayer server) {
+                vise.setCore(server, stack);
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
         boolean hammer = stack.is(Forge.HAMMERS) && !vise.clamped().isEmpty();
         if (!hammer && !vise.takes(stack)) {
+            // A Starforge short of a core shows which one it wants instead of passing the use on.
+            if (!level.isClientSide && player instanceof ServerPlayer server && vise.wantsCore(server, stack)) {
+                return ItemInteractionResult.SUCCESS;
+            }
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level.isClientSide) {

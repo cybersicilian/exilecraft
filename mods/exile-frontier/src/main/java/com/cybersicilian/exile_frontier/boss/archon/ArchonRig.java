@@ -81,8 +81,10 @@ public final class ArchonRig {
                     BossParts.Hitbox.of(FORK), BossParts.Hitbox.of(LEFT_SHIN), BossParts.Hitbox.of(RIGHT_SHIN),
                     BossParts.Hitbox.of("coat_tail", BODY)), // the coat's tail takes blows for his body, never breaks
             // The body zone takes plain blows and never breaks; without it the body and coat-tail boxes named a zone
-            // the Spec refuses at load ("unknown zone").
-            List.of(BossParts.Zone.breaks(BODY, 1.0F, 0.0F, 1.0F), BossParts.Zone.breaks(SHELL, 0.8F, 0.0F, 0.0F),
+            // the Spec refuses at load ("unknown zone"). The shell's share is one no blow reaches before he dies, so
+            // only Iteration One breaks it (BossParts.shatter): at a share of 0 a zone never breaks at all, shatter
+            // left it be and the shell's hitbox stood on after he had stepped out of it (found by reading, 2026-12-15).
+            List.of(BossParts.Zone.breaks(BODY, 1.0F, 0.0F, 1.0F), BossParts.Zone.breaks(SHELL, 0.8F, 10.0F, 0.0F),
                     BossParts.Zone.breaks(LEFT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),
                     BossParts.Zone.breaks(RIGHT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),
                     BossParts.Zone.weak(HEAD, 1.3F),

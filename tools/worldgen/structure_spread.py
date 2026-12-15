@@ -130,6 +130,7 @@ STRAY = "its houses hold vanilla villagers, each of whom would found a stray Com
 DELVED = "its fight (waves, a key each, a vault) is the delves' rising, folded in (Ian, 2026-12-10; docs/emergent-dungeons.md)"
 LOVERS = ("a real-world legend's names on a plain spruce sign, and a lone grave the wayside's cold camps already make "
           "in our own look (Ian, 2026-12-11; docs/worldgen.md, \"Other mods' structures\")")
+WAYWORKS = "a dwelling, farm, well or camp: Wayworks towns and homesteads are the pack's buildings (Ian, 2026-12-13; #3488)"
 REBUILT = "rebuilt as an Exile Wilderness landmark (#157; docs/worldgen.md, \"Vanilla structures, rebuilt\")"
 SWITCHED_OFF = {"minecraft:villages": SETTLED, "terralith:rare_village": SETTLED,
                 "minecraft:jungle_temples": REBUILT, "betterjungletemples:jungle_temples": REBUILT,
@@ -140,6 +141,40 @@ SWITCHED_OFF = {"minecraft:villages": SETTLED, "terralith:rare_village": SETTLED
                 "minecraft:ancient_cities": REBUILT, "minecraft:end_cities": REBUILT,
                 "additionalstructures:villager_structures": STRAY, "explorify:dark_forest_settlements": STRAY,
                 "minecraft:trial_chambers": DELVED, "butterflies:liangshanbo_grave": LOVERS}
+SWITCHED_OFF["additionalstructures:wells"] = WAYWORKS
+SWITCHED_OFF["additionalstructures:statues"] = WAYWORKS
+SWITCHED_OFF["bloomingnature:cottage"] = WAYWORKS
+SWITCHED_OFF["bloomingnature:little_house"] = WAYWORKS
+SWITCHED_OFF["explorify:farmsteads"] = WAYWORKS
+SWITCHED_OFF["explorify:taverns"] = WAYWORKS
+SWITCHED_OFF["explorify:campsites"] = WAYWORKS
+SWITCHED_OFF["meadow:logging_camp"] = WAYWORKS
+SWITCHED_OFF["mvs:azelea_house"] = WAYWORKS
+SWITCHED_OFF["mvs:deepslate_house"] = WAYWORKS
+SWITCHED_OFF["mvs:desert_house"] = WAYWORKS
+SWITCHED_OFF["mvs:diorite_and_deepslate_house"] = WAYWORKS
+SWITCHED_OFF["mvs:fox_hut"] = WAYWORKS
+SWITCHED_OFF["mvs:house"] = WAYWORKS
+SWITCHED_OFF["mvs:lil_house"] = WAYWORKS
+SWITCHED_OFF["mvs:mud_brick_house_1"] = WAYWORKS
+SWITCHED_OFF["mvs:out_house"] = WAYWORKS
+SWITCHED_OFF["mvs:small_swamp_house"] = WAYWORKS
+SWITCHED_OFF["mvs:tall_house"] = WAYWORKS
+SWITCHED_OFF["mvs:windmill"] = WAYWORKS
+SWITCHED_OFF["mvs:wooden_wheat_farm"] = WAYWORKS
+SWITCHED_OFF["mvs:other_wells"] = WAYWORKS
+SWITCHED_OFF["mvs:rare_well"] = WAYWORKS
+SWITCHED_OFF["mvs:small_tower_well"] = WAYWORKS
+SWITCHED_OFF["mvs:villager_statue"] = WAYWORKS
+SWITCHED_OFF["mvs:campsite"] = WAYWORKS
+SWITCHED_OFF["mvs:horse_campsite"] = WAYWORKS
+SWITCHED_OFF["mvs:fire_camp"] = WAYWORKS
+SWITCHED_OFF["mvs:small_campfire_lantern"] = WAYWORKS
+SWITCHED_OFF["nova_structures:villages_birch"] = WAYWORKS
+SWITCHED_OFF["nova_structures:villages_jungle"] = WAYWORKS
+SWITCHED_OFF["nova_structures:villages_swamp"] = WAYWORKS
+SWITCHED_OFF["nova_structures:taverns"] = WAYWORKS
+SWITCHED_OFF["nova_structures:wells"] = WAYWORKS
 SPREAD_FIELDS = {"type", "salt", "spacing", "separation", "spread_type", "config", "min_distance_from_world_origin",
                  *KEPT_FIELDS}
 

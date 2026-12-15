@@ -121,6 +121,7 @@ public abstract class FrontierBoss extends Monster {
             ctx.addProperty("phase", boss.phase());
             if (e.getServer() != null) ctx.addProperty("resonance", Resonance.mode(e.getServer()).id());
             ctx.addProperty("tells_cap", AttackDirector.CAP);
+            ctx.addProperty("form", boss.form().id()); // base, or starborn for a boss that has returned (#3380)
         });
     }
 
@@ -223,6 +224,14 @@ public abstract class FrontierBoss extends Monster {
     /** A finisher turned it to its mark: it keeps that facing, as through a wind-up. */
     void faceFor(float yaw) {
         if (windups.isEmpty()) windupYaw = yaw;
+    }
+
+    /**
+     * Which form it fights in: the one the world first met, or Starborn for a beaten boss that has returned after the
+     * Seal ({@link Tempering}, #3380). The fight log records it, so a boss trial keeps the two apart.
+     */
+    public com.cybersicilian.exile.rules.boss.Tempered.Form form() {
+        return com.cybersicilian.exile.rules.boss.Tempered.Form.BASE;
     }
 
     public int phase() {

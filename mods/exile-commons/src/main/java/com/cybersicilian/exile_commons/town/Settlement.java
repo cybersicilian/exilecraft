@@ -227,6 +227,13 @@ public final class Settlement {
      */
     public static java.util.function.BiPredicate<Settlement, String> REAL_WORK = (s, trade) -> false;
 
+    /**
+     * Whether the town takes nobody in: no newcomer arrives ({@link #grow}), nobody is settled from outside
+     * ({@link #settle}) and its room survey counts no bedroom free, so no migrant or lodger picks it. Exile Legends
+     * answers it for a town that fell into a delve (#2328), for a spell after the fall; without Legends no town is shut.
+     */
+    public static java.util.function.Predicate<Settlement> SHUT = s -> false;
+
     /** A person's share of a day's work past trade, skill and mood; Legends' elders work at half (#1898). */
     public static java.util.function.ToDoubleBiFunction<Settlement, Townsperson> WORK = (s, p) -> 1;
 
@@ -598,7 +605,7 @@ public final class Settlement {
     }
 
     private Optional<UUID> grow(CommodityRegistry goods, Supplier<UUID> ids, Supplier<Optional<String>> specialistArrival) {
-        if (freeBedrooms <= 0) {
+        if (freeBedrooms <= 0 || SHUT.test(this)) {
             return Optional.empty();
         }
         Optional<String> specialist = specialistArrival.get();
@@ -631,7 +638,7 @@ public final class Settlement {
      * {@code Lodgings}): they take a free bedroom like any newcomer. False, and nobody moves, when none is free.
      */
     public boolean settle(Townsperson newcomer) {
-        if (freeBedrooms <= 0) return false;
+        if (freeBedrooms <= 0 || SHUT.test(this)) return false;
         arrive(newcomer);
         TownEvents.arrived(this, newcomer);
         return true;

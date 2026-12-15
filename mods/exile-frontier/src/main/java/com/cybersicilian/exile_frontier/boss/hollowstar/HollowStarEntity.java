@@ -692,13 +692,13 @@ public class HollowStarEntity extends PartedBoss implements GeoEntity, com.cyber
             boolean firstKill = !data.hasFlag(FLAG);
             data.setFlag(FLAG);
             Resonance.bossFell(server.getServer());
-            HollowRift.fell(server.getServer()); // everyone in the Realm wakes in their pod (#3454)
             if (firstKill) {
                 List<net.minecraft.server.level.ServerPlayer> party = server.players().isEmpty()
                         ? server.getServer().getPlayerList().getPlayers()
                         : server.players();
                 com.cybersicilian.exile_core.ledger.LastPage.inscribe(server.getServer(), party);
             }
+            HollowRift.fell(server.getServer()); // everyone in the Realm wakes in their pod (#3454)
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.hollow_star.defeated"), false);
         }

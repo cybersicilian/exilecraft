@@ -263,7 +263,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | `botania:gaia_pylon` Gaia Pylon | block | 8 | mana pylon, elementium, pixie dust, gold (platinum left: catalysts only, C10d, #404) | arcana 55 | datapack; Eight make the Gaia ritual | Old recipe gone; the new one (datapack) works with Arcana 55, not before Act 8. |
 | `botania:*orechid*` Orechid (with petite, floating, potted), `botania:*orechid_ignem*` Orechid Ignem (with petite, floating, p… | block | 8 | pride and greed runes, pixie dust, platinum (Act 8) | botania:petal_apothecary, farming 55 | datapack | Old recipe gone; the new one (datapack) works at botania:petal_apothecary with Farming 55, not before Act 8. |
 | `botania:*loonium*` Loonium (with petite, floating, potted) | block | 8 | sloth, gluttony, envy runes, pixie dust, platinum (Act 8) | botania:petal_apothecary, farming 55 | datapack; A loot engine (rule 7) | Old recipe gone; the new one (datapack) works at botania:petal_apothecary with Farming 55, not before Act 8. |
-| `botania:flugel_tiara` Flügel Tiara | item | 9 | gaia spirits, prometheum (Act 9), feathers, pure ender essence | agility 65 | datapack; Flight waits for Act 9 (rule 6) | Old recipe gone; the new one (datapack) works with Agility 65, not before Act 9. |
+| `botania:flugel_tiara` Flügel Tiara | item | 9 | gaia spirits, aluminium (Act 9), feathers, pure ender essence | agility 65 | datapack; Flight waits for Act 9 (rule 6) | Old recipe gone; the new one (datapack) works with Agility 65, not before Act 9. |
 
 ### config (3)
 

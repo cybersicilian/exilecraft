@@ -74318,6 +74318,171 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.1500": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.3000": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.4500": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.6001": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6002": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6003": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6004": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6005": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6006": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6007": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6008": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.7500": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.9001": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9002": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9003": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9004": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9005": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9006": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9007": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9008": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.0500": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "1.2000": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2001": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2002": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2003": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2004": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2005": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2006": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2007": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    }
+   },
+   "sound_effects": {
+    "0.0000": {
+     "effect": "minecraft:entity.breeze.inhale|2.5|0.6"
+    },
+    "0.8500": {
+     "effect": "minecraft:entity.breeze.charge|2|0.7"
+    }
    }
   },
   "animation.gale_orrery.finisher_seize": {
@@ -74983,6 +75148,63 @@
        0.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.1000": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 1;"
+    },
+    "0.1001": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 28; v.speed = 0.6; v.ring = 1.8;"
+    },
+    "0.1002": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1003": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1004": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1005": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1006": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1007": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1008": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1009": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    }
+   },
+   "sound_effects": {
+    "0.1000": {
+     "effect": "minecraft:entity.breeze.wind_burst|3|0.7"
     }
    }
   },
@@ -77910,6 +78132,129 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.3000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.4500": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.6000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.7500": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.9000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.9001": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "0.9002": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.0001": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.0500": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "1.1000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.1001": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.2000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "1.2001": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.2002": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.3000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.3001": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.3500": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "1.4000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.4001": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.5000": {
+     "effect": "exile_frontier:gale_orrery/static",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 30; v.spread = 0.9; v.speed = 0.3; v.ring = 0.95;"
+    },
+    "1.5001": {
+     "effect": "exile_frontier:gale_orrery/mote",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 10; v.speed = 0.15;"
+    }
+   },
+   "sound_effects": {
+    "0.0000": {
+     "effect": "minecraft:block.respawn_anchor.charge|2|0.8"
+    },
+    "1.2000": {
+     "effect": "minecraft:block.beacon.power_select|2|1.4"
+    },
+    "1.5000": {
+     "effect": "minecraft:entity.lightning_bolt.impact|1.5|1.4"
+    }
    }
   },
   "animation.gale_orrery.finisher_break": {
@@ -80295,6 +80640,143 @@
        -0.076
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.1000": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 1;"
+    },
+    "0.1001": {
+     "effect": "exile_frontier:gale_orrery/stormcloud",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 28; v.speed = 0.6; v.ring = 1.8;"
+    },
+    "0.1002": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1003": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1004": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1005": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1006": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1007": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1008": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1009": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.2000": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2001": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2002": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2003": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2004": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2005": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2006": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2007": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3000": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3001": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3002": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3003": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3004": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3005": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3006": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3007": {
+     "effect": "exile_frontier:gale_orrery/gale",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    }
+   },
+   "sound_effects": {
+    "0.1000": {
+     "effect": "minecraft:entity.breeze.wind_burst|3|0.7"
     }
    }
   }

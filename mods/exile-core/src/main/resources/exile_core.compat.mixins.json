@@ -44,6 +44,8 @@
     "celestech.BuildCostsMixin",
     "celestech.ImplantStrengthMixin",
     "celestech.ImplantUseMixin",
+    "celestech.ImplantFrameSocketsMixin",
+    "celestech.ImplantSurgeryPatientMixin",
     "celestech.LearningImplantMixin",
     "celestech.CreatePipePortsMixin",
     "celestech.ChemLibGasesMixin",
@@ -58,6 +60,7 @@
     "ars.ScribeActMixin",
     "ars.RitualActMixin",
     "ars.WixieNoBrewMixin",
+    "ars.SentryDeckMixin",
     "weathering.GrowthShapeMixin",
     "weathering.SkyTickRainMixin",
     "paraglider.StillFanWindMixin",
@@ -177,6 +180,8 @@
     "celestech.client.PlanetasMoonMixin",
     "celestech.client.HolotabletGuideAppsMixin",
     "celestech.client.TeclaVerOffMixin",
+    "celestech.client.SurgeryChairSocketsMixin",
+    "celestech.client.SurgeryChairScreenSocketsMixin",
     "iris.CelestialUniformsSkyMixin",
     "iris.ShadowMatricesSkyMixin",
     "iris.BlockRendererGlowMixin",
@@ -187,7 +192,8 @@
     "jei.farmersdelight.CuttingRegistrationMixin",
     "jei.farmersdelight.CuttingToolIngredientMixin",
     "accessories.client.AccessoryDyeMixin",
-    "punchy.MappedModelBonesMixin"
+    "punchy.MappedModelBonesMixin",
+    "werewolves.client.BeastCoatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

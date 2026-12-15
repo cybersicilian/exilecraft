@@ -68,6 +68,11 @@ final class DrifterLatch extends Goal {
                 return;
             }
             hum();
+            // The hum starts on this tick and is counted from the next: counted down here too, it latched LUNGE - 1
+            // ticks after its tell began (14, under the 15 its tell is meant to give; GameTest, 2026-12-15).
+            leech.face(target.getEyePosition());
+            leech.setDeltaMovement(Vec3.ZERO);
+            return;
         }
         leech.face(target.getEyePosition());
         leech.setDeltaMovement(Vec3.ZERO);

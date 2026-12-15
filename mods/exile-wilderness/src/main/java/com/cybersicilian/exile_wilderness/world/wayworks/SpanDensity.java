@@ -31,7 +31,9 @@ public record SpanDensity(DensityFunction argument, WorldSpans spans) implements
         if (home == null || !WayworksGenerator.living(home.getChunkSource().getGenerator())) return;
         var state = level.getChunkSource().randomState();
         var r = state.router();
-        if (r.finalDensity() instanceof SpanDensity) return;
+        // Thanok's cavern is cut over the spans (ThanokCavern, the outermost wrap): look under it, or the overworld's
+        // second load listener would lay the spans a second time over the cut (#3460).
+        if (com.cybersicilian.exile_wilderness.world.thanok.ThanokCavern.under(r.finalDensity()) instanceof SpanDensity) return;
         var sea = RingInstaller.sea();
         var spans = new WorldSpans(level.getSeed(),layer,sea.on() ? sea.radius()-sea.shore() : Integer.MAX_VALUE);
         var wrapped = new SpanDensity(r.finalDensity(), spans);

@@ -74,8 +74,25 @@ public final class ImplantGameTest {
             helper.fail("A second servo fitted without the frame");
             return;
         }
+        if (CelestechImplants.sockets(p, 1) != 1) {
+            helper.fail("A CelesTech zone gained a socket without the frame");
+            return;
+        }
         if (!Implants.fitFrame(p) || Implants.fitFrame(p)) {
             helper.fail("The frame should fit once and only once");
+            return;
+        }
+        // The frame opens one more socket in every CelesTech zone, never past its three (#3389), for the patient
+        // CelesTech's install check is run for; with nobody named, CelesTech's own count stands.
+        if (CelestechImplants.sockets(p, 1) != 2 || CelestechImplants.sockets(p, 3) != 3) {
+            helper.fail("The frame did not open one more CelesTech socket, up to three");
+            return;
+        }
+        CelestechImplants.beginSurgery(p);
+        int during = CelestechImplants.sockets(1);
+        CelestechImplants.endSurgery();
+        if (during != 2 || CelestechImplants.sockets(1) != 1) {
+            helper.fail("CelesTech's socket check did not count the patient's frame, or kept it after surgery");
             return;
         }
         if (Implants.install(p, BodyPart.RIGHT_ARM, servo) != Fit.OK || Math.abs(grip(p) - 2 * one) > 1e-9) {
@@ -95,13 +112,15 @@ public final class ImplantGameTest {
             helper.fail("Healing the arm did not restore the implants");
             return;
         }
+        // read while both are in: the list was asked for after the first removal, when one servo is left
+        int listed = ImplantCommand.entries(p, BodyPart.RIGHT_ARM, ExileBody.health(p), ImplantSettings.rules()).size();
+        if (listed != 2) {
+            helper.fail("Entries for RIGHT_ARM should list both installed servos, listed " + listed);
+            return;
+        }
         ItemStack back = Implants.remove(p, BodyPart.RIGHT_ARM, 0);
         if (back.isEmpty() || Math.abs(grip(p) - one) > 1e-9) {
             helper.fail("Removing a servo did not drop its modifier");
-            return;
-        }
-        if (ImplantCommand.entries(p, BodyPart.RIGHT_ARM, ExileBody.health(p), ImplantSettings.rules()).size() != 2) {
-            helper.fail("Entries for RIGHT_ARM should list both installed servos");
             return;
         }
         if (!CelestechImplants.inPart("CORTEZA", BodyPart.HEAD)

@@ -1,0 +1,60 @@
+{
+  "entity": "exile_frontier:stonewasp_spitter",
+  "kind": "monster",
+  "act": 6,
+  "acts": [
+    6,
+    8
+  ],
+  "role": "skirmisher",
+  "level": 500,
+  "habitat": [
+    "minecraft:dripstone_caves",
+    "minecraft:deep_dark",
+    "minecraft:lush_caves"
+  ],
+  "drops": "exile_frontier:entities/stonewasp_spitter",
+  "weaknesses": [
+    "fire",
+    "blades"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.stonewasp_spitter.lore",
+  "behaviour": "exile_frontier.bestiary.stonewasp_spitter.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

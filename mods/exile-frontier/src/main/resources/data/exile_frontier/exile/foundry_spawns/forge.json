@@ -4,6 +4,11 @@
     {"entity": "irons_spellbooks:pyromancer", "weight": 32},
     {"entity": "minecraft:blaze", "weight": 22},
     {"entity": "minecraft:magma_cube", "weight": 8},
-    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"}
+    {"entity": "minecraft:drowned", "weight": 4, "hand": "exile_frontier:cast_key"},
+    {"entity": "exile_frontier:cast_husk", "weight": 30},
+    {"entity": "exile_frontier:pourer", "weight": 16},
+    {"entity": "exile_frontier:clinker", "weight": 12},
+    {"entity": "exile_frontier:mouldmaker", "weight": 8},
+    {"entity": "exile_frontier:drop_hammer", "weight": 1}
   ]
 }

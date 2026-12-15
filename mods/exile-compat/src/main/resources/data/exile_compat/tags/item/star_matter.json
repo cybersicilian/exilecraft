@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "celestech:materia_estelar_enana_amarilla",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_enana_blanca",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_enana_marron",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_enana_naranja",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_enana_roja",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_estrella_azul",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_estrella_fulgurante",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_gigante_roja",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_hipergigante",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_magnetar",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_pulsar",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_supergigante_roja",
+      "required": false
+    },
+    {
+      "id": "celestech:materia_estelar_variable_cefeida",
+      "required": false
+    }
+  ]
+}

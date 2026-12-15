@@ -24,7 +24,7 @@
       "item": "ae2:silicon"
     },
     "G": {
-      "tag": "c:glass_panes"
+      "item": "exile_core:lead_glass"
     }
   },
   "result": {

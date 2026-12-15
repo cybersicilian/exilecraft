@@ -67,7 +67,7 @@ public final class CensusBoard {
             Folk f = data.folk.get(p.id);
             if (busybody && f != null) {
                 Gossip.ties(data, f).ifPresent(line::append);
-                WantHooks.census(f).ifPresent(line::append);
+                hope(f).ifPresent(line::append);
             }
             rows.add(new Row("", FolkFace.of(level, town, p).stack(), 0, true, line));
         }
@@ -80,5 +80,15 @@ public final class CensusBoard {
         }
         rows.addAll(CensusWaiting.rows(level, town));
         return rows;
+    }
+
+    /**
+     * What a Busybody reads of someone's hope (#1899), after their ties; empty between hopes. Here rather than in
+     * WantHooks, which plain JUnit loads and so must name no Minecraft type.
+     */
+    static Optional<Component> hope(Folk f) {
+        if (f.want == null) return Optional.empty();
+        return Optional.of(Component.literal("; ")
+                .append(Component.translatable("exile_legends.want." + f.want.kind().id(), f.want.detail())));
     }
 }

@@ -33,9 +33,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class StorySitesTest {
     private static final int YEARS = 300;
     private static final long[] SEEDS = {1, 2, 3};
-    /** Whether a beast still lives at year 300 is the seed's luck (about half of them, with plots or without,
-     * #1697), so bounties are looked for over more seeds. */
-    private static final long[] BOUNTY_SEEDS = {1, 2, 3, 4, 5, 6};
+    /**
+     * A featured seed whose history ends with a beast awake and a house it wronged. Whether one lives at year 300 is
+     * the seed's luck (#1697), and rarer luck since the demesne limit (#1562; Ian, 2026-12-14): a granted barony's
+     * house is a family with an untitled adult to send, so most beasts are slain within a few years (4 of featured
+     * seeds 1 to 90 end with one awake: 24, 42, 46 and 74; before the limit 3 of seeds 1 to 20).
+     */
+    static final long BEAST_SEED = 24;
+    /** The seeds bounties are looked for in: the first six, then the one known to end with a beast awake. */
+    private static final long[] BOUNTY_SEEDS = {1, 2, 3, 4, 5, 6, BEAST_SEED};
+    /** The seeds every site kind is looked for in: a lair that still stands needs its beast alive. */
+    static final long[] SITE_SEEDS = {1, 2, 3, BEAST_SEED};
     /** A ruin within memory is the seed's luck too (6 of featured seeds 1 to 16, #1730), so a board job is looked
      * for past seed 3, up to this one, until one is found. */
     private static final long LAST_RUIN_SEED = 16;
@@ -60,7 +68,7 @@ class StorySitesTest {
         Director.Config cfg = Director.Config.defaults();
         Map<String, String> sample = new TreeMap<>();
         Map<String, Integer> counts = new TreeMap<>();
-        for (long seed : SEEDS) {
+        for (long seed : SITE_SEEDS) {
             StoryWorld w = world(seed);
             Choices choices = Choices.seeded(seed);
             for (Lead l : Hooks.find(w, cfg)) {
@@ -79,7 +87,7 @@ class StorySitesTest {
                 sample.putIfAbsent(kind(s), Outline.render(q, w));
             }
         }
-        System.out.println("Site leads over seeds 1-3: " + counts);
+        System.out.println("Site leads over seeds 1-3 and " + BEAST_SEED + ": " + counts);
         sample.forEach((k, v) -> System.out.println("== " + k + " ==\n" + v));
         for (String k : List.of("TOMB", "BATTLEFIELD", "VAULT", "LAIR", "RUIN")) {
             assertTrue(counts.getOrDefault(k, 0) > 0, "a questline at a " + k + ": " + counts);
@@ -162,7 +170,7 @@ class StorySitesTest {
             assertEquals(Optional.of(Adapted.Closure.BEAST_SLAIN), a.closure(), q.id());
             return;
         }
-        throw new AssertionError("no bounty in seeds 1-6");
+        throw new AssertionError("no bounty in seeds 1-6 or " + BEAST_SEED);
     }
 
     @Test

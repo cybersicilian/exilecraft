@@ -136,7 +136,7 @@ its toast, so change an earned node's criteria only to fix it. Text (`title`, `d
 | `skill` | `skill`, `level` | `exile_core:skill` | the skill's level, read every 2 s |
 | `biome` | `match` | `exile_core:where` | standing in a matching biome |
 | `dimension` | `match` | `exile_core:where` | being in a matching dimension |
-| `advancement` | `match` | `exile_core:earned` | having every named advancement (alternatives: any) |
+| `advancement` | `match` | `exile_core:earned` | having every named advancement (alternatives: any). A name whose node was dropped with its mod never blocks, and alternatives none of which loaded count as met |
 | `raw` | `trigger`, `conditions` | as given | an escape hatch for a vanilla criterion |
 
 Progression's own hint triggers (each an `ExileHints.fire` at the moment it names, #907):

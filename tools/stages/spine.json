@@ -2105,15 +2105,6 @@
     ]
    },
    {
-    "id": "drill",
-    "title": "Ore from the bedrock",
-    "ways": [
-     {
-      "ref": "ender_dragon/deep_drill"
-     }
-    ]
-   },
-   {
     "id": "cell",
     "title": "Power to carry",
     "ways": [
@@ -2352,6 +2343,15 @@
     "ways": [
      {
       "ref": "above_the_sky/carbide"
+     }
+    ]
+   },
+   {
+    "id": "drill",
+    "title": "Ore from the bedrock",
+    "ways": [
+     {
+      "ref": "above_the_sky/deep_drill"
      }
     ]
    },

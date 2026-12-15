@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.prism;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -146,6 +147,9 @@ public final class PrismChoirGameTest {
     @GameTest(template = "empty", batch = "prism_choir", timeoutTicks = 200)
     public static void aPlacedBlockCloudsStopsOneBeamAndGoes(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
+        // The runner's barrier cage round this 1-block template roofs relative (1, 2, 1), the block the beam starts in:
+        // it stopped there, a step from its source, and the shield was never reached.
+        Arena.open(helper, new BlockPos(-1, 1, -1), new BlockPos(1, 2, 1));
         BlockPos floor = helper.absolutePos(new BlockPos(1, 0, 1));
         Vec3 centre = Vec3.atBottomCenterOf(floor.above());
         helper.assertTrue(PrismBelfry.onFloor(centre, floor.getY() + 1, floor.offset(20, 1, 0)), "20 blocks out is on the floor");

@@ -295,12 +295,16 @@ final class Challenge {
     /** Paid first and handed back if refused, so a no costs nothing but the try (and heat, without No Hard Feelings). */
     private static Component bribe(ServerPlayer p, TownspersonEntity guard, SettlementData.Town town, Stop s, Standing st) {
         long cost = bribe(p, st.fineCopper());
-        if (!Purse.pay(p, cost)) return shortOf(p, guard);
+        // IOU (Bribery 30): short of the beads, the guard takes a note against the heat it buys off.
+        boolean credit = Purse.spendable(p) < cost
+                && com.cybersicilian.exile_commons.law.CrimePerks.lend(p, town.settlement.id, cost, st.heat());
+        if (!credit && !Purse.pay(p, cost)) return shortOf(p, guard);
         if (roll(guard) < chance(p, guard, town, st, Approach.BRIBE)) {
             bribed(p, guard, st);
             return settle(p, guard, town, LawEnds.Clearance.BRIBED_GUARD, "bribe_taken");
         }
-        Purse.refund(p, cost);
+        if (credit) com.cybersicilian.exile_commons.law.CrimePerks.tearUp(p);
+        else Purse.refund(p, cost);
         if (!ExileSkills.has(p, "bribery.no_hard_feelings")) failed(p, town, s, st, Approach.BRIBE, 0);
         else s.failed.add(Approach.BRIBE);
         return line("bribe_refused");

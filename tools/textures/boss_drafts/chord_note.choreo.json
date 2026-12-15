@@ -1248,12 +1248,12 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
+       "rotation": [
         0.0,
         0.0,
         0.0
        ],
-       "rotation": [
+       "position": [
         0.0,
         0.0,
         0.0
@@ -1278,14 +1278,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         -0.205,
         0.373,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1308,14 +1308,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         -2.449,
         4.849,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1338,14 +1338,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         -8.81,
         19.23,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1368,14 +1368,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         -18.375,
         45.17,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1623,14 +1623,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         0.0,
         331.968,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1653,14 +1653,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         0.0,
         348.955,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1683,14 +1683,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         0.0,
         357.823,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1713,14 +1713,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         0.0,
         360.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1743,14 +1743,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         0.0,
         360.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1773,14 +1773,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         0.0,
         360.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },
@@ -1803,14 +1803,14 @@
      "ease": "linear",
      "pose": {
       "note_shaft": {
-       "position": [
-        0.0,
-        0.0,
-        0.0
-       ],
        "rotation": [
         0.0,
         360.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
         0.0
        ]
       },

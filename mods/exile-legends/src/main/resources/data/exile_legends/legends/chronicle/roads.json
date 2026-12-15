@@ -7,6 +7,7 @@
   "peddler_arrived": "a peddler from {from} reached {to} with {goods}.",
   "peddler_escorted": "{who} walked a peddler from {from} safe into {to}.",
   "peddler_robbed": "{who} robbed a peddler on the road from {from} to {to}.",
+  "highwayman_named": "a masked rider robbed a peddler between {from} and {to}; they call the thief the Legend of the Road.",
   "peddler_lost": "a peddler bound from {from} to {to} never arrived.",
   "travelers_lost": "travelers from {from}, bound for {to}, were lost on the road.",
   "refugees_left": "{count} left {town} with what they could carry, bound for {to}.",

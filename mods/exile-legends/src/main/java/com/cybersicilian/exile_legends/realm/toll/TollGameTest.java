@@ -56,13 +56,24 @@ public final class TollGameTest {
         TollPostEntity post = (TollPostEntity) h.getBlockEntity(POST);
         post.settle(h.getLevel());
         post.fix(h.getLevel(), permille, shut);
+        // Set down between no lands the post reads a free road and lifts its boom, and a law fixed after that leaves
+        // the boom as it is (someone may be under it) for the post's next look to lower, at most SCAN_TICKS on. These
+        // tests ask within the tick, and past the world border a block entity gets no tick at all (BorderTicks), so
+        // the look is taken here ("a tolled boom stands down" and "unpaid, the boom stays down" both met a boom still
+        // up from the free reading, 2026-12-14).
+        post.look(h.getLevel(), post.getBlockState());
         return post;
     }
 
     /** A traveller west of the boom (going east, ahead) with a purse and a load of wheat. */
     private static ServerPlayer traveller(GameTestHelper h, long purse, int wheat) {
-        ServerPlayer p = FakePlayerFactory.get(h.getLevel(), TRAVELLER);
+        return traveller(h, FakePlayerFactory.get(h.getLevel(), TRAVELLER), purse, wheat);
+    }
+
+    /** As {@link #traveller(GameTestHelper, long, int)}, for a player of the test's own. */
+    private static ServerPlayer traveller(GameTestHelper h, ServerPlayer p, long purse, int wheat) {
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        p.stopRiding();
         p.getInventory().clearContent();
         p.setData(Purse.COPPER, purse);
         if (wheat > 0) p.getInventory().add(new ItemStack(Items.WHEAT, wheat));
@@ -152,16 +163,30 @@ public final class TollGameTest {
     @GameTest(template = "empty")
     public static void goodsInARiddenChestBoatPayAsLooseGoodsDo(GameTestHelper h) {
         TollPostEntity post = post(h, 120, false);
-        ServerPlayer p = traveller(h, 1000, 0);
-        ChestBoat boat = EntityType.CHEST_BOAT.create(h.getLevel());
-        h.assertTrue(boat != null, "a chest boat is made");
-        boat.moveTo(p.getX(), p.getY(), p.getZ());
-        h.getLevel().addFreshEntity(boat);
-        boat.setItem(0, new ItemStack(Items.WHEAT, 20));
-        p.startRiding(boat, true);
-        long owed = due(20, 120);
-        post.pay(p, post.getBlockState(), true);
-        h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the boat's wheat pays the loose wheat's toll");
+        // A logged-in player, not the shared traveller: NeoForge's FakePlayer.startRiding returns false whatever is
+        // asked, so the traveller never sat in the boat ("the traveller rides the boat", 2026-12-14).
+        ServerPlayer p = traveller(h, MockPlayers.join(h, "toll_boatman"), 1000, 0);
+        ChestBoat boat = null;
+        // Get them out of the boat, take the boat away and log them out whatever happens.
+        try {
+            p.teleportTo(p.getX(), p.getY(), p.getZ());
+            boat = EntityType.CHEST_BOAT.create(h.getLevel());
+            h.assertTrue(boat != null, "a chest boat is made");
+            boat.moveTo(p.getX(), p.getY(), p.getZ());
+            h.assertTrue(h.getLevel().addFreshEntity(boat), "the chest boat joins the level");
+            boat.setItem(0, new ItemStack(Items.WHEAT, 20));
+            boolean rides = p.startRiding(boat, true);
+            h.assertTrue(rides && p.getVehicle() == boat, "the traveller rides the boat (startRiding " + rides
+                    + ", vehicle " + p.getVehicle() + ", boat alive " + boat.isAlive() + ")");
+            long owed = due(20, 120);
+            h.assertTrue(owed > 0, "twenty wheat owe a toll");
+            post.pay(p, post.getBlockState(), true);
+            h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the boat's wheat pays the loose wheat's toll");
+        } finally {
+            p.stopRiding();
+            if (boat != null) boat.discard();
+            MockPlayers.leave(p);
+        }
         h.succeed();
     }
 
@@ -229,5 +254,91 @@ public final class TollGameTest {
         h.assertTrue(boomUp(h, post), "a Hand of the Crown lifts even a shut boom");
         MockPlayers.leave(friend);
         h.succeed();
+    }
+
+    /**
+     * Charitable Foundation (#1501; Ian, 2026-12-14): a toll kept by a town where the traveller has coin on the books
+     * is met from that account at two for one, into the town's treasury; without the perk, or with nothing on the
+     * books, the purse owes it all. (The keeping town is given by hand: a GameTest world has no realm to name one.)
+     */
+    @GameTest(template = "empty")
+    public static void aGiftFromTheTownsBooksMeetsItsToll(GameTestHelper h) {
+        net.minecraft.server.level.ServerLevel level = h.getLevel();
+        com.cybersicilian.exile_commons.world.SettlementData towns =
+                com.cybersicilian.exile_commons.world.SettlementData.get(level.getServer());
+        com.cybersicilian.exile_commons.world.SettlementData.Town town = towns.found(level, h.absolutePos(POST), "Giftwick");
+        java.util.Optional<com.cybersicilian.exile_commons.world.SettlementData.Town> keeper = java.util.Optional.of(town);
+        ServerPlayer giver = MockPlayers.join(h, "toll_giver");
+        UUID who = com.cybersicilian.exile_core.character.Characters.id(giver);
+        towns.deposit(town, who, 100);
+        String wrong = null;
+        try {
+            var plain = TollGate.gift(level, giver, keeper, 40);
+            if (plain.given() != 0 || plain.owed() != 40) wrong = "without the perk the purse owes the whole toll, not " + plain;
+            MockPlayers.trained(giver, giver.blockPosition(), com.cybersicilian.exile.rules.Skill.named("tax_evasion"), 40,
+                    TollGate.CHARITABLE_FOUNDATION);
+            var gift = TollGate.gift(level, giver, keeper, 40);
+            long treasury = town.settlement.market.treasury();
+            if (wrong == null && (gift.given() != 20 || gift.owed() != 0)) wrong = "a toll of 40 should take 20 from the books and nothing from the purse, not " + gift;
+            if (wrong == null) {
+                TollGate.settle(level, who, town, gift);
+                wrong = towns.balance(town, who) != 80 ? "the account should hold 80 after the gift, holds " + towns.balance(town, who)
+                        : town.settlement.market.treasury() != treasury + 20 ? "the gift did not reach the treasury" : null;
+            }
+            var none = TollGate.gift(level, giver, java.util.Optional.empty(), 40);
+            if (wrong == null && (none.given() != 0 || none.owed() != 40)) wrong = "a toll no town keeps takes no gift";
+        } finally {
+            towns.deposit(town, who, -towns.balance(town, who));
+            MockPlayers.leave(giver);
+        }
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
+
+    /**
+     * Round the posts ({@link BorderDodge}): cargo carried into a tolled land off its roads owes the toll it would
+     * have paid, and dodging it trains Tax Evasion; an open way, an empty pack or a land with no town to keep a toll
+     * is no dodge. (The law and the keeping town are given by hand, and nobody of the realm sees: a GameTest world
+     * has no realm, so the crossing itself and the seen case are play checks.)
+     */
+    @GameTest(template = "empty")
+    public static void cargoCarriedRoundThePostsDodgesItsToll(GameTestHelper h) {
+        net.minecraft.server.level.ServerLevel level = h.getLevel();
+        com.cybersicilian.exile_commons.world.SettlementData towns =
+                com.cybersicilian.exile_commons.world.SettlementData.get(level.getServer());
+        java.util.Optional<com.cybersicilian.exile_commons.world.SettlementData.Town> keeper =
+                java.util.Optional.of(towns.found(level, h.absolutePos(POST), "Roundwick"));
+        var entered = new com.cybersicilian.exile.rules.realm.model.Ids.LandId(7);
+        var tolled = new com.cybersicilian.exile.rules.realm.trade.TradeLaw.Passage(
+                com.cybersicilian.exile.rules.realm.trade.TradeLaw.Kind.TOLLED, 120,
+                com.cybersicilian.exile.rules.realm.trade.TradeLaw.Why.STANDING, 0);
+        var open = new com.cybersicilian.exile.rules.realm.trade.TradeLaw.Passage(
+                com.cybersicilian.exile.rules.realm.trade.TradeLaw.Kind.OPEN, 0,
+                com.cybersicilian.exile.rules.realm.trade.TradeLaw.Why.SAME_REALM, 0);
+        ServerPlayer p = MockPlayers.join(h, "border_dodger");
+        com.cybersicilian.exile.rules.Skill evasion = com.cybersicilian.exile.rules.Skill.named("tax_evasion");
+        String wrong = null;
+        try {
+            long xp = com.cybersicilian.exile_core.data.ExileXp.of(p).xp(evasion);
+            if (BorderDodge.dodged(level, p, entered, tolled, keeper) != 0) wrong = "an empty pack dodges nothing";
+            p.getInventory().add(new ItemStack(Items.WHEAT, 64));
+            if (wrong == null && BorderDodge.dodged(level, p, entered, open, keeper) != 0) wrong = "an open way has no toll to dodge";
+            if (wrong == null && BorderDodge.dodged(level, p, entered, tolled, java.util.Optional.empty()) != 0) {
+                wrong = "a toll no town keeps is not dodged";
+            }
+            if (wrong == null && com.cybersicilian.exile_core.data.ExileXp.of(p).xp(evasion) != xp) {
+                wrong = "nothing dodged trains nothing";
+            }
+            long weight = wrong == null ? BorderDodge.dodged(level, p, entered, tolled, keeper) : 0;
+            if (wrong == null && weight <= 0) wrong = "sixty-four wheat carried round a tolled post owe a toll";
+            if (wrong == null && com.cybersicilian.exile_core.data.ExileXp.of(p).xp(evasion) <= xp) {
+                wrong = "a dodged toll trains Tax Evasion";
+            }
+        } finally {
+            p.getInventory().clearContent();
+            MockPlayers.leave(p);
+        }
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
     }
 }

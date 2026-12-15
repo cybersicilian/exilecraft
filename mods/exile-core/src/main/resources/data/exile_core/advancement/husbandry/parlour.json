@@ -2,7 +2,7 @@
   "parent": "exile_core:husbandry/milk",
   "display": {
     "icon": {
-      "id": "exile_core:milking_parlour"
+      "id": "exile_core:milking_parlour_emblem"
     },
     "title": {
       "translate": "exile_core.adv.husbandry.parlour"

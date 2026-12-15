@@ -107,7 +107,7 @@ class PeoplesTest {
             for (int i = 0; i < 3_000; i++) {
                 String name = PEOPLES.person(pop, Sex.of(r.nextBoolean()), r);
                 assertTrue(clean.matcher(name).matches(), pop + ": '" + name + "'");
-                assertFalse(name.contains("the the") || name.contains("  "), name);
+                assertFalse(name.matches("(?i).*\\bthe the\\b.*") || name.contains("  "), name);
                 assertTrue(name.length() <= 40, name);
             }
         }

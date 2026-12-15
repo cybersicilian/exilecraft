@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.house;
 
+import com.cybersicilian.exile.rules.HouseScan;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -99,14 +100,15 @@ public final class HouseData extends SavedData {
         /** What a Realtor made of its rooms, newest last. */
         private final List<Assessment> assessments = new ArrayList<>();
 
-        // Not saved: the rescan schedule and dirty-chunk cache stamp (#3419).
+        // Not saved: the rescan schedule, and the last walk of the house with the chunk stamp it stands while (#3419).
         long lastChangeMs;
         long rescanAtMs;
         long settleAtMs;
         int pendingChecks;
         BlockPos changedAt;
-        long scannedStamp;
-        long[] scannedChunks;
+        HouseScan.House walked;
+        long walkedStamp;
+        long[] walkedChunks;
 
         House(UUID owner) { this.owner = owner; }
 

@@ -61,7 +61,13 @@ final class CityMason {
                         }
                     } else if (room(rooms, x, z) == null) {
                         for (int y = y0; y <= y0 + h - 2; y++) {
-                            c.set(x, y, z, doorway(rooms, x, z) && y < y0 + 2 ? CityCanvas.AIR : upper);
+                            BlockState part = upper;
+                            if (y < y0 + 2 && doorway(rooms,x,z)) {
+                                Side facing = room(rooms,x+1,z) != null ? Side.EAST : Side.SOUTH;
+                                part = CityCanvas.with(CityCanvas.facing(doorLeaf(sh), facing),
+                                        "half", y == y0 ? "lower" : "upper");
+                            }
+                            c.set(x,y,z,part);
                         }
                     }
                 }
@@ -156,8 +162,13 @@ final class CityMason {
         return room(rooms, ix, iz) != null;
     }
 
+    private static BlockState doorLeaf(Shell sh) {
+        BlockState d = CityCanvas.first(sh.door(), Blocks.SPRUCE_DOOR.defaultBlockState());
+        return d.getBlock() instanceof net.minecraft.world.level.block.DoorBlock ? d : Blocks.SPRUCE_DOOR.defaultBlockState();
+    }
+
     private void door(Building b, Shell sh, boolean pen) {
-        BlockState d = CityCanvas.first(sh.door(), CityCanvas.AIR);
+        BlockState d = pen ? CityCanvas.first(sh.door(), CityCanvas.AIR) : doorLeaf(sh);
         Side out = b.front();
         if (d.isAir() || pen) {
             c.set(b.doorX(), 0, b.doorZ(), pen ? CityCanvas.facing(d, out) : CityCanvas.AIR);

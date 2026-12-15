@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/dreadwood_side",
     "top": "exile_core:block/crate/dreadwood_top",
+    "boards": "exile_core:block/store/dreadwood_boards",
     "fit": "minecraft:block/iron_block"
   }
 }

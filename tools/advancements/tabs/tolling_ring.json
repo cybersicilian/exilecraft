@@ -670,14 +670,14 @@
       "parent": "smeltery",
       "required": false,
       "frame": "task",
-      "icon": "tconstruct:casting_table",
+      "icon": "tconstruct:seared_table",
       "title": "Pouring Metal",
       "description": "Molten metal waits in the smeltery until it is poured. Set a faucet on the drain over a casting table or basin: the table casts ingots and parts on a cast, the basin casts blocks.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "tconstruct:casting_table|tconstruct:casting_basin",
+          "match": "tconstruct:seared_table|tconstruct:seared_basin",
           "say": "Place a casting table or basin"
         },
         {

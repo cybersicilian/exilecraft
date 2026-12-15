@@ -191,8 +191,7 @@
     "stat": "bounty_hunting.bounty_coin",
     "at99": 0.3,
     "text": "bounty coin",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "bravery": [
@@ -883,8 +882,7 @@
     "stat": "highway_robbery.cargo_handed_over",
     "at99": 0.3,
     "text": "cargo handed over",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "history": [
@@ -1475,8 +1473,7 @@
     "stat": "rustling.speed_leading_animals",
     "at99": 0.3,
     "text": "speed leading animals",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "salvage": [
@@ -1751,8 +1748,7 @@
     "stat": "tax_evasion.tolls_tithes_pay",
     "at99": 0.3,
     "text": "less tolls and tithes you pay",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "teaching": [

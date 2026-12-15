@@ -117,7 +117,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:minetorio:research` Research and 190 technologies | mechanic | 1 | Off (enableResearch=false): every MineTorio recipe left is open |  | config; → Engine research on Manifold (#1145); its technology JSON format (data/minetorio/technology) is the engine's format; the pack's tree is the Ledger's (#22) | The hook (config) does what the row says. |
+| `mechanic:minetorio:research` Research and 190 technologies | mechanic | 1 | Off (enableResearch=false): every MineTorio recipe left is open |  | config; → Engine research on Manifold (#1145); its technology JSON format (data/minetorio/technology) is the engine's format; the pack's tree is the Ledger's (#22); research on the engine is built, not compiled (#1145: … | The hook (config) does what the row says. |
 
 ### merge (6)
 

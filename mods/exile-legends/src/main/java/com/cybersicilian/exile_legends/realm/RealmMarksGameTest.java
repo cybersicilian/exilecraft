@@ -34,6 +34,9 @@ public final class RealmMarksGameTest {
     public static void aStoneNamesBothLands(GameTestHelper h) {
         BlockPos at = h.absolutePos(new BlockPos(1, 2, 1));
         h.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
+        // The runner's barrier wall round the one-block template stands where the sign goes, and a sign is set only
+        // in a cell it can replace (as a banner is not: aBannerWearsTheArms).
+        h.setBlock(new BlockPos(1, 2, 0), Blocks.AIR);
         RealmMarks.stone(h.getLevel(), at, Direction.NORTH, "Wellford", "Saltmarsh");
         h.assertTrue(h.getLevel().getBlockState(at).is(Blocks.CHISELED_STONE_BRICKS), "the stone stands");
         h.assertTrue(h.getLevel().getBlockEntity(at.north()) instanceof SignBlockEntity sign && sign.isWaxed()

@@ -64,6 +64,7 @@ public final class ExileCompat {
         if (mods.isLoaded(ORITECH)) OritechCompat.init(game);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesAddon.setup(modBus);   // species for every other wood (#812)
+        if (mods.isLoaded(DYNAMIC_TREES)) StructureTrees.init(game);   // templates' trees become living ones (#812, #3497)
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded("apothic_enchanting")) com.cybersicilian.exile_core.compat.apothic.ArcanaEnchanting.init(game);   // #2416
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);

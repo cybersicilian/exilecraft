@@ -271,11 +271,11 @@
             {"from": "dustydecorations:nautilus_golem", "via": "hook", "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)"}
           ]},
         "market": {"name": "Market and the four coins", "pillar": "settle", "act": 0,
-          "role": "Copper, silver and gold coins and diamond chips with prices from supply and need; coins only come from loot, drops, trade and bounties.",
+          "role": "Garnet, topaz, sapphire and diamond beads with prices from supply and need; coins only come from loot, drops, trade and bounties.",
           "takes": [
             {"from": "exile_commons:towns", "via": "trade", "what": "what towns make and need"},
             {"from": "exile_frontier:bosses", "via": "drop", "what": "coins from bosses"},
-            {"from": "neovitae:demon_realm", "via": "drop", "what": "gold coins and diamond chips from the Demon Realm's chests"},
+            {"from": "neovitae:demon_realm", "via": "drop", "what": "beads by worth from the Demon Realm's chests"},
             {"from": "mowziesmobs:bosses", "via": "drop", "what": "coins in boss loot"},
             {"from": "legendary_monsters:side_bosses", "via": "drop", "what": "coins in its structures' chests"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "coins in boss loot"},

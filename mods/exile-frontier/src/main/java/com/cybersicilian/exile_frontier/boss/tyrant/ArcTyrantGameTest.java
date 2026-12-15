@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * three; Dissonant's forks, Trips and Ground Fault; Hollow's hunted lineman.
  *
  * <p>Left for a live fight: throwing a switch and its spring, Backfeed, the spokes' sting, Live Water, the Trips, the
- * Grand Earthing and the Discharge, the pools' digging and draining, a wire's burning through, the black sky, the
+ * Grand Earthing and the Discharge, the Spire Forest's pools holding their water, a wire's burning through, the black sky, the
  * sealed parapet and the Ground Fault's runs.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
@@ -151,6 +151,24 @@ public final class ArcTyrantGameTest {
             }
         }
         if (TyrantWheel.PARAPET <= ArcTyrantEntity.SPIRE_RING + 2.0) helper.fail("the parapet crowds the spires");
+        helper.succeed();
+    }
+
+    /** The Spire Forest's pools are the wheel's own cells, but the Lineman's alcove north of the plinth stays dry (#3485). */
+    @GameTest(template = "empty", batch = "arc_tyrant_wheel")
+    public static void theSpireForestKeepsTheAlcoveDry(GameTestHelper helper) {
+        int wet = 0;
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -12; dz <= 12; dz++) {
+                boolean alcove = Math.abs(dx) <= SpireForestPools.ALCOVE_HALF && dz <= SpireForestPools.ALCOVE_FROM;
+                if (alcove && SpireForestPools.wet(dx, dz)) helper.fail("the alcove is under water at " + dx + ", " + dz);
+                if (!alcove && SpireForestPools.wet(dx, dz) != TyrantWheel.pool(dx, dz)) helper.fail("the hall's pools are not the wheel's at " + dx + ", " + dz);
+                if (SpireForestPools.wet(dx, dz)) wet++;
+                if (SpireForestPools.wet(dx, dz) && Math.max(Math.abs(dx), Math.abs(dz)) >= 12) helper.fail("a pool reaches the hall's rim at " + dx + ", " + dz);
+            }
+        }
+        if (wet < 60) helper.fail("the hall holds only " + wet + " cells of water");
+        if (SpireForestPools.wet(0, -10)) helper.fail("the Lineman's seat is under water");
         helper.succeed();
     }
 

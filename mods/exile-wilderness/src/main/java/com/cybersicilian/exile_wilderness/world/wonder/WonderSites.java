@@ -86,6 +86,20 @@ public final class WonderSites extends SavedData {
         ThanokCavern.install(overworld, sites.thanok);
     }
 
+    /**
+     * Cuts Thanok's cavern again if a later wiring of the overworld's noise took it out (#3460). The rings install
+     * the sites and the cut as the overworld loads, but the Welkin's layer listens to the same load after them and,
+     * when the Boundary Seas did not wire the overworld, gives it a fresh router: the cut would be gone and the five
+     * structures would stand in solid rock. Called after that wiring; nothing when the cut still stands or the world
+     * has no sites.
+     */
+    public static void carve(ServerLevel overworld) {
+        WonderSites s = current;
+        if (s != null && s.thanok != null) {
+            ThanokCavern.install(overworld, s.thanok);
+        }
+    }
+
     public static void onServerStopped() {
         current = null;
     }

@@ -214,7 +214,7 @@ dissolve outcomes.
   **lectern** (`SextonsLecternBlock`, `Sepulchre.call`). The book stays there through a reset; a kill spends it.
 - **Wraiths are entities** (`DreadWraithEntity`): one per lid in the Roll Call, 1% each on reaching him, drawn back
   in by its lid.
-- **Drops:** the Register, shut (core), 3 to 6 Gravewax, the Sexton's Hood, coins, and Interred in Dissonant
+- **Drops:** the Register, shut (core), 3 to 6 Gravewax, the Sexton's Hood, 9 to 18 topaz beads, and Interred in Dissonant
   (`loot_table/entities/dread_lich.json`, `boss_shares`, a bestiary page). **Hush** and **Interred** are built in
   Exile Tinkers; Gravewax is a Tinkers material (head and binding, tier 4, #3455) and its part sprites wait on the
   part-sprite generator.

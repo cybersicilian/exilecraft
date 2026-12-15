@@ -5728,6 +5728,12 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:raw_tin_block",
+      "act": 1,
+      "change": "keep",
+      "station": "create:mechanical_press"
+    },
+    {
       "id": "exile_core:resonium_dust",
       "act": 3,
       "change": "keep",

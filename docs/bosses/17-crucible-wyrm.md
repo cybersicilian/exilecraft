@@ -316,7 +316,7 @@ tell. The arena seals.
 - **Wyrm core** (trophy construct core, Summoning, from `docs/progression/combat-classes.md`): a construct that swims
   through stone and surfaces under foes.
 - **Gems:** one ancient Apotheosis gem first kill; repeat, 30% ancient, otherwise mythic.
-- **Coins and tokens:** 6-10 platinum coins (Exile Core), 8-12 Kiln beads (the Reach's token).
+- **Coins and tokens:** 6-10 diamond beads, 8-12 Kiln beads (the Reach's token).
 - **The monument:** the set body and its shelves in the basin, about 360 blocks of kiln glass for whoever mines it.
 
 ## Sound

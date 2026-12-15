@@ -243,39 +243,9 @@ public final class OddJobsWaveThreePerks {
                 || !NicheActs.real(p)) return;
         Entity target = e.getTarget();
 
-        // 1. Horse Thief: pull a hostile rider off their mount and climb aboard
-        if (ExileSkills.has(p, HORSE_THIEF)) {
-            Entity mount = target.getVehicle() != null && target instanceof Enemy ? target.getVehicle()
-                    : target.getFirstPassenger() instanceof Enemy ? target : null;
-            if (mount != null && mount.getFirstPassenger() instanceof LivingEntity rider && rider instanceof Enemy) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                rider.stopRiding();
-                rider.knockback(0.8, p.getX() - rider.getX(), p.getZ() - rider.getZ());
-                p.startRiding(mount, true);
-                p.level().playSound(null, mount.blockPosition(), SoundEvents.HORSE_SADDLE, SoundSource.PLAYERS, 0.8F, 1.1F);
-                ExileXp.awardFirst(p, Skill.named("rustling"), 5.0, "horse_thief:" + BuiltInRegistries.ENTITY_TYPE.getKey(mount.getType()));
-                return;
-            }
-        }
+        // Horse Thief: the real behaviour lives with the law now (#1501).
 
-        // 2. Long Rope: sneak-use a Lead on an animal to tether up to 5 nearby untethered animals at once
-        if (p.isSecondaryUseActive() && p.getMainHandItem().is(Items.LEAD)
-                && target instanceof Animal && ExileSkills.has(p, LONG_ROPE)) {
-            int tethered = 0;
-            for (Animal a : p.serverLevel().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(8.0),
-                    an -> an.isAlive() && !an.isLeashed())) {
-                if (tethered >= 5) break;
-                a.setLeashedTo(p, true);
-                tethered++;
-            }
-            if (tethered > 0) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                p.level().playSound(null, p.blockPosition(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.PLAYERS, 0.8F, 1.2F);
-                ExileXp.awardFirst(p, Skill.named("rustling"), 4.0, "long_rope:" + tethered);
-            }
-        }
+        // Long Rope: the real behaviour lives with the law now (#1501).
     }
 
     /** Don't Let Go: a friend standing safely on the ground within 4 blocks catches a falling player. */

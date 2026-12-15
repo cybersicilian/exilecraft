@@ -32,31 +32,35 @@ public final class PostKeepersGameTest {
 
     @GameTest(template = "empty", batch = "post_keeper_day", timeoutTicks = TIMEOUT)
     public static void aPostKeeperKeepsTheMarketHourAtTheirPost(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        SettlementData.Town town = SettlementData.get(level.getServer()).found(level, helper.absolutePos(AT), "Post Test");
-        town.marketHall = helper.absolutePos(AT.east(3));
-        Townsperson person = new Townsperson(UUID.randomUUID(), null);
-        person.profession = "butcher";
-        BlockPos post = helper.absolutePos(AT.south(2));
-        person.post = post.asLong();
-        person.ownsBedroom = false;
-        town.settlement.people.add(person);
-        TownspersonEntity e = CommonsRegistries.TOWNSPERSON.get().create(level);
-        e.setUUID(person.id);
-        e.setOutfit("butcher");
-        e.moveTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5, 0F, 0F);
-        e.keepPost(post);
-        e.setHaunt(town.marketHall); // a drinker's tavern in town: also not theirs while they keep a post
-        level.addFreshEntity(e);
-        TownClock.Source clock = MarketHourGameTest.onWorldClock(town); // the world clock, not the local sun (#2781)
-        level.setDayTime(MARKET);
-        int radius = DayPlan.roam(DayPlan.Phase.MARKET);
-        helper.succeedWhen(() -> {
-            helper.assertTrue(e.getRestrictCenter().equals(post) && (int) e.getRestrictRadius() == radius
-                            && radius <= FolkDay.POST_REACH,
-                    "at the market hour a post keeper should be leashed to their post " + post + " within " + radius
-                            + ", but is leashed to " + e.getRestrictCenter() + " within " + e.getRestrictRadius());
-            TownClock.remove(clock);
+        // The keeper stands two blocks off the template: wait until that ground ticks (MarketHourGameTest.onTickingGround).
+        MarketHourGameTest.onTickingGround(helper, () -> {
+            ServerLevel level = helper.getLevel();
+            SettlementData.Town town = SettlementData.get(level.getServer()).found(level, helper.absolutePos(AT), "Post Test");
+            town.marketHall = helper.absolutePos(AT.east(3));
+            Townsperson person = new Townsperson(UUID.randomUUID(), null);
+            person.profession = "butcher";
+            BlockPos post = helper.absolutePos(AT.south(2));
+            person.post = post.asLong();
+            person.ownsBedroom = false;
+            town.settlement.people.add(person);
+            TownspersonEntity e = CommonsRegistries.TOWNSPERSON.get().create(level);
+            e.setUUID(person.id);
+            e.setOutfit("butcher");
+            e.moveTo(post.getX() + 0.5, post.getY(), post.getZ() + 0.5, 0F, 0F);
+            e.keepPost(post);
+            e.setHaunt(town.marketHall); // a drinker's tavern in town: also not theirs while they keep a post
+            level.addFreshEntity(e);
+            TownClock.Source clock = MarketHourGameTest.onWorldClock(town); // the world clock, not the local sun (#2781)
+            level.setDayTime(MARKET);
+            int radius = DayPlan.roam(DayPlan.Phase.MARKET);
+            helper.succeedWhen(() -> {
+                helper.assertTrue(e.getRestrictCenter().equals(post) && (int) e.getRestrictRadius() == radius
+                                && radius <= FolkDay.POST_REACH,
+                        "at the market hour a post keeper should be leashed to their post " + post + " within " + radius
+                                + ", but is leashed to " + e.getRestrictCenter() + " within " + e.getRestrictRadius()
+                                + MarketHourGameTest.state(helper, e));
+                TownClock.remove(clock);
+            });
         });
     }
 

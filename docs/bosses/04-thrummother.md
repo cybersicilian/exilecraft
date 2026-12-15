@@ -328,7 +328,7 @@ up. It borrows `pipe`, `launch`, `buzz_fast` and `dance_turn` until her model's 
 | Propolis (a reagent for the #54 bee system) | 4-8 | 4-8 |
 | **Royal Stinger** (trophy part, dagger blade, Amberwax) | Yes | 10% |
 | One Apotheosis gem, rolled at level 18 (uncommon; rare chance near the band top) | Yes | Yes |
-| Exile Core coins | 2 silver | 60 copper |
+| Beads | 2 topaz beads | 60 garnet beads |
 | Exile Core character XP | Granted on the kill, as for the other bosses | Same |
 | Piping modifier (Dissonant) | 1 | 1 |
 

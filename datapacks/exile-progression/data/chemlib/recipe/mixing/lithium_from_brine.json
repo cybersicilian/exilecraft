@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "exile_core:brine",
+      "amount": 1000
+    },
+    {
+      "tag": "c:dusts/salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:lithium_dust",
+      "chance": 0.25
+    }
+  ]
+}

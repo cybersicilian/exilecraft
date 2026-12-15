@@ -211,6 +211,16 @@ final class FeatureReader {
      * place index gives it. Asked on the reading's thread, after the rivers, so the names come out the same.
      */
     private void lakes(RegionOutline outline, List<Found> out, WaterAhead ahead) {
+        lakePoints(outline, (x,z) -> {
+            WaterBody b = geo.waterAt(x,z,ahead);
+            if (b != null && b.kind() == WaterBody.Kind.LAKE) {
+                out.add(Found.at(Kind.LAKE, b.name(), new Point(x,z), OptionalLong.empty()));
+            }
+        });
+    }
+
+    /** Shared by parallel terrain preparation and the ordered pass that assigns names. */
+    void lakePoints(RegionOutline outline, java.util.function.BiConsumer<Integer,Integer> visit) {
         if (geo.watercourses().isEmpty()) {
             return;
         }
@@ -220,10 +230,7 @@ final class FeatureReader {
             if (!in(outline, mid[0], mid[1])) {
                 continue;
             }
-            WaterBody b = geo.waterAt(mid[0], mid[1], ahead);
-            if (b != null && b.kind() == WaterBody.Kind.LAKE) {
-                out.add(Found.at(Kind.LAKE, b.name(), new Point(mid[0], mid[1]), OptionalLong.empty()));
-            }
+            visit.accept(mid[0], mid[1]);
         }
     }
 

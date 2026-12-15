@@ -232,4 +232,13 @@ public final class Mender extends Work {
     public Task idleTask() {
         return lacking ? Task.WAITING_FOR_MATERIALS : Task.IDLE;
     }
+
+    /** The job in hand for a failure message: the gap (absolute), its block, which book, and the store being walked to. */
+    @Override
+    public String toString() {
+        if (job == null) return "no gap in hand" + (lacking ? ", the stores lacked a block" : "") + ", gave up on " + gaveUpAt.size();
+        return (book instanceof PlanBook ? "plan " : "repair ") + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(job.state().getBlock())
+                + " at " + job.pos().toShortString() + (store != null ? ", fetching from " + store.toShortString()
+                : carried.isEmpty() ? ", nothing to fetch" : ", carrying it");
+    }
 }

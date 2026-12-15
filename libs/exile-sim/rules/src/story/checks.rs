@@ -1,5 +1,6 @@
 //! What every planned questline must satisfy before anyone sees it (docs/exile-ai.md § Checks): one to seven
-//! undertakings; two or more endings, each by a different verb and between them two approaches; every reference in
+//! undertakings, besides an order line's authored beats (one per act band, #2111); a step's choice two or more endings
+//! by different verbs; two or more endings, each by a different verb and between them two approaches; every reference in
 //! the ledger; every objective one the server can test; a living patron; titles of a house, or Reeve of a town.
 //! The reasons are worded as the Java's, refs printed as its records.
 
@@ -9,11 +10,29 @@ use super::tellings::java_name;
 use super::world::StoryWorld;
 use std::collections::BTreeSet;
 
+/// The act bands an order line's authored beats fill, one beat a band (the Java's `OrderBeats.BANDS`).
+pub const ORDER_BANDS: usize = 5;
+
 pub fn check(q: &Questline, w: &StoryWorld) -> Vec<String> {
     let mut bad = vec![];
-    let n = q.undertakings.len();
+    let beats = q.undertakings.iter().filter(|u| u.beat == Beat::Order).count();
+    let n = q.undertakings.len() - beats;
     if !(1..=7).contains(&n) {
         bad.push(format!("{n} undertakings"));
+    }
+    if beats > ORDER_BANDS {
+        bad.push(format!("{beats} order beats"));
+    }
+    for u in &q.undertakings {
+        if u.choice.is_empty() {
+            continue;
+        }
+        if u.choice.len() < 2 {
+            bad.push(format!("{}: a choice of one", u.key));
+        }
+        if u.choice.iter().map(|e| e.verb).collect::<BTreeSet<_>>().len() != u.choice.len() {
+            bad.push(format!("{}: two choices share a verb", u.key));
+        }
     }
     if q.endings.len() < 2 {
         bad.push(format!("{} endings", q.endings.len()));
@@ -41,7 +60,7 @@ pub fn check(q: &Questline, w: &StoryWorld) -> Vec<String> {
             bad.push("the fallen as a target".into());
         }
     }
-    let rewards = q.undertakings.iter().flat_map(|u| &u.rewards).chain(q.endings.iter().flat_map(|e| &e.rewards));
+    let rewards = q.undertakings.iter().flat_map(|u| &u.rewards).chain(q.all_endings().flat_map(|e| &e.rewards));
     for r in rewards {
         if let Reward::Title { rank, of } = r {
             let fits = if *rank == Rank::Reeve {

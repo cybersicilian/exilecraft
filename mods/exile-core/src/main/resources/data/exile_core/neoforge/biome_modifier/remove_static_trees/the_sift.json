@@ -1,0 +1,26 @@
+{
+  "_comment": "The Sift's willows are their own feature types (the_sift:ash_willow_tree, the_sift:overgrown_willow_tree), which Dynamic Trees' tree canceller doesn't recognise, so their placed features are removed here and they grow as Exile Core's Dynamic Trees willows instead (#812, #2879; trees/exile_core/world_gen/default.json). The cave willow stays (cave floors and ceilings, where no populator reaches).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "the_sift:coral_forest",
+    "the_sift:coral_meadow",
+    "the_sift:overgrown_forest",
+    "the_sift:overgrown_clearing",
+    "the_sift:ichor_snowy_peaks"
+  ],
+  "features": [
+    "the_sift:ash_willow_trees_dense",
+    "the_sift:ash_willow_trees_sparse",
+    "the_sift:overgrown_willow_trees_dense",
+    "the_sift:overgrown_willow_trees_sparse"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

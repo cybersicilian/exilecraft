@@ -114,6 +114,8 @@ jobs:
         run: python3 datapacks/tools/check_world_updates.py
       - name: Recipe rules have no unfolded removal file, and the matcher agrees with exile-rules (#606)
         run: python3 tools/progression/recipe_rules.py check && python3 tools/progression/test_recipe_rules.py
+      - name: Money in loot tables, finds pay by worth, no mob table holds money, bosses name their beads (#3487)
+        run: python3 tools/progression/coin_worth.py --check && python3 tools/progression/test_coin_worth.py
       - name: Pack staging and boot regression tests
         run: python3 -m unittest discover -s pack/tools -p test_pack_boot.py -v
       - name: Pack-audit regression tests

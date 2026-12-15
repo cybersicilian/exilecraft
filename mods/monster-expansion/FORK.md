@@ -199,6 +199,14 @@ the parent is synced by entity id instead of a UUID (upstream looked the UUID up
 never found it), and `resize(width, height)` sizes a hitbox outright. Exile Frontier's `boss/parts` package is the
 other consumer: its `BossPartEntity` and `BedrockRig`, which feeds the server `AnimationPlayer` from a GeckoLib model.
 
+## Added for the pack: a blow can strike the parts harder than the body (#3459)
+
+`MonsterPreDamageEvent` gained `getPartScale`/`setPartScale` (1 by default). `AbstractLargeMonster.onPartAttacked`
+multiplies what each struck logical part takes toward breaking by it, after the hitzones, and leaves the damage to the
+monster's health as it was. Exile Frontier's `boss/parts/DisjointOnMonsters` sets it to 1.5 for a blow from a Disjoint
+tool (Drawsteel, the Hundredcar's material), so a rakoth's tail or a leivekilth's arm breaks sooner and the monster
+dies no faster.
+
 ## Added for the pack: elements and resistances from other mods (#1471)
 
 Upstream reads a weapon's element and an armour piece's resistances only from `weapon_data` and `armor_data` by item

@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * no chunk generated ({@link FarTerrain}).
  */
 public record FarColumn(int groundTop, BlockState top, BlockState ground, int fluidTop, BlockState fluid,
-                        Holder<Biome> biome) {
+                        Holder<Biome> biome, int canopy, BlockState leaves) {
     public boolean wet() {
         return fluidTop > groundTop;
     }

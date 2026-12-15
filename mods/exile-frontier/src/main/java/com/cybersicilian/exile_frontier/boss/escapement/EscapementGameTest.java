@@ -1,14 +1,17 @@
 package com.cybersicilian.exile_frontier.boss.escapement;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.TimeStop;
 import com.cybersicilian.exile_frontier.boss.escapement.EscapementSetPieces.Piece;
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.projectile.Arrow;
@@ -35,8 +38,18 @@ public final class EscapementGameTest {
     private EscapementGameTest() {
     }
 
-    @GameTest(template = "empty", timeoutTicks = 60, batch = "escapement_lock")
+    /**
+     * The owner and the arrow stand a block east and south of the 1-block template, so in a run whose origin falls on
+     * a chunk's last column or row they are in a chunk the runner never forced: the arrow is in the level but never
+     * ticks, and "a released arrow did not fly on" in that run only. The test waits for those chunks
+     * ({@link Arena#whenLoaded}).
+     */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "escapement_lock")
     public static void stoppedTimeHangsAnArrowAndLetsItFly(GameTestHelper helper) {
+        Arena.whenLoaded(helper, BlockPos.ZERO, new BlockPos(2, 4, 3), () -> stoppedTimeHangsAnArrow(helper));
+    }
+
+    private static void stoppedTimeHangsAnArrow(GameTestHelper helper) {
         ArmorStand owner = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(1, 2, 1));
         Arrow arrow = helper.spawn(EntityType.ARROW, new BlockPos(1, 4, 1));
         arrow.setNoGravity(true);
@@ -44,6 +57,8 @@ public final class EscapementGameTest {
         arrow.setDeltaMovement(speed);
         Vec3 from = arrow.position();
         TimeStop.stop(helper.getLevel(), owner, owner.position(), 8.0, 200, null);
+        // Released whatever the test's end: a failed assertion once left the stop up, and the next tests' mobs hung in it.
+        TestEnd.then(helper, () -> release(owner, arrow));
         helper.runAfterDelay(10, () -> {
             helper.assertTrue(TimeStop.stopped(arrow), "an arrow in the stop was not stopped");
             helper.assertTrue(!TimeStop.stopped(owner), "the stop's owner was stopped by its own stop");
@@ -56,6 +71,13 @@ public final class EscapementGameTest {
                 helper.succeed();
             });
         });
+    }
+
+    /** Lets go of {@code owner}'s stop and takes the test's entities out of the level, at a test's end. */
+    private static void release(Entity owner, Entity... others) {
+        TimeStop.release(owner);
+        owner.discard();
+        for (Entity e : others) e.discard();
     }
 
     @GameTest(template = "empty", batch = "escapement_dial")
@@ -181,6 +203,7 @@ public final class EscapementGameTest {
         ArmorStand west = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(0, 2, 2));
         Vec3 centre = owner.position();
         TimeStop.stop(helper.getLevel(), owner, centre, 8.0, 200, null, at -> EscapementSplit.east(at.x - centre.x));
+        TestEnd.then(helper, () -> release(owner, east, west));
         helper.runAfterDelay(2, () -> {
             helper.assertTrue(TimeStop.stopped(east), "what stands in the stopped half was not stopped");
             helper.assertTrue(!TimeStop.stopped(west), "what stands in the running half was stopped");
@@ -189,9 +212,14 @@ public final class EscapementGameTest {
         });
     }
 
-    /** #3453: the Winding Key winds for 100 ticks, clicks five times, and its hand sweeps from 12 back to 12. */
-    @GameTest(template = "empty", batch = "escapement_key")
+    /**
+     * #3453: the Winding Key winds for 100 ticks, clicks five times, and its hand sweeps from 12 back to 12. An open
+     * arbor looks for its clock {@link DialKeyholeBlock#LOOK} ticks on, so the test runs past that (the default 100
+     * ticks ended it two ticks before the look), in a chunk held loaded so the block's tick comes.
+     */
+    @GameTest(template = "empty", timeoutTicks = DialKeyholeBlock.LOOK + 60, batch = "escapement_key")
     public static void theWindingKeyClicksFiveTimesAndSweepsOnce(GameTestHelper helper) {
+        Arena.forceLoad(helper, BlockPos.ZERO, new BlockPos(2, 2, 2));
         int clicks = 0;
         for (int left = WindingKeyItem.WIND; left >= 0; left--) if (WindingKeyItem.clicks(left)) clicks++;
         helper.assertTrue(clicks == 5, "a full wind clicked " + clicks + " times, not 5");

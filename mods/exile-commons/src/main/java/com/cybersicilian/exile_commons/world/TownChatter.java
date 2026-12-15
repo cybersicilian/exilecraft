@@ -28,13 +28,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -56,9 +54,8 @@ public final class TownChatter {
     private static final String DIALOGUE_MEMORY = "exile_commons_dialogue";
     private static final ResourceLocation BLOOD_MOON_ADV = ResourceLocation.fromNamespaceAndPath("exile_core", "landfall/blood_moon");
     private static final ResourceLocation TURNING_ADV = ResourceLocation.fromNamespaceAndPath("exile_core", "landfall/turning");
-    private static final ResourceLocation SMELTERY_ADV = ResourceLocation.fromNamespaceAndPath("exile_frontier", "tolling_ring/smeltery");
-    private static final ResourceLocation CASTING_ADV = ResourceLocation.fromNamespaceAndPath("exile_frontier", "tolling_ring/casting");
-    private static final ResourceLocation IRON_TOOL_ADV = ResourceLocation.fromNamespaceAndPath("exile_frontier", "tolling_ring/iron_tool");
+    /** Set by Exile Tinkers' {@code molten.CastIron} (same key) when the player first takes iron off a casting. */
+    private static final String CAST_IRON = "exile_cast_iron";
     private static final ResourceLocation BELLBRONZE_INGOT = ResourceLocation.fromNamespaceAndPath("exile_frontier", "bellbronze_ingot");
     private static final TagKey<Item> BELLBRONZE_TAG = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath("c", "ingots/bellbronze"));
@@ -119,7 +116,7 @@ public final class TownChatter {
             if (holdsBellbronze(player.getMainHandItem()) || holdsBellbronze(player.getOffhandItem())) {
                 return Optional.of(Component.translatable("exile_commons.greet.smith.bellbronze"));
             }
-            if (!seen(player, "smith_smeltery_iron") && hasSmelteryIron(player, t)) {
+            if (!seen(player, "smith_smeltery_iron") && hasSmelteryIron(player)) {
                 markSeen(player, "smith_smeltery_iron");
                 return Optional.of(Component.translatable("exile_commons.greet.smith.smeltery_iron"));
             }
@@ -167,16 +164,13 @@ public final class TownChatter {
         return stack.is(BELLBRONZE_TAG) || BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(BELLBRONZE_INGOT);
     }
 
-    private static boolean hasSmelteryIron(ServerPlayer player, SettlementData.Town town) {
-        boolean hasSmeltery = hasAdvancement(player, SMELTERY_ADV)
-                || town.settlement.rooms.getOrDefault(RoomType.SMELTERY, 0) > 0;
-        if (!hasSmeltery) return false;
-        return hasAdvancement(player, IRON_TOOL_ADV)
-                || hasAdvancement(player, CASTING_ADV)
-                || player.getStats().getValue(Stats.ITEM_PICKED_UP.get(Items.IRON_INGOT)) > 0
-                || player.getStats().getValue(Stats.ITEM_CRAFTED.get(Items.IRON_INGOT)) > 0
-                || player.getMainHandItem().is(Items.IRON_INGOT)
-                || player.getOffhandItem().is(Items.IRON_INGOT);
+    /**
+     * Iron the player cast from their own smeltery: Exile Tinkers' {@code molten.CastIron} marks the player when they take
+     * iron off a casting table or basin. Iron in hand is no proof (loot, trade, the bloomery and the anvil all make it),
+     * and nor is placing the casting table.
+     */
+    private static boolean hasSmelteryIron(ServerPlayer player) {
+        return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getBoolean(CAST_IRON);
     }
 
     private static boolean hasAdvancement(ServerPlayer player, ResourceLocation id) {

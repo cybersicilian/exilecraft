@@ -9,6 +9,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
+import com.cybersicilian.exile_wilderness.world.wayworks.SiteSurveys;
+import com.cybersicilian.exile_wilderness.world.landmark.SiteSearch;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -89,26 +91,10 @@ public final class CapitalStructure extends Structure {
             return Optional.empty();
         }
         int reach = style.radius() + SKIRT;
-        int shift = slack(reach);
-        Site best = null;
-        for (int i = 0; i < OFFSETS.length && (shift > 0 || i == 0); i++) {
-            // Good ground among the middle and the four full shifts is enough; the rest are tried only for bad ground.
-            if (i == 5 && best.fit()) {
-                break;
-            }
-            Site s = survey(ctx, chunk.getMiddleBlockX() + (int) Math.round(OFFSETS[i][0] * shift),
-                    chunk.getMiddleBlockZ() + (int) Math.round(OFFSETS[i][1] * shift), reach);
-            if (best == null || s.better(best)) {
-                best = s;
-            }
-        }
-        if (!best.fit()) {
-            com.cybersicilian.exile_wilderness.ExileWilderness.LOGGER.info(
-                    "Capital {} at ({}, {}): no dry, level ground in reach ({} of {} samples wet, ground spread {}); built on fill",
-                    capital, best.x, best.z, best.wet, best.samples, best.spread);
-        }
-        int baseY = Math.max(best.median + 1, ctx.chunkGenerator().getSeaLevel() + 2);
-        BlockPos origin = new BlockPos(best.x, baseY, best.z);
+        SiteSearch.Site best = SiteSurveys.capital(ctx, reach, () -> choose(ctx, reach));
+        if (best==null) return Optional.empty();
+        int baseY = Math.max(best.surface()+1,ctx.chunkGenerator().getSeaLevel()+2);
+        BlockPos origin = new BlockPos(best.x(),baseY,best.z());
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L ^ capital.hashCode();
         RandomSource rnd = RandomSource.create(seed);
         LandmarkNames.Culture culture = LandmarkNames.culture(style.culture(), LandmarkNames.Culture.SETTLER);
@@ -151,6 +137,33 @@ public final class CapitalStructure extends Structure {
             }
         }
         return out;
+    }
+
+    /**
+     * The city's ground (cached per chunk by SiteSurveys): the flattest fit candidate, else the least wet, then flattest,
+     * so a guaranteed capital always stands (#3449). Never null.
+     */
+    private SiteSearch.Site choose(GenerationContext ctx, int reach) {
+        ChunkPos chunk = ctx.chunkPos();
+        int shift = slack(reach);
+        Site best = null;
+        for (int i = 0; i < OFFSETS.length && (shift > 0 || i == 0); i++) {
+            // Good ground among the middle and the four full shifts is enough; the rest are tried only for bad ground.
+            if (i == 5 && best.fit()) {
+                break;
+            }
+            Site s = survey(ctx, chunk.getMiddleBlockX() + (int) Math.round(OFFSETS[i][0] * shift),
+                    chunk.getMiddleBlockZ() + (int) Math.round(OFFSETS[i][1] * shift), reach);
+            if (best == null || s.better(best)) {
+                best = s;
+            }
+        }
+        if (!best.fit()) {
+            com.cybersicilian.exile_wilderness.ExileWilderness.LOGGER.info(
+                    "Capital {} at ({}, {}): no dry, level ground in reach ({} of {} samples wet, ground spread {}); built on fill",
+                    capital, best.x, best.z, best.wet, best.samples, best.spread);
+        }
+        return new SiteSearch.Site(best.x, best.median, best.z);
     }
 
     /**
@@ -200,9 +213,8 @@ public final class CapitalStructure extends Structure {
                 floors[count++] = floor;
             }
         }
-        int[] sorted = Arrays.copyOf(floors, count);
-        Arrays.sort(sorted);
-        return new Site(x, z, sorted[count / 2], sorted[count * 9 / 10] - sorted[count / 10], wet, count);
+        Arrays.sort(floors, 0, count);
+        return new Site(x, z, floors[count / 2], floors[count * 9 / 10] - floors[count / 10], wet, count);
     }
 
     @Override

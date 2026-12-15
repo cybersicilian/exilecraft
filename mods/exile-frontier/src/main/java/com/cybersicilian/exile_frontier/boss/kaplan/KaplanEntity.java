@@ -292,6 +292,17 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
 
     // ---- the fight ----
 
+    /**
+     * His rise is timed inside his reveal, and the reveal holds him ({@link #isImmobile}: no AI step runs), so its
+     * count is kept here. Counted in {@link #customServerAiStep} it only began when the reveal ended, and he rose a
+     * reveal's length late (a GameTest with a watcher near timed out on its knee, 2026-12-14).
+     */
+    @Override
+    public void aiStep() {
+        if (level() instanceof ServerLevel level && isAlive() && riseIn > 0 && --riseIn == 0) rise(level);
+        super.aiStep();
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -310,7 +321,6 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         if (tickCount % 40 == 0) bays.pinAll(level);
         int down = stride.tick(at);
         if (down >= 0) footfall(level, down);
-        if (riseIn > 0 && --riseIn == 0) rise(level);
         switch (mode()) {
             case KNEEL -> {
                 if (tickCount % 10 == 0 && !level.getEntitiesOfClass(Player.class, at.overSpan(),
@@ -368,9 +378,18 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         if (!revealing()) rise(level);
     }
 
-    /** His reveal starts, {@code ticks} long as the longest watcher sees it: he rises {@link #RISE_TAIL} before its end. */
+    /**
+     * His reveal starts, {@code ticks} long as the longest watcher sees it: he rises {@link #RISE_TAIL} before its end.
+     * A reveal nobody watches has no length ({@code ticks} 0: no player near enough, or no scene), and he rises on the
+     * spot. Counting one more tick left him woken, on his knee and not revealing for a tick: unhurt, his keys uncut and
+     * no bay able to take him down (six GameTests that waited for the reveal's end acted in that tick, 2026-12-15).
+     */
     @Override
     protected void onReveal(int ticks) {
+        if (ticks <= 0 && level() instanceof ServerLevel level) {
+            if (mode() == Mode.KNEEL) rise(level);
+            return;
+        }
         riseIn = Math.max(1, ticks - RISE_TAIL);
     }
 
@@ -465,6 +484,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         if (mode() != Mode.STAND) return;
         // The Ember Wake, from phase 3: his footprints burn. Don't follow in his steps.
         if (phase() >= 3) actors.embers.footprint(level, new Vec3(x, at.walkY(), z));
+        actors.kiln.footfall(level, at.bayAt(z)); // Dissonant's Kiln, phase 4: the bay he treads catches
         actors.axe.footfall(level, foot); // a Felling Run's footfall lands, and may tear a bay out under it
     }
 
@@ -634,7 +654,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         actors.reset(level, false); // the colliers leave; the cages hang again, dark
         last.fell(level); // the lip set back, and the keep's fire out with him
         if (KeepSeat.keeps(this)) KeepSeat.fell(level); // the keep seats him again in seven days
-        com.cybersicilian.exile_frontier.boss.Resonance.bossFell(level.getServer());
+        // With his flag, so the Smoulder crystal tells his first Dissonant kill from a repeat.
+        com.cybersicilian.exile_frontier.boss.Resonance.bossFell(level.getServer(), "boss/kaplan");
     }
 
     /** Let go of the lip, his death is the fall itself: the drop, the lava's column, the throne toppling after him. */

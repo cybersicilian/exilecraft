@@ -184,6 +184,12 @@ time: lead it by its own length. A miss reloads in 80 ticks.
   Two chains and one cranker each fill it in 100 ticks, less what Thrash takes back.
 - **Create drive:** a shaft turning at 128 RPM or more into the drum's back face counts as one cranker. A Thrash
   throws its clutch (it counts as released), so a prepared group frees a pair of hands.
+  **Built 2026-12-13 (Ian: build the 3×3×3 winch with a Create shaft input now, #3485; not compiled):** the winch
+  stands 3 by 3 and 3 tall, made of `seal_winch` blocks in four parts (frame, drum, crank, launcher); a hand on any of
+  them is a hand on the winch. The shaft stands against the middle of the back face (the side away from the portal,
+  one block up), its axis into the face. It is one of the winch's two hands, never a third. A thrown clutch stays out
+  for 100 ticks. The winches stand from the first wake, 38 blocks out on the four compass points, so the drive is laid
+  after a first attempt or measured out beforehand.
 - **Crash (haul 100):** chains converge on a point midway between the two winches, pulled 10 blocks toward the portal
   so it never lands on a winch; its shadow (the drawn footprint, 15×6 blocks) shows there 30 ticks ahead. Anyone in
   the footprint at impact takes 25%.
@@ -306,10 +312,11 @@ also makes the curtain solid until the fight ends.
 | --- | --- | --- |
 | **Seal Shard** (core): Hardmode; sets `boss/ender_dragon`, starts the Second Starfall, and is the key part of the fifth accessory harness (the Seal Harness: the shard, 2 membrane, 3 leather and 2 enderite; used once, it opens one accessory slot for good, #3455) | one per player in the fight | one |
 | **Dragon membrane** (Tinkers armor material, maille only: the lining of a worn piece) | 4, +1 per torn wing stage (up to 8) | 2, +1 per stage |
-| **The Perch Crystal** (the trophy ladder's focus crystal, #2984; the Seal Plumb was merged into it, #3455) | one | none |
+| **The Perch Crystal** (the trophy ladder's focus crystal, #2984), for a fighter trained in summoning | one | 10% |
+| **The Seal Plumb** (second trophy; Ian, 2026-12-13, #3485): a hammer head in the tail plumb's shape (`exile_tinkers:seal_plumb`, trait Smash), for a fighter trained in melee | one | 10% |
 | Dragon egg (vanilla trophy) | one | none (vanilla) |
 | Apotheosis gems (level 72) | one mythic per player | one epic per player; 25% mythic |
-| Coins (`exile_commons:coins`, a diamond bead is one platinum) | 6 platinum per player | 2 platinum per player |
+| Coins (diamond beads, named in its own table; Ian, 2026-12-13: "beads are correct", #3485) | 6 diamond beads per player | 2 diamond beads per player |
 | Anchorline (Dissonant only) | one | one |
 
 **Dragon membrane's trait: Wingbeat.** While gliding, jump once to beat: up 6 blocks and 2 forward; regained on
@@ -353,7 +360,9 @@ Keep the vanilla entity and drive it, rather than replace it. All in `boss/drago
 - `EnderDragonMixin`: damage rule and air floor, crystal healing off, passive contact damage off, wider wing parts, XP
   off, entity events 70-81, wall-breaking limited to logged blocks.
 - `SealWinchBlock` / `SealWinchBlockEntity` (crank holders, reload, latch); `compat/CreateWinchDrive`, loaded only
-  with Create (Frontier has no Create dependency today; compile-only).
+  with Create (Frontier has no Create dependency today; compile-only). As built: `SealWinchBlock` has no block entity
+  (the fight keeps the winch's state) and a `part` state for the 27 blocks; the drive is `DragonSeal.driven`, which
+  reads the shaft's speed through Exile Core's `KineticSpeed`, so Frontier still names no Create class.
 - `HarpoonEntity`, `ChainTether` (winch to dragon part: length, life, tension) and a client `TetherRenderer` (chain
   links drawn like a lead).
 - `BreathBoltProjectile` (the Breath bolt: its own `BossShot`, `breath_bolt`, a violet knot of breath with a pale

@@ -41,7 +41,7 @@ the finale: drifting rubble, Nullium unmaking placed blocks after 100 ticks, win
 shards drift 150 to 250 blocks from the old arena's centre, each with a well of pale light at its middle.
 
 **Summon.** A **Starwatch chart**, sold by the Astronomer once `boss/hollow_star` is set (one kind per Echo, 5
-platinum each): the Starwatch's record of where that star was rung from. Use it standing in the matching well. The
+diamond beads each): the Starwatch's record of where that star was rung from. Use it standing in the matching well. The
 chart unrolls, the well rings for 60 ticks, and the Echo rises out of it over 100 ticks, untargetable. Its first
 attack waits 40 ticks after it stands. The chart is spent only on a kill; a reset returns it (the Prism Choir's
 fork rule). One Echo fight at a time per shard.
@@ -424,11 +424,11 @@ Exile Core's Adrenaline (its burst dodge through attacks) is on in Dissonant and
 
 | Drop | First kill (per Echo, per world) | Repeat kill |
 | --- | --- | --- |
-| **Echo Core** | One. The Starforge (top Tinkers tier) takes all three, one from each Echo | 25% (a second Starforge) |
+| **Echo Core** (built: Ian, 2026-12-13, #3485; `exile_tinkers:echo_core_fall`, `_chord`, `_voice`) | One. The Starforge (top Tinkers tier) takes all three, one from each Echo: a vise with the Archon's plate lifts nothing until each is set in it | 25% (a second Starforge) |
 | **Echo glass** (see Open questions) | 3, the Starforge's fuel: one transfer costs one | 2 |
 | **Echo focus** (trophy, Magic): your echo casts the same spell again a beat later | To each Magic-main player present, by the trophy rule | 10% |
 | Apotheosis gems | One ancient gem, plus one random gem at item level 100 | One random gem at item level 100 |
-| Exile Core coins | 15 platinum, split among those present | 8 platinum |
+| Exile Core coins | 15 diamond beads, split among those present | 8 diamond beads |
 | Dissonant modifier (that Echo's own) | Dissonant and Hollow only, one | 25% |
 
 Death sets `boss/echo_fall`, `boss/echo_chord` or `boss/echo_voice`, calls `Resonance.bossFell`, and adds the star
@@ -505,8 +505,14 @@ the sound off.
     well for 40 ticks carries a player back to the Landing. The Star Tomb's chamber chest holds a Starwatch chart
     page (a written book of two pages).
   - **Drops** (`loot_table/entities/remembered_fall.json`, `broken_chord.json`, `first_voice.json`): Echo glass 3
-    then 2, two gems then one, 15 then 8 platinum, and in Dissonant that Echo's crystal (one, then 25%). No Echo
-    Core: the Archon's plate makes the Starforge. Exile Tinkers' trophy tables now key to these tables.
+    then 2, two gems then one, 15 then 8 diamond beads, and in Dissonant that Echo's crystal (one, then 25%). Exile
+    Tinkers' trophy tables now key to these tables.
+  - **The Echo Cores** (Ian, 2026-12-13, #3485: "add an Echo Core"; this overrules the first build's "no Echo
+    Core"): each Echo drops its own core on its first kill in a world and at 25% after (`echo_core_first`,
+    `echo_core_repeat`). They are Exile Tinkers items beside Echo Glass. The Archon's plate still makes a vise the
+    Starforge, but it is dark until one core from each Echo is set in it (`ViseBlockEntity.setCore`, `lit`): a
+    trophy part or an Echo Glass offered before then shows the core it still wants. A core is spent into the vise,
+    a second of the same Echo is refused, and breaking the vise gives plate and cores back.
   - **The three Dissonant modifiers** (Exile Tinkers, a chestplate's crystal each): `AfterimageModifier`,
     `CloseOrderModifier`, `ThrownVoiceModifier`, as the Resonance modes above describe them.
   - **The sky star**: each Echo's fall syncs a mask (`HollowNet.EchoStars`) and every client draws one large fixed

@@ -11,14 +11,17 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -68,6 +71,14 @@ public final class TownDialogueGameTest {
             helper.assertTrue(TownCrier.station(level, town), "first train station cry should fire");
             helper.assertFalse(TownCrier.station(level, town), "station cry must fire only once");
 
+            // The Dragon's death alone is not the Starfall: the cry waits for the crater's flag.
+            boolean dragonWas = data.hasFlag("killed/minecraft:ender_dragon");
+            data.setFlag("killed/minecraft:ender_dragon");
+            DailyTick.runDay(level.getServer(), data, data.lastDay() + 1);
+            if (!dragonWas) data.clearFlag("killed/minecraft:ender_dragon");
+            helper.assertFalse(town.lastDay.containsKey("cried:second_starfall"),
+                    "Second Starfall must not be cried before the crater falls");
+
             data.setFlag("starfall/second");
             DailyTick.runDay(level.getServer(), data, data.lastDay() + 1);
             helper.assertTrue(town.lastDay.containsKey("cried:second_starfall"),
@@ -102,10 +113,13 @@ public final class TownDialogueGameTest {
             level.addFreshEntity(speaker);
 
             // Blood Moon witness fires once when flag is set, then drops back cleanly
-            player.getPersistentData().getCompound("exile_niche").putBoolean("blood_moon_survived", true);
+            // getCompound hands back a loose, empty tag when the player has none yet: put it back, or the flag is lost.
+            net.minecraft.nbt.CompoundTag niche = player.getPersistentData().getCompound("exile_niche");
+            niche.putBoolean("blood_moon_survived", true);
+            player.getPersistentData().put("exile_niche", niche);
             Optional<Component> bloodMoon = TownChatter.scriptGreeting(level, speaker, player);
             helper.assertTrue(bloodMoon.isPresent()
-                            && bloodMoon.get().getString().contains("red nights"),
+                            && bloodMoon.get().getString().contains("sour nights"),   // the Sour Moon's wording (#1172)
                     "Blood Moon greeting should trigger once after surviving");
             helper.assertFalse(TownChatter.scriptGreeting(level, speaker, player).isPresent(),
                     "Blood Moon greeting must not repeat after being heard");
@@ -121,6 +135,20 @@ public final class TownDialogueGameTest {
                         "smith must remark on held bellbronze");
                 player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             }
+
+            // Smith and smeltery iron: iron in hand is no proof; the cast-iron mark (Exile Tinkers' CastIron) is
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_INGOT));
+            helper.assertFalse(TownChatter.scriptGreeting(level, speaker, player).isPresent(),
+                    "smith must not hail smeltery iron for an ingot that was never cast");
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+            kept.putBoolean("exile_cast_iron", true);
+            player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+            Optional<Component> ironLine = TownChatter.scriptGreeting(level, speaker, player);
+            helper.assertTrue(ironLine.isPresent() && ironLine.get().getString().contains("own smeltery"),
+                    "smith must hail the first cast iron");
+            helper.assertFalse(TownChatter.scriptGreeting(level, speaker, player).isPresent(),
+                    "smith's cast-iron line is said once");
 
             // Beekeeper beside a town apiary
             Townsperson keeper = new Townsperson(speaker.getUUID(), "exile_frontier:herbalist");

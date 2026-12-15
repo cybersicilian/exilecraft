@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:campfires",
+    "#minecraft:candles",
+    "minecraft:torch",
+    "minecraft:wall_torch",
+    "minecraft:lantern"
+  ]
+}

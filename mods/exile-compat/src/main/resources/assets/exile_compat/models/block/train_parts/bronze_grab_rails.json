@@ -1,0 +1,9 @@
+{
+  "parent": "bellsandwhistles:block/copper_grab_rails",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "exile_compat:block/train_parts/bronze/ladder_bronze_hoop",
+    "1": "exile_compat:block/train_parts/bronze/hand_rails_bronze",
+    "particle": "exile_compat:block/train_parts/bronze/hand_rails_bronze"
+  }
+}

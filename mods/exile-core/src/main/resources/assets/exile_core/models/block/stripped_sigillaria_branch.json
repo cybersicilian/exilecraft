@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "fossilslegacy:block/stripped_sigillaria_log",
+    "rings": "fossilslegacy:block/stripped_sigillaria_log_top"
+  }
+}

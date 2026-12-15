@@ -246,7 +246,7 @@ not a climb. Move the lure.
 | Trophy part: **Harrier's talon**, a hooked iron scythe blade with its own model | One | Never |
 | **Chiavellite** ingots (`exile_frontier:chiavellite_ingot`), its Tinkers material | 8 | 3-5 |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |
-| Exile Core coins | 2 platinum per player | 1 platinum |
+| Exile Core coins | 2 diamond beads per player | 1 diamond bead |
 | Windward modifier (Dissonant and Hollow only) | One | One, 25% chance |
 
 No finished gear. The falconer's post takes a new lure for a repeat.

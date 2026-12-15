@@ -23,6 +23,11 @@ public final class Haul {
         this.value = Math.max(0.0F, value);
     }
 
+    /** Two handles a winch: the hands on one winch's crank, a turning shaft counting as one of them and never a third. */
+    public static int hands(int players, boolean driven) {
+        return Math.min(2, Math.max(0, players) + (driven ? 1 : 0));
+    }
+
     /** One tick of cranking by {@code hands} with {@code chains} latched; true once the meter is full. */
     public boolean crank(int hands, int chains, boolean solo, int target) {
         if (chains <= 0) return false;

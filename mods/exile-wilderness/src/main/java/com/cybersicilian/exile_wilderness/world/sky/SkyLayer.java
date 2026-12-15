@@ -47,6 +47,9 @@ public final class SkyLayer {
         if (level.dimension() == Level.OVERWORLD) {
             SkyWiring.installOverworld(level);
             com.cybersicilian.exile_wilderness.world.wayworks.SpanDensity.install(level);
+            // Thanok's cavern is cut by the rings' load, before this one: cut it again if the wiring above replaced
+            // the router it was cut into (#3460).
+            com.cybersicilian.exile_wilderness.world.wonder.WonderSites.carve(level);
             if (SkyWiring.config().on()) {
                 CloudLine.install(level); // the snow line is the cloud line (#1888)
             }

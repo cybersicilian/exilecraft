@@ -78,6 +78,37 @@ def placed_seafloor(name: str, chance: int) -> dict:
 
 
 SEA_FEATURES: dict[str, list[tuple[str, int, dict]]] = {
+    # The Vent Field's ore (docs/oceans.md): its design row says the sulphides are the floor's to mine, and nothing
+    # held any. Mounds of vent rock with copper and zinc ore in their cracks, under water the smokers boil.
+    "vent_field": [
+        (
+            "vent_field_sulphide_mound",
+            2,
+            landform_cfg(
+                shape="boulders",
+                radius=(2, 4),
+                height=(2, 5),
+                body=weighted([(3, "minecraft:tuff"), (2, "minecraft:smooth_basalt"), (1, "minecraft:basalt")]),
+                inner=weighted([(3, "minecraft:copper_ore"), (2, "create:zinc_ore"), (1, "minecraft:magma_block")]),
+                inner_chance=0.3,
+            ),
+        ),
+    ],
+    # The Kelp Forest's holdfast rocks: the boulders the giant kelp grips, clay in their cracks.
+    "kelp_forest": [
+        (
+            "kelp_forest_holdfast_rocks",
+            3,
+            landform_cfg(
+                shape="boulders",
+                radius=(2, 3),
+                height=(1, 3),
+                body=weighted([(2, "minecraft:stone"), (2, "minecraft:mossy_cobblestone"), (1, "minecraft:andesite")]),
+                inner=simple("minecraft:clay"),
+                inner_chance=0.2,
+            ),
+        ),
+    ],
     "sargasso": [
         (
             "sargasso_ballast_mound",
@@ -133,7 +164,25 @@ SEA_FEATURES: dict[str, list[tuple[str, int, dict]]] = {
 }
 
 
+def _place_stop(name: str, structure: str, view: str) -> dict:
+    return {
+        "name": name,
+        "phases": [
+            {"commands": [f"@structure exile_wilderness:{structure} 64"], "wait_ticks": 240},
+            {"commands": [view]},
+        ],
+    }
+
+
 DIVE_STOPS: dict[str, dict] = {
+    # The places at sea and on the coast (docs/oceans.md), each after its biome's low stop.
+    "kelp-forest-low": _place_stop("kelp-forest-raft", "kelp_cutters_raft", "@ground 10 6 30"),
+    "shoals-low": _place_stop("shoals-weir", "fish_weir", "@ground 14 12 40"),
+    "ice-shelf-low": _place_stop("ice-shelf-camp", "ice_fishers_camp", "@ground 9 5 25"),
+    "vent-field-low": _place_stop("vent-field-bell", "sunk_bell", "@ground -24 30 20"),
+    "tidal-flats-low": _place_stop("tidal-flats-stage", "clam_diggers_stage", "@ground 9 5 25"),
+    "salt-marsh-low": _place_stop("salt-marsh-pit", "glasswort_burners_pit", "@ground 9 6 35"),
+    "black-sand-coast-low": _place_stop("black-sand-coast-sluice", "iron_sand_sluice", "@ground 9 6 35"),
     "trench-low": {
         "name": "trench-dive",
         "phases": [

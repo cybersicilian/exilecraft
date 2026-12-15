@@ -58,6 +58,14 @@ python3 tools/urun/urun.py -g "Einhar planted the oak."
 - `--check` checks the lexicon (Urun's letters only; one root, one meaning unless listed in `shared`) and the
   fixtures in `tools/urun/tests/fixtures.json`, and that the books and inscriptions it writes are current.
 
+**In the game.** The same translator runs in Java (`libs/exile-rules`, package `urun`: `Urun`, `UrunTranslator`,
+`GroveTally`), so Legends can write Urun from a world's own names
+([#3462](https://github.com/cybersicilian/exilecraft/issues/3462)). It is a line-for-line port and is held to the
+Python: `python3 tools/urun/vectors.py` writes `libs/exile-rules/src/test/resources/urun_vectors.json` (the fixtures,
+everything the Grove cuts, every Urun lore book, the lines Legends writes, figures and coined words), and `UrunTest`
+must write each the same. Change the Python first, write the vectors again, then change the Java until the test passes;
+`vectors.py --check` says when the file is stale. Both take names of the text's own (`proper`), kept whole as written.
+
 The parser is made for plain written sentences, the pack's own voice. It handles subjects, objects, places, times,
 "of", lists with "and", apposition ("Einhar, woodward of the order"), passives, "there was", commands, questions,
 "to" + verb, "that" + what was said, and the one spoken to ("Keep safe, daddy", `Translator._vocative`). Relative clauses without "that" ("the oak he planted") and long nested

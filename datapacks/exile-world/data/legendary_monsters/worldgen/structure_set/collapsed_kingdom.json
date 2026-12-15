@@ -24,6 +24,7 @@
     "steer_radius": 80,
     "globe": "minecraft:overworld",
     "preferred_biomes": [
+      "exile_wilderness:obsidian_flows",
       "terralith:amethyst_canyon",
       "terralith:caldera",
       "terralith:cloud_forest",

@@ -3,7 +3,8 @@
   "kind": "creature",
   "act": 1,
   "habitat": [
-    "minecraft:ocean_ruin_warm"
+    "minecraft:ocean_ruin_warm",
+    "exile_wilderness:drowned_quarter"
   ],
   "lore": "exile_core.bestiary.minecraft.sniffer.lore",
   "behaviour": "exile_core.bestiary.minecraft.sniffer.behaviour"

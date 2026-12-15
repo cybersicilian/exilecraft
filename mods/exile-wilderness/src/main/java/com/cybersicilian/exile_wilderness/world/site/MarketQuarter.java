@@ -47,8 +47,9 @@ final class MarketQuarter extends Structure {
         var centre = new BlockPos(x, heights[40]-1, z);
         var pos = TemplateSitePiece.origin(template.getSize(),centre);
         var rotation = Rotation.getRandom(ctx.random());
-        return Optional.of(new GenerationStub(centre, builder -> builder.addPiece(new TemplateSitePiece(
-                templates,id,pos,rotation,true,Optional.of(Blocks.STONE.defaultBlockState())))));
+        var piece = new TemplateSitePiece(templates,id,pos,rotation,true,Optional.of(Blocks.STONE.defaultBlockState()));
+        if (!piece.followLand(ctx)) return Optional.empty();
+        return Optional.of(new GenerationStub(centre, builder -> builder.addPiece(piece)));
     }
 
     @Override public StructureType<?> type() { return TemplateSites.MARKET.get(); }

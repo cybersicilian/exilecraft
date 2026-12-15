@@ -78,6 +78,8 @@ public final class ForgeryGameTest {
         ServerLevel level = h.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, h.absolutePos(AT), "Writ Test");
         LawData.get(level.getServer()).temper(town.settlement.id, Charter.Temper.FAIR);
+        // A town nobody lives in keeps no law, whatever its temper (Law.charter): one resident, so fraud there is a crime.
+        town.settlement.people.add(new com.cybersicilian.exile_commons.town.Townsperson(java.util.UUID.randomUUID(), null));
         ServerPlayer p = MockPlayers.join(h, "writ");
         try {
             java.util.UUID who = Characters.id(p), at = town.settlement.id;

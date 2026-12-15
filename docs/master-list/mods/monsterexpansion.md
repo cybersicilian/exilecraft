@@ -81,11 +81,11 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mob:monsterexpansion:skrythe` Skrythe | miniboss | 2 | roost anchors from the Settling ring outward (rings/structures.json); roams most overworld biomes; level band 120-200 |  | datapack; drops its parts, rare organ and money by worth; Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 2. |
-| `mob:monsterexpansion:ignathos` Ignathos | miniboss | 3 | forest and windswept-hill anchors from the Frontier ring; level band 200-280 |  | datapack; drops its parts, rare organ and money by worth; Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 3. |
-| `mob:monsterexpansion:rakoth` Rakoth | miniboss | 4 | desert and badlands anchors from the Frontier ring; level band 280-360 |  | datapack; drops its parts, rare organ and money by worth; Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 4. |
-| `mob:monsterexpansion:leivekilth` Leivekilth | miniboss | 5 | frozen-ocean anchors held to the Hardlands ring; level band 360-450 |  | datapack; drops its parts, rare organ and money by worth; Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 5. |
-| `mob:monsterexpansion:rhyza` Rhyza | miniboss | 8 | the End highlands, midlands and barrens; level band 650-750 |  | datapack; drops its parts, rare organ and money by worth; Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 8. |
+| `mob:monsterexpansion:skrythe` Skrythe | miniboss | 2 | roost anchors from the Settling ring outward (rings/structures.json); roams most overworld biomes; level band 120-200 |  | datapack; drops its parts, rare organ and a fixed count of topaz beads (#3487); Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 2. |
+| `mob:monsterexpansion:ignathos` Ignathos | miniboss | 3 | forest and windswept-hill anchors from the Frontier ring; level band 200-280 |  | datapack; drops its parts, rare organ and a fixed count of topaz beads (#3487); Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 3. |
+| `mob:monsterexpansion:rakoth` Rakoth | miniboss | 4 | desert and badlands anchors from the Frontier ring; level band 280-360 |  | datapack; drops its parts, rare organ and a fixed count of topaz beads (#3487); Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 4. |
+| `mob:monsterexpansion:leivekilth` Leivekilth | miniboss | 5 | frozen-ocean anchors held to the Hardlands ring; level band 360-450 |  | datapack; drops its parts, rare organ and a fixed count of topaz beads (#3487); Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 5. |
+| `mob:monsterexpansion:rhyza` Rhyza | miniboss | 8 | the End highlands, midlands and barrens; level band 650-750 |  | datapack; drops its parts, rare organ and a fixed count of topaz beads (#3487); Systema in tools/bestiary/species.csv | Drops only as stated (datapack), not before Act 8. |
 
 ### worldgen (4)
 
@@ -100,7 +100,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:monsterology` Monstereology pages | mechanic | 2 | Upstream guidebook pages per monster |  | core-hook; → exile_core:ledger bestiary; Lore, habits and elemental weaknesses are Ledger bestiary pages (#1472; data/monsterexpansion/exile/bestiary) | The hook (core-hook) does what the row says. |
+| `mechanic:monsterology` Monstereology pages | mechanic | 2 | Upstream guidebook pages per monster |  | core-hook; → exile_core:ledger bestiary; Lore, habits and elemental weaknesses are Ledger bestiary pages (#1472; data/monsterexpansion/exile/bestiary); play check #3450 | The hook (core-hook) does what the row says. |
 | `mechanic:quests` Hunt quests and parties | mechanic | 2 | Upstream quest board and party hunts |  | core-hook; → exile_legends:notice_board; Off (#1472): each large monster is a great hunt on the reeve's notice board at its act (exile_legends reeve/GreatHunts, data exile/hunts), a fresh quarry spawned in its biome and… | The hook (core-hook) does what the row says. |
 
 ### hide (31)

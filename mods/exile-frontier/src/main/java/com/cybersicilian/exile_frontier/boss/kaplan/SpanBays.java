@@ -124,6 +124,23 @@ final class SpanBays {
         }
     }
 
+    /**
+     * Dissonant's Kiln burns a key out of bay {@code bay}: its first standing key goes as if pulled. Not the King's Bay
+     * while it is pinned hard for the Last Fall. False if the bay no longer stands whole enough to lose one.
+     */
+    boolean burnKey(ServerLevel level, int bay) {
+        if (bay < 0 || bay >= KaplanArena.BAYS || bay == toughBay || state[bay] != Bay.STANDING || keys[bay] == 0) return false;
+        int corner = Integer.numberOfTrailingZeros(keys[bay]);
+        for (SpanKey k : keysOf(level, bay)) {
+            if (k.corner() == corner) k.discard();
+        }
+        Vec3 at = him.arena().key(bay, corner);
+        level.sendParticles(FX.get("char_flake"), at.x, at.y + 0.5, at.z, 24, 0.3, 0.5, 0.3, 0.03);
+        BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.slab_crumble", SoundSource.BLOCKS, 2.0F, 0.8F);
+        keyPulled(level, bay, corner);
+        return true;
+    }
+
     /** Bay i falls into the lava now: its timber goes, its keys with it, and he hears of it. */
     void fall(ServerLevel level, int bay) {
         if (state[bay] == Bay.FALLEN || state[bay] == Bay.RELAYING) return;

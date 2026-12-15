@@ -227,20 +227,8 @@
         "rocketnautics:titanium_ore"
       ],
       "status": "built",
-      "notes": "Titanium's role row is Act 9, so it is placed on Move 9 (the rocket hull). Oritech's deep drill (endless ore from bedrock nodes, on duratium) and atomic forge also open here.",
+      "notes": "Titanium's role row is Act 9, so it is placed on Move 9 (the rocket hull). Oritech's atomic forge also opens here; its deep drill waits for Act 9's carbide bit (#1386).",
       "also": [
-        {
-          "verb": "Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore.",
-          "materials": [
-            "duratium",
-            "osmium"
-          ],
-          "gate": "Act 8",
-          "by": [
-            "oritech:deep_drill"
-          ],
-          "status": "built"
-        },
         {
           "verb": "Overcharge: spend a crystal that holds more charge than a cell to force a change: two make Prometheum at the atomic forge, one seeds a budding amethyst in the assembler.",
           "materials": [
@@ -251,7 +239,19 @@
             "oritech:atomic"
           ],
           "status": "built",
-          "notes": "Tier I implants and the Bedrock Extractor still take it as Act 8's gate (C18)."
+          "notes": "Tier I implants still take it as Act 8's gate (C18); the Bedrock Extractor takes one too, at Act 9."
+        },
+        {
+          "verb": "Frame the late machines: duratium is the frame metal of the atomic forge, the condenser and the accelerator's controller and motor, and nothing else.",
+          "materials": [
+            "duratium"
+          ],
+          "gate": "Act 8: the atomic forge",
+          "by": [
+            "oritech:atomic"
+          ],
+          "status": "built",
+          "notes": "Machine frames only since 2026-12-13 (#1386): no armor, no Tinkers row, not an implant part."
         }
       ]
     },
@@ -269,7 +269,21 @@
       ],
       "status": "built",
       "issue": "#1080",
-      "notes": "The dissolving plant (#2343, a formed multiblock: acid tank, washer, crystallizer column) dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust, one for one; written, not compiled. Sintering and rolling are written (#1080, not booted): the tungsten powder is pressed with iron and coal in Create's compactor into raw carbide powder and fired under argon in CelesTech's plasma arc furnace into tungsten carbide; aluminium ingots are rolled on the rolling mill into airframe sheet (the Sputnik's plates). Still to come: the Moon's ore rows (#943) and carbide's drill-bit use."
+      "also": [
+        {
+          "verb": "Mine a bedrock node: the deep drill, a steel string on an osmium pivot ending in a tungsten carbide bit, draws an endless ore from a bedrock resource node.",
+          "materials": [
+            "tungsten",
+            "osmium"
+          ],
+          "gate": "Act 9: a cemented carbide ingot for the bit (Ian, 2026-12-13, #1386); Engineering 65",
+          "by": [
+            "oritech:deep_drill"
+          ],
+          "status": "built"
+        }
+      ],
+      "notes": "The dissolving plant (#2343, a formed multiblock: acid tank, washer, crystallizer column) dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust, one for one; written, not compiled. Sintering and rolling are written (#1080, not booted): the tungsten powder is pressed with iron and coal in Create's compactor into raw carbide powder and fired under argon in CelesTech's plasma arc furnace into tungsten carbide; aluminium ingots are rolled on the rolling mill into airframe sheet (the Sputnik's plates). Still to come: the Moon's ore rows (#943). Carbide's bit uses: the carbide drill head and the Bedrock Extractor's bit (#1386)."
     },
     "10": {
       "verb": "Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens.",

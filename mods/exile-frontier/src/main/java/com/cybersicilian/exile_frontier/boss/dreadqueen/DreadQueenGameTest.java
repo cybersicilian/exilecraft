@@ -180,7 +180,16 @@ public final class DreadQueenGameTest {
             AABB around = new AABB(at, at).inflate(48.0);
             ChunkHold hold = ChunkHold.around(level, new ChunkPos(floor), 3);
             for (int dx = -FLOOR; dx <= FLOOR; dx++) {
-                for (int dz = -FLOOR; dz <= FLOOR; dz++) level.setBlock(floor.offset(dx, -1, dz), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                for (int dz = -FLOOR; dz <= FLOOR; dz++) {
+                    level.setBlock(floor.offset(dx, -1, dz), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    // The runner's barrier cages (this test's, and those of tests run before it: the grid is never
+                    // cleared) are roofed at the riders' feet, and a horse pulls up at any block that isn't a set one:
+                    // a rider sent down its lane stopped at a leftover roof before it reached the lever.
+                    for (int y = 0; y <= 3; y++) {
+                        BlockPos over = floor.offset(dx, y, dz);
+                        if (!level.getBlockState(over).isAir()) level.setBlock(over, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    }
+                }
             }
             DreadQueenEntity queen = FrontierRegistries.DREAD_QUEEN.get().create(level);
             helper.assertTrue(queen != null, "no Dread Queen made");

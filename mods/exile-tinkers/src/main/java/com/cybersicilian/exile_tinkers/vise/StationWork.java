@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.vise;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.MinecraftServer;
@@ -14,8 +15,12 @@ import slimeknights.tconstruct.library.recipe.TinkerRecipeTypes;
 import slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayTinkerStationRecipe;
 import slimeknights.tconstruct.library.recipe.tinkerstation.ITinkerStationRecipe;
 import slimeknights.tconstruct.library.recipe.tinkerstation.building.ToolBuildingRecipe;
+import slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.LazyToolStack;
+import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+import slimeknights.tconstruct.library.tools.part.IToolPart;
 
 /**
  * The Tinker Station's work on a finished piece at the gunsmith's vise, by hand (#2559; the station's menu, and the
@@ -33,6 +38,8 @@ import slimeknights.tconstruct.library.tools.nbt.LazyToolStack;
  */
 public final class StationWork implements ItemFitter {
     public static final StationWork INSTANCE = new StationWork();
+    /** Tinkers' placeholder for a part with no material: there is no such part to hand back. */
+    private static final String UNKNOWN = "tconstruct:unknown";
 
     private StationWork() {
     }
@@ -111,9 +118,37 @@ public final class StationWork implements ItemFitter {
             return Optional.empty();
         }
         LazyToolStack made = result.getResult();
+        ItemStack before = bench.getTinkerableStack().copy();
         recipe.updateInputs(made, bench, true);
         bench.finish();
-        return Optional.of(made.getStack());
+        ItemStack worked = made.getStack();
+        cameOff(before, worked).forEach(part -> HandBench.give(smith, part));
+        return Optional.of(worked);
+    }
+
+    /**
+     * The parts a swap took off the piece: for each part whose material changed, that part in the material it had,
+     * as salvage would give it ({@code station/Salvage}: each part of its own material, and a broken piece loses its
+     * first part, the one that broke). Tinkers' own part swap spends the old part, so the vise hands it back itself.
+     */
+    private static List<ItemStack> cameOff(ItemStack before, ItemStack after) {
+        if (!(before.getItem() instanceof IModifiable modifiable) || before.getItem() != after.getItem()
+                || !ToolStack.isInitialized(before) || !ToolStack.isInitialized(after)) {
+            return List.of();
+        }
+        List<IToolPart> parts = ToolPartsHook.parts(modifiable.getToolDefinition());
+        ToolStack was = ToolStack.from(before);
+        MaterialNBT old = was.getMaterials();
+        MaterialNBT now = ToolStack.from(after).getMaterials();
+        List<ItemStack> off = new ArrayList<>();
+        for (int i = 0; i < Math.min(parts.size(), Math.min(old.size(), now.size())); i++) {
+            String had = old.get(i).getVariant().toString();
+            if (had.equals(now.get(i).getVariant().toString()) || had.equals(UNKNOWN) || i == 0 && was.isBroken()) {
+                continue;
+            }
+            off.add(parts.get(i).withMaterial(old.get(i).getVariant()));
+        }
+        return off;
     }
 
     /**
@@ -130,6 +165,31 @@ public final class StationWork implements ItemFitter {
             }
         }
         return -1;
+    }
+
+    /**
+     * The ids of the station recipes that take the fitting on this item, and how (whole, or as a listed input): what a
+     * test names when the vise takes something it should refuse.
+     */
+    public static List<String> takers(ItemStack held, ItemStack fitting) {
+        Level level = level();
+        List<String> out = new ArrayList<>();
+        if (level == null || held.isEmpty() || fitting.isEmpty()) {
+            return out;
+        }
+        HandBench probe = HandBench.probe(held, fitting.copyWithCount(1), level);
+        for (RecipeHolder<ITinkerStationRecipe> holder : level.getRecipeManager().getAllRecipesFor(TinkerRecipeTypes.TINKER_STATION.get())) {
+            ITinkerStationRecipe recipe = holder.value();
+            if (recipe instanceof ToolBuildingRecipe) {
+                continue;
+            }
+            if (recipe.matches(probe, level)) {
+                out.add(holder.id() + " (whole)");
+            } else if (keySlot(recipe, fitting) >= 0) {
+                out.add(holder.id() + " (input " + keySlot(recipe, fitting) + ")");
+            }
+        }
+        return out;
     }
 
     /** The station's recipes the vise runs: all but tool building, which is assembly on a bench. */

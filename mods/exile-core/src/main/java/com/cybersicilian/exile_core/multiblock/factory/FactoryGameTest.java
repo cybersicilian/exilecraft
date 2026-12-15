@@ -127,23 +127,25 @@ public final class FactoryGameTest {
                     chests.add(n);
                 }
             }
+            // Iron ingots, not a block: the room's chest keeps the chest rule (StorageRules: an items-only container
+            // refuses anything placeable), so cobblestone was turned away at the chest, not at the port.
             IItemHandler shellSide = outside.getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(port), null);
             if (shellSide == null) {
                 h.fail("the shell's port offers no item handler");
                 return;
             }
-            ItemStack left = ItemHandlerHelper.insertItem(shellSide, new ItemStack(Items.COBBLESTONE, 4), false);
+            ItemStack left = ItemHandlerHelper.insertItem(shellSide, new ItemStack(Items.IRON_INGOT, 4), false);
             if (!left.isEmpty() || held(factory, chests) != 4) {
-                h.fail("four cobblestone put in at item_in should reach the room: " + left.getCount() + " refused, "
+                h.fail("four iron ingots put in at item_in should reach the room: " + left.getCount() + " refused, "
                         + held(factory, chests) + " in the room's chest");
                 return;
             }
             // 2b: the controller presents the room's storage as its own (RemoteStore), so a stockpile read round the
             // building counts the room's chest: crafting from nearby, towns, a storage bus all reach it
             long reached = ExileServices.stockpiles().contents(outside, be.getBlockPos(), be.getBlockPos())
-                    .getOrDefault(BuiltInRegistries.ITEM.getKey(Items.COBBLESTONE), 0L);
+                    .getOrDefault(BuiltInRegistries.ITEM.getKey(Items.IRON_INGOT), 0L);
             if (reached != 4) {
-                h.fail("a stockpile read at the controller should count the room's 4 cobblestone, not " + reached);
+                h.fail("a stockpile read at the controller should count the room's 4 iron ingots, not " + reached);
                 return;
             }
             // 3: the wrench turns the port's role, and its twin follows
@@ -165,7 +167,7 @@ public final class FactoryGameTest {
                     h.fail("the item_out port offers no item handler");
                     return;
                 }
-                ItemStack refused = ItemHandlerHelper.insertItem(turned, new ItemStack(Items.COBBLESTONE), false);
+                ItemStack refused = ItemHandlerHelper.insertItem(turned, new ItemStack(Items.IRON_INGOT), false);
                 int got = 0;
                 for (int i = 0; i < turned.getSlots(); i++) got += turned.extractItem(i, 64, false).getCount();
                 if (refused.getCount() != 1 || got != 4) {
@@ -198,7 +200,7 @@ public final class FactoryGameTest {
             h.succeed();
         } finally {
             MockPlayers.leave(p);
-            for (BlockPos c : chests) {   // emptied first, so the room's floor gets no cobblestone
+            for (BlockPos c : chests) {   // emptied first, so the room's floor gets no ingots
                 if (factory.getBlockEntity(c) instanceof Container box) box.clearContent();
                 factory.setBlock(c, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             }

@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
@@ -26,6 +27,10 @@ import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
 public final class GemDataGameTest {
     /** The new gem kinds in docs/progression/gems.json: 30 combat, 13 spell, 13 hook. */
     static final int NEW_GEMS = 56;
+    /** The spell gems give Iron's Spellbooks' attributes, so their files load only with it ({@code neoforge:conditions}). */
+    static final int SPELL_GEMS = 13;
+    /** Autunite's file carries the same condition on Alex's Caves. */
+    static final int ALEXS_CAVES_GEMS = 1;
 
     private GemDataGameTest() {
     }
@@ -34,8 +39,16 @@ public final class GemDataGameTest {
     public static void everyNewGemLoads(GameTestHelper helper) {
         List<ResourceLocation> ours = GemRegistry.INSTANCE.getKeys().stream()
                 .filter(k -> k.getNamespace().equals(ExileTinkers.MODID) && !k.getPath().startsWith("test/")).toList();
-        helper.assertTrue(ours.size() == NEW_GEMS, NEW_GEMS + " new gems load, got " + ours.size() + ": " + ours);
-        helper.assertTrue(ours.stream().filter(k -> k.getPath().startsWith("spell/")).count() == 13, "13 spell gems");
+        // Fourteen of the files carry a mod_loaded condition, so the count that should load is the roster less the
+        // gems of a mod this run does not have: all 56 in the pack, 42 in a dev run with neither mod.
+        int spell = ModList.get().isLoaded("irons_spellbooks") ? SPELL_GEMS : 0;
+        int caves = ModList.get().isLoaded("alexscaves") ? ALEXS_CAVES_GEMS : 0;
+        int expected = NEW_GEMS - SPELL_GEMS - ALEXS_CAVES_GEMS + spell + caves;
+        helper.assertTrue(ours.size() == expected, expected + " new gems load, got " + ours.size() + ": " + ours);
+        helper.assertTrue(ours.stream().filter(k -> k.getPath().startsWith("spell/")).count() == spell,
+                spell + " spell gems");
+        helper.assertTrue(ours.contains(ExileTinkers.id("single/autunite")) == (caves == 1),
+                "autunite loads with Alex's Caves and only with it");
         helper.succeed();
     }
 

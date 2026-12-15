@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/teleport",
+  "textures": {
+    "1": "exile_compat:block/track/chestnut/portal_track_chestnut",
+    "2": "exile_compat:block/track/chestnut/portal_track_mip_chestnut",
+    "3": "exile_compat:block/track/chestnut/standard_track_chestnut",
+    "particle": "exile_compat:block/track/chestnut/standard_track_crossing_chestnut"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

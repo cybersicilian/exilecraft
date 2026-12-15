@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/segment_left",
+  "textures": {
+    "0": "exile_compat:block/track/cypress/standard_track_cypress",
+    "1": "exile_compat:block/track/cypress/standard_track_mip_cypress",
+    "particle": "exile_compat:block/track/cypress/standard_track_crossing_cypress"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

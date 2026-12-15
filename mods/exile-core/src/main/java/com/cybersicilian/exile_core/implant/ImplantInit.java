@@ -39,9 +39,9 @@ public final class ImplantInit {
      * player carries (the respawned body is whole again, so its implants simply work at full strength).
      */
     public static final Supplier<AttachmentType<ImplantData>> IMPLANTS = ATTACHMENTS.register("implants",
-            () -> AttachmentType.serializable(ImplantData::new).copyOnDeath().build());
+            () -> AttachmentType.serializable(ImplantData::new).copyOnDeath().sync(new ImplantData.Sync()).build());
 
-    /** Fitted once by using it (Act 9): one more slot in every body part. */
+    /** Fitted once by using it (Act 9): one more socket in every CelesTech zone the chair has not yet opened (#3389). */
     public static final DeferredItem<Item> IMPLANT_FRAME = ITEMS.registerSimpleItem("implant_frame", new Item.Properties().stacksTo(1));
     /** The standing mirror (#2967): read and take off implants by the part of the reflection used. */
     public static final DeferredBlock<ImplantMirrorBlock> MIRROR = BLOCKS.registerBlock("implant_mirror", ImplantMirrorBlock::new,

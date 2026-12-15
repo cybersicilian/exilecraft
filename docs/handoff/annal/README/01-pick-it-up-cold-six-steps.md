@@ -27,7 +27,7 @@
 3. **Games:** one modded Minecraft plus one GameTest server per machine, launched through `tools/game-slot/`; never
    touch `~/.cache/exile-game-slot.hold`; stop what you start before your turn ends. Heap is hard-capped at 8 GB.
 4. **Laws in Curve.** Each tier keeps a folder with its model, `LAWS.curve` and `PROOF.curve`. Ian owns every
-   `LAWS.curve`: propose laws in it as drafts, never mark one accepted. Run `curve guide` first; run
+   `LAWS.curve`: propose laws in it as drafts, never mark one accepted (he accepted K1 to K8 on 2026-12-13). Run `curve guide` first; run
    `curve PROOF.curve` before committing a proof. A tier ships only when every law in its block carries a tag
    (proven, conformed by vectors, or guarded by an audit) and its receipt verifies.
 5. **The layering rule.** A crate imports only lower tiers and names nothing from a tier above (the kernel does not
@@ -137,7 +137,7 @@ laws it must tag. Tick boxes as you land work.
 - [x] `annal-det`: Q32.32 fixed point with exact share splitting and carried fractions; counter-based RNG; canonical encoding (injective both ways, tested); BLAKE3; a sorted merge. Written fresh: `rules/src/dice.rs` returns floats and `codec.rs` is JSON helpers, so neither was canonical.
 - [x] `annal-store`: the event row, sealed columnar segments, hash chain, write-ahead tail with torn-frame recovery, the log.
 - [x] The same code as WebAssembly inside the JVM through Chicory 1.7.5 (`libs/annal/jvm/`), and the benchmark.
-- [x] Draft laws K1-K8 in `laws/T1/LAWS.curve`; K2 (state is the fold) proven (`curve PROOF.curve`: ALL PROOFS CHECK). Ian has not accepted any.
+- [x] Draft laws K1-K8 in `laws/T1/LAWS.curve`; K2 (state is the fold) proven (`curve PROOF.curve`: ALL PROOFS CHECK). **Ian accepted K1 to K8 on 2026-12-13** (marked at the head of `LAWS.curve`; `laws/T1/receipt.json` pins the file's hash, so run `curve PROOF.curve` in `laws/T1` on a machine with Curve to renew it).
 - **Done when:** native and in-JVM builds write the same bytes for a 10,000-event fixture. **Passed**: both give digest `bc36b207…ee34` (seed 2026, sealing every 512), pinned in `fixture::tests::same_seed_same_bytes`. A reader written from `WAIST.md` alone (`tools/annal_decode.py`) decodes the same rows.
 - **Stop rule (in-JVM over 10x slower): not tripped on the best measurement so far.** Run back to back at load average ~20 on 18 cores (2026-12-10): best-of-seven append 378 ms native against 1,444 ms in-JVM (3.8x); merge 61 ms against 279 ms (4.6x). By CPU time, which load disturbs less: native 2.33 s for its whole run (about 0.33 s per append-and-merge pass), so even the JVM's contended wall time (1.72 s a pass) is about 5x. The three earlier runs at load up to 160 read 3x to 25x because the JVM's compiler threads were starved; they are on #3164. An idle-machine run is still worth having, but nothing measured supports over 10x, so decision 11 stands and U2 may proceed.
 - **Also:** decision 17 retires the Java realm rules after U0: [#3182](https://github.com/cybersicilian/exilecraft/issues/3182).

@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "the_sift",
+  "common_species": "exile_core:ash_willow",
+  "common_leaves": "exile_core:ash_willow",
+  "primitive_log": "the_sift:ash_willow_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Ash Willow"
+  },
+  "primitive_stripped_log": "the_sift:stripped_ash_willow_log"
+}

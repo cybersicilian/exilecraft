@@ -286,7 +286,7 @@ and the catch ring's lifts still run inside the seal.
 | **Pallet stone** (Tinkers head and bow-limb material). Trait **Stopwork**: shots loosed and blades thrown while crouching hang where they leave you, up to 3, and all fly at once when you stand. Its one role is to hold a volley and release it together | 6 | 3 |
 | **Anchor head** (trophy part: a pick or hammer head shaped like its anchor, with pallet stone stats) | 1 | 10% |
 | Apotheosis gems | One ancient gem, plus one random gem at item level 90 | One random gem |
-| Exile Core coins | 12 platinum, split among those present | 6 platinum |
+| Exile Core coins | 12 diamond beads, split among those present | 6 diamond beads |
 | Lockspring modifier | Dissonant and Hollow only, one | Dissonant and Hollow only, 25% |
 
 Death sets the world flag `boss/escapement` and calls `Resonance.bossFell`. The bestiary page fills as usual.
@@ -410,6 +410,9 @@ on the built dial and on any floor it is called onto:
   five ratchet clicks and one brass sweep of the dial, then the keyhole opens as its arbor (no collision), the clock
   rises through it with that block as its centre, and the key is used up. The keyhole closes again once no clock is
   within 64 blocks. `/exile boss escapement` still calls it ahead of the caller.
+  **Moved (Ian, 2026-12-13, #3485):** the keyhole is the Great Dial's alone. The first court no longer holds one, and
+  the key turns only in the keyhole at the Dial's hub (`StillworkDial.arbor`: this world's dial stands, the keyhole
+  sits in the hub's half-step on the Tensium dais); anywhere else the key is refused and nothing is spent.
 - **The placed-block rule** (`EscapementPlaced`): a block a player places on the dial while the clock stands is noted
   (512 at most), and every noted block breaks and drops at the start of the next lock.
 - **Dissonant's Split Second** (`EscapementSplit`), at 12%, mounted, after the striking hour: the hands part to 12 and

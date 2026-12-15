@@ -666,6 +666,8 @@ final class BiomeLandmarks {
         pl.set(-1, 1, 2, Blocks.COPPER_BLOCK.defaultBlockState());
         pl.set(1, 1, 0, Blocks.SEA_LANTERN.defaultBlockState());
         pl.loot(0, 1, 1, barrelUp(), loot("sargasso_drift_wreck"), RandomSource.create(piece.seed));
+        // The salvors' marker: a chain from the keel up to a float in the weed (docs/oceans.md).
+        SeaLandmarks.markerFloat(pl, 0, 1, 0);
     }
 
     /** 34. Trench: deep-water whale-fall bone arches over basalt/deepslate seep with gilded blackstone and cache barrel. */

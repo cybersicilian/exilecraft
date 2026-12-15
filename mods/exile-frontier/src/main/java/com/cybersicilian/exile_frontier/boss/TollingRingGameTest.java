@@ -7,6 +7,7 @@ import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -290,6 +291,33 @@ public final class TollingRingGameTest {
     @GameTest(template = "empty", timeoutTicks = 700, batch = "tolling_ring_falter")
     public static void lastLooseBellFallingStartsTheFalter(GameTestHelper helper) {
         Arena arena = Arena.open(helper, "falter");
+        // The cause was not found by reading (the Falter should start two Ring ticks after the bells are killed), so the
+        // failure says what the Ring and each killed bell were on every tick from the kill (2026-12-15).
+        List<TollingBellEntity> killed = new ArrayList<>();
+        StringBuilder trace = new StringBuilder();
+        int[] since = {0};
+        helper.onEachTick(() -> {
+            if (killed.isEmpty() || since[0] >= 4) return;
+            List<TollingRingEntity> rings = arena.level.getEntitiesOfClass(TollingRingEntity.class, arena.around);
+            trace.append(" | tick ").append(since[0]++).append(": ");
+            if (rings.isEmpty()) {
+                trace.append("no Ring");
+            } else {
+                TollingRingEntity r = rings.get(0);
+                trace.append("Ring ticked ").append(r.tickCount).append(", phase ").append(r.phase()).append(", hour ")
+                        .append(r.hourState()).append(", stopped ").append(r.stopped()).append(", revealing ")
+                        .append(r.revealing()).append(", winding up ").append(r.windingUp()).append(", faltering ")
+                        .append(r.faltering()).append(", night ")
+                        .append(com.cybersicilian.exile_core.sky.LocalSky.nightAt(arena.level, r.blockPosition()))
+                        .append(", target ").append(r.getTarget() == null ? "none" : r.getTarget().getScoreboardName())
+                        .append(", ringing bells ").append(arena.loose().size()).append(", killed:");
+                for (TollingBellEntity b : killed) {
+                    trace.append(' ').append(b.isRemoved() ? "removed" : b.isAlive() ? "alive" : "dying").append('/')
+                            .append(b.getHealth()).append(b.ringing() ? "/ringing" : "/still")
+                            .append(b.ownedBy(r) ? "" : "/not its own");
+                }
+            }
+        });
         helper.startSequence()
                 .thenWaitUntil(arena::night)
                 .thenExecute(() -> {
@@ -301,10 +329,12 @@ public final class TollingRingGameTest {
                 .thenExecute(() -> {
                     helper.assertFalse(arena.ring().faltering(), "it faltered while its bells still rang");
                     arena.heal();
-                    for (TollingBellEntity b : arena.loose()) b.kill();
+                    List<TollingBellEntity> loose = arena.loose();
+                    for (TollingBellEntity b : loose) b.kill();
+                    killed.addAll(loose);
                 })
                 .thenExecuteAfter(3, () -> {
-                    helper.assertTrue(arena.ring().faltering(), "the last loose bell fell and it did not falter");
+                    helper.assertTrue(arena.ring().faltering(), "the last loose bell fell and it did not falter" + trace);
                     float before = arena.ring().getHealth();
                     arena.ring().hurt(arena.level.damageSources().generic(), 10.0F);
                     helper.assertTrue(before - arena.ring().getHealth() > 3.0F, "its shield held through the Falter"); // shielded: a fifth

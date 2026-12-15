@@ -9,7 +9,9 @@ import net.minecraft.world.phys.Vec3;
  * combination). A volley is a fan of beams from the Warden's chest, {@link #SPREAD} degrees apart, the middle one
  * through the locked spot. The plan turns the whole fan by {@link #TURN} degrees at a time until a 2 x 2 patch of
  * floor within {@link #PATCH_REACH} blocks of the target is clear of every beam and of every live Sound Mark, so the
- * struck player always has somewhere to step in the 14 ticks after the lock. Plain geometry, seen from above.
+ * struck player has somewhere to step in the 14 ticks after the lock. A player's own marks can cover every such
+ * patch by themselves; then there is no fan to find and the plan is empty: the Warden holds the volley until a patch
+ * exists (Ian, 2026-12-14). Plain geometry, seen from above.
  */
 public final class LancePlan {
     public static final double SPREAD = 25.0, TURN = 12.0, LENGTH = 24.0, HALF_WIDTH = 0.75, PATCH_REACH = 3.0,
@@ -36,7 +38,8 @@ public final class LancePlan {
 
     /**
      * The fan of {@code beams} beams from {@code from} at the spot {@code target}, turned until a clear patch exists
-     * among {@code marks} (the live Sound Marks' spots). With one beam it is the plain lance through the spot.
+     * among {@code marks} (the live Sound Marks' spots). With one beam it is the plain lance through the spot. Empty
+     * when no turn of the fan leaves a patch: the volley is held, not fired (see {@link WardenMoves}).
      */
     public static List<Beam> fan(Vec3 from, Vec3 target, int beams, List<Vec3> marks) {
         double base = Math.atan2(target.z - from.z, target.x - from.x);
@@ -49,7 +52,7 @@ public final class LancePlan {
             out = at(from, base + by, beams);
             if (clearPatch(out, target, marks) != null) return out;
         }
-        return at(from, base, beams);
+        return List.of();
     }
 
     private static List<Beam> at(Vec3 from, double angle, int beams) {
@@ -66,9 +69,9 @@ public final class LancePlan {
      * null when there is none.
      */
     public static Vec3 clearPatch(List<Beam> beams, Vec3 target, List<Vec3> marks) {
-        for (double r = 1.0; r <= PATCH_REACH - 1.0 + 1.0E-6; r += 0.5) {
-            for (int i = 0; i < 16; i++) {
-                double a = i * Math.PI / 8.0;
+        for (double r = 1.0; r <= PATCH_REACH - 1.0 + 1.0E-6; r += 0.25) {
+            for (int i = 0; i < 32; i++) {
+                double a = i * Math.PI / 16.0;
                 Vec3 mid = target.add(Math.cos(a) * r, 0.0, Math.sin(a) * r);
                 if (patchClear(mid, beams, marks)) return mid;
             }

@@ -178,6 +178,7 @@ final class HarrierMoves {
     // ---- the Talon Rake ----
 
     private boolean rake(ServerLevel level, LivingEntity target) {
+        if (!HarrierRig.canRake(h.parts()::broken)) return false; // both talons clawless: nothing to rake with
         if (!h.director().admit(target.getUUID(), now(), HarrierRig.RAKE_TELL + 8)) return false;
         Vec3 dir = dir(h.position(), target.position());
         Vec3 on = h.ground(target.position());
@@ -296,7 +297,7 @@ final class HarrierMoves {
      */
     boolean mastRake(ServerLevel level) {
         HarrierEyrie eyrie = h.eyrie();
-        if (eyrie == null) return false;
+        if (eyrie == null || !HarrierRig.canRake(h.parts()::broken)) return false;
         Player top = null;
         for (Player p : h.players()) {
             if (eyrie.onMast(p.position()) && (top == null || p.getY() > top.getY())) top = p;

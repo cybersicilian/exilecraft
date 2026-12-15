@@ -392,7 +392,7 @@ it). That stack wears a soot ring so the group sees what it learned. Change your
 | Cinderite ingots (Tinkers head and binding metal; its one role is breaker: it cuts Foundry and Forge stone, #65) | 8 | 2 |
 | Trophy part: the Regent's maul head, a Tinkers hammer head cast in Cinderite with its own look | 1 | 10% |
 | Apotheosis gem, epic (Act 5's rarity floor is 36) | 1 | 50% |
-| Exile Core coins | 3 gold | 1 gold |
+| Exile Core coins | 3 sapphire beads | 1 sapphire bead |
 | Dissonant only: Smother modifier | 1 | 1 |
 
 The death sets `boss/slag_regent` and calls `Resonance.bossFell` (as built). The Stoker resident (Act 5 plan) moves

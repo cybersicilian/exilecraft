@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/ascending",
+  "textures": {
+    "0": "exile_compat:block/track/hawthorn/standard_track_hawthorn",
+    "1": "exile_compat:block/track/hawthorn/standard_track_mip_hawthorn",
+    "particle": "exile_compat:block/track/hawthorn/standard_track_crossing_hawthorn"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

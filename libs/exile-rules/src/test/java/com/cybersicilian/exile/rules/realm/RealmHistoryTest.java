@@ -129,6 +129,91 @@ class RealmHistoryTest {
         assertTrue(mean >= 20 && mean <= 80, "a few dozen kept on average over " + seeds + " histories: " + mean);
     }
 
+    /** A reeve's house is raised as a family, so it outlives its founder (#1562): few end within thirty years. */
+    @Test
+    void reeveHousesOutliveTheirFounders() {
+        int raised = 0;
+        int quick = 0;
+        for (long seed = 1; seed <= 6; seed++) {
+            Map<Integer, Integer> at = new HashMap<>();
+            for (RealmEvent e : cached(seed).events()) {
+                if (e instanceof HouseRaised r) {
+                    raised++;
+                    at.put(r.house().id().v(), e.turn());
+                    assertTrue(r.founder().spouse().isPresent(), "a reeve is raised with a spouse");
+                }
+                if (e instanceof HouseEnded h && at.containsKey(h.house().v())
+                        && e.turn() - at.get(h.house().v()) <= 120) quick++;
+            }
+        }
+        assertTrue(raised > 0, "houses are raised");
+        assertTrue(quick * 20 <= raised, "at most one in twenty ends within thirty years: " + quick + " of " + raised);
+    }
+
+    /**
+     * The floor on surviving realms (#1562; Ian, 2026-12-14): a duke keeps three baronies in his own hand and a king
+     * five, granting the farthest of the rest to a reeve's family each spring, so no history ends as one realm (before
+     * the limit seeds 3 and 8 did, one ruler holding 17 and 39 baronies himself) and the grants happen in every run.
+     */
+    @Test
+    void noHistoryEndsAsOneRealm() {
+        int all = 0;
+        for (long seed = 1; seed <= 8; seed++) {
+            Run r = cached(seed);
+            Map<Integer, Integer> houseOf = new HashMap<>();
+            r.end().people().forEach(p -> houseOf.put(p.id().v(), p.house().v()));
+            Set<Integer> realms = new HashSet<>();
+            for (Holding h : r.end().holdings()) {
+                if (h.liege().isEmpty() && h.holder().isPresent()) realms.add(houseOf.get(h.holder().get().v()));
+            }
+            long granted = r.events().stream()
+                    .filter(e -> e instanceof HoldingChangedHands c && c.why() == Why.GRANTED).count();
+            assertTrue(realms.size() >= 2, "seed " + seed + " ends as " + realms.size() + " realm");
+            assertTrue(granted > 0, "seed " + seed + ": a ruler over the limit grants a barony");
+            all += realms.size();
+        }
+        assertTrue(all >= 40, "five realms a history on average over seeds 1 to 8: " + all + " in all");
+    }
+
+    /** A granted barony goes to a new house, raised as a reeve's family, and its ruler is left within reach of the
+     * limit: each spring's grant is the one barony farthest from the seat. */
+    @Test
+    void aGrantRaisesAReevesHouseOnTheGrantedBarony() {
+        Run r = cached(1);
+        Map<Integer, Integer> raisedAt = new HashMap<>();
+        int grants = 0;
+        for (RealmEvent e : r.events()) {
+            if (e instanceof HouseRaised h) raisedAt.put(h.founder().id().v(), e.turn());
+            if (e instanceof HoldingChangedHands c && c.why() == Why.GRANTED) {
+                grants++;
+                assertEquals(0, Math.floorMod(e.turn(), 4), "a grant is made in spring");
+                assertEquals(Integer.valueOf(e.turn()), raisedAt.get(c.holder().orElseThrow().v()),
+                        "the grant goes to a house raised for it that season");
+                assertTrue(c.liege().isPresent(), "a granted barony keeps a liege");
+            }
+        }
+        assertTrue(grants > 0, "grants in seed 1");
+    }
+
+    /** A settled grudge names its two houses and what it was over (#1562). */
+    @Test
+    void aSettledGrudgeNamesItsHousesAndItsCause() {
+        RealmFixture.Setup f = RealmFixture.setup(7, 40);
+        Annals annals = new Annals(f.genesis(), f.lands(), f.config(), -300);
+        List<String> settled = new ArrayList<>();
+        History.run(f.genesis(), f.world(), f.config(), YEARS, (r, w) -> {
+            for (RealmEvent e : r.events()) {
+                Optional<String> told = annals.tell(e, 0);
+                if (e instanceof GrudgeSettled) settled.add(told.orElseThrow());
+            }
+        });
+        assertFalse(settled.isEmpty(), "grudges are settled in three centuries");
+        for (String l : settled) {
+            assertTrue(l.matches("(House|the) .+ laid down its grudge against (House|the) .+ over .+"), l);
+            assertFalse(l.contains("an old grudge"), l);
+        }
+    }
+
     /** The rules' revolts happen in most runs, and realms survive them (the rise-and-fall test still holds). */
     @Test
     void vassalsRevoltInMostRuns() {

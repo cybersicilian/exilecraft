@@ -69,6 +69,8 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
     /** The road walked (this session only: walkers loaded from disk are refused); null walks the straight line. */
     @Nullable private com.cybersicilian.exile_commons.town.Route route;
     private double lastX, lastZ;
+    /** Game time until which a roadblock holds this walker where it stands ({@link RoadAgent#blocked}); not saved. */
+    private long haltUntil;
 
     public TravelerEntity(EntityType<? extends TravelerEntity> type, Level level) {
         super(type, level);
@@ -276,13 +278,24 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
             double moved = Math.hypot(getX() - lastX, getZ() - lastZ);
             lastX = getX();
             lastZ = getZ();
-            if (moved < 1.0 && !isTrading() && level().getNearestPlayer(this, 16.0) == null) {
+            if (moved < 1.0 && !halted() && !isTrading() && level().getNearestPlayer(this, 16.0) == null) {
                 double[] step = ahead(12);
                 int y = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) step[0], (int) step[1]);
                 teleportTo(step[0], y, step[1]);
                 if (level() instanceof ServerLevel server) Ferry.tend(server, this); // set down on water: a boat at once
             }
         }
+    }
+
+    /** Something lies across the road (Highway Robbery's Roadblock, #1501): stand here until {@code until}. */
+    void halt(long until) {
+        haltUntil = until;
+        getNavigation().stop();
+    }
+
+    /** Whether a roadblock still holds this walker. */
+    boolean halted() {
+        return level().getGameTime() < haltUntil;
     }
 
     /** Within a couple of blocks of the destination. */
@@ -358,7 +371,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
 
         @Override
         public boolean canUse() {
-            return (travelerId != null || walking) && !isTrading() && !isPassenger() && getNavigation().isDone() && !arrived();
+            return (travelerId != null || walking) && !halted() && !isTrading() && !isPassenger() && getNavigation().isDone() && !arrived();
         }
 
         @Override

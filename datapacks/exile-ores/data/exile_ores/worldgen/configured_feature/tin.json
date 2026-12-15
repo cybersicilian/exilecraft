@@ -45,6 +45,15 @@
         "state": {
           "Name": "exile_wilderness:cassiterite_ore"
         }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:deepslate_ore_replaceables"
+        },
+        "state": {
+          "Name": "exile_wilderness:deepslate_cassiterite_ore"
+        }
       }
     ]
   }

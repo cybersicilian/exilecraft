@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/time_side",
     "top": "exile_core:block/crate/time_top",
+    "boards": "exile_core:block/store/time_boards",
     "fit": "exile_core:block/twine"
   }
 }

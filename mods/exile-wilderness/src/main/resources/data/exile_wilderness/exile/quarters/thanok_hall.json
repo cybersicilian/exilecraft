@@ -99,6 +99,10 @@
         {
           "entity": "exile_legends:overseer",
           "n": 3
+        },
+        {
+          "entity": "exile_legends:factor",
+          "n": 1
         }
       ]
     },

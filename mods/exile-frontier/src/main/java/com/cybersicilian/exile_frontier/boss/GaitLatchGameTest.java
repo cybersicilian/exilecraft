@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -43,6 +44,7 @@ public final class GaitLatchGameTest {
         boolean[] watching = {false};
         int[] held = {0}, need = {0};
         String[] dropped = {null};
+        Vec3[] from = {null};
         helper.onEachTick(() -> {
             if (!keeper.isAlive()) return;
             keeper.getMoveControl().setWantedPosition(goal.getX() + 0.5, goal.getY(), goal.getZ() + 0.5, 1.0);
@@ -50,18 +52,32 @@ public final class GaitLatchGameTest {
             if (!watching[0] || dropped[0] != null || gait == null) return;
             if (gait.moving()) held[0]++;
             else dropped[0] = "counted still " + held[0] + " ticks into its hobble (latch " + gait.still()
-                    + " ticks, longest wait " + (gait.stride() == null ? "none" : gait.stride().pause()) + ")";
+                    + " ticks, longest wait " + (gait.stride() == null ? "none" : gait.stride().pause()) + "; winding up "
+                    + keeper.windingUp() + ", on the ground " + keeper.onGround() + ", forward input " + keeper.zza + ")";
         });
         helper.startSequence()
                 .thenWaitUntil(() -> helper.assertTrue(keeper.onGround() && !keeper.parts().hitboxes().isEmpty(),
                         "the Keeper's hitboxes aren't built yet"))
                 .thenExecute(() -> keeper.parts().shatter("left_shin", false))
+                // A lost leg makes it reel (Limbs.REEL ticks, holding its ground), longer than the latch. It was
+                // walking when the shin went, so on that tick it still counted as coming forward; the watch began
+                // there and saw the reel as a dropped stride, 12 ticks in, on every run (2026-12-15). The reel is
+                // waited out, and the watch begins at its first push on the knee.
+                .thenWaitUntil(() -> {
+                    Gait gait = keeper.gait();
+                    helper.assertTrue(gait != null && gait.stance() == Limbs.Stance.KNEEL, "the Keeper isn't down on a knee");
+                    helper.assertFalse(keeper.windingUp(), "the Keeper still reels from its lost shin");
+                    from[0] = keeper.position();
+                })
                 .thenWaitUntil(() -> {
                     Gait gait = keeper.gait();
                     helper.assertTrue(gait != null && gait.stance() == Limbs.Stance.KNEEL, "the Keeper isn't down on a knee");
                     Fall.Stride stride = gait.stride();
                     helper.assertTrue(stride != null, "the Keeper has no hobble in its gait file");
-                    helper.assertTrue(gait.moving(), "the Keeper hasn't set off");
+                    double pushed = keeper.position().subtract(from[0]).horizontalDistance();
+                    helper.assertTrue(pushed > 1.0E-2 && gait.moving(), "the Keeper hasn't set off: " + pushed
+                            + " blocks since its reel ended, moving " + gait.moving() + ", on the ground " + keeper.onGround()
+                            + ", winding up " + keeper.windingUp() + ", forward input " + keeper.zza);
                     need[0] = STRIDES * stride.ticks();
                     watching[0] = true;
                 })

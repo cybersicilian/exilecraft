@@ -58,8 +58,8 @@ public final class Catalogue {
     public static Entry words(Thing thing) { return new Entry(thing); }
 
     private static RecipeBook.Library from;
-    private static List<Thing> rawItems, rawEffects;
-    private static int rawItemCursor, rawEffectCursor, knownCursor, generation;
+    private static java.util.Iterator<Thing> rawItems, rawEffects;
+    private static int knownCursor, generation;
     private static List<Entry> everything, all = new ArrayList<>(), allView = Collections.unmodifiableList(all);
     private static boolean everythingReady, allReady;
 
@@ -71,8 +71,6 @@ public final class Catalogue {
             everything = null;
             rawItems = null;
             rawEffects = null;
-            rawItemCursor = 0;
-            rawEffectCursor = 0;
             everythingReady = false;
         }
         all = new ArrayList<>();
@@ -105,11 +103,9 @@ public final class Catalogue {
     private static void step(long until) {
         if (everything == null) {
             from = RecipeBook.library();
-            rawItems = from != null ? from.everything() : items();
-            rawEffects = EffectThing.all().toList();
-            rawItemCursor = 0;
-            rawEffectCursor = 0;
-            everything = new ArrayList<>(rawItems.size() + rawEffects.size());
+            rawItems = from != null ? from.everythingIterator() : items();
+            rawEffects = EffectThing.all().iterator();
+            everything = new ArrayList<>();
             everythingReady = false;
             knownCursor = 0;
             all.clear();
@@ -117,16 +113,16 @@ public final class Catalogue {
         }
         if (!everythingReady) {
             int checked = 0;
-            while (rawItemCursor < rawItems.size()) {
-                Thing t = rawItems.get(rawItemCursor++);
+            while (rawItems.hasNext()) {
+                Thing t = rawItems.next();
                 if (!RecipeBook.hidden(t)) everything.add(new Entry(t));
                 if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) {
                     advanceKnown(until);
                     return;
                 }
             }
-            while (rawEffectCursor < rawEffects.size()) {
-                Thing t = rawEffects.get(rawEffectCursor++);
+            while (rawEffects.hasNext()) {
+                Thing t = rawEffects.next();
                 if (!RecipeBook.hidden(t)) everything.add(new Entry(t));
                 if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) {
                     advanceKnown(until);
@@ -152,8 +148,8 @@ public final class Catalogue {
     }
 
     /** With no library to say: each item as it is made. */
-    private static List<Thing> items() {
-        return BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(s -> !s.isEmpty()).map(s -> (Thing) ItemThing.of(s)).toList();
+    private static java.util.Iterator<Thing> items() {
+        return BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(s -> !s.isEmpty()).map(s -> (Thing) ItemThing.of(s)).iterator();
     }
 
     /**

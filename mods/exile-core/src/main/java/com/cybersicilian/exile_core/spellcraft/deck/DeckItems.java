@@ -84,6 +84,14 @@ public final class DeckItems {
                     StreamCodec.composite(ByteBufCodecs.VAR_INT, Casting.Charges::left,
                             ByteBufCodecs.VAR_INT, Casting.Charges::max, Casting.Charges::new)));
 
+    /**
+     * A tome's card pages (#735): the cards set on its pages that the tome's own mod cannot hold (an Ars sentence in an
+     * Iron's spellbook), by page place, with empty stacks at the places not used. Read and written by {@link Tomes}.
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> PAGES =
+            COMPONENTS.registerComponentType("tome_pages", b -> b.persistent(ItemContainerContents.CODEC)
+                    .networkSynchronized(ItemContainerContents.STREAM_CODEC));
+
     public static final DeferredItem<SpellWand> WAND = ITEMS.registerItem("test_wand", SpellWand::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).component(
                     net.minecraft.core.component.DataComponents.CONTAINER, ItemContainerContents.EMPTY));

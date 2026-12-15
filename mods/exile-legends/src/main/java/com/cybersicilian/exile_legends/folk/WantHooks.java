@@ -20,7 +20,6 @@ import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 
 /**
@@ -135,12 +134,5 @@ public final class WantHooks {
             }
         }
         return out;
-    }
-
-    /** What a Busybody reads of someone's hope on the Census Board, after their ties; empty between hopes. */
-    static Optional<Component> census(Folk f) {
-        if (f.want == null) return Optional.empty();
-        return Optional.of(Component.literal("; ")
-                .append(Component.translatable("exile_legends.want." + f.want.kind().id(), f.want.detail())));
     }
 }

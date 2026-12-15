@@ -241,6 +241,16 @@ public enum CompatPatch {
     RAILWAYS_TEMPLATE_FIX_SKIP("RailwaysTemplateFixSkipMixin", null, Mods.RAILWAYS),
     BREWIN_TEMPLATE_FIX_SKIP("BrewinTemplateFixSkipMixin", null, Mods.BREWIN_AND_CHEWIN),
     /**
+     * Steam 'n' Rails track in every pack wood it lacks (#958; {@code trains.PackTracks}): Create track materials of
+     * ours, one per wood in {@code exile_compat/train_parts.json}, each registered only when its wood's mod is loaded.
+     */
+    PACK_WOOD_TRACKS(Set.of(), Set.of(), Mods.RAILWAYS, "create"),
+    /**
+     * Bells & Whistles' pilot, bogie steps and grab bars in every pack metal it lacks (#958;
+     * {@code trains.MetalTrainParts}), its own block classes on our textures.
+     */
+    PACK_METAL_TRAIN_PARTS(Set.of(), Set.of(), Mods.BELLS_AND_WHISTLES),
+    /**
      * Superb Warfare's camera trace runs every fifth tick unless one of its items or vehicles is in use, and its "is the
      * parachute open" answer is kept for the tick on the client ({@code superbwarfare.OverlayTraceRateMixin},
      * {@code superbwarfare.ParachuteOpenCacheMixin}; FPS pass of 1 Dec, #1333).
@@ -490,6 +500,7 @@ public enum CompatPatch {
         public static final String CRITTERS_AND_COMPANIONS = "crittersandcompanions";
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";
+        public static final String BELLS_AND_WHISTLES = "bellsandwhistles";
         public static final String BREWIN_AND_CHEWIN = "brewinandchewin";
         public static final String TERRA_CURIO = "terra_curio";
         public static final String PARCOOL_X_SABLE = "parcoolxsable";
