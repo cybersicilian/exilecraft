@@ -199,7 +199,8 @@ public final class HandVerbPerks {
         if (data.contains(TIED)) {
             CompoundTag t = data.getCompound(TIED);
             data.remove(TIED);
-            p.removeEffect(MobEffects.WEAKNESS);
+            MobEffectInstance tied = p.getEffect(MobEffects.WEAKNESS);
+            if (tied != null && tied.isInfiniteDuration()) p.removeEffect(MobEffects.WEAKNESS);   // only the tie's own
             p.addEffect(new MobEffectInstance(MobEffects.POISON, t.getInt("duration"), t.getInt("amplifier")));
             ItemStack back = new ItemStack(cord.getItem());
             if (!p.getInventory().add(back)) p.drop(back, false);
@@ -273,7 +274,15 @@ public final class HandVerbPerks {
         ItemStack held = p.getMainHandItem();
         boolean crouch = p.isSecondaryUseActive();
         boolean done = false;
-        if (held.isEmpty()) {
+        if (crouch && held.is(Items.STRING)) {
+            // Before vanilla lays a tripwire: Sounding Line toward water, else Plumb Bob from the edge.
+            if (weight(p.getOffhandItem()) && ExileSkills.has(p, FieldcraftPerks.SOUNDING_LINE) && FieldcraftPerks.sound(p, "fishing")) {
+                done = true;
+            } else if (ExileSkills.has(p, PLUMB_BOB)) {
+                plumb(p, level);
+                done = true;
+            }
+        } else if (held.isEmpty()) {
             done = crouch ? crouchedHand(p, level, pos, state) : singe(p, level, pos, e.getFace());
         } else if (crouch && held.canPerformAction(ItemAbilities.SHOVEL_DIG) && state.is(BlockTags.MINEABLE_WITH_SHOVEL)
                 && ExileSkills.has(p, TEST_PIT)) {

@@ -178,8 +178,7 @@ public final class StancePerks {
             BlockState s = level.getBlockState(pos);
             if (!(s.getBlock() instanceof DoorBlock door) || !s.is(BlockTags.WOODEN_DOORS) || !door.isOpen(s)) continue;
             if (p.getBoundingBox().intersects(new AABB(pos))) continue;
-            door.setOpen(p, level, s, pos, false);
-            level.playSound(null, pos, SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 0.7f);
+            door.setOpen(p, level, s, pos, false);   // plays the door's own close
             ExileXp.awardFirst(p, Skill.named("running_away"), 3.0, "slam_the_door");
             return;
         }
