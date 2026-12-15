@@ -153,6 +153,11 @@ the animal reads it as it reads a crop.
   or a dry place without drought hardiness, yields three quarters of its drops for each.
 - **Coat** (plain, dappled, dark): read only; its look waits on skins.
 
+**Shelter, water and space** (`LivestockTraits`, #316): keeping spares what the genes don't. An animal with a roof over
+it is not exposed to the cold, and one with water within 6 blocks is not exposed to the dry, so tender stock kept in a
+byre by a pond yields in full. A pen holds eight grown livestock: with more within its reach, a pair that breeds by
+itself does not. Manure is Core's night soil from fed livestock (`LivestockNightSoil`).
+
 **Breeding pens** (Husbandry 20, `LivestockTraits`): livestock that breed by themselves (fed at a trough, or by a
 machine) breed only in a pen, meaning a feeding trough within 8 blocks and a herder of Husbandry 20 within 48. A
 breeding a player makes by hand is never refused. The loupe reads an animal by the reader's Husbandry: the carried

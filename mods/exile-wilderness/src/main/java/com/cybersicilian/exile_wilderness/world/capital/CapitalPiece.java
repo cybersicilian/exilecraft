@@ -22,13 +22,21 @@ public final class CapitalPiece extends StructurePiece {
     final long seed;
     final BlockPos origin;
     final String name;
+    /** What the history left on the seat the city stands on (#3121); none without a history. */
+    final com.cybersicilian.exile_wilderness.city.CityHistory history;
 
     CapitalPiece(String style, long seed, BlockPos origin, String name, BoundingBox tile) {
+        this(style, seed, origin, name, tile, com.cybersicilian.exile_wilderness.city.CityHistory.NONE);
+    }
+
+    CapitalPiece(String style, long seed, BlockPos origin, String name, BoundingBox tile,
+                 com.cybersicilian.exile_wilderness.city.CityHistory history) {
         super(Capitals.PIECE.get(), 0, tile);
         this.style = style;
         this.seed = seed;
         this.origin = origin;
         this.name = name;
+        this.history = history;
     }
 
     public CapitalPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -37,6 +45,7 @@ public final class CapitalPiece extends StructurePiece {
         this.seed = tag.getLong("seed");
         this.origin = BlockPos.of(tag.getLong("origin"));
         this.name = tag.getString("name");
+        this.history = CityScars.load(tag.getCompound("history"));
     }
 
     @Override
@@ -45,6 +54,7 @@ public final class CapitalPiece extends StructurePiece {
         tag.putLong("seed", seed);
         tag.putLong("origin", origin.asLong());
         tag.putString("name", name);
+        if (!history.none()) tag.put("history", CityScars.save(history));
     }
 
     @Override
@@ -54,12 +64,17 @@ public final class CapitalPiece extends StructurePiece {
         if (plan == null) {
             return;
         }
-        CityCanvas canvas = new CityCanvas(level, chunkBox, origin, seed);
+        CityCanvas canvas = new CityCanvas(level, chunkBox, origin, seed,
+                com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator.living(generator) ? CityRoofs.local(style, seed) : null);
         CityGround.lay(canvas, plan);
         CityWalls.raise(canvas, plan);
         // Each building stands on its own terrace's ground (floorY; 0 in a city on one level).
-        plan.buildings().forEach(b -> new CityMason(canvas.lift(b.floorY()), plan).build(b));
-        plan.buildings().forEach(b -> new CityInterior(canvas.lift(b.floorY()), plan).furnish(b));
+        // A templated building (#3415) is its own piece of the start (CapitalTemplates); nothing is built here.
+        plan.buildings().stream().filter(b -> !b.kind().templated())
+                .forEach(b -> new CityMason(canvas.lift(b.floorY()), plan).build(b));
+        plan.buildings().stream().filter(b -> !b.kind().templated())
+                .forEach(b -> new CityInterior(canvas.lift(b.floorY()), plan).furnish(b));
+        CityScars.lay(canvas, plan, history);   // the seat's history: a ruined quarter, a memorial, the crypt (#3121)
     }
 
     /** The city's name: "Ashford, Seat of the Crown". */

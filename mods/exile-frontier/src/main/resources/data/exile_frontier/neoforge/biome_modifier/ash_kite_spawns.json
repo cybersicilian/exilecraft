@@ -1,0 +1,24 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:ash_kite_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:ashpicker",
+      "weight": 12,
+      "minCount": 6,
+      "maxCount": 6
+    },
+    {
+      "type": "exile_frontier:pyre_kite",
+      "weight": 8,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "exile_frontier:bonebreaker",
+      "weight": 4,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

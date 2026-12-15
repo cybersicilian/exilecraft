@@ -43,10 +43,26 @@
       "name": "Chrome",
       "nodes": [
         {
+          "id": "self_surgery",
+          "name": "Self-Surgery",
+          "text": "take one of your own implants out at a workbench, with no surgeon",
+          "level": 5,
+          "needs": "a workbench",
+          "how": "Crouch and use an empty hand on a workbench, then pick the implant."
+        },
+        {
+          "id": "tap_to_wake",
+          "name": "Tap to Wake",
+          "text": "tap your temple to put an implant to sleep so it draws no charge, and again to wake it",
+          "level": 10,
+          "needs": "",
+          "how": "Press the implant key twice quickly on an implant."
+        },
+        {
           "id": "phantom_feel",
           "name": "Phantom Feel",
           "text": "feel when an implant is about to fail",
-          "level": 5,
+          "level": 15,
           "needs": "an implant",
           "how": "Works by itself: you feel when an implant is about to fail."
         },

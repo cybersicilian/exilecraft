@@ -108,7 +108,7 @@
             {"from": "tconstruct:tools", "via": "part", "what": "a Tinkers pick head in the burrowing tablet and a small blade in the harvest tablet; cobalt in the ritual brazier"}
           ]},
         "wilden": {"name": "Wilden dens and the Wilden Chimera", "pillar": "fight", "act": 3,
-          "role": "Ars' Act 3 hunting ground: hunters, stalkers and defenders in the wilden dens drop horn, wing and spike, and three of them at the brazier summon the Act 5 Chimera (gold coins, a disc, the wilden tribute for the archmage book).",
+          "role": "Ars' Act 3 hunting ground: hunters, stalkers and defenders in the wilden dens drop horn, wing and spike, and three of them at the brazier summon the Act 5 Chimera (6-10 sapphire beads, a disc, the wilden tribute for the archmage book).",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "wilden dens in Act 3 land"},
             {"from": "ars_nouveau:rituals", "via": "gate", "what": "the ritual of wilden summon calls the Chimera"}

@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "fossilslegacy",
+  "common_species": "exile_core:lepidodendron",
+  "common_leaves": "exile_core:lepidodendron",
+  "primitive_log": "fossilslegacy:lepidodendron_log",
+  "max_branch_radius": 16,
+  "lang_overrides": {
+    "branch": "Lepidodendron"
+  },
+  "primitive_stripped_log": "fossilslegacy:stripped_lepidodendron_log"
+}

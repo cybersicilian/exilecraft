@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "twilightforest:block/transformation_log",
+    "end": "twilightforest:block/transformation_log_top"
+  }
+}

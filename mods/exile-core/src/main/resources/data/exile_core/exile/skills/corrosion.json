@@ -41,10 +41,26 @@
       "name": "Solvent",
       "nodes": [
         {
+          "id": "litmus",
+          "name": "Litmus",
+          "text": "dip paper in a fluid to see whether it is acid before you touch it",
+          "level": 5,
+          "needs": "paper",
+          "how": "Use paper on a fluid."
+        },
+        {
+          "id": "neutralise",
+          "name": "Neutralise",
+          "text": "throw lime or ash on a pool of acid and it is safe to cross",
+          "level": 10,
+          "needs": "lime or ash",
+          "how": "Use lime or ash on acid."
+        },
+        {
           "id": "wash_off",
           "name": "Wash Off",
           "text": "water clears acid from you at once",
-          "level": 5,
+          "level": 15,
           "needs": "water",
           "how": "Stand in or pour water on yourself to clear acid at once."
         },

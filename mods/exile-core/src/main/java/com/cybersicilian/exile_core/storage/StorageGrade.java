@@ -77,6 +77,15 @@ public final class StorageGrade {
         else stack.set(GRADE.get(), grade.ordinal());
     }
 
+    /**
+     * The grade a store comes out at when its maker's skill is {@code level} and its recipe asks {@code needs}
+     * ({@code exile/recipe_skills/pack_storage.json}): one grade rougher below the recipe's level, never under Rough. So
+     * a chest made by hand at Construction 3 is Rough; a crate, which asks nothing, is Plain.
+     */
+    public static ForgeQuality made(ForgeQuality bench, int level, int needs) {
+        return level >= needs ? bench : at(bench.ordinal() - 1);
+    }
+
     /** Steps of slots a grade adds: none at Rough, one per grade above it. */
     public static int steps(ForgeQuality grade) { return grade.ordinal(); }
 

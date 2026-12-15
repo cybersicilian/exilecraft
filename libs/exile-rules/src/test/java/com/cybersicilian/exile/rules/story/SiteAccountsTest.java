@@ -124,4 +124,13 @@ class SiteAccountsTest {
         assertEquals(List.of("a name from nowhere: Tobin", "a number from nowhere: 41"),
                 Wording.unbacked("Kept by Mara and then by Tobin for 41 winters.", facts, spine));
     }
+
+    @Test
+    void aBackedNamesPossessiveIsBackedAndAStrangersIsNot() {
+        List<String> facts = List.of("Mara", "House Vell", "Widow's Ford");
+        assertEquals(List.of(), Wording.unbacked("It came off Mara's bench by Widow's Ford, in the Vells' hall.", facts,
+                Set.of("Vells")));
+        assertEquals(List.of("a name from nowhere: Tobin's", "a name from nowhere: Widow"),
+                Wording.unbacked("It came off Tobin's bench, and the Widow wept.", facts, Set.of()));
+    }
 }

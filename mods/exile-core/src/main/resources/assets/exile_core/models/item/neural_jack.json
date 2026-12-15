@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in until the jack has a sprite of its own (#2375): the focus lens's.",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/focus_lens"
+  }
+}

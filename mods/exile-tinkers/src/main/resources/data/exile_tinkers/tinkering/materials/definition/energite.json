@@ -1,0 +1,10 @@
+{
+  "condition": {
+    "type": "neoforge:mod_loaded",
+    "modid": "oritech"
+  },
+  "craftable": false,
+  "hidden": false,
+  "sortOrder": 31,
+  "tier": 4
+}

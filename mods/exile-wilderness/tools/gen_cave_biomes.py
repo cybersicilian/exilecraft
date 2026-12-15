@@ -12,8 +12,8 @@ vegetal step. Blocks from another mod (Alex's Caves' guano, Meadow's salt) join 
 mod_loaded.
 
 What each gives: guano leaches to saltpetre in the Chemist's tub and feeds soil (#3384, Exile Core's hand_chemistry
-and soil data); the brine pools count as seawater for Exile Core's salt pan (#3385). Calcite stands in for the selenite
-crystal until it is drawn (#3383). Terralith's eleven cave biomes are placed beside these (#3386, TerraBlenderCompat).
+and soil data); the brine pools count as seawater for Exile Core's salt pan (#3385). The Selenite Caves grow
+Exile Wilderness's selenite crystal, mined for gypsum that burns to plaster in the pit kiln (#3383). Terralith's eleven cave biomes are placed beside these (#3386, TerraBlenderCompat).
 
 Check an export with tools/worldgen/cave_volume.py.
 """
@@ -155,10 +155,11 @@ cave("rime_caves", "Rime Caves", 0.0, 0.5,
      effects={"fog": 0xC8D8E8})
 
 cave("selenite_caves", "Selenite Caves", 1.2, 0.0,
-     # Pale gypsum ground with standing crystal columns (calcite stands in for the selenite crystal, #3383).
-     {VEGETAL: [patch("selenite_floor", mix(calcite=4, smooth_sandstone=1), column("minecraft:calcite", (2, 6), "up"),
-                      0.15),
-                patch("selenite_ceiling", one("minecraft:calcite"), column("minecraft:calcite", (1, 3), "down"), 0.15,
+     # Pale gypsum ground with standing selenite crystals, mined for gypsum that burns to plaster (#3383).
+     {VEGETAL: [patch("selenite_floor", mix(calcite=4, smooth_sandstone=1),
+                      column("exile_wilderness:selenite_crystal", (2, 6), "up"), 0.15),
+                patch("selenite_ceiling", one("minecraft:calcite"),
+                      column("exile_wilderness:selenite_crystal", (1, 3), "down"), 0.15,
                       surface="ceiling", count=30)],
       UNDERGROUND: [ore("selenite_gypsum", "calcite", 33, 6)]})
 

@@ -58,10 +58,26 @@
       "name": "Haggler",
       "nodes": [
         {
+          "id": "walk_away",
+          "name": "Walk Away",
+          "text": "turn your back on a deal and the merchant calls one better price after you",
+          "level": 5,
+          "needs": "",
+          "how": "Close a haggle and take three steps away."
+        },
+        {
+          "id": "job_lot",
+          "name": "Job Lot",
+          "text": "offer several goods together as one lot, for one price and one haggle",
+          "level": 10,
+          "needs": "more than one kind of goods",
+          "how": "Put the goods in the offer together."
+        },
+        {
           "id": "sharp_eye",
           "name": "Sharp Eye",
           "text": "see a fair price on every tooltip",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: every tooltip shows a fair price."
         },
@@ -104,10 +120,26 @@
       "name": "Diplomat",
       "nodes": [
         {
+          "id": "ask_after",
+          "name": "Ask After",
+          "text": "ask one townsperson about another and learn what that one likes",
+          "level": 5,
+          "needs": "",
+          "how": "Talk to a townsperson and choose who to ask about."
+        },
+        {
+          "id": "stand_a_round",
+          "name": "Stand a Round",
+          "text": "buy a drink for a whole tavern, and everyone in it warms to you for the day",
+          "level": 10,
+          "needs": "coin, in a tavern",
+          "how": "Pay the keeper for the room."
+        },
+        {
           "id": "warm_greeting",
           "name": "Warm Greeting",
           "text": "first meetings start a step warmer",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: first meetings start a step warmer."
         },
@@ -150,10 +182,26 @@
       "name": "Merchant",
       "nodes": [
         {
+          "id": "pitch_a_stall",
+          "name": "Pitch a Stall",
+          "text": "lay your goods out on a table and townsfolk buy from it while you stand by",
+          "level": 5,
+          "needs": "a table and goods",
+          "how": "Set goods on a table in a town and stay near."
+        },
+        {
+          "id": "tally_stick",
+          "name": "Tally Stick",
+          "text": "split a tally stick with a merchant to buy now and pay when you next come",
+          "level": 10,
+          "needs": "a stick",
+          "how": "Offer a stick in place of coin."
+        },
+        {
           "id": "ledger_keeping",
           "name": "Ledger Keeping",
           "text": "the Ledger tracks prices you've seen",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: the Ledger tracks prices you've seen."
         },

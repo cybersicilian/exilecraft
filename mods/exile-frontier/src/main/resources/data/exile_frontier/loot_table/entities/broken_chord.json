@@ -1,0 +1,230 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "name": "echo_core_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/echo_broken_chord"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:echo_core_chord"
+        }
+      ]
+    },
+    {
+      "name": "echo_core_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/echo_broken_chord"
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:echo_core_chord"
+        }
+      ]
+    },
+    {
+      "name": "echo_glass_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/echo_broken_chord"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:echo_glass",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "echo_glass_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/echo_broken_chord"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:echo_glass",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gem_first",
+      "rolls": 2,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/echo_broken_chord"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/archon_gems"
+        }
+      ]
+    },
+    {
+      "name": "gem_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/echo_broken_chord"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:entities/archon_gems"
+        }
+      ]
+    },
+    {
+      "name": "exile_coins",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/echo_broken_chord"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:diamond_bead",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "exile_coins_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/echo_broken_chord"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:diamond_bead",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "close_order_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/echo_broken_chord"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:close_order\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "close_order_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/echo_broken_chord"
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:close_order\"}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

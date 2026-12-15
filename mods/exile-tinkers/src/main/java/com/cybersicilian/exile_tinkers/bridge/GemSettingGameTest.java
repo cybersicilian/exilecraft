@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.bridge;
 
+import com.cybersicilian.exile_tinkers.lapidary.GemCut;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.vise.Vise;
@@ -54,6 +55,10 @@ public final class GemSettingGameTest {
         ItemStack gem = gemFor(helper, vise.clamped());
 
         set(helper, vise, smith, gem);
+        // Below Gemcutting 20 the first pry only warns that the gem would crack and takes nothing; the second, within
+        // three seconds, goes ahead (#2677).
+        ItemStack warned = vise.takeLast(smith);
+        helper.assertTrue(warned.isEmpty() && gems(vise) == 1, "the first pry below 20 warns and leaves the gem, got " + warned);
         ItemStack cracked = vise.takeLast(smith);
         helper.assertTrue(cracked.is(Apoth.Items.GEM_DUST), "below 20 a pried gem cracks to gem dust, got " + cracked);
         helper.assertTrue(gems(vise) == 0, "the pried socket is open again");
@@ -123,7 +128,7 @@ public final class GemSettingGameTest {
     /** An Apotheosis gem the vise will set in this item. */
     private static ItemStack gemFor(GameTestHelper helper, ItemStack held) {
         ItemStack gem = GemRegistry.INSTANCE.getValues().stream()
-                .map(g -> GemRegistry.createGemStack(g, Purity.max(g.getMinPurity(), Purity.NORMAL)))
+                .map(g -> GemCut.stamp(GemRegistry.createGemStack(g, Purity.max(g.getMinPurity(), Purity.NORMAL))))
                 .filter(s -> Vise.fitter(held, s).isPresent()).findFirst().orElse(ItemStack.EMPTY);
         helper.assertTrue(!gem.isEmpty(), "no Apotheosis gem fits " + held);
         return gem;

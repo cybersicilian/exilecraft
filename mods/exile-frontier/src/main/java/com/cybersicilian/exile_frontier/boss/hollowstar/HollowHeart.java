@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.hollowstar;
 
 import com.cybersicilian.exile_frontier.boss.FightBlocks;
+import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarRig.Force;
 import java.util.ArrayList;
@@ -18,20 +19,28 @@ import net.minecraft.world.phys.Vec3;
  * the back); the Opening's slam on anyone left under the front face; the Quartering (the heart turns to a petal in
  * key order and that force casts all at once), the Twin Lance, the Heart Pulse after each spill, and the Unmaking Edge
  * that eats the side and back petals a row at a time from the tip. The front petal, the way home, never crumbles.
+ *
+ * <p>The petals are Nullium, their seams lit ({@code HollowRegistry}). The Quartering goes round the petals in the
+ * order the keys were taken, and the heart turns to where that force's face came to rest; its seams blaze through the
+ * gaze. In Dissonant's Starless two petals cast, the second 40 ticks after the first. At its death the petals crumble
+ * from their edges inward ({@link #crumble}).
  */
 final class HollowHeart {
     static final int HALF = 12, PETAL = 24, QUARTER = 300, QUARTER_LAST = 200, TWIN = 240, EDGE = 300, EDGE_FLASH = 40,
             EDGE_ROWS = 16, PULSE_REACH = 8;
     static final float SLAM = 0.50F, PULSE = 0.10F;
-    static final BlockState PETAL_BLOCK = Blocks.POLISHED_BLACKSTONE.defaultBlockState(),
-            SEAM_BLOCK = Blocks.GILDED_BLACKSTONE.defaultBlockState();
+    static final int GAZE = 40, SECOND_PETAL = 40;
 
     private final HollowStarEntity star;
     private final FightBlocks.Laid petals = new FightBlocks.Laid((level, pos, early) -> {
         BlockState s = level.getBlockState(pos);
-        if (s.is(Blocks.POLISHED_BLACKSTONE) || s.is(Blocks.GILDED_BLACKSTONE)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+        // Nullium; and the blackstone that stood in for it in saves from before the block (#3102).
+        if (s.is(HollowRegistry.NULLIUM.get()) || s.is(HollowRegistry.NULLIUM_SEAM.get())
+                || s.is(Blocks.POLISHED_BLACKSTONE) || s.is(Blocks.GILDED_BLACKSTONE)) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+        }
     });
-    private int quarterIn = 120, twinIn = TWIN, edgeIn = EDGE, edgeFlash, rows, gaze;
+    private int quarterIn = 120, twinIn = TWIN, edgeIn = EDGE, edgeFlash, rows, gaze, secondIn, blaze, blazeAt;
 
     HollowHeart(HollowStarEntity star) {
         this.star = star;
@@ -65,8 +74,9 @@ final class HollowHeart {
                     boolean seam = Math.floorMod(f, 6) == 0 || Math.floorMod(s, 6) == 0;
                     for (int y = y0; y <= y0 + 1; y++) {
                         BlockPos p = at(sq[0] + f, sq[1] + s, y);
-                        if (level.getBlockState(p).isAir()) {
-                            petals.place(level, p, seam && y == y0 + 1 ? SEAM_BLOCK : PETAL_BLOCK, Long.MAX_VALUE);
+                        if (level.getBlockState(p).canBeReplaced()) {
+                            petals.place(level, p, (seam && y == y0 + 1 ? HollowRegistry.NULLIUM_SEAM : HollowRegistry.NULLIUM)
+                                    .get().defaultBlockState(), Long.MAX_VALUE);
                         }
                     }
                 }
@@ -78,24 +88,33 @@ final class HollowHeart {
         petals.tick(level);
         if (star.open() < 2 || players.isEmpty()) return;
         edge(level);
+        if (blaze > 0 && blaze-- % 4 == 0) blaze(level, blazeAt);
         if (star.windingUp()) return;
         if (--twinIn <= 0) {
             twinIn = TWIN;
-            for (Player p : HollowForces.farthest(players, star.heart(), 2)) {
+            for (Player p : star.hoard().hunted(level, players, star.heart(), 2)) {
                 star.casts().start(new HollowForces.Lance(star, star.heart(), p));
             }
         }
+        if (secondIn > 0 && --secondIn == 0) quarter(level, players); // Starless: the next petal, 40 ticks on
         if (--quarterIn <= 0) {
             quarterIn = star.hoard().lastOut() ? QUARTER_LAST : QUARTER;
             quarter(level, players);
+            if (star.phase() >= 4 && Resonance.dissonant(level.getServer())) secondIn = SECOND_PETAL;
         }
     }
 
-    /** The Quartering: the heart turns to the next petal in key order and that force casts all at once. */
+    /**
+     * The Quartering: the heart turns to the next petal in key order and that force casts all at once. The petal is
+     * where that force's face fell: as many quarters round from the front as its seat was from the awake one.
+     */
     private void quarter(ServerLevel level, List<Player> players) {
-        Force f = Force.values()[gaze];
-        level.broadcastEntityEvent(star, (byte) (HollowStarRig.GAZE_EVENT + gaze));
+        Force f = star.forceAt(gaze);
+        int petal = Math.floorMod(gaze - star.facing(), 4);
+        level.broadcastEntityEvent(star, (byte) (HollowStarRig.GAZE_EVENT + petal));
         gaze = (gaze + 1) % 4;
+        blaze = GAZE;
+        blazeAt = petal;
         Vec3 heart = star.heart();
         HollowCasts casts = star.casts();
         BossSound.play(level, heart, HollowStarRig.S_TURN, 5.0F, 1.2F);
@@ -146,9 +165,38 @@ final class HollowHeart {
         }
     }
 
+    /** The gazed petal's seams blaze: sparks along its seam lines (every sixth row and column). */
+    private void blaze(ServerLevel level, int petal) {
+        int y = star.fieldY() + 4;
+        // Petal 0 lies toward the Landing; each next one a quarter round, the way the seats go.
+        int[][] middles = {{PETAL, 0}, {0, PETAL}, {-PETAL, 0}, {0, -PETAL}};
+        int[] mid = middles[petal];
+        for (int k = -HALF; k < HALF; k += 2) {
+            for (int line = -HALF; line < HALF; line += 6) {
+                BlockPos a = at(mid[0] + k, mid[1] + line, y), b = at(mid[0] + line, mid[1] + k, y);
+                level.sendParticles(HollowStarRig.fx(HollowStarRig.P_SPARK), a.getX() + 0.5, y + 0.2, a.getZ() + 0.5, 1, 0, 0, 0, 0);
+                level.sendParticles(HollowStarRig.fx(HollowStarRig.P_SPARK), b.getX() + 0.5, y + 0.2, b.getZ() + 0.5, 1, 0, 0, 0, 0);
+            }
+        }
+    }
+
+    /** Its death: the petals crumble to Nullium dust from their edges inward, {@code share} of the way to the heart. */
+    void crumble(ServerLevel level, double share) {
+        Vec3 c = star.centre();
+        double keep = (1.0 - share) * (HALF + PETAL);
+        for (BlockPos p : List.copyOf(petals.positions())) {
+            if (Math.max(Math.abs(p.getX() + 0.5 - c.x), Math.abs(p.getZ() + 0.5 - c.z)) < keep) continue;
+            petals.undo(level, p);
+            if (Math.floorMod(p.getX() * 7 + p.getZ() * 13, 9) == 0) {
+                level.sendParticles(HollowStarRig.fx(HollowStarRig.P_SHARD), p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 1, 0.3, 0.2, 0.3, 0.02);
+            }
+        }
+    }
+
     /** The Heart Pulse, after every spill: anyone within 8 of the heart is pushed out 6, for 10%. */
     void pulse(ServerLevel level, List<Player> players) {
         Vec3 h = star.heart();
+        BossSound.play(level, h, HollowStarRig.S_HEART_PULSE, 5.0F, 1.0F);
         for (Player p : players) {
             if (p.position().distanceTo(h) <= PULSE_REACH) star.strikes().knock(level, p, PULSE, "pulse", h, 6.0);
         }
@@ -192,6 +240,7 @@ final class HollowHeart {
         petals.undoAll(level);
         rows = 0;
         gaze = 0;
+        secondIn = blaze = 0;
     }
 
     void save(net.minecraft.nbt.CompoundTag tag) {

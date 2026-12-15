@@ -1,6 +1,10 @@
 {
   "values": [
     "#exile_tinkers:sling_stones",
-    "exile_tinkers:throwing_knife"
+    "exile_tinkers:throwing_knife",
+    {
+      "id": "#exile_tinkers:artefacts/throwing_knife",
+      "required": false
+    }
   ]
 }

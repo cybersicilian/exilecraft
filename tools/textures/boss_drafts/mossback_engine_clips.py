@@ -29,6 +29,9 @@ REST_TURN = {"head": 7.0, "plate1": 3.0, "tail": -6.0, "plate5": -3.0}
 FACE = -135.0  # the wheel's turn when curled to look at its target: the gauges forward, a little down
 TAIL_UP = 3 * CURL  # the wheel's turn that stands the tail, and its whistles, on top: how it lies buried
 STACK_DROP = 21.0  # how far the stacks draw down into the tail when it curls
+KNEE = 86.0  # the shin's fold when the legs tuck under: its rest bend is 73, and 180 is through the thigh
+HEART, BELLY, BAND = 0.25, 0.42, 0.7  # curled: the heart's and bellies' size inside the ring, a band's height
+TUCK = (0.05, 0.5)  # the part of the fold over which the legs and the heart draw in
 MOSS = ("moss_head", "moss1", "moss2", "moss3", "moss4", "moss5", "moss_tail")
 
 
@@ -82,14 +85,41 @@ def all_legs(lift: float, swing: float = 0.0, knee: float = 0.0, foot: float = 0
     return leg_pose(lambda leg, s, n: (lift, swing, knee, foot) if only is None or leg in only else (0, 0, 0, 0))
 
 
+def stacks_in(u: float, rise: float = 0.0) -> dict:
+    """The stacks drawn ``u`` of the way down into the tail (``STACK_DROP`` deep at 1), lifted ``rise``. Drawn as a
+    squash onto their foot, not a slide: what would be inside the tail is not there to pass through it (#3096)."""
+    u = min(1.0, max(0.0, u))
+    side = 0.0 if u > 0.995 else 1.0
+    return {"rotation": [0, 0, 0], "position": r3([0, rise, 0]), "scale": r3([side, (1 - u) * side, side])}
+
+
 def folded(u: float) -> dict:
-    """Legs folded flat under the keel, antennae laid back along the shell, stacks drawn down into the tail."""
-    pose = all_legs(75 * u, 0, 110 * u, 20 * u)
+    """Legs folded flat under the keel, antennae laid back along the shell, stacks drawn down into the tail.
+    The knee folds 95, short of laying the shin through its own thigh (#3096); past the half fold the legs, the
+    cogs on their hips and the bellies between the plates draw in (scale), since a closed wheel has no room for them:
+    a woodlouse's legs are out of sight inside the ball."""
+    pose = all_legs(75 * u, 0, KNEE * u, 20 * u)
+    draw, tuck = smooth((u - 0.5) / 0.5), smooth((u - TUCK[0]) / (TUCK[1] - TUCK[0]))
+    if tuck > 0:  # the legs go first: they are in before the fold would carry them through the bands and cogs
+        for leg in legs():
+            pose[f"leg_{leg}"] = {"rotation": pose[f"leg_{leg}"], "scale": r3([1 - tuck] * 3)}
     pose.update({"antenna_l": r3([-170 * u, 0, 0]), "antenna_r": r3([-170 * u, 0, 0]),
                  "antenna_l_tip": r3([20 * u, 0, 0]), "antenna_r_tip": r3([20 * u, 0, 0]),
-                 "stacks": {"rotation": r3([0, 0, 0]), "position": r3([0, -STACK_DROP * u, 0])},
-                 "drill": {"rotation": r3([0, 0, 0]), "position": r3([0, 0, 12 * u])},
-                 "scoop": r3([25 * u, 0, 0])})
+                 "stacks": stacks_in(u),
+                 "drill": {"rotation": [0, 0, 0], "position": [0, 0, 0]},
+                 "scoop": r3([15 * u, 0, 0])})
+    if tuck > 0:
+        pose["heart"] = {"scale": r3([1 - (1 - HEART) * tuck, 1, 1 - (1 - HEART) * tuck])}
+    if draw > 0:
+        # What the ring has no room for where the head meets the tail and on its inside: drawn in as it closes.
+        gone = r3([1 - draw] * 3)
+        pose["scoop"] = {"rotation": pose["scoop"], "scale": gone}
+        pose["drill_mount"] = {"scale": gone}
+        pose["uropods"] = {"scale": gone}
+        for name in ORDER:
+            pose[f"{name}_belly"] = {"scale": r3([1, 1, 1 - (1 - BELLY) * draw])}
+            # the lower band telescopes up under the shell's lip, clear of its neighbours' below the joint line
+            pose[f"{name}_band"] = {"scale": r3([1, 1 - (1 - BAND) * draw, 1])}
     return pose
 
 
@@ -112,20 +142,29 @@ def low_point(geo: dict, pose: dict) -> float:
     return extent(geo, pose)[0]
 
 
+_BODY: dict = {}
+
+
 def extent(geo: dict, pose: dict) -> tuple[float, float]:
-    """The lowest and highest corners of the posed model, model pixels."""
+    """The lowest and highest corners of the posed model, model pixels. A bone the pose scales is measured at that
+    size, and one scaled away to nothing not at all (the legs and stacks a closed wheel has drawn in, #3096)."""
     import numpy as np
-    from geo_preview import affine, rot, transforms
+    from geo_preview import affine, rot
+    from geo_unclip import Body
     full = {k: (v if isinstance(v, dict) else {"rotation": v}) for k, v in pose.items()}
-    at = transforms(geo, full)
+    body = _BODY.get(id(geo)) or _BODY.setdefault(id(geo), Body(geo, set(), 1.0, 0.5))
+    at = body.matrices(full)
     low, high = math.inf, -math.inf
     for b in geo["bones"]:
+        m = at[b["name"]]
+        if abs(np.linalg.det(m[:3, :3])) < 1e-9:
+            continue
         for cb in b.get("cubes", []):
             (x0, y0, z0), (w, h, d) = cb["origin"], cb["size"]
             corners = np.array([[x, y, z, 1.0] for x in (x0, x0 + w) for y in (y0, y0 + h) for z in (z0, z0 + d)]).T
             if "rotation" in cb:
                 corners = affine(cb["pivot"], rot(*cb["rotation"])) @ corners
-            ys = (at[b["name"]] @ corners)[1]
+            ys = (m @ corners)[1]
             low, high = min(low, float(ys.min())), max(high, float(ys.max()))
     return low, high
 

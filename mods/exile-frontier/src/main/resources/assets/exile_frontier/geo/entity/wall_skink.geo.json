@@ -1,0 +1,255 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.wall_skink",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 2.5,
+    "visible_bounds_height": 1.5,
+    "visible_bounds_offset": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        2,
+        -7
+       ],
+       "size": [
+        6,
+        4,
+        14
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      4,
+      -7
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        2,
+        -12
+       ],
+       "size": [
+        6,
+        4,
+        5
+       ],
+       "uv": [
+        40,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "throat",
+     "pivot": [
+      0,
+      2,
+      -9
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        1,
+        -11
+       ],
+       "size": [
+        4,
+        1,
+        4
+       ],
+       "uv": [
+        0,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tail",
+     "pivot": [
+      0,
+      4,
+      7
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        2.5,
+        7
+       ],
+       "size": [
+        3,
+        3,
+        9
+       ],
+       "uv": [
+        16,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "name": "legs",
+     "pivot": [
+      0,
+      3,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        0,
+        -6
+       ],
+       "size": [
+        4,
+        3,
+        2
+       ],
+       "uv": [
+        40,
+        18
+       ]
+      },
+      {
+       "origin": [
+        3,
+        0,
+        -6
+       ],
+       "size": [
+        4,
+        3,
+        2
+       ],
+       "uv": [
+        40,
+        18
+       ]
+      },
+      {
+       "origin": [
+        -7,
+        0,
+        4
+       ],
+       "size": [
+        4,
+        3,
+        2
+       ],
+       "uv": [
+        40,
+        18
+       ]
+      },
+      {
+       "origin": [
+        3,
+        0,
+        4
+       ],
+       "size": [
+        4,
+        3,
+        2
+       ],
+       "uv": [
+        40,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "name": "legs_stump",
+     "pivot": [
+      0,
+      3,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        2,
+        -6
+       ],
+       "size": [
+        1,
+        1,
+        2
+       ],
+       "uv": [
+        52,
+        18
+       ]
+      },
+      {
+       "origin": [
+        3,
+        2,
+        4
+       ],
+       "size": [
+        1,
+        1,
+        2
+       ],
+       "uv": [
+        52,
+        18
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

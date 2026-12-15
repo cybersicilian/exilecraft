@@ -86,6 +86,8 @@ public final class WorkEvents {
         BlockState before = level.getBlockState(pos);
         SkillXpTable.Use use = SkillXpTable.INSTANCE.forUse(before);
         if (use == null) return;
+        // A brushable block pays when the find comes out (BrushFindMixin, #1478), never for a click on it.
+        if (before.getBlock() instanceof net.minecraft.world.level.block.BrushableBlock) return;
         // the click runs after this event; tell() queues the check until the packet that carried it is done
         MinecraftServer server = level.getServer();
         server.tell(new TickTask(server.getTickCount(), () -> {

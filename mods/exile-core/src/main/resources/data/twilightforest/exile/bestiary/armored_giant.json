@@ -2,6 +2,10 @@
   "entity": "twilightforest:armored_giant",
   "kind": "monster",
   "act": 7,
+  "acts": [
+    7,
+    7
+  ],
   "habitat": [
     "twilightforest:giant_house",
     "twilightforest:troll_cave"

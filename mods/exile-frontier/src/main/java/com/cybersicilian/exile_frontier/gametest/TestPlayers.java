@@ -55,6 +55,16 @@ public final class TestPlayers {
             }
         }
 
+        /**
+         * The short teleport ({@code ServerPlayer}'s goes through the connection, and a FakePlayer's handler drops it,
+         * so the player stayed where they stood): recorded and carried out like the long one.
+         */
+        @Override
+        public void teleportTo(double x, double y, double z) {
+            lastTeleport = new Teleport(level().dimension(), new Vec3(x, y, z));
+            moveTo(x, y, z, getYRot(), getXRot());
+        }
+
         @Override
         public boolean hurt(DamageSource source, float amount) {
             hits.add(source);

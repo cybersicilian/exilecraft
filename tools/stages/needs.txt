@@ -220,7 +220,6 @@ requester: autocraft
 printer: network
 uranium: lining
 reactor: uranium
-drill: reactor
 cell: reactor
 airship: starsteel
 archmage: 7:ink beacon
@@ -237,7 +236,6 @@ ender_chest: outer
 shulker: outer
 jar: outer
 enderite: outer
-titanium: 8:drill
 shipyard: titanium
 implant: titanium
 seal: implant
@@ -248,6 +246,7 @@ spatial: orbit 8:network
 moon: orbit
 moon_home: moon
 carbide: moon
+drill: carbide 8:reactor
 factory: spatial
 ward: moon_home
 leviathan: moon

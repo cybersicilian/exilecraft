@@ -1,0 +1,109 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exile_core:block/twine",
+    "fit": "exile_core:block/twine"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.1,
+        3,
+        -0.1
+      ],
+      "to": [
+        16.1,
+        4,
+        16.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            13
+          ],
+          "texture": "#fit"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            13
+          ],
+          "texture": "#fit"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            13
+          ],
+          "texture": "#fit"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            13
+          ],
+          "texture": "#fit"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1,
+        12,
+        -0.1
+      ],
+      "to": [
+        16.1,
+        13,
+        16.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            16,
+            4
+          ],
+          "texture": "#fit"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            16,
+            4
+          ],
+          "texture": "#fit"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            16,
+            4
+          ],
+          "texture": "#fit"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            16,
+            4
+          ],
+          "texture": "#fit"
+        }
+      }
+    }
+  ]
+}

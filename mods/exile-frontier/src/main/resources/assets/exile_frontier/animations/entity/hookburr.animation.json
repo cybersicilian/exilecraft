@@ -1,0 +1,103 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.hookburr.idle": {
+   "animation_length": 1.5,
+   "bones": {
+    "hooks": {
+     "rotation": {
+      "0": [
+       0,
+       6,
+       0
+      ],
+      "0.75": [
+       0,
+       -6,
+       0
+      ],
+      "1.5": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.hookburr.walk": {
+   "animation_length": 0.4,
+   "bones": {
+    "body": {
+     "position": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.2": [
+       0,
+       3,
+       0
+      ],
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.hookburr.bristle": {
+   "animation_length": 0.4,
+   "bones": {
+    "hooks": {
+     "scale": {
+      "0": [
+       1,
+       1,
+       1
+      ],
+      "0.2": [
+       1.4,
+       1.4,
+       1.4
+      ],
+      "0.4": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  },
+  "animation.hookburr.latch": {
+   "animation_length": 0.3,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       0,
+       90,
+       0
+      ],
+      "0.3": [
+       0,
+       180,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

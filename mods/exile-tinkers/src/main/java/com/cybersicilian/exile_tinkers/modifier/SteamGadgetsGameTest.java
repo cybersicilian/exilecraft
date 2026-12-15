@@ -80,14 +80,24 @@ public final class SteamGadgetsGameTest {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void steamJumpThrowsHigher(GameTestHelper helper) {
+    public static void steamJumpKicksOnceAFlight(GameTestHelper helper) {
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
-        ItemStack legs = piece(helper, "leggings", SteamGadgets.JUMP, SteamGadgets.JUMP_MB);
+        ItemStack legs = piece(helper, "leggings", SteamGadgets.JUMP, SteamGadgets.JUMP_MB * 2);
         pig.setItemSlot(EquipmentSlot.LEGS, legs);
-        double before = pig.getDeltaMovement().y;
-        helper.assertTrue(SteamGadgets.boost(pig), "leggings with steam boost the jump");
-        helper.assertTrue(pig.getDeltaMovement().y > before, "the jump is thrown higher");
-        helper.assertTrue(!SteamGadgets.boost(pig), "the burst spent the last steam");
+        pig.setOnGround(true);
+        helper.assertTrue(!SteamGadgets.secondJump(pig), "no second jump from the ground");
+        helper.assertTrue(SteamGadgets.steam(legs) == SteamGadgets.JUMP_MB * 2, "and no steam spent on it");
+        pig.setOnGround(false);
+        pig.fallDistance = 6;
+        helper.assertTrue(SteamGadgets.secondJump(pig), "leggings with steam kick in mid-air");
+        helper.assertTrue(pig.getDeltaMovement().y >= SteamGadgets.SECOND_JUMP, "the kick throws the wearer up");
+        helper.assertTrue(pig.fallDistance == 0, "the fall so far is forgotten");
+        helper.assertTrue(SteamGadgets.steam(legs) == SteamGadgets.JUMP_MB, "for one burst of steam");
+        helper.assertTrue(!SteamGadgets.secondJump(pig), "once a flight");
+        SteamGadgets.landed(pig);
+        helper.assertTrue(SteamGadgets.secondJump(pig), "standing again gives the next flight its kick");
+        SteamGadgets.landed(pig);
+        helper.assertTrue(!SteamGadgets.secondJump(pig), "the last burst spent the steam");
         helper.succeed();
     }
 

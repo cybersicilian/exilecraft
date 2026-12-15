@@ -57,10 +57,26 @@
       "name": "Coward",
       "nodes": [
         {
+          "id": "duck_in",
+          "name": "Duck In",
+          "text": "duck into a barrel, a haystack or tall grass",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch into a haystack or tall grass, or use a barrel."
+        },
+        {
+          "id": "slam_the_door",
+          "name": "Slam the Door",
+          "text": "shut a door behind you at a run",
+          "level": 10,
+          "needs": "",
+          "how": "Run through an open door."
+        },
+        {
           "id": "distraction",
           "name": "Distraction",
           "text": "throw any item and a mob chasing you stops to sniff it",
-          "level": 5,
+          "level": 15,
           "needs": "an item",
           "how": "Throw any item and a mob chasing you stops to sniff it."
         },

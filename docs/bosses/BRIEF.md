@@ -84,7 +84,7 @@ planning pass (one agent per boss); `README.md` is the index and the cross-boss 
 8. **Animations come from the server** as entity events (vanilla's 4 for melee; Frontier's own numbers from 70 on,
    see `Keys.java` on the art branch) or synced data, so every client sees the same tell at the same tick.
 9. **Drops follow the pack's rules.** A core that opens the next tier, a Tinkers material (head, binding or armor,
-   with a trait that is that material's one role), a trophy part, Apotheosis gems, Exile Core coins. No finished
+   with a trait that is that material's one role), a trophy part, Apotheosis gems, money beads named in the boss's own table (a count of one bead, never a worth; Ian, 2026-12-13). No finished
    non-Tinkers weapon or armor.
 10. **Four players, scaled.** Tune for four with on-band gear; say what changes for one and for eight.
 11. **Planning only.** Write only your own plan file. Do not edit code, data or other docs, do not commit, and do

@@ -27,8 +27,8 @@ import org.jetbrains.annotations.Nullable;
  * Leviathan's head rises out of the floor at its anchor's end (100 ticks, unhurt, its intro card stamping its name).
  * One is spent per summon; a repeat takes a new cask.
  *
- * <p>Until the Stall under the Stonewood Barrens and its feed chute land (the hangar's worldgen thread), the cask is
- * rolled anywhere with floor ahead: its anchor is set {@link #AHEADS} blocks before the player (the first with floor),
+ * <p>In the Stall under the Stonewood Barrens it is rolled into the feed chute ({@link FeedChuteBlock},
+ * {@link #callAt}). Away from the Stall (an operator's call, a test) it is rolled anywhere with floor ahead: its anchor is set {@link #AHEADS} blocks before the player (the first with floor),
  * the yard lying back toward them, so the one who rolled it stands near the end of its reach.
  */
 public class GorgingCaskItem extends Item {
@@ -69,9 +69,24 @@ public class GorgingCaskItem extends Item {
             if (anchor != null) break;
         }
         if (anchor == null) return null;
+        return wake(server, player, anchor, player.position(), null);
+    }
+
+    /**
+     * The cask rolled down the Stall's feed chute: the worm rises at its anchor in the east wall, the yard lying west of
+     * it, and the fight is the hangar's (who is in the vault, the spoil, the anchor's slab).
+     */
+    public static @Nullable SapperLeviathanEntity callAt(ServerLevel server, Player player, LeviathanStall stall) {
+        Vec3 anchor = stall.anchor();
+        return wake(server, player, anchor, anchor.add(stall.yardward()), stall);
+    }
+
+    private static @Nullable SapperLeviathanEntity wake(ServerLevel server, Player player, Vec3 anchor, Vec3 toward,
+            @Nullable LeviathanStall stall) {
         SapperLeviathanEntity worm = LeviathanRegistry.SAPPER_LEVIATHAN.get().create(server);
         if (worm == null) return null;
-        worm.chain().anchor(anchor, player.position());
+        worm.chain().anchor(anchor, toward);
+        worm.bind(stall);
         Vec3 rest = worm.chain().rest();
         Vec3 out = worm.chain().out();
         worm.moveTo(rest.x, anchor.y, rest.z, 0.0F, 0.0F);

@@ -35,12 +35,17 @@ public final class FactText {
     }
 
     public static String fill(Said s, Names n) {
-        return Wording.fill(s, slot -> switch (slot) {
+        return Wording.fill(s, slot -> name(slot, n));
+    }
+
+    /** What one slot is filled with. */
+    public static String name(Slot slot, Names n) {
+        return switch (slot) {
             case Slot.Of o -> n.name(o.ref());
             case Slot.When t -> n.when(t.turn());
             case Slot.Named x -> x.name();
             case Slot.Epithet e -> n.epithet(e);
-        });
+        };
     }
 
     // --- each fact's one written sentence -------------------------------------------------------------------------

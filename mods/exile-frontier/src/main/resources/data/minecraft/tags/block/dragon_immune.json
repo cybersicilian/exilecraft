@@ -55,6 +55,12 @@
     "exile_frontier:ziggurat_ward",
     "exile_frontier:glyph_tile",
     "exile_frontier:sinking_sand",
-    "exile_frontier:trial_plate"
+    "exile_frontier:trial_plate",
+    "exile_frontier:tithe_brick",
+    "exile_frontier:tithe_soil",
+    "exile_frontier:tithe_dais",
+    "exile_frontier:tithe_post",
+    "exile_frontier:tithe_grate",
+    "exile_frontier:seal_winch"
   ]
 }

@@ -4,6 +4,7 @@ import { requires } from "../src/core/check.ts";
 import { compile, hasErrors, type Compiled } from "../src/core/compile.ts";
 import type { IrPackage, IrPatch } from "../src/core/ir.ts";
 import { days } from "../src/core/parse.ts";
+import { readVocabulary, VocabularyError } from "../src/core/vocabulary.ts";
 import { realm } from "../src/vocab/realm.ts";
 
 const sample = await Bun.file(new URL("../samples/heirlooms.skald", import.meta.url)).text();
@@ -56,15 +57,15 @@ describe("the sample (docs/quest-script.md)", () => {
     const t = ir.triggers[0];
     const cond = t?.when === null || t === undefined ? undefined : ir.conds[t.when]?.cond;
     expect(cond).toEqual({ $: "All", a: { $: "Fact", id: 2 }, b: { $: "Not", c: { $: "Fact", id: 3 } } });
-    expect(ir.facts[2]).toEqual({ id: 2, words: ["unrest", "town"], cmp: ">=", value: "60" });
+    expect(ir.facts[2]).toEqual({ id: 2, words: ["town.fed", "town"], cmp: "<", value: "600" });
   });
 
   test("the gate opens only on yes: unknown keeps it shut", () => {
     const t = ir.triggers[0];
     const cond = ir.conds[t?.when ?? -1]?.cond;
     if (cond === undefined) throw new Error("no condition");
-    const known = (unrest: "Yes" | "No" | "Dunno", failed: "Yes" | "No" | "Dunno") =>
-      curve["ir:eval"](cond, { $: "Known", id: 2, v: { $: unrest }, rest: { $: "Known", id: 3, v: { $: failed }, rest: { $: "End" } } }).$;
+    const known = (hungry: "Yes" | "No" | "Dunno", players: "Yes" | "No" | "Dunno") =>
+      curve["ir:eval"](cond, { $: "Known", id: 2, v: { $: hungry }, rest: { $: "Known", id: 3, v: { $: players }, rest: { $: "End" } } }).$;
     expect(known("Yes", "No")).toBe("Yes");
     expect(known("Yes", "Yes")).toBe("No");
     expect(known("Yes", "Dunno")).toBe("Dunno");
@@ -128,7 +129,7 @@ describe("checks", () => {
   });
 
   test("a condition that can never be yes is an error", () => {
-    const never = sample.replace("  when harvest_failed town is no\n", "  when harvest_failed town is no\n  when harvest_failed town is yes\n");
+    const never = sample.replace("  when town.player town is no\n", "  when town.player town is no\n  when town.player town is yes\n");
     expect(errors(never)).toEqual(["59: this condition can never be yes, whatever the facts"]);
   });
 
@@ -185,24 +186,134 @@ describe("exile.realm vocabulary (#2391)", () => {
     return body.replace(/\([^)]*\)/g, "").split(",").map((s) => s.trim()).filter((s) => /^[A-Z][A-Z0-9_]*$/.test(s));
   };
 
-  test("verbs, deeds, tones and tenors match the Java enums in libs/exile-rules", async () => {
-    const verbs = (await enumNames("Verb.java", /enum Verb\s*\{([\s\S]*?)\}/)).map((v) => v.toLowerCase());
-    const deeds = await enumNames("Deed.java", /enum Kind\s*\{([\s\S]*?)\}/);
-    const moods = (await enumNames("Mood.java", /enum Mood\s*\{([\s\S]*?)\}/)).map((m) => m.toLowerCase());
-    const tenors = (await enumNames("Tenor.java", /enum Tenor\s*\{([\s\S]*?)\}/)).map((t) => t.toLowerCase());
-    expect([...(realm.verbs ?? [])].sort()).toEqual([...verbs].sort());
-    expect([...(realm.deeds ?? [])].sort()).toEqual([...deeds].sort());
-    expect([...(realm.tones ?? [])].sort()).toEqual([...moods].sort());
-    expect([...(realm.tenors ?? [])].sort()).toEqual([...tenors].sort());
+  test("every table matches the Java enums in libs/exile-rules (the JUnit twin is SkaldVocabularyTest)", async () => {
+    const lower = (names: string[]) => names.map((n) => n.toLowerCase()).sort();
+    const sorted = (names: readonly string[]) => [...names].sort();
+    expect(sorted(realm.verbs.map((v) => v.name))).toEqual(lower(await enumNames("Verb.java", /enum Verb\s*\{([\s\S]*?)\}/)));
+    expect(sorted(realm.deeds)).toEqual((await enumNames("Deed.java", /enum Kind\s*\{([\s\S]*?)\}/)).sort());
+    expect(sorted(realm.roles)).toEqual(lower(await enumNames("Role.java", /enum Role\s*\{([\s\S]*?)\}/)));
+    expect(sorted(realm.tones)).toEqual(lower(await enumNames("Mood.java", /enum Mood\s*\{([\s\S]*?)\}/)));
+    expect(sorted(realm.tenors.map((t) => t.name))).toEqual(lower(await enumNames("Tenor.java", /enum Tenor\s*\{([\s\S]*?)\}/)));
+    expect(sorted(realm.tables["leads"] ?? [])).toEqual((await enumNames("Hook.java", /enum Kind\s*\{([\s\S]*?)\}/)).sort());
+    expect(sorted(realm.ranks)).toEqual((await enumNames("Reward.java", /enum Rank\s*\{([\s\S]*?)\}/)).sort());
+    const rewardTypes = [...(await Bun.file(new URL("Reward.java", rulesDir)).text()).matchAll(/record (\w+)\([^)]*\) implements Reward/g)].map((m) => m[1] ?? "");
+    expect([...new Set(realm.rewards.map((r) => r.type))].sort()).toEqual(rewardTypes.sort());
     expect(realm.deeds).toContain("DEAD_LAID");
     expect(realm.deeds).toContain("SITE_PLUNDERED");
+  });
+
+  test("a role source `lead.<role>` names a declared role, and every sample is clean", () => {
+    for (const source of realm.roleSources.filter((s) => s.startsWith("lead.") && s !== "lead.claim" && s !== "lead.house")) {
+      expect(realm.roles).toContain(source.slice("lead.".length));
+    }
+    expect(build(sample).diagnostics).toEqual([]);
+    expect(build(delve).diagnostics).toEqual([]);
   });
 
   test("rejects unknown verbs, deeds, events and role sources in delve scripts", () => {
     expect(errors(delve.replace("goal talk dead", "goal dance dead"))).toEqual(["25: unknown goal verb `dance`"]);
     expect(errors(delve.replace("deed DEAD_LAID dead place", "deed DEAD_FORGOTTEN dead place"))).toEqual(["26: unknown deed `DEAD_FORGOTTEN`"]);
     expect(errors(delve.replace("on delve.entered", "on delve.vanished"))).toEqual(["4: unknown event `delve.vanished` in quest `restless_dead`"]);
-    expect(errors(delve.replace("role dead    delve.risen", "role dead    delve.ghost"))).toEqual(["4: unknown role source `delve.ghost` for role `dead`"]);
+    expect(errors(delve.replace("role dead   delve.risen", "role dead   delve.ghost"))).toEqual(["4: unknown role source `delve.ghost` for role `dead`"]);
+  });
+});
+
+describe("resolve (#1970): every word a package takes from its vocabulary", () => {
+  test("an event, and the word it takes", () => {
+    expect(errors(sample.replace("on lead HEIRLOOM_LOST", "on lead HEIRLOOM_MISLAID"))).toEqual([
+      "4: `HEIRLOOM_MISLAID` is none of the leads event `lead` takes, in quest `lost_heirloom`",
+    ]);
+    expect(errors(sample.replace("on lead HEIRLOOM_LOST", "on lead"))).toEqual(["4: event `lead` takes one of its leads after it in quest `lost_heirloom`"]);
+    expect(errors(sample.replace("on season.turn", "on season.turn early"))).toEqual([
+      "58: event `season.turn` takes no word after it, found `early` in trigger `bad_harvest`",
+    ]);
+    expect(errors(sample.replace("on season.turn", "on harvest.home"))).toEqual(["58: unknown event `harvest.home` in trigger `bad_harvest`"]);
+  });
+
+  test("a cue kind", () => {
+    expect(errors(sample.replace("cue letter patron", "cue telegram patron"))).toEqual([
+      "12: unknown cue `telegram`; a cue is one of: letter, talk, rumour, journal, scene, pin, sound",
+    ]);
+    expect(errors(sample.replace("cue rumour town rumour.bad_harvest town", "cue rumour town"))).toEqual(["62: write `cue rumour <to> <text key> [roles...]`"]);
+  });
+
+  test("a deed and its arguments", () => {
+    expect(errors(sample.replace("deed ARTIFACT_KEPT prize", "deed ARTIFACT_SOLD prize"))).toEqual(["27: unknown deed `ARTIFACT_SOLD`"]);
+    expect(errors(sample.replace("deed ARTIFACT_KEPT prize", "deed ARTIFACT_KEPT"))).toEqual(["27: write `deed ARTIFACT_KEPT <subject> [object]`"]);
+  });
+
+  test("a reward word's arguments and a title's rank", () => {
+    expect(errors(sample.replace("      heirloom prize\n", "      heirloom\n"))[0]).toStartWith("28: expected `heirloom <args...>");
+    expect(errors(sample.replace("      heirloom prize\n", "      heirloom prize patron\n"))).toEqual(["28: write `heirloom <ref>`, found `heirloom prize patron`"]);
+    expect(errors(sample.replace("title CHAMPION patron.house\n    road keep", "title EMPEROR patron.house\n    road keep"))).toEqual([
+      "24: `EMPEROR` is no rank; `title` takes one of: FRIEND, WARDEN, CHAMPION, ENVOY, REEVE, LEAD",
+    ]);
+    expect(errors(sample.replace("      heirloom prize\n", "      place place\n"))).toEqual([]);
+  });
+
+  test("a tone and a tenor", () => {
+    const toned = (line: string) => sample.replace("quest lost_heirloom on lead HEIRLOOM_LOST\n", `quest lost_heirloom on lead HEIRLOOM_LOST\n${line}\n`);
+    expect(errors(toned("  tone jolly"))).toEqual(["4: unknown tone `jolly` in quest `lost_heirloom`"]);
+    expect(errors(toned("  tenor spite"))[0]).toBe("4: unknown tenor `spite` in quest `lost_heirloom`");
+  });
+
+  test("a fact word, its subjects, and how it answers", () => {
+    expect(errors(sample.replace("when town.fed town < 600", "when unrest town >= 60"))).toEqual(["59: unknown fact `unrest`"]);
+    expect(errors(sample.replace("when town.fed town < 600", "when town.fed < 600"))).toEqual(["59: write `town.fed <town>`, found `town.fed`"]);
+    expect(errors(sample.replace("when town.fed town < 600", "when town.fed town"))).toEqual(["59: `town.fed` is a number: compare it, as `town.fed <town> >= 10`"]);
+    expect(errors(sample.replace("when town.fed town < 600", "when town.fed town < plenty"))).toEqual(["59: `town.fed` is compared with a whole number, not `plenty`"]);
+    expect(errors(sample.replace("when town.player town is no", "when town.player town = 1"))).toEqual([
+      "59: `town.player` answers yes or no: write `town.player <town>` or `town.player <town> is no`",
+    ]);
+  });
+});
+
+describe("the IR files the Java codec reads (#1970, SkaldIrTest)", () => {
+  test("are what `skald build` writes for the samples today", async () => {
+    for (const [source, name] of [[sample, "heirlooms"], [delve, "delve"], [patchText, "frostmarch.patch"]] as const) {
+      const built = `${JSON.stringify(build(source).ir, null, 2)}\n`;
+      expect(await Bun.file(new URL(`../samples/${name}.ir.json`, import.meta.url)).text()).toBe(built);
+    }
+  });
+});
+
+describe("the vocabulary file (#1970)", () => {
+  const file = async (): Promise<Record<string, unknown>> => JSON.parse(await Bun.file(new URL("../vocab/exile.realm.json", import.meta.url)).text());
+
+  test("reads into the tables the compiler resolves against", async () => {
+    const v = readVocabulary(await file(), { tag_gate: () => null });
+    expect(v.name).toBe("exile.realm");
+    expect(v.events.find((e) => e.name === "lead")?.takes).toBe("leads");
+    expect(v.rewards.find((r) => r.word === "title")?.args).toEqual(["rank", "ref"]);
+    expect(v.facts.find((f) => f.name === "town.fed")).toEqual({ name: "town.fed", subjects: ["town"], answer: "number" });
+  });
+
+  test("a bad file is refused with what is wrong", async () => {
+    const bad = async (change: (v: Record<string, unknown>) => void): Promise<string> => {
+      const v = await file();
+      change(v);
+      try {
+        readVocabulary(v, { tag_gate: () => null });
+      } catch (e) {
+        if (e instanceof VocabularyError) return e.message;
+        throw e;
+      }
+      return "read";
+    };
+    expect(await bad((v) => void (v["schema"] = "skald.vocabulary/9"))).toBe("a vocabulary's `schema` is `skald.vocabulary/0`");
+    expect(await bad((v) => void delete v["deeds"])).toBe("vocabulary `exile.realm` needs a list `deeds`");
+    expect(await bad((v) => void (v["deeds"] as string[]).push("ARTIFACT_KEPT"))).toBe("deed `ARTIFACT_KEPT` is declared twice");
+    expect(await bad((v) => void delete v["leads"])).toBe("vocabulary `exile.realm` needs a list `leads`");
+    expect(await bad((v) => void (v["facts"] as object[]).push({ name: "cast", subjects: ["role"], answer: "yesno" }))).toBe(
+      "`cast` is the language's own fact; a vocabulary cannot declare it",
+    );
+    expect(await bad((v) => void (v["facts"] as object[]).push({ name: "moon.full", subjects: [], answer: "gate", rule: "moon" }))).toBe(
+      "gate fact `moon.full` names rule `moon`, which the host does not supply",
+    );
+    expect(await bad((v) => void (v["tenors"] as object[]).push({ name: "spite", tones: ["sour"] }))).toBe("tenor `spite` names tone `sour`, which is not declared");
+    expect(await bad((v) => void (v["rewards"] as object[]).push({ word: "xp", type: "Xp", args: ["amount"] }))).toBe(
+      "reward `xp`: an argument is `ref` or `rank`, not `amount`",
+    );
   });
 });
 

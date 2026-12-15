@@ -1,0 +1,12 @@
+{
+ "cog_wheel": {
+  "material": "wood"
+ },
+ "cog_hub": {
+  "material": "andesite"
+ },
+ "cog_moss": {
+  "material": "foliage",
+  "cracks": "none"
+ }
+}

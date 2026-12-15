@@ -87,6 +87,14 @@ your inventory; CelesTech's own implants are fitted and removed at CelesTech's i
 back or sides to read the whole body (`Cue.read`). Nothing fitted there: the empty knock (`Why.EMPTY`). Recipe: sticks,
 a silver ingot (silver: mirrors and wards) and a glass pane; placeholder look (spruce and an iron plate) until #2071.
 
+**Worn on the body** (#2967): fitted implants show on the player model in third person and to other players
+(`implant/ImplantSync` sends each player's fitted implants by part to everyone who sees them; `implant/client/
+ImplantWornLayer` draws them). Each shows as its own item at a fifth of an item's size, just off the skin: an optic
+over an eye (then the other eye, then the temples), a core on the chest (then lower, then the back), a servo down the
+outside of its arm or leg; up to four per part. CelesTech's implants show too, on the part their zone sits in (an arm
+or leg implant on both sides). They sit under worn armour, so a covered part hides them. The item is the stand-in
+look until implants have worn models.
+
 Typed, the same two acts: `/exile implant list`, `/exile implant remove <part> [slot]` (slots count from 1; omitted =
 the last); both share `ImplantCommand.entries` and `takeOut` with the mirror. Messages are `exile_core.implant.*` lang
 keys. Settings: `config/exile_core-implants.toml` (`strength_floor`, `base_slots`, `frame_slots`,
@@ -119,6 +127,7 @@ it applies without a held item. No Oritech ids are shipped yet, because no augme
 ## Left
 
 - Oritech augment adapter (above), if Oritech's augments ever come back (they are cut: DESIGN-CALLS late-tech 4).
-- Worn-on-body rendering (#2967), and the mirror's real art; the mirror itself is in, not yet tried in a dev client.
+- Worn models of the implants' own and the mirror's real art (#2071); the mirror and the worn layer are in, neither
+  yet tried in a dev client.
 - Talent-like effects (an implant granting a perk/verb).
 - The GameTest uses a `FakePlayer`: `makeMockServerPlayerInLevel()` throws on login with First Aid on the classpath.

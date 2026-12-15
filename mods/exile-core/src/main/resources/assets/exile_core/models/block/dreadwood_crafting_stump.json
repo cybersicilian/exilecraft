@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "iceandfire:block/dreadwood_log",
+    "end": "iceandfire:block/dreadwood_log_top"
+  }
+}

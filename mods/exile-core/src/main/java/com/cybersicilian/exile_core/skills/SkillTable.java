@@ -278,7 +278,10 @@ public final class SkillTable {
         }
     }
 
-    /** {@code data/<ns>/exile/feats/*.json}: {@code {"feats": [{"id", "name", "text"}]}}. */
+    /**
+     * {@code data/<ns>/exile/feats/*.json}: {@code {"feats": [{"id", "name", "text"}]}}. A feat that carries
+     * {@code "deferred"} (why it is not in play yet) is left out: {@code feats/written.json}.
+     */
     public static final class FeatList extends SimpleJsonResourceReloadListener {
         private FeatList() { super(new Gson(), "exile/feats"); }
 
@@ -290,6 +293,7 @@ public final class SkillTable {
                 try {
                     for (JsonElement e : json.getAsJsonObject().getAsJsonArray("feats")) {
                         JsonObject f = e.getAsJsonObject();
+                        if (f.has("deferred")) continue;   // written, its verb not in code yet: never offered (#2232)
                         String id = f.get("id").getAsString();
                         boolean knack = f.has("knack") && f.get("knack").getAsBoolean();
                         (knack ? KNACK_MAP : FEAT_MAP).put(id, new Feats.Feat(id, f.get("name").getAsString(), f.get("text").getAsString(), knack));

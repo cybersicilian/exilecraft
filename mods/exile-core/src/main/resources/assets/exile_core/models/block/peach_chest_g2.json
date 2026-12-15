@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/peach_side",
     "top": "exile_core:block/crate/peach_top",
+    "boards": "exile_core:block/store/peach_boards",
     "fit": "minecraft:block/copper_block"
   }
 }

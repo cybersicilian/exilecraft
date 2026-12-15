@@ -7,7 +7,6 @@ import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -53,8 +52,8 @@ public final class Jewelry {
             "jewel_build", b -> b.persistent(JewelBuild.CODEC).networkSynchronized(JewelBuild.STREAM));
 
     /** On a {@link #SETTING} part clamped in the vise: the single cut Apotheosis gem set inside it before assembly. */
-    public static final Supplier<DataComponentType<ItemStack>> SET_GEM = COMPONENTS.registerComponentType(
-            "set_gem", b -> b.persistent(ItemStack.SINGLE_ITEM_CODEC).networkSynchronized(ItemStack.STREAM_CODEC));
+    public static final Supplier<DataComponentType<SetGem>> SET_GEM = COMPONENTS.registerComponentType(
+            "set_gem", b -> b.persistent(SetGem.CODEC).networkSynchronized(SetGem.STREAM));
 
     private Jewelry() {}
 

@@ -312,7 +312,7 @@ def choreo() -> dict:
 # strike, so the haft stays upright beside her head and chops down out in front; on the crutch, leaning out to her
 # right, and back as well while the arm is forward, so the haft clears her head as the arm swings and plants and her
 # legs and coat as it swings back (#2072).
-STRIKE_SCYTHE = [180, 0, 0]
+STRIKE_SCYTHE = [180, 0, 8]  # leant 8 degrees off the forearm it lies along, so its fittings clear the cuff (#2161)
 CRUTCH_SCYTHE = {"back": [0, 0, 15], "forward": [-15, 0, 26]}
 CRUTCH_YAW = 40.0  # degrees the crutch arm is turned out to her right, so its folded hand passes wide of her mask
 

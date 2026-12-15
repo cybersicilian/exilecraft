@@ -48,10 +48,26 @@
       "name": "Mender",
       "nodes": [
         {
+          "id": "laying_on",
+          "name": "Laying On",
+          "text": "hold an ally still under your hands and they mend slowly, with no spell and no focus",
+          "level": 5,
+          "needs": "empty hands",
+          "how": "Hold use on an ally who is standing still."
+        },
+        {
+          "id": "bedside_watch",
+          "name": "Bedside Watch",
+          "text": "sit by an ally who is resting and they heal as if in a better bed",
+          "level": 10,
+          "needs": "",
+          "how": "Sit within two blocks of a sleeping or resting ally."
+        },
+        {
           "id": "radiance",
           "name": "Radiance",
           "text": "bolts that hit a foe mend allies near it",
-          "level": 5,
+          "level": 15,
           "needs": "a bolt spell",
           "how": "Hit a foe with a bolt and allies near it mend."
         },
@@ -94,10 +110,26 @@
       "name": "Aegis",
       "nodes": [
         {
+          "id": "chalk_line",
+          "name": "Chalk Line",
+          "text": "draw a chalk line that crawling things will not cross: spiders, silverfish and their kind",
+          "level": 5,
+          "needs": "chalk",
+          "how": "Use chalk along the ground."
+        },
+        {
+          "id": "keepsake",
+          "name": "Keepsake",
+          "text": "give an ally a keepsake; if they fall while they carry it, you know at once, and which way",
+          "level": 10,
+          "needs": "any small item to give",
+          "how": "Crouch and give an item to an ally."
+        },
+        {
           "id": "aegis_ward",
           "name": "Aegis Ward",
           "text": "shield an ally's limb against its next hit",
-          "level": 5,
+          "level": 15,
           "needs": "a ward spell",
           "how": "Ward an ally's limb to take its next hit."
         },
@@ -140,10 +172,26 @@
       "name": "Surgeon",
       "nodes": [
         {
+          "id": "clean_the_wound",
+          "name": "Clean the Wound",
+          "text": "wash a wound with clean water or spirits and it cannot fester",
+          "level": 5,
+          "needs": "clean water or spirits",
+          "how": "Use clean water or spirits on a wounded limb."
+        },
+        {
+          "id": "shoulder_carry",
+          "name": "Shoulder Carry",
+          "text": "lift a downed ally onto your shoulders and carry them out",
+          "level": 10,
+          "needs": "empty hands",
+          "how": "Crouch and use both empty hands on a downed ally."
+        },
+        {
           "id": "tourniquet",
           "name": "Tourniquet",
           "text": "stop a limb's bleeding yourself",
-          "level": 5,
+          "level": 15,
           "needs": "bandage",
           "how": "Use a bandage on a bleeding limb of your own."
         },

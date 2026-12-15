@@ -8,11 +8,14 @@ import com.cybersicilian.exile.rules.artifact.ArtifactProfile;
 import com.cybersicilian.exile.rules.artifact.ArtifactRequest;
 import com.cybersicilian.exile_core.artefact.Artefacts;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.jewel.Jewelry;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
+import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -70,7 +73,7 @@ public final class ArtifactAdapterGameTest {
                 new ArtifactRequest(77L, Optional.of(ArtifactForm.RING), 4, "Sera", "Greymantle", -210, List.of()), ArtifactMaterials.all());
         ArtifactProfile profile = ArtifactProfile.of(ring);
 
-        ItemStack adapted = Artefacts.adaptArtifact(new ItemStack(Items.GOLD_NUGGET), profile, h.getLevel().getRandom());
+        ItemStack adapted = Artefacts.adaptArtifact(accessory(h, Jewelry.RING.get()), profile, h.getLevel().getRandom());
         h.assertTrue(AffixHelper.hasAffixes(adapted), "adapted heirloom ring carries Apotheosis affixes");
         h.assertTrue(AffixHelper.getAffixes(adapted).size() == 2,
                 "adapted heirloom ring carries exactly two accessory affixes, got " + AffixHelper.getAffixes(adapted).size());
@@ -84,10 +87,23 @@ public final class ArtifactAdapterGameTest {
                 new ArtifactRequest(123L, Optional.of(ArtifactForm.CROWN), 5, "Vael", "Alder", -150, List.of()), ArtifactMaterials.all());
         ArtifactProfile profile = ArtifactProfile.of(crown);
 
-        ItemStack adapted = Artefacts.adaptArtifact(new ItemStack(Items.GOLDEN_HELMET), profile, h.getLevel().getRandom());
+        ItemStack adapted = Artefacts.adaptArtifact(accessory(h, Jewelry.CIRCLET.get()), profile, h.getLevel().getRandom());
         h.assertTrue(AffixHelper.hasAffixes(adapted), "adapted heirloom crown carries its passive affix");
         h.assertTrue(AffixHelper.getAffixes(adapted).size() == 1,
                 "adapted heirloom crown carries one passive affix, got " + AffixHelper.getAffixes(adapted).size());
         h.succeed();
+    }
+
+    /**
+     * A base the accessory affixes can sit on. In the pack the base is {@code exile_legends:heirloom}, which is in
+     * {@code #exile_tinkers:accessories}; Legends is not on this run, so one of this mod's own jewels stands in. The
+     * tests used a gold nugget and a golden helmet, which are no accessory: the affixes list only the
+     * {@code exile_tinkers:accessory} category, and Apotheosis reads an item's affixes through that filter, so on those
+     * bases it read none (GameTest first run, 2026-12-14).
+     */
+    private static ItemStack accessory(GameTestHelper h, Item item) {
+        ItemStack base = new ItemStack(item);
+        h.assertTrue(!LootCategory.forItem(base).isNone(), "the base is an accessory to Apotheosis: " + base);
+        return base;
     }
 }

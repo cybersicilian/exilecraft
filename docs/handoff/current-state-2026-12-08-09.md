@@ -38,3 +38,8 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 
 - Ascent doorway (#48, #291), written unbuilt 2026-12-09: `AscentDoorway` opens a 1x2 wall portal at the landing's Ascent gate when the Descent floor opens or on load (migration), restores the gate without the bridge. Needs a compile and a client check; `SeeThroughPortals.get()` is still empty, so nothing opens until a bridge exists.
 
+
+
+## Moved from HANDOFF.md Current state on 2026-12-12
+
+**8 and 9 December, what is true now:** `main` carries a large amount of code landed **unbuilt and unbooted** under the monolith rule; every play check is a line on [#2489](https://github.com/cybersicilian/exilecraft/issues/2489). The entries (mods audit, room types, Exile Portals, startup window, perf passes, beam processing, transmission towers, no spawners, fish in planned water, Ascent doorway and more) are in [docs/handoff/current-state-2026-12-08-09.md](docs/handoff/current-state-2026-12-08-09.md).

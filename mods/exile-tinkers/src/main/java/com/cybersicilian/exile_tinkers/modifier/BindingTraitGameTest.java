@@ -94,7 +94,9 @@ public final class BindingTraitGameTest {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath("tconstruct", "pickaxe");
         helper.assertTrue(BuiltInRegistries.ITEM.get(id) instanceof IModifiable, "Tinkers' pickaxe");
         return ToolBuildHandler.buildItemFromMaterials((IModifiable) BuiltInRegistries.ITEM.get(id),
-                new MaterialNBT(List.of(variant("tconstruct:iron"), variant("tconstruct:wood"), variant(binding))));
+                // a flint head: an iron one rusts in the water the wet test stands in and wears twice as fast
+                // (chem/ToolCorrosion, #982), which would hide what the binding does
+                new MaterialNBT(List.of(variant("tconstruct:flint"), variant("tconstruct:wood"), variant(binding))));
     }
 
     private static MaterialVariant variant(String id) {

@@ -6427,11 +6427,8 @@
     },
     {
       "id": "create_connected:crank_wheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:creative_fluid_vessel",
@@ -6863,11 +6860,8 @@
     },
     {
       "id": "create_connected:large_crank_wheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:light_blue_fan_dyeing_catalyst",
@@ -14339,6 +14333,14 @@
       "id": "exile_core:bench_vise",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:carbide_drill_head",
+      "act": 9,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:drawing_bench",

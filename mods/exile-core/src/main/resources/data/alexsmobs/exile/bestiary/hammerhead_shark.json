@@ -2,6 +2,10 @@
   "entity": "alexsmobs:hammerhead_shark",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "level": 300,
   "habitat": [
     "#c:is_ocean"

@@ -32,6 +32,8 @@ export interface Beat extends At {
 export interface Road extends At {
   name: string;
   tenors: string[];
+  /** `when <condition>`: the road is offered only where it is yes (a road with none is always offered). */
+  when: CondAst | null;
   steps: Step[];
 }
 
@@ -45,6 +47,8 @@ export interface Quest extends At {
   on: string[];
   tones: string[];
   tenors: string[];
+  /** `variant of <quest>`: this quest knowingly shares another's flow and roads (V10). */
+  variantOf: string | null;
   cast: Role[];
   beats: Beat[];
   choose: (At & { roads: Road[] }) | null;

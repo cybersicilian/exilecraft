@@ -81,7 +81,8 @@ public final class RecordShelves {
         for (String p : o.get("text").getAsString().split("\n\n")) if (!p.isBlank() && pages.size() < 60) pages.add(p.trim());
         if (pages.isEmpty()) pages.add(o.get("title").getAsString());
         return new Definition(id(o.get("id").getAsString()), kind, o.get("title").getAsString(),
-                o.get("author").getAsString(), o.get("act").getAsInt(), List.copyOf(pages), null, null, "");
+                o.get("author").getAsString(), o.get("act").getAsInt(), List.copyOf(pages), null, null,
+                o.has("tongue") ? o.get("tongue").getAsString() : "");   // the Grove's tally is in Urun (#3462)
     }
 
     /** The book's id as a resource location: a family name the id can't hold becomes underscores. */

@@ -98,6 +98,37 @@ public final class PollutionGameTest {
      * carries), and charcoal smoke is soot and carbon dioxide with no sulphur. The chunk's air and mix are put back.
      */
     /**
+     * A grow room's crops take carbon dioxide only (#3120): taking it leaves the chunk's soot where it was, the air is
+     * less by what was taken, and no more is taken than the air holds. The chunk's air and mix are put back.
+     */
+    @GameTest(template = "empty")
+    public static void takingCarbonDioxideLeavesTheSoot(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        long chunk = ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4);
+        PollutionData data = PollutionData.get(level);
+        Map<Long, Double> saved = new HashMap<>(data.air());
+        Map<Compound, Map<Long, Double>> savedMix = copy(data.mix());
+        data.set(Map.of());
+        data.setMix(Map.of());
+        data.add(chunk, 100, Mix.of(Map.of(Compound.CARBON_DIOXIDE, 1.0, Compound.SOOT, 1.0)));
+        double first = PollutionService.INSTANCE.take(level, at, Compound.CARBON_DIOXIDE, 10);
+        double carbon = PollutionService.INSTANCE.compoundAt(level, at, Compound.CARBON_DIOXIDE);
+        double soot = PollutionService.INSTANCE.compoundAt(level, at, Compound.SOOT);
+        double air = data.at(chunk);
+        double rest = PollutionService.INSTANCE.take(level, at, Compound.CARBON_DIOXIDE, 500);
+        double after = data.at(chunk);
+        data.set(saved);
+        data.setMix(savedMix);
+        helper.assertTrue(Math.abs(first - 10) < 1e-6, "ten were asked for and ten taken (" + first + ")");
+        helper.assertTrue(Math.abs(carbon - 40) < 1e-6 && Math.abs(soot - 50) < 1e-6 && Math.abs(air - 90) < 1e-6,
+                "carbon dioxide 40, soot 50, air 90 (was " + carbon + ", " + soot + ", " + air + ")");
+        helper.assertTrue(Math.abs(rest - 40) < 1e-6 && Math.abs(after - 50) < 1e-6,
+                "only what the air holds is taken, and the soot stays (" + rest + ", " + after + ")");
+        helper.succeed();
+    }
+
+    /**
      * Crops read the soot in the air, not the whole of it (#2639): heavy air that is all sulphur dioxide leaves crops at
      * full pace, and the same air as soot slows them to the curve's floor. The chunk's air and mix are put back.
      */

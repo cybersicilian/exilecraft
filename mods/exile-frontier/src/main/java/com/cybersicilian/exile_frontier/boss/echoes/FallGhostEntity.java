@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.boss.echoes;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -18,9 +20,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /**
  * The Remembered Fall's ghost (docs/bosses/21-echoes.md § The Remembered Fall; #3111): the planner, three seconds ahead.
  * {@link FallFight} moves it and has it act; the star replays it 60 ticks later. It never hurts and cannot be struck.
- * Drawn see-through ({@code client/FallGhostRenderer}); never saved.
+ * Drawn see-through ({@code client/FallGhostRenderer}); never saved. Its {@link #look} is how it is drawn: 0 the ghost,
+ * 1 Dissonant's fainter ghost edged in violet that leads the Second Memory, 2 the half-solid ghost that follows it and
+ * strikes at half.
  */
 public class FallGhostEntity extends Entity implements GeoEntity {
+    private static final EntityDataAccessor<Integer> LOOK = SynchedEntityData.defineId(FallGhostEntity.class, EntityDataSerializers.INT);
+
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     public FallGhostEntity(EntityType<? extends FallGhostEntity> type, Level level) {
@@ -39,6 +45,14 @@ public class FallGhostEntity extends Entity implements GeoEntity {
         triggerAnim("action", clip);
     }
 
+    void look(int look) {
+        entityData.set(LOOK, look);
+    }
+
+    public int look() {
+        return entityData.get(LOOK);
+    }
+
     @Override
     public boolean hurt(DamageSource source, float amount) {
         return false;
@@ -51,6 +65,7 @@ public class FallGhostEntity extends Entity implements GeoEntity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(LOOK, 0);
     }
 
     @Override

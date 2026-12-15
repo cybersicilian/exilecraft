@@ -49,6 +49,42 @@ public final class ForgeHeatGameTest {
         helper.succeed();
     }
 
+    /**
+     * #2851: a glowing piece (550 °C and up) burns a hand that holds it without tongs in the other; tongs hold it
+     * safely, and a cold or merely warm piece burns nobody.
+     */
+    @GameTest(template = "empty")
+    public static void hotMetalBurnsABareHandNotTongs(GameTestHelper helper) {
+        long now = helper.getLevel().getGameTime();
+        ItemStack tongs = new ItemStack(Forge.TONGS.get());
+        if (!Tongs.holds(tongs)) {
+            helper.fail("exile_tinkers:tongs is not in #exile_tinkers:forging/tongs");
+        }
+        ItemStack glowing = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:steel_ingot")));
+        Heat.set(glowing, 900, now, 0);
+        if (!Tongs.burns(glowing, ItemStack.EMPTY, now)) {
+            helper.fail("a 900 °C ingot did not burn a bare hand");
+        }
+        if (!Tongs.burns(glowing, new ItemStack(net.minecraft.world.item.Items.STICK), now)) {
+            helper.fail("a stick in the other hand held a 900 °C ingot safely");
+        }
+        if (Tongs.burns(glowing, tongs, now)) {
+            helper.fail("a 900 °C ingot burned a hand with tongs in the other");
+        }
+        ItemStack warm = glowing.copy();
+        Heat.set(warm, WorkpieceBlock.GLOW_AT - 100, now, 0);
+        if (Tongs.burns(warm, ItemStack.EMPTY, now)) {
+            helper.fail("an ingot below glowing heat burned a bare hand");
+        }
+        if (Tongs.burns(new ItemStack(net.minecraft.world.item.Items.IRON_INGOT), ItemStack.EMPTY, now)) {
+            helper.fail("a cold ingot burned a bare hand");
+        }
+        if (Tongs.burns(tongs, ItemStack.EMPTY, now)) {
+            helper.fail("the tongs themselves burned a bare hand");
+        }
+        helper.succeed();
+    }
+
     private static void expect(GameTestHelper helper, BlockPos at, BlockState state, Optional<HeatLevel> heat) {
         expect(helper, at, state, heat, -1);
     }

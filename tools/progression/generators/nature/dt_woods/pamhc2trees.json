@@ -583,7 +583,7 @@
   },
   "files": {
     "assets/exile_core/blockstates/dragonfruit_fruit.json": {
-      "_comment": "PLACEHOLDER art (#2521): drawn by tools/textures/orchard_placeholders.py until the HC2 orchard's own art lands (#2770)",
+      "_comment": "Art drawn by tools/textures/block_faces.py (block_drafts/orchard_vines, #2770)",
       "multipart": [
         {
           "when": {

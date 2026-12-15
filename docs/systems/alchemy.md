@@ -25,7 +25,7 @@ and play check; the rest waits on Antigravity, art, or one call by Ian.
 
 | # | Outcome | Status |
 | --- | --- | --- |
-| 1 | Every roster effect has a verb with a reader in code (no `custom: true` effect without a consumer) | All but gilt oil (#86 left it open). Ian's call, #2928 |
+| 1 | Every roster effect has a verb with a reader in code (no `custom: true` effect without a consumer) | Done. Gilt oil's reader landed uncompiled (#2928, Ian's call of 2026-12-11: "Mint coin from kills"): a gilt-oiled hit gilds the creature for ten seconds, and a gilded kill drops its coin again, half as much again per grade (`OilVerbs.onDrops`) |
 | 2 | Every ingredient is its own item or a real species (no vanilla stand-ins), with a sprite | Items landed (#3030, 0197750b). Final sprites wait on art after Dec 15 (plan-100 Art row) |
 | 3 | Maps and roads are consistent: `alchemy_map/build.py --check` and `alchemy_lang.py` pass; `alchemy_walks.py` passes on each new ingredient file | Pass 2026-12-11. The map check had 46 ungrouped ingredients; they were grouped in 0c471a7c. Run over every table, `alchemy_walks.py` lists 1419 one-use shortcuts from the first roster (the audit is written for new files) and four far-element reagents crossing a curdle, noted on #3225 |
 | 4 | The apothecary ladder is whole: bench tiers, the great cauldron formed tier 4, and steeping | Code landed (9fb55bdf, e8a48fdd). GameTests written: `GreatCauldronGameTest`, and `SteepingGameTest` (added 2026-12-11). Formed model: art, #3210 |
@@ -46,9 +46,6 @@ python3 tools/advancements/gen.py && python3 tools/advancements/walk.py --quiet
 
 ## Waiting on
 
-- **Ian's call:** #2928, gilt oil's verb. Either gilt-coated kills drop extra coin, which DESIGN-CALLS (#86) says goes
-  against the spirit of "coins can't be made", or the oil is recast with another verb. If recast, the lane's
-  suggestion is that a gilt-coated kill drops one more of the creature's own loot: more from kills, but no coin minted.
 - **Ian's build:** #2489 and #3091 (compile; run `GreatCauldronGameTest`, `SteepingGameTest` and the alchemy GameTests;
   play a brew from pot to bench).
 - **Antigravity:** #1819, #2922, #3225, #3310.

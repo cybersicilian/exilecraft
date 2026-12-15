@@ -24,7 +24,7 @@
     "exile_core:sketching_kit",
     "minetorio:*_tool",
     "minetorio:deconstruction_planner",
-    "candlelight:note_paper",
+    "exile_core:dedupe/candlelight/note_paper",
     "candlelight:letter_open",
     "sereneseasons:calendar",
     "tide:lunar_calendar"

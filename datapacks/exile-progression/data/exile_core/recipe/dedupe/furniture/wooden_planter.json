@@ -1,0 +1,27 @@
+{
+  "_comment": "#2231: replaces furniture:wooden_planter, which took the same items as another mod's recipe. Now a deeper box: the shallow one stays Supplementaries' flower box (worldgen places it).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "furniture"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C C",
+    "CBC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "B": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "furniture:wooden_planter"
+  }
+}

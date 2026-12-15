@@ -1,0 +1,22 @@
+{
+  "_comment": "#2231: replaces bloomingnature:sand, which took the same items as another mod's recipe. Now two sand for four: three stay Immersive Weathering's sand layer (sandstorms pile it).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bloomingnature"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:sand"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "bloomingnature:sand"
+  }
+}

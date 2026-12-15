@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "tide=0,shellfish=false": {
+      "model": "exile_wilderness:block/tidewater_bare"
+    },
+    "tide=0,shellfish=true": {
+      "model": "exile_wilderness:block/tidewater_holes"
+    },
+    "tide=1,shellfish=true": {
+      "model": "exile_wilderness:block/tidewater_mid"
+    },
+    "tide=1,shellfish=false": {
+      "model": "exile_wilderness:block/tidewater_mid"
+    },
+    "tide=2,shellfish=true": {
+      "model": "exile_wilderness:block/tidewater_high"
+    },
+    "tide=2,shellfish=false": {
+      "model": "exile_wilderness:block/tidewater_high"
+    }
+  }
+}

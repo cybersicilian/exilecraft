@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:savanna",
+    "minecraft:windswept_hills",
+    {
+      "id": "exile_wilderness:heathmoor",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gorse_common",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hedgerow_country",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hay_meads",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:wildflower_sward",
+      "required": false
+    }
+  ]
+}

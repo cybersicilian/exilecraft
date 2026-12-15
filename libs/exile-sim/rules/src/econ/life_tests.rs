@@ -126,7 +126,7 @@ fn dawn_keeps_each_goods_share_met_for_the_game() {
     advance(&mut w, 9_000 + SLICE);
     assert!(w.places[0].tally.met.is_empty(), "no full day yet");
     assert_eq!(w.places[0].tally.today["fuel"], [1.0, 0.0], "asked a unit of fuel and got none");
-    advance(&mut w, DAY_TICKS);
+    advance(&mut w, DAY_TICKS + SLICE); // the slice that starts at the second dawn closes the first day's tally
     let t = &w.places[0].tally;
     assert_eq!(t.met.get("fuel"), Some(&0.0), "no fuel in town: none of it met (#2862)");
     assert!(t.met["ale"] > 0.5, "plenty of ale and coin for it");

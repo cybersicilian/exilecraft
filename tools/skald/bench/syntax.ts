@@ -10,7 +10,7 @@ import { realm } from "../src/vocab/realm.ts";
 import { readSexpr, toJson, toSexpr } from "./forms.ts";
 
 const dir = new URL("../samples/", import.meta.url);
-const rewards = new Set(realm.rewards);
+const rewards = new Set(realm.rewards.map((r) => r.word));
 const text = await Bun.file(new URL("heirlooms.skald", dir)).text();
 const ast = parseLines(readLines(text), rewards);
 

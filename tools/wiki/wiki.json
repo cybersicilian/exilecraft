@@ -895,7 +895,7 @@
         "diamond"
       ],
       "about_heading": "Getting coins",
-      "about": "<p>There is one coin per metal: <b>copper</b>, <b>silver</b>, <b>gold</b> coins and the <b>diamond chip</b>, each worth more than the last. Coins can't be crafted (no recipe or cast makes them): they come from loot chests, mob drops, trading with townsfolk and bounties. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a coin pile.</p><p>Create Deco's copper, iron and gold coins were merged into the copper, silver and gold coins; its other coins and coin stacks are cut.</p>"
+      "about": "<p>Money is four gems sealed in glass beads: the <b>garnet</b>, <b>topaz</b>, <b>sapphire</b> and <b>diamond</b> bead, 100 of each worth one of the next. Beads can't be crafted (no recipe or cast makes them): they come from loot chests, trading with townsfolk and bounties, every hostile mob you kill yourself drops some, and a boss pays a fixed count. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a bead pile.</p><p>Create Deco's copper, iron and gold coins were merged into the garnet, topaz and sapphire beads; its other coins and coin stacks are cut.</p>"
     }
   ],
   "chart_sources": {

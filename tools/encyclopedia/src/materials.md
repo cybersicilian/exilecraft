@@ -41,7 +41,7 @@ Each ore block is a mineral, and its tooltip shows the formula. Processing frees
 | Tin | Cassiterite SnO₂ | 1 | Sn | Bronze, bell metal, solder. Not placed yet: proposed in river gravel and granite |
 | Redstone | Cinnabar HgS | 1 | Redstone dust; roasting frees mercury (toxic) | The wiring carrier |
 | Gold | Native gold, Au with some Ag | 2 | Au, Ag | Contacts, electrum, rose gold |
-| Lead | Galena PbS | 2 | Pb, S; refining over bone ash yields silver | Not placed yet. The only silver source besides gold, so it backs the Act 2 silver coin |
+| Lead | Galena PbS | 2 | Pb, S; refining over bone ash yields silver | Not placed yet. The only silver source besides gold, so it is the Act 2 source of silver (money is gem beads, not metal coins) |
 | Amethyst | Amethyst, SiO₂ with Fe | 2 |  | Amethyst bronze, optics. From geodes |
 | Lapis | Lazurite, a sodium aluminosilicate with sulfur | 3 | Na, S; the pigment ultramarine | The first multiblock lenses |
 | Nether quartz | SiO₂ | 4 | Si, once Act 7 can reduce it | Glass, AE2, silicon |
@@ -99,7 +99,7 @@ Every row is a Tinkers material. "Made in" is the first machine that can make it
 | Rose gold | Cu with Au | 2 | Fire | Create mixer | Bindings; luck on drops | Soft |
 | Electrum | Au with Ag (1 : 1) | 2 | Fire | Create mixer | Contacts and Resonance parts; conductive | Soft |
 | Lead | Pb | 2 | Fire | Furnace | Heavy heads with knockback; later, shielding | Soft, no temper |
-| Silver | Ag | 2 | Fire | Refining galena and gold | Heads that bane undead; the silver coin | Folds with copper into mokume-gane |
+| Silver | Ag | 2 | Fire | Refining galena and gold | Heads that bane undead | Folds with copper into mokume-gane |
 | Bronze | Cu₃Sn (3 : 1) | 3 | Fire | Create mixer | Tough heads and armor; doesn't corrode | Work-hardens |
 | Verdigris alloy | Cu with Verdigris | 3 | Fire | The Mossback Engine's drop, then mixing | Grows back durability in sunlight | Soft |
 | Amethyst bronze | Cu with amethyst grit | 3 | Fire | Create mixer | Kept from Tinkers; crystal-edged heads | Work-hardens |

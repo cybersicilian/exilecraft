@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "side": "minecraft:block/bookshelf",
-    "end": "minecraft:block/oak_planks"
+    "side": "exile_legends:block/census_board_side",
+    "end": "exile_legends:block/census_board_end"
   }
 }

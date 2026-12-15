@@ -27,6 +27,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
@@ -176,7 +177,9 @@ public final class ThrumChamberBlocks {
         public static final BooleanProperty LIT = BooleanProperty.create("lit");
         public static final BooleanProperty WICK = BooleanProperty.create("wick");
         static final int BURN = 300, REGROW = 400;
-        private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 12.0, 13.0);
+        /** The censer's model (models/block/smoke_pot.json, #2656): a foot and stem under a wide lipped bowl. */
+        private static final VoxelShape SHAPE = Shapes.or(Block.box(4.0, 0.0, 4.0, 12.0, 5.0, 12.0),
+                Block.box(0.0, 5.0, 0.0, 16.0, 12.0, 16.0));
 
         public SmokePot(Properties properties) {
             super(properties);

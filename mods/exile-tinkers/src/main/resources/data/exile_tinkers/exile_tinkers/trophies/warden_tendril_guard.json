@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "boss": "minecraft:warden",
+  "part": "tconstruct:large_plate",
+  "material": "exile_tinkers:tendril_guard",
+  "trait": "exile_tinkers:afterring",
+  "archetype": "melee",
+  "rung": 6
+}

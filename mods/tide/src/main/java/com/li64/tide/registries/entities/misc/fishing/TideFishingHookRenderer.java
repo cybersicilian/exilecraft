@@ -29,6 +29,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import com.li64.tide.Tide;
+import com.li64.tide.client.FightCues;
 import com.li64.tide.compat.ForeignRods;
 import org.jetbrains.annotations.NotNull;
 
@@ -81,7 +82,11 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
         Player player = hookEntity.getPlayerOwner();
         if (player == null) return;
 
+        // Exilecraft fork (FORK.md, change 21): a fish being fought runs the bobber from side to side and under.
+        Vec3 pull = FightCues.pull(hookEntity, player, partialTick);
+
         poseStack.pushPose();
+        poseStack.translate(pull.x, pull.y, pull.z);
         poseStack.pushPose();
 
         poseStack.translate((1f / 16f) / 2f, 0, (1f / 16f) / 2f);
@@ -98,18 +103,18 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
 
         poseStack.popPose();
 
-        renderConnectingString(hookEntity, partialTick, poseStack, buffer, player);
+        renderConnectingString(hookEntity, partialTick, poseStack, buffer, player, pull);
 
         poseStack.popPose();
 
         super.render(hookEntity, entityYaw, partialTick, poseStack, buffer, packedLight);
     }
 
-    private void renderConnectingString(TideFishingHook hookEntity, float partialTick, PoseStack poseStack, MultiBufferSource buffer, Player player) {
+    private void renderConnectingString(TideFishingHook hookEntity, float partialTick, PoseStack poseStack, MultiBufferSource buffer, Player player, Vec3 pull) {
         float f = player.getAttackAnim(partialTick);
         float f1 = Mth.sin(Mth.sqrt(f) * (float) Math.PI);
         Vec3 vec3 = this.getPlayerHandPos(player, f1, partialTick);
-        Vec3 vec31 = hookEntity.getPosition(partialTick).add(0.0, 0.25, 0.0);
+        Vec3 vec31 = hookEntity.getPosition(partialTick).add(0.0, 0.25, 0.0).add(pull); // the line ends where the bobber is drawn
         float f2 = (float)(vec3.x - vec31.x);
         float f3 = (float)(vec3.y - vec31.y);
         float f4 = (float)(vec3.z - vec31.z);

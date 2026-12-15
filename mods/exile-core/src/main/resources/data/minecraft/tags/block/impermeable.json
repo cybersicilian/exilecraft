@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_core:sapphire_glass"
+    "exile_core:sapphire_glass",
+    "exile_core:lead_glass"
   ]
 }

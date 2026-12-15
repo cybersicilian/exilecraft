@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.realm.model.Ids;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -13,6 +15,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /** Data-driven artifact material table tests (#3288). */
 class ArtifactMaterialsTest {
@@ -72,6 +75,22 @@ class ArtifactMaterialsTest {
             assertTrue(lib.get(ArtifactForm.CROWN).contains("crown/setting/sunbronze"));
         } finally {
             ArtifactMaterials.reset();
+        }
+    }
+
+    /** In game the checked-in file is not beside the run folder; the table comes from the exile_legends jar instead. */
+    @Test
+    void theTableLoadsFromTheClasspathWhereTheModJarCarriesIt(@TempDir Path root) throws Exception {
+        Assumptions.assumeTrue(Files.isRegularFile(PACK_DATA), "pack materials.json beside exile-rules");
+        Path res = root.resolve(ArtifactMaterials.PACK_RESOURCE);
+        Files.createDirectories(res.getParent());
+        Files.copy(PACK_DATA, res);
+        try (URLClassLoader jar = new URLClassLoader(new URL[] {root.toUri().toURL()}, null)) {
+            assertEquals(ArtifactMaterials.load(PACK_DATA),
+                    ArtifactMaterials.loadResource(jar, ArtifactMaterials.PACK_RESOURCE));
+        }
+        try (URLClassLoader empty = new URLClassLoader(new URL[0], null)) {
+            assertEquals(List.of(), ArtifactMaterials.loadResource(empty, ArtifactMaterials.PACK_RESOURCE));
         }
     }
 }

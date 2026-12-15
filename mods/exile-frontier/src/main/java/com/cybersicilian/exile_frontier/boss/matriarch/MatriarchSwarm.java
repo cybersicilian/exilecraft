@@ -7,6 +7,7 @@ import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity.Leg;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Act;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -18,6 +19,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
@@ -43,6 +45,11 @@ import org.jetbrains.annotations.Nullable;
  *   ring and a rising, discordant chord, and a line is drawn from every splinter to the ring. The ring follows them
  *   until {@link #LOCK} ticks before it lands; then the splinters fly their lines, cutting whoever stands on one, and
  *   she reforms in the ring.</li>
+ *   <li>Phase three (Dissonant, {@link MatriarchDiscord}): on her web she strikes up a <b>harp run</b>
+ *   ({@link MatriarchStrands#harp}); every reform is a <b>reform burst</b>, a low ring of light at her feet through the
+ *   reform and then {@link #BURST_SHARDS} shards flying out flat at knee height, {@link MatriarchShard#BURST_REACH}
+ *   blocks (stand behind a ridge, beyond their reach, or jump them); and every shatter-run leaves a <b>brood
+ *   trail</b>, {@link #TRAIL} splinterlings dropped along its path, up to her brood's cap.</li>
  *   <li>On the floor with someone at her fangs, her bite; otherwise her brood. Her pounce, venom and web are phase
  *   one's (Ian, 2026-12-03: the swarm's own moves plus her bite), so the shatter turns the fight into a new one.</li>
  * </ul>
@@ -66,6 +73,10 @@ final class MatriarchSwarm {
     static final double RING = 1.25, WALL_HEIGHT = 3.0, WALL_REACH = 16.0;
     /** 30% in the ring, 10% on a line. */
     static final float RING_DAMAGE = 8.5F, LINE_DAMAGE = 2.8F;
+    /** Phase three: the reform burst's shards, their speed (blocks a tick) and its ring; splinterlings a run leaves. */
+    static final int BURST_SHARDS = 16, TRAIL = 2;
+    static final float BURST_SPEED = 0.8F;
+    static final double BURST_RING = 2.0, KNEE = 0.5;
     /** A run to the floor rather than to another strand, when she could take either. */
     private static final float FLOOR_CHANCE = 0.3F;
 
@@ -104,6 +115,7 @@ final class MatriarchSwarm {
             attacks.bite(target);
             return true;
         }
+        if (mode == Mode.RIDE && attacks.strands().harp(now)) return true; // phase three: the web plays itself
         float roll = her.getRandom().nextFloat();
         if (roll < 0.25F && now >= convergeAt && admit(target, now, CONVERGE_TELL)) {
             converge(target);
@@ -222,6 +234,7 @@ final class MatriarchSwarm {
         if (head < total) return;
         run = null;
         for (int i : r.along()) fray(level, i);
+        if (her.phase() >= 3) trail(level, r.path());
         if (r.strand() >= 0 && web.whole(r.strand())) {
             her.reform(r.strand(), r.at());
         } else {
@@ -243,10 +256,47 @@ final class MatriarchSwarm {
     private void reformed(ServerLevel level, boolean shove) {
         her.act(Act.REFORM);
         exposedUntil = her.tickCount + EXPOSED;
-        her.windUp(REFORM, null, () -> { });
+        if (her.phase() >= 3) { // the reform burst: a low ring of light at her feet, then the shards
+            Vec3 feet = new Vec3(her.getX(), MatriarchWeb.ground(level, her.position()), her.getZ());
+            her.windUp(REFORM, new GroundMark(feet, BURST_RING, FX.get("glint")), () -> reformBurst(level, feet));
+        } else {
+            her.windUp(REFORM, null, () -> { });
+        }
         Vec3 body = her.position().add(0, her.getBbHeight() * 0.5, 0);
         level.playSound(null, body.x, body.y, body.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F, 1.2F);
         if (shove) strike(level, body, SHOVE_RING, SHOVE_DAMAGE, 0.8);
+    }
+
+    /** The reform burst: a ring of shards flying out flat from {@code feet} at knee height. */
+    private void reformBurst(ServerLevel level, Vec3 feet) {
+        if (!her.isAlive()) return;
+        double turn = her.getRandom().nextDouble() * Math.PI * 2.0;
+        for (int i = 0; i < BURST_SHARDS; i++) {
+            double a = turn + i * Math.PI * 2.0 / BURST_SHARDS;
+            MatriarchShard shard = new MatriarchShard(level, her).burst(BURST_SPEED);
+            shard.setPos(feet.x + Math.cos(a) * 0.6, feet.y + KNEE, feet.z + Math.sin(a) * 0.6);
+            shard.shoot(Math.cos(a), 0.0, Math.sin(a), BURST_SPEED, 0.0F);
+            level.addFreshEntity(shard);
+        }
+        level.sendParticles(FX.get("glint"), feet.x, feet.y + KNEE, feet.z, 20, BURST_RING * 0.5, 0.1, BURST_RING * 0.5, 0.05);
+        level.playSound(null, feet.x, feet.y, feet.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 3.0F, 0.8F);
+    }
+
+    /** The brood trail: splinterlings dropped along a run's path, a third and two thirds of the way, to her cap. */
+    private void trail(ServerLevel level, GroundPath path) {
+        int room = Math.max(0, MatriarchStrikes.BROOD_CAP - EggSac.broodNear(level, her.position()));
+        Player near = level.getNearestPlayer(her, 32.0);
+        for (int i = 0; i < Math.min(TRAIL, room); i++) {
+            Vec3 at = path.at(path.length() * (i + 1) / (TRAIL + 1.0));
+            SplinterlingEntity s = FrontierRegistries.SPLINTERLING.get().create(level);
+            if (s == null) continue;
+            float yaw = her.getRandom().nextFloat() * 360.0F;
+            s.moveTo(at.x, MatriarchWeb.ground(level, at) + 0.1, at.z, yaw, 0.0F);
+            s.finalizeSpawn(level, level.getCurrentDifficultyAt(s.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+            if (near != null && !near.isCreative() && !near.isSpectator()) s.setTarget(near);
+            level.addFreshEntity(s);
+            level.sendParticles(FX.get("shard"), at.x, at.y, at.z, 6, 0.2, 0.2, 0.2, 0.05);
+        }
     }
 
     private void burst(ServerLevel level, Vec3 at) {

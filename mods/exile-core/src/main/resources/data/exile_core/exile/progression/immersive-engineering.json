@@ -1074,8 +1074,10 @@
     },
     {
       "id": "immersiveengineering:deepslate_ore_silver",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "keep",
+      "skill": "mining",
+      "level": 10
     },
     {
       "id": "immersiveengineering:deepslate_ore_uranium",
@@ -1787,8 +1789,10 @@
     },
     {
       "id": "immersiveengineering:ore_silver",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "keep",
+      "skill": "mining",
+      "level": 10
     },
     {
       "id": "immersiveengineering:ore_uranium",
@@ -1954,7 +1958,8 @@
     {
       "id": "immersiveengineering:raw_block_silver",
       "act": 2,
-      "change": "merge"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "immersiveengineering:raw_block_uranium",
@@ -1974,7 +1979,7 @@
     {
       "id": "immersiveengineering:raw_silver",
       "act": 2,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "immersiveengineering:raw_uranium",

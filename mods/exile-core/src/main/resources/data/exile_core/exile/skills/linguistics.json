@@ -47,10 +47,26 @@
       "name": "Philology",
       "nodes": [
         {
+          "id": "phrasebook",
+          "name": "Phrasebook",
+          "text": "write down the phrases you hear, and an ally who carries the book can greet and thank in that tongue",
+          "level": 5,
+          "needs": "a book and quill",
+          "how": "Use a book and quill while a foreign speaker talks; hand the book on."
+        },
+        {
+          "id": "point_and_name",
+          "name": "Point and Name",
+          "text": "point at a thing and a foreign speaker tells you its word",
+          "level": 10,
+          "needs": "",
+          "how": "Look at an item or block and use an empty hand on the speaker."
+        },
+        {
           "id": "good_ear",
           "name": "Good Ear",
           "text": "a speech bubble in a foreign tongue names the tongue",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a speech bubble in a foreign tongue names the tongue."
         },

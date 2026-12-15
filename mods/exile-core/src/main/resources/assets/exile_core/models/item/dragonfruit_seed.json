@@ -1,6 +1,6 @@
 {
   "parent": "dynamictrees:item/standard_seed",
   "textures": {
-    "layer0": "pamhc2trees:block/dragonfruit_sapling"
+    "layer0": "exile_core:item/dragonfruit_seed"
   }
 }

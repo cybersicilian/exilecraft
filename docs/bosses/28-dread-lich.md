@@ -201,7 +201,29 @@ skeletons from the two open graves nearest the players (cap six, tagged with the
 draws its dead back in. Their blows on him count for nothing, and all of them go when the staff breaks, he falls or the
 court resets. Dissonant's Borrowed Lids: the lid shut last opens itself as a dissolve begins, and that grave is the one
 he settles on. With eight or more players a second grave lights at the dissolve's end. `DreadLichGameTest` covers both
-dissolve outcomes. Left, with the Hollow counter's open reading: [#3201](https://github.com/cybersicilian/exilecraft/issues/3201).
+dissolve outcomes.
+
+**Built, slice 3 (2026-12-13, [#3201](https://github.com/cybersicilian/exilecraft/issues/3201), not yet compiled).**
+- **The Sepulchre** is a template (`tools/structures/sepulchre.py`, structure `exile_frontier:sepulchre`): a sunken
+  court 41 by 41 and 12 high, nine lidded graves, eight headstones, the lectern on the north side and a stair through
+  the south wall. It stands in snowy and taiga biomes until the Dread Land has its own.
+- **The lids move** (`GraveLidBlock`, four stages you can see): a use, a thrown item or a block set in its place shuts
+  one. The slide is 10 ticks in the Register, 30 from the Roll, 20 with eight players. `GraveSet` reads the court's own
+  lids and digs nothing there; called by an egg anywhere else it still digs pits and lids them.
+- **The Sexton's Register** is found in Ice and Fire's mausoleum chests (one in four) and laid open on the
+  **lectern** (`SextonsLecternBlock`, `Sepulchre.call`). The book stays there through a reset; a kill spends it.
+- **Wraiths are entities** (`DreadWraithEntity`): one per lid in the Roll Call, 1% each on reaching him, drawn back
+  in by its lid.
+- **Drops:** the Register, shut (core), 3 to 6 Gravewax, the Sexton's Hood, 9 to 18 topaz beads, and Interred in Dissonant
+  (`loot_table/entities/dread_lich.json`, `boss_shares`, a bestiary page). **Hush** and **Interred** are built in
+  Exile Tinkers; Gravewax is a Tinkers material (head and binding, tier 4, #3455) and its part sprites wait on the
+  part-sprite generator.
+- **His own sound events** (`entity.dread_lich.*`, twenty, vanilla stand-ins), each lid creaking at its own pitch.
+- He re-forms beside a grave's mouth and is lifted out of a pit, so an open grave never holds him.
+- A third GameTest, `pushedLidSlidesShut`.
+
+Stand-ins: the lid, lectern and item textures are vanilla's, the wraith is cold wisps, and the floor is deepslate tile
+(dread stone is Ice and Fire's). The Hollow counter keeps its provisional reading until Ian rules on it.
 
 ## Open questions
 

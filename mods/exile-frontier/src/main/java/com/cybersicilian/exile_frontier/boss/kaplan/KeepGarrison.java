@@ -38,6 +38,11 @@ public final class KeepGarrison {
             () -> EntityType.Builder.<CollierEntity>of(CollierEntity::new, MobCategory.MONSTER).sized(0.6F, 1.8F)
                     .fireImmune().clientTrackingRange(8).build(ExileFrontier.MOD_ID + ":collier"));
 
+    /** A Bailey clamp's heart (#1942): a linked weak point of Kaplan's fight, at each mound's crown. */
+    public static final DeferredHolder<EntityType<?>, EntityType<BaileyClamp>> BAILEY_CLAMP = ENTITIES.register("bailey_clamp",
+            () -> EntityType.Builder.<BaileyClamp>of(BaileyClamp::new, MobCategory.MISC).sized(BaileyClamp.SIZE, BaileyClamp.SIZE)
+                    .fireImmune().clientTrackingRange(8).updateInterval(20).build(ExileFrontier.MOD_ID + ":bailey_clamp"));
+
     /** The Core, where the keep stands at the centre. */
     static final ResourceKey<Level> CORE =
             ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("exile_wilderness", "core"));
@@ -66,6 +71,9 @@ public final class KeepGarrison {
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(COLLIER.get(), CollierEntity.attributes().build()));
         NeoForge.EVENT_BUS.addListener(KeepGarrison::onServerTick);
+        NeoForge.EVENT_BUS.addListener(KeepSeat::onServerTick); // the keep seats him before the throne (#1942)
+        NeoForge.EVENT_BUS.addListener(KaplanChar::onPlace); // blocks placed on his floor char (#1942)
+        NeoForge.EVENT_BUS.addListener(KaplanChar::onBreak);
     }
 
     /** Whether {@code player} has come in through the keep's gate, in the collier's level. */
@@ -91,7 +99,8 @@ public final class KeepGarrison {
                 continue; // no keep here, or someone would see them come out
             }
             BlockPos clamp = new BlockPos(c[0], 0, c[1]);
-            int working = level.getEntitiesOfClass(CollierEntity.class, new AABB(clamp).inflate(CollierEntity.WORK_RANGE + 4.0)).size();
+            int working = level.getEntitiesOfClass(CollierEntity.class, new AABB(clamp).inflate(CollierEntity.WORK_RANGE + 4.0),
+                    collier -> collier.job() == CollierEntity.Job.GARRISON).size();
             for (int i = working; i < PER_CLAMP; i++) {
                 int side = i % 2 == 0 ? 1 : -1;
                 stationAt(level, clamp, clamp.offset(side * STAND_OFF, 0, 0));

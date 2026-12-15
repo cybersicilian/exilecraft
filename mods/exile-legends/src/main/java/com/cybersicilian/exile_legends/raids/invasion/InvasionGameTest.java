@@ -2,10 +2,13 @@ package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -19,6 +22,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -73,24 +77,68 @@ public final class InvasionGameTest {
         helper.succeed();
     }
 
-    /** Found a town, begin the Hollowed Muster, cut every wave down as it comes; victory sets the flag. */
-    @GameTest(template = "empty", timeoutTicks = 1200)
+    /**
+     * Sets the ground round {@code center} ticking out past the muster ring and runs {@code then} once all of it does:
+     * a wave musters only on ticking ground, and the runner force-loads no more than the one-block template's own
+     * chunks. What earlier tests left standing there is taken away first; each of these tests is alone in its batch.
+     */
+    private static void onTickingGround(GameTestHelper helper, int reach, Runnable then) {
+        BlockPos center = new BlockPos(1, 2, 1);
+        Arena.whenLoaded(helper, center.offset(-reach, -2, -reach), center.offset(reach, 2, reach), () -> {
+            Arena.clear(helper, center, reach);
+            then.run();
+        });
+    }
+
+    /** Sets {@code state} at {@code p}, keeping what stood there for {@link #putBack}. */
+    private static void put(ServerLevel level, Map<BlockPos, BlockState> was, BlockPos p, BlockState state) {
+        was.putIfAbsent(p.immutable(), level.getBlockState(p));
+        level.setBlockAndUpdate(p, state);
+    }
+
+    /**
+     * Puts back what a sea test changed. The tests stand six blocks apart and nothing is cleared between batches, so
+     * a sea or a boom left behind lies across the next sea test's shore: its landings are then all under water or
+     * behind the last test's boom (the Wreckers' landings, 2026-12-14).
+     */
+    private static void putBack(ServerLevel level, Map<BlockPos, BlockState> was) {
+        was.forEach(level::setBlockAndUpdate);
+    }
+
+    /** The sea: everything 20 or more blocks east of the centre, out past the muster ring. */
+    private static void sea(ServerLevel level, Map<BlockPos, BlockState> was, BlockPos center) {
+        for (int dx = 20; dx <= InvasionSpawner.MUSTER + 8; dx++) {
+            for (int dz = -InvasionSpawner.MUSTER - 8; dz <= InvasionSpawner.MUSTER + 8; dz++) {
+                BlockPos top = InvasionSpawner.surface(level, center.offset(dx, 0, dz));
+                put(level, was, top.below(), Blocks.WATER.defaultBlockState());
+            }
+        }
+    }
+
+    /**
+     * Found a town, begin the Hollowed Muster, cut every wave down as it comes; victory sets the flag. Alone in its
+     * batch: there is one invasion at a time ({@link InvasionData#active}), and any other test that begins or clears
+     * one while this runs ends it ("still under way", 2026-12-14). Each group comes scaled for the players watching the
+     * town ({@link InvasionPlan#count}), and players other tests left logged in count.
+     */
+    @GameTest(template = "empty", batch = "exile_legends_muster_won", timeoutTicks = 1200)
     public static void aMusterFoughtToTheEndIsWon(GameTestHelper helper) {
+        onTickingGround(helper, InvasionSpawner.MUSTER + 16, () -> musterWon(helper));
+    }
+
+    private static void musterWon(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Optional<InvasionDefinition> def = InvasionDefinitions.INSTANCE.get(MUSTER);
         if (def.isEmpty()) throw new net.minecraft.gametest.framework.GameTestAssertException("the Hollowed Muster should load from data");
         BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
-        int radius = InvasionSpawner.MUSTER + 16;
-        for (int dx = -radius; dx <= radius; dx += 16) {
-            for (int dz = -radius; dz <= radius; dz += 16) {
-                level.setChunkForced((center.getX() + dx) >> 4, (center.getZ() + dz) >> 4, true);
-            }
-        }
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, center, "Testwick");
         double safety = town.settlement.safety;
         InvasionData data = InvasionData.get(level.getServer());
         data.active = null;
         data.herald = null;
+        data.records.remove(InvasionRecord.key(MUSTER, town.settlement.id));
+        FoundryData.get(level.getServer()).clearFlag(def.get().victoryFlag());
+        int players = Math.max(1, InvasionManager.watchers(level, center).size());
         Optional<Component> problem = InvasionManager.begin(level.getServer(), data, def.get(), town,
                 ChronicleData.day(level.getServer()), 0.0);
         if (problem.isPresent()) throw new net.minecraft.gametest.framework.GameTestAssertException(problem.get().getString());
@@ -115,99 +163,103 @@ public final class InvasionGameTest {
             int expected = 0;
             for (InvasionDefinition.Wave w : def.get().waves()) {
                 for (InvasionDefinition.Group g : w.groups()) {
-                    if (EntityType.byString(g.entity()).isPresent()) expected += g.count();
+                    if (EntityType.byString(g.entity()).isPresent()) expected += InvasionPlan.count(g.count(), players);
                 }
             }
-            if (killed[0] != expected) helper.fail("killed " + killed[0] + " invaders, the waves send " + expected);
+            if (killed[0] != expected) {
+                helper.fail("killed " + killed[0] + " invaders, the waves send " + expected + " with " + players + " watching");
+            }
             if (town.settlement.safety <= safety) helper.fail("victory should raise the town's safety");
             if (!data.lastEnded.containsKey(MUSTER)) helper.fail("the end day should be kept for the cooldown");
+            SettlementData.get(level.getServer()).forget(town.settlement.id);
         });
     }
 
     /** #1240: from the water, a wave musters on the side with open water out there; by land, on the side it was sent. */
     // Roofless: a roofed test's barrier ceiling is the top of every column it covers (#1985, #1995).
-    @GameTest(template = "empty", skyAccess = true)
+    @GameTest(template = "empty", batch = "exile_legends_sea_side", skyAccess = true)
     public static void aMusterFromTheWaterRisesOnTheSeaSide(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
-        for (int dx = -64; dx <= 64; dx += 16) {
-            for (int dz = -64; dz <= 64; dz += 16) level.setChunkForced((center.getX() + dx) >> 4, (center.getZ() + dz) >> 4, true);
-        }
-        BlockPos east = InvasionSpawner.surface(level, center.east(InvasionSpawner.MUSTER));
-        for (int dx = -3; dx <= 3; dx++) {
-            for (int dz = -3; dz <= 3; dz++) level.setBlockAndUpdate(east.offset(dx, -1, dz), Blocks.WATER.defaultBlockState());
-        }
-        double west = Math.PI;
-        if (Math.abs(InvasionSpawner.waterSide(level, center, west).orElse(-1)) > 1e-6) helper.fail("the sea lies east");
-        BlockPos at = InvasionSpawner.muster(level, center, west, true).orElseThrow();
-        if (at.getX() <= center.getX()) helper.fail("a wave from the water should muster east, on the sea");
-        BlockPos land = InvasionSpawner.muster(level, center, west, false).orElseThrow();
-        if (land.getX() >= center.getX()) helper.fail("a wave by land comes from the side it was sent");
-        helper.succeed();
+        onTickingGround(helper, 64, () -> {
+            ServerLevel level = helper.getLevel();
+            BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
+            Map<BlockPos, BlockState> was = new LinkedHashMap<>();
+            try {
+                BlockPos east = InvasionSpawner.surface(level, center.east(InvasionSpawner.MUSTER));
+                for (int dx = -3; dx <= 3; dx++) {
+                    for (int dz = -3; dz <= 3; dz++) put(level, was, east.offset(dx, -1, dz), Blocks.WATER.defaultBlockState());
+                }
+                double west = Math.PI;
+                if (Math.abs(InvasionSpawner.waterSide(level, center, west).orElse(-1)) > 1e-6) helper.fail("the sea lies east");
+                BlockPos at = InvasionSpawner.muster(level, center, west, true).orElseThrow();
+                if (at.getX() <= center.getX()) helper.fail("a wave from the water should muster east, on the sea");
+                BlockPos land = InvasionSpawner.muster(level, center, west, false).orElseThrow();
+                if (land.getX() >= center.getX()) helper.fail("a wave by land comes from the side it was sent");
+            } finally {
+                putBack(level, was);
+            }
+            helper.succeed();
+        });
     }
 
     /** #1172: the Wreckers' landers come ashore at many points along the shore, each on dry ground at the water's edge. */
     // Roofless: a roofed test's barrier ceiling is the top of every column it covers (#1985, #1995).
-    @GameTest(template = "empty", skyAccess = true)
+    @GameTest(template = "empty", batch = "exile_legends_wreckers_shore", skyAccess = true)
     public static void wreckersComeAshoreAlongTheWholeShore(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
-        for (int dx = -64; dx <= 64; dx += 16) {
-            for (int dz = -64; dz <= 64; dz += 16) level.setChunkForced((center.getX() + dx) >> 4, (center.getZ() + dz) >> 4, true);
-        }
-        // The sea: everything 20 or more blocks east of the centre.
-        for (int dx = 20; dx <= InvasionSpawner.MUSTER + 8; dx++) {
-            for (int dz = -InvasionSpawner.MUSTER - 8; dz <= InvasionSpawner.MUSTER + 8; dz++) {
-                BlockPos top = InvasionSpawner.surface(level, center.offset(dx, 0, dz));
-                level.setBlockAndUpdate(top.below(), Blocks.WATER.defaultBlockState());
+        onTickingGround(helper, 64, () -> {
+            ServerLevel level = helper.getLevel();
+            BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
+            Map<BlockPos, BlockState> was = new LinkedHashMap<>();
+            try {
+                sea(level, was, center);
+                List<BlockPos> landings = InvasionSpawner.landings(level, center);
+                if (landings.stream().distinct().count() < 3) helper.fail("landers should come ashore at several points, got " + landings);
+                for (BlockPos p : landings) {
+                    if (p.getX() <= center.getX()) helper.fail("a landing on the land side: " + p);
+                    if (!level.getFluidState(p.below()).isEmpty()) helper.fail("a landing in the water: " + p);
+                    if (!level.getFluidState(InvasionSpawner.surface(level, p.east()).below()).is(net.minecraft.tags.FluidTags.WATER)) {
+                        helper.fail("a landing away from the water's edge: " + p);
+                    }
+                }
+            } finally {
+                putBack(level, was);
             }
-        }
-        List<BlockPos> landings = InvasionSpawner.landings(level, center);
-        if (landings.stream().distinct().count() < 3) helper.fail("landers should come ashore at several points, got " + landings);
-        for (BlockPos p : landings) {
-            if (p.getX() <= center.getX()) helper.fail("a landing on the land side: " + p);
-            if (!level.getFluidState(p.below()).isEmpty()) helper.fail("a landing in the water: " + p);
-            if (!level.getFluidState(InvasionSpawner.surface(level, p.east()).below()).is(net.minecraft.tags.FluidTags.WATER)) {
-                helper.fail("a landing away from the water's edge: " + p);
-            }
-        }
-        helper.succeed();
+            helper.succeed();
+        });
     }
 
     /**
      * #1295: a harbour boom (a line of waterlogged chains, {@code #exile_legends:harbour_booms}) across the water closes
      * every landing behind it; boom half the harbour and the Wreckers land only on the open half.
      */
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "exile_legends_harbour_boom")
     public static void aBoomAcrossTheWaterClosesTheLandingsBehindIt(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
-        for (int dx = -64; dx <= 64; dx += 16) {
-            for (int dz = -64; dz <= 64; dz += 16) level.setChunkForced((center.getX() + dx) >> 4, (center.getZ() + dz) >> 4, true);
-        }
-        for (int dx = 20; dx <= InvasionSpawner.MUSTER + 8; dx++) {
-            for (int dz = -InvasionSpawner.MUSTER - 8; dz <= InvasionSpawner.MUSTER + 8; dz++) {
-                BlockPos top = InvasionSpawner.surface(level, center.offset(dx, 0, dz));
-                level.setBlockAndUpdate(top.below(), Blocks.WATER.defaultBlockState());
+        onTickingGround(helper, 64, () -> {
+            ServerLevel level = helper.getLevel();
+            BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
+            Map<BlockPos, BlockState> was = new LinkedHashMap<>();
+            try {
+                sea(level, was, center);
+                if (InvasionSpawner.landings(level, center).size() < 3) helper.fail("an open shore should have landings");
+                BlockState chain = Blocks.CHAIN.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.ChainBlock.AXIS, net.minecraft.core.Direction.Axis.Z)
+                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true);
+                // Half a boom: across the southern half of the harbour, 30 blocks out.
+                for (int dz = 0; dz <= InvasionSpawner.MUSTER + 8; dz++) {
+                    put(level, was, InvasionSpawner.surface(level, center.offset(30, 0, dz)).below(), chain);
+                }
+                List<BlockPos> half = InvasionSpawner.landings(level, center);
+                if (half.isEmpty()) helper.fail("the northern half is still open");
+                for (BlockPos p : half) if (p.getZ() >= center.getZ()) helper.fail("a landing behind the boom: " + p);
+                for (int dz = -InvasionSpawner.MUSTER - 8; dz < 0; dz++) {
+                    put(level, was, InvasionSpawner.surface(level, center.offset(30, 0, dz)).below(), chain);
+                }
+                List<BlockPos> none = InvasionSpawner.landings(level, center);
+                if (!none.isEmpty()) helper.fail("a boom across the whole harbour should close every landing, got " + none);
+            } finally {
+                putBack(level, was);
             }
-        }
-        if (InvasionSpawner.landings(level, center).size() < 3) helper.fail("an open shore should have landings");
-        net.minecraft.world.level.block.state.BlockState chain = Blocks.CHAIN.defaultBlockState()
-                .setValue(net.minecraft.world.level.block.ChainBlock.AXIS, net.minecraft.core.Direction.Axis.Z)
-                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true);
-        // Half a boom: across the southern half of the harbour, 30 blocks out.
-        for (int dz = 0; dz <= InvasionSpawner.MUSTER + 8; dz++) {
-            level.setBlockAndUpdate(InvasionSpawner.surface(level, center.offset(30, 0, dz)).below(), chain);
-        }
-        List<BlockPos> half = InvasionSpawner.landings(level, center);
-        if (half.isEmpty()) helper.fail("the northern half is still open");
-        for (BlockPos p : half) if (p.getZ() >= center.getZ()) helper.fail("a landing behind the boom: " + p);
-        for (int dz = -InvasionSpawner.MUSTER - 8; dz < 0; dz++) {
-            level.setBlockAndUpdate(InvasionSpawner.surface(level, center.offset(30, 0, dz)).below(), chain);
-        }
-        List<BlockPos> none = InvasionSpawner.landings(level, center);
-        if (!none.isEmpty()) helper.fail("a boom across the whole harbour should close every landing, got " + none);
-        helper.succeed();
+            helper.succeed();
+        });
     }
 
     /** #1172, the Backlash's framework: the machine is found among block entities, cracks with blows and is lost with them. */

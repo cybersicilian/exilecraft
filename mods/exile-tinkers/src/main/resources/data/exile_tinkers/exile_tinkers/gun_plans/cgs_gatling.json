@@ -1,6 +1,7 @@
 {
   "output": "cgs:gatling",
   "act": 4,
+  "damage": 0.7,
   "fittings": [
     {
       "item": "cgs:steam_engine"

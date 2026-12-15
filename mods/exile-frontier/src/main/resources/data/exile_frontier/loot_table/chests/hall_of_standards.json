@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:seal_of_the_seneschal"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "name": "exile_coins",
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 200,
+            "max": 500
+          }
+        }
+      ]
+    }
+  ]
+}

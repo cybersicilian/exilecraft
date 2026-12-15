@@ -2,6 +2,10 @@
   "entity": "twilightforest:redcap_sapper",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "habitat": [
     "twilightforest:medium_hollow_hill",
     "twilightforest:large_hollow_hill",

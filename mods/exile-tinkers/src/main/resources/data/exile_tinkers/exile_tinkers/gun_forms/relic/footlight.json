@@ -1,0 +1,20 @@
+{
+  "part": "lock",
+  "relic": {
+    "from": [
+      "exile_frontier:vohr_ym_terat"
+    ]
+  },
+  "effects": [
+    {
+      "when": "running",
+      "stat": "damage",
+      "multiply": 1.4
+    },
+    {
+      "when": "running",
+      "stat": "spread",
+      "multiply": 0.6
+    }
+  ]
+}

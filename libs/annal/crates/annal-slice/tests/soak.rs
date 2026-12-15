@@ -40,6 +40,41 @@ fn mark(w: &World, year: u32) -> Mark {
     }
 }
 
+/// #3214: the same bands hold with whole-cohort demotion on (everything but the last century coarse).
+#[test]
+fn the_soak_stays_in_band_with_cohorts_demoted() {
+    let seed: u64 = std::env::var("ANNAL_SEED").ok().and_then(|s| s.parse().ok()).unwrap_or(3_000);
+    let cfg = Config { seal_every: 50, fine_years: Some(100), ..Config::new(seed, 30, 3_000, 4) };
+    let mut w = World::new(cfg).unwrap();
+    let mut marks = Vec::new();
+    for year in 0..cfg.years {
+        w.year(year).unwrap();
+        if year % 100 == 99 {
+            marks.push(mark(&w, year));
+        }
+    }
+    w.log.seal().unwrap();
+    for m in marks.iter().filter(|m| m.year >= 300) {
+        assert!((18..=30).contains(&m.living), "{m:?}: living places in band");
+        assert!(m.people >= 150 * m.living as u64 && m.people <= 2_500 * m.living as u64, "{m:?}: people in band");
+        assert!((1..=30).contains(&m.cultures), "{m:?}: cultures in band");
+        assert!(m.fertility >= 100 && m.pollution <= 1_000 && m.tales <= 600, "{m:?}: soil, pollution and tales in band");
+    }
+    let mean = |ms: &[&Mark]| ms.iter().map(|m| m.people).sum::<u64>() / ms.len().max(1) as u64;
+    let early: Vec<&Mark> = marks.iter().filter(|m| (300..800).contains(&m.year)).collect();
+    let late: Vec<&Mark> = marks.iter().filter(|m| m.year >= 2_500).collect();
+    assert!(5 * mean(&late) >= 4 * mean(&early), "people hold steady: {} early, {} late", mean(&early), mean(&late));
+    let rows = w.log.rows().unwrap();
+    let count = |k: u32| rows.iter().filter(|r| r.kind == k).count();
+    let last = rows.iter().filter(|r| r.kind == annal_std_demography::DEMOTED).map(|r| r.time / annal_slice::YEAR_DAYS).max().unwrap_or(0);
+    println!("demotion: {} rows, {} digests standing for {} promotions, the last in year {last}", rows.len(), count(annal_std_demography::DEMOTED), count(annal_std_demography::PROMOTED));
+    assert!(count(annal_std_demography::DEMOTED) > 1_000 && last < 2_900, "cohorts are demoted, and only past the fine window");
+    assert_eq!(count(annal_std_demography::CULLED_BACK), rows.iter().filter(|r| r.kind == annal_std_demography::CULLED_BACK && r.time / annal_slice::YEAR_DAYS >= 2_899).count(), "in coarse years the fold takes the elders before a cull does");
+    for row in &rows {
+        w.schema.admit(row.kind, &row.roles).unwrap();
+    }
+}
+
 #[test]
 fn a_three_thousand_year_soak_stays_in_band() {
     let seed: u64 = std::env::var("ANNAL_SEED").ok().and_then(|s| s.parse().ok()).unwrap_or(3_000);
@@ -130,6 +165,55 @@ fn a_three_thousand_year_soak_stays_in_band() {
     println!("eras (destroyed, ruined, settled, migrated, epidemic, laid): {life:?}");
     assert!(eras.iter().all(|&(wars, battles, _)| (1..=40).contains(&wars) && battles <= 120), "wars in every century, wars and battles in band");
 
+    // #3208: intrigue as a mechanic. Plots change who rules: every crowning by coup rests on a strike, the strike on
+    // its plot, the plot on what the old ruler did; the sifter finds them; Lorelog names the usurpers the same.
+    use annal_std_kin_polity::court;
+    let row_of: std::collections::BTreeMap<u64, &annal_store::Row> = rows.iter().map(|r| (r.seq, r)).collect();
+    let role = |r: &annal_store::Row, role: u32| r.roles.iter().find(|(x, _)| *x == role).map(|(_, e)| *e);
+    let first = |r: &annal_store::Row| match w.schema.read(r).unwrap() {
+        annal_model::Read::Event { body: annal_det::Value::List(f), .. } => match f.first() {
+            Some(annal_det::Value::Int(n)) => *n,
+            _ => 0,
+        },
+        _ => 0,
+    };
+    let (mut coups, mut over_defeat, mut over_debt) = (0usize, 0usize, 0usize);
+    let mut ruler: std::collections::BTreeMap<u64, u64> = std::collections::BTreeMap::new();
+    for r in rows.iter().filter(|r| r.kind == court::CROWNED) {
+        let polity = role(r, annal_std_kin_polity::POLITY).unwrap();
+        assert_eq!(ruler.insert(polity, role(r, court::RULER).unwrap()), role(r, annal_std_kin_polity::LOSER), "the one crowned follows the one who ruled");
+        if first(r) != court::BY_COUP {
+            continue;
+        }
+        coups += 1;
+        assert_ne!(role(r, court::RULER), role(r, annal_std_kin_polity::LOSER), "a coup changes who rules");
+        let struck = row_of[&r.causes[0]];
+        let plot = row_of[&struck.causes[0]];
+        let grievance = row_of[&plot.causes[0]];
+        assert_eq!((struck.kind, plot.kind), (court::STRUCK, court::PLOTTED));
+        match first(plot) {
+            court::OVER_DEFEAT => {
+                over_defeat += 1;
+                assert_eq!((grievance.kind, role(grievance, annal_std_kin_polity::LOSER)), (annal_std_kin_polity::CONQUERED, Some(polity)), "plotted against for a place lost");
+            }
+            court::OVER_DEBT => {
+                over_debt += 1;
+                assert_eq!(grievance.kind, annal_std_economy::DEFAULTED, "plotted against for a default");
+            }
+            _ => assert_eq!(grievance.kind, court::CROWNED, "ambition cites the crowning"),
+        }
+    }
+    for (polity, c) in &w.courts {
+        assert_eq!(ruler.get(polity), Some(&c.ruler), "the record's last crowning is who rules");
+    }
+    assert!(w.realm.polities.keys().all(|p| w.courts.contains_key(p)), "every polity has a court");
+    let sifted = |name: &str| per.iter().find(|(n, _)| *n == name).map_or(0, |(_, k)| *k);
+    println!("courts: {} crownings, {coups} by coup ({over_defeat} over a defeat, {over_debt} over a debt), {} plots, {} exposed, {} rulers died; sifted {} coups, {} falls after defeat, {} foiled plots", count(court::CROWNED), count(court::PLOTTED), count(court::EXPOSED), count(court::RULER_DIED), sifted("coup"), sifted("fall_after_defeat"), sifted("foiled_plot"));
+    assert!(coups > 0 && over_defeat + over_debt > 0, "plots change who rules, some over what the ruler did");
+    assert_eq!(count(court::PLOTTED), count(court::STRUCK) + count(court::EXPOSED) + w.courts.values().filter(|c| c.plot.is_some()).count() + rows.iter().filter(|r| r.kind == court::PLOTTED && !w.courts.contains_key(&role(r, annal_std_kin_polity::POLITY).unwrap()) && !rows.iter().any(|x| (x.kind == court::STRUCK || x.kind == court::EXPOSED) && x.causes.contains(&r.seq))).count(), "every plot strikes, is exposed, is still afoot, or fell with its polity");
+    assert_eq!(sifted("coup"), coups, "the sifter finds every coup");
+    assert!(sifted("fall_after_defeat") > 0 && sifted("foiled_plot") == count(court::EXPOSED), "the sifter finds the falls and the foiled plots");
+
     // U10: Lorelog over the whole record finds the debt wars the counts found.
     let t = std::time::Instant::now();
     let facts = annal_lorelog::Facts { rows: &rows, schema: &w.schema, claims: &[], as_of: w.log.next_seq() };
@@ -137,4 +221,6 @@ fn a_three_thousand_year_soak_stays_in_band() {
     let found = db.query_text("?- debt_war(W).").unwrap().rows.len();
     println!("lorelog: {found} debt wars over {} rows in {:?}", rows.len(), t.elapsed());
     assert_eq!(found, for_default);
+    let db = annal_lorelog::Db::from_text(r#"usurper(P, X) :- event(C, "polity.crowned", _), cause(C, S), event(S, "polity.struck", _), role(C, 1, P), role(C, 6, X)."#, &facts).unwrap();
+    assert_eq!(db.query_text("?- usurper(P, X).").unwrap().rows.len(), coups, "Lorelog finds the usurpers");
 }

@@ -175,8 +175,8 @@ deep lukewarm ocean, Sargasso on lukewarm ocean, Salt Marsh and Tidal Flats on b
 Features and spawns start from that water's own; sea floors are disks of their own ground, the Vent Field has tuff and
 basalt smokers crowned with magma and the fumarole in its floor, the Ice Shelf freezes solid with fishing holes cut
 after the freeze. Tide's saltwater fish bite in all nine by Tide's tags. Stand-ins until their issues land: each
-biome's own catch and owed rows #3347, giant kelp and iodine #3348, manganese nodules, sargassum and a deeper Trench
-#3349, glasswort and soda ash #3350, black sand and iron sand #3351. Lens tour `sea-biomes`.
+biome's own catch and owed rows #3347, manganese nodules, sargassum and a deeper Trench
+#3349, glasswort and soda ash #3350, black sand and iron sand #3351. The Kelp Forest grows its own giant kelp, dried for the Chemist's iodine (#3348). Lens tour `sea-biomes`.
 
 | Biome | Where | The one thing it gives | Plugs into | New blocks |
 |---|---|---|---|---|
@@ -234,11 +234,11 @@ exile-wilderness `world/heights/HeightsEvents`):
 **Built (#1669, 2026-12-11, uncompiled):** the four Exile caves, written by `mods/exile-wilderness/tools/gen_cave_biomes.py`
 and placed by TerraBlenderCompat's overlay: Rime Caves under cold ground (depth 0.2 to 0.55, packed ice and snow floors,
 icicles from ice ceilings), Selenite Caves deep under hot, dry ground (depth 0.6 and down, calcite ground and standing
-calcite columns for the crystals), Guano Caves under hot, wet ground (many bats; Alex's Caves' guano block and layer on
+selenite crystals), Guano Caves under hot, wet ground (many bats; Alex's Caves' guano block and layer on
 the floors), Brine Caves under the coast (water pools in calcite basins; Meadow's alpine salt ore in the walls).
 Feature lists are dripstone caves' without the dripstone. Verbs: guano leaches to saltpetre in the Chemist's tub
 (two guano and a potash make two) and feeds soil like a fertiliser (#3384); a salt pan by a brine pool leaves salt, as
-seawater does (#3385). Calcite stands in for the selenite crystal and gypsum plaster until they are drawn (#3383). Check with `tools/worldgen/cave_volume.py` on a full export.
+seawater does (#3385). The Selenite Caves grow the selenite crystal (`exile_wilderness:selenite_crystal`), mined for gypsum that burns to plaster in the pit kiln, and hold the selenite gem's pockets (#3383; the crystal and gypsum wear placeholder art until drawn). Check with `tools/worldgen/cave_volume.py` on a full export.
 
 **Terralith's eleven (#3386, uncompiled):** `TerraBlenderCompat.terralith` fills the inland cells the four and the hollows
 leave. Shallow: granite, diorite and andesite caves under mild, dry ground by erosion (mountains, hills, flats: a
@@ -331,3 +331,10 @@ toured like the first wave (biomes.md § Microbiomes). Two new shapes are needed
 
 After each wave, rerun `biome_audit.py --check` on a fresh export. A new biome that comes out a ghost needs a better
 `like`, a ring that fits it, or a cut.
+
+## Latitude tints the climate (Ian, 2026-12-13, #3372)
+
+The climate map's temperature leans toward the latitude's by a third of a band at the most (`latitude_climate` in
+`rings/overworld.json`, weight 0.15; docs/globe.md § Climate by latitude). It moves no palette: every ring keeps the
+biomes listed here, and slot sharing and the niches are learnt from the tinted climate, so they agree with what is
+laid. The measured shares in the table above were taken before the tint and need a fresh export to be re-read.

@@ -1,0 +1,4 @@
+{
+  "_comment": "Stand-in: vanilla's lectern until the Sepulchre's own is modelled (#3201).",
+  "parent": "minecraft:block/lectern"
+}

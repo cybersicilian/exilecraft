@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:hundredcar_crown",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "exile_frontier:hundredcar_crown",
+              "properties": [
+                "petal_0",
+                "petal_1",
+                "petal_2",
+                "petal_3",
+                "petal_4",
+                "petal_5"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "exile_frontier:blocks/hundredcar_crown"
+}

@@ -55,7 +55,8 @@ public final class StrikefieldsRule {
 
     /** True when {@code player} carries grounding protection against Strikefields sky strikes. */
     public static boolean isGrounded(ServerPlayer player) {
-        if (ExileSkills.has(player, "arcana.grounding") || ExileSkills.has(player, "grounding.rubber_soles")) {
+        if (ExileSkills.has(player, "arcana.grounding") || ExileSkills.has(player, "grounding.rubber_soles")
+                || com.cybersicilian.exile_core.body.Grounding.grounded(player)) { // a Grounding band (#3453)
             return true;
         }
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {

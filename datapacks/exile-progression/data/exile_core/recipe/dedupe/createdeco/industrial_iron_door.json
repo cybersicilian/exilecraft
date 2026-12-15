@@ -1,0 +1,27 @@
+{
+  "_comment": "#2231: replaces createdeco:industrial_iron_door, which took the same items as another mod's recipe. Now five cast iron ingots and a rivet: six stay Exile Core's cast iron door.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdeco"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "mm",
+    "mn",
+    "mm"
+  ],
+  "key": {
+    "m": {
+      "item": "createdeco:industrial_iron_ingot"
+    },
+    "n": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "createdeco:industrial_iron_door"
+  }
+}

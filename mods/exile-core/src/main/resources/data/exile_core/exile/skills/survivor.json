@@ -97,6 +97,22 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "make_do",
+          "name": "Make Do",
+          "text": "use a stick, a bone or a stone in place of a missing tool, once",
+          "level": 5,
+          "needs": "a stick, bone or stone",
+          "how": "Use it where a recipe or a job wants a tool you lack."
+        },
+        {
+          "id": "sleep_rough",
+          "name": "Sleep Rough",
+          "text": "sleep on bare ground with no bed, and wake at dawn",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and use an empty hand on the ground at night."
+        },
+        {
           "id": "camp_cure",
           "name": "Camp Cure",
           "text": "a meal eaten beside a lit campfire clears one harmful effect",
@@ -105,12 +121,28 @@
           "how": "Eat a meal within 4 blocks of a lit campfire to clear one harmful effect."
         },
         {
+          "id": "signal_fire",
+          "name": "Signal Fire",
+          "text": "green wood on a fire sends up smoke your allies can see from afar",
+          "level": 25,
+          "needs": "green wood or leaves",
+          "how": "Use leaves on a lit campfire."
+        },
+        {
           "id": "too_stubborn",
           "name": "Too Stubborn",
           "text": "under a quarter health, poison and wither can't take hold of you",
           "level": 40,
           "needs": "",
           "how": "Works by itself: under a quarter health, poison and wither can't take hold."
+        },
+        {
+          "id": "last_match",
+          "name": "Last Match",
+          "text": "your last piece of tinder always lights",
+          "level": 65,
+          "needs": "one tinder left",
+          "how": "Strike a spark with your last tinder."
         },
         {
           "id": "left_for_dead",

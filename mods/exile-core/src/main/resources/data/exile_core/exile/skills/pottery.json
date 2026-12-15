@@ -42,10 +42,26 @@
       "name": "Wheel",
       "nodes": [
         {
+          "id": "wedge_the_clay",
+          "name": "Wedge the Clay",
+          "text": "knead clay on a board to drive the air out, and it never bursts in the kiln",
+          "level": 5,
+          "needs": "clay and a board",
+          "how": "Use clay on a cutting board or table."
+        },
+        {
+          "id": "slip",
+          "name": "Slip",
+          "text": "join two unfired pots with slip into one shape",
+          "level": 10,
+          "needs": "two unfired pots and a bowl of slip",
+          "how": "Use slip on an unfired pot while holding another."
+        },
+        {
           "id": "one_pull",
           "name": "One Pull",
           "text": "form a pot on the wheel in a single pass",
-          "level": 5,
+          "level": 15,
           "needs": "a potter's wheel and clay",
           "how": "Form a pot on the wheel in a single pass."
         },

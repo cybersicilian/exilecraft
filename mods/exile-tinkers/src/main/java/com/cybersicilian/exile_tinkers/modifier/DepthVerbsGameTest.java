@@ -107,12 +107,23 @@ public final class DepthVerbsGameTest {
         ItemStack helmet = armour(helper, null);
         plain.setItemSlot(EquipmentSlot.HEAD, helmet.copy());
         warded.setItemSlot(EquipmentSlot.HEAD, armour(helper, SonicWard.SONIC_WARD));
+        // Health read before and after each blow, not against the maximum: a zombie whose maximum another mod moved
+        // without filling it, or one the blow killed, read as a loss the blow never dealt ("15.0 vs 8.0", pass 5).
+        float plainBefore = plain.getHealth(), wardedBefore = warded.getHealth();
         plain.hurt(boomer.damageSources().sonicBoom(boomer), 10.0F);
         warded.hurt(boomer.damageSources().sonicBoom(boomer), 10.0F);
-        float lostPlain = plain.getMaxHealth() - plain.getHealth(), lostWarded = warded.getMaxHealth() - warded.getHealth();
-        helper.assertTrue(lostPlain > 0, "the boom lands");
+        float lostPlain = plainBefore - plain.getHealth(), lostWarded = wardedBefore - warded.getHealth();
+        String state = lostPlain + " vs " + lostWarded + " (plain " + plainBefore + " of " + plain.getMaxHealth() + " before, alive "
+                + plain.isAlive() + ", warded " + wardedBefore + " of " + warded.getMaxHealth() + " before, alive " + warded.isAlive()
+                + "; warded pieces plain " + Worn.pieces(plain, SonicWard.SONIC_WARD) + ", warded " + Worn.pieces(warded, SonicWard.SONIC_WARD)
+                + "; helmets " + ToolStack.from(plain.getItemBySlot(EquipmentSlot.HEAD)).getModifiers().getModifiers() + " and "
+                + ToolStack.from(warded.getItemBySlot(EquipmentSlot.HEAD)).getModifiers().getModifiers()
+                + "; mob data plain " + plain.getPersistentData() + ", warded " + warded.getPersistentData()
+                + ", boomer " + boomer.getPersistentData() + ")";
+        helper.assertTrue(lostPlain > 0, "the boom lands: " + state);
+        helper.assertTrue(plain.isAlive() && warded.isAlive(), "both outlive a 10-point boom, so the loss is the blow: " + state);
         helper.assertTrue(Math.abs(lostWarded - lostPlain * SonicWard.left(1)) < 0.05F,
-                "one piece takes a fifth off: " + lostPlain + " vs " + lostWarded);
+                "one piece takes a fifth off: " + state);
         helper.assertTrue(SonicWard.left(4) < 0.21F && SonicWard.left(6) == 0.0F, "a full set takes four fifths, never more than all");
         helper.succeed();
     }

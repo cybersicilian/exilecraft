@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:mining_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mining_wood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_mining_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_mining_wood",
+      "required": false
+    }
+  ]
+}

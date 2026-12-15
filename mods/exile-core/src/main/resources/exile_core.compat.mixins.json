@@ -60,6 +60,7 @@
     "ars.ScribeActMixin",
     "ars.RitualActMixin",
     "ars.WixieNoBrewMixin",
+    "ars.SentryDeckMixin",
     "weathering.GrowthShapeMixin",
     "weathering.SkyTickRainMixin",
     "paraglider.StillFanWindMixin",
@@ -92,6 +93,8 @@
     "create.BeltInventoryAccess",
     "create.BeltHoldMixin",
     "create.BeltExtendMixin",
+    "create.DrillCarbideHeadMixin",
+    "create.DrillContraptionCarbideMixin",
     "create.FormedStressMixin",
     "create.SmartTickerMixin",
     "create.BasinBrewMixin",
@@ -189,7 +192,8 @@
     "jei.farmersdelight.CuttingRegistrationMixin",
     "jei.farmersdelight.CuttingToolIngredientMixin",
     "accessories.client.AccessoryDyeMixin",
-    "punchy.MappedModelBonesMixin"
+    "punchy.MappedModelBonesMixin",
+    "werewolves.client.BeastCoatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

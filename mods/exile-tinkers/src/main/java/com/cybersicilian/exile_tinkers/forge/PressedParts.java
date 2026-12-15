@@ -95,7 +95,9 @@ public final class PressedParts {
         }
         Optional<Temper> temper = m.treatment() == ForgeTable.Treatment.QUENCH ? Optional.of(Temper.SOFT)
                 : Optional.empty();
-        made.set(Forge.FORGED.get(), new Forged(GRADE, temper, "", m.id(), Craft.PRESSED, Optional.empty()));
+        // a die pressed from a shaped part presses that shape (#2912)
+        made.set(Forge.FORGED.get(), new Forged(GRADE, temper, "", m.id(), Craft.PRESSED, Optional.empty())
+                .withProfile(p.profile()));
         GunForms.stamp(made, "forging", p.id());
         Heat heat = in.get(Forge.HEAT.get());
         if (heat != null) {

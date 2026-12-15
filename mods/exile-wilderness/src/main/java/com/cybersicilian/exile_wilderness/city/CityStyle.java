@@ -78,11 +78,17 @@ public record CityStyle(String id, String culture, List<String> titles, String b
     /**
      * A building kind. zone: where in the city it stands (seat, core, mid, outer, any), measured from the centre as a
      * share of the radius. floorsRooms: the rooms on each floor; the last list repeats for floors above it.
+     *
+     * <p>template (#3415): a structure template's id ("exile_wilderness:grand_aester/basilica") for a designed
+     * building. The planner reserves its footprint (width and depth are the template's x and z size, each given as
+     * one fixed number twice; height its y size) and plans no shell or rooms; the game places the template there,
+     * its front (the template's south side) turned to the building's front.
      */
     public record BuildingKind(String id, String name, String zone, int min, int max, double weight, int[] width,
                                int[] depth, int[] floors, int height, String roof, String shell,
-                               List<List<String>> floorsRooms, List<Resident> residents, String loot) {
+                               List<List<String>> floorsRooms, List<Resident> residents, String loot, String template) {
         public BuildingKind {
+            template = template == null ? "" : template;
             zone = zone == null ? "any" : zone;
             max = max <= 0 ? 99 : max;
             weight = weight <= 0 ? 1 : weight;
@@ -93,6 +99,11 @@ public record CityStyle(String id, String culture, List<String> titles, String b
             roof = roof == null ? "gable" : roof;
             floorsRooms = floorsRooms == null ? List.of() : floorsRooms;
             residents = residents == null ? List.of() : List.copyOf(residents);
+        }
+
+        /** Whether a structure template stands here in place of a planned shell. */
+        public boolean templated() {
+            return !template.isEmpty();
         }
 
         public List<String> roomsOn(int floor) {
@@ -195,6 +206,12 @@ public record CityStyle(String id, String culture, List<String> titles, String b
             }
             if (!ROOFS.contains(b.roof())) {
                 out.add(b.id() + ": unknown roof " + b.roof() + " (one of " + ROOFS + ")");
+            }
+            if (b.templated() && (b.width()[0] != b.width()[1] || b.depth()[0] != b.depth()[1])) {
+                out.add(b.id() + ": a template's width and depth are its own size, one fixed number each");
+            }
+            if (b.templated() && !b.template().contains(":")) {
+                out.add(b.id() + ": template " + b.template() + " is not a namespaced id");
             }
             for (List<String> floor : b.floorsRooms()) {
                 for (String r : floor) {

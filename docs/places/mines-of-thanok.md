@@ -3,7 +3,21 @@
 Ian, 2026-12-04: "the Mines of Thanok, a massive, subterranean complex of forging and flowing magma with an
 oppressed dwarf underclass".
 
-Status: designed 2026-12-04; concept art in `tools/structures/models/mines_of_thanok/`; nothing built. Ian's calls of 2026-12-04 are in. Issue: [#2267](https://github.com/cybersicilian/exilecraft/issues/2267).
+Status: built in code 2026-12-13, not compiled and not seen in a world ([#2267](https://github.com/cybersicilian/exilecraft/issues/2267)); concept art in `tools/structures/models/mines_of_thanok/`. Ian's calls of 2026-12-04 are in.
+
+**What is built and where** (Exile Wilderness `world/thanok`, `world/wonder`; Exile Legends `thanok`):
+
+- **Where:** one per world, under the highest ground of the Hardlands the site search finds (`wonder/SiteSearch`, saved in `WonderSites`); `/locate structure exile_wilderness:thanok_forge_floor` finds it.
+- **The cavern** is terrain, not blocks: `ThanokCavern` wraps the overworld's final density with the Hollow shape (radius 200, floor at y -50, up to 100 high, a spur against the north wall), a sound floor, and the magma channels cut below y -54, where the overworld fills open rock with lava. Its aquifers are read as dry.
+- **Five structures** share one plan (`ThanokPlan`), because a structure start reaches only eight chunks: the Forge Floor (channels, bridges, four forge-halls with hearths, drop hammers, quench pools, aqueducts, the ore rail), the Gilded Hall on the spur, the Warrens, the Ore Galleries (three tiers of adits), and the Pithead on the mountain (a Create rope lift and a stair tower down to the floor).
+- **The Warrens and the Gilded Hall are planned**, by the capitals' planner from `exile/quarters/thanok_warrens.json` and `thanok_hall.json` (rooms are data), laid through `Capitals.lay`.
+- **Fee smithing:** each forge-hall's magma hearth (Exile Legends) gives blazing heat for a day for the overseers' fee from the purse; a Runehand character is turned away.
+- **The rising** (`ThanokRising`, order line `legends/orders/thanok.json`): speak with a collared hand; break a gang's shackle post to unchain it (the gang fights, the overseers know you); with three gangs up, cut the winch over the Hearth shaft in the Gilded Hall. Thanok is then free: the overseers leave, the hearths open for nothing, and the freed go to the cavern towns (`Resettle.freed`).
+- **Selling the rising** (the second ending, [#3460](https://github.com/cybersicilian/exilecraft/issues/3460)): a player who has heard a collared hand's plea, has broken no post and is no Runehand may ask an overseer, who names the hall's price (240 copper); asked again while sneaking, within a minute, the overseer pays it. Every gang is chained again, the rising is over, the hearths are free to the informer and the collared hands will not speak to them. Freeing the mines gives Crown standing +10 and selling them -10 (the order line's `rising` beat ends `free` or `sell`), and the townsfolk tell either as a rumour (`legends/chronicle/thanok.json`).
+- **The overseers' factor** keeps the shop: one in the Pithead's weigh house and one in the Gilded Hall, selling raw iron, iron ingots and coal for coin at a quarter over the market's base worth (`legends/thanok/wares.json`, restocked daily). A Runehand is turned away.
+- **Generation:** both wonders' structures skip the biome test and the dry-land rule, since their site is chosen by the site search; the cavern's cut is put back after the sky's layer rewires the overworld's densities.
+- **Owed:** art for the hearth, shackle post, winch (vanilla models stand in) and the overseers', factors' and collared hands' clothes (guard, merchant and miner outfits stand in).
+- **Ruled out** (DESIGN-CALLS.md, 2026-12-13): a gated tunnel road from the surface (the Pithead's lift and its never-shut stair are the way down), the Director's crisis beat (the choice between freeing and selling is the crisis) and a title (the overseers are no faction a player joins).
 
 ![concept](../../tools/structures/models/mines_of_thanok/concept.jpg)
 

@@ -1,0 +1,7 @@
+{
+  "_doc": "Stand-in until the fuse plate has its own sprite (#3459).",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/copper_ingot"
+  }
+}

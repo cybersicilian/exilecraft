@@ -1,0 +1,88 @@
+{
+  "_comment": "The rising of Thanok (docs/places/mines-of-thanok.md, #2267, #3460): the place's order line, played in the world by thanok/ThanokRising, which completes each beat as it happens. I the warrens (speak with a collared hand), II unchain (break a gang's shackle post), IV the rising, which ends one of two ways: free (with gangs enough unchained, cut the winch over the Hearth shaft in the Gilded Hall: Thanok is free, the hearths open, the freed look for towns) or sell (tell an overseer the plan and take the hall's price: the gangs are chained again and the winch stays the overseers'). The steps below are the line's shape for the story engine. The overseers are Kaplan's, no core faction and no house of the ledger, so the beats carry no titles and the Director has no crisis to cast: the crisis band is past the last beat and the choice is the line's crisis. What an ending moves is the character's standing with the Crown, which counts and settles the freed. First numbers.",
+  "faction": "thanok",
+  "crisis_band": 5,
+  "beats": [
+    {
+      "band": 1,
+      "key": "warrens",
+      "cast": {
+        "PLACE": [
+          "far"
+        ],
+        "TARGET": [
+          "neighbour"
+        ]
+      },
+      "steps": [
+        {
+          "verb": "REACH",
+          "target": "PLACE"
+        },
+        {
+          "verb": "TALK",
+          "target": "TARGET"
+        }
+      ]
+    },
+    {
+      "band": 2,
+      "key": "unchain",
+      "cast": {
+        "PLACE": [
+          "far"
+        ]
+      },
+      "steps": [
+        {
+          "verb": "REACH",
+          "target": "PLACE"
+        }
+      ]
+    },
+    {
+      "band": 4,
+      "key": "rising",
+      "cast": {
+        "PLACE": [
+          "far"
+        ],
+        "TARGET": [
+          "neighbour"
+        ]
+      },
+      "steps": [
+        {
+          "verb": "REACH",
+          "target": "PLACE"
+        }
+      ],
+      "choice": [
+        {
+          "key": "free",
+          "steps": [
+            {
+              "verb": "REACH",
+              "target": "PLACE"
+            }
+          ],
+          "standing": {
+            "crown": 10
+          }
+        },
+        {
+          "key": "sell",
+          "steps": [
+            {
+              "verb": "TALK",
+              "target": "TARGET"
+            }
+          ],
+          "standing": {
+            "crown": -10
+          }
+        }
+      ]
+    }
+  ]
+}

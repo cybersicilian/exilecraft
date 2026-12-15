@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exile_wilderness:selenite_crystal",
     "exile_wilderness:chalk",
     "exile_wilderness:polished_chalk",
     "exile_wilderness:chalk_bricks",
@@ -15,6 +16,7 @@
     "exile_wilderness:polished_chalk_wall",
     "exile_wilderness:chalk_brick_wall",
     "exile_wilderness:cassiterite_ore",
+    "exile_wilderness:deepslate_cassiterite_ore",
     "exile_wilderness:echo_ore",
     "exile_wilderness:fumarole",
     "exile_wilderness:enderite_ore",

@@ -1,0 +1,16 @@
+{
+  "_comment": "Wayworks dungeons, about one per 480 blocks.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:wayworks_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 30,
+    "separation": 10,
+    "salt": 348800104,
+    "globe": "minecraft:overworld"
+  }
+}

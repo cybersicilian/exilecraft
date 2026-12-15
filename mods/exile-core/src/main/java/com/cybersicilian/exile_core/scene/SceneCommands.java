@@ -18,7 +18,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * {@code /exile scene} (operators): {@code play <id> [targets]} plays a scene where each target stands, whole, as if
- * unseen, so it can be tuned and filmed; {@code forget [targets]} clears what they've seen; {@code list} names them.
+ * unseen, so it can be tuned and filmed (with no targets, to the audience the scene's file names, around whoever
+ * ran it; a group scene plays once for all the targets together); {@code forget [targets]} clears what they've seen; {@code list} names them.
  */
 final class SceneCommands {
     private SceneCommands() {}
@@ -28,7 +29,11 @@ final class SceneCommands {
                 .then(Commands.literal("scene").requires(src -> src.hasPermission(2))
                         .then(Commands.literal("play").then(Commands.argument("id", ResourceLocationArgument.id())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggestResource(Scenes.ids(), b))
-                                .executes(c -> play(c, List.of(c.getSource().getPlayerOrException())))
+                                .executes(c -> {
+                                    ServerPlayer self = c.getSource().getPlayerOrException();
+                                    return play(c, Scenes.audience(ResourceLocationArgument.getId(c, "id"),
+                                            self.serverLevel(), Scenes.Anchor.of(self), self, null));
+                                })
                                 .then(Commands.argument("targets", EntityArgument.players())
                                         .executes(c -> play(c, EntityArgument.getPlayers(c, "targets"))))))
                         .then(Commands.literal("forget")
@@ -46,9 +51,15 @@ final class SceneCommands {
             return 0;
         }
         int n = 0;
-        for (ServerPlayer p : targets) {
-            Scenes.forgetOne(p, id);
-            if (Scenes.play(id, Scenes.Anchor.of(p), List.of(p), null) > 0) n++;
+        targets.forEach(p -> Scenes.forgetOne(p, id));
+        if (Scenes.groupScene(id)) {
+            // A group scene plays once, where whoever ran the command stands (else the first target), to all of them.
+            ServerPlayer at = c.getSource().getPlayer() != null ? c.getSource().getPlayer() : targets.iterator().next();
+            if (Scenes.play(id, Scenes.Anchor.of(at), targets, null) > 0) n = targets.size();
+        } else {
+            for (ServerPlayer p : targets) {
+                if (Scenes.play(id, Scenes.Anchor.of(p), List.of(p), null) > 0) n++;
+            }
         }
         int played = n;
         c.getSource().sendSuccess(() -> Component.translatable("exile_core.scene.played", id.toString(), played), true);

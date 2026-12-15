@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.cannon;
 
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 /**
  * The Stellar Cannon's state, kept with the overworld (the Cannon stands at the overworld's south pole): each
  * charger's cradle (woken, and the key it holds) and when the gun last fired. The frame keeps its own lens in its
- * block state ({@link CannonFrameBlock#LENS}).
+ * block state ({@link CannonFrameBlock#LENS}). The Vigil's roll of its dead is kept here too.
  */
 public final class CannonData extends SavedData {
     private static final String NAME = "exile_frontier_stellar_cannon";
@@ -33,6 +34,8 @@ public final class CannonData extends SavedData {
     private final Map<Long, Charger> chargers = new HashMap<>();
     private long lastFired = Long.MIN_VALUE;
     private int shots;
+    /** The Vigil's roll (#1961, {@link VigilDead}): the places its dead hold. */
+    private final Set<Integer> vigil = new HashSet<>();
 
     public static CannonData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -106,6 +109,23 @@ public final class CannonData extends SavedData {
         return out;
     }
 
+    /** Whether one of the Vigil's dead holds this place on the roll. */
+    public boolean vigilTaken(int slot) {
+        return vigil.contains(slot);
+    }
+
+    void vigilTake(int slot) {
+        if (vigil.add(slot)) {
+            setDirty();
+        }
+    }
+
+    void vigilFree(int slot) {
+        if (vigil.remove(slot)) {
+            setDirty();
+        }
+    }
+
     public long lastFired() {
         return lastFired;
     }
@@ -137,6 +157,9 @@ public final class CannonData extends SavedData {
         }
         d.lastFired = tag.contains("last_fired") ? tag.getLong("last_fired") : Long.MIN_VALUE;
         d.shots = tag.getInt("shots");
+        for (int slot : tag.getIntArray("vigil")) {
+            d.vigil.add(slot);
+        }
         return d;
     }
 
@@ -155,6 +178,7 @@ public final class CannonData extends SavedData {
             tag.putLong("last_fired", lastFired);
         }
         tag.putInt("shots", shots);
+        tag.putIntArray("vigil", vigil.stream().sorted().mapToInt(Integer::intValue).toArray());
         return tag;
     }
 }

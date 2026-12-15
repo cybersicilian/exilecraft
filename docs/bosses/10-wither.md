@@ -1,7 +1,9 @@
 # The Wither
 
 **Rung / act / level band:** rung 7 / Act 7 / levels 55-65. **Fight:** 4 minutes, 2 phases (a third in Dissonant).
-**Status:** new (a rework of the vanilla Wither, built on Wither: Reincarnated; #2293).
+**Status:** built 2026-12-13 as a layer on vanilla's Wither (#2293; not compiled, not played): `boss/wither/` on
+`boss/layer/LayerFight`, DESIGN-CALLS "The Wither's layer". Where this plan says `TheWitherEntity`, read `WitherTithe`;
+the redrawn yoke, cage and jaws, the court's textures and the bespoke sounds are art owed.
 **Signature verb:** settle the tithe: the Wither brands one of you at a time with a timed debt, and the group
 clears it by touching hands (each contact resets its fuse) or banks it at a Tithe Post before it comes due.
 
@@ -71,8 +73,11 @@ Nether's lava sea, open to the cavern above.
   breaks after 100 ticks; soul skulls break them on contact. Tithe brick, the dais and the posts are unbreakable
   while the Wither lives (blast- and wither-proof, like Foundry stone).
 - **Digging in:** the floor cannot be dug. The court is open above, so pillaring means placed blocks, which crumble.
-- **Reset:** if no player is inside the court for 600 ticks the Wither returns to the dais at full health; the
-  skulls are lost (you hunt three more).
+- **Reset:** if no player is inside the court for 600 ticks the Wither returns to the dais at full health and
+  sleeps there: no bar, out of reach, the gates open, the posts relit, every placed block and furrow fire gone. It
+  wakes as it first did (the charge-up and the blast, then phase one from the top) when a living player walks back
+  inside the walls. The skulls are **not** lost (Ian, 2026-12-13, #3485; the first build discarded it and asked for
+  three more). `WitherTithe.emptied`, state `RESTING`; `WitherGameTest.aWipeReturnsTheWitherToTheDais`.
 
 **Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy, as vanilla.** Its skull blasts and its rage
 break blocks. The court (tithe brick, dais, posts, walls and gate grates) is boss-proof, so what breaks is placed
@@ -298,12 +303,14 @@ the vanilla Wither never spawns in this pack anyway; ours drops from `exile_fron
 
 - **Core: the Nether Star.** First kill: one per player who took part (up to four), since AE2, Oritech power and the
   endless well each want one. Repeat kills: one per kill.
-- **Tinkers material: Tithebone** (the Wither's ribs; binding and armor). Trait **Denying**: what you hit cannot heal
-  for 60 ticks. Its one role is shutting off healing (regenerating mobs, healers, the Hollow Star's adds). First kill
-  6, repeat 3.
-- **Trophy part: the Tithe Jaw**, a Tinkers axe head shaped from the center jaw. First kill guaranteed, repeat 10%.
+- **Tinkers material: Tithebone** (the Wither's ribs; armor only, built #3455). Trait **Denying**: what strikes you
+  cannot heal for 60 ticks. Its one role is denying an attacker its healing from the worn side; the weapon's half is
+  Gravewax's Hush, so Tithebone makes no binding. First kill 6, repeat 3.
+- **Trophy part: the Starheart**, a focus crystal (the trophy ladder's, #2984), guaranteed on the first kill, for a
+  fighter trained in magic. **Second trophy: the Tithe Jaw** (Ian, 2026-12-13, #3485), a broad axe head shaped from
+  the centre jaw (`exile_tinkers:tithe_jaw`, trait Withering) for a fighter trained in melee; same odds.
 - **Gems:** one mythic Apotheosis gem (mythic starts at 55), repeat kills at 25%.
-- **Coins:** Exile Core gold coins, 8-12.
+- **Coins:** 8-12 diamond beads, named in its own table (Ian, 2026-12-13: "beads are correct", #3485).
 - **Wither roses:** 4-8, the only source (Create: Ultimate Factory's recipe is cut for this).
 - Sets the `boss/wither` progression flag and calls `Resonance.bossFell`. Recurrence runs drop nothing.
 
@@ -342,6 +349,9 @@ All under `exile_frontier:boss.the_wither.*`, hostile category.
 - `TitheBrand`: the fight's brands (fuse, debt, eligibility, banking, passing, the Hollow fuse cut).
 - `TithePostBlock` and `TithePostBlockEntity`: the plate, the bracket light, relight timer and chain anchor.
 - `AshSkullProjectile` (straight or leading aim) and `SoulSkullProjectile` (homing, shootable, breaks placed blocks).
+  Each is a `BossShot` with a model of its own from the Wither's palette, never vanilla's wither skull (#2065):
+  `ash_skull`, a jawless skull of packed ash shedding flakes behind it, and `soul_skull`, the same skull hollow and lit
+  blue from inside, its jaw working as it homes.
 - `WitherHeadEntity`: the Dissonant severed heads.
 - `WitherSummon` plus a `WitherSkullBlockMixin` on `checkSpawn`: the pattern spawns ours on a court dais and nothing
   elsewhere.
@@ -387,7 +397,7 @@ the Collection brands the four who have gone longest without one, while the rest
 
 - Summon: the vanilla pattern on the Tithe Court dais.
 - Nether Stars: one per player present, up to four (ladder-wide).
-- Act 7 material: Tithebone stays (Denying: no healing for 60 ticks).
+- Act 7 material: Tithebone stays (Denying: what strikes the wearer cannot heal for 60 ticks).
 
 The questions as the planning pass left them:
 

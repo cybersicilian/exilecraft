@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_tinkers:afterring",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:denting",
       "required": false
     },
@@ -42,6 +46,10 @@
     },
     {
       "id": "exile_tinkers:wrecking",
+      "required": false
+    },
+    {
+      "id": "tconstruct:magnetic",
       "required": false
     },
     {

@@ -1,0 +1,21 @@
+{
+  "_comment": "What the overseers' factors of Thanok sell (thanok/ThanokWares, #3460): the ore, iron and coal that do not go down the shaft to Kaplan's keep. units is how many to a lot, lots how many lots a day. No price is written here: a lot costs its goods' market worth (Commons' commodity base value) times markup_permille / 1000. First numbers, not balanced.",
+  "markup_permille": 1250,
+  "sells": [
+    {
+      "item": "minecraft:raw_iron",
+      "units": 8,
+      "lots": 6
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "units": 4,
+      "lots": 6
+    },
+    {
+      "item": "minecraft:coal",
+      "units": 16,
+      "lots": 8
+    }
+  ]
+}

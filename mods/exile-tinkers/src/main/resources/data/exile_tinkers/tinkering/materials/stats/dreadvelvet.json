@@ -1,0 +1,30 @@
+{
+  "stats": {
+    "tconstruct:binding": {},
+    "tconstruct:maille": {},
+    "tconstruct:plating_boots": {
+      "armor": 2.0,
+      "durability": 440,
+      "toughness": 1.5
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 7.0,
+      "durability": 580,
+      "toughness": 1.5
+    },
+    "tconstruct:plating_helmet": {
+      "armor": 2.0,
+      "durability": 400,
+      "toughness": 1.5
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 5.0,
+      "durability": 540,
+      "toughness": 1.5
+    },
+    "tconstruct:plating_shield": {
+      "durability": 620,
+      "toughness": 1.5
+    }
+  }
+}

@@ -6,6 +6,8 @@ import com.cybersicilian.exile.rules.realm.codec.Tree;
 import com.cybersicilian.exile.rules.realm.event.Apply;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.world.Gift;
+import com.cybersicilian.exile.rules.realm.world.PlayerDeed;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile.rules.realm.world.SiegeOutcome;
 
@@ -185,6 +187,16 @@ public final class SimClient implements SimService, AutoCloseable {
     }
 
     @Override
+    public void deed(String id, Gift gift) {
+        report(new Pending.Deed(id, act(gift)));
+    }
+
+    @Override
+    public void deed(String id, PlayerDeed deed) {
+        report(new Pending.Deed(id, act(deed)));
+    }
+
+    @Override
     public synchronized void turn(Optional<Report> report) {
         report(new Pending.Turn(turn() + 1, report.map(r -> Json.write(Tree.encode(r))).orElse("")));
     }
@@ -196,6 +208,8 @@ public final class SimClient implements SimService, AutoCloseable {
 
     @Override
     public synchronized boolean clock(EconomyReport r, Calendar c) {
+        // The local adapter takes its turns from the game calendar, including skips.
+        if (AnnalWire.ID.equals(token)) return false;
         Map<String, Object> reckoning = new LinkedHashMap<>();
         reckoning.put("months", c.months());
         reckoning.put("days_per_month", c.daysPerMonth());

@@ -4554,6 +4554,435 @@
      "label": "Broken: the grip opens and the player drops"
     }
    ]
+  },
+  "finisher_mark_standing": {
+   "length": 0.4,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "in_out",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -54.270509831248425,
+        0.0,
+        9.045084971874736
+       ]
+      },
+      "body": {
+       "rotation": [
+        -3.618033988749895,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -27.135254915624213,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "finisher_seize_standing": {
+   "length": 0.6,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -54.270509831248425,
+        0.0,
+        9.045084971874736
+       ]
+      },
+      "body": {
+       "rotation": [
+        -3.618033988749895,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -27.135254915624213,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "body": {
+       "rotation": [
+        -4,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        0,
+        0
+       ]
+      },
+      "arm_r": [
+       -60,
+       0,
+       10
+      ],
+      "forearm_r": [
+       -30,
+       0,
+       0
+      ]
+     },
+     "ease": "in_out"
+    },
+    {
+     "t": 0.6,
+     "ease": "out",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        3.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -14.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.6,
+     "label": "Seized: held aloft"
+    }
+   ]
+  },
+  "finisher_kill_standing": {
+   "length": 2.0,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        3.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -14.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "body": {
+       "rotation": [
+        2,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        0,
+        0
+       ]
+      },
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -12,
+        0,
+        0
+       ]
+      }
+     },
+     "ease": "in_out"
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ],
+   "marks": [
+    {
+     "t": 1.2,
+     "label": "Killed: knighted"
+    }
+   ]
+  },
+  "finisher_break_standing": {
+   "length": 0.9,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -165.0,
+        0.0,
+        10.0
+       ]
+      },
+      "body": {
+       "rotation": [
+        3.0,
+        0.0,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -10.0,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -14.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.2,
+     "ease": "out",
+     "pose": {
+      "arm_r": {
+       "rotation": [
+        -58.07270415933377,
+        0.0,
+        -27.653668647301792
+       ]
+      },
+      "body": {
+       "rotation": [
+        -2.7653668647301792,
+        -15.209517756015986,
+        0.0
+       ],
+       "position": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "forearm_r": {
+       "rotation": [
+        -33.18440237676215,
+        0.0,
+        0.0
+       ]
+      },
+      "head": {
+       "rotation": [
+        -14.0,
+        0.0,
+        0.0
+       ]
+      },
+      "gown": {
+       "rotation": [
+        0.0,
+        15.209517756015986,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.2,
+     "label": "Broken: the grip opens and the player drops"
+    }
+   ]
   }
  },
  "_doc": "The Dread Queen's dread_queen clips (docs/bosses/29-dread-queen.md). Written by dread_queen_clips.py."

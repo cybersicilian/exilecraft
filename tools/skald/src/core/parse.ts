@@ -40,7 +40,7 @@ export function parseLines(lines: Line[], rewards: ReadonlySet<string>): SourceF
 function parseQuest(l: Line, rewards: ReadonlySet<string>): Quest {
   const [name, on, ...event] = rest(l);
   if (name === undefined || on !== "on" || event.length === 0) throw shape(l, "quest <name> on <event...>");
-  const q: Quest = { line: l.line, name, on: event, tones: [], tenors: [], cast: [], beats: [], choose: null, lapse: null };
+  const q: Quest = { line: l.line, name, on: event, tones: [], tenors: [], variantOf: null, cast: [], beats: [], choose: null, lapse: null };
   for (const c of l.children) {
     switch (keyword(c)) {
       case "tone":
@@ -49,6 +49,12 @@ function parseQuest(l: Line, rewards: ReadonlySet<string>): Quest {
       case "tenor":
         q.tenors.push(...some(c, "tenor <tenor...>"));
         break;
+      case "variant": {
+        const [of, other] = exact(c, 2, "variant of <quest>");
+        if (of !== "of" || q.variantOf !== null) throw shape(c, "variant of <quest>");
+        q.variantOf = other;
+        break;
+      }
       case "cast":
         q.cast.push(...c.children.map(parseRole));
         break;
@@ -63,7 +69,7 @@ function parseQuest(l: Line, rewards: ReadonlySet<string>): Quest {
         q.lapse = parseLapse(c);
         break;
       default:
-        throw unexpected(c, ["tone", "tenor", "cast", "beat", "choose", "lapse"]);
+        throw unexpected(c, ["tone", "tenor", "variant", "cast", "beat", "choose", "lapse"]);
     }
   }
   return q;
@@ -85,11 +91,14 @@ function parseBeat(l: Line, rewards: ReadonlySet<string>): Beat {
 
 function parseRoad(l: Line, rewards: ReadonlySet<string>): Road {
   if (keyword(l) !== "road") throw unexpected(l, ["road"]);
-  const [name, ...more] = rest(l);
+  const [name, ...all] = rest(l);
+  const at = all.indexOf("when");
+  const more = at < 0 ? all : all.slice(0, at);
   if (name === undefined || (more.length > 0 && more[0] !== "for") || more.length === 1) {
-    throw shape(l, "road <name> [for <tenor...>]");
+    throw shape(l, "road <name> [for <tenor...>] [when <condition>]");
   }
-  return { line: l.line, name, tenors: more.slice(1), steps: l.children.map((c) => parseStep(c, rewards, true)) };
+  const when = at < 0 ? null : parseCond(all.slice(at + 1), l.line);
+  return { line: l.line, name, tenors: more.slice(1), when, steps: l.children.map((c) => parseStep(c, rewards, true)) };
 }
 
 /** A step: `<keyword> <args...> [when <condition>]`. Rewards are allowed only on roads. */

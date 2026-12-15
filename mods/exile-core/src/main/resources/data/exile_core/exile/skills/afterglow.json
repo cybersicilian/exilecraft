@@ -41,10 +41,26 @@
       "name": "Decay Chain",
       "nodes": [
         {
+          "id": "count_the_ticks",
+          "name": "Count the Ticks",
+          "text": "hold still by a hot spot and the ticking tells you how strong it is",
+          "level": 5,
+          "needs": "",
+          "how": "Stand still near a hot spot."
+        },
+        {
+          "id": "trefoil",
+          "name": "Trefoil",
+          "text": "paint a trefoil on a wall and anyone who comes near it hears the ticking, counter or not",
+          "level": 10,
+          "needs": "yellow dye",
+          "how": "Use yellow dye on a wall near a hot spot."
+        },
+        {
           "id": "hear_it_tick",
           "name": "Hear It Tick",
           "text": "you hear a hot spot before you reach it",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: you hear a hot spot before you reach it."
         },

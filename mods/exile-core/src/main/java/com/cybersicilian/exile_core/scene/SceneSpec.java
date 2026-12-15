@@ -20,6 +20,7 @@ import org.jetbrains.annotations.Nullable;
  * <pre>{
  *   "length": 200, "clock": "ticks",
  *   "letterbox": {"in": 15, "out": 15, "style": "thin"},  // "intro" for a boss's reveal; or false
+ *   "audience": "self",                      // or {"radius": 48} (everyone that near the anchor), or "arena"
  *   "skippable": true, "clip": true, "needs_sky": false,
  *   "seen": 60,                              // a seen scene plays only this long; 0 skips it; absent plays it whole
  *   "track": [{"t": 0, "eye": true},
@@ -36,7 +37,35 @@ import org.jetbrains.annotations.Nullable;
  * Points are in the scene's frame: x right, y up, z forward from the anchor ({@code docs/score-and-scenes.md}).
  */
 public record SceneSpec(int length, double barIn, double barOut, boolean letterbox, Bars bars, boolean skippable,
-        boolean clip, boolean needsSky, int seenLength, CameraTrack track, Ramp black, Ramp frost, List<Cue> cues) {
+        boolean clip, boolean needsSky, int seenLength, CameraTrack track, Ramp black, Ramp frost, List<Cue> cues,
+        Audience audience) {
+
+    /**
+     * Who the scene plays to ({@code Scenes.audience}): the one player it is about; everyone within {@code radius}
+     * blocks of the anchor; or everyone inside the arena its caller bounds (within {@code radius} when the caller
+     * bounds none). Anything but {@code SELF} is a group scene, kept in step with the server's clock.
+     */
+    public record Audience(Kind kind, double radius) {
+        public enum Kind { SELF, RADIUS, ARENA }
+
+        public static final Audience SELF = new Audience(Kind.SELF, 0);
+
+        static Audience parse(@Nullable JsonElement e) {
+            if (e == null) return SELF;
+            if (e.isJsonObject()) {
+                double radius = GsonHelper.getAsDouble(e.getAsJsonObject(), "radius");
+                if (radius <= 0) throw new IllegalArgumentException("an audience's radius must be positive");
+                boolean arena = GsonHelper.getAsBoolean(e.getAsJsonObject(), "arena", false);
+                return new Audience(arena ? Kind.ARENA : Kind.RADIUS, radius);
+            }
+            return switch (e.getAsString()) {
+                case "self" -> SELF;
+                case "arena" -> new Audience(Kind.ARENA, 64);
+                default -> throw new IllegalArgumentException(
+                        "audience must be \"self\", \"arena\" or {\"radius\": blocks}: " + e);
+            };
+        }
+    }
 
     /**
      * How the letterbox looks: the thin bars every cinematic shares, with names standing on the lower one; or a boss's
@@ -101,7 +130,7 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
                 seen, track(GsonHelper.getAsJsonArray(o, "track", new JsonArray()), unit),
                 ramp(GsonHelper.getAsJsonArray(o, "black", new JsonArray()), unit),
                 ramp(GsonHelper.getAsJsonArray(o, "frost", new JsonArray()), unit),
-                cues(GsonHelper.getAsJsonArray(o, "cues", new JsonArray()), unit));
+                cues(GsonHelper.getAsJsonArray(o, "cues", new JsonArray()), unit), Audience.parse(o.get("audience")));
     }
 
     private static int ticks(double t, double unit) { return (int) Math.round(t * unit); }

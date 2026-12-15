@@ -30,6 +30,17 @@ final class Arcs {
     }
 
     static Questline build(Lead l, ArcShape shape, Tenor tenor, StoryWorld w, Director.Config cfg) {
+        // An archetype the pack tells from a Skald script (play turns Recovery on; docs/quest-script.md P7). A
+        // script that cannot build this lead's questline never costs the lead its story: the Java below tells it.
+        com.cybersicilian.exile.rules.skald.SkaldIr.Package script = SkaldArcs.scripted.get(l.archetype());
+        if (script != null && SkaldArcs.questFor(script, l).isPresent()) {
+            try {
+                return SkaldArcs.build(script, l, shape, tenor, w, cfg);
+            } catch (RuntimeException e) {
+                SkaldArcs.onFault.accept(script.name() + " could not tell the lead on " + l.hook().kind() + " ("
+                        + e + "); told by Arcs instead");
+            }
+        }
         Plot p = new Plot(l, tenor, w);
         switch (l.archetype()) {
             case RECOVERY -> recovery(p);
@@ -45,6 +56,17 @@ final class Arcs {
             case BOUNTY -> bounty(p);
             case ORDER_LINE -> throw new IllegalArgumentException("order lines wrap a crisis (Orders)");
         }
+        return finish(p, shape, cfg);
+    }
+
+    /**
+     * What every arc ends with, once its setup, complication and endings are laid: the shape's reversal, the lead's
+     * place, and the questline itself. Skald's archetypes ({@link SkaldArcs}) end the same way.
+     */
+    static Questline finish(Plot p, ArcShape shape, Director.Config cfg) {
+        Lead l = p.lead;
+        StoryWorld w = p.w;
+        Tenor tenor = p.tenor;
         reversal(p, shape);
         if (l.has(SITE)) place(p);
         String sh = shape.name().toLowerCase(Locale.ROOT);
@@ -167,7 +189,7 @@ final class Arcs {
     }
 
     /** Where an heirloom is laid to rest: its tomb if it lies elsewhere, else the patron's own land, else where it lay. */
-    private static Ref restingPlace(Plot p) {
+    static Ref restingPlace(Plot p) {
         if (p.has(SITE) && !p.at(p.r(SITE)).equals(p.at(p.r(PLACE)))) return p.r(SITE);
         return p.w.at(p.house(PATRON).id()).map(l -> (Ref) l).orElse(p.r(PLACE));
     }

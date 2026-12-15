@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.forging.Profile;
 import com.cybersicilian.exile.rules.forging.Temper;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -14,14 +15,21 @@ import net.minecraft.resources.ResourceLocation;
  * Item component {@code exile_tinkers:forged} on a Tinkers part made by hand: its quality grade, its temper (forged
  * steels only; {@link Temper#SOFT} until quenched, absent for metals that never take one), who made it, the material
  * (the forging metal row, or the Tinkers material of a whittled or carved part), how it was made ({@link Craft}) and the
- * fold whose trait it carries ({@link Folds}: folded by a smith with the Damascus perk, #302).
+ * fold whose trait it carries ({@link Folds}: folded by a smith with the Damascus perk, #302), and the profile it was
+ * drawn out to ({@link Profile}, #2912; absent for a straight part, which is every part not shaped on the anvil).
  * Assembly ({@code assembly/}) reads it, through {@link ForgedTools}, for the grade of the tool built from it.
  */
 public record Forged(ForgeQuality quality, Optional<Temper> temper, String smith, ResourceLocation metal,
-                     Craft craft, Optional<ResourceLocation> fold) {
+                     Craft craft, Optional<ResourceLocation> fold, Optional<Profile> profile) {
     private static final Codec<Craft> CRAFT = Codec.STRING.xmap(id -> Craft.byId(id).orElse(Craft.FORGED), Craft::id);
     private static final StreamCodec<ByteBuf, Craft> CRAFT_STREAM =
             ByteBufCodecs.VAR_INT.map(i -> Craft.values()[i], Craft::ordinal);
+
+    /** A straight part: no profile. */
+    public Forged(ForgeQuality quality, Optional<Temper> temper, String smith, ResourceLocation metal, Craft craft,
+                  Optional<ResourceLocation> fold) {
+        this(quality, temper, smith, metal, craft, fold, Optional.empty());
+    }
 
     /** A forged part. */
     public Forged(ForgeQuality quality, Optional<Temper> temper, String smith, ResourceLocation metal) {
@@ -42,6 +50,14 @@ public record Forged(ForgeQuality quality, Optional<Temper> temper, String smith
             ByteBufCodecs.VAR_INT.map(i -> ForgeQuality.values()[i], ForgeQuality::ordinal);
     private static final StreamCodec<ByteBuf, Temper> TEMPER_STREAM =
             ByteBufCodecs.VAR_INT.map(i -> Temper.values()[i], Temper::ordinal);
+    private static final Codec<Profile> PROFILE = Codec.STRING.xmap(
+            id -> Profile.byId(id).orElse(Profile.STRAIGHT), Profile::id);
+    private static final StreamCodec<ByteBuf, Profile> PROFILE_STREAM =
+            ByteBufCodecs.VAR_INT.map(i -> Profile.values()[i], Profile::ordinal);
+    private static final StreamCodec<ByteBuf, Optional<Temper>> TEMPER_OPT = ByteBufCodecs.optional(TEMPER_STREAM);
+    private static final StreamCodec<ByteBuf, Optional<ResourceLocation>> FOLD_OPT =
+            ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC);
+    private static final StreamCodec<ByteBuf, Optional<Profile>> PROFILE_OPT = ByteBufCodecs.optional(PROFILE_STREAM);
 
     public static final Codec<Forged> CODEC = RecordCodecBuilder.create(i -> i.group(
             QUALITY.fieldOf("quality").forGetter(Forged::quality),
@@ -49,26 +65,43 @@ public record Forged(ForgeQuality quality, Optional<Temper> temper, String smith
             Codec.STRING.optionalFieldOf("smith", "").forGetter(Forged::smith),
             ResourceLocation.CODEC.fieldOf("metal").forGetter(Forged::metal),
             CRAFT.optionalFieldOf("craft", Craft.FORGED).forGetter(Forged::craft),
-            ResourceLocation.CODEC.optionalFieldOf("fold").forGetter(Forged::fold)
+            ResourceLocation.CODEC.optionalFieldOf("fold").forGetter(Forged::fold),
+            PROFILE.optionalFieldOf("profile").forGetter(Forged::profile)
     ).apply(i, Forged::new));
-    public static final StreamCodec<ByteBuf, Forged> STREAM = StreamCodec.composite(
-            QUALITY_STREAM, Forged::quality,
-            ByteBufCodecs.optional(TEMPER_STREAM), Forged::temper,
-            ByteBufCodecs.STRING_UTF8, Forged::smith,
-            ResourceLocation.STREAM_CODEC, Forged::metal,
-            CRAFT_STREAM, Forged::craft,
-            ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC), Forged::fold,
-            Forged::new);
+    /** Seven fields, one more than {@code StreamCodec.composite} takes, so written out field by field. */
+    public static final StreamCodec<ByteBuf, Forged> STREAM = StreamCodec.of(
+            (buf, f) -> {
+                QUALITY_STREAM.encode(buf, f.quality());
+                TEMPER_OPT.encode(buf, f.temper());
+                ByteBufCodecs.STRING_UTF8.encode(buf, f.smith());
+                ResourceLocation.STREAM_CODEC.encode(buf, f.metal());
+                CRAFT_STREAM.encode(buf, f.craft());
+                FOLD_OPT.encode(buf, f.fold());
+                PROFILE_OPT.encode(buf, f.profile());
+            },
+            buf -> new Forged(QUALITY_STREAM.decode(buf), TEMPER_OPT.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
+                    ResourceLocation.STREAM_CODEC.decode(buf), CRAFT_STREAM.decode(buf), FOLD_OPT.decode(buf),
+                    PROFILE_OPT.decode(buf)));
 
     public Forged withTemper(Temper t) {
-        return new Forged(quality, Optional.of(t), smith, metal, craft, fold);
+        return new Forged(quality, Optional.of(t), smith, metal, craft, fold, profile);
     }
 
     public Forged withQuality(ForgeQuality q) {
-        return new Forged(q, temper, smith, metal, craft, fold);
+        return new Forged(q, temper, smith, metal, craft, fold, profile);
     }
 
     public Forged withFold(Optional<ResourceLocation> f) {
-        return new Forged(quality, temper, smith, metal, craft, f);
+        return new Forged(quality, temper, smith, metal, craft, f, profile);
+    }
+
+    /** Stamped with the profile it was drawn out to; a straight part carries none. */
+    public Forged withProfile(Profile p) {
+        return new Forged(quality, temper, smith, metal, craft, fold, p.leans() ? Optional.of(p) : Optional.empty());
+    }
+
+    /** The profile it was drawn out to: its stamp's, or straight. */
+    public Profile shape() {
+        return profile.orElse(Profile.STRAIGHT);
     }
 }

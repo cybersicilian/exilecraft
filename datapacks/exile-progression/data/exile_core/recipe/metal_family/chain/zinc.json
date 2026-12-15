@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "n",
+    "#",
+    "n"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/zinc"
+    },
+    "n": {
+      "tag": "c:nuggets/zinc"
+    }
+  },
+  "result": {
+    "id": "exile_core:zinc_chain",
+    "count": 1
+  }
+}

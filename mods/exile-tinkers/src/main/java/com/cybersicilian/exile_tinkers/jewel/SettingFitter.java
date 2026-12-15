@@ -28,11 +28,10 @@ public final class SettingFitter implements ItemFitter {
 
     @Override
     public boolean fits(ItemStack held, ItemStack fitting) {
-        if (!handles(held) || !fitting.is(Apoth.Items.GEM)) {
+        if (!handles(held) || !GemSetting.cut(fitting)) {   // a rough stone is cut on the wheel first (#683)
             return false;
         }
-        ItemStack existing = held.get(Jewelry.SET_GEM.get());
-        return existing == null || existing.isEmpty();
+        return SetGem.in(held).isEmpty();
     }
 
     @Override
@@ -40,7 +39,7 @@ public final class SettingFitter implements ItemFitter {
         if (!fits(held, fitting)) {
             return false;
         }
-        held.set(Jewelry.SET_GEM.get(), fitting.copyWithCount(1));
+        held.set(Jewelry.SET_GEM.get(), new SetGem(fitting));
         return true;
     }
 
@@ -49,14 +48,14 @@ public final class SettingFitter implements ItemFitter {
         if (!handles(held)) {
             return ItemStack.EMPTY;
         }
-        ItemStack existing = held.get(Jewelry.SET_GEM.get());
-        if (existing == null || existing.isEmpty()) {
+        ItemStack existing = SetGem.in(held);
+        if (existing.isEmpty()) {
             return ItemStack.EMPTY;
         }
         held.remove(Jewelry.SET_GEM.get());
         ExileXp.award(smith, Skill.GEMCUTTING, 3.0);
         if (ExileSkills.level(smith, Skill.GEMCUTTING) >= GemSetting.WHOLE_PRY_LEVEL) {
-            return existing.copy();
+            return existing;
         }
         smith.level().playSound(null, smith.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS,
                 0.8F, 1.3F);

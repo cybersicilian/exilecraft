@@ -91,7 +91,8 @@ earlier papers.
 | 26 | First laws to prove | Injective encoding, exact share splitting, commuting proposals, the hand-over state machine, the schedule function |
 
 Laws are written per tier in Curve (`LAWS.curve` is Ian's, proofs in `PROOF.curve`); all remain drafts until he
-accepts them (paper Table 10). A tier ships only when every law in its block carries a tag and its receipt verifies.
+accepts them (paper Table 10). **Accepted so far: the kernel's K1 to K8** (Ian, 2026-12-13, #3164), marked at the
+head of `libs/annal/laws/T1/LAWS.curve`; K9 to K16 and the other tiers' laws are still drafts. A tier ships only when every law in its block carries a tag and its receipt verifies.
 
 ## Roadmap
 

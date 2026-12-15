@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed spring house's ice: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/wattle_and_daub_panel", "t0": "exile_core:formed/hearth/wattle_and_daub_panel"},
+  "elements": [
+    {"from": [2.3529, 0.4706, 0.9412], "to": [13.6471, 1.4118, 12.2353], "faces": {"north": {"uv": [2.0, 3.0, 14.0, 4.0], "texture": "#t0"}, "south": {"uv": [2.0, 3.0, 14.0, 4.0], "texture": "#t0"}, "west": {"uv": [2.0, 3.0, 14.0, 4.0], "texture": "#t0"}, "east": {"uv": [2.0, 3.0, 14.0, 4.0], "texture": "#t0"}, "down": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "up": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}}}
+  ]
+}

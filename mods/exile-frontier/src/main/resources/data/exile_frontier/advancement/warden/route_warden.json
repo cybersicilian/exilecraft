@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:warden/root",
+  "parent": "exile_frontier:warden/route_bell",
   "display": {
     "icon": {
       "id": "minecraft:sculk_shrieker"
@@ -24,23 +24,11 @@
         ],
         "any": false
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:warden/route_bell"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

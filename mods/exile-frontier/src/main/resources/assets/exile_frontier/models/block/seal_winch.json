@@ -1,0 +1,9 @@
+{
+  "_comment": "Stand-in: vanilla textures until its own art is drawn (docs/sprite-style.md; #2295).",
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "minecraft:block/lodestone_top",
+    "side": "minecraft:block/chain_command_block_side",
+    "bottom": "minecraft:block/obsidian"
+  }
+}

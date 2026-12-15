@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "exile_core:stockpile_stake",
-    "exile_core:test_wand"
+    "exile_core:test_wand",
+    "exile_core:stoneworks_yard_emblem",
+    "exile_core:milking_parlour_emblem",
+    "exile_core:abattoir_emblem",
+    "exile_core:cloning_vat_emblem"
   ]
 }

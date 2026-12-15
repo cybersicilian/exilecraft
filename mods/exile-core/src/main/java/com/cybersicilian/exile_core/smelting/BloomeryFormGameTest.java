@@ -52,6 +52,10 @@ public final class BloomeryFormGameTest {
         ServerPlayer p = FakePlayerFactory.get(level, SMITH);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         p.getInventory().clearContent();
+        // The helpers below put each tool in the main hand and empty it after, and handOn empties it before every tap.
+        // What the hearth hands over goes to the first free slot, so with the hand on slot 0 each tapped ingot was
+        // wiped by the next tick's tap and the count never passed 1. The hand works from the last hotbar slot instead.
+        p.getInventory().selected = 8;
         BlockPos hearthAt = hearth(h, f);
         BlastFurnaceBlockEntity be = (BlastFurnaceBlockEntity) h.getBlockEntity(hearthAt);
         be.scan();

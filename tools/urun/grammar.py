@@ -151,14 +151,20 @@ class Translator:
         return self.u.coin(w.lemma)
 
     # --- sentences ---------------------------------------------------------------------------------------------
-    def translate(self, text: str) -> list[Tok]:
+    def translate(self, text: str, proper: tuple[str, ...] = ()) -> list[Tok]:
+        """`proper` are names of the text's own (a place, a house) that stay as written, whole, whatever words they
+        are made of: "Bellmere Watch" is one name, not a watch."""
         names: list[str] = []
+        table = {**{p: p for p in proper}, **self.u.data.get("names", {})}
 
         def hold(m: re.Match) -> str:
-            names.append((self.u.data["names"][m.group(0)], m.group(0).removeprefix("the ").removeprefix("The ")))
+            if m.group(0) in proper and m.group(0) not in self.u.data.get("names", {}):
+                names.append((m.group(0), m.group(0)))  # its own name, whole
+            else:
+                names.append((table[m.group(0)], m.group(0).removeprefix("the ").removeprefix("The ")))
             return f"\u0001{len(names) - 1}\u0001"
 
-        keys = sorted(self.u.data.get("names", {}), key=len, reverse=True)
+        keys = sorted(table, key=len, reverse=True)
         if keys:
             text = re.sub("|".join(r"\b" + re.escape(k) + r"\b" for k in keys), hold, text)
         out: list[Tok] = []

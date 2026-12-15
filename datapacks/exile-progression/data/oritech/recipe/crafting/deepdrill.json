@@ -6,7 +6,7 @@
       "tag": "c:plates/steel"
     },
     "G": {
-      "tag": "c:gems/diamond"
+      "item": "superbwarfare:cemented_carbide_ingot"
     },
     "W": {
       "item": "oritech:magnetic_coil"
@@ -18,7 +18,7 @@
       "item": "oritech:heisenberg_compensator"
     },
     "f": {
-      "tag": "c:ingots/duratium"
+      "tag": "c:ingots/steel"
     },
     "m": {
       "item": "oritech:motor"
@@ -46,6 +46,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
     }
   ]
 }

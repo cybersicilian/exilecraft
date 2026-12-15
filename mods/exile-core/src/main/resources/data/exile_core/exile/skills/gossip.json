@@ -42,10 +42,26 @@
       "name": "Grapevine",
       "nodes": [
         {
+          "id": "did_you_hear",
+          "name": "Did You Hear",
+          "text": "pass one rumour on and get one back",
+          "level": 5,
+          "needs": "",
+          "how": "Tell a townsperson a rumour they have not heard."
+        },
+        {
+          "id": "over_the_fence",
+          "name": "Over the Fence",
+          "text": "neighbours talk to you while they work",
+          "level": 10,
+          "needs": "",
+          "how": "Greet a townsperson at their work."
+        },
+        {
           "id": "eavesdrop",
           "name": "Eavesdrop",
           "text": "stand near two townsfolk talking and hear their news",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Stand near two townsfolk talking to hear their news."
         },

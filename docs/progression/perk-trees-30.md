@@ -216,7 +216,7 @@ breeding success.
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Grower | Companion Planting (carried) | Cover Crops (carried) | Cold Frames (carried) | Hot Compost (carried) | Terracing (carried) |
-| Breeder | Backcross (carried) | Hand Pollination (carried) | Mutation Sense (carried) | Seed Vault: seeds kept in a seed vault never spoil and keep their line (new; Swarm Calling went to Husbandry) | Geneweaver: lock one gene so crosses can never lose it, in crops and animals (carried) |
+| Breeder | Backcross (carried) | Hand Pollination (carried) | Mutation Sense (carried) | Seed Vault: a seed packet you pin replants from its line and never spends a seed (new; re-aimed by Ian, #3036; Swarm Calling went to Husbandry) | Geneweaver: lock one gene so crosses can never lose it, in crops and animals (carried) |
 | Orchardist (new; Fruits Delight's fruit trees, grafted at Farming 10) | Tree Sense: see when a fruit tree next flowers and fruits, and its season | Shake the Tree: strike a fruiting trunk and every ripe fruit in its crown drops | Smudge Pots: a lit pot keeps the fruit trees around it setting fruit out of season | Topworking: graft a scion onto a grown tree of the same wood and its crown turns to that fruit | Twin Graft: topwork half a crown, so one tree bears two fruits, each in its own season |
 
 ### Husbandry (new)

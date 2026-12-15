@@ -54,6 +54,7 @@ public final class JevSetup {
         SEND_IMAGES = b.comment("Send room pictures as images. False asks with text only.")
                 .define("send_images", d.sendImages());
         b.pop();
+        com.cybersicilian.exile_core.ai.AiSetup.define(b);  // the [ai] section shares the one server file (#1656)
         SPEC = b.build();
     }
 
@@ -65,6 +66,7 @@ public final class JevSetup {
         container.registerConfig(ModConfig.Type.SERVER, SPEC);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> start());
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
+        com.cybersicilian.exile_core.ai.AiSetup.init();
     }
 
     private static void start() {

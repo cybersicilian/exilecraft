@@ -84,7 +84,8 @@ final class AnuRig {
         RISE("rise", 79), GROUND_HEART("ground", 80), SPILL("spill", 81), REGATHER("regather", 82),
         BOLT_WINDUP("bolt_windup", 83), GORE("gore", 84), SWEEP_L("sweep_l", 85), SWAP("swap", 86),
         ASH("ash", 88), SWEEP_R("sweep_r", 89), WEIGH("weigh", 90), GROUND_FEATHER("ground_feather", 91),
-        LAST_WEIGHING("last_weighing", 92), TURN("turn", 93), STAGGER("stagger", 94);
+        LAST_WEIGHING("last_weighing", 92), TURN("turn", 93), STAGGER("stagger", 94),
+        CALL("call", 95), REVIVE("revive", 96);
 
         final String clip;
         final byte event;
@@ -96,7 +97,7 @@ final class AnuRig {
     }
 
     /** Ticks each clip runs to its blow, matching the choreography's impact marks (anu_clips.py). */
-    static final int RISE_TICKS = 100, BOLT_TELL = 20, GORE_TELL = 16, SWEEP_TELL = 22, ASH_TELL = 24, SWAP_TICKS = 30,
+    static final int RISE_TICKS = 100, BOLT_TELL = 20, GORE_TELL = 16, SWEEP_TELL = 22, ASH_TELL = 24, RAISE_TELL = 24, SWAP_TICKS = 30,
             GROUND_TICKS = 30, SPILL_TICKS = 20, REGATHER_TICKS = 40, DEATH_TICKS = 120, LAST_RISE = 20;
 
     /** Losing an arm ends the Ankh Sweep on that side; a tusk is no limb, so Gore is checked by its zone. */

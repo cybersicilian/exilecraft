@@ -44,10 +44,26 @@
       "name": "Paranoid",
       "nodes": [
         {
+          "id": "over_the_shoulder",
+          "name": "Over the Shoulder",
+          "text": "glance behind you without turning",
+          "level": 5,
+          "needs": "",
+          "how": "Tap the look-back key."
+        },
+        {
+          "id": "one_eye_open",
+          "name": "One Eye Open",
+          "text": "wake at the first footstep near your bed",
+          "level": 10,
+          "needs": "",
+          "how": "Sleep."
+        },
+        {
           "id": "check_corners",
           "name": "Check Corners",
           "text": "peek round a corner and see what's behind it for a moment",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Peek round a corner to see what's behind it for a moment."
         },

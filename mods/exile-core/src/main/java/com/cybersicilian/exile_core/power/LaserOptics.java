@@ -27,6 +27,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *       in {@code #oritech:laser_passthrough} (the exile-progression datapack replaces the tag), so a beam crosses them
  *       unburnt into a sealed room and cuts ordinary glass. Everything else they stop as glass does; harder than
  *       glass (corundum is 9 on Mohs), and they drop themselves when broken.</li>
+ *   <li><b>Lead glass</b> (#984; Ian, 2026-12-13: "build lead glass (the Act 7 lens block)"): the glass batch melted
+ *       with litharge, clearer and denser than window glass, so it bends light more. It is the lens: the Beam Face's
+ *       recipe takes a block of it to gather the beam. It is not a beam window (a beam cuts it like any glass but
+ *       sapphire); it drops itself when broken.</li>
  * </ul>
  */
 public final class LaserOptics {
@@ -37,7 +41,11 @@ public final class LaserOptics {
             TransparentBlock::new, window(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)));
     public static final DeferredBlock<IronBarsBlock> SAPPHIRE_GLASS_PANE = BLOCKS.registerBlock("sapphire_glass_pane",
             IronBarsBlock::new, window(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE)));
+    public static final DeferredBlock<TransparentBlock> LEAD_GLASS = BLOCKS.registerBlock("lead_glass",
+            TransparentBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(0.6f, 0.6f));
     public static final DeferredItem<BlockItem> SAPPHIRE_GLASS_ITEM = ITEMS.registerSimpleBlockItem(SAPPHIRE_GLASS);
+    public static final DeferredItem<BlockItem> LEAD_GLASS_ITEM = ITEMS.registerSimpleBlockItem(LEAD_GLASS);
     public static final DeferredItem<BlockItem> SAPPHIRE_GLASS_PANE_ITEM = ITEMS.registerSimpleBlockItem(SAPPHIRE_GLASS_PANE);
     public static final DeferredItem<Item> RUBY_ROD = ITEMS.registerSimpleItem("ruby_rod");
 
@@ -55,6 +63,7 @@ public final class LaserOptics {
             if (e.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
                 e.accept(SAPPHIRE_GLASS_ITEM);
                 e.accept(SAPPHIRE_GLASS_PANE_ITEM);
+                e.accept(LEAD_GLASS_ITEM);
             } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(RUBY_ROD);
             }

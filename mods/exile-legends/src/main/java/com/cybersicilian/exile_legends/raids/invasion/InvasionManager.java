@@ -593,15 +593,21 @@ public final class InvasionManager {
         item.ifPresent(i -> event.getEntity().spawnAtLocation(new ItemStack(i, d.count())));
     }
 
-    /** Invaders saved in a chunk after their invasion ended never come back; live ones get their town target again. */
+    /**
+     * Invaders saved in a chunk after their invasion ended never come back; live ones get their town target again.
+     * Only a mob read back from disk is turned away. A fresh one always joins: {@link InvasionSpawner#spawn} makes it
+     * for the run it was asked for, and turning it away because that run is not the one in {@link InvasionData#active}
+     * left the mob made, tagged and returned but never in the world (the leader GameTests, 2026-12-14: five of six
+     * failed on a leader no entity query could find).
+     */
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        if (!event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level)) return;
         CompoundTag tag = event.getEntity().getPersistentData();
         if (!tag.hasUUID(InvasionSpawner.TAG)) return;
         InvasionData data = InvasionData.get(level.getServer());
         if (data.active == null || !data.active.runId.equals(tag.getUUID(InvasionSpawner.TAG))) {
             event.setCanceled(true);
-        } else if (event.loadedFromDisk() && event.getEntity() instanceof Mob m) {
+        } else if (event.getEntity() instanceof Mob m) {
             InvasionSpawner.targetTownsfolk(m);
         }
     }

@@ -66,6 +66,7 @@ Fencing's perks are in play (#2629; `law/LawPerks`, `law/talk/Underworld`): Know
 in a town with no fence puts the nearest fenced town on your compass card for a day), Far From Home (up to half again
 on the marked-goods bonus at 2,000 blocks from the town the goods came from), No Questions (fences turn artifacts,
 goods epic by nature, away from anyone without it), Back Room (the watch looks away while you stay near the fence, two
-minutes at most) and Made (every fence keeps no cut). Still to wire: Shopping List (70) and Front (99, a shop you own
+minutes at most) and Made (every fence keeps no cut). Tax Evasion's Cash Only takes the whole cut off too
+(`LawPerks.cutOff`; Ian's call of 2026-12-14). Still to wire: Shopping List (70) and Front (99, a shop you own
 works as a fence for your group), which wait on fence stock and Property. The Trading
 Post (Exile Compat) still needs the stolen-goods refusal. Fence and locksmith need `exile_looks` entries.

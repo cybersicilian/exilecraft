@@ -27,7 +27,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Exile Portals (#1572): windows pair and survive a save and load, crossings turn speed and heading by the window's
- * Turn (NONE, FLIP, YAW), an item crosses through the real server tick, and a window's far box lies behind its plane.
+ * Turn (NONE, FLIP, YAW), an item crosses through the real server tick, and a window's far box lies behind its plane;
+ * a pool's way back keeps its cells and only light-moving changes resend far light (#2993).
  */
 @GameTestHolder(ExilePortals.MODID)
 @PrefixGameTestTemplate(false)
@@ -106,6 +107,63 @@ public final class PortalsGameTest {
         if (!none.passes(new Vec3(0.5, 200.2, 0.5), new Vec3(0.5, 199.8, 0.5), 0) || none.passes(new Vec3(5.5, 200.2, 0.5),
                 new Vec3(5.5, 199.8, 0.5), 0) || none.passes(new Vec3(0.5, 199.8, 0.5), new Vec3(0.5, 200.2, 0.5), 0)) {
             helper.fail("A move crosses front to back inside the hole only");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** #2993: a pool's way back is cut to the pool's cells at the far end, not its bounding rectangle. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aPoolsWayBackKeepsItsCells(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // An L of three columns: its bounding box holds a fourth that is not part of the pool.
+        java.util.Set<BlockPos> pool = java.util.Set.of(new BlockPos(0, 0, 0), new BlockPos(1, 0, 0), new BlockPos(0, 0, 1));
+        Face face = Face.floorCells(pool, 200);
+        Vec3 dest = face.center().add(100, -150, 40);
+        Window fwd = Window.of(new Link(level, face, level.dimension(), dest, Turn.NONE, true, false, "t", List.of()),
+                UUID.randomUUID(), java.util.Optional.empty());
+        Window back = fwd.reverse(UUID.randomUUID(), true);
+        java.util.Set<BlockPos> want = java.util.Set.of(new BlockPos(100, 50, 40), new BlockPos(101, 50, 40), new BlockPos(100, 50, 41));
+        if (!java.util.Set.copyOf(back.cells()).equals(want)) {
+            helper.fail("The way back should be the pool's three columns at the far end: " + back.cells());
+            return;
+        }
+        if (back.quads().size() != 3 || back.covers(new Vec3(101.5, 50, 41.5), 0) || !back.covers(new Vec3(100.5, 50, 41.5), 0)) {
+            helper.fail("The way back should cover the pool's columns and not the corner the L leaves out");
+            return;
+        }
+        Window turned = Window.of(new Link(level, face, level.dimension(), dest, Turn.YAW_90, true, false, "t", List.of()),
+                UUID.randomUUID(), java.util.Optional.empty()).reverse(UUID.randomUUID(), true);
+        if (turned.cells().size() != 3) {
+            helper.fail("A turned pool keeps three columns on the way back: " + turned.cells());
+            return;
+        }
+        Window offGrid = Window.of(new Link(level, face, level.dimension(), dest.add(0.25, 0, 0), Turn.NONE, true, false, "t",
+                List.of()), UUID.randomUUID(), java.util.Optional.empty()).reverse(UUID.randomUUID(), true);
+        if (!offGrid.cells().isEmpty()) {
+            helper.fail("A far end off the block grid cannot be cut to columns; the way back stays a rectangle");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** #2993: only a change that gives off or blocks light asks for the far light to be sent again. */
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void onlyLightMovingChangesResendLight(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        var torch = net.minecraft.world.level.block.Blocks.TORCH.defaultBlockState();
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var deepslate = net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState();
+        if (!com.cybersicilian.exile_portals.far.FarViewers.movesLight(level, at, air, torch)
+                || !com.cybersicilian.exile_portals.far.FarViewers.movesLight(level, at, stone, air)) {
+            helper.fail("A torch set down and a wall opened both move light");
+            return;
+        }
+        if (com.cybersicilian.exile_portals.far.FarViewers.movesLight(level, at, stone, deepslate)
+                || com.cybersicilian.exile_portals.far.FarViewers.movesLight(level, at, stone, stone)) {
+            helper.fail("Stone swapped for deepslate moves no light");
             return;
         }
         helper.succeed();

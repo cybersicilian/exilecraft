@@ -2,7 +2,19 @@
 
 Ian, 2026-12-04: "Olsyippius, the citadel that towers out of the sea from sea to sky".
 
-Status: designed 2026-12-04; concept art in `tools/structures/models/olsyippius/`; nothing built. Ian's call of 2026-12-04 is in. Issue: [#2265](https://github.com/cybersicilian/exilecraft/issues/2265).
+Status: built in code 2026-12-13, not compiled and not seen in a world ([#2265](https://github.com/cybersicilian/exilecraft/issues/2265)); concept art in `tools/structures/models/olsyippius/`. Ian's call of 2026-12-04 is in.
+
+**What is built and where** (Exile Wilderness `world/olsyippius`, `world/wonder`):
+
+- **Where:** one per world, in the deepest open water the site search finds in the Frontier's ring (`wonder/SiteSearch`, saved in `WonderSites`), not the Boundary Seas, which are only at the rim (DESIGN-CALLS.md, 2026-12-13); `/locate structure exile_wilderness:olsyippius` finds it.
+- **Code-laid from one plan** (`OlsyippiusPlan`), with no templates: the stack is a drum of rock raised from under the sea bed (y 12) to y 96; the quay rings its foot at y 68 with four piers, four lighthouses and the customs house; four ramps of half steps go round the drum from the quay to the city's gates; the sea gate's tunnel runs from the south quay to a lift under the spire, the undercroft's vaults off it.
+- **The city** on the stack's top is planned by the capitals' planner from `exile/quarters/olsyippius.json` (a lower town and a top terrace 8 higher, a wall with a gate at each ramp's head), laid through `Capitals.lay`.
+- **The Spire** rises from y 104 to the crown's deck at y 301. Inside, a stair of half steps winds up round the core: it is never shut and is the only way through the cloud. Three Create rope lifts on the axis (`wonder/RopeLift`: quay to spire door, then 125 to 188 and 209 to 251) are the quick way; without Create each shaft has a ladder. Four balconies.
+- **The crown** is in the Welkin: a second structure (`olsyippius_crown`) draws the same plan from the Welkin's floor (y 272) up, so a climber who passes the cloud at y 293 comes out on the step they were on.
+- **Lore:** the Founding Record on the crown's lectern, the toll ledger in the customs house.
+- **Not as this page's tiers table says:** heights are compressed (harbour 68, city 96 to 104, spire 104 to 301, crown 301), there is one city terrace, not a Lower and an Upper Town, and the lifts stop under the cloud.
+- **Left out by Ian (2026-12-13, [#2265](https://github.com/cybersicilian/exilecraft/issues/2265)):** the gate toll, the harbour council's seats, boats for hire, and the market and tavern plots. The sea gate's tunnel is open, the city has no market hall and no tavern, and nobody buys a seat or hires a boat. Where the design below names them (the Harbour Ring's row, "Held now"), read them as not built. The toll ledger in the customs house stays as a book.
+- **Owed:** the designed templates and art ([#3480](https://github.com/cybersicilian/exilecraft/issues/3480)).
 
 ![concept](../../tools/structures/models/olsyippius/concept.jpg)
 

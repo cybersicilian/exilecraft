@@ -26,6 +26,10 @@
     "O": "minecraft:redstone_block"
   },
   "form": {
+    "model": "exile_core:formed/fusion_reactor",
+    "body": {"scale": 1.6667, "at": [8, 8, -24]},
+    "signature": {"part": "coil", "model": "exile_core:formed/fusion_reactor_coil", "pivot": [8, 14, -24], "axis": "y", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/fusion_reactor_plasma", "when": ["key:lit"], "lit": true}],
     "parts": {
       "F": "frame",
       "L": "laser_port",

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "exile_frontier:block/falconers_post" },
+    "facing=east": { "model": "exile_frontier:block/falconers_post", "y": 90 },
+    "facing=south": { "model": "exile_frontier:block/falconers_post", "y": 180 },
+    "facing=west": { "model": "exile_frontier:block/falconers_post", "y": 270 }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "exile_core:gem_polish"
+    },
+    "H": {
+      "item": "tconstruct:kama"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "pattern": [
+    "SHS",
+    "PGP",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_tinkers:lapidary_wheel"
+  }
+}

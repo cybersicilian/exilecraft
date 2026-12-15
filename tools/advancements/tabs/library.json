@@ -90,15 +90,15 @@
       "after": [
         "exile_frontier:shards_and_steam/root"
       ],
-      "icon": "apotheosis:gem_cutting_table",
+      "icon": "exile_tinkers:lapidary_wheel",
       "title": "Gem cutting",
-      "description": "Place a Gem Cutting Table. A cut gem goes in a socket on your gear.",
+      "description": "Place a lapidary wheel. A gem cut on it goes in a socket on your gear.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "apotheosis:gem_cutting_table",
-          "say": "Place a gem cutting table"
+          "match": "exile_tinkers:lapidary_wheel",
+          "say": "Place a lapidary wheel"
         }
       ]
     },

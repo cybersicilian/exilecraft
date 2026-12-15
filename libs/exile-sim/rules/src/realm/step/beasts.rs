@@ -1,5 +1,5 @@
 //! Beasts. The land leads: a beast of the config's roster wakes only at a den its kind takes, a feature no standing site
-//! holds and no lair ever did, or a ruin on a land no settlement stands on, on a roll a season, and a Starfall that
+//! but a crypt holds and no lair ever did, or a ruin on a land no settlement stands on, on a roll a season, and a Starfall that
 //! strikes a crater wakes a beast that dens there at once. Its waking makes its lair, and the people of that land name
 //! it. A beast falls on the nearest town in its reach on a roll: some of its people die, a hamlet left too few to stand
 //! is ravaged to a ruin, a member of the house that held it may fall, and that house is wronged. Each season a wronged
@@ -169,7 +169,11 @@ fn wake(x: &mut Ctx, slain_now: usize) {
     let ix = x.ix;
     let mut awake = ix.s.beasts.values().filter(|b| b.alive()).count() - slain_now;
     let cap = (ix.geo.lands().len() / LANDS_PER_BEAST).max(1);
-    let holds = ix.s.sites.values().filter(|s| s.kind == SiteKind::Lair || (s.standing() && s.feature.is_some()));
+    // A crypt does not keep a beast out of its cave (Ian, 2026-12-14, #1562): every house digs one, and with the demesne
+    // limit raising more houses the crypts had taken every den.
+    let holds = ix.s.sites.values().filter(|s| {
+        s.kind == SiteKind::Lair || (s.standing() && s.feature.is_some() && s.kind != SiteKind::Tomb)
+    });
     let mut taken: BTreeSet<Place> = holds.map(|s| (s.land, s.feature)).collect();
     for k in x.c.beasts.values() {
         if awake >= cap {

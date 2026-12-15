@@ -2,9 +2,14 @@
   "entity": "minecraft:hoglin",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    9
+  ],
   "habitat": [
     "minecraft:crimson_forest",
-    "minecraft:bastion_remnant"
+    "minecraft:bastion_remnant",
+    "exile_wilderness:gilded_hold"
   ],
   "drops": "minecraft:entities/hoglin",
   "prey": [

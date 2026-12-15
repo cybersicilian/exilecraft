@@ -12,7 +12,7 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger, the Ae
 | --- | --- | --- | --- |
 | 5 | 36-45 | Portal; surface (skyroot, holystone, zanite, ambrosium, aerclouds, moas); outposts; bronze dungeon, **Slider** (40) | Gale Orrery slain (`aether:exile/orrery_slain`: the kill, or holding its Gimbal) |
 | 6 | 45-55 | Gravitite (diamond-tier pick); silver dungeon, **Valkyrie Queen** (50); Keepers of Winds and Tides | Level band, harvest tier |
-| 7 | 55-65 | Gold dungeon, **Sun Spirit** (60); the Meridian Observatory, Keepers of Suns and the Meridian | Level band |
+| 7 | 55-65 | Gold dungeon, **Sun Spirit** (60); the Meridian Observatory, Hand of Suns and the Meridian | Level band |
 
 ## What changes
 

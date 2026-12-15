@@ -115,6 +115,17 @@ public final class ExileFood {
     public static final DeferredItem<Item> SPACE_RATION = ITEMS.registerSimpleItem("space_ration", new Item.Properties()
             .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(8).saturationModifier(0.6f).build()));
 
+    /** The late tables (docs/late-tables.md): the Deep Table's two dishes (Act 6) and the Void Table's two (Act 8). */
+    public static final DeferredItem<Item> LAMPLIT_CHOWDER = lateDish("lamplit_chowder", 10, 0.8f);
+    public static final DeferredItem<Item> BLOOM_BERRY_TART = lateDish("bloom_berry_tart", 7, 0.6f);
+    public static final DeferredItem<Item> CHORUS_DUMPLINGS = lateDish("chorus_dumplings", 10, 0.8f);
+    public static final DeferredItem<Item> CHORUS_BRITTLE = lateDish("chorus_brittle", 5, 0.4f);
+
+    private static DeferredItem<Item> lateDish(String id, int nutrition, float saturation) {
+        return ITEMS.registerSimpleItem(id, new Item.Properties().food(
+                new net.minecraft.world.food.FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));
+    }
+
     /** The spice kitchen's intermediate (#1373): spices ground under the pestle on the Prep Table, milled by Create. */
     public static final DeferredItem<Item> SPICE_MIX = ITEMS.registerSimpleItem("spice_mix", new Item.Properties());
 
@@ -166,7 +177,13 @@ public final class ExileFood {
                 e.accept(ROT.get());
                 e.accept(SPICE_MIX.get());
             }
-            if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) e.accept(SPACE_RATION.get());
+            if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+                e.accept(SPACE_RATION.get());
+                e.accept(LAMPLIT_CHOWDER.get());
+                e.accept(BLOOM_BERRY_TART.get());
+                e.accept(CHORUS_DUMPLINGS.get());
+                e.accept(CHORUS_BRITTLE.get());
+            }
         });
         if (FMLEnvironment.dist == Dist.CLIENT) FoodClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.food.client.BowDrillClient.init(modBus);

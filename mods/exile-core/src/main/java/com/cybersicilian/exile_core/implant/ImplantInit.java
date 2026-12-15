@@ -62,6 +62,10 @@ public final class ImplantInit {
             e.accept(MIRROR_ITEM.get());
         });
         NeoForge.EVENT_BUS.register(new ImplantEvents());
+        ImplantSync.init(modBus);   // what is fitted shows on the body to everyone who sees the wearer (#2967)
+        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
+            com.cybersicilian.exile_core.implant.client.ImplantWornLayer.init(modBus);
+        }
         if (ModList.get().isLoaded("celestech")) CelestechImplants.init();   // its implants on Core's body (#939)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(ImplantTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> ImplantCommand.register(e.getDispatcher()));

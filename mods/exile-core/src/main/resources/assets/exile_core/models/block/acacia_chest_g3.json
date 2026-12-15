@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/acacia_crate_side",
     "top": "exile_core:block/acacia_crate_top",
+    "boards": "exile_core:block/store/acacia_boards",
     "fit": "minecraft:block/iron_block"
   }
 }

@@ -109,9 +109,10 @@ final class DreadQueenRig {
     static final int RISE_TICKS = 90, SWEEP_TELL = 22, BOLT_TELL = 20, COMMAND_TELL = 24, DESCEND_TICKS = 60,
             THRONE_BREAKS = 36, DEATH_TICKS = 110;
 
-    /** The sword arm gone, Sweep is on the left with the staff. */
+    /** The sword arm gone, Sweep is on the left with the staff. Her staff arm wounds and never breaks, so it costs no move. */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
             .arm(ARM_R, Act.SWEEP.clip)
+            .arm(ARM_L)
             .build());
 
     // ---- particles (boss_particles/dread_queen.json) ----

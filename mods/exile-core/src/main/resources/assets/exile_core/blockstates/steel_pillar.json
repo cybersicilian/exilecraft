@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "exile_core:block/steel_pillar"
+    },
+    "axis=z": {
+      "model": "exile_core:block/steel_pillar_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "exile_core:block/steel_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

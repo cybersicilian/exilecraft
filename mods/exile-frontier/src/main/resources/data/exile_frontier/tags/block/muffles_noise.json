@@ -1,0 +1,11 @@
+{
+  "_comment": "What halves a noise on its way to the Warden (docs/bosses/09-warden.md, How it hears): wool, carpet, and soundproof glass where the pack has it.",
+  "values": [
+    "#minecraft:occludes_vibration_signals",
+    "#minecraft:dampens_vibrations",
+    {
+      "id": "#exile_core:soundproof",
+      "required": false
+    }
+  ]
+}

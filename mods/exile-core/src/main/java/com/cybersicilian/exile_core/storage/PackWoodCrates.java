@@ -16,7 +16,9 @@ final class PackWoodCrates {
             "fan_palm", "fir", "larch", "swamp_cypress", "swamp_oak", "dreamwood",
             "livingwood", "echo", "cinnamon", "coconut", "nut", "sepia",
             "chorus", "corrupt_chorus", "haunted", "marsh", "goety_rotten", "windswept",
-            "cottonwood", "willow", "charred", "meadow_pine", "ancient", "azalea",
-            "blossom", "date", "spawn_rotten", "bloodshroom", "enderbark", "greenheart",
-            "tconstruct_skyroot", "crystal_wood", "grongle", "smogstem", "wigglewood");
+            "cottonwood", "willow", "dreadwood", "charred", "meadow_pine", "ancient",
+            "azalea", "blossom", "date", "spawn_rotten", "bloodshroom", "enderbark",
+            "greenheart", "tconstruct_skyroot", "crystal_wood", "grongle", "smogstem", "wigglewood",
+            "archwood", "twilight_oak", "canopy", "dark", "time", "transformation",
+            "mining", "sorting");
 }

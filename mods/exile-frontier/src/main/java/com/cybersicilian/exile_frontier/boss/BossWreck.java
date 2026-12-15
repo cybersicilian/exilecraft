@@ -39,7 +39,8 @@ import org.jetbrains.annotations.Nullable;
  * <p>What it never touches, whatever the blow: air and fluids, blocks with a block entity (chests, machines, the boss's
  * own devices), blocks no tool breaks, {@link #PROOF}, and whatever the boss spares ({@link #spare}, its levers: the
  * Regent's flues). Mob griefing off, it breaks nothing at all. A blow's {@link Grade} says how hard a block it breaks,
- * and which of its arena's own blocks it may crack besides.</p>
+ * and which of its arena's own blocks it may crack besides: those go even when they are {@link #PROOF} (the forge's
+ * stone is wither-immune, and the Regent's slam cuts it all the same).</p>
  */
 public final class BossWreck {
     /** Blocks no boss breaks or scorches: the vanilla immune lists, the Thrummother's comb, anything a pack adds. */
@@ -87,14 +88,21 @@ public final class BossWreck {
     /** Whether a blow of {@code grade} may break the block at {@code pos} (griefing aside: see {@link #griefs}). */
     public boolean breaks(ServerLevel level, BlockPos pos, Grade grade) {
         BlockState state = level.getBlockState(pos);
-        if (!changeable(level, pos, state)) return false;
-        float hardness = state.getDestroySpeed(level, pos);
-        return hardness <= grade.hardness() || (grade.also() != null && state.is(grade.also()));
+        if (!standing(level, pos, state)) return false;
+        // Its own arena's floor, named by the grade, goes whatever else protects it: the forge's stone is on the
+        // wither- and dragon-immune lists (so on PROOF) and the Regent's slam still cuts it.
+        if (grade.also() != null && state.is(grade.also())) return true;
+        return !state.is(PROOF) && state.getDestroySpeed(level, pos) <= grade.hardness();
     }
 
     private boolean changeable(ServerLevel level, BlockPos pos, BlockState state) {
+        return standing(level, pos, state) && !state.is(PROOF);
+    }
+
+    /** A block a boss could change at all: not air, a fluid, a block entity, unbreakable, or one of its levers. */
+    private boolean standing(ServerLevel level, BlockPos pos, BlockState state) {
         return !state.isAir() && state.getFluidState().isEmpty() && !state.hasBlockEntity()
-                && state.getDestroySpeed(level, pos) >= 0.0F && !state.is(PROOF) && !spare.test(pos);
+                && state.getDestroySpeed(level, pos) >= 0.0F && !spare.test(pos);
     }
 
     /** Breaks the block at {@code pos} if a blow of {@code grade} may: to air, no drops. True if it went. */
@@ -110,6 +118,14 @@ public final class BossWreck {
     public boolean alter(ServerLevel level, BlockPos pos, BlockState to) {
         BlockState state = level.getBlockState(pos);
         return state != to && changeable(level, pos, state) && set(level, pos, to, false);
+    }
+
+    /**
+     * Lays {@code to} in the open cell at {@code pos} (the Matriarch's shed clusters, #2717), noted like a break so a
+     * mend takes it away again. Only into air, never where the boss spares. Griefing is the caller's to ask. True if laid.
+     */
+    public boolean lay(ServerLevel level, BlockPos pos, BlockState to) {
+        return level.getBlockState(pos).isAir() && !spare.test(pos) && set(level, pos, to, false);
     }
 
     private boolean set(ServerLevel level, BlockPos pos, BlockState to, boolean burst) {

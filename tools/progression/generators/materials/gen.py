@@ -148,7 +148,6 @@ COMPOUNDS = OrderedDict([
     ("triglyceride", (0, "fat (nutrition)")),
     ("beta_carotene", (0, "vitamin (nutrition)")),
     ("carbon_dioxide", (0, "CO2, burning; pollution")),
-    ("carbon_monoxide", (1, "CO, reducing iron with coke")),
     ("potassium_carbonate", (1, "potash")),
     ("potassium_hydroxide", (1, "lye")),
     ("potassium_nitrate", (0, "saltpeter, leached from night soil and potash (#1651)")),
@@ -199,7 +198,7 @@ CANON = {"water": "minecraft:water_bucket", "carbon": "minecraft:coal", "copper"
 chem_ids = set(i for i in J["chemlib"]["items"] + J["chemlib"]["blocks"])
 R("chemlib", "chemlib:*", "ChemLib elements and compounds outside the Chemist's Chart set", "item", 0,
   "not obtainable: hidden so the chart never shows a dead square", "hide",
-  repl="", notes="About 750 of 814 ids; the chart keeps 32 elements and 35 compounds (families/materials.md)")
+  repl="", notes="About 750 of 814 ids; the chart keeps 32 elements and 34 compounds (families/materials.md)")
 keep_chem = []
 for name, (act, why) in list(ELEMENTS.items()) + list(COMPOUNDS.items()):
     for f in FORMS:
@@ -743,15 +742,11 @@ put("chemlib/recipe/mixing/salt_from_water.json", {
     "results": [{"id": "chemlib:sodium_chloride_dust", "count": 1}]})
 R("chemlib", "recipe:chemlib:mixing/salt_from_water", "Salt by evaporation", "recipe", 1, "create:mixer (heated)",
   "recipe", station="create:mechanical_mixer", skill="alchemy", notes="the one salt (c:dusts/salt) before Garnished's Act 3 chain")
-# lithium from brine (#946, Ian 30 Nov): salt dissolved in water and boiled down hard; most salt comes back, a trace of
-# lithium is left in the bitter liquor. The slow source before spodumene's bulk (Act 8, behind the tier-8 tool).
-put("chemlib/recipe/mixing/lithium_from_brine.json", {
-    "type": "create:mixing", "heat_requirement": "superheated",
-    "ingredients": [{"type": "neoforge:single", "fluid": "minecraft:water", "amount": 1000}] + [{"tag": "c:dusts/salt"}] * 4,
-    "results": [{"id": "chemlib:lithium_dust", "chance": 0.25}, {"id": "chemlib:sodium_chloride_dust", "count": 2}]})
-R("chemlib", "recipe:chemlib:mixing/lithium_from_brine", "Lithium from brine", "recipe", 5, "create:mixer (superheated)",
-  "recipe", station="create:mechanical_mixer", skill="alchemy",
-  notes="#946: a bucket of water and four salt boiled down at a superheated mixer give two salt back and a 1 in 4 lithium dust; the slow lithium before spodumene (Act 8)")
+# lithium from brine (#946, Ian 30 Nov) was a superheated-mixer recipe here; the evaporation tower took it over
+# (#2341, Ian's card; cut on #2694), so the recipe file is gone and its row is a cut.
+R("chemlib", "recipe:chemlib:mixing/lithium_from_brine", "Lithium from brine", "recipe", "-", "cut", "cut",
+  repl="the evaporation tower (exile_core:evaporation_tower_4, 6 and 8: a salt a bucket of brine, a lithium dust every four)",
+  notes="Rule 1 (#2694): Ian's card for the evaporation tower (#2341) has it take over the superheated mixer's slow lithium (#946); the tower is brine lithium's one Act 5 road, spodumene the Act 8 bulk")
 # lye from wood ash (quark request), one way
 put("chemlib/recipe/mixing/lye_from_ash.json", {
     "type": "create:mixing",

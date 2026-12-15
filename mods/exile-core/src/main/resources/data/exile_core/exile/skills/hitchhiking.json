@@ -54,10 +54,26 @@
       "name": "Free Rider",
       "nodes": [
         {
+          "id": "thumb",
+          "name": "Thumb",
+          "text": "hold out a thumb and a passing cart or boat slows for you",
+          "level": 5,
+          "needs": "",
+          "how": "Use an empty hand toward a passing vehicle."
+        },
+        {
+          "id": "good_company",
+          "name": "Good Company",
+          "text": "tell the driver a story and they take you one town further",
+          "level": 10,
+          "needs": "",
+          "how": "Talk to the driver during the ride."
+        },
+        {
           "id": "backseat",
           "name": "Backseat",
           "text": "as a passenger, nudge the steering once",
-          "level": 5,
+          "level": 15,
           "needs": "a seat",
           "how": "As a passenger, nudge the steering once."
         },

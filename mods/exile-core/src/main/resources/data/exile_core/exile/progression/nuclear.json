@@ -430,8 +430,10 @@
     },
     {
       "id": "electrodynamics:deepslateorethorium",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "worldgen",
+      "skill": "mining",
+      "level": 55
     },
     {
       "id": "electrodynamics:deepslateoretin",
@@ -1185,8 +1187,10 @@
     },
     {
       "id": "electrodynamics:orethorium",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "worldgen",
+      "skill": "mining",
+      "level": 55
     },
     {
       "id": "electrodynamics:oretin",
@@ -1385,8 +1389,8 @@
     },
     {
       "id": "electrodynamics:raworeblockthorium",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "electrodynamics:raworeblocktin",
@@ -1430,8 +1434,8 @@
     },
     {
       "id": "electrodynamics:raworethorium",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "electrodynamics:raworetin",

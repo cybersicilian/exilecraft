@@ -1715,7 +1715,7 @@
     "title": "The Sculk Tuning Bell",
     "ways": [
      {
-      "new": "Sculk Tuning Bell (#2292)"
+      "ref": "warden/tuning_bell"
      }
     ]
    },
@@ -1954,7 +1954,7 @@
     "title": "Find the Tithe Court",
     "ways": [
      {
-      "new": "Tithe Court (#2293)"
+      "ref": "wither/tithe_court"
      }
     ]
    },
@@ -2101,15 +2101,6 @@
     "ways": [
      {
       "ref": "ender_dragon/reactor"
-     }
-    ]
-   },
-   {
-    "id": "drill",
-    "title": "Ore from the bedrock",
-    "ways": [
-     {
-      "ref": "ender_dragon/deep_drill"
      }
     ]
    },
@@ -2352,6 +2343,15 @@
     "ways": [
      {
       "ref": "above_the_sky/carbide"
+     }
+    ]
+   },
+   {
+    "id": "drill",
+    "title": "Ore from the bedrock",
+    "ways": [
+     {
+      "ref": "above_the_sky/deep_drill"
      }
     ]
    },

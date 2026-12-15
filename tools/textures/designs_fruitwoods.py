@@ -1,4 +1,5 @@
-"""The fruit woods' block and item art (pear, peach, lychee, mango, mangosteen, durian, bayberry, fig, hawthorn).
+"""The fruit woods' block and item art (pear, peach, lychee, mango, mangosteen, durian, bayberry, fig, hawthorn, and
+HarvestCraft 2's olive, pawpaw, guava and star fruit, #2770).
 
 Original designs drawn by vanilla's rules, not recolours, in the style Ian picked on 2026-12-01 ("B": vanilla's
 layouts, each wood marked by its bark). Every wood shares vanilla's structure: bark as vertical ridges lit on the
@@ -156,6 +157,39 @@ def bark_hawthorn(m: str, seed: int) -> Canvas:
     for (x, y), s in {(10, 8): 6, (11, 8): 5, (10, 9): 4, (11, 9): 3, (12, 9): 1, (11, 10): 1, (12, 10): 1}.items():
         c.idx[y, x] = s
     return c
+
+
+def bark_olive(m: str, seed: int) -> Canvas:
+    """Olive: grey, gnarled and twisted: ridges that lean far, deep fissures, and a burl knot swelling from one."""
+    c = ridges(m, seed, [5, 4, 7], (6, 10), 0, relief=2)
+    for (x, y), v in {(10, 7): 5, (11, 7): 5, (9, 8): 5, (10, 8): 3, (11, 8): 2, (12, 8): 4, (10, 9): 2, (11, 9): 1,
+                      (12, 9): 3, (11, 10): 3}.items():
+        c.idx[y, x] = v
+    return c
+
+
+def bark_pawpaw(m: str, seed: int) -> Canvas:
+    """Pawpaw: thin smooth brown-grey bark speckled with raised warty lenticels."""
+    c = ridges(m, seed, [6, 5, 5], None, 3, relief=0)
+    r = rng(seed + 1)
+    lenticels(c, [(int(r.integers(0, N)), int(r.integers(0, N)), 1) for _ in range(14)], 6, 2)
+    return c
+
+
+def bark_guava(m: str, seed: int) -> Canvas:
+    """Guava: smooth coppery bark peeling away in thin flakes, bare green-tan patches where it has gone."""
+    c = ridges(m, seed, [8, 8], None, 3, relief=0)
+    for x, y, w, h in ((2, 2, 4, 3), (10, 6, 3, 4), (4, 11, 5, 3)):
+        c.idx[y - 1, x:x + w] = 2
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                c.mat[yy % N, xx % N], c.idx[yy % N, xx % N] = "guava_wood", 4 if (xx + yy) % 3 else 5
+    return c
+
+
+def bark_starfruit(m: str, seed: int) -> Canvas:
+    """Star fruit: dark, fine and close: many narrow shallow ridges with long thin fissures."""
+    return ridges(m, seed, [2, 3, 2, 3, 3, 3], None, 1)
 
 
 # ---------------------------------------------------------------- grain: how the timber reads, stripped or sawn
@@ -426,6 +460,12 @@ WOODS = [
          metal="brass"),
     Wood("hawthorn", 561, bark_hawthorn, "even", End(rings=(1, 0, 1, 0, 1, 0), centre=(8.0, 7.0), roundness=0.6),
          (10, 2, 7, 13)),
+    Wood("olive", 581, bark_olive, "figured", End(rings=(1, 0, 0, 1, 0, 1), centre=(9.0, 7.0), roundness=0.3),
+         (7, 12, 3, 9), metal="brass", knot=(10, 4)),
+    Wood("pawpaw", 601, bark_pawpaw, "soft", End(rings=(1, 0, 0, 0, 0, 0), roundness=0.6), (2, 9, 13, 6)),
+    Wood("guava", 621, bark_guava, "dense", End(rings=(1, 0, 1, 0, 0, 0), centre=(8.0, 9.0), roundness=0.4),
+         (11, 3, 8, 14), metal="copper"),
+    Wood("starfruit", 641, bark_starfruit, "fine", End(rings=(1, 0, 1, 0, 1, 0), check=True), (5, 14, 1, 10)),
 ]
 
 

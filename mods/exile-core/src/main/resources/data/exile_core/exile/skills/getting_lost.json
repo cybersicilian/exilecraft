@@ -46,10 +46,26 @@
       "name": "Wanderer",
       "nodes": [
         {
+          "id": "retrace",
+          "name": "Retrace",
+          "text": "your own footprints show for a few minutes",
+          "level": 5,
+          "needs": "",
+          "how": "Look at the ground you walked."
+        },
+        {
+          "id": "climb_for_a_look",
+          "name": "Climb for a Look",
+          "text": "from a treetop, the nearest smoke or light shows",
+          "level": 10,
+          "needs": "",
+          "how": "Climb to the top of a tree."
+        },
+        {
           "id": "bushwhack",
           "name": "Bushwhack",
           "text": "while lost, brush, shallow water and snow don't slow you",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: while lost, brush, shallow water and snow don't slow you."
         },

@@ -3011,7 +3011,7 @@
     {
       "id": "cyberspace:quantum_core",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -3053,7 +3053,7 @@
     {
       "id": "cyberspace:virtual_machine_core",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -3117,6 +3117,12 @@
       "act": 7,
       "change": "keep",
       "station": "create:mechanical_press"
+    },
+    {
+      "id": "exile_core:lead_glass",
+      "act": 7,
+      "change": "keep",
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "exile_core:sapphire_glass_pane",
@@ -3474,10 +3480,10 @@
     },
     {
       "id": "oritech:deep_drill_block",
-      "act": 8,
+      "act": 9,
       "change": "gate",
       "skill": "engineering",
-      "level": 55,
+      "level": 65,
       "station": "exile:grand_assembly_table"
     },
     {
@@ -4709,26 +4715,26 @@
     },
     {
       "id": "oritech:resource_node_coal",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_copper",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_diamond",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
@@ -4738,34 +4744,34 @@
     },
     {
       "id": "oritech:resource_node_gold",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_iron",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_lapis",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_nickel",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
@@ -4775,18 +4781,18 @@
     },
     {
       "id": "oritech:resource_node_redstone",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {
       "id": "oritech:resource_node_uranium",
-      "act": 8,
+      "act": 9,
       "change": "worldgen",
       "skill": "mining",
-      "level": 55,
+      "level": 65,
       "station": "oritech:deep_drill_block"
     },
     {

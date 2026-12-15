@@ -2,6 +2,10 @@
   "entity": "ars_nouveau:wilden_stalker",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "level": 260,
   "habitat": [
     "ars_additions:arcane_library",

@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/smeltery",
   "display": {
     "icon": {
-      "id": "tconstruct:casting_table"
+      "id": "tconstruct:seared_table"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.casting"
@@ -26,7 +26,7 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "tconstruct:casting_table|tconstruct:casting_basin",
+        "match": "tconstruct:seared_table|tconstruct:seared_basin",
         "count": 1
       }
     },

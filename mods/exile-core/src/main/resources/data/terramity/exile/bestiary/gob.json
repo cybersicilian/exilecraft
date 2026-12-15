@@ -1,0 +1,11 @@
+{
+  "entity": "terramity:gob",
+  "kind": "boss",
+  "act": 3,
+  "level": 280,
+  "habitat": [
+    "terramity:court_of_gnomes"
+  ],
+  "lore": "exile_bestiary.account.terramity.gob",
+  "behaviour": "exile_core.bestiary.terramity.gob.behaviour"
+}

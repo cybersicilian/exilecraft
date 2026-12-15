@@ -5,6 +5,7 @@
 Every block texture (not its _n/_s/_glow maps or connected-texture cuts) must be one of:
 - a member of a family in families.json (a design, or a recolour with its reason in the member);
 - matched by an `elsewhere` entry in families.json: a glob and who draws it (a generator script or a note);
+- bound to a cell of a ChatGPT draft sheet (block_drafts/faces.json or item_drafts/sheets.json);
 - named in a generator script under tools/ or mods/*/tools (found by its file name).
 Anything else is unowned: art nobody can rebuild or restyle in one place.
 """
@@ -22,11 +23,27 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 MAPS = re.compile(r"_(n|s|glow|glow_n|glow_s)\.png$")
 
 
+def drafted_textures() -> dict[str, str]:
+    """Textures bound to a cell of a ChatGPT draft sheet: block_drafts/faces.json (block_faces.py) and
+    item_drafts/sheets.json (item_drafts.py, which also draws block sprites such as flower stages)."""
+    out = {}
+    for table, by in (("tools/textures/block_drafts/faces.json", "tools/textures/block_faces.py (ChatGPT drafts)"),
+                      ("tools/textures/item_drafts/sheets.json", "tools/textures/item_drafts.py (ChatGPT drafts)")):
+        for sheet in json.load(open(table)).values():
+            for cell in sheet["cells"]:
+                for tex in cell:
+                    ns, _, path = tex.partition(":")
+                    for p in glob.glob(f"mods/*/src/main/resources/assets/{ns}/textures/{path}.png"):
+                        out[p] = by
+    return out
+
+
 def owners() -> tuple[dict[str, str], list[str]]:
     os.chdir(ROOT)
     spec = json.load(open("tools/textures/families.json"))
     members = {f"{f['root']}/assets/{f['namespace']}/textures/{m['out']}.png": "families.json:" + f["name"]
                for f in spec["families"] for m in f["members"]}
+    drafted = drafted_textures()
     scripts = {p: open(p).read() for p in glob.glob("tools/**/*.py", recursive=True)
                + glob.glob("mods/*/tools/**/*.py", recursive=True)}
     found, unowned = {}, []
@@ -34,7 +51,7 @@ def owners() -> tuple[dict[str, str], list[str]]:
         if MAPS.search(p) or "_ctm/" in p:
             continue
         name = os.path.basename(p)[:-4]
-        by = members.get(p) or next((e["by"] for e in spec.get("elsewhere", []) if fnmatch.fnmatch(p, e["glob"])), None)
+        by = members.get(p) or drafted.get(p) or next((e["by"] for e in spec.get("elsewhere", []) if fnmatch.fnmatch(p, e["glob"])), None)
         if not by:
             hits = [s for s, text in scripts.items() if re.search(r"\b" + re.escape(name) + r"\b", text)]
             by = min(hits, key=len) if hits else None

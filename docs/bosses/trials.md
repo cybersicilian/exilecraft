@@ -52,6 +52,7 @@ and named instead:
 | `splinter_matriarch` | | set down 10 blocks ahead (no summon yet) |
 | `thrummother` | | set down 8 ahead, arena on you (no comb needed) |
 | `mossback_engine` | | set down 10 ahead, arena on you (no shrine needed) |
+| `mossback_engine_starborn` | | as `mossback_engine`, in its returned form (#3380); the Seal is not asked |
 | `foundry_keeper` | night | set down 8 ahead, arena on you |
 | `slag_regent` | | the Nether |
 | `gale_orrery` | thunderstorm | the overworld; the lightning rod beside you is its centre, else you |
@@ -96,7 +97,9 @@ Compact JSON, self-describing (`about` explains the fields). Top level, in order
   - `phases`: `from_s`, `duration_s`, `dealt`, `taken`, `falls`, `boss_dps` per phase.
   - `notes`: counted beats (`reveal`, `finisher.mark`, `finisher.seize`, `finisher.kill`, `finisher.broken`,
     `finisher.escaped`).
-  - `context`: the boss's Resonance mode, phase at the start, the director's tell cap.
+  - `context`: the boss's Resonance mode, phase at the start, the director's tell cap, and its `form`: `base`, or
+    `starborn` for a beaten boss that has returned after the Seal (#3380). The returned form is recorded under its
+    own name ("The Starborn Mossback Engine"), and the Fights tab's two form filters keep one form or the other.
 - `boss`: `at_start` and `at_end` (type, name, health, max health after group scaling, armour, attack, speed).
 - `players`: each fighter's `stats` (`dealt`, `taken`, `hits`, `deaths_averted`, `falls_by_cause`,
   `health_lost_by_part`, `closest_call_vital`, ...) and the `loadout` they joined in (skills, perks, attributes, feats,

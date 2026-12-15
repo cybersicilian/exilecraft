@@ -1,6 +1,6 @@
 # Pack defaults (Ian, 2026-12-08: "budgeted client only but make it an option that can be configured").
-# Distant Horizons is back, client only, under the 8 GB heap. Far terrain generates rough surface first and then fills
-# in chunks with FEATURES (`generatorPlan = "SURFACE_THEN_CHUNKS"`, `chunkGeneratorMode = "FEATURES"`), without saving
+# Distant Horizons is back, client only, under the 8 GB heap. Far terrain uses the actual world generator
+# through FEATURES (`generatorPlan = "CHUNKS_ONLY"`, `chunkGeneratorMode = "FEATURES"`), without saving
 # generated chunks into Minecraft's region files (unlike INTERNAL_SERVER). `PRE_EXISTING_ONLY` left unvisited columns in
 # partially-loaded 64x64 sections as missing-chunk holes exposing cross-sections and caves, and under DH 3.4.1's default
 # `SURFACE_THEN_CHUNKS` disabled chunk LOD building altogether so cold mountain peaks stayed solid-white rough snow
@@ -39,7 +39,7 @@
 		threadRunTimeRatio = "0.5"
 
 	[common.worldGenerator]
-		generatorPlan = "SURFACE_THEN_CHUNKS"
+		generatorPlan = "CHUNKS_ONLY"
 		chunkGeneratorMode = "FEATURES"
 
 	[common.logging]

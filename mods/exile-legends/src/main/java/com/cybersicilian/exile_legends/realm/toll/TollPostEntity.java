@@ -136,6 +136,12 @@ public class TollPostEntity extends BlockEntity {
     void tick(ServerLevel level, BlockState state) {
         long now = level.getGameTime();
         if (Math.floorMod(now + worldPosition.hashCode(), SCAN_TICKS) != 0) return;
+        look(level, state);
+    }
+
+    /** One look, every {@link #SCAN_TICKS}: the law read again when due, the watch kept, the boom lifted or lowered. */
+    void look(ServerLevel level, BlockState state) {
+        long now = level.getGameTime();
         if (now >= nextRefresh) {
             refresh(level);
             state = getBlockState();
