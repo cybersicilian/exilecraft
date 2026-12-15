@@ -270,7 +270,7 @@
       "frame": "goal",
       "icon": "ae2:spatial_storage_cell_2",
       "title": "A Room in a Cell",
-      "description": "Make a spatial storage cell and place a Spatial IO Port. The network can store a whole room in the cell.",
+      "description": "Make a spatial storage cell and place a Spatial IO Port. The port lifts a whole room out of the world and sets it down in your Cyberspace, beside your store, where you can jack in and walk through it.",
       "criteria": [
         {
           "kind": "have",

@@ -54,8 +54,8 @@
           "name": "Compost",
           "text": "bury scraps and they turn to soil",
           "level": 10,
-          "needs": "scraps",
-          "how": "Use scraps on dirt."
+          "needs": "scraps (anything a composter takes)",
+          "how": "Use scraps on coarse dirt, rooted dirt or a worn path."
         },
         {
           "id": "litter_pick",

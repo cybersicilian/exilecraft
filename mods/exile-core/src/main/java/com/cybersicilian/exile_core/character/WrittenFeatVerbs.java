@@ -1,0 +1,278 @@
+package com.cybersicilian.exile_core.character;
+
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.skills.BlockSense;
+import com.cybersicilian.exile_core.skills.Stance;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Verbs for feats written for the pool (#2232) and brought into play by #3461; each verb is the feat's id, granted
+ * through {@code exile/characters/feats.json} and read with {@link Characters#has}:
+ * <ul>
+ *   <li><b>Bone Cracker</b>, <b>Second Stomach</b>, <b>Chewer</b>: use bones; grass, leaves or bark; leather or hide in
+ *       the air, while hungry, and you eat them for a little food ({@link #FARE}).</li>
+ *   <li><b>Dreamless</b>: phantoms never come, however long you stay awake.</li>
+ *   <li><b>Hiss</b>, <b>Growl</b>: crouch looking at a creeper and it stops swelling and backs off; at a wolf and a tame one
+ *       sits, an angry one calms.</li>
+ *   <li><b>Cluck</b>: chickens near you follow you without seed.</li>
+ *   <li><b>Water Witch</b>: water hidden a few blocks under your feet is felt, a dial for how near.</li>
+ *   <li><b>Gold Itch</b>, <b>Rust Nose</b>, <b>Weather Hair</b>: gold, iron (doors, bars, ore, chests) or a charged creeper
+ *       a few blocks off is marked, with an itch, a sniff or a crackle.</li>
+ *   <li><b>Death Watch</b>: a ticking from anyone near you who is close to death.</li>
+ *   <li><b>Sun Dial</b>, <b>Moon Calf</b>: crouch a moment looking up and a clock dial shows the hour by day, the moon's
+ *       fullness by night, underground or not.</li>
+ *   <li><b>Dismount Roll</b>: thrown or stepping off a mount, the landing does not hurt.</li>
+ * </ul>
+ * Frost Beard is a lever only (freezing does no harm, feats.json).
+ */
+public final class WrittenFeatVerbs {
+    static final String BONE_CRACKER = "bone_cracker", SECOND_STOMACH = "second_stomach", CHEWER = "chewer",
+            DREAMLESS = "dreamless", HISS = "hiss", GROWL = "growl", CLUCK = "cluck", WATER_WITCH = "water_witch",
+            GOLD_ITCH = "gold_itch", RUST_NOSE = "rust_nose", WEATHER_HAIR = "weather_hair", DEATH_WATCH = "death_watch",
+            SUN_DIAL = "sun_dial", MOON_CALF = "moon_calf", DISMOUNT_ROLL = "dismount_roll";
+
+    /** What a feat lets you eat, and the food and saturation one bite gives. */
+    record Fare(String feat, Predicate<ItemStack> eats, int food, float saturation) {}
+
+    static final List<Fare> FARE = List.of(
+            new Fare(BONE_CRACKER, s -> s.is(Items.BONE), 2, 0.3f),
+            new Fare(SECOND_STOMACH, s -> s.is(ItemTags.LEAVES) || s.is(Items.SHORT_GRASS) || s.is(Items.TALL_GRASS)
+                    || s.is(Items.FERN) || BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("bark"), 1, 0.1f),
+            new Fare(CHEWER, s -> s.is(Items.LEATHER) || s.is(Items.RABBIT_HIDE) || s.is(Items.LEATHER_BOOTS), 2, 0.1f));
+
+    static TagKey<Block> c(String path) { return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", path)); }
+
+    static final Predicate<BlockState> GOLD = s -> s.is(c("ores/gold")) || s.is(c("storage_blocks/gold")) || s.is(Blocks.RAW_GOLD_BLOCK);
+    static final Predicate<BlockState> IRON = s -> s.is(Blocks.IRON_DOOR) || s.is(Blocks.IRON_BARS) || s.is(Blocks.IRON_TRAPDOOR)
+            || s.is(c("ores/iron")) || s.is(Tags.Blocks.CHESTS);
+    /** Reaches: how far metal is felt, water dowsed, a charged creeper or a dying creature sensed, a beast cowed. */
+    static final int METAL_REACH = 5, WITCH_DEPTH = 5, WEATHER_REACH = 16, DEATH_REACH = 16, RESENSE = 200;
+    static final double COW_REACH = 8, COW_AIM = 0.95, FOLLOW_REACH = 10, NEAR_DEATH = 0.25;
+    static final int LOOK_UP_TICKS = 20, ROLL_WINDOW = 40;
+    static final float LOOK_UP = -60f;
+
+    /** Per player: the last column dowsed, metal last marked and when, the crouch last read, the last dismount. */
+    private static final class Feel {
+        long dowsed = Long.MIN_VALUE, metal = Long.MIN_VALUE, metalAt, skyFor = -1, dismounted = Long.MIN_VALUE;
+    }
+
+    private static final Map<UUID, Feel> FEEL = new ConcurrentHashMap<>();
+
+    private WrittenFeatVerbs() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onItemUse);
+        NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onTick);
+        NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onMount);
+        NeoForge.EVENT_BUS.addListener(WrittenFeatVerbs::onFall);
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> FEEL.remove(e.getEntity().getUUID()));
+    }
+
+    private static boolean has(ServerPlayer p, String verb) { return Characters.has(p, verb); }
+
+    private static Feel feel(ServerPlayer p) { return FEEL.computeIfAbsent(p.getUUID(), k -> new Feel()); }
+
+    /** The odd fare: one bite of what the feat lets you eat, when hungry. */
+    private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || !p.getFoodData().needsFood()) return;
+        ItemStack held = p.getMainHandItem();
+        for (Fare f : FARE) {
+            if (!f.eats().test(held) || !has(p, f.feat()) || p.getCooldowns().isOnCooldown(held.getItem())) continue;
+            p.getFoodData().eat(f.food(), f.saturation());
+            Item item = held.getItem();
+            if (!p.getAbilities().instabuild) held.shrink(1);
+            p.getCooldowns().addCooldown(item, 20);
+            p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.7f, 0.9f);
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
+    }
+
+    private static void onTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || p.tickCount % 10 != 0) return;
+        ServerLevel level = p.serverLevel();
+        if (p.isShiftKeyDown()) {
+            if (has(p, HISS)) hiss(p);
+            if (has(p, GROWL)) growl(p);
+            if (has(p, SUN_DIAL) || has(p, MOON_CALF)) skyClock(p, level);
+        }
+        if (p.tickCount % 20 != 0) return;
+        if (has(p, CLUCK)) {
+            for (Chicken c : level.getEntitiesOfClass(Chicken.class, p.getBoundingBox().inflate(FOLLOW_REACH), Chicken::isAlive)) {
+                if (c.distanceToSqr(p) > 9) c.getNavigation().moveTo(p, 1.0);
+            }
+        }
+        if (has(p, WATER_WITCH)) waterWitch(p, level);
+        if (has(p, DEATH_WATCH)) deathWatch(p, level);
+        if (p.tickCount % 40 != 0) return;
+        if (has(p, GOLD_ITCH)) metal(p, level, GOLD, SoundEvents.AMETHYST_BLOCK_CHIME);
+        if (has(p, RUST_NOSE)) metal(p, level, IRON, SoundEvents.FOX_SNIFF);
+        if (has(p, WEATHER_HAIR)) weatherHair(p, level);
+        if (p.tickCount % 100 == 0 && has(p, DREAMLESS)) p.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
+    }
+
+    /** The mob of {@code type} the player's look rests on, within reach and in sight, or null. */
+    static <T extends Mob> T looked(ServerPlayer p, Class<T> type) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        T best = null;
+        double bestDot = COW_AIM;
+        for (T m : p.serverLevel().getEntitiesOfClass(type, p.getBoundingBox().inflate(COW_REACH), Mob::isAlive)) {
+            double dot = m.getEyePosition().subtract(eye).normalize().dot(look);
+            if (dot > bestDot && p.hasLineOfSight(m)) {
+                bestDot = dot;
+                best = m;
+            }
+        }
+        return best;
+    }
+
+    /** Hiss: the creeper looked at stops swelling and backs away from you. */
+    private static void hiss(ServerPlayer p) {
+        Creeper c = looked(p, Creeper.class);
+        if (c == null) return;
+        c.setSwellDir(-1);
+        Vec3 away = c.position().add(c.position().subtract(p.position()).normalize().scale(6));
+        c.getNavigation().moveTo(away.x, away.y, away.z, 1.2);
+        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.CAT_HISS, SoundSource.PLAYERS, 0.8f, 0.8f);
+    }
+
+    /** Growl: a tame wolf looked at sits; an angry one calms. */
+    private static void growl(ServerPlayer p) {
+        Wolf w = looked(p, Wolf.class);
+        if (w == null) return;
+        if (w.isTame()) {
+            w.setOrderedToSit(true);
+            w.setInSittingPose(true);
+        } else if (w.isAngry()) {
+            w.stopBeingAngry();
+        } else {
+            return;
+        }
+        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WOLF_GROWL, SoundSource.PLAYERS, 0.6f, 0.7f);
+    }
+
+    /** Sun Dial and Moon Calf: once a crouch, a second looking up shows the hour, or the moon's fullness. */
+    private static void skyClock(ServerPlayer p, ServerLevel level) {
+        Feel f = feel(p);
+        long since = Stance.crouchStartedAt(p);
+        if (Stance.crouchingFor(p) < LOOK_UP_TICKS || p.getXRot() > LOOK_UP || f.skyFor == since) return;
+        boolean day = level.isDay();
+        if (day && !has(p, SUN_DIAL) || !day && !has(p, MOON_CALF)) return;
+        f.skyFor = since;
+        double share = day ? (level.getDayTime() % 24_000L) / 12_000.0 : level.getMoonBrightness();
+        Cue.glance(p, Cue.hands(p), Cue.Gauge.TIME, share, new ItemStack(Items.CLOCK));
+    }
+
+    /** Water Witch: on a new column, water hidden a few blocks below is felt; open water is not. */
+    private static void waterWitch(ServerPlayer p, ServerLevel level) {
+        Feel f = feel(p);
+        BlockPos feet = p.blockPosition();
+        long column = BlockPos.asLong(feet.getX(), 0, feet.getZ());
+        if (!p.onGround() || column == f.dowsed) return;
+        f.dowsed = column;
+        boolean under = false;
+        for (int d = 1; d <= WITCH_DEPTH; d++) {
+            BlockPos at = feet.below(d);
+            FluidState fl = level.getFluidState(at);
+            if (fl.is(FluidTags.WATER) && fl.isSource()) {
+                if (!under) return;
+                p.playNotifySound(SoundEvents.POINTED_DRIPSTONE_DRIP_WATER, SoundSource.PLAYERS, 0.6f, 0.8f);
+                Cue.glance(p, Cue.hands(p), Cue.Gauge.WATER, 1.0 - (double) d / WITCH_DEPTH, new ItemStack(Items.WATER_BUCKET));
+                return;
+            }
+            if (!level.getBlockState(at).getCollisionShape(level, at).isEmpty()) under = true;
+        }
+    }
+
+    /** Gold Itch and Rust Nose: the nearest such block within reach is marked, once a spot every ten seconds. */
+    private static void metal(ServerPlayer p, ServerLevel level, Predicate<BlockState> kind, net.minecraft.sounds.SoundEvent sound) {
+        BlockPos c = p.blockPosition(), best = null;
+        for (BlockPos b : BlockSense.near(level, c, METAL_REACH, kind, 16)) {
+            if (best == null || b.distSqr(c) < best.distSqr(c)) best = b;
+        }
+        if (best == null) return;
+        Feel f = feel(p);
+        long now = level.getGameTime();
+        if (best.asLong() == f.metal && now - f.metalAt < RESENSE) return;
+        f.metal = best.asLong();
+        f.metalAt = now;
+        p.playNotifySound(sound, SoundSource.PLAYERS, 0.4f, 1.2f);
+        Cue.mark(p, best);
+    }
+
+    /** Weather Hair: a charged creeper within reach is marked, with a crackle. */
+    private static void weatherHair(ServerPlayer p, ServerLevel level) {
+        for (Creeper c : level.getEntitiesOfClass(Creeper.class, p.getBoundingBox().inflate(WEATHER_REACH), Creeper::isPowered)) {
+            p.playNotifySound(SoundEvents.BEEHIVE_WORK, SoundSource.PLAYERS, 0.4f, 2.0f);
+            Cue.mark(p, c.blockPosition());
+            return;
+        }
+    }
+
+    /** Death Watch: a tick heard from each creature near death within reach (four at most). */
+    private static void deathWatch(ServerPlayer p, ServerLevel level) {
+        int heard = 0;
+        for (LivingEntity x : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(DEATH_REACH),
+                m -> m != p && m.isAlive() && m.getHealth() < m.getMaxHealth() * NEAR_DEATH)) {
+            p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.COMPARATOR_CLICK),
+                    SoundSource.PLAYERS, x.getX(), x.getY() + 1, x.getZ(), 0.5f, 1.8f, p.getRandom().nextLong()));
+            if (++heard >= 4) return;
+        }
+    }
+
+    /** Dismount Roll: remember when the rider came off. */
+    private static void onMount(EntityMountEvent e) {
+        if (e.isDismounting() && e.getEntityMounting() instanceof ServerPlayer p && has(p, DISMOUNT_ROLL)) {
+            feel(p).dismounted = p.level().getGameTime();
+        }
+    }
+
+    private static void onFall(LivingFallEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && has(p, DISMOUNT_ROLL)
+                && p.level().getGameTime() - feel(p).dismounted <= ROLL_WINDOW) {
+            e.setDamageMultiplier(0f);
+        }
+    }
+}

@@ -46,7 +46,7 @@
           "text": "blow on embers and they come to flame, with no tinder",
           "level": 5,
           "needs": "",
-          "how": "Crouch and use an empty hand on embers or a dying fire."
+          "how": "Crouch and use an empty hand on an unlit campfire."
         },
         {
           "id": "singe",
@@ -54,7 +54,7 @@
           "text": "pass a hand through flame to burn off the webs, leeches or burrs stuck to you",
           "level": 10,
           "needs": "a flame",
-          "how": "Use an empty hand on fire."
+          "how": "Use an empty hand on fire while webs, leeches or burrs cling to you."
         },
         {
           "id": "pat_it_out",
