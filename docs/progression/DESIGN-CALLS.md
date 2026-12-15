@@ -17392,3 +17392,13 @@ The last open piece of the glass chain (#984): flask bodies made from it. Not co
   tints glass amethyst in a heated mixer. The other dyed colours keep their dyes; no oxide in the pack gives them.
 - With the batch (dd1ecbc0), five oxide colours, lead glass (1a6cb2bee) and this, every glass in #984 has one recipe
   and a ledger row naming its verb, so #984 closes.
+
+## The implant frame opens a CelesTech socket (#3389, 2026-12-15; agent default, Ian may overrule)
+
+Core ships no implants (#2969), so the frame's per-part slot held nothing. Option 1 of #3389, the agent default:
+the frame now opens one more socket in every CelesTech zone (a level-1 surgery chair works two sockets, a level-2 chair
+three), never past CelesTech's three, because the chair screen draws three and a fourth would need CelesTech's UI
+rebuilt. Its verb: **widen** (a zone takes one more implant before the chair is upgraded). At a level-3 chair the frame
+adds no socket, and its two accessory-pool slots (#2968) are what it gives. Only the socket count moves; tier gating,
+the energy core, one implant per family and neural load stay CelesTech's. The mirror stays a reader of CelesTech's
+implants; their surgery (fitting and taking out) stays at CelesTech's chair and table. See docs/implants.md.

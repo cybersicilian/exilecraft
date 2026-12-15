@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 08:21 MST, by me: Pest (#1056) verified: :exile-scp:runGameTestServer passes all 19 tests. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 09:19 MST, by claude-code: #3446: the tuff wall is noise terrain. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13](docs/handoff/current-state-2026-12-13-merge.md) first.
 
+**2026-12-15 implants #3389:** The implant frame opens one more socket in every CelesTech zone, up to CelesTech's three (`ImplantConfig.sockets`, `celestech.ImplantFrameSocketsMixin` + `ImplantSurgeryPatientMixin`, and two chair-screen client mixins); the frame flag syncs to its owner's client (`ImplantData.Sync`). The mirror reads CelesTech implants (`CelestechImplants.installedIn`). `ImplantGameTest` checks the frame's socket. Written unbuilt: not compiled, GameTest not run, not tried with CelesTech in a client; #3389 stays open for that check. Decision in DESIGN-CALLS.
+
 Dec 14 · Installer keeps two verified backups per day for seven install days. Legacy and failed backups stay. Pin with `.tgz.keep`. See pack/tools/instance_backup.py.
 
 **The sea 12/14** — Ocean waves 1 and 2 landed uncompiled (docs/oceans.md). Wave 1: eight places at sea and on the coast, marker floats, vent ore, sea-floor landmarks moved from the water's top to the bed (#3501 compile and tour, #3502 siting check, #3503 Lighthouse lens). Wave 2, from the answered calls of #3504: the tide on the Tidal Flats and tide pools (tidewater, dug at low water), oyster ropes, kelp lines and the fish pen (`block/sea/`, `tools/gen_sea_farming.py`), the BARGE sea link between towns with quays and the Quay House room (Commons), and the Keel Widow's plan (docs/bosses/32-keel-widow.md). Follow-ups: #3505 compile and play-check, #3506 art, #3507 quays in generated towns (Wayworks), #3508 build the boss.
@@ -85,7 +87,9 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 **Far terrain 12/15**: [#3451](https://github.com/cybersicilian/exilecraft/issues/3451). The seed source for Distant Horizons (`world/wayworks/far/`) now draws the drainage plan's streams, lakes and cut valleys (`FarWater`, the carve's rules). It is switched by `config/exile_wilderness-far-terrain.toml` `source = CHUNKS | WAYWORKS`. The default stays CHUNKS: no structures are drawn far off yet ([#3535](https://github.com/cybersicilian/exilecraft/issues/3535)). `/exile_wilderness far check [radius]` measures the fit against loaded chunks. On 12/15 the six `far/` files and `ExileWilderness.java` passed a plain `javac` against the 12/14 Gradle classes (no Gradle build). `FarWater.cut` was also read against `Carve.column`'s rules. Not Gradle-built or booted yet: that needs Ian's build and a client with DH. See docs/wayworks.md § "Far terrain for Distant Horizons".
 
-**Vehicle parts 12/15** — [#958](https://github.com/cybersicilian/exilecraft/issues/958) written, uncompiled. Exile Compat `trains/` registers Steam 'n' Rails tracks in 55 pack woods and Bells & Whistles pilots, steps and grab bars in 9 metals, from `exile_compat/train_parts.json`. `mods/exile-compat/tools/gen_train_parts.py` (python3.13) writes that table and all assets from the family manifest. The manifest gained `train_track` (wood) and `train_pilot`/`bogie_steps`/`grab_rails` (metal); `tools/pack-audit/check.py` reports 0 gaps. Still owed: the `:exile-compat` build, then `TrainPartsGameTest`. The jetpack's no-armour half landed earlier (0a8ddbc7).
+**Vehicle parts 12/15** — [#958](https://github.com/cybersicilian/exilecraft/issues/958): Exile Compat `trains/` adds tracks in 55 pack woods and B&W parts in 9 metals (`tools/gen_train_parts.py`). Family check: 0 gaps. Uncompiled; build and `TrainPartsGameTest` owed.
+
+2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
 ## Triage
 
@@ -149,14 +153,13 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) · Local Annal catch-up and cutover depend on [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) and [#3444](https://github.com/cybersicilian/exilecraft/issues/3444).
 
 - [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
-- [#3488](https://github.com/cybersicilian/exilecraft/issues/3488) and [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check terraced settlements and the north approach to the seed-27 market.
+- [#3488](https://github.com/cybersicilian/exilecraft/issues/3488) and [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check terraced settlements, the seed-27 market's north approach and no silt pillar in it.
 - [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) and [#3495](https://github.com/cybersicilian/exilecraft/issues/3495) · Verify DH transitions and repeat JFR timings with features and working history.
 - [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) · Far terrain from the seed: build, seed-27 DH boot and fit check (see Triage, human lane). Then [#3535](https://github.com/cybersicilian/exilecraft/issues/3535): structure footprints far off, after which WAYWORKS can become the default.
 - [#3493](https://github.com/cybersicilian/exilecraft/issues/3493) · Migrate remaining structure types using tools/worldgen/structure_model.py --list.
 - [#3494](https://github.com/cybersicilian/exilecraft/issues/3494) and [#3492](https://github.com/cybersicilian/exilecraft/issues/3492) · Inspect occupied homes, doors, padlocks, furniture and framed materials after reload.
 
 - [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) · Restore reliable capital discovery on seeds 27 and 314.
-- [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check north street at X −840, Z 631 and the silt intrusion around X −841, Z 680 on seed 27.
 - [#3447](https://github.com/cybersicilian/exilecraft/issues/3447) · Verify the Wilderness JUnit runtime fix under Gradle.
 - [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) · Recheck wind, settlement generation and shutdown from the seed 27 market.
 - [#3436](https://github.com/cybersicilian/exilecraft/issues/3436), [#3438](https://github.com/cybersicilian/exilecraft/issues/3438) — Graded storage and multiblock furnaces, written unbuilt: compile Core, Commons and Command, then run `GradedStorageGameTest` and `SpecimenCaseGameTest` and look in a client. Detail: [history-2026-12.md § Open-work detail](docs/handoff/history-2026-12.md); grade models [#3441](https://github.com/cybersicilian/exilecraft/issues/3441).
@@ -208,7 +211,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Known issues and gotchas
 
-- **Stale content index (seen 2026-12-15):** `pack-run/content-index` dates from 2026-12-07. Running `tools/progression/build.py --write` against it drops thousands of hidden and food entries (`hidden_from_recipe_viewers.json` lost about 34k lines), so don't commit such a regeneration. Boot the pack and run `tools/progression/regen.sh` first. Ledger pattern rows (e.g. `exile_compat:track_*`, #958) reach the game JSON only from a fresh index.
+- **Stale content index (2026-12-15):** `pack-run/content-index` is from 12-07, and `build.py --write` against it drops thousands of hidden and food entries. Boot the pack and run `regen.sh` first.
 - **Running exile-rules tests without Gradle (2026-12-13):** `javac -d OUT -cp JUNIT $(find libs/exile-rules/src/main/java libs/exile-rules/src/test/java -name '*.java')` takes about 7 s; copy `src/test/resources` into OUT, then run the JUnit 5.11.3 launcher jars from `~/.gradle/caches/modules-2` from `libs/exile-rules` (tests find pack data at `../../mods/...`). On d4f4023 the whole suite had 2346 tests and 29 failures after #3288's fixes, all tracked: #3474, #3475, #3476, #3479.
 
 - **The content index in `pack-run` is stale (7 Dec; [#3070](https://github.com/cybersicilian/exilecraft/issues/3070)).** It lacks Vampirism, Burnt, Electrodynamics, Pam's HC2 crops and others, and has no `missing.txt`. So `tools/progression/build.py --write` drops thousands of their progression entries and hidden ids. Until `tools/progression/index_pack.sh` reruns, `--check` lists 27 stale index-dependent outputs on main. Don't land a `--write`: keep its index-free outputs (cuts.md, map/) and patch your own rows into the rest.
@@ -239,7 +242,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
-- 2026-12-15 · [#958](https://github.com/cybersicilian/exilecraft/issues/958) · Vehicle parts follow the family manifest, not a hand list: a track for every wood variant with planks and a slab that Steam 'n' Rails lacks, and B&W's parts for every metal variant. Rubber needs no track (it saws to jungle planks). No door steps are made (the ledger cuts B&W's). Textures recolour the mods' own art. The drafted 16 px faces (block_drafts/vehicle_parts) don't fit the 32 px track sheet and stay unused.
+- 2026-12-15 · [#958](https://github.com/cybersicilian/exilecraft/issues/958) · Vehicle parts follow the family manifest: every wood variant with planks and a slab, and every metal variant. No rubber track (jungle planks) and no door steps (cut). Textures are recolours.
 - 2026-12-15 · [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) · The Wayworks far-terrain source is a config setting (`exile_wilderness-far-terrain.toml`), not a JVM flag. It defaults to CHUNKS until it draws structures ([#3535](https://github.com/cybersicilian/exilecraft/issues/3535)) and passes the seed-27 fit check. This keeps the 2026-12-13 call that guessed columns must not hide bridges and towns. Far sections with columns 4 blocks or narrower paint streams and banks. Coarser ones draw lakes only, because painting a box kilometres wide costs more than the streams it would show.
 - 2026-12-15 · [#3520](https://github.com/cybersicilian/exilecraft/issues/3520) · Ian: "mobs should really feel minecrafty". Every wild mob holds to docs/plans/mob-rosters.md § "Mobs feel like Minecraft" (few whole-pixel boxes, flat skins, vanilla-style motion, one plain idea, a verb that plays with blocks); `python3 tools/textures/minecrafty.py --check` before landing a model or skin, PixelLab skins included.
 - 2026-12-15 · [#3519](https://github.com/cybersicilian/exilecraft/issues/3519) · A new mob gets a role, a span and a level band on its page and nothing else: health and damage come from the budgets by role, beads from the role, elite hosting from `mob_roles.json`. What makes it worth meeting is one threat verb with two answers, recorded as a problem in `problems.json`. Stand-in models come from a generator so PixelLab art can replace skins without touching code.
@@ -264,11 +267,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-15 08:21 MST** · me · `h-f7259f` — Pest (#1056) verified: :exile-scp:runGameTestServer passes all 19 tests. **Next:** The missing pest texture stays tracked in #3281. **Issues:** closed #1056.
-- **2026-12-15 07:41 MST** · claude-code · `h-9e3e4a` — #3451: the Wayworks far-terrain code (six world/wayworks/far files plus ExileWilderness.java) compiles cleanly with plain javac against the 12/14 Gradle classes and the DH API jar. **Next:** Ian: build :exile-wilderness through build.py, then boot seed 27 with far-terrain source = WAYWORKS.
-- **2026-12-15 07:22 MST** · claude-code · `h-cb994f` — #3451: the Wayworks far-terrain source for Distant Horizons now draws the drainage plan's streams, lakes and cut valleys (FarWater, using Carve's rules). **Next:** Compile :exile-wilderness. **Issues:** opened #3535.
-- **2026-12-15 05:39 MST** · claude-code · `h-5627eb` — #3452: a new world's TerrainHeight (quick_terrain_reads) now reads the surface through a per-thread LandSurface#forThread copy (ColumnReads caches, weak-keyed per-thread map as in Drainage), not the shared uncached LandSurface from ce80151f4. **Next:** #3452 stays open until measured.
-- **2026-12-15 05:26 MST** · claude-code · `h-3330d9` — #3353 steps 2-4. **Next:** Compile Command and boot a test world with -Dexile.annal: grow a town away, load it, and check its steps are set and paid.
+- **2026-12-15 09:19 MST** · claude-code (after codex-mcp-client) · `h-78e9a6` — #3446: the tuff wall is noise terrain. **Next:** Ian or a build-enabled agent: build :exile-wilderness through tools/game-slot/build.py.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
