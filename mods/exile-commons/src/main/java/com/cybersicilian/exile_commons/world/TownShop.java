@@ -159,7 +159,8 @@ public final class TownShop {
         if (job != null) {
             // What they make they sell, whatever the town's size: a hamlet's smith still sells their ingots (2026-12-11).
             offer(stall, s, job.product(), ShopLots.Side.SELLS, markup, exact, true);
-            job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, markup, exact));
+            final double buyMarkup = markup;   // markup is reassigned above (the shakedown), so the lambda takes a copy
+            job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, buyMarkup, exact));
         }
         if (p.profession != null) professionWares(level, town.get(), p.profession, stall, markup, exact);   // the Scribe's words (#549)
         TownShops.stock(level, town.get(), p, stall, markup, exact);   // the roster shop they keep: its line, imports, odd lots (#2281)
