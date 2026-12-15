@@ -132,12 +132,40 @@ public final class SetGimmickGameTest {
                 + Worn.pieces(attacker, RagingPlate.RAGING));
         float before = target.getHealth();
         float health = attacker.getHealth(), max = attacker.getMaxHealth();
-        target.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
+        // What the blow is worth as it enters the damage event, as it leaves, and as it lands: three runs took 4.375
+        // for 4.25 with the cause not found, and these say whether the extra eighth is put on by a listener before
+        // Raging's, by one after it, or past the event altogether (2026-12-15, reading pass 7).
+        float[] stages = {Float.NaN, Float.NaN, Float.NaN};
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> first =
+                e -> { if (e.getEntity() == target) stages[0] = e.getAmount(); };
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> last =
+                e -> { if (e.getEntity() == target) stages[1] = e.getAmount(); };
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> landing =
+                e -> { if (e.getEntity() == target) stages[2] = e.getNewDamage(); };
+        var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, true,
+                net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, first);
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, last);
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre.class, landing);
+        try {
+            target.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
+        } finally {
+            bus.unregister(first);
+            bus.unregister(last);
+            bus.unregister(landing);
+        }
+        String ragingClass = ragingTool.getModifiers().getModifiers().stream()
+                .filter(e -> e.getId().equals(RagingPlate.RAGING)).map(e -> e.getModifier().getClass().getName())
+                .findFirst().orElse("none");
         float factor = RagingPlate.factor(1, health, max);
         float expected = plain * factor;
         helper.assertTrue(factor > 1, "a hurt wearer's blow is raised");
         helper.assertTrue(Math.abs(before - target.getHealth() - expected) < 0.01F,
-                "the blow took " + (before - target.getHealth()) + ", expected " + expected + " (the same plate without"
+                "the blow took " + (before - target.getHealth()) + ", expected " + expected + " (in the damage event "
+                        + stages[0] + " in, " + stages[1] + " out, " + stages[2] + " landing; Raging is "
+                        + ragingClass + "; the same plate without"
                         + " Raging " + plain + ", no plate " + bare + ", factor " + factor + " at " + health + " of " + max
                         + " before the blow and " + attacker.getHealth() + " of " + attacker.getMaxHealth()
                         + " after; the plate's materials " + ragingTool.getMaterials().getList() + ", its modifiers "

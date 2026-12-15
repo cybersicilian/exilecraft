@@ -38,6 +38,11 @@ public final class BandolierThrowGameTest {
         for (EquipmentSlot slot : EquipmentSlot.values()) p.setItemSlot(slot, ItemStack.EMPTY);
         Vec3 at = h.absoluteVec(new Vec3(1.5, 1, 1.5));
         p.teleportTo(at.x, at.y, at.z);
+        // The test grid lies millions of blocks past the border Exile Wilderness sets (it is on this runtime), and a
+        // player's own tick takes the border's damage: a fifth of a point for every block out, so the first doTick
+        // killed the thrower, and a dead thrower's technique is cut short (rerun pass 5, 2026-12-14: "alive false,
+        // ... the technique running on them null"). The border is not under test, so this thrower takes no harm.
+        p.getAbilities().invulnerable = true;
         h.onEachTick(p::doTick);
         ItemStack knife = FightVerbsGameTest.build(h, ExileTinkers.MODID + ":throwing_knife", "tconstruct:iron", "tconstruct:leather");
         h.assertTrue(knife.is(KnifeBandolier.KNIVES), "the throwing knife is a bandolier knife");
@@ -57,7 +62,10 @@ public final class BandolierThrowGameTest {
             }
             h.assertFalse(h.getLevel().getEntitiesOfClass(ThrownTool.class, new AABB(at, at).inflate(4)).isEmpty(),
                     "a thrown knife is in the air (thrower at " + p.position() + " in " + p.level().dimension().location()
-                            + ", alive " + p.isAlive() + ", " + (h.getTick() - thrownAt) + " ticks after the throw, the technique"
+                            + ", alive " + p.isAlive() + ", health " + p.getHealth() + ", last hurt by "
+                            + (p.getLastDamageSource() == null ? "nothing" : p.getLastDamageSource().getMsgId())
+                            + ", past the world border " + !h.getLevel().getWorldBorder().isWithinBounds(p.blockPosition())
+                            + ", " + (h.getTick() - thrownAt) + " ticks after the throw, the technique"
                             + " running on them " + Techniques.running(p) + ", thrown tools in the level " + all + ")");
         });
     }
