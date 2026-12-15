@@ -58,6 +58,9 @@ public final class RaiseGameTest {
         }
         Pick pick = found.get();
         int fx = pick.stage().size().getX(), fz = pick.stage().size().getZ();
+        // The site lies past the field template, whose chunks alone the runner keeps ticking: a builder who walked off
+        // them froze in mid-stride and the stage never stood. All the test's ground ticks.
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + fx + 2, 16, Z0 + fz + 2));
 
         // The ground: dirt over stone, first open at y 2; a hill (open at 5) on the east third, a hollow (open at 1) in
         // the south-west corner. It rises and falls four blocks: past the old limit of two.
@@ -93,12 +96,13 @@ public final class RaiseGameTest {
         pick.steps().cost().forEach((item, n) -> stacks(stock, item, n + 2));
         stacks(stock, Items.DIRT, 64);
         barrels(h, stock);
-        for (int i = 0; i < BUILDERS; i++) h.spawn(RoleGameTest.townsperson(), new BlockPos(8, 2, 1 + 2 * i)).setOutfit("builder");
+        List<net.minecraft.world.entity.PathfinderMob> builders = new ArrayList<>();
+        for (int i = 0; i < BUILDERS; i++) builders.add(builder(h, new BlockPos(8, 2, 1 + 2 * i)));
 
         List<StageSteps.Step> steps = StageSteps.turned(pick.steps(), origin, Rotation.NONE, pick.stage().size());
         h.succeedWhen(() -> {
             // Its own work gone, not every work: a finished building lets the town choose again.
-            if (t.works.containsKey(site.id) || !site.complete) h.fail("the building is still going up");
+            if (t.works.containsKey(site.id) || !site.complete) h.fail("the building is still going up" + progress(h, t, site, builders));
             for (StageSteps.Step s : steps) {
                 if (s.phase() != StageSteps.Phase.STRUCTURE) continue;
                 BlockState now = level.getBlockState(s.rel());
@@ -157,6 +161,41 @@ public final class RaiseGameTest {
             }
         }
         return Optional.ofNullable(best);
+    }
+
+    /** A builder of the town the test founded, standing at {@code at}. */
+    static net.minecraft.world.entity.PathfinderMob builder(GameTestHelper h, BlockPos at) {
+        com.cybersicilian.exile_commons.world.TownspersonEntity b = h.spawn(RoleGameTest.townsperson(), at);
+        b.setOutfit("builder");
+        return b;
+    }
+
+    /**
+     * How far a site's work has got and what its builders are at, for a "still going up" message: the step the work has
+     * handed on, the spots waiting on a builder and what the stores lack for them, whether the ground is ready and the
+     * plan book full, and each builder's task, place and whether its chunk ticks.
+     */
+    static String progress(GameTestHelper h, TownBuilds.Town t, TownBuilds.Site site,
+                           List<? extends net.minecraft.world.entity.PathfinderMob> builders) {
+        ServerLevel level = h.getLevel();
+        StringBuilder out = new StringBuilder(" (");
+        TownBuilds.Work w = t.works.get(site.id);
+        if (w == null) {
+            out.append("no work under way, the site ").append(site.complete ? "complete" : "not complete");
+        } else {
+            com.cybersicilian.exile_command.role.PlanBook plans = com.cybersicilian.exile_command.role.PlanBook.get(level);
+            List<GapBook.Gap> waiting = new ArrayList<>();
+            for (long p : w.outstanding) plans.at(BlockPos.of(p)).ifPresent(waiting::add);
+            out.append("step ").append(w.cursor).append(" of ")
+                    .append(BuildWork.job(level, site, w).map(j -> j.steps().size()).orElse(-1))
+                    .append(w.grounded ? "" : ", ground not ready").append(", ").append(w.outstanding.size())
+                    .append(" spots waiting on builders, ").append(w.skipped).append(" skipped, plan book ").append(plans.size())
+                    .append('/').append(com.cybersicilian.exile_command.role.PlanBook.CAP).append(", origin loaded ")
+                    .append(level.isLoaded(site.origin)).append(", the stores lack ").append(GapBook.lacking(level, waiting));
+        }
+        out.append("; builders:");
+        for (net.minecraft.world.entity.PathfinderMob b : builders) out.append(RoleGameTest.doing(h, b));
+        return out.append(')').toString();
     }
 
     static void stacks(List<ItemStack> out, Item item, int n) {

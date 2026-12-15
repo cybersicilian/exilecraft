@@ -37,6 +37,53 @@ public final class RoleGameTest {
         for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) h.setBlock(x, 0, z, Blocks.STONE);
     }
 
+    /** The towns {@link #workingHours} keeps at mid-morning, by id. */
+    private static final java.util.Set<java.util.UUID> MORNING_TOWNS = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /** Mid-morning on a town's clock: inside every day plan's work phase (1000 to 9000, offsets up to 600) and by day. */
+    private static final long WORK_HOUR = 4000L;
+    private static final com.cybersicilian.exile_commons.world.TownClock.Source MORNING = (level, town) ->
+            MORNING_TOWNS.contains(town.settlement.id) ? level.dimensionType().timeOfDay(WORK_HOUR) : Double.NaN;
+    private static boolean morningInstalled;
+
+    /**
+     * Keeps {@code town} at mid-morning for the rest of the run. A town with no clock of its own keeps the sun over its
+     * centre ({@code TownClock}, #2781), and the GameTest grid stands at a random place on the globe at whatever hour
+     * the run has reached, so a test whose folk work by the hour (a district hand's goals run by day, a station hand
+     * works its day plan's work phase) found it night as often as not and nobody worked. A test town is never removed,
+     * so its id is kept; the one source answers for them all.
+     */
+    public static synchronized void workingHours(SettlementData.Town town) {
+        if (!morningInstalled) {
+            com.cybersicilian.exile_commons.world.TownClock.install(MORNING);
+            morningInstalled = true;
+        }
+        MORNING_TOWNS.add(town.settlement.id);
+    }
+
+    /**
+     * What a unit is doing, for a failed assertion's message: its role and task, where it stands (relative), what it
+     * holds, the hour its goals read, and any hostile near enough to send it to shelter.
+     */
+    public static String doing(GameTestHelper h, net.minecraft.world.entity.PathfinderMob mob) {
+        net.minecraft.server.level.ServerLevel level = h.getLevel();
+        java.util.List<net.minecraft.world.entity.Mob> hostiles = com.cybersicilian.exile_command.role.work.Work.hostiles(mob,
+                com.cybersicilian.exile_command.role.work.Shelter.CLEAR);
+        StringBuilder out = new StringBuilder(" [").append(mob.isAlive() ? "" : "dead, ").append(Roles.role(mob)).append('/').append(Roles.task(mob))
+                .append(" at ").append(h.relativePos(mob.blockPosition()).toShortString())
+                .append(mob.tickCount == 0 ? " (never ticked)" : "").append(mob.isSleeping() ? " asleep" : "")
+                .append(", holding ").append(mob.getMainHandItem())
+                .append(", hour ").append(com.cybersicilian.exile_command.compat.CommonsRoles.tickOfDay(level, mob))
+                .append(", ticking chunk ").append(level.isPositionEntityTicking(mob.blockPosition()));
+        if (!hostiles.isEmpty()) {
+            out.append(", hostiles within ").append((int) com.cybersicilian.exile_command.role.work.Shelter.CLEAR).append(':');
+            for (net.minecraft.world.entity.Mob e : hostiles) {
+                out.append(' ').append(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())).append(" at ")
+                        .append(h.relativePos(e.blockPosition()).toShortString());
+            }
+        }
+        return out.append(']').toString();
+    }
+
     static void town(GameTestHelper h, String name) {
         SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), h.absolutePos(new BlockPos(6, 1, 6)), name);
     }

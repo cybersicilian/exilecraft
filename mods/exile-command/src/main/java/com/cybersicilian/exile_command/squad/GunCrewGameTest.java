@@ -35,6 +35,8 @@ public final class GunCrewGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 120)
     public static void crewedGunOrderedFromPostFiresAtTarget(GameTestHelper h) {
+        // The floor runs ten blocks past the one-block template: its chunks must tick for the crew to take the order.
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, 0, 0), new BlockPos(10, 3, 6));
         for (int x = 0; x <= 10; x++) {
             for (int z = 0; z <= 6; z++) {
                 h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
@@ -46,7 +48,14 @@ public final class GunCrewGameTest {
         ServerPlayer commander = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "gun-commander"));
         commander.setPos(post.getX() + 0.5, post.getY(), post.getZ() + 0.5);
 
-        IronGolem crew = h.spawn(EntityType.IRON_GOLEM, new BlockPos(4, 2, 3));
+        // Player-built: with Exile Commons loaded a village's own golem is turned into a town guard as it joins and its
+        // join cancelled (VillagerConversion, #2916), so a plain spawn leaves no golem in the world to take the order.
+        IronGolem crew = EntityType.IRON_GOLEM.create(h.getLevel());
+        if (crew == null) throw new IllegalStateException("no iron golem");
+        crew.setPlayerCreated(true);
+        Vec3 stand = h.absoluteVec(new BlockPos(4, 2, 3).getBottomCenter());
+        crew.moveTo(stand.x, stand.y, stand.z, 0, 0);
+        h.assertTrue(h.getLevel().addFreshEntity(crew), "the crew's golem should join the world");
         Roles.enlist(crew, RoleKind.GUARD);
         OrderGoal.attach(crew);
 
@@ -63,7 +72,9 @@ public final class GunCrewGameTest {
         h.assertTrue(GunCrew.canCrew(h.getLevel(), crew), "soldier beside gun can crew it");
         int ordered = Orders.issue(h.getLevel(), post, 32, commander, List.of(crew.getId()),
                 OrderKind.VOLLEY, aimTarget, -1);
-        h.assertTrue(ordered == 1, "Command Post VOLLEY order accepted by gun crew without a bow, got " + ordered);
+        h.assertTrue(ordered == 1, "Command Post VOLLEY order accepted by gun crew without a bow, got " + ordered
+                + " (the golem is in the world: " + (h.getLevel().getEntity(crew.getId()) == crew) + ", a unit: " + Roles.unit(crew)
+                + ", the gun is in the world: " + (h.getLevel().getEntity(gun.getId()) == gun) + ")");
 
         h.succeedWhen(() -> {
             h.assertTrue(shots.get() >= 1, "crewed gun fired at least once");

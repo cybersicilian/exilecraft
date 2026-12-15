@@ -149,6 +149,9 @@ public final class WorkshopGameTest {
         }
         Shop shop = found.get();
         int side = 2 * Math.max(shop.stage().size().getX(), shop.stage().size().getZ()) + 4;
+        // The quarter lies past the field template, whose chunks alone the runner keeps ticking: builders and the
+        // tradesperson froze where they walked off them. All the test's ground ticks.
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
 
         // Flat ground: dirt over stone, open at y 2, from the hall to past the quarter.
         for (int x = 0; x <= X0 + side + 2; x++) {
@@ -161,6 +164,7 @@ public final class WorkshopGameTest {
         // The town: no such workshop yet; a workshop quarter painted east of the hall.
         BlockPos hall = h.absolutePos(new BlockPos(6, 1, 6));
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, hall, "Anvilford");
+        RoleGameTest.workingHours(town);   // the trade is worked by the hour, and a raise outlasts a day's light
         UUID id = town.settlement.id;
         BlockPos a = h.absolutePos(new BlockPos(X0, 1, Z0)), b = h.absolutePos(new BlockPos(X0 + side, 1, Z0 + side));
         Optional<Districts.District> quarter = town.districts.paint(DistrictKind.WORKSHOP, a.getX(), a.getZ(), b.getX(), b.getZ(),
@@ -207,13 +211,14 @@ public final class WorkshopGameTest {
         RaiseGameTest.stacks(stock, goods, 64);
         extra.forEach(e -> stock.add(e.copy()));
         RaiseGameTest.barrels(h, stock);
-        for (int i = 0; i < BUILDERS; i++) h.spawn(RoleGameTest.townsperson(), new BlockPos(8, 2, 1 + i)).setOutfit("builder");
+        List<net.minecraft.world.entity.PathfinderMob> builders = new ArrayList<>();
+        for (int i = 0; i < BUILDERS; i++) builders.add(RaiseGameTest.builder(h, new BlockPos(8, 2, 1 + i)));
         h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 8)).setOutfit("farmer");
 
         Fittings.Fit fit = shop.plan().fits().get(0);
         TownspersonEntity[] worker = {null};
         h.succeedWhen(() -> {
-            if (t.works.containsKey(site.id) || !site.complete) h.fail("the workshop is still going up");
+            if (t.works.containsKey(site.id) || !site.complete) h.fail("the workshop is still going up" + RaiseGameTest.progress(h, t, site, builders));
             BlockPos station = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.station());
             BlockPos in = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.in());
             BlockPos out = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.out());
@@ -232,7 +237,9 @@ public final class WorkshopGameTest {
                 worker[0] = h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 6));
                 worker[0].setOutfit(trade);
             }
-            if (!TradeStations.workedToday(level, town.center, trade)) h.fail("the " + trade + " should do real work at the station");
+            if (!TradeStations.workedToday(level, town.center, trade)) {
+                h.fail("the " + trade + " should do real work at the station" + RoleGameTest.doing(h, worker[0]));
+            }
             if (!TradeStations.holder(level, station).filter(worker[0].getUUID()::equals).isPresent()) {
                 h.fail("the " + trade + " should hold the workshop's station");
             }
@@ -278,7 +285,15 @@ public final class WorkshopGameTest {
             h.fail("the town's prep table should stand at " + station);
             return;
         }
-        h.assertTrue(grid.upgraded(), "the town's prep table should come inlaid for its order");
+        if (grid.kind().tray()) {
+            // The prep table is a parts tray now (#2129; Ian, 2026-12-03: the artisan stations get a tray, not the
+            // grid; docs/crafting-stations.md): it has places, not cells, so the town has nothing to inlay, and its
+            // order must lie on the places it starts with (generatedStation saw it take the order).
+            h.assertFalse(grid.upgraded(), "a tray has no cells for a town to inlay");
+            h.assertTrue(grid.places() >= 3, "the town's prep table should have places for bread's three wheat, has " + grid.places());
+        } else {
+            h.assertTrue(grid.upgraded(), "the town's prep table should come inlaid for its order");
+        }
         ItemStack dropped = KeptState.stackFor(grid, level.registryAccess());
         h.assertFalse(dropped.has(CraftingRegistry.CELLS.get()), "breaking the town's prep table should not hand over its free inlay");
         BlockEntity moved = BlockEntity.loadStatic(station.above(8), grid.getBlockState(),

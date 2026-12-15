@@ -33,6 +33,8 @@ public final class CaptureGameTest {
     @GameTest(template = "field", timeoutTicks = 9000, batch = "stamp_capture")
     public static void aCapturedRoomIsStampedAndRaisedAlike(GameTestHelper h) {
         ServerLevel level = h.getLevel();
+        // The copy stands past the field template, whose chunks alone the runner keeps ticking: all the test's ground ticks.
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, -2), new BlockPos(32, 12, 10));
         for (int x = 0; x <= 32; x++) {
             for (int z = -2; z <= 10; z++) {
                 for (int y = -2; y <= 12; y++) h.setBlock(x, y, z, y <= 0 ? Blocks.STONE : y == 1 ? Blocks.DIRT : Blocks.AIR);
@@ -67,12 +69,13 @@ public final class CaptureGameTest {
         steps.get().cost().forEach((item, n) -> RaiseGameTest.stacks(stock, item, n + 1));
         RaiseGameTest.stacks(stock, Items.DIRT, 32);
         RaiseGameTest.barrels(h, stock);
-        for (int i = 0; i < BUILDERS; i++) h.spawn(RoleGameTest.townsperson(), new BlockPos(8, 2, 7 + i)).setOutfit("builder");
+        List<net.minecraft.world.entity.PathfinderMob> builders = new ArrayList<>();
+        for (int i = 0; i < BUILDERS; i++) builders.add(RaiseGameTest.builder(h, new BlockPos(8, 2, 7 + i)));
         int planks = count(level, h.absolutePos(new BlockPos(10, 1, 1)), Blocks.OAK_PLANKS);
         int cobble = count(level, h.absolutePos(new BlockPos(10, 1, 1)), Blocks.COBBLESTONE);
         h.succeedWhen(() -> {
             TownBuilds.Site s = site.get();
-            if (builds.works.containsKey(s.id) || !s.complete) h.fail("the copy is still going up");
+            if (builds.works.containsKey(s.id) || !s.complete) h.fail("the copy is still going up" + RaiseGameTest.progress(h, builds, s, builders));
             BlockPos o = s.origin.below();   // the floor sits in the topsoil (ground -1)
             if (count(level, o, Blocks.OAK_PLANKS) != planks || count(level, o, Blocks.COBBLESTONE) != cobble) {
                 h.fail("the copy should hold the room's " + planks + " planks and " + cobble + " cobblestone");
