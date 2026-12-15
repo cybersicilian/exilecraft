@@ -98,6 +98,9 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   toll sign on a road; caravans pay a little rather than risk it) · 70 Over the Hedge (a pursuing escort loses your
   trail once you leave the road) · 90 Legend of the Road (your mask gets a name in the rumours; that region's
   caravans hand over without a fight, but ride with twice the escort).
+- **Built (2026-12-15, not compiled):** the escort half. Where a masked Legend's hold-up was named, the roads within
+  1,024 blocks are feared for seven days (`RoadRules`, `RoadAgent.named`): whoever is put on the road there walks
+  with twice the company, and a lone peddler with one rider. Kept in memory; a restart forgets.
 - **Bonus:** +30% cargo handed over; −30% grudge and standing lost for a robbery without blood.
 
 ### Burglary
@@ -114,6 +117,9 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   Yourself at Home (eat from a stranger's larder and nap in their bed, unnoticed) · 50 Swap (leave a worthless copy
   where the item was; the owner notices a day late) · 70 Window Work (lift a pane out and set it back without a
   trace) · 90 Ghost (a room you leave unseen shows nothing missing until the next dawn).
+- **Not built, and what each lacks:** Case the Joint: townsfolk keep no hours of their own to read (their day is
+  goal priorities off the town clock) and a house names no household. Heist: there is no strongbox block in a hall
+  and no guard round to time; a town's treasury is a number on its market.
 - **Bonus:** −30% detection range inside owned rooms; −30% noise from doors and containers you open.
 
 ### Rustling
@@ -127,6 +133,10 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Branch, Drover:** 15 Quiet Gate (a pen gate you open and shut makes no sound) · 30 Hush (an animal on your lead
   makes no noise) · 50 Hide in the Herd (crouched among animals, you're unseen) · 70 Horse Thief (pull a raider off
   its horse and ride away on it) · 90 Long Rope (lead five animals at once).
+- **Built (2026-12-15, not compiled):** Rebrand is done in the pen, before the animal leaves: shears or a dye on a
+  town's animal mark it over and it is the rustler's; seen, that is the theft. Stampede: a shot landing within 5
+  blocks of a town's animals scatters every animal within 10, and for a minute the first one that rustler leads off
+  that town's ground is not missed (`law/Rustling`, `CrimeUnlocks`).
 - **Bonus:** +30% speed leading animals; −30% noise from them.
 
 ### Grave Robbing
@@ -198,6 +208,8 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   30 Far from Home (marked goods sell for more the farther from where they were taken) · 50 No Questions (fences buy
   stolen artifacts and boss trophies) · 70 Back Room (a fence hides you in its back room; guards hunting you walk
   past) · 90 Made (every fence in a realm gives you its best price and first look at its stock).
+- **Not built, and what each lacks:** Shopping List: a fence only buys; it has no stock to sell from and no order
+  book. Front: no shop a player owns takes customers (Property's holdings have no counter or keeper).
 - **Bonus:** −30% fence's cut; +20% price for marked goods.
 
 ### Forgery
@@ -243,6 +255,12 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   Only (a fence pays coin in hand and keeps no cut of the sale) · 50 Charitable Foundation (coin on a town's books
   is a gift toward its toll, and counts double) · 70 Cooked Books (the steward's books never show your shortfall) · 90
   Bankruptcy (once a year, wipe every fine and debt you owe one holding, at the price of a mark there).
+- **Not built, and what each lacks:** Back Roads: the atlas draws the same roads for every reader
+  (`AtlasRoads.inBounds` takes no player) and charts no toll posts. Creative Accounting: the world turn's tithe
+  (`rules/realm/step/Tithe`) is a rate on a seat's income with no input from its holder's skills. Offshore: nothing
+  counts a player's chests yet (no tithe, sack or taxman reads them), so there is nothing to hide one from. Loophole:
+  a liege's laws on a player are tolls, closures and bans, each judged where it happens; no list of them to pick one
+  from, and no season's allowance kept for a character.
 - **Bonus:** −30% tolls and tithes you pay; −30% chance a toll dodge is seen.
 
 ## Getting away with it
@@ -261,6 +279,8 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   credit; pay within a week or the mark doubles) · 50 Hush Money (one bribe quiets every witness to the same crime)
   · 70 Wave Through (a gate guard you've paid waves your whole group through, cargo unsearched) · 90 Bought (a guard
   captain you own sends the patrols elsewhere when you ask).
+- **Not built, and what it lacks:** Friends in High Places: there are no pardon petitions or court days; a court is a
+  reach over towns' warrants (`law/Courts`), with nobody sitting to hear a case.
 - **Bonus:** −30% coin a bribe needs; +30% chance a bribe is taken.
 
 ### Intimidation
@@ -276,6 +296,11 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   after your threat gets twice the result) · 50 Warning Shot (a shot past a foe makes it back down instead of
   charging) · 70 Leave Town (a threatened witness leaves town for a week) · 90 Bogeyman (your name in a town's
   rumours keeps every witness there quiet).
+- **Built (2026-12-15, not compiled):** Shakedown is a line said to anyone who keeps a shop, once a day: their
+  counter sells to you at a third off until the day turns, at a threat's cost in regard. Make an Example: strike
+  down one hostile and the others of its kind within 12 blocks drop their quarrel and run (no bosses). Protection:
+  one keeper at a time pays 40 copper a week from the town's till, handed over when you come for it; the shop you
+  protect cannot be shaken down (`law/CrimePerks`, `law/talk/Leverage`, `CrimeUnlocks`).
 - **Bonus:** +30% chance a threat works; −30% standing lost to threats.
 
 ### Lying
@@ -291,6 +316,8 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   (a townsperson you spin a story to spreads it, and the guards go looking in the wrong place) · 50 Lost My Way (a
   guard who finds you trespassing walks you out instead of in) · 70 Seeds of Doubt (each witness's report counts for
   less) · 90 Word of Honour (before a hall's court, your word outweighs one witness).
+- **Built (2026-12-15, not compiled):** Wrong Guy: a witness more than 16 blocks off, or with the liar standing in
+  the dark (raw light 7 or less), says they could not tell who it was and carries no report (`LawPerks.wrongGuy`).
 - **Bonus:** +30% chance a lie is believed; −30% mark when a lie fails.
 
 ### Doing Time
@@ -305,6 +332,9 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   your cell tells you a rumour) · 50 Yard Rules (the other prisoner in your cell goes for whoever strikes you) · 70 File in a Cake (a
   groupmate can bake you a way out) · 90 Connections (on release, the underworld has work for you: a fence's job on
   the board).
+- **Built (2026-12-15, not compiled):** Shiv: crouch-using the cell's bed pulls a slat from its frame, Improvised
+  Weapons' shiv, once a sentence (there is no spoon item). Escape Artist: at each dawn after the day they were put
+  in, the lock gives and the door lets them through for a while; walking out is still a breakout (`watch/Jail`).
 - **Bonus:** −30% sentence length; +30% dig speed with improvised tools.
 
 ## The other side
@@ -327,8 +357,11 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   away (`reeve/LairAsks`); it names a bounty (`BountyRules.posted`: 150 copper, 75 more for each further escape, at
   most 600) that the town pays from its treasury to whoever ends the leader, shared with their party near
   (`reeve/Posters`). Wanted puts a taken poster's leader on the compass bar within 128 blocks. Retainer is 60 copper
-  a week from the treasury of a town whose poster you cleared, while none of its leaders is at large. Bring Them In
-  and Most Wanted are not built.
+  a week from the treasury of a town whose poster you cleared, while none of its leaders is at large. Wanted Poster
+  hands the hunter a sheet of paper made out to the leader, Ask Around has a townsperson point the way to its camp,
+  Bring Them In binds a beaten leader with a lead and pays double at the posting town's watch (`reeve/BringIn`), and
+  Most Wanted puts the leader that has got away oftenest on every board for a hunter at 99. Most Wanted's title is
+  not built: the pack has no titles a player carries for a deed.
 - **Bonus:** +30% bounty coin; −30% damage from named foes.
 
 ## Two new crime kinds

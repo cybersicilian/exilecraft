@@ -33,7 +33,7 @@
     },
     {
       "level": 45,
-      "text": "Shiv: make a crude blade from a cell's spoon and bed frame (trains Improvised Weapons too)"
+      "text": "Shiv: crouch-use a cell's bed to pull a crude blade from its frame, once a sentence (an Improvised Weapons shiv)"
     },
     {
       "level": 70,
@@ -41,7 +41,7 @@
     },
     {
       "level": 99,
-      "text": "Escape Artist: no cell holds you past one night"
+      "text": "Escape Artist: no cell holds you past one night; at each dawn its lock gives to your hand"
     }
   ],
   "branches": [

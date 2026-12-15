@@ -17206,3 +17206,30 @@ compiled.
 - **Most Wanted is the leader that has got away oftenest, three times at least.** A hunter at 99 finds its poster on
   every reeve's board, not only its own town's, and can take it there; its own town still pays. **The title is not
   built:** the pack has no titles a player carries for a deed (R8).
+
+## Crime skills: the escort and eight more unlocks (#1501, 2026-12-15; agent defaults, Ian may overrule)
+
+Not compiled. Each is a thing done; the figures are first guesses and nothing waits on them.
+
+- **Legend of the Road's escort is fear of a place, kept a week.** Where the masked Legend was named, the roads
+  within 1,024 blocks are feared for seven days: whoever is put on the road there walks with twice the company, and a
+  lone peddler takes one rider (twice none is none). In memory only; a restart forgets.
+- **Rebrand happens in the pen, not after.** A rustled animal already loses its town's mark when it is led off, so
+  shears or a dye on a town's animal where it stands mark it over: unseen, it is the rustler's and walks out as their
+  own; seen, that is the theft. No collar item.
+- **Stampede is a shot, as Spook the Horses is.** It lands within 5 blocks of a town's animal, every animal within 10
+  bolts, and for a minute the first animal that rustler leads off that town's ground is not missed.
+- **Wrong Guy drops the report, it does not weaken it**: beyond 16 blocks, or with the liar in the dark (raw light 7
+  or less), a witness says they could not tell who it was. Guards too.
+- **Make an Example is the fallen foe's own kind within 12 blocks**, no bosses; they drop their quarrel and run.
+- **Shakedown is a line at the counter, no roll**: once a day, anyone who keeps a shop sells to you at a third off
+  until the day turns, at a threat's cost in regard (a keeper who comes to hate you shuts the shop, as ever).
+- **Protection is one keeper at a time, 40 copper a week, collected in person** from the town's till (shops have no
+  purse of their own); an empty till owes it still. The shop you protect cannot be shaken down.
+- **Shiv comes from the bed frame alone**, by crouch-using the cell's bed, one a sentence: the pack has no spoon. It
+  is Improvised Weapons' shiv, the one a broken bottle makes.
+- **Escape Artist opens the lock at each dawn after the first night**, as a filed lock opens; walking out is still a
+  breakout, with its heat.
+- **Left unbuilt, each for a system the pack lacks** (reasons in `skills-niche-6.md` under each skill): Case the
+  Joint, Heist, Back Roads, Creative Accounting, Offshore, Loophole, Friends in High Places, Shopping List, Front, and
+  Most Wanted's title.

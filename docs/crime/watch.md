@@ -194,7 +194,10 @@ the Payroll (70); No Hard Feelings, `coin_bribe_needs`, `chance_bribe_taken`; In
 Also wired (#1501): Cellmate, Yard Rules, File in a Cake and Connections (`Jail`, `Inmates`); Bribery's IOU, Wave
 Through and Bought (`law/CrimePerks`).
 
-Not yet: Shiv (45), Escape Artist (99), `dig_speed_improvised`; Bribery's Friends in High Places. Read the Room is moot: every chance is on its button.
+Also wired (#1501, 2026-12-15): Shiv (45: crouch-use the cell's bed, one blade a sentence) and Escape Artist (99: the
+lock gives at each dawn after the first night; walking out is still a breakout), both in `Jail`.
+
+Not yet: `dig_speed_improvised`; Bribery's Friends in High Places (no pardon petitions or court days). Read the Room is moot: every chance is on its button.
 
 ## Tests
 

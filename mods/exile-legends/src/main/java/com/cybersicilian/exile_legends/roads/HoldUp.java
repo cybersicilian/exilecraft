@@ -165,6 +165,7 @@ final class HoldUp {
             towns.setDirty();
         }
         if (legend) {
+            RoadAgent.named(level, walker.blockPosition());   // the roads round here are feared: twice the escort
             RoadsManager.record(level, "highwayman_named", walker.blockPosition(),
                     Map.of("from", t.fromName, "to", t.toName), List.of(), false);
         }

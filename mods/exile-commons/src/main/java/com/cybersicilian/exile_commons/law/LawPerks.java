@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.law;
 
 import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
+import com.cybersicilian.exile.rules.crime.CrimeUnlocks;
 import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile.rules.crime.LawEnds;
 import com.cybersicilian.exile_commons.law.fence.Fences;
@@ -97,6 +98,19 @@ public final class LawPerks {
         if (crime.kind() != CrimeKind.TRESPASS || offender == null || !Duties.GUARD.equals(witness.profession)
                 || !ExileSkills.has(offender, LOST_MY_WAY)) return false;
         if (seen != null) Cue.say(seen, Component.translatable("exile_commons.law.lost_my_way"));
+        return true;
+    }
+
+    /**
+     * Wrong Guy (Lying 70): a witness who saw {@code offender} from far off, or with {@code offender} standing in the
+     * dark, names "a stranger": they carry no report against them. True when {@code seen} names a stranger.
+     */
+    static boolean wrongGuy(@Nullable Entity seen, @Nullable ServerPlayer offender) {
+        if (seen == null || offender == null) return false;
+        int lying = com.cybersicilian.exile.rules.Skill.byId("lying").map(s -> ExileSkills.level(offender, s)).orElse(0);
+        int light = offender.level().getMaxLocalRawBrightness(BlockPos.containing(offender.getEyePosition()));
+        if (!CrimeUnlocks.stranger(lying, seen.distanceTo(offender), light)) return false;
+        Cue.say(seen, Component.translatable("exile_commons.law.saw.stranger"));
         return true;
     }
 

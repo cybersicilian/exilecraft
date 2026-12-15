@@ -80,4 +80,58 @@ public final class RustlingGameTest {
             MockPlayers.leave(p);
         }
     }
+
+    /**
+     * Rebrand (45) and Stampede (70): shears on a town's cow where it stands make it the rustler's, and leading it
+     * off is then nothing; a shot landing by a town's cows scatters them, and the first one led off in that minute
+     * is not missed (the town's safety does not move), while the next one is.
+     */
+    @GameTest(template = "empty")
+    public static void aRebrandedCowIsYoursAndAStampedeHidesOne(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        SettlementData.Town town = SettlementData.get(level.getServer()).found(level, h.absolutePos(AT), "Brand Test");
+        LawData.get(level.getServer()).temper(town.settlement.id, Charter.Temper.FAIR);
+        town.settlement.people.add(new com.cybersicilian.exile_commons.town.Townsperson(java.util.UUID.randomUUID(), null));
+        ServerPlayer p = MockPlayers.join(h, "brander");
+        Cow branded = h.spawn(EntityType.COW, AT.east(2)), first = h.spawn(EntityType.COW, AT.east(3)),
+                second = h.spawn(EntityType.COW, AT.east(4));
+        String wrong = null;
+        try {
+            Skill rustling = Skill.require("rustling");
+            net.minecraft.world.item.ItemStack shears = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHEARS);
+            Rustling.leashed(level, branded);
+            Rustling.leashed(level, first);
+            Rustling.leashed(level, second);
+            if (Rustling.rebrand(p, branded, shears)) wrong = "below Rustling 45 shears mark nothing over";
+            MockPlayers.trained(p, p.blockPosition(), rustling, 70);
+            if (wrong == null && Rustling.rebrand(p, branded, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT))) {
+                wrong = "wheat is no brand";
+            }
+            if (wrong == null && (!Rustling.rebrand(p, branded, shears) || Rustling.townOf(branded).isPresent())) {
+                wrong = "shears on a town's cow at Rustling 45 make it the rustler's";
+            }
+            double safety = town.settlement.safety;
+            moveOut(town, branded);
+            if (wrong == null && (Rustling.ledOff(level, p, List.of(branded)) != 0 || town.settlement.safety != safety)) {
+                wrong = "a rebranded cow led off is nothing";
+            }
+            net.minecraft.world.phys.Vec3 shot = net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(AT.east(3)));
+            if (wrong == null && Rustling.stampede(level, p, shot) < 2) wrong = "a shot by a town's cows scatters them";
+            moveOut(town, first);
+            if (wrong == null && (Rustling.ledOff(level, p, List.of(first)) != 1 || town.settlement.safety != safety)) {
+                wrong = "the first cow led off in a stampede is rustled and not missed: safety " + town.settlement.safety;
+            }
+            moveOut(town, second);
+            if (wrong == null && (Rustling.ledOff(level, p, List.of(second)) != 1 || town.settlement.safety >= safety)) {
+                wrong = "the stampede hides one; the second is a theft the town feels";
+            }
+        } finally {
+            branded.discard();
+            first.discard();
+            second.discard();
+            MockPlayers.leave(p);
+        }
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
 }

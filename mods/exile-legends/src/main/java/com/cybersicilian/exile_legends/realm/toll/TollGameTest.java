@@ -277,4 +277,51 @@ public final class TollGameTest {
         if (wrong != null) h.fail(wrong);
         else h.succeed();
     }
+
+    /**
+     * Round the posts ({@link BorderDodge}): cargo carried into a tolled land off its roads owes the toll it would
+     * have paid, and dodging it trains Tax Evasion; an open way, an empty pack or a land with no town to keep a toll
+     * is no dodge. (The law and the keeping town are given by hand, and nobody of the realm sees: a GameTest world
+     * has no realm, so the crossing itself and the seen case are play checks.)
+     */
+    @GameTest(template = "empty")
+    public static void cargoCarriedRoundThePostsDodgesItsToll(GameTestHelper h) {
+        net.minecraft.server.level.ServerLevel level = h.getLevel();
+        com.cybersicilian.exile_commons.world.SettlementData towns =
+                com.cybersicilian.exile_commons.world.SettlementData.get(level.getServer());
+        java.util.Optional<com.cybersicilian.exile_commons.world.SettlementData.Town> keeper =
+                java.util.Optional.of(towns.found(level, h.absolutePos(POST), "Roundwick"));
+        var entered = new com.cybersicilian.exile.rules.realm.model.Ids.LandId(7);
+        var tolled = new com.cybersicilian.exile.rules.realm.trade.TradeLaw.Passage(
+                com.cybersicilian.exile.rules.realm.trade.TradeLaw.Kind.TOLLED, 120,
+                com.cybersicilian.exile.rules.realm.trade.TradeLaw.Why.STANDING, 0);
+        var open = new com.cybersicilian.exile.rules.realm.trade.TradeLaw.Passage(
+                com.cybersicilian.exile.rules.realm.trade.TradeLaw.Kind.OPEN, 0,
+                com.cybersicilian.exile.rules.realm.trade.TradeLaw.Why.SAME_REALM, 0);
+        ServerPlayer p = MockPlayers.join(h, "border_dodger");
+        com.cybersicilian.exile.rules.Skill evasion = com.cybersicilian.exile.rules.Skill.named("tax_evasion");
+        String wrong = null;
+        try {
+            long xp = com.cybersicilian.exile_core.data.ExileXp.of(p).xp(evasion);
+            if (BorderDodge.dodged(level, p, entered, tolled, keeper) != 0) wrong = "an empty pack dodges nothing";
+            p.getInventory().add(new ItemStack(Items.WHEAT, 64));
+            if (wrong == null && BorderDodge.dodged(level, p, entered, open, keeper) != 0) wrong = "an open way has no toll to dodge";
+            if (wrong == null && BorderDodge.dodged(level, p, entered, tolled, java.util.Optional.empty()) != 0) {
+                wrong = "a toll no town keeps is not dodged";
+            }
+            if (wrong == null && com.cybersicilian.exile_core.data.ExileXp.of(p).xp(evasion) != xp) {
+                wrong = "nothing dodged trains nothing";
+            }
+            long weight = wrong == null ? BorderDodge.dodged(level, p, entered, tolled, keeper) : 0;
+            if (wrong == null && weight <= 0) wrong = "sixty-four wheat carried round a tolled post owe a toll";
+            if (wrong == null && com.cybersicilian.exile_core.data.ExileXp.of(p).xp(evasion) <= xp) {
+                wrong = "a dodged toll trains Tax Evasion";
+            }
+        } finally {
+            p.getInventory().clearContent();
+            MockPlayers.leave(p);
+        }
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
 }

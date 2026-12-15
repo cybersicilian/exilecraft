@@ -149,6 +149,8 @@ public final class TownShop {
         if (who != null && !Regard.trades(p.relationship(who))) return stall;   // a hostile regard shuts the shop (#2508)
         // Their mood, and their regard for this customer (Settlement.priceFactor), move their prices (#1801, #2508).
         double markup = markup(customer) * (who == null ? Mood.priceFactor(p.needs.mood()) : s.priceFactor(p, who));
+        // Shakedown (Intimidation 45): whoever shook this keeper down today buys at a third off (law/CrimePerks).
+        if (who != null) markup = com.cybersicilian.exile_commons.law.CrimePerks.shakenPrice(level, p.id, who, markup);
         // Exact Change (Precision, #2141): this customer's prices round their way, never the shopkeeper's
         boolean exact = customer != null && com.cybersicilian.exile_core.skills.Precision.exactChange(customer);
         TownStock.refresh(level, town.get());   // the stores count toward the stock; never below them (2026-12-11)

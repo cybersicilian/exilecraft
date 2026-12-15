@@ -71,13 +71,24 @@ final class BorderDodge {
         MinecraftServer server = level.getServer();
         LandId entered = new LandId(c.to());
         Optional<TradeLaw.Passage> law = RealmBorders.passage(server, new LandId(c.from()), entered);
-        if (law.isEmpty() || law.get().kind() == TradeLaw.Kind.OPEN) return;
-        boolean shut = law.get().kind() == TradeLaw.Kind.CLOSED;
-        if (!shut && CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) return;
-        if (shut && CoreFactionHooks.has(p, CoreFactionHooks.COUNCIL_CHANCELLOR)) return;
-        Optional<SettlementData.Town> keeper = RealmBorders.townIn(server, entered, p.blockPosition());
-        if (keeper.isEmpty()) return;   // no town of the entered land to keep a toll
-        TollDodge.fraud(level, p, entered, keeper.get(),
-                TollPost.dodged(TollGate.load(p, keeper), law.get().tollPermille(), shut));
+        if (law.isEmpty()) return;
+        dodged(level, p, entered, law.get(), RealmBorders.townIn(server, entered, p.blockPosition()));
+    }
+
+    /**
+     * {@code p} came into {@code entered} off its roads under {@code law}, where {@code keeper} keeps the toll: the
+     * toll the cargo owed is dodged ({@link TollDodge#fraud}). Returns that toll's weight in copper; 0 when the way
+     * is open, they are waved through, no town keeps a toll there or they carry nothing taxable.
+     */
+    static long dodged(ServerLevel level, ServerPlayer p, LandId entered, TradeLaw.Passage law,
+                       Optional<SettlementData.Town> keeper) {
+        if (law.kind() == TradeLaw.Kind.OPEN) return 0;
+        boolean shut = law.kind() == TradeLaw.Kind.CLOSED;
+        if (!shut && CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) return 0;
+        if (shut && CoreFactionHooks.has(p, CoreFactionHooks.COUNCIL_CHANCELLOR)) return 0;
+        if (keeper.isEmpty()) return 0;   // no town of the entered land to keep a toll
+        long weight = TollPost.dodged(TollGate.load(p, keeper), law.tollPermille(), shut);
+        TollDodge.fraud(level, p, entered, keeper.get(), weight);
+        return Math.max(0, weight);
     }
 }

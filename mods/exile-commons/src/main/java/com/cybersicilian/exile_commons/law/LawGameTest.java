@@ -136,4 +136,79 @@ public final class LawGameTest {
         if (Heat.of(murder, Law.charter(level, id)) <= 0) { h.fail("a murder in a peopled strict town is heat"); return; }
         h.succeed();
     }
+
+    /**
+     * Intimidation's unlocks (#1501): Shakedown (45) has a keeper sell at a third off to whoever shook them down, for
+     * the day, once a day; Protection (99) has one keeper pay a week's coin from the town's till when it is come for,
+     * and that shop is not shaken down; Make an Example (70) sends the fallen foe's own kind running, and no other.
+     */
+    @GameTest(template = "empty")
+    public static void aKeeperIsShakenDownPaysProtectionAndAPackFleesAnExample(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        Scene s = town(h, "Shakedown Test", Charter.Temper.FAIR);
+        net.minecraft.server.level.ServerPlayer p = com.cybersicilian.exile_core.api.MockPlayers.join(h, "heavy");
+        UUID who = com.cybersicilian.exile_core.character.Characters.id(p);
+        com.cybersicilian.exile.rules.Skill skill = com.cybersicilian.exile.rules.Skill.named("intimidation");
+        var first = h.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, AT.east(2));
+        var second = h.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, AT.east(3));
+        var other = h.spawn(net.minecraft.world.entity.EntityType.SKELETON, AT.east(4));
+        String wrong = null;
+        try {
+            if (CrimePerks.canShake(p, s.victim()) || CrimePerks.example(p, first) != 0) wrong = "below the levels nothing is unlocked";
+            com.cybersicilian.exile_core.api.MockPlayers.trained(p, p.blockPosition(), skill, 70);
+            if (wrong == null && CrimePerks.canShake(p, s.bystander())) wrong = "someone with no trade keeps no shop to shake down";
+            if (wrong == null && !CrimePerks.shake(p, s.victim())) wrong = "at Intimidation 45 a keeper is shaken down";
+            if (wrong == null && Math.abs(CrimePerks.shakenPrice(level, s.victim().id, who, 1.2) - 0.8) > 1e-6) {
+                wrong = "a shaken keeper sells at a third off";
+            }
+            if (wrong == null && CrimePerks.shakenPrice(level, s.victim().id, UUID.randomUUID(), 1.2) != 1.2) {
+                wrong = "only the one who shook them down pays less";
+            }
+            if (wrong == null && CrimePerks.shake(p, s.victim())) wrong = "once a day";
+            if (wrong == null && CrimePerks.example(p, first) != 1) wrong = "the fallen zombie's one fellow runs, and the skeleton does not";
+            if (wrong == null && CrimePerks.canProtect(p, s.victim())) wrong = "Protection waits for Intimidation 99";
+            com.cybersicilian.exile_core.api.MockPlayers.trained(p, p.blockPosition(), skill, 99);
+            long till = s.town().settlement.market.treasury();
+            s.town().settlement.market.addTreasury(100 - till);
+            long purse = com.cybersicilian.exile_core.purse.Purse.balance(p);
+            if (wrong == null && !CrimePerks.protect(p, s.victim())) wrong = "at Intimidation 99 a keeper pays to be left alone";
+            long paid = wrong == null ? CrimePerks.collect(p, s.town(), s.victim()) : 0;
+            if (wrong == null && (paid != com.cybersicilian.exile.rules.crime.CrimeUnlocks.PROTECTION_COPPER
+                    || com.cybersicilian.exile_core.purse.Purse.balance(p) != purse + paid
+                    || s.town().settlement.market.treasury() != 100 - paid)) {
+                wrong = "the week's coin comes out of the town's till into the purse: paid " + paid;
+            }
+            if (wrong == null && CrimePerks.collect(p, s.town(), s.victim()) != 0) wrong = "paid once a week";
+            if (wrong == null && CrimePerks.canShake(p, s.victim())) wrong = "the shop you protect is left alone";
+        } finally {
+            first.discard();
+            second.discard();
+            other.discard();
+            com.cybersicilian.exile_core.api.MockPlayers.leave(p);
+        }
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
+
+    /** Wrong Guy (Lying 70): a witness who saw the liar from far off names a stranger; one who stood near does not. */
+    @GameTest(template = "empty")
+    public static void aWitnessFarOffNamesAStranger(GameTestHelper h) {
+        net.minecraft.server.level.ServerPlayer p = com.cybersicilian.exile_core.api.MockPlayers.join(h, "wrong_guy");
+        var far = h.spawn(net.minecraft.world.entity.EntityType.COW, AT.east(2));
+        String wrong = null;
+        try {
+            far.setNoAi(true);
+            far.setPos(p.getX() + com.cybersicilian.exile.rules.crime.CrimeUnlocks.WRONG_GUY_FAR + 4, p.getY(), p.getZ());
+            if (LawPerks.wrongGuy(far, p)) wrong = "below Lying 70 a far witness still knows you";
+            com.cybersicilian.exile_core.api.MockPlayers.trained(p, p.blockPosition(),
+                    com.cybersicilian.exile.rules.Skill.named("lying"), 70);
+            if (wrong == null && !LawPerks.wrongGuy(far, p)) wrong = "at Lying 70 a witness far off names a stranger";
+            if (wrong == null && LawPerks.wrongGuy(null, p)) wrong = "a witness who is not there names nobody";
+        } finally {
+            far.discard();
+            com.cybersicilian.exile_core.api.MockPlayers.leave(p);
+        }
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
 }

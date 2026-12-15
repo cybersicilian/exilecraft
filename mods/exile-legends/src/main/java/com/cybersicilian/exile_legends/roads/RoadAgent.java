@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile.rules.crime.LawEnds;
+import com.cybersicilian.exile.rules.crime.RoadRules;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.town.Route;
@@ -73,7 +74,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  *   <li><b>Over the Hedge</b> (65): after a hold-up someone saw, get {@link #HEDGE} blocks off that peddler's road
  *       before the witnesses reach the law and they cannot say which way you went: their reports of it are dropped.</li>
  *   <li><b>Legend of the Road</b> (90): masked, no peddler refuses you whatever its escort, and the Chronicle names
- *       the road's masked thief.</li>
+ *       the road's masked thief. The roads near that hold-up are then feared ({@link RoadRules#feared}): whoever
+ *       is put on the road there walks with twice the company, and a lone peddler with one rider
+ *       ({@link #escorted}).</li>
  *   <li><b>Size Them Up</b> (level 20): sneak-use a peddler to see its load, and a sword for each one who rides with
  *       it.</li>
  *   <li><b>Roadblock</b> (level 45): a log set down in a laden peddler's way, within {@link #BLOCK} blocks ahead of
@@ -109,6 +112,11 @@ final class RoadAgent {
     private static final Set<UUID> SPOOKED = new HashSet<>();
     private static final Set<String> PAID = new HashSet<>();
 
+    /** Where and when the masked Legend was named: the roads near it are feared. Not saved; a restart forgets. */
+    private record Named(String dimension, double x, double z, long day) {}
+
+    private static final List<Named> NAMED = new ArrayList<>();
+
     private RoadAgent() {}
 
     static void init() {
@@ -120,6 +128,7 @@ final class RoadAgent {
             TRAILS.clear();
             SPOOKED.clear();
             PAID.clear();
+            NAMED.clear();
         });
     }
 
@@ -137,6 +146,40 @@ final class RoadAgent {
     static int share(ServerPlayer p, int units) {
         double share = 0.5 * (1 + Math.max(0, ExileSkills.bonus(p, CARGO)));
         return Math.max(0, Math.min(units, (int) Math.ceil(units * share)));
+    }
+
+    // ---- Legend of the Road: the feared road ------------------------------------------------------------------------
+
+    private static long day(ServerLevel level) {
+        return level.getGameTime() / 24000L;
+    }
+
+    /** The masked Legend was named for a hold-up at {@code at}: the roads round it are feared from today. */
+    static void named(ServerLevel level, BlockPos at) {
+        long today = day(level);
+        NAMED.removeIf(n -> today - n.day() >= RoadRules.FEARED_DAYS);
+        NAMED.add(new Named(level.dimension().location().toString(), at.getX() + 0.5, at.getZ() + 0.5, today));
+    }
+
+    /** Whether the road at (x, z) is feared: the Legend was named near it within the week. */
+    static boolean feared(ServerLevel level, double x, double z) {
+        if (NAMED.isEmpty()) return false;
+        String dim = level.dimension().location().toString();
+        long today = day(level);
+        for (Named n : NAMED) {
+            if (n.dimension().equals(dim) && RoadRules.feared(n.day(), today, Math.hypot(x - n.x(), z - n.z()))) return true;
+        }
+        return false;
+    }
+
+    /** How many walk with a traveller put on the road at (x, z), who would have had {@code others} with them. */
+    static int escorted(ServerLevel level, double x, double z, int others) {
+        return RoadRules.escorted(others, feared(level, x, z));
+    }
+
+    /** The feared roads are walked as before (a test's cleanup). */
+    static void forgotten() {
+        NAMED.clear();
     }
 
     // ---- Size Them Up ------------------------------------------------------------------------------------------------

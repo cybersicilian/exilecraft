@@ -240,4 +240,51 @@ public final class WatchGameTest {
         if (wrong != null) h.fail(wrong);
         else h.succeed();
     }
+
+    /**
+     * Doing Time's Shiv (45) and Escape Artist (99): crouch-using the cell's bed gives one crude blade a sentence;
+     * the lock holds the day they are put in and gives at each dawn after, once a dawn.
+     */
+    @GameTest(template = "empty")
+    public static void aCellsBedGivesAShivAndItsLockGivesAnEscapeArtistAtDawn(GameTestHelper h) {
+        cell(h);
+        Scene s = scene(h, "Shiv Test");
+        ServerLevel level = h.getLevel();
+        Challenge.claim(s.who(), s.guard().getUUID(), s.town().settlement.id);
+        Challenge.open(s.player(), s.guard(), s.town());
+        s.guard().choose(s.player(), Challenge.COME);
+        WatchData.Sentence sentence = WatchData.get(level.getServer()).sentence(s.who()).orElse(null);
+        String wrong = sentence == null ? "come along, and no sentence (no cell found?)" : null;
+        if (wrong == null) {
+            net.minecraft.core.BlockPos bed = sentence.max;
+            level.setBlock(bed, net.minecraft.world.level.block.Blocks.RED_BED.defaultBlockState(), 18);
+            s.player().setShiftKeyDown(true);
+            Skill time = Skill.named("doing_time");
+            if (Jail.shiv(s.player(), sentence, bed)) wrong = "below Doing Time 45 the bed frame gives nothing";
+            MockPlayers.trained(s.player(), s.player().blockPosition(), time, 45);
+            if (wrong == null && !Jail.shiv(s.player(), sentence, bed)) wrong = "at Doing Time 45 the bed frame gives a blade";
+            if (wrong == null && s.player().getInventory().items.stream()
+                    .noneMatch(com.cybersicilian.exile_core.skills.OddJobsWaveEightPerks::isBrokenBottleShiv)) {
+                wrong = "the blade is not in the prisoner's pack";
+            }
+            if (wrong == null && Jail.shiv(s.player(), sentence, bed)) wrong = "one blade a sentence";
+            s.player().setShiftKeyDown(false);
+            level.setBlock(bed, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 18);
+            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "below Doing Time 99 the lock holds";
+            MockPlayers.trained(s.player(), s.player().blockPosition(), time, 99);
+            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "the day they are put in, the lock holds";
+            sentence.sinceDay = Watch.day(level) - 1;
+            if (wrong == null && !Jail.slip(s.player(), sentence)) wrong = "at the first dawn the lock gives";
+            if (wrong == null && Locks.passUntil(level, s.player(), sentence.doors.get(0)) <= 0) {
+                wrong = "the door does not let the escape artist through";
+            }
+            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "once a dawn";
+            if (wrong == null && !Jail.serving(level, s.who())) wrong = "the lock giving is not the sentence served";
+        }
+        WatchData.get(level.getServer()).free(s.who());
+        Inmates.tend(level.getServer());
+        done(s);
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
 }

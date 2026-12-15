@@ -84,9 +84,20 @@ final class Witnesses {
         UUID report = UUID.randomUUID();
         Entity first = null;   // the card on talking a witness round stands by the first one
         List<Townsperson> telling = new ArrayList<>();
+        boolean stranger = false;
         for (Townsperson w : witnesses) {   // Lying 40: a guard shows a trespasser the way out instead
             if (CrimePerks.gone(level, w.id)) continue;   // Intimidation 70: scared off, they keep away and say nothing
+            if (LawPerks.wrongGuy(level.getEntity(w.id), offender)) {   // Lying 70: they name a stranger
+                stranger = true;
+                continue;
+            }
             if (!LawPerks.lostMyWay(crime, w, level.getEntity(w.id), offender)) telling.add(w);
+        }
+        if (telling.isEmpty() && stranger) {
+            // Everyone who saw it names a stranger: the victim's grudge is against nobody they can name, as unseen.
+            victim.ifPresent(v -> v.relationships.put(LawRules.A_THIEF,
+                    Relationship.clamp(v.relationship(LawRules.A_THIEF) + Relationship.Event.THEFT.delta)));
+            return;
         }
         boolean outweighed = LawPerks.wordOfHonour(offender, telling.size());   // Lying 90: one word against one
         for (Townsperson w : telling) {
