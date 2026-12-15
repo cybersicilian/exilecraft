@@ -85,7 +85,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
-**Perk and feat verbs 12/15** (#3461): 57 perks and 16 written feats got verbs, uncompiled (check: #3546); 364 perks and 298 feats wait. Gotcha: a pool feat stays in `feats/written.json` and only drops `"deferred"`.
+**Perk and feat verbs 12/15** (#3461): 1261 of 1617 perks live (356 deferred), 284 written feats deferred. All of it compiles, and `EXILE_GAMETEST_BATCHES=perk_verbs ./gradlew :exile-core:runGameTestServer` passes 14 tests (one verb per #3461 class plus Rough Living perks and creature feats; #3546 closed). Gotchas: a pool feat stays in `feats/written.json` and only drops `"deferred"` (plus a `verbs` row in `characters/feats.json`); the `empty` GameTest template is 1×1×1 with a barrier roof one block up, so open it with `Arena.open` before building above y=1.
 
 **Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), open until booted): Adherent culture added, capitals build on fill instead of cancelling, `/locate` skips throwing spots and finds pre-history starts. Uncompiled; details on the issue.
 
@@ -116,7 +116,8 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
 - Blocked on a build [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (M) · Fixes landed uncompiled. Next: Ian's `:exile-wilderness` build, then `/locate` and a visit to all four capitals on Normal seeds 27 and 314, plus a pre-history save.
-- Agents: [#3546](https://github.com/cybersicilian/exilecraft/issues/3546) (S) · build `:exile-core`, play-check the #3461 verbs; then #3461 (L) goes on skill by skill.
+- Agents: [#3461](https://github.com/cybersicilian/exilecraft/issues/3461) (L) · next batch of deferred perks/feats with a host system already in code (pick from `perk_status/deferred.json`); add a `perk_verbs` GameTest for each class.
+- Agents: [#3554](https://github.com/cybersicilian/exilecraft/issues/3554) (S) · Cybernetics' Interface remote use listens to a client-only event; route it through StrikeVerbs' gesture packet.
 - Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
 
 Ian's build: the 2026-12-10 sweep landed about 90 fixes uncompiled; [docs/changelog/2026-12-10-to-check.md](docs/changelog/2026-12-10-to-check.md) is the build, test and in-game list. Medium-large; done when every line is ticked or has a bug issue.
