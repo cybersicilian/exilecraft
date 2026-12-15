@@ -28,10 +28,15 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 /**
  * A faction capital: one walled city per style ({@code "capital": "settler"}), placed like a landmark by ring
  * (exile_wilderness:landmark placement). The start looks for dry, fairly level ground round its chunk: a few candidate
- * centres, each sampled across the city's whole footprint, the flattest dry one wins (the least wet and uneven one when
- * none is dry and level, #3449: the capital's one spot is never refused) and the city is levelled to its median
- * ground. The city is cut into one piece per chunk ({@link CapitalPiece}), each replanning the same city from the style
- * and seed and laying its own share.
+ * centres, each sampled across the city's whole footprint, the flattest dry one wins and the city is levelled to its
+ * median ground. The city is cut into one piece per chunk ({@link CapitalPiece}), each replanning the same city from
+ * the style and seed and laying its own share.
+ *
+ * <p>A capital is a guaranteed landmark, so rough or wet ground never cancels it (#3449: on the Wayworks Normal world,
+ * a third sea and Tectonic relief, every candidate could fail and no capital stood). When no candidate is dry and level
+ * the least wet, then flattest, wins, and the city stands on its own fill behind its retaining wall (CityGround).
+ * Candidates reach as far from the chunk as the city's size allows while every piece stays in the chunks vanilla
+ * references round a start (eight each way).
  *
  * <p>In a world with a history, the structure set's {@code "seat"} stands the city on its people's seat (HistorySeats,
  * #1685), and a city on a seat bears the seat's name in its title ("Ashford, Seat of the Crown" with the ledger's name
@@ -54,8 +59,14 @@ public final class CapitalStructure extends Structure {
     private static final int STEP = 14;
     private static final double MAX_WET = 0.06;
     private static final int MAX_SPREAD = 16;
-    /** Candidate centres round the chunk; small, so every piece stays inside the eight chunks a start may reach. */
-    private static final int[][] OFFSETS = {{0, 0}, {20, 0}, {-20, 0}, {0, 20}, {0, -20}};
+    /** Candidate centres round the chunk, as fractions of the room the city leaves ({@link #slack}): the middle, then a
+     * ring of eight at full reach and four at half. */
+    private static final double[][] OFFSETS = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {0.7, 0.7}, {-0.7, 0.7},
+            {0.7, -0.7}, {-0.7, -0.7}, {0.5, 0}, {-0.5, 0}, {0, 0.5}, {0, -0.5}};
+    /** Chunks vanilla references round a start each way (ChunkGenerator.createReferences); pieces past them never lay. */
+    private static final int REFERENCED = 8;
+    /** The farthest a candidate centre moves from the chunk's middle, however small the city. */
+    private static final int MAX_SHIFT = 48;
 
     final String capital;
     final int minRadius;
@@ -80,12 +91,13 @@ public final class CapitalStructure extends Structure {
             return Optional.empty();
         }
         int reach = style.radius() + SKIRT;
-        SiteSearch.Site best = SiteSurveys.capital(ctx,reach,() -> choose(ctx,reach));
+        SiteSearch.Site best = SiteSurveys.capital(ctx, reach, () -> choose(ctx, reach));
+        if (best==null) return Optional.empty();
         int baseY = Math.max(best.surface()+1,ctx.chunkGenerator().getSeaLevel()+2);
         BlockPos origin = new BlockPos(best.x(),baseY,best.z());
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L ^ capital.hashCode();
         RandomSource rnd = RandomSource.create(seed);
-        LandmarkNames.Culture culture = LandmarkNames.culture(style.culture());
+        LandmarkNames.Culture culture = LandmarkNames.culture(style.culture(), LandmarkNames.Culture.SETTLER);
         String title = style.titles().get(rnd.nextInt(style.titles().size()));
         // On its people's seat in the history (#1685) the city bears the seat's name, as the Chronicle spells it.
         Optional<RealmSites.Placed> seat = HistorySeats.near(ExileServices.realmSites(), capital,
@@ -128,36 +140,61 @@ public final class CapitalStructure extends Structure {
     }
 
     /**
-     * The flattest dry candidate; when none is dry and level enough, the least bad one (#3449). A capital has one
-     * guaranteed spot inside the border, so refusing it would leave the world without that city; the city levels to
-     * the median ground and eases back over its skirt, which a rough site only makes steeper.
+     * The city's ground (cached per chunk by SiteSurveys): the flattest fit candidate, else the least wet, then flattest,
+     * so a guaranteed capital always stands (#3449). Never null.
      */
-    private static SiteSearch.Site choose(GenerationContext ctx, int reach) {
+    private SiteSearch.Site choose(GenerationContext ctx, int reach) {
+        ChunkPos chunk = ctx.chunkPos();
+        int shift = slack(reach);
         Site best = null;
-        Site fallback = null;
-        var chunk=ctx.chunkPos();
-        for (int[] o : OFFSETS) {
-            Site s = survey(ctx,chunk.getMiddleBlockX()+o[0],chunk.getMiddleBlockZ()+o[1],reach);
-            if (s.fits() && (best==null || s.spread<best.spread)) best = s;
-            if (fallback==null || s.badness()<fallback.badness()) fallback = s;
-            if (best!=null && best.spread==0) break;
+        for (int i = 0; i < OFFSETS.length && (shift > 0 || i == 0); i++) {
+            // Good ground among the middle and the four full shifts is enough; the rest are tried only for bad ground.
+            if (i == 5 && best.fit()) {
+                break;
+            }
+            Site s = survey(ctx, chunk.getMiddleBlockX() + (int) Math.round(OFFSETS[i][0] * shift),
+                    chunk.getMiddleBlockZ() + (int) Math.round(OFFSETS[i][1] * shift), reach);
+            if (best == null || s.better(best)) {
+                best = s;
+            }
         }
-        Site site = best!=null ? best : fallback;
-        return new SiteSearch.Site(site.x,site.median,site.z);
+        if (!best.fit()) {
+            com.cybersicilian.exile_wilderness.ExileWilderness.LOGGER.info(
+                    "Capital {} at ({}, {}): no dry, level ground in reach ({} of {} samples wet, ground spread {}); built on fill",
+                    capital, best.x, best.z, best.wet, best.samples, best.spread);
+        }
+        return new SiteSearch.Site(best.x, best.median, best.z);
     }
 
-    private record Site(int x, int z, int median, int spread, int wet, int samples) {
-        boolean fits() {
+    /**
+     * How far a candidate centre may move from its chunk's middle with every piece of a city of this reach still in the
+     * referenced chunks: the start chunk's middle is 8 blocks in, so the far edge allows 16 x 8 + 7 - reach and the near
+     * edge 16 x 8 + 8 - reach; never negative, never past {@link #MAX_SHIFT}.
+     */
+    static int slack(int reach) {
+        return Math.clamp(16 * REFERENCED + 7 - reach, 0, MAX_SHIFT);
+    }
+
+    /** A candidate centre's ground: its median floor, how uneven (p90 - p10) and how many of its samples are water. */
+    record Site(int x, int z, int median, int spread, int wet, int samples) {
+        /** Dry and level enough to build on as it lies. */
+        boolean fit() {
             return wet <= Math.ceil(samples * MAX_WET) && spread <= MAX_SPREAD;
         }
 
-        /** Spread in blocks, with every 1% of wet footprint counted as a block of spread. */
-        double badness() {
-            return spread + 100.0 * wet / samples;
+        /** Fit beats unfit; between fit sites the flatter, between unfit the drier, then the flatter. */
+        boolean better(Site o) {
+            if (fit() != o.fit()) {
+                return fit();
+            }
+            if (!fit() && wet != o.wet) {
+                return wet < o.wet;
+            }
+            return spread < o.spread;
         }
     }
 
-    /** The ground under a candidate centre's footprint: its median floor, p10-p90 spread and wet share. */
+    /** The ground under a candidate centre's footprint, sampled every {@link #STEP} blocks. */
     private static Site survey(GenerationContext ctx, int x, int z, int reach) {
         ChunkGenerator gen = ctx.chunkGenerator();
         LevelHeightAccessor height = ctx.heightAccessor();
@@ -176,9 +213,8 @@ public final class CapitalStructure extends Structure {
                 floors[count++] = floor;
             }
         }
-        Arrays.sort(floors,0,count);
-        int spread = floors[count * 9 / 10] - floors[count / 10];
-        return new Site(x, z, floors[count / 2], spread, wet, count);
+        Arrays.sort(floors, 0, count);
+        return new Site(x, z, floors[count / 2], floors[count * 9 / 10] - floors[count / 10], wet, count);
     }
 
     @Override

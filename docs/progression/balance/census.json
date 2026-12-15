@@ -6,6 +6,9 @@
     "hostile_presence_floor_by_act": {
       "0": 24
     },
+    "hostile_presence_held_by_act": {
+      "10": "the Act 9-10 roster cap (DESIGN-CALLS, Ian 2026-12-14) holds the Reaches at their built forms until #2660's models exist"
+    },
     "hostile_roles": [
       "swarm",
       "common",
@@ -34,6 +37,7 @@
       "hostile": 25,
       "target": 24,
       "short": 0,
+      "held": null,
       "spanning": 25,
       "bosses": 0,
       "roles": {
@@ -59,6 +63,7 @@
       "hostile": 67,
       "target": 40,
       "short": 0,
+      "held": null,
       "spanning": 67,
       "bosses": 2,
       "roles": {
@@ -84,6 +89,7 @@
       "hostile": 107,
       "target": 40,
       "short": 0,
+      "held": null,
       "spanning": 107,
       "bosses": 5,
       "roles": {
@@ -109,6 +115,7 @@
       "hostile": 184,
       "target": 40,
       "short": 0,
+      "held": null,
       "spanning": 182,
       "bosses": 9,
       "roles": {
@@ -134,7 +141,8 @@
       "hostile": 228,
       "target": 40,
       "short": 0,
-      "spanning": 193,
+      "held": null,
+      "spanning": 195,
       "bosses": 10,
       "roles": {
         "bruiser": 21,
@@ -156,15 +164,16 @@
     },
     {
       "act": 5,
-      "hostile": 284,
+      "hostile": 286,
       "target": 40,
       "short": 0,
-      "spanning": 246,
+      "held": null,
+      "spanning": 249,
       "bosses": 26,
       "roles": {
         "skirmisher": 85,
         "bruiser": 28,
-        "common": 160,
+        "common": 162,
         "swarm": 11
       },
       "missing_roles": [],
@@ -173,7 +182,7 @@
       "planned_roles": [],
       "sources": {
         "goety": 33,
-        "minecraft": 25,
+        "minecraft": 27,
         "alexsmobs": 22,
         "exile_frontier": 22,
         "endermanoverhaul": 18
@@ -181,14 +190,15 @@
     },
     {
       "act": 6,
-      "hostile": 280,
+      "hostile": 283,
       "target": 40,
       "short": 0,
-      "spanning": 256,
+      "held": null,
+      "spanning": 259,
       "bosses": 18,
       "roles": {
         "bruiser": 27,
-        "common": 157,
+        "common": 160,
         "skirmisher": 83,
         "swarm": 13
       },
@@ -198,7 +208,7 @@
       "planned_roles": [],
       "sources": {
         "goety": 34,
-        "minecraft": 24,
+        "minecraft": 27,
         "alexsmobs": 18,
         "exile_frontier": 18,
         "alexscaves": 17
@@ -206,13 +216,14 @@
     },
     {
       "act": 7,
-      "hostile": 281,
+      "hostile": 284,
       "target": 40,
       "short": 0,
-      "spanning": 260,
+      "held": null,
+      "spanning": 263,
       "bosses": 10,
       "roles": {
-        "common": 154,
+        "common": 157,
         "bruiser": 28,
         "skirmisher": 85,
         "swarm": 14
@@ -223,7 +234,7 @@
       "planned_roles": [],
       "sources": {
         "goety": 36,
-        "minecraft": 24,
+        "minecraft": 27,
         "exile_frontier": 19,
         "alexsmobs": 18,
         "alexscaves": 17
@@ -231,15 +242,16 @@
     },
     {
       "act": 8,
-      "hostile": 275,
+      "hostile": 278,
       "target": 40,
       "short": 0,
-      "spanning": 262,
+      "held": null,
+      "spanning": 265,
       "bosses": 10,
       "roles": {
         "bruiser": 22,
         "skirmisher": 85,
-        "common": 156,
+        "common": 159,
         "swarm": 12
       },
       "missing_roles": [],
@@ -248,7 +260,7 @@
       "planned_roles": [],
       "sources": {
         "goety": 38,
-        "minecraft": 25,
+        "minecraft": 28,
         "alexscaves": 20,
         "alexsmobs": 20,
         "creeperoverhaul": 16
@@ -256,15 +268,16 @@
     },
     {
       "act": 9,
-      "hostile": 268,
+      "hostile": 271,
       "target": 40,
       "short": 0,
-      "spanning": 261,
+      "held": null,
+      "spanning": 264,
       "bosses": 8,
       "roles": {
         "bruiser": 22,
         "skirmisher": 80,
-        "common": 156,
+        "common": 159,
         "swarm": 10
       },
       "missing_roles": [],
@@ -273,7 +286,7 @@
       "planned_roles": [],
       "sources": {
         "goety": 34,
-        "minecraft": 24,
+        "minecraft": 27,
         "alexscaves": 20,
         "exile_frontier": 20,
         "alexsmobs": 18
@@ -284,6 +297,7 @@
       "hostile": 22,
       "target": 40,
       "short": 18,
+      "held": "the Act 9-10 roster cap (DESIGN-CALLS, Ian 2026-12-14) holds the Reaches at their built forms until #2660's models exist",
       "spanning": 8,
       "bosses": 7,
       "roles": {
@@ -945,6 +959,7 @@
     "hostile": 467,
     "hostile_short_of_total": 0,
     "presence_short": 18,
+    "presence_short_held": 18,
     "artefacts_short": 0,
     "acts_without_weapon_material": [
       10

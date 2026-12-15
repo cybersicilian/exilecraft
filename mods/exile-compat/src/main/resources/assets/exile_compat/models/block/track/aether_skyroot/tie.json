@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/tie",
+  "textures": {
+    "0": "exile_compat:block/track/aether_skyroot/standard_track_aether_skyroot",
+    "1": "exile_compat:block/track/aether_skyroot/standard_track_mip_aether_skyroot",
+    "particle": "exile_compat:block/track/aether_skyroot/standard_track_crossing_aether_skyroot"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

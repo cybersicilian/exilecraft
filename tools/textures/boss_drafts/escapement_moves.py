@@ -249,15 +249,27 @@ def mount_arbor() -> dict:
         key(s(70), folded, "in_out_cubic"), key(s(80), merge(folded, {"pelvis": bone(None, r(0, -27, 0))}), "out")]}
 
 
+TOOTH_LIFT = 64.0  # px the wheel rides up its arbor, its axle over the hood's top
+TOOTH_TILT = 90.0  # lying flat, its back rim rising (its front would dip into the hood on the way)
+TOOTH_BACK = 6.0  # px back off the case as it rides up, so its rim clears the hood's back
+
+
 def tooth_rain() -> dict:
-    """The wheel tilts flat over its head (8), whirls a third of a turn as it throws its teeth straight up (10), and
-    recoils back to its mark as a recoil escapement's wheel does (12): it ends where it began, so whatever plays next
-    does not wind it back a whole turn."""
+    """The wheel rides up its arbor clear over the hood (5), lies flat there (9), whirls a third of a turn on its axle
+    as it throws its teeth straight up (18) and recoils as a recoil escapement's wheel does (20), back to its mark
+    (25), stands up again over the hood (27) and sinks home (30): it ends where it began, so whatever plays next does
+    not wind it back a whole turn. Up there its teeth sweep the air above the hood, never the case it stands on."""
+    def up(lift: float, tilt: float = 0.0, spin: float = 0.0) -> dict:
+        return {"escape_wheel": bone(r(tilt, spin, 0), r(0, lift, TOOTH_BACK))}
     return {"length": s(30), "loop": "hold", "ground": FEET, "keys": [
-        key(0, {}), key(s(8), merge(wheel(20, tilt=-80, out=-6), trunk(lean=-6)), "in_out"),
-        key(s(18), merge(wheel(-120, tilt=-85, out=-6), trunk(lean=-8), arm("left", out=30), arm("right", out=30)), "in_cubic"),
-        key(s(20), merge(wheel(-130, tilt=-80, out=-6), trunk(lean=-4), arm("left", out=24), arm("right", out=24)), "out"),
-        key(s(30), {}, "in_out_cubic")]}
+        key(0, {}), key(s(5), merge(up(40), trunk(lean=-3)), "in_out"),
+        key(s(9), merge(up(TOOTH_LIFT, TOOTH_TILT), trunk(lean=-6)), "out"),
+        key(s(18), merge(up(TOOTH_LIFT, TOOTH_TILT, -120), trunk(lean=-8), arm("left", out=24), arm("right", out=24)),
+            "in_cubic"),
+        key(s(20), merge(up(TOOTH_LIFT, TOOTH_TILT, -130), trunk(lean=-4), arm("left", out=20), arm("right", out=20)),
+            "out"),
+        key(s(25), merge(up(TOOTH_LIFT, TOOTH_TILT, -10), trunk(lean=-2)), "in_out"),
+        key(s(27), merge(up(40), trunk(lean=-1)), "in_out"), key(s(30), {}, "in_out")]}
 
 
 def striking_hour() -> dict:
@@ -301,15 +313,27 @@ def swing_through() -> dict:
         key(s(30), {}, "in_out")]}
 
 
+def reach(side: str, lift: float, out: float = 0.0, elbow: float = 0.0) -> dict:
+    """An arm raised ``lift`` degrees with its shoulder shrugged out and down off the hood's corner (up to 7 px out and
+    3 down by 60 degrees of lift), as a raised arm's shoulder rides up and out. Past straight out, a raised arm leans
+    away from the hood with ``out`` below 0: ``arm``'s ``out`` turns the arm on its shoulder in the body's plane, so
+    an arm pointing up leans the other way from one hanging down."""
+    k = min(1.0, abs(lift) / 60.0)
+    sign = 1 if side == "left" else -1
+    return merge(arm(side, lift=lift, out=out, elbow=elbow), {f"{side}_upper_arm": bone(None, r(7 * k * sign, -3 * k, 0))})
+
+
 def summon() -> dict:
-    """It climbs out of the arbor's shaft (80): hood first, hand over hand, a knee on the lip, then upright."""
+    """It climbs out of the arbor's shaft (80): hood first, hand over hand on the shaft's lip with its arms spread
+    wide either side of the hood, a knee on the lip, then upright."""
     return {"length": s(80), "loop": "hold", "keys": [
-        key(0, merge({"root": bone(None, r(0, -150, 0))}, arm("left", lift=170, out=-6), arm("right", lift=170, out=-6))),
-        key(s(20), merge({"root": bone(None, r(0, -110, 0))}, arm("left", lift=150, elbow=40), arm("right", lift=175)), "in_out"),
-        key(s(40), merge({"root": bone(None, r(0, -60, 0))}, arm("left", lift=175), arm("right", lift=140, elbow=50),
+        key(0, merge({"root": bone(None, r(0, -150, 0))}, reach("left", 165, -45), reach("right", 165, -45))),
+        key(s(20), merge({"root": bone(None, r(0, -110, 0))}, reach("left", 125, -30, 40), reach("right", 170, -50)),
+            "in_out"),
+        key(s(40), merge({"root": bone(None, r(0, -60, 0))}, reach("left", 170, -50), reach("right", 125, -30, 40),
                          trunk(lean=20)), "in_out"),
-        key(s(58), merge({"root": bone(None, r(0, -8, 0))}, legs(70, 0, 110, 0), arm("left", lift=60, elbow=60),
-                         arm("right", lift=60, elbow=60), trunk(lean=25)), "in_out"),
+        key(s(58), merge({"root": bone(None, r(0, -8, 0))}, legs(45, 0, 90, 0), reach("left", 60, elbow=60),
+                         reach("right", 60, elbow=60), trunk(lean=25)), "in_out"),
         key(s(70), merge(crouch(10), trunk(lean=4)), "in_out"),
         key(s(80), {}, "out_back")]}
 

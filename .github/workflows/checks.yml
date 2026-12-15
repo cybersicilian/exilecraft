@@ -126,6 +126,12 @@ jobs:
           python3 tools/explosives/sprites.py --check
           python3 tools/gui/ledger_sprites.py --check
           python3 tools/gui/recipe_sprites.py --check
+      - name: Formed machines name their models, in their era's sheet, sculpted without mixels (#2546, #2550)
+        run: |
+          python3 tools/multiblocks/look_check.py --check
+          python3 tools/multiblocks/sculpts/run.py --check
+          python3 tools/multiblocks/formed_models.py --check
+          python3 tools/blender/test_sculpt.py
       - name: Act 0 data matches gen_act0.py (#3414)
         run: python3 mods/exile-tinkers/tools/gen_act0.py --check
       - name: Artifact materials table, drawing ramps, and library.txt agree (#3288)

@@ -177,6 +177,16 @@
           {"parts": ["gath", "mok", "rak", "doth", "kul", "gorr", "nath", "zir", "vek", "thar"]}
         ]
       }
+    },
+    "adherent": {
+      "_comment": "The faith of the returning Light (Grand Aester, #2266). Names its own city (its place words come from Exile Core's adherent culture first; these are the stand-in); no ring's land is named in this voice, so its features borrow the Settler forms (#3449).",
+      "words": {
+        "stem": [
+          {"parts": ["Aest", "Phot", "Leuk", "Lych", "Chrys", "Theo", "Agath", "Kall", "Soph", "Hagn", "Lamp", "Kand"]},
+          {"parts": ["o", "e", "i", "a"], "chance": 0.4},
+          {"parts": ["er", "os", "ia", "eia", "ene", "ikon", "aion", "eion", "ousa", "is"]}
+        ]
+      }
     }
   }
 }

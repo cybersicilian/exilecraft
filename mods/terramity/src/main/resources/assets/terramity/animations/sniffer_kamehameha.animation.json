@@ -1,0 +1,71 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"ray_start": {
+			"animation_length": 0.48,
+			"bones": {
+				"body": {
+					"rotation": {
+						"vector": [0, 0, "query.life_time*500"]
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 8]
+						},
+						"0.48": {
+							"vector": [0, 0, 0]
+						}
+					},
+					"scale": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.48": {
+							"vector": ["math.sin(query.life_time*400)*0.2+0.8", "math.sin(query.life_time*400)*0.2+0.8", "math.sin(query.life_time*400)*0.2+0.8"]
+						}
+					}
+				}
+			}
+		},
+		"ray_loop": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": {
+						"vector": [0, 0, "query.life_time*500"]
+					},
+					"scale": {
+						"vector": ["math.sin(query.life_time*400)*0.2+0.8", "math.sin(query.life_time*400)*0.2+0.8", 1]
+					}
+				}
+			}
+		},
+		"ray_end": {
+			"animation_length": 0.48,
+			"bones": {
+				"body": {
+					"rotation": {
+						"vector": [0, 0, "query.life_time*500"]
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.48": {
+							"vector": [0, 0, -8]
+						}
+					},
+					"scale": {
+						"0.0": {
+							"vector": ["math.sin(query.life_time*400)*0.2+0.8 ", "math.sin(query.life_time*400)*0.2+0.8 ", "math.sin(query.life_time*400)*0.2+0.8 "]
+						},
+						"0.48": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

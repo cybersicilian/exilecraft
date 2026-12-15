@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/teleport",
+  "textures": {
+    "1": "exile_compat:block/track/mango/portal_track_mango",
+    "2": "exile_compat:block/track/mango/portal_track_mip_mango",
+    "3": "exile_compat:block/track/mango/standard_track_mango",
+    "particle": "exile_compat:block/track/mango/standard_track_crossing_mango"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

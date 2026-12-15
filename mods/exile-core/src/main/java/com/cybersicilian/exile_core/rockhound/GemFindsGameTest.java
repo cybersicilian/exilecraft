@@ -44,7 +44,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class GemFindsGameTest {
     private GemFindsGameTest() {}
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "rockhound")
     public static void everyGemHomeFindsItsRough(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -103,7 +103,7 @@ public final class GemFindsGameTest {
      * it fires any smelting recipe its rules don't send elsewhere ({@link KilnRecipes#firing}), in a pit as in a built
      * kiln, and the amethyst recipe is neither metal work nor food.
      */
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "rockhound")
     public static void aKilnBakesAmethystIntoCitrine(GameTestHelper helper) {
         ItemStack shard = new ItemStack(Items.AMETHYST_SHARD);
         net.minecraft.resources.ResourceLocation citrine = BuiltInRegistries.ITEM.getKey(Specimens.ROUGH_CITRINE.get());
@@ -118,7 +118,7 @@ public final class GemFindsGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "rockhound")
     public static void outwashPebblesAndTitansRestBlackOpalRollTheirGems(GameTestHelper helper) {
         if (!net.neoforged.fml.ModList.get().isLoaded("exile_wilderness")
                 || !net.neoforged.fml.ModList.get().isLoaded("exile_tinkers")) {

@@ -1193,10 +1193,11 @@
     },
     {
       "id": "minecraft:bone_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:bone_meal",
@@ -2004,10 +2005,11 @@
     },
     {
       "id": "minecraft:coal_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:coal_ore",
@@ -2138,11 +2140,8 @@
     },
     {
       "id": "minecraft:comparator",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:compass",
@@ -2234,11 +2233,11 @@
     },
     {
       "id": "minecraft:copper_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "exile:forge"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:copper_bulb",
@@ -3217,7 +3216,8 @@
       "act": 6,
       "change": "keep",
       "skill": "smithing",
-      "level": 38
+      "level": 38,
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:diamond_ore",
@@ -3323,10 +3323,11 @@
     },
     {
       "id": "minecraft:dried_kelp_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:dripstone_block",
@@ -3372,10 +3373,11 @@
     },
     {
       "id": "minecraft:emerald_block",
-      "act": 2,
+      "act": 4,
       "change": "keep",
       "skill": "smithing",
-      "level": 10
+      "level": 10,
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:emerald_ore",
@@ -3420,7 +3422,7 @@
     {
       "id": "minecraft:end_portal_frame",
       "act": 8,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "minecraft:end_rod",
@@ -3921,7 +3923,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 10,
-      "station": "exile_core:blast_furnace"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:gold_ingot",
@@ -4294,10 +4296,11 @@
     },
     {
       "id": "minecraft:hay_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:heart_of_the_sea",
@@ -4518,7 +4521,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "exile_core:blast_furnace"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:iron_door",
@@ -4784,7 +4787,8 @@
       "act": 3,
       "change": "keep",
       "skill": "smithing",
-      "level": 15
+      "level": 15,
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:lapis_lazuli",
@@ -6052,7 +6056,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "exile:forge"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:netherite_ingot",
@@ -7659,11 +7663,11 @@
     },
     {
       "id": "minecraft:raw_copper_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "exile_core:pit_kiln"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:raw_gold",
@@ -7679,7 +7683,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 10,
-      "station": "exile_core:blast_furnace"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:raw_iron",
@@ -7695,7 +7699,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "exile_core:blast_furnace"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:recovery_compass",
@@ -7919,7 +7923,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "exile:forge"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:redstone_lamp",
@@ -7936,7 +7940,7 @@
     {
       "id": "minecraft:redstone_torch",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -7944,18 +7948,15 @@
     {
       "id": "minecraft:redstone_wall_torch",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
     },
     {
       "id": "minecraft:redstone_wire",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:regeneration",
@@ -7969,11 +7970,8 @@
     },
     {
       "id": "minecraft:repeater",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:repeating_command_block",
@@ -8277,7 +8275,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "create:mechanical_press"
     },
     {
       "id": "minecraft:slime_spawn_egg",

@@ -11,8 +11,10 @@ import java.util.List;
  * spring them (knot two booms) and the hook lets go; the bedplate's bared bolts free them too.
  *
  * <p>The Concord's own model is the coupling hardware, so its beats play the hardware's clips (the reins hauling,
- * a relock's clamp); the hook and the jaws are the engines' own, held still through it. A clip pass for the crane and
- * the worm is owed with the art.
+ * a relock's clamp). The hook and the jaws are the engines' own: {@link ConcordEngineEntity#finisherPartners} lends
+ * each beat to the crane and the worm, which play their {@code shared_*} clips (crane_foreman_moves.py,
+ * sapper_leviathan_moves.py; #3459): the crane slews its hook round over the bow, lifts the player at {@link #SEIZE}
+ * ticks and pays them down into the jaws at {@link #KILL}, as the worm rears, gapes and snaps.
  */
 public final class ConcordFinisher {
     private ConcordFinisher() {

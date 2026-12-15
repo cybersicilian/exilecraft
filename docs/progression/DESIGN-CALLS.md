@@ -13863,6 +13863,20 @@ Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md
 - To overrule: the hats and drops are in `mods/terramity/FORK.md` § Gnomes and Gob and § The Trial Spire; the coins
   are the bosses' rows in the progression datapack.
 
+## Terramity port S6: the sniffers' calls (#3261, 2026-12-15; agent defaults, Ian may overrule)
+
+- **Act bands:** the Super Sniffer at Act 5 (beside the Trial Guardian: 550 health a phase, 30-36 a hit), the Ultra
+  Sniffer at Act 7 (900 a phase, 85-130 a hit). Optional side bosses, no tier core, never a gate (Ian, 2026-11-29).
+- **Beads, untuned:** the Super 10-16 topaz beads, the Ultra 6-10 sapphire beads, named in their tables in the
+  progression datapack; both join `#exile_commons:pays_own_beads` so the hook doesn't pay them twice.
+- **The Super's gem roll stays, as gold:** upstream rolled 3-4 times over six gems; five are cut, so their share rolls
+  nothing, and the pack's table gives gold for the diamond (Act 5 is before diamonds). The Ultra drops only beads.
+- **The Spirit Bomb carves one crater of 8 blocks where it lands** (if mobGriefing), not upstream's 15-block ball
+  every burst along its fall, and each burst hits a victim once for 30 (upstream: 4 to 12 times).
+- **The sniffer egg recipe is cut** (cut gems and daemonium); sniffers come from archaeology's eggs as in vanilla.
+- To overrule: the numbers are in `mods/terramity/FORK.md` § The sniffers (S6) and the two tables in
+  `datapacks/exile-progression/data/terramity/loot_table/entities/`.
+
 ## Chemistry weave: the last eight gaps (#3120, 2026-12-13; agent defaults, Ian may overrule)
 
 The Chart's rule is a source and consumers in two systems (`tools/progression/check_chemistry_weave.py`). Eight
@@ -16051,6 +16065,34 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   second is refused. It is the Seal Harness's twin under its own source (`crucible_harness`), so the two stack.
   Chosen over spending the Crucible: a solo player has one, and it is what lets the smeltery alloy.
 
+### The last three lines (#3459, 2026-12-15; agent defaults, Ian may overrule; nothing compiled)
+
+- **Tooth Rain lifts the wheel over the hood before it lies flat.** The wheel is 96 px across on an arbor at the
+  case's middle, so tipped flat where it stands it cuts the case, the arms and the pelvis; and its old whirl turned it
+  about z after the tilt, which swung the flat disc through the body instead of spinning it. It now rides 64 px up its
+  arbor and 6 back, lies flat (tipped so its front rim rises over the hood, not into it), whirls a third of a turn on
+  its own axle, recoils, stands up again and sinks home. No visible shaft carries it up there; the arbor is implied.
+  Chosen over keeping it on the back and tilting it partway: the plan says "tilts flat", and the teeth go straight up.
+- **The summon climbs with its arms spread either side of the hood.** `arm()`'s `out` leans a raised arm inward, so
+  the climb's arms went through the hood and each other; `reach()` leans them away and shrugs the shoulder out and
+  down off the hood's corner. The knee on the shaft's lip is lower (45 degrees, not 70), so the thigh's gear train
+  clears the pelvis. The Escapement's other 247 pairs are #3547.
+- **Fed to the Worm is the crane's and the worm's own clips, lent the Concord's beats.** A boss names the bosses its
+  finisher uses (`FrontierBoss.finisherPartners`, none by default); each beat it cues is cued on them as entity events
+  104 to 107, which play their `shared_mark`, `shared_seize`, `shared_kill` and `shared_break` clips on the same
+  ticks, and a finisher that ends without a break lends them the break so they let go. Chosen over new events in the
+  crane's and worm's own rigs: any later boss built of others (a mount, a pair) gets the same mechanism by naming its
+  partners and writing `shared_*` clips. The crane draws its heads in as `slew` does, slews its hook (which rests aft)
+  half a turn over the bow, drops it and lifts the player (the grip at 12 ticks), swings out over the worm's head and
+  pays them down (the kill at 30), then draws in, slews home and lets its heads down. The worm rears as for a lunge
+  and gapes, tips back to watch, rises to the hook and snaps at the kill, a swell running down it as it swallows.
+  Whether the hook's place lines up with the grip point (`ConcordFinisher`, 7 blocks ahead and 4 up) is for the play
+  check.
+- **`boss_checks.py --parts` already passes** (0 problems in 38 models): 62099fe44 named the Foundry Keeper's
+  `crucible_foot` and three `*_flash` bones in `NOT_LIMBS` (a pot's foot and casting flash, not limbs) and made the
+  `gleamlet` an add, which dies whole. No change.
+- **`ladder.md` regenerated** and the geo viewer's index rebuilt without the retired Act 9 trio and the lay brother.
+
 ## The writer service: Jev judges claims, story facts are its first text (#1656, 2026-12-13; agent defaults, Ian may overrule)
 
 - **Jev's confidence reaches the fact check.** `JudgeService.askScored` returns each choice with the judge's
@@ -16599,7 +16641,7 @@ unbuilt for want of a registered item and a use. Not compiled, not booted.
 - **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
   source, so purple keeps its dye).
 
-## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; not built yet)
+## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the pipeline, the trip-hammer proof, the kiln, bloomery, greenhouse and curing chamber built 2026-12-15)
 
 Ian, on the dashboard's Your calls: redo the formed machines now in Blender. This overrules "Cuboid models, generated"
 in § "Formed machines get cuboid models from their own patterns": the generated cuboids were a stopgap, and the look
@@ -16623,7 +16665,53 @@ next session on a machine with Blender builds:
 - #2550 is reopened to carry this. The per-machine issues the cuboid pass closed (#2596, #2628, #2634, #2693, #2727,
   #3118, #3210, #2632, #2773) name the machines.
 
-## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; not built yet)
+**Built (2026-12-15).** Blender 5.2 is on the machine now. The pipeline (`tools/blender/sculpt.py`, `model_look.py`,
+`tools/multiblocks/sculpts/run.py`; docs/multiblock-look-and-panels.md § "The pipeline as built") and its proof, the
+trip-hammer forge, sculpted on the Foundry sheet. Agent calls, Ian may overrule:
+
+- **A sculpt is a script of boxes, run through Blender**, not a free mesh: the game draws axis boxes with one turn
+  each, so the sculpt is written in those terms and Blender builds, exports and renders it. A hand edit in Blender
+  exports the same way.
+- **No concept sheet from ChatGPT** for the proof: none is reachable from the agent's machine. The brief is the
+  sculpt's docstring; a concept can still be drawn and the sculpt fitted to it.
+- **No GeckoLib for signature parts** that `FormLook`'s motions already move (lift, spin, rock, slide): the baked JSON
+  part is enough. GeckoLib stays for a part that bends or has more than one joint.
+- **Order for the rest:** by act, Hearth first (kiln, bloomery, curing chamber, grain silo, fish weir, spring house),
+  one machine (all its sizes) a commit, each with its loop and particles where it has none.
+
+**Also built, 2026-12-15 (card c-4f38ff): the kiln, bloomery, greenhouse and curing chamber** (17 definitions). Agent
+defaults, Ian may overrule:
+
+- **Families of sizes on the same pipeline.** `sculpts/kiln.py`, `bloomery.py`, `greenhouse.py` and
+  `curing_chamber.py` (sharing `_family.py`) read each definition's pattern, so a sized machine is one design with a
+  body per size. They are authored in blocks and drawn at scale (`sculpt.Part`, `octagon`, `Frame`, `export_scaled`).
+  Built in parallel with the trip-hammer proof and merged into its pipeline (`run.py`).
+- **No ChatGPT concept step** here either. The designs come from the era table (Hearth: brick, timber, daub, rope; Mill: oak,
+  iron strap, copper, brass) and were judged from Blender renders from the south-east and north-west. A concept can
+  still redirect any one of them.
+- **The designs.** Kiln: an octagonal bottle kiln with a stone footing, timber bonts, a corbelled crown closing to
+  its stack and a rocking damper. Spy holes, firemouths and the stack's mouth glow while it fires. Bloomery: a battered
+  octagonal clay shaft with rope hoops, a flared throat, a charging ladder and ledge, and two wedge bellows whose
+  boards pump. Greenhouse: an oak glasshouse with a 22.5-degree pitched roof, gutters, barge boards, finials and a ridge
+  lantern whose louvres rock, and a copper stove with its flue through the roof. Curing chamber: a half-timbered daub
+  smokehouse under a steep 45-degree thatch gable, with the smoke cowl turning on its lashed ridge.
+- **The bloomery's bellows reach a block past its frame** so they read from a distance (they were hidden under the
+  stack inside their cells). A block set right beside a flank overlaps them.
+- **The bloomery's throat glows** while it works or is hot (a new `dress`; the sinking charge stays
+  `BloomeryShaftDressing`).
+- **Still no glass.** The greenhouse is bars only until the Mill sheet gets a glass tile (owed art, as before).
+- **Drawn above the frame.** The kiln's crown and stack, the greenhouse's roof and the smokehouse's thatch stand
+  above the top layer, so they have no collision.
+- **Heavier models.** The largest bodies draw about 2,000 (kiln 5) to 3,000 (greenhouse 9) faces each frame, against
+  400 to 2,100 for the cuboids. To check in a client with several machines near.
+- **formed_models.py no longer writes them.** Their look keys live in `tools/multiblocks/sculpts/forms.json`, which
+  formed_models.py re-applies when a generator rewrites a definition (checked: `gen_kiln_bloomery.py` and
+  `greenhouse.py` leave the definitions unchanged). `look_check.py` prints how many bodies are sculpted (18, with the
+  trip-hammer) and how many are not yet (32).
+
+Not compiled and not seen in a client.
+
+## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; built 2026-12-15, not booted)
 
 Ian, on the dashboard's Your calls: replace AE2's Spatial IO with moving a build into Cyberspace. This answers the
 item left for him in § "Cyberspace as AE2's store and network view".
@@ -16644,6 +16732,25 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
   (its first user's, as the store's does); what happens to a player standing in a volume that is swapped out.
 - **The spine already names it**: step `spatial` ("A room in a cell", `above_the_sky/spatial`) and the steps that
   need it stay; the node's text should say the room stands in Cyberspace once this is built.
+
+**Built (2026-12-15, 53df6ce06; type-checked against the AE2 19.2.20 and Cyberspace 5.0.2 jars, not booted).** The
+defaults taken (agent calls; Ian may overrule):
+
+- **The Cyberspace mod's layout, read from its jar:** each player's region is 4096 blocks square on an 8192 stride,
+  entered 128 blocks in from its north-west corner at y 1, on a one-block flat floor (height 256). The anchor is
+  where a player first stands there.
+- **Bays:** one a plot, sized by the plot, given once and kept (`CyberBays`, saved in `CyberData` by AE2 plot id).
+  Rows run east from 8 west of the anchor, starting 8 south of it (the store's floor is north), 1024 long and 132
+  deep (AE2's largest plot, 128, and a gap of 4), 24 rows: always inside the owner's region. A bay's floor is the
+  anchor's level, so the room stands on the Cyberspace floor. A deleted plot frees its bay; its blocks stay.
+- **Whose:** the plot owner's, which AE2 sets to the player who first ran the port with the cell. An owner with no
+  Cyberspace floor yet, or with full rows, is refused at the port (as a cell of the wrong size is).
+- **A player in a swapped volume stays in their own world.** AE2 would carry them along; Cyberspace is entered only
+  by the jack or the Virtual Machine, so the swap leaves players out and lifts any it leaves inside blocks to the
+  first open space above. Other entities still go with the room.
+- **Old captures** (a plot that holds a build in AE2's dimension and has no bay) stay in AE2's dimension so nothing
+  is lost; every new capture goes to Cyberspace. The dimension's ledger row is `cut`, replaced by the Virtual Machine.
+- A jacked-in player may build in a bay; what they change goes back to the world with the room.
 
 ## Rules library: what the eight failing tests settled (#3482, 2026-12-13; agent defaults, Ian may overrule)
 
@@ -17392,3 +17499,25 @@ The last open piece of the glass chain (#984): flask bodies made from it. Not co
   tints glass amethyst in a heated mixer. The other dyed colours keep their dyes; no oxide in the pack gives them.
 - With the batch (dd1ecbc0), five oxide colours, lead glass (1a6cb2bee) and this, every glass in #984 has one recipe
   and a ledger row naming its verb, so #984 closes.
+
+## The implant frame opens a CelesTech socket (#3389, 2026-12-15; agent default, Ian may overrule)
+
+Core ships no implants (#2969), so the frame's per-part slot held nothing. Option 1 of #3389, the agent default:
+the frame now opens one more socket in every CelesTech zone (a level-1 surgery chair works two sockets, a level-2 chair
+three), never past CelesTech's three, because the chair screen draws three and a fourth would need CelesTech's UI
+rebuilt. Its verb: **widen** (a zone takes one more implant before the chair is upgraded). At a level-3 chair the frame
+adds no socket, and its two accessory-pool slots (#2968) are what it gives. Only the socket count moves; tier gating,
+the energy core, one implant per family and neural load stay CelesTech's. The mirror stays a reader of CelesTech's
+implants; their surgery (fitting and taking out) stays at CelesTech's chair and table. See docs/implants.md.
+
+## Act 0 and Act 10 mob floors, recorded (#3468, 2026-12-15)
+
+- **Act 0: floor 24, met with 25.** Ian's ruling of 2026-12-15 ("I do like lowering the cap down to 24 as well";
+  § "Mob rosters, wave 2"), in `census-targets.json` `hostile_presence_floor_by_act`. Options 1 (about 24 more forms)
+  and 3 (move wide-habitat vanilla mobs into the Wake) are not taken: the Landfall fauna and the two small own families
+  fill it, and coarse habitats stay as they are.
+- **Act 10: floor stays 40, its 18 short held.** Ian's calls of 2026-12-14 keep the Act 9-10 roster cap (§ "Act 9-10
+  roster cap") until #2660's models exist, so no Reach family is designed to close the gap now. The new
+  `hostile_presence_held_by_act` in `census-targets.json` records that, and the census marks Act 10's Short "held"
+  with the reason, apart from a gap to design for. When #2660 lands, drop the entry: the census shows the 18 as open
+  again, and the next Reach families fill them.

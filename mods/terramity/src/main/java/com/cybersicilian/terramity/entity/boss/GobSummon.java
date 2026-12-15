@@ -9,17 +9,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -60,11 +56,8 @@ public final class GobSummon {
     }
 
     private static void announce(ServerLevel level, BlockPos pos) {
-        Component title = Component.literal("Gob").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD, ChatFormatting.ITALIC);
-        Component subtitle = Component.literal("King of Gnomes").withStyle(ChatFormatting.GRAY, ChatFormatting.BOLD);
-        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(32))) {
-            p.connection.send(new ClientboundSetSubtitleTextPacket(subtitle));
-            p.connection.send(new ClientboundSetTitleTextPacket(title));
-        }
+        PortBoss.announce(level, pos.getCenter(), 32,
+                Component.literal("Gob").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD, ChatFormatting.ITALIC),
+                Component.literal("King of Gnomes").withStyle(ChatFormatting.GRAY, ChatFormatting.BOLD));
     }
 }

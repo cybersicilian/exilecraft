@@ -205,9 +205,10 @@ def compact(data: dict) -> str:
     return "{\n" + ",\n".join(rows) + "\n}\n"
 
 
-def check(path: Path, roots: bm.Roots, warn: bool = False) -> list[str]:
+def check(path: Path, roots: bm.Roots, warn: bool = False, scale: float = 1.0) -> list[str]:
     """What is wrong with a model file: mixels, missing textures, UVs outside the texture; and, with `warn`,
-    coordinates off the quarter-texel grid."""
+    coordinates off the quarter-texel grid. A model drawn at `scale` (authored small, drawn larger) is judged at the
+    size it is drawn: its faces span that many times their texels."""
     m = bm.load(path, roots)
     out = []
     for ref in sorted({r for r in m["textures"].values() if not r.startswith("#")}):
@@ -219,10 +220,11 @@ def check(path: Path, roots: bm.Roots, warn: bool = False) -> list[str]:
                 "east": (z1 - z0, y1 - y0), "up": (x1 - x0, z1 - z0), "down": (x1 - x0, z1 - z0)}
         for name, face in el.get("faces", {}).items():
             u0, v0, u1, v1 = face.get("uv") or bm.default_uv(el["from"], el["to"], name)
-            w, h = size[name]
+            w, h = size[name][0] * scale, size[name][1] * scale
             if face.get("rotation", 0) in (90, 270):
                 w, h = h, w
-            if abs(abs(u1 - u0) - w) > EPS or abs(abs(v1 - v0) - h) > EPS:
+            tol = EPS if scale == 1.0 else 0.005 * scale  # coordinates are kept to a thousandth of a scaled texel
+            if abs(abs(u1 - u0) - w) > tol or abs(abs(v1 - v0) - h) > tol:
                 out.append(f"element {i} {name}: texels {abs(u1 - u0):g}x{abs(v1 - v0):g} on a {w:g}x{h:g} face (a mixel)")
             if min(u0, v0, u1, v1) < -EPS or max(u0, v0, u1, v1) > 16 + EPS:
                 out.append(f"element {i} {name}: UV {[u0, v0, u1, v1]} runs outside the texture")

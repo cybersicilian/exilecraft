@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/ascending",
+  "textures": {
+    "0": "exile_compat:block/track/baobab/standard_track_baobab",
+    "1": "exile_compat:block/track/baobab/standard_track_mip_baobab",
+    "particle": "exile_compat:block/track/baobab/standard_track_crossing_baobab"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

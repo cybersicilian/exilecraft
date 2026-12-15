@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bellsandwhistles"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/gold"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:plates/gold"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "group": "pilots",
+  "pattern": [
+    " I ",
+    "# #",
+    "III"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/gold"
+    },
+    "I": {
+      "tag": "c:nuggets/gold"
+    }
+  },
+  "result": {
+    "id": "exile_compat:gold_pilot"
+  }
+}

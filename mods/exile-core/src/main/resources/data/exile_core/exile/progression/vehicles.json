@@ -1757,6 +1757,16 @@
       "change": "cut"
     },
     {
+      "id": "create_submarine:burning_wood",
+      "act": 6,
+      "change": "hide"
+    },
+    {
+      "id": "create_submarine:phycological_membrane",
+      "act": 6,
+      "change": "hide"
+    },
+    {
       "id": "create_train_parts:andesite_sliding_window",
       "act": 5,
       "change": "keep",
@@ -4279,6 +4289,22 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:dump_bed",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:excavator_bucket",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:fire_control",
       "act": 3,
       "change": "keep"
@@ -4287,6 +4313,14 @@
       "id": "exile_core:listening_drum",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:loader_bucket",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:musket_turret",
@@ -13061,19 +13095,13 @@
     },
     {
       "id": "simulated:redstone_accumulator",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "simulated:redstone_inductor",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "simulated:redstone_magnet",

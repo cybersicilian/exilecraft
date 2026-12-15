@@ -84,4 +84,15 @@ class ImplantTest {
         assertEquals(1, CFG.slots(false));
         assertEquals(2, CFG.slots(true));
     }
+
+    @Test
+    void frameOpensOneMoreSurgerySocketUpToTheCap() {
+        assertEquals(1, CFG.sockets(1, 3, false));
+        assertEquals(2, CFG.sockets(1, 3, true));
+        assertEquals(3, CFG.sockets(2, 3, true));
+        assertEquals(3, CFG.sockets(3, 3, true));            // never past the surgery's own sockets
+        assertEquals(4, CFG.sockets(4, 3, true));            // and never fewer than it opened itself
+        assertEquals(3, new ImplantConfig(0.25, 1, 4).sockets(1, 3, true));
+        assertEquals(1, new ImplantConfig(0.25, 1, 0).sockets(1, 3, true));
+    }
 }

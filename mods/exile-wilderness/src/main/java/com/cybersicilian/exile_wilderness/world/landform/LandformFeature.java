@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.landform;
 
 import com.cybersicilian.exile_wilderness.world.drainage.Drainage;
+import com.cybersicilian.exile_wilderness.world.site.StructureCover;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,12 +14,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
  * A microbiome's landform (#503): a cone, bowl, shaft, boulder stack, fallen log or vent field, or one of bare rock
@@ -29,6 +29,9 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 public class LandformFeature extends Feature<LandformConfig> {
     /** Farthest a write may reach from the chunk centre (the 3x3 chunk limit, one block spare). */
     private static final int REACH = 23;
+    /** How far under and over its ground a landform looks for a structure in its way (mines and vaults deeper are not). */
+    private static final int STRUCTURE_BELOW = 8;
+    private static final int STRUCTURE_ABOVE = 32;
 
     public LandformFeature() {
         super(LandformConfig.CODEC);
@@ -46,8 +49,8 @@ public class LandformFeature extends Feature<LandformConfig> {
             return took;
         }
         Site s = new Site(ctx.level(), ctx.random(), ctx.config(), o);
-        if (onSurfaceStructure(s)) {
-            return false;
+        if (inStructure(s)) {
+            return false; // a pillar or a cone in a market's square or across its approach (#3446)
         }
         if (standsOnLand(s.c) && (Drainage.nearWater(s.level.getLevel(), s.x, s.z, foot(s))
                 || s.c.shape() == LandformConfig.Shape.BOULDERS && !footed(s))) {
@@ -89,6 +92,16 @@ public class LandformFeature extends Feature<LandformConfig> {
     }
 
     /**
+     * Whether a structure stands where the landform would draw, from a little under its ground to well over it: the
+     * landforms come after the structures, so one drawn there would stand in a street or cut through a wall.
+     */
+    private static boolean inStructure(Site s) {
+        int reach = s.span + 1;
+        return StructureCover.covers(s.level, new BoundingBox(s.x - reach, s.y0 - STRUCTURE_BELOW, s.z - reach,
+                s.x + reach, s.y0 + STRUCTURE_ABOVE, s.z + reach));
+    }
+
+    /**
      * A landform built up out of dry ground, which must keep clear of the drainage plan's water and the valley sides it
      * cuts: the carve runs after every feature, so one built there was cut from under and left floating over the river
      * (Ian, 2026-12-12). Hollows and shafts are left out (crater lakes and kettle ponds stand on the plan's own lakes),
@@ -101,26 +114,6 @@ public class LandformFeature extends Feature<LandformConfig> {
             case CONE -> c.fluid().isEmpty();
             default -> true;
         };
-    }
-
-    /**
-     * Whether a surface structure (a market, village, capital or gate) stands where the landform would write: a loess
-     * pillar was raised through a Wayworks market street on seed 27 (#3446), since features run after structures and
-     * never looked. Read from the structure references the chunks under its footprint already hold (a start's whole
-     * bounds), never from the server level, which a worldgen thread must not block on.
-     */
-    private static boolean onSurfaceStructure(Site s) {
-        int reach = Math.min(REACH, foot(s));
-        for (int cx = (s.x - reach) >> 4; cx <= (s.x + reach) >> 4; cx++) {
-            for (int cz = (s.z - reach) >> 4; cz <= (s.z + reach) >> 4; cz++) {
-                for (Structure structure : s.level.getChunk(cx, cz).getAllReferences().keySet()) {
-                    if (structure.step() == GenerationStep.Decoration.SURFACE_STRUCTURES) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
     }
 
     /** How far from its centre a landform may write: a boulder stack's footprint drifts up to four blocks as it rises. */

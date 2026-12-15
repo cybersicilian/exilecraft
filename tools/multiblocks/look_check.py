@@ -11,7 +11,9 @@ multiblock that names it: Hearth for Acts 0-2, Mill 3-5, Foundry 6-7, Star 8-10,
 A model no multiblock names, or whose multiblock has no act, is reported as having no era (also a fault: give the
 multiblock its act). Two more faults, of a definition (#2550): a form block that names no model (the machine would
 draw its frame blocks back), and a model, signature or dressing it names that is not a file under models/formed/.
-The models themselves are written by tools/multiblocks/formed_models.py. The era trims and upgrade brackets (trim_<era>, bracket_<era>, #2614) are named by no
+The models themselves are written by tools/multiblocks/formed_models.py (generated cuboids) or sculpted in Blender
+(tools/multiblocks/sculpts/, #2550); the last line says how many formed bodies are not yet sculpted (the redo is done when none
+are), and names them without --check. The era trims and upgrade brackets (trim_<era>, bracket_<era>, #2614) are named by no
 multiblock: FormedBodyRenderer picks them by the machine's grade, and their era is the one in their name. Texture references to another key of the model ("#log") are followed, not judged.
 """
 from __future__ import annotations
@@ -83,6 +85,18 @@ def definition_faults() -> list[str]:
     return out
 
 
+def sources() -> tuple[list[str], list[str]]:
+    """The bodies the definitions name, split by what wrote them: formed_models.py's cuboids, or a Blender sculpt."""
+    generated, sculpted = [], []
+    for path in sorted(MULTIBLOCKS.glob("*.json")):
+        model = (json.loads(path.read_text()).get("form") or {}).get("model", "")
+        file = MODELS / f"{model.removeprefix(FORMED)}.json"
+        if model.startswith(FORMED) and file.is_file():
+            comment = json.loads(file.read_text()).get("__comment", "")
+            (sculpted if "sculpts/" in comment else generated).append(path.stem)
+    return generated, sculpted
+
+
 def faults(model: Path, era: str | None) -> list[str]:
     textures: dict[str, str] = json.loads(model.read_text()).get("textures", {})
     if era is None:
@@ -116,6 +130,9 @@ def main() -> None:
     missing = definition_faults()
     for line in missing:
         print(line)
+    generated, sculpted = sources()
+    print(f"formed bodies: {len(sculpted)} sculpted in Blender, {len(generated)} not yet sculpted"
+          + ("" if args.check or not generated else f": {', '.join(generated)}"))
     if args.check:
         sys.exit(1 if bad or missing else 0)
 

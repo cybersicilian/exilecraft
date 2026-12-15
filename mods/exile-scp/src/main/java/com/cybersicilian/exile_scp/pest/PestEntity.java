@@ -68,9 +68,14 @@ public class PestEntity extends Specimen {
     private void rally(LivingEntity prey) {
         for (PestEntity other : level().getEntitiesOfClass(PestEntity.class, getBoundingBox().inflate(PestRules.RALLY_RANGE),
                 p -> p != this && p.isAlive() && p.getTarget() == null && p != prey)) {
-            other.setTarget(prey);
+            other.joinRally(prey);
         }
         playSound(SoundEvents.SILVERFISH_AMBIENT, 1.0F, 1.8F);
+    }
+
+    /** Joining a rally does not relay it: the caller defines the range of this swarm. */
+    private void joinRally(LivingEntity prey) {
+        super.setTarget(prey);
     }
 
     @Override

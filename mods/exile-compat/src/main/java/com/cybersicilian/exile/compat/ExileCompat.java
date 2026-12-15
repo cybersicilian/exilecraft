@@ -56,6 +56,14 @@ public final class ExileCompat {
             com.cybersicilian.exile.compat.monsterexpansion.PackResistances.install();   // Core's fire/cold pips resist its elements (#1471)
         }
         if (com.cybersicilian.exile.compat.plan.Plans.active()) com.cybersicilian.exile.compat.plan.Plans.install(modBus);  // #2376
+        // Vehicle parts in every pack wood and metal (#958): tracks for Steam 'n' Rails, pilots, steps and bars for B&W.
+        if (CompatPatch.PACK_WOOD_TRACKS.active() || CompatPatch.PACK_METAL_TRAIN_PARTS.active()) {
+            var parts = com.cybersicilian.exile.compat.trains.TrainPartsTable.load();
+            if (CompatPatch.PACK_WOOD_TRACKS.active()) com.cybersicilian.exile.compat.trains.PackTracks.install(modBus, parts.tracks());
+            if (CompatPatch.PACK_METAL_TRAIN_PARTS.active()) com.cybersicilian.exile.compat.trains.MetalTrainParts.install(modBus, parts.metals());
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.trains.TrainPartsGameTest.class));
+        }
         // Robots and menders share one repair list (#1911); checked here, as the crew names Core's and MineTorio's types.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_core") && net.neoforged.fml.ModList.get().isLoaded("minetorio")) {
             com.cybersicilian.exile.compat.minetorio.RobotRepairs.install();

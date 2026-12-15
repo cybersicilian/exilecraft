@@ -25,7 +25,7 @@ git. Mod and registry ids stay `terramity:*`, so the structure files keep workin
 | Fairies (pink, blue, green) and the Fairy Fountain; fairy dust and fairystone | Ported (`entity/FairyEntity`, one class for three colours). Ours: glow berries fed by hand keep a fairy a day; it follows its keeper and lights where it hovers (pink brightest), and Exile Core's `critters/FairySenses` gives the blue one's ore glint and the green one's hidden-creature shimmer (#1176) | S3 |
 | Gnomes, Royal Gnome, Gob, Court of Gnomes and the gnome statue | Ported, unbooted (`entity/GnomeEntity`, `entity/boss/GobEntity`, `GobSummon`); the shared boss base (`entity/boss/PortBoss`, `Shockwave`, `util/Delayed`, `MobAnims`, `PortParticles`, `PortEffects`) serves S5-S7 | S4 |
 | Trial Spire, spire keys, padlock and keyhole, Trial Guardian, the dungeon effigy and sentry, stygian souls, spikes and battery, stygian blood and bud | Ported, unbooted (`entity/spire/*`, `block/SpireBlocks`, `block/StygianBlood`); the Guardian's hand is cut | S5 |
-| Super Sniffer and Ultra Sniffer, with their beams | To port | S6 |
+| Super Sniffer and Ultra Sniffer, with their beams and the spirit bomb | Ported, compiled, unbooted (`entity/sniffer/*`, `client/SnifferRenderers`); lightning on a vanilla sniffer calls the Super, lightning on a dying phase-2 Super calls the Ultra | S6 |
 | Chthonic dungeon and cathedral, its mobs (Conjurling, Gatmancer, Thunker, cave gnome), stygian blood and bud, the slot machine | To port | S7 |
 | Sword shrine (embedded sword) | To port | S7 |
 
@@ -80,6 +80,27 @@ has its own).
   it alone. It is a block's table, so `tools/progression/structure_loot.py` does not read it: the pack's
   datapack overrides it by hand (`datapacks/exile-progression/data/terramity/loot_table/blocks/`, #3264) with gold
   for its diamonds (Act 6) and a chest's coins by worth.
+- **The sniffers (S6).** Every move, number and timeline of specs/sniffers.md on the S4 base (`PortBoss`,
+  `Shockwave`, `SlowTurnMoveControl`, `Delayed`), through `entity/sniffer/SnifferBoss`. Real lightning (a storm, a
+  Channeling trident) on a vanilla sniffer calls the Super Sniffer; killing it in phase 1 starts its transformation;
+  real lightning on a phase-2 Super at a tenth of its health or less calls the Ultra Sniffer. Both shrink back to a
+  vanilla sniffer when they die. Fixed (§12): a move is a numbered run of steps, so a phase change or death cancels
+  what is left of it and nothing floats or stays charged after a reload; the beams hit only the living, sit on the
+  exact muzzle point, aim at the target's body from the server (upstream read the boss's gaze, which the look
+  control resets every tick), stop at unloaded chunks, go out when their boss begins to transform, and blast where
+  they meet the block without hurting their boss (upstream's blast sat inside the wall); the Final
+  Kamehameha plays its start and end clips; the Spirit Bomb's inflowing light is drawn (client side), each burst hits
+  each victim once, and the bomb stops where it lands, carving one 8-block crater if mobGriefing (upstream: a
+  15-block ball every burst along its fall); beams, bomb and shockwave honour mobGriefing; the despawn on a player's
+  death takes the boss. The Ultra's armour is vanilla's cap of 30 (upstream asked 60). No vanilla XP and no
+  multiplayer health scaling (the pack has its own). Cut with their categories: every drop but the Super's gem roll
+  (the Evil King armour, pelts, hoof, fur, Dragon Band, the Kamehameha and Guided Energy Blast weapons, smithing
+  templates, ores and gems, souls, hermit beans, both music sheets), upstream's sniffer egg recipe (cut gems and
+  daemonium; the pack's sniffers come from archaeology), and the beam and bomb spawn eggs. The Super keeps its roll of
+  3-4 over six gems with the five cut gems rolling nothing (so a diamond about one roll in six); the pack's datapack
+  makes that gold (Act 5, before diamonds) and adds 10-16 topaz beads; the Ultra drops nothing in the mod and 6-10
+  sapphire beads by the datapack (both untuned, `datapacks/exile-progression/data/terramity/loot_table/entities/`).
+  Both are in `#exile_commons:pays_own_beads`.
 - **The asset tool leaves owned paths alone.** keep.json `owned` lists resources another tool or a person keeps
   (chest loot, rebuilt by `tools/progression/structure_loot.py`; redrawn sprites); `port_assets.py` neither writes
   nor deletes them.

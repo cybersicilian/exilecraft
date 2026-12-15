@@ -21,9 +21,6 @@
  "archery.range_stake": {
   "impl": "Planted-arrow marker; client draws distance labels over the player's own stakes while a bow is drawn."
  },
- "archery.quiet_loose": {
-  "impl": "On arrow loose under half draw: mark the arrow silent and skip the vibration and hearing events it would raise."
- },
  "archery.pick_the_shaft": {
   "impl": "Client scroll while using a bow sends the chosen ammo slot; the projectile lookup reads it."
  },
@@ -36,26 +33,8 @@
  "archery.line_arrow": {
   "impl": "Arrow variant that remembers its target or nearby item; second use pulls it toward the shooter."
  },
- "architect.string_line": {
-  "impl": "Client ghost outline along the axis of the last two placed blocks, out to reach."
- },
- "architect.free_hand": {
-  "impl": "Allow placement against air at the look point while the player stands on a scaffolding block."
- },
  "architect.swap_out": {
   "impl": "In-home crouch-use: replace the target block with the held one and give back the old block's drop."
- },
- "architect.course_by_course": {
-  "impl": "Find the contiguous straight run of the same block and place a copy one above each, spending items."
- },
- "chemistry.litmus_paper": {
-  "impl": "Use paper on a fluid block or tub: read the fluid's tag (acid, alkali) and tint a returned paper item."
- },
- "chemistry.scratch_test": {
-  "impl": "Compare the block's required tool tier with the best pick carried; answer with a scratch mark or a skid sound."
- },
- "chemistry.waft": {
-  "impl": "Read the fluid capability of the looked-at block and name its gas by smell cue."
  },
  "chemistry.second_wash": {
   "impl": "Spent-ash by-product item from the leaching tub with a recipe giving a smaller second yield."
@@ -81,9 +60,6 @@
  "chemistry.corned_powder": {
   "impl": "Powder item component 'corned'; the damp-spoil check skips corned powder."
  },
- "chemistry.sand_bucket": {
-  "impl": "Use sand on fire, lit TNT or a fuse block: extinguish or defuse, spend one sand."
- },
  "cooking.laid_ready": {
   "impl": "On stir: pull the next needed ingredient from item frames, plates or dropped stacks adjacent to the pot."
  },
@@ -102,9 +78,6 @@
  "cooking.stock_pot": {
   "impl": "Stock fluid or item from a bones-only pot; counts as one filled ingredient slot of any soup recipe."
  },
- "enchanting.ring_test": {
-  "impl": "Count remaining enchant or modifier capacity and play that many chimes."
- },
  "enchanting.makers_seal": {
   "impl": "Owner component stamped at enchant time; disenchant and grindstone paths refuse other players."
  },
@@ -120,9 +93,6 @@
  "enchanting.dog_ear": {
   "impl": "Player attachment remembering one enchantment; the next table roll puts it in the first offer when legal."
  },
- "exploration.pace_count": {
-  "impl": "Track crouch-walk start and end; show the block distance as a ground cue."
- },
  "exploration.cairn": {
   "impl": "Cairn block from stacking stones; registers a map marker and renders at long distance."
  },
@@ -132,14 +102,8 @@
  "exploration.by_ear": {
   "impl": "Client: on a mob sound from a studied species while stationary, show its name at the sound's direction."
  },
- "exploration.sound_the_ford": {
-  "impl": "Scan water depth along the look direction for 8 blocks and show depth marks."
- },
  "exploration.way_to_camp": {
   "impl": "When pitch is skyward under open sky: show a ground arrow toward the last bed or campfire used."
- },
- "farming.dibble": {
-  "impl": "On crouched seed placement: repeat along the facing row of farmland while seeds last."
  },
  "farming.mulch": {
   "impl": "Mulched flag on the farmland's soil record: moisture decay is skipped until harvest."
@@ -228,29 +192,17 @@
  "hunting.sheds": {
   "impl": "Rationed spring spawn of a shed-antler item near herd bedding chunks."
  },
- "husbandry.feed_bucket": {
-  "impl": "Call owned or penned livestock within 32 blocks to path to the player."
- },
- "husbandry.knee_halter": {
-  "impl": "Entity flag limiting wander radius to 3 blocks around the tie point."
- },
  "husbandry.bee_line": {
   "impl": "Client trail along the bee's hive position, to the player who looked at it while it carried nectar."
  },
  "husbandry.bait_hive": {
   "impl": "Baited-hive flag; in spring a rationed roll fills it with a wild-line colony."
  },
- "husbandry.check_the_teeth": {
-  "impl": "Read the animal's age and fertility record and show them."
- },
  "husbandry.ear_notch": {
   "impl": "Owner and line stamped as entity data, shown by the look-at readout."
  },
  "naturalist.open_hand": {
   "impl": "Tempt goal for wild, non-hostile animals toward a still player holding their food; eats from the stack."
- },
- "naturalist.weather_sign": {
-  "impl": "Look-at readout driven by the weather engine's forecast for the next 1,000 ticks."
  },
  "naturalist.foster": {
   "impl": "Set the young's follow-parent to the adult and mark it fostered for growth bonuses."
@@ -266,9 +218,6 @@
  },
  "siegecraft.tamping": {
   "impl": "Explosion shape hook: sides covered by soft blocks direct the blast to the open faces."
- },
- "siegecraft.ear_to_the_ground": {
-  "impl": "Reveal block-break and step sounds below the player within 16 blocks as directional cues."
  },
  "siegecraft.gabions": {
   "impl": "Gabion block with high blast resistance that degrades in three stages."
@@ -294,17 +243,11 @@
  "summoning.hold_fire": {
   "impl": "Sentry flag that suppresses casting; shown by its lowered head."
  },
- "tailoring.unpick": {
-  "impl": "Recipe-less salvage: cloth items return a share of their thread."
- },
  "tailoring.darn": {
   "impl": "Repair cloth armour and garments in hand by a small amount per thread."
  },
  "tailoring.flesh_the_hide": {
   "impl": "Hide gains a fleshed component that stops its rot timer."
- },
- "tailoring.cut_thong": {
-  "impl": "Leather scrap to a lead-length cord item."
  },
  "tailoring.waxed_cloth": {
   "impl": "Garment component 'waxed' read by the wetness check."
@@ -329,9 +272,6 @@
  },
  "trade.tally_stick": {
   "impl": "Debt record per merchant with a due visit; unpaid debt lowers regard."
- },
- "warding.laying_on": {
-  "impl": "Channelled touch heal while both stay still; no Resonance cost."
  },
  "warding.bedside_watch": {
   "impl": "Rest-quality step up for sleepers with a seated warder adjacent."
@@ -360,9 +300,6 @@
  "agility.chalk_up": {
   "impl": "Player flag set by chalk use, cleared by water contact; the climb slip roll on wet and ice faces reads it."
  },
- "agility.breakfall": {
-  "impl": "Crouch on landing: play the roll, keep horizontal velocity and skip the landing stagger."
- },
  "agility.kip_up": {
   "impl": "Jump input during the knockdown state ends it immediately."
  },
@@ -383,9 +320,6 @@
  },
  "cybernetics.tap_to_wake": {
   "impl": "Per-implant asleep flag; a sleeping implant skips its tick and its power draw."
- },
- "dodging.duck": {
-  "impl": "Crouch input within a short window before a projectile hit: the projectile passes through and flies on."
  },
  "dodging.feint": {
   "impl": "A dodge cancelled within four ticks turns the facing of a mob in its wind-up toward the first direction."
@@ -410,9 +344,6 @@
  },
  "fishing.mend_nets": {
   "impl": "Net item repair with string, outside the anvil."
- },
- "fishing.sounding_line": {
-  "impl": "Raycast down through water from the player; show the depth as knots on the line."
  },
  "fishing.chum": {
   "impl": "Thrown scraps make a short-lived lure point that raises fish spawn weight around it."
@@ -447,9 +378,6 @@
  "history.date_it": {
   "impl": "Look-at on a structure block reports the age from the structure's history record."
  },
- "hydrology.dowse": {
-  "impl": "Held-item animation driven by a column scan for water or an aquifer under the player."
- },
  "hydrology.puddle_clay": {
   "impl": "Marks the bank block lined: the wetting spread from the channel skips that side."
  },
@@ -458,9 +386,6 @@
  },
  "lich.bone_pile": {
   "impl": "Bone pile block; Grave Calling may target a pile in place of a fresh kill."
- },
- "lich.soul_sight": {
-  "impl": "Client glow on living entities under a fifth of their health, for holders only."
  },
  "lich.bottle_a_soul": {
   "impl": "Bottle use within a few seconds of a death makes a soul bottle; using it frees one soul to the holder."
@@ -477,9 +402,6 @@
  "linguistics.point_and_name": {
   "impl": "Speaker interaction with a looked-at target teaches that one noun of their tongue."
  },
- "lockpicking.listen_at_the_door": {
-  "impl": "While crouched against a door: play the step sounds of entities in the room behind, positioned."
- },
  "lockpicking.rake": {
   "impl": "Skips the pin game on the lowest lock tier and raises a noise event."
  },
@@ -491,9 +413,6 @@
  },
  "masonry.scribe_a_line": {
   "impl": "Marks a line of blocks; mining one of them by the holder skips neighbours' collateral cracking and vein breaks."
- },
- "masonry.dress_stone": {
-  "impl": "In-world conversion of rough stone variants to their smooth variant."
  },
  "performance.muster": {
   "impl": "Allies in range get a brief direction cue toward the caller."
@@ -537,26 +456,17 @@
  "property.inventory": {
   "impl": "Snapshot of the house's furnishing blocks stored with the lease and shown in the Ledger."
  },
- "resilience.set_your_feet": {
-  "impl": "Crouch within the window before a hit: cancel its knockback."
- },
  "resilience.cold_compress": {
   "impl": "Clears the bruise slow on one limb."
  },
  "riding.whistle_up": {
   "impl": "Pathfind the player's last-ridden mount to them."
  },
- "riding.ground_tie": {
-  "impl": "Mount gets a stay flag until mounted or led."
- },
  "salvage.pull_nails": {
   "impl": "Hammer use on structure planks drops nails and leaves the plank."
  },
  "salvage.strip_wire": {
   "impl": "Broken machine interaction drops wire without dismantling the casing."
- },
- "sneaking.snuff": {
-  "impl": "Turns the torch or candle to its unlit form with no sound or vibration."
  },
  "sneaking.shadow_step": {
   "impl": "Client overlay of low-light floor blocks near a sneaking holder."
@@ -582,14 +492,8 @@
  "throwing.plant": {
   "impl": "Places the spear as a small block entity that accepts a lead knot."
  },
- "throwing.walking_staff": {
-  "impl": "A held spear cancels the slope slow."
- },
  "throwing.skip_a_stone": {
   "impl": "Stone projectile bounces off water at a shallow angle, up to three times."
- },
- "throwing.underhand": {
-  "impl": "Crouch-drop throws the item in an arc to the looked-at block; fragile items skip the break roll."
  },
  "vampire.invitation": {
   "impl": "Per-house invited flag; invited houses skip the night lock for the holder."
@@ -602,9 +506,6 @@
  },
  "vampire.clot": {
   "impl": "Clears bleeding on the holder at a blood cost."
- },
- "vampire.dark_eyes": {
-  "impl": "Client edge outline for door and opening blocks in low light."
  },
  "vampire.no_reflection": {
   "impl": "Sight checks toward the holder that pass through glass or water fail."
@@ -645,9 +546,6 @@
  "afterglow.trefoil": {
   "impl": "Painted marker block entity that plays ticks to all players in range."
  },
- "antivenom.tie_it_off": {
-  "impl": "Pauses the poison effect's timer and damage while tied; the limb is slowed meanwhile."
- },
  "antivenom.know_the_bite": {
   "impl": "Shows the kind of the poisoning's source entity."
  },
@@ -657,14 +555,8 @@
  "arson.candle_timer": {
   "impl": "A lit candle on a flammable block ignites it when its burn-down finishes."
  },
- "bartering.bite_the_coin": {
-  "impl": "Reveals a gilded or false flag on gold items that piglins and merchants would reject."
- },
  "bartering.trade_call": {
   "impl": "Piglins in range pause aggression for five seconds if the caller holds gold."
- },
- "bomb_squad.sniff_powder": {
-  "impl": "Client cue toward TNT, powder kegs and charges within six blocks, through walls."
  },
  "bomb_squad.flag_it": {
   "impl": "Flag block that shows an outline of the adjacent charge to party members."
@@ -705,9 +597,6 @@
  "coaching.spar": {
   "impl": "Sparring state between two players: damage is counted as touches, not health."
  },
- "corrosion.litmus": {
-  "impl": "Paper turns red or blue by the fluid's acid tag."
- },
  "corrosion.neutralise": {
   "impl": "Converts an acid source or puddle to harmless water or residue."
  },
@@ -741,9 +630,6 @@
  "deep_breaths.cough_it_up": {
   "impl": "Clears the dust build-up meter, with a loud noise event."
  },
- "digging.test_pit": {
-  "impl": "Shows the next four blocks down as a column readout; breaks nothing."
- },
  "digging.sift": {
   "impl": "Sieve use rolls the small-finds table of the block's dig site."
  },
@@ -759,17 +645,8 @@
  "dyeing.tie_dye": {
   "impl": "Applies a seeded per-player pattern overlay to the dyed cloth."
  },
- "eating.savour": {
-  "impl": "Slow eat: afterwards the dish's ingredients are listed for the eater."
- },
  "eating.clean_plate": {
   "impl": "Returns a clean bowl and uses the bread; counts both as eaten."
- },
- "emberskin.blow_on_it": {
-  "impl": "Relights an ember-state fire block."
- },
- "emberskin.singe": {
-  "impl": "Clears web, leech and burr states at a small burn."
  },
  "fencing.chalk_sign": {
   "impl": "Renders a sign near the fence's house for holders only."
@@ -779,9 +656,6 @@
  },
  "firemaking.feather_stick": {
   "impl": "Feather stick item: counts as tinder that never fails a spark roll."
- },
- "firemaking.read_the_smoke": {
-  "impl": "Campfire smoke particles lean by the next day's forecast for holders."
  },
  "forgery.trace": {
   "impl": "Creates a traced signature item usable once on a forged paper."
@@ -803,9 +677,6 @@
  },
  "gliding.wind_sock": {
   "impl": "Shows updraft columns as particles for a short while."
- },
- "gliding.flare_out": {
-  "impl": "A pitch-up inside the landing window cancels landing damage and stagger."
  },
  "grave_robbing.read_the_stone": {
   "impl": "Shows the grave's loot tier on look-at."
@@ -897,12 +768,6 @@
  "plundering.kick_in": {
   "impl": "Sprint collision opens locked camp doors and staggers a mob behind them."
  },
- "precision.water_level": {
-  "impl": "Shows the height difference along the row of blocks ahead."
- },
- "precision.plumb_bob": {
-  "impl": "Highlights the first solid block directly under the looked-from edge."
- },
  "reading.flick_through": {
   "impl": "Shows the book's subject and length without opening it or counting it read."
  },
@@ -920,9 +785,6 @@
  },
  "rotproof.bind_it": {
   "impl": "Withered limb keeps function until the binding is hit off."
- },
- "rummaging.shake_it": {
-  "impl": "Plays one of four sounds by the container's dominant content: metal, glass, cloth or nothing."
  },
  "rummaging.leave_it_tidy": {
   "impl": "Opening without taking raises no owner notice."
@@ -966,17 +828,11 @@
  "sprinting.warm_up": {
   "impl": "The next sprint started within a minute has no wind-down penalty at its end."
  },
- "sprinting.off_the_blocks": {
-  "impl": "Skips sprint acceleration when starting from a crouch."
- },
  "survivor.make_do": {
   "impl": "One-use stand-in for a missing tool in hand jobs and crafts."
  },
  "survivor.sleep_rough": {
   "impl": "Allows sleep without a bed; sets no spawn."
- },
- "survivor.signal_fire": {
-  "impl": "Tall smoke column visible to party members at long range, with a map marker."
  },
  "survivor.last_match": {
   "impl": "Ignition cannot fail when the stack size is one."
@@ -984,17 +840,11 @@
  "swimming.tread_water": {
   "impl": "No stamina drain and no sinking while idle at the surface."
  },
- "swimming.duck_dive": {
-  "impl": "Fast downward impulse from the surface."
- },
  "teaching.show_me": {
   "impl": "Shows the holder the failed check's cause."
  },
  "teaching.chalkboard": {
   "impl": "Board block stores one hint from the writer's skills, readable once a day by others."
- },
- "trapfinding.flour_dust": {
-  "impl": "Reveals tripwires in a cone for a minute."
  },
  "trapfinding.wedge": {
   "impl": "Disables the plate until the spike is removed."
@@ -1007,9 +857,6 @@
  },
  "waste_management.sort_the_bins": {
   "impl": "Splits garbage into three item kinds."
- },
- "waste_management.compost": {
-  "impl": "Buried scraps turn the block to rich soil after some days."
  },
  "watchkeeping.sound_off": {
   "impl": "Raises town mood slightly for the night; counts once an hour."
@@ -1059,9 +906,6 @@
  "doing_time.tin_cup": {
   "impl": "Calls the jailer to the cell."
  },
- "falling.tuck": {
-  "impl": "Fall damage goes to the legs alone."
- },
  "falling.look_out_below": {
   "impl": "Allies under the fall path are nudged out of it."
  },
@@ -1079,9 +923,6 @@
  },
  "getting_ambushed.over_the_shoulder": {
   "impl": "Brief rear-view camera flick."
- },
- "getting_ambushed.one_eye_open": {
-  "impl": "A hostile step within eight blocks wakes the sleeper before it attacks."
  },
  "getting_lost.retrace": {
   "impl": "Client trail of the holder's own recent steps."
@@ -1182,9 +1023,6 @@
  "running_away.duck_in": {
   "impl": "Hidden state while inside; pursuers that did not see the entry lose the target."
  },
- "running_away.slam_the_door": {
-  "impl": "Auto-closes a door the sprinting holder passes through."
- },
  "rustling.sugar_lump": {
   "impl": "Follow goal toward the holder for horses, cattle and goats."
  },
@@ -1227,12 +1065,6 @@
  "stargazing.constellation": {
   "impl": "Shared sky drawing visible to party members."
  },
- "storm_chasing.smell_rain": {
-  "impl": "Cue a few minutes ahead of a weather change to rain."
- },
- "storm_chasing.count_the_seconds": {
-  "impl": "Marks the strike's direction and distance briefly."
- },
  "tax_evasion.not_in": {
   "impl": "Collector visit is deferred one day if the player is unseen and still."
  },
@@ -1250,9 +1082,6 @@
  },
  "undertaking.flowers": {
   "impl": "Grave with flowers suppresses undead spawns from it for a week."
- },
- "vandalism.kick_over": {
-  "impl": "Sprint collision pops small decor blocks as items."
  },
  "vandalism.egg_the_door": {
   "impl": "Egg mark overlay on the door until washed."

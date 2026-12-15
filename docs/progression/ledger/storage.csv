@@ -50,9 +50,9 @@ ae2,ae2:wireless_booster,Wireless Booster,,9,Wireless receiver (Act 9),exile:eng
 ae2,ae2:wireless_terminal,Wireless Terminal,,9,Wireless receiver (Act 9),exile:engineering_bench,engineering,65,keep,none,,
 ae2,ae2:wireless_crafting_terminal,Wireless Crafting Terminal,,9,Wireless receiver (Act 9),exile:engineering_bench,engineering,65,keep,none,,
 ae2,ae2:spatial_*,,,9,Spatial IO port needs prometheum (Act 9): dimensional storage of real blocks,exile:engineering_bench,engineering,65,keep,none,,
-ae2,ae2:spatial_io_port,Spatial IO Port,,9,Prometheum (Act 9),exile:grand_assembly_table,engineering,65,gate,datapack,,ring 6 recipe (#700)
+ae2,ae2:spatial_io_port,Spatial IO Port,,9,Prometheum (Act 9),exile:grand_assembly_table,engineering,65,gate,datapack,,"ring 6 recipe (#700); verb: moves a build into its owner's Cyberspace and back (#2375, Ian 2026-12-13)"
 ae2,ae2:spatial_anchor,Spatial Anchor,,-,Cut,,,,cut,datapack,exile_commons:outpost_deed,Chunk loading is towns and Outpost Deeds only
-ae2,dimension:ae2:spatial_storage,,dimension,9,Spatial IO (Act 9),,,,keep,none,,
+ae2,dimension:ae2:spatial_storage,Spatial storage dimension,dimension,-,Not offered: see replaced_by,,,,cut,core-hook,cyberspace:virtual_machine_core,"Cut (Ian, 2026-12-13, #2375, #3485): a spatial cell's room is set down at full size in its owner's Cyberspace, in a bay beside the store's floor (Exile Core: SpatialCellCyberspaceMixin, CyberSpatial, CyberBays). Rooms captured before the change stay where they were"
 ae2,ae2:crank,Wooden Crank,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,AE2 runs on the one FE network
 ae2,ae2:vibration_chamber,Vibration Chamber,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,"Fuel generators are Oritech's (one FE network, one fuel table)"
 ae2,ae2:crystal_resonance_generator,Crystal Resonance Generator,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,Free power; FE comes from Oritech

@@ -27,7 +27,7 @@ Cannons) and turrets ride the same family from Act 3.
 | 5 | Sealed hulls and underwater travel: trial Create Deep Seas or cut it | Antigravity lane, #2367 |
 | 6 | Steam 'n' Rails' unofficial 1.21.1 port runs a train; CBC casts take Tinkers' molten metal; wires move no FE without a tensioner | Ian's build and play, #3219 |
 | 7 | One flying airship's tick cost measured with the one-substep Sable config before keeping airships | Ian's build, #381 (the measuring steps are in the issue's 2026-12-11 comment) |
-| 8 | Vehicle parts in every pack wood and metal (Steam 'n' Rails tracks for redwood, rubber, date palm, mango; Bells & Whistles parts in tin, zinc, bronze, steel and the act metals) | Art after Dec 15, #958 (the jetpack half landed 0a8ddbc7) |
+| 8 | Vehicle parts in every pack wood and metal: Steam 'n' Rails tracks in 55 pack woods, Bells & Whistles pilots, steps and grab bars in 9 metals (Exile Compat `trains/`, `tools/gen_train_parts.py`) | Written 2026-12-15, unbuilt: compile and TrainPartsGameTest owed, #958 (the jetpack half landed 0a8ddbc7) |
 | 9 | Hooks that wait on other systems: cut Simulated's redstone accumulator and inductor when signal wiring lands; cut CBC's gas mask when the respirator modifier lands | Half done: the accumulator and inductor are `cut` rows (wiring S4, df386d19; #2498 closed). The Tinkers respirator modifier is written, not compiled (`exile_tinkers:respirator`, #935, 2026-12-13); the gas mask stays in `#exile_core:respirators` until the modifier is seen to keep out CBC's own gas, then it is cut |
 | 10 | Ian's calls settled: airships across the Welkin cloud deck; the EntityCulling vehicle tick whitelist | Done 2026-12-11: ships fly through (#1607, b0895ae9, uncompiled: exile-compat `sable/ShipCrossing`; every Sable call it makes checked against the 2.0.6 jar with javap on 2026-12-12; needs a client flight check). EntityCulling ships its defaults plus 40 vehicle ids in `tickCullingWhitelist` (6ff67d7e, #1397 closed) |
 | 11 | Docs current: this page, families/vehicles.md, the ledger | Done 2026-12-11 |
@@ -45,7 +45,7 @@ Cannons) and turrets ride the same family from Act 3.
 
 40% on 2026-12-12: the work heads (3) and yard carts (4) built by Antigravity, the wiring half of the
 hooks (9) and both calls applied (10). Left: compiles and client checks for 1, 3, 4 and 10; #3219 and #381 (Ian's
-build); #958 (art); the gas mask's cut (#935, gear lane); #2367 (Antigravity).
+build); #958 (build and GameTest); the gas mask's cut (#935, gear lane); #2367 (Antigravity).
 
 
 30% before 2026-12-11 (plan-100.csv). 32% after the lane: the two missing Ledger rungs and this page. The agent work

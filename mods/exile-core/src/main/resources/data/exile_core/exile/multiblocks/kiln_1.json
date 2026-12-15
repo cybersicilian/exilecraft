@@ -43,8 +43,8 @@
   },
   "form": {
     "model": "exile_core:formed/kiln_1",
-    "body": {"scale": 1.25, "at": [8, -2, 0]},
-    "signature": {"part": "damper", "model": "exile_core:formed/kiln_1_damper", "pivot": [8, 29, 3], "axis": "x", "motion": "rock", "swing": 18, "scale": 1},
+    "body": {"scale": 1.4667, "at": [8, 3.2, 8]},
+    "signature": {"part": "damper", "model": "exile_core:formed/kiln_1_damper", "pivot": [8, 38.9, 2], "axis": "x", "motion": "rock", "swing": 18, "scale": 1},
     "dress": [{"model": "exile_core:formed/kiln_1_fire", "when": ["working"], "lit": true}, {"model": "exile_core:formed/kiln_1_fire", "when": ["hot"], "lit": true}],
     "group": "kiln",
     "keep": [

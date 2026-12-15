@@ -83,10 +83,15 @@ helmet -> the turret. Creative physics staff.
    wind gusts sideways. Why: the perk's old job (the Ornithopter recipe) is gone with the cut. Where: Core perk verbs,
    `skills/tailoring.json`, compat/weather2. Done when a glider with the perk drifts with a gust and one without does
    not.
-8. **Vehicle parts in every pack wood and metal.** What: Steam 'n' Rails tracks for redwood, rubber, date palm and
-   mango; Bells & Whistles pilots, steps and grab rails in tin, zinc, bronze, steel and the act metals. Why: logical
-   completion. Where: our datagen (Every Compat doesn't cover them) and the art pipeline. Done when the family test
-   finds no gap.
+8. **Vehicle parts in every pack wood and metal** (written, #958; compiled and booted still owed). What: Steam 'n'
+   Rails tracks for every pack wood it lacks (55: Exile Wilderness's, Spawn's date palm and the other mods' woods with
+   planks and a slab; rubber saws to jungle planks, whose track Steam 'n' Rails has), and Bells & Whistles' pilot, bogie
+   steps and grab bars in tin, zinc, lead, silver, gold, iron, bronze, steel and cast iron (its door steps are cut).
+   Why: logical completion. Where: Exile Compat `trains/` (PackTracks registers Create track materials, MetalTrainParts
+   B&W's own block classes) from `exile_compat/train_parts.json`, which `mods/exile-compat/tools/gen_train_parts.py`
+   writes from the family manifest with every model, texture (recolours of the mods' own), recipe, tag and name; the
+   manifest's `train_track` (wood) and `train_pilot`, `bogie_steps`, `grab_rails` (metal) members. Done when the family
+   test finds no gap (check.py: 0) and TrainPartsGameTest passes in a full-pack run.
 9. **Steam 'n' Rails smoke test.** What: start a server with the unofficial 1.21.1 port (0.2.1; hexcasting and
    voicechat optional deps), run a train, check CBC casts take Tinkers' molten metal and that pantograph wires move no
    FE without a tensioning device. Why: an unofficial port is the biggest crash risk. Where: the Mac dev instance.
@@ -96,7 +101,7 @@ helmet -> the turret. Creative physics staff.
 borehead's Mining #2608). 3 done (#2502, #2607: FuelTable, EngineBurnRateMixin, the goggle readout in W and MJ per km).
 4 moves to the signal-wiring hook, #2498 (Core's wires carry energy only so far). 5 waits on the respirator modifier,
 #935. 6 done: pollution draws raids (Legends' ThreatPressure, #1115) and the turrets are kept rows. 7 done (#654).
-8 is #958 (the jetpack's armour half landed). 9 is a play check for Ian. The paraglider's updrafts and shared stamina
+8 is #958 (the jetpack's armour half landed; the parts are written, awaiting a build and TrainPartsGameTest). 9 is a play check for Ian. The paraglider's updrafts and shared stamina
 wheel are built (`compat/movement`), and carts count as nearby storage (#2246); the seed drill's soil and a loaded
 cart's calories are #912.
 

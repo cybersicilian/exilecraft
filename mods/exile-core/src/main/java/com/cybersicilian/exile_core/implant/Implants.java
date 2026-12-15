@@ -99,14 +99,16 @@ public final class Implants {
     }
 
     /**
-     * Fits the implant frame (Act 9): one more slot in every part, and {@link Accessories#FRAME_POOL} more accessory
-     * pool slots (#2968). False if it is already fitted.
+     * Fits the implant frame (Act 9): one more socket in every CelesTech zone, up to its three
+     * ({@link CelestechImplants#sockets(int)}, #3389), one more slot in every Core adapter part, and
+     * {@link Accessories#FRAME_POOL} more accessory pool slots (#2968). False if it is already fitted.
      */
     public static boolean fitFrame(ServerPlayer player) {
         boolean fitted = data(player).loadout.fitFrame();
         if (fitted) {
             apply(player);
             framePool(player);
+            player.syncData(ImplantInit.IMPLANTS);   // the chair screen draws the frame's socket (#3389)
         }
         return fitted;
     }

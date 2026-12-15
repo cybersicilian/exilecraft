@@ -1,0 +1,12 @@
+{
+  "__comment": "The formed bloomery 4's glow: state on its body, in the body's space (FormLook.Dress), sculpted (tools/multiblocks/sculpts/bloomery.py).",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/ember_grate", "ember_grate": "exile_core:formed/hearth/ember_grate"},
+  "elements": [
+    {"from": [2.948, 18.105, 5.417], "to": [13.052, 27.199, 5.518], "faces": {"north": {"uv": [0, 1.6, 16, 16], "texture": "#ember_grate"}, "south": {"uv": [0, 1.6, 16, 16], "texture": "#ember_grate"}, "west": {"uv": [0.16, 1.6, 0.32, 16], "texture": "#ember_grate"}, "east": {"uv": [15.68, 1.6, 15.84, 16], "texture": "#ember_grate"}, "up": {"uv": [0, 0.16, 16, 0.32], "texture": "#ember_grate"}, "down": {"uv": [0, 15.68, 16, 15.84], "texture": "#ember_grate"}}},
+    {"from": [3.049, 18.105, 5.518], "to": [3.15, 27.199, 15.219], "faces": {"north": {"uv": [15.68, 1.6, 15.84, 16], "texture": "#ember_grate"}, "south": {"uv": [0.16, 1.6, 0.32, 16], "texture": "#ember_grate"}, "west": {"uv": [0.32, 1.6, 15.68, 16], "texture": "#ember_grate"}, "east": {"uv": [0.32, 1.6, 15.68, 16], "texture": "#ember_grate"}, "up": {"uv": [0.16, 0.32, 0.32, 15.68], "texture": "#ember_grate"}, "down": {"uv": [0.16, 0.32, 0.32, 15.68], "texture": "#ember_grate"}}},
+    {"from": [2.948, 18.105, 15.219], "to": [13.052, 27.199, 15.32], "faces": {"north": {"uv": [0, 1.6, 16, 16], "texture": "#ember_grate"}, "south": {"uv": [0, 1.6, 16, 16], "texture": "#ember_grate"}, "west": {"uv": [15.68, 1.6, 15.84, 16], "texture": "#ember_grate"}, "east": {"uv": [0.16, 1.6, 0.32, 16], "texture": "#ember_grate"}, "up": {"uv": [0, 15.68, 16, 15.84], "texture": "#ember_grate"}, "down": {"uv": [0, 0.16, 16, 0.32], "texture": "#ember_grate"}}},
+    {"from": [12.85, 18.105, 5.518], "to": [12.951, 27.199, 15.219], "faces": {"north": {"uv": [0.16, 1.6, 0.32, 16], "texture": "#ember_grate"}, "south": {"uv": [15.68, 1.6, 15.84, 16], "texture": "#ember_grate"}, "west": {"uv": [0.32, 1.6, 15.68, 16], "texture": "#ember_grate"}, "east": {"uv": [0.32, 1.6, 15.68, 16], "texture": "#ember_grate"}, "up": {"uv": [15.68, 0.32, 15.84, 15.68], "texture": "#ember_grate"}, "down": {"uv": [15.68, 0.32, 15.84, 15.68], "texture": "#ember_grate"}}}
+  ]
+}

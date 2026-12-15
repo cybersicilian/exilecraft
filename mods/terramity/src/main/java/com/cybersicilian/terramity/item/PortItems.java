@@ -42,6 +42,11 @@ public final class PortItems {
     public static final DeferredItem<DeferredSpawnEggItem> DUNGEON_SENTRY_EGG =
             egg("dungeon_sentry_spawn_egg", PortEntities.DUNGEON_SENTRY, 0xCCCCCC, 0x00CCCC);
 
+    public static final DeferredItem<DeferredSpawnEggItem> SUPER_SNIFFER_EGG =
+            egg("super_sniffer_spawn_egg", PortEntities.SUPER_SNIFFER, 0x821E21, 0xFFDA31);
+    public static final DeferredItem<DeferredSpawnEggItem> ULTRA_SNIFFER_EGG =
+            egg("ultra_sniffer_spawn_egg", PortEntities.ULTRA_SNIFFER, 0x821E27, 0x33CCFF);
+
     private PortItems() {
     }
 
