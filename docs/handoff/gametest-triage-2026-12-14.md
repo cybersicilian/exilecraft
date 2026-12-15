@@ -441,3 +441,60 @@ a vanilla stand-in gets that mob's role budget the tick after it joins, on top o
 that meant?); `Mender` clears what it carries after `place()` even when nothing was placed, and a builder's put-back of a
 block into a barrel is refused by the chest rule; `StationWork.fits` takes an ingredient of a multi-input recipe whatever
 the clamped tool; other tests that wait on a block entity's tick or ride or tick a FakePlayer share these causes.
+
+## Reading pass 7: exile-command (2026-12-15)
+
+Read only: nothing here was compiled or run. Commit on local main, not pushed: 19e2b919de. The 14 of rerun pass 5. One building test (the uneven-ground raise, alone
+in its batch) was traced through `TownGrowth.work` -> `BuildWork.groundwork` -> `PlanBook` -> `Mender` -> the stores.
+
+**Read the positions in pass 5's messages with x and z negated.** `GameTestHelper.relativePos` turns a position half
+round the test's corner when the test is not turned, so "the pit should be dug out at -2, 5, -6" is cell 2, 5, 6 and
+"MENDER/FETCHING at 0, 1, -3" is a builder inside its cage at 0, 1, 3. No field worker had left its cage. The messages now
+use `RoleGameTest.rel` (position minus corner). The results doc also cuts each message at about 260 characters, which cut
+off every builder's status: the messages now lead with what was cut, but the full line from the log is worth pasting.
+
+Shared causes, most to least certain:
+
+1. **A builder's own clearing was recorded as damage (code).** `Mender.takeDown` calls `Level.destroyBlock(pos, false,
+   mob)`; `LevelDestroyBlockMixin` hands every such call to `DamageHooks.mobRemoves`, which recorded it in the
+   `DamageLedger` unless a player did it. Menders mend before they raise a plan, so the dirt a builder cut from a hill
+   was fetched and put back, `groundwork` (planned again each pass from what stands) cut it again, and the site stayed at
+   "step 0, ground not ready". Where the stores held no such block the repair stayed pending, and `PlanBook.planPiece`
+   refuses a spot with a repair pending: the piece was "skipped" (44 and 167 in pass 5). Pass 6's `forceLoad` let the
+   raise tests' builders tick, which is when these loops began and when the wall and turret tests beside them began to
+   fail too (their builders are within 48 blocks of those repairs). The same call records a woodcutter's felled log and a
+   road's cut bed. Now a unit's own work is never recorded.
+2. **The raise tests stood on each other (setup).** A town's land is 96 blocks round its hall and plots are 17 apart.
+   The three workshop raises shared the batch `growth_workshop` with six generated-workshop tests: each laid 40 blocks of
+   ground, its barrels and its hall over the next one's lot, and the generated workshops were set down in their
+   quarters. Each raise now has a batch of its own, and `RaiseGameTest.ownGround` (Workshop, Raise, Residential, Stamp,
+   Capture) takes earlier tests' towns off the books (`SettlementData.forget`), strikes their plans and repairs within
+   160 blocks, and removes their folk and monsters before the town is founded.
+3. **`Stamps.townAt` took the first town on the books whose land held the spot (code)**, not the nearest hall as
+   `SettlementData.townAt` does. Both stamp tests and the capture test stamped onto another test's town: the site and
+   its work went into that town's book ("no work under way, the site not complete"), or its land ended under the
+   footprint ("1 columns off the town's land").
+4. **The world was kept between runs** and the plan book never drops a plan nor takes one past 2048 (1524 by pass 5).
+   Command's build now wipes its GameTest world as Frontier's and Legends' do.
+
+| Test | Cause | What changed | Confidence |
+| --- | --- | --- | --- |
+| aTownRaisesAConvertedBuildingOnUnevenGroundWithItsPointsWired ("step 0 of 108, ground not ready, 120 waiting") | Cause 1: the cut hill was mended back from the 64 dirt in the stores, for ever | Code: `DamageHooks.mobRemoves` leaves the town's units out. Test: `ownGround`; `progress` counts the repairs pending by the site | High for the cause |
+| aTownLackingAFoodPrepHouse... ("step 0 of 123, ground not ready") | Causes 1 and 2 | As above; a batch of its own | Medium |
+| aTownLackingASmithy... (44 skipped, a builder at the next test's site), aTownLackingAKitchen... (167 skipped, the stores lack oak) | Causes 1 and 2: floors refused for the repair pending under them; the kitchen's lot held the next test's barrels and a generated workshop; other tests' builders drew on its barrels | As above | Medium |
+| aStampedStorehouseIsRaisedFromBarrelsAndTypedAStorehouse, aCapturedRoomIsStampedAndRaisedAlike ("no work under way, the site not complete") | Cause 3, then cause 1 once the work is on the right book | Code: `Stamps.townAt` takes the nearest hall. Test: `ownGround` | Medium |
+| aStampedSmithyAndMillReportTheirFeaturesAndOpenTheTownTier ("1 columns off the town's land") | Cause 3: the land was a town's whose hall stood 96 blocks off | As above | High for this message; the raise after it rests on cause 1 |
+| aTownShortABedroomRaisesAHouse... (no free bedroom on its lot, 1 in town) | Not settled. The house reached "complete", so with cause 1 its floor and any piece over cleared ground were skipped; the room ledger also reads every test's building within 96 blocks | Test: `ownGround`; the message leads with the lot's door and bed halves | Low |
+| aBuilderRaisesAPlannedWallFromTheStores, aTaggedTurretIsRaisedWithItsBlockEntity (new in pass 5), aPlannedDoorIsRaisedAsBothHalvesFromOneItem | The door's builder was fetching from a store beyond its cage's west wall with its own two doors untouched: it had taken another gap. Repairs come first and reach 48 blocks: cause 1's repairs, and the planks `explosionsInTownAreRecorded` and `litTntInTownIsRecorded` left on the ledger | Code: cause 1. Tests: the two blast tests strike their own damage off; all three messages lead with the builder's gap, book and store (`RoleGoal.describe`, `Mender.toString`) | Medium for wall and turret, low for the door (it failed in pass 3 too) |
+| aFarmerSowsGrowsAndHarvestsAFieldIntoTheOutCrate ("has 0", the farmer idle) | Code. The harvest was put in through the crate's block capability, and a Work Crate refuses everything there unless it stands against a station and is chalked "in" (`canPlaceItem` is `touchesStation()`): a field's out crate took nothing and the wheat lay loose | Code: `DistrictStock.output` fills a Work Crate as a station's worker does (`CoreWork.fill`); a pit's and a pasture's out crate with it | High |
+| aMinerDigsAPitWithItsRampAndSealsTheWater (cell 2, 5, 6 not dug) | Code. Cells 2,2 to 2,5 were dug, then the town roped its stockpile yard (`TownFixtures`, every 200 ticks, 8 blocks out from the hall at 10,10): the first flat 6 by 6 left had its corner at 2,6, on the pit, and the corner's stick post (a block entity) stood on cell 2,6, which `Mining.diggable` then leaves | Code: neither the yard nor the board is laid on a field, pit, woodlot, pasture or road of the town's | High |
+| crewedGunOrderedFromPostFiresAtTarget ("got 0" with the golem a unit in the world) | Not found. What is left of `Orders.issue` is the lookout: the crew not seen from the post, or the target not reached | Debug: the message leads with commandable, crew seen, target reached, the block that stops each ray, and the town land the post is held to | Debug |
+
+**Call for Ian: a mender mends any town's damage within 48 blocks.** Repairs and plans are one book per world and a
+builder takes the nearest gap whatever town it is in. In play towns stand farther apart than that. **Default: leave it;**
+the other way is to hold a mender to the town it stands in.
+
+Follow-ups: the other growth tests that lay ground past their plot (`growth_cavern_*`, `growth_street_*`, the six
+generated workshops still sharing `growth_workshop`) pass today but stand on each other the same way; Tinkers' GameTest
+world is still kept between runs; `StockpileService.locate` returns the first store in y, z, x order, not the nearest,
+so a builder can walk past its own barrel to a farther one holding the same block.

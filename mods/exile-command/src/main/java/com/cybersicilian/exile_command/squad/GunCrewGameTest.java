@@ -73,6 +73,7 @@ public final class GunCrewGameTest {
         int ordered = Orders.issue(h.getLevel(), post, 32, commander, List.of(crew.getId()),
                 OrderKind.VOLLEY, aimTarget, -1);
         h.assertTrue(ordered == 1, "Command Post VOLLEY order accepted by gun crew without a bow, got " + ordered
+                + why(h, post, commander, crew, aimTarget)
                 + " (the golem is in the world: " + (h.getLevel().getEntity(crew.getId()) == crew) + ", a unit: " + Roles.unit(crew)
                 + ", the gun is in the world: " + (h.getLevel().getEntity(gun.getId()) == gun) + ")");
 
@@ -82,5 +83,30 @@ public final class GunCrewGameTest {
                     "crewed gun fired at the Command Post's ordered target");
             GunCrew.clearTestGun(gun.getUUID());
         });
+    }
+
+    /**
+     * Which of the order's own checks refused it ({@code Orders.issue}: the crew commandable and seen from the post,
+     * the target reached, a gun in reach), shortest first so a cut message still names it: what the post's lookout
+     * reaches, the town land it is held to, and the first block in the way of each ray.
+     */
+    private static String why(GameTestHelper h, BlockPos post, ServerPlayer commander, IronGolem crew, BlockPos target) {
+        net.minecraft.server.level.ServerLevel level = h.getLevel();
+        com.cybersicilian.exile_command.order.Lookout look = com.cybersicilian.exile_command.post.PostRules.lookout(level, commander, post, 32);
+        Vec3 aim = Vec3.atCenterOf(target);
+        return ": commandable " + com.cybersicilian.exile_command.order.Sight.commandable(crew, commander)
+                + ", crew seen " + look.sees(level, crew) + blocked(level, look, crew.getEyePosition())
+                + ", target reached " + look.reaches(level, aim) + blocked(level, look, aim)
+                + ", can crew " + GunCrew.canCrew(level, crew)
+                + ", land " + (look.land().bounded() ? "r" + look.land().radius() + " round " + look.land().cx() + "," + look.land().cz()
+                        + " holds crew " + look.land().contains(crew.getX(), crew.getZ()) + " target " + look.land().contains(aim.x, aim.z) : "everywhere")
+                + ", eye " + BlockPos.containing(look.eye()).toShortString() + ", post " + post.toShortString()
+                + ", crew alive " + crew.isAlive() + " at " + crew.blockPosition().toShortString();
+    }
+
+    /** The first block between the lookout's eye and {@code to}, or nothing when the ray is clear. */
+    private static String blocked(net.minecraft.server.level.ServerLevel level, com.cybersicilian.exile_command.order.Lookout look, Vec3 to) {
+        net.minecraft.world.phys.BlockHitResult hit = com.cybersicilian.exile_command.order.Sight.hit(level, look.eye(), to, false, look.floor());
+        return hit == null ? "" : " (ray stopped by " + level.getBlockState(hit.getBlockPos()).getBlock() + " at " + hit.getBlockPos().toShortString() + ")";
     }
 }

@@ -75,9 +75,9 @@ public final class MineGameTest {
                 BlockPos p = new BlockPos(s.x(), a.getY() - s.layer(), s.z());
                 if (ramps.contains(p)) {
                     h.assertTrue(!RampsCompat.loaded() || RampsCompat.isRamp(h.getLevel().getBlockState(p)),
-                            "a ramp cell should hold a ramp at " + h.relativePos(p).toShortString() + RoleGameTest.doing(h, miner));
+                            "a ramp cell should hold a ramp at " + RoleGameTest.rel(h, p).toShortString() + RoleGameTest.doing(h, miner));
                 } else {
-                    h.assertTrue(h.getLevel().getBlockState(p).isAir(), "the pit should be dug out at " + h.relativePos(p).toShortString()
+                    h.assertTrue(h.getLevel().getBlockState(p).isAir(), "the pit should be dug out at " + RoleGameTest.rel(h, p).toShortString()
                             + " (layer " + s.layer() + "), holds " + h.getLevel().getBlockState(p) + RoleGameTest.doing(h, miner));
                 }
             }
