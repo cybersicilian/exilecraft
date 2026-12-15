@@ -1,0 +1,321 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:slider",
+      "required": false
+    },
+    {
+      "id": "aether:sun_spirit",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_queen",
+      "required": false
+    },
+    {
+      "id": "alexscaves:forsaken",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gum_worm",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hullbreaker",
+      "required": false
+    },
+    {
+      "id": "alexscaves:luxtructosaurus",
+      "required": false
+    },
+    {
+      "id": "aquamirae:captain_cornelia",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:wilden_boss",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:anu",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:arc_tyrant",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:archon",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:concord_engine",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:crane_foreman",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:crucible_wyrm",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:dread_lich",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:dread_queen",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:echo_chord",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:echo_fall",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:echo_voice",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:escapement",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:foundry_keeper",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gale_orrery",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gleam_consort",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:hollow_star",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:hundredcar",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:iron_harrier",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:kaplan",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mossback_engine",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:ooze_regent",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:prism_choir",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sapper_leviathan",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:selenarch",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:slag_regent",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:splinter_matriarch",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:thrummother",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:tolling_ring",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:vohr_ym_terat",
+      "required": false
+    },
+    {
+      "id": "exile_legends:winter_giant",
+      "required": false
+    },
+    {
+      "id": "goety:hostile_redstone_monstrosity",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_lich",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_queen",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:dead_king",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fire_boss",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ancient_guardian",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilation_pursuer",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:beheaded_knight",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:cloud_golem",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dune_sentinel",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:endersent",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:frostbitten_golem",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:haunted_guard",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:haunted_knight",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:lava_eater",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:overgrown_colossus",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:posessed_paladin",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:resurrected_knight",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shulker_mimic",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_obliterator",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_abomination",
+      "required": false
+    },
+    {
+      "id": "minecraft:ender_dragon",
+      "required": false
+    },
+    {
+      "id": "minecraft:warden",
+      "required": false
+    },
+    {
+      "id": "minecraft:wither",
+      "required": false
+    },
+    {
+      "id": "minetorio:overmind",
+      "required": false
+    },
+    {
+      "id": "minetorio:queen",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:ignathos",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:leivekilth",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rakoth",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:rhyza",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:skrythe",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:ferrous_wroughtnaut",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:frostmaw",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:sculptor",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthi",
+      "required": false
+    },
+    {
+      "id": "terramity:gob",
+      "required": false
+    },
+    {
+      "id": "terramity:trial_guardian",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_guardian",
+      "required": false
+    },
+    {
+      "id": "vampirism:vulnerable_remains_dummy",
+      "required": false
+    }
+  ]
+}

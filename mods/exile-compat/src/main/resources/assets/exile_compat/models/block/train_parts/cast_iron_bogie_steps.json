@@ -1,0 +1,10 @@
+{
+  "parent": "bellsandwhistles:block/copper_bogie_steps",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "exile_compat:block/train_parts/cast_iron/ladder_cast_iron_hoop",
+    "1": "exile_compat:block/train_parts/cast_iron/hand_rails_cast_iron",
+    "2": "exile_compat:block/train_parts/cast_iron/steps_cast_iron",
+    "particle": "exile_compat:block/train_parts/cast_iron/hand_rails_cast_iron"
+  }
+}

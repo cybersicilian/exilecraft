@@ -13,8 +13,9 @@ import java.util.UUID;
 public record Bond(UUID player, PersonId other, Kind kind, String questline, String ending, int turn) {
     /**
      * Friend and rival come from deeds; sworn from a house's title (in a figure's service); nemesis is a rival wronged
-     * again. Couple, mentor and apprentice are Legends' (a family's marriage, a trade taught) and deeds leave them be
-     * until they wrong one.
+     * again. Couple, mentor and apprentice are Legends' (a family's marriage, a trade taught: {@link Tutelage}) and
+     * deeds leave them be until they wrong one. The kind names what the figure is to the character: a {@code MENTOR}
+     * taught them, an {@code APPRENTICE} was taught by them.
      */
     public enum Kind {
         FRIEND, RIVAL, COUPLE, MENTOR, APPRENTICE, SWORN, NEMESIS;

@@ -41,10 +41,26 @@
       "name": "Current",
       "nodes": [
         {
+          "id": "wet_finger",
+          "name": "Wet Finger",
+          "text": "touch a wire with a wet finger and you know if it is live, unhurt",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on a wire."
+        },
+        {
+          "id": "earth_stake",
+          "name": "Earth Stake",
+          "text": "drive a copper rod into the ground and shocks near it go to earth",
+          "level": 10,
+          "needs": "a copper rod",
+          "how": "Use a copper rod on the ground."
+        },
+        {
           "id": "rubber_soles",
           "name": "Rubber Soles",
           "text": "a shock can't slow you",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a shock can't slow you."
         },

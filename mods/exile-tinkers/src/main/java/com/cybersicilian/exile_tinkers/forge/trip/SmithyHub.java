@@ -108,7 +108,10 @@ public final class SmithyHub {
 
     // ---- the pick ---------------------------------------------------------------------------------------------
 
-    /** Every part the room's metal makes: plain ingots in its stores first, then ore its bloomery can smelt. */
+    /**
+     * Every straight part the room's metal makes: plain ingots in its stores first, then ore its bloomery can smelt. A
+     * profile is a smith's choice at the anvil (#2912), so the hub's cards offer none.
+     */
     static List<Pick> picks(FormedMachine m) {
         SmithyRoom room = room(m);
         List<Pick> out = new ArrayList<>();
@@ -121,7 +124,7 @@ public final class SmithyHub {
                     Optional<ForgeTable.Metal> metal = ore ? oreMetal(m.level(), h.getStackInSlot(i)) : ingotMetal(h.getStackInSlot(i));
                     if (metal.isEmpty() || seen.contains(metal.get())) continue;
                     seen.add(metal.get());
-                    for (ForgeTable.Part p : ForgeTable.partsFor(metal.get())) if (out.size() < MAX_PICKS) out.add(new Pick(metal.get(), p, ore));
+                    for (ForgeTable.Part p : ForgeTable.plainPartsFor(metal.get())) if (out.size() < MAX_PICKS) out.add(new Pick(metal.get(), p, ore));
                 }
             }
         }

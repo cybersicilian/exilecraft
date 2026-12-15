@@ -1,0 +1,16 @@
+{
+  "_comment": "Wayworks watchtowers, about one per 540 blocks.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:wayworks_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 34,
+    "separation": 12,
+    "salt": 348800101,
+    "globe": "minecraft:overworld"
+  }
+}

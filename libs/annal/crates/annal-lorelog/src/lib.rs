@@ -11,7 +11,9 @@
 //! rows it rests on (one witness set, the first derivation found). Asked as a yes-or-no question an answer is
 //! **three-valued**: yes when derived; no when not derived and the record is complete up to the "as of"; unknown when
 //! the question reaches past what is recorded, or asks a holder's belief where the holder holds no view. Since only
-//! rows below "as of" count, a yes or a no never reverses as the record grows.
+//! rows below "as of" count, a yes or a no never reverses as the record grows. Past what is recorded a yes is given
+//! only to a question that rests on no negation and no belief (a later row could take such a yes back); any other
+//! question is unknown there (#3208).
 //!
 //! Evaluation is bottom-up by strata, with an index on every argument position. Results do not depend on the order
 //! of a body's atoms (only the witness chosen for "why" may). [`standing`] keeps aggregates by deltas.
@@ -112,6 +114,9 @@ pub struct Db {
     claims: Vec<Claim>,
     schema: Schema,
     complete: bool,
+    /// Predicates whose answers a longer record may change: `believes` (a holder may restate) and every predicate
+    /// that rests, however far down, on a negated atom or on one of these.
+    unsettled: BTreeSet<String>,
 }
 
 const BASE: [(&str, usize); 4] = [("event", 3), ("role", 3), ("cause", 2), ("believes", 4)];
@@ -156,7 +161,7 @@ impl Db {
             }
         }
         let horizon = facts.rows.iter().map(|r| r.seq + 1).max().unwrap_or(0);
-        let mut db = Db { rels, claims, schema: facts.schema.clone(), complete: facts.as_of <= horizon };
+        let mut db = Db { rels, claims, schema: facts.schema.clone(), complete: facts.as_of <= horizon, unsettled: BTreeSet::from(["believes".to_string()]) };
         db.run(program)?;
         Ok(db)
     }
@@ -211,6 +216,13 @@ impl Db {
             if !changed {
                 break;
             }
+        }
+        loop {
+            let more: Vec<String> = rules.iter().filter(|(h, body)| !self.unsettled.contains(&h.pred) && body.iter().any(|a| a.negated || self.unsettled.contains(&a.pred))).map(|(h, _)| h.pred.clone()).collect();
+            if more.is_empty() {
+                break;
+            }
+            self.unsettled.extend(more);
         }
         let top = stratum.values().copied().max().unwrap_or(0);
         for level in 0..=top {
@@ -330,6 +342,10 @@ impl Db {
                 if let [Term::Int(h), Term::Int(s), Term::Int(p), Term::Int(v)] = a.args.as_slice() {
                     let about: Vec<Claim> = self.claims.iter().filter(|c| c.subject as i64 == *s).cloned().collect();
                     let holder = (*h != 0).then_some(*h as u64);
+                    if !self.complete {
+                        // Past what is recorded a holder may yet say otherwise: neither a yes nor a no would stand.
+                        return Ok(Truth::Unknown);
+                    }
                     return Ok(match annal_model::claims::ask(&about, holder, *p as u32, &Value::Int(*v)) {
                         Answer::Yes => Truth::Yes,
                         Answer::No => Truth::No,
@@ -338,7 +354,12 @@ impl Db {
                 }
             }
         }
-        Ok(if !self.query(q)?.rows.is_empty() {
+        // Past what is recorded, a yes stands only when nothing it rests on can be taken back by a later row: no
+        // negation and no belief anywhere beneath it. Otherwise the answer is not yet known.
+        let settled = q.iter().all(|a| !a.negated && !self.unsettled.contains(&a.pred));
+        Ok(if !self.complete && !settled {
+            Truth::Unknown
+        } else if !self.query(q)?.rows.is_empty() {
             Truth::Yes
         } else if self.complete {
             Truth::No

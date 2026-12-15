@@ -271,22 +271,7 @@ public final class OddJobsWaveEightPerks {
         Entity target = event.getTarget();
 
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            // Intimidation: Good Cop, Leave Town, Bogeyman
-            if (ExileSkills.has(p, GOOD_COP)) {
-                for (Player ally : level.getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(10.0), a -> a != p && a.isAlive())) {
-                    ally.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 400, 0));
-                }
-                ExileXp.awardFirst(p, Skill.named("intimidation"), 4.0, "good_cop");
-            }
-            if (ExileSkills.has(p, LEAVE_TOWN)) {
-                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 1));
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("intimidation"), 5.0, "leave_town");
-            }
-            if (ExileSkills.has(p, BOGEYMAN)) {
-                v.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 0));
-                ExileXp.awardFirst(p, Skill.named("intimidation"), 7.0, "bogeyman");
-            }
+            // Bogeyman: the real behaviour lives with the law now (#1501).
 
             // Middle Management: Team Building, Casual Friday, Restructuring, Hostile Takeover
             if (ExileSkills.has(p, TEAM_BUILDING)) {

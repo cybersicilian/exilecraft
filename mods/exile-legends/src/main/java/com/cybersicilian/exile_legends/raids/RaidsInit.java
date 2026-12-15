@@ -78,6 +78,11 @@ public final class RaidsInit {
         // Plundering and Arson read a leader's camp as a hostile camp (#1501).
         com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidLairs::inLeaderCamp);
         com.cybersicilian.exile_core.event.CrimeActs.provideRaiders(RaidManager::inBand);
+        // The crime perks on leaders' camps: Trophy, Dread Name, First Pick and Stakeout (#1553).
+        CampCrimes.register(game);
+        // A delve is a tomb: its graves and hoard are grave goods to Grave Robbing (#1553).
+        com.cybersicilian.exile_core.event.CrimeActs.provideTombs(
+                (level, pos) -> com.cybersicilian.exile_legends.delve.DelvePlots.siteAt(level, pos).isPresent());
         com.cybersicilian.exile_legends.raids.roles.RaiderRoles.register(game); // roles on any mob, and the shields (#1906)
         // A sapper's every dig is heard by the listening drums near it (#1907), and a drum that hears rings the
         // nearest alarm bell when the Command Post is there (#1946).

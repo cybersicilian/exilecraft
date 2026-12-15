@@ -54,10 +54,26 @@
       "name": "Method Actor",
       "nodes": [
         {
+          "id": "mirror_check",
+          "name": "Mirror Check",
+          "text": "look in a mirror or still water to see how well your disguise sits",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a mirror or still water while disguised."
+        },
+        {
+          "id": "walk_the_walk",
+          "name": "Walk the Walk",
+          "text": "move at the mob's own gait and its kind does not turn to look",
+          "level": 10,
+          "needs": "",
+          "how": "Walk, never run, among the head's mobs."
+        },
+        {
           "id": "in_character",
           "name": "In Character",
           "text": "crouch and the head makes its mob's sound",
-          "level": 5,
+          "level": 15,
           "needs": "a mob head worn",
           "how": "Crouch while wearing a mob's head to make its sound."
         },

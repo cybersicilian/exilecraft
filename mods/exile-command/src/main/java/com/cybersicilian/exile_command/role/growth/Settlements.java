@@ -35,6 +35,10 @@ public final class Settlements {
     public static final DeferredHolder<StructurePieceType, StructurePieceType> STREET =
             PIECES.register("settlement_street", () -> StreetPiece::new);
 
+    /** A whole Wayworks town on ground Wayworks levelled for it (#3488). */
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> WAYWORKS_TOWN =
+            PIECES.register("wayworks_town", () -> (StructurePieceType.StructureTemplateType) WayworksTownPiece::new);
+
     private Settlements() {
     }
 

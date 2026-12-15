@@ -33,6 +33,7 @@
     "exile_core:windswept_crate",
     "exile_core:cottonwood_crate",
     "exile_core:willow_crate",
+    "exile_core:dreadwood_crate",
     "exile_core:charred_crate",
     "exile_core:meadow_pine_crate",
     "exile_core:ancient_crate",
@@ -47,6 +48,14 @@
     "exile_core:crystal_wood_crate",
     "exile_core:grongle_crate",
     "exile_core:smogstem_crate",
-    "exile_core:wigglewood_crate"
+    "exile_core:wigglewood_crate",
+    "exile_core:archwood_crate",
+    "exile_core:twilight_oak_crate",
+    "exile_core:canopy_crate",
+    "exile_core:dark_crate",
+    "exile_core:time_crate",
+    "exile_core:transformation_crate",
+    "exile_core:mining_crate",
+    "exile_core:sorting_crate"
   ]
 }

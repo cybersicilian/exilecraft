@@ -66,6 +66,8 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+apply from: rootProject.file('gradle/worldgen-dev-mods.gradle')
+
 repositories {
     // Modrinth's maven, for Apotheosis and its libraries (Placebo, Apothic Attributes, Apothic Enchanting).
     exclusiveContent {
@@ -149,11 +151,22 @@ dependencies {
     // runtime only: UndergardenTraitGameTest checks its three metals' traits (#616), and skipped itself without it (#992).
     localRuntime 'maven.modrinth:Ejfl5qDL:sY4KZ9q3'
 
+    // Create Crafts & Additions 1.7.2 (Modrinth kU1G12Nn, version hsjVajlP: the file pack/mods/createaddition.pw.toml
+    // pins), dev runtime only, for its electrum ingot. Tinkers loads a compat metal's material (electrum, silver,
+    // bronze) only when its #c:ingots tag has an item, and no other mod on this run fills #c:ingots/electrum, so
+    // without it tconstruct:electrum does not exist here and the Resonance tests (GemDataGameTest, JewelGameTest) can
+    // build nothing in it (GameTest first run, 2026-12-14). It needs Create, which the Overworld mods below bring.
+    localRuntime 'maven.modrinth:kU1G12Nn:hsjVajlP'
+
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
     // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). A project in the
     // root build; Frontier needs Exile Core and Exile Commons at runtime.
     compileOnly project(':exile-frontier')
     localRuntime project(':exile-frontier')
+    // Frontier requires Exile Wilderness (its set pieces are Wilderness landforms) and the worldgen mods its biomes'
+    // features are made of; localRuntime does not carry over (#1994), so they come here too.
+    localRuntime project(':exile-wilderness')
+    worldgenOverworldMods.each { localRuntime it }
     // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
     localRuntime project(':monster-expansion')
     // Compiled against for its element sources (#1471): only compat/MonsterElementsCompat and its GameTest name the

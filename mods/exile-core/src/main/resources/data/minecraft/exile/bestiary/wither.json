@@ -3,8 +3,9 @@
   "kind": "boss",
   "act": 7,
   "habitat": [
-    "minecraft:fortress"
+    "exile_frontier:tithe_court"
   ],
+  "drops": "exile_frontier:entities/the_wither",
   "resistances": [
     "fire",
     "cold"

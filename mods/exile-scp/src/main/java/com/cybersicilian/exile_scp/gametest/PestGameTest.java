@@ -27,7 +27,8 @@ public final class PestGameTest {
         for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
     }
 
-    @GameTest(template = "specimen_cell")
+    /** The swarm reaches across neighbouring test cells, so each swarm test runs in a batch of its own. */
+    @GameTest(template = "specimen_cell", batch = "pest_swarm_pack")
     public static void hurtingOnePestTurnsThePack(GameTestHelper h) {
         floor(h);
         Zombie zombie = h.spawn(EntityType.ZOMBIE, new Vec3(1.5, 1, 2.5));
@@ -36,12 +37,34 @@ public final class PestGameTest {
                 h.spawn(ScpRegistry.PEST.get(), new Vec3(0.5, 1, 0.5)),
                 h.spawn(ScpRegistry.PEST.get(), new Vec3(1.5, 1, 0.5)),
                 h.spawn(ScpRegistry.PEST.get(), new Vec3(2.5, 1, 0.5)));
-        pack.get(0).hurt(h.getLevel().damageSources().mobAttack(zombie), 1.0F);
-        h.succeedWhen(() -> {
-            for (PestEntity p : pack) {
-                if (p.getTarget() != zombie) h.fail("every pest should turn on the zombie that hurt one; one targets " + p.getTarget());
-            }
-        });
+        // Hurt it once it has lived a tick or two: HurtByTargetGoal ignores a hurt stamped at tickCount 0.
+        h.startSequence()
+                .thenExecuteAfter(2, () -> pack.get(0).hurt(h.getLevel().damageSources().mobAttack(zombie), 1.0F))
+                .thenWaitUntil(() -> {
+                    for (PestEntity p : pack) {
+                        if (p.getTarget() != zombie) h.fail("every pest should turn on the zombie that hurt one; pest "
+                                + pack.indexOf(p) + " targets " + p.getTarget() + ", was hurt by " + p.getLastHurtByMob());
+                    }
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = "specimen_cell", batch = "pest_swarm_range")
+    public static void rallyDoesNotRelayBeyondItsRange(GameTestHelper h) {
+        floor(h);
+        Zombie prey = h.spawn(EntityType.ZOMBIE, new Vec3(1.5, 1, 2.5));
+        prey.setNoAi(true);
+        PestEntity caller = h.spawn(ScpRegistry.PEST.get(), new Vec3(0.5, 1, 0.5));
+        PestEntity neighbor = h.spawn(ScpRegistry.PEST.get(), new Vec3(10.5, 1, 0.5));
+        PestEntity distant = h.spawn(ScpRegistry.PEST.get(), new Vec3(20.5, 1, 0.5));
+        caller.setTarget(prey);
+        String fault = neighbor.getTarget() != prey ? "a nearby pest should join the swarm"
+                : distant.getTarget() != null ? "the rally should not relay beyond the caller's range" : null;
+        // The two far pests stand outside the cell, where the test's cleanup does not reach.
+        neighbor.discard();
+        distant.discard();
+        if (fault != null) h.fail(fault);
+        else h.succeed();
     }
 
     @GameTest(template = "specimen_cell")

@@ -26,12 +26,23 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The Foundry's two barriers. A Cast Lock bars a vault until you use a Cast Key on it (the key is spent and the
- * whole lock opens). A Keeper's Seal closes the way to the Deep level until the Foundry Keeper falls; its death
+ * The Foundry's two barriers, and the hangars' one. A Cast Lock bars a vault until you use a Cast Key on it (the key
+ * is spent and the whole lock opens). A hangar lock (#3002) is a Cast Lock of the Act 9 hangars that takes a hangar
+ * key, cast from chiavellite, in the same way. A Keeper's Seal closes the way to the Deep level until the Foundry Keeper falls; its death
  * breaks every seal, and any left over open by hand once the Keeper is gone.
  */
 public class FoundryBarrierBlock extends Block {
-    public enum Mode { CAST_LOCK, KEEPER_SEAL }
+    public enum Mode { CAST_LOCK, HANGAR_LOCK, KEEPER_SEAL }
+
+    /** Whether this barrier is a keyed lock (a Cast Lock or a hangar lock), which a key opens; a Keeper's Seal is not. */
+    public boolean keyed() { return mode != Mode.KEEPER_SEAL; }
+
+    /** The key a keyed lock takes. */
+    private net.minecraft.world.item.Item key() {
+        return mode == Mode.HANGAR_LOCK
+                ? com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.HANGAR_KEY.get()
+                : FrontierRegistries.CAST_KEY.get();
+    }
 
     private final Mode mode;
 
@@ -65,11 +76,12 @@ public class FoundryBarrierBlock extends Block {
             return ItemInteractionResult.SUCCESS;
         }
         ServerLevel server = (ServerLevel) level;
-        if (mode == Mode.CAST_LOCK) {
-            if (!stack.is(FrontierRegistries.CAST_KEY.get())) {
+        if (keyed()) {
+            if (!stack.is(key())) {
                 if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
-                    Cue.want(sp, pos, new ItemStack(FrontierRegistries.CAST_KEY.get()));   // the keyhole wants a Cast Key
-                    com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed", "cast_lock");
+                    Cue.want(sp, pos, new ItemStack(key()));   // the keyhole wants its key
+                    com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed",
+                            mode == Mode.HANGAR_LOCK ? "hangar_lock" : "cast_lock");
                 }
                 return ItemInteractionResult.CONSUME;
             }

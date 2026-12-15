@@ -88,16 +88,40 @@ live in Annal as a setting-free standard pack, [`annal-std-building`](../libs/an
 - **Catch-up is exact:** n days at once lay what n single days lay (tested over 200 seeds), so the seven-day switch
   changes how often the record is written, never what gets built.
 
-Until the game has a socket to the Annal daemon (U2, #3166), `AwayGrowth` runs the same rules on its own books and
-applies them on load. #3353 hands the books over: the game sends stocked goods and candidates, the daemon decides,
-and the game only sets the raised steps in the world when the hall loads, counting server-off time too.
+The pack's vectors are in `annal-std-wasm` (pack 12) and `jvm/Packs.java`, so the in-JVM fallback is held to the
+same digest as the native build (#3353 step 1, 2026-12-13; the JVM run itself was not made that day).
+
+**Annal decides, on a server that runs it (2026-12-15, #3353 steps 2-4).** With the save-local adapter
+(`-Dexile.annal`, [annal-exile](../libs/annal/crates/annal-exile/README.md)), `AnnalGrowth` sends each dimension's
+towns to the adapter's `building` round once a game minute:
+
+- A town **in sight** sends its store tally and its works (key: the site; plan: blueprint, variant and stage; how far
+  each has gone; each work's step goods once a session). The book takes them as they are: goods that came in are
+  recorded as `stocked`, works the town began are adopted (`planned` with no want).
+- A town **out of sight** sends, every five minutes, what it may build next (`VillageGrowth.options`, weighed as the
+  live choice weighs them, each with its stage's step goods). Annal lays the steps the time since the last round pays
+  for (960 a game day, the old 48 a minute), **server-off time included** from the wall clock on the first round of a
+  session, and plans the most wanted candidate the free stores cover. Over a long stretch it plans again each time a
+  work is raised; a key (a site, or `+` for a new building) is taken once while the town is away.
+- The answer gives each away town's works and the steps laid for each since it was last seen. They become each work's
+  `due` (an upgrade Annal began starts its work; a new building becomes the town's pick, sited when its ground loads),
+  and `AwayGrowth.catchUp` sets them in the world when the hall loads, paid from the real stores. Ground work (cuts and
+  fills) is the site's making ready: it counts against the catch-up pass, not against `due`, as Annal counts a
+  stage's blueprint steps.
+- The book is a checkpointed document in the save's log beside the economy's; the checkpoint is kept in the
+  dimension's `TownBuilds`, so a save restored to an older checkpoint resumes from it.
+
+Without the adapter (hosted or no simulation) the Java books (`owed`, `tally`, `away()`, `choose()`) still run.
+Retiring them (#3353 step 5) waits for Annal to be every server's simulation: the in-JVM fallback (decision 11) and
+the cutover (#3168).
 
 ## Open
 
 - #3336 compile, GameTest and look.
 - #3338 taking from a town's yard is theft.
 - #3339 peoples and styles: written (below); compile with #3336.
-- #3353 hand away growth to Annal's daemon once U2 lands.
+- #3353 away growth runs in Annal on adapter servers (uncompiled Java, not booted); retiring the Java books waits
+  for the cutover (#3168).
 - #3340 storehouses (a town whose stores are full raises one) and the new rooms as buildings towns raise.
 
 ## Peoples and styles (#3339)

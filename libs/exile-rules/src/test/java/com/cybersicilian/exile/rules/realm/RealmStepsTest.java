@@ -48,6 +48,16 @@ class RealmStepsTest {
                 Arrays.stream(TownRank.values()).map(Enum::name).toList());
     }
 
+    @Test
+    void aDeathInTheFoundingSeasonIsStillADeath() {
+        Hand h = new Hand(config(1), 3);
+        Person p = h.person(h.house(SETTLER), 0, M, null, null);
+        assertTrue(p.alive());
+        assertFalse(p.died(0).alive(), "diedTurn 0 means living, so turn 0's dead are written under turn 1");
+        assertEquals(1, p.died(0).diedTurn());
+        assertEquals(37, p.died(37).diedTurn());
+    }
+
     private Person[] family(Hand h, HouseId house) {
         Person grand = h.person(house, 0, M, null, null);
         Person d = h.person(house, 100, M, null, grand);

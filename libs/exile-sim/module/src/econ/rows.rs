@@ -124,6 +124,10 @@ pub struct EconTown {
     /// Its open room verbs (`econ::life::RoomVerbs` JSON: `keep`, `yield`, `make`, `coin`, #3305); none when empty.
     #[default(None::<String>)]
     pub room_verbs: Option<String>,
+    /// What the game says of it for its day (`econ::dawn::Census` JSON: free bedrooms, safety, guards, community, #2324);
+    /// none from a game that runs the town day itself. The dawn settles its day count, bedrooms and safety in it.
+    #[default(None::<String>)]
+    pub census: Option<String>,
 }
 
 /// A road nobody is laying (`EconRoad::building`).
@@ -199,6 +203,49 @@ pub struct EconPerson {
     pub step_index: i64,
     /// Pieces made this shift.
     pub made: f64,
+    /// What the game says of them for the town's day (`econ::dawn::Home` JSON, #2324); none from a game that runs the
+    /// town day itself.
+    #[default(None::<String>)]
+    pub home: Option<String>,
+    /// Their five needs, 0 to 100, as the dawn settled them (#2324): the database's once it has seen the person, and
+    /// read back by the game. [`NEED_UNKNOWN`] before, and for a game that sends no `home`.
+    #[default(NEED_UNKNOWN)]
+    pub need_food: f64,
+    #[default(NEED_UNKNOWN)]
+    pub need_home: f64,
+    #[default(NEED_UNKNOWN)]
+    pub need_work: f64,
+    #[default(NEED_UNKNOWN)]
+    pub need_safety: f64,
+    #[default(NEED_UNKNOWN)]
+    pub need_community: f64,
+    /// Whether the bedroom they sleep in is their own (a grown child takes one at a dawn, a migrant on arriving).
+    #[default(true)]
+    pub own_room: bool,
+}
+
+/// A need the dawn has not settled yet.
+pub const NEED_UNKNOWN: f64 = -1.0;
+
+/// Someone the dawn moved to a happier town (#2324, `econ::dawn::run`): already living there in `econ_person`, and kept
+/// here until the game, which reads these and moves the body, pushes its world with them in the new town. A push
+/// that still has them in the old one does not bring them back.
+#[table(accessor = econ_move, public)]
+#[derive(Clone, PartialEq)]
+pub struct EconMove {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub person: String,
+    /// Where the game last had them, and where they live now.
+    pub from_town: String,
+    pub to_town: String,
+    /// Whether a bedroom of their own came free behind them.
+    pub freed: bool,
+    /// The economy's day they moved.
+    pub day: i64,
 }
 
 /// A townsperson the realm's season killed (#2321, `towns::bear`): off `econ_person`, and kept here until the game,

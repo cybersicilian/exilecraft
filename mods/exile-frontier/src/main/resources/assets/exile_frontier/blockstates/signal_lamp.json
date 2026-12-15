@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "signal=dark": { "model": "exile_frontier:block/signal_lamp" },
+    "signal=red": { "model": "exile_frontier:block/signal_lamp_red" },
+    "signal=amber": { "model": "exile_frontier:block/signal_lamp_amber" }
+  }
+}

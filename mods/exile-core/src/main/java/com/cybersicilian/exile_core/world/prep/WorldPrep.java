@@ -26,9 +26,13 @@ import net.minecraft.server.MinecraftServer;
 public final class WorldPrep {
     public enum State { PENDING, ACTIVE, DONE, SKIPPED }
 
-    /** One stage as the screen draws it; {@code total} 0 means its progress isn't counted. */
+    /**
+     * One stage as the screen draws it; {@code total} 0 means its progress isn't counted. {@code at} is how far an
+     * active stage has got, 0 to 1, never less than it has shown before ({@link Stage#share}); {@code tally} is false
+     * when {@code done} and {@code total} count only one part of the stage, so they are not worth printing.
+     */
     public record Row(String id, Component label, State state, long done, long total, long millis, double seconds,
-                      @Nullable Component detail) {
+                      @Nullable Component detail, double at, boolean tally) {
         public boolean counted() {
             return total > 0;
         }
@@ -38,8 +42,22 @@ public final class WorldPrep {
             return switch (state) {
                 case PENDING -> 0;
                 case DONE, SKIPPED -> 1;
-                case ACTIVE -> counted() ? Math.min(1, (double) done / total)
-                        : Math.min(0.95, 1 - Math.exp(-millis / 1000.0 / Math.max(1, seconds)));
+                case ACTIVE -> at;
+            };
+        }
+
+        /**
+         * The stage's weight in the whole bar, in seconds: what it took once done, what it has taken plus what it
+         * still looks to need while under way, its usual time before it begins, and nothing when skipped. So the bar
+         * moves with the time spent, not with how many stages are behind it (a long stage no longer counts for as
+         * little as a short one).
+         */
+        double weight() {
+            return switch (state) {
+                case PENDING -> seconds;
+                case SKIPPED -> 0;
+                case DONE -> Math.max(0.05, millis / 1000.0);
+                case ACTIVE -> millis / 1000.0 + secondsLeft();
             };
         }
 
@@ -50,7 +68,7 @@ public final class WorldPrep {
             }
             double f = fraction();
             double spent = millis / 1000.0;
-            return counted() && f > 0.02 ? spent * (1 - f) / f : Math.max(1, seconds - spent);
+            return (counted() || !tally) && f > 0.02 ? spent * (1 - f) / f : Math.max(1, seconds - spent);
         }
     }
 
@@ -66,6 +84,8 @@ public final class WorldPrep {
     private static final List<Stage> STAGES = new CopyOnWriteArrayList<>();
     private static final List<Consumer<MinecraftServer>> BEFORE_SPAWN = new CopyOnWriteArrayList<>();
     private static volatile long startedAt;
+    /** The most the whole bar has shown in this prep: it never goes back (Ian, 2026-12-13). */
+    private static double shown;
     private static volatile long finishedAt;
 
     private WorldPrep() {
@@ -103,7 +123,7 @@ public final class WorldPrep {
         return startedAt != 0 && finishedAt == 0;
     }
 
-    public static Snapshot snapshot() {
+    public static synchronized Snapshot snapshot() {
         long now = Util.getMillis();
         List<Row> rows = new ArrayList<>(STAGES.size());
         double weight = 0;
@@ -112,8 +132,9 @@ public final class WorldPrep {
         for (Stage s : STAGES) {
             Row r = s.row(now);
             rows.add(r);
-            weight += s.seconds;
-            sum += s.seconds * r.fraction();
+            double w = r.weight();
+            weight += w;
+            sum += w * r.fraction();
             if (r.state() == State.ACTIVE && (headline == null || r.secondsLeft() >= headline.secondsLeft())) {
                 headline = r;
             }
@@ -121,12 +142,19 @@ public final class WorldPrep {
         long started = startedAt;
         boolean finished = finishedAt != 0;
         long millis = started == 0 ? 0 : (finished ? finishedAt : now) - started;
-        return new Snapshot(running(), finished, millis, finished ? 1 : weight > 0 ? sum / weight : 0, List.copyOf(rows), headline);
+        double fraction = finished ? 1 : weight > 0 ? Math.min(1, sum / weight) : 0;
+        if (started != 0) {
+            fraction = shown = Math.max(shown, fraction);
+        }
+        return new Snapshot(running(), finished, millis, fraction, List.copyOf(rows), headline);
     }
 
     static void start() {
         for (Stage s : STAGES) {
             s.reset();
+        }
+        synchronized (WorldPrep.class) {
+            shown = 0;
         }
         finishedAt = 0;
         startedAt = Util.getMillis();
@@ -194,6 +222,10 @@ public final class WorldPrep {
         private final java.util.concurrent.atomic.LongAdder done = new java.util.concurrent.atomic.LongAdder();
         private volatile long total;
         private volatile @Nullable Component detail;
+        /** The part of the stage its counts fill now ({@link #share}), and the most it has shown. */
+        private volatile double lo;
+        private volatile double hi = 1;
+        private double best;
 
         private Stage(String id, int order, double seconds, Component label) {
             this.id = id;
@@ -221,9 +253,26 @@ public final class WorldPrep {
             done.reset();
             this.total = Math.max(0, total);
             this.detail = null;
+            this.lo = 0;
+            this.hi = 1;
+            this.best = 0;
             this.began = now;
             this.state = State.ACTIVE;
             beganAt(this, now);
+        }
+
+        /**
+         * For a stage made of parts one after another: what it counts from now on fills only {@code from} to
+         * {@code to} of its bar (0 to 1), so a new part's count starting again from nothing doesn't send the bar back.
+         * Clears the count; until the part counts anything the bar waits at {@code from}.
+         */
+        public synchronized void share(double from, double to) {
+            if (state == State.ACTIVE) {
+                lo = Math.max(0, Math.min(1, from));
+                hi = Math.max(lo, Math.min(1, to));
+                total = 0;
+                done.reset();
+            }
         }
 
         /** Counts off {@code n} units. */
@@ -273,27 +322,38 @@ public final class WorldPrep {
             }
         }
 
-        private void reset() {
+        private synchronized void reset() {
             state = State.PENDING;
             done.reset();
             total = 0;
             detail = null;
             began = 0;
             ended = 0;
+            lo = 0;
+            hi = 1;
+            best = 0;
         }
 
         private String english() {
             return label.getString();
         }
 
-        private Row row(long now) {
+        private synchronized Row row(long now) {
             State st = state;
             long millis = switch (st) {
                 case ACTIVE -> now - began;
                 case DONE -> ended - began;
                 default -> 0;
             };
-            return new Row(id, label, st, done.sum(), total, millis, seconds, detail);
+            long d = done.sum();
+            long t = total;
+            boolean whole = lo == 0 && hi == 1;
+            if (st == State.ACTIVE) {
+                double part = t > 0 ? Math.min(1, (double) d / t)
+                        : whole ? Math.min(0.95, 1 - Math.exp(-millis / 1000.0 / Math.max(1, seconds))) : 0;
+                best = Math.max(best, lo + (hi - lo) * part);
+            }
+            return new Row(id, label, st, d, t, millis, seconds, detail, best, whole);
         }
     }
 }

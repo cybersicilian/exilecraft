@@ -200,6 +200,36 @@ public final class RingBiomeSource extends BiomeSource {
         this.subs = subs;
     }
 
+    /** Latitude climate (#3372), or null when the ring data has no {@code latitude_climate}: the map's own temperature. */
+    private volatile com.cybersicilian.exile.rules.world.LatitudeClimate latitude;
+    private volatile double latitudeSphere;
+    /** The last sampler wrapped and its wrapper, by identity: a level has one, and comparing samplers by value is slow. */
+    private volatile Climate.Sampler[] wrapped;
+
+    void setLatitude(com.cybersicilian.exile.rules.world.LatitudeClimate rule, double sphereRadius) {
+        this.latitude = sphereRadius > 0 ? rule : null;
+        this.latitudeSphere = sphereRadius;
+        this.wrapped = null;
+    }
+
+    /**
+     * The sampler the climate map is read with: {@code sampler} itself, or with latitude in its temperature
+     * ({@link LatitudeSampler}). RingInstaller and RingAudit read the map through this too, so the niches are learnt
+     * from the same climate the world is laid with.
+     */
+    public Climate.Sampler climate(Climate.Sampler sampler) {
+        com.cybersicilian.exile.rules.world.LatitudeClimate rule = latitude;
+        if (rule == null) {
+            return sampler;
+        }
+        Climate.Sampler[] w = wrapped;
+        if (w == null || w[0] != sampler) {
+            w = new Climate.Sampler[] {sampler, LatitudeSampler.wrap(sampler, rule, latitudeSphere)};
+            wrapped = w;
+        }
+        return w[1];
+    }
+
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
         Holder<Biome> b = ringed(qx, qy, qz, sampler);
@@ -223,7 +253,7 @@ public final class RingBiomeSource extends BiomeSource {
         if (seaBiome != null && sea.sea((qx << 2) + 2, (qz << 2) + 2)) {
             return seaBiome;
         }
-        Holder<Biome> b = delegate.getNoiseBiome(qx, qy, qz, sampler);
+        Holder<Biome> b = delegate.getNoiseBiome(qx, qy, qz, climate(sampler));
         RingLayout l = layout;
         if (l == null) {
             return b;

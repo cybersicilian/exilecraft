@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/ascending",
+  "textures": {
+    "0": "exile_compat:block/track/nut/standard_track_nut",
+    "1": "exile_compat:block/track/nut/standard_track_mip_nut",
+    "particle": "exile_compat:block/track/nut/standard_track_crossing_nut"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

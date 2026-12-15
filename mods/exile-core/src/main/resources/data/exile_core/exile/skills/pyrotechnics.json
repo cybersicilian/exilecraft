@@ -49,10 +49,26 @@
       "name": "Showman",
       "nodes": [
         {
+          "id": "sparkler",
+          "name": "Sparkler",
+          "text": "a hand sparkler lights your way and writes in the air",
+          "level": 5,
+          "needs": "a sparkler",
+          "how": "Hold a lit sparkler and swing it."
+        },
+        {
+          "id": "smoke_pot",
+          "name": "Smoke Pot",
+          "text": "a pot of coloured smoke marks a spot by day",
+          "level": 10,
+          "needs": "a pot, powder and dye",
+          "how": "Place and light a smoke pot."
+        },
+        {
           "id": "crowd_pleaser",
           "name": "Crowd Pleaser",
           "text": "townsfolk who watch your show like you more",
-          "level": 5,
+          "level": 15,
           "needs": "fireworks and townsfolk watching",
           "how": "Launch fireworks in view of townsfolk; those who watch your show like you more."
         },

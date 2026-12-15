@@ -1,0 +1,30 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:cinder_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:emberling",
+      "weight": 30,
+      "minCount": 3,
+      "maxCount": 5
+    },
+    {
+      "type": "exile_frontier:soot_chanter",
+      "weight": 8,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "exile_frontier:scoria_back",
+      "weight": 6,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "exile_frontier:fire_eater",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

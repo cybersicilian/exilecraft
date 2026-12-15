@@ -44,13 +44,17 @@ final class DelveMouths {
         if (!data.planned()) return;
         for (DelvePlanned p : data.delves()) {
             if (data.mouth(p.site()).isPresent() || !overworld.hasChunk(p.x() >> 4, p.z() >> 4)) continue;
-            data.mouth(p.site(), dig(overworld, p));
+            if (data.ruining(p.site())) continue;   // a town fell here: its ruin sets the mouth at the gate (#2328)
+            data.mouth(p.site(), hatch(overworld, p.x(), p.z(), p.site()));
         }
     }
 
-    /** A hatch flush with the ground at the site's spot; on water or loose ground, one lying on top. */
-    private static BlockPos dig(ServerLevel level, DelvePlanned p) {
-        BlockPos air = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(p.x(), 0, p.z()));
+    /**
+     * A hatch flush with the ground at a column (the site's spot, or the gate of the town that fell there); on water
+     * or loose ground, one lying on top. Where it was set.
+     */
+    static BlockPos hatch(ServerLevel level, int x, int z, int site) {
+        BlockPos air = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
         BlockPos ground = air.below();
         BlockState hatch = Blocks.SPRUCE_TRAPDOOR.defaultBlockState();
         BlockPos mouth;
@@ -61,7 +65,7 @@ final class DelveMouths {
             if (level.getBlockState(air).canBeReplaced()) level.setBlockAndUpdate(air, hatch.setValue(TrapDoorBlock.HALF, Half.BOTTOM));
             mouth = air;
         }
-        placeMemorial(level, mouth, p.site());
+        placeMemorial(level, mouth, site);
         return mouth;
     }
 

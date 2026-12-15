@@ -2,6 +2,10 @@
   "entity": "enderzoology:fallen_mount",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "level": 300,
   "habitat": [
     "minecraft:overworld"

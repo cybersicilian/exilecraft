@@ -271,6 +271,8 @@ AA_CUT = {  # exact path, or a suffix starting with "_": (replaced_by, why)
 AA_DECOR = ("ars_nouveau sourcestone and archwood sets; mcwlights lamps; supplementaries chains",
             "decor beside Ars' own sourcestone set and the pack's lamp and chain mods: not one of the three pieces")
 AA_KEEP_RECIPES = [f"{AA}:apparatus/ender_source_jar", f"{AA}:glyph_retaliate"]
+# reshaped elsewhere, so not kept: the replacement is exile_core:dedupe/<ns>/<path> (#2231, duplicates.json)
+AA_DEDUPED = {f"{AA}:crafting/buttons/polished_sourcestone_button"}
 # the shapes Ars' sourcestone family lacks (rule 3); cracked ones are Immersive Weathering's job
 AA_FAMILY = {f"{AA}:{s}sourcestone_{shape}" for s in ("", "polished_") for shape in ("wall", "button", "door",
                                                                                       "trapdoor")}
@@ -321,7 +323,8 @@ def fit_ars_additions(d, idx):
     cut = sorted(r["item"] for r in rows if r["change"] == "cut" and not r["item"].startswith("structure:"))
     W.write(os.path.join(W.DP, "exile_core/exile/recipe_rules", AA + ".json"),
             {"remove": [f"{AA}:*"], "remove_outputs": cut, "keep": AA_KEEP_RECIPES + sorted(
-                rid for rid, r in d["recipes"].items() if (r.get("result") or {}).get("id") in AA_FAMILY)})
+                rid for rid, r in d["recipes"].items()
+                if (r.get("result") or {}).get("id") in AA_FAMILY and rid not in AA_DEDUPED)})
     for s in ("arcane_library", "nexus_tower", "ruined_portal"):
         base = jar_read(d, f"data/{AA}/worldgen/structure_set/{s}.json")
         base.pop("neoforge:conditions", None)

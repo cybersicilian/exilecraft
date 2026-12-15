@@ -216,7 +216,12 @@ public final class TalkActions {
         // The world turn's news, pinned once heard (#1423); else the world's old stories (#1658): what folk say of
         // the lord of these lands, or a story of a place near, by turns from one teller to the next.
         // Word of dear grain in a town near comes next (#2241): it is what folk talk of when the stores are thin.
-        Optional<Component> rumour = RealmRumours.tell(c.player(), at, teller)
+        // An undertaking the town has word of comes first (#1660): its hook, told once, with its patron's court pinned.
+        Optional<Component> rumour = com.cybersicilian.exile_legends.story.Undertakings.rumour(c.player(), at)
+                .or(() -> com.cybersicilian.exile_legends.story.Undertakings.named(c.player()))   // the name their deeds earned (#1716)
+                .or(() -> RealmRumours.tell(c.player(), at, teller))
+                .or(() -> com.cybersicilian.exile_legends.story.SkaldPlay.said(c.player(), c.found().town()))     // a script's talk cue (#1722)
+                .or(() -> com.cybersicilian.exile_legends.story.SkaldPlay.rumour(c.player(), c.found().town()))   // a script's rumour cue (#1722)
                 .or(() -> SeasonTalk.dearGrain(SettlementData.get(c.server()), c.found().town(), DailyTick.goods))
                 .or(() -> (teller & 1) == 0 ? RealmLore.talk(c.player(), at).or(() -> RealmRumours.story(c.player(), at, teller))
                         : RealmRumours.story(c.player(), at, teller).or(() -> RealmLore.talk(c.player(), at)));

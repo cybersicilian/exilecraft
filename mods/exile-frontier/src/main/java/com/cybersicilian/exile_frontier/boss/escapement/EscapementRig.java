@@ -122,6 +122,10 @@ final class EscapementRig {
 
     static final String S_TICK = "tick", S_TOCK = "tock", S_LOCK = "lock", S_PALLET_RAISE = "pallet_raise",
             S_PALLET_SLAM = "pallet_slam", S_TOOTH_WHIR = "tooth_whir", S_WINDING = "winding", S_DEATH = "death";
+    /** Slice 2's (#3144): the release, a laid piece's chime, the rings, the snap, the hands, the hour, the Winders. */
+    static final String S_RELEASE = "release", S_SET_CHIME = "set_chime", S_RING_TURN = "ring_turn",
+            S_MAINSPRING_SNAP = "mainspring_snap", S_HAND_SWEEP = "hand_sweep", S_STRIKE_HOUR = "strike_hour",
+            S_WINDER_SKITTER = "winder_skitter", S_WINDER_WIND = "winder_wind", S_STOPPED = "stopped";
 
     /** Plays {@code exile_frontier:entity.escapement.<name>} at {@code at}. */
     static void sound(Level level, Vec3 at, String name, float volume, float pitch) {

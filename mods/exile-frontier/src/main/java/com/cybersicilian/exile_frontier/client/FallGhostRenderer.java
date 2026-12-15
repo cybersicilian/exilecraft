@@ -13,8 +13,8 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  * no glow, so it never reads as solid; #3111): the star's own figure drawn through every bone in one tint.
  */
 public class FallGhostRenderer extends BossGeoRenderer<FallGhostEntity> {
-    /** ARGB: 35% alpha, blue-white. */
-    static final int TINT = 0x59C8DCFF;
+    /** ARGB: 35% alpha, blue-white; the Second Memory's leader, fainter and violet; its follower, half-solid. */
+    static final int TINT = 0x59C8DCFF, LEAD = 0x38B79CFF, HALF = 0x99C8DCFF;
 
     public FallGhostRenderer(EntityRendererProvider.Context context) {
         super(context, new DefaultedEntityGeoModel<>(ExileFrontier.id("remembered_fall")), 0.0F);
@@ -22,6 +22,8 @@ public class FallGhostRenderer extends BossGeoRenderer<FallGhostEntity> {
 
     @Override
     public void renderCubesOfBone(PoseStack pose, GeoBone bone, VertexConsumer buffer, int light, int overlay, int colour) {
-        super.renderCubesOfBone(pose, bone, buffer, light, overlay, TINT);
+        FallGhostEntity ghost = getAnimatable();
+        int look = ghost == null ? 0 : ghost.look();
+        super.renderCubesOfBone(pose, bone, buffer, light, overlay, look == 1 ? LEAD : look == 2 ? HALF : TINT);
     }
 }

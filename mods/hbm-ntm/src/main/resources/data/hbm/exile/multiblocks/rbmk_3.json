@@ -30,6 +30,9 @@
     "C": "hbm:rbmk_console"
   },
   "form": {
+    "model": "hbm:formed/rbmk_3",
+    "body": {"scale": 1.675, "at": [8, 16.24, -23.8]},
+    "dress": [{"model": "hbm:formed/rbmk_3_scram", "when": ["hot"], "lit": true}, {"model": "hbm:formed/rbmk_3_lamp", "when": ["working"], "lit": true}],
     "group": "rbmk",
     "keep": [
       "K",

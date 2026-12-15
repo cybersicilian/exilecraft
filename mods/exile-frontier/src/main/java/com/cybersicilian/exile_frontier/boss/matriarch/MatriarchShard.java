@@ -26,6 +26,11 @@ public class MatriarchShard extends BossShot {
     static final float DAMAGE = 3.5F;
     /** It falls apart after this long in the air, so a miss into open sky doesn't fly on. */
     private static final int LIFE = 60;
+    /** The reform burst's shards (phase three): 15% of an on-band player's health, and gone at {@link #BURST_REACH} blocks. */
+    static final float BURST_DAMAGE = 4.3F;
+    static final int BURST_REACH = 12;
+    private float damage = DAMAGE;
+    private int life = LIFE;
 
     public MatriarchShard(EntityType<? extends MatriarchShard> type, Level level) {
         super(type, level);
@@ -33,6 +38,13 @@ public class MatriarchShard extends BossShot {
 
     public MatriarchShard(Level level, LivingEntity owner) {
         super(FrontierRegistries.MATRIARCH_SHARD.get(), owner, level);
+    }
+
+    /** One of a reform burst's ring: it flies flat, hits harder and falls apart {@link #BURST_REACH} blocks out. */
+    MatriarchShard burst(float speed) {
+        damage = BURST_DAMAGE;
+        life = Math.max(1, Math.round(BURST_REACH / speed));
+        return this;
     }
 
     @Override
@@ -43,7 +55,7 @@ public class MatriarchShard extends BossShot {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide && tickCount > LIFE) discard();
+        if (!level().isClientSide && tickCount > life) discard();
     }
 
     @Override
@@ -56,7 +68,7 @@ public class MatriarchShard extends BossShot {
     @Override
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
-        hit.getEntity().hurt(BossDamage.shot(this, getOwner(), "splinter_matriarch_shard"), DAMAGE);
+        hit.getEntity().hurt(BossDamage.shot(this, getOwner(), "splinter_matriarch_shard"), damage);
     }
 
     @Override

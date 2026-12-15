@@ -21,6 +21,8 @@
     "B": "create:windmill_bearing"
   },
   "form": {
+    "model": "exile_core:formed/windmill",
+    "body": {"scale": 2.2709, "at": [8, -25.5, 24]},
     "parts": { "W": "tower", "P": "plate", "D": "door", "C": "cap", "K": "cap", "R": "cap", "B": "windshaft" },
     "keep": ["D", "B"],
     "control": { "part": "plate", "face": "south" },

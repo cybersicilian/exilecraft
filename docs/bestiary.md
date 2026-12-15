@@ -116,8 +116,11 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   *Larvatus solaris*), and the book lists them as kin.
 - **The tree:** real kingdoms where they apply (Animalia, Plantae, Protozoa), and the pack's own kingdoms for the
   rest: Necrota (the undead), Animae (spirits), Vacua (the End's), Sidera (star-born), Elementa (blazes, breezes,
-  ice cores), Inferna (the Nether's), Sculcata (the Deep Dark's), Fae (the fair folk) and Machinae (golems and the old
-  artificer order's engines). A name sits at one rank only, and each family under one order.
+  ice cores), Inferna (the Nether's), Sculcata (the Deep Dark's), Fae (the fair folk), Machinae (golems, class
+  Golemata) and Automata (clockwork and engines that act of themselves; Ian, 2026-12-13: automata are a kingdom of
+  their own, and 2026-12-14: the clockwork class Artificia, the old artificer order's engines, moved into it from
+  Machinae. Its other class, Elaterata, holds the Artificers' wardens, genus *Vigilator*, which sit cold until a
+  cell wakes them). A name sits at one rank only, and each family under one order.
 - **What the book shows:** the page reveals the full name at the habitat stage, with the lineage (kingdom to
   species) drawn as a tree whose last branches are the kin studied so far, each of which opens its page. The client
   reads the lineages from `assets/exile_core/systema.json`, which `gen_systema.py` writes too.
@@ -297,6 +300,22 @@ each not yet caught. The fish picked stands on the right in the Bestiary's ink (
 `BestiaryPlates`, side on; Stardew Fishing's fish, which have no creature, show their item), with its scientific name once
 its Bestiary page shows the taxon, its best length against Tide's record, the Tide Reader's hours, weather and moon, and a
 link that opens its Bestiary page. It is not a fourth Specimen book: the fish already have Bestiary pages.
+
+## Held pages
+
+Ian, 2026-12-13 ([#3457](https://github.com/cybersicilian/exilecraft/issues/3457)): a page ships only once its
+creature exists. For our own mods, "exists" is read as a registered entity type (its `entity.<namespace>.<path>`
+lang line). A page written ahead of its creature is **held**: `tools/bestiary/held.py hold <entity>` moves it to
+`tools/bestiary/held/<mod>/<namespace>/<path>.json`, outside the mods' resources, and `release` moves it back.
+
+- A held creature keeps its rows in `species.csv`, `accounts.csv` and `anatomy.csv`. `gen_systema.py` writes no name
+  for it and `gen_accounts.py` no account, nor the notes filed under it alone, so nothing of it ships.
+- `gen_systema.py --check` fails on a shipped page of ours whose entity is not registered ("hold it"), and on a held
+  page whose entity is registered ("release it").
+- Every other tool reads only the pages in the mods, so a held creature is in no census, budget or span. After a
+  hold or a release, rerun both generators, then the census, budgets, spans and master list.
+
+Nothing is held today: the 25 pages #3457 added are for entities that were already registered.
 
 ## Checklist for a new mob
 

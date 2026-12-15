@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:storage_blocks/steel"
+  },
+  "result": {
+    "id": "exile_core:cut_steel",
+    "count": 4
+  }
+}

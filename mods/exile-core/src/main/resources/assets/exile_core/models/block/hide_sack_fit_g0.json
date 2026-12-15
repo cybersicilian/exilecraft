@@ -1,0 +1,127 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "exile_core:block/hide_sack_inside",
+    "fit": "exile_core:block/hide_sack_inside"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        2,
+        1.8
+      ],
+      "to": [
+        8,
+        6,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            10,
+            8,
+            14
+          ],
+          "texture": "#fit"
+        },
+        "east": {
+          "uv": [
+            1.8,
+            10,
+            2,
+            14
+          ],
+          "texture": "#fit"
+        },
+        "west": {
+          "uv": [
+            1.8,
+            10,
+            2,
+            14
+          ],
+          "texture": "#fit"
+        },
+        "up": {
+          "uv": [
+            4,
+            1.8,
+            8,
+            2
+          ],
+          "texture": "#fit"
+        },
+        "down": {
+          "uv": [
+            4,
+            1.8,
+            8,
+            2
+          ],
+          "texture": "#fit"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        3,
+        8
+      ],
+      "to": [
+        14.2,
+        6,
+        12
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            10,
+            12,
+            13
+          ],
+          "texture": "#fit"
+        },
+        "north": {
+          "uv": [
+            14,
+            10,
+            14.2,
+            13
+          ],
+          "texture": "#fit"
+        },
+        "south": {
+          "uv": [
+            14,
+            10,
+            14.2,
+            13
+          ],
+          "texture": "#fit"
+        },
+        "up": {
+          "uv": [
+            14,
+            8,
+            14.2,
+            12
+          ],
+          "texture": "#fit"
+        },
+        "down": {
+          "uv": [
+            14,
+            8,
+            14.2,
+            12
+          ],
+          "texture": "#fit"
+        }
+      }
+    }
+  ]
+}

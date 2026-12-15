@@ -176,6 +176,8 @@ IW's blocks are the pack's one of each where another mod had the same block:
 
 ## Gotchas
 
+- A cut fluid generator must still parse: IW refuses one whose `adjacent_blocks` has no test ("Adjacent Blocks must
+  contain at least one predicate", 13 lines a load, #3317), so each cut file names the empty fluid over a barrier.
 - An unknown block id in a growth file makes IW skip the whole file (logged). The generator only uses ids from the
   index.
 - IW's growth parser adds each growth twice, so the real chance is about double the file's number (IW's own

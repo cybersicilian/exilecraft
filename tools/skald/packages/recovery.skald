@@ -1,0 +1,87 @@
+package exile.recovery 1.0
+use exile.realm
+
+quest lost on lead HEIRLOOM_LOST
+  tone tender eerie wry bitter grim hopeful grand
+  tenor belonging greed debt duty grief faith
+  cast
+    role patron lead.patron
+    role prize  lead.prize
+    role place  lead.place
+    role rest   heirloom.rest
+    role home   lead.home optional
+    role site   lead.site optional
+  beat setup
+    cue letter patron player story.recovery.setup patron prize
+    goal talk patron
+  beat complication
+    goal read site when cast site
+    goal reach place when same.land site place is no
+    goal recover prize
+  choose
+    road return
+      goal deliver patron HEIRLOOM prize
+      deed ARTIFACT_RETURNED prize patron.house
+      gain patron.house
+      title CHAMPION patron.house
+      coin home when cast home
+    road keep for greed debt faith duty
+      goal recover prize
+      deed ARTIFACT_KEPT prize
+      heirloom prize
+      loss patron.house
+    road lay for belonging grief faith duty
+      goal recover prize
+      goal reach rest
+      deed ARTIFACT_LAID prize rest
+      gain patron.house
+    road price for debt duty when cast home
+      goal talk patron
+      deed ARTIFACT_RANSOMED prize patron.house
+      coin home
+  lapse after 12d
+
+quest taken on lead HEIRLOOM_TAKEN
+  tone grim bitter wry tender grand hopeful eerie
+  tenor revenge greed belonging mercy duty
+  cast
+    role patron lead.patron
+    role rival  lead.rival
+    role prize  lead.prize
+    role place  lead.place
+    role site   lead.site optional
+  beat setup
+    cue letter patron player story.recovery.setup patron prize
+    goal talk patron
+  beat complication
+    goal read site when cast site
+    goal find rival
+  choose
+    road steal for greed belonging revenge mercy
+      goal reach place
+      goal take prize
+      deed ARTIFACT_RETURNED prize patron.house
+      gain patron.house
+      title CHAMPION patron.house
+      loss rival.house
+    road ransom for greed belonging duty
+      goal talk rival
+      goal deliver rival ENVOY_OFFER
+      deed ARTIFACT_RANSOMED prize patron.house
+      gain patron.house
+      gain rival.house
+    road duel for revenge duty
+      goal slay rival
+      deed FIGURE_SLAIN rival
+      deed ARTIFACT_RETURNED prize patron.house
+      gain patron.house
+      title CHAMPION patron.house
+      loss rival.house
+    road gift for mercy belonging
+      goal talk patron
+      goal talk rival
+      deed PACT_OFFERED patron.house rival.house
+      gain patron.house
+      gain rival.house
+      title ENVOY patron.house
+  lapse after 12d

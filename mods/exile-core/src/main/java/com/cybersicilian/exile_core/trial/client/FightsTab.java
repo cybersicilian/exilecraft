@@ -28,22 +28,32 @@ import net.minecraft.world.item.Items;
  * landed, hit and killed), and copy its summary, its file's path, or every fight shown as JSON lines for an assistant.
  * Its figures stay exact at every Precision (#2142): this is the balance bench (/exile trial), read against the copied
  * JSON, not a screen of the character's.
+ *
+ * <p>A boss that has returned in another form (Starborn, after the Seal: #3380) is recorded under that form's own
+ * name with the form in its {@code context}; the list shows both, and the form filters keep one or the other.
  */
 final class FightsTab implements TrialScreen.Tab {
+    /** The {@code context.form} of the form a boss is first met in; a fight recorded before forms has none. */
+    private static final String FIRST_FORM = "base";
     private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("MM-dd HH:mm").withZone(ZoneId.systemDefault());
 
     /** One fight's summary line, read once. */
     private record Fight(String line, String file, String when, String boss, String outcome, double secs, double dps,
-                         double taken, int averted, double closest, List<JsonObject> attacks) {
+                         double taken, int averted, double closest, List<JsonObject> attacks, String form) {
         boolean killed() { return outcome.equals("boss_killed"); }
+
+        /** Fought in a returned form ({@code context.form} other than the first: {@code starborn}). */
+        boolean returned() { return !form.isEmpty() && !form.equals(FIRST_FORM); }
     }
 
     private final BiConsumer<String, String> copy;
     private final TrialSearch<Fight> search = new TrialSearch<>("Find a fight by boss or outcome",
-            f -> f.boss() + " " + f.outcome() + " " + f.file(), () -> {});
+            f -> f.boss() + " " + f.outcome() + " " + f.file() + " " + f.form(), () -> {});
     private final List<ListSearch.Filter<Fight>> filters = List.of(
             new ListSearch.Filter<>("outcome", "killed", Items.SKELETON_SKULL, Component.literal("Boss killed"), Fight::killed),
-            new ListSearch.Filter<>("outcome", "not", Items.SHIELD, Component.literal("Not killed"), f -> !f.killed()));
+            new ListSearch.Filter<>("outcome", "not", Items.SHIELD, Component.literal("Not killed"), f -> !f.killed()),
+            new ListSearch.Filter<>("form", "first", Items.IRON_INGOT, Component.literal("First form"), f -> !f.returned()),
+            new ListSearch.Filter<>("form", "returned", Items.NETHER_STAR, Component.literal("Returned form (Starborn)"), Fight::returned));
     private final Map<String, Fight> read = new HashMap<>();
     private List<Fight> rows = List.of();
     private String folder = "";
@@ -81,7 +91,8 @@ final class FightsTab implements TrialScreen.Tab {
             List<JsonObject> attacks = new ArrayList<>();
             if (o.get("attacks") instanceof JsonArray a) for (JsonElement e : a) if (e instanceof JsonObject row) attacks.add(row);
             return new Fight(line, str(o, "file"), when, boss, str(o, "outcome"), num(o, "duration_s"), num(o, "boss_dps"),
-                    num(o, "damage_taken"), (int) num(o, "deaths_averted"), num(o, "closest_call_vital"), attacks);
+                    num(o, "damage_taken"), (int) num(o, "deaths_averted"), num(o, "closest_call_vital"), attacks,
+                    o.get("context") instanceof JsonObject ctx ? str(ctx, "form") : "");
         } catch (RuntimeException e) {
             return null;
         }

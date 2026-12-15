@@ -94,6 +94,10 @@
     "I": "any"
   },
   "form": {
+    "model": "exile_core:formed/grain_silo_7",
+    "body": {"scale": 2.3334, "at": [8, 40, -23.84]},
+    "signature": {"part": "gate", "model": "exile_core:formed/grain_silo_7_gate", "pivot": [8, 8, 16.48], "axis": "y", "motion": "slide", "swing": 5, "scale": 1},
+    "dress": [{"model": "exile_core:formed/grain_silo_7_grain", "level": "silo.count", "of": 23040, "base": 0}],
     "group": "grain_silo",
     "parts": {
       "C": "chute",

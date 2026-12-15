@@ -2,6 +2,8 @@
   "values": [
     "exile_core:clay_forming",
     "exile_core:pit_kiln",
+    "exile_core:ditch",
+    "exile_core:olla",
     "exile_core:charcoal_pile",
     "exile_core:charcoal_pit"
   ]

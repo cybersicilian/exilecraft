@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "glasswort_burners_pit",
+  "biomes": "#exile_wilderness:has_structure/glasswort_burners_pit",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

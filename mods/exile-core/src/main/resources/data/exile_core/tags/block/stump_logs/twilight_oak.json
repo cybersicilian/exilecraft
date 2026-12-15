@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:twilight_oak_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:twilight_oak_wood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_twilight_oak_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_twilight_oak_wood",
+      "required": false
+    }
+  ]
+}

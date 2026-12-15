@@ -281,6 +281,12 @@
     "Magnoliales",
     "Annonaceae"
   ],
+  "Annulovermis": [
+    "Animalia",
+    "Clitellata",
+    "Megadrili",
+    "Annulovermidae"
+  ],
   "Anobium": [
     "Animalia",
     "Insecta",
@@ -436,6 +442,12 @@
     "Magnoliopsida",
     "Rosales",
     "Rosaceae"
+  ],
+  "Arundequus": [
+    "Animalia",
+    "Mammalia",
+    "Perissodactyla",
+    "Arundequidae"
   ],
   "Asimina": [
     "Plantae",
@@ -641,6 +653,12 @@
     "Polypodiales",
     "Blechnaceae"
   ],
+  "Bombicervus": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Bombicervidae"
+  ],
   "Bombyx": [
     "Animalia",
     "Insecta",
@@ -798,7 +816,7 @@
     "Camelidae"
   ],
   "Campana": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Campaniformes",
     "Campanidae"
@@ -971,6 +989,12 @@
     "Scleractinia",
     "Merulinidae"
   ],
+  "Cavastella": [
+    "Sidera",
+    "Astrozoa",
+    "Advenae",
+    "Cavastellidae"
+  ],
   "Cebus": [
     "Animalia",
     "Mammalia",
@@ -1085,6 +1109,12 @@
     "Fabales",
     "Fabaceae"
   ],
+  "Cineraetus": [
+    "Animalia",
+    "Aves",
+    "Accipitriformes",
+    "Cineraetidae"
+  ],
   "Cinerianthus": [
     "Plantae",
     "Infernopsida",
@@ -1180,6 +1210,12 @@
     "Reptilia",
     "Saurischia",
     "Compsognathidae"
+  ],
+  "Concordia": [
+    "Automata",
+    "Artificia",
+    "Concordiformes",
+    "Concordiidae"
   ],
   "Convallaria": [
     "Plantae",
@@ -1373,6 +1409,24 @@
     "Cupressales",
     "Cupressaceae"
   ],
+  "Cupriovis": [
+    "Sidera",
+    "Astrozoa",
+    "Fulguriformes",
+    "Cupriovidae"
+  ],
+  "Cuprophaga": [
+    "Animalia",
+    "Insecta",
+    "Psocodea",
+    "Cuprophagidae"
+  ],
+  "Cuprophagus": [
+    "Sidera",
+    "Astrozoa",
+    "Rodentiformes",
+    "Cuprophagidae"
+  ],
   "Curculio": [
     "Animalia",
     "Insecta",
@@ -1492,6 +1546,12 @@
     "Aves",
     "Piciformes",
     "Picidae"
+  ],
+  "Dentivolans": [
+    "Animalia",
+    "Mammalia",
+    "Chiroptera",
+    "Dentivolantidae"
   ],
   "Deschampsia": [
     "Plantae",
@@ -1811,6 +1871,12 @@
     "Primates",
     "Vicanidae"
   ],
+  "Feldspatha": [
+    "Elementa",
+    "Lithozoa",
+    "Schilleriformes",
+    "Feldspathidae"
+  ],
   "Felis": [
     "Animalia",
     "Mammalia",
@@ -1830,7 +1896,7 @@
     "Ferripiscidae"
   ],
   "Ferrobotus": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Magnetiformes",
     "Ferrobotidae"
@@ -1853,11 +1919,23 @@
     "Advenae",
     "Flammigenidae"
   ],
+  "Flammivora": [
+    "Animalia",
+    "Insecta",
+    "Lepidoptera",
+    "Flammivoridae"
+  ],
   "Florarbor": [
     "Plantae",
     "Magnoliopsida",
     "Rosales",
     "Rosaceae"
+  ],
+  "Focus": [
+    "Automata",
+    "Artificia",
+    "Fusoriformes",
+    "Focidae"
   ],
   "Foliophagus": [
     "Plantae",
@@ -1931,17 +2009,53 @@
     "Passeriformes",
     "Fringillidae"
   ],
+  "Fulgurapax": [
+    "Sidera",
+    "Astrozoa",
+    "Fulguriformes",
+    "Fulgurapacidae"
+  ],
+  "Fulgurisaltor": [
+    "Sidera",
+    "Astrozoa",
+    "Fulguriformes",
+    "Fulgurisaltoridae"
+  ],
   "Fulgurisuga": [
     "Sidera",
     "Astrozoa",
     "Hirudiniformes",
     "Fulgurisugidae"
   ],
+  "Fulgurocanis": [
+    "Sidera",
+    "Astrozoa",
+    "Fulguriformes",
+    "Fulgurocanidae"
+  ],
+  "Fulgurotyrannus": [
+    "Sidera",
+    "Astrozoa",
+    "Fulguriformes",
+    "Fulgurotyrannidae"
+  ],
+  "Fumichelys": [
+    "Animalia",
+    "Amphibia",
+    "Urodela",
+    "Fumichelyidae"
+  ],
   "Fumixylon": [
     "Plantae",
     "Magnoliopsida",
     "Malvales",
     "Grongylaceae"
+  ],
+  "Funambulus": [
+    "Automata",
+    "Artificia",
+    "Ancilliformes",
+    "Funambulidae"
   ],
   "Fungilepus": [
     "Animalia",
@@ -1961,8 +2075,14 @@
     "Goblinoformes",
     "Furunculidae"
   ],
+  "Fusilis": [
+    "Automata",
+    "Artificia",
+    "Fusoriformes",
+    "Fusilidae"
+  ],
   "Fusor": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Fusoriformes",
     "Fusoridae"
@@ -2045,6 +2165,12 @@
     "Coleoptera",
     "Geotrupidae"
   ],
+  "Geranos": [
+    "Automata",
+    "Artificia",
+    "Geraniformes",
+    "Geranidae"
+  ],
   "Ghula": [
     "Necrota",
     "Revenantia",
@@ -2068,6 +2194,12 @@
     "Cryozoa",
     "Glaciformes",
     "Glaciidae"
+  ],
+  "Glacifragus": [
+    "Animae",
+    "Umbrae",
+    "Glaciales",
+    "Glacifragidae"
   ],
   "Glacina": [
     "Fae",
@@ -2098,6 +2230,12 @@
     "Gnetopsida",
     "Gnetales",
     "Gnetaceae"
+  ],
+  "Gnomus": [
+    "Fae",
+    "Sylvestria",
+    "Goblinoformes",
+    "Gnomidae"
   ],
   "Gobelinus": [
     "Fae",
@@ -2219,6 +2357,18 @@
     "Accipitriformes",
     "Accipitridae"
   ],
+  "Harpagocancer": [
+    "Animalia",
+    "Malacostraca",
+    "Decapoda",
+    "Harpagocancridae"
+  ],
+  "Harpagocarpus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Harpagocarpaceae"
+  ],
   "Hedera": [
     "Plantae",
     "Magnoliopsida",
@@ -2236,6 +2386,12 @@
     "Insecta",
     "Lepidoptera",
     "Nymphalidae"
+  ],
+  "Heliovenator": [
+    "Sidera",
+    "Astrozoa",
+    "Prismatiformes",
+    "Heliovenatoridae"
   ],
   "Helleborus": [
     "Plantae",
@@ -2320,6 +2476,18 @@
     "Liliopsida",
     "Poales",
     "Poaceae"
+  ],
+  "Horologapis": [
+    "Automata",
+    "Artificia",
+    "Horologiformes",
+    "Horologapidae"
+  ],
+  "Horologium": [
+    "Automata",
+    "Artificia",
+    "Horologiformes",
+    "Horologiidae"
   ],
   "Houstonia": [
     "Plantae",
@@ -2579,6 +2747,12 @@
     "Saxiformes",
     "Lapillidae"
   ],
+  "Laqueovitis": [
+    "Plantae",
+    "Magnoliopsida",
+    "Vitales",
+    "Laqueovitaceae"
+  ],
   "Larix": [
     "Plantae",
     "Pinopsida",
@@ -2668,6 +2842,12 @@
     "Gastropoda",
     "Stylommatophora",
     "Limacidae"
+  ],
+  "Limivorax": [
+    "Animalia",
+    "Amphibia",
+    "Anura",
+    "Limivoracidae"
   ],
   "Linum": [
     "Plantae",
@@ -2861,8 +3041,14 @@
     "Proteales",
     "Proteaceae"
   ],
+  "Machinaquila": [
+    "Automata",
+    "Artificia",
+    "Ornithopteriformes",
+    "Machinaquilidae"
+  ],
   "Machinula": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Volatiliformes",
     "Machinulidae"
@@ -2926,6 +3112,18 @@
     "Reptilia",
     "Testudines",
     "Emydidae"
+  ],
+  "Malleator": [
+    "Automata",
+    "Artificia",
+    "Fusoriformes",
+    "Malleatoridae"
+  ],
+  "Malleolus": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Malleolidae"
   ],
   "Malus": [
     "Plantae",
@@ -2999,6 +3197,12 @@
     "Galliformes",
     "Phasianidae"
   ],
+  "Mensor": [
+    "Automata",
+    "Artificia",
+    "Volatiliformes",
+    "Mensoridae"
+  ],
   "Mephitis": [
     "Animalia",
     "Mammalia",
@@ -3036,7 +3240,7 @@
     "Milleporidae"
   ],
   "Minaguardia": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Fusoriformes",
     "Minaguardiidae"
@@ -3299,6 +3503,12 @@
     "Mordaciformes",
     "Mordacidae"
   ],
+  "Nivilatens": [
+    "Animae",
+    "Umbrae",
+    "Glaciales",
+    "Nivilatentidae"
+  ],
   "Noctipenna": [
     "Necrota",
     "Revenantia",
@@ -3318,7 +3528,7 @@
     "Nosferatidae"
   ],
   "Notor": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Volatiliformes",
     "Notoridae"
@@ -3456,7 +3666,7 @@
     "Ornithorhynchidae"
   ],
   "Orrerium": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Astrariformes",
     "Orreriidae"
@@ -3472,6 +3682,12 @@
     "Liliopsida",
     "Poales",
     "Poaceae"
+  ],
+  "Oscillator": [
+    "Automata",
+    "Artificia",
+    "Horologiformes",
+    "Oscillatoridae"
   ],
   "Osmunda": [
     "Plantae",
@@ -3629,6 +3845,12 @@
     "Galliformes",
     "Phasianidae"
   ],
+  "Pediculus": [
+    "Animalia",
+    "Insecta",
+    "Psocodea",
+    "Pediculidae"
+  ],
   "Pelecanus": [
     "Animalia",
     "Aves",
@@ -3706,6 +3928,12 @@
     "Draconia",
     "Draconiformes",
     "Basiliscidae"
+  ],
+  "Petrovespa": [
+    "Animalia",
+    "Insecta",
+    "Hymenoptera",
+    "Petrovespidae"
   ],
   "Phagovacuus": [
     "Vacua",
@@ -3858,7 +4086,7 @@
     "Pixiidae"
   ],
   "Planetula": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Astrariformes",
     "Orreriidae"
@@ -3989,6 +4217,12 @@
     "Scleractinia",
     "Poritidae"
   ],
+  "Prismoceros": [
+    "Sidera",
+    "Astrozoa",
+    "Prismatiformes",
+    "Prismocerotidae"
+  ],
   "Procellavis": [
     "Animalia",
     "Aves",
@@ -4030,6 +4264,12 @@
     "Prototaxitomycetes",
     "Prototaxitales",
     "Prototaxitaceae"
+  ],
+  "Pruinula": [
+    "Animae",
+    "Umbrae",
+    "Glaciales",
+    "Pruinulidae"
   ],
   "Prunus": [
     "Plantae",
@@ -4139,6 +4379,12 @@
     "Pyrornithiformes",
     "Pyrornithidae"
   ],
+  "Pyrosaura": [
+    "Animalia",
+    "Amphibia",
+    "Urodela",
+    "Pyrosauridae"
+  ],
   "Pyrosoma": [
     "Animalia",
     "Thaliacea",
@@ -4156,6 +4402,12 @@
     "Magnoliopsida",
     "Fagales",
     "Fagaceae"
+  ],
+  "Radicipes": [
+    "Animalia",
+    "Mammalia",
+    "Eulipotyphla",
+    "Radicipedidae"
   ],
   "Radiobranchus": [
     "Animalia",
@@ -4265,6 +4517,12 @@
     "Rodentia",
     "Muridae"
   ],
+  "Rotarius": [
+    "Automata",
+    "Artificia",
+    "Horologiformes",
+    "Rotariidae"
+  ],
   "Rothschildia": [
     "Animalia",
     "Insecta",
@@ -4361,6 +4619,12 @@
     "Saxifragales",
     "Saxifragaceae"
   ],
+  "Scansordracus": [
+    "Animalia",
+    "Reptilia",
+    "Squamata",
+    "Scansordraconidae"
+  ],
   "Scarabaeus": [
     "Animalia",
     "Insecta",
@@ -4384,6 +4648,30 @@
     "Actinopterygii",
     "Scombriformes",
     "Scombridae"
+  ],
+  "Scoriachelys": [
+    "Sidera",
+    "Astrozoa",
+    "Scoriiformes",
+    "Scoriachelyidae"
+  ],
+  "Scoriapraedo": [
+    "Sidera",
+    "Astrozoa",
+    "Scoriiformes",
+    "Scoriapraedonidae"
+  ],
+  "Scoriasaltor": [
+    "Sidera",
+    "Astrozoa",
+    "Scoriiformes",
+    "Scoriasaltoridae"
+  ],
+  "Scoriola": [
+    "Automata",
+    "Artificia",
+    "Fusoriformes",
+    "Scoriolidae"
   ],
   "Scotoplanes": [
     "Animalia",
@@ -4571,6 +4859,12 @@
     "Advenae",
     "Speculatoridae"
   ],
+  "Speculipraedo": [
+    "Sidera",
+    "Astrozoa",
+    "Prismatiformes",
+    "Speculipraedonidae"
+  ],
   "Speluncambulus": [
     "Animalia",
     "Actinopterygii",
@@ -4607,11 +4901,23 @@
     "Carcharhiniformes",
     "Sphyrnidae"
   ],
+  "Spicilegus": [
+    "Animalia",
+    "Aves",
+    "Passeriformes",
+    "Spicilegidae"
+  ],
   "Spinacia": [
     "Plantae",
     "Magnoliopsida",
     "Caryophyllales",
     "Amaranthaceae"
+  ],
+  "Spinodorsum": [
+    "Animalia",
+    "Mammalia",
+    "Eulipotyphla",
+    "Spinodorsidae"
   ],
   "Spinosaurus": [
     "Animalia",
@@ -4709,6 +5015,12 @@
     "Alismatales",
     "Araceae"
   ],
+  "Stimulator": [
+    "Automata",
+    "Artificia",
+    "Ancilliformes",
+    "Stimulatoridae"
+  ],
   "Strelitzia": [
     "Plantae",
     "Liliopsida",
@@ -4726,6 +5038,12 @@
     "Magnoliopsida",
     "Lamiales",
     "Orobanchaceae"
+  ],
+  "Strix": [
+    "Animalia",
+    "Aves",
+    "Strigiformes",
+    "Strigidae"
   ],
   "Struthio": [
     "Animalia",
@@ -4806,7 +5124,7 @@
     "Cupressaceae"
   ],
   "Teletor": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Magnetiformes",
     "Teletoridae"
@@ -5021,6 +5339,12 @@
     "Liliales",
     "Liliaceae"
   ],
+  "Tumulicola": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Tumulicolidae"
+  ],
   "Turbispriggus": [
     "Fae",
     "Sylvestria",
@@ -5207,6 +5531,12 @@
     "Nymphaeales",
     "Nymphaeaceae"
   ],
+  "Vigilator": [
+    "Automata",
+    "Elaterata",
+    "Vigilatoriformes",
+    "Vigilatoridae"
+  ],
   "Viola": [
     "Plantae",
     "Magnoliopsida",
@@ -5224,6 +5554,12 @@
     "Arachnida",
     "Araneae",
     "Vitraraneidae"
+  ],
+  "Vitrodraco": [
+    "Sidera",
+    "Astrozoa",
+    "Scoriiformes",
+    "Vitrodraconidae"
   ],
   "Vivaradix": [
     "Plantae",

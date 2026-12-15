@@ -52,6 +52,76 @@ final class EconomySync {
         return rows.stream().map(g -> new Gone(id(g.get("town")), id(g.get("person")), String.valueOf(g.get("how")))).toList();
     }
 
+    /**
+     * A person's town day in the database ({@code econ_person}, #2324): the town it has them in, their five needs as
+     * its dawn settled them, and whether the bedroom they sleep in is their own.
+     */
+    record Day(UUID town, double food, double home, double work, double safety, double community, boolean ownRoom) {
+    }
+
+    /**
+     * The people whose town day the database runs, by id: those whose needs it has settled. A module from before #2324
+     * has no such columns, and a game that sent no {@code home} leaves them unknown (below zero): neither is here.
+     */
+    static Map<UUID, Day> days(List<Map<String, Object>> people) {
+        Map<UUID, Day> out = new HashMap<>();
+        for (Map<String, Object> p : people) {
+            if (share(p.get("need_food")) < 0) continue;
+            out.put(id(p.get("person")), new Day(id(p.get("town")), share(p.get("need_food")), share(p.get("need_home")),
+                    share(p.get("need_work")), share(p.get("need_safety")), share(p.get("need_community")),
+                    !"false".equalsIgnoreCase(String.valueOf(p.get("own_room")))));
+        }
+        return out;
+    }
+
+    /**
+     * Sets a town's people to the needs the database settled, and gives a grown child the bedroom its dawn gave them.
+     * True when the database runs this town's day (it had at least one of its people).
+     */
+    static boolean settle(Settlement s, Map<UUID, Day> days) {
+        boolean any = false;
+        for (Townsperson p : s.people) {
+            Day d = days.get(p.id);
+            if (d == null || !d.town().equals(s.id)) continue;
+            any = true;
+            p.needs.food = d.food();
+            p.needs.home = d.home();
+            p.needs.work = d.work();
+            p.needs.safety = d.safety();
+            p.needs.community = d.community();
+            if (d.ownRoom() && !p.ownsBedroom) {
+                p.ownsBedroom = true;
+                s.freeBedrooms = Math.max(0, s.freeBedrooms - 1);
+            }
+        }
+        return any;
+    }
+
+    /** Someone the database's dawn moved to a happier town ({@code econ_move}, #2324). */
+    record Moved(UUID person, UUID from, UUID to) {
+    }
+
+    /** The database's moves the game has yet to read, from its {@code econ_move} rows. */
+    static List<Moved> moved(List<Map<String, Object>> rows) {
+        return rows.stream().map(m -> new Moved(id(m.get("person")), id(m.get("from_town")), id(m.get("to_town")))).toList();
+    }
+
+    /**
+     * Moves a person's ledger entry to the town the database has them in, as a walked migration ends
+     * ({@code TownspersonEntity}'s arrival): their old bedroom and bed come free, and they take a bedroom of their own
+     * in the new town, to be valued at its next room survey. Empty when they are not in {@code from}.
+     */
+    static java.util.Optional<Townsperson> move(Settlement from, Settlement to, UUID person) {
+        java.util.Optional<Townsperson> p = from.remove(person);
+        p.ifPresent(t -> {
+            t.housed = false;
+            t.ownsBedroom = true;
+            to.people.add(t);
+            to.freeBedrooms = Math.max(0, to.freeBedrooms - 1);
+        });
+        return p;
+    }
+
     /** What changed in each town since its base, as `econ_sync` reads it; towns with no base or no change are left out. */
     static JsonObject deltas(Map<UUID, Figures> now, Map<UUID, Figures> base) {
         JsonObject out = new JsonObject();

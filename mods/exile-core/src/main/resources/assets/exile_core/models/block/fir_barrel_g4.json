@@ -1,8 +1,8 @@
 {
   "parent": "exile_core:block/pack_barrel_g4",
   "textures": {
-    "side": "exile_core:block/crate/fir_side",
-    "top": "exile_core:block/crate/fir_top",
+    "boards": "exile_core:block/store/fir_boards",
+    "staves": "exile_core:block/store/fir_staves",
     "fit": "exile_core:block/works/brass"
   }
 }

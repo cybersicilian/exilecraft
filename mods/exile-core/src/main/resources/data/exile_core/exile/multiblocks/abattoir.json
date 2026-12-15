@@ -52,6 +52,10 @@
     "I": "any"
   },
   "form": {
+    "model": "exile_core:formed/abattoir",
+    "body": {"scale": 1.6667, "at": [-24, 8, -24]},
+    "signature": {"part": "trolley", "model": "exile_core:formed/abattoir_trolley", "pivot": [-40, 29, -56], "axis": "x", "motion": "slide", "swing": 32, "scale": 1},
+    "dress": [{"model": "exile_core:formed/abattoir_carcasses", "when": ["working"]}, {"model": "exile_core:formed/abattoir_carcasses", "when": ["blocked"]}],
     "keep": [
       "B",
       "G"

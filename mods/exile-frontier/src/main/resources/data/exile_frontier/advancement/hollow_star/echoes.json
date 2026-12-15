@@ -1,0 +1,70 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_frontier:hollow_star_spawn_egg"
+    }
+  ],
+  "parent": "exile_frontier:hollow_star/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.echoes"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.echoes.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:remembered_fall",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:broken_chord",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:first_voice",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/hollow_star"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

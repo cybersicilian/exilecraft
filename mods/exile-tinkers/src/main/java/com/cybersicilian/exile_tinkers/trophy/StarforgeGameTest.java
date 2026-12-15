@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.trophy;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_tinkers.registry.TinkersItems;
+import com.cybersicilian.exile_tinkers.vise.StationWork;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import com.cybersicilian.exile_tinkers.vise.ViseBlockEntity;
 import java.util.List;
@@ -60,15 +61,34 @@ public final class StarforgeGameTest {
         helper.assertFalse(rangedTrophy.isEmpty(), "Gale Brass bow limb trophy builds");
         helper.assertFalse(magicTrophy.isEmpty(), "Choir Prism focus crystal trophy builds");
 
-        // Plain vise refuses laying a cross-archetype trophy part that has no slot on a sword.
+        // Plain vise refuses laying a cross-archetype trophy part that has no slot on a sword. The focus crystal is the
+        // part asked with: a bow limb of any material is an ingredient of Tinkers' Throwing (rerun pass 4, 2026-12-14:
+        // "taken by StationWork, station recipes [tconstruct:tools/modifiers/ability/throwing (input 0), ..."), and the
+        // vise lays any station recipe's ingredient (#2559), so the Gale Brass limb lies on a plain vise as a bow limb,
+        // not as a trophy. No station recipe lists a focus crystal.
         helper.assertTrue(vise.clamp(smith, sword), "vise clamps the sword");
-        helper.assertFalse(vise.lay(smith, rangedTrophy.copy()), "plain vise does not accept cross-archetype trophy");
+        helper.assertFalse(vise.lay(smith, magicTrophy.copy()), "plain vise does not accept cross-archetype trophy; taken by "
+                + Vise.fitter(vise.clamped(), magicTrophy).map(f -> f.getClass().getSimpleName()).orElse("no fitter")
+                + ", station recipes " + StationWork.takers(vise.clamped(), magicTrophy));
 
         // Upgrade the vise with the Archon's Starforge Plate.
         ItemStack plate = new ItemStack(TinkersItems.STARFORGE_PLATE.get());
         helper.assertTrue(vise.setStarforge(smith, plate), "Starforge Plate upgrades the vise");
         helper.assertTrue(plate.isEmpty(), "Starforge Plate is consumed on install");
         helper.assertTrue(vise.isStarforge(), "vise is now a Starforge");
+
+        // The Starforge takes all three Echo Cores, one from each Echo, before it lifts anything (#3454).
+        helper.assertFalse(vise.lit(), "a Starforge with no Echo Core works");
+        helper.assertFalse(vise.lay(smith, magicTrophy.copy()), "a Starforge with no Echo Core took a trophy; taken by "
+                + Vise.fitter(vise.clamped(), magicTrophy).map(f -> f.getClass().getSimpleName()).orElse("no fitter")
+                + ", station recipes " + StationWork.takers(vise.clamped(), magicTrophy));
+        ItemStack fall = new ItemStack(TinkersItems.ECHO_CORE_FALL.get());
+        helper.assertTrue(vise.setCore(smith, fall) && fall.isEmpty(), "the Fall's core is set and spent");
+        helper.assertFalse(vise.setCore(smith, new ItemStack(TinkersItems.ECHO_CORE_FALL.get())), "it took a second core of the Fall");
+        helper.assertTrue(vise.setCore(smith, new ItemStack(TinkersItems.ECHO_CORE_CHORD.get())), "the Chord's core is set");
+        helper.assertFalse(vise.lit(), "two cores lit the Starforge");
+        helper.assertTrue(vise.setCore(smith, new ItemStack(TinkersItems.ECHO_CORE_VOICE.get())), "the Voice's core is set");
+        helper.assertTrue(vise.lit() && vise.cores() == TinkersItems.ECHO_CORES, "three cores did not light the Starforge");
 
         // Without Echo Glass, the strike refuses cleanly and keeps the trophy laid.
         helper.assertTrue(vise.lay(smith, rangedTrophy.copy()), "Starforge accepts the ranged trophy on a melee sword");
@@ -106,6 +126,9 @@ public final class StarforgeGameTest {
         ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
         helper.assertTrue(vise.setStarforge(smith, new ItemStack(TinkersItems.STARFORGE_PLATE.get())),
                 "Starforge Plate upgrades the vise");
+        for (int core = 0; core < TinkersItems.ECHO_CORES; core++) {
+            helper.assertTrue(vise.setCore(smith, new ItemStack(TinkersItems.echoCore(core))), "Echo Core " + core + " is set");
+        }
 
         ItemStack sword = buildWoodenSword(helper);
         ItemStack meleeTrophy = TinkersParts.part(ResourceLocation.parse("tconstruct:hammer_head"), "exile_tinkers:tolling_bell");
@@ -118,6 +141,53 @@ public final class StarforgeGameTest {
         helper.assertTrue(ToolStack.from(vise.clamped()).getModifierLevel(TOLLING) == 0, "Tolling was not added to a melee sword");
         helper.assertFalse(StarforgeTransfer.isStarforged(vise.clamped()), "same-archetype refusal does not mark starforged");
         helper.assertTrue(countItem(smith, TinkersItems.ECHO_GLASS.get()) == 1, "no Echo Glass spent on same-archetype refusal");
+        helper.succeed();
+    }
+
+    /** #1175: a sword of trophy parts from three rungs is woken with an Echo Glass, and its echoes take turns. */
+    @GameTest(template = "empty")
+    public static void aToolOfThreeRungsWakesItsLineage(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("exile_frontier")) {
+            helper.succeed();
+            return;
+        }
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(helper.getLevel());
+        smith.getInventory().clearContent();
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Vise.VISE.get());
+        ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
+        helper.assertTrue(vise.setStarforge(smith, new ItemStack(TinkersItems.STARFORGE_PLATE.get())), "the vise is a Starforge");
+        for (int core = 0; core < TinkersItems.ECHO_CORES; core++) {
+            helper.assertTrue(vise.setCore(smith, new ItemStack(TinkersItems.echoCore(core))), "Echo Core " + core + " is set");
+        }
+
+        Item swordItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:sword"));
+        java.util.function.Function<List<String>, ItemStack> sword = mats -> ToolBuildHandler.buildItemFromMaterials(
+                (IModifiable) swordItem, new MaterialNBT(mats.stream()
+                        .map(m -> MaterialVariant.of(MaterialVariantId.parse(m))).toList()));
+        // rungs 1, 5 and 10; two parts of one rung and wood make only two
+        ItemStack two = sword.apply(List.of("exile_tinkers:tolling_bell", "exile_tinkers:gale_brass", "tconstruct:wood"));
+        ItemStack three = sword.apply(List.of("exile_tinkers:tolling_bell", "exile_tinkers:gale_brass", "exile_tinkers:choir_prism"));
+        helper.assertTrue(LineageTool.check(two).equals(java.util.Optional.of(LineageTool.Refusal.TOO_FEW_RUNGS)),
+                "two rungs are not a lineage");
+        helper.assertTrue(LineageTool.keepers(three).size() == 3 && LineageTool.check(three).isEmpty(),
+                "three rungs are, got " + LineageTool.keepers(three));
+
+        helper.assertTrue(vise.clamp(smith, three), "the Starforge clamps the sword");
+        helper.assertTrue(vise.lay(smith, new ItemStack(TinkersItems.ECHO_GLASS.get())), "an Echo Glass lies on it");
+        helper.assertTrue(vise.strike(smith), "a blow wakes the lineage");
+        ItemStack woken = vise.clamped();
+        helper.assertTrue(LineageTool.woken(woken), "the sword is woken");
+        helper.assertTrue(LineageTool.check(woken).equals(java.util.Optional.of(LineageTool.Refusal.ALREADY_WOKEN)),
+                "and can't be woken twice");
+
+        net.minecraft.world.entity.monster.Zombie foe = helper.spawnWithNoFreeWill(
+                net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        smith.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, woken);
+        LineageTool.echo(smith, woken, foe);
+        LineageTool.echo(smith, woken, foe);
+        helper.assertTrue(ToolStack.from(woken).getPersistentData().getInt(LineageTool.LINEAGE) == 2,
+                "each echo passes the turn to the next keeper");
         helper.succeed();
     }
 

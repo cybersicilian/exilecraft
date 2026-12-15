@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/segment_right",
+  "textures": {
+    "0": "exile_compat:block/track/thornwood/standard_track_thornwood",
+    "1": "exile_compat:block/track/thornwood/standard_track_mip_thornwood",
+    "particle": "exile_compat:block/track/thornwood/standard_track_crossing_thornwood"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

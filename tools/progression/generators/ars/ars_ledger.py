@@ -398,7 +398,7 @@ for w, n, drop in (("hunter", "Wilden Hunter", "wilden_horn"), ("stalker", "Wild
     r(f"mob:ars_nouveau:wilden_{w}", n, "mob", 3, "Wilden dens (Act 3)", "keep", mech="none", notes=f"Drops {drop}")
     r(drop, drop.replace("_", " ").title(), "item", 3, f"{n}s in wilden dens", "keep", mech="none")
 r("mob:ars_nouveau:wilden_boss", "Wilden Chimera", "boss", 5, "Ritual of wilden summon with a spike, horn and wing (Act 5 brazier)",
-  "loot", mech="datapack", notes="Loot: 6-10 gold coins, half the time a music disc. Bosses family: a core, trophy or Tinkers material")
+  "loot", mech="datapack", notes="Loot: 6-10 sapphire beads, half the time a music disc. Bosses family: a core, trophy or Tinkers material")
 r("wilden_tribute", "Wilden Tribute", "item", 5, "The Wilden Chimera", "keep", mech="none", notes="In the archmage book")
 for s in ("guardian", "hunter", "stalker"):
     r(f"structure:ars_nouveau:{s}_wilden_den", f"Wilden den ({s})", "structure", 3, "Overworld (structure set wilden_den_set)", "keep",

@@ -1,0 +1,14 @@
+{
+  "_comment": "The silver salt a shard bath takes to tune a shard to ice (#1123).",
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "chemlib:silver_dust",
+      "required": false
+    }
+  ]
+}

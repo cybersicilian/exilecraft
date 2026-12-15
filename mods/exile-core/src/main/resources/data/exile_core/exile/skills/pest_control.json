@@ -49,10 +49,26 @@
       "name": "Exterminator",
       "nodes": [
         {
+          "id": "bait",
+          "name": "Bait",
+          "text": "set cheese down and vermin come to it",
+          "level": 5,
+          "needs": "cheese",
+          "how": "Place cheese on the ground."
+        },
+        {
+          "id": "find_the_hole",
+          "name": "Find the Hole",
+          "text": "follow the droppings to a nest's way in",
+          "level": 10,
+          "needs": "",
+          "how": "Look at the floor in an infested room."
+        },
+        {
           "id": "swatter",
           "name": "Swatter",
           "text": "a book or paper in hand kills vermin in one swat",
-          "level": 5,
+          "level": 15,
           "needs": "a book or paper",
           "how": "Hit vermin with a book or paper to kill it in one swat."
         },

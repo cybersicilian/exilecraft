@@ -1,0 +1,77 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_compat:bronze_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:bronze_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:cast_iron_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:cast_iron_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:gold_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:gold_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:iron_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:iron_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:lead_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:lead_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:silver_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:silver_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:steel_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:steel_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:tin_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:tin_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:zinc_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:zinc_grab_rails",
+      "required": false
+    }
+  ]
+}

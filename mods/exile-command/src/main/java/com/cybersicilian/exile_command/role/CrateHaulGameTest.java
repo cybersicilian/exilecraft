@@ -27,7 +27,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * stores, and tops up an in crate to a stack of its lid sample from them. The hauler is a farmer (farmers haul) with
  * no home, so the stores it uses are the ones round the town's centre. With a stockpile district painted (#2447) the
  * goods go to the yard first: into the containers at its middle, or a barrel the hauler takes from the stores and sets
- * down there. (Woodlot logs reach the yard the same way once D2's woodcutters fill out crates.) An in crate against a
+ * down there. (Items only: a barrel refuses placeable blocks, so woodlot logs go on past the yard's barrels to a roped
+ * stockpile; the tests carry charcoal.) An in crate against a
  * station is stocked with what the station's next step is short of, every input of a multi-input order and one
  * batch's worth only (#2809).
  */
@@ -91,10 +92,13 @@ public final class CrateHaulGameTest {
         h.setBlock(new BlockPos(9, 1, 1), Blocks.BARREL);
         BarrelBlockEntity pile = (BarrelBlockEntity) h.getBlockEntity(new BlockPos(9, 1, 1));
         WorkCrateBlockEntity out = crate(h, WorkMark.OUT);
-        out.worker().setStackInSlot(0, new ItemStack(Items.OAK_LOG, 8));
+        // Charcoal, not logs: a barrel is an item store and refuses placeable blocks (Exile Core's chest rule,
+        // StorageRules), so logs carried to a yard never go into its barrels; they go on to a roped stockpile.
+        out.worker().setStackInSlot(0, new ItemStack(Items.CHARCOAL, 8));
         h.succeedWhen(() -> {
-            h.assertTrue(count(pile, Items.OAK_LOG) == 8, "the logs should be in the stockpile's barrel, has " + count(pile, Items.OAK_LOG));
-            h.assertTrue(count(stores, Items.OAK_LOG) == 0, "the stores should not have the logs");
+            h.assertTrue(count(pile, Items.CHARCOAL) == 8, "the charcoal should be in the stockpile's barrel, has " + count(pile, Items.CHARCOAL)
+                    + " (the stores have " + count(stores, Items.CHARCOAL) + ", the out crate " + count(out, Items.CHARCOAL) + ")");
+            h.assertTrue(count(stores, Items.CHARCOAL) == 0, "the stores should not have the charcoal");
         });
     }
 
@@ -103,11 +107,12 @@ public final class CrateHaulGameTest {
         BarrelBlockEntity stores = town(h, "Barrelby", new ItemStack(Items.BARREL, 2));
         yard(h);
         WorkCrateBlockEntity out = crate(h, WorkMark.OUT);
-        out.worker().setStackInSlot(0, new ItemStack(Items.OAK_LOG, 8));
+        out.worker().setStackInSlot(0, new ItemStack(Items.CHARCOAL, 8));   // an item: a barrel refuses logs (the chest rule)
         h.succeedWhen(() -> {
             h.assertBlockPresent(Blocks.BARREL, new BlockPos(9, 1, 1));
             BarrelBlockEntity pile = (BarrelBlockEntity) h.getBlockEntity(new BlockPos(9, 1, 1));
-            h.assertTrue(count(pile, Items.OAK_LOG) == 8, "the set-down barrel should hold the logs, has " + count(pile, Items.OAK_LOG));
+            h.assertTrue(count(pile, Items.CHARCOAL) == 8, "the set-down barrel should hold the charcoal, has " + count(pile, Items.CHARCOAL)
+                    + " (the stores have " + count(stores, Items.CHARCOAL) + ", the out crate " + count(out, Items.CHARCOAL) + ")");
             h.assertTrue(count(stores, Items.BARREL) == 1, "one barrel should have come out of the stores");
         });
     }

@@ -143,8 +143,8 @@ takes off up to 40% and multiplies with worn pips. Foes' fire, spells and shocks
 - **Unlocks:** 20 Bent Knees: you can drop a block farther before it hurts. 45 Step Up: at a sprint you step up whole
   blocks. 70 Hang Time: at a sprint you fall slower. 99 High Jump: crouch still for a second and your next jump goes twice
   as high.
-- **Branch, Air Time:** 15 Hop To It (jumping costs no stamina) · 30 Ledge Vault (jump at a ledge and you pull yourself
-  onto it) · 50 Bounce (land on a foe and you bounce off it) · 70 Wall Kick (jump off a wall you face) · 90 Pounce (jump
+- **Branch, Air Time:** 15 Hop To It (jumping costs no stamina) · 30 Ledge Vault (a jump that meets a ledge carries you
+  straight over its lip, with no hang) · 50 Bounce (land on a foe and you bounce off it) · 70 Wall Kick (at the top of a jump against a wall, kick once more straight up it) · 90 Pounce (jump
   onto a foe from above and it's knocked down).
 - **Bonus:** +15% jump height.
 

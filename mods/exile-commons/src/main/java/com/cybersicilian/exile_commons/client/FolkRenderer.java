@@ -7,6 +7,7 @@ import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.character.client.LookKitLoader;
 import com.cybersicilian.exile_core.character.client.SpeciesBody;
+import com.cybersicilian.exile_core.forms.client.VampireLook;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -75,8 +76,8 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
      * A person's look as drawn: its texture layers, its parts' shapes, those and its garments' as one list to cut each
      * other by (LookKit.around), and its build: the species' own times its physique.
      */
-    record Dressed(LookKit kit, Looks looks, Looks.Who who, Looks.Look look, Layers layers, List<LookKit.Worn> shapes,
-                   List<LookKit.Worn> worn, Build build) {}
+    record Dressed(LookKit kit, Looks looks, Looks.Who who, String affliction, Looks.Look look, Layers layers,
+                   List<LookKit.Worn> shapes, List<LookKit.Worn> worn, Build build) {}
 
     /**
      * The person's look. Asked every frame and the same until their trade or town changes, so the last answer is kept
@@ -89,12 +90,16 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         Looks looks = LooksLoader.current();
         Looks.Who who = new Looks.Who(w.lookSeed(), w.slender(), e.isBaby(), w.species(), w.person(), w.outfit(), w.village());
         Dressed last = dressed.get(e);
-        if (last != null && last.kit == kit && last.looks == looks && last.who.equals(who)) return last;
+        String affliction = w.affliction();
+        if (last != null && last.kit == kit && last.looks == looks && last.who.equals(who) && last.affliction.equals(affliction)) return last;
         Looks.Look look = look(looks.pick(kit, who));
+        boolean vampire = Wearer.VAMPIRE.equals(affliction);   // drawn as a vampire player is (#3059)
+        if (vampire) look = new Looks.Look(VampireLook.pale(kit, look.body()), look.wears());
         List<LookKit.Worn> shapes = kit.shapes(look.body());
         List<LookKit.Worn> worn = Stream.concat(shapes.stream(), look.wears().stream().map(g -> LookKit.garment(g.shape()))).toList();
-        Dressed now = new Dressed(kit, looks, who, look, kit.layers(look.body()).orElseGet(() -> new Layers("", List.of())),
-                shapes, worn, kit.build(w.species(), look.body()));
+        Layers layers = kit.layers(look.body()).orElseGet(() -> new Layers("", List.of()));
+        if (vampire && !layers.base().isEmpty()) layers = VampireLook.marked(kit, layers);
+        Dressed now = new Dressed(kit, looks, who, affliction, look, layers, shapes, worn, kit.build(w.species(), look.body()));
         dressed.put(e, now);
         return now;
     }

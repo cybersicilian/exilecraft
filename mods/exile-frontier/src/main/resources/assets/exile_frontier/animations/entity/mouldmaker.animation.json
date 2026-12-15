@@ -1,0 +1,155 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.mouldmaker.idle": {
+   "animation_length": 4.0,
+   "bones": {
+    "head": {
+     "rotation": {
+      "0": [
+       0,
+       5,
+       0
+      ],
+      "2": [
+       0,
+       -5,
+       0
+      ],
+      "4": [
+       0,
+       5,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.mouldmaker.walk": {
+   "animation_length": 1.2,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       12,
+       0,
+       0
+      ],
+      "0.6": [
+       -12,
+       0,
+       0
+      ],
+      "1.2": [
+       12,
+       0,
+       0
+      ]
+     }
+    },
+    "arms": {
+     "rotation": {
+      "0": [
+       -8,
+       0,
+       0
+      ],
+      "0.6": [
+       8,
+       0,
+       0
+      ],
+      "1.2": [
+       -8,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.mouldmaker.pack": {
+   "animation_length": 4.0,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.6": [
+       35,
+       0,
+       0
+      ],
+      "4": [
+       35,
+       0,
+       0
+      ]
+     }
+    },
+    "mould": {
+     "position": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.6": [
+       0,
+       -3,
+       0
+      ],
+      "4": [
+       0,
+       -3,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.mouldmaker.stand": {
+   "animation_length": 0.6,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0": [
+       35,
+       0,
+       0
+      ],
+      "0.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "arms": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": [
+       -120,
+       0,
+       0
+      ],
+      "0.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

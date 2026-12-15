@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.realm.toll;
 
 import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
+import com.cybersicilian.exile.rules.crime.TaxRules;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.trade.TollPost;
 import com.cybersicilian.exile_commons.world.SettlementData;
@@ -80,17 +81,26 @@ final class TollDodge {
         if (law == TollPostBlock.Law.TOLLED && CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) return false;
         if (law == TollPostBlock.Law.SHUT && CoreFactionHooks.has(p, CoreFactionHooks.COUNCIL_CHANCELLOR)) return false;
         UUID who = Characters.id(p);
+        BorderDodge.cleared(who, level.getGameTime());   // the post judges this crossing; the border asks nothing more
         if (law == TollPostBlock.Law.TOLLED && post.passes.getOrDefault(who, 0L) > level.getGameTime()) return false;
         Optional<SettlementData.Town> keeper = TollGate.keeper(post, level, way);
         if (keeper.isEmpty()) return false;   // no town of the entered land to tell
         long weight = TollPost.dodged(TollGate.load(p, keeper), post.share(way), law == TollPostBlock.Law.SHUT);
+        return fraud(level, p, new LandId(way == 0 ? post.aheadLand : post.behindLand), keeper.get(), weight);
+    }
+
+    /**
+     * A toll of {@code weight} dodged on the way into {@code entered}, at a post or off the road ({@link BorderDodge}):
+     * it trains Tax Evasion, and is fraud against {@code keeper}, the town that keeps the toll, when one of the entered
+     * realm's people sees it. True when it was seen, and so reported.
+     */
+    static boolean fraud(ServerLevel level, ServerPlayer p, LandId entered, SettlementData.Town keeper, long weight) {
         if (weight <= 0) return false;   // empty-handed, or a free way
-        NicheActs.credit(p, EVADE_TOLL, null, (int) Math.min(8, Math.max(1, weight / 100)));
-        LandId entered = new LandId(way == 0 ? post.aheadLand : post.behindLand);
+        NicheActs.credit(p, EVADE_TOLL, null, TaxRules.level(weight));
         List<UUID> seenBy = ofRealm(level.getServer(), entered, ExileServices.sight().witnesses(level, p, WITNESS_RADIUS));
         if (seenBy.isEmpty()) return false;   // unseen: nothing
         ExileServices.crimes().report(level, p.blockPosition(),
-                Crime.of(CrimeKind.FRAUD, who, keeper.get().settlement.id, weight), seenBy);
+                Crime.of(CrimeKind.FRAUD, Characters.id(p), keeper.settlement.id, weight), seenBy);
         return true;
     }
 

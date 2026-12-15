@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/teleport",
+  "textures": {
+    "1": "exile_compat:block/track/thornwood/portal_track_thornwood",
+    "2": "exile_compat:block/track/thornwood/portal_track_mip_thornwood",
+    "3": "exile_compat:block/track/thornwood/standard_track_thornwood",
+    "particle": "exile_compat:block/track/thornwood/standard_track_crossing_thornwood"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

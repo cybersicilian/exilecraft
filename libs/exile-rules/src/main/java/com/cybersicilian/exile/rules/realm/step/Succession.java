@@ -147,16 +147,7 @@ final class Succession {
             x.emit(new HoldingChangedHands(x.head(Ctx.sal(40, h.rank()), seat, dead, h.id().v()), h.id(),
                     liegeHolder, h.liege(), 0, h.titheRatePermille(), 60, Why.LIEGE_TOOK));
         } else if (h.rank() == Rank.BARONY) {
-            Culture cu = ix.culture(h.culture());
-            String key = cu.names().houseKey(x.pick(h.id().v(), 3, 1 << 16), houseKeys(x));
-            House house = new House(new HouseId(x.newId()), cu.id(), key,
-                    Double.doubleToLongBits(x.roll(h.id().v(), 4)), false, x.turn, 0);
-            Person.Sex sex = x.roll(h.id().v(), 5) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
-            PersonId fid = new PersonId(x.newId());
-            Person founder = new Person(fid, house.id(), x.name(cu, house.id(), fid.v(), List.of()).given(), 1,
-                    x.turn - x.t.adultTurns() - x.pick(h.id().v(), 6, 40), 0, sex, Optional.empty(), Optional.empty(),
-                    Optional.empty(), EnumSet.of(Vitals.rolled(x, cu, h.id().v())), List.of(), Optional.empty());
-            x.emit(new HouseRaised(x.head(40, seat, house.id().v(), founder.id().v()), house, founder));
+            Person founder = raise(x, h, seat);
             x.emit(new HoldingChangedHands(x.head(Ctx.sal(40, h.rank()), seat, founder.id().v(), h.id().v()),
                     h.id(), Optional.of(founder.id()), h.liege().filter(l -> !gone.contains(l.v())), h.opinion(),
                     h.titheRatePermille(), 40, Why.ESCHEAT));
@@ -170,6 +161,41 @@ final class Succession {
                     .ifPresent(s -> x.claim(s.house(), h.id(), Claim.Kind.MARRIAGE, 1, x.events()
                             .get(x.events().size() - 1).cause()));
         }
+    }
+
+    /**
+     * A reeve's family is raised to a house for the barony {@code h}: the founder, a spouse and a child, so the house
+     * does not end with its founder (#1562). The caller hands the barony over.
+     */
+    static Person raise(Ctx x, Holding h, LandId seat) {
+        Index ix = x.ix;
+        Culture cu = ix.culture(h.culture());
+        String key = cu.names().houseKey(x.pick(h.id().v(), 3, 1 << 16), houseKeys(x));
+        House house = new House(new HouseId(x.newId()), cu.id(), key,
+                Double.doubleToLongBits(x.roll(h.id().v(), 4)), false, x.turn, 0);
+        Person.Sex sex = x.roll(h.id().v(), 5) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
+        PersonId fid = new PersonId(x.newId());
+        // A reeve comes with a family (#1562): a lone founder's house ended within a generation more often than not.
+        PersonId sid = new PersonId(x.newId());
+        PersonId cid = new PersonId(x.newId());
+        Person founder = new Person(fid, house.id(), x.name(cu, house.id(), fid.v(), List.of()).given(), 1,
+                x.turn - x.t.adultTurns() - x.pick(h.id().v(), 6, 40), 0, sex, Optional.empty(), Optional.empty(),
+                Optional.of(sid), EnumSet.of(Vitals.rolled(x, cu, h.id().v())), List.of(), Optional.empty());
+        boolean wife = sex == Person.Sex.MALE;
+        Person spouse = new Person(sid, house.id(), x.name(cu, house.id(), sid.v(), List.of()).given(), 1,
+                x.turn - x.t.adultTurns() - x.pick(sid.v(), 6, 40), 0, wife ? Person.Sex.FEMALE : Person.Sex.MALE,
+                Optional.empty(), Optional.empty(), Optional.of(fid), EnumSet.of(Vitals.rolled(x, cu, sid.v())),
+                List.of(), Optional.empty());
+        Person child = new Person(cid, house.id(), x.name(cu, house.id(), cid.v(), List.of()).given(), 1,
+                x.turn - 4 - x.pick(cid.v(), 6, 40), 0,
+                x.roll(cid.v(), 5) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE,
+                Optional.of(wife ? sid : fid), Optional.of(wife ? fid : sid), Optional.empty(),
+                EnumSet.of(Vitals.rolled(x, cu, cid.v())), List.of(), Optional.empty());
+        x.emit(new HouseRaised(x.head(40, seat, house.id().v(), founder.id().v()), house, founder));
+        x.emit(new PersonBorn(x.head(5, seat, sid.v(), house.id().v()), spouse));
+        x.emit(new PersonBorn(x.head(5, seat, cid.v(), spouse.sex() == Person.Sex.FEMALE ? sid.v() : fid.v(),
+                spouse.sex() == Person.Sex.FEMALE ? fid.v() : sid.v()), child));
+        return founder;
     }
 
     /** Every house name in use, ended houses and those raised earlier this step included. */

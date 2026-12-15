@@ -5,7 +5,9 @@ import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.growth.VillageGrowth;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.SplittableRandom;
 import java.util.function.Function;
@@ -83,6 +85,51 @@ public final class TownPlan {
         };
     }
 
+    /**
+     * {@code ground} read once a column (#3439, #3457): a layout tries each building at up to a few hundred places, and
+     * the tries overlap, so the same column's height and water were read (two noise reads each at generation) again
+     * and again. The memo lives for one layout; ground that is already a memo is returned as it is.
+     */
+    static Ground memo(Ground ground) {
+        if (ground instanceof Memo) return ground;
+        return new Memo(ground);
+    }
+
+    private static final class Memo implements Ground {
+        private final Ground ground;
+        private final Map<Long, Integer> surface = new HashMap<>();
+        private final Map<Long, Boolean> wet = new HashMap<>();
+        private final Map<Long, Integer> roof = new HashMap<>();
+
+        Memo(Ground ground) {
+            this.ground = ground;
+        }
+
+        private static long key(int x, int z) {
+            return ((long) x << 32) | (z & 0xFFFFFFFFL);
+        }
+
+        @Override
+        public int surface(int x, int z) {
+            return surface.computeIfAbsent(key(x, z), k -> ground.surface(x, z));
+        }
+
+        @Override
+        public boolean wet(int x, int z) {
+            return wet.computeIfAbsent(key(x, z), k -> ground.wet(x, z));
+        }
+
+        @Override
+        public int roof(int x, int z) {
+            return roof.computeIfAbsent(key(x, z), k -> ground.roof(x, z));
+        }
+
+        @Override
+        public int shore() {
+            return ground.shore();
+        }
+    }
+
     /** One building laid out: its blueprint, variant, first stage, where its footprint starts and its turn. */
     public record Lot(ResourceLocation blueprint, String variant, Blueprint.Stage stage, BlockPos origin, Rotation rotation,
                       VillageGrowth.Tier tier) {
@@ -128,7 +175,8 @@ public final class TownPlan {
      * the start gives up there.
      */
     public static Plan layout(Blueprints.Layout layout, Settlements.Size size, int x, int z, int act, long seed,
-                              Function<String, Optional<Blueprint>> lookup, Ground ground) {
+                              Function<String, Optional<Blueprint>> lookup, Ground given) {
+        Ground ground = memo(given); // each column's height and water read once for the whole layout
         SplittableRandom rng = new SplittableRandom(seed);
         List<VillageGrowth.Slot> chosen = choose(layout.growth(), size, rng, lookup);
         if (chosen.isEmpty()) return Plan.NONE;
@@ -447,7 +495,6 @@ public final class TownPlan {
      * or empty when they rise and fall more than {@link Sites#MAX_LEVEL} or the footprint is not {@link #dry}.
      */
     static Optional<Integer> level(Sites.Rect r, Ground ground) {
-        if (!dry(r, ground, 2)) return Optional.empty();
         int[] heights = new int[SAMPLES * SAMPLES];
         int n = 0, lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
         for (int i = 0; i < SAMPLES; i++) {
@@ -462,6 +509,8 @@ public final class TownPlan {
                 heights[n++] = y;
             }
         }
+        // The dry check last: it reads a hundred-odd columns, and on hills most tries fail the nine samples above first.
+        if (!dry(r, ground, 2)) return Optional.empty();
         Arrays.sort(heights, 0, n);
         return Optional.of(heights[n / 2]);
     }

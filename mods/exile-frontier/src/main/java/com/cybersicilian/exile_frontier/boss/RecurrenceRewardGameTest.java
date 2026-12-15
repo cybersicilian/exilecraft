@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -12,7 +14,10 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** GameTests verifying the Recurrence's Infinity Ingot win reward drop (#3246). */
+/**
+ * GameTests verifying the Recurrence's Infinity Ingot win reward drop (#3246), and the Starseed that starts a run at
+ * the Stellar Cannon (#1114): what refuses it, and that a run lost short of its last rung hands it back.
+ */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class RecurrenceRewardGameTest {
@@ -34,6 +39,33 @@ public final class RecurrenceRewardGameTest {
                 "dropped item matches expected reward id");
         h.assertTrue(entity.isInvulnerable(), "reward item is invulnerable to lightning and fire");
         h.assertTrue(entity.isCurrentlyGlowing(), "reward item glows so the group cannot miss it");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theStarseedWaitsOnTheArchonAWokenEmptyChargerAndAQuietRecurrence(GameTestHelper h) {
+        h.assertTrue(Recurrence.seedRefusal(false, true, false, false).equals(Optional.of(Why.TIME)),
+                "before the Archon's Key sets the pods it is not yet time");
+        h.assertTrue(Recurrence.seedRefusal(true, false, false, false).equals(Optional.of(Why.MISSING)),
+                "a dormant charger wants star matter first");
+        h.assertTrue(Recurrence.seedRefusal(true, true, true, false).equals(Optional.of(Why.FULL)),
+                "a charger holding a key is full");
+        h.assertTrue(Recurrence.seedRefusal(true, true, false, true).equals(Optional.of(Why.BUSY)),
+                "one Recurrence at a time");
+        h.assertTrue(Recurrence.seedRefusal(true, true, false, false).isEmpty(),
+                "once the pods are set, a woken empty charger takes it");
+        h.assertTrue(!Recurrence.isStarseed(net.minecraft.world.item.ItemStack.EMPTY), "an empty hand holds no Starseed");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theSeededArenaIsOnTheKneelingRingEastOfTheBore(GameTestHelper h) {
+        BlockPos axis = h.absolutePos(new BlockPos(0, 2, 0));
+        BlockPos spot = Recurrence.ringSpot(h.getLevel(), axis.getX(), axis.getZ());
+        h.assertTrue(spot.getX() - axis.getX() == Recurrence.KNEELING_RING && spot.getZ() == axis.getZ(),
+                "due east of the axis, at the middle of the Kneeling Ring, got " + spot);
+        h.assertTrue(h.getLevel().getBlockState(spot).isAir() || !h.getLevel().getBlockState(spot).blocksMotion(),
+                "the arena's spot is the first free block over the ground there");
         h.succeed();
     }
 }

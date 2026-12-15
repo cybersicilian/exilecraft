@@ -1,5 +1,5 @@
 {
-  "_comment": "Worn armour that cuts smoke and mining-dust exposure (exile/exposure). Create's diving helmets carry their own air (#80). Create Big Cannons' gas mask counts while it is in the pack; its cut waits on the Tinkers respirator modifier (#935).",
+  "_comment": "Worn armour that cuts smoke and mining-dust exposure (exile/exposure). Create's diving helmets carry their own air (#80). A Tinkers helmet with the respirator modifier counts through SicknessSources.shielding (exile_tinkers modifier/Respirator, #935). Create Big Cannons' gas mask counts while it is in the pack; its cut waits on the modifier being seen to keep out CBC's own gas.",
   "replace": false,
   "values": [
     { "id": "create:copper_diving_helmet", "required": false },

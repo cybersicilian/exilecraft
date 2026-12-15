@@ -228,6 +228,8 @@ pub enum OrderKind {
     Abduct,
     /// Follows up a sign: the target is a plot on the house that has signed, brought to light (#2315).
     Expose,
+    /// Asks a bordering realm for a trade pact; the target is its top holding (#1916).
+    Treat,
 }
 
 /// A company as the game has it this season (docs/companies.md, docs/plans/ck3-layer.md): its key, the land its seat
@@ -274,6 +276,40 @@ pub struct PlayerOrder {
     pub target: i32,
 }
 
+/// What players did in an undertaking, as the realm reads it the next season (#1662, #3135); the twin of the Java
+/// `PlayerDeed`. `Slain`: `subject` a person, who dies by the sword. `Returned`: `subject` an artifact, home to the
+/// house `other`. `Kept`: `subject` an artifact, to the player house `other` or out of every hand (`NO_OTHER`).
+/// `Laid`: `subject` an artifact, laid to rest in the land `other`. `Backed`: `subject` a house whose claim on the
+/// holding `other` gains a degree. A deed whose subject is gone by the season it is read does nothing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct PlayerDeed {
+    pub kind: DeedKind,
+    pub subject: i32,
+    pub other: i32,
+}
+
+/// No other party to a deed.
+pub const NO_OTHER: i32 = -1;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum DeedKind {
+    Slain,
+    Returned,
+    Kept,
+    Laid,
+    Backed,
+}
+
+/// A gift given since the last turn (#1918): coin, or goods at their worth in copper, from the house `from` to the
+/// seat of the house `to`. The game has moved the coin already; the realm reads it the next season as goodwill.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct Gift {
+    pub from: HouseId,
+    pub to: HouseId,
+    pub copper: i64,
+}
+
 /// Lists are sorted by id. The lands never change, so worlds share them.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct WorldView {
@@ -286,13 +322,20 @@ pub struct WorldView {
     /// Players' companies; left off the wire while empty, as the Java does.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub companies: Vec<CompanyView>,
+    /// Players' deeds since the last turn, by kind, subject and other; left off the wire while empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub deeds: Vec<PlayerDeed>,
+    /// Gifts between houses since the last turn, in order; left off the wire while empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub gifts: Vec<Gift>,
 }
 
 impl WorldView {
-    /// Next season's world: new towns and ties, the same companies, and nothing fought, fallen or ordered yet.
+    /// Next season's world: new towns and ties, the same companies, and nothing fought, fallen, ordered, done or given yet.
     pub fn with_towns(&self, towns: Vec<TownView>, ties: Vec<TieView>) -> WorldView {
         let companies = self.companies.clone();
-        WorldView { lands: self.lands.clone(), towns, ties, fought: vec![], shocks: vec![], orders: vec![], companies }
+        let (fought, shocks, orders, gifts) = (vec![], vec![], vec![], vec![]);
+        WorldView { lands: self.lands.clone(), towns, ties, fought, shocks, orders, companies, deeds: vec![], gifts }
     }
 
     /// Refuses a world the rules cannot run on.

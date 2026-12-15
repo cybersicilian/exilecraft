@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/cypress_side",
     "top": "exile_core:block/crate/cypress_top",
+    "boards": "exile_core:block/store/cypress_boards",
     "fit": "minecraft:block/iron_block"
   }
 }

@@ -82,6 +82,10 @@ public final class DelveBuilder {
     private final long seed;
     /** Floor cells kept clear: the entrance, every content's cell, and the doorways. */
     private final Set<Cell> reserved = new HashSet<>();
+    /** While a plot grows (#2328): the rooms and corridor floor cells that stood before, and whether they are spared. */
+    private final List<Box> stood = new ArrayList<>();
+    private final Set<Cell> walked = new HashSet<>();
+    private boolean sparing;
 
     private DelveBuilder(ServerLevel level, BlockPos origin, DelvePlanned planned, DelveLayout layout) {
         this.level = level;
@@ -97,6 +101,48 @@ public final class DelveBuilder {
     /** Lays the delve {@code planned} into the plot whose (0, 0, 0) is {@code origin}, cells as {@code layout} gives. */
     public static void build(ServerLevel level, BlockPos origin, DelvePlanned planned, DelveLayout layout) {
         new DelveBuilder(level, origin, planned, layout).run();
+    }
+
+    /**
+     * Brings a built plot up to a plan that grew (#2328, {@code DelveChange.Kind.GREW}): lays only the rooms in
+     * {@code rooms} (ids in the new plan) with the corridors that reach them, and stands only {@code added} at their
+     * cells. Nothing is set inside a room or corridor that was already there, so what players took stays taken and
+     * what they left stays where it lies.
+     */
+    public static void grow(ServerLevel level, BlockPos origin, DelvePlanned planned, DelveLayout layout,
+                            Set<Integer> rooms, List<Thing> added) {
+        new DelveBuilder(level, origin, planned, layout).runGrown(rooms, added);
+    }
+
+    private void runGrown(Set<Integer> rooms, List<Thing> added) {
+        List<Box> boxes = layout.rooms().stream().filter(b -> rooms.contains(b.room())).toList();
+        List<Corridor> ways = layout.corridors().stream()
+                .filter(c -> rooms.contains(c.from()) || rooms.contains(c.to())).toList();
+        List<Thing> things = new ArrayList<>(added);
+        for (Thing t : layout.things()) if (rooms.contains(t.room()) && !things.contains(t)) things.add(t);
+        for (Box b : layout.rooms()) if (!rooms.contains(b.room())) stood.add(b);
+        for (Corridor c : layout.corridors()) if (!ways.contains(c)) walked.addAll(c.path());
+        reserve();
+        sparing = true;
+        for (Box b : boxes) roomShell(b);
+        for (Corridor c : ways) corridorShell(c);
+        for (Box b : boxes) carve(b);
+        for (Corridor c : ways) carve(c);
+        for (Corridor c : ways) stairs(c);
+        for (Corridor c : ways) doors(c);
+        for (Box b : boxes) dress(b);
+        for (Thing t : things) if (rooms.contains(t.room())) scar(t);
+        for (Box b : boxes) light(b);
+        sparing = false;
+        for (Thing t : things) place(t);
+    }
+
+    /** True for a cell of a room or corridor that stood before this growth: left as it is while {@link #sparing}. */
+    private boolean spared(int x, int y, int z) {
+        if (!sparing) return false;
+        Cell c = new Cell(x, y, z);
+        for (Box b : stood) if (b.contains(c)) return true;
+        return walked.contains(c) || walked.contains(new Cell(x, y - 1, z));
     }
 
     private void run() {
@@ -717,12 +763,12 @@ public final class DelveBuilder {
     }
 
     private boolean set(int x, int y, int z, BlockState state) {
-        if (!inPlot(x, y, z)) return false;
+        if (!inPlot(x, y, z) || spared(x, y, z)) return false;
         return level.setBlock(pos(x, y, z), state, FLAGS) || level.getBlockState(pos(x, y, z)) == state;
     }
 
     private void air(int x, int y, int z) {
-        if (!inPlot(x, y, z)) return;
+        if (!inPlot(x, y, z) || spared(x, y, z)) return;
         BlockPos p = pos(x, y, z);
         if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), FLAGS);
     }

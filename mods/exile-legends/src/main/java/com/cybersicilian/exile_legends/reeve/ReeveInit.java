@@ -38,6 +38,15 @@ public final class ReeveInit {
         TownEvents.register(ReeveHooks.INSTANCE);
         TownEvents.register(Bounties.INSTANCE);   // rare-creature bounties (#1177)
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Bounties::onDeath);
+        TownEvents.register(Posters.INSTANCE);   // wanted posters' retainers (#1501)
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, Posters::onAsk);   // Ask Around, before a townsperson's own talk
+        BringIn.init();   // Bring Them In: a beaten leader roped and walked to the watch
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Posters::onTick);   // Wanted: a poster's leader on the compass
+        // Great hunts (#1472): their data, the quarry spawned as its hunter nears, the purse on its death.
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(GreatHunts.INSTANCE));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GreatHunts::onTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GreatHunts::onDeath);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(NoticePayloads.View.TYPE, NoticePayloads.View.CODEC, (m, ctx) -> ctx.enqueueWork(
                         () -> com.cybersicilian.exile_legends.reeve.client.NoticeClient.open(m)))

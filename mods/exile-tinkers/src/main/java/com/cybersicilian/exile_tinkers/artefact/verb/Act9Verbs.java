@@ -92,7 +92,7 @@ final class Act9Verbs {
     static final ModifierId WAITING_ARROW = ArtefactVerbs.marker("waiting_arrow");
     static final ModifierId REGOLITH_DOME = ArtefactVerbs.marker("regolith_dome");
     static final ModifierId GLEAM_MEND = ArtefactVerbs.marker("gleam_mend");
-    static final ModifierId UNDERTOW = ArtefactVerbs.marker("undertow");
+    static final ModifierId UNDERTOW = ArtefactVerbs.marker("drag_under");   // not "undertow": the Tides' material trait has that id
     static final ModifierId PRY = ArtefactVerbs.verb("pry", Pry::new);
     static final ModifierId CRANE_SWING = ArtefactVerbs.marker("crane_swing");
     static final ModifierId MOON_LEAP = ArtefactVerbs.marker("moon_leap");

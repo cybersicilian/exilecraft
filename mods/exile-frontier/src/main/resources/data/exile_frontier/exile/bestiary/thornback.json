@@ -1,0 +1,63 @@
+{
+  "entity": "exile_frontier:thornback",
+  "kind": "monster",
+  "act": 0,
+  "acts": [
+    0,
+    1
+  ],
+  "role": "common",
+  "level": 25,
+  "habitat": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:savanna"
+  ],
+  "drops": "exile_frontier:entities/thornback",
+  "weaknesses": [
+    "ranged",
+    "fire"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_frontier.bestiary.thornback.lore",
+  "behaviour": "exile_frontier.bestiary.thornback.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

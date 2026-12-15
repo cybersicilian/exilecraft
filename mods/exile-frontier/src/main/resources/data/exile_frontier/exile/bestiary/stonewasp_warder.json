@@ -1,0 +1,64 @@
+{
+  "entity": "exile_frontier:stonewasp_warder",
+  "kind": "monster",
+  "act": 5,
+  "acts": [
+    5,
+    7
+  ],
+  "role": "bruiser",
+  "level": 405,
+  "habitat": [
+    "minecraft:dripstone_caves",
+    "minecraft:deep_dark",
+    "minecraft:lush_caves"
+  ],
+  "drops": "exile_frontier:entities/stonewasp_warder",
+  "weaknesses": [
+    "fire",
+    "piercing"
+  ],
+  "resistances": [
+    "blades",
+    "blunt"
+  ],
+  "lore": "exile_frontier.bestiary.stonewasp_warder.lore",
+  "behaviour": "exile_frontier.bestiary.stonewasp_warder.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

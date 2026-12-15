@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": {
+      "item": "terramity:reinforced_blackstone"
+    },
+    "L": {
+      "item": "minecraft:soul_lantern"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SLS",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "terramity:soul_lamp"
+  }
+}

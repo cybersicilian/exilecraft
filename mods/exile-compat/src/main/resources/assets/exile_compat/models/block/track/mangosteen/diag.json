@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/diag",
+  "textures": {
+    "0": "exile_compat:block/track/mangosteen/standard_track_mangosteen",
+    "1": "exile_compat:block/track/mangosteen/standard_track_mip_mangosteen",
+    "2": "exile_compat:block/track/mangosteen/standard_track_crossing_mangosteen",
+    "particle": "exile_compat:block/track/mangosteen/standard_track_crossing_mangosteen"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

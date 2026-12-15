@@ -1,0 +1,19 @@
+{
+  "_comment": "#2231: replaces dustydecorations:corrugated_metal_button, which took the same items as another mod's recipe. Now one corrugated sheet: the block breaks down into nine sheets.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "dustydecorations"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dustydecorations:corrugated_metal_sheet"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "dustydecorations:corrugated_metal_button"
+  }
+}

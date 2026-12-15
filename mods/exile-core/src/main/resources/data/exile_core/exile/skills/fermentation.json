@@ -43,10 +43,26 @@
       "name": "Cellar",
       "nodes": [
         {
+          "id": "sniff_the_bung",
+          "name": "Sniff the Bung",
+          "text": "smell a keg and know how many days it has left to work",
+          "level": 5,
+          "needs": "a keg with a batch in it",
+          "how": "Crouch and use an empty hand on a working keg."
+        },
+        {
+          "id": "top_up",
+          "name": "Top Up",
+          "text": "pour fresh must into a working keg and the batch carries on from where it was",
+          "level": 10,
+          "needs": "must and a working keg",
+          "how": "Use a bucket of must on a keg that is not full."
+        },
+        {
           "id": "skim",
           "name": "Skim",
           "text": "lift a spoiling batch out before it sours the keg",
-          "level": 5,
+          "level": 15,
           "needs": "a keg or wine barrel",
           "how": "Right-click a spoiling keg to lift the batch out before it sours."
         },

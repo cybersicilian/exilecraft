@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:escapement",
+  "kind": "boss",
+  "act": 10,
+  "level": 900,
+  "habitat": [
+    "exile_frontier:stillwork"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.escapement",
+  "behaviour": "exile_core.bestiary.exile_frontier.escapement.behaviour"
+}

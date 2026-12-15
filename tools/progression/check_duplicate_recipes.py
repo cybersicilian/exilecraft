@@ -483,8 +483,8 @@ def main(argv):
     counts = defaultdict(int)
     for k, *_ in open_:
         counts[k] += 1
-    print(f"{len(recs)} station recipes compared; " + ", ".join(f"{v} {k}" for k, v in sorted(counts.items()))
-          or "no clashes")
+    print(f"{len(recs)} station recipes compared; "
+          + (", ".join(f"{v} {k}" for k, v in sorted(counts.items())) or "no clashes"))
     if a.write:
         gone = dedupe_choices(open_)
         spec["remove"] = sorted(set(spec["remove"]) | set(gone))

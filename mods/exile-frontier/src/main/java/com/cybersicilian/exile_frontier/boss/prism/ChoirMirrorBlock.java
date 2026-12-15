@@ -44,13 +44,16 @@ public class ChoirMirrorBlock extends BaseEntityBlock {
     public static final IntegerProperty BEARING = IntegerProperty.create("bearing", 0, 15);
     public static final BooleanProperty AT_HOME = BooleanProperty.create("at_home");
     public static final BooleanProperty LOCKED = BooleanProperty.create("locked");
+    /** An echo bell clings to it ({@link EchoBellEntity}): a fogged pane absorbs beams and returns nothing (#3199). */
+    public static final BooleanProperty FOGGED = BooleanProperty.create("fogged");
     /** One click: 45°, two sixteenths. */
     static final int CLICK = 2;
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 16.0, 15.0);
 
     public ChoirMirrorBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(BEARING, 0).setValue(AT_HOME, true).setValue(LOCKED, false));
+        registerDefaultState(stateDefinition.any().setValue(BEARING, 0).setValue(AT_HOME, true).setValue(LOCKED, false)
+                .setValue(FOGGED, false));
     }
 
     @Override
@@ -60,7 +63,7 @@ public class ChoirMirrorBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BEARING, AT_HOME, LOCKED);
+        builder.add(BEARING, AT_HOME, LOCKED, FOGGED);
     }
 
     /** The way a pane at {@code bearing} faces, flat: {@link #BEARING}'s sixteenths clockwise from south. */

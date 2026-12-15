@@ -1,10 +1,14 @@
 package com.cybersicilian.exile_core.mixin.gametest;
 
 import com.cybersicilian.exile_core.gametest.GameTestWatchdog;
+import java.util.Collection;
 import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.gametest.framework.GameTestServer;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,6 +21,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(GameTestInfo.class)
 public abstract class GameTestWatchdogMixin {
+    @Shadow @Final private Collection<GameTestListener> listeners;
+
     @Unique
     private int exile$waitTicks;
     @Unique
@@ -35,6 +41,10 @@ public abstract class GameTestWatchdogMixin {
         exile$waitTicks++;
         exile$nudged = GameTestWatchdog.onWaiting(self, exile$waitTicks, exile$nudged);
         if (self.isDone()) {
+            // Vanilla tells a test's listeners it failed only from inside tick, after the test body runs; cancelling
+            // here skipped that, so the runner never heard of the failure and the batch waited for ever. Tell them
+            // as vanilla does.
+            for (GameTestListener l : listeners) l.testFailed(self, runner);
             ci.cancel();
         }
     }

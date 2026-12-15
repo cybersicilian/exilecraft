@@ -2,6 +2,10 @@
   "entity": "alexscaves:mine_guardian",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    9
+  ],
   "habitat": [
     "alexscaves:abyssal_chasm",
     "alexscaves:abyssal_ruins"

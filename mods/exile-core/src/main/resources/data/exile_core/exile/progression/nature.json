@@ -8585,6 +8585,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:archwood_specimen_case",
+      "act": 0,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:arolla_pine_branch",
       "act": 0,
       "change": "hide"
@@ -8944,6 +8951,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:canopy_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:cashew_leaves",
       "act": 0,
       "change": "keep"
@@ -9225,6 +9239,13 @@
       "level": 1
     },
     {
+      "id": "exile_core:dark_specimen_case",
+      "act": 5,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:darkwood_branch",
       "act": 0,
       "change": "hide"
@@ -9298,6 +9319,13 @@
       "id": "exile_core:dragonfruit_sapling",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:dreadwood_specimen_case",
+      "act": 6,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:dreamwood_specimen_case",
@@ -10271,6 +10299,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:mining_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:mushgloom_branch",
       "act": 0,
       "change": "hide"
@@ -11199,6 +11234,13 @@
       "level": 1
     },
     {
+      "id": "exile_core:sorting_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:soursop_fruit",
       "act": 0,
       "change": "keep"
@@ -11678,6 +11720,20 @@
       "level": 1
     },
     {
+      "id": "exile_core:time_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
+      "id": "exile_core:transformation_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
+    },
+    {
       "id": "exile_core:twilight_mangrove_branch",
       "act": 0,
       "change": "hide"
@@ -11723,6 +11779,13 @@
       "act": 4,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:twilight_oak_specimen_case",
+      "act": 4,
+      "change": "keep",
+      "skill": "curating",
+      "level": 1
     },
     {
       "id": "exile_core:twilight_swamp_oak_sapling",
@@ -12226,6 +12289,11 @@
     },
     {
       "id": "exile_wilderness:cassiterite_ore",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:deepslate_cassiterite_ore",
       "act": 1,
       "change": "keep"
     },
@@ -12898,6 +12966,11 @@
     },
     {
       "id": "exile_wilderness:guava_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:gypsum",
       "act": 0,
       "change": "keep"
     },
@@ -14501,6 +14574,11 @@
     {
       "id": "exile_wilderness:salt_crust",
       "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:selenite_crystal",
+      "act": 0,
       "change": "keep"
     },
     {

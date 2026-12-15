@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_lantern",
+  "textures": {
+    "lantern": "exile_core:block/cast_iron_lantern"
+  },
+  "render_type": "minecraft:cutout"
+}

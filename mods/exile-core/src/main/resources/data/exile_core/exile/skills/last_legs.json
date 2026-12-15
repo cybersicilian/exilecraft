@@ -53,10 +53,26 @@
       "name": "Hard to Kill",
       "nodes": [
         {
+          "id": "lean_on",
+          "name": "Lean On",
+          "text": "lean on a wall or an ally to stand when your legs are hurt",
+          "level": 5,
+          "needs": "",
+          "how": "Stand against a wall or beside an ally."
+        },
+        {
+          "id": "crawl",
+          "name": "Crawl",
+          "text": "downed, drag yourself along the ground",
+          "level": 10,
+          "needs": "",
+          "how": "Move while downed."
+        },
+        {
           "id": "grit_teeth",
           "name": "Grit Teeth",
           "text": "eat and drink in a fight without slowing, under half health",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: under half health you eat and drink in a fight without slowing."
         },

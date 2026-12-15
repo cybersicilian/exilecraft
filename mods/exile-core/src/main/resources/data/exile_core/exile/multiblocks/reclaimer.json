@@ -45,6 +45,10 @@
     "O": "minecraft:barrel"
   },
   "form": {
+    "model": "exile_core:formed/reclaimer",
+    "body": {"scale": 1.6667, "at": [-8, 8, -8]},
+    "signature": {"part": "ram", "model": "exile_core:formed/reclaimer_ram", "pivot": [24, 24, -8], "axis": "y", "motion": "slide", "swing": -5, "scale": 1},
+    "dress": [{"model": "exile_core:formed/reclaimer_sludge", "level": "sludge", "of": 64, "base": 0}],
     "keep": [
       "W",
       "I",

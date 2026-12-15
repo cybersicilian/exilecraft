@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ropes"
+    },
+    {
+      "item": "exile_wilderness:rock_oyster"
+    },
+    {
+      "item": "exile_wilderness:rock_oyster"
+    }
+  ],
+  "result": {
+    "id": "exile_wilderness:oyster_rope",
+    "count": 1
+  }
+}

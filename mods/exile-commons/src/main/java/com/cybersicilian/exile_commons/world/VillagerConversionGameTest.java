@@ -25,11 +25,22 @@ public final class VillagerConversionGameTest {
 
     private VillagerConversionGameTest() {}
 
+    /** The centre of the test's town, and how far east of it the lone villager stands: past the town's ground. */
+    private static final BlockPos AT = new BlockPos(1, 2, 1);
+    private static final int OUT = SettlementData.TOWN_RADIUS + 16;
+
     @GameTest(template = "empty", batch = "villager_conversion")
     public static void onlySettlersAndVillagesFoundTowns(GameTestHelper helper) {
+        // The lone villager's post is seven chunks from the template, in ground the runner never loads: set down
+        // there, its body was in no loaded entity section, so level.getEntity did not find it and its home could not
+        // be read. The post's chunk is made to tick first (a villager converts as its chunk loads, so in play it is).
+        com.cybersicilian.exile_core.gametest.Arena.whenLoaded(helper, AT.east(OUT), AT.east(OUT), () -> foundsTowns(helper));
+    }
+
+    private static void foundsTowns(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         SettlementData data = SettlementData.get(level.getServer());
-        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        BlockPos at = helper.absolutePos(AT);
         int reach = SettlementData.TOWN_RADIUS;
         // Towns of tests run before this batch linger in the test world; this batch runs alone, so any near is litter:
         // cleared past where the lone villager below stands, so this test's town is the nearest to it (#2917).
@@ -55,7 +66,7 @@ public final class VillagerConversionGameTest {
             return;
         }
         // 3: a lone villager past the town's ground founds nothing: it keeps its post on the nearest town's books
-        int x = at.getX() + reach + 16, z = at.getZ();
+        int x = at.getX() + OUT, z = at.getZ();
         BlockPos post = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
         Townsperson outlier = last(VillagerConversion.convert(level, pending(level, post, false)), town);
         if (outlier == null || count(data) != before + 1) {
@@ -63,8 +74,13 @@ public final class VillagerConversionGameTest {
                     + (count(data) - before) + " new");
             return;
         }
+        Entity body = level.getEntity(outlier.id);
+        String seen = body instanceof TownspersonEntity t ? "its home is " + (t.home() == null ? "nowhere" : t.home().toShortString())
+                : "its body is not in the level (to be placed later: " + outlier.spawnPending + "; the post's chunk ticks entities: "
+                        + level.isPositionEntityTicking(post) + ")";
         if (outlier.ownsBedroom || !homeIs(level, outlier, post)) {
-            helper.fail("a lone villager should keep its post (home there, no bedroom in town)");
+            helper.fail("a lone villager should keep its post (home there, no bedroom in town): post " + post.toShortString()
+                    + ", " + seen + ", owns a bedroom " + outlier.ownsBedroom);
             return;
         }
         helper.succeed();

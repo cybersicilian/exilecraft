@@ -11,6 +11,14 @@
     {
       "id": "exile_tinkers:moonhorn",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:seal_plumb",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:sky_steel",
+      "required": false
     }
   ]
 }

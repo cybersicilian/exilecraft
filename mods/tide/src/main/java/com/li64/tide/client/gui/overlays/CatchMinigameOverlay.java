@@ -107,6 +107,10 @@ public class CatchMinigameOverlay {
             }
         }
 
+        // Exilecraft fork (FORK.md, change 21): with world cues on, the clock above still runs but no bar is drawn;
+        // the hook's renderer and client/FightCues show the same marker and window on the water.
+        if (Tide.CLIENT_CONFIG.minigame.worldCues) return;
+
         float alpha = -Mth.clamp((timer - 10f) / 10f, 0f, 1f) + 1f;
 
         int texWidth = 60;
@@ -157,5 +161,22 @@ public class CatchMinigameOverlay {
 
     public static boolean isActive() {
         return isActive;
+    }
+
+    // Exilecraft fork (FORK.md, change 21): the running minigame as the world cues read it.
+
+    /** Where the marker is, -1 to 1, 0 dead centre; 0 when no minigame runs. */
+    public static float position() {
+        return isActive && behavior != null ? Mth.clamp(getMinigamePosition(), -1f, 1f) : 0f;
+    }
+
+    /** The catch window: a strike lands while the marker is nearer the centre than this (0 to 1). */
+    public static float window() {
+        return area;
+    }
+
+    /** What the hook is in: 0 water, 1 lava, 2 the void. */
+    public static byte medium() {
+        return type;
     }
 }

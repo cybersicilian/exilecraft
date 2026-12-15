@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/aspen_side",
     "top": "exile_core:block/crate/aspen_top",
+    "boards": "exile_core:block/store/aspen_boards",
     "fit": "exile_core:block/twine"
   }
 }

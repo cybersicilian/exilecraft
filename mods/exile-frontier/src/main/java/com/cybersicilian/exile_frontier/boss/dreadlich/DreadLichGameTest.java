@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The Dread Lich's dissolve (docs/bosses/28-dread-lich.md § Phase 2; #3106): with every lit grave's lid shut as it
- * settles he re-forms Unmade; with a lit grave left open he re-forms whole. Each test lays a stone court 21 across
+ * settles he re-forms Unmade; with a lit grave left open he re-forms whole; a pushed lid takes its slide to shut. Each test lays a stone court 21 across
  * (the nine pits are dug out of it) and takes it up again after.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
@@ -56,6 +56,26 @@ public final class DreadLichGameTest {
                 .thenExecute(() -> court.lich().dissolveForTest())
                 .thenWaitUntil(() -> helper.assertFalse(court.lich().dissolving(), "he never re-formed"))
                 .thenExecute(() -> helper.assertFalse(court.lich().unmade(), "a lit grave stood open, yet he is Unmade"))
+                .thenSucceed();
+    }
+
+    /** A pushed lid slides: still open a tick on, shut once its slide is done, and he hears it shut (#3201). */
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "lich_lid")
+    public static void pushedLidSlidesShut(GameTestHelper helper) {
+        Court court = Court.open(helper);
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(court.lich().graves().placed(), "the graves were never dug"))
+                .thenExecute(() -> {
+                    GraveSet graves = court.lich().graves();
+                    helper.assertTrue(graves.open(0), "a grave's lid started shut");
+                    helper.assertTrue(GraveLidBlock.push(court.level(), graves.mouth(0)), "no open lid in the grave's mouth");
+                })
+                .thenIdle(2)
+                .thenExecute(() -> helper.assertTrue(court.lich().graves().open(0), "the lid shut at once, with no slide"))
+                .thenWaitUntil(() -> helper.assertFalse(court.lich().graves().open(0), "the lid never slid shut"))
+                .thenExecute(() -> helper.assertTrue(
+                        court.level().getBlockState(court.lich().graves().mouth(0)).getValue(GraveLidBlock.STAGE) == GraveLidBlock.SHUT,
+                        "the grave reads shut, yet its lid is not seated"))
                 .thenSucceed();
     }
 

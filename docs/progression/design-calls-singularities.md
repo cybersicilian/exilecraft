@@ -61,6 +61,13 @@ Mystical Agradditions' neutronium crop stays hidden.
    slot that held the four keys. Firing it starts the Recurrence. A failed run hands the Starseed back. A finished run
    spends it, so a second Recurrence takes a second full set.
    - Options: (a) spent on a win (default); (b) never spent: one set unlocks the Recurrence for good.
+   - **Applied (2026-12-13, #1114, not compiled):** (a). Exile Frontier `boss/Recurrence.loadStarseed`, reached
+     from `boss/cannon/CannonChargers.use`: a Starseed used on a woken, empty charger on the crown is taken once the
+     world flag `boss/archon` is set, and the run starts. Setting it in the charger is the firing: the gun is not
+     shot again. The run is fought on the Kneeling Ring at the Cannon's foot, due east of the bore, since the crown
+     is a ring round the open bore (agent default); the first shape gathers after 20 seconds, time to come down. A
+     run lost, abandoned or stopped drops the Starseed back at the arena. The Cannon is Exile Frontier's, so no
+     CelesTech fork change was needed.
 10. **Names.** "<Metal> Singularity" (no clash: AE2's is plain "Singularity", CelesTech's is "Singularity Cell").
     "Starseed": matter condensed until it could become a star, the player's own answer to the Hollow Star.
 11. **What a singularity does.** One thing: it goes into the cradle. No tool modifier, no seed of infinite metal (the

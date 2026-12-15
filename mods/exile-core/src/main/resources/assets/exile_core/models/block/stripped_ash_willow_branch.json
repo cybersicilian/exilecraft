@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "the_sift:block/stripped_ash_willow_log",
+    "rings": "the_sift:block/stripped_ash_willow_log_top"
+  }
+}

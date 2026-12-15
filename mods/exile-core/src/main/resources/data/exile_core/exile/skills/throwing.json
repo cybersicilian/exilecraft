@@ -43,10 +43,26 @@
       "name": "Rogue",
       "nodes": [
         {
+          "id": "flick",
+          "name": "Flick",
+          "text": "flick a pebble to press a button or knock a small thing off a shelf from afar",
+          "level": 5,
+          "needs": "a pebble",
+          "how": "Throw a pebble at a button, a lever or a small placed item."
+        },
+        {
+          "id": "up_the_sleeve",
+          "name": "Up the Sleeve",
+          "text": "hide a knife in your hand so nobody sees it drawn",
+          "level": 10,
+          "needs": "a knife",
+          "how": "Crouch and swap the knife to your off hand."
+        },
+        {
           "id": "throwing_edge",
           "name": "Throwing Edge",
           "text": "knives and chakrams come back to your hand",
-          "level": 5,
+          "level": 15,
           "needs": "a throwing knife or chakram",
           "how": "Throw a knife, chakram or throwing axe within 32 blocks of where it lands, and it comes back to your hand."
         },
@@ -89,10 +105,26 @@
       "name": "Javelin",
       "nodes": [
         {
+          "id": "plant",
+          "name": "Plant",
+          "text": "stick a spear upright in the ground to mark a spot or tie a lead to",
+          "level": 5,
+          "needs": "a spear",
+          "how": "Crouch and use a spear on the ground."
+        },
+        {
+          "id": "walking_staff",
+          "name": "Walking Staff",
+          "text": "lean on your spear as you walk and steep ground does not slow you",
+          "level": 10,
+          "needs": "a spear",
+          "how": "Walk uphill with a spear in hand."
+        },
+        {
           "id": "ricochet",
           "name": "Ricochet",
           "text": "a thrown spear bounces to a second target",
-          "level": 5,
+          "level": 15,
           "needs": "a throwing spear",
           "how": "Throw a spear and it bounces to a second target."
         },
@@ -135,10 +167,26 @@
       "name": "Skirmisher",
       "nodes": [
         {
+          "id": "skip_a_stone",
+          "name": "Skip a Stone",
+          "text": "skip a flat stone across water to hit something on the far side",
+          "level": 5,
+          "needs": "a flat stone",
+          "how": "Throw a stone low across water."
+        },
+        {
+          "id": "underhand",
+          "name": "Underhand",
+          "text": "toss an item gently so it lands on the block you look at and does not break",
+          "level": 10,
+          "needs": "any item",
+          "how": "Crouch and drop an item."
+        },
+        {
           "id": "hobble",
           "name": "Hobble",
           "text": "a thrown hit to the legs slows a foe",
-          "level": 5,
+          "level": 15,
           "needs": "a thrown weapon",
           "how": "Hit a foe's legs with a thrown weapon to slow it."
         },

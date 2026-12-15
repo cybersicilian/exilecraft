@@ -41,10 +41,26 @@
       "name": "Mending",
       "nodes": [
         {
+          "id": "splint",
+          "name": "Splint",
+          "text": "bind a stick to a hurt limb and you can use it while it mends",
+          "level": 5,
+          "needs": "a stick and cloth",
+          "how": "Use a stick on yourself with cloth in the other hand."
+        },
+        {
+          "id": "sleep_it_off",
+          "name": "Sleep It Off",
+          "text": "lie down hurt and you wake when a wound has closed",
+          "level": 10,
+          "needs": "a bed",
+          "how": "Sleep in the daytime while wounded."
+        },
+        {
           "id": "put_your_feet_up",
           "name": "Put Your Feet Up",
           "text": "sitting by a fire mends you slowly",
-          "level": 5,
+          "level": 15,
           "needs": "a campfire",
           "how": "Sit by a fire to mend slowly."
         },

@@ -21,7 +21,7 @@ const SEATED_PAST_ADULT: i32 = 8;
 /// A sworn realm's opinion of its new liege, as an NPC barony's oath gives (unrest).
 const OATH_OPINION: i32 = 20;
 /// A grantee's opinion of the liege who granted it land.
-const GRANT_OPINION: i32 = 50;
+pub(super) const GRANT_OPINION: i32 = 50;
 
 pub fn run(x: &mut Ctx) {
     let ix = x.ix;

@@ -1,0 +1,12 @@
+{
+  "_comment": "A maze of vaulted cells under the ground, a ladder shaft up to a ruined cap, a hoard in the far cell. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
+  "type": "exile_wilderness:wayworks_site",
+  "kinds": [
+    "dungeon"
+  ],
+  "loot": "minecraft:chests/simple_dungeon",
+  "biomes": "#minecraft:is_overworld",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

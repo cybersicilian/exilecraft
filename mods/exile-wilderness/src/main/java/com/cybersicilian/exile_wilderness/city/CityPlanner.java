@@ -400,10 +400,12 @@ public final class CityPlanner {
 
     private void place(List<Building> out, BuildingKind k, Rect rect, Side front, int doorX, int doorZ) {
         int idx = out.size();
-        int floors = between(k.floors());
+        // A template (#3415) is one storey as tall as itself, with no planned rooms: the game places it whole.
+        int floors = k.templated() ? 1 : between(k.floors());
         int floorY = Terrain.floor(terrain, rect) + g.height(rect.cx(), rect.cz());
         g.claim(rect, idx, 1);
-        List<CityPlan.Room> rooms = BuildingPlanner.rooms(s, k, rect, front, doorX, doorZ, floors, rnd);
+        List<CityPlan.Room> rooms = k.templated() ? List.of()
+                : BuildingPlanner.rooms(s, k, rect, front, doorX, doorZ, floors, rnd);
         out.add(new Building(idx, k, rect, front, floors, k.height(), floorY, doorX, doorZ, rooms));
     }
 

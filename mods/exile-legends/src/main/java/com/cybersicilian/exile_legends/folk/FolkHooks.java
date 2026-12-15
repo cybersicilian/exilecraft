@@ -255,6 +255,7 @@ public final class FolkHooks implements TownEvents.Listener {
             }
         }
         for (Breaks.Event b : result.breaks()) BreakHooks.happened(server, town.get(), b, day);
+        WantHooks.day(server, town.get(), data, day);   // what each hopes for, and whose hope came today (#1899)
         AgeHooks.day(server, s, data, day);   // last: the dead of age leave the ledger (#1898)
     }
 

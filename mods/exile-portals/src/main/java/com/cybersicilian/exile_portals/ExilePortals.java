@@ -42,6 +42,7 @@ public final class ExilePortals {
         r.playToClient(Payloads.Open.TYPE, Payloads.Open.CODEC, (p, c) -> Client.open(p));
         r.playToClient(Payloads.Section.TYPE, Payloads.Section.CODEC, (p, c) -> Client.section(p));
         r.playToClient(Payloads.Delta.TYPE, Payloads.Delta.CODEC, (p, c) -> Client.delta(p));
+        r.playToClient(Payloads.Light.TYPE, Payloads.Light.CODEC, (p, c) -> Client.light(p));
         r.playToClient(Payloads.Close.TYPE, Payloads.Close.CODEC, (p, c) -> Client.close(p));
         r.playToClient(Payloads.Cross.TYPE, Payloads.Cross.CODEC, (p, c) -> Client.cross(p));
     }
@@ -51,6 +52,7 @@ public final class ExilePortals {
         static void open(Payloads.Open p) { com.cybersicilian.exile_portals.client.ClientWindows.open(p); }
         static void section(Payloads.Section p) { com.cybersicilian.exile_portals.client.ClientWindows.section(p); }
         static void delta(Payloads.Delta p) { com.cybersicilian.exile_portals.client.ClientWindows.delta(p); }
+        static void light(Payloads.Light p) { com.cybersicilian.exile_portals.client.ClientWindows.light(p); }
         static void close(Payloads.Close p) { com.cybersicilian.exile_portals.client.ClientWindows.close(p.id()); }
         static void cross(Payloads.Cross p) { com.cybersicilian.exile_portals.client.ClientCrossing.begin(p.id()); }
     }

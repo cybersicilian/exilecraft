@@ -197,9 +197,18 @@ def issued_ids() -> set[str]:
     return set(re.findall(r'"([a-z0-9_]+)"', m.group(1))) if m else set()
 
 
+# Pack woods pack_woods() misses: Ars' archwood (its logs are blue_/red_/green_/purple_archwood_log, no archwood_log)
+# and the Twilight Forest's (pack_woods skips the namespace because TF makes its own drying racks). Each gets a crate,
+# and so the pack's chest, barrel and specimen case (#3437: their own chests merge into these).
+EXTRA_WOODS = [("ars_nouveau", "archwood")] + [("twilightforest", w) for w in (
+    "twilight_oak", "canopy", "mangrove", "dark", "time", "transformation", "mining", "sorting")]
+
+
 def crates(index: str, acts: dict) -> list[dict]:
     have = set(core_woods())
-    woods = [(ns, w) for ns, w in pack_woods(index) if not (ns == "exile_wilderness" and w in have)]  # redwood
+    found = pack_woods(index)
+    found += [w for w in EXTRA_WOODS if w not in found]
+    woods = [(ns, w) for ns, w in found if not (ns == "exile_wilderness" and w in have)]  # redwood
     woods = [(ns, w) for ns, w in woods if acts.get(f"{ns}:{w}_planks", (0, "keep"))[1] not in GONE]
     names = [w for _, w in woods] + sorted(have)
     issued = issued_ids()
@@ -227,15 +236,17 @@ def draw_crate(cid: str, img) -> None:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "wb") as f:
             f.write(draw(art, ramp, seed + (0 if face == "side" else 101)))
-    write_json(os.path.join(A, "models/block", cid + "_crate.json"), {"parent": "minecraft:block/cube_bottom_top", "textures": {
-        "side": f"exile_core:block/crate/{cid}_side", "top": f"exile_core:block/crate/{cid}_top",
-        "bottom": f"exile_core:block/crate/{cid}_top"}})
+    # the framed 3D crate (gen_pack_chests.py writes pack_crate, and these models too)
+    write_json(os.path.join(A, "models/block", cid + "_crate.json"), {"parent": "exile_core:block/pack_crate", "textures": {
+        "side": f"exile_core:block/crate/{cid}_side", "top": f"exile_core:block/crate/{cid}_top"}})
 
 
 def write_files(c: dict) -> None:
     cid = c["id"] + "_crate"
     rid = "exile_core:" + cid
-    write_json(os.path.join(A, "blockstates", cid + ".json"), {"variants": {"": {"model": f"exile_core:block/{cid}"}}})
+    # its cube, and its grade's fittings over it (#3436; gen_pack_chests.py writes the crate_fit_g* models)
+    write_json(os.path.join(A, "blockstates", cid + ".json"), {"multipart": [{"apply": {"model": f"exile_core:block/{cid}"}}] + [
+        {"when": {"grade": str(g)}, "apply": {"model": f"exile_core:block/crate_fit_g{g}"}} for g in (0, 2, 3, 4)]})
     write_json(os.path.join(A, "models/item", cid + ".json"), {"parent": f"exile_core:block/{cid}"})
     write_json(os.path.join(D, "loot_table/blocks", cid + ".json"), {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": rid}],

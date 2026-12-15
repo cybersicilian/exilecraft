@@ -42,10 +42,26 @@
       "name": "Green Fingers",
       "nodes": [
         {
+          "id": "weed_mat",
+          "name": "Weed Mat",
+          "text": "lay old sacking round a plant and no weeds come up beside it",
+          "level": 5,
+          "needs": "sacking or cloth",
+          "how": "Use cloth on the soil by a plant."
+        },
+        {
+          "id": "stake",
+          "name": "Stake",
+          "text": "tie a tall flower to a stick and neither wind nor feet can flatten it",
+          "level": 10,
+          "needs": "a stick and string",
+          "how": "Use a stick on a tall flower."
+        },
+        {
           "id": "deadhead",
           "name": "Deadhead",
           "text": "clip a spent flower and it blooms again sooner",
-          "level": 5,
+          "level": 15,
           "needs": "shears",
           "how": "Clip a spent flower with shears and it blooms again sooner."
         },

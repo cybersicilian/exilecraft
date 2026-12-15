@@ -42,8 +42,12 @@ public record Person(PersonId id, HouseId house, String given, int ordinal, int 
         return traits.contains(t);
     }
 
+    /**
+     * Dead from this turn. {@code diedTurn} 0 means living, so a death in the founding season (turn 0) is written
+     * under turn 1: the dead stay dead (as the Rust ledger's {@code died_in}).
+     */
     public Person died(int turn) {
-        return new Person(id, house, given, ordinal, bornTurn, turn, sex, mother, father, spouse, traits, deeds,
+        return new Person(id, house, given, ordinal, bornTurn, Math.max(1, turn), sex, mother, father, spouse, traits, deeds,
                 epithetKey);
     }
 

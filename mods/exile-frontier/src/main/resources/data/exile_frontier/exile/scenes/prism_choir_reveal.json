@@ -1,0 +1,19 @@
+{
+  "_doc": "R reveal of the Prism Choir (docs/score-and-scenes.md, R; docs/bosses/19-prism-choir.md § Animations, descend), on B19's clock: 138 bpm, 12 beats (about 104 ticks), its descend clip's length (PrismChoirRig.DESCEND_TICKS = 100). Anchored where it comes to rest, z toward the players. It drops through the oculus as its bells turn upright one by one (its own descend sound plays from PrismChoirEntity.onReveal): the camera starts under it looking up into the light, a bronze toll (the Ring's, turned over) on bar 2's downbeat, its name on bar 3's, and the bells snap upright on beat 11; a hard cut on beat 12, where the fight starts. A seen reveal plays its first 7 beats (3 s). Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "clock": "beats", "bpm": 138,
+  "length": 12,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 7,
+  "track": [
+    {"t": 0, "pos": [2.25, -2.5, 12], "look": [0, 1.6, 0]},
+    {"t": 3.96, "pos": [-2.6, -2.32, 9.84], "look": [0, 1.6, 0], "fov": 0.95},
+    {"t": 8.04, "pos": [-5.76, -2.05, 6.24], "look": [0, 1.68, 0], "fov": 0.9},
+    {"t": 11.8, "pos": [-5.52, -2.0, 6.0], "look": [0, 1.68, 0], "fov": 0.88},
+    {"t": 12, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 4, "sound": "exile_frontier:boss.prism_choir.bronze_toll", "at": "anchor", "source": "hostile", "volume": 2.0, "pitch": 1.0},
+    {"t": 8, "card": "entity.exile_frontier.prism_choir", "under": "entity.exile_frontier.prism_choir.epithet", "length": 3.5},
+    {"t": 11, "sound": "exile_frontier:boss.prism_choir.rising_chord", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 1.0}
+  ]
+}

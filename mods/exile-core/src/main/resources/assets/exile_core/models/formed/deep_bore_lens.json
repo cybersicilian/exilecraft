@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed deep bore's lens: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/glass_gauge", "t0": "exile_core:formed/foundry/glass_gauge"},
+  "elements": [
+    {"from": [6.1251, 1.2503, 6.1251], "to": [9.8749, 5.0001, 9.8749], "faces": {"north": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "south": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "west": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "east": {"uv": [5.5, 4.0, 10.5, 9.0], "texture": "#t0"}, "down": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#t0"}, "up": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#t0"}}}
+  ]
+}

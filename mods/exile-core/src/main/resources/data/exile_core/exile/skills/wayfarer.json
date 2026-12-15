@@ -85,6 +85,22 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "milestone",
+          "name": "Milestone",
+          "text": "scratch a mark on a stone you pass, and it tells the next traveller how far the last town lies",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on a stone block beside a road."
+        },
+        {
+          "id": "beaten_path",
+          "name": "Beaten Path",
+          "text": "cross a field or a wood and the way you took shows for those who follow you",
+          "level": 10,
+          "needs": "",
+          "how": "Walk across open country."
+        },
+        {
           "id": "hit_the_ground_running",
           "name": "Hit the Ground Running",
           "text": "land from more than 4 blocks up and you are off at a run for 4 seconds",
@@ -93,12 +109,28 @@
           "how": "Works by itself: land from more than 4 blocks up and you run for 4 seconds."
         },
         {
+          "id": "road_song",
+          "name": "Road Song",
+          "text": "sing as you travel and beasts of burden keep pace with you",
+          "level": 25,
+          "needs": "",
+          "how": "Hold the song key while you walk with pack animals."
+        },
+        {
           "id": "safe_passage",
           "name": "Safe Passage",
           "text": "while you ride, sail or glide, hostiles more than 16 blocks off take no notice of you",
           "level": 40,
           "needs": "",
           "how": "Ride, sail or glide and hostiles more than 16 blocks off take no notice of you."
+        },
+        {
+          "id": "drop_the_pack",
+          "name": "Drop the Pack",
+          "text": "drop your pack to run, and it stays marked on your map until you come back for it",
+          "level": 65,
+          "needs": "a worn pack",
+          "how": "Crouch and use the pack key."
         },
         {
           "id": "fellow_travellers",

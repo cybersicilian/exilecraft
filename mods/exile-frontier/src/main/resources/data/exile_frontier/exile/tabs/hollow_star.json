@@ -51,7 +51,10 @@
     "exile_frontier:hollow_star/route_landing",
     "exile_frontier:hollow_star/route_star",
     "exile_frontier:hollow_star/reach_hazards",
-    "exile_frontier:hollow_star/last_muster"
+    "exile_frontier:hollow_star/last_muster",
+    "exile_frontier:hollow_star/echoes",
+    "exile_frontier:hollow_star/archon",
+    "exile_frontier:hollow_star/recurrence"
   ],
   "required": [
     "exile_frontier:hollow_star/lens",

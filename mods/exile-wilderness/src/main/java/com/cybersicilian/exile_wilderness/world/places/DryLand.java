@@ -28,7 +28,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
  * it, as a dungeon under the sea does, nor far above, as a sky island does. Structures that belong on water keep
  * their starts: those whose every biome is water ({@link LevelTerrain}: ocean, river, shore, marsh), those tagged
  * {@code #exile_wilderness:starts_on_water} (bridges, ships, sea islands whose lists also name land), and Exile's
- * landmarks and sky islands, which site themselves. DryLandMixin runs it after Structure.findValidGenerationPoint,
+ * landmarks and sky islands, which site themselves (the two wonders, Olsyippius in its sea and the Mines of Thanok,
+ * site themselves too and never ask: they replace the test). DryLandMixin runs it after Structure.findValidGenerationPoint,
  * which chunk generation, /locate and the world map's forecast all call, so the three agree.
  *
  * <p>The noise shows only the sea's water: streams, rivers and lakes are the drainage plan's, painted into the ground

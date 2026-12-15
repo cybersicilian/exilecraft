@@ -124,13 +124,17 @@ class RealmBeastsTest {
             slain += r.all(BeastSlain.class).size();
             fallen += (int) r.all(PersonDied.class).stream().filter(d -> d.death() == RealmEvent.Death.BEAST).count();
             int cap = Math.max(1, r.f().lands().size() / 12);
-            Map<Integer, Integer> awake = new TreeMap<>();
+            // Counted event by event, in the order they happened: a season's hunt comes before its waking
+            // (Beasts.run), so a beast slain in a season is no longer awake when another wakes in that season.
+            int awake = 0;
             for (RealmEvent e : r.events()) {
-                if (e instanceof BeastWoke) awake.merge(e.turn(), 1, Integer::sum);
-                if (e instanceof BeastSlain) awake.merge(e.turn() + 1, -1, Integer::sum);
+                if (e instanceof BeastSlain) awake--;
+                if (e instanceof BeastWoke) {
+                    awake++;
+                    assertTrue(awake <= cap, "at most " + cap + " beasts awake, but " + awake + " at " + e);
+                }
+                assertTrue(awake >= 0, "a beast is slain only while awake: " + e);
             }
-            int n = 0;
-            for (int d : awake.values()) assertTrue((n += d) <= cap, "at most " + cap + " beasts awake");
         }
         assertTrue(woke >= 2, "beasts wake: " + woke);
         assertTrue(raids >= 2, "beasts raid: " + raids);

@@ -2,6 +2,10 @@
   "entity": "quark:forgotten",
   "kind": "monster",
   "act": 1,
+  "acts": [
+    1,
+    9
+  ],
   "habitat": [
     "minecraft:overworld"
   ],

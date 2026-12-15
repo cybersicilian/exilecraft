@@ -1,0 +1,21 @@
+{
+  "_doc": "R reveal of the Crane Foreman (docs/score-and-scenes.md, R; docs/bosses/14-crane-foreman.md § Animations, summon), on B14's clock: 130 bpm, 11 beats (about 102 ticks), its summon clip's length (ForemanRig.SUMMON_TICKS = 100). S3 The Engine Wakes (engine_wakes) plays first and its end starts this, so there is no inhale. Anchored at it, z toward the players. It unfolds from the bay boom by boom (beats 0 to 8): it stands on bar 2's downbeat, its lamp comes on for its name on bar 3's, and it whistles the shift in; the camera starts low and far so the booms open over it, then comes round its left; a hard cut on beat 11, where the fight starts. A seen reveal plays its first 6.5 beats (3 s). Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "clock": "beats", "bpm": 130,
+  "length": 11,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 6.5,
+  "track": [
+    {"t": 0, "pos": [5.0, 0.8, 22], "look": [0, 3.58, 0]},
+    {"t": 3.63, "pos": [-4.8, 1.32, 18.04], "look": [0, 3.58, 0], "fov": 0.95},
+    {"t": 7.37, "pos": [-13.96, 2.1, 11.44], "look": [0, 3.75, 0], "fov": 0.9},
+    {"t": 10.8, "pos": [-13.52, 2.23, 11.0], "look": [0, 3.75, 0], "fov": 0.88},
+    {"t": 11, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0, "sound": "exile_frontier:boss.crane_foreman.crawl", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.8},
+    {"t": 4, "sound": "exile_frontier:boss.crane_foreman.stand", "at": "anchor", "source": "hostile", "volume": 1.8, "pitch": 0.9},
+    {"t": 8, "card": "entity.exile_frontier.crane_foreman", "under": "entity.exile_frontier.crane_foreman.epithet", "length": 3},
+    {"t": 8, "sound": "exile_frontier:boss.crane_foreman.lamp", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 1.0},
+    {"t": 9.5, "sound": "exile_frontier:boss.crane_foreman.whistle", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 1.0}
+  ]
+}

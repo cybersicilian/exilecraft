@@ -43,10 +43,26 @@
       "name": "Stoneyard",
       "nodes": [
         {
+          "id": "scribe_a_line",
+          "name": "Scribe a Line",
+          "text": "score a line across stone and blocks break only along it",
+          "level": 5,
+          "needs": "a chisel",
+          "how": "Use a chisel on two stone blocks in a row."
+        },
+        {
+          "id": "dress_stone",
+          "name": "Dress Stone",
+          "text": "chisel a rough block's face smooth where it stands",
+          "level": 10,
+          "needs": "a chisel",
+          "how": "Use a chisel on a cobbled or rough stone block."
+        },
+        {
           "id": "slab_split",
           "name": "Slab Split",
           "text": "strike a stone block along its grain and it splits into two slabs",
-          "level": 5,
+          "level": 15,
           "needs": "a chisel",
           "how": "Break a stone block with a chisel in your off hand and it splits into two of its slabs."
         },

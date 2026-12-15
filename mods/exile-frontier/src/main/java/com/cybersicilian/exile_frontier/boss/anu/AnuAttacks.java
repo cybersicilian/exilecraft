@@ -32,8 +32,8 @@ import org.jetbrains.annotations.Nullable;
  *   <b>Weigh the Living</b> (a feather over one player: their blows count double on the beam, whichever side).</li>
  * </ul>
  * His back is a dead angle: no blow reaches behind the beam. <b>Call the Embalmed</b> (phase 1 on) and <b>Bone
- * Revival</b> (phase 2 on) raise adds through {@link AnuAdds}; both use the Ash of Ages clip and tell until their own
- * clips are made (#3099).
+ * Revival</b> (phase 2 on) raise adds through {@link AnuAdds}, each with a {@link AnuRig#RAISE_TELL}-tick tell on its own
+ * clips, now made (#3099).
  */
 final class AnuAttacks {
     enum Move { BOLT, GORE, ASH, SWEEP, WEIGH, CALL, REVIVE }
@@ -91,15 +91,15 @@ final class AnuAttacks {
             case ASH -> ashOfAges(level);
             case SWEEP -> ankhSweep(level, target);
             case WEIGH -> weighTheLiving(level);
-            case CALL -> raise(level, () -> anu.adds().call(level));
-            case REVIVE -> raise(level, () -> anu.adds().revive(level));
+            case CALL -> raise(level, Act.CALL, () -> anu.adds().call(level));
+            case REVIVE -> raise(level, Act.REVIVE, () -> anu.adds().revive(level));
         };
     }
 
-    /** Call the Embalmed and Bone Revival: he lifts his hands over the floor (the ash tell), and the dead climb out. */
-    private boolean raise(ServerLevel level, Runnable land) {
-        anu.act(Act.ASH);
-        anu.windUp(AnuRig.ASH_TELL, null, land);
+    /** Call the Embalmed and Bone Revival: he lifts his hands over the floor (each its own clip), and the dead climb out. */
+    private boolean raise(ServerLevel level, Act act, Runnable land) {
+        anu.act(act);
+        anu.windUp(AnuRig.RAISE_TELL, null, land);
         level.playSound(null, anu.getX(), anu.getY(), anu.getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 2.5F, 0.4F);
         return true;
     }

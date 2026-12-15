@@ -45,10 +45,26 @@
       "name": "Lookout",
       "nodes": [
         {
+          "id": "sound_off",
+          "name": "Sound Off",
+          "text": "call the hour from your post and townsfolk sleep easier",
+          "level": 5,
+          "needs": "",
+          "how": "Use the call key on watch at night."
+        },
+        {
+          "id": "shade_the_lantern",
+          "name": "Shade the Lantern",
+          "text": "cover your lantern on watch and your eyes read the dark",
+          "level": 10,
+          "needs": "a lantern",
+          "how": "Crouch and use your lantern."
+        },
+        {
           "id": "night_shift",
           "name": "Night Shift",
           "text": "a night on watch counts as rest at dawn",
-          "level": 5,
+          "level": 15,
           "needs": "a wall, tower or roof near a town",
           "how": "Stand watch on a wall, tower or roof near a town at night to count it as rest at dawn."
         },

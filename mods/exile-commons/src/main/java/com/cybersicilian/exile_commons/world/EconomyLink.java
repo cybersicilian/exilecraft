@@ -71,6 +71,8 @@ public final class EconomyLink {
     /** Towns the database runs, and the figures each last took from it (server thread). */
     private static final Set<UUID> RUN = ConcurrentHashMap.newKeySet();
     private static final Map<UUID, EconomySync.Figures> BASE = new HashMap<>();
+    /** Towns whose day past the market the database runs too (#2324): needs, bedrooms and migrants (server thread). */
+    private static final Set<UUID> DAY = ConcurrentHashMap.newKeySet();
     private static volatile Settings settings;
     private static volatile SpacetimeLink link;
     private static volatile int lastSent;
@@ -84,6 +86,7 @@ public final class EconomyLink {
 
     static {
         Settlement.SIMULATED = s -> RUN.contains(s.id);
+        Settlement.DAY_RUN = s -> DAY.contains(s.id);
     }
 
     /** What {@code economy-link.json} holds. */
@@ -99,7 +102,10 @@ public final class EconomyLink {
     @SubscribeEvent
     static void onTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
-        if (server.getTickCount() % EVERY != 0 || server instanceof GameTestServer) return;
+        if (server instanceof GameTestServer) return;
+        // Recover ownership promptly on reopen, then use the same cadence as the hosted link.
+        if (server.getTickCount() % EVERY != 0 && !(SimSetup.annalEnabled() && (server.getTickCount() == 1
+                || RUN.isEmpty() && server.getTickCount() % 100 == 0))) return;
         if (BUSY.get() || refused != null) return;   // last round still out: don't build a snapshot it can't send (#2261)
         if (idle) {
             recheck(server);
@@ -126,6 +132,7 @@ public final class EconomyLink {
 
     @SubscribeEvent
     static void onStopped(ServerStoppedEvent e) {
+        if (SimSetup.annalEnabled()) BUSY.set(false);
         SpacetimeLink l = link;
         link = null;
         settings = null;
@@ -134,6 +141,7 @@ public final class EconomyLink {
         refused = null;
         caughtUp = false;
         RUN.clear();
+        DAY.clear();
         BASE.clear();
         Caravans.clear();
         if (l != null) l.close();
@@ -147,6 +155,10 @@ public final class EconomyLink {
         SettlementData data = SettlementData.get(server);
         Map<UUID, EconomySync.Figures> captured = new HashMap<>();
         data.towns().forEach(t -> captured.put(t.settlement.id, EconomySync.Figures.of(t.settlement)));
+        if (SimSetup.annalEnabled()) {
+            localRound(server, data, snapshot, captured);
+            return;
+        }
         String deltas = EconomySync.deltas(captured, BASE).toString();
         String name = server.getWorldData().getLevelName();
         Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
@@ -187,6 +199,63 @@ public final class EconomyLink {
         });
     }
 
+    // A full capture includes local player trades. Replace the export's rounded stock with
+    // exact quantities, including tiny balances left out of the viewer.
+    private static void localRound(MinecraftServer server, SettlementData data, JsonObject snapshot,
+                                   Map<UUID, EconomySync.Figures> captured) {
+        var wire = SimSetup.annal().orElse(null);
+        if (wire == null || captured.isEmpty()) {
+            BUSY.set(false);
+            return;
+        }
+        long previous = data.annalCheckpoint;
+        OUT.execute(() -> {
+            try {
+                for (var element : snapshot.getAsJsonArray("towns")) {
+                    var town = element.getAsJsonObject();
+                    var stock = new HashMap<>(captured.get(UUID.fromString(town.get("id").getAsString())).stock());
+                    var market = town.getAsJsonArray("market");
+                    for (var entry : market) {
+                        var m = entry.getAsJsonObject();
+                        Double amount = stock.remove(m.get("good").getAsString());
+                        m.addProperty("stock", amount == null ? 0.0 : amount);
+                    }
+                    stock.forEach((id, amount) -> {
+                        JsonObject m = new JsonObject();
+                        m.addProperty("good", id);
+                        m.addProperty("stock", amount);
+                        market.add(m);
+                    });
+                }
+                var result = wire.towns(previous, snapshot.toString());
+                var figures = EconomySync.read(rows(result, "towns"), rows(result, "markets"), rows(result, "people"));
+                long time = EconomySync.num(result.get("time")).longValue();
+                long next = EconomySync.num(result.get("checkpoint")).longValue();
+                double level = EconomySync.num(result.get("level")).doubleValue();
+                server.execute(() -> {
+                    if (SimSetup.annal().orElse(null) != wire) return;
+                    try {
+                        take(server, data, new Read(figures, List.of(), level, Map.of(), time / 24000, Map.of(), List.of()), captured);
+                        data.annalCheckpoint = next;
+                        ExileCommons.LOG.debug("Annal economy at {} ticks, {} towns, checkpoint {} -> {}",
+                                time, figures.size(), previous, next);
+                    } finally {
+                        BUSY.set(false);
+                    }
+                });
+            } catch (RuntimeException ex) {
+                if (SimSetup.annal().orElse(null) != wire) return;
+                ExileCommons.LOG.error("Annal economy round failed at checkpoint {}", previous, ex);
+                BUSY.set(false);
+            }
+        });
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Map<String, Object>> rows(Map<String, Object> response, String name) {
+        return (List<Map<String, Object>>) response.get(name);
+    }
+
     /**
      * The one catch-up when a link comes up (#2364, #2196): the database ran the world's towns and clock while the
      * server was off, so the overworld's day moves forward to the database's time, never back, as one skip: the day
@@ -217,6 +286,7 @@ public final class EconomyLink {
      */
     private static void take(MinecraftServer server, SettlementData data, Read sim, Map<UUID, EconomySync.Figures> captured) {
         bury(server, data, sim.gone());
+        moved(server, data, sim.moved());
         if (sim.level() > 0 && Double.isFinite(sim.level())) {
             data.economy().fromDatabase(sim.level());   // the database's dawn stepped it (#2323)
             Market.setPriceLevel(sim.level());
@@ -227,6 +297,8 @@ public final class EconomyLink {
             met(t.settlement, figures, sim.day());
             BASE.put(id, figures);
             RUN.add(id);
+            if (EconomySync.settle(t.settlement, sim.days())) DAY.add(id);   // its dawn settled their needs (#2324)
+            else DAY.remove(id);
         }));
         grown(data, sim.links());
         data.setDirty();
@@ -288,6 +360,28 @@ public final class EconomyLink {
     }
 
     /**
+     * The database's dawn moved someone to a happier town with no body loaded (#2324): their ledger entry follows now,
+     * told as a setting out and a leaving, and their body walks after it when it is next awake
+     * ({@code TownspersonEntity.followLedger}). Once each: the next push has them in the new town, and the database
+     * forgets the move.
+     */
+    private static void moved(MinecraftServer server, SettlementData data, List<EconomySync.Moved> moved) {
+        for (EconomySync.Moved m : moved) {
+            SettlementData.Town to = data.town(m.to()).orElse(null);
+            if (to == null || to.settlement.person(m.person()).isPresent()) continue;
+            for (SettlementData.Town from : data.towns()) {
+                var person = from.settlement.person(m.person());
+                if (person.isEmpty()) continue;
+                DailyTick.level(server, from.dimension).ifPresent(l -> TownTongues.ensurePerson(l, from, person.get()));
+                TownEvents.setsOut(from.settlement, person.get(), to.settlement);
+                EconomySync.move(from.settlement, to.settlement, m.person())
+                        .ifPresent(p -> TownEvents.left(from.settlement, p, "migrated"));
+                break;
+            }
+        }
+    }
+
+    /**
      * Each person's day in the database moves their mood here, and the town's fed share is the database's (#2208); what
      * its last full day met of each good is the town's last day here, with its shortage streaks (#2862).
      */
@@ -311,6 +405,7 @@ public final class EconomyLink {
     /** Every town runs here again, and the price level steps here again; the next link catches up afresh. */
     private static void standDown(MinecraftServer server) {
         RUN.clear();
+        DAY.clear();
         BASE.clear();
         caughtUp = false;
         SettlementData.get(server).economy().release();
@@ -321,18 +416,25 @@ public final class EconomyLink {
      * links' growth (#2326), and its day, which a town's shortage streaks count (#2862).
      */
     private record Read(Map<UUID, EconomySync.Figures> figures, List<EconomySync.Gone> gone, double level,
-                        Map<String, Grown> links, long day) {
+                        Map<String, Grown> links, long day, Map<UUID, EconomySync.Day> days, List<EconomySync.Moved> moved) {
     }
 
     /** The towns' figures, the dead, and the caravans on the move with their times on the game's clock ({@code time} sent). */
     private static Read read(SpacetimeLink l, String key, long time) throws IOException {
         Map<String, Object> world = world(l, key);
-        if (world == null) return new Read(Map.of(), List.of(), 0, Map.of(), 0);
+        if (world == null) return new Read(Map.of(), List.of(), 0, Map.of(), 0, Map.of(), List.of());
         Object w = world.get("id");
         String mine = " WHERE world = " + (w instanceof Number n ? n.longValue() : w);
         Caravans.read(l.rows("econ_caravan" + mine), EconomySync.num(world.get("time")).longValue() - time);
+        List<Map<String, Object>> people = l.rows("econ_person" + mine);
         Map<UUID, EconomySync.Figures> figures =
-                EconomySync.read(l.rows("econ_town" + mine), l.rows("econ_market" + mine), l.rows("econ_person" + mine));
+                EconomySync.read(l.rows("econ_town" + mine), l.rows("econ_market" + mine), people);
+        List<EconomySync.Moved> moved;
+        try {
+            moved = EconomySync.moved(l.rows("econ_move" + mine));
+        } catch (IOException e) {
+            moved = List.of();   // a module from before #2324 has no econ_move, and moves no one
+        }
         List<EconomySync.Gone> gone;
         try {
             gone = EconomySync.gone(l.rows("econ_gone" + mine));
@@ -343,7 +445,8 @@ public final class EconomyLink {
         Object level = world.get("price_level");
         Object day = world.get("day");
         return new Read(figures, gone, level == null ? 0 : EconomySync.num(level).doubleValue(),
-                grown(l.rows("econ_road" + mine)), day == null ? 0 : EconomySync.num(day).longValue());
+                grown(l.rows("econ_road" + mine)), day == null ? 0 : EconomySync.num(day).longValue(),
+                EconomySync.days(people), moved);
     }
 
     /** The world's {@code econ_world} row, or null before its first push. */

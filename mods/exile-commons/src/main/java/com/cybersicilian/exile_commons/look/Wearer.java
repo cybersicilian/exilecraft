@@ -36,6 +36,18 @@ public interface Wearer extends HasSpecies {
         return "";
     }
 
+    /** The affliction a vampire shows: {@link #affliction}'s answer for one. */
+    String VAMPIRE = "vampire";
+
+    /**
+     * The affliction this person shows in their body, or "" for none (#3059). {@link #VAMPIRE}: the folk renderer
+     * draws them on the palest tone of their species with red irises and fangs, the same two steps that mark a
+     * vampire player (Exile Core's {@code VampireLook}), so every species is afflicted in its own art.
+     */
+    default String affliction() {
+        return "";
+    }
+
     /** Something carried on the back: a merchant's pack. */
     default ItemStack backItem() {
         return ItemStack.EMPTY;

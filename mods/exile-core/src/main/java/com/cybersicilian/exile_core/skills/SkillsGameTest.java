@@ -87,7 +87,10 @@ public final class SkillsGameTest {
                 : p.legendary(Skill.WARRIOR) != 1 ? "warrior legendary " + p.legendary(Skill.WARRIOR)
                 : !p.has("warrior.riposte") || !p.has("sentinel.shield_up") ? "kept perks " + p.perks()
                 : p.perks().size() != 2 ? "perks " + p.perks()
-                : p.draftCredit() != 1 ? "two refunded perks should credit one offer, got " + p.draftCredit()
+                // An offer keeps Draft.PICKS cards (one since #3107), so the two refunded perks come back as that many offers.
+                : p.draftCredit() != (2 + com.cybersicilian.exile.rules.Draft.PICKS - 1) / com.cybersicilian.exile.rules.Draft.PICKS
+                        ? "two refunded perks should credit " + (2 + com.cybersicilian.exile.rules.Draft.PICKS - 1)
+                        / com.cybersicilian.exile.rules.Draft.PICKS + " offer(s), got " + p.draftCredit()
                 : null;
         if (why == null) {
             CompoundTag back = ProgressNbt.write(p).getCompound("xp");

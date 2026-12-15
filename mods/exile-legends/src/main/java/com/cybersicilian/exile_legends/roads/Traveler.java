@@ -20,7 +20,21 @@ public final class Traveler {
     /** Seconds a player must walk alongside before they count as an escort (or a pilgrim's guide). */
     public static final int ESCORT_SECONDS = 60;
 
-    public enum Role { PEDDLER, REFUGEE, PILGRIM }
+    /**
+     * {@code ENVOY} (#1918): one who walks from a realm's seat to another's with its gift ({@link #purse}); {@link #from}
+     * and {@link #to} name the two houses ({@link #house}), not towns.
+     */
+    public enum Role { PEDDLER, REFUGEE, PILGRIM, ENVOY }
+
+    /** The id an envoy's record carries for a house of the ledger, in place of a town's. */
+    public static UUID house(int id) {
+        return new UUID(0x656e766f79L, id);
+    }
+
+    /** The ledger house an envoy's {@link #from} or {@link #to} names; -1 for a town's id. */
+    public static int house(@javax.annotation.Nullable UUID id) {
+        return id != null && id.getMostSignificantBits() == 0x656e766f79L ? (int) id.getLeastSignificantBits() : -1;
+    }
 
     public enum Status { ON_ROAD, ARRIVED, ROBBED }
 
@@ -59,6 +73,20 @@ public final class Traveler {
      * null. A peddler on the road, but the database delivers its cargo; never saved, it is read back from the rows.
      */
     @javax.annotation.Nullable public Long caravan;
+    /**
+     * The character who took an envoy's gift to carry it in themselves (#1918, {@link RealmEnvoys}), or null. The
+     * envoy has gone home: no walker stands for the record, and it ends when the carrier reaches the court or the
+     * days run out.
+     */
+    @javax.annotation.Nullable public UUID carrier;
+    /**
+     * A player house's own gift on an envoy's back (#3456): its whole worth in copper, coin and goods together. The
+     * simulation has not heard of it: it is told when the gift comes in ({@link RealmEnvoys}), and never if it is
+     * lost. 0 for a realm's own gift, which the simulation reckoned on when it sent it.
+     */
+    public long owed;
+    /** Whether an envoy's road between the two courts' towns was looked for; not saved. */
+    public boolean routeSought;
     /** Seconds each player has walked alongside, for escorts and guides. */
     public final Map<UUID, Integer> company = new HashMap<>();
     /**

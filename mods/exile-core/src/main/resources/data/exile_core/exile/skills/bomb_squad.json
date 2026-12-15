@@ -48,10 +48,26 @@
       "name": "Duck and Cover",
       "nodes": [
         {
+          "id": "sniff_powder",
+          "name": "Sniff Powder",
+          "text": "smell gunpowder a few blocks off, before you see it",
+          "level": 5,
+          "needs": "",
+          "how": "Walk near hidden powder or charges."
+        },
+        {
+          "id": "flag_it",
+          "name": "Flag It",
+          "text": "stick a red flag by a charge and allies see it through walls",
+          "level": 10,
+          "needs": "a red flag",
+          "how": "Place a flag beside a charge."
+        },
+        {
           "id": "hit_the_deck",
           "name": "Hit the Deck",
           "text": "crouching halves blast knockback and limb damage",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Crouch when a blast goes off to halve its knockback and limb damage."
         },

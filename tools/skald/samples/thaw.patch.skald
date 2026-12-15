@@ -1,0 +1,3 @@
+patch exile.heirlooms >=1.0 for culture *
+  set lost_heirloom/setup/letter/key story.recovery.setup_thaw
+  set lost_heirloom/lapse/after 4w

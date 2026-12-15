@@ -51,10 +51,26 @@
       "name": "Butterfingers",
       "nodes": [
         {
+          "id": "oops",
+          "name": "Oops",
+          "text": "drop what you hold and it lands on the nearest foe's foot",
+          "level": 5,
+          "needs": "anything in hand",
+          "how": "Drop your held item beside a foe."
+        },
+        {
+          "id": "catch_yourself",
+          "name": "Catch Yourself",
+          "text": "grab the nearest thing as you stumble and stay on your feet",
+          "level": 10,
+          "needs": "",
+          "how": "Stumble next to a wall, a fence or a table."
+        },
+        {
           "id": "trip",
           "name": "Trip",
           "text": "stumble into a foe and you both fall over, it worse than you",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: when you stumble into a foe, you both fall, it worse than you."
         },

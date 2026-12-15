@@ -268,6 +268,14 @@ public final class PollutionService implements PollutionAccess {
         return total * share;
     }
 
+    /**
+     * Takes up to {@code amount} of one compound out of the air at {@code pos} (#3120), the rest of the air untouched.
+     * Returns what was taken; nothing where the chunk has no record of that compound.
+     */
+    public double take(Level level, BlockPos pos, Compound c, double amount) {
+        return level instanceof ServerLevel sl ? PollutionData.get(sl).take(chunk(pos), c, amount) : 0;
+    }
+
     @Override
     public void addAir(Level level, BlockPos pos, double amount) {
         addAir(level, pos, amount, AirMixes.INSTANCE.fallback());

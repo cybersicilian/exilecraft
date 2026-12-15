@@ -152,6 +152,9 @@ public final class SkillActsWaveTwoGameTest {
         Zombie foe = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
         foe.setNoAi(true);
         gains(helper, "sk_bard", Skill.PERFORMANCE, 1, p -> {
+            // a logged-in player stands at the level's spawn until moved, and a fight song pays by the hostiles within
+            // earshot of the bard (exile_core:fight_song: no foe, no pay), so the bard stands beside the foe
+            p.moveTo(helper.absolutePos(new BlockPos(1, 2, 1)).getCenter());
             p.setLastHurtByMob(foe);
             NicheMods.songStarted(p, ResourceLocation.fromNamespaceAndPath("immersive_melodies", "test_song"));
         });

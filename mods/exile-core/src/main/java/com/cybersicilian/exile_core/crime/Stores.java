@@ -50,6 +50,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * <ul>
  *   <li>20 Weigh the Hoard: rap a camp's store (a left click) and a dial over it shows its worth, its coin in the face.</li>
  *   <li>70 Strongbox: a camp's store lifts whole in your arms however heavy (Carry On), and the lift is plunder.</li>
+ *   <li>99 First Pick: the store of a camp whose raid leader has fallen holds one find more when you roll it (#1553).</li>
  *   <li>Grab and Go: opening a camp's store with a foe near tips what fits straight into your pack.</li>
  *   <li>Load Up: plunder carried off beside a chest boat, a chest minecart or a pack animal's chest goes into it.</li>
  *   <li>Divide the Spoils: plunder carried off splits evenly with groupmates within 16 blocks.</li>
@@ -62,7 +63,7 @@ public final class Stores {
             DIVIDE = "plundering.divide_the_spoils";
     /** The plunder bonus: a camp's store opened first may hold one more of a find. */
     public static final String HAUL = "plundering.plunder_store";
-    public static final int WEIGH = 20, STRONGBOX = 70;
+    public static final int WEIGH = 20, STRONGBOX = 70, FIRST_PICK = 99;
     static final double FOE_REACH = 16, LOAD_REACH = 6, DIVIDE_REACH = 16;
     static final int ITEMS_PER_LEVEL = 8, MAX_LEVEL = 8;
     /** A gold coin's worth fills Weigh the Hoard's dial; it reads on a log scale below that. */
@@ -123,6 +124,7 @@ public final class Stores {
         if (firstTake(p, level, pos)) {
             NicheActs.credit(p, act, null, Math.min(MAX_LEVEL, items / ITEMS_PER_LEVEL));
             if (act.equals(CrimeActs.GRAVE_ROB)) Graves.robbed(p, level, pos);
+            else if (act.equals(CrimeActs.PLUNDER)) CrimeActs.plundered(p, pos);
         }
         if (!act.equals(CrimeActs.PLUNDER)) return;
         if (ExileSkills.has(p, LOAD_UP)) loadUp(p, level, gained);
@@ -279,8 +281,13 @@ public final class Stores {
     /** The bonuses that grow a store's loot as it's rolled: grave goods in a crypt (twice in the witching hour), plunder in a camp. */
     public static void moreFinds(ServerPlayer p, ServerLevel level, BlockPos at, List<ItemStack> loot, net.minecraft.util.RandomSource random) {
         double goods = ExileSkills.bonus(p, Graves.GRAVE_GOODS), haul = ExileSkills.bonus(p, HAUL);
-        if (goods <= 0 && haul <= 0) return;
+        boolean firstPick = level(p) >= FIRST_PICK;
+        if (goods <= 0 && haul <= 0 && !firstPick) return;
         ResourceLocation act = CrimeActs.stores(level, at);
+        // First Pick (99, #1553): the store of a camp whose leader has fallen holds one find more.
+        if (firstPick && CrimeActs.PLUNDER.equals(act) && CrimeActs.inFallenCamp(level, at)) {
+            com.cybersicilian.exile_core.skills.ChestFinds.growOne(loot, random);
+        }
         if (CrimeActs.GRAVE_ROB.equals(act)) {
             int rolls = Graves.witching(level, at) && ExileSkills.has(p, Graves.WITCHING_HOUR) ? 2 : 1;
             for (int i = 0; i < rolls; i++) if (random.nextDouble() < goods) com.cybersicilian.exile_core.skills.ChestFinds.growOne(loot, random);

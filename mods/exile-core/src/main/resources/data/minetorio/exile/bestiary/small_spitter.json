@@ -2,6 +2,10 @@
   "entity": "minetorio:small_spitter",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    9
+  ],
   "level": 280,
   "habitat": [
     "minecraft:overworld",

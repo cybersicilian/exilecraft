@@ -21,7 +21,8 @@ from repo_paths import REPO
 
 HAND = "exile_core:hand"
 CAPS = {"exile_core:crafting_stump": 3, "exile_core:workbench": 4, "exile_core:engineering_bench": 5,
-        "exile_core:grand_assembly_table": 6, "exile_core:prep_table": 3, "exile_core:arcana_bench": 3}
+        "exile_core:grand_assembly_table": 6, "exile_core:prep_table": 3, "exile_core:arcana_bench": 3,
+        "exile_core:sewing_table": 3}
 BY_RING = {4: "exile_core:workbench", 5: "exile_core:engineering_bench", 6: "exile_core:grand_assembly_table"}
 TIERS = ("complex", "cooked", "campfire")
 

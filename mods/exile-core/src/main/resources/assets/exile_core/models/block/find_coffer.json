@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "exile_core:block/spruce_crate_side",
-    "side": "exile_core:block/spruce_crate_side",
-    "top": "exile_core:block/spruce_crate_top",
-    "band": "minecraft:block/iron_block"
+    "particle": "exile_core:block/find_coffer_side",
+    "side": "exile_core:block/find_coffer_side",
+    "top": "exile_core:block/find_coffer_top",
+    "band": "exile_core:block/find_coffer_band"
   },
   "elements": [
     {

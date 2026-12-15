@@ -1,0 +1,33 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 100.6 attempts on the ball at spacing 70: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terramity"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "terramity:trial_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 33383232,
+    "spacing": 98,
+    "separation": 25,
+    "spread_type": "triangular",
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "mods/terramity/src/main/resources/data/terramity/worldgen/structure_set/trial_spire.json",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spread_type": "triangular",
+      "salt": 33383232,
+      "spacing": 70,
+      "separation": 18
+    }
+  }
+}

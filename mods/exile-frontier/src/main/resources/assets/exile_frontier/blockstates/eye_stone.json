@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "watched=false": {
+      "model": "exile_frontier:block/eye_stone"
+    },
+    "watched=true": {
+      "model": "exile_frontier:block/eye_stone"
+    }
+  }
+}

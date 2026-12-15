@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:sunk_bell",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 20,
+    "separation": 7,
+    "salt": 803547998,
+    "globe": "minecraft:overworld"
+  }
+}

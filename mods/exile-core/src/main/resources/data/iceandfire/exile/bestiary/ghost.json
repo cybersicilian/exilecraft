@@ -2,6 +2,10 @@
   "entity": "iceandfire:ghost",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "habitat": [
     "iceandfire:graveyard",
     "iceandfire:mausoleum"

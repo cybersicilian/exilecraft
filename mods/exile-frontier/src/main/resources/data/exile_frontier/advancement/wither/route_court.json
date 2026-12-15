@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "exile_core:route_7_court_pending"
-    }
-  ],
-  "parent": "exile_frontier:wither/root",
+  "parent": "exile_frontier:wither/route_otherside",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:nether_bricks"
     },
     "title": {
       "translate": "exile_frontier.adv.wither.route_court"
@@ -26,16 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/root"
-        ],
-        "any": false
-      }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:wither/route_otherside"
+          "exile_frontier:wither/tithe_court"
         ],
         "any": false
       }
@@ -44,9 +29,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

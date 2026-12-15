@@ -151,6 +151,49 @@ public final class FormGameTest {
         });
     }
 
+    /**
+     * The look's body and dressings (#2550): a form block's {@code "body"} and {@code "dress"} are read, a dressing shows
+     * by the body's state and the machine's data (a key, a time not yet come, either turned round), a level is the
+     * data's number over its measure and a slide that number of steps, and the look a client is sent reads back equal.
+     * Every definition that names a body has a scale above 0.
+     */
+    @GameTest(template = "empty", batch = "exile_form_look")
+    public static void aLookReadsItsBodyAndDressings(GameTestHelper h) {
+        com.google.gson.JsonObject form = com.google.gson.JsonParser.parseString("""
+                { "body": { "scale": 2.5, "at": [8, 24, -8] },
+                  "dress": [ { "model": "exile_core:formed/a_fire", "when": ["hot"], "lit": true },
+                             { "model": "exile_core:formed/a_level", "level": "silo.count", "of": 200, "base": 16 },
+                             { "model": "exile_core:formed/a_sheet", "when": ["key:hanging", "!until:dry_at"] },
+                             { "model": "exile_core:formed/a_carriage", "slide": "row", "axis": "z", "step": -16 } ] }
+                """).getAsJsonObject();
+        FormLook look = FormLook.parse(form);
+        h.assertTrue(look.body().map(b -> b.scale() == 2.5f && b.py() == 24f && b.pz() == -8f).orElse(false), "the body's place was not read");
+        h.assertTrue(look.dress().size() == 4, "four dressings, read " + look.dress().size());
+        h.assertTrue(FormLook.load(look.save()).equals(look), "the look a client is sent reads back different");
+        net.minecraft.nbt.CompoundTag data = new net.minecraft.nbt.CompoundTag();
+        var working = com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind.WORKING;
+        var hot = com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind.HOT;
+        FormLook.Dress fire = look.dress().get(0), level = look.dress().get(1), sheet = look.dress().get(2), carriage = look.dress().get(3);
+        h.assertTrue(fire.lit() && fire.shows(hot, data, 0) && !fire.shows(working, data, 0), "the fire shows only hot");
+        h.assertTrue(level.fill(data) == 0f, "an empty silo shows a level");
+        net.minecraft.nbt.CompoundTag silo = new net.minecraft.nbt.CompoundTag();
+        silo.putInt("count", 50);
+        data.put("silo", silo);
+        h.assertTrue(level.fill(data) == 0.25f && level.base() == 16f, "50 of 200 is a quarter, read " + level.fill(data));
+        silo.putInt("count", 900);
+        h.assertTrue(level.fill(data) == 1f, "a level stops at full");
+        h.assertFalse(sheet.shows(working, data, 100), "sheets show with nothing hanging");
+        data.putInt("hanging", 3);
+        data.putLong("dry_at", 200);
+        h.assertFalse(sheet.shows(working, data, 100), "dry sheets show before they are dry");
+        h.assertTrue(sheet.shows(working, data, 200), "dry sheets do not show once dry");
+        data.putInt("row", 3);
+        h.assertTrue(carriage.slid(data) == -48f && carriage.axis() == net.minecraft.core.Direction.Axis.Z, "three rows back is 48 pixels");
+        FormTable.INSTANCE.all().keySet().forEach(id -> FormTable.INSTANCE.look(id).body()
+                .ifPresent(b -> h.assertTrue(b.scale() > 0f, id + ": a body scale of " + b.scale())));
+        h.succeed();
+    }
+
     /** The tier the station at {@code at} stands at now, 0 with no ladder. */
     private static int built(GameTestHelper h, BlockPos at, ResourceLocation station) {
         BlockPos abs = h.absolutePos(at);
@@ -197,7 +240,10 @@ public final class FormGameTest {
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     }
 
-    /** An empty hand used on the block at world {@code at}. */
+    /**
+     * An empty hand used on the block at world {@code at}. It empties the main hand first, so a test that counts what
+     * the block hands over across several calls keeps the hand off the inventory's first free slot (select slot 8).
+     */
     public static void handOn(net.minecraft.server.level.ServerLevel level, BlockPos at, Player p) {
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         level.getBlockState(at).useWithoutItem(level, p, hit(at));

@@ -1,0 +1,5 @@
+{
+  "_comment": "Fossils and Archaeology: Legacy's Prehistory dimension is cut (Ian, 2026-12-13, #2531: keep the seven structures as ruins and cut the dimension). The revived animals live in the overworld, so this dimension is closed to everyone in survival, whatever Time Machine or command would send them. Ledger: fauna.csv, the dimension, its Time Machine and the Prehistoric Coin, cut.",
+  "dimension": "fossilslegacy:prehistory",
+  "closed": true
+}

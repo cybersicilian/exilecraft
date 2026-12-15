@@ -14,9 +14,14 @@ ORES = [
  ("iron",     1, "minecraft:iron_ore",     "minecraft:deepslate_iron_ore",   -24,  72,  9, 10, 0.0, None),
  ("zinc",     1, "create:zinc_ore",        "create:deepslate_zinc_ore",      -16,  64,  9,  6, 0.0, "create"),
  ("redstone", 1, "minecraft:redstone_ore", "minecraft:deepslate_redstone_ore",-64, 16,  8,  5, 0.0, None),
- # Tin stone (cassiterite, SnO2), Exile Wilderness's block (#7): the Act 1 tin, in stone above the deepslate.
- ("tin",      1, "exile_wilderness:cassiterite_ore", None,                -16,  80,  9,  7, 0.0, "exile_wilderness"),
+ # Tin stone (cassiterite, SnO2), Exile Wilderness's block (#7): the Act 1 tin, mostly in stone above the deepslate;
+ # where a vein runs down into the deepslate it is deepslate tin stone (the full ore set: Ian, 2026-12-13, #3485).
+ ("tin",      1, "exile_wilderness:cassiterite_ore", "exile_wilderness:deepslate_cassiterite_ore", -16,  80,  9,  7, 0.0, "exile_wilderness"),
  ("gold",     2, "minecraft:gold_ore",     "minecraft:deepslate_gold_ore",   -64,  32,  9,  4, 0.3, None),
+ # Silver (Ian, 2026-12-13, #3485: "add silver ore to the ore table"): Immersive Engineering's ore, its own placement
+ # off, the Act 2 silver beside the cupel's (#1125). Deeper and scarcer than gold's upper reach, and below the surface
+ # samples' reach (no loose sample).
+ ("silver",   2, "immersiveengineering:ore_silver", "immersiveengineering:deepslate_ore_silver", -48, 40, 7, 3, 0.0, "immersiveengineering"),
  ("lapis",    3, "minecraft:lapis_ore",    "minecraft:deepslate_lapis_ore",  -64,  32,  7,  2, 0.0, None),
  ("diamond",  6, None,                     "minecraft:deepslate_diamond_ore",-64, -40,  8,  3, 0.5, None),
  # Echo-bearing deepslate, Exile Wilderness's block (#782): the Act 6 echo shards, deepest deepslate, rare.
@@ -255,6 +260,19 @@ SPECIAL = [
     "min_inclusive": {"above_bottom": 10}, "max_inclusive": {"below_top": 10}}}, {"type": "minecraft:biome"}],
   {"type": "neoforge:and", "values": ["#minecraft:is_end", {"type": "neoforge:not", "value": "minecraft:the_end"}]},
   "underground_ores", ["exile_wilderness:enderite_ore"], "the_end", 0, 256, "exile_wilderness"),
+ # Monazite (Ian, 2026-12-13, #2782: thorium "from monazite ore, scattered seldom"): Electrodynamics' thorium ore, its
+ # own placement off in its config, shown as Monazite (Exile Core's one_name pack). Small pockets, one chunk in six:
+ # rarer than any other Overworld ore, so thorium's common road stays the uranium leach's byproduct.
+ ("monazite", 8, {"type": "minecraft:ore", "config": {"size": 4, "discard_chance_on_air_exposure": 0.0, "targets": [
+                 {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
+                  "state": {"Name": "electrodynamics:orethorium"}},
+                 {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"},
+                  "state": {"Name": "electrodynamics:deepslateorethorium"}}]}},
+  [{"type": "minecraft:rarity_filter", "chance": 6}, {"type": "minecraft:in_square"},
+   {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+    "min_inclusive": {"absolute": -40}, "max_inclusive": {"absolute": 24}}}, {"type": "minecraft:biome"}],
+  "#minecraft:is_overworld", "underground_ores", ["electrodynamics:orethorium", "electrodynamics:deepslateorethorium"],
+  "overworld", -40, 24, "electrodynamics"),
 ]
 for name, act, cf, placement, biomes, step, blocks, dim, lo, hi, mod in SPECIAL:
     c = [{"type": "neoforge:mod_loaded", "modid": mod}]
@@ -312,7 +330,7 @@ DEPOSIT_FROM = "frontier"   # never nearer spawn than this
 DEPOSIT_RARITY = 64         # one try per 64 chunks for each ore (Ian, 2026-11-30: "Deposits commoner"; was 128)
 DEPOSIT_VEINS = {"type": "minecraft:uniform", "min_inclusive": 4, "max_inclusive": 6}
 DEPOSIT_SIZE, DEPOSIT_SPREAD = 24, 6
-DEPOSIT_ORES = ["coal", "copper", "iron", "zinc", "redstone", "tin", "gold", "lapis", "diamond", "nickel"]
+DEPOSIT_ORES = ["coal", "copper", "iron", "zinc", "redstone", "tin", "gold", "silver", "lapis", "diamond", "nickel"]
 # Lead is TFMG's own placement (not in ORES), Act 2; its depths are TFMG's band.
 DEPOSIT_EXTRA = [("lead", 2, "tfmg:lead_ore", "tfmg:deepslate_lead_ore", -16, 64, "tfmg")]
 # The rocks each deposit forms in (#1775): the region's country rock hints at what lies under it. Weights and rocks are
@@ -326,6 +344,7 @@ DEPOSIT_ROCKS = {
  "redstone": ["minecraft:tuff", "minecraft:andesite"],
  "tin": ["minecraft:granite"],
  "gold": ["minecraft:granite", "minecraft:diorite", "bloomingnature:cragstone"],
+ "silver": ["minecraft:andesite", "create:limestone"],
  "lapis": ["create:limestone", "bloomingnature:cragstone"],
  "diamond": ["minecraft:tuff", "minecraft:smooth_basalt"],
  "nickel": ["minecraft:smooth_basalt", "minecraft:diorite"],
@@ -370,8 +389,9 @@ for name in DEPOSIT_ORES + [n for n, *_ in DEPOSIT_EXTRA]:
                    "entries": [{"weight": wt, "data": {"Name": b}} for b, wt in tell]}}})
     w(f"exile_ores/worldgen/placed_feature/deposit_{name}.json", {"neoforge:conditions": c,
       "feature": f"exile_ores:deposit_{name}", "placement": [
-          {"type": "minecraft:rarity_filter", "chance": deposit_chance(name)},
-          {"type": "minecraft:in_square"},
+          # The seed-time ore plan (#1674): the same odds as a rarity filter and an in-square spread, rolled from the
+          # world seed, the ore and the chunk, so the realm history can read the ore bodies before any chunk generates.
+          {"type": "exile_wilderness:ore_plan", "ore": name, "chance": deposit_chance(name)},
           {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG"},
           {"type": "exile_wilderness:ring", "from": ring},
           {"type": "exile_wilderness:country_rock", "rocks": DEPOSIT_ROCKS[name]},

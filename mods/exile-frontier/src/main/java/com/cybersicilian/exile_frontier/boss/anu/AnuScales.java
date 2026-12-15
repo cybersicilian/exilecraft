@@ -113,6 +113,11 @@ final class AnuScales {
         return lastWeighing > 0;
     }
 
+    /** Ticks the Last Weighing's count still has to run (0 when none is open): what the Assessors' eyes count down. */
+    int weighingLeft() {
+        return Math.max(0, lastWeighing);
+    }
+
     /**
      * Server: a blow that took {@code dealt} off him, struck from {@code from} (the striker, the arrow, the part it
      * met). Which side it fell on is read against his facing. Nothing counts while a pan is down.

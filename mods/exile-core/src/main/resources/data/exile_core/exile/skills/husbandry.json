@@ -55,10 +55,26 @@
       "name": "Herder",
       "nodes": [
         {
+          "id": "feed_bucket",
+          "name": "Feed Bucket",
+          "text": "rattle a bucket of feed and your animals come to you from across the field",
+          "level": 5,
+          "needs": "a bucket and grain",
+          "how": "Use a bucket of feed in the open."
+        },
+        {
+          "id": "knee_halter",
+          "name": "Knee Halter",
+          "text": "tie an animal's foreleg to its halter with cord and it grazes where it stands and does not wander",
+          "level": 10,
+          "needs": "cord",
+          "how": "Use cord on an animal; use it again with an empty hand to untie."
+        },
+        {
           "id": "gentle_touch",
           "name": "Gentle Touch",
           "text": "lead animals without a lead",
-          "level": 5,
+          "level": 15,
           "needs": "an animal",
           "how": "Lead animals by hand; right-click one to walk it along without a lead."
         },
@@ -101,10 +117,26 @@
       "name": "Apiarist",
       "nodes": [
         {
+          "id": "bee_line",
+          "name": "Bee Line",
+          "text": "watch a bee leave a flower and its flight home shows to you, all the way to its hive",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a bee that has just fed on a flower."
+        },
+        {
+          "id": "bait_hive",
+          "name": "Bait Hive",
+          "text": "rub an empty hive with wax and set it out, and a wild swarm moves into it in spring",
+          "level": 10,
+          "needs": "an empty hive and wax",
+          "how": "Use wax on an empty hive you have placed."
+        },
+        {
           "id": "smoker",
           "name": "Smoker",
           "text": "bees never turn on you unless you hit one",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: bees never turn on you unless you hit one."
         },
@@ -147,10 +179,26 @@
       "name": "Stockbreeder",
       "nodes": [
         {
+          "id": "check_the_teeth",
+          "name": "Check the Teeth",
+          "text": "look in an animal's mouth to read its age and how many breeding years it has left",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on a calm animal's head."
+        },
+        {
+          "id": "ear_notch",
+          "name": "Ear Notch",
+          "text": "notch the ear of your stock: a notched animal shows its line and its owner to anyone who looks",
+          "level": 10,
+          "needs": "shears",
+          "how": "Crouch and use shears on your own animal."
+        },
+        {
           "id": "pedigree",
           "name": "Pedigree",
           "text": "animals you breed carry a three-generation card",
-          "level": 5,
+          "level": 15,
           "needs": "animals you breed",
           "how": "Works by itself: animals you breed carry a card showing three generations."
         },

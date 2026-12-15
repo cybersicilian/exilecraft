@@ -1,0 +1,17 @@
+{
+  "family": "exile_core:ash_willow",
+  "leaves_properties": "exile_core:ash_willow",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "the_sift:ash_willow_sapling",
+  "lang_overrides": {
+    "species": "Ash Willow",
+    "seed": "Ash Willow Catkin"
+  },
+  "tapering": 0.3,
+  "signal_energy": 12.0,
+  "up_probability": 1,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.8,
+  "climate_tolerance": 1.0
+}

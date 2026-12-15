@@ -1,7 +1,10 @@
 import Base
 import ./model.curve as M
 
-# TIER 1 (KERNEL) LAWS. DRAFT FOR IAN'S REVIEW: none is accepted until he says so.
+# TIER 1 (KERNEL) LAWS.
+# ACCEPTED by Ian, 2026-12-13 (#3164, dashboard "Your calls": accept all Annal draft laws K1 to K8): K1 to K8, as
+# written here. They are no longer drafts: change one only with his word.
+# DRAFT FOR IAN'S REVIEW, not accepted until he says so: K9 to K16.
 # Strength of each, per the paper: proven over this model, conformed by vectors every build must match, or
 # guarded by an audit of real archives.
 #
@@ -23,6 +26,8 @@ import ./model.curve as M
 #     over the compacted log equals the fold over the original for every row not culled.                    [conformed: same tests]
 # K14 A sweep removes only files nothing refers to.                                                           [conformed: a_sweep_removes_only_what_nothing_needs]
 # K15 Every buffer has a declared limit; a write past one is refused and changes nothing.                     [conformed: annal-store limits tests; guarded: annal-audit]
+# K16 Derived files never change an answer: rows read through a segment's marks equal the rows read whole, and
+#     marks that are missing, stale or damaged are ignored (draft, 2026-12-13, #3169).                        [conformed: rows_through_marks_are_the_rows_read_whole, marks_that_will_not_do_are_ignored]
 
 law fold_snoc:
   for xs: List<Nat>

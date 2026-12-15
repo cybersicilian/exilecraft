@@ -51,10 +51,26 @@
       "name": "Conductor",
       "nodes": [
         {
+          "id": "roll_call",
+          "name": "Roll Call",
+          "text": "clap, and each of your constructs answers: for a moment you see where every one stands, through walls",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use both empty hands."
+        },
+        {
+          "id": "heel",
+          "name": "Heel",
+          "text": "a construct told to heel walks in your own footsteps, through your doors and over your bridges",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and use an empty hand on a construct."
+        },
+        {
           "id": "whistle",
           "name": "Whistle",
           "text": "send, hold or recall your constructs",
-          "level": 5,
+          "level": 15,
           "needs": "a goat horn",
           "how": "Blow a goat horn: look at a spot to send your constructs there, crouch to hold them where they stand, or look up to recall them."
         },
@@ -97,10 +113,26 @@
       "name": "Artificer",
       "nodes": [
         {
+          "id": "wind_the_key",
+          "name": "Wind the Key",
+          "text": "wind a construct by hand to give it more time before it runs down",
+          "level": 5,
+          "needs": "",
+          "how": "Hold use on your construct with an empty hand."
+        },
+        {
+          "id": "on_loan",
+          "name": "On Loan",
+          "text": "hand a construct to an ally and it takes their orders for one fight, then comes back to you",
+          "level": 10,
+          "needs": "an ally beside you",
+          "how": "Crouch and use an ally while your construct is at your side."
+        },
+        {
           "id": "rewind",
           "name": "Rewind",
           "text": "a broken construct rewinds into your hand instead of being lost",
-          "level": 5,
+          "level": 15,
           "needs": "a construct",
           "how": "Works by itself: a broken construct rewinds into your hand instead of being lost."
         },
@@ -143,10 +175,26 @@
       "name": "Keeper",
       "nodes": [
         {
+          "id": "face_about",
+          "name": "Face About",
+          "text": "turn a placed sentry to face where you look without picking it up",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on the sentry."
+        },
+        {
+          "id": "hold_fire",
+          "name": "Hold Fire",
+          "text": "tap a sentry and it holds its fire until you tap it again",
+          "level": 10,
+          "needs": "",
+          "how": "Use an empty hand on the sentry."
+        },
+        {
           "id": "pack_up",
           "name": "Pack Up",
           "text": "pick a placed sentry up whole, deck and all",
-          "level": 5,
+          "level": 15,
           "needs": "a placed sentry",
           "how": "Pick a placed sentry up whole, deck and all."
         },

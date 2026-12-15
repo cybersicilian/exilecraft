@@ -2,6 +2,7 @@
   "parent": "exile_core:block/pack_chest_lid",
   "textures": {
     "side": "exile_core:block/crate/mangosteen_side",
-    "top": "exile_core:block/crate/mangosteen_top"
+    "top": "exile_core:block/crate/mangosteen_top",
+    "boards": "exile_core:block/store/mangosteen_boards"
   }
 }

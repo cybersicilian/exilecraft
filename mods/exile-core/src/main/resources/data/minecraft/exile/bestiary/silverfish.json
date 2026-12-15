@@ -2,11 +2,16 @@
   "entity": "minecraft:silverfish",
   "kind": "monster",
   "act": 1,
+  "acts": [
+    1,
+    9
+  ],
   "habitat": [
     "minecraft:stronghold",
     "#minecraft:is_mountain",
     "#minecraft:is_hill",
-    "minecraft:grove"
+    "minecraft:grove",
+    "exile_wilderness:sealed_gate"
   ],
   "lore": "exile_core.bestiary.minecraft.silverfish.lore",
   "behaviour": "exile_core.bestiary.minecraft.silverfish.behaviour"

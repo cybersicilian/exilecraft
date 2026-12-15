@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""The perks, feats and stat increases a character takes by level 999, against the picks it gets (#1824).
+"""The perks and feats in the pool against the picks a character gets by level 999 (#1824, #3461).
 
-Ian, 2 Dec 2026: at 999 a player has been able to take every perk from every skill, and up to 240 stat increases.
-Each level past the first deals one offer of two picks: 998 x 2 = 1,996. What perks and feats do not take goes to stats.
+A level past the first deals one card and no stat raise (Draft.PICKS = 1, STATS = 0; Ian, 2026-12-09, #3107), so a
+character takes 998 by level 999. The pool rule stands alone (tools/skills/check_pool.py: perks + feats + knacks
+exceed twice 999, so no two characters need draw the same half).
 
-    python3 tools/skills/perk_budget.py            # the sum, and the perks still owed by superskill
-    python3 tools/skills/perk_budget.py --check    # exits 1 if the sum slips: stats left over above NOW, or feats under FEATS
-    python3 tools/skills/perk_budget.py --strict   # exits 1 until the stats left over are STATS +- SLACK (the aim)
+    python3 tools/skills/perk_budget.py            # the count
+    python3 tools/skills/perk_budget.py --check    # exits 1 if perks or feats were lost since the last count (NOW)
 
-The aim (STATS, Ian) is not met yet: the pool is short (tools/skills/check_pool.py; the plan is in
-docs/master-list/systems/character.md section 4), so --check holds the figures as they stand today (NOW, 2026-12-06,
-#2252). Lower NOW whenever perks land; the check fails if it is ever beaten the wrong way (perks removed).
+Retired (Ian, 2026-12-14, #3461): the aim of "up to 240 stat increases" (2 Dec) that this tool closed a sum on, with
+its --strict mode and its list of perks "owed" by superskill. The stat raises it counted went on 2026-12-09, and the
+pool rule and the aim could not both hold (the aim allowed 1,756 perks and feats, the pool rule needs 1,999).
+Raise NOW whenever perks or feats land.
 """
 
 import json
@@ -19,44 +20,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
-LEVELS, PICKS, STATS, SLACK = 999, 2, 240, 10
-NOW = 745  # stat increases left over on 2026-12-06: 1,996 picks - 1,194 perks - 57 feats
-# Every odd job and superskill holds two branches of five; the feats owed close the sum.
-EACH, FEATS = 10, 33
-
+LEVELS, PICKS = 999, 1
+NOW = 2003  # the pool on 2026-12-13: 1,617 perks + 386 feats and knacks (#2223, #2232)
 
 
 def main():
-    skills = {}
+    if "--strict" in sys.argv:
+        return "--strict is retired with the 240 aim (Ian, 2026-12-14, #3461); the pool rule is check_pool.py --strict"
+    perks = 0
     for f in sorted(DATA.glob("skills/*.json")):
-        o = json.loads(f.read_text(encoding="utf-8"))
-        skills[o["skill"]] = o
-    count = {k: sum(len(b["nodes"]) for b in o["branches"]) for k, o in skills.items()}
+        perks += sum(len(b["nodes"]) for b in json.loads(f.read_text(encoding="utf-8"))["branches"])
     feats = sum(len(json.loads(f.read_text(encoding="utf-8"))["feats"]) for f in DATA.glob("feats/*.json"))
-    picks, perks = (LEVELS - 1) * PICKS, sum(count.values())
-    stats = picks - perks - feats
-    print(f"{picks} picks by level {LEVELS}: {perks} perks, {feats} feats, {stats} stat increases (aim {STATS} +- {SLACK})")
-    owed = 0
-    for k, o in skills.items():
-        if not o.get("groups"):
-            continue
-        low = [s for g in o["groups"] for s in g["skills"] if s in count and skills[s].get("area") == "odd" and count[s] < EACH]
-        mine = max(0, EACH - count[k]) + sum(EACH - count[s] for s in low)
-        owed += mine
-        print(f"  {k}: {mine} owed (itself and {len(low)} odd jobs to {EACH})")
-    more = max(0, FEATS - feats)
-    owed += more
-    print(f"  feats: {more} owed (to {FEATS})")
-    print(f"{owed} perks and feats owed by that rule would leave {stats - owed} stat increases")
-    if "--strict" in sys.argv and abs(stats - STATS) > SLACK:
-        return f"the sum does not close: {stats} stat increases, aim {STATS} +- {SLACK}"
+    picks, pool = (LEVELS - 1) * PICKS, perks + feats
+    print(f"{picks} picks by level {LEVELS}: a pool of {pool} ({perks} perks, {feats} feats and knacks), "
+          f"{pool / picks:.2f} to a pick")
     if "--check" in sys.argv:
-        if stats > NOW:
-            return f"perks or feats were lost: {stats} stat increases left over, {NOW} at last count (aim {STATS})"
-        if feats < FEATS:
-            return f"{feats} feats, fewer than the {FEATS} the sum counts on"
-        if stats < NOW:
-            print(f"note: {NOW - stats} more perks or feats than last count; lower NOW to {stats}")
+        if pool < NOW:
+            return f"perks or feats were lost: a pool of {pool}, {NOW} at last count"
+        if pool > NOW:
+            print(f"note: {pool - NOW} more perks or feats than last count; raise NOW to {pool}")
     return 0
 
 

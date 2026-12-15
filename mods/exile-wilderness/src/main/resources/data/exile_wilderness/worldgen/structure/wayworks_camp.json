@@ -1,0 +1,12 @@
+{
+  "_comment": "A travellers' camp: a fire, tents with bedrolls, stores. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
+  "type": "exile_wilderness:wayworks_site",
+  "kinds": [
+    "camp"
+  ],
+  "loot": "exile_wilderness:chests/biome_resin_tappers_camp",
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

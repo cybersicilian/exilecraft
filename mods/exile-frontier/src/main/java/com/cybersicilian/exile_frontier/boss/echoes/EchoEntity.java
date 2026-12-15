@@ -19,7 +19,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import com.cybersicilian.exile_frontier.ExileFrontier;
-import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -42,17 +41,19 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * properly</b>, answering each Echo's own pattern (the Fall: be somewhere else when the ghost lands; the Chord: stand
  * together on the call; the Voice: strike the first voice).
  *
- * <p>Slice 1 (this class): the body, its parts (shell plates that crack off, the core), its three phases by health
- * (65% and 25%), its rise as summon and omen, its death and flag, and its clips by event ({@link #act}). The Fall's
- * ghost, the Voice's answers and movement are slice 2's remainder (#3111); the Broken Chord's notes and calls are in
- * {@link ChordFight}, the First Voice's answers in {@link VoiceFight},
- * the Remembered Fall's ghost in {@link FallFight}. Their finishers are in {@link EchoFinishers}.
+ * <p>This class is the body: its parts (shell plates that crack off, the core), its three phases by health (65% and
+ * 25%), its rise as summon and omen, its death and flag, and its clips by event ({@link #act}). Its ground is its
+ * {@link EchoShard}, which rises under it and changes with each phase; the Afterlight's rules (who is in the fight, the
+ * leash and rest, Nullium's placed blocks, the void catch, the hit grace) are its {@link EchoArena}. The Broken Chord's
+ * notes and calls are in {@link ChordFight}, the First Voice's answers in {@link VoiceFight}, the Remembered Fall's
+ * ghost in {@link FallFight}; each runs its own scene when a phase begins, and the shard changes when the scene ends.
+ * Their finishers are in {@link EchoFinishers}, each let go by its Echo's verb.
  */
 public class EchoEntity extends PartedBoss implements GeoEntity {
     /** Health shares where phases 2 and 3 begin. */
     static final float PHASE_2 = 0.65F, PHASE_3 = 0.25F;
-    /** The shard's arena: Hollow's seal. */
-    static final double SEAL = 32.0;
+    /** Hollow's seal: a dome of Nullium dark at this radius round the Echo. */
+    static final double SEAL = 34.0;
     /** An on-band player's health, in attack damages: 40% of it is one full hit. */
     static final float BAND = 2.5F;
 
@@ -63,6 +64,8 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
     private final @Nullable VoiceFight voice;
     /** The Remembered Fall's ghost and its marks; null for the other two (#3111). */
     private final @Nullable FallFight fall;
+    private final EchoShard shard = new EchoShard(this);
+    private final EchoArena arena = new EchoArena(this);
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     public EchoEntity(EntityType<? extends EchoEntity> type, Level level, Echo echo) {
@@ -72,13 +75,30 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
         this.voice = echo == Echo.VOICE ? new VoiceFight(this) : null;
         this.fall = echo == Echo.FALL ? new FallFight(this) : null;
         setNoGravity(true);
+        if (!level.isClientSide) {
+            getAttribute(Attributes.MAX_HEALTH).setBaseValue(health(echo));
+            setHealth(getMaxHealth());
+        }
+    }
+
+    /**
+     * Each Echo's health for one player (the director scales it by the group). The Fall can always be struck; the Chord
+     * loses 4% to every held unison and takes more while it staggers; only one figure in four or eight is the Voice, and
+     * it folds away. First figures, to be set in play so four on-band players win in five to six minutes.
+     */
+    static double health(Echo echo) {
+        return switch (echo) {
+            case FALL -> 4000.0;
+            case CHORD -> 3600.0;
+            case VOICE -> 3000.0;
+        };
     }
 
     public static EntityType.EntityFactory<EchoEntity> factory(Echo echo) {
         return (type, level) -> new EchoEntity(type, level, echo);
     }
 
-    /** The Afterlight band, level 100; each Echo the same until slice 2 tunes them. */
+    /** The Afterlight band, level 100; each Echo's own health is {@link #health}. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 4000.0)
@@ -92,6 +112,19 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
 
     public Echo echo() {
         return echo;
+    }
+
+    EchoShard shard() {
+        return shard;
+    }
+
+    EchoArena arena() {
+        return arena;
+    }
+
+    /** The well it rose from: the middle of its shard's top. */
+    Vec3 well() {
+        return shard.well();
     }
 
     public String flag() {
@@ -124,7 +157,11 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (!(level() instanceof ServerLevel level)) return;
+        if (!shard.raised()) shard.raise(level, position()); // its shard rises under it, before it has stood
+        if (revealing()) return;
+        shard.tick(level);
+        if (!arena.tick(level)) return; // nobody in the fight: it rests in its well
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= PHASE_2) setPhase(2);
         else if (phase() < 3 && share <= PHASE_3) setPhase(3);
@@ -133,10 +170,37 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
         if (fall != null) fall.tick(level);
     }
 
+    /** Nobody has been in the fight for {@link EchoArena#EMPTY} ticks: what it had begun is dropped. */
+    void stoodDown() {
+        if (chord != null) chord.standDown();
+        if (voice != null) voice.standDown();
+        if (fall != null) fall.standDown();
+        finisher().free();
+    }
+
+    /** True through a scene that nothing lands in: the Fall's two, Hold the Chord and the Cracked Heart, a fold. */
+    boolean untargetable() {
+        return (fall != null && fall.untargetable()) || (chord != null && chord.untargetable())
+                || (voice != null && voice.folded());
+    }
+
+    /** A player's blow rang hollow on one of the Voice's answers. */
+    void answerStruck(ServerLevel level) {
+        if (voice != null) voice.hollow(level);
+    }
+
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (!level().isClientSide && voice != null && voice.folded()) return false; // folded into light
-        if (!level().isClientSide && chord != null) amount = chord.taken(amount);
+        if (level() instanceof ServerLevel level && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            if (untargetable()) return false;
+            // only from inside the fight: a blow from past its reach never lands
+            if (shard.raised() && source.getEntity() instanceof Player from && !EchoArena.holds(well(), from.position())) return false;
+            if (chord != null) amount = chord.taken(amount);
+            if (voice != null) amount = voice.taken(amount);
+            boolean hit = super.hurt(source, amount);
+            if (hit && voice != null && source.getEntity() instanceof Player by) voice.struckBy(level, by);
+            return hit;
+        }
         return super.hurt(source, amount);
     }
 
@@ -145,34 +209,36 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
         if (chord != null) chord.clear();
         if (voice != null) voice.clear();
         if (fall != null) fall.clear();
+        if (level() instanceof ServerLevel level) {
+            arena.clear();
+            if (reason.shouldDestroy() && !isDeadOrDying()) shard.clear(level); // discarded: its shard goes with it
+        }
         super.remove(reason);
     }
 
     @Override
     public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        if (voice != null) voice.save(tag);
+        shard.save(tag);
+        arena.save(tag);
     }
 
     @Override
     public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (voice != null) voice.load(tag);
+        shard.load(tag);
+        arena.load(tag);
     }
 
     // ---- what its fights ask ----
 
-    /** The players on its shard. */
-    List<Player> players() {
-        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(SEAL, 16.0, SEAL),
-                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
-    }
-
     /**
      * A blow of {@code share} of an on-band player's health ({@link #BAND} attack damages: the Afterlight band's health
-     * is two and a half of its hits), of damage type {@code exile_frontier:<type>}.
+     * is two and a half of its hits), of damage type {@code exile_frontier:<type>}. One hit grace covers every Echo
+     * blow ({@link EchoArena#graced}); false if it did not land.
      */
     boolean strike(Player p, String type, float share) {
+        if (arena.graced(p)) return false;
         DamageSource source = new DamageSource(level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                 .getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ExileFrontier.id(type))), this);
         return p.hurt(source, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * BAND * share);
@@ -212,8 +278,14 @@ public class EchoEntity extends PartedBoss implements GeoEntity {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
+            if (chord != null) chord.clear();
+            if (voice != null) voice.clear();
+            if (fall != null) fall.clear();
+            arena.clear();
+            shard.mend(server); // the shard is whole again, and stays
             BossSound.play(server, position(), echo.sound("set_in_sky"), 4.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(flag());
+            com.cybersicilian.exile_frontier.boss.hollowstar.HollowNet.echoStars(server.getServer()); // its star, in every sky (#3454)
             Resonance.bossFell(server.getServer());
             server.getServer().getPlayerList().broadcastSystemMessage(Component.translatable(echo.defeated()), false);
         }

@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.realm.calc.Power;
 import com.cybersicilian.exile.rules.realm.calc.Relations;
 import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.Head;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.PactBroken;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.WarDeclared;
 import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.Holding;
@@ -31,6 +32,8 @@ import java.util.Set;
  * Step 9: wars under way besiege one town each (see {@link Siege}) or make peace (see {@link Peace}); then rulers with
  * a claim, a hated neighbour or a conquering people weigh a declaration:
  * s = aggression·(1 + AMBITIOUS)·P_a/(P_a + P_d + allies_d) − 0.5 + 0.15·claim − 0.1·PIOUS, declared above 0.2.
+ * A tributary's protector counts among the defender's allies and answers for it (#1917); a declaration shuts the
+ * roads: trade pacts between either side's houses and the other's leader are broken off (#1916).
  */
 public final class Wars {
     private Wars() {
@@ -94,8 +97,8 @@ public final class Wars {
             if (reach(ix, realm, g.goal()) > x.t.reachHops()) continue;
             long pa = pa0 * Power.reach(ix.geo.hops(ix.seat(realm), ix.seat(g.goal()))) / 1000;
             long pd = ix.realm(g.defender()).map(ix::power).orElse(0L);
-            long allies = alliesOf(x, g.defender(), h).stream().mapToLong(a -> ix.realm(a).map(ix::power).orElse(0L))
-                    .sum();
+            long allies = defendersOf(x, g.defender(), h, List.of()).stream()
+                    .mapToLong(a -> ix.realm(a).map(ix::power).orElse(0L)).sum();
             double s = cu.aggression() / 1000.0 * (ruler.has(TraitTag.AMBITIOUS) ? 2 : 1) * pa
                     / Math.max(1.0, pa + pd + allies) - 0.5 + 0.15 * g.strength()
                     - (ruler.has(TraitTag.PIOUS) ? 0.1 : 0);
@@ -130,9 +133,10 @@ public final class Wars {
         return Optional.empty();
     }
 
-    /** Neither the same house, nor allied, nor under truce. */
+    /** Neither the same house, nor allied, nor under truce, nor tributary and protector. */
     static boolean open(Relations rel, HouseId a, HouseId b) {
-        return !a.equals(b) && !rel.allied(a, b) && rel.pact(a, b, Pact.Kind.TRUCE).isEmpty();
+        return !a.equals(b) && !rel.allied(a, b) && rel.pact(a, b, Pact.Kind.TRUCE).isEmpty()
+                && rel.pact(a, b, Pact.Kind.TRIBUTE).isEmpty();
     }
 
     private static int reach(Index ix, Holding realm, Holding goal) {
@@ -171,6 +175,19 @@ public final class Wars {
     }
 
     /**
+     * Who answers for a defender: its allies free to join, less any bound to the attacker's side, and the protector
+     * it pays tribute to (#1917), who comes unless it is the enemy, bound to the attacker's side or at war already.
+     */
+    static List<HouseId> defendersOf(Ctx x, HouseId d, HouseId a, List<HouseId> alliesA) {
+        Relations rel = x.rel();
+        List<HouseId> out = new ArrayList<>(alliesOf(x, d, a));
+        rel.protector(d).filter(p -> !p.equals(a) && !out.contains(p) && !rel.allied(p, a)
+                && rel.warOf(p).isEmpty() && x.ix.realm(p).isPresent()).ifPresent(out::add);
+        out.removeIf(o -> alliesA.contains(o) || alliesA.stream().anyMatch(y -> rel.allied(o, y)));
+        return out;
+    }
+
+    /**
      * Declares a war if the two houses are open to one; {@code cause} null means the declaration is its own cause. The
      * attacker's allies answer first; a defender's ally bound to any of them stays home, so no two houses on opposite
      * sides are ever allied.
@@ -179,8 +196,7 @@ public final class Wars {
         Index ix = x.ix;
         if (!open(x.rel(), a, d) || ix.realm(a).isEmpty()) return;
         List<HouseId> alliesA = alliesOf(x, a, d);
-        List<HouseId> alliesD = new ArrayList<>(alliesOf(x, d, a));
-        alliesD.removeIf(o -> alliesA.contains(o) || alliesA.stream().anyMatch(y -> x.rel().allied(o, y)));
+        List<HouseId> alliesD = defendersOf(x, d, a, alliesA);
         long levyA = ix.realm(a).map(ix::levy).orElse(0L);
         long levyD = ix.realm(d).map(ix::levy).orElse(0L);
         for (HouseId h : alliesA) levyA += ix.realm(h).map(ix::levy).orElse(0L);
@@ -191,6 +207,33 @@ public final class Wars {
         Cause why = cause == null ? new Cause(head.id(), x.turn) : cause;
         War war = new War(id, a, d, alliesA, alliesD, casus, goal.id(), 0, x.turn, (int) Math.min(Integer.MAX_VALUE,
                 levyA), (int) Math.min(Integer.MAX_VALUE, levyD), why);
-        x.emit(new WarDeclared(head, war));
+        WarDeclared declared = x.emit(new WarDeclared(head, war));
+        shut(x, declared, a, alliesA, d, true);
+        shut(x, declared, d, alliesD, a, false);
+    }
+
+    /**
+     * The embargo a war brings (#1916): the trade pacts {@code leader} and every house allied to it hold with the
+     * other side's leader are broken off, by the one that shuts its roads. Allies who stay out of the fight shut
+     * theirs too; no grudge is sworn for it. A realm that fights on the far side is at war with them, which shuts
+     * the road by itself. The two leaders' own pact is one pact: {@code own} says whether this side is the one to
+     * break it (the attacker's).
+     */
+    private static void shut(Ctx x, WarDeclared declared, HouseId leader, List<HouseId> joined, HouseId enemy,
+                             boolean own) {
+        Relations rel = x.rel();
+        List<HouseId> side = new ArrayList<>();
+        side.add(leader);
+        for (HouseId h : joined) if (!side.contains(h)) side.add(h);
+        for (Pact p : x.ix.s.pacts()) {
+            if (p.kind() != Pact.Kind.ALLIANCE || !(p.a().equals(leader) || p.b().equals(leader))) continue;
+            HouseId o = p.a().equals(leader) ? p.b() : p.a();
+            if (!o.equals(enemy) && !side.contains(o)) side.add(o);
+        }
+        for (HouseId h : side) {
+            if ((h.equals(leader) && !own) || rel.pact(h, enemy, Pact.Kind.TRADE).isEmpty()) continue;
+            x.emit(new PactBroken(x.head(10, Vitals.home(x.ix, h), List.of(declared.cause()), h.v(), enemy.v()), h,
+                    enemy, Pact.Kind.TRADE));
+        }
     }
 }

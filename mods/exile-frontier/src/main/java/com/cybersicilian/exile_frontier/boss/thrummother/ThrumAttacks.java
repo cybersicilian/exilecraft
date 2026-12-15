@@ -97,7 +97,8 @@ final class ThrumAttacks {
             case DANCE -> queen.dance().at(level, target);
             case CHARGE -> queen.charge().start(level, target, two ? 2 : 1);
             case THRUM_OR_DANCE -> {
-                if (hugged() && sinceThrum >= THRUM_COOLDOWN) thrum(level);
+                // Lame (three legs or more gone, ThrumRig.lame) she can't drum the comb: whoever camps her stays.
+                if (hugged() && sinceThrum >= THRUM_COOLDOWN && !ThrumRig.lame(queen.parts())) thrum(level);
                 else queen.dance().at(level, target);
             }
             case FAN -> { // never while a heat ball is up (#2651): a dance instead

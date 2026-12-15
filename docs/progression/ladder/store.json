@@ -105,7 +105,9 @@
     },
     "8": {
       "verb": "Keep one store everywhere: every ender chest opens onto the same personal store, and a shulker box carries a full chest whole.",
-      "materials": [],
+      "materials": [
+        "sky steel"
+      ],
       "gate": "The Ender Dragon; shulker shells from End cities",
       "by": [
         "minecraft:end",

@@ -53,6 +53,9 @@ public final class BreakHooks {
         game.addListener(BreakHooks::onServerTick);
         game.addListener(BreakHooks::onAttack);
         Migration.clock = BreakHooks::clock;
+        // Migration.known is left unset (Ian, 2026-12-13, #2324): the database's dawn may move people Legends knows
+        // too. Its move is read back as a setting out (FolkHooks.setsOut), so they still leave a letter and a
+        // Chronicle line, and their Folk record goes with them. The game's own clock above still asks Legends first.
     }
 
     /** Commons' clock would move its unhappiest on: Legends answers for anyone it knows ({@link Breaks#clock}). */

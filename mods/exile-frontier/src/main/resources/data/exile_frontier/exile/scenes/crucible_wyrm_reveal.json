@@ -1,0 +1,21 @@
+{
+  "_doc": "R reveal of the Crucible Wyrm (docs/score-and-scenes.md, R; docs/bosses/17-crucible-wyrm.md), on B17's clock: 136 bpm, 12 beats (about 106 ticks). Anchored at it, z toward the players. Its summon clip (WyrmRig.SUMMON_TICKS = 80) runs under beats 0 to 9: the melt stirs, it roars on bar 2's downbeat with its throat lit, and its name stamps on bar 3's as the beads settle; the camera starts low over the crucible's lip and comes round its right; a hard cut on beat 12, where the fight starts. A seen reveal plays its first 7 beats (3 s). Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "clock": "beats", "bpm": 136,
+  "length": 12,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 7,
+  "track": [
+    {"t": 0, "pos": [3.0, 1.2, 14], "look": [0, 1.93, 0]},
+    {"t": 3.96, "pos": [3.2, 1.48, 11.48], "look": [0, 1.93, 0], "fov": 0.95},
+    {"t": 8.04, "pos": [7.72, 1.9, 7.28], "look": [0, 2.02, 0], "fov": 0.9},
+    {"t": 11.8, "pos": [7.44, 1.97, 7.0], "look": [0, 2.02, 0], "fov": 0.88},
+    {"t": 12, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0, "sound": "minecraft:block.lava.ambient", "at": "anchor", "source": "hostile", "volume": 1.8, "pitch": 0.6},
+    {"t": 2, "sound": "minecraft:block.lava.pop", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.6},
+    {"t": 4, "sound": "minecraft:entity.ender_dragon.growl", "at": "anchor", "source": "hostile", "volume": 1.8, "pitch": 0.6},
+    {"t": 8, "card": "entity.exile_frontier.crucible_wyrm", "under": "entity.exile_frontier.crucible_wyrm.epithet", "length": 3.5},
+    {"t": 8, "sound": "minecraft:block.fire.extinguish", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5}
+  ]
+}

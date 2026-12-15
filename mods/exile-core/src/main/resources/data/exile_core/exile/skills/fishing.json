@@ -66,10 +66,26 @@
       "name": "Angler",
       "nodes": [
         {
+          "id": "read_the_rise",
+          "name": "Read the Rise",
+          "text": "rings on the water show where a fish is feeding before you cast",
+          "level": 5,
+          "needs": "a rod in hand",
+          "how": "Hold a rod and watch the water."
+        },
+        {
+          "id": "unhook",
+          "name": "Unhook",
+          "text": "let a hooked fish go before you land it, and the bait stays on your hook",
+          "level": 10,
+          "needs": "a baited rod",
+          "how": "Crouch as the fish comes in."
+        },
+        {
           "id": "fly_casting",
           "name": "Fly Casting",
           "text": "cast to a spot you can see and choose which fish to target",
-          "level": 5,
+          "level": 15,
           "needs": "a fishing rod",
           "how": "Look at a spot of water and cast; hold a fish you've caught in your other hand to favour it."
         },
@@ -112,18 +128,42 @@
       "name": "Netter",
       "nodes": [
         {
+          "id": "dip_net",
+          "name": "Dip Net",
+          "text": "scoop a single fish out of shallow water with a hand net",
+          "level": 5,
+          "needs": "a hand net",
+          "how": "Use a hand net on a fish in water one block deep."
+        },
+        {
+          "id": "bait_bucket",
+          "name": "Bait Bucket",
+          "text": "keep small fish alive in a bucket and hook one on as live bait",
+          "level": 10,
+          "needs": "a bucket of small fish",
+          "how": "Use a rod on a bucket of fish you hold in the other hand."
+        },
+        {
           "id": "cast_net",
           "name": "Cast Net",
           "text": "throw a net over a school of small fish",
-          "level": 5,
+          "level": 15,
           "needs": "a fishing net",
           "how": "Place a fishing net on the water."
+        },
+        {
+          "id": "mend_nets",
+          "name": "Mend Nets",
+          "text": "mend a torn net with string instead of making a new one",
+          "level": 25,
+          "needs": "string",
+          "how": "Use string on a torn net."
         },
         {
           "id": "salvage_hook",
           "name": "Salvage Hook",
           "text": "fish up anything dropped or lost in water, your own things included",
-          "level": 25,
+          "level": 40,
           "needs": "a fishing rod",
           "how": "Catch a fish and it also brings up items lying in the water within 3 blocks of the hook."
         },
@@ -131,7 +171,7 @@
           "id": "fish_traps",
           "name": "Fish Traps",
           "text": "passive traps, which slowly thin the local stock",
-          "level": 40,
+          "level": 65,
           "needs": "a fishing net set on a contraption",
           "how": "Set a net on a contraption and leave it at rest: it fishes alone and thins the local stock."
         },
@@ -139,7 +179,7 @@
           "id": "clean_gut",
           "name": "Clean Gut",
           "text": "every fish also gives fish meal and oil",
-          "level": 65,
+          "level": 90,
           "needs": "a fishing rod",
           "how": "Catch a fish and you also get fish meal and oil."
         }
@@ -150,10 +190,26 @@
       "name": "Deepwater",
       "nodes": [
         {
+          "id": "sounding_line",
+          "name": "Sounding Line",
+          "text": "drop a weighted line over the side to read how deep the water is under you",
+          "level": 5,
+          "needs": "a line with a weight",
+          "how": "Use a weighted line from a boat or a bank."
+        },
+        {
+          "id": "chum",
+          "name": "Chum",
+          "text": "throw fish scraps on the water and fish gather at that spot",
+          "level": 10,
+          "needs": "fish scraps",
+          "how": "Throw scraps onto open water."
+        },
+        {
           "id": "sea_legs",
           "name": "Sea Legs",
           "text": "fish from a moving boat",
-          "level": 5,
+          "level": 15,
           "needs": "a fishing rod",
           "how": "Cast from a boat under way; without this the line snaps."
         },

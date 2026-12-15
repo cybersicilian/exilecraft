@@ -112,6 +112,16 @@ public final class Dialogues {
         t.follow(option.substring(0, at), index, facts).ifPresent(to -> show(player, speaker, tree, t, to, host));
     }
 
+    /**
+     * The line {@code node} of {@code tree} would speak to this player now (its translation key), by the facts as they
+     * stand, without opening the box or remembering the node as heard. Empty when there is no such tree or the node
+     * has nothing to say. For GameTests, and for anything that must know what a speaker would say before it says it.
+     */
+    public static Optional<String> lineAt(ServerPlayer player, ResourceLocation tree, String node, Host host) {
+        DialogueTree t = Table.INSTANCE.trees.get(tree);
+        return t == null ? Optional.empty() : t.show(node, facts(player, tree, host)).map(s -> s.line().key());
+    }
+
     private static boolean show(ServerPlayer player, Entity speaker, ResourceLocation id, DialogueTree t, String node,
             Host host) {
         Optional<DialogueTree.Shown> shown = t.show(node, facts(player, id, host));

@@ -1,0 +1,14 @@
+{
+  "_comment": "The copper salt a shard bath takes to tune a shard to lightning (#1123).",
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:copper_carbonate_dust",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:verdigris_scrapings",
+      "required": false
+    }
+  ]
+}

@@ -15,6 +15,10 @@
     {
       "id": "exile_tinkers:mossback_plate",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:gnome_kings_gold",
+      "required": false
     }
   ]
 }

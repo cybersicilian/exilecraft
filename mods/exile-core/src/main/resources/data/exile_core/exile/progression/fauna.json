@@ -3648,8 +3648,8 @@
     },
     {
       "id": "fossilslegacy:prehistoric_coin",
-      "act": 3,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "fossilslegacy:pteranodon_dna",
@@ -4338,8 +4338,8 @@
     },
     {
       "id": "fossilslegacy:time_machine",
-      "act": 3,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "fossilslegacy:tooth_dagger",
