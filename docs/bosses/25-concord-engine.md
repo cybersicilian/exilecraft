@@ -302,8 +302,8 @@ Build issue: [#2074](https://github.com/cybersicilian/exilecraft/issues/2074). I
 - **The three couplings** as items (`yoke_pin`, `slew_ring`, `jess_shackle`), one from every kill of their engines.
 
 **Left:** a first compile and a play check of all of it; the art (the dais's own texture and model, the hardware's
-skin judged in game, the four sounds, a reveal scene); the three engines' clips for Fed to the Worm (the old
-trio's models are retired, #3459); a boss share is not written because it has no core to pay per player (its gems and coins roll
+skin judged in game, the four sounds, a reveal scene); whether the crane's hook, in its Fed to the Worm clips
+(`shared_*`, lent the Concord's beats by `finisherPartners`, #3459), lines up with the grip point in game; a boss share is not written because it has no core to pay per player (its gems and coins roll
 once a fighter on the first kill, as its engines' do).
 
 **Depends on:** the three engines' fights compiled (#2999, #3000, #3001). Their levers now tell the Concord

@@ -259,6 +259,69 @@ def death(t):
                  lamp(0, 30 * ramp(t, 3.0, 3.6), 1 - 0.95 * ramp(t, 5.2, 5.8)), flame(1 - 0.99 * ramp(t, 2.4, 2.6)))
 
 
+# -- Fed to the Worm (docs/bosses/25-concord-engine.md § Finisher, #3459) ---------------------------------------------
+# Coupled on the worm's collar, the crane lends the Concord its hook: ``BossFinisher.lend`` plays these on the beats
+# the Concord's own finisher cues (``ConcordFinisher``: the seize's grip 12 ticks in, the kill's 30). The slew brings
+# the hook, which rests aft, round to the bow where the worm's head is, and takes it home again after the kill or a
+# break, so the clip the controller falls back to never snaps it round.
+
+FED_SLEW = 180.0  # the hook's shoulder is aft; half a turn brings it over the bow
+TUCK = (-26.0, -64.0)  # a boom's lift and fold drawn in to slew, as ``slew`` draws them, so no head swings into a leg
+HOLD = (30.0, 14.0, -2.0)  # the hook's lift, fold and cable through the hold: the held player lifted clear
+
+
+def fed(hook: tuple[float, float, float], slew: float, tuck: float, look: float) -> dict:
+    """The hook at ``hook`` (lift, fold, cable), the works slewed ``slew`` of the half turn, the other heads drawn in
+    by ``tuck``."""
+    pose = layer({"slew": turn(0, FED_SLEW * slew)}, boom("hook", hook[0], hook[1]), cable(hook[2]), lamp(0, look))
+    for name in HEADS:
+        if name != "hook":
+            pose = layer(pose, boom(name, TUCK[0] * tuck, TUCK[1] * tuck))
+    return pose
+
+
+def towards(a: tuple, b: tuple, u: float) -> tuple:
+    return tuple(x + (y - x) * u for x, y in zip(a, b))
+
+
+TUCKED = (TUCK[0], TUCK[1], 0.0)
+REACH = (24.0, 10.0, -2.0)  # the hook reached out over the marked player
+
+
+def shared_mark(t):
+    """The heads draw in (0.35), the works slew the hook round over the bow (0.95) and it reaches out over the marked
+    player (1.25), the others still drawn in."""
+    tuck, spin, out = ramp(t, 0.0, 0.35), ramp(t, 0.3, 0.95), ramp(t, 0.95, 1.25)
+    return fed(towards(towards((0.0, 0.0, 0.0), TUCKED, tuck), REACH, out), spin, tuck, -14 * out)
+
+
+def shared_seize(t):
+    """The hook drops on its cable (0.35) and reels in, lifting the held player clear of the yard (0.6, the grip)."""
+    drop, up = ramp(t, 0.0, 0.35), ramp(t, 0.35, 0.6)
+    low = (REACH[0] - 26, REACH[1] - 24, 22.0)
+    return fed(towards(towards(REACH, low, drop), HOLD, up), 1.0, 1.0, -14 - 6 * drop)
+
+
+def shared_kill(t):
+    """It swings the held player out over the worm's head and pays them down into the jaws (1.5, the kill), shudders
+    as the jaws shut on the cable, draws in and slews home (2.7), and lets its heads down again."""
+    over, down = ramp(t, 0.0, 0.8), ramp(t, 0.8, 1.5)
+    tuck_in, home, untuck = ramp(t, 1.65, 2.0), ramp(t, 2.0, 2.7), ramp(t, 2.7, 3.0)
+    swung = (HOLD[0] - 22 * over - 16 * down, HOLD[1] + 22 * over, HOLD[2] + 4 * over + 20 * down - 3 * blip(t, 1.55, 0.05))
+    hook = towards(towards(swung, TUCKED, tuck_in), (0.0, 0.0, 0.0), untuck)
+    return layer(fed(hook, 1 - home, 1 - untuck, (-20 - 14 * down) * (1 - tuck_in)),
+                 {"mast": turn(4 * blip(t, 1.55, 0.06))})
+
+
+def shared_break(t):
+    """A coupling springs: the hook jerks up and lets go (0.1), the mast rocks, it draws in, slews home (1.1) and lets
+    its heads down again."""
+    jolt, tuck_in, home, untuck = ramp(t, 0.0, 0.1), ramp(t, 0.2, 0.45), ramp(t, 0.45, 1.1), ramp(t, 1.1, 1.5)
+    jerked = (HOLD[0] + 14 * jolt, HOLD[1] - 8 * jolt, HOLD[2] - 1 * jolt)
+    hook = towards(towards(jerked, TUCKED, tuck_in), (0.0, 0.0, 0.0), untuck)
+    return layer(fed(hook, 1 - home, 1 - untuck, -20 * (1 - tuck_in)),
+                 {"mast": turn(-6 * blip(t, 0.15, 0.08) + 3 * blip(t, 0.4, 0.1))})
+
 CLIPS = {"idle": (3.0, True, idle), "crawl": (2.0, True, crawl), "idle_tall": (3.0, True, idle_tall),
          "stride": (2.5, True, stride), "bucket_scoop": (1.5, False, bucket_scoop),
          "torch_sweep": (1.75, False, torch_sweep), "hook_cast": (1.5, False, hook_cast),
@@ -267,13 +330,16 @@ CLIPS = {"idle": (3.0, True, idle), "crawl": (2.0, True, crawl), "idle_tall": (3
          "girder_drop": (1.7, False, girder_drop), "slew": (3.5, False, slew), "summon": (5.0, False, summon),
          "death": (6.0, "hold", death)}
 CLIPS.update({f"limp_{n}": (1.5, "hold", limp(n)) for n in HEADS})
+CLIPS.update({"shared_mark": (1.25, "hold", shared_mark), "shared_seize": (0.6, "hold", shared_seize),
+              "shared_kill": (3.0, False, shared_kill), "shared_break": (1.5, False, shared_break)})
 MARKS = {"bucket_scoop": [(1.2, "the bucket bites: a hole and a heap")], "torch_sweep": [(1.1, "the sweep's arc"),
                                                                                          (1.55, "it ends")],
          "hook_cast": [(1.15, "the hook lands")], "ball_swing": [(1.45, "the ball passes")],
          "two_hand": [(1.85, "both strike: paths that cross knot")], "knot": [(0.25, "knotted: hoses x3")],
          "wrench": [(0.18, "torn apart")], "stand": [(5.0, "the belly furnace opens: x2"), (8.0, "phase two")],
          "ram": [(1.85, "the helm lands")], "girder_drop": [(1.2, "the girder falls")],
-         "slew": [(1.5, "the turn begins"), (3.4, "a full turn")], "summon": [(5.0, "awake")]}
+         "slew": [(1.5, "the turn begins"), (3.4, "a full turn")], "summon": [(5.0, "awake")],
+         "shared_seize": [(0.6, "the grip: the held player lifted")], "shared_kill": [(1.5, "into the jaws: the kill")]}
 
 
 def legs(pose: dict) -> dict:

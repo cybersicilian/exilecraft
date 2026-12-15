@@ -261,12 +261,48 @@ def death(t):
     return layer(out, {"tail": turn(0, 40 * curl), SEG[-1]: turn(0, 15 * curl)})
 
 
+# -- Fed to the Worm (docs/bosses/25-concord-engine.md § Finisher, #3459) ---------------------------------------------
+# Coupled under the crane, the worm lends the Concord its jaws: ``BossFinisher.lend`` plays these on the beats the
+# Concord's own finisher cues (``ConcordFinisher``: the seize's grip 12 ticks in, the kill's 30). It rears as for a
+# lunge and waits, gaping, under the crane's hook; at the kill it rises to meet what the hook pays down.
+
+def shared_mark(t):
+    """It rears and its jaws part (1.0), as the lunge's tell, and holds there under the hook."""
+    u = smooth(t / 1.0)
+    return layer(rear_shape(u), jaws(48 * ramp(t, 0.3, 1.0)), lamp(0, -22 * u), {"head": turn(10 * u)})
+
+
+def shared_seize(t):
+    """As the hook lifts the player, the head tips back to watch them and the jaws gape wider (0.6, the grip)."""
+    u = ramp(t, 0.0, 0.6)
+    return layer(rear_shape(1.0), jaws(48 + 18 * u), lamp(0, -22 - 10 * u), {"head": turn(10 - 14 * u)})
+
+
+def shared_kill(t):
+    """The head rises to the hook (1.4), the jaws snap shut on what it pays down (1.5, the kill), swallow (a swell
+    running down the body), and it settles back to rest."""
+    rise, snap, down = ramp(t, 0.6, 1.4), ramp(t, 1.42, 1.52), ramp(t, 2.1, 3.0)
+    gulp = 1.5 + 6.0 * ramp(t, 1.55, 2.6)
+    return layer(rear_shape(1.0 - down), jaws((66 + 8 * rise) * (1 - snap) - 4 * snap * (1 - down)),
+                 lamp(0, (-32 + 10 * rise) * (1 - down)), {"head": turn((-4 - 10 * rise + 14 * snap) * (1 - down))},
+                 swell(gulp, 0.12 * ramp(t, 1.5, 1.6) * (1 - ramp(t, 2.6, 3.0)), 1.2))
+
+
+def shared_break(t):
+    """A coupling springs and the hook lets go: the jaws snap on nothing (0.1) and it sinks back, shaking its head."""
+    snap, down = ramp(t, 0.0, 0.1), ramp(t, 0.15, 1.2)
+    return layer(rear_shape(1.0 - down), jaws(66 * (1 - snap) + 4 * snap * (1 - down)),
+                 lamp(0, -32 * (1 - down)), {"head": turn(-4 * (1 - down), 12 * wave(t, 0.4) * (1 - down))})
+
+
 CLIPS = {"idle": (4.0, True, idle), "slither": (2.0, True, slither), "rear": (1.2, "hold", rear),
          "lunge": (0.5, False, lunge), "stretch": (2.5, "hold", stretch_clip), "recoil": (0.8, False, recoil),
          "sweep": (2.5, False, sweep), "retch": (2.0, False, retch), "dive": (1.0, "hold", dive),
          "surface": (0.8, False, surface), "thrash": (3.0, False, thrash), "breach": (2.5, False, breach),
          "coil": (3.0, False, coil), "chain_break": (7.0, False, chain_break), "unseam": (1.5, False, unseam),
-         "summon": (5.0, False, summon), "death": (6.0, "hold", death)}
+         "summon": (5.0, False, summon), "death": (6.0, "hold", death),
+         "shared_mark": (1.0, "hold", shared_mark), "shared_seize": (0.6, "hold", shared_seize),
+         "shared_kill": (3.0, False, shared_kill), "shared_break": (1.2, False, shared_break)}
 MARKS = {"rear": [(1.2, "the lunge's 24-tick tell ends")], "lunge": [(0.34, "the jaws snap: the lunge lands")],
          "stretch": [(0.18, "full stretch: seams x2.5 for 50 ticks (30 in phase two)")],
          "recoil": [(0.45, "plates shut: seams x0")], "sweep": [(1.5, "the yard sweep (30-tick tell)"),
@@ -275,7 +311,8 @@ MARKS = {"rear": [(1.2, "the lunge's 24-tick tell ends")], "lunge": [(0.34, "the
          "surface": [(0.45, "breaks the floor: the strike lands")], "thrash": [(1.0, "the goad fires: the thrash")],
          "breach": [(1.0, "apex: seams open 30 ticks")], "coil": [(2.0, "the coil closes")],
          "chain_break": [(4.4, "the anchor tears out: phase two")], "unseam": [(0.6, "the tail's wire bursts")],
-         "summon": [(5.0, "awake")]}
+         "summon": [(5.0, "awake")], "shared_seize": [(0.6, "the grip: it gapes under the hook")],
+         "shared_kill": [(1.5, "the jaws shut: the kill")]}
 
 
 def clips(geo: dict) -> dict:
