@@ -1,0 +1,302 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.event.NicheActs;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Settle and field perks done with the body, a stick and the ground (#3461):
+ * <ul>
+ *   <li><b>Breakfall</b> ({@code agility.breakfall}): land a fall in a crouch and you roll forward out of it, hurt half
+ *       as much and still moving.</li>
+ *   <li><b>Quiet Loose</b> ({@code archery.quiet_loose}): an arrow loosed before full draw flies and lands silent.</li>
+ *   <li><b>Sound the Ford</b> ({@code exploration.sound_the_ford}) and Fishing's <b>Sounding Line</b>
+ *       ({@code fishing.sounding_line}, from HandVerbPerks' crouched string): how deep the water runs, on a dial, and the
+ *       bottom marked.</li>
+ *   <li><b>Pace Count</b> ({@code exploration.pace_count}): crouch-walk a line and stand: its length in blocks shows at
+ *       your feet.</li>
+ *   <li><b>Dibble</b> ({@code farming.dibble}): plant crouched and the seed goes into every empty tilled block of the
+ *       row ahead, while the seeds last.</li>
+ *   <li><b>Ear to the Ground</b> ({@code siegecraft.ear_to_the_ground}): crouch two seconds looking straight down and
+ *       whatever moves beneath you is marked.</li>
+ *   <li><b>Underhand</b> ({@code throwing.underhand}): drop an item while crouched and it is tossed gently onto the block
+ *       you look at.</li>
+ *   <li><b>Walking Staff</b> ({@code throwing.walking_staff}): with a spear in hand you step up a block as if it were a
+ *       stair.</li>
+ *   <li><b>Signal Fire</b> ({@code survivor.signal_fire}): green leaves on a lit campfire send its smoke up high.</li>
+ *   <li><b>Weather Sign</b> ({@code naturalist.weather_sign}): watch an animal a moment and, when rain or a storm comes
+ *       within the hour, it shows in its manner.</li>
+ * </ul>
+ */
+public final class FieldcraftPerks {
+    public static final String BREAKFALL = "agility.breakfall", QUIET_LOOSE = "archery.quiet_loose",
+            SOUND_THE_FORD = "exploration.sound_the_ford", SOUNDING_LINE = "fishing.sounding_line",
+            PACE_COUNT = "exploration.pace_count", DIBBLE = "farming.dibble", EAR_TO_THE_GROUND = "siegecraft.ear_to_the_ground",
+            UNDERHAND = "throwing.underhand", WALKING_STAFF = "throwing.walking_staff", SIGNAL_FIRE = "survivor.signal_fire",
+            WEATHER_SIGN = "naturalist.weather_sign";
+
+    /** Breakfall: the share of fall damage that lands, and the roll's push. Quiet Loose: below this speed an arrow was
+     *  loosed short of full draw (a full draw leaves at about 3). */
+    static final float BREAKFALL_SHARE = 0.5f;
+    static final double ROLL = 0.6, HALF_DRAW = 2.0;
+    /** How deep a sounding reads; how far a row is dibbled; how long and how steeply one listens at the ground. */
+    static final int DEEPEST = 16, DIBBLE_ROW = 8, EAR_TICKS = 40, EAR_DEPTH = 32, EAR_REACH = 16, UNDERHAND_TICKS = 10;
+    static final float EAR_PITCH = 75f;
+    /** Weather Sign: how far ahead an animal feels the weather (an hour of the day), and how far you watch from. */
+    static final long WITHIN_THE_HOUR = 1000;
+    static final double WATCH_REACH = 16, WATCH_AIM = 0.97;
+    static final ResourceLocation STAFF = Tether.id("walking_staff");
+
+    /** Per player: the crouch last listened through, the last animal watched and when weather was last shown. */
+    private static final class Watch {
+        long earFor = -1, signAt = Long.MIN_VALUE;
+        int watched = -1;
+    }
+
+    private static final Map<UUID, Watch> WATCH = new ConcurrentHashMap<>();
+
+    private FieldcraftPerks() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onFall);
+        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onJoin);
+        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onItemUse);
+        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onBlockUse);
+        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onPlace);
+        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onToss);
+        NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onTick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
+                WATCH.remove(e.getEntity().getUUID()));
+    }
+
+    private static void onFall(LivingFallEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getDistance() <= 3.5f || !p.isShiftKeyDown()
+                || !ExileSkills.has(p, BREAKFALL)) return;
+        e.setDamageMultiplier(e.getDamageMultiplier() * BREAKFALL_SHARE);
+        Vec3 look = p.getLookAngle();
+        Vec3 flat = new Vec3(look.x, 0, look.z);
+        if (flat.lengthSqr() > 1.0E-4) {
+            p.setDeltaMovement(flat.normalize().scale(ROLL).add(0, 0.1, 0));
+            p.hurtMarked = true;
+        }
+        ExileXp.awardFirst(p, Skill.named("agility"), 4.0, "breakfall");
+    }
+
+    /** Quiet Loose: a short-drawn arrow from the holder makes no sound in flight or landing. */
+    private static void onJoin(EntityJoinLevelEvent e) {
+        if (e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow arrow) || !(arrow.getOwner() instanceof ServerPlayer p)
+                || !NicheActs.real(p) || arrow.getDeltaMovement().length() >= HALF_DRAW || !ExileSkills.has(p, QUIET_LOOSE)) return;
+        arrow.setSilent(true);
+        ExileXp.awardFirst(p, Skill.named("archery"), 3.0, "quiet_loose");
+    }
+
+    /** Sound the Ford: a stick prodded into water. */
+    private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || !p.getMainHandItem().is(Items.STICK) || !ExileSkills.has(p, SOUND_THE_FORD)) return;
+        if (sound(p, "exploration")) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+        }
+    }
+
+    /** The water the player looks at, sounded: a dial for its depth and the bottom marked; false when no water. */
+    public static boolean sound(ServerPlayer p, String skill) {
+        ServerLevel level = p.serverLevel();
+        HitResult hit = level.clip(new ClipContext(p.getEyePosition(), p.getEyePosition().add(p.getLookAngle().scale(6)),
+                ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, p));
+        if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK
+                || !level.getFluidState(bh.getBlockPos()).is(FluidTags.WATER)) return false;
+        BlockPos at = bh.getBlockPos();
+        int depth = 0;
+        while (depth < DEEPEST && level.getFluidState(at.below(depth)).is(FluidTags.WATER)) depth++;
+        Cue.glance(p, at, Cue.Gauge.WATER, depth / (double) DEEPEST);
+        Cue.mark(p, at.below(depth));
+        level.playSound(null, at, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.3f, 1.5f);
+        ExileXp.awardFirst(p, Skill.named(skill), 3.0, "sound:" + skill);
+        return true;
+    }
+
+    /** Signal Fire: leaves on a lit campfire make it a signal fire. */
+    private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        ItemStack held = p.getMainHandItem();
+        BlockState state = p.level().getBlockState(e.getPos());
+        if (!held.is(ItemTags.LEAVES) || !CampfireBlock.isLitCampfire(state) || state.getValue(CampfireBlock.SIGNAL_FIRE)
+                || !ExileSkills.has(p, SIGNAL_FIRE)) return;
+        p.level().setBlock(e.getPos(), state.setValue(CampfireBlock.SIGNAL_FIRE, true), Block.UPDATE_ALL);
+        if (!p.getAbilities().instabuild) held.shrink(1);
+        p.serverLevel().playSound(null, e.getPos(), SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 1.0f, 0.8f);
+        ExileXp.awardFirst(p, Skill.named("survivor"), 3.0, "signal_fire");
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    /** Dibble: a seed planted crouched goes on into each empty tilled block ahead, while the seeds in hand last. */
+    private static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isShiftKeyDown()
+                || !(e.getPlacedBlock().getBlock() instanceof CropBlock) || !ExileSkills.has(p, DIBBLE)) return;
+        ItemStack seeds = p.getMainHandItem();
+        if (!(seeds.getItem() instanceof BlockItem bi) || bi.getBlock() != e.getPlacedBlock().getBlock()) return;
+        ServerLevel level = p.serverLevel();
+        Direction ahead = p.getDirection();
+        int sown = 0;
+        for (int i = 1; i <= DIBBLE_ROW && (p.getAbilities().instabuild || !seeds.isEmpty()); i++) {
+            BlockPos at = e.getPos().relative(ahead, i);
+            if (!level.getBlockState(at).isAir() || !level.getBlockState(at.below()).is(Blocks.FARMLAND)) break;
+            level.setBlock(at, e.getPlacedBlock(), Block.UPDATE_ALL);
+            if (!p.getAbilities().instabuild) seeds.shrink(1);
+            sown++;
+        }
+        if (sown > 0) ExileXp.awardFirst(p, Skill.named("farming"), 3.0, "dibble");
+    }
+
+    /** Underhand: an item dropped crouched is lobbed to land on top of the block looked at. */
+    private static void onToss(ItemTossEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isShiftKeyDown() || !ExileSkills.has(p, UNDERHAND)) return;
+        HitResult hit = p.pick(8, 1.0f, false);
+        if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return;
+        ItemEntity item = e.getEntity();
+        Vec3 to = Vec3.atBottomCenterOf(bh.getBlockPos().above()).subtract(item.position());
+        // An item falls 0.04 a tick and keeps 0.98 of its speed: solve for the throw that lands in UNDERHAND_TICKS.
+        double carry = 0, fall = 0, keep = 1, drop = 0;
+        for (int t = 0; t < UNDERHAND_TICKS; t++) {
+            drop = drop + 0.04 * keep;
+            fall += drop;
+            carry += keep;
+            keep *= 0.98;
+        }
+        item.setDeltaMovement(to.x / carry, (to.y + fall) / carry, to.z / carry);
+        ExileXp.awardFirst(p, Skill.named("throwing"), 2.0, "underhand");
+    }
+
+    private static void onTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (Stance.stoodNow(p) && Stance.lastCrouchTicks(p) >= 20 && ExileSkills.has(p, PACE_COUNT)) paceCount(p);
+        if (p.tickCount % 10 != 0) return;
+        Watch w = WATCH.computeIfAbsent(p.getUUID(), k -> new Watch());
+        if (ExileSkills.has(p, EAR_TO_THE_GROUND)) earToTheGround(p, w);
+        if (ExileSkills.has(p, WALKING_STAFF)) walkingStaff(p);
+        if (p.tickCount % 20 == 0 && ExileSkills.has(p, WEATHER_SIGN)) weatherSign(p, w);
+    }
+
+    private static void paceCount(ServerPlayer p) {
+        int paces = (int) Math.round(Stance.lastCrouchDistance(p));
+        if (paces < 2) return;
+        Cue.show(p, p.blockPosition(), new ItemStack(Items.STRING), paces);
+        ExileXp.awardFirst(p, Skill.named("exploration"), 2.0, "pace_count");
+    }
+
+    /** Ear to the Ground: once a crouch, after two seconds looking down, what moves beneath is marked. */
+    private static void earToTheGround(ServerPlayer p, Watch w) {
+        long since = Stance.crouchStartedAt(p);
+        if (Stance.crouchingFor(p) < EAR_TICKS || p.getXRot() < EAR_PITCH || w.earFor == since) return;
+        w.earFor = since;
+        BlockPos c = p.blockPosition();
+        AABB below = new AABB(c.getX() - EAR_REACH, c.getY() - EAR_DEPTH, c.getZ() - EAR_REACH, c.getX() + EAR_REACH, c.getY() - 2, c.getZ() + EAR_REACH);
+        int heard = 0;
+        for (LivingEntity x : p.serverLevel().getEntitiesOfClass(LivingEntity.class, below, m -> m != p && m.isAlive())) {
+            Cue.mark(p, x.blockPosition());
+            if (++heard >= 8) break;
+        }
+        p.playNotifySound(SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 0.3f, 0.5f);
+        ExileXp.awardFirst(p, Skill.named("siegecraft"), 3.0, "ear_to_the_ground");
+    }
+
+    static boolean spear(ItemStack s) {
+        return s.is(Items.TRIDENT) || BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("spear");
+    }
+
+    /** Walking Staff: a spear in hand lends a step of a full block; it goes when the spear is put away. */
+    private static void walkingStaff(ServerPlayer p) {
+        AttributeInstance step = p.getAttribute(Attributes.STEP_HEIGHT);
+        if (step == null) return;
+        boolean holding = spear(p.getMainHandItem()) || spear(p.getOffhandItem());
+        if (holding && !step.hasModifier(STAFF)) {
+            step.addTransientModifier(new AttributeModifier(STAFF, 0.5, AttributeModifier.Operation.ADD_VALUE));
+            ExileXp.awardFirst(p, Skill.named("throwing"), 2.0, "walking_staff");
+        } else if (!holding && step.hasModifier(STAFF)) {
+            step.removeModifier(STAFF);
+        }
+    }
+
+    /** Weather Sign: an animal held in the eye two seconds running shows the weather within the hour, once an hour. */
+    private static void weatherSign(ServerPlayer p, Watch w) {
+        Animal seen = looked(p);
+        if (seen == null) {
+            w.watched = -1;
+            return;
+        }
+        ServerLevel level = p.serverLevel();
+        boolean steady = w.watched == seen.getId();
+        w.watched = seen.getId();
+        if (!steady || level.getGameTime() - w.signAt < WITHIN_THE_HOUR) return;
+        w.signAt = level.getGameTime();
+        Item sign = WeatherAndSensePerks.forecast(level, seen.blockPosition(), WITHIN_THE_HOUR);
+        if (sign == Items.SUNFLOWER) return;   // a calm beast says nothing
+        Cue.show(p, seen.blockPosition().above(), new ItemStack(sign));
+        level.sendParticles(p, ParticleTypes.SPLASH, false, seen.getX(), seen.getY() + seen.getBbHeight(), seen.getZ(), 6, 0.3, 0.1, 0.3, 0);
+        ExileXp.awardFirst(p, Skill.named("naturalist"), 3.0, "weather_sign");
+    }
+
+    /** The animal the player's look rests on, within reach and in sight, or null. */
+    static Animal looked(ServerPlayer p) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        Animal best = null;
+        double bestDot = WATCH_AIM;
+        for (Animal a : p.serverLevel().getEntitiesOfClass(Animal.class, p.getBoundingBox().inflate(WATCH_REACH), Animal::isAlive)) {
+            Vec3 to = a.getEyePosition().subtract(eye);
+            double dot = to.normalize().dot(look);
+            if (dot > bestDot && p.hasLineOfSight(a)) {
+                bestDot = dot;
+                best = a;
+            }
+        }
+        return best;
+    }
+}

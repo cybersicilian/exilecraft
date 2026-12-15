@@ -38,6 +38,14 @@ public final class PerkHooks {
         OddJobsWaveSevenPerks.init(); // Forgery, Freeloading, Gardening, Getting Lost, Gift Giving, Highway Robbery, Hitchhiking, Hosting (#1821)
         OddJobsWaveEightPerks.init(); // Hydrology, Improvised Weapons, Intimidation, Logistics, Masonry, Middle Management, Musicianship, Napping, Pest Control (#1821)
         OddJobsWaveNinePerks.init();  // Photography, Pottery, Preserving, Programming, Property, Riding, Rummaging, Salvage (#1821)
+        Stance.init();                // crouch and sprint edges, read by StancePerks: register before it (#3461)
+        StancePerks.init();           // Tuck, Duck, Set Your Feet, Duck Dive, Off the Blocks, Ground Tie, Flare Out, Kick Over, Slam the Door (#3461)
+        HandVerbPerks.init();         // Bite the Coin, Test Pit, Blow on It, Singe, Snuff, Listen, Shake It, Water Level, Plumb Bob, Dress Stone, Compost, Tie It Off, Savour, Flour Dust (#3461)
+        WeatherAndSensePerks.init();  // Smell Rain, Count the Seconds, One Eye Open, Soul Sight, Dark Eyes, Sniff Powder, Dowse, Read the Smoke (#3461)
+        com.cybersicilian.exile_core.chemistry.ChemistryFieldPerks.init(); // Litmus (both), Scratch Test, Waft, Sand Bucket (#3461)
+        BuilderPerks.init();          // Architect: String Line, Free Hand, Course by Course (#3461)
+        FieldcraftPerks.init();       // Breakfall, Quiet Loose, Sound the Ford, Pace Count, Dibble, Ear to the Ground, Underhand, Walking Staff, Signal Fire, Weather Sign (#3461)
+        HandlerPerks.init();          // Feed Bucket, Knee Halter, Check the Teeth, Laying On, Ring Test, Unpick, Cut Thong (#3461)
         OddJobsWaveTenPerks.init();   // Skating, Snowball Fights, Stargazing, Tax Evasion, Teaching, Tidying, Trapfinding, Undertaking, Watchkeeping (100% of all 1,194 perks live!, #1821)
     }
 }

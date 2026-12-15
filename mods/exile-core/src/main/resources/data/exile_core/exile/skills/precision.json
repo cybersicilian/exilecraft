@@ -45,15 +45,15 @@
           "text": "set a bottle of water on a block to see whether a row runs flat",
           "level": 5,
           "needs": "a water bottle",
-          "how": "Use a water bottle on a block."
+          "how": "Use a water bottle on a block that is not dirt; the row ahead of you is read."
         },
         {
           "id": "plumb_bob",
           "name": "Plumb Bob",
           "text": "hang a weight on a string to mark the block straight below",
           "level": 10,
-          "needs": "string and a weight",
-          "how": "Use the plumb bob from a height."
+          "needs": "string, and a nugget or pebble for the weight",
+          "how": "Crouch and use the string, with the weight in your other hand."
         },
         {
           "id": "rule_of_thumb",

@@ -102,6 +102,28 @@ public final class Defusing {
         ActXpTable.award(p, SNUFF, BuiltInRegistries.ENTITY_TYPE.getKey(bomb.getType()), 0);
     }
 
+    /**
+     * Puts out every lit charge and primed TNT in {@code near} for {@code p}, as something thrown over them would
+     * (Chemistry's Sand Bucket, #3461): a charge comes back as Snuff gives it, primed TNT drops as a TNT block.
+     * Returns how many went out.
+     */
+    public static int quench(ServerPlayer p, AABB near) {
+        int out = 0;
+        for (Entity x : p.level().getEntities((Entity) null, near, e -> e instanceof ThrownCharge || e instanceof PrimedTnt)) {
+            if (!x.isAlive()) continue;
+            if (x instanceof ThrownCharge charge) {
+                snuff(charge, p);
+            } else {
+                puff(x);
+                x.spawnAtLocation(new ItemStack(Items.TNT));
+                x.discard();
+                ActXpTable.award(p, SNUFF, BuiltInRegistries.ENTITY_TYPE.getKey(x.getType()), 0);
+            }
+            out++;
+        }
+        return out;
+    }
+
     /** Smother: wool placed against lit charges or TNT muffles them to a puff. */
     private static void smother(BlockEvent.EntityPlaceEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !e.getPlacedBlock().is(BlockTags.WOOL) || !has(p, SMOTHER)) return;
