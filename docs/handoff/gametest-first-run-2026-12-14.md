@@ -615,3 +615,65 @@ unit tests pass.
 - `aknifefromtheslotflies`: a thrown knife is in the air (thrower at (5650323.5, -59.0, 2025262.5) in minecraft:overworld, thrown tools in the level [])
 - `agelcutslimedoesnotsplit`: no little slimes, found [minecraft:slime size 2 (the one killed) at BlockPos{x=5650282, y=-58, z=2025291} lived 40]; the killed one: health 1.0, removed false, 
 - `ahushedkillsendsnovibration`: the sensor still hears other deaths (phase inactive, last frequency 0, death cry frequency 15, in #vibrations true, cancelled on the bus false, chunks ticking t
+
+## Reruns, pass 5: reading pass 6 (2026-12-14 night, main f59c144f8)
+
+Merged origin/main through reading pass 6 (5f738b8a8); one build of every mod was clean, no compile errors. Frontier
+and Legends dev runtimes now load Exile Tinkers with Neo Tinkers, Neo Mantle, Apotheosis, Placebo and Apothic
+Attributes (one shared list, `exileTinkersRuntimeMods` in gradle/worldgen-dev-mods.gradle; f59c144f8). It pulled in
+nothing else and both mods loaded.
+
+| mod | ran | passed | failed | before |
+|---|---|---|---|---|
+| exile-core | 945 | 943 | 2 | 6 |
+| exile-commons | 84 | 79 | 5 | 8 |
+| exile-frontier | 410 | 406 | 4 | 20 |
+| exile-legends | 127 | 124 | 3 | 13 |
+| exile-tinkers | 226 | 222 | 4 | 11 |
+| exile-command | 162 | 148 | 14 | 18 |
+
+Still failing, with the messages the new prints give:
+
+### exile-core
+- `asplitterdiesintotwo`: a splitter should die into two, got 0
+- `skyopeningsweepsgasout`: the sealed working holds gas: Pocket[methane=0.0, blackdamp=0.0]
+
+### exile-commons
+- `ashopkeeperkeepsthemarkethourinthehall`: At the market hour the herder should be leashed to BlockPos{x=7548656, y=-58, z=14966016} within 2, but is leashed to BlockPos{x=7548653, y=-58, z=14966016} within 12.0
+- `ashopkeeperkeepstheirshopwhileitissoldout`: The jobless keep no shop
+- `withnohallthemarkethourisspentathome`: At the market hour the herder should keep to their spot 4 to 12 blocks from home BlockPos{x=7548683, y=-58, z=14966016} within 7, but is leashed to BlockPos{x=7548683, y=-58, z=14966016} within 12.0
+- `akeeplevelchangesthenextdaysflow`: with the keep level cleared, the surplus should go: []
+- `apostkeeperkeepsthemarkethourattheirpost`: at the market hour a post keeper should be leashed to their post BlockPos{x=7548653, y=-58, z=14966032} within 7, but is leashed to BlockPos{x=7548653, y=-58, z=14966032} within 12.0
+
+### exile-frontier
+- `thekilnburnsabayskeysuntilitsfiresarebeatenout`: no fire at BlockPos{x=-2572229, y=-59, z=-2341345}: [-9,0,-27 burnt:firestarter on minecraft:oak_planks can stand] [0,0,-28 burnt:firestarter on minecraft:oak_planks can stand] [9,0,-27 burnt:firestarter on mine
+- `hollowtakesabrokenpatternagain`: in Hollow, 40 ticks after the break, a fresh Take marks where the player then stands: null
+- `halfhealthdrinksitunder`: half health never started the Drink
+- `watchlampcountstartsoverwhenstruckorblind`: behind a wall it gave up on tick 1 of 10 [count 0, over true; lamp tick 63, health 9.240475, cold false, still false, lamp level 15, broken true, sees its mark false, eye (-2572237.5, -55.40901594143772, -2341190.118
+
+### exile-legends
+- `athiefpassesaboundchestby`: the thief should rob the chest (the thief alive at BlockPos{x=-2, y=2, z=-2}, lived 401 ticks, its chunk ticks entities true, holds 0 minecraft:air, its role THIEF, path done false, its target null, the bound chest at BlockPos{x=3,
+- `athiefdropswhatittookwhenkilled`: Expected Iron Ingot item at 11531542,-58,-13409669 (relative: -2,2,-2) (t=401)
+- `formerselfneverduplicatesplayergear`: carries copied weapon
+
+### exile-tinkers
+- `asonicwardtakesafifthofftheboomperpiece`: one piece takes a fifth off: 15.0 vs 8.0
+- `ragingarmorhitsharderwhenhurt`: the blow took 4.375, expected 4.25 (the same plate without Raging 4.0, no plate 4.0, factor 1.0625 at 10.0 of 20.0 before the blow and 10.0 of 20.0 after; the plate's materials [MaterialVariant{tconstruct:scorched_stone}, Materi
+- `theviserepairsmodifiesswapsandnames`: the pickaxe is named (it reads 'Copper Pickaxe', its custom name null, in the jaws 1 tconstruct:pickaxe with modifiers [ModifierEntry{tconstruct:haste,level=1}, ModifierEntry{tconstruct:cultivated,level=2}, ModifierEntry{t
+- `aknifefromtheslotflies`: a thrown knife is in the air (thrower at (5232813.5, 0.0, 974088.5) in minecraft:overworld, alive false, 101 ticks after the throw, the technique running on them null, thrown tools in the level [])
+
+### exile-command
+- `atownlackingasmithyraisesoneinitsworkshopquarterandasmithworksit`: the workshop is still going up (step 177 of 195, 89 spots waiting on builders, 44 skipped, plan book 1374/2048, origin loaded true, the stores lack {}; builders: [MENDER/BUILDING at -53, 1, -7,
+- `atownlackingakitchenraisesonefittedwithapreptableandacookworksit`: the workshop is still going up (step 482 of 673, 192 spots waiting on builders, 167 skipped, plan book 1374/2048, origin loaded true, the stores lack {minecraft:oak_stairs=17, minecraft:oak_pla
+- `atownlackingafoodprephouseraisesonefittedwithapreptableandacookworksit`: the workshop is still going up (step 0 of 123, ground not ready, 71 spots waiting on builders, 0 skipped, plan book 1374/2048, origin loaded true, the stores lack {}; builders: [MENDER/FE
+- `abuilderraisesaplannedwallfromthestores`: Expected Polished Diorite, got Air at -1019908,-59,-3459373 (relative: 3,1,10) (t=601)
+- `aplanneddoorisraisedasbothhalvesfromoneitem`: Expected Birch Door at 4, 1, 10, got Block{minecraft:air}: the plan book still plans its lower half and still plans its top, the stores hold 2 of 2 doors [MENDER/FETCHING at 0, 1, -3, holding 0 minecraft:air, hour
+- `ataggedturretisraisedwithitsblockentity`: Expected Musket Turret, got Air at -1019889,-59,-3459193 (relative: 5,1,10) (t=601)
+- `afarmersowsgrowsandharvestsafieldintotheoutcrate`: the harvest should be in the out crate, has 0 [DISTRICT/IDLE at -9, 1, -11, holding 0 minecraft:air, hour 4000, ticking chunk true]
+- `aminerdigsapitwithitsrampandsealsthewater`: the pit should be dug out at -2, 5, -6 (layer 0), holds Block{minecraft:stone} [DISTRICT/VISITING at -30, 3, 0, holding 0 minecraft:air, hour 4000, ticking chunk true]
+- `crewedgunorderedfrompostfiresattarget`: Command Post VOLLEY order accepted by gun crew without a bow, got 0 (the golem is in the world: true, a unit: true, the gun is in the world: true)
+- `astampedstorehouseisraisedfrombarrelsandtypedastorehouse`: exile_command:stamp/storehouse is still going up (no work under way, the site not complete; builders: [MENDER/IDLE at -37, 0, -4, holding 0 minecraft:air, hour 10602, ticking chunk false] [MENDER/WAITI
+- `astampedsmithyandmillreporttheirfeaturesandopenthetowntier`: the template exile_command:stamp/smithy should stand on flat town ground at BlockPos{x=-1019842, y=-58, z=-3459074} (footprint Rect[x0=-1019844, z0=-3459076, x1=-1019839, z1=-3459071]: 1 columns off
+- `atownraisesaconvertedbuildingonunevengroundwithitspointswired`: the building is still going up (step 0 of 108, ground not ready, 120 spots waiting on builders, 0 skipped, plan book 1524/2048, origin loaded true, the stores lack {}; builders: [MENDER/FETCHING a
+- `acapturedroomisstampedandraisedalike`: the copy is still going up (no work under way, the site not complete; builders: [MENDER/IDLE at 24, 0, -5, holding 0 minecraft:air, hour 7806, ticking chunk false] [MENDER/IDLE at -14, 0, 14, holding 0 minecraft:air, hour
+- `atownshortabedroomraisesahouseinitsquarterandanewcomermovesin`: the raised house should give the room ledger a free bedroom on its lot: 1 free in town, the ledger whole true, lot Rect[x0=-1019914, z0=-3459052, x1=-1019904, z1=-3459042] of exile_command:seljuk/
