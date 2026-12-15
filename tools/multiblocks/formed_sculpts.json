@@ -1,0 +1,695 @@
+{
+ "bloomery_3": {
+  "keys": {
+   "model": "exile_core:formed/bloomery_3",
+   "body": {
+    "scale": 1.5834,
+    "at": [
+     8,
+     24,
+     20.5
+    ]
+   },
+   "signature": {
+    "part": "bellows",
+    "model": "exile_core:formed/bloomery_3_bellows",
+    "pivot": [
+     8,
+     12,
+     24
+    ],
+    "axis": "y",
+    "motion": "slide",
+    "swing": -4,
+    "scale": 1.8334
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/bloomery_3_glow",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/bloomery_3_glow",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "bloomery_4": {
+  "keys": {
+   "model": "exile_core:formed/bloomery_4",
+   "body": {
+    "scale": 1.5834,
+    "at": [
+     8,
+     32,
+     20.25
+    ]
+   },
+   "signature": {
+    "part": "bellows",
+    "model": "exile_core:formed/bloomery_4_bellows",
+    "pivot": [
+     8,
+     12,
+     24
+    ],
+    "axis": "y",
+    "motion": "slide",
+    "swing": -4,
+    "scale": 1.8334
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/bloomery_4_glow",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/bloomery_4_glow",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "bloomery_5": {
+  "keys": {
+   "model": "exile_core:formed/bloomery_5",
+   "body": {
+    "scale": 1.6667,
+    "at": [
+     8,
+     40,
+     20.25
+    ]
+   },
+   "signature": {
+    "part": "bellows",
+    "model": "exile_core:formed/bloomery_5_bellows",
+    "pivot": [
+     8,
+     12,
+     24
+    ],
+    "axis": "y",
+    "motion": "slide",
+    "swing": -4,
+    "scale": 1.8334
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/bloomery_5_glow",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/bloomery_5_glow",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "bloomery_6": {
+  "keys": {
+   "model": "exile_core:formed/bloomery_6",
+   "body": {
+    "scale": 2,
+    "at": [
+     8,
+     48,
+     20.25
+    ]
+   },
+   "signature": {
+    "part": "bellows",
+    "model": "exile_core:formed/bloomery_6_bellows",
+    "pivot": [
+     8,
+     12,
+     24
+    ],
+    "axis": "y",
+    "motion": "slide",
+    "swing": -4,
+    "scale": 1.8334
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/bloomery_6_glow",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/bloomery_6_glow",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "bloomery_7": {
+  "keys": {
+   "model": "exile_core:formed/bloomery_7",
+   "body": {
+    "scale": 2.3334,
+    "at": [
+     8,
+     56,
+     20.25
+    ]
+   },
+   "signature": {
+    "part": "bellows",
+    "model": "exile_core:formed/bloomery_7_bellows",
+    "pivot": [
+     8,
+     12,
+     24
+    ],
+    "axis": "y",
+    "motion": "slide",
+    "swing": -4,
+    "scale": 1.8334
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/bloomery_7_glow",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/bloomery_7_glow",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "bloomery_8": {
+  "keys": {
+   "model": "exile_core:formed/bloomery_8",
+   "body": {
+    "scale": 2.6667,
+    "at": [
+     8,
+     64,
+     20.25
+    ]
+   },
+   "signature": {
+    "part": "bellows",
+    "model": "exile_core:formed/bloomery_8_bellows",
+    "pivot": [
+     8,
+     12,
+     24
+    ],
+    "axis": "y",
+    "motion": "slide",
+    "swing": -4,
+    "scale": 1.8334
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/bloomery_8_glow",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/bloomery_8_glow",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "curing_chamber": {
+  "keys": {
+   "model": "exile_core:formed/curing_chamber",
+   "body": {
+    "scale": 2.1667,
+    "at": [
+     8,
+     4,
+     8
+    ]
+   },
+   "signature": {
+    "part": "cowl",
+    "model": "exile_core:formed/curing_chamber_cowl",
+    "pivot": [
+     8,
+     56,
+     8
+    ],
+    "axis": "y",
+    "motion": "spin",
+    "scale": 1
+   }
+  },
+  "act": 2
+ },
+ "greenhouse_5x5": {
+  "keys": {
+   "model": "exile_core:formed/greenhouse_5x5",
+   "body": {
+    "scale": 1.9887,
+    "at": [
+     24,
+     31.7279,
+     -24
+    ]
+   },
+   "signature": {
+    "part": "louvre",
+    "model": "exile_core:formed/greenhouse_5x5_louvre",
+    "pivot": [
+     24,
+     67.4117,
+     -24
+    ],
+    "axis": "z",
+    "motion": "rock",
+    "swing": 22,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/greenhouse_5x5_fire",
+     "when": [
+      "until:burns_until"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": null
+ },
+ "greenhouse_7x7": {
+  "keys": {
+   "model": "exile_core:formed/greenhouse_7x7",
+   "body": {
+    "scale": 2.3911,
+    "at": [
+     24,
+     41.3848,
+     -40
+    ]
+   },
+   "signature": {
+    "part": "louvre",
+    "model": "exile_core:formed/greenhouse_7x7_louvre",
+    "pivot": [
+     24,
+     90.0391,
+     -40
+    ],
+    "axis": "z",
+    "motion": "rock",
+    "swing": 22,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/greenhouse_7x7_fire",
+     "when": [
+      "until:burns_until"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": null
+ },
+ "greenhouse_9x9": {
+  "keys": {
+   "model": "exile_core:formed/greenhouse_9x9",
+   "body": {
+    "scale": 3.0417,
+    "at": [
+     24,
+     43.5833,
+     -56
+    ]
+   },
+   "signature": {
+    "part": "louvre",
+    "model": "exile_core:formed/greenhouse_9x9_louvre",
+    "pivot": [
+     24,
+     96.6665,
+     -56
+    ],
+    "axis": "z",
+    "motion": "rock",
+    "swing": 22,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/greenhouse_9x9_fire",
+     "when": [
+      "until:burns_until"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": null
+ },
+ "kiln_1": {
+  "keys": {
+   "model": "exile_core:formed/kiln_1",
+   "body": {
+    "scale": 1.4667,
+    "at": [
+     8,
+     3.2,
+     8
+    ]
+   },
+   "signature": {
+    "part": "damper",
+    "model": "exile_core:formed/kiln_1_damper",
+    "pivot": [
+     8,
+     38.9,
+     2
+    ],
+    "axis": "x",
+    "motion": "rock",
+    "swing": 18,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/kiln_1_fire",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/kiln_1_fire",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "kiln_2": {
+  "keys": {
+   "model": "exile_core:formed/kiln_2",
+   "body": {
+    "scale": 2.0375,
+    "at": [
+     16,
+     0.9,
+     16
+    ]
+   },
+   "signature": {
+    "part": "damper",
+    "model": "exile_core:formed/kiln_2_damper",
+    "pivot": [
+     16,
+     50.3,
+     8
+    ],
+    "axis": "x",
+    "motion": "rock",
+    "swing": 18,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/kiln_2_fire",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/kiln_2_fire",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "kiln_2_mirrored": {
+  "keys": {
+   "model": "exile_core:formed/kiln_2_mirrored",
+   "body": {
+    "scale": 2.0375,
+    "at": [
+     16,
+     0.9,
+     16
+    ]
+   },
+   "signature": {
+    "part": "damper",
+    "model": "exile_core:formed/kiln_2_mirrored_damper",
+    "pivot": [
+     16,
+     50.3,
+     8
+    ],
+    "axis": "x",
+    "motion": "rock",
+    "swing": 18,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/kiln_2_mirrored_fire",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/kiln_2_mirrored_fire",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "kiln_3": {
+  "keys": {
+   "model": "exile_core:formed/kiln_3",
+   "body": {
+    "scale": 2.6084,
+    "at": [
+     8,
+     -1.4,
+     8
+    ]
+   },
+   "signature": {
+    "part": "damper",
+    "model": "exile_core:formed/kiln_3_damper",
+    "pivot": [
+     8,
+     61.7,
+     -2
+    ],
+    "axis": "x",
+    "motion": "rock",
+    "swing": 18,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/kiln_3_fire",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/kiln_3_fire",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "kiln_4": {
+  "keys": {
+   "model": "exile_core:formed/kiln_4",
+   "body": {
+    "scale": 3.1792,
+    "at": [
+     16,
+     -3.7,
+     16
+    ]
+   },
+   "signature": {
+    "part": "damper",
+    "model": "exile_core:formed/kiln_4_damper",
+    "pivot": [
+     16,
+     73.1,
+     4
+    ],
+    "axis": "x",
+    "motion": "rock",
+    "swing": 18,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/kiln_4_fire",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/kiln_4_fire",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "kiln_4_mirrored": {
+  "keys": {
+   "model": "exile_core:formed/kiln_4_mirrored",
+   "body": {
+    "scale": 3.1792,
+    "at": [
+     16,
+     -3.7,
+     16
+    ]
+   },
+   "signature": {
+    "part": "damper",
+    "model": "exile_core:formed/kiln_4_mirrored_damper",
+    "pivot": [
+     16,
+     73.1,
+     4
+    ],
+    "axis": "x",
+    "motion": "rock",
+    "swing": 18,
+    "scale": 1
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/kiln_4_mirrored_fire",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/kiln_4_mirrored_fire",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ },
+ "kiln_5": {
+  "keys": {
+   "model": "exile_core:formed/kiln_5",
+   "body": {
+    "scale": 3.75,
+    "at": [
+     8,
+     -6,
+     8
+    ]
+   },
+   "signature": {
+    "part": "damper",
+    "model": "exile_core:formed/kiln_5_damper",
+    "pivot": [
+     8,
+     84.5,
+     -6
+    ],
+    "axis": "x",
+    "motion": "rock",
+    "swing": 18,
+    "scale": 1.1667
+   },
+   "dress": [
+    {
+     "model": "exile_core:formed/kiln_5_fire",
+     "when": [
+      "working"
+     ],
+     "lit": true
+    },
+    {
+     "model": "exile_core:formed/kiln_5_fire",
+     "when": [
+      "hot"
+     ],
+     "lit": true
+    }
+   ]
+  },
+  "act": 1
+ }
+}

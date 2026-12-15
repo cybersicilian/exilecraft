@@ -16599,7 +16599,7 @@ unbuilt for want of a registered item and a use. Not compiled, not booted.
 - **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
   source, so purple keeps its dye).
 
-## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; not built yet)
+## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the Hearth four and the greenhouse built 2026-12-15)
 
 Ian, on the dashboard's Your calls: redo the formed machines now in Blender. This overrules "Cuboid models, generated"
 in § "Formed machines get cuboid models from their own patterns": the generated cuboids were a stopgap, and the look
@@ -16622,6 +16622,38 @@ next session on a machine with Blender builds:
 - **Each machine's loop and particles** (rule 7) are owed with its sculpt.
 - #2550 is reopened to carry this. The per-machine issues the cuboid pass closed (#2596, #2628, #2634, #2693, #2727,
   #3118, #3210, #2632, #2773) name the machines.
+
+**Built, 2026-12-15 (card c-4f38ff): the kiln, bloomery, greenhouse and curing chamber** (17 definitions). Agent
+defaults, Ian may overrule:
+
+- **Sculpted by script in Blender.** `tools/blender/sculpt.py` (general: boxes and 45/22.5-degree turned boxes at true
+  size, octagon prisms, a render, export through `block_export.py`) and `tools/multiblocks/formed_sculpts.py` (the four
+  designs), built by `formed_sculpt_run.py` under `blender -b`. Each design reads its sizes off the pattern, so a sized
+  machine is one design with a body per size, and the scene can be opened (`--keep`) and edited by hand; the export
+  reads the meshes, not the script.
+- **No ChatGPT concept step.** The designs come from the era table (Hearth: brick, timber, daub, rope; Mill: oak,
+  iron strap, copper, brass) and were judged from Blender renders from the south-east and north-west. A concept can
+  still redirect any one of them.
+- **The designs.** Kiln: an octagonal bottle kiln with a stone footing, timber bonts, a corbelled crown closing to
+  its stack and a rocking damper. Spy holes, firemouths and the stack's mouth glow while it fires. Bloomery: a battered
+  octagonal clay shaft with rope hoops, a flared throat, a charging ladder and ledge, and two wedge bellows whose
+  boards pump. Greenhouse: an oak glasshouse with a 22.5-degree pitched roof, gutters, barge boards, finials and a ridge
+  lantern whose louvres rock, and a copper stove with its flue through the roof. Curing chamber: a half-timbered daub
+  smokehouse under a steep 45-degree thatch gable, with the smoke cowl turning on its lashed ridge.
+- **The bloomery's bellows reach a block past its frame** so they read from a distance (they were hidden under the
+  stack inside their cells). A block set right beside a flank overlaps them.
+- **The bloomery's throat glows** while it works or is hot (a new `dress`; the sinking charge stays
+  `BloomeryShaftDressing`).
+- **Still no glass.** The greenhouse is bars only until the Mill sheet gets a glass tile (owed art, as before).
+- **Drawn above the frame.** The kiln's crown and stack, the greenhouse's roof and the smokehouse's thatch stand
+  above the top layer, so they have no collision.
+- **Heavier models.** The largest bodies draw about 2,000 (kiln 5) to 3,000 (greenhouse 9) faces each frame, against
+  400 to 2,100 for the cuboids. To check in a client with several machines near.
+- **formed_models.py no longer writes them.** Their look keys live in `tools/multiblocks/formed_sculpts.json`, which
+  formed_models.py re-applies when a generator rewrites a definition. `look_check.py` prints how many bodies are
+  sculpted (17) and how many are not yet (33).
+
+Not compiled and not seen in a client.
 
 ## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; not built yet)
 

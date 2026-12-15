@@ -63,8 +63,13 @@ type. Machine-specific looks beyond these (sight-glasses, contents, steam) stay 
 Every definition that forms names a model ([#2550](https://github.com/cybersicilian/exilecraft/issues/2550) and the
 per-machine issues after it). `tools/multiblocks/formed_models.py` writes them from each definition's own pattern, so a
 model always fits its frame, and writes the look keys into the form block (the generators that write definitions call
-it, so a regenerated definition keeps its look). They are cuboid models in the era's sheet, not sculpts: the Blender
-pipeline below can replace any one of them by taking its machine out of the tool.
+it, so a regenerated definition keeps its look). Most are cuboid models in the era's sheet. A sculpted machine
+leaves that tool: the **kiln, bloomery, greenhouse and curing chamber are sculpted in Blender** (#2550, 2026-12-15;
+renders in [media/formed/sculpts-hearth-mill.jpg](media/formed/sculpts-hearth-mill.jpg)). They are designed in
+`tools/multiblocks/formed_sculpts.py` on the general kit `tools/blender/sculpt.py` and built, rendered and exported by
+`blender -b --factory-startup --python tools/multiblocks/formed_sculpt_run.py` (`-- --preview DIR`, `--only`, `--check`,
+`--keep` to edit the scene by hand). Their look keys are kept in `tools/multiblocks/formed_sculpts.json`.
+`look_check.py` counts the bodies still to sculpt.
 
 - **Body** (`formed/<id>`): each replaced cell in its part's shape (walls, posts, fences, rails, tables), the control
   part's face in the era's plate tile (a clay hatch, a brass gauge, a pressure dial, a star port), kept cells left to
@@ -142,6 +147,12 @@ for the Mill sheet (the dressings above stand in with the nearest tile of the er
 **Pipeline:** a ChatGPT concept per machine (the docs/structures-from-models.md flow), modelled in Blender, exported as one baked
 JSON body plus GeckoLib only for the moving parts (docs/bosses/README.md pipeline), texture sheet fitted to 16 px per
 block. The trip-hammer forge is redrawn first as the proof.
+
+As built (#2550): the machine is modelled by a script in Blender as boxes at true size (16 texels a block). Boxes may be
+turned 22.5 or 45 degrees about one axis, as the game allows, and every face takes its tile at 16 texels a block.
+`sculpt.export` reads the meshes back through `block_export.py` and scales them into -16..32 (`FormLook.Body`). The
+moving parts are JSON signature models, as before, not GeckoLib. The concept step was skipped for the first four
+(DESIGN-CALLS § "The formed machines are redone in Blender").
 
 ## Part 2: screens that work
 

@@ -1,11 +1,10 @@
 {
-  "__comment": "The formed greenhouse 7x7's louvre, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "__comment": "The formed greenhouse 7x7's louvre, its signature part, sculpted in Blender (tools/multiblocks/formed_sculpts.py): authored about its pin and drawn at scale 1 (FormLook.Signature). Do not edit by hand.",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/mill/painted_plank", "t0": "exile_core:formed/mill/painted_plank"},
+  "textures": {"particle": "exile_core:formed/mill/painted_plank", "painted_plank": "exile_core:formed/mill/painted_plank"},
   "elements": [
-    {"from": [-8.0, 7.0, 8.0], "to": [0.0, 9.0, 24.0], "faces": {"north": {"uv": [8.0, 4.0, 16, 6.0], "texture": "#t0"}, "south": {"uv": [8.0, 4.0, 16, 6.0], "texture": "#t0"}, "west": {"uv": [0, 4.0, 16, 6.0], "texture": "#t0"}, "down": {"uv": [8.0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [8.0, 0, 16, 16], "texture": "#t0"}}},
-    {"from": [0.0, 7.0, 8.0], "to": [16.0, 9.0, 24.0], "faces": {"north": {"uv": [0, 4.0, 16, 6.0], "texture": "#t0"}, "south": {"uv": [0, 4.0, 16, 6.0], "texture": "#t0"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 16, 16], "texture": "#t0"}}},
-    {"from": [16.0, 7.0, 8.0], "to": [24.0, 9.0, 24.0], "faces": {"north": {"uv": [0, 4.0, 8.0, 6.0], "texture": "#t0"}, "south": {"uv": [0, 4.0, 8.0, 6.0], "texture": "#t0"}, "east": {"uv": [0, 4.0, 16, 6.0], "texture": "#t0"}, "down": {"uv": [0, 0, 8.0, 16], "texture": "#t0"}, "up": {"uv": [0, 0, 8.0, 16], "texture": "#t0"}}}
+    {"from": [1, 4.5, 2.5], "to": [2, 11.5, 13.5], "faces": {"north": {"uv": [14, 2.461, 15, 9.461], "texture": "#painted_plank"}, "south": {"uv": [1, 2.461, 2, 9.461], "texture": "#painted_plank"}, "west": {"uv": [2.5, 2.461, 13.5, 9.461], "texture": "#painted_plank"}, "east": {"uv": [2.5, 2.461, 13.5, 9.461], "texture": "#painted_plank"}, "up": {"uv": [1, 2.5, 2, 13.5], "texture": "#painted_plank"}, "down": {"uv": [1, 2.5, 2, 13.5], "texture": "#painted_plank"}}},
+    {"from": [14, 4.5, 2.5], "to": [15, 11.5, 13.5], "faces": {"north": {"uv": [1, 2.461, 2, 9.461], "texture": "#painted_plank"}, "south": {"uv": [14, 2.461, 15, 9.461], "texture": "#painted_plank"}, "west": {"uv": [2.5, 2.461, 13.5, 9.461], "texture": "#painted_plank"}, "east": {"uv": [2.5, 2.461, 13.5, 9.461], "texture": "#painted_plank"}, "up": {"uv": [14, 2.5, 15, 13.5], "texture": "#painted_plank"}, "down": {"uv": [14, 2.5, 15, 13.5], "texture": "#painted_plank"}}}
   ]
 }
