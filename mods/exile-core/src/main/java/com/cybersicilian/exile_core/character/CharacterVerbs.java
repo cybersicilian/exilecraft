@@ -141,6 +141,7 @@ public final class CharacterVerbs {
         NeoForge.EVENT_BUS.register(new FlawVerbs());
         NeoForge.EVENT_BUS.register(new OddVerbs());
         WrittenFeatVerbs.init();   // feats written for the pool, brought into play (#3461)
+        CreatureFeatVerbs.init();  // pool feats of creatures and finding: Purr, Pig Caller, Bleat, Bee Beard, Mason's Ear, ... (#3461)
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) BackgroundPick.grantBoon(p);
         });
