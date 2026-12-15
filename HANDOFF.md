@@ -91,6 +91,8 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
+**Apothic invaders 12/15** — #3410 closed: nine pack dimensions (Welkin, Core, Delves, Reaches x4, the Quiet, biter dimension) have Apotheosis invader spawn rules and 24 invaders (`exile_core/apothic_invaders/<dim>/`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json`). Verified from the 13 Dec pack boot: 45 to 69 invaders registered, no invader errors. In-play spawns not yet seen.
+
 ## Triage
 
 - Agents (Ian's build): [#958](https://github.com/cybersicilian/exilecraft/issues/958) (S) · compile `:exile-compat` and run `TrainPartsGameTest` (55 wood tracks, 27 metal parts), then place a curved pack-wood track in a client; done when the tests pass and the curve draws in the wood's colours.
