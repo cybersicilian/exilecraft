@@ -247,11 +247,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-15 01:16 MST** · me · `h-2e620f` — Verified #1123 (shard bath, built on main in 156c7fbc2): compiled in main's build, ShardBathGameTest ran in the 14 Dec Tinkers GameTest run (226/226 registered, not among the 4 unrelated failures), recipe/tag/lang data checked; dropped the unused duplicate ex… **Next:** Optional: hand-test a tub soak and a knap of the doped shard in game. **Issues:** closed #1123.
 - **2026-12-15 01:02 MST** · claude-code (after codex-mcp-client) · `h-2dcebc` — #157 audited on current main: every vanilla Overworld structure set (and YUNG's jungle temple, mineshaft, monument sets) is at frequency 0, every rebuild is on the landmarks Lens tour, the ledger's structure rows point at their rebuilds. **Next:** #3527: Windbass and trial-chamber treasure (no rebuild; delves), modded mobs spawning on switched-off vanilla structures. **Issues:** opened #3527.
 - **2026-12-14 19:15 MST** · me · `h-cf5b33` — Removed unsafe incomplete #3122 coordinate binding; Record sites still require ledger-founded landmarks. **Next:** Implement matching ledger site kinds and landmark placement, migrate existing records, and verify history and no-history worlds under #3122.
 - **2026-12-14 08:02 MST** · local-agent-mode-eng-journal · `h-a94d86` — Dynamic Trees third pass landed uncompiled as c41018fa44 and pushed: the Welkin, the Dissonance, Fossils Legacy and The Sift grow dynamic trees; the static-tree audit reports none left. **Next:** #3497: build Exile Core, run StaticTreesGameTest, Lens-tour the four worlds; take the static Welkin trees out of mods/exile-wilderness/tools/setpieces.py, then delete the eight welkin_* feature files. **Issues:** opened #3497.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-14 06:26 MST** · codex-mcp-client · `h-0aac3c` — Wayworks 232 opt-in. **Next:** #3493 verify before cutover.
 - **2026-12-14 06:05 MST** · codex-mcp-client · `h-8f55ac` — Verified rollback rotation and lock with three offline installer tests. **Next:** Automatic at next install.
 - **2026-12-14 05:25 MST** · codex-mcp-client · `h-da8d58` — Wayworks schedules 411 more starts. **Next:** #3493 live checks per docs/wayworks.md.
