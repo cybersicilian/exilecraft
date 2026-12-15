@@ -402,3 +402,40 @@ not done (needs care; a candidate for the next harness pass). The six Legends an
 - `aminerdigsapitwithitsrampandsealsthewater`: the pit should be dug out at BlockPos{x=6464233, y=-55, z=8241363}
 
 - Not yet run: exile-genomics, exile-scp, exile-ramps, exile-portals, manifold, hbm-ntm, celestisynth.
+
+## Reruns, pass 2 (2026-12-14 evening, main e38de1701: the six approved files and the Starborn Mossback Engine)
+
+One compile of core, frontier, legends, commons and tinkers: clean (the Mossback Engine compiles).
+
+| mod | ran | passed | failed | before |
+|---|---|---|---|---|
+| exile-core | 945 | 940 | 5 | 6 |
+| exile-commons | 77 | 67 | 10 | 14 |
+| exile-legends, exile-tinkers, exile-frontier | - | - | not run | blocked, see below |
+
+**Blocked:** these three load Exile Wilderness, whose compile fails in this checkout:
+`BiomeLandmarksGameTest` names `LandmarkKind.KELP_CUTTERS_RAFT`, but the working copy of `LandmarkKind.java` holds
+another session's uncommitted edit made before 7226265b1 (the sea landmarks), so it lacks about 20 lines main has
+(the eight sea landmarks, MOORING_SPIRE, STARWATCH_DOME, TRENCH_WHALE_CACHE). That session must bring main's lines
+into its working copy; then rerun legends, tinkers and frontier (the Mossback Starborn tests are in frontier's).
+
+### exile-core still failing (`gametest-exilecraft-exile-core-20261214-172025.log`)
+
+- `abuiltshellopensaroomwithitsports`: four cobblestone put in at item_in should reach the room: 4 refused, 0 in the room's chest
+- `coffinrestwantsadarkbedbyday`: the roof's shadow reaches the bed
+- `logginghusbandryandfarmingwavethreeperks`: Wheat beside carrots should count as companion planting
+- `everyloadednodeshowsinthetree`: Nodes loaded with no display (is the icon an item?): [exile_core:spellcraft/blood_cauldron]
+- `shiftclickwearsanaccessory`: the accessory is worn in the column
+
+### exile-commons still failing (`gametest-exilecraft-exile-commons-20261214-171848.log`)
+
+- `takingfromtownstockpileyardwithwitnessreportstheftandmarksitem`: could not rope a town yard
+- `takingfromownstockpileisnothing`: could not rope player's stockpile
+- `aforgedpaperisshownatthestop`: a paper made out to this town was not offered
+- `leadingatownscowoffitsgroundisrustling`: a cow leashed in town is the town's; one leashed out of town is the player's
+- `goodsatownisshortofbuymoreacrossthecounter`: Grain should buy more where the town has none: 16c short, 16c with plenty
+- `animportisdearerthanatitssourceandnamesit`: Out of grain, the importer offers none and says when more is due
+- `onlysettlersandvillagesfoundtowns`: a lone villager should keep its post (home there, no bedroom in town)
+- `ashopkeeperkeepsthemarkethourinthehall`: At work time the herder should be leashed to BlockPos{x=12837022, y=-58, z=-2540767} within 14, but is leashed to BlockPos{x=12837025, y=-58, z=-2540767} withi
+- `akeeplevelchangesthenextdaysflow`: with the keep level cleared, the surplus should go: []
+- `apostkeeperkeepsthemarkethourattheirpost`: at the market hour a post keeper should be leashed to their post BlockPos{x=12837010, y=-58, z=-2540751} within 7, but is leashed to BlockPos{x=12837010, y=-
