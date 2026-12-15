@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.body.BodyTemperature;
 import com.cybersicilian.exile_core.chemistry.ChemistryFieldPerks;
 import com.cybersicilian.exile_core.gametest.Arena;
 import java.util.List;
@@ -22,7 +23,10 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -32,7 +36,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * One verb from each class built for #3461 (#3546), played by a joined player against one without the perk: Blow on It
  * ({@link HandVerbPerks}), Sand Bucket ({@link ChemistryFieldPerks}), Signal Fire ({@link FieldcraftPerks}), Knee
  * Halter ({@link HandlerPerks}), Course by Course ({@link BuilderPerks}), Set Your Feet ({@link StancePerks} through
- * {@link Stance}) and Dark Eyes ({@link WeatherAndSensePerks}). Run alone with {@code EXILE_GAMETEST_BATCHES=perk_verbs}.
+ * {@link Stance}) and Dark Eyes ({@link WeatherAndSensePerks}); and from {@link RoughLivingPerks}, Sleep Rough, Stamp Your
+ * Feet and Huddle. Run alone with {@code EXILE_GAMETEST_BATCHES=perk_verbs}.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -185,6 +190,64 @@ public final class PerkVerbsGameTest {
             }
             if (wrong != null) h.fail(wrong);
             else h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void sleepRoughLiesDownOnBareGround(GameTestHelper h) {
+        ServerPlayer plain = player(h, "rough_plain", new BlockPos(1, 1, 3), "survivor");
+        ServerPlayer sharp = player(h, "rough_sharp", new BlockPos(3, 1, 3), "survivor", RoughLivingPerks.SLEEP_ROUGH);
+        Arena.open(h, new BlockPos(0, 1, 0), new BlockPos(4, 3, 4));
+        BlockPos a = new BlockPos(1, 0, 1), b = new BlockPos(3, 0, 1);
+        h.setBlock(a, Blocks.DIRT);
+        h.setBlock(b, Blocks.DIRT);
+        long day = h.getLevel().getDayTime();
+        h.getLevel().setDayTime(18_000);   // midnight
+        MockPlayers.check(h, List.of(plain, sharp), () -> {
+            try {
+                h.getLevel().updateSkyBrightness();   // the clock was moved mid-tick
+                use(h, plain, a, ItemStack.EMPTY, true);
+                use(h, sharp, b, ItemStack.EMPTY, true);
+                if (plain.isSleeping()) return "a bare hand on the ground lay down without Sleep Rough";
+                if (!sharp.isSleeping()) return "Sleep Rough did not lie down on the dirt";
+                if (!EventHooks.canEntityContinueSleeping(sharp, Player.BedSleepingProblem.OTHER_PROBLEM)) {
+                    return "a rough sleeper is woken for having no bed";
+                }
+                if (EventHooks.canEntityContinueSleeping(sharp, Player.BedSleepingProblem.NOT_POSSIBLE_NOW)) {
+                    return "a rough sleeper sleeps on through the day";
+                }
+                sharp.stopSleeping();
+                return null;
+            } finally {
+                h.getLevel().setDayTime(day);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void stampYourFeetWarmsFromInside(GameTestHelper h) {
+        ServerPlayer plain = player(h, "stamp_plain", new BlockPos(1, 1, 1), "shivering");
+        ServerPlayer sharp = player(h, "stamp_sharp", new BlockPos(3, 1, 1), "shivering", RoughLivingPerks.STAMP_YOUR_FEET);
+        MockPlayers.check(h, List.of(plain, sharp), () -> {
+            for (ServerPlayer p : List.of(plain, sharp)) {
+                for (int i = 0; i < RoughLivingPerks.STAMPS; i++) NeoForge.EVENT_BUS.post(new LivingEvent.LivingJumpEvent(p));
+            }
+            if (BodyTemperature.warmedInside(plain)) return "three jumps warmed a player without Stamp Your Feet";
+            if (!BodyTemperature.warmedInside(sharp)) return "Stamp Your Feet did not warm after three jumps in place";
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "perk_verbs")
+    public static void huddleWarmsBothPlayers(GameTestHelper h) {
+        ServerPlayer sharp = player(h, "huddle_sharp", new BlockPos(1, 1, 1), "shivering", RoughLivingPerks.HUDDLE);
+        ServerPlayer ally = player(h, "huddle_ally", new BlockPos(1, 1, 2), "shivering");
+        MockPlayers.check(h, List.of(sharp, ally), () -> {
+            sharp.tickCount = 0;
+            NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(sharp));
+            if (!BodyTemperature.warmedInside(sharp)) return "Huddle did not warm the huddler";
+            if (!BodyTemperature.warmedInside(ally)) return "Huddle did not warm the ally beside them";
+            return null;
         });
     }
 }

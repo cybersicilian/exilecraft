@@ -534,9 +534,6 @@
  "werewolf.share_the_kill": {
   "impl": "Wolves that eat meat dropped by the holder are marked friendly to them."
  },
- "werewolf.shake_dry": {
-  "impl": "Clears the wet, muddy and snow-covered states at once."
- },
  "werewolf.paw_the_earth": {
   "impl": "Beast shape counts as a shovel for shovel-mineable blocks."
  },
@@ -801,9 +798,6 @@
  "scholar.footnote": {
   "impl": "World note visible to players who hold a copy of the writer's Ledger page."
  },
- "self_awareness.take_your_pulse": {
-  "impl": "Pulses the crown at a rate set by the hidden fatigue value."
- },
  "self_awareness.check_yourself": {
   "impl": "Shows the limb wound panel in detail."
  },
@@ -819,20 +813,11 @@
  "spellshock.ground_out": {
   "impl": "Clears one lingering magical effect; scorches the block."
  },
- "spelunking.drop_a_stone": {
-  "impl": "Plays the landing sound after a delay true to the depth."
- },
  "spelunking.guide_string": {
   "impl": "Lays a visible line behind the holder, using string as it goes."
  },
- "sprinting.warm_up": {
-  "impl": "The next sprint started within a minute has no wind-down penalty at its end."
- },
  "survivor.make_do": {
   "impl": "One-use stand-in for a missing tool in hand jobs and crafts."
- },
- "survivor.sleep_rough": {
-  "impl": "Allows sleep without a bed; sets no spawn."
  },
  "survivor.last_match": {
   "impl": "Ignition cannot fail when the stack size is one."
@@ -963,9 +948,6 @@
  "improvised_armour.pot_lid": {
   "impl": "Pot lid counts as a weak shield with a loud ring."
  },
- "improvised_armour.straw_stuffing": {
-  "impl": "Adds a warmth layer that falls out when wet."
- },
  "improvised_weapons.chair_leg": {
   "impl": "Drops a chair-leg club."
  },
@@ -1034,12 +1016,6 @@
  },
  "seed_spitting.spit_and_sow": {
   "impl": "Seed projectile plants its crop on farmland it hits."
- },
- "shivering.stamp_your_feet": {
-  "impl": "Clears the cold slow on the legs for a minute."
- },
- "shivering.huddle": {
-  "impl": "Adjacent players share a warmth source."
  },
  "skating.snowplough": {
   "impl": "Sharp deceleration on ice."

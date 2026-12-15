@@ -12,8 +12,11 @@ import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.VanityItems;
 import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.ToIntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -63,6 +66,8 @@ public final class BodyTemperature {
     }
 
     private static final Map<UUID, State> STATES = new HashMap<>();
+    /** Other worn warmth, counted as layers at each step (Straw Stuffing, #3461). */
+    private static final List<ToIntFunction<ServerPlayer>> LAYER_SOURCES = new CopyOnWriteArrayList<>();
 
     private BodyTemperature() {}
 
@@ -91,6 +96,33 @@ public final class BodyTemperature {
     }
 
     private static State state(ServerPlayer p) { return STATES.computeIfAbsent(p.getUUID(), k -> new State()); }
+
+    /** Adds a source of worn warmth beyond armour and clothes: how many layers it counts for {@code p} now. */
+    public static void layerSource(ToIntFunction<ServerPlayer> source) { LAYER_SOURCES.add(source); }
+
+    /** Warms {@code p} from inside for {@code ticks}, as a warm drink does (Stamp Your Feet, Huddle; #3461). */
+    public static void warmFor(ServerPlayer p, long ticks) {
+        State s = state(p);
+        s.warmUntil = Math.max(s.warmUntil, p.level().getGameTime() + ticks);
+    }
+
+    /** Whether something inside warms {@code p} now: a warm drink, a stamp of the feet, a huddle. */
+    public static boolean warmedInside(ServerPlayer p) {
+        State s = STATES.get(p.getUUID());
+        return s != null && p.level().getGameTime() < s.warmUntil;
+    }
+
+    /** Whether {@code p} is still soaked from water or rain. */
+    public static boolean wet(ServerPlayer p) {
+        State s = STATES.get(p.getUUID());
+        return s != null && s.wet > 0;
+    }
+
+    /** Dries {@code p} at once (Werewolf's Shake Dry). */
+    public static void dry(ServerPlayer p) {
+        State s = STATES.get(p.getUUID());
+        if (s != null) s.wet = 0;
+    }
 
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
@@ -132,6 +164,7 @@ public final class BodyTemperature {
             Item worn = vanity.get(place).getItem();
             if (worn instanceof ClothesItem || worn instanceof CloakItem) n++;
         }
+        for (ToIntFunction<ServerPlayer> source : LAYER_SOURCES) n += source.applyAsInt(p);
         return n;
     }
 
