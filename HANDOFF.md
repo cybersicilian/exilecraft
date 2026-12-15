@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 11:59 MST, by claude-code: #3449 verified live and closed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 12:14 MST, by claude-code: #3445 live Wayworks survey on a dedicated server, fresh normal worlds on seeds 27 and 314, built through the rolling build. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -85,7 +85,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
-**Wayworks live survey 12/15** ([#3445](https://github.com/cybersicilian/exilecraft/issues/3445)): seeds 27 and 314 surveyed on a dedicated server (docs/wayworks.md § Live acceptance; tools `tools/worldgen/live_survey.py`, `world_blocks.py`, `world_features.py`). Left: #3552, #3543, #3092; keep the preset unpromoted.
+**Wayworks live survey 12/15** ([#3445](https://github.com/cybersicilian/exilecraft/issues/3445)): seeds 27 and 314 surveyed on a dedicated server (docs/wayworks.md § Live acceptance; tools `tools/worldgen/live_survey.py`, `world_blocks.py`, `world_features.py`). Left: #3552, #3543, #3553 (stop livelock); keep the preset unpromoted.
 
 **Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), closed): verified live on seeds 27 and 314, results on the issue; follow-ups #3550 and #3551.
 **Perk and feat verbs 12/15** (#3461): 57 perks and 16 written feats got verbs, uncompiled (check: #3546); 364 perks and 298 feats wait. Gotcha: a pool feat stays in `feats/written.json` and only drops `"deferred"`.
@@ -198,7 +198,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Known issues and gotchas
 
-- `tools/game-slot/game-slot.sh status` is not a status command: any argument is a label, so it queues for the slot and launches nothing. See holders with `pgrep -f "unix_args.txt nogui"`. A server hung in `stop` (#3092) survives SIGTERM (only `run.sh` dies) and holds the slot until killed.
+- `tools/game-slot/game-slot.sh status` is not a status command: any argument is a label, so it queues for the slot and launches nothing. See holders with `pgrep -f "unix_args.txt nogui"`. A server hung in `stop` (#3553) survives SIGTERM (only `run.sh` dies) and holds the slot until killed.
 
 - **Stale content index (2026-12-15):** `pack-run/content-index` is from 12-07, and `build.py --write` against it drops thousands of hidden and food entries. Boot the pack and run `regen.sh` first.
 - **Running exile-rules tests without Gradle (2026-12-13):** `javac -d OUT -cp JUNIT $(find libs/exile-rules/src/main/java libs/exile-rules/src/test/java -name '*.java')` takes about 7 s; copy `src/test/resources` into OUT, then run the JUnit 5.11.3 launcher jars from `~/.gradle/caches/modules-2` from `libs/exile-rules` (tests find pack data at `../../mods/...`). On d4f4023 the whole suite had 2346 tests and 29 failures after #3288's fixes, all tracked: #3474, #3475, #3476, #3479.
@@ -246,13 +246,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 12:14 MST** · claude-code (after codex-mcp-client) · `h-6d141e` — #3445 live Wayworks survey on a dedicated server, fresh normal worlds on seeds 27 and 314, built through the rolling build. **Next:** #3552: old-generator replay, seed 314 reload and client boot with screenshots. **Issues:** opened #3543, #3552; closed #3446.
 - **2026-12-15 11:59 MST** · claude-code · `h-b6d085` — #3449 verified live and closed. **Next:** #3550: give capitals built on fill in open sea a landing at their gates (seed 314 Starwatch). **Issues:** opened #3550, #3551; closed #3449.
 - **2026-12-15 11:46 MST** · claude-code · `h-e198f6` — #2550 (card c-4f38ff) closed. **Next:** Sculpt the grain silo next (#3548). **Issues:** opened #3548, #3549; closed #2550.
 - **2026-12-15 11:37 MST** · claude-code · `h-86633d` — #3459 finished: Escapement tooth_rain and summon reposed (wheel rides up its arbor and lies flat over the hood; the climb's arms spread wide), 303 to 247 self-collision pairs, none in those clips. **Next:** #3547: the Escapement's remaining 247 pairs (13 clips to repose, the UNCLIP_SKIP clips to accept or repose). **Issues:** opened #3547; closed #3459.
 - **2026-12-15 11:32 MST** · claude-code (after codex-mcp-client) · `h-cd5140` — #3439: compiled (Command, Compat, Legends, then buildMods and Tide); Command GameTests 150/162 after pass 7, none failing on sites, the shore ring or the board; the pack server boots clean. **Next:** With the screen unlocked: caffeinate -d ./gradlew :exile-lens:runClient -PlensPack=<staged instance> -PlensPreset=minecraft:normal -PlensTour=town-looks -PlensXmx=8G, then judge lens-town-looks-* (fi…
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-15 11:19 MST** · claude-code · `h-6bd224` — #2550 (card c-4f38ff): the kiln (1-5, mirrored), bloomery (3-8), greenhouse (5/7/9) and curing chamber are sculpted in Blender (17 definitions), replacing their generated cuboids. **Next:** Sculpt the next machine in act order (grain silo, fish weir, Spring House) as a sculpts/ module and take it out of formed_models.MACHINES.
-- **2026-12-15 11:09 MST** · claude-code · `h-cb1dbe` — #3461: 57 deferred ladder perks and 16 written feats now have verbs (uncompiled); perks 1253/1617 live (364 deferred), feats 298 deferred. **Next:** #3546: build :exile-core and play-check one verb per new class. **Issues:** opened #3546.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

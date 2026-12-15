@@ -82,7 +82,7 @@ class Server:
         java = self.java_pid()
         self.send('stop')
         for sig, wait in ((0, self.stop_timeout), (15, 120), (9, 60)):
-            if sig:  # a shutdown that never ends (#3092: ChunkMap.processUnloads waits on a save that never comes)
+            if sig:  # a shutdown that never ends (#3553: ChunkMap.processUnloads waits on a save that never comes)
                 self.hung = True
                 if sig == 15:
                     (self.dir / f'stop-hang-{int(time.time())}.jstack').write_bytes(
