@@ -18,7 +18,7 @@ own and untuned.
   brief's lengths (Acts 1-4: 2 to 3 minutes; Acts 5-9: 3 to 5 minutes).
 - **Scaling.** The port keeps the mod's own multiplayer health scaling (1 + 0.667 per player past the first, with its
   off-by-one). The brief's is 1 + 0.75 × (players − 1). One of the two has to go at the boot: see Open questions.
-- **Drops (rule 9).** Coins by worth, a trophy part of the boss's own Tinkers material with one trait
+- **Drops (rule 9).** A fixed count of beads named in the table (Ian, 2026-12-13; #3487), a trophy part of the boss's own Tinkers material with one trait
   (`tools/progression/trophies.py`: one part for each fighter within 48 blocks whose most-trained archetype it is,
   every kill), and nothing else of theirs: every gear, curio and music-sheet drop is cut.
 - **No arena lock.** Neither fight seals a room. Both despawn when the last player near them dies.
@@ -37,7 +37,7 @@ own and untuned.
   which meets "every attack is told". Fixed in the port: the shockwave honours mobGriefing and skips block entities
   and unbreakable blocks; melee reach is vanilla's; Gob owns his fangs. Not yet held to the brief: no grace window
   after a hit, no cap on a single hit as a share of health, and one phase where Acts 1-4 allow two.
-- **Drops.** Gold (4 to 7), coins worth 300 to 500 copper (untuned), and the trophy: a **broad blade of Gnome King's
+- **Drops.** Gold (4 to 7), 3 to 5 topaz beads (untuned; as built in `terramity/loot_table/entities/gob.json`), and the trophy: a **broad blade of Gnome King's
   Gold**, trait **Magnetic** (it draws the drops in: the hoarder's role).
 - **Verdict.** (a) Keep the mod's fight and change only data. It is a short optional fight a party meets once.
 
@@ -57,7 +57,7 @@ own and untuned.
   yet held to the brief: Hexed's half of current health and the 36-damage soul touch can chain past the 35% cap on
   one hit, there is no grace window, and arrows doing nothing is a hard counter to the ranged archetype, which the
   brief's "every archetype can fight" asks us to soften or say plainly at the door.
-- **Drops.** A spire key (so the fight can be repeated), coins worth 800 to 1200 copper (untuned), and the trophy:
+- **Drops.** A spire key (so the fight can be repeated), 8 to 12 topaz beads (untuned; as built in `terramity/loot_table/entities/trial_guardian.json`), and the trophy:
   a **focus crystal of the Guardian's Eye**, trait **Unstable**, taking the blood school. Its hand is cut.
 - **Verdict.** (a) Keep the mod's fight and change only data, with one change owed at the boot: the Hexed and
   soul-touch chain capped to the brief's 35%.

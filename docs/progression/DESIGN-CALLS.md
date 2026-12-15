@@ -17064,3 +17064,27 @@ Calls made on the way (agent defaults):
 Not compiled, not booted. `MetalVerbsTest` (6 tests) passes under plain `javac`; the six trait classes are unbuilt
 and have no GameTest yet. Art owed: part sprites for the six (they show as tinted grey metal until
 `gen_material_parts.py` runs against Tinkers' jar) and six modifier icons.
+
+## Coin wording is beads in the ledger, the matrix and the boss plans (#3487 lines 3 and 4; 2026-12-15)
+
+- Follows "Yep, we ditched coins. We're on beads" (Ian, 2026-12-13) and § "Every mob drops beads". No amount
+  changed; each sentence now says what the loot table pays.
+- **Ledger rows** (71 rows in 12 CSVs): a boss or miniboss row names its table's beads (Frostmaw 8-14 sapphire
+  beads, the Obliterator 12-20 diamond beads, the Echoes "15 then 8 diamond beads", the Archon "20 then 8"); an
+  ordinary mob's row says it drops beads from the kill hook; a find's row says "beads by worth"; the fourteen
+  accessory combos cost "a topaz bead" (the recipes already did) and the market stall "a garnet bead"; Umvuthi's
+  trade is 7 sapphire beads (the config already was). The same strings are fixed in the ledger generators that
+  carry them (ars, bosses, depths, gear, guns, quark, twilight, vitae), which were not rerun.
+- **Left as they are, on purpose:** the bead rows' "the copper coin's worth" history notes (create-core.csv), other
+  mods' own item names (Create Deco's Copper Coin, Dusty Decorations' Gold Coins: cut or merged rows in decor.csv),
+  and Charon's Obol in Vohr's plan, which is an item.
+- **Matrix** (six family JSON files and the three pages `check_matrix.py` writes from them): the same sentences.
+- **Boss plans** (docs/bosses): each money line now says what is built. Not built yet, and said so in the plan:
+  the Tolling Ring (60 then 40 garnet beads planned), the Foundry Keeper (40-60 topaz beads), the Gale Orrery (3-5
+  sapphire beads) and Vohr ym Terat (120-180 topaz beads); their tables pay no beads, and the kill hook skips a
+  boss, so those four fights pay no money today. The Gleam Consort's plan now states the table as built (10-20
+  topaz beads every kill, not the planned 3 then 1 diamond beads); the Mossback's repeat line already did; the
+  Terramity side bosses name 3-5 and 8-12 topaz beads.
+- **No wording check in `coin_worth.py`** (agent default): "platinum", "gold coin" and "copper coin" are also a
+  metal, other mods' item names and history notes in the same columns, so a check would need an allow-list longer
+  than the rule.

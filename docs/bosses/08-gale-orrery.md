@@ -442,7 +442,7 @@ wind is the crowd.
   put", which is the lesson of the fight, kept.
 - **Trophy part:** the Orrery Vane, a Tinkers axe head shaped like the vane's arrow, with Galebrass stats.
 - **Gems:** one Apotheosis gem each, epic rarity (level 42).
-- **Coins:** Exile Core gold, 3–5 each.
+- **Beads:** 3-5 sapphire beads each, a fixed count named in the table (Ian, 2026-12-13). Not built: `entities/gale_orrery.json` pays no beads yet (#3487).
 - First kill also sets `boss/gale_orrery` (built) and `Resonance.bossFell`.
 
 ## Sound

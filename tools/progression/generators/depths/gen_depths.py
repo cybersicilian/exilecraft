@@ -98,7 +98,7 @@ AQ_MOBS = {  # entity: (kind, act, band, habitat note, behaviour)
     "eel": ("mob", 4, "28-36", "burrows in the maze floor", ""),
     "tortured_soul": ("mob", 4, "28-36", "pirate shelters", ""),
     "maze_mother": ("miniboss", 4, "28-36", "deep maze water", "drops abyssal amethyst: the Act 4 maze prize"),
-    "captain_cornelia": ("boss", 5, "36-45", "called with the Shell Horn near maze water", "drops the Frozen Key, treasure pouches, cobalt and gold coins"),
+    "captain_cornelia": ("boss", 5, "36-45", "called with the Shell Horn near maze water", "drops the Frozen Key, treasure pouches, cobalt and 6-10 sapphire beads"),
 }
 # Bestiary pages (Exile Frontier ships them): entity -> (weaknesses, resistances); kind, act and level come from the
 # mob tables, the level is the middle of the band. Lore and behaviour lines are in Frontier's en_us.json.

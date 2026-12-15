@@ -275,7 +275,7 @@ Each participant in the arena rolls their own drops.
 - **Trophy part:** the **veil plate**, first kill only, a trophy Tinkers part with the Consort's enamel-and-crack
   look, on the same terms as the Tolling trophy hammer head.
 - **Gems:** one epic Apotheosis gem from the End pool on the first kill, then a 40% chance of a rare one.
-- **Coins:** 3 diamond beads on the first kill, 1 diamond bead after.
+- **Beads:** as built, `entities/gleam_consort.json` pays 10 to 20 topaz beads on every kill. The plan's 3 diamond beads on the first kill and 1 after is not built (#3487).
 - **Dissonant:** the *Cradling* modifier (above).
 
 ## Sound
