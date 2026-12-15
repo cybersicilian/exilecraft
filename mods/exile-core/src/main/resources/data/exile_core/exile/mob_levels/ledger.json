@@ -1437,6 +1437,55 @@
       ]
     },
     {
+      "entity": "exile_frontier:shellpicker",
+      "levels": [
+        1,
+        50
+      ]
+    },
+    {
+      "entity": "exile_frontier:mudback",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:cindermoth",
+      "levels": [
+        1,
+        50
+      ]
+    },
+    {
+      "entity": "exile_frontier:duskwing",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:knocker",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:gleaner",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:gloamhound",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
       "entity": "exile_frontier:thornback",
       "levels": [
         1,

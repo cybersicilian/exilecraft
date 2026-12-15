@@ -41,7 +41,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
 | `mob:wildernature:scorpion` Scorpion | mob | 0 | Act 0 wilds |  | datapack; verb: tamed: fed until it trusts a player, then a pet that stings with neurotoxin; Systema: Buthus occitanus. Drops the scorpion poison gland at Naturalist's scorpions' odds (loot: wildernature/loot_table/enti… | Drops only as stated (datapack), not before Act 0. |
-| `loot:wildernature:bounty/*` Bounty rewards | loot | 0 | Unreachable while the board is cut; rewritten so nothing pays emeralds or XP |  | datapack; Rule 8 (#990): emeralds become copper coins (silver in the elite bounty), experience bottles removed; bountyExperienceMultiplier 0 in wildernature-common.toml. Gear already Tinkers (gear scrub) | Drops only as stated (datapack), not before Act 0. |
+| `loot:wildernature:bounty/*` Bounty rewards | loot | 0 | Unreachable while the board is cut; rewritten so nothing pays emeralds or XP |  | datapack; Rule 8 (#990): emeralds become beads by worth (more in the elite bounty), experience bottles removed; bountyExperienceMultiplier 0 in wildernature-common.toml. Gear already Tinkers (gear scrub) | Drops only as stated (datapack), not before Act 0. |
 
 ### merge (3)
 

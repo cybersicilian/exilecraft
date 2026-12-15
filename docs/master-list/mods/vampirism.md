@@ -107,7 +107,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:vampirism:looks` Fangs, eyes, the beast on every body | mechanic | 2 | The one character engine |  | core-hook; hook: vampireEyes false; Wearer draws fangs and eyes as parts; the werewolf model takes the species' fur colour and parts; NPC vampires and hunters drawn by FolkRenderer (#3059) | The hook (core-hook) does what the row says. |
+| `mechanic:vampirism:looks` Fangs, eyes, the beast on every body | mechanic | 2 | The one character engine |  | core-hook; hook: vampireEyes false; Wearer draws fangs and eyes as parts; the werewolf model takes the species' fur colour and parts; NPC vampires and hunters drawn by FolkRenderer (#3059); built, not seen in a client (… | The hook (core-hook) does what the row says. |
 | `mob:vampirism:vulnerable_remains_dummy` The Mother | boss | 5 | The Mother's root chamber under a vampire forest (Act 5 ring); she wakes when a player enters it; level band 360-450 |  | core-hook; Act 5 side boss, optional; Vampirism's fight kept and layered (docs/bosses/31-mother.md, #3061). Verb: bleed her roots (a remains takes full damage only while her pulse draws through it). Built: epithet Burie… | The hook (core-hook) does what the row says. |
 
 ### merge (5)

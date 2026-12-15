@@ -137,9 +137,9 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `loot:supplementaries:loot/urn_loot/*` Urn loot | loot | 0 | Cave urns |  | datapack; Uncommon, rare and epic rewritten: copper coins for emeralds, no gear, diamonds, lapis, raw gold or bombs | Drops only as stated (datapack), not before Act 0. |
+| `loot:supplementaries:loot/urn_loot/*` Urn loot | loot | 0 | Cave urns |  | datapack; Uncommon, rare and epic rewritten: beads by worth for emeralds, no gear, diamonds, lapis, raw gold or bombs | Drops only as stated (datapack), not before Act 0. |
 | `mechanic:supplementaries_cave_urns` Urns in caves | mechanic | 0 | Caves |  | datapack; Placement kept; loot rewritten | Drops only as stated (datapack), not before Act 0. |
-| `supplementaries:urn` Urn | block | 0 | Found in caves; crafted from terracotta |  | datapack; Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins) | Drops only as stated (datapack), not before Act 0. |
+| `supplementaries:urn` Urn | block | 0 | Found in caves; crafted from terracotta |  | datapack; Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; beads by worth) | Drops only as stated (datapack), not before Act 0. |
 
 ### merge (3)
 

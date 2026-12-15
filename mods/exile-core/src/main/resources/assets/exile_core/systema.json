@@ -1255,6 +1255,12 @@
       "Advenae",
       "Flammigenidae"
     ],
+    "Flammivora": [
+      "Animalia",
+      "Insecta",
+      "Lepidoptera",
+      "Flammivoridae"
+    ],
     "Focus": [
       "Automata",
       "Artificia",
@@ -1572,6 +1578,12 @@
       "Aves",
       "Accipitriformes",
       "Accipitridae"
+    ],
+    "Harpagocancer": [
+      "Animalia",
+      "Malacostraca",
+      "Decapoda",
+      "Harpagocancridae"
     ],
     "Heliconius": [
       "Animalia",
@@ -1998,6 +2010,12 @@
       "Reptilia",
       "Testudines",
       "Emydidae"
+    ],
+    "Malleolus": [
+      "Animalia",
+      "Mammalia",
+      "Primates",
+      "Malleolidae"
     ],
     "Mammuthus": [
       "Animalia",
@@ -3103,6 +3121,12 @@
       "Carcharhiniformes",
       "Sphyrnidae"
     ],
+    "Spicilegus": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Spicilegidae"
+    ],
     "Spinodorsum": [
       "Animalia",
       "Mammalia",
@@ -4183,6 +4207,7 @@
     "exile_frontier:brass_drone": "Horologapis aenea",
     "exile_frontier:canyon_leaper": "Scansordracus saltator",
     "exile_frontier:caretaker": "Golemus aedituus",
+    "exile_frontier:cindermoth": "Flammivora extinguens",
     "exile_frontier:coil_grazer": "Cupriovis placida",
     "exile_frontier:coilgnaw": "Cuprophagus exarmans",
     "exile_frontier:collier": "Homo fuligineus",
@@ -4192,6 +4217,7 @@
     "exile_frontier:doorward": "Vigilator portarius",
     "exile_frontier:dread_lich": "Mortimagus ordinatus",
     "exile_frontier:dread_queen": "Necrosus sigillatrix",
+    "exile_frontier:duskwing": "Flammivora umbratilis",
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
     "exile_frontier:escapement": "Horologium tenax",
     "exile_frontier:foundry_keeper": "Fusor custos",
@@ -4201,7 +4227,9 @@
     "exile_frontier:gel_cork": "Gelatinosus obturans",
     "exile_frontier:gleam_consort": "Gelatinosus stellifer",
     "exile_frontier:gleamlet": "Gelatinosus stellulus",
+    "exile_frontier:gleaner": "Spicilegus gregarius",
     "exile_frontier:glint_hunter": "Heliovenator crystallinus",
+    "exile_frontier:gloamhound": "Canis vespertinus",
     "exile_frontier:gloom_skink": "Scansordracus tenax",
     "exile_frontier:goad_hand": "Stimulator ancillaris",
     "exile_frontier:guard_drone": "Apis horrisona",
@@ -4209,11 +4237,13 @@
     "exile_frontier:iron_harrier": "Machinaquila stridens",
     "exile_frontier:kaplan": "Homo carbonarius",
     "exile_frontier:kiln_stalker": "Scoriasaltor ardens",
+    "exile_frontier:knocker": "Malleolus cavernarum",
     "exile_frontier:mare_lurker": "Fossorimare insidians",
     "exile_frontier:merlin": "Machinaquila pusilla",
     "exile_frontier:mirror_raider": "Speculipraedo radians",
     "exile_frontier:moonram": "Selenaries vulgaris",
     "exile_frontier:mossback_engine": "Armadillidium machinatum",
+    "exile_frontier:mudback": "Harpagocancer latens",
     "exile_frontier:ooze_regent": "Gelatinosus regnans",
     "exile_frontier:orrery_planet": "Planetula errans",
     "exile_frontier:pendulum_stalker": "Oscillator vigil",
@@ -4233,6 +4263,7 @@
     "exile_frontier:selenarch": "Selenaries colossus",
     "exile_frontier:shardling": "Vitraranea dissona",
     "exile_frontier:shardskipper": "Saltiregolus caecans",
+    "exile_frontier:shellpicker": "Harpagocancer furax",
     "exile_frontier:slag_raider": "Scoriapraedo cinereus",
     "exile_frontier:slag_regent": "Fusor regens",
     "exile_frontier:slagshell": "Scoriachelys vadosa",

@@ -1895,6 +1895,12 @@
     "Advenae",
     "Flammigenidae"
   ],
+  "Flammivora": [
+    "Animalia",
+    "Insecta",
+    "Lepidoptera",
+    "Flammivoridae"
+  ],
   "Florarbor": [
     "Plantae",
     "Magnoliopsida",
@@ -2308,6 +2314,12 @@
     "Aves",
     "Accipitriformes",
     "Accipitridae"
+  ],
+  "Harpagocancer": [
+    "Animalia",
+    "Malacostraca",
+    "Decapoda",
+    "Harpagocancridae"
   ],
   "Hedera": [
     "Plantae",
@@ -3040,6 +3052,12 @@
     "Reptilia",
     "Testudines",
     "Emydidae"
+  ],
+  "Malleolus": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Malleolidae"
   ],
   "Malus": [
     "Plantae",
@@ -4792,6 +4810,12 @@
     "Chondrichthyes",
     "Carcharhiniformes",
     "Sphyrnidae"
+  ],
+  "Spicilegus": [
+    "Animalia",
+    "Aves",
+    "Passeriformes",
+    "Spicilegidae"
   ],
   "Spinacia": [
     "Plantae",

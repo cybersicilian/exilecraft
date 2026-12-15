@@ -5,14 +5,19 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-26 problems, 104 roads: 48 built, 40 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
+31 problems, 118 roads: 48 built, 54 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
 | Act | Problem | Lenses (have/aim) | Built roads | Gap |
 | --- | --- | --- | --- | --- |
+| 0 | cave-roof | build, gear, knowledge (3/1) | 0 of 3 |  |
 | 0 | clay | build, knowledge (2/1) | 2 of 2 |  |
+| 0 | goods-on-the-sand | build, fight, knowledge (3/1) | 0 of 3 |  |
 | 0 | hydroactive-metals | build (1/1) | 0 of 1 |  |
+| 0 | keep-the-fire | build, fight (2/1) | 0 of 2 |  |
+| 0 | night-road | build, fight, knowledge (3/1) | 0 of 3 |  |
+| 0 | ripening-field | build, fight, husbandry (3/1) | 0 of 3 |  |
 | 2 | thin-air | alchemy, build, gear, tech (4/1) | 0 of 4 |  |
 | 4 | keeper-quench | build, fight, magic, tech (4/2) | 4 of 4 |  |
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
@@ -55,6 +60,20 @@ not the answers: anything that meets a problem's test solves it.
 | people | towns, trade, residents |
 | knowledge | scouting, instruments, maps |
 
+## Act 0: cave-roof
+
+Go under a natural stone roof where a Knocker raps: the third knock drops a stone where you stood at the first.
+
+**Test:** natural stone within six blocks over the player's head, in a Knocker's sight
+
+_docs/plans/mob-rosters.md, Act 0 threat verb Knock._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| knowledge | move on the third knock | Count the knocks and move on the third: the stone falls where you were. | `minecraft:terrain` | ◐ wired #3519 |
+| build | roof it yourself | Prop the roof: a ceiling of anything you placed cannot be knocked. | `minecraft:terrain` | ◐ wired #3519 |
+| gear | block or break its hands | Raise a shield overhead, or break the Knocker's hands so it has nothing to knock with. | `tconstruct:tools` | ◐ wired #3519 |
+
 ## Act 0: clay
 
 Get clay enough for the clay forming table, the pit kiln and bricks.
@@ -68,6 +87,20 @@ _The dripstone road opens with mud (Act 1: water on dirt, or swamps and mangrove
 | knowledge | dig the riverbed | Find where water sits: clay lies in riverbeds, lake floors and swamps. | `minecraft:terrain` | ● built |
 | build | let the cave drip | Set mud on top of the block a stalactite of pointed dripstone hangs from: it dries to clay, slowly, anywhere but the Nether, far from any river. | `minecraft:terrain` | ● built #1488 |
 
+## Act 0: goods-on-the-sand
+
+Keep your stores: Shellpickers carry off goods left lying on the shore, and a Mudback lies under the sand you cross to reach them.
+
+**Test:** a stack left on the ground near the shore; a tread on soft ground
+
+_docs/plans/mob-rosters.md, Act 0 threat verbs Snatch and Bury._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | store it off the sand | Put stores in a crate, a basket or a staked stockpile: a Shellpicker takes only what lies loose. | `exile_core:stockpiles` | ◐ wired #3519 |
+| fight | stop the runner; strike the mound | Kill the runner before the water (a thrown javelin reaches it), and strike a mound before you step on it: the Mudback comes up dazed. | `tconstruct:tools` | ◐ wired #3519 |
+| knowledge | read the sand | Read the flat: a low mound and a line of bubbles on wet sand mark a Mudback; walk the grass line. | `minecraft:terrain` | ◐ wired #3519 |
+
 ## Act 0: hydroactive-metals
 
 Handle the alkali metals, which burn or burst when wet.
@@ -79,6 +112,47 @@ _No act gate: the rule holds from Act 0 whenever a metal exists. Per element (ex
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
 | build | keep it dry | Keep it in a chest or under a roof, and pack it in a backpack to carry it over water: rain never reaches a pocket, only loose stacks in the pocket burn in water, and dry metal is safe in any amount. | `exile_core:chemistry` | ◐ wired #2768 |
+
+## Act 0: keep-the-fire
+
+Keep a fire lit through the night: Cindermoths beat it out, and a Duskwing dives at whoever stands in the dark.
+
+**Test:** block light at the player's feet at night; a lit fire within a moth's reach
+
+_docs/plans/mob-rosters.md, Act 0 threat verbs Smother and Dive._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| fight | guard the fire | Swat the Cindermoths as they settle (one blow each) and set a spear against the Duskwing's dive. | `tconstruct:tools` | ◐ wired #3519 |
+| build | shelter the flame | Roof the fire and close the way in, or light more than one: they cannot put out what they cannot reach. | `minecraft:terrain` | ◐ wired #3519 |
+
+## Act 0: night-road
+
+Cross open ground at night with the Gloamhound keeping pace: it charges whoever runs or turns their back, and it is banded two acts above the Wake.
+
+**Test:** sprinting, or a look turned away from it for two seconds, outside firelight
+
+_docs/plans/mob-rosters.md, the Wake's rare spawn (a soft 'not yet', mobs-for-scaling P7)._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| knowledge | face it and walk | Back away facing it, at a walk, to a fire: it will not enter firelight and gives up after half a minute. | `minecraft:terrain` | ◐ wired #3519 |
+| build | light the road | Light the way: torches along a path keep it off the path. | `minecraft:terrain` | ◐ wired #3519 |
+| fight | return and fight it | Come back with Act 2's kit, stand, and strike the head. | `tconstruct:tools` | ◐ wired #3519 |
+
+## Act 0: ripening-field
+
+Bring a sown field to harvest while a flock of Gleaners pecks half-grown crops back to seedlings by day.
+
+**Test:** a crop at half growth or more under open sky by day, with nothing standing watch within eight blocks
+
+_docs/plans/mob-rosters.md, Act 0 threat verb Glean. The crop is set back, never destroyed._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| husbandry | stand a scarecrow | Stand a scarecrow (an armour stand, a carved pumpkin or a bell) within eight blocks of the crop: they will not land near it. | `minecraft:terrain` | ◐ wired #3519 |
+| fight | scatter the flock | Strike one, or walk in among them: the whole flock goes up and keeps off the field for a minute. | `tconstruct:tools` | ◐ wired #3519 |
+| build | roof the plot | Grow under a roof: Gleaners come only under open sky. | `minecraft:terrain` | ◐ wired #3519 |
 
 ## Act 2: thin-air
 

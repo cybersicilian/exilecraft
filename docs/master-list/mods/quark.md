@@ -227,7 +227,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mob:quark:stoneling` Stoneling | mob | 1 | Caves below y 0 |  | datapack; Carry loot: no diamonds, emeralds (copper coins instead), lapis, gold, golden apples or horse armor. No pathfinder quill drop | Drops only as stated (datapack), not before Act 1. |
+| `mob:quark:stoneling` Stoneling | mob | 1 | Caves below y 0 |  | datapack; Carry loot: no diamonds, emeralds (beads by worth instead), lapis, gold, golden apples or horse armor. No pathfinder quill drop | Drops only as stated (datapack), not before Act 1. |
 | `mob:quark:forgotten` Forgotten | mob | 1 | Caves below y 0 (a skeleton that lived long) |  | datapack; Drops arrows and bones; the hat is cut | Drops only as stated (datapack), not before Act 1. |
 | `loot:quark:misc/monster_box` Monster box loot | loot | 1 | Deep caves |  | datapack | Drops only as stated (datapack), not before Act 1. |
 | `loot:quark:entities/forgotten` Forgotten drops | loot | 1 | Forgotten |  | datapack | Drops only as stated (datapack), not before Act 1. |
