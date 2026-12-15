@@ -174,6 +174,7 @@ public final class ExileCore {
         }
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
+        com.cybersicilian.exile_core.progress.TreeIcons.init(modBus);   // emblem items: tree icons of formed machines with no item
         if (FMLEnvironment.dist == Dist.CLIENT) {
             com.cybersicilian.exile_core.progress.client.ActCardClient.init();
             com.cybersicilian.exile_core.progress.client.ActFogClient.init();

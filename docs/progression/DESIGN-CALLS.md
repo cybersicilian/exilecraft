@@ -16689,7 +16689,8 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
 - **Found** working through the Exile Core failures of the GameTest first run
   (`docs/handoff/gametest-first-run-2026-12-14.md`). Most were tests out of step with rules already settled (bare
   levers, the retired furnace and hopper, seven-perk form trees); these three were choices.
-- **Four formed machines borrow a vanilla icon in the tree**: `construction/stoneworks`, `husbandry/parlour`,
+- **Four formed machines borrow a vanilla icon in the tree** (overruled by Ian, 2026-12-14: "draw the art"; see
+  "Tree icons for four formed machines" below): `construction/stoneworks`, `husbandry/parlour`,
   `husbandry/abattoir` and `husbandry/cloning_vat` named their multiblock's id as the icon, which is no item, so the
   node drew nothing. Until each has an icon of its own (art owed, with the Blender redo of the formed machines) they
   show stone bricks, a spruce fence gate, iron bars and glass. `tools/advancements/check_ids.py` now refuses an icon
@@ -16830,3 +16831,18 @@ building them (agent's choices, Ian may overrule):
 6. **The boss is a side boss at Act 5**, the act of the Deep, and a ray and not a fourth great worm. Her verb is to
    strand her; the amp eels are her attendants, and bronze resists her as it resists them.
 
+
+## Tree icons for four formed machines: drawn (Ian's call of 2026-12-14)
+
+- **Asked**: the tree nodes for the stoneworks yard, milking parlour, abattoir and cloning vat had no icon; the agent
+  default was vanilla stand-ins (stone bricks, a spruce fence gate, iron bars, glass) until art was drawn.
+- **Ian**: "draw the art".
+- **Built** (not compiled, not seen in game): a node's icon must be an item and a formed machine's id is not one, so
+  each machine has an emblem item that exists only to be drawn: `exile_core:stoneworks_yard_emblem` (the yard's saw
+  in a dressed block), `milking_parlour_emblem` (a pail of milk on the milking stool; the churn is already the
+  parlour's perk), `abattoir_emblem` (a hung carcass) and `cloning_vat_emblem` (a creature growing in the vat).
+  `tools/textures/tree_icons.py` draws them by hand to `docs/sprite-style.md` and writes their models (`--check`);
+  `progress/TreeIcons.java` registers them. They are in no creative tab, recipe or loot, tagged
+  `c:hidden_from_recipe_viewers`, and `hide` in `ledger/gear.csv`.
+- **To change a drawing**: edit its 16 rows in `tree_icons.py` and run it. Another formed machine with no item gets
+  a tree icon the same way: a row there, a line in `TreeIcons`, a name in the lang file and the hide tag.

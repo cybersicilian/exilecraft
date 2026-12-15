@@ -2,7 +2,7 @@
   "parent": "exile_core:husbandry/milk",
   "display": {
     "icon": {
-      "id": "minecraft:spruce_fence_gate"
+      "id": "exile_core:milking_parlour_emblem"
     },
     "title": {
       "translate": "exile_core.adv.husbandry.parlour"
