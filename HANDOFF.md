@@ -83,6 +83,8 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 **Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
 
+**Far terrain 12/15**: [#3451](https://github.com/cybersicilian/exilecraft/issues/3451). The seed source for Distant Horizons (`world/wayworks/far/`) now draws the drainage plan's streams, lakes and cut valleys (`FarWater`, the carve's rules). It is switched by `config/exile_wilderness-far-terrain.toml` `source = CHUNKS | WAYWORKS`. The default stays CHUNKS: no structures are drawn far off yet ([#3535](https://github.com/cybersicilian/exilecraft/issues/3535)). `/exile_wilderness far check [radius]` measures the fit against loaded chunks. Not compiled or booted. See docs/wayworks.md § "Far terrain for Distant Horizons".
+
 ## Triage
 
 - Agents: [#3500](https://github.com/cybersicilian/exilecraft/issues/3500) (M) · build the Moon Table (meat on two Moon fauna, two dishes, a pressure verb of its own), a GameTest for Jaw Walk and Light Bones, and check the sculk jaw's damage type id in the jar; done when docs/late-tables.md § To build has only the Reach row.
@@ -145,6 +147,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
 - [#3488](https://github.com/cybersicilian/exilecraft/issues/3488) and [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check terraced settlements and the north approach to the seed-27 market.
 - [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) and [#3495](https://github.com/cybersicilian/exilecraft/issues/3495) · Verify DH transitions and repeat JFR timings with features and working history.
+- [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) · Compile `:exile-wilderness`. Then boot seed 27 with far-terrain `source = "WAYWORKS"` and run `/exile_wilderness far check` at 5 places (median ≤ 2). Confirm there is no `DH-World Gen` chunk generation and that tick time stays under 50 ms while flying. Then [#3535](https://github.com/cybersicilian/exilecraft/issues/3535): structure footprints far off, after which WAYWORKS can become the default.
 - [#3493](https://github.com/cybersicilian/exilecraft/issues/3493) · Migrate remaining structure types using tools/worldgen/structure_model.py --list.
 - [#3494](https://github.com/cybersicilian/exilecraft/issues/3494) and [#3492](https://github.com/cybersicilian/exilecraft/issues/3492) · Inspect occupied homes, doors, padlocks, furniture and framed materials after reload.
 
@@ -231,6 +234,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-15 · [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) · The Wayworks far-terrain source is a config setting (`exile_wilderness-far-terrain.toml`), not a JVM flag. It defaults to CHUNKS until it draws structures ([#3535](https://github.com/cybersicilian/exilecraft/issues/3535)) and passes the seed-27 fit check. This keeps the 2026-12-13 call that guessed columns must not hide bridges and towns. Far sections with columns 4 blocks or narrower paint streams and banks. Coarser ones draw lakes only, because painting a box kilometres wide costs more than the streams it would show.
 - 2026-12-15 · [#3520](https://github.com/cybersicilian/exilecraft/issues/3520) · Ian: "mobs should really feel minecrafty". Every wild mob holds to docs/plans/mob-rosters.md § "Mobs feel like Minecraft" (few whole-pixel boxes, flat skins, vanilla-style motion, one plain idea, a verb that plays with blocks); `python3 tools/textures/minecrafty.py --check` before landing a model or skin, PixelLab skins included.
 - 2026-12-15 · [#3519](https://github.com/cybersicilian/exilecraft/issues/3519) · A new mob gets a role, a span and a level band on its page and nothing else: health and damage come from the budgets by role, beads from the role, elite hosting from `mob_roles.json`. What makes it worth meeting is one threat verb with two answers, recorded as a problem in `problems.json`. Stand-in models come from a generator so PixelLab art can replace skins without touching code.
 - 2026-12-13 · [#3419](https://github.com/cybersicilian/exilecraft/issues/3419) · Room and house caches hold the walk (the flood fill, decided by blocks and hung decor) for as long as its chunks are clean, but a room's reading (animals, kept creatures, the season's cold) is bounded by time: RoomCards 30 s, Buildings 60 s, a town survey 5 min, a home's reading every rescan. Same-block changes no scan sees (doors swinging, growth, power) don't stamp, or a lived-in town would never hit.
