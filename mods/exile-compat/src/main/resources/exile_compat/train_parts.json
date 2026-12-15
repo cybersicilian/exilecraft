@@ -1,0 +1,497 @@
+{
+  "_doc": "Written by mods/exile-compat/tools/gen_train_parts.py (#958); read by trains/TrainParts.java.",
+  "tracks": [
+    {
+      "wood": "redwood",
+      "mod": "exile_wilderness",
+      "name": "Redwood",
+      "planks": "exile_wilderness:redwood_planks",
+      "slab": "exile_wilderness:redwood_slab",
+      "particle": "exile_wilderness:block/redwood_planks"
+    },
+    {
+      "wood": "date_palm",
+      "mod": "spawn",
+      "name": "Date",
+      "planks": "spawn:date_planks",
+      "slab": "spawn:date_slab",
+      "particle": "spawn:block/date_planks"
+    },
+    {
+      "wood": "mango",
+      "mod": "exile_wilderness",
+      "name": "Mango",
+      "planks": "exile_wilderness:mango_planks",
+      "slab": "exile_wilderness:mango_slab",
+      "particle": "exile_wilderness:block/mango_planks"
+    },
+    {
+      "wood": "aether_skyroot",
+      "mod": "aether",
+      "name": "Skyroot",
+      "planks": "aether:skyroot_planks",
+      "slab": "aether:skyroot_slab",
+      "particle": "aether:block/construction/skyroot_planks"
+    },
+    {
+      "wood": "pewen",
+      "mod": "alexscaves",
+      "name": "Pewen",
+      "planks": "alexscaves:pewen_planks",
+      "slab": "alexscaves:pewen_slab",
+      "particle": "alexscaves:block/pewen/pewen_planks"
+    },
+    {
+      "wood": "thornwood",
+      "mod": "alexscaves",
+      "name": "Thornwood",
+      "planks": "alexscaves:thornwood_planks",
+      "slab": "alexscaves:thornwood_slab",
+      "particle": "alexscaves:block/thornwood/thornwood_planks"
+    },
+    {
+      "wood": "arolla_pine",
+      "mod": "alpinewhispers",
+      "name": "Arolla Pine",
+      "planks": "alpinewhispers:arolla_pine_planks",
+      "slab": "alpinewhispers:arolla_pine_slab",
+      "particle": "alpinewhispers:block/arolla_pine_planks_0"
+    },
+    {
+      "wood": "palm",
+      "mod": "beachparty",
+      "name": "Palm",
+      "planks": "beachparty:palm_planks",
+      "slab": "beachparty:palm_slab",
+      "particle": "beachparty:block/palm_planks"
+    },
+    {
+      "wood": "aspen",
+      "mod": "bloomingnature",
+      "name": "Aspen",
+      "planks": "bloomingnature:aspen_planks",
+      "slab": "bloomingnature:aspen_slab",
+      "particle": "bloomingnature:block/aspen_planks"
+    },
+    {
+      "wood": "baobab",
+      "mod": "bloomingnature",
+      "name": "Baobab",
+      "planks": "bloomingnature:baobab_planks",
+      "slab": "bloomingnature:baobab_slab",
+      "particle": "bloomingnature:block/baobab_planks"
+    },
+    {
+      "wood": "cactus",
+      "mod": "bloomingnature",
+      "name": "Cactus",
+      "planks": "bloomingnature:cactus_planks",
+      "slab": "bloomingnature:cactus_slab",
+      "particle": "bloomingnature:block/cactus_planks"
+    },
+    {
+      "wood": "chestnut",
+      "mod": "bloomingnature",
+      "name": "Chestnut",
+      "planks": "bloomingnature:chestnut_planks",
+      "slab": "bloomingnature:chestnut_slab",
+      "particle": "bloomingnature:block/chestnut_planks"
+    },
+    {
+      "wood": "cypress",
+      "mod": "bloomingnature",
+      "name": "Cypress",
+      "planks": "bloomingnature:cypress_planks",
+      "slab": "bloomingnature:cypress_slab",
+      "particle": "bloomingnature:block/cypress_planks"
+    },
+    {
+      "wood": "ebony",
+      "mod": "bloomingnature",
+      "name": "Ebony",
+      "planks": "bloomingnature:ebony_planks",
+      "slab": "bloomingnature:ebony_slab",
+      "particle": "bloomingnature:block/ebony_planks"
+    },
+    {
+      "wood": "fan_palm",
+      "mod": "bloomingnature",
+      "name": "Fan Palm",
+      "planks": "bloomingnature:fan_palm_planks",
+      "slab": "bloomingnature:fan_palm_slab",
+      "particle": "bloomingnature:block/fan_palm_planks"
+    },
+    {
+      "wood": "fir",
+      "mod": "bloomingnature",
+      "name": "Fir",
+      "planks": "bloomingnature:fir_planks",
+      "slab": "bloomingnature:fir_slab",
+      "particle": "bloomingnature:block/fir_planks"
+    },
+    {
+      "wood": "larch",
+      "mod": "bloomingnature",
+      "name": "Larch",
+      "planks": "bloomingnature:larch_planks",
+      "slab": "bloomingnature:larch_slab",
+      "particle": "bloomingnature:block/larch_planks"
+    },
+    {
+      "wood": "swamp_cypress",
+      "mod": "bloomingnature",
+      "name": "Swamp Cypress",
+      "planks": "bloomingnature:swamp_cypress_planks",
+      "slab": "bloomingnature:swamp_cypress_slab",
+      "particle": "bloomingnature:block/swamp_cypress_planks"
+    },
+    {
+      "wood": "swamp_oak",
+      "mod": "bloomingnature",
+      "name": "Swamp Oak",
+      "planks": "bloomingnature:swamp_oak_planks",
+      "slab": "bloomingnature:swamp_oak_slab",
+      "particle": "bloomingnature:block/swamp_oak_planks"
+    },
+    {
+      "wood": "dreamwood",
+      "mod": "botania",
+      "name": "Dreamwood",
+      "planks": "botania:dreamwood_planks",
+      "slab": "botania:dreamwood_slab",
+      "particle": "botania:block/dreamwood_planks"
+    },
+    {
+      "wood": "livingwood",
+      "mod": "botania",
+      "name": "Livingwood",
+      "planks": "botania:livingwood_planks",
+      "slab": "botania:livingwood_slab",
+      "particle": "botania:block/livingwood_planks"
+    },
+    {
+      "wood": "echo",
+      "mod": "deeperdarker",
+      "name": "Echo",
+      "planks": "deeperdarker:echo_planks",
+      "slab": "deeperdarker:echo_slab",
+      "particle": "deeperdarker:block/echo_planks"
+    },
+    {
+      "wood": "cinnamon",
+      "mod": "expandeddelight",
+      "name": "Cinnamon",
+      "planks": "expandeddelight:cinnamon_planks",
+      "slab": "expandeddelight:cinnamon_slab",
+      "particle": "expandeddelight:block/cinnamon_planks"
+    },
+    {
+      "wood": "nut",
+      "mod": "garnished",
+      "name": "Nut",
+      "planks": "garnished:nut_planks",
+      "slab": "garnished:nut_slab",
+      "particle": "garnished:block/nut_planks"
+    },
+    {
+      "wood": "sepia",
+      "mod": "garnished",
+      "name": "Sepia",
+      "planks": "garnished:sepia_planks",
+      "slab": "garnished:sepia_slab",
+      "particle": "garnished:block/sepia_planks"
+    },
+    {
+      "wood": "chorus",
+      "mod": "goety",
+      "name": "Chorus",
+      "planks": "goety:chorus_planks",
+      "slab": "goety:chorus_slab",
+      "particle": "goety:block/chorus_planks"
+    },
+    {
+      "wood": "corrupt_chorus",
+      "mod": "goety",
+      "name": "Corrupted Chorus",
+      "planks": "goety:corrupt_chorus_planks",
+      "slab": "goety:corrupt_chorus_slab",
+      "particle": "goety:block/corrupt_chorus_planks"
+    },
+    {
+      "wood": "haunted",
+      "mod": "goety",
+      "name": "Haunted",
+      "planks": "goety:haunted_planks",
+      "slab": "goety:haunted_slab",
+      "particle": "goety:block/haunted_planks"
+    },
+    {
+      "wood": "marsh",
+      "mod": "goety",
+      "name": "Marsh",
+      "planks": "goety:marsh_planks",
+      "slab": "goety:marsh_slab",
+      "particle": "goety:block/marsh_planks"
+    },
+    {
+      "wood": "goety_rotten",
+      "mod": "goety",
+      "name": "Rotten (Goety)",
+      "planks": "goety:rotten_planks",
+      "slab": "goety:rotten_slab",
+      "particle": "goety:block/rotten_planks"
+    },
+    {
+      "wood": "windswept",
+      "mod": "goety",
+      "name": "Windswept",
+      "planks": "goety:windswept_planks",
+      "slab": "goety:windswept_slab",
+      "particle": "goety:block/windswept_planks"
+    },
+    {
+      "wood": "meadow_pine",
+      "mod": "meadow",
+      "name": "Pine",
+      "planks": "meadow:pine_planks",
+      "slab": "meadow:pine_slab",
+      "particle": "meadow:block/pine_planks"
+    },
+    {
+      "wood": "spawn_rotten",
+      "mod": "spawn",
+      "name": "Rotten (Spawn)",
+      "planks": "spawn:rotten_planks",
+      "slab": "spawn:rotten_slab",
+      "particle": "spawn:block/rotten_planks"
+    },
+    {
+      "wood": "pear",
+      "mod": "exile_wilderness",
+      "name": "Pear",
+      "planks": "exile_wilderness:pear_planks",
+      "slab": "exile_wilderness:pear_slab",
+      "particle": "exile_wilderness:block/pear_planks"
+    },
+    {
+      "wood": "peach",
+      "mod": "exile_wilderness",
+      "name": "Peach",
+      "planks": "exile_wilderness:peach_planks",
+      "slab": "exile_wilderness:peach_slab",
+      "particle": "exile_wilderness:block/peach_planks"
+    },
+    {
+      "wood": "hawthorn",
+      "mod": "exile_wilderness",
+      "name": "Hawthorn",
+      "planks": "exile_wilderness:hawthorn_planks",
+      "slab": "exile_wilderness:hawthorn_slab",
+      "particle": "exile_wilderness:block/hawthorn_planks"
+    },
+    {
+      "wood": "lychee",
+      "mod": "exile_wilderness",
+      "name": "Lychee",
+      "planks": "exile_wilderness:lychee_planks",
+      "slab": "exile_wilderness:lychee_slab",
+      "particle": "exile_wilderness:block/lychee_planks"
+    },
+    {
+      "wood": "mangosteen",
+      "mod": "exile_wilderness",
+      "name": "Mangosteen",
+      "planks": "exile_wilderness:mangosteen_planks",
+      "slab": "exile_wilderness:mangosteen_slab",
+      "particle": "exile_wilderness:block/mangosteen_planks"
+    },
+    {
+      "wood": "durian",
+      "mod": "exile_wilderness",
+      "name": "Durian",
+      "planks": "exile_wilderness:durian_planks",
+      "slab": "exile_wilderness:durian_slab",
+      "particle": "exile_wilderness:block/durian_planks"
+    },
+    {
+      "wood": "bayberry",
+      "mod": "exile_wilderness",
+      "name": "Bayberry",
+      "planks": "exile_wilderness:bayberry_planks",
+      "slab": "exile_wilderness:bayberry_slab",
+      "particle": "exile_wilderness:block/bayberry_planks"
+    },
+    {
+      "wood": "fig",
+      "mod": "exile_wilderness",
+      "name": "Fig",
+      "planks": "exile_wilderness:fig_planks",
+      "slab": "exile_wilderness:fig_slab",
+      "particle": "exile_wilderness:block/fig_planks"
+    },
+    {
+      "wood": "maple",
+      "mod": "autumnity",
+      "name": "Maple",
+      "planks": "autumnity:maple_planks",
+      "slab": "autumnity:maple_slab",
+      "particle": "autumnity:block/maple_planks"
+    },
+    {
+      "wood": "coconut",
+      "mod": "fishofthieves",
+      "name": "Coconut",
+      "planks": "fishofthieves:coconut_planks",
+      "slab": "fishofthieves:coconut_slab",
+      "particle": "fishofthieves:block/coconut_planks"
+    },
+    {
+      "wood": "cottonwood",
+      "mod": "hexalia",
+      "name": "Cottonwood",
+      "planks": "hexalia:cottonwood_planks",
+      "slab": "hexalia:cottonwood_slab",
+      "particle": "hexalia:block/cottonwood_planks"
+    },
+    {
+      "wood": "willow",
+      "mod": "hexalia",
+      "name": "Willow",
+      "planks": "hexalia:willow_planks",
+      "slab": "hexalia:willow_slab",
+      "particle": "hexalia:block/willow_planks"
+    },
+    {
+      "wood": "charred",
+      "mod": "immersive_weathering",
+      "name": "Charred",
+      "planks": "immersive_weathering:charred_planks",
+      "slab": "immersive_weathering:charred_slab",
+      "particle": "immersive_weathering:block/charred_planks_lit"
+    },
+    {
+      "wood": "crystal_wood",
+      "mod": "trailandtales_delight",
+      "name": "Crystal Wood",
+      "planks": "trailandtales_delight:crystal_wood_planks",
+      "slab": "trailandtales_delight:crystal_wood_slab",
+      "particle": "trailandtales_delight:block/crystal_wood_planks"
+    },
+    {
+      "wood": "grongle",
+      "mod": "undergarden",
+      "name": "Grongle",
+      "planks": "undergarden:grongle_planks",
+      "slab": "undergarden:grongle_slab",
+      "particle": "undergarden:block/grongle_planks"
+    },
+    {
+      "wood": "smogstem",
+      "mod": "undergarden",
+      "name": "Smogstem",
+      "planks": "undergarden:smogstem_planks",
+      "slab": "undergarden:smogstem_slab",
+      "particle": "undergarden:block/smogstem_planks"
+    },
+    {
+      "wood": "wigglewood",
+      "mod": "undergarden",
+      "name": "Wigglewood",
+      "planks": "undergarden:wigglewood_planks",
+      "slab": "undergarden:wigglewood_slab",
+      "particle": "undergarden:block/wigglewood_planks"
+    },
+    {
+      "wood": "olive",
+      "mod": "exile_wilderness",
+      "name": "Olive",
+      "planks": "exile_wilderness:olive_planks",
+      "slab": "exile_wilderness:olive_slab",
+      "particle": "exile_wilderness:block/olive_planks"
+    },
+    {
+      "wood": "pawpaw",
+      "mod": "exile_wilderness",
+      "name": "Pawpaw",
+      "planks": "exile_wilderness:pawpaw_planks",
+      "slab": "exile_wilderness:pawpaw_slab",
+      "particle": "exile_wilderness:block/pawpaw_planks"
+    },
+    {
+      "wood": "guava",
+      "mod": "exile_wilderness",
+      "name": "Guava",
+      "planks": "exile_wilderness:guava_planks",
+      "slab": "exile_wilderness:guava_slab",
+      "particle": "exile_wilderness:block/guava_planks"
+    },
+    {
+      "wood": "starfruit",
+      "mod": "exile_wilderness",
+      "name": "Star Fruit",
+      "planks": "exile_wilderness:starfruit_planks",
+      "slab": "exile_wilderness:starfruit_slab",
+      "particle": "exile_wilderness:block/starfruit_planks"
+    },
+    {
+      "wood": "windspar",
+      "mod": "exile_wilderness",
+      "name": "Windspar",
+      "planks": "exile_wilderness:windspar_planks",
+      "slab": "exile_wilderness:windspar_slab",
+      "particle": "exile_wilderness:block/windspar_planks"
+    }
+  ],
+  "metals": [
+    {
+      "metal": "tin",
+      "name": "Tin",
+      "ramp": "tin"
+    },
+    {
+      "metal": "zinc",
+      "name": "Zinc",
+      "ramp": "zinc"
+    },
+    {
+      "metal": "lead",
+      "name": "Lead",
+      "ramp": "lead"
+    },
+    {
+      "metal": "silver",
+      "name": "Silver",
+      "ramp": "silver"
+    },
+    {
+      "metal": "gold",
+      "name": "Gold",
+      "ramp": "gold"
+    },
+    {
+      "metal": "iron",
+      "name": "Iron",
+      "ramp": "iron"
+    },
+    {
+      "metal": "bronze",
+      "name": "Bronze",
+      "ramp": "bronze"
+    },
+    {
+      "metal": "steel",
+      "name": "Steel",
+      "ramp": "steel"
+    },
+    {
+      "metal": "cast_iron",
+      "name": "Cast Iron",
+      "ramp": "cast_iron"
+    }
+  ],
+  "parts": [
+    "pilot",
+    "bogie_steps",
+    "grab_rails"
+  ]
+}

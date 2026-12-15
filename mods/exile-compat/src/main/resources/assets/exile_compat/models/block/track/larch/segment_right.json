@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/segment_right",
+  "textures": {
+    "0": "exile_compat:block/track/larch/standard_track_larch",
+    "1": "exile_compat:block/track/larch/standard_track_mip_larch",
+    "particle": "exile_compat:block/track/larch/standard_track_crossing_larch"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

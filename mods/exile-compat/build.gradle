@@ -79,11 +79,12 @@ var extractSableCompanion = tasks.register('extractSableCompanion', Copy) {
 }
 
 // Create nests Flywheel and Ponder (with Catnip) as jar-in-jar; Numismatics' block entities extend their types, so pull
-// them out to compile the Numismatics bridge against (at run time Create provides them).
+// them out to compile the Numismatics bridge against (at run time Create provides them). Registrate too: Create's track
+// material factory takes its suppliers (trains.PackTracks, #958).
 var extractCreateLibraries = tasks.register('extractCreateLibraries', Copy) {
     var createFiles = configurations.createJar
     from({ createFiles.collect { zipTree(it) } }) {
-        include 'META-INF/jarjar/flywheel-*.jar', 'META-INF/jarjar/ponder-*.jar'
+        include 'META-INF/jarjar/flywheel-*.jar', 'META-INF/jarjar/ponder-*.jar', 'META-INF/jarjar/Registrate-*.jar'
         eachFile { it.path = it.name }
         includeEmptyDirs = false
     }
@@ -139,6 +140,9 @@ dependencies {
     compileOnly "maven.modrinth:create:${create_version}"
     createJar "maven.modrinth:create:${create_version}"
     compileOnly fileTree(layout.buildDirectory.dir('create-libraries')) { builtBy extractCreateLibraries }
+    // Create: Bells & Whistles 0.4.7 (project gJ5afkVv, version w0mifib8; GPL-3.0), the file pack/mods/bellsandwhistles.pw.toml
+    // pins: only compiled against, for its pilot, bogie steps and grab bar blocks in the pack's metals (trains.MetalTrainParts, #958).
+    compileOnly 'maven.modrinth:gJ5afkVv:w0mifib8'
     // More Mob Variants: Renewed V1.0.0 (project 2RlpMp81; CC0-1.0), the file pack/mods pins: only compiled against, for
     // its server-safe payload registration (mixin/moremobvariants, #631).
     compileOnly "maven.modrinth:more-mob-variants-renewed:${more_mob_variants_version}"
