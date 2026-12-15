@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 09:19 MST, by claude-code: #3446: the tuff wall is noise terrain. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 09:27 MST, by claude-code: #958 parts half written, uncompiled. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -257,7 +257,16 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 09:27 MST** · claude-code · `h-89c31c` — #958 parts half written, uncompiled. **Next:** Ian's build: tools/game-slot/build.py :exile-compat:build, then :exile-compat:runGameTestServer (TrainPartsGameTest), then place a curved pack-wood track in a client.
 - **2026-12-15 09:19 MST** · claude-code (after codex-mcp-client) · `h-78e9a6` — #3446: the tuff wall is noise terrain. **Next:** Ian or a build-enabled agent: build :exile-wilderness through tools/game-slot/build.py.
+- **2026-12-15 09:16 MST** · claude-code · `h-fdcaeb` — #3326 verified: Cook's Table research gating (92286bca) compiles and EXILE_GAMETEST_BATCHES=cooks_table ./gradlew :exile-core:runGameTestServer passes all 4 Cook's Table GameTests, aResearchGatedDishWaitsForItsPattern included. **Next:** None for #3326. **Issues:** closed #3326.
+- **2026-12-15 09:10 MST** · me · `h-5c7053` — #3389: the implant frame now opens one more socket in every CelesTech zone (up to CelesTech's three) via ImplantConfig.sockets + CelestechImplants.sockets, mixins ImplantFrameSocketsMixin/ImplantSurgeryPatientMixin and two chair-screen client mixins; frame fl… **Next:** Ian or a build-enabled agent: build :exile-core and :exile-rules:test through tools/game-slot/build.py, run runGameTestServer (ImplantGameTest), and in a client with -PwithCelestech fit the frame, th…
+- **2026-12-15 08:21 MST** · me · `h-f7259f` — Pest (#1056) verified: :exile-scp:runGameTestServer passes all 19 tests. **Next:** The missing pest texture stays tracked in #3281. **Issues:** closed #1056.
+- **2026-12-15 07:41 MST** · claude-code · `h-9e3e4a` — #3451: the Wayworks far-terrain code (six world/wayworks/far files plus ExileWilderness.java) compiles cleanly with plain javac against the 12/14 Gradle classes and the DH API jar. **Next:** Ian: build :exile-wilderness through build.py, then boot seed 27 with far-terrain source = WAYWORKS.
+- **2026-12-15 07:22 MST** · claude-code · `h-cb994f` — #3451: the Wayworks far-terrain source for Distant Horizons now draws the drainage plan's streams, lakes and cut valleys (FarWater, using Carve's rules). **Next:** Compile :exile-wilderness. **Issues:** opened #3535.
+- **2026-12-15 05:39 MST** · claude-code · `h-5627eb` — #3452: a new world's TerrainHeight (quick_terrain_reads) now reads the surface through a per-thread LandSurface#forThread copy (ColumnReads caches, weak-keyed per-thread map as in Drainage), not the shared uncached LandSurface from ce80151f4. **Next:** #3452 stays open until measured.
+- **2026-12-15 05:26 MST** · claude-code · `h-3330d9` — #3353 steps 2-4. **Next:** Compile Command and boot a test world with -Dexile.annal: grow a town away, load it, and check its steps are set and paid.
+- **2026-12-15 04:05 MST** · claude-code · `h-527a22` — #984 closed: flask bodies now also cast in the Tinkers smeltery (500 mB molten glass over a glass bottle, exile_core/recipe/casting/flask_body.json); ledger, master list, map, DESIGN-CALLS updated. **Next:** Play-check on the next build: a casting table holding a glass bottle, poured with molten glass, gives a Flask Body. **Issues:** closed #984.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
