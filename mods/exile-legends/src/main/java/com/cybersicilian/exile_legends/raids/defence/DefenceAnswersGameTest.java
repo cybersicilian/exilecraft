@@ -111,11 +111,21 @@ public final class DefenceAnswersGameTest {
     }
 
     /**
-     * What the thief is doing, for the failure message: where it stands and whether it ticks there, what it holds, and
-     * every stocked store within its reach of 16 blocks, nearest first (it goes for the nearest that is no strongbox, so
-     * a neighbouring test's chest nearer than this test's crate would draw it away).
+     * {@code pos} as an offset from the test's corner, for a message. Not {@code h.relativePos}: for a test that is not
+     * rotated the helper turns the offset half round, so (2, 2, 2) reads as (-2, 2, -2). That is how the thief standing
+     * against the bound chest at (2, 2, 2) was reported at (-2, 2, -2) in rerun pass 5.
      */
-    private static String thief(GameTestHelper h, Mob m, BlockPos bound, BlockPos crate) {
+    public static String offset(GameTestHelper h, BlockPos pos) {
+        return pos.subtract(h.absolutePos(BlockPos.ZERO)).toShortString();
+    }
+
+    /**
+     * What the thief is doing, for the failure message, the telling part first (the run's summary keeps only the start
+     * of a message): where it stands, what it holds, and every stocked store within its reach of 16 blocks, nearest
+     * first (it goes for the nearest that is no strongbox, so another test's chest nearer than this test's crate would
+     * draw it away); then whether it ticks, its goals running and its path.
+     */
+    public static String thief(GameTestHelper h, Mob m, BlockPos bound, BlockPos crate) {
         net.minecraft.server.level.ServerLevel level = h.getLevel();
         BlockPos at = m.blockPosition();
         java.util.List<String> stores = new java.util.ArrayList<>();
@@ -138,14 +148,19 @@ public final class DefenceAnswersGameTest {
             for (int i = 0; handler != null && i < handler.getSlots(); i++) most = Math.max(most, handler.getStackInSlot(i).getCount());
             if (most == 0) continue;
             net.minecraft.world.level.block.state.BlockState state = level.getBlockState(p);
-            stores.add(h.relativePos(p) + " " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock())
-                    + (state.is(RaiderRoles.STRONGBOXES) ? " (strongbox)" : "") + " biggest stack " + most);
+            stores.add(offset(h, p) + " " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath()
+                    + (state.is(RaiderRoles.STRONGBOXES) ? " strongbox" : "") + " x" + most);
         }
-        return "the thief " + (m.isAlive() ? "alive" : "dead") + (m.isRemoved() ? ", removed" : "") + " at " + h.relativePos(at)
-                + ", lived " + m.tickCount + " ticks, its chunk ticks entities " + level.isPositionEntityTicking(at)
-                + ", holds " + m.getMainHandItem() + ", its role " + RaiderRoles.role(m).orElse(null) + ", path done "
-                + m.getNavigation().isDone() + ", its target " + m.getTarget() + ", the bound chest at " + bound + ", the crate at "
-                + crate + ", stocked stores in reach, nearest first " + stores;
+        net.minecraft.world.level.pathfinder.Path path = m.getNavigation().getPath();
+        return (m.isAlive() ? "alive" : "dead") + (m.isRemoved() ? " removed" : "") + " at " + offset(h, at) + " holds "
+                + m.getMainHandItem() + ", stores " + stores + ", goals " + m.goalSelector.getAvailableGoals().stream()
+                        .filter(net.minecraft.world.entity.ai.goal.WrappedGoal::isRunning).map(g -> g.getGoal().getClass().getSimpleName()).toList()
+                + ", path to " + (path == null ? "none" : offset(h, path.getTarget()) + (path.canReach() ? "" : " (cannot reach)"))
+                + ", target " + m.getTarget() + ", on ground " + m.onGround() + ", stands on "
+                + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.below()).getBlock()).getPath()
+                + ", lived " + m.tickCount + " ticks, chunk ticks " + level.isPositionEntityTicking(at) + ", carrying "
+                + RaiderRoles.carrying(m) + ", role " + RaiderRoles.role(m).orElse(null) + ", health " + m.getHealth()
+                + ", bound chest " + bound.toShortString() + ", crate " + crate.toShortString();
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)
