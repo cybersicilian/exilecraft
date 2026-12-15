@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 01:02 MST, by claude-code: #157 audited on current main: every vanilla Overworld structure set (and YUNG's jungle temple, mineshaft, monument sets) is at frequency 0, every rebuild is on the landmarks Lens tour, the ledger's structure rows point… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 01:16 MST, by me: Verified #1123 (shard bath, built on main in 156c7fbc2): compiled in main's build, ShardBathGameTest ran in the 14 Dec Tinkers GameTest run (226/226 registered, not among the 4 unrelated failures), recipe/tag/lang data… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -248,6 +248,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 01:16 MST** · me · `h-2e620f` — Verified #1123 (shard bath, built on main in 156c7fbc2): compiled in main's build, ShardBathGameTest ran in the 14 Dec Tinkers GameTest run (226/226 registered, not among the 4 unrelated failures), recipe/tag/lang data checked; dropped the unused duplicate ex… **Next:** Optional: hand-test a tub soak and a knap of the doped shard in game. **Issues:** closed #1123.
 - **2026-12-15 01:02 MST** · claude-code (after codex-mcp-client) · `h-2dcebc` — #157 audited on current main: every vanilla Overworld structure set (and YUNG's jungle temple, mineshaft, monument sets) is at frequency 0, every rebuild is on the landmarks Lens tour, the ledger's structure rows point at their rebuilds. **Next:** #3527: Windbass and trial-chamber treasure (no rebuild; delves), modded mobs spawning on switched-off vanilla structures. **Issues:** opened #3527.
 - **2026-12-14 19:15 MST** · me · `h-cf5b33` — Removed unsafe incomplete #3122 coordinate binding; Record sites still require ledger-founded landmarks. **Next:** Implement matching ledger site kinds and landmark placement, migrate existing records, and verify history and no-history worlds under #3122.
 - **2026-12-14 08:02 MST** · local-agent-mode-eng-journal · `h-a94d86` — Dynamic Trees third pass landed uncompiled as c41018fa44 and pushed: the Welkin, the Dissonance, Fossils Legacy and The Sift grow dynamic trees; the static-tree audit reports none left. **Next:** #3497: build Exile Core, run StaticTreesGameTest, Lens-tour the four worlds; take the static Welkin trees out of mods/exile-wilderness/tools/setpieces.py, then delete the eight welkin_* feature files. **Issues:** opened #3497.
@@ -257,7 +258,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-13 23:50 MST** · codex-mcp-client · `h-f15980` — Wayworks direct layouts and saved fallback decisions installed. **Next:** #3493 live registry and fresh-world verification.
 - **2026-12-13 22:58 MST** · codex-mcp-client · `h-78fa4e` — Graded street exits, indexed starts, checked DH coverage and fitted interiors. **Next:** Recheck seed 27, history and DH in game.
 - **2026-12-13 22:24 MST** · codex-mcp-client · `h-783493` — Wayworks terraces, feature-based DH, survey caches and site details. **Next:** See #3493–3495 and #3451. **Issues:** opened #3493, #3494, #3495.
-- **2026-12-13 09:00 MST** · me · `h-14ff7b` — #3122 partial: bind new Record slots to ledger site coordinates and retain site IDs **Next:** Finish legacy Record migration and landmark placement; compile and verify history and no-history worlds before closing #3122.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
