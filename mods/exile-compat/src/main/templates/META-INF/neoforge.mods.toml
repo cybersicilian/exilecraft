@@ -53,6 +53,22 @@ config="${mod_id}.mixins.json"
     ordering="NONE"
     side="BOTH"
 
+# After Create and Steam 'n' Rails, so their track materials and models are set up before trains.PackTracks adds the
+# pack woods' tracks (#958), as Steam 'n' Rails itself loads after Create.
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="railways"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # BEGIN snuffed sources: written by tools/extinguish/gen_snuffed.py. Load after every mod whose burning blocks get a
 # snuffed twin, so those blocks are registered before Snuffed.register copies their states.
 [[dependencies.${mod_id}]]

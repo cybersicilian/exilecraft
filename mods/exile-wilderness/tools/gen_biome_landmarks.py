@@ -116,6 +116,32 @@ LANDMARKS = [
     ("trench_whale_cache", "trench", 18, 6, [
         ("minecraft:bone_block", 7, 2, 5), ("minecraft:prismarine_crystals", 8, 2, 6), ("minecraft:amethyst_shard", 6, 2, 5), ("minecraft:nautilus_shell", 4, 1, 2), ("minecraft:heart_of_the_sea", 2, 1, 1),
     ]),
+    # Places at sea and on the coast (docs/oceans.md; world/landmark/SeaLandmarks.java). A biome given as a list is
+    # the tag's values as written (biome ids or #tags), for a place that stands in more than one biome.
+    ("kelp_cutters_raft", "kelp_forest", 20, 7, [
+        ("minecraft:dried_kelp", 9, 4, 10), ("minecraft:dried_kelp_block", 5, 1, 3), ("minecraft:string", 6, 2, 6), ("minecraft:cod", 5, 1, 3), ("minecraft:glass_bottle", 4, 1, 3),
+    ]),
+    ("fish_weir", "shoals", 20, 7, [
+        ("minecraft:cod", 9, 2, 6), ("minecraft:salmon", 6, 1, 4), ("minecraft:string", 7, 3, 8), ("minecraft:stick", 5, 3, 8), ("minecraft:bone_meal", 4, 2, 5),
+    ]),
+    ("ice_fishers_camp", "ice_shelf", 22, 8, [
+        ("minecraft:salmon", 9, 2, 6), ("minecraft:cod", 5, 1, 3), ("minecraft:string", 6, 2, 5), ("minecraft:leather", 5, 1, 3), ("minecraft:coal", 5, 2, 5), ("minecraft:bone", 4, 2, 4),
+    ]),
+    ("sunk_bell", "vent_field", 20, 7, [
+        ("minecraft:raw_copper", 8, 3, 8), ("minecraft:copper_ingot", 6, 2, 5), ("minecraft:chain", 6, 2, 6), ("minecraft:glass", 4, 1, 3), ("minecraft:prismarine_crystals", 5, 2, 5), ("minecraft:sea_lantern", 2, 1, 1),
+    ]),
+    ("clam_diggers_stage", "tidal_flats", 22, 8, [
+        ("minecraft:clay_ball", 9, 4, 10), ("minecraft:string", 5, 2, 5), ("minecraft:bone_meal", 5, 2, 5), ("minecraft:bowl", 4, 1, 2), ("minecraft:nautilus_shell", 1, 1, 1),
+    ]),
+    ("glasswort_burners_pit", "salt_marsh", 22, 8, [
+        ("minecraft:charcoal", 8, 3, 7), ("minecraft:glass_bottle", 6, 1, 3), ("minecraft:glass", 5, 1, 4), ("minecraft:clay_ball", 5, 2, 6), ("minecraft:bone_meal", 4, 2, 5),
+    ]),
+    ("iron_sand_sluice", "black_sand_coast", 22, 8, [
+        ("minecraft:raw_iron", 8, 2, 6), ("minecraft:iron_nugget", 7, 3, 9), ("minecraft:flint", 5, 2, 5), ("minecraft:spruce_planks", 5, 2, 6), ("minecraft:bowl", 4, 1, 2),
+    ]),
+    ("lighthouse", ["#minecraft:is_beach", "minecraft:stony_shore"], 40, 14, [
+        ("minecraft:coal", 8, 3, 8), ("minecraft:paper", 7, 2, 6), ("minecraft:glass", 5, 2, 5), ("minecraft:copper_ingot", 5, 2, 5), ("minecraft:spyglass", 2, 1, 1), ("minecraft:compass", 2, 1, 1),
+    ]),
 ]
 
 
@@ -147,7 +173,7 @@ def build_files() -> dict[pathlib.Path, dict]:
         }
         out[ROOT / f"tags/worldgen/biome/has_structure/{lid}.json"] = {
             "replace": False,
-            "values": [f"exile_wilderness:{biome}"],
+            "values": list(biome) if isinstance(biome, list) else [f"exile_wilderness:{biome}"],
         }
         entries = [
             {

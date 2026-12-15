@@ -59,11 +59,11 @@ class Tier:
 
 
 TIERS = [
-    Tier("inferium", "Coarse grist", 7, 46, None, "infuse: the Infusion Altar presses resource seeds", 3),
-    Tier("prudentium", "Sifted grist", 7, 50, {"tag": "c:gems/certus_quartz"}, "fertilise: star fertilizer ripens a crop at once", 4),
-    Tier("tertium", "Fine grist", 7, 54, {"tag": "c:gems/fluix"}, "quicken: the growth accelerator under the soil", 5),
-    Tier("imperium", "Bolted grist", 8, 55, {"tag": "c:ingots/platinum"}, "harvest: the harvester reaps and replants a field", 7),
-    Tier("supremium", "Pure grist", 8, 60, {"item": "minecraft:dragon_breath"}, "the rarest seeds: diamond, emerald, netherite, platinum", 9),
+    Tier("inferium", "Coarse Grist", 7, 46, None, "infuse: the Infusion Altar presses resource seeds", 3),
+    Tier("prudentium", "Sifted Grist", 7, 50, {"tag": "c:gems/certus_quartz"}, "fertilise: star fertilizer ripens a crop at once", 4),
+    Tier("tertium", "Fine Grist", 7, 54, {"tag": "c:gems/fluix"}, "quicken: the growth accelerator under the soil", 5),
+    Tier("imperium", "Bolted Grist", 8, 55, {"tag": "c:ingots/platinum"}, "harvest: the harvester reaps and replants a field", 7),
+    Tier("supremium", "Pure Grist", 8, 60, {"item": "minecraft:dragon_breath"}, "the rarest seeds: diamond, emerald, netherite, platinum", 9),
 ]
 # Bolted and pure grist stay Act 8: Agradditions' insanium (Prometheum) is the Act 9 grade, and no grade is Act 10 (#360).
 CATALYST_NAMES = ["", "a certus quartz (Act 7)", "a fluix crystal (Act 7)", "a platinum ingot (Act 8)", "dragon's breath (Act 8)"]
@@ -166,16 +166,16 @@ for _lo, _hi in zip(TIERS, TIERS[1:]):
                                       "key": {"#": {"item": f"{NS}:{_lo.key}_essence"}, "X": _hi.catalyst},
                                       "result": {"id": f"{NS}:{_hi.key}_essence"}}
 
-NAMES = {  # lang key ({ns} = mysticalagriculture) -> pack name (sentence case, plain words; style guide, Naming)
-    "item.{ns}.prosperity_shard": "Star grit", "block.{ns}.prosperity_block": "Block of star grit",
-    "item.{ns}.prosperity_seed_base": "Seed blank", "block.{ns}.infusion_altar": "Infusion altar",
-    "block.{ns}.infusion_pedestal": "Infusion pedestal", "item.{ns}.wand": "Altar striker",
-    "block.{ns}.machine_frame": "Machine frame", "block.{ns}.harvester": "Harvester",
-    "block.{ns}.inferium_growth_accelerator": "Growth accelerator", "item.{ns}.mystical_fertilizer": "Star fertilizer",
-    "item.{ns}.fertilized_essence": "Fertile grist", "item.{ns}.watering_can": "Watering can",
-    "item.{ns}.mystical_essence": "%s grist", "item.{ns}.mystical_seeds": "%s seeds", "block.{ns}.mystical_crop": "%s crop",
-    "crop.{ns}.mystical_flower": "Flower", "itemGroup.{ns}": "Resource crops", "jei.category.{ns}.infusion": "Infusion",
-    "tooltip.{ns}.inferium_output": "Coarse grist: %s",
+NAMES = {  # lang key ({ns} = mysticalagriculture) -> pack name (Title Case, plain words; Rule 6)
+    "item.{ns}.prosperity_shard": "Star Grit", "block.{ns}.prosperity_block": "Block of Star Grit",
+    "item.{ns}.prosperity_seed_base": "Seed Blank", "block.{ns}.infusion_altar": "Infusion Altar",
+    "block.{ns}.infusion_pedestal": "Infusion Pedestal", "item.{ns}.wand": "Altar Striker",
+    "block.{ns}.machine_frame": "Machine Frame", "block.{ns}.harvester": "Harvester",
+    "block.{ns}.inferium_growth_accelerator": "Crop Growth Accelerator", "item.{ns}.mystical_fertilizer": "Star Fertilizer",
+    "item.{ns}.fertilized_essence": "Fertile Grist", "item.{ns}.watering_can": "Watering Can",
+    "item.{ns}.mystical_essence": "%s Grist", "item.{ns}.mystical_seeds": "%s Seeds", "block.{ns}.mystical_crop": "%s Crop",
+    "crop.{ns}.mystical_flower": "Flower", "itemGroup.{ns}": "Resource Crops", "jei.category.{ns}.infusion": "Infusion",
+    "tooltip.{ns}.inferium_output": "Coarse Grist: %s",
 }
 DOES = {
     "prosperity_shard": "Crushed from a Nether Star with certus quartz. Makes seed blanks and pedestals.",
@@ -334,18 +334,33 @@ def write_ledger(rows: list[dict]) -> None:
         w.writerows(old + rows)
 
 
+def _title(s: str) -> str:
+    minor = {"of", "the", "and", "in", "on", "to", "for", "a", "an"}
+    words = s.split()
+    out = []
+    for i, w in enumerate(words):
+        if i > 0 and w.lower() in minor:
+            out.append(w.lower())
+        elif "-" in w:
+            p0, *rest = w.split("-")
+            out.append("-".join([p0[:1].upper() + p0[1:].lower()] + [r.lower() for r in rest]))
+        else:
+            out.append(w[:1].upper() + w[1:].lower() if w.lower() != "xp" else "XP")
+    return " ".join(out)
+
+
 def lang(src: dict, tiers: dict[str, int]) -> tuple[dict, dict[str, str]]:
     out, crops = {}, {}
-    for k, v in src.items():  # every crop name, in sentence case
+    for k, v in src.items():  # every crop name, in Title Case (Rule 6)
         if k.startswith(f"crop.{NS}."):
-            crops[k.split(".")[2]] = out[k] = v[:1] + v[1:].lower()
-        elif k.endswith("_agglomeratio"):  # "Nature Agglomeratio" -> "Nature compound"
-            name = v.replace("Mystical ", "").replace(" Agglomeratio", " compound")
-            out[k], out[f"item_text.{NS}.{k.split('.')[2]}.formerly"] = name[:1] + name[1:].lower(), v
+            crops[k.split(".")[2]] = out[k] = _title(v)
+        elif k.endswith("_agglomeratio"):  # "Nature Agglomeratio" -> "Nature Compound"
+            name = v.replace("Mystical ", "").replace(" Agglomeratio", " Compound")
+            out[k], out[f"item_text.{NS}.{k.split('.')[2]}.formerly"] = _title(name), v
     for t in TIERS:
         out[f"item.{NS}.{t.key}_essence"] = t.name
-        out[f"block.{NS}.{t.key}_block"] = f"Block of {t.name.lower()}"
-        out[f"block.{NS}.{t.key}_farmland"] = f"{t.name} farmland"
+        out[f"block.{NS}.{t.key}_block"] = f"Block of {t.name}"
+        out[f"block.{NS}.{t.key}_farmland"] = f"{t.name} Farmland"
         out[f"crop.{NS}.{t.key}"] = t.name
         out[f"item_text.{NS}.{t.key}_essence.formerly"] = src[f"item.{NS}.{t.key}_essence"]
         out[f"item_text.{NS}.{t.key}_essence.does"] = t.verb[0].upper() + t.verb[1:] + "."

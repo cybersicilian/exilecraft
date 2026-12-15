@@ -14,6 +14,8 @@ pub enum ClaimKind {
     DeJure,
     /// Worked up by a player house's FABRICATE order.
     Forged,
+    /// A protector's right against a realm that refused it tribute or stopped paying (#1917).
+    Tribute,
 }
 
 /// A house's remembered right to a holding: a reason for war. Strength 1..3.
@@ -74,9 +76,16 @@ impl Keyed for Grudge {
 pub enum PactKind {
     Alliance,
     Truce,
+    /// Open roads between two realms (#1916).
+    Trade,
+    /// One house renders a share of its seat's income each season for the other's protection (#1917).
+    Tribute,
+    /// What a gift leaves between two houses (#1918).
+    Goodwill,
 }
 
-/// An alliance or truce between two houses, `a` before `b`, until a turn.
+/// A standing arrangement between two houses, `a` before `b`, until a turn. Only a tribute names its `payer`, which
+/// is left off the wire for the rest, as the Java does.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Pact {
@@ -85,12 +94,25 @@ pub struct Pact {
     pub kind: PactKind,
     pub until_turn: i32,
     pub marriage: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub payer: Option<HouseId>,
 }
 
 impl Pact {
+    /// A pact with no payer: every kind but a tribute.
     pub fn new(x: HouseId, y: HouseId, kind: PactKind, until_turn: i32, marriage: bool) -> Self {
         let (a, b, _) = Self::key_of(x, y, kind);
-        Self { a, b, kind, until_turn, marriage }
+        Self { a, b, kind, until_turn, marriage, payer: None }
+    }
+
+    /// A tribute: `payer` renders to `protector`, who defends it.
+    pub fn tribute(payer: HouseId, protector: HouseId, until_turn: i32) -> Self {
+        Self { payer: Some(payer), ..Self::new(payer, protector, PactKind::Tribute, until_turn, false) }
+    }
+
+    /// The house a tribute is rendered to; none for every other pact.
+    pub fn protector(&self) -> Option<HouseId> {
+        self.payer.and_then(|p| self.other(p))
     }
 
     pub fn key_of(x: HouseId, y: HouseId, kind: PactKind) -> (HouseId, HouseId, PactKind) {

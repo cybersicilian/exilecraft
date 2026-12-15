@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "register=false": {
+      "model": "exile_frontier:block/sextons_lectern"
+    },
+    "register=true": {
+      "model": "exile_frontier:block/sextons_lectern_open"
+    }
+  }
+}

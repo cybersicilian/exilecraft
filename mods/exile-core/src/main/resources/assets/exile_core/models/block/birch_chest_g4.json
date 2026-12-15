@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/pack_chest_g4",
+  "textures": {
+    "side": "exile_core:block/birch_crate_side",
+    "top": "exile_core:block/birch_crate_top",
+    "boards": "exile_core:block/store/birch_boards",
+    "fit": "exile_core:block/works/brass"
+  }
+}

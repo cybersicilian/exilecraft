@@ -58,6 +58,10 @@ public final class RaiseGameTest {
         }
         Pick pick = found.get();
         int fx = pick.stage().size().getX(), fz = pick.stage().size().getZ();
+        // The site lies past the field template, whose chunks alone the runner keeps ticking: a builder who walked off
+        // them froze in mid-stride and the stage never stood. All the test's ground ticks.
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + fx + 2, 16, Z0 + fz + 2));
+        ownGround(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + fx + 2, 16, Z0 + fz + 2));
 
         // The ground: dirt over stone, first open at y 2; a hill (open at 5) on the east third, a hollow (open at 1) in
         // the south-west corner. It rises and falls four blocks: past the old limit of two.
@@ -93,12 +97,13 @@ public final class RaiseGameTest {
         pick.steps().cost().forEach((item, n) -> stacks(stock, item, n + 2));
         stacks(stock, Items.DIRT, 64);
         barrels(h, stock);
-        for (int i = 0; i < BUILDERS; i++) h.spawn(RoleGameTest.townsperson(), new BlockPos(8, 2, 1 + 2 * i)).setOutfit("builder");
+        List<net.minecraft.world.entity.PathfinderMob> builders = new ArrayList<>();
+        for (int i = 0; i < BUILDERS; i++) builders.add(builder(h, new BlockPos(8, 2, 1 + 2 * i)));
 
         List<StageSteps.Step> steps = StageSteps.turned(pick.steps(), origin, Rotation.NONE, pick.stage().size());
         h.succeedWhen(() -> {
             // Its own work gone, not every work: a finished building lets the town choose again.
-            if (t.works.containsKey(site.id) || !site.complete) h.fail("the building is still going up");
+            if (t.works.containsKey(site.id) || !site.complete) h.fail("the building is still going up" + progress(h, t, site, builders));
             for (StageSteps.Step s : steps) {
                 if (s.phase() != StageSteps.Phase.STRUCTURE) continue;
                 BlockState now = level.getBlockState(s.rel());
@@ -157,6 +162,82 @@ public final class RaiseGameTest {
             }
         }
         return Optional.ofNullable(best);
+    }
+
+    /** How far round a raise test's ground nothing of an earlier test is left: past a town's land and a mender's reach. */
+    static final int OWN_GROUND = 160;
+
+    /**
+     * Gives a raise test the ground between {@code a} and {@code b} (relative corners) to itself, before it founds its
+     * town. Each of these tests runs alone in its batch, but the test world keeps what earlier batches left: their towns
+     * (a town's land is 96 blocks round its hall, and the plots stand 17 apart, so a spot on this test's lot read as a
+     * finished test's town, whose hall was nearer), their plans and repairs (one book each for the whole world, which
+     * every builder within 48 blocks works, repairs first), and their folk and monsters (builders who empty these
+     * barrels for another test's plan, a husk that sends the builders to shelter). Those towns are taken off the books
+     * (as {@code SettlementData.forget} is for, #2917), the gaps struck off, the units and hostiles removed.
+     */
+    static void ownGround(GameTestHelper h, BlockPos a, BlockPos b) {
+        ServerLevel level = h.getLevel();
+        BlockPos p = h.absolutePos(a), q = h.absolutePos(b);
+        int x0 = Math.min(p.getX(), q.getX()) - OWN_GROUND, x1 = Math.max(p.getX(), q.getX()) + OWN_GROUND;
+        int z0 = Math.min(p.getZ(), q.getZ()) - OWN_GROUND, z1 = Math.max(p.getZ(), q.getZ()) + OWN_GROUND;
+        SettlementData data = SettlementData.get(level.getServer());
+        String dim = level.dimension().location().toString();
+        List<UUID> stale = new ArrayList<>();
+        for (SettlementData.Town t : data.towns()) {
+            if (t.dimension.equals(dim) && t.center.getX() >= x0 && t.center.getX() <= x1 && t.center.getZ() >= z0 && t.center.getZ() <= z1) {
+                stale.add(t.settlement.id);
+            }
+        }
+        stale.forEach(data::forget);
+        BlockPos mid = new BlockPos((x0 + x1) / 2, p.getY(), (z0 + z1) / 2);
+        int reach = Math.max(x1 - x0, z1 - z0);   // a circle round the middle that holds the whole box
+        com.cybersicilian.exile_command.role.PlanBook plans = com.cybersicilian.exile_command.role.PlanBook.get(level);
+        for (GapBook.Gap g : plans.within(mid, reach)) plans.clear(g.pos());
+        com.cybersicilian.exile_command.role.DamageLedger damage = com.cybersicilian.exile_command.role.DamageLedger.get(level);
+        for (GapBook.Gap g : damage.within(mid, reach)) damage.clear(g.pos());
+        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(x0, level.getMinBuildHeight(), z0, x1 + 1, level.getMaxBuildHeight(), z1 + 1);
+        for (net.minecraft.world.entity.PathfinderMob m : level.getEntitiesOfClass(net.minecraft.world.entity.PathfinderMob.class, box,
+                e -> com.cybersicilian.exile_command.role.Roles.unit(e) || e instanceof net.minecraft.world.entity.monster.Enemy)) {
+            m.discard();
+        }
+    }
+
+    /** A builder of the town the test founded, standing at {@code at}. */
+    static net.minecraft.world.entity.PathfinderMob builder(GameTestHelper h, BlockPos at) {
+        com.cybersicilian.exile_commons.world.TownspersonEntity b = h.spawn(RoleGameTest.townsperson(), at);
+        b.setOutfit("builder");
+        return b;
+    }
+
+    /**
+     * How far a site's work has got and what its builders are at, for a "still going up" message: the step the work has
+     * handed on, the spots waiting on a builder and what the stores lack for them, whether the ground is ready and the
+     * plan book full, and each builder's task, place and whether its chunk ticks.
+     */
+    static String progress(GameTestHelper h, TownBuilds.Town t, TownBuilds.Site site,
+                           List<? extends net.minecraft.world.entity.PathfinderMob> builders) {
+        ServerLevel level = h.getLevel();
+        StringBuilder out = new StringBuilder(" (");
+        TownBuilds.Work w = t.works.get(site.id);
+        if (w == null) {
+            out.append("no work under way, the site ").append(site.complete ? "complete" : "not complete");
+        } else {
+            com.cybersicilian.exile_command.role.PlanBook plans = com.cybersicilian.exile_command.role.PlanBook.get(level);
+            List<GapBook.Gap> waiting = new ArrayList<>();
+            for (long p : w.outstanding) plans.at(BlockPos.of(p)).ifPresent(waiting::add);
+            out.append("step ").append(w.cursor).append(" of ")
+                    .append(BuildWork.job(level, site, w).map(j -> j.steps().size()).orElse(-1))
+                    .append(w.grounded ? "" : ", ground not ready").append(", ").append(w.outstanding.size())
+                    .append(" spots waiting on builders, ").append(w.skipped).append(" skipped, ")
+                    .append(com.cybersicilian.exile_command.role.DamageLedger.get(level).within(site.origin, 32).size())
+                    .append(" repairs pending within 32, plan book ").append(plans.size())
+                    .append('/').append(com.cybersicilian.exile_command.role.PlanBook.CAP).append(", origin loaded ")
+                    .append(level.isLoaded(site.origin)).append(", the stores lack ").append(GapBook.lacking(level, waiting));
+        }
+        out.append("; builders:");
+        for (net.minecraft.world.entity.PathfinderMob b : builders) out.append(RoleGameTest.doing(h, b));
+        return out.append(')').toString();
     }
 
     static void stacks(List<ItemStack> out, Item item, int n) {

@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:thanok_forge_floor",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:wonder",
+    "salt": 226701,
+    "wonder": "thanok",
+    "dx": 0,
+    "dz": 0
+  }
+}

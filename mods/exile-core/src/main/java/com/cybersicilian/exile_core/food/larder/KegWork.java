@@ -107,19 +107,10 @@ public final class KegWork implements Workable {
         if (brew.isEmpty()) return Plan.of(new Step.Blocked(List.of(pos)));   // nothing ordered, nothing brewed before
 
         // What the batch still lacks: each input in its own slot, then the base.
-        IItemHandler top = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
-        if (top == null) return Plan.of(new Step.Blocked(List.of(pos)));
-        List<Ingredient> missing = new ArrayList<>(brew.get().inputs());
-        for (int slot = 0; slot < top.getSlots(); slot++) {
-            ItemStack in = top.getStackInSlot(slot);
-            if (in.isEmpty()) continue;
-            int i = index(missing, in);
-            if (i < 0) return Plan.of(new Step.Blocked(List.of(pos)));   // something else lies in it
-            missing.remove(i);
-        }
-        Optional<KegBrews.Base> base = brew.get().base();
-        if (base.isPresent() && !tank.isEmpty() && !base.get().holds(tank)) return Plan.of(new Step.Blocked(List.of(pos)));
-        Optional<KegBrews.Base> fill = base.filter(b -> tank.getAmount() < b.mb());
+        Optional<Lack> short_ = lack(level, pos, brew.get(), tank);
+        if (short_.isEmpty()) return Plan.of(new Step.Blocked(List.of(pos)));
+        List<Ingredient> missing = short_.get().inputs();
+        Optional<KegBrews.Base> fill = short_.get().base();
         if (missing.isEmpty() && fill.isEmpty()) return Plan.of(new Step.Wait(SETTLING));
 
         List<ItemStack> ghosts = new ArrayList<>();
@@ -138,13 +129,37 @@ public final class KegWork implements Workable {
         return new Plan(new Step.Load("brew", takes, ghosts, Optional.empty(), batch), lack, fill);
     }
 
+    /** What a batch still lacks in a keg: the item inputs not yet laid in, and its base when the tank is short of it. */
+    record Lack(List<Ingredient> inputs, Optional<KegBrews.Base> base) {}
+
+    /**
+     * What {@code brew} still lacks in the keg at {@code pos}, whose tank holds {@code tank}; empty when the batch
+     * can't go in as the keg stands (no input face, something else in a slot, another fluid in the tank). Shared by
+     * the worker's plan and the cellar's courier ({@link BrewinKeg#refill}, #2739).
+     */
+    static Optional<Lack> lack(ServerLevel level, BlockPos pos, KegBrews.Brew brew, FluidStack tank) {
+        IItemHandler top = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
+        if (top == null) return Optional.empty();
+        List<Ingredient> missing = new ArrayList<>(brew.inputs());
+        for (int slot = 0; slot < top.getSlots(); slot++) {
+            ItemStack in = top.getStackInSlot(slot);
+            if (in.isEmpty()) continue;
+            int i = index(missing, in);
+            if (i < 0) return Optional.empty();   // something else lies in it
+            missing.remove(i);
+        }
+        Optional<KegBrews.Base> base = brew.base();
+        if (base.isPresent() && !tank.isEmpty() && !base.get().holds(tank)) return Optional.empty();
+        return Optional.of(new Lack(List.copyOf(missing), base.filter(b -> tank.getAmount() < b.mb())));
+    }
+
     private static int index(List<Ingredient> list, ItemStack s) {
         for (int i = 0; i < list.size(); i++) if (list.get(i).test(s)) return i;
         return -1;
     }
 
     /** The tank's contents (empty without a fluid handler). */
-    private static FluidStack tank(ServerLevel level, BlockPos pos) {
+    static FluidStack tank(ServerLevel level, BlockPos pos) {
         IFluidHandler h = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.UP);
         return h == null || h.getTanks() == 0 ? FluidStack.EMPTY : h.getFluidInTank(0);
     }

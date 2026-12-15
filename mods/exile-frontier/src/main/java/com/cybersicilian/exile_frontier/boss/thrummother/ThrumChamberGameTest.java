@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.thrummother;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.GroundArc;
 import com.cybersicilian.exile_frontier.boss.Resonance;
@@ -36,8 +37,14 @@ public final class ThrumChamberGameTest {
     private ThrumChamberGameTest() {
     }
 
-    /** A chamber queen at the floor: woken by hand, let out of a comb, her chunks held until the test ends. */
+    /**
+     * A chamber queen at the floor: woken by hand, let out of a comb, her chunks held until the test ends. The floor
+     * (1, 1, 1) is a corner of the barrier ring the runner walls the 1-block template with, two blocks high: it is
+     * opened first ({@link Arena#open}), or she stands inside a barrier and every sight line from her (the Fan's
+     * wind, {@code ThrumAttacks.shielded}) ends in it at once.
+     */
     private static Supplier<ThrummotherEntity> chamberQueen(GameTestHelper helper, Vec3 c) {
+        Arena.open(helper, new BlockPos(-1, 1, -1), new BlockPos(1, 2, 1));
         ChunkHold.around(helper.getLevel(), new ChunkPos(BlockPos.containing(c)), 2).untilEnd(helper);
         return ThrumGameTest.queen(helper, c);
     }

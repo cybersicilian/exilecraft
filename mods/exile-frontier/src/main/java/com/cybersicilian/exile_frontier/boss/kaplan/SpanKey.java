@@ -47,6 +47,8 @@ public class SpanKey extends Entity {
     private int corner = -1;
     private float taken;
     private int orphaned;
+    /** How many times a plain key's health it has: the King's Bay's in the Last Fall have double. */
+    private float tough = 1.0F;
 
     public SpanKey(EntityType<? extends SpanKey> type, Level level) {
         super(type, level);
@@ -86,9 +88,18 @@ public class SpanKey extends Entity {
         return owner != null && level.getEntity(owner) instanceof KaplanEntity him && him.isAlive() ? him : null;
     }
 
-    /** Its whole health: a share of his. */
+    /** Its whole health: a share of his, times its toughness. */
     float health(@Nullable KaplanEntity him) {
-        return him == null ? ALONE : him.getMaxHealth() * SHARE;
+        return (him == null ? ALONE : him.getMaxHealth() * SHARE) * tough;
+    }
+
+    /** Makes it {@code times} as hard to pull as a plain key (the King's Bay's keys in the Last Fall). */
+    void toughen(float times) {
+        tough = Math.max(1.0F, times);
+    }
+
+    float tough() {
+        return tough;
     }
 
     @Override
@@ -173,6 +184,7 @@ public class SpanKey extends Entity {
         bay = tag.getInt("Bay");
         corner = tag.getInt("Corner");
         taken = tag.getFloat("Taken");
+        tough = tag.contains("Tough") ? tag.getFloat("Tough") : 1.0F;
         entityData.set(CRACK, tag.getInt("Crack"));
     }
 
@@ -182,6 +194,7 @@ public class SpanKey extends Entity {
         tag.putInt("Bay", bay);
         tag.putInt("Corner", corner);
         tag.putFloat("Taken", taken);
+        if (tough != 1.0F) tag.putFloat("Tough", tough);
         tag.putInt("Crack", crack());
     }
 }

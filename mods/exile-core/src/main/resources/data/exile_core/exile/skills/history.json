@@ -41,10 +41,26 @@
       "name": "Annals",
       "nodes": [
         {
+          "id": "ask_the_elders",
+          "name": "Ask the Elders",
+          "text": "the oldest townsperson in a town tells you who founded it",
+          "level": 5,
+          "needs": "",
+          "how": "Talk to a town's oldest resident."
+        },
+        {
+          "id": "date_it",
+          "name": "Date It",
+          "text": "look at a ruin's stonework to tell which age it was built in",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and look closely at a ruin's wall."
+        },
+        {
           "id": "ground_sense",
           "name": "Ground Sense",
           "text": "a place's past reaches you from twice as far off",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: walk into a new area and a place's past reaches you from twice as far."
         },

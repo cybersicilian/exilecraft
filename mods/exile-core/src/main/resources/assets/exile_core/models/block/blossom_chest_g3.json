@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/pack_chest_g3",
+  "textures": {
+    "side": "exile_core:block/crate/blossom_side",
+    "top": "exile_core:block/crate/blossom_top",
+    "boards": "exile_core:block/store/blossom_boards",
+    "fit": "minecraft:block/iron_block"
+  }
+}

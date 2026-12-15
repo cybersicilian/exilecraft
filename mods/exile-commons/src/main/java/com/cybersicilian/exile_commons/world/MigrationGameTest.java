@@ -86,6 +86,13 @@ public final class MigrationGameTest {
 
     @GameTest(template = "empty", batch = "town_migration", timeoutTicks = 200)
     public static void anUnhappyTownspersonMovesToTheHappierTown(GameTestHelper helper) {
+        // Only the template's own chunk ticks entities: the destination, a chunk or two east, has to be made to tick as
+        // well, or the migrant set down at its gate never runs the goal that takes them in.
+        com.cybersicilian.exile_core.gametest.Arena.whenLoaded(helper, new BlockPos(-2, 0, -2),
+                new BlockPos(1 + MIGRATE_APART + 2, 4, 4), () -> movesToTheHappierTown(helper));
+    }
+
+    private static void movesToTheHappierTown(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         SettlementData data = SettlementData.get(level.getServer());
         BlockPos here = helper.absolutePos(new BlockPos(1, 2, 1));

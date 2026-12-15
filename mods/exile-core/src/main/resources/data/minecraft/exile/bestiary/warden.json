@@ -3,9 +3,9 @@
   "kind": "boss",
   "act": 6,
   "habitat": [
-    "minecraft:ancient_city"
+    "exile_wilderness:hushed_city"
   ],
-  "drops": "minecraft:entities/warden",
+  "drops": "exile_frontier:entities/warden",
   "resistances": [
     "fire"
   ],

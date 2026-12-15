@@ -74,7 +74,63 @@ public final class TinkersModifiers {
      * Updraft. */
     public static final ModifierId AFTERRING = new ModifierId(ExileTinkers.id("afterring"));
     public static final ModifierId BRITTLE_CAST = new ModifierId(ExileTinkers.id("brittle_cast"));
+    /** The Sapper Leviathan's Dissonant drop (#2999). */
+    public static final ModifierId OVERREACH = new ModifierId(ExileTinkers.id("overreach"));
+    /** The Iron Harrier's Dissonant-only drop (#3001): {@link WindwardModifier}. */
+    public static final ModifierId WINDWARD = new ModifierId(ExileTinkers.id("windward"));
+    /** The Crane Foreman's Dissonant-only drop (#3000): {@link PincerModifier}. */
+    public static final ModifierId PINCER = new ModifierId(ExileTinkers.id("pincer"));
+    /** The Hundredcar's Dissonant-only drop (#3078): {@link TailLampModifier}. */
+    public static final ModifierId TAIL_LAMP = new ModifierId(ExileTinkers.id("tail_lamp"));
     public static final ModifierId SMOTHER = new ModifierId(ExileTinkers.id("smother"));
+    /** The Dread Queen's (#3113): Dreadvelvet's trait, Heraldry (a mark an ally's next blow pays off), and her
+     * Dissonant-only drop, Levied (a fifth more on a mounted foe). */
+    public static final ModifierId HERALDRY = new ModifierId(ExileTinkers.id("heraldry"));
+    public static final ModifierId LEVIED = new ModifierId(ExileTinkers.id("levied"));
+    /** The Mother's (#3161): Gloamroot's trait, Taproot (a struck foe is held to the ground for 2 seconds). */
+    public static final ModifierId TAPROOT = new ModifierId(ExileTinkers.id("taproot"));
+    /** The Dread Lich's (#3201): Gravewax's trait, Hush (a struck foe cannot heal for 4 seconds), and his
+     * Dissonant-only drop, Interred (a fifth more on a foe in a pit or a doorway). */
+    public static final ModifierId HUSH = new ModifierId(ExileTinkers.id("hush"));
+    public static final ModifierId INTERRED = new ModifierId(ExileTinkers.id("interred"));
+    /** The Prism Choir's Dissonant-only drop (#3454): {@link ReturningModifier}, a shot that hits a block goes once more. */
+    public static final ModifierId RETURNING = new ModifierId(ExileTinkers.id("returning"));
+    /** The Archon's (#3454): Wakesteel's trait {@link PutBackModifier} and his Dissonant-only drop {@link RewakeModifier}. */
+    public static final ModifierId PUT_BACK = new ModifierId(ExileTinkers.id("put_back"));
+    public static final ModifierId REWAKE = new ModifierId(ExileTinkers.id("rewake"));
+    /** The three Echoes' Dissonant-only drops (#3454): {@link AfterimageModifier}, {@link CloseOrderModifier},
+     * {@link ThrownVoiceModifier}. */
+    public static final ModifierId AFTERIMAGE = new ModifierId(ExileTinkers.id("afterimage"));
+    public static final ModifierId CLOSE_ORDER = new ModifierId(ExileTinkers.id("close_order"));
+    public static final ModifierId THROWN_VOICE = new ModifierId(ExileTinkers.id("thrown_voice"));
+    /** The boss materials' traits (#3455): Warden carapace's Listening (what hunts you glows while you sneak still),
+     * Tithebone's Denying (what strikes the wearer cannot heal) and dragon membrane's Wingbeat (one beat a glide). */
+    public static final ModifierId LISTENING = new ModifierId(ExileTinkers.id("listening"));
+    public static final ModifierId DENYING = new ModifierId(ExileTinkers.id("denying"));
+    public static final ModifierId WINGBEAT = new ModifierId(ExileTinkers.id("wingbeat"));
+    /** The Starborn Plate as plating (Ian 2026-12-14, #3509): {@link LodestarModifier}, a sneaking wearer draws in every
+     * foe that sees them. */
+    public static final ModifierId LODESTAR = new ModifierId(ExileTinkers.id("lodestar"));
+    /** The Wither's and the Ender Dragon's Dissonant-only drops (#3455): {@link TithingModifier},
+     * {@link AnchorlineModifier}. */
+    public static final ModifierId TITHING = new ModifierId(ExileTinkers.id("tithing"));
+    public static final ModifierId ANCHORLINE = new ModifierId(ExileTinkers.id("anchorline"));
+    /** Kaplan's Dissonant-only drop (#1942, Ian 2026-12-13): {@link SmoulderModifier}. */
+    public static final ModifierId SMOULDER = new ModifierId(ExileTinkers.id("smoulder"));
+    /** The four Meridian Keepers' Dissonant-only drops (#3455): Winds' {@link CrosswindModifier} (the plan's
+     * "Windward", a name the Harrier's drop holds), Tides' {@link UndertowModifier}, Suns' {@link GlareModifier} and
+     * the Meridian's {@link LampbearerModifier}. */
+    public static final ModifierId CROSSWIND = new ModifierId(ExileTinkers.id("crosswind"));
+    public static final ModifierId UNDERTOW = new ModifierId(ExileTinkers.id("undertow"));
+    public static final ModifierId GLARE = new ModifierId(ExileTinkers.id("glare"));
+    public static final ModifierId LAMPBEARER = new ModifierId(ExileTinkers.id("lampbearer"));
+    /** The three Reach bosses' Dissonant-only drops (#3459): the Escapement's {@link LockspringModifier}, the Crucible
+     * Wyrm's {@link GaffModifier} and the Arc Tyrant's {@link ReturnStrokeModifier}. */
+    public static final ModifierId LOCKSPRING = new ModifierId(ExileTinkers.id("lockspring"));
+    public static final ModifierId GAFF = new ModifierId(ExileTinkers.id("gaff"));
+    public static final ModifierId RETURN_STROKE = new ModifierId(ExileTinkers.id("return_stroke"));
+    /** Cradling, the Gleam Consort's Dissonant-only drop (#3147): the chestplate that shares an ally's hit. */
+    public static final ModifierId CRADLING = new ModifierId(ExileTinkers.id("cradling"));
     public static final ModifierId UPDRAFT = new ModifierId(ExileTinkers.id("gale_step"));
     /** The Ooze Regent's cured slime binding (#2732): one more upgrade slot (data). */
     public static final ModifierId CURED_BINDING = new ModifierId(ExileTinkers.id("cured_binding"));
@@ -130,7 +186,37 @@ public final class TinkersModifiers {
         event.registerStatic(GUMMED, new GummedModifier());
         event.registerStatic(AFTERRING, new AfterringModifier());
         event.registerStatic(BRITTLE_CAST, new BrittleCastModifier());
+        event.registerStatic(OVERREACH, new OverreachModifier());
+        event.registerStatic(WINDWARD, new WindwardModifier());
+        event.registerStatic(PINCER, new PincerModifier());
+        event.registerStatic(TAIL_LAMP, new TailLampModifier());
         event.registerStatic(SMOTHER, new SmotherModifier());
+        event.registerStatic(HERALDRY, new HeraldryModifier());
+        event.registerStatic(LEVIED, new LeviedModifier());
+        event.registerStatic(TAPROOT, new TaprootModifier());
+        event.registerStatic(HUSH, new HushModifier());
+        event.registerStatic(INTERRED, new InterredModifier());
+        event.registerStatic(RETURNING, new ReturningModifier());
+        event.registerStatic(PUT_BACK, new PutBackModifier());
+        event.registerStatic(REWAKE, new RewakeModifier());
+        event.registerStatic(AFTERIMAGE, new AfterimageModifier());
+        event.registerStatic(CLOSE_ORDER, new CloseOrderModifier());
+        event.registerStatic(THROWN_VOICE, new ThrownVoiceModifier());
+        event.registerStatic(CRADLING, new CradlingModifier());
+        event.registerStatic(LISTENING, new ListeningModifier());
+        event.registerStatic(DENYING, new DenyingModifier());
+        event.registerStatic(WINGBEAT, new WingbeatModifier());
+        event.registerStatic(LODESTAR, new LodestarModifier());
+        event.registerStatic(TITHING, new TithingModifier());
+        event.registerStatic(ANCHORLINE, new AnchorlineModifier());
+        event.registerStatic(SMOULDER, new SmoulderModifier());
+        event.registerStatic(CROSSWIND, new CrosswindModifier());
+        event.registerStatic(UNDERTOW, new UndertowModifier());
+        event.registerStatic(GLARE, new GlareModifier());
+        event.registerStatic(LAMPBEARER, new LampbearerModifier());
+        event.registerStatic(LOCKSPRING, new LockspringModifier());
+        event.registerStatic(GAFF, new GaffModifier());
+        event.registerStatic(RETURN_STROKE, new ReturnStrokeModifier());
         event.registerStatic(UPDRAFT, new UpdraftModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
@@ -149,7 +235,11 @@ public final class TinkersModifiers {
         event.registerExpected(THORNSHOT);
         event.registerExpected(MOONWOVEN);
         event.registerExpected(SonicWard.SONIC_WARD);
+        event.registerExpected(Encore.ENCORE);   // #2069
         event.registerExpected(LeadLining.LEAD_LINED);
+        event.registerExpected(GroundingBand.GROUNDING_BAND);   // #3453
+        event.registerExpected(Respirator.RESPIRATOR);   // #935
+        event.registerExpected(BeeProof.BEE_PROOF);   // #935: the apiarist's suit
         event.registerExpected(FurLining.FUR_LINED);
         event.registerExpected(ObsidianFacing.OBSIDIAN_FACED);   // #2986
         event.registerExpected(GunHats.BANDOLIER);

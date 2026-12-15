@@ -1,0 +1,64 @@
+{
+  "entity": "exile_frontier:gloamhound",
+  "kind": "monster",
+  "act": 0,
+  "acts": [
+    0,
+    3
+  ],
+  "role": "bruiser",
+  "level": 160,
+  "habitat": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:windswept_hills"
+  ],
+  "drops": "exile_frontier:entities/gloamhound",
+  "weaknesses": [
+    "fire",
+    "holy"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.gloamhound.lore",
+  "behaviour": "exile_frontier.bestiary.gloamhound.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ],
+  "rare": true
+}

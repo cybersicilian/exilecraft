@@ -1,0 +1,27 @@
+{
+  "_comment": "What a quern grinds (#2331): the cereal crops. Each still needs a create:milling recipe to give meal (quern/Grinding).",
+  "replace": false,
+  "values": [
+    "#c:crops/wheat",
+    {
+      "id": "#c:crops/rice",
+      "required": false
+    },
+    {
+      "id": "#c:crops/corn",
+      "required": false
+    },
+    {
+      "id": "#c:crops/oat",
+      "required": false
+    },
+    {
+      "id": "#c:crops/barley",
+      "required": false
+    },
+    {
+      "id": "#c:crops/rye",
+      "required": false
+    }
+  ]
+}

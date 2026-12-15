@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.story.delve.DelveLayout.Corridor;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout.Thing;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -26,6 +27,9 @@ import java.util.Set;
  *   <li><b>The way back</b>: from the deepest room a ladder climbs to a tunnel over the delve that drops to an iron hatch
  *       in the threshold's ceiling, opened by a lever on the tunnel side only. Reach the end, and the walk out is
  *       short.</li>
+ *   <li><b>The puzzle gate</b> (Ian, 2026-12-11: "Yes, a puzzle gate", #3158): bars shut the doorway of the hoard.
+ *       Three dials hang on the walls before it, each turned to one of eight bearings; the gate opens when they show
+ *       the three bearings carved on the threshold's wall. The answer is the world's and the site's own.</li>
  * </ul>
  *
  * <p>Nothing here holds a claim about the history (lore-generation rule 4): niches hold the nameless, never a ledger
@@ -35,19 +39,21 @@ public final class Halls {
     /** Passage cells kept bare at each end, so doorways stay clear. */
     static final int END_CLEAR = 2;
     private static final int SALT = 0x4A11;
-    private static final int NICHE = 1, DART = 2, SPOT = 3;
+    private static final int NICHE = 1, DART = 2, SPOT = 3, SIGN = 4, WALL = 5;
+    /** The four ways a wall can lie beside a cell. */
+    private static final int[][] SIDES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
     private Halls() {
     }
 
     /** All a delve's halls hold. */
-    public record Dress(List<Niche> niches, List<Dart> darts, Optional<Shortcut> shortcut) {
+    public record Dress(List<Niche> niches, List<Dart> darts, Optional<Shortcut> shortcut, Optional<Gate> gate) {
         public Dress {
             niches = List.copyOf(niches);
             darts = List.copyOf(darts);
         }
 
-        public static final Dress NONE = new Dress(List.of(), List.of(), Optional.empty());
+        public static final Dress NONE = new Dress(List.of(), List.of(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -81,7 +87,43 @@ public final class Halls {
         }
     }
 
-    /** Dresses a laid delve's passages and finds its way back. */
+    /**
+     * A sign on a wall: the open cell {@code at} it hangs in, facing ({@code dx}, {@code dz}) out of the wall behind
+     * it, which is the cell one step the other way.
+     */
+    public record Dial(Cell at, int dx, int dz) {
+        /** The wall cell the sign hangs on. */
+        public Cell wall() {
+            return new Cell(at.x() - dx, at.y(), at.z() - dz);
+        }
+    }
+
+    /**
+     * The puzzle gate: bars in the doorway of the hoard, at the last cell {@code at} of passage {@code corridor}
+     * (which runs along z there, so the bars span x). The {@code dials} hang before it in the order they are walked
+     * past, each showing one of {@link #SIGNS} bearings and starting at bearing 0. The {@code clue} hangs on a wall of
+     * the threshold, read left to right, and shows the {@code answer}: the bearing of each dial in turn. No bearing of
+     * an answer is 0, so a gate nobody has touched is shut on every dial.
+     */
+    public record Gate(int corridor, Cell at, List<Dial> dials, List<Dial> clue, List<Integer> answer) {
+        /** Bearings a dial can show. */
+        public static final int SIGNS = 8;
+        /** Dials at a gate, and signs in its clue. */
+        public static final int DIALS = 3;
+
+        public Gate {
+            dials = List.copyOf(dials);
+            clue = List.copyOf(clue);
+            answer = List.copyOf(answer);
+        }
+
+        /** True when the dials, in their order, show the answer. */
+        public boolean opens(List<Integer> shown) {
+            return answer.equals(shown);
+        }
+    }
+
+    /** Dresses a laid delve's passages, shuts its hoard and finds its way back. */
     public static Dress dress(Delve d, long seed, List<Box> boxes, List<Corridor> corridors, List<Thing> things,
                               Cell entrance) {
         Set<Cell> rooms = new HashSet<>();   // every room cell, walls, floor and ceiling included
@@ -103,7 +145,15 @@ public final class Halls {
                 }
             }
         }
+        Set<Cell> solid = new HashSet<>(rooms);
+        rings.forEach(solid::addAll);
+        Optional<Shortcut> way = shortcut(d, boxes, corridors, things, entrance, solid);
+        Optional<Gate> gate = gate(d, seed, boxes, corridors, things, entrance, way, rooms, air);
         Set<Cell> taken = new HashSet<>();
+        gate.ifPresent(g -> {              // no niche or dispenser is cut where the gate or a dial's wall stands
+            taken.add(g.at());
+            g.dials().forEach(dial -> taken.add(dial.wall()));
+        });
         List<Niche> niches = new ArrayList<>();
         List<Dart> darts = new ArrayList<>();
         int site = d.site().id().v();
@@ -141,9 +191,103 @@ public final class Halls {
                 niches.add(new Niche(k, at, p, s * sx, s * sz));
             }
         }
-        Set<Cell> solid = new HashSet<>(rooms);
-        rings.forEach(solid::addAll);
-        return new Dress(niches, darts, shortcut(d, boxes, corridors, things, entrance, solid));
+        return new Dress(niches, darts, way, gate);
+    }
+
+    /**
+     * The puzzle gate, if the delve has a hoard down a passage: bars in the hoard's doorway, three dials on the walls
+     * before it and the answer on the threshold's wall. None when a hoard is the threshold itself, or (rarely) when
+     * the walls leave no room for three dials or three signs.
+     */
+    static Optional<Gate> gate(Delve d, long seed, List<Box> boxes, List<Corridor> corridors, List<Thing> things,
+                               Cell entrance, Optional<Shortcut> way, Set<Cell> rooms, Set<Cell> air) {
+        Optional<Delve.Room> threshold = d.rooms(Delve.Room.Kind.THRESHOLD).stream().findFirst();
+        if (threshold.isEmpty()) return Optional.empty();
+        Box tb = box(boxes, threshold.get().id());
+        if (tb == null) return Optional.empty();
+        int site = d.site().id().v();
+        Set<Cell> stood = new HashSet<>();   // floor cells something stands on
+        things.forEach(t -> stood.add(t.at()));
+        for (Delve.Room hoard : d.rooms(Delve.Room.Kind.HOARD)) {
+            for (int k = 0; k < corridors.size(); k++) {
+                Corridor c = corridors.get(k);
+                if (c.to() != hoard.id() || c.path().size() < 2) continue;
+                List<Dial> dials = dials(c, box(boxes, c.from()), rooms, air, stood);
+                List<Dial> clue = clue(tb, seed, site, entrance, way, air, stood);
+                if (dials.size() < Gate.DIALS || clue.size() < Gate.DIALS) continue;
+                List<Integer> answer = new ArrayList<>();
+                for (int i = 0; i < Gate.DIALS; i++) {
+                    answer.add(1 + (int) Math.floorMod(Dice.hash(seed, site, i, SALT + SIGN), (long) (Gate.SIGNS - 1)));
+                }
+                return Optional.of(new Gate(k, c.path().get(c.path().size() - 1), dials, clue, answer));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Three dials before a gate, in the order they are walked past: on the passage's own walls at eye height, the
+     * nearest the gate first, and where the passage is too short for three, beside its doorway in the room it leaves.
+     * Never in a doorway (its door stands there) and never on a wall someone walks through.
+     */
+    private static List<Dial> dials(Corridor c, Box from, Set<Cell> rooms, Set<Cell> air, Set<Cell> stood) {
+        List<Cell> path = c.path();
+        List<Dial> found = new ArrayList<>();
+        for (int i = path.size() - 2; i >= 1 && found.size() < Gate.DIALS; i--) {
+            Cell p = path.get(i);
+            if (rooms.contains(p)) continue;
+            Cell hang = new Cell(p.x(), p.y() + 1, p.z());
+            for (int[] s : SIDES) {
+                if (found.size() == Gate.DIALS) break;
+                if (!air.contains(new Cell(hang.x() + s[0], hang.y(), hang.z() + s[1]))) {
+                    found.add(new Dial(hang, -s[0], -s[1]));
+                }
+            }
+        }
+        if (from != null) {
+            Cell first = path.get(0);   // in the far wall of the room the passage leaves
+            for (int side : new int[] {-1, 1}) {
+                if (found.size() == Gate.DIALS) break;
+                Cell hang = new Cell(first.x() + side, first.y() + 1, from.max().z());
+                if (!from.contains(hang) || stood.contains(new Cell(hang.x(), from.min().y(), hang.z()))
+                        || air.contains(new Cell(hang.x(), hang.y(), hang.z() + 1))) continue;
+                found.add(new Dial(hang, 0, -1));
+            }
+        }
+        Collections.reverse(found);
+        return found;
+    }
+
+    /**
+     * Three signs in a row on a wall of the threshold, in the order they read from left to right: a side wall first
+     * (which one by the seed), then the wall behind the entrance; at eye height, else a block higher. Never over
+     * something standing on the floor, in the way back's ladder, over the entrance or beside it on the wall behind.
+     */
+    private static List<Dial> clue(Box tb, long seed, int site, Cell entrance, Optional<Shortcut> way, Set<Cell> air,
+                                   Set<Cell> stood) {
+        boolean westFirst = roll(seed, site, 0, WALL) < 0.5;
+        for (int y = tb.min().y() + 1; y <= Math.min(tb.min().y() + 2, tb.max().y()); y++) {
+            List<Dial> west = new ArrayList<>(), east = new ArrayList<>(), north = new ArrayList<>();
+            for (int z = tb.max().z(); z >= tb.min().z(); z--) west.add(new Dial(new Cell(tb.min().x(), y, z), 1, 0));
+            for (int z = tb.min().z(); z <= tb.max().z(); z++) east.add(new Dial(new Cell(tb.max().x(), y, z), -1, 0));
+            for (int x = tb.min().x(); x <= tb.max().x(); x++) north.add(new Dial(new Cell(x, y, tb.min().z()), 0, 1));
+            for (List<Dial> wall : westFirst ? List.of(west, east, north) : List.of(east, west, north)) {
+                for (int i = 0; i + Gate.DIALS <= wall.size(); i++) {
+                    List<Dial> run = wall.subList(i, i + Gate.DIALS);
+                    if (run.stream().allMatch(s -> hangs(s, tb, entrance, way, air, stood))) return List.copyOf(run);
+                }
+            }
+        }
+        return List.of();
+    }
+
+    /** True when a sign of the clue can hang at {@code s} on a wall of the threshold {@code tb}. */
+    private static boolean hangs(Dial s, Box tb, Cell entrance, Optional<Shortcut> way, Set<Cell> air, Set<Cell> stood) {
+        Cell at = s.at();
+        if (air.contains(s.wall()) || stood.contains(new Cell(at.x(), tb.min().y(), at.z()))) return false;
+        if (at.x() == entrance.x() && at.z() == entrance.z()) return false;
+        if (s.dz() != 0 && Math.abs(at.x() - entrance.x()) <= 1) return false;   // the way in is behind the entrance
+        return way.isEmpty() || at.x() != way.get().hatch().x() || at.z() != way.get().hatch().z();
     }
 
     /**

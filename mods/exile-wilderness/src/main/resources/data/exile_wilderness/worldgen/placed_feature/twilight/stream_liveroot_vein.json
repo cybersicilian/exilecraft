@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
   "feature": "exile_wilderness:twilight/stream_liveroot_vein",
   "placement": [
     {

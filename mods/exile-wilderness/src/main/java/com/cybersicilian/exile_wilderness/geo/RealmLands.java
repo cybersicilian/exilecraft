@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public final class RealmLands {
     private static final Set<Kind> SETTLED = EnumSet.of(Kind.FORD, Kind.CONFLUENCE, Kind.HARBOUR, Kind.ORE, Kind.CAVE,
-            Kind.FLOODPLAIN, Kind.MARSH, Kind.RIVER, Kind.PEAK, Kind.PASS, Kind.CRATER);
+            Kind.FLOODPLAIN, Kind.MARSH, Kind.RIVER, Kind.PEAK, Kind.PASS, Kind.CRATER, Kind.STRUCTURE, Kind.LAKE);
     /** People a square kilometre of good ground feeds, and the least and most a land does. */
     private static final double FED = 40;
     private static final int LEAST = 8;
@@ -45,9 +45,9 @@ public final class RealmLands {
     private final RegionFeatures features;
     private final Ball ball;
 
-    private RealmLands(Geography geo) {
+    private RealmLands(Geography geo, List<SeedSource> sources) {
         this.geo = geo;
-        features = new RegionFeatures(geo);
+        features = new RegionFeatures(geo, sources);
         ball = Ball.of(geo.regions().cells());
     }
 
@@ -81,7 +81,15 @@ public final class RealmLands {
      * threads. Off the server thread: it reads a lot of terrain, and waits for the pool.
      */
     public static LandSurvey survey(Geography geo, int radius, Executor pool, Progress progress) {
-        return new RealmLands(geo).read(radius, pool, progress);
+        return survey(geo, radius, pool, progress, List.of());
+    }
+
+    /**
+     * As above, with what else the world plan knows of each region at seed time (#1674): its ore bodies, cave mouths,
+     * volcanic ground and other generators' structure starts, each source's features after the region's own.
+     */
+    public static LandSurvey survey(Geography geo, int radius, Executor pool, Progress progress, List<SeedSource> sources) {
+        return new RealmLands(geo, sources).read(radius, pool, progress);
     }
 
     private LandSurvey read(int radius, Executor pool, Progress progress) {

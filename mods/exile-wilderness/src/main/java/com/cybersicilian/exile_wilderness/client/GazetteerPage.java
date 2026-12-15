@@ -94,6 +94,11 @@ final class GazetteerPage {
             String what = w.length() > 0 ? key("river.length", w.name(), kilometres(w.length())).getString() : w.name();
             y = row(g, i == 0 ? key("waters").getString() : "", what, x0, value, y);
         }
+        // The region's sherds, a collecting set (#1478): named by the ring the region lies in.
+        String sherds = "screen.exile_wilderness.gazetteer.sherds." + r.ring().toLowerCase(Locale.ROOT);
+        if (net.minecraft.client.resources.language.I18n.exists(sherds)) {
+            y = row(g, key("sherds").getString(), Component.translatable(sherds).getString(), x0, value, y);
+        }
         return y;
     }
 

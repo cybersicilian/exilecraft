@@ -1,0 +1,15 @@
+{
+  "_comment": "The Weighing Hall, Anu's sunken pyramid (docs/bosses/27-anu.md, #3099): in Soul Sand Valleys only, its floor at y 38 so the stepped cap and the stair's mouth stand in the valley. One to a Nether region: a 48-chunk grid (768 blocks), at least 24 chunks apart.",
+  "structures": [
+    {
+      "structure": "exile_frontier:weighing_hall",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 427003099,
+    "spacing": 48,
+    "separation": 24
+  }
+}

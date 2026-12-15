@@ -90,6 +90,10 @@ public final class SettlementFounding {
         String lead = null;   // the people the kit was cut for (#2759)
         List<List<int[]>> streets = new ArrayList<>();   // the streets worn at generation (#2808)
         for (StructurePiece p : start.getPieces()) {
+            if (p instanceof WayworksTownPiece town) {
+                wayworks(level, town);
+                return;
+            }
             if (p instanceof SettlementPiece sp) pieces.add(sp);
             else if (p instanceof StreetPiece st) streets.addAll(st.lines());
             else if (p instanceof CavernKitPiece kp) {
@@ -163,6 +167,32 @@ public final class SettlementFounding {
         for (int i = 0; i < homes.size(); i++) {
             int n = settlers + i;
             CommonsTowns.settle(level, homes.get(i).above(), n < trades.size() ? trades.get(n) : null, village);
+        }
+    }
+
+    /**
+     * Founds a Wayworks town (#3488) at its middle: its folk are the town's default peoples, and a settler comes for each
+     * bed its buildings hold, up to its size's cap, starting at that bed. It has no Exile blueprints, so its buildings
+     * are not recorded as sites; growth goes on around them.
+     */
+    /** The most citizens a Wayworks town is founded with, however many beds it has. */
+    private static final int MOST_WAYWORKS_SETTLERS = 24;
+
+    static void wayworks(ServerLevel level, WayworksTownPiece piece) {
+        BlockPos hall = piece.middle();
+        Optional<UUID> id = CommonsTowns.townFor(level, hall, false);
+        if (id.isEmpty()) return;
+        TownBuilds book = TownBuilds.get(level);
+        TownBuilds.Town town = book.town(id.get());
+        if (town.size == null || piece.size.ordinal() > town.size.ordinal()) town.size = piece.size;
+        book.setDirty();
+        List<BlockPos> beds = piece.beds();
+        String village = BuiltInRegistries.VILLAGER_TYPE.getKey(VillagerType.byBiome(level.getBiome(hall))).getPath();
+        // A citizen per bed (Ian, 2026-12-13: beds should approximate the citizens): Wayworks gives a town at least
+        // its size's settlers in beds, and a hub's inns and houses a few more.
+        int settlers = Math.max(1, Math.min(MOST_WAYWORKS_SETTLERS, beds.size()));
+        for (int i = 0; i < settlers; i++) {
+            CommonsTowns.settle(level, beds.isEmpty() ? hall.above() : beds.get(i), null, village);
         }
     }
 

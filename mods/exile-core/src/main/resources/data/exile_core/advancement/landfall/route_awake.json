@@ -2,7 +2,7 @@
   "parent": "exile_core:landfall/root",
   "display": {
     "icon": {
-      "id": "minecraft:barrel"
+      "id": "exile_core:oak_barrel"
     },
     "title": {
       "translate": "exile_core.adv.landfall.route_awake"

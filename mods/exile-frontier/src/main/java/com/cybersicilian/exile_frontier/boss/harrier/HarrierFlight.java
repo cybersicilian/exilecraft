@@ -17,9 +17,9 @@ import org.jetbrains.annotations.Nullable;
  * quarry with a stoop instead. Hollow's counter: if its last two stalls were drawn from the same perch, the next quarry
  * there draws a stoop.
  *
- * <p>Until the Eyrie under the Tusk Steppe lands (its worldgen thread), the deck is where the lure was swung, the lamp
- * rows are drawn as rings of red or amber light at the line's height round the deck, and phase two's open-sky line is
- * the top row lowered by {@link #OPEN_STEP} a torn wing (the launch mast's beacon is not built yet).
+ * <p>In the Eyrie ({@link HarrierEyrie}) the rows are its signal lamps and phase two's open-sky line is the launch
+ * mast's beacon ({@link #openLine}), lowered {@link #OPEN_STEP} a torn wing. Away from it (an operator's call) the deck
+ * is where the lure was swung, the rows are drawn as rings of red or amber light, and the open-sky line is the top row.
  */
 final class HarrierFlight {
     /** The signal lamps' rows over the deck, top first. */
@@ -36,6 +36,9 @@ final class HarrierFlight {
     enum State { CRUISE, CLIMB, STALL, TUMBLE, FLOORED, RIGHT }
 
     private @Nullable Vec3 deck;
+    /** The open-sky line's height over the deck with no wing torn (the mast's beacon), and where it roosts if not over the deck. */
+    private double open = ROWS[0];
+    private @Nullable Vec3 roost;
     private State state = State.CRUISE;
     private int airBack;
     private long lastStall = Long.MIN_VALUE / 2;
@@ -56,7 +59,17 @@ final class HarrierFlight {
     }
 
     Vec3 roost() {
-        return deck().add(0.0, ROOST, 0.0);
+        return roost != null ? roost : deck().add(0.0, ROOST, 0.0);
+    }
+
+    /** It roosts at {@code at} from now on (the launch mast, once the iris is broken); null for over the deck again. */
+    void roost(@Nullable Vec3 at) {
+        roost = at;
+    }
+
+    /** The open-sky stall line stands {@code above} the deck with no wing torn: the Eyrie's beacon. */
+    void openLine(double above) {
+        open = above;
     }
 
     State state() {
@@ -74,14 +87,20 @@ final class HarrierFlight {
 
     /** The stall line's height over the deck: {@code phase} 1, 2 or 3, with {@code torn} wings torn. */
     static double lineAbove(int phase, int torn) {
+        return lineAbove(phase, torn, ROWS[0]);
+    }
+
+    /** As {@link #lineAbove(int, int)}, the open-sky line standing {@code open} over the deck before any wing is torn. */
+    static double lineAbove(int phase, int torn, double open) {
         int rows = Math.max(0, Math.min(ROWS.length - 1, torn));
-        double above = phase <= 1 ? ROWS[rows] : Math.max(ROWS[ROWS.length - 1], ROWS[0] - OPEN_STEP * torn);
+        double least = open - (ROWS[0] - ROWS[ROWS.length - 1]);
+        double above = phase <= 1 ? ROWS[rows] : Math.max(least, open - OPEN_STEP * torn);
         return phase >= 3 ? above + BURN_RISE : above;
     }
 
     /** The stall line's world height. */
     double line(int phase, int torn) {
-        return deck().y + lineAbove(phase, torn);
+        return deck().y + lineAbove(phase, torn, open);
     }
 
     boolean recovering() {

@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:hollow_star",
+  "kind": "boss",
+  "act": 10,
+  "level": 950,
+  "habitat": [
+    "exile_frontier:dark_realm"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.hollow_star",
+  "behaviour": "exile_core.bestiary.exile_frontier.hollow_star.behaviour"
+}

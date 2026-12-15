@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "n",
+    "#",
+    "n"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/lead"
+    },
+    "n": {
+      "tag": "c:nuggets/lead"
+    }
+  },
+  "result": {
+    "id": "exile_core:lead_chain",
+    "count": 1
+  }
+}

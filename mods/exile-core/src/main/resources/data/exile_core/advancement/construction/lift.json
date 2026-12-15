@@ -2,7 +2,7 @@
   "parent": "exile_core:construction/trade_room",
   "display": {
     "icon": {
-      "id": "minecraft:chest"
+      "id": "exile_core:oak_chest"
     },
     "title": {
       "translate": "exile_core.adv.construction.lift"

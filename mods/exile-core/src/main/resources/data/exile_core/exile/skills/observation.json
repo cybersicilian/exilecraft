@@ -40,10 +40,26 @@
       "name": "Keen Eye",
       "nodes": [
         {
+          "id": "second_glance",
+          "name": "Second Glance",
+          "text": "look twice at a thing and the panel says what is odd about it",
+          "level": 5,
+          "needs": "",
+          "how": "Look away from a thing and back within a second."
+        },
+        {
+          "id": "count_heads",
+          "name": "Count Heads",
+          "text": "look over a crowd and the panel says how many",
+          "level": 10,
+          "needs": "",
+          "how": "Look at a group of creatures."
+        },
+        {
           "id": "field_notes",
           "name": "Field Notes",
           "text": "a first look at a creature writes where you saw it into its Bestiary page",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: the first look at a creature notes where you saw it, on its Bestiary page."
         },

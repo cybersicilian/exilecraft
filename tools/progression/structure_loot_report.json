@@ -9998,6 +9998,7 @@
     7
    ],
    "changes": [
+    "cut minecraft:barrel",
     "emerald->coin",
     "late minecraft:water_bucket"
    ]

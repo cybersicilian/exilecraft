@@ -91,9 +91,10 @@ final class DreadLichRig {
     /** The Roll Call's nine beats: the first 20 ticks in, then one every 26 (the clip's 1.3 s). */
     static final int ROLL_FIRST = 20, ROLL_BEAT = 26, ROLL_BEATS = 9;
 
-    /** The right arm gone, Cold Skull is gone with it. */
+    /** The right arm gone, Cold Skull is gone with it. His left arm wounds and never breaks, so it costs no move. */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
             .arm(ARM_R, Act.SKULL_WINDUP.clip)
+            .arm(ARM_L)
             .build());
 
     // ---- particles (boss_particles/dread_lich.json) ----

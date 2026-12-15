@@ -68,8 +68,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       trophy to a villager for standing; report nearby raiders to an iron golem so it marches on them.</li>
  *   <li><b>Petting — Trick &amp; Beast Talk</b> ({@code petting.trick}, {@code petting.beast_talk}): teach a tamed pet
  *       sit/heel/fetch on sneak-pat; pat any animal bare-handed to read its food wish via {@link Cue}.</li>
- *   <li><b>Plundering — Trophy &amp; Dread Name</b> ({@code plundering.trophy}, {@code plundering.dread_name}): hang a
- *       raider banner to ward your hall; after three plunders, nearby raiders lose heart and flee.</li>
+ *   <li><b>Plundering — Trophy &amp; Dread Name</b> ({@code plundering.trophy}, {@code plundering.dread_name}): built
+ *       in Exile Legends on its raid leaders' camps ({@code raids/CampCrimes}, #1553), not here.</li>
  *   <li><b>Waste Management — Garbage Day &amp; Landlord</b> ({@code waste_management.garbage_day},
  *       {@code waste_management.landlord}): weekly town landfill deliveries pay a coin; sneak-haul town junk into a
  *       composter near villagers for pay.</li>
@@ -324,30 +324,8 @@ public final class OddJobsWaveFourPerks {
         BlockPos pos = e.getPos();
         BlockState placed = e.getPlacedBlock();
 
-        if (p.isSecondaryUseActive() && placed.is(BlockTags.DIRT) && ExileSkills.has(p, FILL_IT_IN)) {
-            p.getPersistentData().putLong(GRAVE_CLEAR_KEY, level.getGameTime() + 1200L);
-            level.sendParticles(ParticleTypes.COMPOSTER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
-                    4, 0.25, 0.1, 0.25, 0);
-            ExileXp.awardFirst(p, Skill.require("grave_robbing"), 3.0, "fill_it_in");
-            return;
-        }
-
-        if (placed.is(BlockTags.BANNERS) && ExileSkills.has(p, TROPHY)) {
-            TROPHY_BANNERS.put(pos.asLong(), level.getGameTime());
-            if (TROPHY_BANNERS.size() > 256) TROPHY_BANNERS.clear();
-            level.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
-                    6, 0.25, 0.3, 0.25, 0.05);
-            ExileXp.awardFirst(p, Skill.require("plundering"), 3.0, "trophy_banner");
-        }
-    }
-
-    /** True when a plundered trophy banner was hung near {@code pos} ({@link #TROPHY}). */
-    public static boolean hasPlunderTrophyNear(BlockPos pos) {
-        for (long key : TROPHY_BANNERS.keySet()) {
-            BlockPos b = BlockPos.of(key);
-            if (b.distSqr(pos) <= 32.0 * 32.0) return true;
-        }
-        return false;
+        // Fill It In: the real behaviour lives with the law now (#1501).
+        // Plundering's Trophy is Exile Legends' camp banner, hung in a town (raids/CampCrimes, #1553).
     }
 
     /** Fasting: eating resets the Vision Quest consecutive-day fast streak. */
@@ -422,18 +400,8 @@ public final class OddJobsWaveFourPerks {
             }
         }
 
-        // 3. Plundering: Dread Name (after 3 plunders, nearby raiders lose heart and flee)
-        if (ExileSkills.has(p, DREAD_NAME) && data.getInt(PLUNDER_COUNT_KEY) >= 3) {
-            for (Raider raider : level.getEntitiesOfClass(Raider.class, p.getBoundingBox().inflate(12), LivingEntity::isAlive)) {
-                raider.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 140, 0, true, false));
-                Vec3 away = DefaultRandomPos.getPosAway(raider, 16, 4, p.position());
-                if (away != null) raider.getNavigation().moveTo(away.x, away.y, away.z, 1.25);
-                if (!raider.getPersistentData().getBoolean("exile_dread_fled")) {
-                    raider.getPersistentData().putBoolean("exile_dread_fled", true);
-                    Block.popResource(level, raider.blockPosition(), new ItemStack(Items.IRON_NUGGET, 3));
-                }
-            }
-        }
+        // 3. Plundering's Dread Name is Exile Legends': a force plundered three times leaves its camp empty when
+        //    the plunderer finds it (raids/CampCrimes, #1553).
 
         // 4. Waste Management: Garbage Day (once per week near a composter + villagers, receive compost & coin)
         if (ExileSkills.has(p, GARBAGE_DAY)) {
@@ -503,7 +471,7 @@ public final class OddJobsWaveFourPerks {
 
     private static boolean hasComposterNear(ServerLevel level, BlockPos center) {
         for (BlockPos probe : BlockPos.betweenClosed(center.offset(-6, -2, -6), center.offset(6, 2, 6))) {
-            if (level.isLoaded(probe) && (level.getBlockState(probe).is(Blocks.COMPOSTER) || level.getBlockState(probe).is(Blocks.BARREL))) {
+            if (level.isLoaded(probe) && (level.getBlockState(probe).is(Blocks.COMPOSTER) || level.getBlockState(probe).is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN))) {
                 return true;
             }
         }

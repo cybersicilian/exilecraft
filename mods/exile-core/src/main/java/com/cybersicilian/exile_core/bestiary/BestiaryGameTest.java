@@ -4,8 +4,11 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
+import com.cybersicilian.exile.rules.bestiary.DietScan;
 import com.cybersicilian.exile.rules.bestiary.Ecology;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.fossils.FossilRevivals;
+import com.cybersicilian.exile_core.compat.fossils.LegacyFoods;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.EnumSet;
@@ -19,6 +22,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -137,6 +141,65 @@ public final class BestiaryGameTest {
         cow.discard();
         if (!foods.contains(WHEAT) || foods.contains(BuiltInRegistries.ITEM.getKey(Items.STONE).toString())) {
             helper.fail("A cow eats wheat and not stone, got " + foods);
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** #3489: a diet read a piece a tick names the same foods as one read at once, and stops when its time is up. */
+    @GameTest(template = "empty", batch = "bestiary_diet_scan")
+    public static void aDietReadInPiecesIsTheSameDiet(GameTestHelper helper) {
+        Cow cow = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        List<ItemStack> items = Diet.everyItem();
+        List<String> atOnce = Diet.of(cow, items);
+        DietScan<ItemStack> scan = Diet.scan(cow, items, null);
+        cow.discard();
+        int pieces = 1;
+        // The time is already up at each look, so every piece is one batch.
+        while (!scan.run(() -> 1L, 0L)) pieces++;
+        if (pieces < items.size() / DietScan.BATCH) {
+            helper.fail("A reading out of time should stop after each batch, took " + pieces + " pieces for " + items.size() + " items");
+            return;
+        }
+        if (!Diet.names(scan.liked()).equals(atOnce) || !atOnce.contains(WHEAT)) {
+            helper.fail("Read in pieces a cow eats " + Diet.names(scan.liked()) + ", at once " + atOnce);
+            return;
+        }
+        helper.succeed();
+    }
+
+    /**
+     * #3489: a Fossils Legacy animal asked only about Legacy's feeder foods eats what it eats when asked about every
+     * item. Without Legacy there is nothing to check; with it, no animal narrowed means its names moved.
+     */
+    @GameTest(template = "empty", batch = "bestiary_diet_scan")
+    public static void legacyAnimalsEatTheSameAskedOnlyAboutFeederFoods(GameTestHelper helper) {
+        if (!ModList.get().isLoaded(FossilRevivals.MODID)) {
+            helper.succeed();
+            return;
+        }
+        LegacyFoods legacy = new LegacyFoods(helper.getLevel().registryAccess());
+        List<ItemStack> items = Diet.everyItem();
+        int checked = 0;
+        for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+            ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+            if (!id.getNamespace().equals(FossilRevivals.MODID) || !(type.create(helper.getLevel()) instanceof LivingEntity body)) continue;
+            var mayEat = legacy.mayEat(body);
+            if (mayEat == null) continue;
+            DietScan<ItemStack> narrow = Diet.scan(body, items, mayEat);
+            List<String> few = Diet.names(narrow.finish()), all = Diet.of(body, items);
+            if (!few.equals(all)) {
+                helper.fail(id + " eats " + all + " but asked about the feeder foods only it eats " + few);
+                return;
+            }
+            if (narrow.asked() > legacy.size()) {
+                helper.fail(id + " was asked about " + narrow.asked() + " items, more than the " + legacy.size() + " feeder foods");
+                return;
+            }
+            if (++checked == 2) break;   // each full asking is the slow one; two diets are enough
+        }
+        if (checked == 0) {
+            helper.fail("No Fossils Legacy animal was asked about the feeder foods only (" + legacy.size() + " read): Legacy's names moved");
             return;
         }
         helper.succeed();

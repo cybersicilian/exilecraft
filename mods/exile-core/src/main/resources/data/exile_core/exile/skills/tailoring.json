@@ -59,10 +59,26 @@
       "name": "Weaver",
       "nodes": [
         {
+          "id": "unpick",
+          "name": "Unpick",
+          "text": "pick old cloth apart at the seams and wind it back into thread",
+          "level": 5,
+          "needs": "shears",
+          "how": "Crouch and use shears on cloth or a cloth garment in your other hand."
+        },
+        {
+          "id": "darn",
+          "name": "Darn",
+          "text": "mend a torn garment with needle and thread wherever you stand, with no bench",
+          "level": 10,
+          "needs": "a needle and thread",
+          "how": "Hold needle and thread and use them on the garment you wear or hold."
+        },
+        {
           "id": "patterns",
           "name": "Patterns",
           "text": "patterned cloth that counts as a new decor style",
-          "level": 5,
+          "level": 15,
           "needs": "a loom",
           "how": "Weave patterned cloth; it counts as a new decor style."
         },
@@ -105,10 +121,26 @@
       "name": "Leatherworker",
       "nodes": [
         {
+          "id": "flesh_the_hide",
+          "name": "Flesh the Hide",
+          "text": "scrape a fresh hide clean on a log and it does not rot while it waits for the tanning",
+          "level": 5,
+          "needs": "a knife and a log",
+          "how": "Lay the hide on a log and use a knife on it."
+        },
+        {
+          "id": "cut_thong",
+          "name": "Cut Thong",
+          "text": "cut a scrap of leather round and round into one cord as long as a lead",
+          "level": 10,
+          "needs": "a knife and a leather scrap",
+          "how": "Hold a knife and use it on a leather scrap in your other hand."
+        },
+        {
           "id": "tanning_pits",
           "name": "Tanning Pits",
           "text": "tan hides with bark tannin into leather grades",
-          "level": 5,
+          "level": 15,
           "needs": "a tanning pit, hides and bark",
           "how": "Soak hides with bark in a tanning pit to make leather grades."
         },
@@ -151,10 +183,26 @@
       "name": "Outfitter",
       "nodes": [
         {
+          "id": "waxed_cloth",
+          "name": "Waxed Cloth",
+          "text": "rub wax into a cloak or coat and rain no longer wets you through it",
+          "level": 5,
+          "needs": "wax",
+          "how": "Use wax on a cloth garment."
+        },
+        {
+          "id": "take_it_in",
+          "name": "Take It In",
+          "text": "refit a garment cut for another body so that it sits right on yours",
+          "level": 10,
+          "needs": "a needle and thread",
+          "how": "Use needle and thread on a garment made for another species or build."
+        },
+        {
           "id": "bedroll",
           "name": "Bedroll",
           "text": "sleep in the field and wake where you lay",
-          "level": 5,
+          "level": 15,
           "needs": "a sleeping bag",
           "how": "Lay out a sleeping bag to sleep in the field; it sets no spawn, so you wake where you lay."
         },

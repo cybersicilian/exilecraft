@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.delve;
 
+import com.cybersicilian.exile.rules.story.delve.Delve;
+import com.cybersicilian.exile.rules.story.delve.DelveChange;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile.rules.story.delve.Layouts;
 import com.cybersicilian.exile_legends.ExileLegends;
@@ -63,6 +65,105 @@ public final class DelvePlots {
                 s -> Layouts.lay(p.delve(), seed, SetPieceTable.all(), 0, Set.of())));
     }
 
+    /** True while any player stands in a site's plot. */
+    public static boolean occupied(MinecraftServer server, int site) {
+        ServerLevel interior = server.getLevel(DIMENSION);
+        OptionalInt plot = DelveData.get(server).plot(site);
+        if (interior == null || plot.isEmpty()) return false;
+        BlockPos o = origin(plot.getAsInt());
+        for (ServerPlayer p : interior.players()) {
+            double x = p.getX() - o.getX(), z = p.getZ() - o.getZ();
+            if (x >= 0 && x < DelveLayout.PLOT && z >= 0 && z < DelveLayout.PLOT) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Brings a built plot up to its site's plan after the live turn changed it (#2328), never while a player is inside
+     * ({@code DelveChange.mayLay}). A plan that only grew, and whose old rooms the new layout leaves where they stood,
+     * gets just its added rooms and contents ({@code DelveBuilder.grow}); anything else is laid again whole. True when
+     * the plot shows the plan now.
+     */
+    public static boolean catchUp(MinecraftServer server, int site) {
+        DelveData data = DelveData.get(server);
+        Optional<DelvePlanned> was = data.behind(site);
+        if (was.isEmpty()) return true;
+        Optional<DelvePlanned> now = data.delve(site);
+        ServerLevel interior = server.getLevel(DIMENSION);
+        Optional<DelveLayout> layout = layout(server, site);
+        if (now.isEmpty() || interior == null || layout.isEmpty()) return false;
+        if (!DelveChange.mayLay(data.built(site), occupied(server, site))) return false;
+        BlockPos origin = origin(data.plot(site).getAsInt());
+        DelveLayout old = Layouts.lay(was.get().delve(), server.overworld().getSeed(), SetPieceTable.all(), 0, Set.of());
+        bring(interior, origin, was.get(), old, now.get(), layout.get());
+        data.caughtUp(site);
+        return true;
+    }
+
+    /**
+     * Brings a plot built from {@code was} (laid out as {@code old}) to {@code now} (laid out as {@code layout}):
+     * true when it grew in place, only its added rooms and contents laid; false when it was laid again whole, or
+     * nothing had changed.
+     */
+    static boolean bring(ServerLevel interior, BlockPos origin, DelvePlanned was, DelveLayout old, DelvePlanned now,
+                         DelveLayout layout) {
+        DelveChange change = DelveChange.between(Optional.of(was.delve()), now.delve());
+        if (change.kind() == DelveChange.Kind.GREW && sameRooms(was.delve(), now.delve(), old, layout)) {
+            Set<Integer> rooms = new java.util.HashSet<>();
+            for (Delve.Room r : change.rooms()) rooms.add(r.id());
+            java.util.List<DelveLayout.Thing> added = new java.util.ArrayList<>();
+            for (DelveChange.Added a : change.contents()) {
+                Optional<Delve.Room> room = now.delve().room(a.room());
+                int i = room.map(r -> r.contents().indexOf(a.content())).orElse(-1);
+                for (DelveLayout.Thing t : layout.things()) if (t.room() == a.room() && t.index() == i) added.add(t);
+            }
+            DelveBuilder.grow(interior, origin, now, layout, rooms, added);
+            return true;
+        }
+        if (change.kind() != DelveChange.Kind.NONE) {
+            clear(interior, origin, old);
+            DelveBuilder.build(interior, origin, now, layout);
+        }
+        return false;
+    }
+
+    /** Whether every room of the old plan stands in the same box in the new layout (rooms matched by kind, in order). */
+    private static boolean sameRooms(Delve before, Delve after, DelveLayout old, DelveLayout next) {
+        for (Delve.Room.Kind k : Delve.Room.Kind.values()) {
+            java.util.List<Delve.Room> a = before.rooms().stream().filter(r -> r.kind() == k).toList();
+            java.util.List<Delve.Room> b = after.rooms().stream().filter(r -> r.kind() == k).toList();
+            if (b.size() < a.size()) return false;
+            for (int i = 0; i < a.size(); i++) {
+                Optional<DelveLayout.Box> x = old.box(a.get(i).id()), y = next.box(b.get(i).id());
+                if (x.isEmpty() || y.isEmpty() || !x.get().min().equals(y.get().min()) || !x.get().max().equals(y.get().max())) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /** Empties what an old layout laid (its rooms and corridors with their shells), before the plot is laid again. */
+    private static void clear(ServerLevel interior, BlockPos origin, DelveLayout old) {
+        int flags = net.minecraft.world.level.block.Block.UPDATE_CLIENTS | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE;
+        net.minecraft.world.level.block.state.BlockState air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        java.util.List<DelveLayout.Box> boxes = new java.util.ArrayList<>(old.rooms());
+        for (DelveLayout.Corridor c : old.corridors()) {
+            for (DelveLayout.Cell p : c.path()) boxes.add(new DelveLayout.Box(-1, p, new DelveLayout.Cell(p.x(), p.y() + 1, p.z())));
+        }
+        for (DelveLayout.Box b : boxes) {
+            for (int x = b.min().x() - 2; x <= b.max().x() + 2; x++) {
+                for (int y = b.min().y() - 3; y <= b.max().y() + 3; y++) {
+                    for (int z = b.min().z() - 2; z <= b.max().z() + 2; z++) {
+                        if (x < 0 || z < 0 || x >= DelveLayout.PLOT || z >= DelveLayout.PLOT) continue;
+                        BlockPos p = origin.offset(x, y, z);
+                        if (!interior.getBlockState(p).isAir()) interior.setBlock(p, air, flags);
+                    }
+                }
+            }
+        }
+    }
+
     public static boolean inside(Level level) {
         return level.dimension() == DIMENSION;
     }
@@ -83,6 +184,8 @@ public final class DelvePlots {
         if (!data.built(site)) {
             DelveBuilder.build(interior, origin, planned.get(), layout.get());
             data.build(site);
+        } else {
+            catchUp(server, site);
         }
         // Where they go back to: where they stood, unless they are already in a delve (then where they first came from).
         Optional<Return> before = data.returnOf(player.getUUID()).filter(r -> inside(player.serverLevel()));
@@ -94,6 +197,9 @@ public final class DelvePlots {
                 Set.<RelativeMovement>of(), 0F, 0F);   // yaw 0 faces +z, inward
         climbed(player);
         DelveQuests.onEnter(interior, site, player);
+        // Skald's `delve.entered` triggers (#1722), after the delve's quest is cast so its roles have names.
+        data.returnOf(player.getUUID()).ifPresent(r -> com.cybersicilian.exile_legends.story.SkaldPlay.onDelve(interior, site,
+                player, r.dimension(), BlockPos.containing(r.x(), r.y(), r.z())));
         return true;
     }
 

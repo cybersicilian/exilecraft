@@ -33,6 +33,8 @@ final class LeviathanChain {
     private Vec3 out = new Vec3(1.0, 0.0, 0.0);
     private int pops;
     private boolean broken;
+    /** The share of its reach a lunge may run: 1, or less while the Concord's reins check it (#2074). */
+    private double rein = 1.0;
 
     /** Set where it is chained, the yard lying toward {@code toward}. */
     void anchor(Vec3 at, Vec3 toward) {
@@ -76,6 +78,22 @@ final class LeviathanChain {
         broken = true;
     }
 
+    /** Chained afresh at {@code at}, whole, no link popped: yoked into the Concord at its cradle (#2074). */
+    void mend(Vec3 at, Vec3 toward) {
+        broken = false;
+        pops = 0;
+        anchor(at, toward);
+    }
+
+    /** The crane's reins check every lunge at {@code share} of its reach (1: unreined), so it can never be stretched. */
+    void rein(double share) {
+        rein = Math.max(0.1, Math.min(1.0, share));
+    }
+
+    boolean reined() {
+        return rein < 1.0;
+    }
+
     /** Within its reach, seen from above (anywhere, once loose). */
     boolean inside(Vec3 at) {
         return broken || distance(anchor, at) < reach();
@@ -89,14 +107,14 @@ final class LeviathanChain {
 
     /** Where a lunge at {@code target} stops its maw: on the line from the anchor, at the target or the reach. */
     Vec3 stop(Vec3 target) {
-        double d = Math.min(distance(anchor, target), reach());
+        double d = Math.min(distance(anchor, target), reach() * rein);
         Vec3 at = anchor.add(toward(target).scale(d));
         return new Vec3(at.x, target.y, at.z);
     }
 
     /** A lunge at {@code target} runs to the end of its reach: the chain snaps taut and it hangs stretched. */
     boolean overreaches(Vec3 target) {
-        return !broken && distance(anchor, target) >= reach() - AT_END;
+        return !broken && !reined() && distance(anchor, target) >= reach() - AT_END;
     }
 
     /** Its maw at {@code maw}: stretched while chained when it spans {@link #STRETCHED} of its reach. */

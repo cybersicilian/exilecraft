@@ -569,6 +569,14 @@
         {"focus": [2, 1, 2], "say": "Rock it with an empty hand six times to wash the rock out and keep the metal."}
       ]
     },
+    "quern": {
+      "family": "food", "skill": "cooking", "title": "Quern", "card": "exile_core.hint.process.quern", "components": ["exile_core:quern"], "plate": 5, "ground": ["minecraft:oak_planks"],
+      "beats": [
+        {"show": [{"id": "exile_core:quern[facing=south,loaded=false]", "at": [2, 1, 2]}], "set": [{"id": "exile_core:quern[facing=south,loaded=true]", "at": [2, 1, 2]}], "item": "minecraft:wheat", "focus": [2, 1, 2], "say": "Use grain on it to fill the eye, a stack at a time."},
+        {"focus": [2, 1, 2], "say": "Use the handle with an empty hand to grind, two turns a grain."},
+        {"set": [{"id": "exile_core:quern[facing=south,loaded=false]", "at": [2, 1, 2]}], "focus": [2, 1, 2], "say": "Use the tray at the front with an empty hand to take the flour."}
+      ]
+    },
     "crank_stamp_mill": {
       "family": "metal", "skill": "mining", "title": "Crank Stamp Mill", "card": "exile_core.hint.process.crank_stamp_mill", "components": ["exile_core:crank_stamp_mill"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [

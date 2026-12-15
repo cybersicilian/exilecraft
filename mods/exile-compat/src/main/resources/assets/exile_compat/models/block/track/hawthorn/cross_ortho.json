@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/cross_ortho",
+  "textures": {
+    "1": "exile_compat:block/track/hawthorn/standard_track_hawthorn",
+    "2": "exile_compat:block/track/hawthorn/standard_track_mip_hawthorn",
+    "3": "exile_compat:block/track/hawthorn/standard_track_crossing_hawthorn",
+    "particle": "exile_compat:block/track/hawthorn/standard_track_crossing_hawthorn"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

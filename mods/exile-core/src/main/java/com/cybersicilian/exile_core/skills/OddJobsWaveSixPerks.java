@@ -193,7 +193,7 @@ public final class OddJobsWaveSixPerks {
     /** Whether a block is a campfire, tent/bed, keg/barrel, or display frame. */
     public static boolean isFermentBlock(BlockState state) {
         String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        return state.is(Blocks.BARREL) || path.contains("keg") || path.contains("cask") || path.contains("ferment");
+        return state.is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) || path.contains("keg") || path.contains("cask") || path.contains("ferment");
     }
 
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock event) {
@@ -389,15 +389,7 @@ public final class OddJobsWaveSixPerks {
 
         // Doing Time: Cellmate & Connections on nearby villagers/prisoners
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            if (ExileSkills.has(p, CELLMATE)) {
-                v.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("doing_time"), 4.0, "cellmate:" + (level.getDayTime() / 24000L));
-            }
-            if (ExileSkills.has(p, CONNECTIONS)) {
-                p.addEffect(new MobEffectInstance(MobEffects.LUCK, 600, 0));
-                ExileXp.awardFirst(p, Skill.named("doing_time"), 6.0, "connections");
-            }
+            // Connections: the real behaviour lives with the law now (#1501).
         }
     }
 
@@ -513,16 +505,7 @@ public final class OddJobsWaveSixPerks {
             }
         }
 
-        // Doing Time: Yard Rules — nearby neutral/allied mobs turn on whoever struck you
-        if (victim instanceof ServerPlayer p && NicheActs.real(p)
-                && event.getSource().getEntity() instanceof LivingEntity attacker
-                && ExileSkills.has(p, YARD_RULES)) {
-            for (Mob fellow : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(12.0),
-                    m -> m != attacker && !(m instanceof Monster) && m.isAlive())) {
-                fellow.setTarget(attacker);
-            }
-            ExileXp.awardFirst(p, Skill.named("doing_time"), 5.0, "yard_rules");
-        }
+        // Doing Time's Yard Rules is the cell's own prisoner taking your side (Exile Commons law/watch/Inmates, #1501).
     }
 
     private static void onTarget(LivingChangeTargetEvent event) {

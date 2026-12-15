@@ -60,6 +60,10 @@ final class EinharsGrove {
             {"exile_core:grove_woodward_oath", "Hunurun Eru"},
             {"exile_core:grove_masters_letter", "Einharur"}};
     static final String RECKONING = "exile_core:grove_colliers_reckoning";
+    /** The book Exile Legends writes for this world from the Founding Record ({@code record/LoreBooks.GROVE_RECORD}). */
+    static final String GROVE_RECORD = "exile_legends:record/0_grove_record";
+    /** Its tally of the road in Urun, written the same way ({@code record/LoreBooks.GROVE_TALLY}, #3462). */
+    static final String GROVE_TALLY = "exile_legends:record/0_grove_tally";
 
     private static final BlockState LEAVES = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
 
@@ -291,6 +295,12 @@ final class EinharsGrove {
         if (level.getBlockEntity(new BlockPos(cx - 2, floor + 1, cz + 3))
                 instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity barrel) {
             barrel.setFixed(0, book(RECKONING, "The Colliers' Reckoning"));
+            // The Grove's per-world book (#2138): Exile Legends writes it from the Founding Record after the Grove
+            // is built, under this id; until then, and without Legends, the copy reads as nothing.
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_legends")) {
+                barrel.setFixed(1, book(GROVE_RECORD, "The Grove Record"));
+                barrel.setFixed(2, book(GROVE_TALLY, "Terun Shayim"));   // its tally of the road, in Urun (#3462)
+            }
         }
         return true;
     }

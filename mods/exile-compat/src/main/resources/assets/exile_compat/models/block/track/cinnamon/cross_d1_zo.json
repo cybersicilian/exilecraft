@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/cross_d1_zo",
+  "textures": {
+    "0": "exile_compat:block/track/cinnamon/standard_track_cinnamon",
+    "1": "exile_compat:block/track/cinnamon/standard_track_mip_cinnamon",
+    "2": "exile_compat:block/track/cinnamon/standard_track_crossing_cinnamon",
+    "particle": "exile_compat:block/track/cinnamon/standard_track_crossing_cinnamon"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

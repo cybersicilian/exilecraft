@@ -23,6 +23,7 @@ public final class ExileCompat {
                     e.register(com.cybersicilian.exile.compat.benches.BenchMigrationGameTest.class));
         }
         NeoForge.EVENT_BUS.addListener(Extinguishing::onPlace);
+        if (net.neoforged.fml.ModList.get().isLoaded("celestech")) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.celestech.StellarArrival::onTick);  // #1766
         if (CompatPatch.ACCESSORIES_PLAYER_SLOTS.active()) com.cybersicilian.exile.compat.accessories.PoolKinds.install();
         if (CompatPatch.NUMISMATICS.active()) com.cybersicilian.exile.compat.numismatics.TownSalepoints.install();  // #3283
         if (CompatPatch.SABLE_PLACED_ABOARD.active()) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.sable.PlacedAboard::onPlace);  // #907
@@ -55,6 +56,14 @@ public final class ExileCompat {
             com.cybersicilian.exile.compat.monsterexpansion.PackResistances.install();   // Core's fire/cold pips resist its elements (#1471)
         }
         if (com.cybersicilian.exile.compat.plan.Plans.active()) com.cybersicilian.exile.compat.plan.Plans.install(modBus);  // #2376
+        // Vehicle parts in every pack wood and metal (#958): tracks for Steam 'n' Rails, pilots, steps and bars for B&W.
+        if (CompatPatch.PACK_WOOD_TRACKS.active() || CompatPatch.PACK_METAL_TRAIN_PARTS.active()) {
+            var parts = com.cybersicilian.exile.compat.trains.TrainPartsTable.load();
+            if (CompatPatch.PACK_WOOD_TRACKS.active()) com.cybersicilian.exile.compat.trains.PackTracks.install(modBus, parts.tracks());
+            if (CompatPatch.PACK_METAL_TRAIN_PARTS.active()) com.cybersicilian.exile.compat.trains.MetalTrainParts.install(modBus, parts.metals());
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.trains.TrainPartsGameTest.class));
+        }
         // Robots and menders share one repair list (#1911); checked here, as the crew names Core's and MineTorio's types.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_core") && net.neoforged.fml.ModList.get().isLoaded("minetorio")) {
             com.cybersicilian.exile.compat.minetorio.RobotRepairs.install();

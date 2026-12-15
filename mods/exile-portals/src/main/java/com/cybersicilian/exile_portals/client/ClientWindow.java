@@ -16,7 +16,7 @@ final class ClientWindow implements AutoCloseable {
     }
 
     boolean drawable() {
-        return box.complete() && mesh.ready();
+        return box.complete() && mesh.shown();
     }
 
     @Override

@@ -1,0 +1,49 @@
+{
+  "schema": "curve.receipt/1",
+  "toolchain": {
+    "curve": "2.0.40+curve.1",
+    "runtime": "bun 1.3.12",
+    "sources_sha256": "54ded4d2b285067c7c271edfe94221319647df0f5c360392d328190066a8da67",
+    "kernel": {
+      "lean": "4.34.0",
+      "source_sha256": "ad130b4f3d7822c144cfbcb1380e65893e076342fc8b4ea8325502f6d70da01f"
+    }
+  },
+  "mode": "verdict",
+  "entry": {
+    "path": "PROOF.curve",
+    "sha256": "3702ce96443741a613f350b91facf9883c4f4caee75bc49ac37f4889a8af91f6",
+    "bytes": 304
+  },
+  "sources": [
+    {
+      "path": "LAWS.curve",
+      "sha256": "de2760766ca3fa9e4384609196065c33f8f1454db036fa5d59c5ff5e55a9e87f",
+      "bytes": 3492
+    },
+    {
+      "path": "model.curve",
+      "sha256": "19f205abbd89b833ba56dcd1fa2ddcdd950fe513d356c0bda6595fa42b1a1c2a",
+      "bytes": 572
+    }
+  ],
+  "selected_exports": [],
+  "checks": [
+    {
+      "engine": "curve-checker",
+      "outcome": "pass"
+    },
+    {
+      "engine": "curvett",
+      "outcome": "pass"
+    }
+  ],
+  "result": "verified",
+  "laws": [
+    {
+      "name": "LAWS.fold_snoc",
+      "result": "verified"
+    }
+  ],
+  "artifacts": []
+}

@@ -5,6 +5,7 @@ blade/head/flint
 blade/head/stone
 blade/head/bellbronze
 blade/head/cast_iron
+blade/head/iron
 blade/head/lead
 blade/head/silver
 blade/head/bronze
@@ -34,6 +35,8 @@ blade/gem/shardglass
 blade/gem/amethyst
 blade/gem/ruby
 blade/gem/sapphire
+blade/gem/quartz
+blade/gem/amber
 blade/engraving/house_mark_0
 blade/engraving/house_mark_1
 blade/engraving/house_mark_2
@@ -62,6 +65,7 @@ axe/head/flint
 axe/head/stone
 axe/head/bellbronze
 axe/head/cast_iron
+axe/head/iron
 axe/head/lead
 axe/head/silver
 axe/head/bronze
@@ -113,6 +117,7 @@ axe/wear/tarnished
 helm/plate/stone
 helm/plate/copper
 helm/plate/cast_iron
+helm/plate/iron
 helm/plate/lead
 helm/plate/silver
 helm/plate/gold
@@ -136,6 +141,8 @@ helm/gem/shardglass
 helm/gem/amethyst
 helm/gem/ruby
 helm/gem/sapphire
+helm/gem/quartz
+helm/gem/amber
 helm/engraving/house_mark_0
 helm/engraving/house_mark_1
 helm/engraving/house_mark_2
@@ -162,6 +169,7 @@ helm/wear/tarnished
 
 ring/setting/copper
 ring/setting/bellbronze
+ring/setting/iron
 ring/setting/brass
 ring/setting/silver
 ring/setting/gold
@@ -178,6 +186,8 @@ ring/gem/shardglass
 ring/gem/amethyst
 ring/gem/ruby
 ring/gem/sapphire
+ring/gem/quartz
+ring/gem/amber
 ring/engraving/house_mark_0
 ring/engraving/house_mark_1
 ring/engraving/house_mark_2
@@ -204,6 +214,7 @@ ring/wear/tarnished
 
 amulet/setting/copper
 amulet/setting/bellbronze
+amulet/setting/iron
 amulet/setting/brass
 amulet/setting/silver
 amulet/setting/gold
@@ -223,6 +234,8 @@ amulet/gem/shardglass
 amulet/gem/amethyst
 amulet/gem/ruby
 amulet/gem/sapphire
+amulet/gem/quartz
+amulet/gem/amber
 amulet/engraving/house_mark_0
 amulet/engraving/house_mark_1
 amulet/engraving/house_mark_2
@@ -249,6 +262,7 @@ amulet/wear/tarnished
 
 crown/setting/copper
 crown/setting/bellbronze
+crown/setting/iron
 crown/setting/brass
 crown/setting/silver
 crown/setting/gold
@@ -265,6 +279,8 @@ crown/gem/shardglass
 crown/gem/amethyst
 crown/gem/ruby
 crown/gem/sapphire
+crown/gem/quartz
+crown/gem/amber
 crown/engraving/house_mark_0
 crown/engraving/house_mark_1
 crown/engraving/house_mark_2
@@ -291,6 +307,7 @@ crown/wear/tarnished
 
 chalice/setting/copper
 chalice/setting/bellbronze
+chalice/setting/iron
 chalice/setting/brass
 chalice/setting/silver
 chalice/setting/gold
@@ -307,6 +324,8 @@ chalice/gem/shardglass
 chalice/gem/amethyst
 chalice/gem/ruby
 chalice/gem/sapphire
+chalice/gem/quartz
+chalice/gem/amber
 chalice/engraving/house_mark_0
 chalice/engraving/house_mark_1
 chalice/engraving/house_mark_2
@@ -334,6 +353,7 @@ chalice/wear/tarnished
 idol/plate/stone
 idol/plate/copper
 idol/plate/cast_iron
+idol/plate/iron
 idol/plate/lead
 idol/plate/silver
 idol/plate/gold
@@ -354,6 +374,8 @@ idol/gem/shardglass
 idol/gem/amethyst
 idol/gem/ruby
 idol/gem/sapphire
+idol/gem/quartz
+idol/gem/amber
 idol/engraving/house_mark_0
 idol/engraving/house_mark_1
 idol/engraving/house_mark_2
@@ -411,6 +433,7 @@ book/cloth/leather
 book/cloth/dreadvelvet
 book/setting/copper
 book/setting/bellbronze
+book/setting/iron
 book/setting/brass
 book/setting/silver
 book/setting/gold
@@ -450,6 +473,7 @@ instrument/frame/oak
 instrument/frame/brass
 instrument/setting/copper
 instrument/setting/bellbronze
+instrument/setting/iron
 instrument/setting/brass
 instrument/setting/silver
 instrument/setting/gold

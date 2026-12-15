@@ -15,17 +15,23 @@ import java.util.UUID;
  * minecart rails. A realm road ({@link Link#trunk}, Ian, 2026-12-03) joins two towns of one realm on the way to its
  * capital ({@code world/TownRealms}): it opens and is built whatever its length, and once a road it carries trade the
  * whole way. A link whose route crosses open sea ({@link Link#sea}, #1950) is a sea lane: no road or rails are laid
- * over the water, and boats carry it ({@link Kind#RIVER}) from the day both towns could lay a road, docks or no. This
- * class decides what gets built, how fast, and what it costs.
+ * over the water, and boats carry it ({@link Kind#RIVER}) from the day both towns could lay a road, docks or no. Two
+ * towns that each keep a quay (a cargo hoist at the water) send barges along their sea lane instead
+ * ({@link Kind#BARGE}; calls dashboard csea-2, 2026-12-14): far further, with several times the cargo. This class
+ * decides what gets built, how fast, and what it costs.
  */
 public final class Transport {
-    /** A kind of link, from worst to best. */
+    /**
+     * A kind of link, from worst to best. Barges come last so the kinds before them keep their ordinals (the economy
+     * database stores one); a barge and a train never contend, since barges run only over sea and trains never do.
+     */
     public enum Kind {
         //    tier            act feature            range  cargo/day loss   blocks/builder-day  materials per block
         TRAIL(Tier.HAMLET,    0, null,              384,   8,        0.15,  0,                  Map.of()),
         ROAD(Tier.VILLAGE,    0, null,              768,   32,       0.05,  24,                 Map.of("stone", 0.5)),
         RIVER(Tier.VILLAGE,   0, "dock",            1024,  48,       0.05,  0,                  Map.of()),
-        TRAIN(Tier.CITY,      5, "train_station",   4096,  256,      0.0,   12,                 Map.of("ingots", 0.25, "create_parts", 0.02));
+        TRAIN(Tier.CITY,      5, "train_station",   4096,  256,      0.0,   12,                 Map.of("ingots", 0.25, "create_parts", 0.02)),
+        BARGE(Tier.VILLAGE,   2, "quay",            3072,  160,      0.02,  0,                  Map.of());
 
         public final Tier minTier;
         public final int minAct;
@@ -207,10 +213,12 @@ public final class Transport {
 
     /**
      * Can the towns have this kind on this link? Over open sea only boats (#1950): no road or rails are laid over the
-     * water, and a sea lane needs no dock, since a boat puts in at any shore.
+     * water, and a sea lane needs no dock, since a boat puts in at any shore. Barges ply a sea lane between two quays,
+     * and nowhere else.
      */
     private static boolean allows(Link link, Ends ends, Kind k) {
-        if (!link.sea) return ends.allows(k);
+        if (!link.sea) return k != Kind.BARGE && ends.allows(k);
+        if (k == Kind.BARGE) return ends.allows(k);
         return k == Kind.RIVER && ends.grown(k);
     }
 

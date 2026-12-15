@@ -2,6 +2,10 @@
   "entity": "creeperoverhaul:mushroom_creeper",
   "kind": "monster",
   "act": 1,
+  "acts": [
+    1,
+    9
+  ],
   "level": 100,
   "habitat": [
     "#c:is_mushroom"

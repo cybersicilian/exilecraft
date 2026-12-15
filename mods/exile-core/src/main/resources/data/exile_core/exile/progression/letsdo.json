@@ -14420,11 +14420,8 @@
     },
     {
       "id": "lilis_pottery:kiln",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "lilis_pottery:lilis_pottery_table",

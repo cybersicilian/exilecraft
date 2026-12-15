@@ -134,7 +134,9 @@ public final class Ledger {
             case Revolted r -> holding(r.rebel(), x -> x.withLiege(r.newLiege(), 0, r.rate()));
             case SworeFealty f -> holding(f.vassal(), x -> x.withLiege(Optional.of(f.liege()), f.opinion(), f.rate()));
             case PactMade p -> pacts.put(p.pact(), p.pact());
-            case PactBroken p -> pacts.remove(new Pact(p.breaker(), p.other(), p.kind(), 0, false));
+            // By houses and kind, the pacts' key: a key built with the five-argument constructor has no payer,
+            // which a tribute must have, so it threw on every broken tribute (#3471).
+            case PactBroken p -> pacts.values().removeIf(x -> x.kind() == p.kind() && x.between(p.breaker(), p.other()));
             case WarDeclared w -> {
                 wars.put(w.war().id().v(), w.war());
                 bump(w.war().id().v());

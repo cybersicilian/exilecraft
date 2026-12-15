@@ -28,7 +28,7 @@ import java.util.Set;
  * cultures:
  * omens:
  * vary: w = x 3, c 1
- * vary: nsub 2 r = .
+ * vary: nsub 2 r = r .
  * vary: shuffle = c m
  * MAP
  * .....
@@ -66,7 +66,8 @@ public record SetPiece(
      * <ul>
      *   <li>{@link Kind#SUBST}: replace each occurrence of {@code glyph} with weighted {@code options}.</li>
      *   <li>{@link Kind#NSUBST}: replace up to {@code count} randomly chosen occurrences of {@code glyph} with
-     *       {@code options.get(0).to()}, leaving remaining occurrences (or replacing with {@code options.get(1)} if present).</li>
+     *       {@code options.get(0).to()}, leaving remaining occurrences (or replacing with {@code options.get(1)} if present).
+     *       Written {@code nsub <count> <glyph> = <chosen> [<rest>]}, the glyphs apart by spaces: no weights.</li>
      *   <li>{@link Kind#SHUFFLE}: randomly permute the glyphs listed in {@code pool} across the piece.</li>
      * </ul>
      */
@@ -297,7 +298,14 @@ public record SetPiece(
             if (parts.length < 3) throw new IllegalArgumentException("Bad nsub vary: " + spec);
             int count = Math.max(1, Integer.parseInt(parts[1]));
             char glyph = parts[2].charAt(0);
-            List<Option> opts = parseOptions(rhs);
+            // The n-of rule names glyphs, not weighted options: "nsub 2 r = r ." keeps two r and turns the rest to
+            // floor. Its right side is one or two glyphs apart by spaces (or commas), so it can't go through
+            // parseOptions, which reads a second token as a weight.
+            List<Option> opts = new ArrayList<>(2);
+            for (String tok : rhs.split("[\\s,]+")) {
+                if (!tok.isEmpty()) opts.add(new Option(tok.charAt(0), 1));
+            }
+            if (opts.isEmpty() || opts.size() > 2) throw new IllegalArgumentException("Bad nsub vary: " + spec);
             return new Variant(Variant.Kind.NSUBST, glyph, count, opts, "");
         }
         if (lhs.isEmpty()) throw new IllegalArgumentException("Bad subst vary: " + spec);

@@ -13,5 +13,6 @@
         "UNDERGROUND_ORES", "UNDERGROUND_DECORATION", "FLUID_SPRINGS", "VEGETAL_DECORATION", "TOP_LAYER_MODIFICATION"
       ]
     }
-  }
+  },
+  {"_comment": "Fossils and Archaeology Legacy's prehistoric world is its own dimension, in no overworld tag, and its biomes grow vanilla-wood trees (minecraft:tree features with vanilla and its own placers). Cancelled here in every stage; world_gen/default.json grows Dynamic Trees' vanilla woods in their place (#812; Ian, 14 Dec 2026).", "select": {"names": ["fossilslegacy:.*"]}, "cancellers": {"type": "tree", "namespaces": ["minecraft"], "stages": ["RAW_GENERATION", "LAKES", "LOCAL_MODIFICATIONS", "UNDERGROUND_STRUCTURES", "SURFACE_STRUCTURES", "STRONGHOLDS", "UNDERGROUND_ORES", "UNDERGROUND_DECORATION", "FLUID_SPRINGS", "VEGETAL_DECORATION", "TOP_LAYER_MODIFICATION"]}}
 ]

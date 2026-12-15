@@ -2,6 +2,7 @@
   "entity": "exile_frontier:tolling_bell",
   "kind": "monster",
   "act": 1,
+  "acts": [1, 9],
   "level": 80,
   "habitat": ["minecraft:overworld"],
   "drops": "exile_frontier:entities/tolling_bell",

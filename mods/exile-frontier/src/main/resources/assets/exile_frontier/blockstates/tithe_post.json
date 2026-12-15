@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "exile_frontier:block/tithe_post"
+    },
+    "lit=false": {
+      "model": "exile_frontier:block/tithe_post_dark"
+    }
+  }
+}

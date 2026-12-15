@@ -18,3 +18,15 @@ Done means a fresh-world survey reports the calibrated reference and ball, overa
 ## 2026-12-06 checkpoint
 
 No generation code was changed in this pass. `tools/game-slot/build.py :exile-wilderness:test` failed before Gradle started: the sandbox denies creation of `~/.cache/exile-build-slots/next/<checkout-id>`. That queue is outside this run's writable roots. Do not bypass the queue or the machine game slot. A fresh survey and export therefore remain unverified; run in an environment with access to the shared build queue and Gradle cache. The earlier BC2027 measurements remain historical evidence, not validation of a new implementation.
+
+## 2026-12-13: the acceptance target, and the estimator fix (agent default, Ian may overrule)
+
+The issue's first criterion (each ring within a few points of the flat map's) was overtaken by Ian's own later
+targets (2026-12-01: 65% land, the Wake mostly land, the Foundry on land), and the 2026-12-02 export meets two of the
+three (Wake 91% land, Foundry at Y 156) and reads 70% land for the third. So the target is his three, not the flat
+map's rings: the per-ring spread (10 to 37% sea) is accepted, and the orientation pick (step 2) and the ring
+adjustment (step 3) are not built. Step 1's known error is fixed in `SeaShare.share` (not compiled): it probes five
+heights up the column (the water's top and 12, 24, 44 and 76 over it) where it probed two, so caves under high ground
+no longer count as sea and the lift aims at the real 35%. To check on the next fresh world: the load line reads 35%
+sea, and an export reads 63 to 67% land by ball area with the Wake still mostly land.
+

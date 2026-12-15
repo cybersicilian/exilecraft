@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * deed and moves the player's ties.
  */
 class StoryEventsTest {
-    private static final long[] SEEDS = {7, 11, 2027, 3, 42};
+    private static final long[] SEEDS = {7, 11, 2027, 3, 42, 5, 8};
     private static final int YEARS = 120, SEASONS = 24, DAYS = 8;
     private static final UUID ME = UUID.fromString("00000000-0000-0000-0000-000000001698");
     private static final Map<Long, List<StoryWorld>> RUNS = new HashMap<>();

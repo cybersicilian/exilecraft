@@ -59,6 +59,25 @@ public final class PollutionData extends SavedData {
         setDirty();
     }
 
+    /**
+     * Takes up to {@code amount} of one compound out of a chunk's air (a grow room's crops taking carbon dioxide,
+     * #3120), leaving the other compounds as they were, so the air left is made of less of it. Returns what was taken.
+     */
+    public double take(long chunk, Compound c, double amount) {
+        Map<Long, Double> m = mix.get(c);
+        if (m == null || !(amount > 0)) return 0;
+        double has = Math.min(m.getOrDefault(chunk, 0.0), at(chunk));
+        double taken = Math.min(has, amount);
+        if (taken <= 0) return 0;
+        double left = m.get(chunk) - taken;
+        if (left <= 0) m.remove(chunk); else m.put(chunk, left);
+        if (m.isEmpty()) mix.remove(c);
+        double v = at(chunk) - taken;
+        if (v <= 0) air.remove(chunk); else air.put(chunk, v);
+        setDirty();
+        return taken;
+    }
+
     /** The live compound maps, read-only by contract: replace them with {@link #setMix}. */
     public Map<Compound, Map<Long, Double>> mix() { return mix; }
 

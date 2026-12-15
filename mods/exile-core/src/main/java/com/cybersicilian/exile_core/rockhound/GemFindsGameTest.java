@@ -16,7 +16,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -35,8 +34,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  *       at its depth, in its biome and ring, and its find is that gem's rough: the uncut gem at no less than its floor,
  *       or its rough or specimen item. A row whose gem, biome or rough this game lacks is reported and passed over
  *       (a mod missing from the test run), never silently.</li>
- *   <li>Baking: a pit and a built kiln fire an amethyst shard into citrine rough (the vanilla furnace is retired,
- *       #2409, so the kiln is the only heat).</li>
+ *   <li>Baking: a kiln fires an amethyst shard into citrine rough (the vanilla furnace is retired, #2409).</li>
  * </ul>
  * The biome can't be set under a GameTest structure, so a home's fit is asked of its row with that biome's holder;
  * the ring lookup is swapped for the row's ring while the find rolls, and put back.
@@ -100,16 +98,22 @@ public final class GemFindsGameTest {
         return Optional.of(level.getBiome(at));
     }
 
-    /** The kiln route (#3260): a pit and a built kiln both fire amethyst into citrine rough from its smelting recipe. */
+    /**
+     * The vanilla furnace is retired and never ticks ({@code RetiredFurnaceMixin}, #2409), so the bake is the kiln's:
+     * it fires any smelting recipe its rules don't send elsewhere ({@link KilnRecipes#firing}), in a pit as in a built
+     * kiln, and the amethyst recipe is neither metal work nor food.
+     */
     @GameTest(template = "empty", batch = "rockhound")
-    public static void kilnFiresAmethystIntoCitrine(GameTestHelper helper) {
+    public static void aKilnBakesAmethystIntoCitrine(GameTestHelper helper) {
+        ItemStack shard = new ItemStack(Items.AMETHYST_SHARD);
+        net.minecraft.resources.ResourceLocation citrine = BuiltInRegistries.ITEM.getKey(Specimens.ROUGH_CITRINE.get());
         for (boolean built : new boolean[] {false, true}) {
-            PotteryTables.Firing firing = KilnRecipes.firing(helper.getLevel(), new ItemStack(Items.AMETHYST_SHARD), built);
-            ResourceLocation want = BuiltInRegistries.ITEM.getKey(Specimens.ROUGH_CITRINE.get());
-            if (firing == null || !want.equals(firing.result())) {
-                helper.fail((built ? "a built kiln" : "a pit") + " fires amethyst into " + (firing == null ? "nothing" : firing.result()));
-                return;
-            }
+            String kiln = built ? "a built kiln" : "a pit kiln";
+            PotteryTables.Firing firing = KilnRecipes.firing(helper.getLevel(), shard, built);
+            helper.assertTrue(firing != null, kiln + " turns an amethyst shard away: "
+                    + KilnRecipes.refusal(helper.getLevel(), shard, built));
+            helper.assertTrue(firing.result().equals(citrine) && firing.count() == 1,
+                    kiln + " bakes an amethyst shard into " + firing.count() + " " + firing.result() + ", not one citrine rough");
         }
         helper.succeed();
     }
@@ -131,7 +135,7 @@ public final class GemFindsGameTest {
                     new Check("exile_core:gem/alexandrite_pebble", "exile_tinkers:chrysoberyl/alexandrite"),
                     new Check("exile_core:gem/kunzite_pebble", "exile_tinkers:single/kunzite"),
                     new Check("exile_core:gem/black_opal", "exile_tinkers:opal/black_opal"))) {
-                SpecimenTable.Row row = SpecimenTable.row(ResourceLocation.parse(c.id())).orElse(null);
+                SpecimenTable.Row row = SpecimenTable.row(net.minecraft.resources.ResourceLocation.parse(c.id())).orElse(null);
                 if (row == null) { helper.fail("missing specimen row " + c.id()); return; }
                 Optional<Block> host = BuiltInRegistries.BLOCK.getTag(row.in()).flatMap(t -> t.stream().findFirst()).map(Holder::value);
                 Optional<Holder<Biome>> biome = biome(level, at, row);

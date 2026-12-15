@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/pack_barrel_g1",
+  "textures": {
+    "boards": "exile_core:block/store/durian_boards",
+    "staves": "exile_core:block/store/durian_staves"
+  }
+}

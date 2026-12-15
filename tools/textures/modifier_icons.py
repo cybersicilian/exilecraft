@@ -6,7 +6,8 @@ wherever it lists a modifier (station, recipe pages, books), and a tool's toolti
     python3 tools/textures/modifier_icons.py --check          # exit 1 if any is stale, missing or drawn twice
     python3 tools/textures/modifier_icons.py --sheet out.png  # every icon at 6x, named
 
-The art is in modifier_icons_art.py and, for the traits, modifier_icons_traits*.py (one letter per material, ramps from
+A modifier may instead be drawn whole on a ChatGPT item sheet (item_drafts, cells exile_tinkers:gui/modifiers/<name>):
+item_drafts.py writes that sprite and this script only lists it in the table. The art is in modifier_icons_art.py and, for the traits, modifier_icons_traits*.py (one letter per material, ramps from
 palette.json); an icon with a ChatGPT draft (icon_drafts.py) takes its form and light from that. Shading is done here, by vanilla's rules: light from the top-left, and a 1 px outline in the darkest
 shade of the material it bounds. Every modifier named in our lang file must have art (--check fails until it does; a plain run writes the rest and
 lists it, and Tinkers shows its name meanwhile), and every drawing a modifier. A
@@ -107,10 +108,19 @@ def modifiers() -> set[str]:
     return {k.split(".")[2] for k in lang if k.startswith(f"modifier.{NS}.")}
 
 
+def drafted() -> set[str]:
+    """Modifiers drawn whole from a ChatGPT item sheet (item_drafts/sheets.json, cells exile_tinkers:gui/modifiers/<name>):
+    item_drafts.py writes their sprites, so here they only join the table. A letter drawing in ICONS still wins."""
+    sheets = json.loads((ROOT / "tools/textures/item_drafts/sheets.json").read_text())
+    prefix = f"{NS}:gui/modifiers/"
+    return {n[len(prefix):] for s in sheets.values() for c in s["cells"] for n in c
+            if n.startswith(prefix) and "/" not in n[len(prefix):]} - set(ICONS)
+
+
 def outputs() -> dict[Path, bytes]:
     out = {SPRITES / f"{k}.png": png(draw(v, k)) for k, v in ICONS.items()}
     out |= {SPRITES / f"trait/{k}.png": png(draw(v, k)) for k, v in TRAITS.items()}
-    table = {f"{NS}:{k}": f"{NS}:gui/modifiers/{k}" for k in ICONS}
+    table = {f"{NS}:{k}": f"{NS}:gui/modifiers/{k}" for k in [*ICONS, *sorted(drafted())]}
     table |= {f"tconstruct:{k}": f"{NS}:gui/modifiers/trait/{k}" for k in TRAITS}
     table |= {f"tconstruct:{k}": v for k, v in SAME.items()}
     out[TABLE] = (json.dumps(table, indent=2) + "\n").encode()
@@ -119,8 +129,9 @@ def outputs() -> dict[Path, bytes]:
 
 def problems() -> list[str]:
     named, found = modifiers(), []
-    found += [f"{k}: no icon" for k in sorted(named - set(ICONS))]
-    found += [f"{k}: drawn, but no modifier has that name" for k in sorted(set(ICONS) - named)]
+    whole = drafted()
+    found += [f"{k}: no icon" for k in sorted(named - set(ICONS) - whole)]
+    found += [f"{k}: drawn, but no modifier has that name" for k in sorted((set(ICONS) | whole) - named)]
     seen: dict[bytes, str] = {}
     for k, v in (ICONS | TRAITS).items():
         pixels = draw(v, k).tobytes()
@@ -159,7 +170,9 @@ def main() -> int:
         return 0
     if args.check:
         bad += [f"{p.relative_to(ROOT)}: stale" for p, b in out.items() if not p.exists() or p.read_bytes() != b]
-        bad += [f"{p.relative_to(ROOT)}: nothing draws it" for p in sorted(SPRITES.rglob("*.png")) if p not in out]
+        whole = {SPRITES / f"{k}.png" for k in drafted()}
+        bad += [f"{p.relative_to(ROOT)}: not drawn yet (item_drafts.py)" for p in sorted(whole) if not p.exists()]
+        bad += [f"{p.relative_to(ROOT)}: nothing draws it" for p in sorted(SPRITES.rglob("*.png")) if p not in out and p not in whole]
     elif not [b for b in bad if not b.endswith(": no icon")]:   # a modifier with no art yet shows as its name
         for p, b in out.items():
             p.parent.mkdir(parents=True, exist_ok=True)

@@ -383,13 +383,29 @@
         }
       ]
     },
+    "tuning_bell": {
+      "pillar": "fight",
+      "parent": "echo_shards",
+      "frame": "goal",
+      "icon": "exile_frontier:sculk_tuning_bell",
+      "title": "The Sculk Tuning Bell",
+      "description": "At the engineering bench, cast a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:sculk_tuning_bell",
+          "say": "A Sculk Tuning Bell"
+        }
+      ],
+      "required": false
+    },
     "warden_falls": {
       "pillar": "fight",
       "parent": "deep_dark",
       "frame": "challenge",
       "icon": "minecraft:sculk_shrieker",
       "title": "The Warden",
-      "description": "Shriekers in the Deep Dark call the Warden. It is blind and tracks you by sound and heartbeat, and can't be outrun in its halls. Kill it.",
+      "description": "Set the Sculk Tuning Bell at the heart of an ancient city and ring it. The Warden comes up blind and hunts by sound, so go quiet or throw it a louder noise. Kill it.",
       "criteria": [
         {
           "kind": "kill",
@@ -402,6 +418,7 @@
         "gimbal",
         "deep_dark",
         "echo_shards",
+        "tuning_bell",
         "soundproof",
         "eldritch",
         "echo_shelf",
@@ -541,6 +558,38 @@
       ],
       "frame": "challenge",
       "required": false
+    },
+    "long_toll": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:bell",
+      "title": "The Long Toll",
+      "description": "Ring a toll loud enough at a town at night and what the Hollow Star sends still answers, in waves that climb while the toll lasts. Live through the night you called.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:long_toll",
+          "say": "Live through the Long Toll"
+        }
+      ]
+    },
+    "the_hush": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:sculk_sensor",
+      "title": "The Hush",
+      "description": "After the Warden falls, blind Otherside listeners march on the loudest machine or bell in town. Quiet the works or lure them into a killing ground.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:the_hush",
+          "say": "Repel the Hush"
+        }
+      ]
     },
     "route_cinderite": {
       "pillar": "fight",
@@ -920,24 +969,21 @@
       "parent": "route_echo"
     },
     "route_bell": {
-      "pillar": "make",
+      "pillar": "fight",
       "required": true,
-      "icon": "minecraft:map",
+      "icon": "exile_frontier:sculk_tuning_bell",
       "title": "The Sculk Tuning Bell",
       "frame": "task",
-      "description": "Core step 24 of 27, not in the pack yet: Sculk Tuning Bell (#2292).",
+      "description": "Core step 24 of 27. Any one way does it: The Sculk Tuning Bell (The Warden).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:warden/root",
-          "say": "Not in the pack yet"
+          "match": "exile_frontier:warden/tuning_bell",
+          "say": "Any way: The Sculk Tuning Bell"
         }
       ],
-      "exists": [
-        "exile_core:route_6_bell_pending"
-      ],
+      "parent": "route_echo",
       "after": [
-        "route_echo",
         "route_radar"
       ]
     },
@@ -955,9 +1001,7 @@
           "say": "Any way: The Warden"
         }
       ],
-      "after": [
-        "route_bell"
-      ]
+      "parent": "route_bell"
     },
     "route_far_zones": {
       "pillar": "fight",
@@ -993,38 +1037,6 @@
         }
       ],
       "parent": "route_warden"
-    },
-    "long_toll": {
-      "pillar": "fight",
-      "frame": "challenge",
-      "required": false,
-      "icon": "minecraft:bell",
-      "title": "The Long Toll",
-      "description": "Ring a toll loud enough at a town at night and what the Hollow Star sends still answers, in waves that climb while the toll lasts. Live through the night you called.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:event_survived",
-          "match": "exile_legends:long_toll",
-          "say": "Live through the Long Toll"
-        }
-      ]
-    },
-    "the_hush": {
-      "pillar": "fight",
-      "frame": "challenge",
-      "required": false,
-      "icon": "minecraft:sculk_sensor",
-      "title": "The Hush",
-      "description": "After the Warden falls, blind Otherside listeners march on the loudest machine or bell in town. Quiet the works or lure them into a killing ground.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:event_survived",
-          "match": "exile_legends:the_hush",
-          "say": "Repel the Hush"
-        }
-      ]
     }
   }
 }

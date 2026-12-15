@@ -75,6 +75,15 @@ public final class WildBlocks {
     public static final DeferredBlock<Block> SALT_CRUST = block("salt_crust",
             () -> new Block(copy(Blocks.SAND).strength(0.5F)));
 
+    /**
+     * The Selenite Caves' standing crystal (#3383): giant gypsum, soft enough for any pickaxe. Mined for
+     * {@link #GYPSUM} (Silk Touch keeps the crystal); gypsum burns to plaster in the pit kiln.
+     */
+    public static final DeferredBlock<Block> SELENITE_CRYSTAL = block("selenite_crystal",
+            () -> new Block(copy(Blocks.CALCITE).strength(0.8F).lightLevel(s -> 3)));
+    /** Gypsum, broken from selenite crystal: burned in the pit kiln to plaster (exile/kiln_firing/plaster.json). */
+    public static final DeferredItem<Item> GYPSUM = ITEMS.registerSimpleItem("gypsum");
+
     /** Running water: plain water that keeps its stream's heading, laid by the drainage carving (no item, no drops). */
     public static final DeferredBlock<StreamWaterBlock> STREAM_WATER = BLOCKS.register("stream_water",
             () -> new StreamWaterBlock(copy(Blocks.WATER).noLootTable()));

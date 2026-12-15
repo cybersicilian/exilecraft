@@ -1,0 +1,88 @@
+{
+  "_comment": "Mielon's The Sift's two willows as Dynamic Trees (#812, #2879; Ian, 14 Dec 2026: dynamic trees EVERYWHERE). The ash willow of the coral forest and meadow and the overgrown willow of the overgrown forest, clearing and ichor peaks, on the Sift's own ground (the soils below). Their static trees are the mod's own feature types, removed by data/exile_core/neoforge/biome_modifier/remove_static_trees/the_sift.json; world generation in trees/exile_core/world_gen/default.json. The foliage needs no light (the Sift's sky is dim). The hanging willow vines of the static trees are lost with them. The cave willow (the_sift:cave_willow) stays static: it grows on cave floors and ceilings, where no populator reaches (as Alex's Caves' trees). Numbers from Dynamic Trees' swamp oak; tune in playtest (rule 10).",
+  "families": {
+    "ash_willow": {
+      "mod": "the_sift",
+      "log": "the_sift:ash_willow_log",
+      "stripped_log": "the_sift:stripped_ash_willow_log",
+      "name": "Ash Willow"
+    },
+    "overgrown_willow": {
+      "mod": "the_sift",
+      "log": "the_sift:overgrown_willow_log",
+      "stripped_log": "the_sift:stripped_overgrown_willow_log",
+      "name": "Overgrown Willow"
+    }
+  },
+  "leaves": {
+    "ash_willow": {
+      "primitive": "the_sift:ash_willow_foliage",
+      "extra": {
+        "light_requirement": 0,
+        "smother": 5
+      }
+    },
+    "overgrown_willow": {
+      "primitive": "the_sift:overgrown_willow_foliage",
+      "extra": {
+        "light_requirement": 0,
+        "smother": 5
+      }
+    }
+  },
+  "species": {
+    "ash_willow": {
+      "family": "ash_willow",
+      "leaves": "ash_willow",
+      "sapling": "the_sift:ash_willow_sapling",
+      "name": "Ash Willow",
+      "seed_name": "Ash Willow Catkin",
+      "jo_codes": "dynamictrees:swamp_oak",
+      "extra": {
+        "tapering": 0.3,
+        "signal_energy": 12.0,
+        "up_probability": 1,
+        "lowest_branch_height": 3,
+        "growth_rate": 0.8,
+        "climate_tolerance": 1.0
+      }
+    },
+    "overgrown_willow": {
+      "family": "overgrown_willow",
+      "leaves": "overgrown_willow",
+      "sapling": "the_sift:overgrown_willow_sapling",
+      "name": "Overgrown Willow",
+      "seed_name": "Overgrown Willow Catkin",
+      "jo_codes": "dynamictrees:swamp_oak",
+      "extra": {
+        "tapering": 0.3,
+        "signal_energy": 14.0,
+        "up_probability": 2,
+        "lowest_branch_height": 3,
+        "growth_rate": 0.8,
+        "climate_tolerance": 1.0
+      }
+    }
+  },
+  "soils": {
+    "sift_coral_growth": {
+      "primitive": "the_sift:coral_growth"
+    },
+    "sift_bright_coral_growth": {
+      "primitive": "the_sift:bright_coral_growth"
+    },
+    "sift_coral_soil": {
+      "primitive": "the_sift:coral_soil"
+    },
+    "siftslate_growth": {
+      "primitive": "the_sift:siftslate_growth"
+    },
+    "healthy_sculk": {
+      "primitive": "the_sift:healthy_sculk"
+    },
+    "dry_healthy_sculk": {
+      "primitive": "the_sift:dry_healthy_sculk"
+    }
+  },
+  "files": {}
+}

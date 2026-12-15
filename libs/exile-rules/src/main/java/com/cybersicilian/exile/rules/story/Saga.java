@@ -44,14 +44,27 @@ public record Saga(Kind kind, Lead lead, List<Beat> beats) {
 
     /** The world's saga: the weightiest conflict, older ones first among equals, with a thread long enough to tell. */
     public static Optional<Saga> of(StoryWorld w, Director.Config cfg) {
+        return among(Hooks.find(w, cfg), w, cfg);
+    }
+
+    /** The saga among leads the hooks already found, in the order they found them. */
+    static Optional<Saga> among(List<Lead> leads, StoryWorld w, Director.Config cfg) {
         List<Lead> found = new ArrayList<>();
-        for (Lead l : Hooks.find(w, cfg)) if (kind(l).isPresent()) found.add(l);
+        for (Lead l : leads) if (kind(l).isPresent()) found.add(l);
         found.sort(Comparator.comparingInt((Lead l) -> -score(l, w)).thenComparing(Lead::subject));
         for (Lead l : found) {
             Optional<Saga> s = thread(l, kind(l).orElseThrow(), w, cfg);
             if (s.isPresent()) return s;
         }
         return Optional.empty();
+    }
+
+    /**
+     * The tenor the saga leads with (docs/quest-script.md § Variety, V5): the first its conflict's first shape can be
+     * told in. Empty when its facts allow no tenor at all.
+     */
+    public Optional<Tenor> tenor(StoryWorld w) {
+        return lead.shapes().stream().findFirst().flatMap(sh -> Tellings.tenors(lead, sh, w).stream().findFirst());
     }
 
     private static Optional<Kind> kind(Lead l) {

@@ -1,10 +1,9 @@
 package com.cybersicilian.exile_frontier.boss.dreadlich;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -64,7 +63,7 @@ final class ShallowDead {
     private void climbOut(ServerLevel level, GraveSet graves, int grave) {
         Skeleton dead = EntityType.SKELETON.create(level);
         if (dead == null) return;
-        Vec3 at = graves.at(grave);
+        Vec3 at = graves.beside(grave); // out of the mouth and onto the floor beside it
         dead.moveTo(at.x, at.y, at.z, lich.getRandom().nextFloat() * 360.0F, 0.0F);
         dead.finalizeSpawn(level, level.getCurrentDifficultyAt(dead.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
         dead.getPersistentData().putInt(GRAVE, grave);
@@ -74,7 +73,7 @@ final class ShallowDead {
         if (near != null && !near.isCreative() && !near.isSpectator()) dead.setTarget(near);
         level.addFreshEntity(dead);
         level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), at.x, at.y + 0.3, at.z, 16, 0.4, 0.3, 0.4, 0.04);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.SKELETON_AMBIENT, SoundSource.HOSTILE, 1.5F, 0.6F);
+        BossSound.play(level, at, "entity.dread_lich.shallow", 1.5F, 1.0F);
     }
 
     /** A lid shut: its dead are drawn back in. */

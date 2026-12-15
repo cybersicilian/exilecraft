@@ -45,10 +45,26 @@
       "name": "Wild Camp",
       "nodes": [
         {
+          "id": "lean_to",
+          "name": "Lean-To",
+          "text": "prop branches against a tree for a shelter that counts as a roof",
+          "level": 5,
+          "needs": "branches",
+          "how": "Use branches on a tree trunk."
+        },
+        {
+          "id": "fire_reflector",
+          "name": "Fire Reflector",
+          "text": "stack logs behind a campfire and all its warmth comes your way",
+          "level": 10,
+          "needs": "logs",
+          "how": "Place two logs upright behind a campfire."
+        },
+        {
           "id": "bear_bag",
           "name": "Bear Bag",
           "text": "food hung from a tree at camp can't be raided by animals",
-          "level": 5,
+          "level": 15,
           "needs": "food and a tree at camp",
           "how": "Hang food from a tree at your camp; animals cannot raid it."
         },

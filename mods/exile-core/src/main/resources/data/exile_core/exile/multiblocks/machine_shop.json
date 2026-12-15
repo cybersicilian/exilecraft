@@ -1,0 +1,62 @@
+{
+  "_comment": "The machine shop (#2337; docs/progression/processing-ladders.md, metal stock): the stock ladder's factory rung, Act 4, on electricity. Its verb: plan the parts. In a row on a stone frame (F): a bar rack of two bench vises (B), the crank drawing bench as the lathe (S, the controller) and two parts bins (T). A copper block behind the lathe (E) is the power part: any FE wire or connector feeds it. The frame in front of the lathe (P) is the control part: its plate shows rack, bins and charge, and opens the panel (Plan: plates, rods, wire, screws, kit). What it cuts is each metal's own press and rolling-mill recipes and the filing rung's screws, shared by the plan (stock/Machining). At its laser grade (an upgrade of properties.machine_shop.laser_act or later counting on it) the rack takes plates and metal rods too. Formed with any hammer. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "controller": "S",
+  "layers": [
+    [
+      "  E  ",
+      "BBSTT",
+      "FFPFF"
+    ]
+  ],
+  "keys": {
+    "E": [
+      "minecraft:copper_block",
+      "#c:storage_blocks/copper"
+    ],
+    "S": [
+      "exile_core:drawing_bench"
+    ],
+    "B": [
+      "exile_core:bench_vise"
+    ],
+    "T": [
+      "minecraft:barrel",
+      "minecraft:crafting_table"
+    ],
+    "F": [
+      "minecraft:polished_andesite",
+      "create:andesite_casing"
+    ],
+    "P": [
+      "minecraft:polished_andesite",
+      "create:andesite_casing"
+    ]
+  },
+  "form": {
+    "model": "exile_core:formed/machine_shop",
+    "body": {"scale": 1.6667, "at": [8, 8, 8]},
+    "signature": {"part": "chuck", "model": "exile_core:formed/machine_shop_chuck", "pivot": [6, 12, 8], "axis": "x", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/machine_shop_stock", "when": ["working"]}],
+    "parts": {
+      "S": "lathe",
+      "B": "rack",
+      "T": "bins",
+      "F": "frame",
+      "P": "plate",
+      "E": "power"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 4
+  },
+  "properties": {
+    "machine_shop": {
+      "laser_act": 7
+    }
+  }
+}

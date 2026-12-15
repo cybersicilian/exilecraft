@@ -51,6 +51,9 @@ def check_icon(where, icon, known, problems, warnings, exists=()):
     if icon and known.block_only(icon):
         problems.append(f"{where}: {icon} is a block with no item; NeoForge would load the node with no display, "
                         "hidden from the tree and the Wayfinder")
+    elif icon and known.no_item(icon):
+        problems.append(f"{where}: {icon} is ours and has no item model (a formed machine's id is not an item); "
+                        "NeoForge would load the node with no display")
     elif icon and known.tree_seed(icon) and icon not in exists:
         problems.append(f"{where}: {icon} is a Dynamic Trees seed; give the node `exists` on it, or it loads with no "
                         "display where Dynamic Trees is missing")

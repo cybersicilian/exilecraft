@@ -314,7 +314,7 @@
       "after": [
         "exile_frontier:tolling_ring/root"
       ],
-      "icon": "exile_core:pickling_crock",
+      "icon": "exile_core:crock",
       "title": "Pickling",
       "description": "Pour vinegar into an empty crock, fill it with produce and lid it. Three days later the batch comes out pickled: it keeps six times as long, safe raw.",
       "criteria": [

@@ -42,10 +42,26 @@
       "name": "Larder",
       "nodes": [
         {
+          "id": "hang_to_dry",
+          "name": "Hang to Dry",
+          "text": "hang herbs and peppers from a beam and they dry by themselves",
+          "level": 5,
+          "needs": "string",
+          "how": "Use herbs on the underside of a block."
+        },
+        {
+          "id": "pot_in_fat",
+          "name": "Pot in Fat",
+          "text": "seal cooked meat under fat in a crock",
+          "level": 10,
+          "needs": "a crock, cooked meat and fat",
+          "how": "Put cooked meat in a crock and pour fat over it."
+        },
+        {
           "id": "brine",
           "name": "Brine",
           "text": "a pail of salt water cures fish as they sit in it",
-          "level": 5,
+          "level": 15,
           "needs": "a pail of salt water",
           "how": "Put fish in a pail of salt water to cure them."
         },

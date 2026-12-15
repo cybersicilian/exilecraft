@@ -80,14 +80,31 @@ public class StorageBoxBlock extends BaseEntityBlock {
     /** The most one slot holds (the item's own stack size still caps it). */
     public int perSlot() { return net.minecraft.world.item.Item.ABSOLUTE_MAX_STACK_SIZE; }
 
-    /** Slots that take items. */
+    /** Slots that take items at Plain, the grade of an unmarked container. */
     public int slots() { return slots; }
+
+    /**
+     * Whether this is a graded item store (#3436): any box that takes what the items-only rule allows. Racks, shelves and
+     * ammo stores hold their places, not a grade.
+     */
+    public boolean graded() { return holds == null && !shown(); }
+
+    /** Slots each grade adds (StorageGrade): 2 for a chest-sized store of nine or more, 1 for the small ones. */
+    public int step() { return slots >= 9 ? 2 : 1; }
+
+    /** The base slots, at Rough, so Plain is {@link #slots()}. */
+    public int base() { return graded() ? Math.max(1, slots - step()) : slots; }
+
+    /** Slots that take items at {@code grade}. */
+    public int slots(com.cybersicilian.exile.rules.forging.ForgeQuality grade) {
+        return graded() ? StorageGrade.slots(base(), step(), grade) : slots;
+    }
 
     /** Whether breaking it keeps the contents inside the item. */
     public boolean carried() { return carried; }
 
-    /** Rows of nine slots. */
-    public int rows() { return rows; }
+    /** Rows of nine slots: enough for a Masterwork's slots when graded. */
+    public int rows() { return graded() ? Math.max(rows, (StorageGrade.most(base(), step()) + 8) / 9) : rows; }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
@@ -127,7 +144,7 @@ public class StorageBoxBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock())) {
             if (level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box) {
-                if (!carried) Containers.dropContents(level, pos, box);
+                if (!box.carried()) Containers.dropContents(level, pos, box);
                 box.overflow().forEach(stack -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack));
                 level.updateNeighbourForOutputSignal(pos, this);
             }
@@ -146,7 +163,9 @@ public class StorageBoxBlock extends BaseEntityBlock {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
-        lines.add(Component.translatable("exile_core.storage.slots", slots).withStyle(ChatFormatting.GRAY));
+        com.cybersicilian.exile.rules.forging.ForgeQuality grade = StorageGrade.of(stack);
+        lines.add(Component.translatable("exile_core.storage.slots", slots(grade)).withStyle(ChatFormatting.GRAY));
+        if (graded()) StorageGrade.describe(grade, lines);
         if (holds != null) lines.add(Component.translatable("exile_core.storage.holds." + holds.location().getPath().replace('/', '.'))
                 .withStyle(ChatFormatting.GRAY));
         if (carried) lines.add(Component.translatable("exile_core.storage.carried").withStyle(ChatFormatting.GRAY));

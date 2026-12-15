@@ -46,7 +46,7 @@ class OrderBeatsTest {
     private static List<Questline> crises(StoryWorld w, long seed) {
         Director.Config d = Director.Config.defaults();
         Director.Config none = new Director.Config(d.maxQuestlines(), d.perHouse(), d.perArchetype(), 0,
-                d.memoryYears(), d.bargainers(), d.ringActs(), d.tieWeight());
+                d.memoryYears(), d.bargainers(), d.ringActs(), d.tieWeight(), d.sagaLeads());
         Director.Plan p = Director.plan(w, none, Choices.seeded(seed));
         Set<HouseId> seen = new HashSet<>();
         List<Questline> out = new ArrayList<>();

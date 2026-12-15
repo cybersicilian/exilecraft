@@ -41,10 +41,26 @@
       "name": "Bookworm",
       "nodes": [
         {
+          "id": "flick_through",
+          "name": "Flick Through",
+          "text": "flick through a book and learn what it is about without reading it",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use a book."
+        },
+        {
+          "id": "read_upside_down",
+          "name": "Read Upside Down",
+          "text": "read a book or paper that someone else is holding, from across the table",
+          "level": 10,
+          "needs": "",
+          "how": "Look at a book or paper in another's hand."
+        },
+        {
           "id": "bookmark",
           "name": "Bookmark",
           "text": "mark a page and the book opens there",
-          "level": 5,
+          "level": 15,
           "needs": "a written book",
           "how": "Close a book you hold on a page: it opens there next time."
         },

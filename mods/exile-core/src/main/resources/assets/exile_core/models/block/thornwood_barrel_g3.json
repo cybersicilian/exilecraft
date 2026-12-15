@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/pack_barrel_g3",
+  "textures": {
+    "boards": "exile_core:block/store/thornwood_boards",
+    "staves": "exile_core:block/store/thornwood_staves",
+    "fit": "minecraft:block/iron_block"
+  }
+}

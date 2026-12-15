@@ -268,7 +268,7 @@ history.
 ## Hooks (each can become an issue)
 
 1. **Chemist's Chart (#34).**
-   - What: a Core wall chart replaces `chemlib:periodic_table`. It shows the 32 kept elements, and the 35 compounds as
+   - What: a Core wall chart replaces `chemlib:periodic_table`. It shows the 32 kept elements, and the 34 compounds as
      formula tooltips.
    - Why: ChemLib's 800 items are hidden. The Chart is the one place chemistry is read.
    - Where: exile_core client and items. The element list is in this file (Act ladder) and in `ledger/materials.csv`

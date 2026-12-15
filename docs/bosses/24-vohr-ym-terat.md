@@ -314,7 +314,9 @@ None. Her shadow is the pressure; the stage and its lights are the group's tool.
   walks: once a reap lands, each lane that took someone stays on the floor for 100 ticks as a hazard, inked, cutting
   whoever stands in it each second for a third of the reap's weight (about 10% of an on-band player's health;
   `VohrAttacks.walk`). Dissonant-only modifier: *Encore* (Exile Tinkers): a hit that would kill you is taken by your
-  shadow instead, once a minute (not built).
+  shadow instead, once a minute (built 2026-12-13, not compiled: `exile_tinkers:encore`, an armour upgrade set from
+  its modifier crystal; her first Dissonant kill pays the crystal and a repeat pays it one time in five; a death nobody
+  dealt that goes through invulnerability, the void or `/kill`, is not taken).
 - **Hollow: she learns your light (built 2026-12-09).** After her first Unpaid, she snuffs the key light (breaks it, as
   lights out does) at the start of every reap's tell, so the group must have a second light ready, or carry one: a
   light held in hand is beyond her (`VohrShadow.snuffKey`). The arena seals (#183).
@@ -327,7 +329,7 @@ None. Her shadow is the pressure; the stage and its lights are the group's tool.
   unseen for 3 seconds (out of every hostile's sight) deals +25%. Placeholder until the materials pass gives it a row.
 - **Trophy part:** *the Harlequin's mask*, a Tinkers helmet plating with her mask's look; one per world, to the
   top-damage player.
-- **Gems and coins:** one epic Apotheosis gem per player present; 120-180 silver each.
+- **Gems and beads:** one epic Apotheosis gem per player present; 120-180 topaz beads' worth each, named in the table as 1 sapphire bead and 20-80 topaz beads (the fewest beads; Ian, 2026-12-13). Built, not compiled (#3487): `entities/vohr_ym_terat.json` rolls both once per fighter, first kill and repeat alike.
 - As built (slice 1): her loot table drops gold nuggets and the obol until the materials land.
 
 ## Sound
@@ -382,9 +384,14 @@ breaking), `hit` and `part_break` (porcelain struck and breaking). `lights_out` 
 GameTests `vohrShadowFallsFromTheLight`, `vohrUnpaidStaggers`, `vohrGreatReapSparesTheLit` in `VohrGameTest`
 (batches `vohr_shadow`, `vohr_unpaid`, `vohr_great_reap`).
 
+**Slice 3 (written 2026-12-13, #2069, not compiled or run):** the Curtain Call finisher (`VohrFinisher`,
+`VohrYmTeratEntity.curtain`; docs/bosses/finishers.md); the knee and floor strikes' effects (`kneel_strike`,
+`prone_strike` in `vohr_ym_terat.effects.json`, baked); the Encore modifier and her Dissonant loot pools; her relic,
+the Footlight lock (docs/gun-forms.md).
+
 **To build:** the Masque Stage and the obol's place at the Vigil (#2068); her own sounds and theme B23 (#2070); the
-obol's sprite (#2071); the clips' last limb crossings (#2161); the Curtain Call finisher, her relic, the kneel strike's
-effects and a client check of the whole fight (#2069). The fallen crawl was solved and checked offline only
+obol's sprite (#2071); the clips' last limb crossings (#2161); her own finisher clips (she borrows `pierce`,
+`shadow_reap` and `unpaid`), Encore's modifier icon, and a client check of the whole fight. The fallen crawl was solved and checked offline only
 (`gait.py vohr_ym_terat`: nothing under the floor, both fists on the haft); it wants a look in game.
 
 **Shared:** `VohrShadow`'s key-light search is general ("where does the brightest light near X come from"); if a
@@ -392,8 +399,11 @@ second boss reads light, move it to `boss/`.
 
 ## Open questions
 
+Questions 1 and 2 take (a) by agent default (2026-12-13, DESIGN-CALLS § needs-ian sweep, call 8; Ian may overrule):
+an Act 9 side boss, her stage on the Vigil's shore. The stage is still to build (#2068).
+
 1. **Placement.** (a) An Act 9 side boss on the crossing to the Vigil (as written), (b) a main rung, (c) an
    Afterlight boss after the Cannon fires, when the Vigil's dead have gone up and she has no one left to dance down.
 2. **Is the Vigil a fight?** The Vigil's acolytes never fight (by Ian's card). She stands on the shore outside it, on
    her own stage. (a) The shore, as written, (b) inside the Vigil after all, (c) somewhere unrelated to the Vigil.
-3. **The material:** (a) Masque gold with *Persona* (as written), (b) no material: the mask trophy and coins only.
+3. **The material:** (a) Masque gold with *Persona* (as written), (b) no material: the mask trophy and beads only.

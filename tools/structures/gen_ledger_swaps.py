@@ -47,6 +47,21 @@ WRONG_IN_PLACE = {
     'naturalist:knapsack_filled': 'a knapsack holds its contents, as a sack does',
     'twilightforest:uncrafting_table': 'a crushing wheel is a machine part, not a table',
 }
+# A structure's store stays vanilla in the template (#3437): world/rewrite/LootHolds turns a vanilla chest or barrel
+# into a find (its loot table and items ride the vanilla block entity) and judges a trapped chest by its trap. So the
+# retired vanilla stores are not swapped, and a row that names the pack's chest or barrel swaps to the vanilla one.
+STORES = ['minecraft:chest', 'minecraft:trapped_chest', 'minecraft:barrel']
+
+
+def in_structures(block, target):
+    """The block a structure gets for `target`: the vanilla store where the ledger names the pack's (#3437)."""
+    if re.fullmatch(r'exile_core:[a-z0-9_]+_chest', target):
+        return 'minecraft:trapped_chest' if 'trapped' in block else 'minecraft:chest'
+    if re.fullmatch(r'exile_core:[a-z0-9_]+_barrel', target):
+        return 'minecraft:barrel'
+    return target
+
+
 CURATED = [
     'minecraft:crafting_table', 'minecraft:furnace', 'minecraft:blast_furnace', 'minecraft:brewing_stand',
     'quark:*_furnace',
@@ -92,7 +107,10 @@ def swaps(repo, ids):
             if not ID.match(src) or src.startswith(('mechanic:', 'recipe:')):
                 continue
             for block, target in expand(src, to, ids):
-                if block == target or target not in ids:
+                if target not in ids or block in STORES:
+                    continue
+                target = in_structures(block, target)
+                if block == target:
                     continue
                 if block in WRONG_IN_PLACE or any(fnmatch.fnmatch(block, d) for d in DENY + CURATED):
                     continue

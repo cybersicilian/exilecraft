@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed daylight breeder's tritium: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/glowing_seam", "t0": "exile_core:formed/star/glowing_seam"},
+  "elements": [
+    {"from": [6.0, -2.0, 15.75], "to": [10.0, 6.0, 16.25], "faces": {"north": {"uv": [6.0, 4.0, 10.0, 12.0], "texture": "#t0"}, "south": {"uv": [6.0, 4.0, 10.0, 12.0], "texture": "#t0"}, "west": {"uv": [0.0, 4.0, 0.5, 12.0], "texture": "#t0"}, "east": {"uv": [0.0, 4.0, 0.5, 12.0], "texture": "#t0"}, "down": {"uv": [6.0, 0.0, 10.0, 0.5], "texture": "#t0"}, "up": {"uv": [6.0, 0.0, 10.0, 0.5], "texture": "#t0"}}}
+  ]
+}

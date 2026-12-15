@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.dreadlich;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.GroundArc;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
@@ -11,8 +12,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -107,8 +106,7 @@ final class DreadLichAttacks {
         lich.act(Act.SKULL_WINDUP);
         lich.windUp(DreadLichRig.SKULL_TELL, null, () -> {
             if (target.isAlive()) ColdSkull.loose(level, lich, lich.lanternAt(), target);
-            level.playSound(null, lich.getX(), lich.getY() + 4.0, lich.getZ(), SoundEvents.WITHER_SHOOT,
-                    SoundSource.HOSTILE, 1.0F, 1.4F);
+            BossSound.play(level, lich.lanternAt(), "entity.dread_lich.skull", 2.0F, 1.0F);
         });
         return true;
     }
@@ -121,6 +119,7 @@ final class DreadLichAttacks {
         Vec3 centre = lich.position();
         GroundArc fan = new GroundArc(centre, lich.getYRot(), 0.5, CHILL_REACH, CHILL_HALF, DreadLichRig.fx(DreadLichRig.P_WISP));
         lich.act(Act.CHILL);
+        BossSound.play(level, lich.position(), "entity.dread_lich.chill", 2.5F, 1.0F);
         lich.windUp(DreadLichRig.CHILL_TELL, fan, () -> {
             for (Player p : lich.players(CHILL_REACH + 1.0)) {
                 if (!fan.contains(p.position()) || !lich.clearTo(p)) continue;
@@ -151,7 +150,7 @@ final class DreadLichAttacks {
             for (GroundMark m : marks) {
                 level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), m.at().x, m.at().y + 2.5, m.at().z, 30,
                         OSSUARY_RADIUS * 0.4, 1.2, OSSUARY_RADIUS * 0.4, 0.05);
-                level.playSound(null, m.at().x, m.at().y, m.at().z, SoundEvents.BONE_BLOCK_BREAK, SoundSource.HOSTILE, 2.0F, 0.6F);
+                BossSound.play(level, m.at(), "entity.dread_lich.ossuary", 2.0F, 1.0F);
                 for (Player p : lich.players(DreadLichEntity.PRESENT)) {
                     if (p.position().distanceToSqr(m.at()) <= OSSUARY_RADIUS * OSSUARY_RADIUS) {
                         lich.strike(p, Blow.OSSUARY, OSSUARY, Vec3.ZERO, 0.0);
@@ -167,8 +166,7 @@ final class DreadLichAttacks {
     private boolean raiseTheShallow(ServerLevel level) {
         if (!lich.director().admit(null, now(), DreadLichRig.RAISE_TELL)) return false;
         lich.act(Act.RAISE);
-        level.playSound(null, lich.getX(), lich.getY() + 4.0, lich.getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE,
-                2.0F, 0.6F);
+        BossSound.play(level, lich.position(), "entity.dread_lich.raise", 2.0F, 1.0F);
         lich.windUp(DreadLichRig.RAISE_TELL, null, () -> {
             if (!lich.parts().broken(DreadLichRig.STAFF)) lich.shallow().raise(level, lich.graves());
         });
@@ -180,6 +178,7 @@ final class DreadLichAttacks {
     private boolean wailOfNames(ServerLevel level) {
         if (!lich.director().admit(null, now(), DreadLichRig.WAIL_TELL)) return false;
         lich.act(Act.WAIL);
+        BossSound.play(level, lich.position(), "entity.dread_lich.wail", 3.0F, 1.0F);
         lich.windUp(DreadLichRig.WAIL_TELL, new GroundMark(lich.position(), 2.0, DreadLichRig.fx(DreadLichRig.P_WISP)), () -> {
             wail = 0.5;
             wailed.clear();

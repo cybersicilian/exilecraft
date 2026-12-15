@@ -13,8 +13,9 @@ import net.minecraft.world.phys.Vec3;
 /**
  * The Slag Regent's draught in the world (#1130): it counts the {@link RegentFlues} that draw each tick, feeds the
  * count to the {@link Draught} rule and acts on what comes back. Gutter: it slumps, smoking, and takes double. Stoke:
- * a line of flame shows which choked flue it means, then that flue blows open. Backdraft: it draws breath from every
- * stack (a ring of flame marks its reach), then blasts round itself and bangs every flue open.
+ * a line of flame shows which choked flue it means, then the Regent sets off to wrench it open ({@link RegentStoke},
+ * which takes the flue with {@link #takeStoke}). Backdraft: it draws breath from every stack (a ring of flame marks its
+ * reach), then blasts round itself and bangs every flue open.
  */
 final class RegentDraught {
     /** The Regent's own particles (boss_particles/slag_regent.json). */
@@ -25,6 +26,8 @@ final class RegentDraught {
     private final Draught draught = new Draught();
     private final RegentFlues flues = new RegentFlues();
     private BlockPos stokeTarget;
+    /** The flue the stoke just called, until the Regent takes it. */
+    private BlockPos stokeCalled;
     private int openMask = RegentFlues.ALL_OPEN;
 
     Draught rule() {
@@ -70,9 +73,7 @@ final class RegentDraught {
             case STOKE -> {
                 BlockPos vent = stokeTarget != null && !RegentFlues.draws(level, stokeTarget) ? stokeTarget
                         : flues.firstChoked(level);
-                if (vent != null) {
-                    RegentFlues.blowOpen(level, vent);
-                }
+                stokeCalled = vent; // the Regent walks there and wrenches it open (RegentStoke)
                 stokeTarget = null;
             }
             default -> {
@@ -132,6 +133,13 @@ final class RegentDraught {
             p.setDeltaMovement(p.getDeltaMovement().add(push.x, 0.4, push.z));
             p.hurtMarked = true;
         }
+    }
+
+    /** The choked flue the stoke that just fired means to open, once; null if none is choked any more. */
+    BlockPos takeStoke() {
+        BlockPos vent = stokeCalled;
+        stokeCalled = null;
+        return vent;
     }
 
     /** Walking home, it throws every damper open again. */

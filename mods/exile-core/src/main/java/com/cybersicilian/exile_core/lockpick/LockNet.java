@@ -27,7 +27,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  */
 public final class LockNet {
     /** How far from a player a block they ask about may be. */
-    static final double ASK_RANGE = 10;
+    static final double ASK_RANGE = 18;
 
     private static final Map<UUID, Long> LAST_ASK = new ConcurrentHashMap<>();
 

@@ -21,7 +21,9 @@ class DiscoveryXpTest {
         double unit = xp.unit(cells, BORDER);
         double all = xp.total(unit, cells, BORDER);
         assertEquals(xp.budgetMultiple() * xp.level99(), all, 1.0);
-        assertTrue(all >= 1.5 * 13_034_431, "more than enough for level 99: " + all);
+        // #2975: with the census's real count of places the budget is 1.25 times level 99 (it was 2), so the Wake's
+        // first finds stay a few levels each; found once each, the places still pass 99 with room to spare.
+        assertTrue(all >= 1.2 * 13_034_431, "more than enough for level 99: " + all);
     }
 
     /** #1734: on the shipped globe the first Wake region to a new character is a few levels, not eighteen. */

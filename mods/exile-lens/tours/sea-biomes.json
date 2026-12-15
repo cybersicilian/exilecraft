@@ -38,6 +38,22 @@
       ]
     },
     {
+      "name": "kelp-forest-raft",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:kelp_cutters_raft 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 10 6 30"
+          ]
+        }
+      ]
+    },
+    {
       "name": "shoals-wide",
       "phases": [
         {
@@ -64,6 +80,22 @@
       ]
     },
     {
+      "name": "shoals-weir",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:fish_weir 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 14 12 40"
+          ]
+        }
+      ]
+    },
+    {
       "name": "ice-shelf-wide",
       "phases": [
         {
@@ -85,6 +117,22 @@
         {
           "commands": [
             "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ice-shelf-camp",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:ice_fishers_camp 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 9 5 25"
           ]
         }
       ]
@@ -158,6 +206,22 @@
       ]
     },
     {
+      "name": "vent-field-bell",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:sunk_bell 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground -24 30 20"
+          ]
+        }
+      ]
+    },
+    {
       "name": "sargasso-wide",
       "phases": [
         {
@@ -226,6 +290,22 @@
       ]
     },
     {
+      "name": "salt-marsh-pit",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:glasswort_burners_pit 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 9 6 35"
+          ]
+        }
+      ]
+    },
+    {
       "name": "tidal-flats-wide",
       "phases": [
         {
@@ -252,6 +332,22 @@
       ]
     },
     {
+      "name": "tidal-flats-stage",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:clam_diggers_stage 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 9 5 25"
+          ]
+        }
+      ]
+    },
+    {
       "name": "black-sand-coast-wide",
       "phases": [
         {
@@ -273,6 +369,22 @@
         {
           "commands": [
             "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "black-sand-coast-sluice",
+      "phases": [
+        {
+          "commands": [
+            "@structure exile_wilderness:iron_sand_sluice 64"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 9 6 35"
           ]
         }
       ]

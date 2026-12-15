@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/x_ortho",
+  "textures": {
+    "1": "exile_compat:block/track/livingwood/standard_track_livingwood",
+    "2": "exile_compat:block/track/livingwood/standard_track_mip_livingwood",
+    "3": "exile_compat:block/track/livingwood/standard_track_crossing_livingwood",
+    "particle": "exile_compat:block/track/livingwood/standard_track_crossing_livingwood"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

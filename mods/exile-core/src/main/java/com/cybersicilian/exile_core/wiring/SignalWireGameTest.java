@@ -18,6 +18,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Signal wires (#3382, wiring S1 of #2498): a lever at one end of a 20-tile red signal wire opens an iron door at the
  * other end, and closing it shuts the door; a blue wire in the same tiles stays dark, and an energy wire never joins.
+ *
+ * <p>The lever stands on a charged cell: a switch passes on only the power it is given
+ * ({@link com.cybersicilian.exile_core.power.PowerCells#NEEDS_POWER}), so a lever on bare stone triggers no wire. The
+ * cell is under the lever, beside no wire tile, so it is not itself a trigger.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -36,13 +40,18 @@ public final class SignalWireGameTest {
 
     private static void floor(GameTestHelper h, int x) { h.setBlock(new BlockPos(x, 1, 2), Blocks.STONE); }
 
+    /** The lever on its charged cell (a Block of Redstone is placed full). */
+    private static void lever(GameTestHelper h) {
+        h.setBlock(LEVER.below(), Blocks.REDSTONE_BLOCK);
+        h.setBlock(LEVER, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR));
+    }
+
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void aLeverOpensADoorDownTheWire(GameTestHelper h) {
         BlockPos far = new BlockPos(RUN + 1, 3, 2);
         Arena.forceLoad(h, new BlockPos(0, 1, 2), far);
-        floor(h, 0);
+        lever(h);
         floor(h, RUN + 1);
-        h.setBlock(LEVER, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR));
         h.setBlock(DOOR, Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
         h.setBlock(DOOR.above(), Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
         for (int x = 1; x <= RUN; x++) tile(h, new BlockPos(x, 2, 2), WireColour.RED, WireColour.BLUE);
@@ -62,8 +71,7 @@ public final class SignalWireGameTest {
 
     @GameTest(template = "empty")
     public static void aSideSetToOffTakesNoTrigger(GameTestHelper h) {
-        floor(h, 0);
-        h.setBlock(LEVER, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR));
+        lever(h);
         WireBundleBlockEntity be = tile(h, new BlockPos(1, 2, 2), WireColour.RED, WireColour.BLUE);
         be.setMode(WireColour.BLUE, Direction.WEST, WireMode.OFF);
         h.pullLever(LEVER);

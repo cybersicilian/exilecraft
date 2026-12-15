@@ -69,8 +69,9 @@ public final class GreenhouseLadderGameTest {
             int top = open.stream().mapToInt(MultiblockPattern.Cell::dy).max().orElse(0);
             List<MultiblockPattern.Cell> interior = open.stream().filter(c -> p.keys().get(c.key()).get(0).kind() == BlockMatcher.Kind.ANY).toList();
             List<BlockPos> beds = interior.stream().filter(c -> c.dy() == floor).map(c -> controller.offset(c.dx(), c.dy(), c.dz())).toList();
-            List<BlockPos> doorway = open.stream().filter(c -> p.keys().get(c.key()).size() > 1)
-                    .map(c -> controller.offset(c.dx(), c.dy(), c.dz())).sorted((x, y) -> Integer.compare(x.getY(), y.getY())).toList();
+            List<BlockPos> doorway = p.cells(0).stream().map(c -> controller.offset(c.dx(), c.dy(), c.dz()))
+                    .filter(q -> level.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.DoorBlock)
+                    .sorted((x, y) -> Integer.compare(x.getY(), y.getY())).toList();
             h.assertTrue(doorway.size() == 2, "the doorway is two cells high");
             level.setBlock(doorway.get(0), Blocks.IRON_DOOR.defaultBlockState(), Block.UPDATE_CLIENTS);
             level.setBlock(doorway.get(1), Blocks.IRON_DOOR.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER), Block.UPDATE_CLIENTS);
@@ -126,14 +127,8 @@ public final class GreenhouseLadderGameTest {
         return false;
     }
 
+    /** The frame from the file, with the template's own door hung in the doorway (the test swaps it for an iron one). */
     private static void build(ServerLevel level, MultiblockPattern pattern, BlockPos controller) {
-        level.setBlockAndUpdate(controller, state(pattern.keys().get(pattern.controller())));
-        for (MultiblockPattern.Cell c : pattern.cells(0))
-            level.setBlockAndUpdate(controller.offset(c.dx(), c.dy(), c.dz()), state(pattern.keys().get(c.key())));
-    }
-
-    private static BlockState state(List<BlockMatcher> ms) {
-        if (isOpen(ms)) return Blocks.AIR.defaultBlockState();
-        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(ms.get(0).value())).orElse(Blocks.AIR).defaultBlockState();
+        com.cybersicilian.exile_core.gametest.TestMultiblocks.build(level, pattern, controller);
     }
 }

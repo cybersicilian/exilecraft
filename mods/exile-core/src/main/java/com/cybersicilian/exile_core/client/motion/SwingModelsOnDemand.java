@@ -17,6 +17,7 @@ public final class SwingModelsOnDemand implements ModernFixClientIntegration {
     @Override
     public BakedModel onBakedModelLoad(ModelResourceLocation location, UnbakedModel unbaked, BakedModel baked, ModelState state,
             ModelBakery bakery, ModelBakery.TextureGetter textures) {
-        return HiddenWhileSwinging.wrapIfSwinging(location, baked);
+        return com.cybersicilian.exile_core.client.bloom.SeasonalFlowers.wrapIfFlower(location,
+                HiddenWhileSwinging.wrapIfSwinging(location, baked));   // and a staged wildflower's (#1781)
     }
 }

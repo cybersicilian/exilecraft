@@ -1,24 +1,4 @@
 {
   "type": "minecraft:entity",
-  "pools": [
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 200,
-            "max": 400
-          }
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:killed_by_player"
-        }
-      ],
-      "name": "coins"
-    }
-  ]
+  "pools": []
 }

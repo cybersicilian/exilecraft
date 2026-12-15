@@ -117,7 +117,7 @@ public final class DailyTick {
                 if (town.settlement.features.contains("train_station") && !town.lastDay.containsKey("cried:station")) {
                     TownCrier.station(l, town);
                 }
-                if (data.hasFlag("starfall/second") || data.hasFlag("killed/minecraft:ender_dragon")) {
+                if (data.hasFlag("starfall/second")) {   // set when the crater falls, not at the Dragon's death
                     TownCrier.secondStarfall(l, town);
                 }
             });
@@ -125,6 +125,7 @@ public final class DailyTick {
                 ExileCommons.LOG.info("{} is now a {}", town.settlement.name, report.tier());
                 world.ifPresent(l -> TownCrier.tier(l, town, was, report.tier()));   // someone says so, and what it means
             }
+            TownHaggle.dawn(town);   // offences whose days are up are forgiven (#2280)
             ensureTownClaim(server, data, town, day);
         }
         data.stepLinks(server);
@@ -313,14 +314,20 @@ public final class DailyTick {
         // Each claim is brought to exactly what it should hold: a paid, unchanged claim forces and releases nothing,
         // one that shrank releases only its lost ring, a lapsed one releases all (#2864).
         Map<ServerLevel, Set<UUID>> live = new java.util.HashMap<>();
-        for (ChunkKeeping.Outcome o : ChunkKeeping.upkeep(claims, data::pay, serverCap)) {
+        // A town whose day the database runs pays for its own ground there, at its dawn (#2324, the rules crate's
+        // `econ::keeping::ground`): here the fee is only checked against its treasury, and no coin moves.
+        java.util.function.Predicate<UUID> paidThere =
+                id -> data.town(id).filter(t -> Settlement.DAY_RUN.test(t.settlement)).isPresent();
+        ChunkKeeping.Purse purse = (payer, copper) -> paidThere.test(payer)
+                ? data.town(payer).get().settlement.market.treasury() >= copper : data.pay(payer, copper);
+        for (ChunkKeeping.Outcome o : ChunkKeeping.upkeep(claims, purse, serverCap)) {
             ChunkKeeping.Claim c = o.claim();
             boolean keep = o.status() == ChunkKeeping.Status.KEPT || o.status() == ChunkKeeping.Status.WARNED;
             level(server, data.claimDimension(c)).ifPresent(l -> {
                 Keeping.apply(l, c, keep);
                 live.computeIfAbsent(l, k -> new java.util.HashSet<>()).add(c.id);
             });
-            if (o.paid() > 0) {
+            if (o.paid() > 0 && !(!c.outpost && paidThere.test(c.payer))) {
                 data.town(c.town).ifPresent(t -> t.settlement.market.addTreasury(o.paid() - o.sunk()));
             }
             if (c.outpost && o.status() != ChunkKeeping.Status.KEPT) {

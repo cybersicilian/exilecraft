@@ -316,8 +316,8 @@ public final class GemcuttingPerks {
     }
 
     static boolean isFurniture(BlockState s) {
-        if (s.is(Blocks.BOOKSHELF) || s.is(Blocks.CHISELED_BOOKSHELF) || s.is(Blocks.BARREL)
-                || s.is(Blocks.CHEST) || s.is(Blocks.LECTERN) || s.is(BlockTags.BEDS)) return true;
+        if (s.is(Blocks.BOOKSHELF) || s.is(Blocks.CHISELED_BOOKSHELF) || s.is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN)
+                || s.is(net.neoforged.neoforge.common.Tags.Blocks.CHESTS_WOODEN) || s.is(Blocks.LECTERN) || s.is(BlockTags.BEDS)) return true;
         String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
         return path.contains("table") || path.contains("chair") || path.contains("desk") || path.contains("cabinet");
     }

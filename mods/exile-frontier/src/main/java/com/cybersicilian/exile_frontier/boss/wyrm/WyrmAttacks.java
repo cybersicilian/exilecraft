@@ -36,6 +36,10 @@ final class WyrmAttacks {
     static final double LASH_HALF = 1.5, LASH_LONG = 10.0, SPREAD = 2.5;
     /** Ticks between blows, and the share of its health a hit must take in the spit's tell to flinch it. */
     static final int MINOR = 70, PUDDLE_TICKS = 100;
+    /** The Twin Breach: ticks between its landings, how far apart its lanes' targets stand, and how near a ringing
+     *  deck is too near to breach at. */
+    static final int TWIN_GAP = 20;
+    static final double TWIN_APART = 8.0, NEAR_BELL = 8.0;
     static final float FLINCH_AT = 0.02F;
 
     private final CrucibleWyrmEntity wyrm;
@@ -65,20 +69,35 @@ final class WyrmAttacks {
 
     /** Server: picks its next blow when nothing else is under way. */
     void tick(ServerLevel level) {
-        if (wyrm.windingUp() || leap != null || late.busy() || wyrm.under()) return;
+        if (wyrm.windingUp() || leap != null || late.busy() || wyrm.under() || wyrm.coil().active()) return;
+        if (wyrm.lastRide().active() || wyrm.modes().rising()) return; // nothing else attacks on the last ride
         LivingEntity target = wyrm.getTarget();
         if (target == null || !target.isAlive()) return;
         if (--minor > 0) return;
+        WyrmRide ride = wyrm.ride();
+        if (ride.diving()) return;
+        if (ride.ridden() || ride.boardable()) {
+            // Mid-ride it only spits, at a rider, and never at one riding alone (the plan's fairness rule).
+            List<Player> riders = ride.riders(level);
+            boolean spat = riders.size() >= 2 && spit(level, riders.get(wyrm.getRandom().nextInt(riders.size())));
+            minor = spat ? MINOR : 20;
+            return;
+        }
         int phase = wyrm.phase();
-        boolean fired = phase >= 3 ? switch (which++ % 4) { // the Strand: lunge, breath, bubbles, lash
+        if (phase >= 3 && !wyrm.draining() && wyrm.modes().culletDue()) { // Dissonant: the cullet rain takes its turn
+            minor = wyrm.modes().cullet(level, target) ? MINOR : 10;
+            return;
+        }
+        boolean fired = phase >= 3 ? wyrm.draining() ? late.bubble(level, target) : switch (which++ % 4) { // the Strand
             case 0 -> late.lunge(level, target);
             case 1 -> late.breath(level, target);
             case 2 -> late.bubble(level, target);
             default -> lash(level, target);
-        } : phase == 2 ? switch (which++ % 4) { // the sea boils: the bubble joins phase one's three
+        } : phase == 2 ? switch (which++ % 5) { // the sea boils: the bubble and the coil join phase one's three
             case 0 -> breach(level, target);
             case 1 -> late.bubble(level, target);
-            case 2 -> spit(level, target);
+            case 2 -> wyrm.coil().start(level, target) || spit(level, target);
+            case 3 -> spit(level, target);
             default -> lash(level, target);
         } : switch (which++ % 3) {
             case 0 -> breach(level, target);
@@ -112,6 +131,16 @@ final class WyrmAttacks {
         return leap != null || late.busy();
     }
 
+    /** Arcing through the air (a breach, a lunge's slide): a blow on it takes a fifth. */
+    boolean airborne() {
+        return leap != null || late.lunging();
+    }
+
+    /** Lying beached on the Strand after a lunge, its lugs lit. */
+    boolean beached() {
+        return late.beached();
+    }
+
     /** A hit landed on it: in the spit's tell, enough of them flinch the head and cancel the spit. */
     void struck(float amount) {
         if (spitTaken < 0.0F) return;
@@ -127,6 +156,7 @@ final class WyrmAttacks {
     void cancel() {
         if (leap != null) Leap.release(wyrm);
         leap = null;
+        twinLanes.clear();
         late.cancel();
         spitTaken = -1.0F;
         minor = Math.max(minor, 40);
@@ -140,7 +170,11 @@ final class WyrmAttacks {
     // ---- the Breach ----
 
     private boolean breach(ServerLevel level, LivingEntity target) {
+        // Hollow: a group that has fought from the Strand is met there, with a beach lunge and its blister tell.
+        if (wyrm.modes().beaches()) return beachAt(level, strandMark(target));
         int whole = WyrmRig.BREACH_TELL + WyrmRig.BREACH_RUN;
+        // Never at a deck whose bell is ringing: nobody is breached off footing that is about to go.
+        if (wyrm.basin().nearRinging(wyrm.home(), target.position(), NEAR_BELL)) return false;
         if (!wyrm.director().admit(target.getUUID(), now(), whole)) return false;
         Vec3 out = target.position().subtract(wyrm.home()).multiply(1.0, 0.0, 1.0);
         Vec3 dir = out.lengthSqr() < 1.0E-4 ? wyrm.forward() : out.normalize();
@@ -158,7 +192,80 @@ final class WyrmAttacks {
         });
         // the lane glows through the tell, alongside the ring
         wyrm.windUp(WyrmRig.BREACH_TELL - 1, new GroundLane(laneFrom, laneTo, LANE_HALF, WyrmRig.KILN), () -> {});
+        if (wyrm.phase() == 2) twins(level, target);
         return true;
+    }
+
+    /** Hollow's lunge goes to someone on the Strand: {@code target} if they stand there, else the nearest who does. */
+    private LivingEntity strandMark(LivingEntity target) {
+        Vec3 centre = wyrm.home();
+        if (WyrmBasin.onStrand(centre, target.position())) return target;
+        Player best = null;
+        for (Player p : wyrm.players(48.0)) {
+            if (!WyrmBasin.onStrand(centre, p.position())) continue;
+            if (best == null || p.distanceToSqr(wyrm) < best.distanceToSqr(wyrm)) best = p;
+        }
+        return best != null ? best : target;
+    }
+
+    /**
+     * Hollow's answer to a group on the Strand: it comes up out of the glass before {@code mark}, a lunge's length
+     * short of them less three, and lunges up the Strand at them (the lunge's own blister tell, then beached).
+     */
+    private boolean beachAt(ServerLevel level, LivingEntity mark) {
+        Vec3 centre = wyrm.home();
+        Vec3 out = mark.position().subtract(centre).multiply(1.0, 0.0, 1.0);
+        if (out.lengthSqr() < 1.0E-4) return false;
+        double r = Math.max(4.0, out.length() - WyrmLateBlows.LANE_LONG + 3.0);
+        Vec3 from = centre.add(out.normalize().scale(r));
+        wyrm.setPos(from.x, centre.y, from.z);
+        wyrm.face(mark.position());
+        level.sendParticles(WyrmRig.fx(WyrmRig.P_SPLASH), from.x, centre.y + 0.5, from.z, 30, 2.0, 0.4, 2.0, 0.2);
+        return late.lunge(level, mark);
+    }
+
+    /** How many lanes a breach lays in phase two: two, three from six players. */
+    static int lanes(int players) {
+        return players >= 6 ? 3 : players >= 2 ? 2 : 1;
+    }
+
+    /** The Twin Breach's lanes still to come after the one its head is in, in the order it takes them. */
+    private final java.util.ArrayDeque<Vec3[]> twinLanes = new java.util.ArrayDeque<>();
+
+    /**
+     * The Twin Breach (phase two): a second ring and lane on another player, on other footing, landing
+     * {@link #TWIN_GAP} ticks after the first (a third from six players, as long again after). Each is the Wyrm's own
+     * body (#3453): its head comes down out of one arc, goes under, and bursts from the next ring, its length trailing
+     * it, so every lane is run by the body the group can see and hit, and it lies along the last with its lugs lit.
+     * A breach's run is as long as the gap between lanes, so each ring's tell ends as the head reaches it.
+     */
+    private void twins(ServerLevel level, LivingEntity first) {
+        twinLanes.clear();
+        List<Player> others = new ArrayList<>(wyrm.players(48.0));
+        int more = lanes(others.size()) - 1;
+        others.removeIf(p -> p == first || p.distanceToSqr(first) < TWIN_APART * TWIN_APART
+                || wyrm.basin().nearRinging(wyrm.home(), p.position(), NEAR_BELL));
+        List<Vec3> taken = new ArrayList<>();
+        for (int n = 1; n <= more && !others.isEmpty(); n++) {
+            Player p = others.remove(wyrm.getRandom().nextInt(others.size()));
+            Vec3 pos = p.position();
+            if (taken.stream().anyMatch(t -> t.distanceToSqr(pos) < TWIN_APART * TWIN_APART)) continue;
+            int tell = twinTell(taken.size() + 1);
+            if (!wyrm.director().admit(p.getUUID(), now(), tell + WyrmRig.BREACH_RUN)) continue;
+            taken.add(pos);
+            Vec3 out = pos.subtract(wyrm.home()).multiply(1.0, 0.0, 1.0);
+            Vec3 dir = out.lengthSqr() < 1.0E-4 ? wyrm.forward() : out.normalize();
+            Vec3 from = pos.subtract(dir.scale(LANE_LONG / 2.0)), to = from.add(dir.scale(LANE_LONG));
+            WyrmRig.sound(level, from, WyrmRig.S_BREACH_TELL, 3.0F, 1.15F);
+            wyrm.windUp(tell, new GroundMark(from, RING, WyrmRig.KILN), () -> {});
+            wyrm.windUp(tell, new GroundLane(from, to, LANE_HALF, WyrmRig.KILN), () -> {});
+            twinLanes.add(new Vec3[] {from, to});
+        }
+    }
+
+    /** Ticks from a breach's start to the {@code n}th twin lane's burst (1 the second lane): its tell. */
+    static int twinTell(int n) {
+        return WyrmRig.BREACH_TELL + TWIN_GAP * n;
     }
 
     private void tickLeap(ServerLevel level) {
@@ -172,10 +279,22 @@ final class WyrmAttacks {
             }
         }
         if (leapTick < l.ticks()) return;
-        Leap.release(wyrm);
-        leap = null;
         level.sendParticles(WyrmRig.fx(WyrmRig.P_SPLASH), wyrm.getX(), wyrm.getY() + 0.5, wyrm.getZ(), 40, 2.5, 0.4, 2.5, 0.25);
         BossImpact.shake(level, wyrm.position(), 20.0, 0.4F, 10);
+        Vec3[] next = twinLanes.poll();
+        if (next != null) { // a Twin Breach: under, and out of the next ring, its body after it
+            level.sendParticles(WyrmRig.fx(WyrmRig.P_SPLASH), next[0].x, next[0].y + 0.5, next[0].z, 40, 2.0, 0.4, 2.0, 0.25);
+            WyrmRig.sound(level, next[0], WyrmRig.S_SLOP, 3.0F, 0.9F);
+            wyrm.act(Act.BREACH);
+            wyrm.face(next[1]);
+            leap = new Leap(next[0], next[1], WyrmRig.BREACH_RUN, ARC);
+            leapTick = 0;
+            leapHit.clear();
+            return;
+        }
+        Leap.release(wyrm);
+        leap = null;
+        wyrm.ride().open(level, WyrmRide.WINDOW, false); // it lies where it landed, its lugs lit: board it
     }
 
     // ---- the Glass Spit ----

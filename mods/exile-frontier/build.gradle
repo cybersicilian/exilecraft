@@ -76,6 +76,8 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+apply from: rootProject.file('gradle/worldgen-dev-mods.gradle')
+
 repositories {
     // TerraBlender (biome placement) is published on Glitchfiend's releases, hosted by the Forge maven.
     maven {
@@ -86,6 +88,11 @@ repositories {
     exclusiveContent {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
+    }
+    // CurseMaven, for Neo Tinkers' and Neo Mantle (CurseForge-only), on the dev runtime below.
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
     }
 }
 
@@ -108,6 +115,17 @@ dependencies {
     // Exile Ramps: the Wake Road climbs and falls on cart ramps, four long to a block (foundry/WakeRoad). Required.
     compileOnly project(':exile-ramps')
     localRuntime project(':exile-ramps')
+    // Exile Wilderness: Frontier's set pieces (Glassmelt, Long Noon, Stillwork, the Reaches) are built from its
+    // exile_wilderness:landform feature (#3392). Required: without it the datapack fails to load and no world opens.
+    localRuntime project(':exile-wilderness')
+    // The other mods whose blocks the Overworld features place, for dev and GameTest runs only (shared pins:
+    // gradle/worldgen-dev-mods.gradle). Without them the datapack fails to load and no world opens.
+    worldgenOverworldMods.each { localRuntime it }
+    // Neo Tinkers' and Neo Mantle (the files pack/mods and exile-tinkers pin), dev runtime only: 29 boss loot tables name
+    // tconstruct: items and do not parse without them (GameTest triage, 2026-12-14).
+    // Exile Tinkers itself, for exile_tinkers:random_part and its gear tables in boss loot (reading pass 6).
+    localRuntime project(':exile-tinkers')
+    exileTinkersRuntimeMods.each { localRuntime it }
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
 }

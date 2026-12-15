@@ -80,6 +80,12 @@
     "sea_share": 0.35,
     "continents": ["tectonic:noise/raw_continents", "minecraft:overworld/continents"]
   },
+  "latitude_climate": {
+    "_comment": "Latitude only tints the climate (Ian, 2026-12-13, #3372; docs/globe.md 'Climate by latitude'): the climate map's temperature is 85 parts its own noise and 15 parts the latitude's target (pole at 90 north or south, equator at 0, by the sun's cosine). With no noise that moves a column 0.11 at the most, a third of a climate band, so every ring keeps its palette and its guaranteed biomes; the poles run a little cooler and the equator ring a little warmer. Keep weight at or under LatitudeClimate.TINT_MAX.",
+    "weight": 0.15,
+    "equator": 0.75,
+    "pole": -0.75
+  },
   "sub_biomes": [
     {"_comment": "Sub-biomes (#1670, docs/biome-expansion.md 3f; world/rings/SubBiomes): blobs of size blocks across in squares of twice that, one blob in a square at chance, taking the columns of their parents the rings named. First row wins; each is own_slot and palette-only."},
     {"biome": "exile_wilderness:berry_heath", "inside": ["minecraft:snowy_taiga", "minecraft:old_growth_pine_taiga", "minecraft:old_growth_spruce_taiga"], "size": 96, "chance": 0.3},

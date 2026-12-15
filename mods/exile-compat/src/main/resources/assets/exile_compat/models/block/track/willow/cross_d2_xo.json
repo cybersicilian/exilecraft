@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/cross_d2_xo",
+  "textures": {
+    "0": "exile_compat:block/track/willow/standard_track_willow",
+    "1": "exile_compat:block/track/willow/standard_track_mip_willow",
+    "2": "exile_compat:block/track/willow/standard_track_crossing_willow",
+    "particle": "exile_compat:block/track/willow/standard_track_crossing_willow"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

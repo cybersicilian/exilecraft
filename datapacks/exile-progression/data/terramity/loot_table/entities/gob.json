@@ -26,12 +26,18 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 300,
-            "max": 500
-          }
+          "type": "minecraft:item",
+          "name": "exile_commons:topaz_bead",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 5
+              }
+            }
+          ]
         }
       ],
       "conditions": [

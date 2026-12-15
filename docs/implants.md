@@ -7,7 +7,17 @@ mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery 
 
 - Pure rules: `libs/exile-rules/.../rules/implant` (`ImplantKind`, `ImplantSpec`, `ImplantConfig`, `ImplantLoadout`).
 - Parts reuse `BodyPart`. Kinds: optic = head, core = torso, servo = arms and legs.
-- Each part holds `base_slots` implants (1). The implant frame adds `frame_slots` (1) to every part, once.
+- **The frame on CelesTech's body (#3389).** CelesTech's surgery chair opens one socket per zone at level 1, two at
+  level 2, three at level 3 (`ReglasZona.abiertos`). The fitted frame opens `frame_slots` (1) more in every zone,
+  never past CelesTech's three (`ImplantConfig.sockets`, `CelestechImplants.sockets`): a level-1 chair works two
+  sockets per zone, a level-2 chair three, and at level 3 the frame adds no socket. Only the socket count moves; the
+  chair's level still gates each implant's tier, and CelesTech's energy core, one-implant-per-family and neural-load
+  checks stand. The chair screen draws the extra socket and offers shelf implants for it (the frame flag is synced to
+  the player's own client, `ImplantData.Sync`). Mixins: `celestech.ImplantFrameSocketsMixin` (the rule),
+  `ImplantSurgeryPatientMixin` (names the patient in `OperacionesImplantes.instalar`), and the client's
+  `SurgeryChairSocketsMixin` and `SurgeryChairScreenSocketsMixin`.
+- Each Core adapter part holds `base_slots` implants (1); the frame adds `frame_slots` (1) to every Core adapter part,
+  once. No pack content uses Core adapter implants today (#2969); the slots wait for any other mod's adapter.
 - The fitted frame also adds two slots to the accessory pool (#2968; `Accessories.FRAME_POOL`), never past the pool's
   six (a Mantlefolk body, already at six, gains none). They are pool slots, not a slot kind of their own (Ian's "only
   these" slot list). A transient Curios modifier (`exile_core:pool/implant_frame`, `AccessoryPool.grow`), re-applied
@@ -66,8 +76,8 @@ They keep CelesTech's own recipes at its implant table (Acts 8-10) and its art.
 
 ## Player interface
 
-Use a non-CelesTech adapter implant item or the frame to fit it (the frame is consumed once: two more accessory-pool
-slots per `#2968`, plus an extra per-part adapter slot). The **implant mirror** (`exile_core:implant_mirror`,
+Use a non-CelesTech adapter implant item or the frame to fit it (the frame is consumed once: one more socket in every
+CelesTech zone up to three, two more accessory-pool slots per `#2968`, and an extra per-part adapter slot). The **implant mirror** (`exile_core:implant_mirror`,
 #2967) is a standing mirror whose glass faces whoever places it: your reflection fills the glass the way the player
 model fills its skin (head the top quarter; arms, torso, arms across the middle three eighths; legs below; your right
 side on your right, `rules/implant/MirrorFace`). Use the glass on a part to read what is fitted there — both
@@ -76,6 +86,14 @@ works at that part's health (`Cue.read`). Sneak-use it, empty-handed, to take ou
 your inventory; CelesTech's own implants are fitted and removed at CelesTech's implant table in a clean room. Use the
 back or sides to read the whole body (`Cue.read`). Nothing fitted there: the empty knock (`Why.EMPTY`). Recipe: sticks,
 a silver ingot (silver: mirrors and wards) and a glass pane; placeholder look (spruce and an iron plate) until #2071.
+
+**Worn on the body** (#2967): fitted implants show on the player model in third person and to other players
+(`implant/ImplantSync` sends each player's fitted implants by part to everyone who sees them; `implant/client/
+ImplantWornLayer` draws them). Each shows as its own item at a fifth of an item's size, just off the skin: an optic
+over an eye (then the other eye, then the temples), a core on the chest (then lower, then the back), a servo down the
+outside of its arm or leg; up to four per part. CelesTech's implants show too, on the part their zone sits in (an arm
+or leg implant on both sides). They sit under worn armour, so a covered part hides them. The item is the stand-in
+look until implants have worn models.
 
 Typed, the same two acts: `/exile implant list`, `/exile implant remove <part> [slot]` (slots count from 1; omitted =
 the last); both share `ImplantCommand.entries` and `takeOut` with the mirror. Messages are `exile_core.implant.*` lang
@@ -109,6 +127,7 @@ it applies without a held item. No Oritech ids are shipped yet, because no augme
 ## Left
 
 - Oritech augment adapter (above), if Oritech's augments ever come back (they are cut: DESIGN-CALLS late-tech 4).
-- Worn-on-body rendering (#2967), and the mirror's real art; the mirror itself is in, not yet tried in a dev client.
+- Worn models of the implants' own and the mirror's real art (#2071); the mirror and the worn layer are in, neither
+  yet tried in a dev client.
 - Talent-like effects (an implant granting a perk/verb).
 - The GameTest uses a `FakePlayer`: `makeMockServerPlayerInLevel()` throws on login with First Aid on the classpath.

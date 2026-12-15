@@ -78,6 +78,7 @@ public final class ArsSpellcraft {
         NeoForge.EVENT_BUS.addListener((SpellCostCalcEvent.Post e) -> cost(e));
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::zone);
         ArsCards.init();
+        com.cybersicilian.exile_core.spellcraft.deck.Sentries.bank(new ArsSentries());   // a sentry pays in Source (#3398)
         Concentrating.ender(Kind.ZONE, (p, s) -> {
             Entity zone = p.serverLevel().getEntity(UUID.fromString(s.id()));
             if (zone != null) zone.discard();

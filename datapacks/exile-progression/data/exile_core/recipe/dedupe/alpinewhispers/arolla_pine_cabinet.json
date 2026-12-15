@@ -1,0 +1,30 @@
+{
+  "_comment": "#2231: replaces alpinewhispers:arolla_pine_cabinet, which took the same items as another mod's recipe. Now a planks top: the slab top stays Let's Do's cabinet, as for every other wood.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alpinewhispers"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "#B#",
+    "###"
+  ],
+  "key": {
+    "P": {
+      "item": "alpinewhispers:arolla_pine_planks"
+    },
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "alpinewhispers:arolla_pine_cabinet"
+  }
+}

@@ -147,7 +147,7 @@ def gaia_pylon(j):
     j["pattern"] = [" D ", "EPE", " L "]
     j["key"]["L"] = {"tag": "c:ingots/platinum"}
 rew("botania:gaia_pylon", gaia_pylon)
-rew("botania:flugel_tiara", key_set("I", {"tag": "c:ingots/prometheum"}))
+rew("botania:flugel_tiara", key_set("I", {"tag": "c:ingots/aluminum"}))  # aluminium is what flies (C17, #1386)
 
 
 def conj(j):

@@ -15,6 +15,9 @@ package com.cybersicilian.exile.rules.work;
  *   <li>{@link #CRANK_BENCH} (Act 1): a stack of ingots through the hand rolls into plates, or a stack of plates through
  *       the drawing die into wire, a few turns of the crank a piece; no tool wears, and a townsperson or a Create
  *       deployer can turn it.</li>
+ *   <li>{@link #MACHINE_SHOP} (Act 4): a formed shop on electricity that cuts a rack of bar stock to a
+ *       {@link PartsPlan} (plates, rods, wire and screws in one pass). No strokes; it runs. Its Act 7 grade cuts with
+ *       a beam, from sheet and bar as well as ingots.</li>
  * </ul>
  * None adds yield over the machine's recipe: the hand and crank rungs differ by setup (a tool, a batch), and the
  * machines keep their speed and automation as the rotation rung's gain.
@@ -24,6 +27,7 @@ public final class Stock {
     public static final Rung DRAWING = new Rung("drawing", 5, 1, 1, 0, 1);
     public static final Rung FILING = new Rung("filing", 4, 1, 1, 0, 1);
     public static final Rung CRANK_BENCH = new Rung("crank_drawing_bench", 3, 1, 1, 0, 64);
+    public static final Rung MACHINE_SHOP = new Rung("machine_shop", 0, 1, 1, 0, 256);
     /** Screws one rod files into: no machine recipe to measure against, so the ladder sets it (Satisfactory's 1:4). */
     public static final int SCREWS_PER_ROD = 4;
 

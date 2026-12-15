@@ -42,10 +42,26 @@
       "name": "Gallery",
       "nodes": [
         {
+          "id": "label",
+          "name": "Label",
+          "text": "write a card for a display, and visitors read where the piece came from",
+          "level": 5,
+          "needs": "paper",
+          "how": "Use paper on a display."
+        },
+        {
+          "id": "dust",
+          "name": "Dust",
+          "text": "wipe a display clean and its piece shows its true colours again",
+          "level": 10,
+          "needs": "a cloth",
+          "how": "Use a cloth on a dusty display."
+        },
+        {
           "id": "pinned",
           "name": "Pinned",
           "text": "a bug or butterfly set in a frame keeps forever",
-          "level": 5,
+          "level": 15,
           "needs": "a frame",
           "how": "Set a bug or butterfly in a frame; it keeps forever."
         },

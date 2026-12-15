@@ -58,8 +58,20 @@ public final class MossbackShrineGameTest {
         MossbackPlinthBlockEntity plinth = (MossbackPlinthBlockEntity) level.getBlockEntity(plinthAt);
         helper.assertTrue(plinth != null, "the plinth has no frame");
         BlockPos home = plinth.home();
+        // A block entity is ticked only inside the world border (LevelChunk.isTicking), and the runner's grid lies
+        // outside Exile Wilderness's, which is on Frontier's dev runtime: the plinth never ticked, so it never heaped
+        // its mound (2026-12-15). Out there the test ticks the plinth itself, once a tick, as the level would.
+        helper.onEachTick(() -> {
+            if (!level.getWorldBorder().isWithinBounds(plinthAt) && !plinth.isRemoved()) plinth.serverTick(level);
+        });
         GameTestSequence run = helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(MossbackMound.stands(level, home), "the mound was never heaped"))
+                .thenWaitUntil(() -> helper.assertTrue(MossbackMound.stands(level, home), "the mound was never heaped: at its"
+                        + " foot " + level.getBlockState(home) + ", the plinth inside the world border "
+                        + level.getWorldBorder().isWithinBounds(plinthAt) + ", its chunk ticks blocks "
+                        + level.shouldTickBlocksAt(ChunkPos.asLong(plinthAt)) + ", an Engine awake " + plinth.awake(level)
+                        + ", players within 30 blocks " + level.players().stream()
+                                .filter(p -> !p.isSpectator() && p.distanceToSqr(Vec3.atCenterOf(plinthAt)) < 900.0)
+                                .map(p -> p.getScoreboardName() + " at " + p.blockPosition()).toList()))
                 .thenExecute(() -> {
                     helper.assertTrue(plinth.awake(level) == null, "an Engine woke unbidden");
                     plinth.fitAll();
@@ -85,11 +97,17 @@ public final class MossbackShrineGameTest {
         for (int dx = -2; dx <= 2; dx++) {
             for (int y = 0; y < 3; y++) level.setBlock(wall.offset(dx, y, 0), Blocks.TUFF_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
         }
-        Vec3 from = Vec3.atBottomCenterOf(floor.centre()).add(0.0, 0.6, 3.5);
+        // A cog flicked 0.6 up comes down 8.1 blocks on and each hop after carries it 6.9 (MossbackCog's SPEED, HOP and
+        // GRAVITY), so its second bounce is 15 blocks from the flick. Flicked from the scoop of an Engine on the centre
+        // (3.5 out) that is half a block past this wall's face: it met the wall on its second hop, after one bounce, on
+        // every run (2026-12-15). Here it leaves from over the centre, with two blocks to spare before the wall. In the
+        // shrine the same toss from the centre bounces twice and stops at the arena's edge, 19 out.
+        Vec3 from = Vec3.atBottomCenterOf(floor.centre()).add(0.0, 0.6, 0.5);
         MossbackCog cog = MossbackCog.flick(level, engine, from, new Vec3(0.0, 0.0, 1.0));
         helper.startSequence()
                 .thenWaitUntil(() -> helper.assertTrue(cog.bounces() >= MossbackCog.BOUNCES,
-                        "it bounced " + cog.bounces() + " times"))
+                        "it bounced " + cog.bounces() + " times (" + (cog.isRemoved() ? "stopped" : "still going") + " "
+                                + (cog.getZ() - from.z) + " blocks from the flick, the wall " + (wall.getZ() - from.z) + ")"))
                 .thenWaitUntil(() -> helper.assertTrue(cog.isRemoved(), "it never stopped"))
                 .thenExecute(() -> helper.assertTrue(cog.getZ() < wall.getZ(), "it went through the wall"))
                 .thenSucceed();
@@ -210,7 +228,9 @@ public final class MossbackShrineGameTest {
         ServerLevel level = floor.level();
         MossbackEngineEntity engine = floor.engine();
         BlockPos hole = floor.centre().offset(6, -MossbackLinger.DEPTH, 0);
+        // The hole is dug whole: the floor block and the block under it, whatever the ground there is.
         level.setBlock(hole.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(hole, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         level.setBlock(hole.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
         TestEnd.then(helper, () -> level.setBlock(hole.below(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
         engine.fromShrine(floor.centre());
@@ -273,6 +293,12 @@ public final class MossbackShrineGameTest {
             ChunkHold hold = ChunkHold.around(level, new ChunkPos(centre), 2);
             for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RADIUS, -1, -RADIUS), centre.offset(RADIUS, -1, RADIUS))) {
                 level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            // The runner cages every template in barriers (walls a block out, a roof at the centre's own height), this
+            // test's and its neighbours' six blocks off, and nothing clears them or what earlier tests built. On this
+            // floor they stood in the cog's lane and where the mound is heaped, so the air over the floor is opened.
+            for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RADIUS, 0, -RADIUS), centre.offset(RADIUS, 6, RADIUS))) {
+                if (!level.getBlockState(pos).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
             Vec3 at = Vec3.atBottomCenterOf(centre);
             AABB around = new AABB(at, at).inflate(48.0);

@@ -155,6 +155,38 @@ public final class JevProtocol {
         return Optional.of(Map.copyOf(out));
     }
 
+    /**
+     * Reads an answer with each choice's confidence, for an asker with a bar of its own ({@link
+     * JudgeService#askScored}). Every asked field must carry an allowed choice, or the whole answer is empty; a
+     * choice with no confidence beside it counts as 0.
+     */
+    public static Optional<Map<String, JudgeService.Scored>> parseScored(String responseBody,
+                                                                         Map<String, Set<String>> schema) {
+        Map<String, Set<String>> asked = askable(schema);
+        if (asked.isEmpty()) {
+            return Optional.empty();
+        }
+        Object root;
+        try {
+            root = Json.parse(responseBody);
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
+        if (!(root instanceof Map<?, ?> top) || !(top.get("answers") instanceof Map<?, ?> answers)) {
+            return Optional.empty();
+        }
+        Map<String, JudgeService.Scored> out = new LinkedHashMap<>();
+        for (Map.Entry<String, Set<String>> f : asked.entrySet()) {
+            if (!(answers.get(f.getKey()) instanceof Map<?, ?> a) || !(a.get("choice") instanceof String choice)
+                    || !f.getValue().contains(choice)) {
+                return Optional.empty();
+            }
+            double confidence = a.get("confidence") instanceof Number n ? n.doubleValue() : 0;
+            out.put(f.getKey(), new JudgeService.Scored(choice, Math.max(0, Math.min(1, confidence))));
+        }
+        return Optional.of(java.util.Collections.unmodifiableMap(out));
+    }
+
     /** Cache key: question, summary, schema and the pictures' hashes. */
     public static String cacheKey(String question, String summary, Map<String, Set<String>> schema,
                                   List<JudgeService.View> views) {
@@ -197,6 +229,12 @@ public final class JevProtocol {
     }
 
     private static String instructions(String question, String field, boolean withImages) {
+        if (JudgeService.CLAIM_CHECK.equals(question)) {
+            // The writer's fact check (#1656): the summary lists claims, each beside the one fact it cites.
+            return "The state's summary lists claims, each with the fact it cites. For the claim whose id is \"" + field
+                    + "\": does its fact alone back what the claim says? Choose supports only when the fact states it;"
+                    + " contradicts when the fact says otherwise; says_nothing when the fact does not settle it.";
+        }
         return "Question \"" + question + "\": choose the best \"" + field + "\" for the state's summary"
                 + (withImages ? " and its pictures (the views)." : ".");
     }

@@ -64,10 +64,23 @@ public class FalconersLureItem extends Item {
         if (deck == null) return null;
         int air = openAir(server, BlockPos.containing(deck));
         if (air < MIN_AIR) return null;
+        return drop(server, player, deck, Math.min(HarrierFlight.ROOST, air - 6.0), null);
+    }
+
+    /**
+     * The lure swung from the Eyrie's falconer's post: the Harrier drops from its roost under the iris, and the fight is
+     * the Eyrie's (its lamps, iris, nets and mast).
+     */
+    public static @Nullable IronHarrierEntity callAt(ServerLevel server, Player player, HarrierEyrie eyrie) {
+        return drop(server, player, eyrie.deck(), HarrierFlight.ROOST, eyrie);
+    }
+
+    private static @Nullable IronHarrierEntity drop(ServerLevel server, Player player, Vec3 deck, double drop,
+            @Nullable HarrierEyrie eyrie) {
         IronHarrierEntity harrier = HarrierRegistry.IRON_HARRIER.get().create(server);
         if (harrier == null) return null;
         harrier.flight().deck(deck);
-        double drop = Math.min(HarrierFlight.ROOST, air - 6.0);
+        harrier.bind(eyrie);
         harrier.moveTo(deck.x, deck.y + drop, deck.z, player.getYRot() + 180.0F, 0.0F);
         harrier.setTarget(player);
         server.addFreshEntity(harrier);

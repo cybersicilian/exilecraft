@@ -2,6 +2,10 @@
   "entity": "naturalist:jungle_scorpion",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "level": 300,
   "habitat": [
     "#c:is_jungle",

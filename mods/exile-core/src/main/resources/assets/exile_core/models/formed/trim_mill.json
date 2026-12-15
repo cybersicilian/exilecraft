@@ -1,0 +1,79 @@
+{
+  "__comment": "The Mill era's trim (#2614, docs/multiblock-look-and-panels.md \u00a7 The four eras): an iron hoop two pixels high round a frame cell, drawn by FormedBodyRenderer.trim at each of a formed machine's lowest cells. It stands 0.16 px proud of the cell on every side (the renderer sets it 0.16 px back), so it never fights the frame's faces.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "exile_core:formed/mill/banded_hoop",
+    "band": "exile_core:formed/mill/banded_hoop"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16.32,
+        2,
+        16.32
+      ],
+      "faces": {
+        "north": {
+          "texture": "#band",
+          "uv": [
+            0,
+            11,
+            16,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#band",
+          "uv": [
+            0,
+            11,
+            16,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#band",
+          "uv": [
+            0,
+            11,
+            16,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#band",
+          "uv": [
+            0,
+            11,
+            16,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#band",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

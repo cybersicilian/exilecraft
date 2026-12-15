@@ -4,7 +4,13 @@
 monster level 82 (band 75 to 85). **Fight:** 4 minutes (3 to 5), 2 phases (3 in Dissonant). **Status:** new
 (2026-12-03). It takes the Cannon Walker's place: Ian found the old trio flat and asked for a new one from scratch
 ([#563](https://github.com/cybersicilian/exilecraft/issues/563)). Model, skin, clips, effects and its own particles
-are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)); no code yet.
+are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)). The fight is written, not compiled
+([#3000](https://github.com/cybersicilian/exilecraft/issues/3000), `boss/foreman/`): the chalk and the knot, all its
+attacks and three phases, riggers, Clamshelled, the loot, core and trophy ball, and the Pincer modifier. The Raising
+Yard is the structure `exile_frontier:raising_yard` (`tools/structures/raising_yard.py`, one copy in the Stormglass
+Erg): the work order is hung on its tally board, and the girder stacks and tower frames are raised then as
+`FightBlocks`. Away from the yard the order still calls it on open ground (an operator's fight). Owed: a play check,
+the clip re-keys of the animation audit, drawn item art and the board's face, real sounds.
 **Signature verb:** knot its booms. Each of its heads hunts the player it last struck, so swap sides with your partner
 and make two strikes cross: the booms foul, lock together, and bare their hoses.
 
@@ -230,7 +236,7 @@ it will not send that pair together again this fight. The group has to read the 
 | Nethersteel plate off its booms (gunmetal is nethersteel's form, DESIGN-CALLS C8) | 14 to 18 ingots | 6 to 8 |
 | Trophy part: **Wrecking ball**, a nethersteel sledge-hammer head with its own model | One | Never |
 | Apotheosis gem at the boss's level (ancient-eligible at 75+) | One per player, epic or better | One, rolled |
-| Exile Core coins | 2 platinum per player | 1 platinum |
+| Exile Core coins | 2 diamond beads per player | 1 diamond bead |
 | Pincer modifier (Dissonant and Hollow only) | One | One, 25% chance |
 
 No finished gear. The tally board takes a new work order for a repeat.

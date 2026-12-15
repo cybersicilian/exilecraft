@@ -7,7 +7,9 @@ import com.cybersicilian.exile.rules.realm.world.SiegeOutcome;
 import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_legends.ExileLegends;
+import com.cybersicilian.exile_legends.raids.defence.WallSurvey;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionDefinition;
 import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
@@ -34,8 +36,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class RealmSiegesGameTest {
     private RealmSiegesGameTest() {}
 
-    @GameTest(template = "empty", batch = "realm_sieges")
+    /**
+     * A siege begins only with ticking ground to muster on, {@link WallSurvey#OUTER} blocks out from the town
+     * ({@code InvasionSpawner.muster}); the runner force-loads the template's own chunks and no more, and alone in its
+     * batch this test has no neighbour's to borrow ("no loaded ground to muster on", 2026-12-14). So the ring is
+     * force-loaded and the siege is raised once all of it ticks ({@link Arena#whenLoaded}).
+     */
+    @GameTest(template = "empty", batch = "realm_sieges", timeoutTicks = 400)
     public static void siegeHeraldsPlantsStandardAndReportsOutcome(GameTestHelper h) {
+        int reach = WallSurvey.OUTER + 16;
+        Arena.whenLoaded(h, new BlockPos(2 - reach, 0, 2 - reach), new BlockPos(2 + reach, 4, 2 + reach), () -> siege(h));
+    }
+
+    private static void siege(GameTestHelper h) {
         // 1. All 4 culture siege musters loaded and configured as When.SIEGE + block target.
         h.assertTrue(SiegeDefinitions.INSTANCE.all().size() >= 4,
                 "expected at least 4 culture siege definitions under legends/sieges/");

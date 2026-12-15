@@ -53,6 +53,29 @@ rifts it missed when chunks load, with a cap so nobody comes home to a ruined ba
 design question. Built (`reach/RiftCatchUp`, DESIGN-CALLS § The rift's life, 5): a returning player is owed one rift
 per 30 minutes away, at most 3, timed on the wall clock between logging out and in.
 
+## The End restyled: what is built (#2380)
+
+Written 2026-12-13, not compiled, not seen in a client. Exile Frontier `eldritch/`.
+
+- **The block set** (`OutsideStone`, textures `block/eldritch/`, ledger rows in `bosses.csv`, Act 8), each with one job:
+  bone stone (the islands' skin; cuts 4 to 4 into bone bricks, and those into repeat tile), bruised stone (the flesh
+  under the skin and every underside), slick stone (as slippery as packed ice), cyan vein (the one light, level 9),
+  hanging root (grows downward from what it hangs under, six long at most), eye stone (lights and gives a redstone
+  signal while a player within 16 looks straight at it).
+- **The restyle** (`OutsideEndFeature`, placed once a chunk at the last generation step in `#exile_frontier:outer_end`
+  by a NeoForge biome modifier). It reads the terrain Nullscape made and changes End stone only: the block under open
+  air becomes skin (bone, with slick pools, bare bruises and thin cyan veins from slow noise), the three blocks under
+  it bruised stone, undersides bruised stone with roots trailing. The End stone core stays, and so does any column
+  with something standing on it, since chorus only grows on End stone.
+- **The wrong shapes.** Hanging terrain: one chunk in three hangs a bell from the island's underside, a spire that
+  narrows and then flares at its tip, veined with cyan. The repeat: one chunk in ten stands a bone-brick post with a
+  plate of repeat tile every third block, 7 to 12 times, an eye stone on top. One chunk in six has a lone eye in its
+  skin.
+- **Left alone:** the central island (`minecraft:the_end`), which the Dragon rework (#2295) owns. The first small
+  rifts after the Dragon falls were already built (`reach/RiftEruptions`, #2377).
+- **To check in a client:** a new End's outer islands show the palette and shapes; chorus still stands; End cities
+  are untouched (they are purpur, not End stone).
+
 ## What it touches
 
 - **#2286 (the Reach redraft).** Reaches are entered through stabilized rifts, not built gates. Each Reach's look sits

@@ -89,6 +89,9 @@ public final class CrimeItemsGameTest {
         sack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(goods));
         ItemStack carried = sack.copy();
         p.getInventory().add(sack);
+        // In the game a player ticks from their connection; a mock player's connection is never ticked, so the sack's
+        // weight (read on PlayerTickEvent, once a second) would never be felt. Tick them as their connection would.
+        h.onEachTick(p::doTick);
         h.runAfterDelay(25, () -> {
             AttributeModifier slow = p.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(PlunderSack.SLOWED);
             CrimePerksGameTest.done(h, !PlunderSack.full(carried) ? "27 stacks did not fill the sack"

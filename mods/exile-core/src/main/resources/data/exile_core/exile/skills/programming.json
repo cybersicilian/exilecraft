@@ -43,10 +43,26 @@
       "name": "Hacker",
       "nodes": [
         {
+          "id": "comment",
+          "name": "Comment",
+          "text": "leave a note on a line and anyone who opens the program sees what it is for",
+          "level": 5,
+          "needs": "",
+          "how": "Write a line that starts with a note mark."
+        },
+        {
+          "id": "step_through",
+          "name": "Step Through",
+          "text": "run a program one line at a time, at a key press",
+          "level": 10,
+          "needs": "",
+          "how": "Hold crouch while starting a program."
+        },
+        {
           "id": "rubber_duck",
           "name": "Rubber Duck",
           "text": "talk a program through to an Animatronic and it points at the wrong line",
-          "level": 5,
+          "level": 15,
           "needs": "an animatronic",
           "how": "Talk a program through to an animatronic and it points at the wrong line."
         },

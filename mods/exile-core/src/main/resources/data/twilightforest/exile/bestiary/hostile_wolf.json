@@ -2,6 +2,10 @@
   "entity": "twilightforest:hostile_wolf",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "habitat": [
     "twilightforest:hedge_maze"
   ],

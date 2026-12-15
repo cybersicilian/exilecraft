@@ -97,7 +97,10 @@ public final class WorldScore {
         var raid = RaidData.get(server).active;
         if (raid != null && near(p, raid.dimension, raid.centerX, raid.centerY, raid.centerZ)) return "T04";
         var siege = InvasionData.get(server).active;
-        if (siege == null || !near(p, siege.dimension, siege.centerX, siege.centerY, siege.centerZ)) return null;
+        if (siege == null || !near(p, siege.dimension, siege.centerX, siege.centerY, siege.centerZ)) {
+            // The Sour Moon's night (#1172): its track plays wherever the moon is over, under any raid or siege.
+            return com.cybersicilian.exile_frontier.dissonance.SourMoon.over(p.level()) ? "T06" : null;
+        }
         return switch (siege.id) {
             case "exile_legends:long_toll" -> "T05";
             case "exile_legends:wreckers" -> "T07";

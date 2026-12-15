@@ -116,7 +116,12 @@ public final class VariantGameTest {
         });
     }
 
-    /** A Dissonant splitter dies into two of its rule's kind. */
+    /**
+     * A Dissonant splitter dies into two of its rule's kind. The two are counted in the tick of the death: they are
+     * ordinary monsters, not held as {@code helper.spawn}'s are, so a mock player another test left more than 128
+     * blocks off (never logged out, and {@code Mob.checkDespawn} asks for the nearest player in the whole level) has
+     * them despawn on their first tick, which is what the old count two ticks later read as "got 0".
+     */
     @GameTest(template = "empty")
     public static void aSplitterDiesIntoTwo(GameTestHelper helper) {
         Arena.whenLoaded(helper, LO, HI, () -> {
@@ -126,11 +131,21 @@ public final class VariantGameTest {
             Zombie z = still(helper, at);
             MobTraits.apply(z, with(rule("dissonant"), "minecraft:silverfish", ""), List.of(Variants.Trait.SPLIT));
             z.kill();
-            helper.runAfterDelay(2, () -> {
-                int split = helper.getLevel().getEntitiesOfClass(Silverfish.class, box).size() - before;
-                if (split != 2) helper.fail("a splitter should die into two, got " + split);
-                else helper.succeed();
-            });
+            List<Silverfish> born = helper.getLevel().getEntitiesOfClass(Silverfish.class, box);
+            int split = born.size() - before;
+            if (split != 2) {
+                net.minecraft.world.entity.player.Player near = helper.getLevel().getNearestPlayer(z, -1.0);
+                helper.fail("a splitter should die into two, got " + split + " in the tick of its death (" + before
+                        + " silverfish there before; the splitter dead " + z.isDeadOrDying() + ", health " + z.getHealth()
+                        + ", removed " + z.isRemoved() + ", its traits " + MobTraits.traits(z) + ", its tag "
+                        + z.getPersistentData().getCompound(MobTraits.TAG) + ", difficulty " + helper.getLevel().getDifficulty()
+                        + ", nearest player " + (near == null ? "none" : (int) near.distanceTo(z) + " blocks off") + ")");
+                return;
+            }
+            for (Silverfish s : born) {
+                if (!s.isAlive()) helper.fail("a split child should be born alive: " + s);
+            }
+            helper.succeed();
         });
     }
 

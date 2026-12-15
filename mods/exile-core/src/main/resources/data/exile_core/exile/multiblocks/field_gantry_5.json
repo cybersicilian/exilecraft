@@ -46,6 +46,10 @@
     "I": "any"
   },
   "form": {
+    "model": "exile_core:formed/field_gantry_5",
+    "body": {"scale": 2.3334, "at": [8, 4, -40]},
+    "signature": {"part": "winch", "model": "exile_core:formed/field_gantry_5_winch", "pivot": [8, 21, 8], "axis": "x", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/field_gantry_5_carriage", "slide": "row", "axis": "z", "step": -16}],
     "group": "field_gantry",
     "keep": [
       "K",

@@ -33,17 +33,25 @@ import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
  *   standing up (crouch to come near); a {@value #DOCILE} one never bolts when struck. Calm is vanilla.</li>
  *   <li><b>Hardiness:</b> where it dies counts. In a cold or freezing place an animal that isn't frost-hardy yields
  *   {@link #EXPOSED} of its drops; in a dry place one that isn't drought-hardy likewise ({@link #climate}).</li>
+ *   <li><b>Shelter and water:</b> keeping spares what the genes don't. An animal with a roof over it
+ *   ({@link #sheltered}) is not exposed to the cold, and one with water within {@value #WATER_REACH} blocks
+ *   ({@link #watered}) is not exposed to the dry.</li>
+ *   <li><b>Space:</b> a pen holds {@value #PEN_ROOM} grown livestock; with more than that within its reach, a pair
+ *   that breeds by itself does not ({@link #crowded}). Hand breeding is never refused.</li>
  *   <li><b>Breeding pens</b> (Husbandry 20): animals that breed by themselves (fed at a trough, or by a machine's fake
  *   player) breed only in a pen: a feeding trough within {@link #PEN_REACH} blocks and a herder of Husbandry
  *   {@value #PEN_LEVEL} within {@link #HERDER_REACH}. A breeding a player makes by hand is never refused.</li>
  * </ul>
- * Coat is read by the Breeder's Loupe only; its look waits on skins (#316).
+ * Manure is Core's ({@code body/continence/LivestockNightSoil}: fed livestock leave night soil; Rotational Grazing
+ * manures the ground). Coat is read by the Breeder's Loupe only; its look waits on skins (#316).
  */
 public final class LivestockTraits {
     public static final String SKITTISH = "skittish", DOCILE = "docile", FROST_HARDY = "frost_hardy", DROUGHT_HARDY = "drought_hardy";
     public static final float SHY_DISTANCE = 6.0F;
     public static final double EXPOSED = 0.75;
     public static final int PEN_LEVEL = 20, PEN_REACH = 8, HERDER_REACH = 48;
+    /** Grown livestock a pen has room for, and how far an animal goes for water. */
+    public static final int PEN_ROOM = 8, WATER_REACH = 6;
     static final ResourceLocation TROUGH = ResourceLocation.fromNamespaceAndPath("animal_feeding_trough", "feeding_trough");
 
     private LivestockTraits() {}
@@ -71,14 +79,39 @@ public final class LivestockTraits {
         RoomClimate.Warmth w = RoomClimate.Warmth.of(o.tempC());
         RoomClimate.Wetness m = RoomClimate.Wetness.of(o.humidity());
         if (LivestockPerks.hardyInClimate(entity, w, m)) return 1.0;
-        return climate(w, m, set, genome);
+        boolean cold = w == RoomClimate.Warmth.COLD || w == RoomClimate.Warmth.FREEZING;
+        boolean dry = m == RoomClimate.Wetness.DRY;
+        return climate(w, m, set, genome, cold && sheltered(level, entity.blockPosition()), dry && watered(level, entity.blockPosition()));
     }
 
     public static double climate(RoomClimate.Warmth warmth, RoomClimate.Wetness wetness, GeneSet set, Genome genome) {
+        return climate(warmth, wetness, set, genome, false, false);
+    }
+
+    /** As above for an animal that is kept: a roof spares it the cold, water in reach spares it the dry. */
+    public static double climate(RoomClimate.Warmth warmth, RoomClimate.Wetness wetness, GeneSet set, Genome genome,
+                                 boolean sheltered, boolean watered) {
         double f = 1;
-        if ((warmth == RoomClimate.Warmth.COLD || warmth == RoomClimate.Warmth.FREEZING) && !set.has(genome, FROST_HARDY)) f *= EXPOSED;
-        if (wetness == RoomClimate.Wetness.DRY && !set.has(genome, DROUGHT_HARDY)) f *= EXPOSED;
+        if ((warmth == RoomClimate.Warmth.COLD || warmth == RoomClimate.Warmth.FREEZING) && !sheltered && !set.has(genome, FROST_HARDY)) f *= EXPOSED;
+        if (wetness == RoomClimate.Wetness.DRY && !watered && !set.has(genome, DROUGHT_HARDY)) f *= EXPOSED;
         return f;
+    }
+
+    /** Whether an animal standing at {@code pos} has a roof over it: a byre, a lean-to, a cave. */
+    public static boolean sheltered(ServerLevel level, BlockPos pos) {
+        return !level.canSeeSky(pos.above());
+    }
+
+    /** Whether water lies within {@link #WATER_REACH} blocks of {@code pos}, at its level or a step either way. */
+    public static boolean watered(ServerLevel level, BlockPos pos) {
+        return BlockPos.betweenClosedStream(pos.offset(-WATER_REACH, -1, -WATER_REACH), pos.offset(WATER_REACH, 1, WATER_REACH))
+                .anyMatch(p -> level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER));
+    }
+
+    /** Whether the pen round {@code mob} is full: more than {@link #PEN_ROOM} grown livestock within its reach. */
+    public static boolean crowded(ServerLevel level, Mob mob) {
+        return level.getEntitiesOfClass(net.minecraft.world.entity.animal.Animal.class, mob.getBoundingBox().inflate(PEN_REACH, 3, PEN_REACH),
+                x -> x.isAlive() && !x.isBaby() && x.getType().is(LivestockGenetics.LIVESTOCK)).size() > PEN_ROOM;
     }
 
     /** Whether {@code pos} is in a breeding pen's reach: a feeding trough within {@link #PEN_REACH} blocks. */
@@ -104,6 +137,6 @@ public final class LivestockTraits {
         if (a == null || !(a.level() instanceof ServerLevel level) || !LivestockGenetics.bred(a)) return;
         Player by = e.getCausedByPlayer();
         if (by != null && !(by instanceof FakePlayer)) return;
-        if (!inPen(level, a.blockPosition()) || !herded(level, a)) e.setCanceled(true);
+        if (!inPen(level, a.blockPosition()) || !herded(level, a) || crowded(level, a)) e.setCanceled(true);
     }
 }

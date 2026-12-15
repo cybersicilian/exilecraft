@@ -143,15 +143,15 @@
       "after": [
         "exile_frontier:shards_and_steam/root"
       ],
-      "icon": "apotheosis:gem_cutting_table",
+      "icon": "exile_tinkers:lapidary_wheel",
       "title": "Raising a cut",
-      "description": "Join two gems of one kind and purity with gem dust at the gem cutting table to raise the gem's purity.",
+      "description": "Set a cut gem on the lapidary wheel with a second gem of its kind and purity, gem dust and the rarity's material, then grind the next pattern over it to raise its purity.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "apotheosis:gem_cutting_table",
-          "say": "Place a gem cutting table"
+          "match": "exile_tinkers:lapidary_wheel",
+          "say": "Place a lapidary wheel"
         },
         {
           "kind": "have",
@@ -233,7 +233,7 @@
         {
           "kind": "have",
           "match": "exile_core:rough_opal",
-          "say": "Rough opal"
+          "say": "Rough Opal"
         }
       ]
     },

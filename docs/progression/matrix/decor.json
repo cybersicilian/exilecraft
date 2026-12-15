@@ -480,12 +480,18 @@
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "the masonry table for cut forms"},
             {"from": "minecraft:terrain", "via": "material", "what": "stone, amethyst and blackstone"},
-            {"from": "terramity:places", "via": "place", "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone, lamps and one-way stones only from its structures until #668 gives them recipes"}
+            {"from": "terramity:places", "via": "place", "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone from the Moondrill Cannon; the lamps, the chthonic crystal block and the one-way stones from its structures or the stump (#3264)"}
           ]},
         "places": {"name": "The Scorched Caves, the fairy fountain and five structures", "pillar": "explore", "act": 1,
           "role": "Places to find: fairy fountains where fairies are caught for their dust (Act 1), the Scorched Caves' igneostone and lava deltas underground (Act 2), the fire lookout tower, mud hut, snow fort and mausoleum, and the Chthonian breach (Act 4); the rest of Terramity's world is still to port (#668).",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "the Overworld's caves and surface (a TerraBlender region and six structure sets)"}
+          ]},
+        "side_bosses": {"name": "Gob at the Court of Gnomes and the Trial Guardian in the Trial Spire", "pillar": "fight", "act": 3,
+          "role": "Two optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Each drops coins and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
+          "takes": [
+            {"from": "terramity:places", "via": "place", "what": "the Court of Gnomes and the Trial Spire"},
+            {"from": "tconstruct:tools", "via": "material", "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic) and a focus crystal of the Guardian's Eye (Unstable, blood)"}
           ]}
       }
     },

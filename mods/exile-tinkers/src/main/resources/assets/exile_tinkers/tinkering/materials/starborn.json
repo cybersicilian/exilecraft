@@ -1,0 +1,30 @@
+{
+  "color": "FF8FA6D8",
+  "fallbacks": [
+    "metal"
+  ],
+  "generator": {
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF141A33",
+          "063": "FF232D55",
+          "102": "FF3C4C80",
+          "140": "FF5F74AE",
+          "178": "FF8FA6D8",
+          "216": "FFC4D4F2",
+          "255": "FFF2F7FF"
+        }
+      }
+    },
+    "supported_stats": [
+      "tconstruct:plating_helmet",
+      "tconstruct:plating_chestplate",
+      "tconstruct:plating_leggings",
+      "tconstruct:plating_boots",
+      "tconstruct:plating_shield"
+    ]
+  }
+}

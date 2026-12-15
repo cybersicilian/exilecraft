@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ae2:terminal",
+      "required": false
+    },
+    {
+      "id": "ae2:crafting_terminal",
+      "required": false
+    },
+    {
+      "id": "ae2:pattern_encoding_terminal",
+      "required": false
+    },
+    {
+      "id": "ae2:pattern_access_terminal",
+      "required": false
+    }
+  ]
+}

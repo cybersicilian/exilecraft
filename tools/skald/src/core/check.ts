@@ -64,10 +64,16 @@ function checkCond(c: CurveCond, line: number, error: Report, warn: Report): voi
 function checkQuest(ir: IrPackage, q: IrQuest, error: Report): void {
   const ends = curve["ir:ends"](q.flow);
   if (ends < 2) error(q.line, `quest \`${q.name}\` reaches ${ends} ending(s); a quest needs \`choose\` with two roads or more`);
+  const always = q.endings.filter((e) => ir.endings[e]?.when === null && (ir.endings[e]?.tenors.length ?? 0) === 0);
+  if (ends >= 2 && q.tenors.length === 0 && always.length < 2) {
+    error(q.line, `quest \`${q.name}\` has ${always.length} road(s) that are always offered; two roads must have no \`when\`, so the choice is never empty`);
+  }
   for (const t of q.tenors) {
     const open = q.endings.filter((e) => {
-      const tenors = ir.endings[e]?.tenors ?? [];
-      return tenors.length === 0 || tenors.includes(t);
+      const ending = ir.endings[e];
+      const tenors = ending?.tenors ?? [];
+      // L5: a road with a `when` may be shut, so only the roads always offered count toward the two.
+      return ending?.when === null && (tenors.length === 0 || tenors.includes(t));
     });
     const flow: CurveFlow = flowOf(q.beats, open);
     const n = curve["ir:ends"](flow);
@@ -82,17 +88,26 @@ function checkQuest(ir: IrPackage, q: IrQuest, error: Report): void {
     }
     if (!ending.steps.some((s) => ir.steps[s]?.kind === "goal")) error(ending.line, `road \`${ending.name}\` has no goal; its last goal is the ending's verb`);
   }
-  const stepIds = [...q.beats.flatMap((b) => ir.beats[b]?.steps ?? []), ...q.endings.flatMap((e) => ir.endings[e]?.steps ?? [])];
-  for (const s of stepIds) {
+  const stepIds = [
+    ...q.beats.flatMap((b) => (ir.beats[b]?.steps ?? []).map((s) => [s, null] as const)),
+    ...q.endings.flatMap((e) => (ir.endings[e]?.steps ?? []).map((s) => [s, ir.endings[e]?.when ?? null] as const)),
+  ];
+  for (const [s, roadWhen] of stepIds) {
     const step = ir.steps[s];
-    if (step !== undefined) checkRoles(ir, step, roles, error);
+    if (step !== undefined) checkRoles(ir, step, roles, error, roadWhen);
   }
 }
 
 /** An optional role may be used only where the step's condition requires `cast <role>`; `cast <x>` must name a role. */
-function checkRoles(ir: IrPackage, step: IrStep, roles: Map<string, { optional: boolean }>, error: Report): void {
+function checkRoles(ir: IrPackage, step: IrStep, roles: Map<string, { optional: boolean }>, error: Report, roadWhen: number | null = null): void {
   const cond = step.when === null ? undefined : ir.conds[step.when]?.cond;
   const guarded = new Set<string>();
+  // A road's own `when` guards every step on it.
+  const road = roadWhen === null ? undefined : ir.conds[roadWhen]?.cond;
+  for (const f of road === undefined ? [] : factsOf(road)) {
+    const fact = ir.facts[f];
+    if (fact?.words[0] === "cast" && fact.words.length === 2 && fact.cmp === null && requires(road as CurveCond, f)) guarded.add(fact.words[1] ?? "");
+  }
   for (const f of cond === undefined ? [] : factsOf(cond)) {
     const fact = ir.facts[f];
     if (fact?.words[0] !== "cast" || fact.words.length !== 2 || fact.cmp !== null) continue;

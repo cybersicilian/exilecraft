@@ -31,7 +31,8 @@ import net.minecraft.server.MinecraftServer;
  * The world's delves, planned at world creation while the history's events are still in hand (docs/emergent-dungeons.md,
  * #2344): {@link Delves#plan} gives the rooms and what they hold, and everything a built delve shows of the history is
  * resolved here into plain words, since only the sites are kept after creation. The one place a delve's kept facts are
- * gathered: what else a delve needs from the history (its restless dead, its goods) joins {@link #make}.
+ * gathered: what else a delve needs from the history (its restless dead, its goods) joins {@link #planned}, which the
+ * live turn uses too for a site a season changed ({@link DelveSeasons}, #2328).
  */
 public final class DelvePlans {
     private DelvePlans() {}
@@ -102,38 +103,47 @@ public final class DelvePlans {
         for (Delve d : delves) {
             for (Content c : d.contents()) if (c instanceof Content.Telling t) told.addAll(t.events());
         }
-        Map<Long, String> said = lines(w, spec, ages, told);
+        Map<Long, String> said = lines(w.history(), spec, ages, told);
         Set<PersonId> titled = Goods.titled(w);
         List<DelvePlanned> out = new ArrayList<>();
-        for (Delve d : delves) {
-            Optional<Site> site = w.site(d.site().id());
-            if (site.isEmpty()) continue;
-            LandSurvey.Spot at = survey.at(site.get());
-            Map<Long, String> dead = new HashMap<>();
-            Map<Long, String> lines = new HashMap<>();
-            for (Content c : d.contents()) {
-                if (c instanceof Content.Grave g) dead.put((long) g.dead().id().v(), names.name(g.dead()));
-                if (c instanceof Content.Telling t) {
-                    for (long id : t.events()) {
-                        String line = said.get(id);
-                        if (line != null) lines.put(id, line);
-                    }
+        for (Delve d : delves) planned(d, w, names, survey, said, titled).ifPresent(out::add);
+        return out;
+    }
+
+    /**
+     * One delve as the world keeps it: its site's block position, the names of its graves' dead and the line each event
+     * its tellings name says ({@code said}, by event id; an event with no line is left out). Empty when the ledger no
+     * longer has the site. The live turn makes a changed site's plan with this while the season's events are in hand
+     * ({@link DelveSeasons}, #2328).
+     */
+    static Optional<DelvePlanned> planned(Delve d, StoryWorld w, LedgerNames names, LandSurvey survey,
+                                          Map<Long, String> said, Set<PersonId> titled) {
+        Optional<Site> site = w.site(d.site().id());
+        if (site.isEmpty()) return Optional.empty();
+        LandSurvey.Spot at = survey.at(site.get());
+        Map<Long, String> dead = new HashMap<>();
+        Map<Long, String> lines = new HashMap<>();
+        for (Content c : d.contents()) {
+            if (c instanceof Content.Grave g) dead.put((long) g.dead().id().v(), names.name(g.dead()));
+            if (c instanceof Content.Telling t) {
+                for (long id : t.events()) {
+                    String line = said.get(id);
+                    if (line != null) lines.put(id, line);
                 }
             }
-            out.add(new DelvePlanned(d, at.x(), at.z(), dead, lines, Restless.of(d, w), Goods.of(d, w, titled)));
         }
-        return out;
+        return Optional.of(new DelvePlanned(d, at.x(), at.z(), dead, lines, Restless.of(d, w), Goods.of(d, w, titled)));
     }
 
     /**
      * The Chronicle's words for the events wanted, dated as the Chronicle dates them. The Annals must hear the whole
      * history in order to name what it tells, so it hears every event and keeps the wanted ones.
      */
-    private static Map<Long, String> lines(StoryWorld w, SimService.Spec spec, Prehistory.Ages ages, Set<Long> wanted) {
+    public static Map<Long, String> lines(List<RealmEvent> history, SimService.Spec spec, Prehistory.Ages ages, Set<Long> wanted) {
         Map<Long, String> out = new HashMap<>();
         if (wanted.isEmpty()) return out;
         Annals annals = new Annals(Prehistory.genesis(spec), spec.lands(), spec.config(), (int) ages.year(0));
-        for (RealmEvent e : w.history()) {
+        for (RealmEvent e : history) {
             long id = e.head().id();
             Optional<String> text;
             try {

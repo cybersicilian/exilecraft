@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss.matriarch;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFinisher;
+import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
 import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
@@ -14,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -187,6 +189,11 @@ public final class MatriarchGameTest {
                     helper.assertTrue(other >= 0, "no other strand stands to snap");
                     hollow.peg(her.web().strand(other).lowPeg).hurt(
                             hollow.player.damageSources().playerAttack(hollow.player), her.getMaxHealth());
+                })
+                // Her verb breaks the hold on her next tick (BossFinisher.free), not on the blow's own: looked at on
+                // the tick the peg snapped, the player was still held.
+                .thenIdle(3)
+                .thenExecute(() -> {
                     helper.assertFalse(BossFinisher.pinned(hollow.player), "a peg snapped and she still holds them");
                     helper.assertTrue(hollow.player.isAlive(), "the gripped player died");
                 })
@@ -304,6 +311,105 @@ public final class MatriarchGameTest {
                 .thenSucceed();
     }
 
+    /**
+     * Phase three is Dissonant's (#2049, #3130): at a quarter health in phase two she screams and strings two strands
+     * more, and a harp run then lights every standing strand in turn.
+     */
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "splinter_matriarch_discord")
+    public static void phaseThreeInDissonant(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        Resonance.Mode was = Resonance.mode(server);
+        TestEnd.then(helper, () -> Resonance.set(server, was));
+        helper.assertTrue(Resonance.set(server, Resonance.Mode.DISSONANT), "Dissonant could not be set");
+        Hollow hollow = Hollow.open(helper, "discord");
+        int[] strands = new int[1];
+        helper.startSequence()
+                .thenWaitUntil(hollow::riding)
+                .thenExecute(() -> hollow.her().setHealth(hollow.her().getMaxHealth() * 0.49F))
+                .thenWaitUntil(hollow::swarming)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    strands[0] = her.web().size();
+                    her.setHealth(her.getMaxHealth() * (MatriarchDiscord.AT - 0.02F));
+                })
+                .thenWaitUntil(() -> helper.assertTrue(hollow.her().phase() == 3, "at a quarter health in Dissonant she is "
+                        + "still phase " + hollow.her().phase()))
+                .thenWaitUntil(() -> helper.assertTrue(hollow.her().web().size() == strands[0] + MatriarchDiscord.STRANDS,
+                        "her scene strung " + (hollow.her().web().size() - strands[0]) + " new strands"))
+                .thenExecute(() -> {
+                    MatriarchWeb web = hollow.her().web();
+                    for (int i = strands[0]; i < web.size(); i++) {
+                        helper.assertTrue(web.whole(i), "new strand " + i + " does not stand");
+                        hollow.peg(web.strand(i).lowPeg);
+                        hollow.peg(web.strand(i).highPeg);
+                    }
+                })
+                .thenSucceed();
+    }
+
+    /** In Standard a quarter health starts nothing: phase two goes on to the end. */
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "splinter_matriarch_no_discord")
+    public static void noPhaseThreeInStandard(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        if (Resonance.mode(server) != Resonance.Mode.STANDARD && !Resonance.set(server, Resonance.Mode.STANDARD)) {
+            helper.succeed(); // a boss has fallen in this world above Standard: the mode can't be lowered to test it
+            return;
+        }
+        Hollow hollow = Hollow.open(helper, "no_discord");
+        int[] strands = new int[1];
+        helper.startSequence()
+                .thenWaitUntil(hollow::riding)
+                .thenExecute(() -> hollow.her().setHealth(hollow.her().getMaxHealth() * 0.49F))
+                .thenWaitUntil(hollow::swarming)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    strands[0] = her.web().size();
+                    her.setHealth(her.getMaxHealth() * (MatriarchDiscord.AT - 0.02F));
+                })
+                .thenIdle(MatriarchDiscord.SCENE + 60)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    helper.assertTrue(her.phase() == 2, "in Standard she went to phase " + her.phase());
+                    helper.assertTrue(her.web().size() == strands[0], "in Standard she strung new strands");
+                })
+                .thenSucceed();
+    }
+
+    /**
+     * Hollow's straddle (#2049): once she has been Dropped, a strand snapped under her is caught by another line; that
+     * line's snap, inside the window, drops her after all.
+     */
+    @GameTest(template = "empty", timeoutTicks = 2400, batch = "splinter_matriarch_straddle")
+    public static void hollowStraddleCatchesHer(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        Resonance.Mode was = Resonance.mode(server);
+        TestEnd.then(helper, () -> Resonance.set(server, was));
+        helper.assertTrue(Resonance.set(server, Resonance.Mode.HOLLOW), "Hollow could not be set");
+        Hollow hollow = Hollow.open(helper, "straddle");
+        helper.startSequence()
+                .thenWaitUntil(hollow::riding)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    hollow.snapUnder(her);
+                    helper.assertTrue(her.mode() == Mode.DROPPED, "her first snapped strand left her " + her.mode());
+                    her.setHealth(her.getMaxHealth()); // keep her in phase one: the straddle is what is under test
+                })
+                .thenWaitUntil(() -> {
+                    hollow.riding();
+                    helper.assertFalse(hollow.her().unstring().locked(), "her drop lock still runs");
+                })
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    int standing = her.web().standing();
+                    hollow.snapUnder(her);
+                    helper.assertTrue(her.web().standing() == standing - 1, "the strand under her still stands");
+                    helper.assertTrue(her.mode() == Mode.RIDE, "straddling, a snap under her left her " + her.mode());
+                    hollow.snapUnder(her); // the line that caught her, inside the window
+                    helper.assertTrue(her.mode() == Mode.DROPPED, "her second line cut, she is " + her.mode());
+                })
+                .thenSucceed();
+    }
+
     private record Hollow(GameTestHelper helper, ServerLevel level, TestPlayer player, AABB around) {
         static Hollow open(GameTestHelper helper, String name) {
             ServerLevel level = helper.getLevel();
@@ -350,6 +456,13 @@ public final class MatriarchGameTest {
         void riding() {
             SplinterMatriarchEntity her = her();
             helper.assertTrue(her.mode() == Mode.RIDE && !her.crawling(), "she is " + her.mode() + ", not still on her web");
+        }
+
+        /** Reformed from the shatter, whole, in phase two. */
+        void swarming() {
+            SplinterMatriarchEntity her = her();
+            helper.assertTrue(her.phase() == 2 && her.mode() != Mode.SHATTER && her.mode() != Mode.STREAM
+                    && !her.isInvisible(), "she is phase " + her.phase() + ", " + her.mode());
         }
 
         StrandPegEntity peg(@Nullable UUID id) {

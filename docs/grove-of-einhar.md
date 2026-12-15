@@ -141,6 +141,8 @@ together and works the language out as they go. No one piece tells it all; each 
 | ***Hunurun Eru*** (the woodward's oath) | Lodge chest | Urun | What each woodward swore: keep the round, cut one cant a year, plant for bells, be buried under the first oak. It echoes the tally's phrases |
 | ***Einharur*** (the masters' last letter) | Lodge chest | Urun | Why the colliers went and why the near cant was left: the hall will open one spring, and its people will want rods and fibre |
 | **The Colliers' Reckoning** (Collier Maddoc) | Barrel at the hearth | Plain | Which cant burned in which year, 40 to 52, in figures, as the furnaces wanted less and less |
+| **The Grove Record** (Einhar) | Barrel at the hearth | Plain, written per world | What travellers told him of the world's own places: who raised them, how they fell. The same facts stand in the Chronicle |
+| ***Terun Shayim*** (Einhar) | Barrel at the hearth | Urun, written per world | The names of the road: the same places as The Grove Record, a line each, and what became of them (*Bellmere Watch Silkat tor gur yenul kurash eka*, burned twelve years before the Starfall) |
 | **The colliers' charm** | Board on the cordwood stack | Urun | *Kumur hunut kuro*: burn the wood to charcoal, carry it up the road to the bells |
 | **The fourteen cant posts** | A ring round the wood, about 38 out, clockwise from the door | Urun | Each names its cant and the year it was last cut, in twelves: *Dalo kavta / ringurpelta yenul kesash eka* (the fourth cant was cut in year 46). The near cant, first past the door: *makesash drosash eka*, left uncut, in year 59 |
 | **The boundary stone** | Road's verge where the Grove ends, about 62 out | Urun | *Tamun hun ikla uls. Rukimut makeso*: the order's wood ends here; do not cut the oaks |
@@ -150,9 +152,18 @@ first, then the endings, then the words. The Linguistics skill helps from the ot
 tongue as any foreign book does, and words the character knows show through in Urun's own order
 ([languages.md](languages.md)). Signs and posts stay as cut, in Urun's own letters: they are for the player's own notebook.
 
-Emergent here means assembled by the reader from fragments; the Grove is the same in every world, as a privileged
-place is. Per-world colliers, burns and letters from the Founding Record wait for the Record's lore placement
-([#2138](https://github.com/cybersicilian/exilecraft/issues/2138), after #45). Urun is cut in its own letters
+Emergent here means assembled by the reader from fragments; the Grove's authored pieces are the same in every world,
+as a privileged place's are. One piece is the world's own
+([#2138](https://github.com/cybersicilian/exilecraft/issues/2138)): **The Grove Record**, in the barrel at the
+hearth beside the Colliers' Reckoning, in plain words. Einhar set down what those who passed on the road told him:
+up to six places from the Founding Record, each as the ledger holds it (who raised it and when, how it fell, the
+Chronicle's last line there), so it differs by seed and agrees with the Chronicle. The Grove is built before the
+Record is written, so the barrel holds a copy under a fixed id (`exile_legends:record/0_grove_record`) and Exile
+Legends supplies the text once the Record exists (`record/LoreBooks.grove`, registered with Core's world books by
+`RecordShelves`). Beside it lies the same tally in Urun, ***Terun Shayim***, the names of the road
+([#3462](https://github.com/cybersicilian/exilecraft/issues/3462)): a line a place and what became of it, written when
+the Record is, by the Java port of `tools/urun` (`libs/exile-rules` `urun/`, `GroveTally`; `LoreBooks.groveTally`),
+under the id `exile_legends:record/0_grove_tally`. A reader sees the words of it they know, as in any Urun book. Urun is cut in its own letters
 ([urun-script.md](urun-script.md)), a consonant and the vowel after it bound in one rune; Hodd's boards are their key.
 
 Built by `foundry/EinharsGrove` (the books, the grave's face, the charm) and `foundry/GroveLore` (the posts and the

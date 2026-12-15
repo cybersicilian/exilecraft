@@ -1,0 +1,123 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.gleaner.idle": {
+   "animation_length": 0.4,
+   "bones": {
+    "wings": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       20
+      ],
+      "0.2": [
+       0,
+       0,
+       -20
+      ],
+      "0.4": [
+       0,
+       0,
+       20
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.gleaner.walk": {
+   "animation_length": 0.25,
+   "bones": {
+    "wings": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       35
+      ],
+      "0.125": [
+       0,
+       0,
+       -35
+      ],
+      "0.25": [
+       0,
+       0,
+       35
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.gleaner.peck": {
+   "animation_length": 0.75,
+   "bones": {
+    "head": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       45,
+       0,
+       0
+      ],
+      "0.3": [
+       0,
+       0,
+       0
+      ],
+      "0.45": [
+       45,
+       0,
+       0
+      ],
+      "0.75": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.gleaner.flush": {
+   "animation_length": 0.5,
+   "bones": {
+    "wings": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       50
+      ],
+      "0.125": [
+       0,
+       0,
+       -50
+      ],
+      "0.25": [
+       0,
+       0,
+       50
+      ],
+      "0.375": [
+       0,
+       0,
+       -50
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

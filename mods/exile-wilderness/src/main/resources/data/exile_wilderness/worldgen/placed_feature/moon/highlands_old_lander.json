@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rocketnautics"
+    }
+  ],
   "feature": "exile_wilderness:moon/highlands_old_lander",
   "placement": [
     {

@@ -23,6 +23,12 @@ import org.jetbrains.annotations.Nullable;
  * anyone hanging 6 up, the Rising Chord at the end of each unvoiced window, and at 30% the Octave. Phase 3, the Heart,
  * is {@link PrismChoirHeart}. The same tell always means the same attack, and no two of its blows land on one player
  * within {@link ChoirBeams#GRACE} ticks.
+ *
+ * <p><b>Hollow</b> (#3454; plan § Resonance modes: "Wait by a mirror and it sings to the one nobody is near"): a hymn
+ * or Duet half is <i>camped</i> when a player stood within {@link #CAMP} blocks of its mirror as its tell began. Once
+ * {@link #CAMPED_RETURNS} camped beams have been returned in a Hollow world, every later hymn and Duet half sings at
+ * the free mirror farthest from any player ({@link #farthest}; ties go clockwise), and the Octave knocks the far
+ * mirrors furthest off home ({@link #octaveSteps}). The answer is to spread out.
  */
 final class PrismChoirSong {
     static final int HYMN_EVERY = 140, HYMN_TELL = 50, DUET_TELL = 45, HOLD = 30;
@@ -32,6 +38,9 @@ final class PrismChoirSong {
     static final int UNVOICED = 80, DUET_BOTH = 100, DUET_ONE = 50;
     static final int FLY_UP = 3, FLY_TICKS = 20, FOCUS_UP = 6, FOCUS_TICKS = 60, FOCUS_TELL = 40;
     static final float HYMN = 0.30F, SOLO = 0.25F, SOLO_FIRST = 0.05F, FACET = 0.12F, CHORD = 0.10F, FOCUS = 0.20F;
+    /** Hollow: how near its mirror a player waits to have camped a hymn, and how many camped returns it learns from. */
+    static final double CAMP = 3.0;
+    static final int CAMPED_RETURNS = 3;
 
     private final PrismChoirEntity choir;
     private final PrismBelfry belfry;
@@ -45,8 +54,13 @@ final class PrismChoirSong {
     private final List<Vec3> marks = new ArrayList<>();
     private int hymnIn = 60, facetIn = 130, soloIn = SOLO_EVERY, facetTell, chordTell, unvoicedLeft;
     private int focusTell;
+    /** Ticks to the next echo bell (phase 2). */
+    static final int BELL_EVERY = 200;
+    private int bellIn = BELL_EVERY;
     private @Nullable Player focused;
     private boolean firstHymn = true, firstSolo = true;
+    /** Hollow: hymns returned by a player who was waiting at the mirror. */
+    private int campedReturns;
     private final PrismChoirOctave octave;
 
     PrismChoirSong(PrismChoirEntity choir, PrismBelfry belfry, ChoirBeams beams) {
@@ -82,6 +96,7 @@ final class PrismChoirSong {
         fliers(level, fighters);
         tickFacets(level, fighters);
         tickChord(level, fighters);
+        echoBells(level, fighters);
         if (choir.windingUp() || choir.unvoiced() || chordTell > 0) return;
         if (--hymnIn <= 0 && !beams.any()) {
             hymnIn = HYMN_EVERY;
@@ -98,6 +113,28 @@ final class PrismChoirSong {
                     .orElse(null);
             if (p != null) solo(level, p);
         }
+    }
+
+    // ---- the bronze rhyme: echo bells (#3199) ----
+
+    /** Phase 2 only: one echo bell every {@link #BELL_EVERY} ticks, up to the cap for this many fighters, each to a
+     * mirror no beam is on and no bell is bound for. */
+    private void echoBells(ServerLevel level, List<Player> fighters) {
+        if (choir.phase() != 2 || fighters.isEmpty() || --bellIn > 0) return;
+        bellIn = BELL_EVERY;
+        List<EchoBellEntity> out = EchoBellEntity.near(level, choir.position(), PrismChoirEntity.FIGHT + 8.0);
+        if (out.size() >= bellCap(fighters.size())) return;
+        List<BlockPos> free = belfry.mirrors().stream().filter(m -> !beams.onMirror(m)
+                && out.stream().noneMatch(b -> m.equals(b.mirror()))).toList();
+        if (free.isEmpty()) return;
+        BlockPos mirror = free.get(random.nextInt(free.size()));
+        Vec3 dome = choir.position().add((random.nextDouble() - 0.5) * 6.0, 7.0, (random.nextDouble() - 0.5) * 6.0);
+        EchoBellEntity.fall(level, dome, mirror);
+    }
+
+    /** The plan's cap: 1 for one player, 3 for four, 5 for eight. */
+    static int bellCap(int fighters) {
+        return fighters >= 7 ? 5 : fighters >= 3 ? 3 : 1;
     }
 
     // ---- the beams ----
@@ -121,15 +158,17 @@ final class PrismChoirSong {
         if (bell < 0) return;
         firstHymn = false;
         belfry.knock(level, mirror, 1 + random.nextInt(2));
-        beams.start(new ChoirBeams.Beam(ChoirBeams.Kind.HYMN, bell, PrismBelfry.TINTS[bell], mirror, null, HYMN,
-                HYMN_TELL, HOLD, 0, belfry.pane(mirror)));
+        ChoirBeams.Beam beam = new ChoirBeams.Beam(ChoirBeams.Kind.HYMN, bell, PrismBelfry.TINTS[bell], mirror, null, HYMN,
+                HYMN_TELL, HOLD, 0, belfry.pane(mirror));
+        beam.camped = camped(mirror, fighters);
+        beams.start(beam);
     }
 
     /** Phase 2: two bells at once, one at an inner mirror and one at the rim mirror across the floor. */
     private void duet(ServerLevel level, List<Player> fighters) {
         BlockPos a = pickMirror(belfry.inner(), fighters, false);
         BlockPos b = a == null ? null : belfry.rimAcross(a);
-        if (a == null || b == null) {
+        if (a == null || b == null || PrismBelfry.fogged(level, b)) { // a fogged rim pane returns nothing: one hymn
             hymn(level, fighters);
             return;
         }
@@ -139,8 +178,10 @@ final class PrismChoirSong {
             int bell = bellToward(belfry.pane(m));
             if (bell < 0) continue;
             belfry.knock(level, m, 2);
-            beams.start(new ChoirBeams.Beam(ChoirBeams.Kind.HYMN, bell, PrismBelfry.TINTS[bell], m, null, HYMN,
-                    DUET_TELL, HOLD, group, belfry.pane(m)));
+            ChoirBeams.Beam half = new ChoirBeams.Beam(ChoirBeams.Kind.HYMN, bell, PrismBelfry.TINTS[bell], m, null, HYMN,
+                    DUET_TELL, HOLD, group, belfry.pane(m));
+            half.camped = camped(m, fighters);
+            beams.start(half);
             started++;
         }
         if (started > 0) duets.put(group, new int[]{0, started});
@@ -160,15 +201,87 @@ final class PrismChoirSong {
     /** A mirror no beam is on, which a hymn may sing at: the one farthest from everyone for the first hymn (its path
      * runs into the wall before it costs anyone), else any. */
     private @Nullable BlockPos pickMirror(List<BlockPos> from, List<Player> fighters, boolean safest) {
-        List<BlockPos> free = from.stream().filter(m -> !beams.onMirror(m)).toList();
+        List<BlockPos> free = from.stream().filter(m -> !beams.onMirror(m)
+                && !(choir.level() instanceof ServerLevel sl && PrismBelfry.fogged(sl, m))).toList();
         if (free.isEmpty()) return null;
+        if (singsFar() && !fighters.isEmpty()) { // Hollow has learned: the mirror nobody is near
+            return free.get(farthest(free.stream().map(Vec3::atCenterOf).toList(),
+                    fighters.stream().map(Player::position).toList()));
+        }
         if (!safest || fighters.isEmpty()) return free.get(random.nextInt(free.size()));
         return free.stream().max(Comparator.comparingDouble(m -> fighters.stream()
                 .mapToDouble(f -> f.distanceToSqr(Vec3.atCenterOf(m))).min().orElse(0.0))).orElse(null);
     }
 
+    // ---- Hollow: it sings to the mirror nobody is near (#3454) ----
+
+    /** Whether a player waits within {@link #CAMP} blocks of {@code mirror} now (a tell is beginning there). */
+    private boolean camped(BlockPos mirror, List<Player> fighters) {
+        Vec3 at = Vec3.atCenterOf(mirror);
+        return fighters.stream().anyMatch(p -> flat(p.position(), at) <= CAMP * CAMP);
+    }
+
+    private static double flat(Vec3 a, Vec3 b) {
+        double dx = a.x - b.x, dz = a.z - b.z;
+        return dx * dx + dz * dz;
+    }
+
+    /** Whether it has learned to sing far: a Hollow world, and {@link #CAMPED_RETURNS} camped hymns returned. */
+    boolean singsFar() {
+        return learned(campedReturns) && choir.level().getServer() != null
+                && com.cybersicilian.exile_frontier.boss.Resonance.hollow(choir.level().getServer());
+    }
+
+    static boolean learned(int campedReturns) {
+        return campedReturns >= CAMPED_RETURNS;
+    }
+
+    /** For tests and the Octave: the camped returns so far. */
+    int campedReturns() {
+        return campedReturns;
+    }
+
+    /**
+     * The index in {@code mirrors} of the one farthest from its nearest player (flat distance). Ties go clockwise:
+     * the list is in bearing order, so the first of equals is kept.
+     */
+    static int farthest(List<Vec3> mirrors, List<Vec3> players) {
+        int best = 0;
+        double bestGap = -1.0;
+        for (int i = 0; i < mirrors.size(); i++) {
+            Vec3 m = mirrors.get(i);
+            double gap = players.stream().mapToDouble(p -> flat(p, m)).min().orElse(Double.MAX_VALUE);
+            if (gap > bestGap + 1.0E-6) {
+                bestGap = gap;
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Hollow's Octave scramble: how many steps off home each of {@code mirrors} is knocked, 3 for the third farthest
+     * from any player, 2 for the middle third and 1 for the nearest, so the long turns are the long walks.
+     */
+    static int[] octaveSteps(List<Vec3> mirrors, List<Vec3> players) {
+        Integer[] order = new Integer[mirrors.size()];
+        double[] gap = new double[mirrors.size()];
+        for (int i = 0; i < order.length; i++) {
+            order[i] = i;
+            Vec3 m = mirrors.get(i);
+            gap[i] = players.stream().mapToDouble(p -> flat(p, m)).min().orElse(Double.MAX_VALUE);
+        }
+        java.util.Arrays.sort(order, (a, b) -> gap[a] != gap[b] ? Double.compare(gap[b], gap[a]) : Integer.compare(a, b));
+        int[] steps = new int[order.length];
+        for (int rank = 0; rank < order.length; rank++) {
+            steps[order[rank]] = rank * 3 < order.length ? 3 : rank * 3 < order.length * 2 ? 2 : 1;
+        }
+        return steps;
+    }
+
     /** A hymn, Duet half or Solo ended: returned, it cracks its bell (a second crack silences it) and unvoices. */
     private void ended(ServerLevel level, ChoirBeams.Beam beam) {
+        if (beam.returned && beam.camped) campedReturns++;
         if (beam.group != 0) {
             int[] d = duets.get(beam.group);
             if (d == null) return;
@@ -304,6 +417,7 @@ final class PrismChoirSong {
         tag.putIntArray("Cracks", cracks);
         tag.putBoolean("FirstHymn", firstHymn);
         tag.putBoolean("FirstSolo", firstSolo);
+        tag.putInt("CampedReturns", campedReturns);
         octave.save(tag);
     }
 
@@ -312,6 +426,7 @@ final class PrismChoirSong {
         System.arraycopy(c, 0, cracks, 0, Math.min(c.length, cracks.length));
         firstHymn = !tag.contains("FirstHymn") || tag.getBoolean("FirstHymn");
         firstSolo = !tag.contains("FirstSolo") || tag.getBoolean("FirstSolo");
+        campedReturns = tag.getInt("CampedReturns");
         octave.load(tag);
     }
 }

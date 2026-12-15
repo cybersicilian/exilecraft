@@ -193,7 +193,7 @@ CB = [
  ("ignited_berserker", "Ignited Berserker", "mob", 5, "Nether wastes", "", "Dying Ember"),
  ("draugr", "Draugr", "mob", 5, "Frosted Prison set", "", "steel nuggets"), ("elite_draugr", "Elite Draugr", "mob", 5, "Frosted Prison set", "", "steel"),
  ("royal_draugr", "Royal Draugr", "mob", 5, "Frosted Prison set", "", "steel"),
- ("koboleton", "Koboleton", "mob", 1, "savanna, desert, badlands spawns", "", "Koboleton Bone, copper coins (ancient metal removed: too early)"),
+ ("koboleton", "Koboleton", "mob", 1, "savanna, desert, badlands spawns", "", "Koboleton Bone, beads from the kill hook (ancient metal removed: too early)"),
  ("deepling", "Deepling", "mob", 3, "deep ocean (ring-agnostic)", "", "nautilus shell"), ("deepling_angler", "Deepling Angler", "mob", 3, "deep ocean", "", "nautilus shell"),
  ("deepling_brute", "Deepling Brute", "mob", 3, "deep ocean", "", "nautilus shell"), ("deepling_priest", "Deepling Priest", "mob", 3, "deep ocean", "", "Lacrima (was the Athame)"),
  ("deepling_warlock", "Deepling Warlock", "mob", 3, "deep ocean", "", "Lacrima (was the Athame)"),
@@ -262,13 +262,13 @@ MI = [("naga_fang", "Naga Fang", 3, "Naga (coastal cliffs)", "keep", "Venom modi
 for i, n, a, gate, ch, note in MI:
     R(M, m(i), n, "item", a, gate, ch, "datapack" if ch != "keep" else "none", rb="quark:thatch" if ch == "merge" else "",
       station="exile:carpentry_bench" if i in ("painted_acacia", "painted_acacia_slab", "thatch_block") else "", skill="construction" if i in ("painted_acacia", "painted_acacia_slab", "thatch_block") else "", notes=note)
-MB = [("ferrous_wroughtnaut", "Ferrous Wroughtnaut", "miniboss", 4, "Wrought Chamber, under the Frontier and Hardlands rings", "wakes when its chamber is entered", "steel and iron, silver coins (core: hook)"),
-      ("frostmaw", "Frostmaw", "boss", 5, "sleeps in the Hardlands ring's open snow", "wake it", "cobalt, blue ice, gold coins, disc (core: hook)"),
-      ("umvuthi", "Umvuthi, the Sunbird", "boss", 5, "Umvuthana Grove, Hardlands savannas", "enter the grove; or trade 7 gold coins for the Sun's Blessing", "gold, cobalt, gold coins (core: hook)"),
-      ("sculptor", "Tongbi, the Sculptor", "boss", 5, "Monastery on the Hardlands peaks", "bring a Bluff Rod and climb his trial", "cobalt, amethyst, gold coins (core: hook)"),
+MB = [("ferrous_wroughtnaut", "Ferrous Wroughtnaut", "miniboss", 4, "Wrought Chamber, under the Frontier and Hardlands rings", "wakes when its chamber is entered", "steel and iron, 6-10 topaz beads (core: hook)"),
+      ("frostmaw", "Frostmaw", "boss", 5, "sleeps in the Hardlands ring's open snow", "wake it", "cobalt, blue ice, 8-14 sapphire beads, disc (core: hook)"),
+      ("umvuthi", "Umvuthi, the Sunbird", "boss", 5, "Umvuthana Grove, Hardlands savannas", "enter the grove; or trade 7 sapphire beads for the Sun's Blessing", "gold, cobalt, 8-14 sapphire beads (core: hook)"),
+      ("sculptor", "Tongbi, the Sculptor", "boss", 5, "Monastery on the Hardlands peaks", "bring a Bluff Rod and climb his trial", "cobalt, amethyst, 8-14 sapphire beads (core: hook)"),
       ("naga", "Naga", "miniboss", 3, "coastal cliffs (ring-agnostic)", "", "Naga Fang"), ("foliaath", "Foliaath", "mob", 3, "jungle", "", "seed"),
       ("grottol", "Grottol", "mob", 1, "caves", "", "raw iron (was a diamond)"), ("lantern", "Lantern", "mob", 1, "dark forest", "", "Luminous Jelly"),
-      ("umvuthana", "Umvuthana", "mob", 5, "Umvuthana Grove", "", "feathers, gold coins (masks cut)"), ("umvuthana_raptor", "Umvuthana Raptor", "mob", 5, "grove", "", ""),
+      ("umvuthana", "Umvuthana", "mob", 5, "Umvuthana Grove", "", "feathers, beads from the kill hook (CoinDrops, #3487) (masks cut)"), ("umvuthana_raptor", "Umvuthana Raptor", "mob", 5, "grove", "", ""),
       ("umvuthana_crane", "Umvuthana Crane", "mob", 5, "grove", "", ""), ("bluff", "Bluff", "mob", 5, "Monastery", "", "Bluff Rod"),
       ("elokosa", "Elokosa", "mob", 3, "jungle", "", "moon paws"), ("elokosa_howler", "Elokosa Howler", "mob", 3, "jungle", "", "")]
 for i, n, k, a, where, gate, drop in MB:
@@ -278,7 +278,7 @@ for i, a, where in [("wrought_chamber", 4, "Frontier and Hardlands rings (config
                     ("monastery", 5, "Hardlands peaks")]:
     R(M, "structure:" + m(i), i.replace("_", " ").title(), "structure", a, where, "worldgen", "config")
 R(M, "loot:" + m("*"), "Mowzie's chests and drops", "loot", 5, "per boss and mob", "loot", "datapack", notes="gear and masks removed; bosses drop act materials and coins")
-R(M, "mechanic:suns_blessing", "The Sun's Blessing (Umvuthi's trade)", "mechanic", 5, "7 gold coins to Umvuthi", "config", "config", notes="a verb (solar beam), not gear: it stays")
+R(M, "mechanic:suns_blessing", "The Sun's Blessing (Umvuthi's trade)", "mechanic", 5, "7 sapphire beads to Umvuthi", "config", "config", notes="a verb (solar beam), not gear: it stays")
 
 # ---------------- the world mods (no items): structures, loot and mechanics
 W = [
@@ -342,12 +342,12 @@ for mod, a, where, note in YUNG:
         R(mod, "loot:" + mod + ":*", where.split(",")[0] + " loot", "loot", a, where, "loot", "datapack", notes="no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped")
 # Abridged replaced YUNG's Bridges (Ian, 2026-11-29). Two of its eleven bridges keep a chest (#596).
 R("abridged", "structure:abridged:*", "Bridges over creeks, rivers and canyons", "structure", 0, "Bridges over creeks, rivers and canyons", "keep", "none", notes="replaces YUNG's Bridges; placement on Tectonic terrain to check (#596)")
-R("abridged", "loot:abridged:chests/pillager_bridge", "Pillager bridge chest", "loot", 1, "Pillager-held canyon bridges", "loot", "datapack", notes="rewritten by tools/progression/rewrite_loot.py: crossbow and trim template to act-1 ingots, emeralds to copper coins, book unenchanted (#596)")
+R("abridged", "loot:abridged:chests/pillager_bridge", "Pillager bridge chest", "loot", 1, "Pillager-held canyon bridges", "loot", "datapack", notes="rewritten by tools/progression/rewrite_loot.py: crossbow and trim template to act-1 ingots, emeralds to beads by worth, book unenchanted (#596)")
 R("abridged", "loot:abridged:chests/badlands_mining", "Badlands mining bridge chest", "loot", 3, "Badlands canyons, Frontier ring", "loot", "datapack", notes="rewritten by tools/progression/rewrite_loot.py: iron pickaxe and trim template to act-3 materials, book unenchanted (#596)")
 IR = [("dead_king", "The Dead King", "Catacombs throne room (min ring Hardlands)", "the phylactery re-summons him",
-       "necrotic bone (Tinkers material) 4-8, gold coins 8-14, arcane essence; core and trophy part are hooks"),
+       "necrotic bone (Tinkers material) 4-8, sapphire beads 8-14, arcane essence; core and trophy part are hooks"),
       ("fire_boss", "Echo of Tyros", "the Citadel, Nether (bastion biomes)", "the Cinderous Soulcaller",
-       "blazing bone (Tinkers material) 4-8, pyrium (trophy metal) 2-4, cinder essence (interim core), gold coins 8-14, Signet of the Betrayer")]
+       "blazing bone (Tinkers material) 4-8, pyrium (trophy metal) 2-4, cinder essence (interim core), sapphire beads 8-14, Signet of the Betrayer")]
 for i, n, where, gate, drop in IR:
     R("irons_spellbooks", "mob:irons_spellbooks:" + i, n, "boss", 5, gate + "; " + where + "; level band 360-450", "hook", "datapack",
       rb="", notes="drops: " + drop + ". The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md")

@@ -298,10 +298,10 @@ The closing line is the ending's one image: the sky fills with stars.
 
 | Lead | After | Steps | Status |
 | --- | --- | --- | --- |
-| **twelfth_pod** | hollow_star | stand at the opened twelfth pod | waits #182 |
-| **echoes** | twelfth_pod | kill the three Echoes | waits #182 |
-| **archon** | echoes | kill the Archon | waits #182 |
-| **recurrence** | archon | load a Starseed into the Stellar Cannon; fire it; finish the Recurrence (the boss rush) | waits #1114 |
+| **twelfth_pod** | hollow_star | stand at the opened twelfth pod | folded into `archon` ("The Twelfth Pod"): the hatch has no trigger of its own |
+| **echoes** | hollow_star | kill the three Echoes | written: `hollow_star/echoes`, optional, loads with the Hollow Star |
+| **archon** | hollow_star | kill the Archon (the Echoes are optional) | written: `hollow_star/archon`, optional |
+| **recurrence** | archon | finish the Recurrence (the boss rush) and learn Recall | written: `hollow_star/recurrence`, optional; the Starseed has its own node |
 
 ---
 

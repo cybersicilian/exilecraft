@@ -2,13 +2,14 @@
 //! lead the ledger offers, weighs them (the history's weight plus a [`Choices`] nudge), and takes the strongest while
 //! spreading them over houses and capping each archetype. Each is told the way least like what came before
 //! ([`super::variety`]); a lead that could only repeat something waits until nothing else is left. Then the most
-//! powerful houses' crises become their order lines. A lead with no telling that passes is rejected with its reasons.
+//! powerful houses' crises become their order lines, none leading with the tenor the world's saga leads with. A lead with no telling that passes is rejected with its reasons.
 
 use super::build::key_name;
 use super::checks;
 use super::hooks;
 use super::model::*;
 use super::refs::Ref;
+use super::saga::Saga;
 use super::tellings;
 use super::variety::{Memory, Variety, moved};
 use super::world::StoryWorld;
@@ -38,6 +39,10 @@ pub struct Config {
     /// What a player's tie in the cast adds to a lead's weight: in full for a friend who asks or a fallen friend, a
     /// rival to act against; a third of it anywhere else.
     pub tie_weight: i32,
+    /// V5 (#1732): the world's saga is a storyline too, so no order line leads with its tenor. On in play
+    /// ([`Config::in_play`]); off in the defaults, which the golden plans were printed with.
+    #[serde(default)]
+    pub saga_leads: bool,
 }
 
 impl Default for Config {
@@ -51,11 +56,17 @@ impl Default for Config {
             bargainers: [CultureId::new("hollowed"), CultureId::new("gleaning")].into(),
             ring_acts: vec![0, 1, 3, 5, 7],
             tie_weight: 30,
+            saga_leads: false,
         }
     }
 }
 
 impl Config {
+    /// The tuning the game plans with: the defaults, with the saga's tenor kept from the order lines.
+    pub fn in_play() -> Config {
+        Config { saga_leads: true, ..Config::default() }
+    }
+
     /// The acts a ring spans: from its first act to the act before the next ring's.
     pub fn band(&self, ring: i32) -> ActBand {
         let n = self.ring_acts.len() as i32;
@@ -119,7 +130,10 @@ fn patron_house(cast: &[Cast], w: &StoryWorld) -> HouseId {
 /// and where the ledger leaves the witness open, a figure they know is cast. What they and the world have been told
 /// already (`memory`) is not told again while anything else is left.
 pub fn plan_for(w: &StoryWorld, cfg: &Config, choices: &dyn Choices, ties: &[Bond], memory: &Memory) -> Plan {
-    let mut ranked: Vec<(Lead, f64)> = hooks::find(w, cfg)
+    let found = hooks::find(w, cfg);
+    // V5 (#1732): the world's saga is a storyline too, and no order line leads with its tenor.
+    let saga = if cfg.saga_leads { Saga::among(&found, w, cfg).and_then(|s| s.tenor(w)) } else { None };
+    let mut ranked: Vec<(Lead, f64)> = found
         .into_iter()
         .map(|found| {
             let l = known_witness(found, ties, w);
@@ -138,6 +152,9 @@ pub fn plan_for(w: &StoryWorld, cfg: &Config, choices: &dyn Choices, ties: &[Bon
     let mut told: Vec<Option<Vec<Questline>>> = vec![None; ranked.len()];
     let mut leads: Vec<usize> = vec![];
     let mut variety = Variety::new(memory, w);
+    if let Some(t) = saga {
+        variety.leads(t);
+    }
     let mut again = false;
     let mut cap = cfg.per_house;
     // Spread over houses first; a world with few houses then fills its quota a house's share at a time. Only when

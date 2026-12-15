@@ -2,6 +2,10 @@
   "entity": "alexscaves:boundroid",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "habitat": [
     "alexscaves:magnetic_caves"
   ],

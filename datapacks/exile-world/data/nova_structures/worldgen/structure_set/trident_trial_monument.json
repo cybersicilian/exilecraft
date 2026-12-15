@@ -27,6 +27,8 @@
     "preferred_biomes": [
       "alexscaves:abyssal_chasm",
       "exile_wilderness:boundary_sea",
+      "exile_wilderness:trench",
+      "exile_wilderness:vent_field",
       "minecraft:deep_cold_ocean",
       "minecraft:deep_frozen_ocean",
       "minecraft:deep_lukewarm_ocean",

@@ -30,8 +30,9 @@ and Dissonance aliases keep the existing event names and subtitles.
 Earlier builds can play only cues they already request. The updated Core handles
 title, gaps, beds and scene cues. Updated Frontier, Wilderness and Legends provide
 boss phases, pod returns, landmarks, towns, festivals, raids and the Cannon.
-F10 is available for the pending ledger scene (#3250). T06 awaits the Sour Moon
-event (#3354). The five anchor performances are listening drafts (#1245).
+F10 scores the Archive's ledger scene (S1) and each act vista takes its
+`music.o<04 + act>.vista` cut when one exists. T06 awaits the Sour Moon event
+(#1172). The five anchor performances are listening drafts (#1245).
 
 ## Checks on the next game build
 

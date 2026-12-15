@@ -15,7 +15,6 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -26,7 +25,6 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.ChunkEvent;
@@ -49,19 +47,21 @@ public final class OthersBeds {
         });
     }
 
-    /** Notes every bed of a chunk just made. */
-    private static void remember(LevelChunk chunk) {
-        LevelChunkSection[] sections = chunk.getSections();
-        for (int i = 0; i < sections.length; i++) {
-            LevelChunkSection section = sections[i];
-            if (section.hasOnlyAir() || !section.maybeHas(OthersBeds::head)) continue;
-            BlockPos from = SectionPos.of(chunk.getPos(), chunk.getSectionYFromSectionIndex(i)).origin();
-            for (BlockPos p : BlockPos.betweenClosed(0, 0, 0, 15, 15, 15)) {
-                if (head(section.getBlockState(p.getX(), p.getY(), p.getZ()))) {
-                    chunk.getData(ExileAttachments.OTHERS_BEDS).put(from.offset(p).asLong(), BedRights.ALWAYS);
-                }
-            }
+    /**
+     * Notes every bed of a chunk just made, and says how many. A bed is a block entity, so the beds are among the
+     * places the chunk holds block entities, made or still to be made (what generation lays down waits as a note until
+     * the block is first looked at). Walking those few places costs nothing next to walking every block of every
+     * section with a bed in its palette, which this did on the server thread for each of 701 chunks loading after a
+     * start (#3489).
+     */
+    static int remember(LevelChunk chunk) {
+        int found = 0;
+        for (BlockPos p : chunk.getBlockEntitiesPos()) {
+            if (!head(chunk.getBlockState(p))) continue;
+            chunk.getData(ExileAttachments.OTHERS_BEDS).put(p.asLong(), BedRights.ALWAYS);
+            found++;
         }
+        return found;
     }
 
     private static boolean head(BlockState s) {

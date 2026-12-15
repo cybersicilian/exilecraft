@@ -4,7 +4,7 @@
 A glazed house on a base ring, formed with any hammer (#exile_core:forming_hammers). One template per footprint, all
 "group": "greenhouse", so the player picks the size and the largest that matches forms. The beds (key I, "any") are
 interior: forming never replaces them, so the soil and the crops stay real blocks. The stove is the controller; the
-door, the roof vent and the cistern are kept cells (FormSpec "keep"), so the door still opens, the vent is a real
+door (the doorway must hold one: #2632), the roof vent and the cistern are kept cells (FormSpec "keep"), so the door still opens, the vent is a real
 trapdoor the player opens by hand and the cistern is a real cauldron filled by bucket; it waters the beds' farmland. The glass and the posts are the glazing part. Every key's first matcher is an exact block id, so
 a GameTest can build the frame from the file.
 
@@ -31,7 +31,7 @@ KEYS = {
     "G": GLASS,
     "R": GLASS,
     "S": ["minecraft:smoker", "farmersdelight:stove"],
-    "D": ["minecraft:oak_door", "#minecraft:doors", "air"],
+    "D": ["minecraft:oak_door", "#minecraft:doors"],   # a door, never a bare doorway: an opening can never seal (#2632)
     "V": ["minecraft:oak_trapdoor", "#minecraft:trapdoors"],
     "C": ["minecraft:water_cauldron", "minecraft:cauldron", "#minecraft:cauldrons"],
     "I": "any",
@@ -88,6 +88,8 @@ def main() -> None:
         path = OUT / f"greenhouse_{w}x{d}.json"
         path.write_text(json.dumps(greenhouse(w, d, h), indent=2) + "\n")
         print(path.relative_to(ROOT))
+    import formed_models   # the formed look keys (model, body, signature, dress) go back onto the definitions just written
+    formed_models.apply()
 
 
 if __name__ == "__main__":

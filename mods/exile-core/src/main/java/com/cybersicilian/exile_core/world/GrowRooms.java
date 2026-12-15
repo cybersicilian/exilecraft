@@ -60,6 +60,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *   out-of-season crop in a lit room grows as in season.</li>
  *   <li>{@link #cleanAir}: the clean greenhouse (Act 7, #2385), a room that passes SEALED and FILTERED; asked by
  *   {@code PollutionEvents.onCropGrow} (no smog slow-down) and {@code food.GrownWhere} (no toxin stamp).</li>
+ *   <li>{@link #lampLit}: the room carbon dioxide feeds (#3120): a crop that grows in a lit room where the air holds
+ *   carbon dioxide may grow a second step and takes some of it out of the air ({@code PollutionEvents.onCropGrown}).</li>
  * </ul>
  * Verdicts are cached per 4x4x4 cell for {@link RoomClimates#REFRESH_TICKS}, so a field scans its room a few times a
  * minute. A failing crop shows the players near it a ghost of what the room lacks ({@code shows}), as the clean room
@@ -80,6 +82,7 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
     private record Cached(long at, Verdict verdict, boolean enclosed) {}
 
     private volatile Spec spec = Spec.DEFAULT;
+    private volatile GrowRoom.Carbon carbon = GrowRoom.Carbon.DEFAULT;
     private volatile Set<ResourceLocation> sunless = Set.of(
             ResourceLocation.fromNamespaceAndPath("deeperdarker", "otherside"), ResourceLocation.withDefaultNamespace("the_end"));
     /** Airless places (#1075): a crop grows only in a sealed room, and a home scores only when sealed. */
@@ -111,6 +114,18 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
     }
 
     public Spec spec() { return spec; }
+
+    /** How carbon dioxide feeds a lit room's crops (#3120; the data's {@code carbon_dioxide} block). */
+    public GrowRoom.Carbon carbon() { return carbon; }
+
+    /**
+     * Is the crop at {@code crop} in a closed, lamp-lit room (one that passes LIT), whether or not the sky fails it
+     * there? The room carbon dioxide feeds (#3120): asked by {@code PollutionEvents.onCropGrown} only where the air
+     * holds carbon dioxide, so clean country scans nothing. Plants of the dark are not fed.
+     */
+    public static boolean lampLit(ServerLevel level, BlockPos crop, BlockState state) {
+        return !state.is(SUNLESS_CROPS) && INSTANCE.cached(level, crop, LIT).verdict.passes();
+    }
 
     /** Is {@code level} a sunless place (the data's {@code sunless} list)? */
     public static boolean sunless(Level level) { return INSTANCE.sunless.contains(level.dimension().location()); }
@@ -239,6 +254,10 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
                 GsonHelper.getAsJsonArray(o, "vacuum", new com.google.gson.JsonArray())
                         .forEach(d -> airless.add(ResourceLocation.parse(d.getAsString())));
                 vacuum = Set.copyOf(airless);
+                JsonObject co2 = GsonHelper.getAsJsonObject(o, "carbon_dioxide", new JsonObject());
+                carbon = new GrowRoom.Carbon(GsonHelper.getAsDouble(co2, "full_at", GrowRoom.Carbon.DEFAULT.fullAt()),
+                        GsonHelper.getAsDouble(co2, "bonus", GrowRoom.Carbon.DEFAULT.bonus()),
+                        GsonHelper.getAsDouble(co2, "uptake", GrowRoom.Carbon.DEFAULT.uptake()));
                 Map<Test, Item> s = new EnumMap<>(Test.class);
                 JsonObject sh = GsonHelper.getAsJsonObject(o, "shows", new JsonObject());
                 for (Test t : Test.values()) {

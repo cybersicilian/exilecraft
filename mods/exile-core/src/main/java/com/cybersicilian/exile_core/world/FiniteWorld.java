@@ -53,15 +53,20 @@ public final class FiniteWorld {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(ProvocationGameTest.class));
         FieldWater.init();
         com.cybersicilian.exile_core.world.capture.WaterCaptureBlocks.init(modBus);   // cistern, dew cairn, well (#475)
+        com.cybersicilian.exile_core.world.irrigation.Irrigators.init(modBus);   // ditch, olla, drip line (#475)
+        modBus.addListener((RegisterGameTestsEvent e) -> e.register(IrrigatorsGameTest.class));
+        com.cybersicilian.exile_core.world.bloom.Blooms.init();   // wildflowers drop by their stage (#1781)
         com.cybersicilian.exile_core.measure.Measures.init(modBus);
         DrySpawners.init();
         NeverSpawns.init();
         SpawnRules.init();       // spawn height and weather rules (#2184)
+        SpawnPacks.init();       // who spawns together, and rare spawns (#3521)
         AnimalPopulations.init();   // regional wild animal populations (#3341)
         Provocations.init();        // regional felling/hunting/drilling provocations (#3375)
         StructureSpawns.init();  // spawns added inside structures (mineshaft cave spiders, #2875)
         Roosts.init();           // a disturbed roost's bats wake and bite (#2184)
         RetiredStations.init();
+        Hearths.init();   // every furnace a multiblock: stoves and ovens work only in a hearth (#3438)
         NameTagWriting.init();   // a name tag takes a sign's writing (#2481)
         TableSides.init();
         DropFreeBuild.init();

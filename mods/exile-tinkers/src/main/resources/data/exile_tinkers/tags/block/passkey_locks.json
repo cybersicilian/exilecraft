@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_door",
+    "minecraft:iron_trapdoor",
+    {
+      "id": "exile_frontier:cast_lock",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:hangar_lock",
+      "required": false
+    }
+  ]
+}

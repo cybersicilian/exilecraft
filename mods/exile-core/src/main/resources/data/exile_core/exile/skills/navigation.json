@@ -40,10 +40,26 @@
       "name": "Pilot",
       "nodes": [
         {
+          "id": "thumb_a_bearing",
+          "name": "Thumb a Bearing",
+          "text": "hold a thumb up to a far landmark and the card keeps its bearing while you walk",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a far landmark and use the card."
+        },
+        {
+          "id": "follow_the_water",
+          "name": "Follow the Water",
+          "text": "the card shows which way the stream beside you runs, and so which way lies downhill",
+          "level": 10,
+          "needs": "",
+          "how": "Stand by flowing water with the card out."
+        },
+        {
           "id": "star_bearing",
           "name": "Star Bearing",
           "text": "at night under open sky, the card shows its cardinals without a compass",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: at night under open sky, the compass card shows north, east, south and west without a compass."
         },

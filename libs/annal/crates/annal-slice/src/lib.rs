@@ -65,6 +65,7 @@ pub const CULTURES: u64 = 10;
 pub const POLITIES: u64 = 11;
 pub const ARMIES: u64 = 12;
 pub const DEEDS: u64 = 13;
+pub const RULERS: u64 = 14;
 
 /// The goods the slice's markets trade.
 pub const GRAIN: u32 = 1;
@@ -105,11 +106,14 @@ pub struct Config {
     pub threads: usize,
     /// Years between seals of the log.
     pub seal_every: u32,
+    /// The fine window, in years before the run's last (#3214): years older than it are coarse, and in a coarse year
+    /// each cohort is demoted, its figures folding into the count behind one digest row. `None`: every year is fine.
+    pub fine_years: Option<u32>,
 }
 
 impl Config {
     pub fn new(seed: u64, regions: u32, years: u32, threads: usize) -> Config {
-        Config { seed, regions, years, threads, seal_every: 1 }
+        Config { seed, regions, years, threads, seal_every: 1, fine_years: None }
     }
 }
 
@@ -161,6 +165,10 @@ pub struct Region {
     pub market: Market,
     /// People who went hungry this year.
     pub hungry: u64,
+    /// The year people first settled here: what an alibi may say of the place before then is nothing.
+    pub settled_at: Option<u32>,
+    /// Figures something living rests on (the faith's founder): a demotion leaves them figures.
+    pub(crate) kept: Vec<u64>,
 }
 
 impl Region {
@@ -185,6 +193,8 @@ impl Region {
             ruined_at: None,
             market: Market::default(),
             hungry: 0,
+            settled_at: None,
+            kept: Vec::new(),
         }
     }
 
@@ -215,6 +225,25 @@ struct Shared<'a> {
     schema: &'a Schema,
     faith_place: Option<u32>,
     supply: Option<&'a SupplyHook>,
+    /// The year each region was first settled, as the year began.
+    settled: &'a [Option<u32>],
+    /// Whether the year lies past the fine window.
+    coarse: bool,
+}
+
+/// The stream a region's cohort draws its figures' relations, ages and alibis from.
+fn cohort_stream(seed: u64, region: u32) -> Stream {
+    Stream::new(seed, u64::from(region)).child(20)
+}
+
+/// A late-promoted figure's past (#3214): where they were at each burning of their lifetime here, at home or away
+/// at a neighbouring place that was settled by then, written as backstory rows.
+fn give_past(r_index: u32, place: u64, burnings: &[(u64, Cause, u32)], people: &People, figure: u64, lane: &mut Lane, sh: &Shared<'_>) {
+    let events: Vec<(Cause, u32)> = burnings.iter().map(|&(_, destroyed, when)| (destroyed, when)).collect();
+    let next = &sh.graph.next[r_index as usize];
+    let elsewhere = |when: u32| next.iter().filter(|&&n| sh.settled[n as usize].is_some_and(|at| at <= when)).map(|&n| ent(PLACES, u64::from(n))).collect::<Vec<_>>();
+    let pasts = annal_std_demography::alibi(cohort_stream(sh.cfg.seed, r_index), figure, sh.year, place, &events, elsewhere);
+    people.backstory(sh.schema, lane, sh.year * YEAR_DAYS, figure, &pasts).expect(KNOWN);
 }
 
 pub(crate) fn ratio(n: i64, d: i64) -> Fix {
@@ -243,6 +272,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
             let culture = Culture::seeded(own(CULTURES, r.index) + r.next, s.child(12), y);
             annal_std_culture::name(schema, &mut lane, time, culture.id, site.id, 0, vec![site.founded]).expect(KNOWN);
             r.land = Some(Land::wild(s.child(13), y));
+            r.settled_at.get_or_insert(year);
             r.culture = Some(culture);
             r.people = Some(people);
             r.site = Some(site);
@@ -289,6 +319,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
     if sh.faith_place == Some(r.index) && year == FAITH_YEAR {
         if let Some((prophet, made)) = people.promote(schema, &mut lane, time, PROPHET, vec![]).expect(KNOWN) {
             r.converted = Some(tales::found(schema, &mut lane, time, ent(FAITHS, 1), prophet, r.place, vec![made]).expect(KNOWN));
+            r.kept.push(prophet);
             r.shrine_due = true;
         }
     }
@@ -343,6 +374,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
         let (&named, &heard) = r.tales.iter().nth(s.child(8).below(y, r.tales.len() as u64) as usize).expect("in range");
         if let Some((singer, _)) = people.promote(schema, &mut lane, time, SINGER, vec![heard.claim]).expect(KNOWN) {
             r.lives.push((singer, year + FIGURE_YEARS));
+            give_past(r.index, r.place, &r.burnings, people, singer, &mut lane, sh);
             let sung = tales::retell(&Value::Int(heard.value), &[Distortion::Shift(12)], ratio(35, 100), s.child(9), y);
             let claim = tales::tell(schema, &mut lane, time, named, singer, heard.property, sung, heard.claim).expect(KNOWN);
             r.next += 1;
@@ -352,6 +384,7 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
     if year % 60 == 59 && people.pool.count >= 30 {
         if let Some((chronicler, _)) = people.promote(schema, &mut lane, time, CHRONICLER, vec![]).expect(KNOWN) {
             r.lives.push((chronicler, year + FIGURE_YEARS));
+            give_past(r.index, r.place, &r.burnings, people, chronicler, &mut lane, sh);
             let mut causes: Vec<Cause> = r.facts.iter().rev().take(120).copied().collect();
             for &(named, destroyed, when) in r.burnings.iter().rev().take(120) {
                 causes.push(tales::tell(schema, &mut lane, time, named, chronicler, BURNED_IN, Value::Int(i64::from(when)), destroyed).expect(KNOWN));
@@ -375,6 +408,13 @@ fn local(r: &mut Region, sh: &Shared<'_>) -> Lane {
             r.elders.push((elder, year + 5));
         }
     }
+    // Past the fine window the cohort is held in aggregate: its figures fold into the count behind one digest row.
+    if sh.coarse {
+        if let Some((folded, _)) = people.demote(schema, &mut lane, time, |f| r.kept.contains(&f)).expect(KNOWN) {
+            r.elders.retain(|(f, _)| !folded.contains(f));
+            r.lives.retain(|(f, _)| !folded.contains(f));
+        }
+    }
     lane
 }
 
@@ -393,6 +433,10 @@ pub struct World {
     pub campaigns: Vec<annal_std_conflict::Campaign>,
     /// Armies mustered so far, for their entities.
     pub armies: u64,
+    /// Each polity's court: who rules it, and any plot against them (#3208).
+    pub courts: BTreeMap<u64, annal_std_kin_polity::court::Court>,
+    /// Rulers, heirs and plotters named so far, for their entities.
+    pub rulers: u64,
     /// Deeds waiting for their year (U12), and each deed tale's actor.
     pub outbox: annal_std_deeds::Outbox,
     pub deed_of: BTreeMap<u64, u64>,
@@ -422,7 +466,7 @@ impl World {
     /// A world over a given graph (a planet plan's regions, say); `cfg.regions` is taken from it.
     pub fn on(mut cfg: Config, graph: Graph) -> Res<World> {
         cfg.regions = graph.len() as u32;
-        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None, realm: Realm::default(), loans: Vec::new(), campaigns: Vec::new(), armies: 0, outbox: Default::default(), deed_of: BTreeMap::new(), supply: None })
+        Ok(World { cfg, log: Log::open(MemDir::default())?, schema: schema(), graph, regions: (0..cfg.regions).map(Region::new).collect(), tales: Vec::new(), outbreak: None, realm: Realm::default(), loans: Vec::new(), campaigns: Vec::new(), armies: 0, courts: BTreeMap::new(), rulers: 0, outbox: Default::default(), deed_of: BTreeMap::new(), supply: None })
     }
 
     /// Runs every year of the configuration over a given graph.
@@ -454,7 +498,9 @@ impl World {
     /// One year: the local phase, then the spread phase, then the year is sealed.
     pub fn year(&mut self, year: u32) -> Result<(), ModelError> {
         let faith_place = (year == FAITH_YEAR).then(|| self.regions.iter().filter(|r| r.living()).max_by_key(|r| (r.people.as_ref().map(|p| p.pool.count), std::cmp::Reverse(r.index))).map(|r| r.index)).flatten();
-        let shared = Shared { cfg: self.cfg, year, graph: &self.graph, schema: &self.schema, faith_place, supply: self.supply.as_deref() };
+        let settled: Vec<Option<u32>> = self.regions.iter().map(|r| r.settled_at).collect();
+        let coarse = self.cfg.fine_years.is_some_and(|fine| year + fine < self.cfg.years);
+        let shared = Shared { cfg: self.cfg, year, graph: &self.graph, schema: &self.schema, faith_place, supply: self.supply.as_deref(), settled: &settled, coarse };
         let lanes = run_lanes(&mut self.regions, &shared, self.cfg.threads, local);
         self.write(lanes)?;
         for r in &mut self.regions {
@@ -478,6 +524,17 @@ impl World {
         }
         world.log.seal()?;
         Ok(world)
+    }
+
+    /// A figure's kin, friends and rivals (#3214): never stored, drawn from the seed when asked, so the same every
+    /// time and from both ends. Empty for an entity that is no figure of this world's regions.
+    pub fn relations(&self, figure: u64) -> Vec<annal_std_demography::Relation> {
+        let Some(n) = figure.checked_sub(ent(FIGURES, 0)).filter(|n| n >> 40 == 0) else { return Vec::new() };
+        let region = (n >> 20) as u32;
+        if region >= self.cfg.regions {
+            return Vec::new();
+        }
+        annal_std_demography::relations(cohort_stream(self.cfg.seed, region), own(FIGURES, region), figure)
     }
 
     /// The indexes over the whole log.

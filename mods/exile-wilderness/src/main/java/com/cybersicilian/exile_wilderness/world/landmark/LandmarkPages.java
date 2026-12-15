@@ -206,6 +206,23 @@ final class LandmarkPages {
                         + s.signed("last ringer"), toward);
     }
 
+    /** The Lighthouse: the keeper on the barges the light brought in, the night the Light fell, and the wrecks since. */
+    static Book lighthouseLog(Story s, SplittableRandom rnd) {
+        String toward = s.toward();
+        List<String> pool = List.of(
+                "Lit at dusk, trimmed at midnight, doused at dawn. Three barges in, none out. Wind steady off the water.",
+                "A barge went down on the bar in plain sight of the lamp. We put a float over her so the salvors can find her.",
+                "The night the Light fell the sea went flat as a plate and every fish in the weir turned to face the " + toward + ".",
+                "The Order's divers left their bell on the bottom when the hoist parted. The float is still out there. Follow the chain.",
+                "The kelp cutters say the water is warmer than their fathers knew it. The kelp stands higher every year.",
+                "No barge this season. I keep the fire for whoever is still out, and because I do not know what else to keep.");
+        return book("Log of " + s.name(), s.author("last keeper"), List.of("Log of " + s.name() + ", a light on this shore "
+                        + s.raised("the barge masters") + "." + s.fell()),
+                draw(pool, 3, rnd), s, "From the gallery I can see every float on this water. I have marked the ones I know. "
+                        + "The rest of the coast lies to the " + toward + ", and so does the place the barges came from.\n\n"
+                        + s.signed("last keeper"), toward);
+    }
+
     // --- the wayside -----------------------------------------------------------------------------------------------
 
     /** The survey note: where this post stands from the Foundry, the road the history laid here, and why it stopped. */

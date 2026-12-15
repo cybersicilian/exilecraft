@@ -44,14 +44,16 @@ public final class PegGameTest {
         Districts.District d = town.districts.paint(kind, a.getX(), a.getZ(), b.getX(), b.getZ(), (x, z) -> true, c.getX(), c.getZ())
                 .orElseThrow();
         town.districts.peg(d.id, peg);
+        RoleGameTest.workingHours(town);   // district hands work by day, and the test stands wherever the sun happens to be
         h.setBlock(BOX, Blocks.BARREL);
         return (BarrelBlockEntity) h.getBlockEntity(BOX);
     }
 
-    private static void hand(GameTestHelper h, String outfit) {
+    private static TownspersonEntity hand(GameTestHelper h, String outfit) {
         TownspersonEntity hand = h.spawn(townsperson(), new BlockPos(3, 1, 3));
         hand.setOutfit(outfit);
         Roles.set(hand, RoleKind.DISTRICT);
+        return hand;
     }
 
     @GameTest(template = "field", timeoutTicks = 2400, skyAccess = true)
@@ -75,7 +77,15 @@ public final class PegGameTest {
         BlockPos top = OAK.above(3);
         var leaf = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1);
         for (BlockPos p : new BlockPos[] {top.north(), top.south(), top.east(), top.west(), top.above()}) h.setBlock(p, leaf);
-        hand(h, "woodcutter");
-        h.succeedWhen(() -> h.assertBlockPresent(Blocks.SPRUCE_SAPLING, OAK));
+        TownspersonEntity cutter = hand(h, "woodcutter");
+        h.succeedWhen(() -> {
+            if (!h.getBlockState(OAK).is(Blocks.SPRUCE_SAPLING)) {
+                int logs = 0;
+                for (int y = 0; y < 4; y++) if (h.getBlockState(OAK.above(y)).is(Blocks.OAK_LOG)) logs++;
+                h.fail("the oak's stump should hold a spruce sapling, holds " + h.getBlockState(OAK) + " (" + logs
+                        + " of 4 logs stand, the box holds " + RoleGameTest.count(box, Items.SPRUCE_SAPLING) + " spruce saplings and "
+                        + RoleGameTest.count(box, Items.IRON_AXE) + " axes)" + RoleGameTest.doing(h, cutter));
+            }
+        });
     }
 }

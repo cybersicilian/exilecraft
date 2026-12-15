@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 
 from mossback_engine_clips import (FACE, STACK_DROP, TAIL_UP, all_legs, buried, curled, folded, grounded, keyed,
-                                   leg_pose, lit, low_point, r3, sampled, smooth, spine)
+                                   leg_pose, lit, low_point, r3, sampled, smooth, spine, stacks_in)
 from mossback_engine_rig import LIFT
 
 BPM = 132  # B05, The Mossback Engine: 6/8 at 132
@@ -72,22 +72,36 @@ def idle(t: float) -> dict:
     return pose
 
 
+STEP = 0.2  # a leg's whole cycle, seconds: it patters, five cycles to the clip
+WALK = 5 * STEP  # the walk loop's length
+STANCE = 0.6  # the share of a cycle a foot is planted
+REACH = 7.0  # the hip's swing either way. The foot is 19 px out, so a stance carries it 4.6 px back in 0.12 s:
+# 38 px/s as posed (some 30 once the pass that turns it clear of itself has run) against the 40.6 px/s the body covers
+# (MOVEMENT_SPEED 0.24), where the old 1 s cycle gave 14 px/s and skated. A wider swing puts each thigh through the cog
+# beside it (8 px out, 1 px to spare), and that pass then lifts the planted feet; so the step is short and quick.
+
+
 def walk(t: float) -> dict:
-    """1 s: a ripple from the front legs back on each side, the sides half a step apart; the body bobs 1 px."""
+    """1 s, five leg cycles: a ripple from the front legs back on each side, the sides half a step apart; the body
+    bobs a third of a pixel."""
     start = {2: 0.0, 3: 1 / 3, 4: 2 / 3}
 
     def leg(name, s, n):
-        phase = (t - start[n] - (0.5 if s < 0 else 0.0)) % 1.0
-        if phase < 1 / 3:  # swing: up and forward
-            u = phase * 3
-            return 24 * math.sin(math.pi * u), -14 + 28 * smooth(u), 26 * math.sin(math.pi * u), 10 * math.sin(math.pi * u)
-        return 0.0, 14 - 28 * (phase - 1 / 3) * 1.5, 0.0, 0.0  # stance: planted, sweeping back
+        phase = (t / STEP - start[n] - (0.5 if s < 0 else 0.0)) % 1.0
+        if phase < 1 - STANCE:  # swing: up and forward
+            u = phase / (1 - STANCE)
+            # the foot comes up at the hip and the knee together: more than 6 at the hip lifts its housing into the
+            # band and cogs over it, more than 12 at the knee folds the pole onto the animal's own knee under it
+            return (6 * math.sin(math.pi * u), -REACH + 2 * REACH * smooth(u), 12 * math.sin(math.pi * u),
+                    10 * math.sin(math.pi * u))
+        return 0.0, REACH - 2 * REACH * (phase - (1 - STANCE)) / STANCE, 0.0, 0.0  # stance: planted, sweeping back
 
-    pose = {"body": {"rotation": r3([0.6 * wave(t, 0.5), 0, 1.2 * wave(t, 1.0)]),
-                     "position": r3([0, 0.5 + 0.5 * wave(t, 0.5), 0])},
-            "head": r3([1.5 * wave(t, 0.5, 0.6), 3 * wave(t, 1.0, 0.5), 0])}
+    # the body's bob and roll are small: the legs hang from it, and more lifts the planted feet off the floor
+    pose = {"body": {"rotation": r3([0.3 * wave(t, STEP), 0, 0.4 * wave(t, WALK)]),
+                     "position": r3([0, 0.15 + 0.15 * wave(t, STEP), 0])},
+            "head": r3([1.0 * wave(t, STEP, 0.6), 1.5 * wave(t, WALK, 0.5), 0])}
     for i, shell in enumerate(SHELLS):
-        pose[shell] = {"position": r3([0, 0.35 * (0.5 + 0.5 * wave(t, 0.5, -0.7 * i)), 0])}
+        pose[shell] = {"position": r3([0, 0.35 * (0.5 + 0.5 * wave(t, STEP, -0.7 * i)), 0])}
     pose.update(leg_pose(leg))
     return pose
 
@@ -112,8 +126,8 @@ def dig(geo: dict, t: float) -> dict:
     u = ramp(t, 0.3, 0.85)
     pose = curled(u, TAIL_UP * ramp(t, 0.4, 0.9))
     pose["body"]["rotation"] = r3([-16 * rear + 45 * plunge * (1 - u), 0, 0])
-    pose["drill"] = {"rotation": r3([0, 0, 1080 * t * t]), "position": r3([0, 0, 12 * ramp(t, 0.7, 0.95)])}
-    pose["stacks"] = {"rotation": [0, 0, 0], "position": r3([0, -STACK_DROP * u * (1 - ramp(t, 0.8, 1.0)), 0])}
+    pose["drill"] = {"rotation": r3([0, 0, 1080 * t * t]), "position": [0, 0, 0]}
+    pose["stacks"] = stacks_in(u * (1 - ramp(t, 0.8, 1.0)))
     pose["needle_l"] = pose["needle_r"] = r3([0, 0, 50 * rear])
     pose["root"] = {"rotation": [0, 0, 0], "position": r3([0, depth(geo) * ramp(t, 0.28, 1.0) + 3 * rear, 0])}
     return pose
@@ -145,8 +159,8 @@ def erupt(geo: dict, t: float, flip: bool) -> dict:
     up = ramp(t, 0.0, 0.25)
     u = ramp(t, 0.12, 0.42)
     pose = curled(1 - u, TAIL_UP * (1 - ramp(t, 0.05, 0.35)))
-    pose["stacks"] = {"rotation": [0, 0, 0], "position": r3([0, RISE * (1 - up) - STACK_DROP * up * (1 - u), 0])}
-    pose["drill"] = {"rotation": r3([0, 0, 900 * t * (1 - u)]), "position": r3([0, 0, 12 * (1 - u)])}
+    pose["stacks"] = stacks_in(up * (1 - u), RISE * (1 - up))
+    pose["drill"] = {"rotation": r3([0, 0, 900 * t * (1 - u)]), "position": [0, 0, 0]}
     if flip:
         pose["root"] = {"rotation": r3([0, 0, 180 * ramp(t, 0.12, 0.45)])}
     land = grounded(geo, pose)["root"]["position"][1]
@@ -154,10 +168,14 @@ def erupt(geo: dict, t: float, flip: bool) -> dict:
     pose["root"] = {"rotation": r3([0, 0, 180 * ramp(t, 0.12, 0.45) if flip else 0]),
                     "position": r3([0, depth(geo) * (1 - up) + (land + hop) * up, 0])}
     if flip and t > 0.3:
+        drawn = {k: v["scale"] for k, v in pose.items() if k.startswith("leg_") and isinstance(v, dict) and "scale" in v}
         pose.update(kicking(t, ramp(t, 0.3, 0.5)))
+        for k, scale in drawn.items():  # still coming out of the ring: kicking, at the size they have grown to
+            pose[k] = {"rotation": pose[k], "scale": scale}
     if not flip and t > 0.5:
         daze = math.exp(-(t - 0.5) * 2.5)
-        pose["head"] = r3([6 * daze, 18 * daze * wave(t - 0.5, 0.3), 5 * daze * wave(t - 0.5, 0.45)])
+        # a nod and a small shake: the head is as wide as the plate behind it, and a wide shake put its band through that
+        pose["head"] = r3([6 * daze + 4 * daze * wave(t - 0.5, 0.45), 5 * daze * wave(t - 0.5, 0.3), 2 * daze * wave(t - 0.5, 0.45)])
         pose["needle_l"] = r3([0, 0, 40 * daze * wave(t, 0.2)])
         pose["needle_r"] = r3([0, 0, -40 * daze * wave(t, 0.23)])
     return pose
@@ -176,15 +194,18 @@ def kicking(t: float, amount: float = 1.0, rate: float = 2.0) -> dict:
     """Legs kicking at the sky in pairs, front to back (it lies on its back: lift < 0 reaches skyward)."""
     def leg(name, s, n):
         ph = 2 * math.pi * rate * t - (n - 2) * 2.1 + (math.pi if s < 0 else 0.0)
-        return (amount * (-25 + 25 * math.sin(ph)), amount * 15 * math.sin(ph + 1.2),
-                amount * (45 + 30 * math.sin(ph + 0.6)), 0.0)
+        # kept short of the bands and cogs its hips sit between (#3096)
+        # the knee folds no further than 8, where the pole meets the animal's own knee under it: the kick is the
+        # shin thrown out and drawn back
+        return (amount * (-6 + 6 * math.sin(ph)), amount * 4 * math.sin(ph + 1.2),
+                amount * (-8 + 16 * math.sin(ph + 0.6)), 0.0)
     return leg_pose(leg)
 
 
 def on_back(geo: dict, t: float, rock: float = 4.0) -> dict:
     """1 s loop: on its back, legs kicking in pairs, the heart to the sky, the needles thrashing."""
     pose = merge(kicking(t), {"root": {"rotation": r3([0, 0, 180 + rock * wave(t, 1.0)])},
-                              "head": r3([-10 + 8 * wave(t, 0.5), 10 * wave(t, 1.0, 0.4), 0]),
+                              "head": r3([-3 + 3 * wave(t, 0.5), 3 * wave(t, 1.0, 0.4), 0]),
                               "antenna_l": r3([20 * wave(t, 0.35), 15 * wave(t, 0.5), 0]),
                               "antenna_r": r3([20 * wave(t, 0.35, 1.3), -15 * wave(t, 0.5, 0.8), 0]),
                               "needle_l": r3([0, 0, 50 * wave(t, 0.25)]), "needle_r": r3([0, 0, -50 * wave(t, 0.3, 1)])})
@@ -197,7 +218,7 @@ def right_itself(geo: dict, t: float) -> dict:
     pose = merge(kicking(0.0, 1 - smooth(t / 0.55)), {"root": {"rotation": r3([0, 0, turn])}})
     if 0.2 < t < 0.6:  # the legs on the side it rolls onto push out to catch it
         push = math.sin(math.pi * (t - 0.2) / 0.4)
-        pose.update(leg_pose(lambda leg, s, n: (-20 * push if s > 0 else 30 * push, 0, -15 * push, 0)))
+        pose.update(leg_pose(lambda leg, s, n: (-15 * push if s > 0 else 6 * push, 0, -15 * push, 0)))
     pose = grounded(geo, pose)
     if t > 0.6:
         pose["body"] = {"rotation": [0, 0, 0], "position": r3([0, -1.5 * math.sin(math.pi * (t - 0.6) / 0.1), 0])}
@@ -206,39 +227,48 @@ def right_itself(geo: dict, t: float) -> dict:
 
 # -- blows -----------------------------------------------------------------------------------------------------------
 
-REAR = merge({"body": {"rotation": [-18, 0, 0], "position": [0, 4.5, 2]}, "plate2": [-8, 0, 0], "plate1": [-6, 0, 0],
-              "head": [-12, 0, 0], "plate5": [4, 0, 0], "tail": [6, 0, 0], "scoop": [-15, 0, 0],
+# The rear is the whole body's pitch: a plate bends back on the next only as far as their shells leave room (4, 5),
+# and the hips turn no further than the bands and cogs they sit between (4).
+REAR = merge({"body": {"rotation": [-22, 0, 0], "position": [0, 4.5, 2]}, "plate2": [-5, 0, 0], "plate1": [-4, 0, 0],
+              "head": [-6, 0, 0], "plate5": [4, 0, 0], "tail": [6, 0, 0], "scoop": [-3, 0, 0],
               "needle_l": [0, 0, 40], "needle_r": [0, 0, -40]},
-             leg_pose(lambda leg, s, n: {2: (50, 25, -20, 10), 3: (15, 5, 10, 0), 4: (-5, -10, -5, 0)}[n]))
-GRIND = merge(REAR, {"body": {"rotation": [-19, 0, 0.8], "position": [0, 4.8, 2.2]},
+             leg_pose(lambda leg, s, n: {2: (4, 4, -24, 10), 3: (4, 3, 8, 0), 4: (-5, -4, -5, 0)}[n]))
+GRIND = merge(REAR, {"body": {"rotation": [-23, 0, 0.8], "position": [0, 4.8, 2.2]},
                      "drill": {"rotation": [0, 0, 120], "position": [0, 0, 0]}})
 SLAM = merge({"body": {"rotation": [6, 0, 0], "position": [0, -2, -3]}, "plate2": [5, 0, 0], "plate1": [4, 0, 0],
-              "head": [12, 0, 0], "scoop": [10, 0, 0], "needle_l": [0, 0, 70], "needle_r": [0, 0, -70],
+              "head": [12, 0, 0], "scoop": [4, 0, 0], "needle_l": [0, 0, 70], "needle_r": [0, 0, -70],
               "drill": {"rotation": [0, 0, 300], "position": [0, 0, 0]}},
-             leg_pose(lambda leg, s, n: (-8, 12, 10, 0) if n == 2 else (0, 0, 0, 0)))
+             leg_pose(lambda leg, s, n: (-5, 8, 8, 0) if n == 2 else (0, 0, 0, 0)))
 SETTLE = merge(SLAM, {"body": {"rotation": [4, 0, 0], "position": [0, -1.2, -2.5]}, "head": [8, 0, 0],
                       "drill": {"rotation": [0, 0, 360], "position": [0, 0, 0]}})
 CROUCH = {"body": {"rotation": [3, 0, 0], "position": [0, -1.5, -1]}, "head": [5, 0, 0]}
 SLAM_MARK = "The front comes down (SLAM 30): 3.5 wide, from its middle to 2 past its head"
 
 
-def slam() -> dict:
-    """2 s: it rears (26 ticks; the heart shows), grinds, and slams (tick 30), then recovers."""
-    return keyed(2.0, [(0.0, "linear", {}), (0.25, "in_out", CROUCH), (1.05, "in_out", REAR), (1.3, "in_out", GRIND),
-                       (1.5, "in_cubic", SLAM), (1.62, "out", SETTLE), (2.0, "in_out", {})],
+def slam(geo: dict) -> dict:
+    """2 s: it rears (26 ticks; the heart shows), grinds, and slams (tick 30), then recovers. Every pose rests on
+    the floor (#3096: the rear and the slam sank 15 px)."""
+    def g(pose: dict) -> dict:
+        return grounded(geo, pose)
+    return keyed(2.0, [(0.0, "linear", {}), (0.25, "in_out", g(CROUCH)), (1.05, "in_out", g(REAR)),
+                       (1.3, "in_out", g(GRIND)), (1.5, "in_cubic", g(SLAM)), (1.62, "out", g(SETTLE)),
+                       (2.0, "in_out", {})],
                  marks=[{"t": 1.5, "label": SLAM_MARK, "ring": [2.5, 2.5]}])
 
 
-def double_slam(turn: float) -> dict:
-    """3 s: a slam (tick 30), a 90 degree turn on shuffling feet with a grind (16), a second slam (tick 50)."""
+def double_slam(geo: dict, turn: float) -> dict:
+    """3 s: a slam (tick 30), a 90 degree turn on shuffling feet with a grind (16), a second slam (tick 50). Every
+    pose rests on the floor (#3096)."""
     def turned(pose: dict, a: float) -> dict:
-        return {**pose, "root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}
+        return grounded(geo, {**pose, "root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}) if pose else \
+            {"root": {"rotation": [0, a, 0], "position": [0, 0, 0]}}
     half = merge(REAR, {"body": {"rotation": [-10, 0, 0], "position": [0, 2.5, 1]}, "plate2": [-5, 0, 0],
-                        "head": [-8, 0, 0]}, leg_pose(lambda leg, s, n: (30, 15, -10, 5) if n == 2 else (0, 0, 0, 0)))
-    step_a = merge(SETTLE, all_legs(20, 0, 20, 0, only=TRIPODS[0]))
-    step_b = merge(SETTLE, all_legs(20, 0, 20, 0, only=TRIPODS[1]))
-    return keyed(3.0, [(0.0, "linear", {}), (0.25, "in_out", CROUCH), (1.05, "in_out", REAR), (1.3, "in_out", GRIND),
-                       (1.5, "in_cubic", SLAM), (1.62, "out", SETTLE), (1.8, "in_out", turned(step_a, turn * 0.4)),
+                        "head": [-8, 0, 0]}, leg_pose(lambda leg, s, n: (4, 4, -14, 5) if n == 2 else (0, 0, 0, 0)))
+    step_a = merge(SETTLE, all_legs(6, 0, 12, 0, only=TRIPODS[0]))
+    step_b = merge(SETTLE, all_legs(6, 0, 12, 0, only=TRIPODS[1]))
+    return keyed(3.0, [(0.0, "linear", {}), (0.25, "in_out", turned(CROUCH, 0.0)), (1.05, "in_out", turned(REAR, 0.0)),
+                       (1.3, "in_out", turned(GRIND, 0.0)), (1.5, "in_cubic", turned(SLAM, 0.0)),
+                       (1.62, "out", turned(SETTLE, 0.0)), (1.8, "in_out", turned(step_a, turn * 0.4)),
                        (2.02, "in_out", turned(step_b, turn * 0.85)), (2.3, "in_out", turned(half, turn)),
                        (2.5, "in_cubic", turned(SLAM, turn)), (2.62, "out", turned(SETTLE, turn)),
                        (3.0, "in_out", turned({}, turn))],
@@ -272,7 +302,8 @@ def cog_toss(two: bool) -> dict:
     wind = merge(dip, {"head": [16, 0, 0], "scoop": [-10, 0, 0]})
     flick = {"head": [-14, 0, 0], "scoop": [-35, 0, 0], "plate1": [-4, 0, 0],
              "body": {"rotation": [-3, 0, 0], "position": [0, 0.5, 0.5]}}
-    return keyed(1.0, [(0.0, "linear", {}), (0.3, "in_out", merge(dip, at(0.5, 90))),
+    return keyed(1.0, [(0.0, "linear", {}), (0.3, "in_out", merge(dip, at(0.5, 90, scale=0.25))),  # small through the head's front
+                      
                        (0.5, "out_back", merge(dip, at(1.0, 180))), (0.72, "in_out", merge(wind, at(1.0, 200))),
                        (0.75, "out", merge(flick, at(1.0, 360, 0.6, 0.7))),
                        (0.8, "linear", merge(flick, at(1.0, 450, 1.0, 0.0))),
@@ -325,8 +356,10 @@ def shed_plates(t: float) -> dict:
     pose = {"body": {"rotation": r3([0, 0, 1.5 * math.sin(45 * t)]), "position": r3([0, -0.5 * smooth(t / 0.3), 0])}}
     for name, side in (("plate1_shell", 1), ("plate5_shell", -1)):
         u = ramp(t, 0.35, 0.85)
-        pose[name] = {"rotation": r3([rattle, 0, -side * 110 * u]),
-                      "position": r3([side * 30 * u, 2 * smooth(t / 0.35) + 14 * u - 40 * u * u, 0]),
+        # Up off the living back and over the cogs first (11 px), out past the legs, and only then over onto its edge; it
+        # comes down to the floor and no further (the old arc took it 20 px under).
+        pose[name] = {"rotation": r3([rattle, 0, -side * 110 * ramp(t, 0.66, 0.85)]),
+                      "position": r3([side * 58 * ramp(t, 0.4, 0.68), 11 * smooth(t / 0.4) + 10 * u - 23 * u * u, 0]),
                       "scale": r3([1 - ramp(t, 0.85, 0.95)] * 3)}
     return pose
 
@@ -338,15 +371,15 @@ def death(geo: dict, t: float) -> dict:
     over = ramp(t, 0.3, 0.9)
     fold = ramp(t, 1.4, 2.0)
     weak = ramp(t, 0.9, 1.1) * (1 - ramp(t, 1.2, 1.8))
-    pose = merge(kicking(t, weak, 1.2) if t > 0.9 else all_legs(-10 * lurch, 0, 20 * lurch, 0),
+    pose = merge(kicking(t, weak, 1.2) if t > 0.9 else all_legs(-6 * lurch, 0, 10 * lurch, 0),
                  {"root": {"rotation": r3([4 * lurch * (1 - over), 0, -6 * lurch + 186 * over])},
-                  "head": r3([10 * lurch + 15 * fold, 0, 0]), "stacks": r3([25 * fold, 0, 0]),
+                  "head": r3([8 * lurch + 4 * fold, 0, 0]), "stacks": r3([25 * fold, 0, 0]),
                   "antenna_l": r3([30 * fold + 10 * lurch, 0, 0]), "antenna_r": r3([30 * fold + 10 * lurch, 0, 0]),
                   "cap_l": r3([-40 * fold, 0, 0]), "cap_r": r3([-30 * fold, 0, 0]),
                   "drill": {"rotation": r3([0, 0, 540 * (1 - math.exp(-t * 1.5))]), "position": [0, 0, 0]},
                   "needle_l": r3([0, 0, 30 - 70 * ramp(t, 0.2, 1.6)]), "needle_r": r3([0, 0, -30 + 70 * ramp(t, 0.2, 1.6)])})
     if fold > 0:
-        pose.update(all_legs(-40 * fold, 0, 90 * fold, 0))
+        pose.update(all_legs(-20 * fold, 0, 12 * fold, 0))
     pose = grounded(geo, pose)
     if 0.9 < t < 1.3:
         bounce = 3 * math.exp(-(t - 0.9) * 8) * abs(math.sin((t - 0.9) * 16))
@@ -373,8 +406,7 @@ def summon(geo: dict, b: float) -> dict:
         pose[k] = fa[k]
     whistles = ramp(b, 2.0, 3.0) * (1 - ramp(b, 3.6, 4.4))  # up through the moss, and drawn in as it rolls over
     stacks_out = whistles if b < 7 else ramp(b, 8.4, 9.2)
-    pose["stacks"] = {"rotation": [0, 0, 0],
-                      "position": r3([0, -STACK_DROP * (1 - stacks_out) + 2 * blip(b, 3.0, 0.2) + 1.5 * blip(b, 9.2, 0.2), 0])}
+    pose["stacks"] = stacks_in(1 - stacks_out, 2 * blip(b, 3.0, 0.2) + 1.5 * blip(b, 9.2, 0.2))
     tick = 0.8 * (blip(b, 1.0, 0.08) + blip(b, 1.75, 0.08))
     stand = 2 * math.sin(math.pi * min(1.0, max(0.0, (b - 7.6) / 0.7))) if b > 7.6 else 0.0
     pose["body"] = {"rotation": [0, 0, 0], "position": r3([0, LIFT * smooth(mean) + tick + stand, 0])}
@@ -386,6 +418,8 @@ def summon(geo: dict, b: float) -> dict:
         pose[f"cap_{side}"] = r3([-60 * blip(b, 2.9 + 0.15 * i, 0.25) - 50 * blip(b, 9.3 + 0.15 * i, 0.2), 0, 0])
         pose[f"needle_{side}"] = r3([0, 0, (1 if side == "l" else -1) * 70 * blip(b, 9.9 + 0.2 * i, 0.3)])
     pose["lamps"] = {"scale": r3([1 + 0.15 * blip(b, 10.2, 0.3)] * 3)}
+    for cog in ("cog_a", "cog_b"):  # the cogs grow back in the head once the scoop is out
+        pose[cog] = {"scale": r3([ramp(b, 9.3, 9.8)] * 3)}
     asleep = buried(geo, {**pose, "wheel": r3([TAIL_UP, 0, 0])}, MOUND)["root"]["position"][1]
     hop = 8 * math.sin(math.pi * out) if 0 < out < 1 else 0.0
     sink = -TUFT_SINK - low_point(geo, pose)
@@ -405,6 +439,79 @@ def whirr() -> dict:
     return keyed(3.0, [(0.0, "linear", at(0.0)), (1.5, "linear", at(0.5)), (3.0, "linear", at(1.0))], True)
 
 
+# -- Rolled, its finisher, and its flinch (#3096) --------------------------------------------------------------------
+
+ROLL = FACE + 20  # curled round its catch, the gauges turned down on them
+
+
+def rolled(geo: dict, u: float, face: float, extra: dict | None = None) -> dict:
+    """Curled ``u`` of the way round what it holds, resting on the floor."""
+    return grounded(geo, lit(curled(u, face, extra), u))
+
+
+def mixed(a: dict, b: dict, w: float) -> dict:
+    """Pose ``a`` carried ``w`` of the way to ``b``, channel by channel (a bone one of them lacks is at rest there)."""
+    def channels(v) -> dict:
+        return {"rotation": v} if isinstance(v, list) else v
+    out = {}
+    for bone in sorted(set(a) | set(b)):
+        ca, cb = channels(a.get(bone, {})), channels(b.get(bone, {}))
+        rest = {"scale": [1, 1, 1]}
+        out[bone] = {k: r3([x + (y - x) * w for x, y in zip(ca.get(k, rest.get(k, [0, 0, 0])),
+                                                            cb.get(k, rest.get(k, [0, 0, 0])))])
+                     for k in sorted(set(ca) | set(cb))}
+    return out
+
+
+def finisher_mark(geo: dict) -> dict:
+    """1 s, held: it rears over the marked player, its heart showing, the drill grinding (the crimson ring fills)."""
+    return keyed(1.0, [(0.0, "linear", {}), (0.25, "in_out", grounded(geo, CROUCH)), (0.8, "in_out", grounded(geo, REAR)),
+                       (1.0, "in_out", grounded(geo, GRIND))], "hold")
+
+
+def finisher_seize(geo: dict, t: float) -> dict:
+    """0.6 s, held: its front comes down over them and it rolls shut round them (SEIZE 12, the last frame)."""
+    u = ramp(t, 0.0, 0.55)
+    pose = lit(curled(u, ROLL * u), u)
+    if t < 0.25:  # out of the rear the mark left it in
+        pose = mixed(GRIND, pose, smooth(t / 0.25))
+    return grounded(geo, pose)
+
+
+def finisher_kill(geo: dict, t: float) -> dict:
+    """1 s: rolled shut, it grinds: the wheel works back and forth, juddering, and bears down (KILL 14)."""
+    work = 14 * wave(t, 0.2) * ramp(t, 0.0, 0.3) * (1 - ramp(t, 0.75, 1.0))
+    pose = rolled(geo, 1.0, ROLL + work)
+    bear = blip(t, 0.7, 0.06)
+    pose["root"] = {"rotation": r3([0, 0, 2.5 * wave(t, 0.1)]), "position": pose["root"]["position"]}
+    pose["drill"] = {"rotation": r3([0, 0, 720 * t]), "position": [0, 0, 0]}
+    pose["needle_l"] = r3([0, 0, 40 + 30 * bear])
+    pose["needle_r"] = r3([0, 0, -40 - 30 * bear])
+    return pose
+
+
+def finisher_break(geo: dict, t: float) -> dict:
+    """0.9 s: struck on its underside it springs open, drops what it held and shakes its head."""
+    u = 1.0 - ramp(t, 0.0, 0.45)
+    pose = rolled(geo, u, ROLL * u)
+    daze = ramp(t, 0.4, 0.55) * (1 - ramp(t, 0.75, 0.9))
+    pose["head"] = r3([pose["head"][0] + 5 * daze + 4 * daze * wave(t - 0.4, 0.25), 5 * daze * wave(t - 0.4, 0.25), 0])
+    pose["needle_l"] = r3([0, 0, 45 * daze * wave(t, 0.2)])
+    pose["needle_r"] = r3([0, 0, -45 * daze * wave(t, 0.23)])
+    return pose
+
+
+def stagger(geo: dict) -> dict:
+    """0.6 s: a limb comes off and it flinches off that blow: the shell jolts back and its head ducks, then it steadies."""
+    jolt = {"body": {"rotation": [-5, 0, 3], "position": [0, 0, 1.5]}, "head": [10, 12, 0], "plate1": [3, 0, 0],
+            "tail": [4, 0, 0], "needle_l": [0, 0, 60], "needle_r": [0, 0, -60], "antenna_l": [-25, 0, 0],
+            "antenna_r": [-25, 0, 0]}
+    back = {"body": {"rotation": [2, 0, -1.5], "position": [0, 0, -0.5]}, "head": [-4, -6, 0],
+            "needle_l": [0, 0, -20], "needle_r": [0, 0, 20]}
+    return keyed(0.6, [(0.0, "linear", {}), (0.1, "out", grounded(geo, jolt)), (0.32, "in_out", grounded(geo, back)),
+                       (0.6, "in_out", {})])
+
+
 def clips(geo: dict) -> dict:
     s = 0.05
     summon_clip = sampled(11, 0.25, lambda b: summon(geo, b), False, bpm=BPM, beats=11,
@@ -413,7 +520,7 @@ def clips(geo: dict) -> dict:
                                  {"t": 7.6, "label": "It stands"},
                                  {"t": 11, "label": "The wake ends (WAKE 100): the group is counted, the fight starts"}])
     return {
-        "idle": sampled(2.0, 0.1, idle, True), "walk": sampled(1.0, s, walk, True), "summon": summon_clip,
+        "idle": sampled(2.0, 0.1, idle, True), "walk": sampled(WALK, s / 2, walk, True), "summon": summon_clip,
         "dig": sampled(1.0, s, lambda t: dig(geo, t), "hold",
                        marks=[{"t": 1.0, "label": "Under the floor (DIG 20): only the whistles show"}]),
         "lock": sampled(1.0, s, lambda t: lock(geo, t), "hold",
@@ -428,7 +535,7 @@ def clips(geo: dict) -> dict:
         "flipped": sampled(1.0, s, lambda t: on_back(geo, t), True),
         "right_itself": sampled(0.7, s, lambda t: right_itself(geo, t), False),
         "gyre": sampled(0.5, s, gyre, True),
-        "slam": slam(), "double_slam_l": double_slam(-90.0), "double_slam_r": double_slam(90.0),
+        "slam": slam(geo), "double_slam_l": double_slam(geo, -90.0), "double_slam_r": double_slam(geo, 90.0),
         "stamp": stamp(), "cog_toss": cog_toss(False), "cog_toss_two": cog_toss(True),
         "exhaust": sampled(2.25, s, exhaust, False,
                            marks=[{"t": 1.25, "label": "The steam blows (EXHAUST 25): a cone 8 long, 60 degrees wide, "
@@ -441,4 +548,11 @@ def clips(geo: dict) -> dict:
         "death": sampled(2.0, s, lambda t: death(geo, t), "hold",
                          marks=[{"t": 2.0, "label": "The body is removed (deathTicks 40)", "end": True}]),
         "whirr": whirr(),
+        "finisher_mark": finisher_mark(geo),
+        "finisher_seize": sampled(0.6, s, lambda t: finisher_seize(geo, t), "hold",
+                                  marks=[{"t": 0.6, "label": "Rolled shut round them (SEIZE 12): the hold begins"}]),
+        "finisher_kill": sampled(1.0, s, lambda t: finisher_kill(geo, t), False,
+                                 marks=[{"t": 0.7, "label": "It bears down (KILL 14)"}]),
+        "finisher_break": sampled(0.9, s, lambda t: finisher_break(geo, t), False),
+        "stagger": stagger(geo),
     }

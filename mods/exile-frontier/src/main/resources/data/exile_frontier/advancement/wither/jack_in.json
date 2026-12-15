@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:cyberspace_store"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "cyberspace:quantum_core"
+    }
+  ],
+  "parent": "exile_frontier:wither/drive",
+  "display": {
+    "icon": {
+      "id": "exile_core:neural_jack"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.jack_in"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.jack_in.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:cyberspace_store",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:neural_jack",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

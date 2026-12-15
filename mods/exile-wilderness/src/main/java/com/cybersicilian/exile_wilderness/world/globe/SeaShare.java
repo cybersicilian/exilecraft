@@ -31,8 +31,12 @@ import org.jetbrains.annotations.Nullable;
  * stay the noise's own; more lift is more land on vanilla's continents and Tectonic's alike, so it is found by halving.
  */
 final class SeaShare {
-    /** The second test height over the water's top: ground there is land even with a cave at the water's top. */
-    private static final int ABOVE = 12;
+    /**
+     * The test heights over the water's top: ground at any of them is land even with a cave at the water's top. Two
+     * heights (the top and 12 over it) read caves under high ground as sea, 3.8% of the ball on the 2026-12-02 export,
+     * so the share came out about 5 points too dry (70% land for a 65% target, #1673); the higher probes see that ground.
+     */
+    private static final int[] ABOVE = {0, 12, 24, 44, 76};
     private static final int POINTS = 3000;
     /** The scale stays between half and twice the noise. */
     private static final double RANGE = 2;
@@ -93,13 +97,17 @@ final class SeaShare {
         return Tuning.lifted(lift);
     }
 
-    /** The share of these columns that are sea: no ground at the water's top, nor {@link #ABOVE} blocks over it. */
+    /** The share of these columns that are sea: no ground at the water's top, nor at any {@link #ABOVE} height over it. */
     private static double share(DensityFunction terrain, double[][] columns, int seaLevel) {
         long sea = Arrays.stream(columns).parallel().filter(c -> {
             int x = (int) Math.floor(c[0]);
             int z = (int) Math.floor(c[1]);
-            return terrain.compute(new DensityFunction.SinglePointContext(x, seaLevel - 1, z)) <= 0
-                    && terrain.compute(new DensityFunction.SinglePointContext(x, seaLevel - 1 + ABOVE, z)) <= 0;
+            for (int above : ABOVE) {
+                if (terrain.compute(new DensityFunction.SinglePointContext(x, seaLevel - 1 + above, z)) > 0) {
+                    return false;
+                }
+            }
+            return true;
         }).count();
         return (double) sea / columns.length;
     }

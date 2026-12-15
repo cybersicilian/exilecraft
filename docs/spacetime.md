@@ -63,7 +63,12 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
 - **A season is one row**, its events as JSON. The view shows the last season turned, or the ones last asked for
   (`look`, at most 400), so a long Chronicle costs a turn nothing.
 - **Each world has its own identity**, made with it. Its token is kept in the world's save, so whoever has the save has
-  the world, and a copied save shares the original's ledger ([#1774](https://github.com/cybersicilian/exilecraft/issues/1774)).
+  the world. A copied save holds the same token, so it is not linked until an operator rules on it (#1774, not
+  compiled): the save also keeps the folder it was last linked from, and a save opened from another folder while that
+  one still holds its own simulation save is a copy. Its log, `/exile sim` and an operator's log-in say so, and
+  `/exile sim copy own` starts the copy on a ledger of its own (the original's is never touched), or
+  `/exile sim copy original` makes this folder the original. A save moved, renamed or restored over the original
+  links as before; a copy taken to another machine can't be told apart.
 - **Deeds and turns go through an outbox** saved with the world, each deed with its own id, and stay there until their
   season has come back. The module ignores an id or a turn it has had, so a call whose outcome is unknown is simply sent
   again. A deed it refuses is dropped with a line in the log.
@@ -197,7 +202,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | Unloaded factory lines | module (`factory_hand`/`take`) | slice | no | yes | done; game half on main, played check #2216; sales to towns #2428 |
 | Season yield, spoilage | `econ::season` | month | no | yes | done |
 | Price level, inflation | module `econ_tick` at each dawn (rules `econ::price_level`), census from Commons `EconomyExport.inflation` | day | no | yes, golden (30 days) | **done** (#2323): the game reads it back (`EconomyLink`), and steps it itself only while unlinked |
-| Town tier, mood, needs, migration, arrivals, upkeep fees | Commons `Settlement.step` | day | no (migration needs a loaded body today) | no | #2324 |
+| Town tier, mood, needs, migration, arrivals, upkeep fees | Commons `Settlement.step` | day | yes, for a game that sends a census: needs, safety, a grown child's bedroom, migrants and a town's own-ground fee; arrivals stay the game's | `econ::dawn` runs `econ::town`'s day and moves migrants with no body loaded; `econ::keeping` twins the upkeep fees | #2324: on the dawn (module `econ/town_day.rs`, written but not compiled or published); the game reads needs and `econ_move` back and walks the body. Standing between towns (Legends' ties) does not reach the database yet, and outposts are paid in the game |
 | Folk lives, family, reeve, relief, the dead, grapevine | Legends day hooks | day | no | no | #2325, after #2324 |
 | Town links and trade planning | growth: module `econ_tick` at each dawn (rules `econ::links`, a port of `Transport`); opening: Commons `TownLinks.step` | day | no (paving does) | yes, golden (road and train) | **growth done** (#2326): kind, kind under way and blocks laid are the database's and `EconomyLink` reads them back; opening links (which pairs, length on the globe, realm feeds) stays in the game (#2326) |
 | Calendar, season of a place | Core `WorldCalendar`, rules `Reckoning`, `LocalSeason` | day | no | yes, golden | **done for the realm's seasons** (`simcore::calendar`, #2322); `LocalSeason` stays in the game |

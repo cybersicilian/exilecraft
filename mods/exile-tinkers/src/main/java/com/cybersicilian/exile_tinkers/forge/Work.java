@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.forging.FoldPattern;
+import com.cybersicilian.exile.rules.forging.MeltFlaws;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -22,12 +23,21 @@ import net.minecraft.resources.ResourceLocation;
  * @param draw     the metal on the anvil, pixel by pixel
  * @param cast     a smeltery blank ({@link CastBlank}, #301): its part was set by the cast and can't be turned
  * @param fold     the fold laid into it before the first blow ({@link Folds}, #302), if any
+ * @param slag     the melt's flaws still in the piece ({@link MeltFlaws}, #304): slag pixels an impure melt left in a
+ *                 cast blank. Empty for a piece laid from plain ingots, which carry no purity (Ian, 2026-12-11:
+ *                 "only on the melt")
  */
 public record Work(ResourceLocation part, ResourceLocation result, String material, DrawGrid.Work draw, boolean cast,
-                   Optional<ResourceLocation> fold) {
+                   Optional<ResourceLocation> fold, PixelMask slag) {
     /** A piece started on the anvil: not cast, not folded. */
     public Work(ResourceLocation part, ResourceLocation result, String material, DrawGrid.Work draw) {
         this(part, result, material, draw, false, Optional.empty());
+    }
+
+    /** A piece with no flaws from its melt. */
+    public Work(ResourceLocation part, ResourceLocation result, String material, DrawGrid.Work draw, boolean cast,
+                Optional<ResourceLocation> fold) {
+        this(part, result, material, draw, cast, fold, PixelMask.EMPTY);
     }
 
     public static final Codec<DrawGrid.Work> DRAW_CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -69,9 +79,10 @@ public record Work(ResourceLocation part, ResourceLocation result, String materi
             Codec.STRING.fieldOf("material").forGetter(Work::material),
             DRAW_CODEC.fieldOf("draw").forGetter(Work::draw),
             Codec.BOOL.optionalFieldOf("cast", false).forGetter(Work::cast),
-            ResourceLocation.CODEC.optionalFieldOf("fold").forGetter(Work::fold)
+            ResourceLocation.CODEC.optionalFieldOf("fold").forGetter(Work::fold),
+            Carved.MASK.optionalFieldOf("slag", PixelMask.EMPTY).forGetter(Work::slag)
     ).apply(i, Work::new));
-    public static final StreamCodec<ByteBuf, Work> STREAM = StreamCodec.composite(
+    private static final StreamCodec<ByteBuf, Work> BARE_STREAM = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC, Work::part,
             ResourceLocation.STREAM_CODEC, Work::result,
             ByteBufCodecs.STRING_UTF8, Work::material,
@@ -79,17 +90,33 @@ public record Work(ResourceLocation part, ResourceLocation result, String materi
             ByteBufCodecs.BOOL, Work::cast,
             ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC), Work::fold,
             Work::new);
+    /** {@link #BARE_STREAM} and the slag after it (a composite takes six fields at most). */
+    public static final StreamCodec<ByteBuf, Work> STREAM = StreamCodec.of(
+            (buf, w) -> {
+                BARE_STREAM.encode(buf, w);
+                Carved.MASK_STREAM.encode(buf, w.slag());
+            },
+            buf -> BARE_STREAM.decode(buf).withFlaws(new MeltFlaws(Carved.MASK_STREAM.decode(buf))));
 
     public boolean started() {
         return draw.started();
     }
 
     public Work with(DrawGrid.Work after) {
-        return new Work(part, result, material, after, cast, fold);
+        return new Work(part, result, material, after, cast, fold, slag);
     }
 
     public Work folded(ResourceLocation with) {
-        return new Work(part, result, material, draw, cast, Optional.of(with));
+        return new Work(part, result, material, draw, cast, Optional.of(with), slag);
+    }
+
+    /** The melt's flaws still in the piece (#304). */
+    public MeltFlaws flaws() {
+        return slag.isEmpty() ? MeltFlaws.NONE : new MeltFlaws(slag);
+    }
+
+    public Work withFlaws(MeltFlaws flaws) {
+        return new Work(part, result, material, draw, cast, fold, flaws.slag());
     }
 
     /** The pixels' record the part carries when it comes off the anvil: holes where metal never reached, thinning. */

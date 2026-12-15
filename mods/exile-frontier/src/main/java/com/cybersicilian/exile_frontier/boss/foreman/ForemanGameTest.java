@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.foreman.ForemanRig.Head;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
@@ -136,5 +137,28 @@ public final class ForemanGameTest {
                 helper.succeed();
             });
         });
+    }
+
+    /** The Raising Yard read off its tally board: its middle, its turn, and a rim that is the land round the pit. */
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "foreman_yard")
+    public static void theYardIsReadOffItsBoard(GameTestHelper helper) {
+        BlockPos board = new BlockPos(100, 40, -60);
+        for (Direction east : Direction.Plane.HORIZONTAL) {
+            Vec3 middle = TallyBoardBlock.middle(board, east);
+            helper.assertTrue(BlockPos.containing(middle).equals(board.relative(east, ForemanYard.BOARD)),
+                    "the yard's middle is not " + ForemanYard.BOARD + " blocks before a board facing " + east);
+            int[] bay = ForemanYard.turn(east, 24, 0), right = ForemanYard.turn(east, 0, 20);
+            helper.assertTrue(bay[0] == east.getStepX() * 24 && bay[1] == east.getStepZ() * 24, "the bay is not toward " + east);
+            Direction south = east.getClockWise();
+            helper.assertTrue(right[0] == south.getStepX() * 20 && right[1] == south.getStepZ() * 20,
+                    "the yard's right hand is off, facing " + east);
+            Vec3 floor = middle.add(east.getStepX() * 26.0, 0.0, east.getStepZ() * 26.0);
+            helper.assertFalse(ForemanYard.onRim(true, middle, floor), "the built yard's floor by the wall read as its rim");
+            helper.assertTrue(ForemanYard.onRim(false, middle, floor), "an open yard's outer blocks are not its rim");
+            Vec3 land = middle.add(east.getStepX() * 30.0, ForemanYard.DEEP, east.getStepZ() * 30.0);
+            helper.assertTrue(ForemanYard.onRim(true, middle, land), "the land round the pit is not the built yard's rim");
+            helper.assertFalse(ForemanYard.onRim(true, middle, land.add(0.0, -8.0, 0.0)), "someone inside the wall was on the rim");
+        }
+        helper.succeed();
     }
 }

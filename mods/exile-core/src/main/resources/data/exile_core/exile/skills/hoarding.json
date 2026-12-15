@@ -42,10 +42,26 @@
       "name": "Dragon",
       "nodes": [
         {
+          "id": "sit_on_it",
+          "name": "Sit on It",
+          "text": "sit on your hoard and you know how many of each thing it holds",
+          "level": 5,
+          "needs": "",
+          "how": "Sit on a chest of your hoard."
+        },
+        {
+          "id": "squirrel_away",
+          "name": "Squirrel Away",
+          "text": "bury a small cache that only you can dig up",
+          "level": 10,
+          "needs": "a pot or small chest",
+          "how": "Crouch and use a pot on dirt."
+        },
+        {
           "id": "just_in_case",
           "name": "Just in Case",
           "text": "once a day, pull one item you've stockpiled at home out of your bag, wherever you are",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Once a day, pull one item you've stockpiled at home out of your bag."
         },

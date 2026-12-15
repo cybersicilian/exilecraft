@@ -147,6 +147,28 @@ public final class HomeScore {
         return shares;
     }
 
+    /**
+     * What bedroom {@code j} of a house is worth to its sleeper: the house's score counting that bedroom and the rooms
+     * the house shares (kitchen, hall, workshop...), not the other bedrooms (#3249). No bedroom of theirs ({@code j}
+     * outside the list) leaves only shared rooms, which are no home.
+     */
+    public static double ownValue(List<HouseRoom> rooms, int j) {
+        List<HouseRoom> mine = new java.util.ArrayList<>();
+        for (int k = 0; k < rooms.size(); k++) if (k == j || !rooms.get(k).bed()) mine.add(rooms.get(k));
+        return houseScore(mine);
+    }
+
+    /** A room offered is turned down when it is worth less than this share of the one its sleeper has (#3249). */
+    public static final double WORSE_ROOM = 0.9;
+
+    /**
+     * Whether a townsperson turns down a room offered: a grown child at home, the unhoused and the bedless take any
+     * room of their own; anyone else refuses a room worth less than {@link #WORSE_ROOM} of the one they have.
+     */
+    public static boolean turnsDown(boolean atHome, boolean housed, boolean hasBed, double offered, double current) {
+        return !atHome && housed && hasBed && offered < current * WORSE_ROOM;
+    }
+
     /** A room's tier for the Ledger's hearth marks, 0 to 5. */
     public static int tier(double roomScore) {
         if (roomScore <= 0) return 0;

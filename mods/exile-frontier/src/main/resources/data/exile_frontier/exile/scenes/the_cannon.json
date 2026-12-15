@@ -1,0 +1,47 @@
+{
+  "_doc": "S4 The Cannon (docs/score-and-scenes.md, moment 21; #3251), played by CannonScene when the Stellar Cannon fires, to everyone within CannonShot.AUDIENCE who has not seen it. 30 s. Anchored on the bore's centre at the crown's walking height, z toward whoever fired; blocks. The bore is 29 across and the four chargers stand 19 out on the diagonals with their cradles 6 up, so the first four shots look out from over the bore at each charger in turn as it lights (0, 2, 4 and 6 s: cannon_charger_1 to _4, each its Reach's bell, the Toll's four notes). 8 to 14 s: from the lip, looking down the bore as its lights come up turn by turn from the bottom of the world (cannon_bore_1 to _6, a rising hum) and the Vigil's dead lift off the Kneeling Ring as ash (cannon_ash), the view tilting up with the light. 14 s: the shot (cannon_shot: the blast and the beam). 14 to 26 s: the camera rides the beam up the polar axis, its field of view closing on the Hollow Star overhead. 26 to 30 s: white, then back to each player's eyes. When it ends CannonScene.afterShot hands the group on (the arrival in the Dark Realm, #3200). The music is F08, stung by Legends' WorldScore on the shot's event at the scene's first frame. Plays once per player (seen 0): a later shot fires at once. Written from CannonPlan's numbers, not yet seen in a dev world; the white is the frost ramp until the player has a white fade.",
+  "length": 600,
+  "letterbox": {"in": 15, "out": 0},
+  "clip": false,
+  "seen": 0,
+  "track": [
+    {"t": 0,   "pos": [0, 9, 0],       "look": [13.4, 6, 13.4],   "fov": 0.9},
+    {"t": 38,  "pos": [0.5, 9, 0.5],   "look": [13.4, 6.5, 13.4], "fov": 0.85},
+    {"t": 40,  "pos": [0, 9, 0],       "look": [-13.4, 6, 13.4],  "fov": 0.9, "cut": true},
+    {"t": 78,  "pos": [-0.5, 9, 0.5],  "look": [-13.4, 6.5, 13.4], "fov": 0.85},
+    {"t": 80,  "pos": [0, 9, 0],       "look": [-13.4, 6, -13.4], "fov": 0.9, "cut": true},
+    {"t": 118, "pos": [-0.5, 9, -0.5], "look": [-13.4, 6.5, -13.4], "fov": 0.85},
+    {"t": 120, "pos": [0, 9, 0],       "look": [13.4, 6, -13.4],  "fov": 0.9, "cut": true},
+    {"t": 158, "pos": [0.5, 9, -0.5],  "look": [13.4, 6.5, -13.4], "fov": 0.85},
+    {"t": 160, "pos": [12, 3, 4],      "look": [0, -120, 0],      "fov": 1.0, "cut": true},
+    {"t": 240, "pos": [12.5, 4, 4],    "look": [0, -30, 0],       "fov": 1.0},
+    {"t": 278, "pos": [13, 5, 4],      "look": [0, 12, 0],        "fov": 1.05},
+    {"t": 280, "pos": [16, 6, 16],     "look": [0, 40, 0],        "fov": 1.1, "cut": true},
+    {"t": 330, "pos": [10, 20, 10],    "look": [0, 160, 0],       "fov": 1.0},
+    {"t": 420, "pos": [4, 90, 4],      "look": [0, 600, 0],       "fov": 0.7},
+    {"t": 520, "pos": [1.5, 190, 1.5], "look": [0, 2000, 0],      "fov": 0.3},
+    {"t": 590, "pos": [1.5, 200, 1.5], "look": [0, 2000, 0],      "fov": 0.25},
+    {"t": 600, "eye": true, "cut": true}
+  ],
+  "frost": [
+    {"t": 276, "from": 0, "to": 1, "length": 4},
+    {"t": 280, "from": 1, "to": 0, "length": 30},
+    {"t": 520, "from": 0, "to": 1, "length": 40}
+  ],
+  "cues": [
+    {"t": 0,   "event": "exile_frontier:cannon_charger_1"},
+    {"t": 40,  "event": "exile_frontier:cannon_charger_2"},
+    {"t": 80,  "event": "exile_frontier:cannon_charger_3"},
+    {"t": 120, "event": "exile_frontier:cannon_charger_4"},
+    {"t": 160, "event": "exile_frontier:cannon_bore_1"},
+    {"t": 180, "event": "exile_frontier:cannon_bore_2"},
+    {"t": 200, "event": "exile_frontier:cannon_bore_3"},
+    {"t": 200, "event": "exile_frontier:cannon_ash"},
+    {"t": 220, "event": "exile_frontier:cannon_bore_4"},
+    {"t": 230, "event": "exile_frontier:cannon_ash"},
+    {"t": 240, "event": "exile_frontier:cannon_bore_5"},
+    {"t": 260, "event": "exile_frontier:cannon_bore_6"},
+    {"t": 260, "event": "exile_frontier:cannon_ash"},
+    {"t": 280, "event": "exile_frontier:cannon_shot"}
+  ]
+}

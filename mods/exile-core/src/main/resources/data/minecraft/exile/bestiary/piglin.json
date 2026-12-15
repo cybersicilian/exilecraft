@@ -2,10 +2,15 @@
   "entity": "minecraft:piglin",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    9
+  ],
   "habitat": [
     "minecraft:crimson_forest",
     "minecraft:nether_wastes",
-    "minecraft:bastion_remnant"
+    "minecraft:bastion_remnant",
+    "exile_wilderness:gilded_hold"
   ],
   "prey": [
     "minecraft:player",

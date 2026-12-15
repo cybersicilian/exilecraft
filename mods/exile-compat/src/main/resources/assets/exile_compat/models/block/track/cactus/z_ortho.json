@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/z_ortho",
+  "textures": {
+    "1": "exile_compat:block/track/cactus/standard_track_cactus",
+    "2": "exile_compat:block/track/cactus/standard_track_mip_cactus",
+    "3": "exile_compat:block/track/cactus/standard_track_crossing_cactus",
+    "particle": "exile_compat:block/track/cactus/standard_track_crossing_cactus"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

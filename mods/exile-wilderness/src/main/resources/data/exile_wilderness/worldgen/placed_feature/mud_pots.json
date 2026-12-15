@@ -2,14 +2,11 @@
   "feature": "exile_wilderness:mud_pots",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 70
-    },
-    {
-      "type": "exile_wilderness:globe_density"
-    },
-    {
-      "type": "minecraft:in_square"
+      "type": "exile_wilderness:ore_plan",
+      "ore": "mud_pots",
+      "chance": 70,
+      "reads_as": "volcanic",
+      "globe": true
     },
     {
       "type": "minecraft:heightmap",

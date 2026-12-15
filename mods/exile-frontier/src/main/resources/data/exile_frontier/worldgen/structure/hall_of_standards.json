@@ -1,0 +1,7 @@
+{
+  "type": "exile_frontier:hall_of_standards",
+  "biomes": "#exile_frontier:has_hall_of_standards",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

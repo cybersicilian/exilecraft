@@ -78,6 +78,25 @@ class ArtifactsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid JAR name"):
             ARTIFACTS["stage"](self.root, self.root, "none", True)
 
+    def test_host_only_jars_split_from_shared(self):
+        # Exile Writer (it installs the writer's Claude adapter, #3465) ships to the world's host only.
+        (self.root / "settings.gradle").write_text(
+            "mod('exile-core')\nmod('exile-writer')    // host-only\nmod('exile-lens')\n")
+        writer = self.root / "mods/exile-writer"
+        jar(writer / "dist/exile_writer.jar")
+        (writer / "gradle.properties").write_text("mod_id=exile_writer\n")
+        shared = {jar.name for jar in ARTIFACTS["packaged_jars"](self.root, "shared")}
+        host = [jar.name for jar in ARTIFACTS["packaged_jars"](self.root, "host")]
+        every = {jar.name for jar in ARTIFACTS["packaged_jars"](self.root)}
+        self.assertEqual(shared, {"exile_core.jar", self.tide_jar.name})
+        self.assertEqual(host, ["exile_writer.jar"])
+        self.assertEqual(every, shared | set(host))
+        installed = self.root / "instance/mods"
+        ARTIFACTS["stage"](self.root, installed, "full", True, "all")
+        self.assertTrue((installed / "exile_writer.jar").exists())
+        ARTIFACTS["stage"](self.root, installed, "full", True, "shared")
+        self.assertFalse((installed / "exile_writer.jar").exists())
+
     @unittest.skipUnless(shutil.which("rsync"), "pack shell entry points require rsync")
     def test_combined_boot_stages_same_jars_and_stops_before_client_on_failure(self):
         tools = self.root / "pack/tools"

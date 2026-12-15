@@ -1,21 +1,33 @@
 {
-  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): every structure in this set is cut (explorify:campsite); frequency 0 keeps the set valid.",
-  "placement": {
-    "exclusion_zone": {
-      "chunk_count": 12,
-      "other_set": "minecraft:villages"
-    },
-    "frequency": 0.0,
-    "salt": 51363271,
-    "separation": 16,
-    "spacing": 32,
-    "spread_type": "linear",
-    "type": "minecraft:random_spread"
-  },
+  "_comment": "tools/worldgen/structure_spread.py (switched off): a dwelling, farm, well or camp: Wayworks towns and homesteads are the pack's buildings (Ian, 2026-12-13; #3488). Rerun the script to change it; don't edit by hand.",
   "structures": [
     {
       "structure": "explorify:campsite",
       "weight": 1
     }
-  ]
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 51363271,
+    "spacing": 32,
+    "separation": 16,
+    "spread_type": "linear",
+    "frequency": 0.0
+  },
+  "_original": {
+    "source": "datapacks/exile-progression/data/explorify/worldgen/structure_set/campsites.json",
+    "placement": {
+      "exclusion_zone": {
+        "chunk_count": 12,
+        "other_set": "minecraft:villages"
+      },
+      "frequency": 0.0,
+      "salt": 51363271,
+      "separation": 16,
+      "spacing": 32,
+      "spread_type": "linear",
+      "type": "minecraft:random_spread"
+    },
+    "comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): every structure in this set is cut (explorify:campsite); frequency 0 keeps the set valid."
+  }
 }

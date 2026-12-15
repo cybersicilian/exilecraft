@@ -45,6 +45,8 @@ public final class ForceHabits {
                 .filter(f -> !FactionHooks.spares(server, town.settlement.id, f.id()))
                 // a war banner won from its faction's invasion hangs in the town: its bands keep away (#1909)
                 .filter(f -> !com.cybersicilian.exile_legends.raids.invasion.WarBanners.stops(server, town.settlement.id, f.id()))
+                // a camp banner of the force, hung by a plunderer with Trophy: it comes half as often (#1553)
+                .filter(f -> !CampCrimes.wards(server, town.settlement.id, f.id()) || level.random.nextBoolean())
                 .filter(f -> near(level, town.center, f.biomes())).toList();
         return RaidForce.choose(open, pollution, act);
     }

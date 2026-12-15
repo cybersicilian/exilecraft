@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:rods/tin",
+      "required": false
+    },
+    {
+      "id": "#c:rods/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:rods/lead",
+      "required": false
+    },
+    {
+      "id": "#c:rods/silver",
+      "required": false
+    },
+    {
+      "id": "#c:rods/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:rods/steel",
+      "required": false
+    },
+    {
+      "id": "#c:rods/cast_iron",
+      "required": false
+    }
+  ]
+}

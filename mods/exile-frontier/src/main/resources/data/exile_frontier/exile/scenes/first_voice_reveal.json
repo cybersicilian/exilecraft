@@ -1,0 +1,18 @@
+{
+  "_doc": "R reveal of the First Voice, one of the Echoes (docs/score-and-scenes.md, moment 27; docs/bosses/21-echoes.md), on B21's clock: 132 bpm, 9 beats (about 82 ticks), its rise clip's length (EchoesRig.RISE_TICKS = 80; its own rise sound plays from EchoEntity.onReveal). Anchored at it, z toward the players: a head and its answering rods. The camera starts low behind the group and comes round its left as it rises; a struck note on bar 2's downbeat, where its name stamps; a hard cut on beat 9, where the fight starts. A seen reveal plays its first 6.5 beats (3 s), which is also its length in the Recurrence. Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "clock": "beats", "bpm": 132,
+  "length": 9,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 6.5,
+  "track": [
+    {"t": 0, "pos": [2.25, 0.8, 14.7], "look": [0, 3.03, 0]},
+    {"t": 2.97, "pos": [-2.6, 1.24, 12.05], "look": [0, 3.03, 0], "fov": 0.95},
+    {"t": 6.03, "pos": [-6.79, 1.9, 7.64], "look": [0, 3.18, 0], "fov": 0.9},
+    {"t": 8.8, "pos": [-6.49, 2.01, 7.35], "look": [0, 3.18, 0], "fov": 0.88},
+    {"t": 9, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 4, "sound": "minecraft:block.amethyst_block.resonate", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.6},
+    {"t": 4, "card": "entity.exile_frontier.first_voice", "under": "entity.exile_frontier.first_voice.epithet", "length": 4.5}
+  ]
+}

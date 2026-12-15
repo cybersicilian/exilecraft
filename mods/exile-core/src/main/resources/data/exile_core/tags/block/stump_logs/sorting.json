@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:sorting_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:sorting_wood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_sorting_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_sorting_wood",
+      "required": false
+    }
+  ]
+}

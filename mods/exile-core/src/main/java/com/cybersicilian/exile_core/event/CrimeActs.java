@@ -48,6 +48,13 @@ public final class CrimeActs {
 
     /** Exile Legends' raid leaders' camps (none without it): hostile camps no structure tag knows. */
     private static volatile BiPredicate<ServerLevel, BlockPos> leaderCamp = (level, pos) -> false;
+    /** Exile Legends' delves (none without it): tombs no structure tag knows, whose graves are grave goods (#1553). */
+    private static volatile BiPredicate<ServerLevel, BlockPos> tomb = (level, pos) -> false;
+    /** Exile Legends' camps whose raid leader is dead (none without it): Plundering's First Pick (#1553). */
+    private static volatile BiPredicate<ServerLevel, BlockPos> fallenCamp = (level, pos) -> false;
+    /** Told of every first take of plunder from a store (Exile Legends counts them by the camp's force, #1553). */
+    private static final java.util.List<java.util.function.BiConsumer<ServerPlayer, BlockPos>> PLUNDER_HEARD =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
 
     private CrimeActs() {}
 
@@ -61,6 +68,23 @@ public final class CrimeActs {
     }
 
     public static void provideLeaderCamps(BiPredicate<ServerLevel, BlockPos> camps) { leaderCamp = camps; }
+
+    /** Exile Legends' delves are crypts too: their graves and hoards train Grave Robbing (#1553). */
+    public static void provideTombs(BiPredicate<ServerLevel, BlockPos> tombs) { tomb = tombs; }
+
+    /** Exile Legends names the camps whose leader has fallen: their stores are First Pick's (#1553). */
+    public static void provideFallenCamps(BiPredicate<ServerLevel, BlockPos> camps) { fallenCamp = camps; }
+
+    /** Whether {@code pos} lies in a camp whose raid leader is dead. */
+    public static boolean inFallenCamp(ServerLevel level, BlockPos pos) { return fallenCamp.test(level, pos); }
+
+    /** Hears every first take of plunder from a store: the taker and the store's spot. */
+    public static void onPlunder(java.util.function.BiConsumer<ServerPlayer, BlockPos> heard) { PLUNDER_HEARD.add(heard); }
+
+    /** {@code p} carried plunder off from the store at {@code pos} for the first time. */
+    public static void plundered(ServerPlayer p, BlockPos pos) {
+        for (java.util.function.BiConsumer<ServerPlayer, BlockPos> heard : PLUNDER_HEARD) heard.accept(p, pos);
+    }
 
     /** Exile Legends' raid bands (none without it): raiders whose fall Looting's Battlefield reaches. */
     public static void provideRaiders(Predicate<Entity> raiders) { Looting.provideRaiders(raiders); }
@@ -77,7 +101,7 @@ public final class CrimeActs {
     }
 
     public static boolean inCrypt(ServerLevel level, BlockPos pos) {
-        return level.structureManager().getStructureWithPieceAt(pos, CRYPTS).isValid();
+        return level.structureManager().getStructureWithPieceAt(pos, CRYPTS).isValid() || tomb.test(level, pos);
     }
 
     /** What taking from a container at {@code pos} trains: a crypt's grave goods, a hostile camp's plunder, or nothing. */
@@ -98,6 +122,6 @@ public final class CrimeActs {
     /** Whether a No Escape hunter has a named foe pinned in the fight: Legends keeps such a leader from slipping away. */
     public static boolean pinned(Entity foe) { return Bounty.pinned(foe); }
 
-    /** Legends' leader escaped toward {@code camp}: a hunter's Trail shows it (Bounty Hunting 70). */
+    /** Legends' leader fled toward {@code camp}: its hunter's Trail is the first stretch of the way (Bounty Hunting 70). */
     public static void escaped(Entity foe, BlockPos camp) { Bounty.escaped(foe, camp); }
 }

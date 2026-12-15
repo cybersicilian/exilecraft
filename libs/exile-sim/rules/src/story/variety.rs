@@ -210,6 +210,11 @@ impl<'m, 'w, 'a> Variety<'m, 'w, 'a> {
         self.plan.push(s);
     }
 
+    /// V5: a storyline told outside the plan (the saga, #1664) leads with this tenor, so no order line may.
+    pub fn leads(&mut self, t: Tenor) {
+        self.led.insert(t);
+    }
+
     /// V5: the telling a crisis can become an order line in: its own when no other storyline leads with its tenor,
     /// else the least familiar of those in a tenor no storyline leads with. None when there is none.
     pub fn leading(&mut self, crisis: &Questline, options: &[Questline]) -> Option<Questline> {

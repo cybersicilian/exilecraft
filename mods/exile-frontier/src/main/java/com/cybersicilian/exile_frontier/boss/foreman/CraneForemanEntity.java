@@ -60,13 +60,12 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * and the lamp chalks every player amber. Phase two adds Three-Hand, the Ram, Strides and the Girder Drop
  * ({@link GirderShot}); Dissonant's overtime at a quarter adds Four-Hand and the Slew, and a knot spits burning oil.
  *
- * <p>Its yard ({@link ForemanYard}): girder stacks and tower frames raised where it was called until the Raising Yard is
- * built, the rim's chalk, Dissonant's Rail Grab and the riggers ({@link RiggerEntity}) that splice its knots. Its
+ * <p>Its yard ({@link ForemanYard}): the Raising Yard when the work order is hung on its tally board, girder stacks
+ * and tower frames raised where it was called, the rim's chalk, Dissonant's Rail Grab and the riggers ({@link RiggerEntity}) that splice its knots. Its
  * finisher is Clamshelled ({@link ForemanFinisher}); a knot with the bucket springs it. Each boom turns on the slew
  * toward what it strikes, synced ({@link #aim}).
  *
- * <p>Left (#3000): the Raising Yard as worldgen with its tally board and Cast Lock, the trophy ball, Pincer, and the
- * art and sound pass (Codex's half of the split).
+ * <p>Left (#3000): the art and sound pass (Codex's half of the split) and a first compile.
  */
 public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoot.Fight {
     public static final String FLAG = "boss/crane_foreman";
@@ -101,6 +100,10 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     private final ForemanBooms booms = new ForemanBooms();
     private final ForemanMoves moves = new ForemanMoves(this);
     private final ForemanYard yard = new ForemanYard(this);
+    /** Its place in the Concord's fight, when the Muster Yard's dais has yoked it (#2074); idle otherwise. */
+    private final com.cybersicilian.exile_frontier.boss.concord.Muster muster =
+            new com.cybersicilian.exile_frontier.boss.concord.Muster(this,
+                    com.cybersicilian.exile.rules.boss.ConcordRules.Engine.FOREMAN);
     private final FightBlocks.Laid laid = new FightBlocks.Laid((level, pos, early) -> {
         if (level.getBlockState(pos).is(Blocks.SAND)) level.removeBlock(pos, false);
     });
@@ -160,6 +163,38 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
 
     public void setCentre(Vec3 at) {
         centre = at;
+    }
+
+    /** Its yoke into the Concord Engine (#2074). */
+    public com.cybersicilian.exile_frontier.boss.concord.Muster muster() {
+        return muster;
+    }
+
+    /** The Concord sets it on the worm's collar (or where it was thrown), facing as the worm faces. */
+    public void musterRide(Vec3 at, float yaw) {
+        getNavigation().stop();
+        setPos(at.x, at.y, at.z);
+        setDeltaMovement(Vec3.ZERO);
+        if (!windingUp()) {
+            setYRot(yaw);
+            setYBodyRot(yaw);
+            setYHeadRot(yaw);
+        }
+    }
+
+    /** Called to the Muster Yard: it wakes in its bay with its own summon clip, while the Concord's scene holds it. */
+    public void musterWake() {
+        onReveal(0);
+    }
+
+    /** The Concord couples it afresh: phase one's kit, its knot let go, no scene holding it. */
+    public void musterCouple() {
+        dropBlows();
+        moves.cancel();
+        yard.cancel();
+        scene = 0;
+        if (knotted() != 0 && level() instanceof ServerLevel level) wrench(level);
+        if (phase() != 1) setPhase(1);
     }
 
     Vec3 centre() {
@@ -232,6 +267,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
 
     /** Players in the fight: within {@link #PRESENT} of where it was called. */
     List<Player> players() {
+        if (muster.on()) return muster.players();
         Vec3 c = centre();
         return level().getEntitiesOfClass(Player.class, new AABB(c, c).inflate(PRESENT, 20.0, PRESENT),
                 p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
@@ -297,7 +333,8 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
         if (!(level() instanceof ServerLevel level)) return;
         entityData.set(KNOT, a.bit() | b.bit());
         knotAt = at;
-        knotFor = knotTicks();
+        knotFor = muster.sprungTicks(knotTicks()); // yoked, the knot is the reins sprung: it holds as long as they do
+        muster.lever(com.cybersicilian.exile.rules.boss.ConcordRules.Lever.KNOT, at);
         spliced = false;
         booms.knotted(a, b, Resonance.hollow(level.getServer()));
         if (a == Head.BUCKET || b == Head.BUCKET) finisher().free(); // Clamshelled: the knot springs the jaws
@@ -371,6 +408,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (scene > 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (muster.refuses(source)) return false; // spent, kept out, or struck from outside the Muster Yard
         return super.hurt(source, amount);
     }
 
@@ -413,6 +451,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
+        if (muster.idles(level)) return; // spent or kept out of the Concord's recouple: it lies in its third
         laid.tick(level);
         tickKnot(level);
         yard.tickScorch(level);
@@ -428,10 +467,21 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
             scene--;
             return;
         }
-        if (resetIfEmpty(level)) return;
-        if (!windingUp()) phases(level);
-        follow();
-        moves.tick(level);
+        if (!muster.on() && resetIfEmpty(level)) return; // mustered, the Concord resets the yard
+        if (!windingUp() && muster.ownPhases()) phases(level);
+        if (!muster.held()) follow(); // on the worm's collar it is carried
+        if (muster.mayAct()) moves.tick(level); // the Concord's director: one wind-up at a time across its engines
+    }
+
+    /** Yoked into the Concord it fights under the Concord's bar and theme, and its finisher waits on the bedplate. */
+    @Override
+    protected String musicTrack() {
+        return muster.on() ? null : super.musicTrack();
+    }
+
+    @Override
+    protected boolean canFinish() {
+        return muster.finishes() && super.canFinish();
     }
 
     /** It crawls after its farthest-chalked work: toward the nearest player while none is in its reach. */
@@ -528,6 +578,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
 
     @Override
     public void die(DamageSource source) {
+        if (muster.holdsDeath()) return; // its share of the Concord's bar is spent: it lies spent, and drops nothing
         super.die(source);
         if (level() instanceof ServerLevel server) {
             laid.undoAll(server);
@@ -560,6 +611,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         booms.save(tag);
+        muster.save(tag);
         yard.save(tag);
         laid.save(tag, "ForemanLaid");
         if (centre != null) {
@@ -573,6 +625,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         booms.load(tag);
+        muster.load(tag);
         yard.load(tag, level());
         entityData.set(LIMP, booms.limpMask());
         laid.load(tag, "ForemanLaid");

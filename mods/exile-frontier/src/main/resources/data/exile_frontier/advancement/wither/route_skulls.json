@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:wither/root",
+  "parent": "exile_frontier:wither/route_court",
   "display": {
     "icon": {
       "id": "minecraft:wither_skeleton_skull"
@@ -24,23 +24,11 @@
         ],
         "any": false
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:wither/route_court"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

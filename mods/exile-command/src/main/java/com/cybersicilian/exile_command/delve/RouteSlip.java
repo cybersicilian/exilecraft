@@ -41,7 +41,7 @@ public final class RouteSlip {
     /** A slip for {@code way}: named, with the way and its spot on its lines. */
     public static ItemStack of(WaysDown.Way way) {
         ItemStack slip = new ItemStack(Items.PAPER);
-        slip.set(DataComponents.ITEM_NAME, Component.translatable("item.exile_command.route_slip"));
+        slip.set(DataComponents.ITEM_NAME, Component.translatable("exile_command.item_name.route_slip"));
         slip.set(DataComponents.LORE, new ItemLore(List.of(way.name(), Component.translatable("exile_command.route_slip.at",
                 way.at().getX(), way.at().getY(), way.at().getZ()))));
         CompoundTag t = new CompoundTag();

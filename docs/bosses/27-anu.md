@@ -35,17 +35,35 @@ back. Ledger margin: "He was found wanting once. Help the scales along."
 - **The hall.** 44 by 44 blocks, soul soil floor, 14 high. Six fossil pillars (great ribs, 3x3, to the ceiling) are
   the only cover. The forty-two Assessors (statues) line the walls; they watch and do not fight. Soul-fire braziers
   give the light.
+  **Built (#3099, not compiled):** `tools/structures/weighing_hall.py` writes the hall as the jigsaw structure
+  `exile_frontier:weighing_hall` (Soul Sand Valleys, one to a 48-chunk grid, floor at y 38), and `AnuHall` mirrors its
+  plan. The altar (`WeighingAltarBlock`) holds the great scales: a Canopic Heart set in its pan sinks the pan, cracks
+  the floor seal and raises him there. The Assessors (`AssessorBlock`) stand on plinths along the west, north and
+  east walls; the Last Weighing lights their eyes in turn from the door round to the door. The outer tomb past the
+  south door holds the sarcophagus with the heart fragment, four canopic jars and the stair up to the valley. Blocks
+  are vanilla blackstone, bone and soul soil; the altar and the Assessors are cuboid stand-in models. Still owed: the
+  culture-vat recipe from the fragment to the heart (it needs Legacy's jar to write against), the Ledger map mark, and
+  the Assessors' eyes following whoever comes in.
 - **Arena rule and anti-cheese.**
   - *Leash:* he never leaves the hall; dragged out, he sinks into the floor and rises at the altar, healing 1% a second
     (the shared rule).
   - *Height:* he floats, and rises to 10 blocks to follow a player on a tower; a tower over 4 blocks is struck by Sun
     Bolt until it falls (placed blocks only).
+    **Built (#3099, `AnuHeight`; not compiled):** he rises to stand level with a target more than 1.5 blocks over the
+    floor, up to 10, and drifts toward them while aloft; every 50 ticks a Sun Bolt with its usual tell breaks the block
+    under a player standing over 4 up. In the hall "placed" is a fight block (below); away from one (an egg, the
+    operators' call) it reads as anything but soul sand, soul soil, bone block and what a wither can't break.
   - *Placed blocks* are fight blocks (`FightBlocks`): they crumble to soul sand 400 ticks after placement. The pillars
     and floor are protected.
+    **Built (#3099, `AnuGuard`; not compiled):** a block a player sets in the fight crumbles away in a spill of soul
+    sand 400 ticks on, and all of them go when the fight ends; nothing of the hall's own breaks, by hand or by blast,
+    while he fights.
   - *Creativity is allowed:* revived animals, servants, turrets and siege engines all tip the beam (the lever).
 - **Reset.** No player in the hall for 300 ticks: he sinks, heals to full, and the Canopic Heart returns to the altar
-  pan (it is not spent on a reset, only on a kill).
-- **Hollow** seals the hall's door with a linen curtain that lets nothing out.
+  pan (it is not spent on a reset, only on a kill). Built: the altar's pan shows the heart at rest, and a bare hand
+  on the altar presses it down again.
+- **Hollow** seals the hall's door with a linen curtain that lets nothing out. Built: a player who steps into the
+  doorway is turned back in (`AnuGuard`); the curtain itself is drawn in his feather down until it has a model.
 
 **Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: none.** The soul soil floor and the pillars are
 protected, and placed blocks crumble (the rule above). **At rest**, before he sinks, he stands at the altar weighing:
@@ -90,6 +108,8 @@ to his knees: a glowing heart in the left pan, a white feather in the right.
 | `stagger` | event 94 | 24 | a part struck off him: head thrown back, arms flung wide, then he gathers himself |
 | `swap` | event 86 | 30 | (Hollow) lifts the beam over his head and turns it round |
 | `death` | event 87 | 120 | the beam settles level, the heart dims, he sinks back into the floor wrapped |
+| `call` | event 95 | 24 to the land | Call the Embalmed: both hands sweep low and out to the walls, then lift, palms up, drawing them out of the floor |
+| `revive` | event 96 | 24 to the land | Bone Revival: his right hand reaches for a pillar, closes, and hauls the fossil up out of it |
 
 The beam's lean is no clip: `AnuGeoModel` turns the beam each frame from the synced tilt, and the pans hang plumb
 under it.
@@ -163,7 +183,9 @@ so they hold for any group size.
 
 - **Feathergold**, his material (below), as a few ingots: the boss's lesson as a trait.
 - **Anu's mask**, a trophy and wall decor.
-- **The Canopic Heart, stilled**, for the bestiary page and the Recurrence.
+- **The Canopic Heart, stilled**, for the bestiary page and the Recurrence. Built (#3099):
+  `exile_frontier:stilled_canopic_heart`, one a fighter on the first kill and one on each repeat
+  (`loot_table/entities/anu.json`).
 - His bestiary page (kind `boss`, scholarly voice), and a boss share row in `exile/boss_shares/`.
 - No gear drops (the pack's drop rules).
 

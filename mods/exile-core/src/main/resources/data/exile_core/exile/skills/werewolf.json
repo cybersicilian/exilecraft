@@ -41,10 +41,26 @@
       "name": "Hunter",
       "nodes": [
         {
+          "id": "nose_down",
+          "name": "Nose Down",
+          "text": "sniff the ground to tell what kind of creature passed, and how long ago",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and look at the ground."
+        },
+        {
+          "id": "howl",
+          "name": "Howl",
+          "text": "howl and every wolf in earshot answers, showing where they are",
+          "level": 10,
+          "needs": "",
+          "how": "Use the howl key."
+        },
+        {
           "id": "scent_trail",
           "name": "Scent Trail",
           "text": "the last creature you hit leaves a trail of tracks you can follow",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: the last creature you hit leaves tracks you can follow."
         },
@@ -87,10 +103,26 @@
       "name": "Pack",
       "nodes": [
         {
+          "id": "play_bow",
+          "name": "Play Bow",
+          "text": "bow to a wild wolf and it plays with you instead of attacking",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch twice facing a wild wolf."
+        },
+        {
+          "id": "share_the_kill",
+          "name": "Share the Kill",
+          "text": "leave meat from your kill, and the wolves that eat it know you afterwards",
+          "level": 10,
+          "needs": "raw meat",
+          "how": "Drop raw meat near wolves."
+        },
+        {
           "id": "wolf_kin",
           "name": "Wolf Kin",
           "text": "wild wolves never turn on you, and follow you a while",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: wild wolves never turn on you and follow you a while."
         },
@@ -133,10 +165,26 @@
       "name": "Feral",
       "nodes": [
         {
+          "id": "shake_dry",
+          "name": "Shake Dry",
+          "text": "shake off water, mud or snow in a moment",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch twice after leaving water."
+        },
+        {
+          "id": "paw_the_earth",
+          "name": "Paw the Earth",
+          "text": "in beast shape, dig earth with your paws",
+          "level": 10,
+          "needs": "",
+          "how": "Break dirt, sand or gravel bare-handed in beast shape."
+        },
+        {
           "id": "claws",
           "name": "Claws",
           "text": "in beast shape, your bare hands cut like a blade",
-          "level": 5,
+          "level": 15,
           "needs": "beast shape",
           "how": "Works by itself: in beast shape, your bare hands cut like a blade."
         },

@@ -73,3 +73,30 @@ placement to `AutomataClient.BACKS` so the cell is drawn.
 - Drain tuning (the cell's act is settled at 3, #2251): the drain rate, a guard's Safety (#445).
 - The nautilus golem is a GeckoLib model, so `AutomataClient.BACKS` can't hang its cell (only hierarchical models): it works, but the cell isn't drawn until a GeckoLib render layer exists (#676).
 - Friends&Foes' other mobs (Iceologer, Wildfire, crab, glare and the rest) still need ledger rows (#446).
+
+## The Artificers' wardens (#3486)
+
+The golems above are built and kept by the player. The old order's own automata are another thing: hostile wardens
+left standing in its halls, kingdom Automata, genus *Vigilator* (Ian, 2026-12-13). They share the golems' one idea,
+that a machine is something you can switch off, and the same Resonance cell.
+
+| Form | Role, acts | Verb | The part that ends it |
+| --- | --- | --- | --- |
+| Winder | swarm, 7-8 | **Wind**: runs for the nearest cold warden and winds it awake | the key in its back: broken, it runs down for good |
+| Watchlamp | skirmisher, 7-8 | **Fix**: its lamp narrows on one target for two seconds, then burns | the lamp: struck, the count starts over; broken, it only walks at you |
+| Usher | common, 7-8 | **Eject**: rings, takes hold of whoever is in its room and carries them out; never strikes | the gripping arm: struck, it lets go; broken, it carries nobody |
+| Doorward | bruiser, 8 | **Bar**: holds a doorway behind plates that turn every blow from the front, and slams whoever stands before it | the cell on its back: broken, or pulled out from behind with an empty hand (sneak-use), it is cold for good |
+
+**Cold until woken.** A warden stands cold where it was put and never despawns. Four things wake one: a charged
+Resonance cell taken near it (lifted off the floor, or out of a chest), redstone power reaching the floor under it, a
+blow, or a Winder's key. A taken cell or power wakes every warden within 12 blocks; a blow wakes the one struck and
+the cluster's Winders, which then run to wind the rest. Every waking is two seconds of ticking first.
+
+The cell pulled from a Doorward is a flat Resonance cell. They take lightning and turn blades (the kingdom's rule),
+and verdigris oil strips them twice as fast (`exile_core:corrodes_double`). A kill pays beads by role, as every mob's.
+
+Code: `mods/exile-frontier/.../wardens/` (`Wardens` registry and `stand`, `WardenEntity`, `WardenWakes`, one goal a
+verb, `WardensGameTest`). **Nothing places them in the world yet**: `Wardens.stand(level, centre, door)` stands a
+cluster for whatever builds an Act 7-8 Artificer hall, and that structure joins the tag
+`exile_frontier:artificer_halls`, which is the pages' habitat. The model and skins are stand-ins
+(`tools/textures/artificer_wardens.py`).

@@ -42,8 +42,12 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * kept a few seconds while the player stays in the room, so standing still costs nothing.
  */
 public final class RoomCards {
-    /** Ticks between looks, how long a player's card stands while clean, how long a cached room stands, and how long a place in no room does. */
-    private static final int EVERY = 20, ROOM_TICKS = 200, CACHED_ROOM_TICKS = 12000, NOWHERE_TICKS = 60;
+    /**
+     * Ticks between looks, how long a player's card stands while clean, how long a cached room stands, and how long a
+     * place in no room does. A cached room goes at once when a chunk of it changes ({@link ChunkStamps}); its lifetime
+     * bounds what its reading takes from no block (animals come in, a creature is jarred, the cold turns), #3419.
+     */
+    private static final int EVERY = 20, ROOM_TICKS = 200, CACHED_ROOM_TICKS = 600, NOWHERE_TICKS = 60;
     /** Maximum cached rooms per dimension. */
     private static final int MAX_CACHED_ROOMS = 256;
     /** How far a player moves before a place in no room is looked at again. */

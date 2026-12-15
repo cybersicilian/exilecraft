@@ -24,7 +24,9 @@ public final class ClientWindows {
 
     public static void open(Payloads.Open p) {
         close(p.window().id());
-        if (Minecraft.getInstance().level != null) WINDOWS.put(p.window().id(), new ClientWindow(p));
+        if (Minecraft.getInstance().level == null) return;
+        WINDOWS.put(p.window().id(), new ClientWindow(p));
+        IrisPipelines.warm(p.window());
     }
 
     public static void section(Payloads.Section s) {
@@ -42,6 +44,14 @@ public final class ClientWindows {
             w.box.set(pos, Block.stateById(d.states().get(i)));
             w.mesh.markBlock(pos);
         }
+    }
+
+    /** A far section's light, sent again after a block change: the section and the ones it touches are remeshed. */
+    public static void light(Payloads.Light l) {
+        ClientWindow w = WINDOWS.get(l.id());
+        if (w == null) return;
+        w.box.light(l);
+        w.mesh.markSection(l.x(), l.y(), l.z());
     }
 
     public static void close(UUID id) {

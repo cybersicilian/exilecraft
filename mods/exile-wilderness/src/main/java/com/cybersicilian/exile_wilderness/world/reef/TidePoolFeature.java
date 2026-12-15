@@ -50,6 +50,12 @@ public final class TidePoolFeature extends Feature<NoneFeatureConfiguration> {
                 for (int k = 1; k <= 2 && depth > 0; k++) {
                     level.setBlock(at.offset(x, k, z), Blocks.AIR.defaultBlockState(), 2);
                 }
+                // The rim takes the tide: wet at the flood, and at the ebb something to prise off the rock.
+                if (depth == 0 && level.isEmptyBlock(at.offset(x, 1, z))) {
+                    level.setBlock(at.offset(x, 1, z), com.cybersicilian.exile_wilderness.block.sea.SeaFarmBlocks.TIDEWATER.get()
+                            .defaultBlockState().setValue(com.cybersicilian.exile_wilderness.block.sea.TidewaterBlock.SHELLFISH,
+                                    random.nextInt(3) == 0), 2);
+                }
             }
         }
         BlockPos bed = at.below();

@@ -1,0 +1,266 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.mouldmaker",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 1.5,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      10,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -6,
+        10,
+        -3
+       ],
+       "size": [
+        12,
+        12,
+        6
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      22,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        22,
+        -3
+       ],
+       "size": [
+        6,
+        5,
+        6
+       ],
+       "uv": [
+        36,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "eyes",
+     "pivot": [
+      0,
+      24,
+      -3
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        24,
+        -4
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        60,
+        0
+       ]
+      },
+      {
+       "origin": [
+        1,
+        24,
+        -4
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        60,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mould",
+     "pivot": [
+      0,
+      15,
+      -3
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        11,
+        -8
+       ],
+       "size": [
+        10,
+        8,
+        5
+       ],
+       "uv": [
+        0,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mould_stump",
+     "pivot": [
+      0,
+      15,
+      -3
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        13,
+        -4
+       ],
+       "size": [
+        4,
+        4,
+        1
+       ],
+       "uv": [
+        30,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arms",
+     "pivot": [
+      0,
+      20,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -9,
+        10,
+        -2
+       ],
+       "size": [
+        3,
+        11,
+        4
+       ],
+       "uv": [
+        40,
+        18
+       ]
+      },
+      {
+       "origin": [
+        6,
+        10,
+        -2
+       ],
+       "size": [
+        3,
+        11,
+        4
+       ],
+       "uv": [
+        40,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "name": "legs",
+     "pivot": [
+      0,
+      10,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        -2
+       ],
+       "size": [
+        4,
+        10,
+        4
+       ],
+       "uv": [
+        0,
+        33
+       ]
+      },
+      {
+       "origin": [
+        1,
+        0,
+        -2
+       ],
+       "size": [
+        4,
+        10,
+        4
+       ],
+       "uv": [
+        0,
+        33
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

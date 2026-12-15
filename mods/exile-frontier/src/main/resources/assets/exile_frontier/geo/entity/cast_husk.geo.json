@@ -1,0 +1,271 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.cast_husk",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 1.5,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      12,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        12,
+        -2
+       ],
+       "size": [
+        8,
+        10,
+        4
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "plate",
+     "pivot": [
+      0,
+      17,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        13,
+        -3
+       ],
+       "size": [
+        10,
+        8,
+        1
+       ],
+       "uv": [
+        24,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -5,
+        13,
+        2
+       ],
+       "size": [
+        10,
+        8,
+        1
+       ],
+       "uv": [
+        24,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      22,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        22,
+        -3
+       ],
+       "size": [
+        6,
+        6,
+        6
+       ],
+       "uv": [
+        0,
+        14
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        28,
+        -1
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        24,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "name": "eyes",
+     "pivot": [
+      0,
+      25,
+      -3
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        25,
+        -4
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        32,
+        14
+       ]
+      },
+      {
+       "origin": [
+        1,
+        25,
+        -4
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        32,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arms",
+     "pivot": [
+      0,
+      21,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        12,
+        -2
+       ],
+       "size": [
+        3,
+        10,
+        4
+       ],
+       "uv": [
+        36,
+        14
+       ]
+      },
+      {
+       "origin": [
+        4,
+        12,
+        -2
+       ],
+       "size": [
+        3,
+        10,
+        4
+       ],
+       "uv": [
+        36,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "name": "legs",
+     "pivot": [
+      0,
+      12,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        0,
+        -2
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "uv": [
+        0,
+        28
+       ]
+      },
+      {
+       "origin": [
+        0,
+        0,
+        -2
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "uv": [
+        0,
+        28
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

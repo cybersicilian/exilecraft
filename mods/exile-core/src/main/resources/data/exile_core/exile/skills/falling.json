@@ -51,10 +51,26 @@
       "name": "Pratfall",
       "nodes": [
         {
+          "id": "tuck",
+          "name": "Tuck",
+          "text": "curl up as you fall and only your legs are hurt",
+          "level": 5,
+          "needs": "",
+          "how": "Hold crouch while falling."
+        },
+        {
+          "id": "look_out_below",
+          "name": "Look Out Below",
+          "text": "yell on the way down and allies below step aside",
+          "level": 10,
+          "needs": "",
+          "how": "Use the call key while falling."
+        },
+        {
           "id": "soft_target",
           "name": "Soft Target",
           "text": "land on a mob and it takes the fall",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Land on a mob and it takes the fall."
         },

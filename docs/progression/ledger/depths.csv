@@ -77,7 +77,7 @@ aquamirae,mob:aquamirae:anglerfish,Anglerfish,mob,4,the Ice Maze (Aquamirae's fr
 aquamirae,mob:aquamirae:eel,Eel,mob,4,the Ice Maze (Aquamirae's frozen-ocean biome): burrows in the maze floor; level band 280-360,,,,loot,datapack,,bestiary page in Exile Frontier
 aquamirae,mob:aquamirae:tortured_soul,Tortured Soul,mob,4,"the Ice Maze (Aquamirae's frozen-ocean biome): pirate shelters; level band 280-360; and the Wreckers, landing at seaside towns (#1172)",,,,loot,datapack,,verb: drops a soul bead (#1237): the key to the Soulsight draught; bestiary page in Exile Frontier
 aquamirae,mob:aquamirae:maze_mother,Maze Mother,miniboss,4,the Ice Maze (Aquamirae's frozen-ocean biome): deep maze water; level band 280-360,,,,loot,datapack,,drops abyssal amethyst: the Act 4 maze prize; bestiary page in Exile Frontier
-aquamirae,mob:aquamirae:captain_cornelia,Ghost of Captain Cornelia,boss,5,the Ice Maze (Aquamirae's frozen-ocean biome): called with the Shell Horn near maze water; level band 360-450,,,,loot,datapack,,"drops the Frozen Key, treasure pouches, cobalt and gold coins; bestiary page in Exile Frontier"
+aquamirae,mob:aquamirae:captain_cornelia,Ghost of Captain Cornelia,boss,5,the Ice Maze (Aquamirae's frozen-ocean biome): called with the Shell Horn near maze water; level band 360-450,,,,loot,datapack,,"drops the Frozen Key, treasure pouches, cobalt and 6-10 sapphire beads; bestiary page in Exile Frontier"
 aquamirae,mechanic:aquamirae:shipbreaker,The Shipbreaker,mechanic,4,"the Ice Maze (Aquamirae's frozen-ocean biome): a roaming leviathan encounter you survive, not a mob you kill",,,,keep,none,,leaves the Ship Graveyard Echo; no bestiary page (it is not an entity)
 aquamirae,structure:aquamirae:pirate_ship,Pirate Ship,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
 aquamirae,structure:aquamirae:pirate_outpost,Pirate Outpost,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
@@ -240,18 +240,18 @@ alexscaves,mob:alexscaves:tremorsaurus,Tremorsaurus,mob,2,the Primordial Caves: 
 alexscaves,mob:alexscaves:atlatitan,Atlatitan,mob,4,the Primordial Caves: only after the Luxtructosaurus falls (Act 4); level band 280-360,,,,keep,none,,a temporary mount on serene salad; Systema Atlatitan aeternus (bestiary request)
 alexscaves,alexscaves:raw_scarlet_neodymium,Raw Scarlet Neodymium,item,3,scarlet neodymium crystals; Teletors,,mining,15,keep,none,,neodymium's role: polarity (attract)
 alexscaves,alexscaves:raw_azure_neodymium,Raw Azure Neodymium,item,3,azure neodymium crystals; Teletors,,mining,15,keep,none,,neodymium's role: polarity (repel)
-alexscaves,alexscaves:scarlet_neodymium_ingot,Scarlet Neodymium Ingot,item,3,three raw scarlet neodymium and three iron,exile:forge,smithing,15,keep,none,,magnets; Tinkers material candidate (Seeking)
-alexscaves,alexscaves:azure_neodymium_ingot,Azure Neodymium Ingot,item,3,three raw azure neodymium and three iron,exile:forge,smithing,15,keep,none,,"magnets, maglev rails; Tinkers material candidate (Repelling)"
+alexscaves,alexscaves:scarlet_neodymium_ingot,Scarlet Neodymium Ingot,item,3,three raw scarlet neodymium and three iron,exile:forge,smithing,15,keep,none,,"magnets. Not a Tinkers material (#623; nickel owns magnets, #1386)"
+alexscaves,alexscaves:azure_neodymium_ingot,Azure Neodymium Ingot,item,3,three raw azure neodymium and three iron,exile:forge,smithing,15,keep,none,,"magnets, maglev rails. Not a Tinkers material (#623; nickel owns magnets, #1386)"
 alexscaves,alexscaves:scarlet_magnet,Scarlet Magnet,block,3,scarlet neodymium and iron,exile:workbench,engineering,15,keep,none,,pulls up to 27 metal blocks: the polarity verb
 alexscaves,alexscaves:azure_magnet,Azure Magnet,block,3,azure neodymium and iron,exile:workbench,engineering,15,keep,none,,pushes up to 27 metal blocks
 alexscaves,alexscaves:amber_curiosity,Amber Curiosity,item,2,breaking amber,,,,keep,none,,the ominous catalyst; the monolith it made is off
 alexscaves,alexscaves:amber_monolith,Amber Monolith,block,2,generated in the Primordial Caves only,,,,hide,datapack,,"respawns animals: no crafted ones before Act 7 (rule 5), recipe off"
-alexscaves,alexscaves:tectonic_shard,Tectonic Shard,item,4,the Luxtructosaurus,,,,keep,none,,Tinkers material candidate (Extinction: the spear's verb); the Tremorzilla egg
+alexscaves,alexscaves:tectonic_shard,Tectonic Shard,item,4,the Luxtructosaurus,,,,keep,none,,"the Tremorzilla egg. Not a Tinkers material (#623): the spear's verb goes with the spear"
 alexscaves,alexscaves:volcanic_core,Volcanic Core,block,4,the volcano's heart,,,,hide,datapack,,structure block
 alexscaves,alexscaves:dinosaur_train,Dinosaur Train,item,2,caveman houses,,,,keep,none,,toy: decor 1 (furniture row)
 alexscaves,alexscaves:dinosaur_nugget_*,,item,0,technical model,,,,hide,datapack,,
 alexscaves,alexscaves:carmine_froglight,Carmine Froglight,block,2,a frog eating a cave creature (Alex's Caves' own event),,,,keep,none,,light
-alexscaves,alexscaves:tough_hide,Tough Hide,item,2,Grottoceratops,,,,keep,none,,Tinkers binding candidate; the primordial armour it made is cut
+alexscaves,alexscaves:tough_hide,Tough Hide,item,2,Grottoceratops,,,,keep,none,,"verb: binds: one hide is a rawhide binding's worth at the part builder (exile_tinkers recipe/tools/materials/rawhide_tough_hide, #623); the primordial armour it made is cut"
 alexscaves,alexscaves:pine_nuts,Pine Nuts,item,2,pewen trees,,,,keep,none,,food row
 alexscaves,alexscaves:pewen_sap,Pewen Sap,item,2,pewen branches in a furnace,,,,keep,none,,hardens to amber
 alexscaves,alexscaves:*_egg,,item,2,dinosaurs lay them; hatch and tame (husbandry),,farming,10,keep,none,,tamed dinosaurs are mounts and herds
@@ -259,7 +259,7 @@ alexscaves,alexscaves:subterranodon_egg,Subterranodon Egg,block,2,Subterranodons
 alexscaves,alexscaves:tremorzilla_egg,Tremorzilla Egg,block,8,"a tremorsaurus egg, the Hullbreaker's immortal embryo and the Luxtructosaurus's tectonic shard; hatched by a nuclear blast",,summoning,55,keep,none,,the legendary tame (Act 8)
 alexscaves,alexscaves:atlatitan_egg,Atlatitan Egg,block,4,"Atlatitans, which appear only after the Luxtructosaurus falls",,farming,22,keep,none,,
 alexscaves,alexscaves:ominous_catalyst,Ominous Catalyst,item,2,an amber curiosity and heavy bone,,,,keep,none,,thrown into a volcano it wakes the Luxtructosaurus (Act 4 boss call)
-alexscaves,alexscaves:heavy_bone,Heavy Bone,item,2,large dinosaurs,,,,keep,none,,Tinkers material candidate (stun: the Primitive Club's verb); bone meal; ominous catalyst
+alexscaves,alexscaves:heavy_bone,Heavy Bone,item,2,large dinosaurs,,,,keep,none,,"bone meal; ominous catalyst. Not a Tinkers material (#623): the stun is the warhammer's Smash"
 alexscaves,alexscaves:sea_glass_shards,Sea Glass Shards,item,4,breaking muck,,,,keep,none,,depth glass; glass
 alexscaves,alexscaves:depth_charge,Depth Charge,item,4,Mine Guardians,,,,keep,none,,thrown underwater explosive; the drain
 alexscaves,alexscaves:drain,Drain,block,4,"a bucket, a depth charge and redstone",exile:workbench,engineering,22,keep,none,,moves fluid from above to below
@@ -287,7 +287,7 @@ alexscaves,alexscaves:licowitch_radiant_essence,Radiant Essence,item,5,technical
 alexscaves,alexscaves:conversion_crucible,Conversion Crucible,block,5,"gold blocks, a cauldron and radiant essence",exile:alchemy_bench,alchemy,30,keep,none,,turns a small area into another biome: its own verb
 alexscaves,alexscaves:biome_treat,Biome Treat,item,5,"candy cane, rock candy, radiant essence; bound by eating it starving in a biome",exile:kitchen,alchemy,30,keep,none,,the crucible's catalyst; food row
 alexscaves,alexscaves:gobthumper,Gobthumper,block,5,"gelatin, gumballs and a candy cane",exile:workbench,,,recipe,datapack,,calls Gum Worms (the Act 5 mini-boss); candy cane in place of the cut sharpened cane
-alexscaves,alexscaves:sweet_tooth,Sweet Tooth,item,5,the Gum Worm,,,,keep,none,,Tinkers material candidate (the Sack of Sating it made is cut)
+alexscaves,alexscaves:sweet_tooth,Sweet Tooth,item,5,the Gum Worm,,,,keep,none,,"verb: sharpens: a tooth for Tinkers' Sharpness, worth three plain teeth (tconstruct recipe tools/modifiers/fauna/sharpness_sweet_tooth, #623); the Sack of Sating it made is cut"
 alexscaves,alexscaves:candy_cane_hook*,,item,5,"licoroot, a candy cane pole and a candy cane",exile:workbench,agility,30,recipe,datapack,,grappling hook; candy cane in place of the cut sharpened cane
 alexscaves,alexscaves:gingerbarrel,Gingerbarrel,block,5,gingerbread crumbs,exile:carpentry_bench,construction,30,keep,none,,storage: Gingerbread Men stash what they find in it
 alexscaves,alexscaves:confection_oven,Confection Oven,block,-,removed: makes an army of mobs from redstone (rule 5),,,,cut,datapack,Iron's Spells summoning (magic family),recipe off
@@ -327,7 +327,7 @@ alexscaves,alexscaves:natures_compass_warning,Try using a Cave Biome Map to find
 alexscaves,alexscaves:advancement_tab_icon,Alex's Caves Icon,item,0,technical,,,,hide,datapack,,
 alexscaves,alexscaves:icon_item,Advancement Icon,item,0,technical,,,,hide,datapack,,
 alexscaves,alexscaves:effect_item,Effect Icon,item,0,technical,,,,hide,datapack,,
-alexscaves,alexscaves:pure_darkness,Pure Darkness,item,6,the Forsaken,,,,keep,none,,Tinkers material candidate (Shadow flight: the cloak's verb); darkened apple
+alexscaves,alexscaves:pure_darkness,Pure Darkness,item,6,the Forsaken,,,,keep,none,,"shadow silk (Shrouded) and the darkened apple. Not a Tinkers material (#623): flight is Act 9's"
 alexscaves,alexscaves:shadow_silk,Shadow Silk,item,6,"dark tatters, moth dust and pure darkness",exile:loom,tailoring,38,keep,none,,Shrouded: two on Tinkers armour hide you from mobs in the dark (#347); the bow and cloak it made are cut
 alexscaves,alexscaves:dark_tatters,Dark Tatters,item,6,Underzealots and Watchers,,,,keep,none,,black wool
 alexscaves,alexscaves:corrodent_teeth,Corrodent Teeth,item,6,Corrodents,,,,keep,none,,"haste potion; Burrowing: three on a Tinkers bow or crossbow, its arrows bore five blocks (#347)"
@@ -499,7 +499,7 @@ alexscaves,alexscaves:tesla_bulb,Tesla Bulb,block,3,a telecore and energized gal
 alexscaves,alexscaves:telecore,Telecore,item,3,Teletors,,,,keep,none,,"tesla bulbs, holocoders"
 alexscaves,alexscaves:notor_gizmo,Notor Gizmo,item,3,Notors,,,,keep,none,,"holocoders, magnetic lights"
 alexscaves,alexscaves:heavyweight,Heavyweight,item,3,Boundroids,,,,keep,none,,"Wrecking: with a chain on a Tinkers melee tool, a full hit shoves harder and a wall hurts (#347); the quarry smasher is cut"
-alexscaves,alexscaves:heart_of_iron,Heart of Iron,block,3,the Magnetron,,,,keep,none,,Tinkers material candidate (Polarity pulse); the quarry and shield it made are cut
+alexscaves,alexscaves:heart_of_iron,Heart of Iron,block,3,the Magnetron,,,,keep,none,,"verb: magnetises: eight iron ingots stroked round it at the workbench make eight magnets (tfmg recipe crafting/materials/magnet_heart_of_iron, #623). Not a Tinkers material; the quarry and shield it made are cut"
 alexscaves,alexscaves:holocoder*,,item,3,"a Notor gizmo, telecore and azure neodymium",exile:workbench,engineering,15,keep,none,,binds an entity for the projector
 alexscaves,alexscaves:cave_map_filled,,item,2,a tablet at the spelunkery table,alexscaves:spelunkery_table,exploration,10,keep,none,,verb: held: a cave map that leads to a cave biome (code)
 alexscaves,alexscaves:cave_map_inventory,,item,2,a tablet at the spelunkery table,alexscaves:spelunkery_table,exploration,10,keep,none,,verb: held: a cave map that leads to a cave biome (code)

@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 308.0 attempts on the ball at spacing 40: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (switched off): a dwelling, farm, well or camp: Wayworks towns and homesteads are the pack's buildings (Ian, 2026-12-13; #3488). Rerun the script to change it; don't edit by hand.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -53,15 +53,11 @@
     }
   ],
   "placement": {
-    "type": "exile_wilderness:globe_spread",
+    "type": "minecraft:random_spread",
     "salt": 783,
-    "spacing": 56,
-    "separation": 21,
-    "exclusion_zone": {
-      "other_set": "minecraft:villages",
-      "chunk_count": 10
-    },
-    "globe": "minecraft:overworld"
+    "spacing": 40,
+    "separation": 15,
+    "frequency": 0.0
   },
   "_original": {
     "source": "jar:dungeons-and-taverns-v4.4.4.jar",

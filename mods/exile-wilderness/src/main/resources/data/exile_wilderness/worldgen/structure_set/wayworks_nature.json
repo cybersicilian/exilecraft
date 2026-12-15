@@ -1,0 +1,28 @@
+{
+  "_comment": "Wayworks natural features where their habitat is, about one per 144 blocks.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:wayworks_nature_woodland",
+      "weight": 1
+    },
+    {
+      "structure": "exile_wilderness:wayworks_nature_taiga",
+      "weight": 1
+    },
+    {
+      "structure": "exile_wilderness:wayworks_nature_cherry",
+      "weight": 1
+    },
+    {
+      "structure": "exile_wilderness:wayworks_nature_savanna",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 9,
+    "separation": 4,
+    "salt": 348800105,
+    "globe": "minecraft:overworld"
+  }
+}

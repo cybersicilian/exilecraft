@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:anu",
+  "kind": "boss",
+  "act": 5,
+  "level": 420,
+  "habitat": [
+    "minecraft:soul_sand_valley"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.anu",
+  "behaviour": "exile_core.bestiary.exile_frontier.anu.behaviour"
+}

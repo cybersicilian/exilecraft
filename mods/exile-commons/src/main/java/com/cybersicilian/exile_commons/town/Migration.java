@@ -39,6 +39,14 @@ public final class Migration {
     /** Set by Exile Legends; without it the clock moves anyone. */
     public static volatile Clock clock = (town, person) -> false;
 
+    /**
+     * Whether someone answers for a person, asked without asking them anything (the clock's {@link Clock#answers} may
+     * have them say they are leaving). The economy's database is told ({@code stays}), and its dawn leaves such a
+     * person where they are (#2324). Nothing sets it now: Exile Legends did, for everyone it knows, until Ian's call
+     * of 2026-12-13 that the database may move people Legends knows too. It stays for a mod that must hold someone.
+     */
+    public static volatile java.util.function.BiPredicate<Settlement, Townsperson> known = (town, person) -> false;
+
     /** A settlement as migration sees it: where it is and how life is there. */
     public record Place(UUID id, double x, double z, double mood, int freeBedrooms) {
     }

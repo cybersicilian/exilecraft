@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 6 workshop (#1145): its 5 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 6 workshop (#1145): its 6 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act5/workshop"
   ],
@@ -16,6 +16,7 @@
   "unlocks": [
     "apotheosis:reforging_table",
     "exile_core:resonance_theodolite",
+    "exile_tinkers:magnificent_howl",
     "minecraft:calibrated_sculk_sensor",
     "neovitae:blood_stained_glass_pane",
     "tconstruct:diamond_item_frame"

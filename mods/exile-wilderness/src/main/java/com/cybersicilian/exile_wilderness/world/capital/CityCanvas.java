@@ -34,17 +34,19 @@ final class CityCanvas {
     final BoundingBox box;
     final BlockPos origin;
     final long seed;
+    final com.cybersicilian.exile_wilderness.world.wayworks.Section section;
 
-    CityCanvas(WorldGenLevel level, BoundingBox box, BlockPos origin, long seed) {
+    CityCanvas(WorldGenLevel level, BoundingBox box, BlockPos origin, long seed, com.cybersicilian.exile_wilderness.world.wayworks.Section section) {
         this.level = level;
         this.box = box;
         this.origin = origin;
         this.seed = seed;
+        this.section = section;
     }
 
     /** The same canvas with its ground {@code dy} higher: a terrace's buildings, lamps and features stand on it. */
     CityCanvas lift(int dy) {
-        return dy == 0 ? this : new CityCanvas(level, box, origin.above(dy), seed);
+        return dy == 0 ? this : new CityCanvas(level, box, origin.above(dy), seed, section);
     }
 
     BlockPos world(int x, int y, int z) {

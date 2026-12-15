@@ -35,16 +35,16 @@ class Grade:
 # datapacks/exile-progression/data/mysticalagradditions). Richer grades give less material per recipe, as MA's do.
 RING = ("EEE", "E E", "EEE")
 GRADES = {
-    1: Grade("coarse grist", 7, 46, 3, 8, RING), 2: Grade("sifted grist", 7, 50, 4, 8, ("EEE",)),
-    3: Grade("fine grist", 7, 54, 5, 6, RING), 4: Grade("bolted grist", 8, 55, 7, 4, RING),
-    5: Grade("pure grist", 8, 60, 9, 2, RING), 6: Grade("insanium grist", 9, 65, 11, 1, RING),
+    1: Grade("Coarse Grist", 7, 46, 3, 8, RING), 2: Grade("Sifted Grist", 7, 50, 4, 8, ("EEE",)),
+    3: Grade("Fine Grist", 7, 54, 5, 6, RING), 4: Grade("Bolted Grist", 8, 55, 7, 4, RING),
+    5: Grade("Pure Grist", 8, 60, 9, 2, RING), 6: Grade("Insanium Grist", 9, 65, 11, 1, RING),
 }
 
 
 @dataclass(frozen=True)
 class PackCrop:
     name: str        # crop name: mysticalagriculture:<name>_seeds, _essence, _crop
-    display: str     # sentence case; "%s grist", "%s seeds"
+    display: str     # Title Case; "%s Grist", "%s Seeds"
     grade: int
     look: str        # ingot, rock, dust or gem (MA's texture presets)
     color: str
@@ -60,41 +60,41 @@ class PackCrop:
 
 C = PackCrop
 CROPS = [
-    C("andesite_alloy", "Andesite alloy", 2, "ingot", "#A9AFA0", "#c:ingots/andesite_alloy", "create", 0, "Create's first kinetic tier"),
+    C("andesite_alloy", "Andesite Alloy", 2, "ingot", "#A9AFA0", "#c:ingots/andesite_alloy", "create", 0, "Create's first kinetic tier"),
     C("salt", "Salt", 2, "dust", "#E8E4DC", "#c:dusts/salt", "exile_core", 0, "brine, curing and preserving"),
     C("mercury", "Mercury", 2, "dust", "#C0C4CC", "chemlib:mercury", "chemlib", 2, "Quickens: the Alchemy bench's quick finish"),
-    C("arsenic", "White arsenic", 2, "dust", "#D8D8C8", "chemlib:arsenic_dust", "chemlib", 5, "poison reagent"),
-    C("cast_iron", "Cast iron", 3, "ingot", "#4F4B49", "#c:ingots/cast_iron", "tfmg", 1, "heavy, brittle, cheap armor"),
-    C("verdigris_alloy", "Verdigris alloy", 3, "ingot", "#57937F", "#c:ingots/verdigris_alloy", "exile_core", 3, "Sunfed"),
+    C("arsenic", "White Arsenic", 2, "dust", "#D8D8C8", "chemlib:arsenic_dust", "chemlib", 5, "poison reagent"),
+    C("cast_iron", "Cast Iron", 3, "ingot", "#4F4B49", "#c:ingots/cast_iron", "tfmg", 1, "heavy, brittle, cheap armor"),
+    C("verdigris_alloy", "Verdigris Alloy", 3, "ingot", "#57937F", "#c:ingots/verdigris_alloy", "exile_core", 3, "Sunfed"),
     C("bellbronze", "Bellbronze", 3, "ingot", "#C9A24A", "#c:ingots/bellbronze", "exile_frontier", 1, "Tolling"),
-    C("scarlet_neodymium", "Scarlet neodymium", 3, "ingot", "#C8323C", "alexscaves:scarlet_neodymium_ingot", "alexscaves", 3, "polarity: pull"),
-    C("azure_neodymium", "Azure neodymium", 3, "ingot", "#3A6FD0", "alexscaves:azure_neodymium_ingot", "alexscaves", 3, "polarity: push"),
+    C("scarlet_neodymium", "Scarlet Neodymium", 3, "ingot", "#C8323C", "alexscaves:scarlet_neodymium_ingot", "alexscaves", 3, "polarity: pull"),
+    C("azure_neodymium", "Azure Neodymium", 3, "ingot", "#3A6FD0", "alexscaves:azure_neodymium_ingot", "alexscaves", 3, "polarity: push"),
     C("cloggrum", "Cloggrum", 3, "ingot", "#8A7A5C", "undergarden:cloggrum_ingot", "undergarden", 4, "the way home: the Crumbling Catalyst"),
     C("froststeel", "Froststeel", 4, "ingot", "#9FD6E8", "undergarden:froststeel_ingot", "undergarden", 4, "Shatter"),
     C("utherium", "Utherium", 4, "gem", "#D23A4A", "undergarden:utherium_crystal", "undergarden", 4, "Rotbane; the corrupting catalyst"),
     C("regalium", "Regalium", 4, "gem", "#E8C84A", "undergarden:regalium_crystal", "undergarden", 4, "the Stoneborn's barter crystal"),
     C("rogdorium", "Rogdorium", 4, "gem", "#7FBF5A", "undergarden:rogdorium", "undergarden", 4, "the purifying catalyst"),
     C("scorchsteel", "Scorchsteel", 4, "ingot", "#B8542A", "#c:ingots/scorchsteel", "exile_frontier", 4, "Scorching"),
-    C("forgotten_metal", "Forgotten metal", 4, "ingot", "#6FC9B0", "undergarden:forgotten_ingot", "undergarden", 5, "Homeground"),
+    C("forgotten_metal", "Forgotten Metal", 4, "ingot", "#6FC9B0", "undergarden:forgotten_ingot", "undergarden", 5, "Homeground"),
     C("cinderite", "Cinderite", 4, "ingot", "#D8662A", "#c:ingots/cinderite", "exile_frontier", 5, "cuts Foundry stone"),
     C("zanite", "Zanite", 4, "gem", "#8A5AD8", "aether:zanite_gemstone", "aether", 5, "Cling"),
     C("ambrosium", "Ambrosium", 4, "dust", "#F2E66A", "aether:ambrosium_shard", "aether", 5, "the light that burns in the Aether"),
-    C("golden_amber", "Golden amber", 4, "gem", "#E8A83A", "aether:golden_amber", "aether", 5, "seals"),
+    C("golden_amber", "Golden Amber", 4, "gem", "#E8A83A", "aether:golden_amber", "aether", 5, "seals"),
     C("icestone", "Icestone", 4, "rock", "#B8E0F0", "aether:icestone", "aether", 5, "freezes the fluids beside it"),
     C("jade", "Jade", 4, "gem", "#3AA86A", "#c:gems/jade", "goety", 5, "the soul gem"),
-    C("cursed_metal", "Cursed metal", 4, "ingot", "#5A4A6A", "goety:cursed_ingot", "goety", 5, "binds a servant"),
+    C("cursed_metal", "Cursed Metal", 4, "ingot", "#5A4A6A", "goety:cursed_ingot", "goety", 5, "binds a servant"),
     # pyrium: no crop, the Echo of Tyros' loot-only trophy metal (rule 11; content pass 2026-11-30)
     C("nethersteel", "Nethersteel", 4, "ingot", "#4A3A3A", "#c:ingots/nethersteel", "createbigcannons", 5, "cannon barrels"),
     C("lithium", "Lithium", 4, "ingot", "#D8D8E0", "#c:ingots/lithium", "chemlib", 8, "batteries (from brine)"),
     C("cinderslime", "Cinderslime", 5, "ingot", "#E05A3A", "#c:ingots/cinderslime", "tconstruct", 5, "overslime that burns"),
     C("gravitite", "Gravitite", 5, "rock", "#D87AD8", "aether:enchanted_gravitite", "aether", 6, "Uplift"),
-    C("echo_shard", "Echo shard", 5, "gem", "#0F5F6A", "minecraft:echo_shard", "minecraft", 6, "Hushed"),
+    C("echo_shard", "Echo Shard", 5, "gem", "#0F5F6A", "minecraft:echo_shard", "minecraft", 6, "Hushed"),
     C("adamant", "Adamant", 5, "ingot", "#6AD89A", "#c:ingots/adamant", "oritech", 7, "very hard heads; machine parts"),
     C("energite", "Energite", 5, "ingot", "#5AE0E8", "#c:ingots/energite", "oritech", 7, "power parts"),
-    C("chromatic_compound", "Chromatic compound", 5, "gem", "#A070C0", "create:chromatic_compound", "create", 7, "the step into radiance and shadow"),
-    C("refined_radiance", "Refined radiance", 5, "ingot", "#F8F4E0", "#c:ingots/refined_radiance", "create", 7, "Create's light casing"),
+    C("chromatic_compound", "Chromatic Compound", 5, "gem", "#A070C0", "create:chromatic_compound", "create", 7, "the step into radiance and shadow"),
+    C("refined_radiance", "Refined Radiance", 5, "ingot", "#F8F4E0", "#c:ingots/refined_radiance", "create", 7, "Create's light casing"),
     C("starsteel", "Starsteel", 5, "ingot", "#C8D4F0", "#c:ingots/starsteel", "exile_tinkers", 7, "spends Resonance"),
-    C("shadow_steel", "Shadow steel", 5, "ingot", "#3A3048", "#c:ingots/shadow_steel", "create", 8, "Create's dark casing"),
+    C("shadow_steel", "Shadow Steel", 5, "ingot", "#3A3048", "#c:ingots/shadow_steel", "create", 8, "Create's dark casing"),
     C("duratium", "Duratium", 5, "ingot", "#7A5AD0", "#c:ingots/duratium", "oritech", 8, "late machine frames"),
     C("enderite", "Enderite", 5, "ingot", "#2F6A5E", "#c:ingots/enderite", "exile_wilderness", 8, "Displace"),
     C("titanium", "Titanium", 6, "ingot", "#C0C8D0", "#c:ingots/titanium", "chemlib", 9, "light airframes"),
