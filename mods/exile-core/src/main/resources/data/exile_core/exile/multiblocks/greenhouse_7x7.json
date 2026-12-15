@@ -93,8 +93,8 @@
   },
   "form": {
     "model": "exile_core:formed/greenhouse_7x7",
-    "body": {"scale": 2.3334, "at": [24, 20.5, -40]},
-    "signature": {"part": "louvre", "model": "exile_core:formed/greenhouse_7x7_louvre", "pivot": [24, 59, -64], "axis": "x", "motion": "rock", "swing": 22, "scale": 1},
+    "body": {"scale": 2.3911, "at": [24, 41.3848, -40]},
+    "signature": {"part": "louvre", "model": "exile_core:formed/greenhouse_7x7_louvre", "pivot": [24, 90.0391, -40], "axis": "z", "motion": "rock", "swing": 22, "scale": 1},
     "dress": [{"model": "exile_core:formed/greenhouse_7x7_fire", "when": ["until:burns_until"], "lit": true}],
     "group": "greenhouse",
     "keep": [

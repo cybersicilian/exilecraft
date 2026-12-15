@@ -64,5 +64,51 @@ class SculptTest(unittest.TestCase):
             s.box((0, 0, 0), (4, 0, 4), TILE)
 
 
+class LargeSculptTest(unittest.TestCase):
+    """Parts in blocks, octagons and frames (a machine wider than three blocks, drawn at scale)."""
+
+    def test_a_part_is_cut_in_texels_and_skips_faces(self):
+        els = s.Part("p").box((0.5, 0, 0), (2.25, 1, 1), TILE, skip=("down",)).elements()
+        self.assertEqual([(e["from"][0], e["to"][0]) for e in els], [(8, 16), (16, 32), (32, 36)])
+        self.assertTrue(all("down" not in e["faces"] for e in els))
+        self.assertEqual(problems(els), [])
+
+    def test_a_part_refuses_a_turn_the_game_cannot_draw(self):
+        with self.assertRaises(ValueError):
+            s.Part("p").box((0, 0, 0), (1, 1, 1), TILE, turn=("y", 30.0, (0, 0, 0)))
+
+    def test_an_octagon_ring_closes_its_corners_and_can_hide_its_hole(self):
+        ring = s.octagon(s.Part("p"), 1.5, 1.5, 1.5, 1.5, 1.0, 0, 1, TILE, hole=(0.5, 0.5), inside=False)
+        turned = [b for b in ring.boxes if b.turn]
+        self.assertEqual(len(turned), 4)
+        for b in turned:                                     # each cut is the diagonal of its corner cell
+            self.assertAlmostEqual(b.hi[0] - b.lo[0], 2 ** 0.5)
+        xs = [p[0] for p in ring.corners()]
+        self.assertAlmostEqual(min(xs), 0.0)
+        self.assertAlmostEqual(max(xs), 3.0)
+        north = ring.boxes[0].tiles                          # its face into the hole is left out
+        self.assertIsNone(north["south"])
+        self.assertEqual(problems(ring.elements()), [])
+
+    def test_a_frame_holds_a_large_part_within_the_model_bounds(self):
+        part = s.Part("p").box((0, 0, 0), (7, 9, 7), TILE)
+        frame = s.Frame.fit([part])
+        for p in part.corners():
+            for c in frame.texel(tuple(v * 16 for v in p)):
+                self.assertTrue(-16 - 1e-6 <= c <= 32 + 1e-6)
+        self.assertEqual(s.Frame.fit([s.Part("q").box((0, 0, 0), (1, 1, 1), TILE)]).scale, 1.0)
+
+    def test_a_scaled_model_is_judged_at_its_drawn_size(self):
+        els = s.Part("p").box((0, 0, 0), (2, 1, 1), TILE).elements()
+        for el in els:                                       # shrunk by 2, as export_scaled does
+            el["from"] = [c / 2 for c in el["from"]]
+            el["to"] = [c / 2 for c in el["to"]]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "m.json"
+            path.write_text(json.dumps(s.model(els, TILE)))
+            self.assertNotEqual(be.check(path, {"t": None, "minecraft": None}), [])
+            self.assertEqual(be.check(path, {"t": None, "minecraft": None}, scale=2.0), [])
+
+
 if __name__ == "__main__":
     unittest.main()

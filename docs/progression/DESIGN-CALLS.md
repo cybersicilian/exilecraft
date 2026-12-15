@@ -16613,7 +16613,7 @@ unbuilt for want of a registered item and a use. Not compiled, not booted.
 - **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
   source, so purple keeps its dye).
 
-## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the pipeline and the trip-hammer proof built 2026-12-15)
+## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the pipeline, the trip-hammer proof, the kiln, bloomery, greenhouse and curing chamber built 2026-12-15)
 
 Ian, on the dashboard's Your calls: redo the formed machines now in Blender. This overrules "Cuboid models, generated"
 in § "Formed machines get cuboid models from their own patterns": the generated cuboids were a stopgap, and the look
@@ -16650,6 +16650,38 @@ trip-hammer forge, sculpted on the Foundry sheet. Agent calls, Ian may overrule:
   part is enough. GeckoLib stays for a part that bends or has more than one joint.
 - **Order for the rest:** by act, Hearth first (kiln, bloomery, curing chamber, grain silo, fish weir, spring house),
   one machine (all its sizes) a commit, each with its loop and particles where it has none.
+
+**Also built, 2026-12-15 (card c-4f38ff): the kiln, bloomery, greenhouse and curing chamber** (17 definitions). Agent
+defaults, Ian may overrule:
+
+- **Families of sizes on the same pipeline.** `sculpts/kiln.py`, `bloomery.py`, `greenhouse.py` and
+  `curing_chamber.py` (sharing `_family.py`) read each definition's pattern, so a sized machine is one design with a
+  body per size. They are authored in blocks and drawn at scale (`sculpt.Part`, `octagon`, `Frame`, `export_scaled`).
+  Built in parallel with the trip-hammer proof and merged into its pipeline (`run.py`).
+- **No ChatGPT concept step** here either. The designs come from the era table (Hearth: brick, timber, daub, rope; Mill: oak,
+  iron strap, copper, brass) and were judged from Blender renders from the south-east and north-west. A concept can
+  still redirect any one of them.
+- **The designs.** Kiln: an octagonal bottle kiln with a stone footing, timber bonts, a corbelled crown closing to
+  its stack and a rocking damper. Spy holes, firemouths and the stack's mouth glow while it fires. Bloomery: a battered
+  octagonal clay shaft with rope hoops, a flared throat, a charging ladder and ledge, and two wedge bellows whose
+  boards pump. Greenhouse: an oak glasshouse with a 22.5-degree pitched roof, gutters, barge boards, finials and a ridge
+  lantern whose louvres rock, and a copper stove with its flue through the roof. Curing chamber: a half-timbered daub
+  smokehouse under a steep 45-degree thatch gable, with the smoke cowl turning on its lashed ridge.
+- **The bloomery's bellows reach a block past its frame** so they read from a distance (they were hidden under the
+  stack inside their cells). A block set right beside a flank overlaps them.
+- **The bloomery's throat glows** while it works or is hot (a new `dress`; the sinking charge stays
+  `BloomeryShaftDressing`).
+- **Still no glass.** The greenhouse is bars only until the Mill sheet gets a glass tile (owed art, as before).
+- **Drawn above the frame.** The kiln's crown and stack, the greenhouse's roof and the smokehouse's thatch stand
+  above the top layer, so they have no collision.
+- **Heavier models.** The largest bodies draw about 2,000 (kiln 5) to 3,000 (greenhouse 9) faces each frame, against
+  400 to 2,100 for the cuboids. To check in a client with several machines near.
+- **formed_models.py no longer writes them.** Their look keys live in `tools/multiblocks/sculpts/forms.json`, which
+  formed_models.py re-applies when a generator rewrites a definition (checked: `gen_kiln_bloomery.py` and
+  `greenhouse.py` leave the definitions unchanged). `look_check.py` prints how many bodies are sculpted (18, with the
+  trip-hammer) and how many are not yet (32).
+
+Not compiled and not seen in a client.
 
 ## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; built 2026-12-15, not booted)
 

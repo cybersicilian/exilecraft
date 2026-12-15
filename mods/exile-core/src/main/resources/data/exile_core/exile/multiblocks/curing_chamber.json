@@ -73,8 +73,8 @@
   },
   "form": {
     "model": "exile_core:formed/curing_chamber",
-    "body": {"scale": 1.6667, "at": [8, -14, 8]},
-    "signature": {"part": "cowl", "model": "exile_core:formed/curing_chamber_cowl", "pivot": [8, 22, 8], "axis": "y", "motion": "spin", "scale": 1},
+    "body": {"scale": 2.1667, "at": [8, 4, 8]},
+    "signature": {"part": "cowl", "model": "exile_core:formed/curing_chamber_cowl", "pivot": [8, 56, 8], "axis": "y", "motion": "spin", "scale": 1},
     "keep": [
       "D"
     ],

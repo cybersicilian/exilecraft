@@ -1,9 +1,16 @@
 {
-  "__comment": "The formed kiln 2 mirrored's damper, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "__comment": "The formed kiln 2 mirrored's damper, its signature part, sculpted (tools/multiblocks/sculpts/kiln.py): authored about its pin, drawn at scale 1 (FormLook.Signature).",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/hearth/clay_hatch", "t0": "exile_core:formed/hearth/clay_hatch"},
+  "textures": {"particle": "exile_core:formed/hearth/clay_hatch", "clay_hatch": "exile_core:formed/hearth/clay_hatch", "timber_frame": "exile_core:formed/hearth/timber_frame"},
   "elements": [
-    {"from": [2.0, 7.5, 7.0], "to": [14.0, 8.5, 19.0], "faces": {"north": {"uv": [2.0, 2.5, 14.0, 3.5], "texture": "#t0"}, "south": {"uv": [2.0, 2.5, 14.0, 3.5], "texture": "#t0"}, "west": {"uv": [2.0, 2.5, 14.0, 3.5], "texture": "#t0"}, "east": {"uv": [2.0, 2.5, 14.0, 3.5], "texture": "#t0"}, "down": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "up": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}}}
+    {"from": [0, 7.5, 8], "to": [8, 8.5, 16], "faces": {"north": {"uv": [0, 13.2, 8, 14.2], "texture": "#clay_hatch"}, "west": {"uv": [8, 13.2, 16, 14.2], "texture": "#clay_hatch"}, "up": {"uv": [8, 8, 16, 16], "texture": "#clay_hatch"}, "down": {"uv": [8, 0, 16, 8], "texture": "#clay_hatch"}}},
+    {"from": [0, 7.5, 16], "to": [8, 8.5, 24], "faces": {"south": {"uv": [8, 13.2, 16, 14.2], "texture": "#clay_hatch"}, "west": {"uv": [0, 13.2, 8, 14.2], "texture": "#clay_hatch"}, "up": {"uv": [8, 0, 16, 8], "texture": "#clay_hatch"}, "down": {"uv": [8, 8, 16, 16], "texture": "#clay_hatch"}}},
+    {"from": [8, 7.5, 8], "to": [16, 8.5, 16], "faces": {"north": {"uv": [8, 13.2, 16, 14.2], "texture": "#clay_hatch"}, "east": {"uv": [0, 13.2, 8, 14.2], "texture": "#clay_hatch"}, "up": {"uv": [0, 8, 8, 16], "texture": "#clay_hatch"}, "down": {"uv": [0, 0, 8, 8], "texture": "#clay_hatch"}}},
+    {"from": [8, 7.5, 16], "to": [16, 8.5, 24], "faces": {"south": {"uv": [0, 13.2, 8, 14.2], "texture": "#clay_hatch"}, "east": {"uv": [8, 13.2, 16, 14.2], "texture": "#clay_hatch"}, "up": {"uv": [0, 0, 8, 8], "texture": "#clay_hatch"}, "down": {"uv": [0, 8, 8, 16], "texture": "#clay_hatch"}}},
+    {"from": [7.5, 8.5, 9], "to": [8, 10.5, 16], "faces": {"north": {"uv": [0, 11.2, 0.5, 13.2], "texture": "#timber_frame"}, "west": {"uv": [9, 11.2, 16, 13.2], "texture": "#timber_frame"}, "up": {"uv": [15.5, 9, 16, 16], "texture": "#timber_frame"}, "down": {"uv": [15.5, 0, 16, 7], "texture": "#timber_frame"}}},
+    {"from": [7.5, 8.5, 16], "to": [8, 10.5, 23], "faces": {"south": {"uv": [15.5, 11.2, 16, 13.2], "texture": "#timber_frame"}, "west": {"uv": [0, 11.2, 7, 13.2], "texture": "#timber_frame"}, "up": {"uv": [15.5, 0, 16, 7], "texture": "#timber_frame"}, "down": {"uv": [15.5, 9, 16, 16], "texture": "#timber_frame"}}},
+    {"from": [8, 8.5, 9], "to": [8.5, 10.5, 16], "faces": {"north": {"uv": [15.5, 11.2, 16, 13.2], "texture": "#timber_frame"}, "east": {"uv": [0, 11.2, 7, 13.2], "texture": "#timber_frame"}, "up": {"uv": [0, 9, 0.5, 16], "texture": "#timber_frame"}, "down": {"uv": [0, 0, 0.5, 7], "texture": "#timber_frame"}}},
+    {"from": [8, 8.5, 16], "to": [8.5, 10.5, 23], "faces": {"south": {"uv": [0, 11.2, 0.5, 13.2], "texture": "#timber_frame"}, "east": {"uv": [9, 11.2, 16, 13.2], "texture": "#timber_frame"}, "up": {"uv": [0, 0, 0.5, 7], "texture": "#timber_frame"}, "down": {"uv": [0, 9, 0.5, 16], "texture": "#timber_frame"}}}
   ]
 }

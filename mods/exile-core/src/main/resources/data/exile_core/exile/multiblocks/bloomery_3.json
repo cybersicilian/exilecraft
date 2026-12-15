@@ -58,8 +58,9 @@
   },
   "form": {
     "model": "exile_core:formed/bloomery_3",
-    "body": {"scale": 1.3334, "at": [8, 24, 24]},
-    "signature": {"part": "bellows", "model": "exile_core:formed/bloomery_3_bellows", "pivot": [8, 12, 24], "axis": "y", "motion": "slide", "swing": -4, "scale": 1.3334},
+    "body": {"scale": 1.5834, "at": [8, 24, 20.5]},
+    "signature": {"part": "bellows", "model": "exile_core:formed/bloomery_3_bellows", "pivot": [8, 12, 24], "axis": "y", "motion": "slide", "swing": -4, "scale": 1.8334},
+    "dress": [{"model": "exile_core:formed/bloomery_3_glow", "when": ["working"], "lit": true}, {"model": "exile_core:formed/bloomery_3_glow", "when": ["hot"], "lit": true}],
     "group": "bloomery",
     "keep": [
       "T"
