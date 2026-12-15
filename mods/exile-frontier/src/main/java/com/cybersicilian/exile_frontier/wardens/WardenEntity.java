@@ -259,8 +259,8 @@ public class WardenEntity extends PartedMob implements GeoEntity {
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        return true;
+    public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type) {
+        return false; // a warden breathes under water (LivingEntity.canBreatheUnderwater is final under NeoForge)
     }
 
     // ---- blows ----
