@@ -40,6 +40,8 @@ public final class ExileWilderness {
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
+        com.cybersicilian.exile_wilderness.world.wayworks.far.FarSource.register(container); // DH far terrain (#3451)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.far.FarCheck::register); // /exile_wilderness far check
         // Trapdoor railings, fence-post tables and the like in every structure become real decor (Ian, 2026-12-02).
         com.cybersicilian.exile_wilderness.world.motif.StructureMotifs.register(container);
         // Other mods' monotone masonry ruins weather as they are placed (#3434).

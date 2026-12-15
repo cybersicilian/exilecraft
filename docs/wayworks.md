@@ -84,6 +84,12 @@ python3 -B tools/worldgen/wayworks_audit.py /tmp/wayworks-model.jsonl "$mods" --
   --registry "$world/wayworks-registry.jsonl" --world "$world" --trace "$log"
 ```
 
+## Far terrain for Distant Horizons (#3451)
+
+`config/exile_wilderness-far-terrain.toml` picks where Distant Horizons gets far terrain when a world loads. `source = "CHUNKS"` (default) leaves DH generating real chunks under `DistantHorizons.toml`. `source = "WAYWORKS"` registers `world/wayworks/far/DhFarTerrain` as DH's generator (`API_DATA_SOURCES`) for the overworld: each LOD section is read from the seed by `FarTerrain.section`, with no chunk generated. Ground height comes from the final density (exile_core `BaseHeights`). The top block comes from the biome's kind of ground, and woods get a leaf canopy. `FarWater` applies the drainage plan with the carve's own rules: stream tops and beds, lakes, underground runs left alone, and valley sides cut to their banks. Sections with columns 4 blocks or narrower paint streams and banks. Coarser ones draw lakes only. Structures are not drawn yet ([#3535](https://github.com/cybersicilian/exilecraft/issues/3535)), so the default stays `CHUNKS` until the seed-27 check below passes. `-Dexile.farTerrain.approximate=true` forces `WAYWORKS` for one run.
+
+To measure the fit, stand anywhere with chunks loaded and run `/exile_wilderness far check [radius]` (radius in chunks, default 4). It compares 16 columns per loaded chunk with the real ground or water top and reports the mean and median miss, the share within 2 blocks and the worst column. The command works with either source. Trees and buildings count as misses, so judge by the median. Acceptance (#3451): on a fresh seed-27 world with `WAYWORKS`, far terrain fills out to 256 chunks with no `DH-World Gen` chunk generation in the server profile. The median miss must be 2 blocks or less at 5 places. Server tick time while flying must stay under 50 ms.
+
 ## Implementation and replay
 
 The saved Overworld generator selects a terrain version. `WayworksTerrain` adjusts the land before Welkin uplift. `SpanDensity` wraps the seeded router after sphere wiring so base columns and generated blocks use the same spans. `Waterside` runs at world generation, after drainage. `MarketQuarter` hands off to the native template piece after surveying the site. `CityRoofs` draws inside the capital's normal chunk clip. Freeze inputs for published generator versions to avoid seams across chunk boundaries.
