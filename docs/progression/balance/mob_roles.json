@@ -577,6 +577,10 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_frontier:doorward": {
+   "role": "bruiser",
+   "why": "bestiary page"
+  },
   "exile_frontier:dustskipper": {
    "role": "swarm",
    "why": "bestiary page"
@@ -733,8 +737,20 @@
    "role": "skirmisher",
    "why": "behaviour: \"flies\""
   },
+  "exile_frontier:usher": {
+   "role": "common",
+   "why": "bestiary page"
+  },
   "exile_frontier:wall_skink": {
    "role": "common",
+   "why": "bestiary page"
+  },
+  "exile_frontier:watchlamp": {
+   "role": "skirmisher",
+   "why": "bestiary page"
+  },
+  "exile_frontier:winder": {
+   "role": "swarm",
    "why": "bestiary page"
   },
   "exile_legends:wanderer": {

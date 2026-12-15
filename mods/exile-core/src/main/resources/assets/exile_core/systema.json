@@ -3493,6 +3493,12 @@
       "Primates",
       "Vicanidae"
     ],
+    "Vigilator": [
+      "Automata",
+      "Elaterata",
+      "Vigilatoriformes",
+      "Vigilatoridae"
+    ],
     "Vitraranea": [
       "Animalia",
       "Arachnida",
@@ -4183,6 +4189,7 @@
     "exile_frontier:concord_engine": "Concordia trimachina",
     "exile_frontier:crane_foreman": "Geranos pentabrachius",
     "exile_frontier:crucible_wyrm": "Vitrodraco incandescens",
+    "exile_frontier:doorward": "Vigilator portarius",
     "exile_frontier:dread_lich": "Mortimagus ordinatus",
     "exile_frontier:dread_queen": "Necrosus sigillatrix",
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
@@ -4245,8 +4252,11 @@
     "exile_frontier:tidewraith": "Hirudovacuus aestuans",
     "exile_frontier:tolling_bell": "Campana fugitiva",
     "exile_frontier:tolling_ring": "Campana coronata",
+    "exile_frontier:usher": "Vigilator ostiarius",
     "exile_frontier:vohr_ym_terat": "Phantasma larvatum",
     "exile_frontier:wall_skink": "Scansordracus viridis",
+    "exile_frontier:watchlamp": "Vigilator lucernarius",
+    "exile_frontier:winder": "Vigilator clavicularius",
     "exile_legends:bounty_hunter": "Homo sapiens",
     "exile_legends:former_self": "Homo iteratus",
     "exile_legends:magpie": "Exsulus sepulcralis",

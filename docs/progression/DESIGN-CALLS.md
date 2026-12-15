@@ -17143,3 +17143,47 @@ one. Built 2026-12-15, not compiled.
 - Ledger rows for the five bosses above, the Splinter Matriarch and the Thrummother name the beads their tables
   pay. Coin wording is also out of `tools/wiki/wiki.json`, `tools/encyclopedia/src` and the generators' comments
   (sources only; the wiki and the Compendium were not rebuilt).
+
+## Artificer automata built: four wardens, cold until woken (#3486, #2487, 2026-12-15; agent defaults, Ian may overrule)
+
+The family designed in `roster.json` is built in Exile Frontier's `wardens` package in the wild fauna's pattern (a
+`PartedMob` on GeckoLib, one verb a form, a tell of at least 15 ticks, one breakable part that takes the verb away):
+Winder, Watchlamp, Usher, Doorward (docs/automata.md § "The Artificers' wardens"). Not compiled, not seen in play.
+Defaults taken:
+
+- **Every warden is cold from the moment it is made**, a spawn egg's too, and never despawns.
+- **What "a charged cell taken" means**: a charged Resonance cell lifted off the floor, or a container closed with
+  more charged cells in the player's pack than when it was opened. A flat cell wakes nothing. **Power** is redstone
+  power at the block a warden stands in or the floor under it. Either wakes every sleeper within 12 blocks.
+- **A blow wakes the one struck and the cluster's Winders only.** So a hall can be taken one warden at a time if
+  the Winders are stopped, and taking the cell first is the loud way. Every waking is 40 ticks of ticking.
+- **The Winder's key breaks at one good blow** (a tenth of its health) and it is then cold for good; with nobody
+  left to wind it nips at ankles, feebly.
+- **The Usher's "door" is the way its mark came**: it carries them 12 blocks from its post along the line they
+  stood on when the bell rang. Its room is 10 blocks round its post. The hold is a pull each tick, not a mount, so
+  a sneak does not slip it; a blow that cracks the arm does.
+- **The Doorward's plates never break** and turn blows cold or awake (a twentieth gets through, 80 degrees either
+  side of its front); it does not chase. Its cell is a weak spot, and **pulled out it is a flat Resonance cell in
+  the hand**: the one thing the family gives beyond beads.
+- **No new material and no loot table money**: a kill pays beads by role through the one hook (Ian, 2026-12-14).
+- **Weaknesses are the kingdom's rule**: lightning; they turn blades and do not burn. They are in
+  `exile_core:corrodes_double`.
+- **Nothing places them yet.** No Act 7-8 Artificer hall exists to stand them in, and inventing one (where, what
+  it looks like, what it holds) is a design of its own. `Wardens.stand` and the structure tag
+  `exile_frontier:artificer_halls` (empty; the pages' habitat) wait for it. Until then the census counts four mobs
+  the world does not hold.
+- **Stand-ins**: one box model, its clips and four skins by rule (`tools/textures/artificer_wardens.py`); sounds
+  are vanilla's (iron golem, comparator, bell, beacon). The family model, clips and skins are art owed.
+
+## Two small own families for Act 0, designed (#2487; Ian's call of 2026-12-14; the forms are agent drafts)
+
+Ian kept the default: the ports for Acts 7 and 8 once their jars are indexed, plus two small own families for
+Act 0. The two are in `roster.json` as planned (the census lists them as Planned, never as met), two forms each,
+both brought by the player's own work (the mobs-for-scaling P4 shape):
+
+- **Tide scuttlers** (shore, Acts 0-2): Shellpicker (swarm, Snatch: runs for the sea with a stack of goods left
+  lying; killed first, it drops it), Mudback (bruiser, Bury: heaves up under whoever walks over its mound).
+- **Ember moths** (a camp at night, Acts 0-2): Cindermoth (swarm, Smother: beats out the nearest campfire or
+  torch), Duskwing (skirmisher, Dive: only at someone standing in the dark).
+- Names, verbs and Latin are first drafts. Not built: no entities, pages or Systema rows (those land with the
+  entities). Four forms leave Act 0 about 20 short of its floor of 40.
