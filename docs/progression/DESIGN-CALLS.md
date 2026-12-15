@@ -16051,6 +16051,34 @@ The Hundredcar's fight is written (`boss/hundredcar/`, not compiled, never boote
   second is refused. It is the Seal Harness's twin under its own source (`crucible_harness`), so the two stack.
   Chosen over spending the Crucible: a solo player has one, and it is what lets the smeltery alloy.
 
+### The last three lines (#3459, 2026-12-15; agent defaults, Ian may overrule; nothing compiled)
+
+- **Tooth Rain lifts the wheel over the hood before it lies flat.** The wheel is 96 px across on an arbor at the
+  case's middle, so tipped flat where it stands it cuts the case, the arms and the pelvis; and its old whirl turned it
+  about z after the tilt, which swung the flat disc through the body instead of spinning it. It now rides 64 px up its
+  arbor and 6 back, lies flat (tipped so its front rim rises over the hood, not into it), whirls a third of a turn on
+  its own axle, recoils, stands up again and sinks home. No visible shaft carries it up there; the arbor is implied.
+  Chosen over keeping it on the back and tilting it partway: the plan says "tilts flat", and the teeth go straight up.
+- **The summon climbs with its arms spread either side of the hood.** `arm()`'s `out` leans a raised arm inward, so
+  the climb's arms went through the hood and each other; `reach()` leans them away and shrugs the shoulder out and
+  down off the hood's corner. The knee on the shaft's lip is lower (45 degrees, not 70), so the thigh's gear train
+  clears the pelvis. The Escapement's other 247 pairs are #3547.
+- **Fed to the Worm is the crane's and the worm's own clips, lent the Concord's beats.** A boss names the bosses its
+  finisher uses (`FrontierBoss.finisherPartners`, none by default); each beat it cues is cued on them as entity events
+  104 to 107, which play their `shared_mark`, `shared_seize`, `shared_kill` and `shared_break` clips on the same
+  ticks, and a finisher that ends without a break lends them the break so they let go. Chosen over new events in the
+  crane's and worm's own rigs: any later boss built of others (a mount, a pair) gets the same mechanism by naming its
+  partners and writing `shared_*` clips. The crane draws its heads in as `slew` does, slews its hook (which rests aft)
+  half a turn over the bow, drops it and lifts the player (the grip at 12 ticks), swings out over the worm's head and
+  pays them down (the kill at 30), then draws in, slews home and lets its heads down. The worm rears as for a lunge
+  and gapes, tips back to watch, rises to the hook and snaps at the kill, a swell running down it as it swallows.
+  Whether the hook's place lines up with the grip point (`ConcordFinisher`, 7 blocks ahead and 4 up) is for the play
+  check.
+- **`boss_checks.py --parts` already passes** (0 problems in 38 models): 62099fe44 named the Foundry Keeper's
+  `crucible_foot` and three `*_flash` bones in `NOT_LIMBS` (a pot's foot and casting flash, not limbs) and made the
+  `gleamlet` an add, which dies whole. No change.
+- **`ladder.md` regenerated** and the geo viewer's index rebuilt without the retired Act 9 trio and the lay brother.
+
 ## The writer service: Jev judges claims, story facts are its first text (#1656, 2026-12-13; agent defaults, Ian may overrule)
 
 - **Jev's confidence reaches the fact check.** `JudgeService.askScored` returns each choice with the judge's
