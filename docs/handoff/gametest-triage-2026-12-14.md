@@ -312,3 +312,39 @@ Harness facts this pass adds: a town's ground (96 blocks) covers the whole test 
 (`SettlementData.forget` exists; few tests call it), so anything that asks `townAt`, the stores on a town's ground or
 "out of town" sees the other tests' towns and chests. `GameTestServer` never waits between ticks, so a tick timeout
 cannot stand in for time. The world's day is 0.
+
+## Reading pass 6: exile-frontier (2026-12-15)
+
+The 20 Frontier failures of "Reruns, pass 4". Nothing here was compiled or run. Commit on local main (not pushed):
+`b12613fa1b`. No assertion was loosened and no test skipped.
+
+One harness fact found on the way, which bears on how every mod's failures are read: a failed `thenExecute` fails the
+test but does not stop the sequence. The steps after it run on in the same tick until one of them waits, each new
+failure writes over the last, and the message reported is the last one. A `thenWaitUntil` that an earlier failure
+happens to satisfy lets the chain reach a later step, so a reported message can come one or two steps after the real
+failure (the Watchlamp row below).
+
+| Test | Cause | What changed | Confidence |
+|---|---|---|---|
+| weaponsStopAtTheLine, aFallAtTheLineEndsThePhase, aBayFallsAfterItsLastKey, bothFeetsBayIsAFall, oneFootsBayBringsHimLow (Kaplan, #1942) | With nobody watching, the reveal has length 0. `KaplanEntity.onReveal` then set `riseIn` to 1, so for one tick he was not revealing and still kneeling, and each test's `thenWaitUntil(!revealing())` let it act in that tick: weapons and bays were read on a kneeling Kaplan ("he is KNEEL", "crack 0") | Code: `onReveal` rises at once when the reveal has no length | High |
+| theKilnBurnsABaysKeysUntilItsFiresAreBeatenOut ("no fire at ...") | Not found by reading: the kiln lists six fires and sets them in the same tick the test reads them. Checked vanilla fire placement and survival, the Core, Frontier and Wilderness mixins, `KaplanChar`, `KeepFires` | Debug: the message lists every fire cell (offset, the block in it and under it, whether fire can stand there, rain) and the test's origin | Debug only |
+| jetLandsWhereThePlayerStood, globFireGoesOutAfterAReload (Regent) | The Regent is spawned at (1,2,1), a block off the one-block template. Only the template's own chunk ticks entities, so on a plot at a chunk's last column or row it never ticked or landed | Test: the chunks round it are held for the test (`ChunkHold`), timeouts 120 to 220 for the chunks to start; messages print tick count, on ground, chunk ticking, origin | Medium-high (fits both messages; the plot's place in its chunk was not printed) |
+| withNobodyInTheRoomHeGoesHomeAndHeals (Archon) | Most likely the same chunk hazard: the Archon stands at (1,2,1) and does not tick. The other reading is a player from another plot inside his 32-block room | Test: chunks held; the message prints his tick count, revealing, chunk ticking and the players he counts in the room | Medium |
+| hobbleHoldsItsStride ("still 12 ticks into its hobble") | A shattered shin makes the Keeper reel for `Limbs.REEL` = 24 ticks, holding its ground, which is longer than the 13-tick latch; the watch began on the shatter tick, while the gait still read as moving from the walk before | Test: the watch begins once the reel is over and it has walked again; messages print winding up, on ground, forward input | High |
+| cogBouncesToTheWall ("it bounced 1 times") | The test flicked the cog 3.5 blocks nearer the wall than a real toss starts. Worked through the projectile's tick arithmetic: first bounce 8.1 blocks from the flick, the second at 15.0; the wall's face was 14 away | Test: flicked from 0.5 off the centre, as the engine does; the message prints where it stopped and where the wall is | High (arithmetic done by hand in Python, not in the game) |
+| crankWakesItFromTheMound ("the mound was never heaped") | Block-entity tickers do not run outside the world border (`LevelChunk.isTicking`), and the test grid lies outside Exile Wilderness's border, so the plinth never ticked | Test: outside the border the test ticks the plinth itself; the message prints the block at home, border, block ticking, players near | Medium-high |
+| theTollingHammerHeadGoesToMeleeFighters, eachBossPaysItsModifierOnlyInDissonant (tolling_ring) | `loot_table/entities/tolling_ring.json` uses the loot function `exile_tinkers:random_part`. Exile Tinkers is not on Frontier's dev runtime (Neo Tinkers and Mantle only), so the whole table fails to parse and drops nothing | Debug: both messages print what rolled and whether the function is registered. The fix is a call (below) | High on the cause |
+| airLeechDrinksUntilStruck ("hummed 14 ticks") | `DrifterLatch.tick` counted the hum's first tick down in the tick the hum began | Code: the tick that starts the hum returns before the countdown | High |
+| everyActNodeShowsInTheTree (`tolling_ring/casting`) | Icon and criterion named `tconstruct:casting_table`, which is a recipe type, not an item | Data: `tconstruct:seared_table` and `seared_basin` in the tab source and the generated advancement | High |
+| anOctavePartlyReturnedLeavesBellsThatSolo, anOctaveWhollyReturnedStunsTheHeart ("0 did") | The octave's bell zones were made with share 0. `BossParts.shatter` does nothing for a zone that is not breakable, so no bell ever burst | Code: the bell zones carry a scripted share (10, as Kaplan's script-only zones do). The Archon's shell zone had the same fault and is fixed too (no test was failing on it) | High |
+| lastLooseBellFallingStartsTheFalter | Not found by reading: by the code the falter starts two Ring ticks after the kill. The weak point is `wereRinging`, set only when the Ring's AI step has seen the bells ringing | Debug: the message carries a four-tick trace after the kill (phase, hour state, stopped, revealing, winding up, faltering, each bell's state) | Debug only |
+| watchlampCountStartsOverWhenStruckOrBlind ("its last count ran 0 ticks", #3486) | The reported message is not the first failure. 0 ticks means the fix was already over when the last wait began, which the step before asserts against: that step failed first (the count after the blow, or the ten ticks behind the wall), the wait passed at once and the last step wrote over the message. Why the fix ended is not found by reading: the 8-point blow takes 8 of the lamp zone's 20 and does not break it | Test: the last wait holds until the wall step has passed, so the first failure stands; the wall step asserts on each tick; every message prints count, over, the lamp's health, cold, still, lamp level, broken, line of sight, the prey's state, chunk ticking | Debug only |
+
+**Call for Ian: the Tolling Ring's hammer head needs Exile Tinkers.** Frontier's loot (the Ring's table, and the
+ziggurat chests of bands 6 to 9 and the apex) names `exile_tinkers:random_part`, but Frontier neither requires Exile
+Tinkers nor has it in its dev runtime, so those tables are empty in Frontier's own run. Options: **add Exile Tinkers
+and the mods it requires (Apotheosis, Apothic Attributes, Placebo) to Frontier's dev runtime (default)**; move the
+two tests to Exile Tinkers' run; or have Exile Tinkers ship those pools.
+
+Follow-ups: other boss tests that spawn at (1,2,1) without a chunk hold share the Regent's hazard; other rigs may have
+share-0 zones that a script shatters; `tools/stages` outputs still name `tconstruct:casting_table` until regenerated.
