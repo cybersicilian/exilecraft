@@ -61,11 +61,15 @@ public final class StarforgeGameTest {
         helper.assertFalse(rangedTrophy.isEmpty(), "Gale Brass bow limb trophy builds");
         helper.assertFalse(magicTrophy.isEmpty(), "Choir Prism focus crystal trophy builds");
 
-        // Plain vise refuses laying a cross-archetype trophy part that has no slot on a sword.
+        // Plain vise refuses laying a cross-archetype trophy part that has no slot on a sword. The focus crystal is the
+        // part asked with: a bow limb of any material is an ingredient of Tinkers' Throwing (rerun pass 4, 2026-12-14:
+        // "taken by StationWork, station recipes [tconstruct:tools/modifiers/ability/throwing (input 0), ..."), and the
+        // vise lays any station recipe's ingredient (#2559), so the Gale Brass limb lies on a plain vise as a bow limb,
+        // not as a trophy. No station recipe lists a focus crystal.
         helper.assertTrue(vise.clamp(smith, sword), "vise clamps the sword");
-        helper.assertFalse(vise.lay(smith, rangedTrophy.copy()), "plain vise does not accept cross-archetype trophy; taken by "
-                + Vise.fitter(vise.clamped(), rangedTrophy).map(f -> f.getClass().getSimpleName()).orElse("no fitter")
-                + ", station recipes " + StationWork.takers(vise.clamped(), rangedTrophy));
+        helper.assertFalse(vise.lay(smith, magicTrophy.copy()), "plain vise does not accept cross-archetype trophy; taken by "
+                + Vise.fitter(vise.clamped(), magicTrophy).map(f -> f.getClass().getSimpleName()).orElse("no fitter")
+                + ", station recipes " + StationWork.takers(vise.clamped(), magicTrophy));
 
         // Upgrade the vise with the Archon's Starforge Plate.
         ItemStack plate = new ItemStack(TinkersItems.STARFORGE_PLATE.get());
@@ -75,7 +79,9 @@ public final class StarforgeGameTest {
 
         // The Starforge takes all three Echo Cores, one from each Echo, before it lifts anything (#3454).
         helper.assertFalse(vise.lit(), "a Starforge with no Echo Core works");
-        helper.assertFalse(vise.lay(smith, rangedTrophy.copy()), "a Starforge with no Echo Core took a trophy");
+        helper.assertFalse(vise.lay(smith, magicTrophy.copy()), "a Starforge with no Echo Core took a trophy; taken by "
+                + Vise.fitter(vise.clamped(), magicTrophy).map(f -> f.getClass().getSimpleName()).orElse("no fitter")
+                + ", station recipes " + StationWork.takers(vise.clamped(), magicTrophy));
         ItemStack fall = new ItemStack(TinkersItems.ECHO_CORE_FALL.get());
         helper.assertTrue(vise.setCore(smith, fall) && fall.isEmpty(), "the Fall's core is set and spent");
         helper.assertFalse(vise.setCore(smith, new ItemStack(TinkersItems.ECHO_CORE_FALL.get())), "it took a second core of the Fall");

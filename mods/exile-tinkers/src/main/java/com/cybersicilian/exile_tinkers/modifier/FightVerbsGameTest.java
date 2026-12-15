@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.modifier;
 
+import com.cybersicilian.exile_core.gametest.BorderTicks;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
@@ -153,7 +154,8 @@ public final class FightVerbsGameTest {
                 + ", death cry frequency " + VibrationSystem.getGameEventFrequency(GameEvent.ENTITY_DIE)
                 + ", in #vibrations " + GameEvent.ENTITY_DIE.is(GameEventTags.VIBRATIONS)
                 + ", cancelled on the bus " + cancelled
-                + ", chunks ticking " + listening(helper, sensor);
+                + ", chunks ticking " + listening(helper, sensor)
+                + ", past the world border " + BorderTicks.leftOut(helper, sensor);
     }
 
     /**
@@ -221,6 +223,11 @@ public final class FightVerbsGameTest {
             helper.assertTrue(Hushed.hushed(blade), "the blade is hushed");
         }
         forceRound(helper, sensor);
+        // Rerun pass 4 (2026-12-14) ruled out the frequency, the tag, the bus and the chunks, and the sensor still took
+        // nothing, not even a plain death cry. What is left is the sensor's own tick: a vibration is picked and
+        // delivered by its block-entity ticker, and the level ticks no block entity past the world border, where the
+        // runner's grid lies when Wilderness is on the runtime (BorderTicks). Out there the test ticks it.
+        BorderTicks.keep(helper, sensor);
         long placedAt = helper.getTick() + 10;
         return helper.startSequence()
                 .thenExecuteAfter(10, () -> helper.setBlock(sensor, Blocks.SCULK_SENSOR))

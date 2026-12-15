@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0;
 
+import com.cybersicilian.exile_core.gametest.BorderTicks;
 import com.cybersicilian.exile_core.pottery.CrucibleBlock;
 import com.cybersicilian.exile_core.pottery.CrucibleBlockEntity;
 import com.cybersicilian.exile_core.pottery.MouldBlockEntity;
@@ -42,6 +43,10 @@ public final class CopperCastingGameTest {
         h.setBlock(FIRE, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true));
         h.setBlock(FIRE.above(), PotteryRegistry.CRUCIBLE.get());
         h.setBlock(MOULD, PotteryRegistry.PICK_HEAD_MOULD.get());
+        // Rerun pass 4 (2026-12-14): a charged crucible over a lit fire with a melt share of 0.0 after 1600 ticks. The
+        // crucible melts and the mould cools on their own block-entity ticks, and the level gives none past the
+        // world border, where the runner's grid lies when Wilderness is on the runtime (BorderTicks).
+        BorderTicks.keep(h, FIRE.above(), MOULD);
         CrucibleBlockEntity crucible = h.getBlockEntity(FIRE.above());
         ItemStack ore = new ItemStack(Items.RAW_COPPER, 2);
         crucible.addCharge(p, ore);
@@ -78,6 +83,7 @@ public final class CopperCastingGameTest {
                 + ", charge " + crucible.charge() + ", melt share " + crucible.meltShare()
                 + ", under it " + h.getLevel().getBlockState(at.below())
                 + ", heated " + CrucibleBlock.heated(h.getLevel(), at)
-                + ", raining " + h.getLevel().isRaining() + ", game time " + h.getLevel().getGameTime() + "]";
+                + ", raining " + h.getLevel().isRaining() + ", game time " + h.getLevel().getGameTime()
+                + ", past the world border " + BorderTicks.leftOut(h, FIRE.above()) + "]";
     }
 }

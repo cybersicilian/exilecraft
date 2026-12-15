@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.modifier.metal;
 
 import com.cybersicilian.exile.rules.gear.MetalVerbs;
 import com.cybersicilian.exile_core.gear.ChargeCells;
+import com.cybersicilian.exile_core.storage.StorageRules;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.ArrayList;
@@ -178,25 +179,40 @@ public final class MetalTraitsGameTest {
         IItemHandler into = Entangled.linked(pick, level.getServer());
         helper.assertTrue(into != null, "a linked tool finds its container (a barrel with an item handler)");
 
+        // The pack's chest rule (Exile Core StorageRules: item containers refuse placeable blocks) holds at the far
+        // end too, so the drops sent here are items: raw ore and flint, not cobblestone.
         Vec3 at = helper.absoluteVec(new Vec3(0.5, 1.0, 0.5));
         List<ItemEntity> drops = new ArrayList<>(Arrays.asList(
-                new ItemEntity(level, at.x, at.y, at.z, new ItemStack(Items.COBBLESTONE, 3)),
+                new ItemEntity(level, at.x, at.y, at.z, new ItemStack(Items.RAW_COPPER, 3)),
                 new ItemEntity(level, at.x, at.y, at.z, new ItemStack(Items.FLINT))));
         helper.assertValueEqual(Entangled.send(drops, into), 2, "stacks sent whole");
         helper.assertTrue(drops.isEmpty(), "nothing is left to drop");
-        int stone = 0, flint = 0;
+        int ore = 0, flint = 0;
         for (int slot = 0; slot < into.getSlots(); slot++) {
             ItemStack in = into.getStackInSlot(slot);
-            if (in.is(Items.COBBLESTONE)) stone += in.getCount();
+            if (in.is(Items.RAW_COPPER)) ore += in.getCount();
             if (in.is(Items.FLINT)) flint += in.getCount();
         }
-        helper.assertTrue(stone == 3 && flint == 1, "the container holds them (" + stone + " cobblestone, " + flint + " flint)");
+        helper.assertTrue(ore == 3 && flint == 1, "the container holds them (" + ore + " raw copper, " + flint + " flint)");
+
+        // A block is sent only where the container takes blocks: a barrel under the chest rule leaves it a drop.
+        ItemStack cobble = new ItemStack(Items.COBBLESTONE, 3);
+        boolean refused = StorageRules.refusedInItemStorage(cobble);
+        List<ItemEntity> blocks = new ArrayList<>(List.of(new ItemEntity(level, at.x, at.y, at.z, cobble)));
+        helper.assertValueEqual(Entangled.send(blocks, into), refused ? 0 : 1,
+                "block stacks sent to a barrel (the chest rule refuses blocks: " + refused + ")");
+        helper.assertTrue(refused ? blocks.size() == 1 && blocks.get(0).getItem().getCount() == 3 : blocks.isEmpty(),
+                "a block the barrel refuses stays a whole drop; one it takes is gone");
 
         // Fill it, and the next drop has nowhere to go and stays a drop.
         for (int slot = 0; slot < into.getSlots(); slot++) {
-            into.insertItem(slot, new ItemStack(Items.DIRT, 64), false);
+            into.insertItem(slot, new ItemStack(Items.STICK, 64), false);
         }
-        List<ItemEntity> more = new ArrayList<>(List.of(new ItemEntity(level, at.x, at.y, at.z, new ItemStack(Items.GRAVEL, 2))));
+        for (int slot = 0; slot < into.getSlots(); slot++) {
+            helper.assertTrue(into.getStackInSlot(slot).getCount() >= into.getStackInSlot(slot).getMaxStackSize()
+                    || !into.insertItem(slot, new ItemStack(Items.BONE), true).isEmpty(), "the barrel is full at slot " + slot);
+        }
+        List<ItemEntity> more = new ArrayList<>(List.of(new ItemEntity(level, at.x, at.y, at.z, new ItemStack(Items.BONE, 2))));
         helper.assertValueEqual(Entangled.send(more, into), 0, "stacks sent into a full container");
         helper.assertTrue(more.size() == 1 && more.get(0).getItem().getCount() == 2, "what does not fit stays a drop");
 

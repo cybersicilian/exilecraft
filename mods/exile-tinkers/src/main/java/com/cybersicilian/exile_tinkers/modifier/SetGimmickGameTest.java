@@ -105,23 +105,43 @@ public final class SetGimmickGameTest {
         Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(1, 1, 1));
         Pig target = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 1));
         attacker.setHealth(attacker.getMaxHealth() / 2);
-        // The same blow before the plate goes on, on a pig of its own: what a blow of 4 from this husk lands as with
-        // everything else in the pack that touches a mob's blow. The first run on the Mac (2026-12-14) took 4.375
-        // where 4 x 1.0625 = 4.25 was expected, and the unplated blow says whether that eighth is the plate's.
+        // The same blow from the same plate before Raging goes on it, on a pig of its own: what a blow of 4 from this
+        // husk lands as with everything else that touches a mob's blow, the plate's own materials included. Two runs on
+        // the Mac (2026-12-14) took 4.375 where the bare husk's 4 x 1.0625 = 4.25 was expected: an eighth that the
+        // bare blow doesn't have. The plate is built of random materials, whose traits are not under test, so the
+        // control wears it too and only the Raging modifier differs between the two blows.
+        ItemStack plate = withModifier(helper, "tconstruct:plate_chestplate", null);
+        Pig bareControl = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 3));
+        float bareBefore = bareControl.getHealth();
+        bareControl.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
+        float bare = bareBefore - bareControl.getHealth();
+        attacker.setItemSlot(EquipmentSlot.CHEST, plate.copy());
         Pig control = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 3));
         float controlBefore = control.getHealth();
         control.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
         float plain = controlBefore - control.getHealth();
-        helper.assertTrue(plain > 0, "the unplated blow lands");
-        attacker.setItemSlot(EquipmentSlot.CHEST, withModifier(helper, "tconstruct:plate_chestplate", RagingPlate.RAGING));
+        helper.assertTrue(plain > 0, "the blow without Raging lands");
+        ItemStack raging = plate.copy();
+        ToolStack ragingTool = ToolStack.from(raging);
+        ragingTool.addModifier(RagingPlate.RAGING, 1);
+        ragingTool.updateStack(raging);
+        helper.assertTrue(Worn.has(raging, RagingPlate.RAGING) && !Worn.has(plate, RagingPlate.RAGING),
+                "only the second plate carries Raging");
+        attacker.setItemSlot(EquipmentSlot.CHEST, raging);
+        helper.assertTrue(Worn.pieces(attacker, RagingPlate.RAGING) == 1, "one raging piece is worn, counted "
+                + Worn.pieces(attacker, RagingPlate.RAGING));
         float before = target.getHealth();
+        float health = attacker.getHealth(), max = attacker.getMaxHealth();
         target.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
-        float factor = RagingPlate.factor(1, attacker.getHealth(), attacker.getMaxHealth());
+        float factor = RagingPlate.factor(1, health, max);
         float expected = plain * factor;
         helper.assertTrue(factor > 1, "a hurt wearer's blow is raised");
         helper.assertTrue(Math.abs(before - target.getHealth() - expected) < 0.01F,
-                "the blow took " + (before - target.getHealth()) + ", expected " + expected + " (unplated " + plain
-                        + ", factor " + factor + " at " + attacker.getHealth() + " of " + attacker.getMaxHealth() + ")");
+                "the blow took " + (before - target.getHealth()) + ", expected " + expected + " (the same plate without"
+                        + " Raging " + plain + ", no plate " + bare + ", factor " + factor + " at " + health + " of " + max
+                        + " before the blow and " + attacker.getHealth() + " of " + attacker.getMaxHealth()
+                        + " after; the plate's materials " + ragingTool.getMaterials().getList() + ", its modifiers "
+                        + ragingTool.getModifiers().getModifiers() + ")");
         helper.assertTrue(RagingPlate.factor(4, 20, 20) == 1, "an unhurt wearer hits as usual");
         helper.succeed();
     }
@@ -212,6 +232,7 @@ public final class SetGimmickGameTest {
         helper.assertTrue(BuiltInRegistries.ITEM.get(id) instanceof IModifiable, itemId + " is a Tinkers tool");
         IModifiable item = (IModifiable) BuiltInRegistries.ITEM.get(id);
         ItemStack stack = ToolBuildHandler.buildItemRandomMaterials(item, helper.getLevel().random);
+        if (modifier == null) return stack;   // the bare tool, for a control
         ToolStack tool = ToolStack.from(stack);
         tool.addModifier(modifier, 1);
         tool.updateStack(stack);

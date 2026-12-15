@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.bridge.gembonus;
 
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.mojang.authlib.GameProfile;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
@@ -120,21 +121,31 @@ public final class GemBonusesGameTest {
 
     @GameTest(template = "empty")
     public static void mountWardShieldsMountAndRider(GameTestHelper helper) {
-        ServerPlayer p = wearing(helper, "mount_ward");
-        Horse horse = helper.spawn(EntityType.HORSE, 1, 1, 1);
-        p.setPos(horse.position());
-        boolean mounted = p.startRiding(horse, true);
-        // A forced mount is refused only by a cancelled EntityMountEvent or a vehicle that takes no rider, so the
-        // message says whether it was the event (the first run on the Mac, 2026-12-14, failed here without saying).
-        helper.assertTrue(mounted, "the wearer mounts (a mount event is cancelled: "
-                + (!mounted && NeoForge.EVENT_BUS.post(new EntityMountEvent(p, horse, helper.getLevel(), true)).isCanceled())
-                + ", the horse is alive: " + horse.isAlive()
-                + ", in the level: " + (helper.getLevel().getEntity(horse.getUUID()) == horse) + ")");
-        float before = horse.getHealth();
-        horse.hurt(horse.damageSources().generic(), 10F);
-        helper.assertTrue(Math.abs(before - horse.getHealth() - 5F) < 0.01F, "the mount takes half the harm, lost " + (before - horse.getHealth()));
-        p.stopRiding();
-        helper.assertTrue(p.isPassenger(), "an unsneaking wearer isn't thrown");
+        // A logged-in player: NeoForge's FakePlayer.startRiding returns false whatever is asked, so the fake wearer
+        // never mounted (rerun pass 4, 2026-12-14: no mount event cancelled, the horse alive and in the level).
+        ServerPlayer p = MockPlayers.join(helper, "mount_ward");
+        Horse horse = null;
+        try {
+            wear(helper, p, "mount_ward");
+            horse = helper.spawn(EntityType.HORSE, 1, 1, 1);
+            p.teleportTo(horse.getX(), horse.getY(), horse.getZ());
+            boolean mounted = p.startRiding(horse, true);
+            // A forced mount is refused only by a cancelled EntityMountEvent or a vehicle that takes no rider, so the
+            // message says whether it was the event (the first run on the Mac, 2026-12-14, failed here without saying).
+            helper.assertTrue(mounted, "the wearer mounts (a mount event is cancelled: "
+                    + (!mounted && NeoForge.EVENT_BUS.post(new EntityMountEvent(p, horse, helper.getLevel(), true)).isCanceled())
+                    + ", the horse is alive: " + horse.isAlive()
+                    + ", in the level: " + (helper.getLevel().getEntity(horse.getUUID()) == horse) + ")");
+            float before = horse.getHealth();
+            horse.hurt(horse.damageSources().generic(), 10F);
+            helper.assertTrue(Math.abs(before - horse.getHealth() - 5F) < 0.01F, "the mount takes half the harm, lost " + (before - horse.getHealth()));
+            p.stopRiding();
+            helper.assertTrue(p.isPassenger(), "an unsneaking wearer isn't thrown");
+        } finally {
+            // The ward holds an unsneaking rider on a living mount: the horse goes first, then the player logs out.
+            if (horse != null) horse.discard();
+            MockPlayers.leave(p);
+        }
         helper.succeed();
     }
 
@@ -181,7 +192,11 @@ public final class GemBonusesGameTest {
 
     /** A player in an iron helmet with the named test gem set in it. */
     private static ServerPlayer wearing(GameTestHelper helper, String gem) {
-        ServerPlayer p = player(helper, "[" + gem + "]");
+        return wear(helper, player(helper, "[" + gem + "]"), gem);
+    }
+
+    /** Stands {@code p} in the test and puts the helmet on them. */
+    private static ServerPlayer wear(GameTestHelper helper, ServerPlayer p, String gem) {
         p.setPos(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
         var holder = GemRegistry.INSTANCE.getValue(ResourceLocation.fromNamespaceAndPath(ExileTinkers.MODID, "test/" + gem));
         helper.assertTrue(holder != null, "test gem " + gem + " is loaded");
