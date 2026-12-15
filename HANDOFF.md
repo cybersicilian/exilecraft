@@ -69,6 +69,8 @@ Detail moved to [docs/handoff/current-state-2026-12-12.md](docs/handoff/current-
 
 Main’s later updates are preserved in [current state, 13 December](docs/handoff/current-state-2026-12-13-merge.md).
 
+2026-12-15: the Wayworks market grades its approaches (#3446, `SiteApron`, written and javac-compiled, not built or booted).
+
 ## Triage
 
 - Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 0 (13 of 40) and Act 10 (22) reach the mob floor; done when DESIGN-CALLS and `census-targets.json` record it.
@@ -124,7 +126,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
 
 - [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) · Restore reliable capital discovery on seeds 27 and 314.
-- [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check north street at X −840, Z 631 and the silt intrusion around X −841, Z 680 on seed 27.
+- [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Market approaches written, compiled with plain javac, not built or booted (2026-12-15): `SiteApron` grades 24 blocks round the square, and landforms skip structures through `StructureCover` (the silt was a loess pillar). Left: build `:exile-wilderness`, run `SiteApronGameTest`, then walk the streets in a new seed 27 world (X −840, Z 631 and Z 680) and on a second seed, and recheck after a reload.
 - [#3447](https://github.com/cybersicilian/exilecraft/issues/3447) · Verify the Wilderness JUnit runtime fix under Gradle.
 - [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) · Recheck wind, settlement generation and shutdown from the seed 27 market.
 - [#3436](https://github.com/cybersicilian/exilecraft/issues/3436), [#3438](https://github.com/cybersicilian/exilecraft/issues/3438) — Graded storage (bench grade adds slots plus one trait) and every furnace a multiblock (dug pit kiln, hearth, smokehouse); the pack's own chest and barrel ([#3437](https://github.com/cybersicilian/exilecraft/issues/3437), closed: done in data, other mods' chests folded) ride on the same compile: design in [docs/plans/graded-storage-and-hearths.md](docs/plans/graded-storage-and-hearths.md) (Ian, 2026-12-12). Written unbuilt in b73ccba8 and 8be06ec9; #3436 rounded out unbuilt on 2026-12-12 (crates show their grade in fittings via `GradedBoxBlock`, chest and barrel recipes ask Construction 5 in `exile/recipe_skills/pack_storage.json` with Rough below it, `GradedStorageGameTest.madeCrateCarriesItsGrade`): compile Core, Commons and Command (`PackWoodCrates` and `PackWoodStumps` gained archwood, dreadwood and seven Twilight Forest woods), run `GradedStorageGameTest` and `SpecimenCaseGameTest`, then look at a crate and a chest of each grade and a stove's chimney breast in a client. Basket, sack and bound chest grade models: [#3441](https://github.com/cybersicilian/exilecraft/issues/3441).
