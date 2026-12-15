@@ -133,8 +133,22 @@ public final class TownShopGameTest {
         s.market().addTreasury(-s.market().treasury());
         if (!s.entity().getOffers().isEmpty()) helper.fail("No stock and no coin should leave nothing to trade");
         if (!TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("A sold-out butcher still keeps a shop");
+        // The jobless hawk a basket of what the town has to spare and ask after what it is short of (#2280 part 1, #3456),
+        // and keep a shop while the basket holds something. This town's books also carry whatever other tests left in
+        // the stores on its wide ground (the offers above counted them in), so it had goods to spare and the old check
+        // read a full basket as a shop. With nothing of any good on the books and no coin to buy with, there is no basket.
+        for (String good : java.util.List.copyOf(s.market().stockView().keySet())) s.market().setStock(good, 0);
+        s.market().addTreasury(-s.market().treasury());
         s.person().profession = null;
-        if (TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("The jobless keep no shop");
+        if (TownShop.keeps(helper.getLevel(), s.person().id)) {
+            String books = String.valueOf(new java.util.TreeMap<>(s.market().stockView()));   // before open() counts the stores in
+            StringBuilder basket = new StringBuilder();
+            for (MerchantOffer o : TownShop.open(helper.getLevel(), s.person().id).offers()) {
+                basket.append(' ').append(o.getCostA()).append(" for ").append(o.getResult()).append(';');
+            }
+            helper.fail("The jobless keep no shop in a town with nothing to spare and no coin (the basket, with the stores counted in:"
+                    + basket + " treasury " + s.market().treasury() + ", books when asked " + books + ")");
+        }
         helper.succeed();
     }
 
