@@ -82,7 +82,7 @@ places any template whole. Put the `.nbt` in `data/<ns>/structure/sites/<site>.n
 
 ```json
 {"type": "exile_wilderness:template_site", "template": "exile_wilderness:sites/basilica_of_the_lens",
- "ground": "surface", "sink": 0, "clear": true, "foundation": {"Name": "minecraft:polished_diorite"},
+ "ground": "surface", "sink": 0, "clear": true, "foundation": {"Name": "minecraft:polished_diorite"}, "apron": 0,
  "biomes": "#minecraft:is_overworld", "step": "surface_structures", "spawn_overrides": {}, "terrain_adaptation": "none"}
 ```
 
@@ -92,13 +92,24 @@ places any template whole. Put the `.nbt` in `data/<ns>/structure/sites/<site>.n
   there are no seams and no chunk holds more than its share. Each pass first clears the plot (the template's box from
   its base up) in its chunk when `clear` is on, so templates carry no air; then, with a `foundation` block, fills
   down under every column the base fills, to the ground or 48 blocks.
+- **Approaches** (`apron`, 0 to 48 blocks, default 0; [#3446](https://github.com/cybersicilian/exilecraft/issues/3446)):
+  `SiteApron` grades a band that wide round the footprint, so the plot's edges meet the land as walkable slopes and
+  never as a wall or a drop. d blocks out, the ground's top stands at most (d + 1) / 2 blocks above or below the base
+  (one step every two blocks): higher ground is cut back and its own top block laid on the cut, lower ground is built
+  up with the foundation block (stone without one) under the same top, and nothing is left over the graded top. Columns
+  holding water, columns inside another structure's piece, and ground taller than the scan (the slope's top plus 16)
+  are left as they stand. The piece's box reaches over the apron so every chunk it touches gets the pass; the width is
+  saved in the piece (`Apron`), and pieces saved before it have none. The Wayworks market uses 24 blocks
+  (`MarketQuarter.APPROACH`), enough for twelve blocks of difference.
 - **Limits**: a template may reach 120 blocks from its centre (a start's pieces stay within eight chunks of it). The
   plot is a box: on steep land it leaves a cut; terraced plots are [#2264](https://github.com/cybersicilian/exilecraft/issues/2264).
   No structure set yet: a site comes in with `/place structure exile_wilderness:<site>` until its place in the world
   is decided (Grand Aester [#2266](https://github.com/cybersicilian/exilecraft/issues/2266)).
 - **Tested**: `TemplateSiteGameTest` (batch `template_site`) lays `sites/test_site` (`tools/structures/test_site.py`)
   across four chunks in every quarter turn and checks it block for block against the template laid whole, the cleared
-  mound, the foundation and the open bay, and a save and load of the piece.
+  mound, the foundation and the open bay, and a save and load of the piece. `SiteApronGameTest` (same batch) grades
+  a bank, a ditch and a pool round it and checks every apron column's slope and headroom, the untouched pool and ground
+  past the apron, and the apron kept through a save.
 
 ## Rules it keeps
 

@@ -29,6 +29,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * land and water give way; after it, a column whose base block the template filled gets a foundation down to the
  * ground (at most {@link #DEEPEST} blocks), so a site on a slope stands on footings and not on air. Templates hold no
  * air of their own (tools/structures/mesh_to_blocks.py writes it only with --carve): the clearing does that work.
+ *
+ * <p>A piece with an apron ({@code apron} blocks wide, #3446) also grades the ground round its footprint with
+ * {@link SiteApron}, so its edges meet the land as walkable slopes; its bounding box reaches over the apron so every
+ * chunk the apron touches gets its pass. A piece saved without one (every site laid before #3446) keeps none.
  */
 public final class TemplateSitePiece extends TemplateStructurePiece {
     /** Deepest a foundation reaches below the base before it gives up (a cliff or the sea). */
@@ -36,12 +40,19 @@ public final class TemplateSitePiece extends TemplateStructurePiece {
 
     private final boolean clear;
     private final Optional<BlockState> foundation;
+    private final int apron;
 
     public TemplateSitePiece(StructureTemplateManager templates, ResourceLocation template, BlockPos pos, Rotation rotation,
                              boolean clear, Optional<BlockState> foundation) {
+        this(templates, template, pos, rotation, clear, foundation, 0);
+    }
+
+    public TemplateSitePiece(StructureTemplateManager templates, ResourceLocation template, BlockPos pos, Rotation rotation,
+                             boolean clear, Optional<BlockState> foundation, int apron) {
         super(TemplateSites.PIECE.get(), 0, templates, template, template.toString(), settings(templates, template, rotation), pos);
         this.clear = clear;
         this.foundation = foundation;
+        this.apron = Math.max(0, apron);
     }
 
     public TemplateSitePiece(StructureTemplateManager templates, CompoundTag tag) {
@@ -49,6 +60,7 @@ public final class TemplateSitePiece extends TemplateStructurePiece {
         this.clear = tag.getBoolean("Clear");
         this.foundation = tag.contains("Foundation") ? Optional.of(NbtUtils.readBlockState(
                 BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("Foundation"))) : Optional.empty();
+        this.apron = Math.max(0, tag.getInt("Apron"));
     }
 
     /** Where a template of this size goes so that its centre stands at {@code centre} (its base at centre's y). */
@@ -71,12 +83,30 @@ public final class TemplateSitePiece extends TemplateStructurePiece {
         tag.putString("Rot", placeSettings.getRotation().name());
         tag.putBoolean("Clear", clear);
         foundation.ifPresent(f -> tag.put("Foundation", NbtUtils.writeBlockState(f)));
+        if (apron > 0) {
+            tag.putInt("Apron", apron);
+        }
+    }
+
+    /** The template's own box: the plot it clears and builds on. */
+    public BoundingBox footprint() {
+        return template.getBoundingBox(placeSettings, templatePosition);
+    }
+
+    /**
+     * The footprint and its apron. Computed, not stored, so vanilla's resetting of the box on each pass (and the box
+     * saved in the piece's tag, the footprint) leaves every chunk the apron reaches still covered.
+     */
+    @Override
+    public BoundingBox getBoundingBox() {
+        BoundingBox box = super.getBoundingBox();
+        return apron == 0 ? box : box.inflatedBy(apron, 0, apron);
     }
 
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
-        BoundingBox box = template.getBoundingBox(placeSettings, templatePosition);
+        BoundingBox box = footprint();
         int x0 = Math.max(box.minX(), chunkBox.minX());
         int x1 = Math.min(box.maxX(), chunkBox.maxX());
         int z0 = Math.max(box.minZ(), chunkBox.minZ());
@@ -96,10 +126,16 @@ public final class TemplateSitePiece extends TemplateStructurePiece {
             }
         }
         super.postProcess(level, structures, generator, random, chunkBox, chunkPos, pivot);
-        if (foundation.isEmpty()) {
-            return;
+        BlockState fill = foundation.orElse(Blocks.STONE.defaultBlockState());
+        if (foundation.isPresent()) {
+            lay(level, fill, base, x0, x1, z0, z1);
         }
-        BlockState fill = foundation.get();
+        SiteApron.grade(level, structures, this, box, base, apron, fill, chunkBox, chunkPos);
+    }
+
+    /** A foundation under each column whose base block the template filled, down to the ground. */
+    private static void lay(WorldGenLevel level, BlockState fill, int base, int x0, int x1, int z0, int z1) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         int floor = Math.max(level.getMinBuildHeight(), base - DEEPEST);
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {
