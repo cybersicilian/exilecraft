@@ -90,7 +90,6 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 **Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), closed): verified live on seeds 27 and 314, results on the issue; follow-ups #3550 and #3551.
 **Perk and feat verbs 12/15** (#3461): 57 perks and 16 written feats got verbs, uncompiled (check: #3546); 364 perks and 298 feats wait. Gotcha: a pool feat stays in `feats/written.json` and only drops `"deferred"`.
 
-
 **Ian's overrule calls 12/15 ([#3485](https://github.com/cybersicilian/exilecraft/issues/3485)):** the last two build lines are done. **Spatial IO into Cyberspace** ([#2375](https://github.com/cybersicilian/exilecraft/issues/2375)): a captured build stands at full size in a bay in its owner's Cyberspace (`cyber/CyberBays`, `compat/ae2/CyberSpatial`, three `mixin/compat/ae2/Spatial*` mixins). AE2's spatial dimension is cut. Written against the AE2 19.2.20 and Cyberspace 5.0.2 jars and type-checked with `javac`; `CyberBaysTest` passes; no Gradle build or boot yet (#2375 open for that). **Formed machines in Blender** ([#2550](https://github.com/cybersicilian/exilecraft/issues/2550)): the pipeline is built (`tools/blender/sculpt.py`, `model_look.py`, `tools/multiblocks/sculpts/run.py`, docs/multiblock-look-and-panels.md § "The pipeline as built"), and the trip-hammer forge is sculpted as its proof (picture: `docs/media/formed/trip_hammer_forge.png`). The other machines are still on their cuboid models (#2550 open).
 
 ## Triage
@@ -246,11 +245,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-15 12:14 MST** · claude-code (after codex-mcp-client) · `h-6d141e` — #3445 live Wayworks survey on a dedicated server, fresh normal worlds on seeds 27 and 314, built through the rolling build. **Next:** #3552: old-generator replay, seed 314 reload and client boot with screenshots. **Issues:** opened #3543, #3552; closed #3446.
 - **2026-12-15 11:59 MST** · claude-code · `h-b6d085` — #3449 verified live and closed. **Next:** #3550: give capitals built on fill in open sea a landing at their gates (seed 314 Starwatch). **Issues:** opened #3550, #3551; closed #3449.
 - **2026-12-15 11:46 MST** · claude-code · `h-e198f6` — #2550 (card c-4f38ff) closed. **Next:** Sculpt the grain silo next (#3548). **Issues:** opened #3548, #3549; closed #2550.
 - **2026-12-15 11:37 MST** · claude-code · `h-86633d` — #3459 finished: Escapement tooth_rain and summon reposed (wheel rides up its arbor and lies flat over the hood; the climb's arms spread wide), 303 to 247 self-collision pairs, none in those clips. **Next:** #3547: the Escapement's remaining 247 pairs (13 clips to repose, the UNCLIP_SKIP clips to accept or repose). **Issues:** opened #3547; closed #3459.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-15 11:32 MST** · claude-code (after codex-mcp-client) · `h-cd5140` — #3439: compiled (Command, Compat, Legends, then buildMods and Tide); Command GameTests 150/162 after pass 7, none failing on sites, the shore ring or the board; the pack server boots clean. **Next:** With the screen unlocked: caffeinate -d ./gradlew :exile-lens:runClient -PlensPack=<staged instance> -PlensPreset=minecraft:normal -PlensTour=town-looks -PlensXmx=8G, then judge lens-town-looks-* (fi…
 <!-- /composite:deltas -->
 
