@@ -52,7 +52,7 @@
           "text": "put your ear to a door and hear what moves behind it",
           "level": 5,
           "needs": "",
-          "how": "Crouch against a closed door."
+          "how": "Crouch and use an empty hand on a closed door."
         },
         {
           "id": "rake",
