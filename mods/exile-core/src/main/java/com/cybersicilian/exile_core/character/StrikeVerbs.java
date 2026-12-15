@@ -151,6 +151,7 @@ final class StrikeVerbs {
         com.cybersicilian.exile_core.skills.VampirePerks.gesture(p);   // Crimson Lash, Blood Ward: check their own form and perks
         com.cybersicilian.exile_core.skills.WardBonds.tourniquet(p);   // Tourniquet: checks its own bleeding and perk
         com.cybersicilian.exile_core.skills.HandyPerks.blow(p);   // Blow It Back: checks its own cloud and perk
+        com.cybersicilian.exile_core.skills.RoughLivingPerks.pulse(p);   // Take Your Pulse: checks its own perk
         if (poised(p, InteractionHand.MAIN_HAND, BREATH)) breathe(p);
         else if (p.isAlive() && !p.isSpectator() && poised(p, InteractionHand.MAIN_HAND, PeopleVerbs.BLINK)) PeopleVerbs.blink(p);
     }

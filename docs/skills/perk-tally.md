@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**1253 of 1617 perks live (77%), 364 waiting.**
+**1261 of 1617 perks live (77%), 356 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -69,7 +69,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | hoarding | 5 | 7 | 7 |
 | odd | hosting | 5 | 7 | 7 |
 | odd | hugging | 5 | 7 | 7 |
-| odd | improvised_armour | 5 | 7 | 7 |
 | odd | improvised_weapons | 5 | 7 | 7 |
 | odd | insomnia | 5 | 7 | 7 |
 | odd | intimidation | 5 | 7 | 7 |
@@ -103,14 +102,11 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | rustling | 5 | 7 | 7 |
 | odd | salvage | 5 | 7 | 7 |
 | odd | seed_spitting | 5 | 7 | 7 |
-| odd | self_awareness | 5 | 7 | 7 |
-| odd | shivering | 5 | 7 | 7 |
 | odd | skating | 5 | 7 | 7 |
 | odd | smuggling | 5 | 7 | 7 |
 | odd | snowball_fights | 5 | 7 | 7 |
 | odd | social | 5 | 7 | 7 |
 | odd | spellshock | 5 | 7 | 7 |
-| odd | spelunking | 5 | 7 | 7 |
 | odd | standing_still | 5 | 7 | 7 |
 | odd | stargazing | 5 | 7 | 7 |
 | odd | tax_evasion | 5 | 7 | 7 |
@@ -119,9 +115,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | under_pressure | 5 | 7 | 7 |
 | odd | undertaking | 5 | 7 | 7 |
 | odd | watchkeeping | 5 | 7 | 7 |
-| odd | werewolf | 15 | 21 | 21 |
 | odd | lich | 16 | 21 | 21 |
 | odd | vampire | 16 | 21 | 21 |
+| odd | werewolf | 16 | 21 | 21 |
 | odd | antivenom | 6 | 7 | 7 |
 | odd | bartering | 6 | 7 | 7 |
 | odd | bomb_squad | 6 | 7 | 7 |
@@ -134,14 +130,16 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | getting_ambushed | 6 | 7 | 7 |
 | odd | gliding | 6 | 7 | 7 |
 | odd | hydrology | 6 | 7 | 7 |
+| odd | improvised_armour | 6 | 7 | 7 |
 | odd | lockpicking | 6 | 7 | 7 |
 | odd | masonry | 6 | 7 | 7 |
 | odd | resilience | 6 | 7 | 7 |
 | odd | riding | 6 | 7 | 7 |
 | odd | rummaging | 6 | 7 | 7 |
 | odd | running_away | 6 | 7 | 7 |
+| odd | self_awareness | 6 | 7 | 7 |
 | odd | sneaking | 6 | 7 | 7 |
-| odd | sprinting | 6 | 7 | 7 |
+| odd | spelunking | 6 | 7 | 7 |
 | odd | swimming | 6 | 7 | 7 |
 | odd | trapfinding | 6 | 7 | 7 |
 | odd | vandalism | 6 | 7 | 7 |
@@ -149,6 +147,8 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bounty_hunting | 7 | 7 | 7 |
 | odd | emberskin | 7 | 7 | 7 |
 | odd | precision | 7 | 7 | 7 |
+| odd | shivering | 7 | 7 | 7 |
+| odd | sprinting | 7 | 7 | 7 |
 | odd | storm_chasing | 7 | 7 | 7 |
 | settle | fishing | 15 | 21 | 21 |
 | settle | foraging | 15 | 21 | 21 |
@@ -166,7 +166,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | super | socialite | 3 | 7 | 7 |
 | super | wayfarer | 3 | 7 | 7 |
 | super | naturalist | 4 | 7 | 7 |
-| super | survivor | 4 | 7 | 7 |
+| super | survivor | 5 | 7 | 7 |
 | super | architect | 6 | 7 | 7 |
 | super | artisan | 7 | 7 | 7 |
 | super | combat | 7 | 7 | 7 |

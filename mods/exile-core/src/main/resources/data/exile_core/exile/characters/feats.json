@@ -55,6 +55,20 @@
     "death_watch": {"verbs": ["death_watch"]},
     "sun_dial": {"verbs": ["sun_dial"]},
     "moon_calf": {"verbs": ["moon_calf"]},
-    "dismount_roll": {"verbs": ["dismount_roll"]}
+    "dismount_roll": {"verbs": ["dismount_roll"]},
+    "purr": {"verbs": ["purr"]},
+    "pig_caller": {"verbs": ["pig_caller"]},
+    "bleat": {"verbs": ["bleat"]},
+    "tongue_click": {"verbs": ["tongue_click"]},
+    "strider_friend": {"verbs": ["strider_friend"]},
+    "dolphin_friend": {"verbs": ["dolphin_friend"]},
+    "bee_beard": {"verbs": ["bee_beard"]},
+    "honey_hand": {"verbs": ["honey_hand"]},
+    "silk_hand": {"verbs": ["silk_hand"]},
+    "nest_finder": {"verbs": ["nest_finder"]},
+    "egg_finder": {"verbs": ["egg_finder"]},
+    "finder_s_eye": {"verbs": ["finder_s_eye"]},
+    "mason_s_ear": {"verbs": ["mason_s_ear"]},
+    "coal_finger": {"verbs": ["coal_finger"]}
   }
 }

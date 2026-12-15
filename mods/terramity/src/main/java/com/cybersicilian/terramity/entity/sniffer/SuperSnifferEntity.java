@@ -50,7 +50,12 @@ public class SuperSnifferEntity extends SnifferBoss {
 
     @Override
     protected void roll(LivingEntity target, double d) {
-        switch (1 + random.nextInt(7)) {
+        pick(1 + random.nextInt(7), target, d);
+    }
+
+    /** Move {@code n} of the table (1-based, upstream's order), if its range holds at {@code d}; the GameTest calls it. */
+    void pick(int n, LivingEntity target, double d) {
+        switch (n) {
             case 1 -> { if (d <= 8) stomp(); }
             case 2 -> { if (d <= 10) slam(); }
             case 3 -> { if (d >= 7) dash(); }

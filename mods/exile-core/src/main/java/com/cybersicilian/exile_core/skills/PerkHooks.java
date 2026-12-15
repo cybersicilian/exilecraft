@@ -46,6 +46,7 @@ public final class PerkHooks {
         BuilderPerks.init();          // Architect: String Line, Free Hand, Course by Course (#3461)
         FieldcraftPerks.init();       // Breakfall, Quiet Loose, Sound the Ford, Pace Count, Dibble, Ear to the Ground, Underhand, Walking Staff, Signal Fire, Weather Sign (#3461)
         HandlerPerks.init();          // Feed Bucket, Knee Halter, Check the Teeth, Laying On, Ring Test, Unpick, Cut Thong (#3461)
+        RoughLivingPerks.init();      // Take Your Pulse, Warm Up, Stamp Your Feet, Huddle, Straw Stuffing, Drop a Stone, Sleep Rough, Shake Dry (#3461)
         OddJobsWaveTenPerks.init();   // Skating, Snowball Fights, Stargazing, Tax Evasion, Teaching, Tidying, Trapfinding, Undertaking, Watchkeeping (100% of all 1,194 perks live!, #1821)
     }
 }

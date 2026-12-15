@@ -281,6 +281,11 @@ public final class Stamina {
     /** A source of swings that cost nothing (the fury flask, #97); each is asked on every melee swing. */
     public static void freeSwings(Predicate<ServerPlayer> when) { FREE_SWINGS.add(when); }
 
+    private static final List<Predicate<ServerPlayer>> FREE_SPRINTS = new CopyOnWriteArrayList<>();
+
+    /** A source of sprinting that costs nothing (Sprinting's Warm Up, #3461); each is asked on every sprinting tick. */
+    public static void freeSprints(Predicate<ServerPlayer> when) { FREE_SPRINTS.add(when); }
+
     private static void reset(Player player) {
         if (!(player instanceof ServerPlayer sp) || player instanceof FakePlayer) return;
         METERS.remove(player.getUUID());
@@ -302,7 +307,8 @@ public final class Stamina {
                     meter.lastSpend = now(player); // overreaching: no regen, and a leg pays instead of the bar
                     if (player.tickCount % 20 == 0) strain(player);
                 } else if ((player.isSwimming() || !ExileSkills.has(player, PACE_SETTER))
-                        && (player.isSwimming() || !com.cybersicilian.exile_core.skills.HornPerks.freeSprint(player))) {   // Charge Call
+                        && (player.isSwimming() || !com.cybersicilian.exile_core.skills.HornPerks.freeSprint(player))   // Charge Call
+                        && (player.isSwimming() || FREE_SPRINTS.stream().noneMatch(f -> f.test(player)))) {
                     spend(player, (player.isSwimming() ? SWIM_PER_SECOND
                             : SPRINT_PER_SECOND * (float) (1 - ExileSkills.bonus(player, "sprinting.stamina_spent_sprinting"))) / TICKS_PER_SECOND);
                 }
