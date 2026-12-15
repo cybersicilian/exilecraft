@@ -12,6 +12,9 @@ package com.cybersicilian.exile.rules.boss;
  * some flues are choked and it isn't guttering, it <b>stokes</b> every {@link #STOKE_PERIOD} ticks: a
  * {@link #STOKE_TELL}-tick tell aimed at one choked flue, then that flue blows open. A Regent with no flues (one
  * spawned from an egg, or on ground where none could stand) takes plain damage and never gutters.
+ *
+ * <p>The stoke's period and the gutter's length are the plan's by default; the fight sets its own as it goes
+ * ({@link #pace}: a stoke every 200 ticks once tapped, every 160 with a 60-tick gutter in the Overpour).
  */
 public final class Draught {
     public static final double ALL_OPEN_TAKEN = 0.35;
@@ -30,6 +33,9 @@ public final class Draught {
     private State state = State.DRAWING;
     private int stateTicks;
     private int stokeTimer;
+    private boolean stokeTold;
+    private int stokePeriod = STOKE_PERIOD;
+    private int gutterTicks = GUTTER_TICKS;
     private int flues;
     private int open;
 
@@ -43,6 +49,23 @@ public final class Draught {
 
     public int open() {
         return open;
+    }
+
+    /**
+     * Sets how often it stokes and how long it gutters, from now on (each at least its tell's length and a tick). A
+     * stoke already counted past the new period comes at once, its tell first.
+     */
+    public void pace(int stokeEvery, int gutterFor) {
+        stokePeriod = Math.max(STOKE_TELL + 1, stokeEvery);
+        gutterTicks = Math.max(1, gutterFor);
+    }
+
+    public int stokePeriod() {
+        return stokePeriod;
+    }
+
+    public int gutterTicks() {
+        return gutterTicks;
     }
 
     /** The damage share it takes now. */
@@ -92,24 +115,29 @@ public final class Draught {
         switch (state) {
             case DRAWING -> {
                 if (open == 0) {
+                    stokeTold = false;
                     enter(State.GUTTERING);
                     return Event.GUTTER;
                 }
                 if (open < flues) {
                     stokeTimer++;
-                    if (stokeTimer == STOKE_PERIOD - STOKE_TELL) {
+                    if (!stokeTold && stokeTimer >= stokePeriod - STOKE_TELL) {
+                        stokeTold = true; // told once, and always STOKE_TELL ticks before it, whatever the pace became
+                        stokeTimer = stokePeriod - STOKE_TELL;
                         return Event.STOKE_TELL;
                     }
-                    if (stokeTimer >= STOKE_PERIOD) {
+                    if (stokeTimer >= stokePeriod) {
                         stokeTimer = 0;
+                        stokeTold = false;
                         return Event.STOKE;
                     }
                 } else {
                     stokeTimer = 0;
+                    stokeTold = false;
                 }
             }
             case GUTTERING -> {
-                if (stateTicks >= GUTTER_TICKS) {
+                if (stateTicks >= gutterTicks) {
                     enter(State.BACKDRAFT);
                     return Event.BACKDRAFT_TELL;
                 }
@@ -118,6 +146,7 @@ public final class Draught {
                 if (stateTicks >= BACKDRAFT_TELL) {
                     enter(State.DRAWING);
                     stokeTimer = 0;
+                    stokeTold = false;
                     return Event.BACKDRAFT;
                 }
             }

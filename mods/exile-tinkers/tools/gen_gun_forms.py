@@ -100,6 +100,35 @@ RELICS = [
      "A muzzle whose rounds throw the target back twice as far",
      "Make it fall farther.",
      [("always", "knockback", "multiply", 2.0)]),
+    # The Ooze Regent's verb is going inside (#3138): its rounds do, and come out the far side.
+    ("gape", "barrel", "exile_frontier:ooze_regent", "Gape %s",
+     "Rounds go in and out the far side: they pass through two; slower rounds",
+     "Strike it from within.",
+     [("always", "piercing", "add", 2), ("always", "bullet_speed", "multiply", 0.8)]),
+    # Kaplan is felled stroke on stroke (#3133). Double damage to what holds is Bellwood's Unpinning, so the relic
+    # takes the felling's rhythm, not a second copy of that verb.
+    ("fellshot", "barrel", "exile_frontier:kaplan", "Fellshot %s",
+     "Keep cutting: steady fire bites deeper and goes through one; kicks harder",
+     "Cut what holds him.",
+     [("sustained", "damage", "multiply", 1.6), ("sustained", "piercing", "add", 1),
+      ("always", "recoil", "multiply", 1.3)]),
+    # Vohr Ym Terat's verb is moving the light round her (#2069): the gun wants its bearer moving too.
+    ("footlight", "lock", "exile_frontier:vohr_ym_terat", "Footlight %s",
+     "Fired on the run it hits harder and holds true",
+     "Move the light.",
+     [("running", "damage", "multiply", 1.4), ("running", "spread", "multiply", 0.6)]),
+    # The Mossback is led into the piers while it ploughs (#3096): dug in, its rounds plough on through.
+    ("ploughshare", "barrel", "exile_frontier:mossback_engine", "Ploughshare %s",
+     "Braced, rounds plough through two and shove hard; slower to fire",
+     "Lead it into the pier.",
+     [("braced", "piercing", "add", 2), ("braced", "knockback", "add", 1.0),
+      ("always", "fire_rate", "multiply", 0.85)]),
+    # The Thrummother's dance is a count (#3093): the round you counted down to is the one that lands.
+    ("tally", "stock", "exile_frontier:thrummother", "Tally %s",
+     "The last round of each load hits far harder and shoves; quicker to reload",
+     "Count the buzzes.",
+     [("last_round", "damage", "multiply", 2.2), ("last_round", "knockback", "add", 1.0),
+      ("always", "reload", "multiply", 0.85)]),
 ]
 
 SALVAGE_MATERIALS = ["tconstruct:iron", "tconstruct:copper", "tconstruct:bronze", "tconstruct:steel",

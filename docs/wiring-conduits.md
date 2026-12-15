@@ -102,7 +102,8 @@ join. Laying, the wrench, the cutters, facades and the reveal work as for energy
   tile beside an energy wire trips it as any redstone does (the breaker rule).
 - `SignalWireGameTest`: a lever, a 20-tile run and an iron door; an off side ignores the lever; signal and energy
   wires never join. Uncompiled and not yet run (Ian's build).
-- Art: the signal wires borrow the energy wires' item icons and strands for now (#3387 tracks their own look).
+- Art: the signal wires have their own item icons, and a signal tile's strands are drawn a pixel thinner than an
+  energy tile's (2 px square, `WireBundleModel`; #3387).
 - Next slices: S3 logic gates and gate lamps (#3408, below), S4 the `hook` rows and removing dust, repeaters, comparators and
   observers (#2498).
 

@@ -15,8 +15,10 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
  * the player house (#2313). The court step also reads ABDUCT (target a person: an heir, a child of a titled person of
  * an NPC house who holds nothing, taken to be raised in the house, for a claim on a parent's title or a hot grudge)
  * and EXPOSE (target a plot on the house that has signed: the sign followed up brings it to light, #2315). A player
- * house with no order this season does nothing in those steps.
+ * house with no order this season does nothing in those steps. The relations step reads TREAT (target a
+ * bordering realm's top holding id): the house asks that realm for a trade pact, which it takes at fair standing
+ * (#1916).
  */
 public record PlayerOrder(HouseId house, Kind kind, int target) {
-    public enum Kind { GRANT, REFUSE, MARRY, DECLARE, HOLD_PEACE, FABRICATE, SCHEME, STEAL, SWEAR, ACCEPT, ABDUCT, EXPOSE }
+    public enum Kind { GRANT, REFUSE, MARRY, DECLARE, HOLD_PEACE, FABRICATE, SCHEME, STEAL, SWEAR, ACCEPT, ABDUCT, EXPOSE, TREAT }
 }

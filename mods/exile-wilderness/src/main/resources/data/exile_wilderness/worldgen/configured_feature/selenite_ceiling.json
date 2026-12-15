@@ -28,7 +28,7 @@
               "provider": {
                 "type": "minecraft:simple_state_provider",
                 "state": {
-                  "Name": "minecraft:calcite"
+                  "Name": "exile_wilderness:selenite_crystal"
                 }
               }
             }

@@ -152,6 +152,12 @@ public class KnapSurfaceBlockEntity extends BlockEntity implements ScenePose {
     /** Strikes the chip at (x, y) with a stone; true when the stone hit stone (and so wears, {@link HammerWear}). */
     boolean strike(ServerPlayer player, int x, int y) {
         ServerLevel server = (ServerLevel) level;
+        // A doped shard (the shard bath, #1123) can't be cut before its school's act.
+        if (!player.isCreative() && com.cybersicilian.exile_core.chemistry.ShardBath.school(source)
+                .filter(school -> school.openAct() > com.cybersicilian.exile_core.progress.Acts.of(player)).isPresent()) {
+            Cue.no(player, worldPosition, Why.UNSKILLED);
+            return false;
+        }
         List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         KnapTable.Pattern chosen = pattern == null ? null : KnapTable.pattern(pattern);
         if (chosen == null || !chosen.accepts(material, Medium.STONE)) {
@@ -205,6 +211,11 @@ public class KnapSurfaceBlockEntity extends BlockEntity implements ScenePose {
                 if (!head.isEmpty()) {
                     // graded by its nicks, as a whittled piece is ("Plain, knapped by Ian")
                     Medium.STONE.stamp(player, head, material, KnapGrid.nicks(strike.chips(), chosen.mask()), true);
+                    // a crystal cut from a doped shard keeps its element and school, and the cut pays Arcana (#1123)
+                    if (com.cybersicilian.exile_core.chemistry.ShardBath.carry(source, head)) {
+                        com.cybersicilian.exile_core.data.ActXpTable.award(player,
+                                com.cybersicilian.exile_core.chemistry.ShardBath.CUT, null, 0);
+                    }
                     com.cybersicilian.exile_core.hints.ExileHints.acquiredHint(player, head);
                     if (!player.getInventory().add(head)) {
                         player.drop(head, false);

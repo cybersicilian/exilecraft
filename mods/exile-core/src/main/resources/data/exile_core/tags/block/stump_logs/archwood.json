@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ars_nouveau:stripped_archwood_log",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:stripped_archwood_wood",
+      "required": false
+    }
+  ]
+}

@@ -17,6 +17,8 @@ lineage, for the bestiary's tree. Usage:
 
   python3 tools/bestiary/gen_systema.py              write the JSON
   python3 tools/bestiary/gen_systema.py --check      exit 1 if the JSON is stale
+  python3 tools/bestiary/held.py                     the pages held until their creatures exist: a held creature
+                                                     keeps its row in species.csv, and no name is written for it
   python3 tools/bestiary/gen_systema.py --coverage pack-run/server/mods [more dirs or jars] [--log latest.log]
                                                      list creatures in those jars that have no name: every
                                                      entity with a spawn egg, plus (with --log, a pack boot's
@@ -34,6 +36,8 @@ import sys
 import zipfile
 from collections import defaultdict
 from pathlib import Path
+
+import held
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -162,7 +166,21 @@ def load_peoples(genera):
     return peoples, problems
 
 
+def shipped(species):
+    """The names that ship: every creature's but those whose page is held (held.py), forms and all."""
+    kept = held.entities()
+    out = defaultdict(dict)
+    with open(HERE / "species.csv", newline="") as f:
+        gone = {r["entity"] + s for r in csv.DictReader(f) if r["entity"] in kept for s in [""] + (r["forms"] or "").split()}
+    for ns, names in species.items():
+        for p, t in names.items():
+            if f"{ns}:{p}" not in gone:
+                out[ns][p] = t
+    return out
+
+
 def render(genera, species, flora=None, peoples=None):
+    species = shipped(species)
     files = {OUT / "genera.json": dict(sorted(genera.items()))}
     for ns, names in species.items():
         files[OUT / "species" / f"{ns}.json"] = dict(sorted(names.items()))
@@ -229,7 +247,9 @@ def living_in(logs):
 def ledger_gaps(species):
     """What --check fails on, so a newly pinned mod's creatures can't go without (Ice and Fire's did, 2026-12-07):
     every creature a ledger keeps (a mob:, boss or miniboss row not cut or hidden) has a name and a page, or a named
-    kin's page; every page has a name. Rows for our own mods' creatures that are not registered yet are skipped."""
+    kin's page; every page has a name. Rows for our own mods' creatures that are not registered yet are skipped,
+    and so are creatures whose page is held (held.py: Ian, 2026-12-13, pages wait until the creatures exist)."""
+    waiting = held.entities()
     named = {f"{ns}:{p}": t for ns, names in species.items() for p, t in names.items()}
     ours, our_ns = set(), set()
     for lang in ROOT.glob("mods/*/src/main/resources/assets/*/lang/en_us.json"):
@@ -247,6 +267,15 @@ def ledger_gaps(species):
             continue
     paged = {named.get(e) for e in pages}
     gaps = [f"bestiary page {e} has no name in species.csv" for e in sorted(pages - named.keys())]
+    gaps += held.problems()
+    # Ian, 2026-12-13 (#3457): a page ships only once its creature exists. For our own mods that means a registered
+    # entity type, read here as its entity.<namespace>.<path> lang line; a page ahead of its creature is held.
+    # (our_ns is wider: we ship lang lines for other mods' creatures too, so only a mod's own namespace counts here)
+    own = {d.name.replace("-", "_") for d in (ROOT / "mods").iterdir() if d.is_dir()} & our_ns
+    gaps += [f"bestiary page {e} names an entity that is not registered: hold it (tools/bestiary/held.py hold {e})"
+             for e in sorted(pages) if e.split(":")[0] in own and e not in ours]
+    gaps += [f"held page {e} names a registered entity: release it (tools/bestiary/held.py release {e})"
+             for e in sorted(waiting & ours)]
     for ledger in sorted(LEDGERS.glob("*.csv")):
         with open(ledger, newline="") as f:
             for r in csv.DictReader(f):
@@ -255,7 +284,7 @@ def ledger_gaps(species):
                         or r.get("kind") not in ("mob", "boss", "miniboss")):
                     continue
                 e = item[len("mob:"):]
-                if e in NOT_MOBS or (e.split(":")[0] in our_ns and e not in ours):
+                if e in NOT_MOBS or e in waiting or (e.split(":")[0] in our_ns and e not in ours):
                     continue
                 if e not in named:
                     gaps.append(f"{e} ({ledger.name}) has no name in species.csv")

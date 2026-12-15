@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.util.List;
 import java.util.UUID;
@@ -28,16 +29,36 @@ public final class InvasionTollGameTest {
      * One alarm bell, however often rung, doesn't call it; three village bells together do. Past the file's fifth wave
      * the fifth comes again a step bigger, and the toll rung again makes the wave on the field the last.
      */
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "exile_legends_long_toll")
     public static void aLoudTollCallsTheLongTollAndItsWavesClimb(GameTestHelper helper) {
+        // The muster stands 48 blocks out and needs ticking ground there; the one invasion a server holds is shared, so
+        // this runs in a batch of its own.
+        int reach = InvasionSpawner.MUSTER + 16;
+        BlockPos middle = new BlockPos(1, 2, 1);
+        Arena.whenLoaded(helper, middle.offset(-reach, -2, -reach), middle.offset(reach, 2, reach), () -> {
+            ServerLevel level = helper.getLevel();
+            long day = level.getDayTime();
+            InvasionData data = InvasionData.get(level.getServer());
+            try {
+                toll(helper);
+            } finally {
+                if (data.active != null) {
+                    for (UUID u : List.copyOf(data.active.alive.keySet())) {
+                        Entity e = level.getEntity(u);
+                        if (e != null) e.discard();
+                    }
+                }
+                data.active = null;
+                level.setDayTime(day);
+            }
+        });
+    }
+
+    private static void toll(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         InvasionDefinition def = InvasionDefinitions.INSTANCE.get(TOLL)
                 .orElseThrow(() -> new GameTestAssertException("the Long Toll should load from data"));
         BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
-        int radius = InvasionSpawner.MUSTER + 16;
-        for (int dx = -radius; dx <= radius; dx += 16) {
-            for (int dz = -radius; dz <= radius; dz += 16) level.setChunkForced((center.getX() + dx) >> 4, (center.getZ() + dz) >> 4, true);
-        }
         level.setDayTime(18000);
         SettlementData towns = SettlementData.get(level.getServer());
         towns.setFlag(def.unlock());
@@ -53,26 +74,30 @@ public final class InvasionTollGameTest {
         if (data.active == null || !TOLL.equals(data.active.id)) helper.fail("three bells together should call the Long Toll");
         InvasionData.Active a = data.active;
         a.wavesSent = def.waves().size();
+        int players = Math.max(1, InvasionManager.watchers(level, center).size());
+        int steps = a.steps;
         InvasionManager.sendWave(level, a, def, center, level.getGameTime());
         int sent = 0;
         for (UUID u : a.alive.keySet()) {
             Entity e = level.getEntity(u);
             if (e != null && e.getType() == EntityType.VINDICATOR && a.alive.get(u).wave == def.waves().size()) sent++;
         }
+        // A wave is scaled for the players watching it (InvasionPlan.count), and other tests' players may stand in range.
         int expected = def.wave(def.waves().size()).groups().stream()
                 .filter(g -> g.entity().equals("minecraft:vindicator")).mapToInt(InvasionDefinition.Group::count).sum();
-        if (expected <= 4 || sent != expected) helper.fail("wave six should bring the fifth's vindicators a step up: " + sent + " of " + expected);
+        int scaled = def.wave(def.waves().size()).groups().stream()
+                .filter(g -> g.entity().equals("minecraft:vindicator"))
+                .mapToInt(g -> InvasionRecord.grown(InvasionPlan.count(g.count(), players), steps)).sum();
+        if (expected <= 4 || sent != scaled) {
+            helper.fail("wave six should bring the fifth's vindicators a step up: " + sent + " of " + scaled + " with " + players + " watching");
+        }
         if (a.stopAt >= 0) helper.fail("not stopped yet");
         InvasionToll.heard(level, center.east(3), BELL, 2.0);
         InvasionToll.heard(level, center.west(3), BELL, 2.0);
         InvasionToll.heard(level, center.south(3), BELL, 2.0);
         if (a.stopAt != a.wavesSent) helper.fail("the last toll should make the wave on the field the last");
         if (InvasionPlan.lastWave(def.waveCount(), a.stopAt) != def.waves().size() + 1) helper.fail("six waves in all");
-        for (UUID u : List.copyOf(a.alive.keySet())) {
-            Entity e = level.getEntity(u);
-            if (e != null) e.discard();
-        }
-        data.active = null;
+        SettlementData.get(level.getServer()).forget(a.town);
         helper.succeed();
     }
 }

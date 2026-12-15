@@ -59,6 +59,15 @@
         "any": false
       }
     },
+    "after:exile_frontier:warden/tuning_bell": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/tuning_bell"
+        ],
+        "any": false
+      }
+    },
     "after:exile_frontier:warden/soundproof": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -165,6 +174,9 @@
     ],
     [
       "after:exile_frontier:warden/echo_shards"
+    ],
+    [
+      "after:exile_frontier:warden/tuning_bell"
     ],
     [
       "after:exile_frontier:warden/soundproof"

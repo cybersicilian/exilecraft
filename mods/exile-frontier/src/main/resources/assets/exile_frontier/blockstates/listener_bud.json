@@ -1,0 +1,8 @@
+{
+  "_comment": "Stand-in: vanilla's active sculk sensor until the bud's own model (docs/bosses/09-warden.md, Adds).",
+  "variants": {
+    "": {
+      "model": "minecraft:block/sculk_sensor_active"
+    }
+  }
+}

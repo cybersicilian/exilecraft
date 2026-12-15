@@ -193,6 +193,13 @@
         {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 3], "say": "Strike it with a hammer: it forms."}
       ]
     },
+    "frame_machine_shop": {
+      "family": "frames", "title": "Machine Shop", "components": ["exile_core:drawing_bench", "exile_core:bench_vise"], "plate": 7, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:copper_block", "at": [3, 1, 2]}, {"id": "exile_core:bench_vise", "at": [1, 1, 3]}, {"id": "exile_core:bench_vise", "at": [2, 1, 3]}, {"id": "exile_core:drawing_bench", "at": [3, 1, 3]}, {"id": "minecraft:barrel", "at": [4, 1, 3]}, {"id": "minecraft:barrel", "at": [5, 1, 3]}, {"id": "minecraft:polished_andesite", "at": [1, 1, 4]}, {"id": "minecraft:polished_andesite", "at": [2, 1, 4]}, {"id": "minecraft:polished_andesite", "at": [3, 1, 4]}, {"id": "minecraft:polished_andesite", "at": [4, 1, 4]}, {"id": "minecraft:polished_andesite", "at": [5, 1, 4]}], "item": "minecraft:polished_andesite", "focus": [3, 1, 3]},
+        {"item": "minecraft:flint", "smoke": true, "focus": [3, 1, 3], "say": "Strike it with a hammer: it forms."}
+      ]
+    },
     "frame_milking_parlour": {
       "family": "frames", "title": "Milking Parlour", "components": ["animal_feeding_trough:feeding_trough"], "plate": 9, "ground": ["minecraft:stone_bricks"], "requires": "animal_feeding_trough",
       "beats": [

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.parts.BodyTurn;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedMob;
@@ -247,8 +248,9 @@ public class SplinterlingEntity extends PartedMob implements GeoEntity, BodyTurn
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "move", 3, state -> state.setAndContinue(state.isMoving() ? WALK : IDLE)));
-        controllers.add(new AnimationController<>(this, "action", 0, state -> PlayState.STOP)
-                .triggerableAnim("bite", RawAnimation.begin().thenPlay("animation.splinterling.bite")));
+        // The snap's chime and slivers: boss_drafts/splinterling.effects.json (#1992).
+        controllers.add(BossFx.on(new AnimationController<>(this, "action", 0, state -> PlayState.STOP)
+                .triggerableAnim("bite", RawAnimation.begin().thenPlay("animation.splinterling.bite"))));
     }
 
     @Override

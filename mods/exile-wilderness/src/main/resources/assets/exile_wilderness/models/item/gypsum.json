@@ -1,0 +1,7 @@
+{
+  "_comment": "Placeholder icon (#3383): bone meal's until gypsum is drawn (docs/sprite-style.md).",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_wilderness:item/gypsum"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "exile_core:block/silver_lantern"
+    },
+    "hanging=true": {
+      "model": "exile_core:block/silver_lantern_hanging"
+    }
+  }
+}

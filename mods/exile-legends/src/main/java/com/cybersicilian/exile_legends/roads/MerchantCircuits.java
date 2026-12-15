@@ -54,10 +54,17 @@ final class MerchantCircuits {
     private MerchantCircuits() {
     }
 
+    /**
+     * Vanilla's wandering trader and its llamas never join: the circuit merchants replace them. A deep camp's trader
+     * ({@link DeepCamps#MARK}, #1181) is the pack's own, though it wears the wandering trader's body, and stays: turned
+     * away with the rest, no camp ever had its trader ({@code DeepCamps.camp} returned null, 2026-12-14).
+     */
     static void onJoin(EntityJoinLevelEvent event) {
         if (!replaceWanderingTraders || event.getLevel().isClientSide()) return;
         EntityType<?> type = event.getEntity().getType();
-        if (type == EntityType.WANDERING_TRADER || type == EntityType.TRADER_LLAMA) event.setCanceled(true);
+        if (type != EntityType.WANDERING_TRADER && type != EntityType.TRADER_LLAMA) return;
+        if (event.getEntity().getPersistentData().hasUUID(DeepCamps.MARK)) return;
+        event.setCanceled(true);
     }
 
     static Optional<Merchant> merchant(RoadsData data, @Nullable UUID id) {

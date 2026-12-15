@@ -101,6 +101,7 @@ public final class MossbackGameTest {
         Shrine shrine = Shrine.open(helper, Blocks.STONE_BRICKS.defaultBlockState());
         helper.startSequence()
                 .thenExecute(() -> {
+                    shrine.layLane();
                     shrine.sowLane();
                     helper.assertTrue(shrine.vinesInLane() > 0, "no vine was sown in the lane");
                     shrine.burrow();
@@ -112,6 +113,48 @@ public final class MossbackGameTest {
     }
 
     /** The test's arena: the Engine on the floor facing +z, a three-high column {@link #AHEAD} blocks in front. */
+    /**
+     * Its legs are limbs (#3096): two off and it still stands, slowed; the third puts it on its belly
+     * ({@link MossbackRig#grounded}), slower still; a reset would grow them back ({@code Limbs.regrow}).
+     */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "mossback_legs")
+    public static void threeLegsGroundIt(GameTestHelper helper) {
+        Shrine shrine = Shrine.open(helper, Blocks.AIR.defaultBlockState());
+        helper.startSequence()
+                .thenExecute(() -> {
+                    MossbackEngineEntity engine = shrine.engine();
+                    engine.wakeForTest();
+                    helper.assertTrue(MossbackRig.LIMBS.loss("leg_l2") != null, "its legs are not declared limbs");
+                    engine.parts().shatter("leg_l2", true);
+                    engine.parts().shatter("leg_l3", true);
+                    helper.assertFalse(engine.grounded(), "two legs put it on its belly");
+                    helper.assertTrue(Math.abs(MossbackRig.LIMBS.slow(engine.parts()) - 2 * MossbackRig.LEG_SLOW) < 1.0E-4F,
+                            "two lost legs did not slow it by two shares");
+                    engine.parts().shatter("leg_r4", true);
+                    helper.assertTrue(engine.grounded(), "three legs gone and it still stands");
+                    MossbackRig.LIMBS.regrow(engine, engine.parts());
+                    helper.assertFalse(engine.grounded(), "its legs did not grow back");
+                })
+                .thenSucceed();
+    }
+
+    /** Rolled is listed, and it rolls nobody from under the floor (#3096). */
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "mossback_rolled")
+    public static void noRollWhileItBurrows(GameTestHelper helper) {
+        Shrine shrine = Shrine.open(helper, Blocks.AIR.defaultBlockState());
+        helper.startSequence()
+                .thenExecute(() -> {
+                    helper.assertTrue(shrine.engine().finisher().spec() == MossbackFinisher.SPEC, "Rolled is not its finisher");
+                    shrine.engine().wakeForTest();
+                })
+                .thenIdle(2)
+                .thenExecute(() -> helper.assertTrue(shrine.engine().canFinish(), "standing awake, it may not roll"))
+                .thenExecute(shrine::burrow)
+                .thenWaitUntil(() -> helper.assertTrue(shrine.engine().burrow().buried(), "it never went under"))
+                .thenExecute(() -> helper.assertFalse(shrine.engine().canFinish(), "it may roll someone from under the floor"))
+                .thenSucceed();
+    }
+
     private record Shrine(GameTestHelper helper, ServerLevel level, AABB around, BlockPos floor, BlockPos pier) {
         static Shrine open(GameTestHelper helper, BlockState column) {
             ServerLevel level = helper.getLevel();
@@ -159,6 +202,29 @@ public final class MossbackGameTest {
 
         boolean pierStands() {
             return level.getBlockState(pier.above()).is(MossbackBurrow.FOOTINGS);
+        }
+
+        /**
+         * Stone under the lane, at the height the Engine stands. The GameTest world's own ground is a block lower (the
+         * Engine itself stands on the test's structure block), so with nothing laid a vine took root a block under the
+         * lane the test reads, and none was counted.
+         */
+        void layLane() {
+            List<BlockPos> laid = new java.util.ArrayList<>();
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int z = 3; z < AHEAD; z++) {
+                    BlockPos at = floor.offset(dx, -1, z);
+                    if (!level.getBlockState(at).isAir()) continue;
+                    level.setBlock(at, Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+                    laid.add(at.immutable());
+                }
+            }
+            TestEnd.then(helper, () -> {
+                for (BlockPos at : laid) {
+                    level.setBlock(at.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            });
         }
 
         void sowLane() {

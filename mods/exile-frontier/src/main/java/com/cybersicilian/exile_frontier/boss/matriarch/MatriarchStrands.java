@@ -29,6 +29,11 @@ import net.minecraft.world.phys.Vec3;
  *   tries a fight): her spinnerets aim at a wall point that sparkles for {@link #RESTRING_TELL} ticks, then a new strand
  *   fires across the widest gap in her web with two fresh pegs. {@link #RESTRING_FAIL} of her health dealt in the
  *   window fails it: the line snaps at her spinnerets. A failed try is spent all the same.</li>
+ *   <li><b>Harp run</b> (phase three, Dissonant; on her web, {@link #HARP_EVERY} ticks apart): every standing strand
+ *   plucks in turn, from the one she hangs on round the web, {@link #HARP_GAP} ticks apart. Each lights
+ *   {@link #HARP_LEAD} ticks before it falls, with a note of its own, a step higher than the last, so the order they
+ *   light in is the order they fall in. Stand where a curtain has already fallen. The web plays itself once she has
+ *   struck it up: she is free to move and fight through the run, and a strand snapped before its turn never falls.</li>
  * </ul>
  */
 final class MatriarchStrands {
@@ -42,8 +47,15 @@ final class MatriarchStrands {
     /** The restring: its tell (the clip fires at 2.04 s), under how many strands she tries it, how often, and what fails it. */
     static final int RESTRING_TELL = 40, RESTRING_UNDER = 4, RESTRINGS = 2;
     static final float RESTRING_FAIL = 0.05F;
+    /** The harp run: how long a strand is lit before it falls, the gap between two falling, and between two runs. */
+    static final int HARP_LEAD = 40, HARP_GAP = 12, HARP_EVERY = 400;
+
+    /** One strand of a harp run: lit from {@code lit}, falling at {@code falls} (her tick count), its floor shadow. */
+    private record Note(int strand, int lit, int falls, List<Vec3> shadow, float pitch) {}
 
     private final SplinterMatriarchEntity her;
+    private final List<Note> harp = new ArrayList<>();
+    private long harpAt;
 
     MatriarchStrands(SplinterMatriarchEntity her) {
         this.her = her;
@@ -73,14 +85,7 @@ final class MatriarchStrands {
         her.act(Act.PLUCK);
         level.playSound(null, her.getX(), her.getY(), her.getZ(), SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.HOSTILE, 3.0F, 0.8F);
         GroundTell curtain = (l, progress) -> {
-            double reach = progress * s.length();
-            for (double d = 0; d <= s.length(); d += 0.75) { // the strand lights from her end outward
-                if (Math.abs(d - from) > reach) continue;
-                Vec3 p = s.at(d);
-                l.sendParticles(FX.get("glint"), p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
-                if (((int) (d / 0.75)) % 2 == 0) l.sendParticles(FX.get("glitter"), p.x, p.y - 0.3, p.z, 0, 0.0, -1.0, 0.0, 0.25);
-            }
-            for (Vec3 p : shadow) l.sendParticles(FX.get("glitter"), p.x, p.y + 0.1, p.z, 1, PLUCK_HALF * 0.4, 0.0, PLUCK_HALF * 0.4, 0.0);
+            light(l, s, shadow, from, progress);
             if (Math.round(progress * 10) % 3 == 0) { // the strand's note bends up
                 Vec3 mid = s.at(from);
                 l.playSound(null, mid.x, mid.y, mid.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F,
@@ -91,6 +96,83 @@ final class MatriarchStrands {
             if (her.mode() == Mode.RIDE && web.whole(i)) rain(level, s, shadow);
         });
         return true;
+    }
+
+    /** A strand's tell: it glows from {@code from} along it outward, and a sheet of glittering dust falls to its shadow. */
+    private static void light(ServerLevel l, MatriarchWeb.Strand s, List<Vec3> shadow, double from, double progress) {
+        double reach = progress * s.length();
+        for (double d = 0; d <= s.length(); d += 0.75) { // the strand lights from her end outward
+            if (Math.abs(d - from) > reach) continue;
+            Vec3 p = s.at(d);
+            l.sendParticles(FX.get("glint"), p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
+            if (((int) (d / 0.75)) % 2 == 0) l.sendParticles(FX.get("glitter"), p.x, p.y - 0.3, p.z, 0, 0.0, -1.0, 0.0, 0.25);
+        }
+        for (Vec3 p : shadow) l.sendParticles(FX.get("glitter"), p.x, p.y + 0.1, p.z, 1, PLUCK_HALF * 0.4, 0.0, PLUCK_HALF * 0.4, 0.0);
+    }
+
+    // ---- the harp run (phase three) ----
+
+    /**
+     * Strikes up a harp run when one is due: every standing strand, from hers round the web, lights and falls in turn.
+     * Only from her web, with two strands or more standing, and only when the director lets the first curtain in.
+     */
+    boolean harp(long now) {
+        MatriarchWeb web = her.web();
+        if (her.phase() < 3 || now < harpAt || her.mode() != Mode.RIDE || !harp.isEmpty() || web.standing() < 2
+                || !(her.level() instanceof ServerLevel level) || !her.director().admit(null, now, HARP_LEAD)) {
+            return false;
+        }
+        harpAt = now + HARP_EVERY;
+        int first = Math.max(0, her.strandHeld());
+        int k = 0;
+        for (int n = 0; n < web.size(); n++) {
+            int i = (first + n) % web.size();
+            if (!web.whole(i)) continue;
+            int lit = her.tickCount + HARP_GAP * k;
+            harp.add(new Note(i, lit, lit + HARP_LEAD, shadow(level, web.strand(i)), 0.6F + 0.12F * k));
+            k++;
+        }
+        her.act(Act.PLUCK);
+        level.playSound(null, her.getX(), her.getY(), her.getZ(), SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.HOSTILE, 3.0F, 0.5F);
+        return true;
+    }
+
+    /** Whether a harp run is playing. */
+    boolean harping() {
+        return !harp.isEmpty();
+    }
+
+    /** Server, every tick: the run's strands light on their turn, sound their notes and fall. */
+    void tick(ServerLevel level) {
+        if (harp.isEmpty()) return;
+        MatriarchWeb web = her.web();
+        for (int n = harp.size() - 1; n >= 0; n--) {
+            Note note = harp.get(n);
+            if (note.strand() >= web.size() || !web.whole(note.strand())) { // snapped before its turn: it never falls
+                harp.remove(n);
+                continue;
+            }
+            int t = her.tickCount - note.lit();
+            if (t < 0) continue;
+            MatriarchWeb.Strand s = web.strand(note.strand());
+            if (t == 0) {
+                Vec3 mid = s.at(s.lowLength());
+                level.playSound(null, mid.x, mid.y, mid.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.HOSTILE, 3.0F, note.pitch());
+                level.playSound(null, mid.x, mid.y, mid.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F, note.pitch());
+            }
+            if (her.tickCount >= note.falls()) {
+                rain(level, s, note.shadow());
+                harp.remove(n);
+            } else if (t % 3 == 0) {
+                light(level, s, note.shadow(), s.lowLength(), (double) t / HARP_LEAD); // from the knot outward, both ways
+            }
+        }
+    }
+
+    /** The run stops where it is (her reset, her death): nothing more falls. */
+    void clear() {
+        harp.clear();
+        harpAt = 0;
     }
 
     /** Shards rain down the strand's shadow: everyone on the top floor under it, within its width, is struck. */

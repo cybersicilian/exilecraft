@@ -1,8 +1,195 @@
 {
-  "variants": {
-    "facing=north": {"model": "exile_core:block/bound_chest"},
-    "facing=east": {"model": "exile_core:block/bound_chest", "y": 90},
-    "facing=south": {"model": "exile_core:block/bound_chest", "y": 180},
-    "facing=west": {"model": "exile_core:block/bound_chest", "y": 270}
-  }
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "grade": "0"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "grade": "0"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "grade": "0"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "grade": "0"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "grade": "2"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "grade": "2"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "grade": "2"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "grade": "2"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "grade": "3"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "grade": "3"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "grade": "3"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "grade": "3"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "grade": "4"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "grade": "4"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "grade": "4"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "grade": "4"
+      },
+      "apply": {
+        "model": "exile_core:block/bound_chest_fit_g4",
+        "y": 270
+      }
+    }
+  ]
 }

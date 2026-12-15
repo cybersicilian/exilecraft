@@ -52,11 +52,13 @@ public final class RealmLore {
     /** Jev's questions per world: one per figure, the first figures in id order (the oldest houses' heads). */
     private static final int JEV_CALLS = 48;
     private static final Duration WAIT = Duration.ofSeconds(8);
+    /** How long one written sentence is waited for, and how long the whole fleshing may spend asking for them. */
+    private static final Duration WRITER_WAIT = Duration.ofMinutes(5), WRITER_RUN = Duration.ofMinutes(20);
 
     private RealmLore() {}
 
     /** A Chronicle entry made of a story fact: its kind, when, where, and its words. */
-    private record Line(String kind, long dated, int x, int z, String line, String rumour, String place) {
+    private record Line(String kind, long dated, int x, int z, String line, String rumour, String place, String about) {
     }
 
     private record Told(Fleshed facts, List<Line> lines, Map<Integer, String> talk) {
@@ -84,9 +86,15 @@ public final class RealmLore {
         Peoples names = PeopleNames.peoples();
         Fleshing.Namer namer = (people, sex, s) -> names.person(naming.getOrDefault(people.v(), people.v()), sex, new SplittableRandom(s));
         Picks picks = Picks.judged(ExileServices.judge(), Picks.seeded(seed), JEV_CALLS, WAIT);
+        Optional<java.util.function.Consumer<String>> bible = com.cybersicilian.exile_core.ai.AiSetup.bibleKeeper(server);
         CompletableFuture.supplyAsync(() -> {
             com.cybersicilian.exile_legends.delve.DelvePlans.keep(server, w, n, survey, spec, ages);   // every delve, kept with the world (#2344)
-            Fleshed f = Fleshing.run(w, seed, picks, namer, Fleshing.Writer.NONE);
+            bible.ifPresent(k -> RealmBible.keep(k, w, n, spec, ages));   // the writer's cached prefix, before it writes (#3464)
+            // The writer's sentence for each story the Chronicle tells (#1656); off, it is Writer.NONE in effect.
+            Fleshing.Writer writer = com.cybersicilian.exile.rules.ai.WrittenFacts.writer(
+                    (sheet, brief, template) -> ExileServices.ai().write(sheet, brief, template),
+                    slot -> FactText.name(slot, n), WRITER_WAIT, WRITER_RUN, System::currentTimeMillis);
+            Fleshed f = Fleshing.run(w, seed, picks, namer, writer);
             return told(f, w, n, ages, survey);
         }).whenComplete((told, ex) -> {
             if (ex != null) ExileLegends.LOG.error("The world's story facts could not be made", ex);
@@ -104,10 +112,10 @@ public final class RealmLore {
             String place = w.landOf(x.subject()).flatMap(w::land).map(Land::name).orElse("");
             long dated = ages.day(Reckonings.FALL, turn);
             lines.add(new Line(kind(x), dated, at.get().x(), at.get().z(), FactText.fill(FactText.archive(x), n),
-                    FactText.fill(FactText.rumour(x), n), place));
+                    FactText.fill(FactText.rumour(x), n), place, about(x.subject())));
             if (x instanceof SiteStory s) FactText.page(s).ifPresent(p -> lines.add(new Line("story.page",
                     ages.day(Reckonings.FALL, w.event(s.page().get().event()).map(RealmEvent::turn).orElse(turn)),
-                    at.get().x(), at.get().z(), FactText.fill(p, n), "", place)));
+                    at.get().x(), at.get().z(), FactText.fill(p, n), "", place, about(s.subject()))));
             if (x instanceof InnerLife l) talk.put(l.subject().id().v(), FactText.fill(FactText.talk(l), n));
         }
         return new Told(f, lines, talk);
@@ -122,6 +130,16 @@ public final class RealmLore {
         };
     }
 
+    /** Whom a story line is about, as the Archive's volumes look it up (#1428); empty for a subject it has no volume of. */
+    private static String about(Ref r) {
+        return switch (r) {
+            case Ref.PersonRef p -> "person:" + p.id().v();
+            case Ref.SiteRef s -> "site:" + s.id().v();
+            case Ref.ArtifactRef a -> "artifact:" + a.id().v();
+            default -> "";
+        };
+    }
+
     private static Optional<LandSurvey.Spot> spot(Ref r, StoryWorld w, LandSurvey survey) {
         if (r instanceof Ref.SiteRef s) return w.site(s.id()).map(survey::at);
         return w.landOf(r).filter(l -> l.v() >= 0 && l.v() < survey.lands().size()).map(survey::middle);
@@ -133,7 +151,7 @@ public final class RealmLore {
         int sea = server.overworld().getSeaLevel();
         for (Line l : told.lines()) {
             ChronicleData.recordOn(server, l.dated(), l.kind(), overworld, new BlockPos(l.x(), sea, l.z()),
-                    Map.of("line", l.line(), "rumour", l.rumour(), "place", l.place()), List.of(), false);
+                    Map.of("line", l.line(), "rumour", l.rumour(), "place", l.place(), "about", l.about()), List.of(), false);
         }
         LoreData.get(server).keep(told.facts(), told.talk());
         Fleshed f = told.facts();

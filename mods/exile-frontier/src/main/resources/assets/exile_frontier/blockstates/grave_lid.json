@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "exile_frontier:block/grave_lid_0"
+    },
+    "stage=1": {
+      "model": "exile_frontier:block/grave_lid_1"
+    },
+    "stage=2": {
+      "model": "exile_frontier:block/grave_lid_2"
+    },
+    "stage=3": {
+      "model": "exile_frontier:block/grave_lid_3"
+    }
+  }
+}

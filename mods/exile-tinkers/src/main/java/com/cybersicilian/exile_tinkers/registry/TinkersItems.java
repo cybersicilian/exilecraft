@@ -74,6 +74,12 @@ public final class TinkersItems {
     public static final DeferredItem<Item> WING_MEMBRANE = ITEMS.registerSimpleItem("wing_membrane");
 
     /**
+     * Gloamroot (Act 5, #3161): the dark-red heartwood of the Mother's root mass, given up when her last remains is cut
+     * (Exile Core's compat/vampirism/MotherFight drops it by id). The Tinkers material whose trait is Taproot.
+     */
+    public static final DeferredItem<Item> GLOAMROOT = ITEMS.registerSimpleItem("gloamroot");
+
+    /**
      * Starsteel (Act 7, #934): steel poured over a Nether Star in a casting basin (the star is used up), eight ingots a
      * star. It is the Tinkers material whose trait spends the mana bar ({@code exile_tinkers:resonant}).
      */
@@ -92,6 +98,35 @@ public final class TinkersItems {
      * glass per trophy modifier transfer).
      */
     public static final DeferredItem<Item> ECHO_GLASS = ITEMS.registerSimpleItem("echo_glass");
+
+    /**
+     * The Echo Cores (Act 11; docs/bosses/21-echoes.md § Drops; Ian, 2026-12-13, #3454: "add an Echo Core"): one from
+     * each Echo, the Remembered Fall, the Broken Chord and the First Voice, on its first kill in a world. The Starforge
+     * takes all three: a vise with the Archon's plate lifts nothing until one of each is set in it.
+     */
+    public static final DeferredItem<Item> ECHO_CORE_FALL = ITEMS.registerSimpleItem("echo_core_fall",
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    public static final DeferredItem<Item> ECHO_CORE_CHORD = ITEMS.registerSimpleItem("echo_core_chord",
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    public static final DeferredItem<Item> ECHO_CORE_VOICE = ITEMS.registerSimpleItem("echo_core_voice",
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    /** How many Echo Cores there are, and so how many the Starforge takes. */
+    public static final int ECHO_CORES = 3;
+
+    /** Echo Core {@code i} (0 the Fall, 1 the Chord, 2 the Voice). */
+    public static Item echoCore(int i) {
+        return switch (i) {
+            case 0 -> ECHO_CORE_FALL.get();
+            case 1 -> ECHO_CORE_CHORD.get();
+            default -> ECHO_CORE_VOICE.get();
+        };
+    }
+
+    /** Which Echo Core {@code stack} is (0 to 2), or -1. */
+    public static int echoCoreOf(net.minecraft.world.item.ItemStack stack) {
+        for (int i = 0; i < ECHO_CORES; i++) if (stack.is(echoCore(i))) return i;
+        return -1;
+    }
 
     /**
      * Fused Draconic modifier matrices (#3245): fused at Wyvern (Act 8), Draconic (Act 9) and Chaotic (Act 10)
@@ -114,10 +149,14 @@ public final class TinkersItems {
                 TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
                 com.cybersicilian.exile_tinkers.vessel.Vessels.fillTab(out::accept);   // wands and staves (#736)
                 out.accept(WING_MEMBRANE.get());
+                out.accept(GLOAMROOT.get());
                 out.accept(STARSTEEL_INGOT.get());
                 out.accept(STARSTEEL_NUGGET.get());
                 out.accept(STARFORGE_PLATE.get());
                 out.accept(ECHO_GLASS.get());
+                out.accept(ECHO_CORE_FALL.get());
+                out.accept(ECHO_CORE_CHORD.get());
+                out.accept(ECHO_CORE_VOICE.get());
                 out.accept(WYVERN_SHIELD_MATRIX.get());
                 out.accept(DRACONIC_SHIELD_MATRIX.get());
                 out.accept(CHAOTIC_SHIELD_MATRIX.get());

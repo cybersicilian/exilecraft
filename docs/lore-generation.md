@@ -92,7 +92,38 @@ graph (`Regions.outline`) gives every region's borders. Peaks, planned and biome
 blocks wide or less), confluences, floodplains, coasts, harbours (sheltered shore) and marsh are read; borders are
 passes (high ground, the pass at the lowest point), fords or bridges (a river along or across the border), sea or
 open, agreed from both sides. `featureAt` tells which feature a site sits on, for building a Land's free sites
-(#1420). Ore, caves, craters, volcanic ground and other mods' structure starts have no seed-time source yet (#1674).
+(#1420). A ford's, a bridge's and a confluence's `tag` is the river's name; a bridge site is a `BRIDGE` feature and
+a planned lake whose middle lies in the region a `LAKE`.
+
+**Seed-time sources (#1674, written 2026-12-13, not compiled).** `RegionFeatures` takes `SeedSource`s, each adding
+its features after the region's own; the land survey gives it three (`world/places/SeedSources`), and no chunk
+generates for any of them:
+
+- **Planned features** (`geo/OreBodies`, `world/OrePlan`). The rich deposits and six landforms are tried where the
+  seed's plan says (`exile_wilderness:ore_plan`), so the survey lists them and the game builds them at the same
+  spots: `ORE` tagged with the ore; `CAVE` for a sinkhole, a sea cave and a painted shelter; `VOLCANIC` for a cinder
+  cone, a fumarole field and mud pots. The table is read off the placed features themselves (odds, ring, rocks), and
+  a spot counts where its ring and rock hold and the biome at the ground generates it. Landforms are thinned on the
+  ball from the seed (`"globe": true`), as `globe_density` did by the chunk's own dice. At most three of each in a
+  region, nearest its middle.
+- **Vents**: the lava plan's vents, `VOLCANIC` tagged `vent`.
+- **Structure starts**: candidate chunks of every random-spread set spaced 12 chunks or more that pass placement,
+  radius band and biome (`SpreadFinder.inCell`), surface structures only. `exile_frontier:starfall_crater` is a
+  `CRATER`; every other structure a `STRUCTURE` tagged with its id. Other mods' are the nearest four in a region.
+  **The pack's own `exile_*` structures are adopted too** (Ian, 2026-12-13, overruling the default that left them
+  out), from an allowance of their own: four a region, the rarest set first (a Sepulchre before a hay rick), then
+  the nearest. Only `exile_command:settlement_*` is left out, being a living town the game founds. A start the
+  ground refuses is still listed.
+- **Wonders**: Olsyippius and the Mines of Thanok's pithead, each a `STRUCTURE` in the region its site lies in
+  (`WonderSites`), once the site search has stood them.
+- **Not read: the landmark sets** (`exile_wilderness:landmark`). They run the other way and stand on the history's
+  own sites (`HistorySeats`), so the survey the history is made from can't read them.
+
+Not read: confluences of the rivers the biomes draw (they are no graph; the drainage plan's joins are the
+confluences), and the caves the noise router and carvers cut (no plan holds them; the landforms above are the cave
+mouths). `RegionFeaturesOnASeedTest` prints the planned features per kind and tag on seed 2027 and checks each
+against `OrePlan`; structure starts and vents need the game. Still to see in game: a deposit standing at its `ORE`
+feature, and the whole survey's time in the log (`Land survey: ...`).
 On seed 2027, the 36 regions within 2,500 blocks of the Foundry read in 2.7 s on a loaded machine, most of it
 building the regions.
 
@@ -186,7 +217,8 @@ Their kinds are a roster in the config, as the peoples are (`people/BeastKind`: 
 it takes a ruin, its might, how far it raids, how often it wakes and raids, its slayer's epithet). Step `BEASTS`
 runs after the wars each season:
 
-- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site holds and no lair ever did,
+- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site but a crypt holds (a house's
+  crypt does not keep a beast out of its cave; Ian, 2026-12-14, #1562) and no lair ever did,
   or a ruin on a land no town stands on; a Starfall that strikes a crater wakes a beast that dens there at once. At
   most one beast is awake per 12 lands. The people whose land it wakes on name it (`calc.BeastNames` spells a given
   name from the Peoples data); a beast in empty country is named by the first people it raids.
@@ -245,7 +277,6 @@ the outer rings hold fewer.
 - [#1634](https://github.com/cybersicilian/exilecraft/issues/1634) Text from the ledger: landmarks, the Record, books and stones say only what happened (site accounts and the landmark and wayside books done; the rest is #3277, #3278).
 - [#3277](https://github.com/cybersicilian/exilecraft/issues/3277) The Founding Record as the history's last 60 years, not its own random simulation.
 - [#3278](https://github.com/cybersicilian/exilecraft/issues/3278) Ledger text, the rest: memorial stones, artifact histories, placed books, landmarks steered onto sites, the in-game check.
-- [#1674](https://github.com/cybersicilian/exilecraft/issues/1674) Seed-time sources for ore, caves, craters and other mods' structures.
 - [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Ledger sites built as structures in game (after #1421); what each storied site holds is planned as a delve ([emergent-dungeons.md](emergent-dungeons.md)).
 - [#1678](https://github.com/cybersicilian/exilecraft/issues/1678) Names with eras, roads and bridges, vaults, shrines and camps (done).
 - [#1682](https://github.com/cybersicilian/exilecraft/issues/1682) Beasts as figures, and their lairs (done).

@@ -146,6 +146,11 @@ every ore block and its worldgen, invented materials, and NTM's own fluid, hazar
 
 ## Placeholder art (#2761)
 
+The formed reactor's own look is not placeholder: `assets/hbm/models/formed/rbmk_<n>.json` (the biological shield as a
+ceramic curb with a gilt coping, the console's face in it, in Exile Core's Star sheet; a seam alight when it runs
+hot) is written by `tools/multiblocks/formed_models.py`, which `tools/multiblocks/rbmk.py` calls (#2773; not seen in
+a client). The RBMK blocks and sprites below are still to draw.
+
 The fuel-cycle items (yellowcake, fluorspar, the three uranium grades) and slice 4's items (nuclear waste, irradiated
 uranium, plutonium-238, the RTG pellet, the pile control rod) are drawn: ChatGPT drafts fitted to 16 px by
 `tools/textures/item_drafts.py` (sheet `sweep_b`, 2026-12-10). The buckets use NeoForge's fluid-container model and

@@ -7,7 +7,7 @@ import { realm } from "../src/vocab/realm.ts";
 
 const dir = new URL("../samples/", import.meta.url);
 const read = (name: string) => Bun.file(new URL(name, dir)).text();
-const rewards = new Set(realm.rewards);
+const rewards = new Set(realm.rewards.map((r) => r.word));
 const text = await read("heirlooms.skald");
 const ast = parseLines(readLines(text), rewards);
 

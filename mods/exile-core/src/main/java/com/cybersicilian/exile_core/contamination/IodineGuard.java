@@ -16,7 +16,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 
 /**
  * Potassium iodide prophylaxis (#2889; docs/progression/nuclear-science.md): eating an item in {@link #TABLETS}
- * ({@code nuclearscience:iodinetablet}) blocks radioiodine uptake for {@value #DURATION_TICKS} ticks (10 real minutes),
+ * ({@code nuclearscience:iodinetablet}) blocks radioiodine uptake for {@value #DURATION_TICKS} ticks (5 real minutes),
  * cutting incoming {@link Sickness#RADIATION_SICKNESS} exposure gain in {@link SicknessSources#expose} to
  * {@value #DOSE_FACTOR}x. The cure brew treats after a dose; the tablet guards before one.
  */
@@ -25,8 +25,11 @@ public final class IodineGuard {
     public static final TagKey<Item> TABLETS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "iodine_tablets"));
 
-    /** Duration of uptake blocking in ticks (10 minutes / half an in-game day). */
-    public static final long DURATION_TICKS = 12_000L;
+    /**
+     * Duration of uptake blocking in ticks (5 minutes): the same as the Radiation Resistance effect the tablet itself
+     * shows (Voltaic's {@code ItemIodineTablet}, 6,000 ticks), so the timer on screen tells the truth.
+     */
+    public static final long DURATION_TICKS = 6_000L;
 
     /** Exposure gain multiplier while potassium iodide holds (65% reduction). */
     public static final double DOSE_FACTOR = 0.35;

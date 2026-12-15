@@ -1,0 +1,29 @@
+{
+  "_doc": "S1 Eleven Names (docs/score-and-scenes.md, moment 14; #3250), the first time a player uses the Wake Hall's ledger on its lectern in the Archive (ElevenNames). 15 s, the reader alone. Anchored at the lectern's foot, z toward the reader (it faces south down the nave); blocks. 0: the reader's eyes; 0.6 s: a cut to over the reader's shoulder and a slow push-in on the open page, a page turning; 5 s: eleven soft bell strikes, one for each name, as the view tracks down the page (they stand in for F10's eleven strikes: with the score installed AmbientScenes plays music.f10 from the first frame and drops them); 11 s: the last name, the reader's own, holds; 15 s: back to the reader's eyes, and the page opens in their hands (Cue.read, from ElevenNames when the view ends). Plays once per player (seen 0): after that the ledger opens the page at once. Two minutes of silence follow in the director's breath. Written from the lectern's shape, not yet seen in a dev world.",
+  "length": 300,
+  "letterbox": {"in": 12, "out": 15},
+  "seen": 0,
+  "track": [
+    {"t": 0,   "eye": true},
+    {"t": 12,  "pos": [0.7, 1.95, 2.4],   "look": [0, 1.12, 0.05], "cut": true},
+    {"t": 100, "pos": [0.3, 1.85, 1.6],   "look": [0, 1.12, 0.05], "fov": 0.9},
+    {"t": 220, "pos": [0.05, 1.72, 0.95], "look": [0, 1.06, 0.12], "fov": 0.75},
+    {"t": 288, "pos": [0.04, 1.7, 0.9],   "look": [0, 1.05, 0.14], "fov": 0.72},
+    {"t": 300, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 14,  "sound": "minecraft:item.book.page_turn", "at": "anchor", "source": "blocks", "volume": 1.0, "pitch": 0.9},
+    {"t": 92,  "sound": "minecraft:item.book.page_turn", "at": "anchor", "source": "blocks", "volume": 1.0, "pitch": 0.8},
+    {"t": 100, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 112, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 124, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 136, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 148, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 160, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 172, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 184, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 196, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 208, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.3, "pitch": 1.2},
+    {"t": 220, "sound": "minecraft:block.bell.use", "source": "blocks", "volume": 0.35, "pitch": 0.9}
+  ]
+}

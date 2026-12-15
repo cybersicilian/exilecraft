@@ -43,6 +43,10 @@ final class TyrantAttacks {
     static final double SAG_HALF = 1.0;
     static final float SAG = 1.2F;
     static final int MOTES = 2;
+    /** The leader's length in phases 2 and 3; Backfeed's tell, reach from a thrown stand's middle and weight (25%). */
+    static final int LEADER_2 = 35, LEADER_3 = 30, BACKFEED_TELL = 25;
+    static final double BACKFEED_REACH = 3.0;
+    static final float BACKFEED = 1.0F;
 
     private final ArcTyrantEntity tyrant;
     private final TyrantCharge charge;
@@ -57,6 +61,54 @@ final class TyrantAttacks {
         int phase = tyrant.phase();
         return phase >= 3 ? JUMP_EVERY_3 : phase == 2 ? JUMP_EVERY_2 : JUMP_EVERY;
     }
+
+    /** Whether spires {@code a} and {@code b} are neighbours on the ring: current runs their chord. */
+    static boolean adjacent(int a, int b) {
+        int gap = Math.floorMod(a - b, ArcTyrantEntity.SPIRES);
+        return gap == 1 || gap == ArcTyrantEntity.SPIRES - 1;
+    }
+
+    /**
+     * Current runs only on the wheel: from spire {@code a}'s foot to {@code b}'s along their chord when they are
+     * neighbours, else down {@code a}'s spoke to the throne and out along {@code b}'s. Each run is its two ends.
+     */
+    private Vec3[][] wheelPath(int a, int b) {
+        Vec3 from = tyrant.foot(a), to = tyrant.foot(b);
+        if (adjacent(a, b)) return new Vec3[][]{{from, to}};
+        Vec3 throne = tyrant.centre();
+        return new Vec3[][]{{from, throne}, {throne, to}};
+    }
+
+    /** The leader's ticks by phase: 40, 35, then the Forked Leader's 30. */
+    static int leaderTicks(int phase) {
+        return phase >= 3 ? LEADER_3 : phase == 2 ? LEADER_2 : TyrantRig.LEADER_TICKS;
+    }
+
+    /**
+     * Where a stroke aimed at one spire (or forked at two) ends: {@code EARTHED} when every spire it aimed at is
+     * grounded, else the first of them that is live. {@code fork} is -1 for a single leader.
+     */
+    static int landsOn(int to, boolean toGrounded, int fork, boolean forkGrounded) {
+        if (fork < 0) return toGrounded ? EARTHED : to;
+        if (toGrounded && forkGrounded) return EARTHED;
+        return toGrounded ? fork : to;
+    }
+
+    /**
+     * The same for any fork (Dissonant's three, #3453): {@code EARTHED} when every spire aimed at is grounded, else
+     * the first of {@code to} that is live.
+     */
+    static int landsOn(int[] to, boolean[] grounded) {
+        for (int i = 0; i < to.length; i++) if (!grounded[i]) return to[i];
+        return EARTHED;
+    }
+
+    /** How many spires a leader goes to: one, phase three's two, Dissonant's three. */
+    static int forks(int phase, boolean dissonant) {
+        return phase < 3 ? 1 : dissonant ? 3 : 2;
+    }
+
+    static final int EARTHED = -1;
 
     private int earthedTicks() {
         int phase = tyrant.phase();
@@ -81,7 +133,8 @@ final class TyrantAttacks {
 
     /** Server: what it does this tick, perched or earthed. */
     void tick(ServerLevel level) {
-        if (tyrant.phase() >= 3) charge.tick(level);
+        if (tyrant.crown().active() || tyrant.fault().active()) return; // the Crown Charge is the race, not the dodging
+        if (tyrant.phase() >= 3 && !tyrant.crown().grand()) charge.tick(level);
         if (tyrant.windingUp() || tyrant.riding()) return;
         if (tyrant.earthed()) {
             tickEarthed(level);
@@ -119,46 +172,92 @@ final class TyrantAttacks {
     // ---- Ride the Arc ----
 
     private void ride(ServerLevel level, Player hunted) {
-        int to = tyrant.nearestSpire(hunted.position()), was = tyrant.spire();
-        Vec3 from = tyrant.position(), cap = tyrant.cap(to), foot = tyrant.foot(to);
-        boolean sags = tyrant.phase() >= 2 && was != to;
-        if (sags) { // the Sag: the leader drawn low along its chord, a lane 2 wide on the floor
-            tyrant.windUp(TyrantRig.LEADER_TICKS, new GroundLane(tyrant.foot(was), foot, SAG_HALF, TyrantRig.ARC), () -> {});
+        int to = tyrant.liveSpireNear(hunted.position(), -1);
+        if (to < 0) { // no live spire is left to jump to: grounding everything is punished
+            backfeed(level);
+            return;
         }
+        // The Forked Leader (phase 3): a second leader to the next live spire nearest the hunted; a third in Dissonant.
+        int want = forks(tyrant.phase(), com.cybersicilian.exile_frontier.boss.Resonance.dissonant(level.getServer()));
+        int fork = want >= 2 ? tyrant.liveSpireNear(hunted.position(), to) : -1;
+        int third = want >= 3 && fork >= 0 ? tyrant.liveSpireNear(hunted.position(), to, fork) : -1;
+        int[] targets = third >= 0 ? new int[]{to, fork, third} : fork >= 0 ? new int[]{to, fork} : new int[]{to};
+        int was = tyrant.spire(), tell = leaderTicks(tyrant.phase());
+        Vec3 from = tyrant.position();
+        boolean sags = tyrant.phase() >= 2;
         tyrant.act(Act.LEADER);
         tyrant.spin(TyrantRig.SPIN_LEADER);
         TyrantRig.sound(level, from, TyrantRig.S_LEADER, 3.0F, 1.0F);
-        Leader leader = new Leader(from.add(0.0, 1.0, 0.0), cap.add(0.0, 1.0, 0.0), tyrant.getRandom().nextLong());
-        tyrant.windUp(TyrantRig.LEADER_TICKS, leader, () -> {});
-        tyrant.windUp(TyrantRig.LEADER_TICKS, new GroundMark(foot, LANDFALL_RADIUS, TyrantRig.ARC), () -> {
+        for (int target : targets) {
+            Vec3 cap = tyrant.cap(target), foot = tyrant.foot(target);
+            // the Sag: the leader drawn low along the wheel, a lane 2 wide on the floor
+            if (sags) {
+                for (Vec3[] run : wheelPath(was, target)) {
+                    tyrant.windUp(tell, new GroundLane(run[0], run[1], SAG_HALF, TyrantRig.ARC), () -> {});
+                }
+            }
+            tyrant.windUp(tell, new Leader(from.add(0.0, 1.0, 0.0), cap.add(0.0, 1.0, 0.0), tyrant.getRandom().nextLong()), () -> {});
+            if (target != to) tyrant.windUp(tell, new GroundMark(foot, LANDFALL_RADIUS, TyrantRig.ARC), () -> {});
+        }
+        tyrant.windUp(tell, new GroundMark(tyrant.foot(to), LANDFALL_RADIUS, TyrantRig.ARC), () -> {
             tyrant.setState(1); // gone into the arc: hidden for the stroke's blinding ticks
             tyrant.act(Act.RIDE);
             tyrant.windUp(TyrantRig.STROKE, null, () -> {
                 tyrant.setState(0);
-                stroke(level, to, sags ? was : -1);
+                stroke(level, targets, sags ? was : -1);
             });
         });
     }
 
     /**
-     * The return stroke: it is at spire {@code to}, earthed if someone holds its foot, else Landfall down it. From
-     * phase 2 an unearthed stroke also sags along the chord from {@code sagFrom}'s foot (30%) and throws Arc Motes.
+     * Whether spire {@code i} is grounded as the stroke comes: its breaker is thrown. Where its stand has no switch
+     * (the floor it was called onto had no room for one), slice one's stand-in holds: a player at the spire's foot.
      */
-    private void stroke(ServerLevel level, int to, int sagFrom) {
-        Vec3 cap = tyrant.cap(to), foot = tyrant.foot(to);
-        tyrant.setSpire(to);
+    boolean grounded(ServerLevel level, int i) {
+        TyrantWheel wheel = tyrant.wheel();
+        if (wheel.grounded(i)) return true;
+        if (wheel.switched(level, i)) return false;
+        Vec3 foot = tyrant.foot(i);
+        return tyrant.players(ArcTyrantEntity.PRESENT).stream().anyMatch(p -> p.position().distanceTo(foot) <= EARTH_REACH);
+    }
+
+    /**
+     * The return stroke. It is earthed if the spire it aimed at is grounded (both, when it forked); else it lands on
+     * the live one, with Landfall down every live spire it aimed at. From phase 2 an unearthed stroke also sags along
+     * the chord from {@code sagFrom}'s foot (30%) and throws Arc Motes. {@code targets} is the spire it aimed at, then
+     * its forks.
+     */
+    private void stroke(ServerLevel level, int[] targets, int sagFrom) {
+        int to = targets[0];
+        boolean[] down = new boolean[targets.length];
+        for (int i = 0; i < targets.length; i++) down[i] = grounded(level, targets[i]);
+        int lands = landsOn(targets, down);
+        int at = lands == EARTHED ? to : lands;
+        Vec3 cap = tyrant.cap(at), foot = tyrant.foot(at);
+        tyrant.setSpire(at);
         tyrant.setPos(cap.x, cap.y, cap.z);
         tyrant.spin(TyrantRig.SPIN_REST);
         TyrantRig.sound(level, cap, TyrantRig.S_STROKE, 5.0F, 1.0F);
         BossImpact.shake(level, foot, 24.0, 0.5F, 8);
-        boolean held = tyrant.players(ArcTyrantEntity.PRESENT).stream()
-                .anyMatch(p -> p.position().distanceTo(foot) <= EARTH_REACH);
-        if (held) {
+        if (lands == EARTHED) {
             earth(level, to);
             return;
         }
-        if (sagFrom >= 0) sag(level, tyrant.foot(sagFrom), foot);
+        if (sagFrom >= 0) {
+            for (Vec3[] run : wheelPath(sagFrom, at)) sag(level, run[0], run[1]);
+        }
         tyrant.act(Act.LANDFALL);
+        for (int i = 0; i < targets.length; i++) if (!down[i]) landfall(level, targets[i]);
+        if (tyrant.phase() >= 2) { // a missed earthing throws ball lightning off the cap
+            int room = moteCap() - ArcMote.count(level, tyrant, ArcTyrantEntity.PRESENT);
+            for (int i = 0; i < Math.min(MOTES, room); i++) ArcMote.spark(level, tyrant, cap.add(i == 0 ? 0.8 : -0.8, 0.5, 0.0));
+        }
+    }
+
+    /** Landfall: the discharge down live spire {@code i} into the ring at its foot. 25%. */
+    void landfall(ServerLevel level, int i) {
+        Vec3 foot = tyrant.foot(i);
+        tyrant.wheel().scorch(level, v -> Math.hypot(v.x - foot.x, v.z - foot.z) <= LANDFALL_RADIUS); // it burns wire it crosses
         level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), foot.x, foot.y + 0.3, foot.z, 60, LANDFALL_RADIUS / 2, 0.2,
                 LANDFALL_RADIUS / 2, 0.3);
         for (Player p : tyrant.players(ArcTyrantEntity.PRESENT)) {
@@ -166,10 +265,33 @@ final class TyrantAttacks {
                 tyrant.strike(p, Blow.LANDFALL, LANDFALL, foot, 2.0);
             }
         }
-        if (tyrant.phase() >= 2) { // a missed earthing throws ball lightning off the cap
-            int room = moteCap() - ArcMote.count(level, tyrant, ArcTyrantEntity.PRESENT);
-            for (int i = 0; i < Math.min(MOTES, room); i++) ArcMote.spark(level, tyrant, cap.add(i == 0 ? 0.8 : -0.8, 0.5, 0.0));
+    }
+
+    /**
+     * Backfeed: with every other spire grounded it does not jump. Every thrown stand sparks with a rising whine
+     * ({@link #BACKFEED_TELL}); then anyone within 2 blocks of one takes 25%, and the breakers kick back to live.
+     */
+    private void backfeed(ServerLevel level) {
+        TyrantWheel wheel = tyrant.wheel();
+        Vec3 c = tyrant.centre();
+        tyrant.act(Act.RECOIL);
+        for (int i = 0; i < TyrantWheel.SPIRES; i++) {
+            if (!wheel.grounded(i)) continue;
+            int stand = i;
+            Vec3 at = TyrantWheel.stand(c, i);
+            TyrantRig.sound(level, at, TyrantRig.S_BACKFEED, 3.0F, 1.0F);
+            tyrant.windUp(BACKFEED_TELL, new GroundMark(at.add(0.0, 1.0, 0.0), BACKFEED_REACH, TyrantRig.ARC), () -> {
+                if (!wheel.grounded(stand)) return;
+                for (Player p : tyrant.players(ArcTyrantEntity.PRESENT)) {
+                    if (Math.hypot(p.getX() - at.x, p.getZ() - at.z) <= BACKFEED_REACH && Math.abs(p.getY() - at.y) < 4.0) {
+                        tyrant.strike(p, Blow.BACKFEED, BACKFEED, at, 2.0);
+                    }
+                }
+                level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), at.x, at.y + 1.5, at.z, 40, 1.0, 0.8, 1.0, 0.3);
+                wheel.kick(level, stand);
+            });
         }
+        jumpIn = 60;
     }
 
     /** The Sag: the stroke runs low along the floor from {@code a} to {@code b}, a lane 2 wide. */
@@ -199,6 +321,8 @@ final class TyrantAttacks {
         tyrant.setPos(foot.x, foot.y, foot.z);
         earthedFor = earthedTicks();
         swatIn = SWAT_EVERY;
+        if (tyrant.phase() >= 3) tyrant.loseSegment(); // each earthing in phase three costs it a crown segment
+        tyrant.linemanEarthed(level, at);
         level.sendParticles(TyrantRig.fx(TyrantRig.P_SPARK), foot.x, foot.y + 0.5, foot.z, 50, 1.0, 1.5, 1.0, 0.25);
     }
 
@@ -253,6 +377,12 @@ final class TyrantAttacks {
     }
 
     /** Back up its own spire to the cap, perched. */
+    /** It lies earthed {@code ticks} and does not swat: the Grand Earthing. Its recoil ends it as any earthing. */
+    void holdEarthed(int ticks) {
+        earthedFor = ticks;
+        swatIn = ticks + 1;
+    }
+
     void rideHome() {
         Vec3 cap = tyrant.cap(tyrant.spire());
         tyrant.setState(0);
@@ -279,6 +409,10 @@ final class TyrantAttacks {
         Vec3 to = from.add(fwd.scale(LASH_LONG));
         TyrantRig.sound(level, from, TyrantRig.S_BUSBAR, 3.0F, 1.0F);
         tyrant.windUp(TyrantRig.LASH_TELL, new GroundLane(from, to, LASH_HALF, TyrantRig.ARC), () -> {
+            tyrant.wheel().scorch(level, v -> { // the lane burns wire it crosses
+                double along = (v.x - from.x) * fwd.x + (v.z - from.z) * fwd.z;
+                return along >= 0.0 && along <= LASH_LONG && Math.abs((v.x - from.x) * -fwd.z + (v.z - from.z) * fwd.x) <= LASH_HALF;
+            });
             for (Player p : tyrant.players(ArcTyrantEntity.PRESENT)) {
                 Vec3 d = p.position().subtract(from);
                 double along = d.x * fwd.x + d.z * fwd.z, side = Math.abs(d.x * -fwd.z + d.z * fwd.x);

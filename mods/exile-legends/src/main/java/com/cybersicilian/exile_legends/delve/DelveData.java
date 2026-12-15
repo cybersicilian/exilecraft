@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.delve;
 
 import com.cybersicilian.exile.rules.judge.Json;
 import com.cybersicilian.exile.rules.realm.codec.Tree;
+import com.cybersicilian.exile.rules.story.delve.DelveChange;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.nio.charset.StandardCharsets;
@@ -64,6 +65,13 @@ public final class DelveData extends SavedData {
     private final Map<Integer, LairBeast> beasts = new HashMap<>();
     /** BeastIds slain in play so they never respawn in their lair or raid again (#1694). */
     private final Set<Integer> slainBeasts = new TreeSet<>();
+    /** The plan each built plot was laid from, for sites whose plan changed since (#2328). */
+    private final Map<Integer, DelvePlanned> behind = new HashMap<>();
+    /**
+     * Sites whose delve was raised under a standing town (#2328), with the town's chunks already brought to ruin
+     * ({@code DelveRuins}): a site stays here until every chunk of the town's ground has been laid.
+     */
+    private final Map<Integer, Set<Long>> ruins = new HashMap<>();
     /** Layouts as laid this session, by site: not saved, as the same seed lays the same one again. */
     private final Map<Integer, DelveLayout> laid = new HashMap<>();
 
@@ -106,6 +114,104 @@ public final class DelveData extends SavedData {
         setDirty();
     }
 
+    /**
+     * Takes a new plan for a site from the live world turn (#2328): a site that had a delve gets the new plan in its
+     * old plot, a site that had none gets the next plot, so every other delve keeps its place. Where the old plot is
+     * already built, the plan it was built from is kept ({@link #behind}) until the plot is brought up to the new one
+     * ({@code DelvePlots.catchUp}); a second change before then still counts from the plan as built.
+     *
+     * @return what changed, by {@link DelveChange#between}
+     */
+    public DelveChange replan(DelvePlanned next) {
+        int site = next.site();
+        Integer at = index.get(site);
+        Optional<DelvePlanned> old = at == null ? Optional.empty() : Optional.of(delves.get(at));
+        DelveChange change = DelveChange.between(old.map(DelvePlanned::delve), next.delve());
+        if (change.kind() == DelveChange.Kind.NONE && old.isPresent() && old.get().equals(next)) return change;
+        List<DelvePlanned> all = new ArrayList<>(delves);
+        if (at == null) all.add(next);
+        else all.set(at, next);
+        delves = List.copyOf(all);
+        planned = true;
+        reindex();
+        laid.remove(site);
+        if (old.isPresent() && built.contains(site) && change.kind() != DelveChange.Kind.NONE) behind.putIfAbsent(site, old.get());
+        setDirty();
+        return change;
+    }
+
+    /** The plan a built plot was laid from, when the site's plan has changed since (#2328). */
+    Optional<DelvePlanned> behind(int site) {
+        return Optional.ofNullable(behind.get(site));
+    }
+
+    /** The plot now shows the site's plan. */
+    void caughtUp(int site) {
+        if (behind.remove(site) != null) setDirty();
+    }
+
+    /** A site's town on the surface is to be brought to ruin ({@code DelveRuins}, #2328). */
+    void ruin(int site) {
+        if (ruins.putIfAbsent(site, new TreeSet<>()) == null) setDirty();
+    }
+
+    /** True while a site's town still has ground to bring to ruin: its mouth waits for the ruin to set it. */
+    boolean ruining(int site) {
+        return ruins.containsKey(site);
+    }
+
+    /** The sites whose towns are being brought to ruin. */
+    List<Integer> ruining() {
+        return List.copyOf(ruins.keySet());
+    }
+
+    /** The chunks of a ruining site's town already laid (chunk keys, {@code ChunkPos.asLong}). */
+    Set<Long> ruined(int site) {
+        Set<Long> done = ruins.get(site);
+        return done == null ? Set.of() : Set.copyOf(done);
+    }
+
+    /** A chunk of a ruining site's town was laid. */
+    void ruined(int site, long chunk) {
+        Set<Long> done = ruins.get(site);
+        if (done != null && done.add(chunk)) setDirty();
+    }
+
+    /** The whole town is ruin now. */
+    void ruinDone(int site) {
+        if (ruins.remove(site) != null) setDirty();
+    }
+
+    /** Marks a world with no plans as never planned again: for GameTests that kept a made-up plan in one. */
+    void unplanned() {
+        if (delves.isEmpty() && planned) {
+            planned = false;
+            setDirty();
+        }
+    }
+
+    /**
+     * Takes the last plot's plan away again: for GameTests, whose made-up site must not stay in the test world's
+     * plans. Only the last plot can go, so no other delve's plot moves. Never called in play.
+     */
+    boolean forgetLast(int site) {
+        Integer at = index.get(site);
+        if (at == null || at != delves.size() - 1) return false;
+        List<DelvePlanned> all = new ArrayList<>(delves);
+        all.remove((int) at);
+        delves = List.copyOf(all);
+        reindex();
+        built.remove(site);
+        behind.remove(site);
+        ruins.remove(site);
+        laid.remove(site);
+        BlockPos mouth = mouths.remove(site);
+        if (mouth != null) mouthAt.remove(mouth);
+        doors.remove(site);
+        setDirty();
+        return true;
+    }
+
     /** Keeps historical beast metadata beside the planned delves (#1694). */
     public void keepBeasts(java.util.Collection<LairBeast> found) {
         for (LairBeast b : found) beasts.put(b.id(), b);
@@ -122,6 +228,11 @@ public final class DelveData extends SavedData {
 
     public void markBeastSlain(int beastId) {
         if (slainBeasts.add(beastId)) setDirty();
+    }
+
+    /** Takes a beast off the slain list: for a GameTest's own beasts, since the test world is kept between runs (#1022). */
+    void forgetSlain(int beastId) {
+        if (slainBeasts.remove(beastId)) setDirty();
     }
 
     boolean built(int site) {
@@ -201,7 +312,18 @@ public final class DelveData extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("planned", planned);
         if (planned) tag.putByteArray("delves", Json.write(Tree.encode(new Kept(delves))).getBytes(StandardCharsets.UTF_8));
+        if (!behind.isEmpty()) {
+            tag.putByteArray("behind", Json.write(Tree.encode(new Kept(List.copyOf(behind.values())))).getBytes(StandardCharsets.UTF_8));
+        }
         tag.putIntArray("built", built.stream().mapToInt(Integer::intValue).toArray());
+        ListTag ruinList = new ListTag();
+        ruins.forEach((site, done) -> {
+            CompoundTag t = new CompoundTag();
+            t.putInt("site", site);
+            t.putLongArray("done", done.stream().mapToLong(Long::longValue).toArray());
+            ruinList.add(t);
+        });
+        tag.put("ruins", ruinList);
         ListTag mouthList = new ListTag();
         mouths.forEach((site, p) -> mouthList.add(new IntArrayTag(new int[] {site, p.getX(), p.getY(), p.getZ()})));
         tag.put("mouths", mouthList);
@@ -248,8 +370,22 @@ public final class DelveData extends SavedData {
                 ExileLegends.LOG.error("Can't read the world's delves", ex);
             }
         }
+        if (tag.contains("behind", Tag.TAG_BYTE_ARRAY)) {
+            try {
+                Kept k = (Kept) Tree.decode(Json.parse(new String(tag.getByteArray("behind"), StandardCharsets.UTF_8)), Kept.class);
+                for (DelvePlanned p : k.delves()) d.behind.put(p.site(), p);
+            } catch (RuntimeException ex) {
+                ExileLegends.LOG.error("Can't read the delves' plans as built", ex);
+            }
+        }
         d.reindex();
         for (int site : tag.getIntArray("built")) d.built.add(site);
+        tag.getList("ruins", Tag.TAG_COMPOUND).forEach(t -> {
+            CompoundTag c = (CompoundTag) t;
+            Set<Long> done = new TreeSet<>();
+            for (long chunk : c.getLongArray("done")) done.add(chunk);
+            d.ruins.put(c.getInt("site"), done);
+        });
         ListTag mouthList = tag.getList("mouths", Tag.TAG_INT_ARRAY);
         for (int i = 0; i < mouthList.size(); i++) {
             int[] m = mouthList.getIntArray(i);

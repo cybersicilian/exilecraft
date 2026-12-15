@@ -5,6 +5,12 @@ use super::ids::{HoldingId, PersonId};
 use super::model::*;
 use crate::codec::Keyed;
 
+/// The turn a death is written under. `died_turn` 0 means living, so a death in the founding season (turn 0) is
+/// written under turn 1: the dead stay dead (as Java's `Person.died`).
+pub fn died_in(turn: i32) -> i32 {
+    turn.max(1)
+}
+
 impl RealmState {
     /// The state a season's events leave.
     pub fn fold(mut self, events: &[RealmEvent]) -> RealmState {
@@ -68,7 +74,7 @@ impl RealmState {
             }
             Event::PersonDied { person, .. } => {
                 if let Some(p) = self.people.get_mut(person) {
-                    p.died_turn = turn;
+                    p.died_turn = died_in(turn);
                 }
             }
             Event::Married { a, b } => {
@@ -220,7 +226,7 @@ impl RealmState {
             Event::SeatRetired { seat } => {
                 self.seats.remove(&seat.character);
                 if let Some(p) = self.people.get_mut(&seat.person).filter(|p| p.alive()) {
-                    p.died_turn = turn;
+                    p.died_turn = died_in(turn);
                 }
             }
             Event::HouseRaised { house, founder } => {
@@ -314,5 +320,17 @@ impl RealmState {
                 },
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::died_in;
+
+    #[test]
+    fn a_death_in_the_founding_season_is_still_a_death() {
+        assert_eq!(died_in(0), 1, "died_turn 0 means living, so turn 0's dead are written under turn 1");
+        assert_eq!(died_in(1), 1);
+        assert_eq!(died_in(37), 37);
     }
 }

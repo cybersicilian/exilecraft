@@ -28,9 +28,11 @@ room's LIT, SEALED and FILTERED tests, food-late.md).
 | 6 | The food GameTests pass in one run (list below) | Waits on Ian's build |
 | 7 | Seen in play: eat, starve, cook at the Prep Table, watch a larder age food, cure a cut, pickle a batch | Waits on Ian's play check, #2489 |
 | 8 | Docs current: this page, food-systems.md, food-late.md, the hint-trigger table in progression/advancements.md | Done 2026-12-11 |
+| 9 | The late acts have something to cook: a late table (two dishes, one table effect of its own) for each late place, or a recorded reason for none ([late-tables.md](../late-tables.md), #3500) | Acts 6 and 8 written 2026-12-14, uncompiled (the Deep Table: Jaw Walk; the Void Table: Light Bones). Ian's calls answered the same day: new verbs only, no Act 7 table, a Moon Table with Moon meat, one dish per Reach. The Moon Table, the Reach dishes (after #3299-#3302), icons, a GameTest and research patterns are on #3500 |
 
 Open calls for Ian that touch food but sit outside the rows: #2739 (cellar courier refills a started ferment), #1302
-(Twilight Delight's ice creams), #3036 (Seed Vault perk and seed spoilage, the farming lane's row).
+(Twilight Delight's ice creams). #3036 is settled: the Seed Vault perk is re-aimed onto pinned seed packets, with no
+seed spoilage.
 
 ## GameTests to run (outcome 6)
 

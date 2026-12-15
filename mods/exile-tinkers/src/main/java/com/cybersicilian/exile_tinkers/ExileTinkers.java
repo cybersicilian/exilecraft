@@ -35,6 +35,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
         com.cybersicilian.exile_tinkers.gunsmith.Gunsmith.register(modBus);
         com.cybersicilian.exile_tinkers.jewel.Jewelry.register(modBus);
+        com.cybersicilian.exile_tinkers.lapidary.Lapidary.register(modBus);   // the lapidary wheel, rough and cut gems (#683)
         com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
         com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
         com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
@@ -44,6 +45,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.trophy.TrophyParts.register();   // bosses' trophy parts and the Tinker-Smith's swap (#2984)
         com.cybersicilian.exile_tinkers.resist.MaterialResists.register(modBus);
         com.cybersicilian.exile_tinkers.molten.MoldPour.register(modBus);
+        com.cybersicilian.exile_tinkers.chem.ToolCorrosion.register(modBus);   // rust from makeup, and oiling (#982)
         com.cybersicilian.exile_tinkers.molten.MoltenMetals.register(modBus);
         com.cybersicilian.exile_tinkers.bridge.Hollowing.register(modBus);   // irreversible Hollowing gamble at Haunt hearts (#3244)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
@@ -55,6 +57,7 @@ public final class ExileTinkers {
         modBus.addListener(com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs::registerModifiers);   // Artefact born verbs (#2585)
         com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs.register();
         modBus.addListener(com.cybersicilian.exile_tinkers.artefact.ArtifactTraitModifiers::registerModifiers);   // generated artifact traits (#3287)
+        modBus.addListener(com.cybersicilian.exile_tinkers.modifier.metal.MetalTraits::registerModifiers);   // the six mod metals' traits (#3511)
         com.cybersicilian.exile_tinkers.artefact.ArtifactTraitModifiers.register();
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
@@ -72,21 +75,48 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
         com.cybersicilian.exile_tinkers.modifier.AfterringModifier.register();   // the Dissonant boss drops (#1019)
         com.cybersicilian.exile_tinkers.modifier.BrittleCastModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.OverreachModifier.register();   // the Sapper Leviathan's Dissonant drop (#2999)
+        com.cybersicilian.exile_tinkers.modifier.WindwardModifier.register();    // the Iron Harrier's Dissonant drop (#3001)
+        com.cybersicilian.exile_tinkers.modifier.PincerModifier.register();      // the Crane Foreman's Dissonant drop (#3000)
+        com.cybersicilian.exile_tinkers.modifier.TailLampModifier.register();    // the Hundredcar's Dissonant drop (#3078)
+        com.cybersicilian.exile_tinkers.modifier.ConcordModifier.register(modBus);   // the Concord Engine's Dissonant drop (#2074)
         com.cybersicilian.exile_tinkers.modifier.UpdraftModifier.register();
         com.cybersicilian.exile_tinkers.modifier.UnmooredModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.HeraldryModifier.register();   // Dreadvelvet's trait, the Dread Queen's drop (#3113)
+        com.cybersicilian.exile_tinkers.modifier.TaprootModifier.register();    // Gloamroot's trait, the Mother's drop (#3161)
+        com.cybersicilian.exile_tinkers.modifier.HushModifier.register();       // Gravewax's trait, the Dread Lich's drop (#3201)
+        com.cybersicilian.exile_tinkers.modifier.CradlingModifier.register();   // the Gleam Consort's Dissonant drop (#3147)
+        com.cybersicilian.exile_tinkers.modifier.PutBackModifier.register();    // Wakesteel's trait, the Archon's drop (#3454)
+        com.cybersicilian.exile_tinkers.modifier.RewakeModifier.register();     // the Archon's Dissonant drop (#3454)
+        com.cybersicilian.exile_tinkers.modifier.AfterimageModifier.register();  // the Remembered Fall's Dissonant drop (#3454)
+        com.cybersicilian.exile_tinkers.modifier.CloseOrderModifier.register();  // the Broken Chord's Dissonant drop (#3454)
+        com.cybersicilian.exile_tinkers.modifier.ThrownVoiceModifier.register(); // the First Voice's Dissonant drop (#3454)
+        com.cybersicilian.exile_tinkers.modifier.DenyingModifier.register();    // Tithebone's trait, the Wither's drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.WingbeatModifier.register(modBus);   // dragon membrane's trait, the Dragon's drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.TithingModifier.register();    // the Wither's Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.AnchorlineModifier.register(); // the Ender Dragon's Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.SmoulderModifier.register();   // Kaplan's Dissonant drop (#1942)
+        com.cybersicilian.exile_tinkers.modifier.CrosswindModifier.register();  // the Keeper of Winds' Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.UndertowModifier.register();   // the Keeper of Tides' Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.GlareModifier.register();      // the Keeper of Suns' Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.LampbearerModifier.register(); // the Keeper of the Meridian's Dissonant drop (#3455)
+        com.cybersicilian.exile_tinkers.modifier.LockspringModifier.register(); // the Escapement's Dissonant drop (#3459)
+        com.cybersicilian.exile_tinkers.modifier.ReturnStrokeModifier.register(); // the Arc Tyrant's Dissonant drop (#3459)
         com.cybersicilian.exile_tinkers.modifier.SunfedModifier.register();   // verdigris alloy plating in daylight (#934)
         com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
         com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
+        com.cybersicilian.exile_tinkers.modifier.Encore.register();   // Vohr Ym Terat's Dissonant drop (#2069)
         com.cybersicilian.exile_tinkers.modifier.RagingPlate.register();   // the Warrior prefab's Raging on armour (#3018)
         com.cybersicilian.exile_tinkers.modifier.ArrowCatching.register();   // the Wooden prefab's caught arrows (#3018)
         com.cybersicilian.exile_tinkers.modifier.Spellward.register();   // the Robe prefab's fire on attackers (#3019)
         com.cybersicilian.exile_tinkers.modifier.SkeletonGuise.register();   // the Bone prefab's guise (#3019)
-        com.cybersicilian.exile_tinkers.modifier.SteamGadgets.register();   // the Steampunk prefab's gadgets (#3020)
+        com.cybersicilian.exile_tinkers.modifier.SteamGadgets.register(modBus);   // the Steampunk prefab's gadgets (#3020)
         com.cybersicilian.exile_tinkers.modifier.AfflictionGear.register();   // hunter prefabs + beast-form fur armour (#3310)
         com.cybersicilian.exile_tinkers.modifier.DraconicModifiers.register();   // Shielded, Undying, Linked from Draconic fusion (#3245)
         com.cybersicilian.exile_tinkers.station.Worktops.register();
         BridgeTables.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_tinkers.molten.CastIron.register(NeoForge.EVENT_BUS);   // the smith's cast-iron line (#3320)
         ResonanceCosts.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.bridge.WorldTiers.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.bridge.TinkersBuilds.register(NeoForge.EVENT_BUS);   // elites' and invaders' gear as Tinkers builds (#2503)
@@ -102,9 +132,15 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.compat.TinkersWield.register();   // head material's act -> wield level (#241)
         com.cybersicilian.exile_tinkers.compat.BandolierThrow.register();   // knives thrown from the ammo slot (#2985)
         com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
+        com.cybersicilian.exile_tinkers.modifier.GroundingBand.register();   // worn earth against the Stormwire (#3453)
+        com.cybersicilian.exile_tinkers.modifier.Respirator.register();   // a filter in the helmet (#935)
         com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();
         com.cybersicilian.exile_tinkers.modifier.GoggleLens.register();   // goggles set in a helmet (#2503)
+        com.cybersicilian.exile_tinkers.trophy.LineageTool.register();   // the Starforge's second verb (#1175)
+        com.cybersicilian.exile_tinkers.modifier.Unbinding.register();   // leashed mobs, and Frontier's pegs (#2050)
+        com.cybersicilian.exile_tinkers.modifier.Passkey.register();   // chiavellite turns locks (#3002)
+        com.cybersicilian.exile_tinkers.modifier.metal.MetalTraits.register();
     }
 
     public static ResourceLocation id(String path) {

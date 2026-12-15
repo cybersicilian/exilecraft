@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/segment_left",
+  "textures": {
+    "0": "exile_compat:block/track/wigglewood/standard_track_wigglewood",
+    "1": "exile_compat:block/track/wigglewood/standard_track_mip_wigglewood",
+    "particle": "exile_compat:block/track/wigglewood/standard_track_crossing_wigglewood"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

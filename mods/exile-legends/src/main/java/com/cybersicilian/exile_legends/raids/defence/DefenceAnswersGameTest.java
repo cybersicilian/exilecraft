@@ -87,6 +87,9 @@ public final class DefenceAnswersGameTest {
                 h.setBlock(new BlockPos(x, 2, z), Blocks.AIR); // the template's barrier walls (x 2, z 2) stand in the way (#1995)
             }
         }
+        // The lane runs eight blocks from a one-block template: past the template's chunk a mob stands still, so the
+        // whole lane is kept ticking (Arena).
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, 1, 0), new BlockPos(8, 3, 4));
         BlockPos bound = new BlockPos(3, 2, 2), crate = new BlockPos(7, 2, 2);
         h.setBlock(bound, StorageRegistry.BOUND_CHEST.get());
         h.setBlock(crate, Blocks.CHEST);
@@ -97,13 +100,67 @@ public final class DefenceAnswersGameTest {
         Mob m = h.spawn(EntityType.HUSK, new BlockPos(1, 2, 2));
         RaiderRoles.give(m, RaidRole.THIEF, null, h.absolutePos(new BlockPos(1, 2, -20)));
         h.startSequence()
-                .thenWaitUntil(() -> h.assertTrue(m.getMainHandItem().is(Items.IRON_INGOT), "the thief should rob the chest"))
+                .thenWaitUntil(() -> h.assertTrue(m.getMainHandItem().is(Items.IRON_INGOT), "the thief should rob the chest ("
+                        + thief(h, m, bound, crate) + ")"))
                 .thenExecute(() -> {
                     h.assertTrue(strongbox.getItem(0).is(Items.GOLD_INGOT) && strongbox.getItem(0).getCount() == 16,
                             "the bound chest should keep its gold");
                     m.discard();
                 })
                 .thenSucceed();
+    }
+
+    /**
+     * {@code pos} as an offset from the test's corner, for a message. Not {@code h.relativePos}: for a test that is not
+     * rotated the helper turns the offset half round, so (2, 2, 2) reads as (-2, 2, -2). That is how the thief standing
+     * against the bound chest at (2, 2, 2) was reported at (-2, 2, -2) in rerun pass 5.
+     */
+    public static String offset(GameTestHelper h, BlockPos pos) {
+        return pos.subtract(h.absolutePos(BlockPos.ZERO)).toShortString();
+    }
+
+    /**
+     * What the thief is doing, for the failure message, the telling part first (the run's summary keeps only the start
+     * of a message): where it stands, what it holds, and every stocked store within its reach of 16 blocks, nearest
+     * first (it goes for the nearest that is no strongbox, so another test's chest nearer than this test's crate would
+     * draw it away); then whether it ticks, its goals running and its path.
+     */
+    public static String thief(GameTestHelper h, Mob m, BlockPos bound, BlockPos crate) {
+        net.minecraft.server.level.ServerLevel level = h.getLevel();
+        BlockPos at = m.blockPosition();
+        java.util.List<String> stores = new java.util.ArrayList<>();
+        java.util.List<BlockPos> found = new java.util.ArrayList<>();
+        for (int cx = (at.getX() >> 4) - 1; cx <= (at.getX() >> 4) + 1; cx++) {
+            for (int cz = (at.getZ() >> 4) - 1; cz <= (at.getZ() >> 4) + 1; cz++) {
+                var chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) continue;
+                for (BlockPos p : new java.util.ArrayList<>(chunk.getBlockEntities().keySet())) {
+                    if (p.distSqr(at) < 16 * 16 && level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, p, null) != null) {
+                        found.add(p.immutable());
+                    }
+                }
+            }
+        }
+        found.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(at)));
+        for (BlockPos p : found) {
+            var handler = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, p, null);
+            int most = 0;
+            for (int i = 0; handler != null && i < handler.getSlots(); i++) most = Math.max(most, handler.getStackInSlot(i).getCount());
+            if (most == 0) continue;
+            net.minecraft.world.level.block.state.BlockState state = level.getBlockState(p);
+            stores.add(offset(h, p) + " " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath()
+                    + (state.is(RaiderRoles.STRONGBOXES) ? " strongbox" : "") + " x" + most);
+        }
+        net.minecraft.world.level.pathfinder.Path path = m.getNavigation().getPath();
+        return (m.isAlive() ? "alive" : "dead") + (m.isRemoved() ? " removed" : "") + " at " + offset(h, at) + " holds "
+                + m.getMainHandItem() + ", stores " + stores + ", goals " + m.goalSelector.getAvailableGoals().stream()
+                        .filter(net.minecraft.world.entity.ai.goal.WrappedGoal::isRunning).map(g -> g.getGoal().getClass().getSimpleName()).toList()
+                + ", path to " + (path == null ? "none" : offset(h, path.getTarget()) + (path.canReach() ? "" : " (cannot reach)"))
+                + ", target " + m.getTarget() + ", on ground " + m.onGround() + ", stands on "
+                + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.below()).getBlock()).getPath()
+                + ", lived " + m.tickCount + " ticks, chunk ticks " + level.isPositionEntityTicking(at) + ", carrying "
+                + RaiderRoles.carrying(m) + ", role " + RaiderRoles.role(m).orElse(null) + ", health " + m.getHealth()
+                + ", bound chest " + bound.toShortString() + ", crate " + crate.toShortString();
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)

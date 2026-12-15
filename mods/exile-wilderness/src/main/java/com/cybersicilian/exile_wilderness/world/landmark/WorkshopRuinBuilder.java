@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -47,10 +46,9 @@ final class WorkshopRuinBuilder {
         walls(pl, rnd);
         kiln(pl, rnd);
         gearwork(pl);
-        // The log, the barrel, a chair pushed back from the bench, a pot by the door.
+        // The log, the work left lying on the bench (#3324), a chair pushed back from it, a pot by the door.
         Ruin.lectern(pl, 0, 0, -RZ + 1, Direction.SOUTH, WaysideLore.workshopLog(piece, RandomSource.create(piece.seed)));
-        pl.loot(RX - 1, 0, RZ - 1, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), LOOT,
-                RandomSource.create(piece.seed ^ 0x3047L));
+        pl.spread(3, 1, -RZ + 1, LOOT, RandomSource.create(piece.seed ^ 0x3047L));   // the bench's free end (gearwork)
         // Furnishing draws only in the chunk that holds it, so it has its own random source.
         pl.furnish(DecorStyles.RUSTIC, "chair", 2, 0, -RZ + 2, Direction.NORTH, RandomSource.create(piece.seed ^ 0xC4A1L));
         pl.furnish(DecorStyles.RUIN, "pot", -RX + 1, 0, RZ - 1, Direction.SOUTH, RandomSource.create(piece.seed ^ 0x9071L));
@@ -64,6 +62,16 @@ final class WorkshopRuinBuilder {
             }
         }
         Ruin.weather(pl, rnd, -RX - 1, -1, -RZ - 1, RX + 1, 6, RZ + 1, 0.12f, 0.10f, (x, z) -> false);
+        // Two spots of the broken floor, silted over things worth brushing: the region's finds (#1478). Workshop
+        // ruins stand in every ring, so every region has a place to dig. Drawn from their own source, after the rest.
+        RandomSource digs = RandomSource.create(piece.seed ^ 0xD165L);
+        for (int i = 0; i < 2; i++) {
+            int x = digs.nextInt(2 * RX - 1) - RX + 1;
+            int z = 1 + digs.nextInt(RZ - 1);
+            if (pl.inside(pl.world(x, -1, z)) && pl.get(x, 0, z).isAir()) {
+                Archaeology.brushable(pl, piece, x, -1, z, Blocks.SUSPICIOUS_GRAVEL);
+            }
+        }
     }
 
     /** The walls, broken to stumps: the corners stand highest, the back wall holds the great cog's axle. */

@@ -376,9 +376,15 @@ def generate(tabs, problems):
     return files, lang
 
 
+LANG_LINE = re.compile(r'^  ("(?:[^"\\]|\\.)*"): (.*?)(,?)$')
+
+
 def lang_files(lang):
-    """Each mod's en_us.json with its generated keys (<mod>.adv.*, its criteria's checklist lines) replaced, others
-    untouched."""
+    """Each mod's en_us.json with its generated keys (<mod>.adv.*, its criteria's checklist lines) brought up to date
+    and every other line left as it stands, in its place (#3457). The file is edited as text, one key a line: a
+    generated key whose value changed has its line rewritten, one the sources no longer produce loses its line, and a
+    new one goes in after the last generated line (at the end when there is none). So lines other work appended after
+    the generated block stay where they are, and a rerun changes only what the sources changed."""
     out = {}
     for mod, keys in lang.items():
         path = f"{res(mod)}/assets/{mod}/lang/en_us.json"
@@ -387,11 +393,37 @@ def lang_files(lang):
             if keys:
                 out[path] = dump(keys)
             continue
-        cur = json.load(open(full, encoding="utf-8"), object_pairs_hook=dict)
+        text = open(full, encoding="utf-8").read()
         prefixes = (f"{mod}.adv.", labels.PREFIX + f"{mod}:")
-        merged = {k: v for k, v in cur.items() if not k.startswith(prefixes)}
-        merged.update(keys)
-        out[path] = dump(merged)
+        lines = text.split("\n")
+        close = max(i for i, line in enumerate(lines) if line.strip() == "}")
+        body, seen, last = [], set(), None
+        for line in lines[1:close]:
+            m = LANG_LINE.match(line)
+            key = json.loads(m.group(1)) if m else None
+            if key is not None and key.startswith(prefixes):
+                if key not in keys or key in seen:
+                    continue   # no longer produced, or a second copy of one
+                seen.add(key)
+                value = json.dumps(keys[key], ensure_ascii=False)
+                if json.loads(m.group(2)) != keys[key]:
+                    line = f"  {m.group(1)}: {value}"
+                else:
+                    line = line.rstrip(",")
+                last = len(body)
+            elif m:
+                line = line.rstrip(",")
+            body.append(line)
+        fresh = [f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}"
+                 for k, v in keys.items() if k not in seen]
+        at = len(body) if last is None else last + 1
+        body[at:at] = fresh
+        entries = [i for i, line in enumerate(body) if LANG_LINE.match(line)]
+        for i in entries[:-1]:
+            body[i] += ","
+        merged = "\n".join([lines[0], *body, *lines[close:]])
+        json.loads(merged)   # still one JSON object
+        out[path] = merged
     return out
 
 

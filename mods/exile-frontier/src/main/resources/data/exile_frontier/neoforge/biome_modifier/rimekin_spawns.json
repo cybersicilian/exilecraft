@@ -1,0 +1,30 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:rimekin_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:rimeling",
+      "weight": 24,
+      "minCount": 3,
+      "maxCount": 5
+    },
+    {
+      "type": "exile_frontier:whiteout",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "exile_frontier:icebreaker",
+      "weight": 6,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "exile_frontier:rime_mother",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

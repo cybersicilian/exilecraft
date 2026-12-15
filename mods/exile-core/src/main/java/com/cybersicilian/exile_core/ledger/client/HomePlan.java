@@ -63,7 +63,7 @@ final class HomePlan {
             Map.entry("bakery", 0xFFE2C79C), Map.entry("tannery", 0xFFB9987A), Map.entry("dye_works", 0xFFA9B4D6),
             Map.entry("bathhouse", 0xFFA6CDD8), Map.entry("prayer_hall", 0xFFD8CFB8), Map.entry("prison_block", 0xFF9E9A98),
             Map.entry("bell_tower", 0xFFD6C68E), Map.entry("scriptorium", 0xFFD2C4A6), Map.entry("press_house", 0xFFC9B0A8),
-            Map.entry("mess_hall", 0xFFD9B48C), Map.entry("fishers_hut", 0xFFA4BFC9));
+            Map.entry("mess_hall", 0xFFD9B48C), Map.entry("fishers_hut", 0xFFA4BFC9), Map.entry("quay_house", 0xFF8FA9B8), Map.entry("archive", 0xFFCFC0A0));
 
     /** Furniture categories that share another's symbol; the rest are drawn under their own name or as a plain piece. */
     private static final Map<String, String> SYMBOL = Map.ofEntries(Map.entry("anvil", "workbench"), Map.entry("tool_rack", "workbench"),

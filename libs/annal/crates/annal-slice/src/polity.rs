@@ -4,15 +4,20 @@
 //! attacker campaigns along the crossings (U10, the conflict pack), taking places by battle, until its army tires or
 //! breaks, peace comes, or one side has nothing left.
 //!
+//! Each polity has a court (#3208): a ruler, crowned when the polity forms. A ruler who loses a place in war or
+//! defaults on a loan gives the court a grievance, and a plot may be hatched over it; a plot that strikes crowns its
+//! plotter, one found out crowns nobody. Rulers die and heirs follow them.
+//!
 //! Every event of the phase goes in one lane, the first region's: the realm's state crosses regions, so the phase is
 //! one piece of work, after the local and spread phases have been written.
 
-use crate::{ent, World, ARMIES, POLITIES, YEAR_DAYS};
+use crate::{ent, World, ARMIES, POLITIES, RULERS, YEAR_DAYS};
 use annal_det::{Fix, Stream};
 use annal_model::ModelError;
 use annal_sim::proposal::Lane;
 use annal_std_economy as econ;
 use annal_std_conflict::{Campaign, Season};
+use annal_std_kin_polity::court::{Court, OVER_DEBT, OVER_DEFEAT};
 use annal_std_kin_polity::{war_year, Polity, FOR_BORDER, FOR_DEFAULT};
 
 /// Years until a loan falls due.
@@ -68,8 +73,13 @@ impl World {
                 if let Some(l) = self.realm.polities.get_mut(&loan.lender) {
                     l.treasury += loan.owed as i64;
                 }
-            } else if self.realm.polities.contains_key(&loan.lender) {
-                self.realm.declare(schema, &mut lane, time, year, loan.lender, loan.borrower, FOR_DEFAULT, closed)?;
+            } else {
+                if let Some(court) = self.courts.get_mut(&loan.borrower) {
+                    court.aggrieve(OVER_DEBT, closed);
+                }
+                if self.realm.polities.contains_key(&loan.lender) {
+                    self.realm.declare(schema, &mut lane, time, year, loan.lender, loan.borrower, FOR_DEFAULT, closed)?;
+                }
             }
         }
 
@@ -148,7 +158,11 @@ impl World {
             match got {
                 Season::Fought { place, won: true } => {
                     let entity = self.regions[place as usize].place;
-                    self.realm.conquer(schema, &mut lane, time, id, place, entity, vec![c.last])?;
+                    let loser = self.realm.holder.get(&place).copied();
+                    let taken = self.realm.conquer(schema, &mut lane, time, id, place, entity, vec![c.last])?;
+                    if let (Some(taken), Some(court)) = (taken, loser.and_then(|l| self.courts.get_mut(&l))) {
+                        court.aggrieve(OVER_DEFEAT, taken);
+                    }
                 }
                 Season::Ended(_) => peace = true,
                 _ => {}
@@ -166,6 +180,23 @@ impl World {
             }
         }
 
+        // Courts: a fallen polity's court goes with it; each standing court has its year (a death, a plot hatched,
+        // found out or struck); a polity with no court yet crowns its first ruler, its forming the cause.
+        self.courts.retain(|id, _| self.realm.polities.contains_key(id));
+        let rulers = &mut self.rulers;
+        let mut fresh = || {
+            *rulers += 1;
+            ent(RULERS, *rulers)
+        };
+        for court in self.courts.values_mut() {
+            court.year(schema, &mut lane, time, year, &mut fresh, s.child(8).child(court.polity))?;
+        }
+        for p in self.realm.polities.values() {
+            if !self.courts.contains_key(&p.id) {
+                self.courts.insert(p.id, Court::seat(schema, &mut lane, time, year, p.id, fresh(), vec![p.formed])?);
+            }
+        }
+
         let mut lanes: Vec<Lane> = (0..self.cfg.regions).map(|r| Lane::new(u64::from(r))).collect();
         if let Some(first) = lanes.first_mut() {
             first.proposals = lane.proposals;
@@ -180,6 +211,7 @@ impl World {
             }
             self.loans.iter_mut().for_each(|l| l.made.settle(given));
             self.campaigns.iter_mut().for_each(|c| c.last.settle(given));
+            self.courts.values_mut().for_each(|c| c.settle_causes(given));
         }
         Ok(())
     }

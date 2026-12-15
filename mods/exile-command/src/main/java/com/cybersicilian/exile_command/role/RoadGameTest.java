@@ -59,6 +59,7 @@ public final class RoadGameTest {
         BlockPos c = h.absolutePos(CENTER), a = h.absolutePos(new BlockPos(FROM, 0, Z)), b = h.absolutePos(new BlockPos(TO, 0, Z));
         SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), c, "Paveton");
         town.districts.road(List.of(new int[] {a.getX(), a.getZ()}, new int[] {b.getX(), b.getZ()}), 3, (x, z) -> true, c.getX(), c.getZ());
+        RoleGameTest.workingHours(town);   // the road is paved by day, and the test stands wherever the sun happens to be
         h.setBlock(STORES, Blocks.BARREL);
         BarrelBlockEntity stores = (BarrelBlockEntity) h.getBlockEntity(STORES);
         stores.setItem(0, new ItemStack(Items.COBBLESTONE, 64));
@@ -74,7 +75,13 @@ public final class RoadGameTest {
             int ramps = 0;
             for (int x = FROM; x <= TO; x++) {
                 int y = surfaceY(h, x, surface);
-                h.assertTrue(y >= 0, "the road should be paved at x " + x);
+                if (y < 0) {
+                    int paved = 0;
+                    for (int k = FROM; k <= TO; k++) if (surfaceY(h, k, surface) >= 0) paved++;
+                    h.fail("the road should be paved at x " + x + " (" + paved + " of " + (TO - FROM + 1) + " columns paved with "
+                            + surface + ", the stores hold " + RoleGameTest.count(stores, Items.COBBLESTONE) + " cobblestone)"
+                            + RoleGameTest.doing(h, mason));
+                }
                 if (x > FROM) h.assertTrue(Math.abs(y - surfaceY(h, x - 1, surface)) <= 1, "no step over one block at x " + x);
                 if (RampsCompat.isRamp(h.getBlockState(new BlockPos(x, y + 1, Z)))) ramps++;
             }

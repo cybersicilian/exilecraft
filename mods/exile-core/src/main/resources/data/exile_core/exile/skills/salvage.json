@@ -42,10 +42,26 @@
       "name": "Scrapyard",
       "nodes": [
         {
+          "id": "pull_nails",
+          "name": "Pull Nails",
+          "text": "draw the nails from old planks with a hammer's claw to use again",
+          "level": 5,
+          "needs": "a hammer",
+          "how": "Use a hammer on a plank block of a ruin or wreck."
+        },
+        {
+          "id": "strip_wire",
+          "name": "Strip Wire",
+          "text": "pull the copper wire out of a broken machine by hand",
+          "level": 10,
+          "needs": "a broken machine",
+          "how": "Crouch and use an empty hand on a broken machine."
+        },
+        {
           "id": "pick_clean",
           "name": "Pick Clean",
           "text": "stripping a shipwreck or ruin gives up its nails, hinges and fittings",
-          "level": 5,
+          "level": 15,
           "needs": "a crowbar or tool",
           "how": "Strip a shipwreck or ruin to get its nails, hinges and fittings."
         },

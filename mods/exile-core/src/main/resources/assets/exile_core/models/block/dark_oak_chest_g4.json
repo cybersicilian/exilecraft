@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/dark_oak_crate_side",
     "top": "exile_core:block/dark_oak_crate_top",
+    "boards": "exile_core:block/store/dark_oak_boards",
     "fit": "exile_core:block/works/brass"
   }
 }

@@ -2261,6 +2261,49 @@
       }
     ]
   },
+  "archive": {
+    "act": 3,
+    "group": "civic",
+    "bonus": 3.0,
+    "requires": [
+      {
+        "need": "lectern",
+        "work": [
+          "minecraft:lectern"
+        ]
+      },
+      {
+        "need": "shelf_6",
+        "furniture": {
+          "shelf": 6
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "minecraft:lectern": 4.0
+      },
+      "furniture": {
+        "shelf": 1.25,
+        "desk": 0.5,
+        "candle": 0.25
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Keep The Chronicle",
+        "does": "community",
+        "amount": 1
+      }
+    ]
+  },
   "press_house": {
     "act": 1,
     "group": "farm",
@@ -2410,6 +2453,12 @@
         "furniture": {
           "trophy": 3
         }
+      },
+      {
+        "need": "weapon_rack",
+        "furniture": {
+          "weapon_rack": 1
+        }
       }
     ],
     "forbids": {
@@ -2432,7 +2481,52 @@
         "verb": "Dress The Trophy",
         "does": "yield",
         "good": "pelt",
-        "amount": 0.25
+        "amount": 1.25
+      }
+    ]
+  },
+  "quay_house": {
+    "act": 2,
+    "group": "store",
+    "bonus": 4.0,
+    "requires": [
+      {
+        "need": "cargo_hoist",
+        "work": [
+          "pulley"
+        ]
+      },
+      {
+        "need": "cargo_3",
+        "furniture": {
+          "crate": 3,
+          "barrel": 3,
+          "storage": 3
+        }
+      }
+    ],
+    "forbids": {
+      "furniture": {
+        "bed": 1,
+        "stove": 1
+      }
+    },
+    "weights": {
+      "work": {
+        "pulley": 5.0
+      },
+      "furniture": {
+        "crate": 0.75,
+        "barrel": 0.5,
+        "storage": 0.5
+      }
+    },
+    "unlocks": [
+      {
+        "who": "town",
+        "verb": "Take Harbour Dues",
+        "does": "coin",
+        "amount": 5
       }
     ]
   }

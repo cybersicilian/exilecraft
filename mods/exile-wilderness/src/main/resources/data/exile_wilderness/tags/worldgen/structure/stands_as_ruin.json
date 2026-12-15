@@ -1,0 +1,38 @@
+{
+  "_comment": "Structures that stand as ruins (world/ruin/StandingRuins): each is weathered as its chunks are laid, after its own pieces are placed. Fossils and Archaeology: Legacy's structures (Ian, 2026-12-13, #2531: keep the seven structures as ruins and cut the dimension; the Mayan city and the small Mayan temple are the one 'Mayan temple'). Optional entries, so a run without the mod loads.",
+  "replace": false,
+  "values": [
+    {
+      "id": "fossilslegacy:academy",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:lab",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:machu_picchu",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:mayan_city",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:moai",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:small_mayan_temple",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:totem_pole",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:weapon_shop",
+      "required": false
+    }
+  ]
+}

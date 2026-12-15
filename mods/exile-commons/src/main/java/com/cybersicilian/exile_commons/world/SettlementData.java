@@ -165,6 +165,8 @@ public final class SettlementData extends SavedData {
     /** Claim id to the dimension its chunks are in. */
     private final Map<UUID, String> claimDimensions = new HashMap<>();
     private long lastDay = -1;
+    // Committed with the balances, never advanced by an unfinished asynchronous round.
+    long annalCheckpoint;
     /** Progression flags Commons keeps itself, such as "killed/goety" ({@link BossKills}). */
     private final java.util.Set<String> flags = new java.util.TreeSet<>();
     /** Links between towns, by {@link TownLinks#key} (#171). */
@@ -318,6 +320,17 @@ public final class SettlementData extends SavedData {
         return java.util.Collections.unmodifiableCollection(links.values());
     }
 
+    /** Puts a link on the books as it stands: for GameTests that need two towns joined without a day's survey. Never called in play. */
+    void link(com.cybersicilian.exile_commons.town.Transport.Link link) {
+        links.put(TownLinks.key(link.a, link.b), link);
+        setDirty();
+    }
+
+    /** Takes a link off the books (a GameTest's own, with {@link #link}). */
+    void unlink(java.util.UUID a, java.util.UUID b) {
+        if (links.remove(TownLinks.key(a, b)) != null) setDirty();
+    }
+
     /** The daily link step (open, plan, build), from {@link DailyTick}. */
     void stepLinks() {
         stepLinks(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer());
@@ -395,6 +408,7 @@ public final class SettlementData extends SavedData {
         tag.put("claims", cl);
         tag.put("links", TownLinks.write(links));
         tag.putLong("lastDay", lastDay);
+        if (annalCheckpoint > 0) tag.putLong("annalCheckpoint", annalCheckpoint);
         ListTag flagList = new ListTag();
         flags.forEach(f -> flagList.add(StringTag.valueOf(f)));
         tag.put("flags", flagList);
@@ -426,6 +440,7 @@ public final class SettlementData extends SavedData {
         }
         TownLinks.read(tag.getList("links", Tag.TAG_COMPOUND), d.links);
         d.lastDay = tag.getLong("lastDay");
+        d.annalCheckpoint = tag.getLong("annalCheckpoint");
         for (Tag f : tag.getList("flags", Tag.TAG_STRING)) d.flags.add(f.getAsString());
         readEconomy(tag.getCompound("economy"), d.economy);
         return d;
@@ -669,6 +684,19 @@ public final class SettlementData extends SavedData {
         CompoundTag rel = new CompoundTag();
         p.relationships.forEach((k, v) -> rel.putInt(k.toString(), v));
         pt.put("rel", rel);
+        CompoundTag haggles = new CompoundTag();   // an offence still sour, a fixed-price people's memory (#2280)
+        p.haggles.forEach((k, m) -> {
+            if (m.sourBy == 0 && m.fixedUntil < 0 && m.spokeDay < 0 && m.counteredDay < 0) return;
+            CompoundTag h = new CompoundTag();
+            h.putLong("spoke", m.spokeDay);
+            h.putLong("countered", m.counteredDay);
+            h.putInt("sourBy", m.sourBy);
+            h.putLong("sourUntil", m.sourUntil);
+            h.putLong("fixedUntil", m.fixedUntil);
+            h.putInt("fixedAsk", m.fixedAsk);
+            haggles.put(k.toString(), h);
+        });
+        if (!haggles.isEmpty()) pt.put("haggles", haggles);
         if (p.employment != null) pt.put("employment", saveEmployment(p.employment));
         return pt;
     }
@@ -699,6 +727,18 @@ public final class SettlementData extends SavedData {
         for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
         CompoundTag rel = pt.getCompound("rel");
         for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
+        CompoundTag haggles = pt.getCompound("haggles");
+        for (String k : haggles.getAllKeys()) {
+            CompoundTag h = haggles.getCompound(k);
+            com.cybersicilian.exile_commons.town.HaggleMemory m = new com.cybersicilian.exile_commons.town.HaggleMemory();
+            m.spokeDay = h.getLong("spoke");
+            m.counteredDay = h.getLong("countered");
+            m.sourBy = h.getInt("sourBy");
+            m.sourUntil = h.getLong("sourUntil");
+            m.fixedUntil = h.getLong("fixedUntil");
+            m.fixedAsk = h.getInt("fixedAsk");
+            p.haggles.put(UUID.fromString(k), m);
+        }
         if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));
         return p;
     }

@@ -13,9 +13,8 @@ Fish: Tide's saltwater fish bite in any #c:is_ocean or #c:is_beach biome by thei
 put each in Tide's cold, warm, coastal and starfish waters. Each biome's own catch (the Shoals' rich table, the
 Sargasso's eels, ice fishing) is #3347.
 
-Most "New blocks" in the design table are stood in by what the pack has until their own issue lands (design call 21):
-giant kelp is vanilla kelp grown thick (#3348), the Trench's manganese nodules and the Sargasso's floating weed (#3349),
-glasswort and soda ash (#3350), black sand and iron sand (#3351). The Vent Field's smokers are tuff and basalt stacks
+The design table's "New blocks" are the pack's own, in block/SeaBlocks.java: giant kelp (#3348), manganese nodules and
+sargassum (#3349), glasswort (#3350) and black sand (#3351). The Vent Field's smokers are tuff and basalt stacks
 crowned with magma, whose water boils, and the pack's own fumarole block in the floor.
 """
 import json
@@ -51,11 +50,13 @@ def disk(name, provider, radius, count, half_height=1, target=FLOOR):
                                   {"type": "minecraft:biome"}])
 
 
-def underwater(name, configured, count):
-    """A vanilla water plant (kelp, seagrass) under our own placed id, `count` tries a chunk on the sea floor."""
+def underwater(name, configured, count, wet=False):
+    """A vanilla water plant (kelp, seagrass) under our own placed id, `count` tries a chunk on the sea floor; `wet`
+    keeps only tries that land in water."""
     return placed(name, mc(configured), [{"type": "minecraft:count", "count": span(count)}, {"type": "minecraft:in_square"},
-                                         {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG"},
-                                         {"type": "minecraft:biome"}])
+                                         {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG"}]
+                  + ([{"type": "minecraft:block_predicate_filter", "predicate": WATER_HERE}] if wet else [])
+                  + [{"type": "minecraft:biome"}])
 
 
 def stack(name, layers, count, rarity=1):
@@ -80,6 +81,20 @@ def surface_patch(name, provider, tries, count):
                 {"type": "minecraft:solid", "offset": [0, -1, 0]}]}}]}}})
     return placed(name, i(name), [{"type": "minecraft:count", "count": count}, {"type": "minecraft:in_square"},
                                   {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING"},
+                                  {"type": "minecraft:biome"}])
+
+
+def water_mats(name, block, tries, count):
+    """Mats lying on still water (random_patch on the surface, each in air over water where the block survives)."""
+    w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:random_patch", "config": {
+        "tries": tries, "xz_spread": 7, "y_spread": 1, "feature": {
+            "feature": {"type": "minecraft:simple_block", "config": {"to_place": one(block)}},
+            "placement": [{"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of", "predicates": [
+                {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+                {"type": "minecraft:matching_fluids", "offset": [0, -1, 0], "fluids": "minecraft:water"},
+                {"type": "minecraft:would_survive", "state": {"Name": mc(block)}}]}}]}}})
+    return placed(name, i(name), [{"type": "minecraft:count", "count": count}, {"type": "minecraft:in_square"},
+                                  {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
                                   {"type": "minecraft:biome"}])
 
 
@@ -114,8 +129,10 @@ BEACH = ["minecraft:is_beach", "c:is_beach"]
 
 # ---- Sea -------------------------------------------------------------------------------------------------------
 sea("kelp_forest", "Kelp Forest", "cold_ocean", 0.5, 0.5, {"water": 0x2E6B5A, "water_fog": 0x0B2A22},
-    # Kelp grown thick to the surface over a rocky floor: giant kelp columns (#3348), its dried fronds yielding iodine (#3348).
-    add={VEGETAL: [underwater("kelp_forest_kelp", "exile_wilderness:kelp_forest_kelp", 80), underwater("kelp_forest_grass", "seagrass_tall", 8)],
+    # Giant kelp standing thick over a rocky floor (#3348): each column is cut off where the water ends, so a stand
+    # reaches the surface; dried, it is the dried kelp the Chemist leaches for iodine (exile_core:lab/iodine).
+    add={VEGETAL: [stack("kelp_forest_kelp", [((8, 32), one("exile_wilderness:giant_kelp"))], 80),
+                   underwater("kelp_forest_grass", "seagrass_tall", 8)],
          LOCAL: [disk("kelp_forest_rock", mix(gravel=3, cobblestone=1, mossy_cobblestone=1), (2, 4), 3)]},
     water=[mob("minecraft:cod", 20, 3, 6)],
     mods={"alexsmobs": [mob("alexsmobs:seal", 3, 1, 3)], "crittersandcompanions": [mob("crittersandcompanions:otter", 3, 1, 2)]},
@@ -140,7 +157,7 @@ sea("ice_shelf", "Ice Shelf", "frozen_ocean", -0.5, 0.5, {"water": 0x3938C9, "wa
 
 sea("trench", "Trench", "deep_ocean", 0.5, 0.5, {"water": 0x1E3A8A, "water_fog": 0x020618},
     # The darkest deep: a floor of deepslate rubble and tuff dotted with manganese nodules (#3349).
-    add={VEGETAL: [underwater("trench_nodules", "exile_wilderness:trench_nodules", 12)],
+    add={VEGETAL: [underwater("trench_nodules", "exile_wilderness:trench_nodules", 12, wet=True)],
          LOCAL: [disk("trench_floor", mix(cobbled_deepslate=3, tuff=2, gravel=1), (3, 6), 5, half_height=2)]},
     water=[mob("minecraft:cod", 5, 1, 3)],
     mods={"alexsmobs": [mob("alexsmobs:blobfish", 6, 1, 3), mob("alexsmobs:frilled_shark", 2, 1, 1),
@@ -159,7 +176,7 @@ sea("vent_field", "Vent Field", "deep_lukewarm_ocean", 0.8, 0.5, {"water": 0x2C5
 sea("sargasso", "Sargasso", "lukewarm_ocean", 0.8, 0.5, {"water": 0x3C8A6E, "water_fog": 0x0A2A22},
     # Still, warm water where weed climbs to the surface and lies there in mats (#3349); the eels' nursery (#3347).
     add={VEGETAL: [underwater("sargasso_weed", "kelp", 40), underwater("sargasso_grass", "seagrass_mid", 16),
-                   surface_patch("sargasso_mats", "exile_wilderness:sargasso_mats", 16)]},
+                   water_mats("sargasso_mats", "exile_wilderness:sargassum", 48, 16)]},
     water=[mob("minecraft:tropical_fish", 15, 4, 8), mob("minecraft:pufferfish", 5, 1, 3)],
     mods={"alexsmobs": [mob("alexsmobs:flying_fish", 8, 2, 5)]},
     tags=OCEAN + ["minecraft:has_structure/ocean_ruin_warm"], tide=["tide:is_warm"])

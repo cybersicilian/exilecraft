@@ -1,6 +1,7 @@
 {
   "output": "irons_artifice:blunderbuss",
   "act": 2,
+  "damage": 0.55,
   "fittings": [
     {
       "tag": "c:ingots/lead"

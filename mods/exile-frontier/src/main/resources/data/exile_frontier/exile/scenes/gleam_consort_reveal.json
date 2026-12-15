@@ -1,0 +1,20 @@
+{
+  "_doc": "R reveal of the Gleam Consort (docs/score-and-scenes.md, R; docs/bosses/12-gleam-consort.md), on B12's clock: 126 bpm, 12 beats (about 114 ticks). Anchored at it, z toward the players. Its summon clip (ConsortRig.SUMMON_TICKS = 60) runs under beats 0 to 6: the camera starts low behind the group, looking up at the veiled shape, and comes round its left as the plates settle; a wet, swallowed sound on bar 2's downbeat, its name on bar 3's, a hard cut back on beat 12, where the fight starts. A seen reveal plays its first 6 beats (3 s). Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "clock": "beats", "bpm": 126,
+  "length": 12,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 6,
+  "track": [
+    {"t": 0, "pos": [3.5, 0.8, 17.2], "look": [0, 3.03, 0]},
+    {"t": 3.96, "pos": [-3.6, 1.24, 14.1], "look": [0, 3.03, 0], "fov": 0.95},
+    {"t": 8.04, "pos": [-9.74, 1.9, 8.94], "look": [0, 3.18, 0], "fov": 0.9},
+    {"t": 11.8, "pos": [-9.39, 2.01, 8.6], "look": [0, 3.18, 0], "fov": 0.88},
+    {"t": 12, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0, "sound": "minecraft:block.honey_block.slide", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5},
+    {"t": 4, "sound": "minecraft:entity.elder_guardian.ambient", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.6},
+    {"t": 8, "card": "entity.exile_frontier.gleam_consort", "under": "entity.exile_frontier.gleam_consort.epithet", "length": 3.5},
+    {"t": 8, "sound": "minecraft:block.amethyst_block.resonate", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5}
+  ]
+}

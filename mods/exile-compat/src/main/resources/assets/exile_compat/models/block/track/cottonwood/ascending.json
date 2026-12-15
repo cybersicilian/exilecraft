@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/ascending",
+  "textures": {
+    "0": "exile_compat:block/track/cottonwood/standard_track_cottonwood",
+    "1": "exile_compat:block/track/cottonwood/standard_track_mip_cottonwood",
+    "particle": "exile_compat:block/track/cottonwood/standard_track_crossing_cottonwood"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

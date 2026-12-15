@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.Tethers;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -166,7 +167,7 @@ public class StrandPegEntity extends Entity {
         }
         SplinterMatriarchEntity her = owner(level);
         if (her != null && her.hollow().clinks(level, source, eye())) return false; // from too far out: it clinks off
-        take(level, amount);
+        take(level, amount * Tethers.against(source)); // Unbinding cuts a peg at double (#2050)
         return true;
     }
 

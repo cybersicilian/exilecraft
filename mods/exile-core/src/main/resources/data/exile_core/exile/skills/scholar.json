@@ -62,6 +62,22 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "margin_notes",
+          "name": "Margin Notes",
+          "text": "write down what you see through the spyglass and it is kept in the Ledger",
+          "level": 5,
+          "needs": "a spyglass and paper",
+          "how": "Use paper while looking through the spyglass."
+        },
+        {
+          "id": "cite",
+          "name": "Cite",
+          "text": "show a book to a townsperson and they believe what it says",
+          "level": 10,
+          "needs": "a book",
+          "how": "Use a book on a townsperson."
+        },
+        {
           "id": "known_quantity",
           "name": "Known Quantity",
           "text": "sight a foe through a spyglass and its next blow at you misses, once per foe",
@@ -70,12 +86,28 @@
           "how": "Hold a spyglass on a foe so it is sighted; its first blow at you then misses."
         },
         {
+          "id": "compare",
+          "name": "Compare",
+          "text": "hold two things and see how they differ",
+          "level": 25,
+          "needs": "two items of a kind",
+          "how": "Hold one in each hand."
+        },
+        {
           "id": "weak_point",
           "name": "Weak Point",
           "text": "your first blow on a foe you sighted goes through its armour",
           "level": 40,
           "needs": "a spyglass",
           "how": "Sight a foe through a spyglass; your first blow on it ignores its armour."
+        },
+        {
+          "id": "footnote",
+          "name": "Footnote",
+          "text": "leave a note on a place that only readers of your Ledger see",
+          "level": 65,
+          "needs": "paper",
+          "how": "Crouch and use paper on a block."
         },
         {
           "id": "word_of_warning",

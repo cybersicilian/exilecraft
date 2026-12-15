@@ -70,5 +70,9 @@ public final class TideClientConfig implements ConfigData {
     public static class Minigame {
         @ConfigEntry.Gui.Tooltip
         public boolean doFeedback = true;
+
+        // Exilecraft fork (FORK.md, change 21): the fight is shown on the water, not on a bar over the crosshair.
+        @ConfigEntry.Gui.Tooltip
+        public boolean worldCues = false;
     }
 }

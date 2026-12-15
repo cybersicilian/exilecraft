@@ -1002,6 +1002,80 @@
           "say": "Repel the Last Muster"
         }
       ]
+    },
+    "echoes": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "exists": [
+        "exile_frontier:hollow_star_spawn_egg"
+      ],
+      "after": [
+        "hollow_star"
+      ],
+      "icon": "minecraft:echo_shard",
+      "title": "The Three Echoes",
+      "description": "With the Hollow Star dead, draw a Starwatch chart (paper, Nullium dust, and blaze powder, an amethyst shard or an echo shard) and unroll it on the Landing in the Dark Realm. Kill all three Echoes, in any order.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:remembered_fall",
+          "say": "Kill the Remembered Fall"
+        },
+        {
+          "kind": "kill",
+          "match": "exile_frontier:broken_chord",
+          "say": "Kill the Broken Chord"
+        },
+        {
+          "kind": "kill",
+          "match": "exile_frontier:first_voice",
+          "say": "Kill the First Voice"
+        }
+      ]
+    },
+    "archon": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "exists": [
+        "exile_frontier:hollow_star_spawn_egg"
+      ],
+      "after": [
+        "hollow_star"
+      ],
+      "icon": "minecraft:tinted_glass",
+      "title": "The Twelfth Pod",
+      "description": "When the Hollow Star falls, a hatch opens in the Wake Hall floor. Go down to the twelfth pod; crossing its door wakes the Archon, who sealed the other eleven. Kill him.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:archon",
+          "say": "Kill the Archon"
+        }
+      ]
+    },
+    "recurrence": {
+      "pillar": "fight",
+      "frame": "challenge",
+      "required": false,
+      "exists": [
+        "exile_frontier:hollow_star_spawn_egg"
+      ],
+      "after": [
+        "archon"
+      ],
+      "icon": "minecraft:recovery_compass",
+      "title": "The Recurrence",
+      "description": "Turn the Archon's Key in a Wake Hall pod, then charge a Starseed on the Stellar Cannon's crown. Every boss returns in order, the Archon last; a third death ends the run. Clear it to learn Recall.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:recall",
+          "match": "learned",
+          "say": "Clear the Recurrence"
+        }
+      ]
     }
   }
 }

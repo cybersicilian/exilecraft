@@ -167,7 +167,10 @@ public final class OozeGroundGameTest {
     /**
      * Targeting counts from the pool's centre, not the Regent (#2655): with the Regent at one side of its pool, a player
      * at the far side is in the fight though farther than {@link OozeRegentEntity#PRESENT} from it, a player past the
-     * leash is not, and the Hollow curtain seals round the pool's centre, not round the Regent.
+     * leash is not, and the Hollow curtain seals round the pool's centre, not round the Regent. The curtain
+     * ({@link OozeRegentEntity#SEAL} out) stands only while a player is inside it, and it counts them on the tick it
+     * forms here (the Regent has not ticked yet, so its check falls due at once): the far player stands past it, so a
+     * third stands on the rim, inside the curtain round the pool and outside one round the Regent.
      */
     @GameTest(template = "empty", timeoutTicks = 20, batch = "ooze_present")
     public static void theFarRimIsInTheFight(GameTestHelper helper) {
@@ -176,6 +179,8 @@ public final class OozeGroundGameTest {
         regent.moveTo(centre.x + 16.0, centre.y, centre.z, 0.0F, 0.0F);
         TestPlayer far = TestPlayers.spawn(helper, centre.add(-20.0, 0.0, 0.0), "ooze_far_rim");
         TestPlayer out = TestPlayers.spawn(helper, centre.add(0.0, 0.0, -30.0), "ooze_past_leash");
+        TestPlayer rim = TestPlayers.spawn(helper, centre.add(-OozeRegentEntity.RIM, 0.0, 0.0), "ooze_on_rim");
+        helper.assertTrue(rim.distanceTo(regent) > regent.seal().radius(), "the rim player would be inside a curtain round the Regent");
         helper.assertTrue(far.distanceTo(regent) > OozeRegentEntity.PRESENT, "the far player stands too near to tell");
         helper.assertTrue(regent.present().contains(far), "a player at the far rim is not in the fight");
         helper.assertTrue(regent.inPlay(far), "the Regent cannot target a player at the far rim");

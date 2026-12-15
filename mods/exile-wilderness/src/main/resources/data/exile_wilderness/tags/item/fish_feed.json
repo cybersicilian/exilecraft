@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wheat_seeds",
+    "minecraft:dried_kelp",
+    "exile_wilderness:urchin_roe",
+    "exile_wilderness:rock_oyster"
+  ]
+}

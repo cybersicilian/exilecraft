@@ -1,0 +1,98 @@
+{
+  "$": "package",
+  "schema": "skald.ir/0",
+  "name": "exile.seasons",
+  "version": "1.0",
+  "uses": [
+    "exile.realm"
+  ],
+  "facts": [
+    {
+      "id": 0,
+      "words": [
+        "town.fed",
+        "town"
+      ],
+      "cmp": "<",
+      "value": "600"
+    },
+    {
+      "id": 1,
+      "words": [
+        "town.player",
+        "town"
+      ],
+      "cmp": null,
+      "value": null
+    }
+  ],
+  "conds": [
+    {
+      "id": 0,
+      "cond": {
+        "$": "All",
+        "a": {
+          "$": "Fact",
+          "id": 0
+        },
+        "b": {
+          "$": "Not",
+          "c": {
+            "$": "Fact",
+            "id": 1
+          }
+        }
+      },
+      "line": 5
+    }
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "path": "bad_harvest/rumour",
+      "kind": "cue",
+      "args": [
+        "rumour",
+        "town",
+        "rumour.bad_harvest",
+        "town"
+      ],
+      "when": null,
+      "line": 8
+    }
+  ],
+  "beats": [],
+  "endings": [],
+  "quests": [],
+  "triggers": [
+    {
+      "id": 0,
+      "path": "bad_harvest",
+      "name": "bad_harvest",
+      "on": [
+        "season.turn"
+      ],
+      "when": 0,
+      "limit": {
+        "scope": "town",
+        "count": 1,
+        "per": "year"
+      },
+      "steps": [
+        0
+      ],
+      "line": 4
+    }
+  ],
+  "parts": {
+    "bad_harvest": {
+      "table": "triggers",
+      "id": 0
+    },
+    "bad_harvest/rumour": {
+      "table": "steps",
+      "id": 0
+    }
+  },
+  "hash": "856bb3b533f54b3c81aa45742a3fb3bcc66a595ac302ed7d0025888cc1af4345"
+}

@@ -1,0 +1,10 @@
+{
+  "__comment": "The formed kiln 1's fire: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/ember_grate", "t0": "exile_core:formed/hearth/ember_grate"},
+  "elements": [
+    {"from": [1.344, -14.4, 9.6], "to": [1.6, -4.8, 19.2], "faces": {"north": {"uv": [15.68, 2.0, 16, 14.0], "texture": "#t0"}, "south": {"uv": [15.68, 2.0, 16, 14.0], "texture": "#t0"}, "west": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "east": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "down": {"uv": [15.68, 2.0, 16, 14.0], "texture": "#t0"}, "up": {"uv": [15.68, 2.0, 16, 14.0], "texture": "#t0"}}},
+    {"from": [14.4, -14.4, 9.6], "to": [14.656, -4.8, 19.2], "faces": {"north": {"uv": [0, 2.0, 0.32, 14.0], "texture": "#t0"}, "south": {"uv": [0, 2.0, 0.32, 14.0], "texture": "#t0"}, "west": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "east": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "down": {"uv": [0, 2.0, 0.32, 14.0], "texture": "#t0"}, "up": {"uv": [0, 2.0, 0.32, 14.0], "texture": "#t0"}}}
+  ]
+}

@@ -2,6 +2,10 @@
   "entity": "creeperoverhaul:hills_creeper",
   "kind": "monster",
   "act": 2,
+  "acts": [
+    2,
+    9
+  ],
   "level": 200,
   "habitat": [
     "#c:is_hill"

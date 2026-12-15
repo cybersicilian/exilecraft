@@ -68,26 +68,36 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * The Slag Regent, rung 5's Nether-side boss: the slag-forged overseer the old artificer order set over the
  * Nether forges they dug the Foundry to reach. Called with a Kindled Crucible in the Nether under the Foundry.
  *
- * <p>Phase one: it walks you down slowly and hits very hard, and every few seconds it stamps out a slag wave.
- * The wave is warned for a second (a ring of flame at its feet, with two gaps in it), then a ring of magma rolls
- * outward along the floor. Anyone still on the ground when it reaches them is burned; jump it, or step through
- * a gap. Keep just past its maul and it punches the maul out on the lazy tongs in its forearm: two jabs and a
- * bonk down a marked lane, about 8 blocks ({@link RegentPummel}); keep further off and it leaps at you, its maul coming
- * down in a ring marked on the floor ({@link RegentLeap}). Every ten seconds its organ of flue stacks lobs a jet of fire
- * from each stack that draws, onto rings marked round everyone in reach ({@link RegentOrgan}): a choked stack has no jet
- * to throw. Phase two (half health): it sheds its slag crust
- * (much less armour, much faster) and starts lobbing
- * molten globs that leave its slag on the floor for a few seconds ({@link RegentSlag}). It won't leave its forge;
- * drag it more than 32 blocks and it walks back and cools, healing a little. Its death sets {@code boss/slag_regent}.
+ * <p>Phase one, Banked: it walks you down slowly and hits very hard. Stand before it and its furnace door swings open
+ * and it breathes fire down a marked cone ({@link RegentBellows}). Keep just past its maul and it punches the maul out
+ * on the lazy tongs in its forearm: two jabs and a bonk down a marked lane, about 8 blocks ({@link RegentPummel}); keep
+ * further off and it leaps at you, its maul coming down in a ring marked on the floor ({@link RegentLeap}). Every ten
+ * seconds its organ of flue stacks lobs a jet of fire from each stack that draws, onto rings marked round everyone in
+ * reach ({@link RegentOrgan}): a choked stack has no jet to throw. Now and then its ladle flings three globs of its slag
+ * ({@link RegentSlag}), at whoever is cranking a damper if anyone is.
+ *
+ * <p>At half health, in its court, comes the Tapping ({@link RegentTap}): it leaps to the furnace's tap hole and
+ * strikes the plug three times, the plug bursts, and a run of molten slag splits the court for the rest of the fight,
+ * with three bridges across it. Its crust comes off (much less armour, much faster), the breath ends, the run surges
+ * seven wide now and then, and the ladle flings more often, five globs when it stands by the run. Away from its court
+ * the crust simply comes off. It won't leave its forge; drag it more than 32 blocks and it walks back and cools, healing
+ * a little. Its death sets {@code boss/slag_regent}.
  *
  * <p>Its lever is its draught ({@link RegentDraught}, #1130): it breathes through flue stacks, and takes only a third of
  * each hit while all of them draw. <b>A flue is choked when its top has no open air</b>, so a shut damper, a block or
  * a sail over the stack, redstone or a contraption all count. Choke them all and it gutters, taking double, until a
- * backdraft blows them open; it stokes a choked flue open every fifteen seconds.
+ * backdraft blows them open; it stokes a choked flue open every fifteen seconds (ten once tapped).
  *
- * <p>In a Dissonant world ({@link Resonance}) a third phase starts at a quarter health: waves come in pairs, one
- * from the Regent and one from behind you. In a Hollow world it learns to answer pillaring: anyone who keeps more
- * than 3 blocks above it for three seconds has a column of magma erupt under them.
+ * <p>The dampers are cranked shut by holding use on them ({@link RegentCrank}), and it answers a choked flue by walking
+ * to it and wrenching it open ({@link RegentStoke}), which is the time to shut the others.
+ *
+ * <p>In a Dissonant world ({@link Resonance}) a third phase starts at a quarter health, the Overpour
+ * ({@link RegentOverpour}): the run stays seven wide, its steps leave slag, and its Crucible Rain falls everywhere but
+ * round a shut stack. In a Hollow world it learns which damper is shut first and flings it open from where it stands
+ * ({@link RegentStoke}), and it answers pillaring: anyone who keeps more than 3 blocks above it for three seconds has a
+ * column of magma erupt under them.
+ *
+ * <p>The slag wave it used to stamp out is gone (#3095): jumping a ring is the Tolling Ring's verb.
  *
  * <p>Its look is a GeckoLib model ({@code geo/entity/slag_regent.geo.json}, {@code SlagRegentGeoModel}) driven from
  * here so every client sees a move on the same tick: each attack and draught turn is an entity event (the
@@ -103,7 +113,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final EntityDataAccessor<Integer> DRAWING =
             SynchedEntityData.defineId(SlagRegentEntity.class, EntityDataSerializers.INT);
     public static final byte SLAM_CUE = 70;
-    public static final byte STAMP_CUE = 71;
+    /** The Bellows Breath's door, wheeze and blast ({@link RegentBellows}); the slag wave's stamp had this id. */
+    public static final byte BELLOWS_CUE = 71;
     public static final byte FLING_CUE = 72;
     public static final byte STOKE_CUE = 73;
     public static final byte GUTTER_CUE = 74;
@@ -116,13 +127,23 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public static final byte LEAP_CUE = 79;
     /** The Flue Barrage: its organ of stacks lobs jets of fire in a run ({@link RegentOrgan}). */
     public static final byte ORGAN_CUE = 80;
-    /** On its knees, both fists into the floor ({@link Kneel}): its slam, and the stamp that starts a wave. */
+    /** On its knees, both fists into the floor ({@link Kneel}): its slam. */
     public static final byte KNEEL_CUE = 81;
     /**
-     * Fallen on its face (both shins gone, {@link Gait}): the maul raised off the floor and brought down far ahead of it,
-     * its blow and the stamp that starts a wave.
+     * Fallen on its face (both shins gone, {@link Gait}): the maul raised off the floor and brought down far ahead of it.
      */
     public static final byte PRONE_CUE = 82;
+    /** The Tapping: the leap to the tap hole and three strikes on its plug ({@link RegentTap}). */
+    public static final byte TAPPING_CUE = 83;
+    /** Dissonant: the furnace's surge through it as the Overpour begins ({@link RegentOverpour}). */
+    public static final byte OVERPOUR_CUE = 84;
+    /** At a choked damper, wrenching it open ({@link RegentStoke}). */
+    public static final byte WRENCH_CUE = 85;
+    /** Dissonant: the ladle raised for the Crucible Rain ({@link RegentOverpour}). */
+    public static final byte RAIN_CUE = 86;
+    /** A plate or a limb breaks off it: it staggers. */
+    public static final byte STAGGER_CUE = 87;
+    private static final byte LAST_CUE = STAGGER_CUE;
     /**
      * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
      * slag_regent.choreo.json): the maul strikes at 0.95 s, the ladle lets go at 0.6 s.
@@ -137,8 +158,9 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final double SLAM_RADIUS = 2.6;
     private static final double SLAM_REACH = 2.9;
     /** Each cue's clip ({@code animation.slag_regent.<clip>}), by cue id less {@link #SLAM_CUE}. */
-    private static final String[] CLIPS = {"maul_slam", "stamp", "ladle_fling", "stoke_call", "gutter", "shed",
-            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP, RegentOrgan.CLIP, Kneel.STRIKE, Gait.STRIKE};
+    private static final String[] CLIPS = {"maul_slam", RegentBellows.CLIP, "ladle_fling", "stoke_call", "gutter", "shed",
+            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP, RegentOrgan.CLIP, Kneel.STRIKE, Gait.STRIKE,
+            RegentTap.CLIP, RegentOverpour.CLIP, RegentStoke.CLIP, RegentOverpour.RAIN_CLIP, "stagger"};
     /** The summon clip's length in ticks (16 beats of B07 at 136 bpm); a shorter reveal plays the stoke call. */
     private static final int SUMMON_TICKS = 141;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.slag_regent.idle");
@@ -146,8 +168,6 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     /** The ladle's slag: bubbles swell and pop, drips stretch and fall, on bones no other clip keys. */
     private static final RawAnimation SLAG = RawAnimation.begin().thenLoop("animation.slag_regent.slag");
     private static final RawAnimation BREATHE = RawAnimation.begin().thenLoop("animation.slag_regent.breathe");
-    /** A stamp's slam lands as its wave starts rolling: the tell is the raise. */
-    public static final int STAMP_LANDS = 20;
     public static final int OUTER_FLUES = 4;
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
@@ -163,15 +183,18 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final double CRUST_SPEED = 0.2;
     private static final double SHED_SPEED = 0.3;
 
-    private static final int WAVE_PERIOD = 130;
-    private static final int WAVE_PERIOD_SHED = 100;
-    private static final int WAVE_TELEGRAPH = 20;
-    private static final double WAVE_SPEED = 0.45;
-    private static final double WAVE_MAX = 16.0;
-    /** Half the width of each gap in a wave, in degrees. */
-    private static final double GAP_HALF_DEGREES = 14.0;
-
+    /** Ticks between ladle flings: once tapped, and banked (the plan's phase one, where the wave used to be). */
     private static final int GLOB_PERIOD = 50;
+    private static final int GLOB_PERIOD_BANKED = 140;
+    /** Tapped and within this many blocks of the run, it scoops from it: five globs, not three. */
+    private static final double SCOOP_REACH = 4.0;
+    /** Wading the tap run it walks at 70% speed. */
+    private static final ResourceLocation WADING = ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "regent_wading");
+    private static final double WADE_SLOW = -0.3;
+    /** Stoke comes this often banked, tapped, and solo each (the plan's one-player numbers). */
+    private static final int STOKE_BANKED = 300, STOKE_TAPPED = 200, STOKE_BANKED_SOLO = 400, STOKE_TAPPED_SOLO = 300;
+    /** A plate or limb breaking off staggers it this long (the stagger clip). */
+    private static final int STAGGER_TICKS = 12;
     /** How long it keeps track of slag a glob or jet laid (about how long it stays hot), in ticks. */
     static final int GLOB_FIRE_TICKS = 110;
 
@@ -185,8 +208,14 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private final RegentOrgan organ = new RegentOrgan(this, arena);
     /** What it breaks and its passives (docs/bosses/wreck-and-passives.md). */
     private final RegentWreck wrecker = new RegentWreck(this);
-    private int waveTimer;
-    private final List<Wave> waves = new ArrayList<>();
+    /** What replaced the slag wave (#3095, the plan's attack table). */
+    private final RegentBellows bellows = new RegentBellows(this);
+    private final RegentTap tap = new RegentTap(this, arena);
+    private final RegentStoke stoke = new RegentStoke(this);
+    private final RegentCrank crank = new RegentCrank(this);
+    private final RegentOverpour overpour = new RegentOverpour(this);
+    /** Players in the fight, counted once a second: what a damper's crank and the stoke's pace go by. */
+    private int fighters = 1;
     private int globTimer;
     /**
      * Slag and fire the globs left, and the game time each one goes ({@link FightBlocks.Laid}): in time only fire is put
@@ -199,27 +228,6 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     /** Hollow: how long each player has kept above the Regent, and the eruptions on their way. */
     private final Map<UUID, Integer> aboveTicks = new HashMap<>();
     private final List<Eruption> eruptions = new ArrayList<>();
-
-    /** One slag wave: a ring rolling out from {@code origin}, open at two angles. */
-    private static final class Wave {
-        final Vec3 origin;
-        final double gapA;
-        final double gapB;
-        int telegraph = WAVE_TELEGRAPH;
-        double radius = 1.0;
-        final Set<UUID> hit = new HashSet<>();
-
-        Wave(Vec3 origin, double gapA, double gapB) {
-            this.origin = origin;
-            this.gapA = gapA;
-            this.gapB = gapB;
-        }
-
-        boolean inGap(double degrees) {
-            return Math.abs(Mth.wrapDegrees(degrees - gapA)) < GAP_HALF_DEGREES
-                    || Math.abs(Mth.wrapDegrees(degrees - gapB)) < GAP_HALF_DEGREES;
-        }
-    }
 
     /** Hollow: a column of magma about to erupt at (x, z). */
     private static final class Eruption {
@@ -262,7 +270,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.STONE_BREAK, SoundEvents.DECORATED_POT_SHATTER);
     /**
      * What its limbs make (Limbs): the maul is the pummel's fist; the ladle flings; a shin broken at the knee brings it
-     * to its knees (Kneel, #2093), where it can't leap, and its slam and stamp become the kneel strike; both lost, it
+     * to its knees (Kneel, #2093), where it can't leap, and its slam becomes the kneel strike; both lost, it
      * topples onto its face and crawls on its arms (Gait), with only the strike from the floor left to it.
      */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
@@ -296,6 +304,10 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     protected void onPartBroken(String zone, Vec3 at, @org.jetbrains.annotations.Nullable DamageSource source) {
         if (!(level() instanceof ServerLevel level)) return;
         level.sendParticles(FX.get("spatter"), at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.0);
+        if (tickCount > 0 && isAlive() && !windingUp() && !gait().prone() && !draught.stands()) {
+            cue(STAGGER_CUE); // it staggers, unless a blow, a scene or a gutter already has it
+            reel(STAGGER_TICKS);
+        }
         if (zone.equals("maul")) {
             ItemEntity spill = new ItemEntity(level, at.x, at.y, at.z, new ItemStack(FrontierRegistries.CINDERITE_INGOT.get(), MAUL_SPILL));
             spill.setDefaultPickUpDelay();
@@ -367,7 +379,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id >= SLAM_CUE && id <= PRONE_CUE) {
+        if (id >= SLAM_CUE && id <= LAST_CUE) {
             if (shows(id)) triggerAnim("action", CLIPS[id - SLAM_CUE]);
             cueTicks[id - SLAM_CUE] = tickCount;
             return;
@@ -540,7 +552,18 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
+        // On a stoke walk, in the Tapping or under the Overpour's surge it goes after nobody (RegentStoke, RegentTap).
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true) {
+            @Override
+            public boolean canUse() {
+                return !errand() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !errand() && super.canContinueToUse();
+            }
+        });
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
@@ -552,6 +575,41 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     /** The flue stacks it breathes through. */
     public RegentFlues flues() {
         return draught.flues();
+    }
+
+    /** Whether it is on business of its own that no player turns it from: a stoke, the Tapping, the Overpour's surge. */
+    private boolean errand() {
+        return stoke != null && (stoke.busy() || tap.playing() || overpour.climbing());
+    }
+
+    /** Its dampers' cranks ({@link RegentCourt#cranked}). */
+    RegentCrank crank() {
+        return crank;
+    }
+
+    /** The Tapping and its run, for tests. */
+    RegentTap tap() {
+        return tap;
+    }
+
+    /** The Bellows Breath, for tests. */
+    RegentBellows bellows() {
+        return bellows;
+    }
+
+    /** Its stoke walk and what it learned, for tests. */
+    RegentStoke stoke() {
+        return stoke;
+    }
+
+    /** Players in the fight (at least one), as last counted. */
+    int fighters() {
+        return fighters;
+    }
+
+    /** Every damper bangs open (the Overpour's surge). */
+    void openDampers(ServerLevel level) {
+        draught.openAll(level);
     }
 
     /** Its craters, breaches and passives. */
@@ -591,13 +649,32 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        return super.hurt(source, (float) (amount * draught.damageTaken()));
+        float taken = (float) (amount * draught.damageTaken());
+        float floor = healthFloor();
+        if (floor > 0.0F && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            float room = getHealth() - floor * getMaxHealth();
+            if (room <= 0.0F) return false; // held at the floor until the scene has played
+            taken = Math.min(taken, room);
+        }
+        return super.hurt(source, taken);
+    }
+
+    /**
+     * The share of its health no blow takes it under now, or 0: {@link RegentTap#FLOOR} from the start in its court until
+     * the Tapping has played, {@link RegentOverpour#FLOOR} in a Dissonant world until the Overpour's surge has, so a
+     * burst can't skip either. (A blow is capped before armour, so it may stop a little above the floor.)
+     */
+    private float healthFloor() {
+        if (!(level() instanceof ServerLevel level)) return 0.0F;
+        if (phase() == 1) return tap.court(level) ? RegentTap.FLOOR : 0.0F;
+        if (phase() == 2 && Resonance.dissonant(level.getServer())) return RegentOverpour.FLOOR;
+        return 0.0F;
     }
 
     /** Guttering, drawing breath or mid-leap, it doesn't reach for anyone. */
     @Override
     protected boolean canFinish() {
-        return super.canFinish() && !draught.stands() && !leap.busy(level().getGameTime());
+        return super.canFinish() && !draught.stands() && !leap.busy(level().getGameTime()) && !errand();
     }
 
     /**
@@ -676,24 +753,63 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         ServerLevel level = (ServerLevel) level();
+        long now = level.getGameTime();
         leap.fly(); // a leap in the air comes down whatever else happens this tick
+        tap.fly();
         if (tickCount % 10 == 0) {
             putOutFires(level, false);
         }
+        if (tickCount % 20 == 1) {
+            fighters = Math.max(1, level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(40.0),
+                    p -> p.isAlive() && !p.isSpectator()).size());
+        }
+        crank.tick(level);
+        boolean solo = fighters <= 1;
+        draught.rule().pace(phase() >= 3 ? RegentOverpour.STOKE
+                        : phase() == 2 ? (solo ? STOKE_TAPPED_SOLO : STOKE_TAPPED) : (solo ? STOKE_BANKED_SOLO : STOKE_BANKED),
+                phase() >= 3 ? RegentOverpour.GUTTER : Draught.GUTTER_TICKS);
         switch (draught.tick(this, level)) {
             case GUTTER -> {
                 cue(GUTTER_CUE);
                 finisher().free(); // choked, it drops whoever it holds (docs/bosses/finishers.md)
             }
             case BACKDRAFT_TELL -> cue(BACKDRAFT_CUE);
+            case BACKDRAFT -> stoke.cycleEnds();
             case STOKE_TELL -> cue(STOKE_CUE);
+            case STOKE -> {
+                BlockPos vent = draught.takeStoke();
+                if (vent != null) stoke.begin(level, vent); // it walks there and wrenches it open
+            }
             default -> {
             }
         }
         entityData.set(DRAWING, draught.openMask());
+        stoke.watch(level, draught.openMask(), Resonance.hollow(level.getServer()));
+        tap.setWide(phase() >= 3);
+        tap.run(level); // the run runs whatever the Regent is doing
+        wade();
+
+        // The Tapping, then the shed; the Overpour's surge, then its phase. Each plays out whatever else is going on.
+        boolean tapping = tap.playing();
+        if (tap.tick(level)) {
+            getNavigation().stop();
+            return;
+        }
+        if (tapping && phase() == 1) shed(level);
+        boolean surging = overpour.climbing();
+        if (overpour.tick(level)) {
+            getNavigation().stop();
+            return;
+        }
+        if (surging && phase() == 2) {
+            // The third phase: its core splits and the Overpour begins.
+            setPhase(3);
+            playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F);
+            level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
+        }
+
         if (draught.stands()) {
             getNavigation().stop();
-            waves.clear();
             return;
         }
 
@@ -702,40 +818,40 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             if (tickCount % 20 == 0) {
                 draught.openAll(level);
             }
-            waves.clear();
             eruptions.clear();
             aboveTicks.clear();
-            waveTimer = 0;
             return;
+        }
+
+        if (stoke.tick(level)) {
+            return; // on its way to a damper, or wrenching at it: it ignores everyone
         }
 
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive()) {
-            waves.clear();
             eruptions.clear();
             return;
         }
 
+        boolean free = !windingUp() && !pummel.busy(now) && !leap.busy(now) && !organ.busy(now) && !bellows.busy(now)
+                && !overpour.busy(now);
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
-            setPhase(2);
-            shedCrust();
-            cue(SHED_CUE);
-            playSound(SoundEvents.LAVA_EXTINGUISH, 3.0F, 0.4F);
-            level.sendParticles(FX.get("clinker"),
-                    getX(), getY() + 2, getZ(), 80, 1, 1.2, 1, 0.2);
-            level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.1);
+            if (!tap.court(level)) {
+                shed(level); // no furnace to tap: the crust comes off where it stands
+            } else if (free) {
+                tap.begin(level);
+                return;
+            }
         }
-        if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
-            // The third phase: its core splits and every wave has a twin.
-            setPhase(3);
-            playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F);
-            level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
+        if (phase() == 2 && free && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
+            overpour.begin(level);
+            return;
         }
 
-        // The accordion fist answers anyone just past the slam, the jump smash anyone further off, and the organ lobs fire
-        // at everyone in reach; while any of them plays, the waves and globs wait their turn.
-        // Fallen, it has only the strike from the floor (and the wave it starts) until it dies; down on its face before
-        // it has pushed itself up, nothing at all.
+        // The breath answers anyone before it, the accordion fist anyone just past the slam, the jump smash anyone further
+        // off, and the organ lobs fire at everyone in reach; while any of them plays, the ladle waits its turn.
+        // Fallen, it has only the strike from the floor until it dies; down on its face before it has pushed itself up,
+        // nothing at all.
         boolean prone = gait().prone();
         if (prone && !gait().risen()) return;
         if (prone) strikeFromFloor(target);
@@ -743,26 +859,51 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             pummel.tick(level, target);
             leap.tick(level, target);
             organ.tick(level, target);
+            if (phase() == 1) bellows.tick(level, target); // tapped, the tap hole is its door
         }
-        long now = level.getGameTime();
-        boolean busy = pummel.busy(now) || leap.busy(now) || organ.busy(now) || prone && windingUp();
-        if (!busy) waveTimer++;
-        int period = phase() == 1 ? WAVE_PERIOD : WAVE_PERIOD_SHED;
-        if (!busy && waveTimer >= period - WAVE_TELEGRAPH && waves.isEmpty()) {
-            planWaves(target);
-            waveTimer = 0;
-        }
-        tickWaves(level);
+        boolean busy = pummel.busy(now) || leap.busy(now) || organ.busy(now) || bellows.busy(now) || overpour.busy(now)
+                || prone && windingUp();
 
-        if (phase() >= 2 && !busy && LIMBS.can(parts(), "ladle_fling") && ++globTimer >= GLOB_PERIOD) {
+        if (!busy && LIMBS.can(parts(), "ladle_fling") && ++globTimer >= (phase() == 1 ? GLOB_PERIOD_BANKED : GLOB_PERIOD)) {
             globTimer = 0;
-            fling(level, target);
+            Player cranker = crank.cranker(level); // it aims at whoever is cranking a damper, if anyone is
+            fling(level, cranker != null && !cranker.isCreative() ? cranker : target);
+        }
+
+        if (phase() >= 3) {
+            overpour.trail(level);
+            if (!busy && !prone) overpour.rain(level);
         }
 
         if (Resonance.hollow(level.getServer())) {
             watchAbove(level);
         }
         tickEruptions(level);
+    }
+
+    /** The crust comes off and phase two begins: at the Tapping's end in its court, at half health anywhere else. */
+    private void shed(ServerLevel level) {
+        setPhase(2);
+        shedCrust();
+        cue(SHED_CUE);
+        playSound(SoundEvents.LAVA_EXTINGUISH, 3.0F, 0.4F);
+        level.sendParticles(FX.get("clinker"),
+                getX(), getY() + 2, getZ(), 80, 1, 1.2, 1, 0.2);
+        level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.1);
+    }
+
+    /** Wading the tap run it walks at 70% speed (the plan's phase two). */
+    private void wade() {
+        AttributeInstance speed = getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) return;
+        boolean wading = tap.near(position(), 0.0);
+        if (wading == speed.hasModifier(WADING)) return;
+        if (wading) {
+            speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(WADING, WADE_SLOW,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        } else {
+            speed.removeModifier(WADING);
+        }
     }
 
     /** Phase two: the slag crust falls away. Less armour, more speed. */
@@ -778,104 +919,13 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         }
     }
 
-    private void planWaves(LivingEntity target) {
-        Vec3 home = position();
-        long now = level().getGameTime();
-        if (!director.admit(null, now, WAVE_TELEGRAPH)) {
-            return; // the tell cap is full: the next period brings the wave
-        }
-        // Fallen, the wave rolls out from where its maul comes down, far ahead of it.
-        waves.add(newWave(gait().prone() ? floorStrikeAt("maul", PRONE_STRIKE) : home));
-        // On its knees its fists start the wave (Kneel.TELL 20), fallen its maul from the floor (Gait.STRIKE_TELL 20).
-        cue(gait().prone() ? PRONE_CUE : Kneel.kneeling(this) ? KNEEL_CUE : STAMP_CUE);
-        if (gait().prone()) holdOnFloor(); // the same strike as its blow from the floor: it lies still through it
-        if (phase() >= 3 && director.admit(null, now, WAVE_TELEGRAPH)) {
-            // A twin from behind the target, so they're caught between two rings.
-            Vec3 dir = new Vec3(target.getX() - home.x, 0, target.getZ() - home.z);
-            Vec3 behind = dir.lengthSqr() < 1.0E-4 ? home.add(6, 0, 0) : home.add(dir).add(dir.normalize().scale(6.0));
-            waves.add(newWave(new Vec3(behind.x, home.y, behind.z)));
-        }
-        playSound(SoundEvents.LAVA_AMBIENT, 3.0F, 0.5F);
-    }
-
-    /** A wave with two gaps, the second roughly across from the first so one is always within reach. */
-    private Wave newWave(Vec3 origin) {
-        double gap = random.nextDouble() * 360.0;
-        return new Wave(origin, gap, gap + 150.0 + random.nextDouble() * 60.0);
-    }
-
-    private void tickWaves(ServerLevel level) {
-        Iterator<Wave> it = waves.iterator();
-        while (it.hasNext()) {
-            Wave w = it.next();
-            if (w.telegraph > 0) {
-                // The warning: a ring of flame at its feet, gaps and all.
-                if (w.telegraph % 4 == 0) {
-                    ringParticles(level, w, 1.8, true);
-                }
-                if (--w.telegraph == 0) {
-                    playSound(SoundEvents.LAVA_POP, 3.0F, 0.4F);
-                    playSound(SoundEvents.ANVIL_LAND, 2.0F, 0.4F);
-                    BossImpact.shake(level, w.origin, 20.0, 0.4F, 14); // the stamp lands and the ring rolls
-                }
-                continue;
-            }
-            w.radius += WAVE_SPEED;
-            if (w.radius > WAVE_MAX) {
-                it.remove();
-                continue;
-            }
-            if (tickCount % 2 == 0) {
-                ringParticles(level, w, w.radius, false);
-            }
-            burnRing(w);
-        }
-    }
-
-    private void ringParticles(ServerLevel level, Wave w, double radius, boolean warning) {
-        int points = Math.max(12, (int) (radius * Math.PI * 2.0 / 0.9));
-        for (int i = 0; i < points; i++) {
-            double deg = i * 360.0 / points;
-            if (w.inGap(deg)) {
-                continue;
-            }
-            double rad = Math.toRadians(deg);
-            double x = w.origin.x + Math.cos(rad) * radius;
-            double z = w.origin.z + Math.sin(rad) * radius;
-            if (warning) {
-                level.sendParticles(FX.get("slagfire"), x, w.origin.y + 0.1, z, 1, 0.05, 0.0, 0.05, 0.0);
-            } else {
-                level.sendParticles(FX.get("spatter"), x, w.origin.y + 0.1, z, 1, 0.1, 0.0, 0.1, 0.0);
-                level.sendParticles(FX.get("slagfire"), x, w.origin.y + 0.2, z, 1, 0.1, 0.1, 0.1, 0.01);
-            }
-        }
-    }
-
-    /** Burns anyone on the ground that the ring is passing under right now, once per wave. */
-    private void burnRing(Wave w) {
-        float damage = phase() == 1 ? 10.0F : 13.0F; // the third phase adds a wave, not damage
-        AABB reach = new AABB(w.origin, w.origin).inflate(w.radius + 1.0, 2.0, w.radius + 1.0);
-        for (Player p : level().getEntitiesOfClass(Player.class, reach, pl -> !pl.isCreative() && !pl.isSpectator())) {
-            if (w.hit.contains(p.getUUID()) || !p.onGround() || Math.abs(p.getY() - w.origin.y) > 1.5) {
-                continue;
-            }
-            double dx = p.getX() - w.origin.x;
-            double dz = p.getZ() - w.origin.z;
-            if (Math.abs(Math.sqrt(dx * dx + dz * dz) - w.radius) > 0.7) {
-                continue;
-            }
-            w.hit.add(p.getUUID());
-            if (w.inGap(Math.toDegrees(Math.atan2(dz, dx)))) {
-                continue; // stepped through a gap
-            }
-            p.hurt(BossDamage.blow(this, "slag_regent_wave"), damage);
-            p.igniteForSeconds(1.0F); // burning timed to the hit, not a constant (#2086)
-        }
-    }
-
+    /** Three globs in a spread round {@code target}; five, closer set, when it scoops from the tap run. */
     private void lobGlobs(ServerLevel level, LivingEntity target) {
         if (parts().broken("ladle")) return; // no ladle, no fling
-        for (int i = -1; i <= 1; i++) {
+        boolean scoops = phase() >= 2 && tap.near(position(), SCOOP_REACH);
+        int each = scoops ? 2 : 1;
+        double apart = scoops ? 2.0 : 2.5;
+        for (int i = -each; i <= each; i++) {
             MoltenGlobProjectile glob = new MoltenGlobProjectile(level, this);
             glob.setPos(getX(), getEyeY() - 0.2, getZ());
             double dx = target.getX() - getX();
@@ -885,8 +935,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             double sideZ = dx;
             double flat = Math.sqrt(dx * dx + dz * dz);
             if (flat > 1.0E-4) {
-                dx += sideX / flat * i * 2.5;
-                dz += sideZ / flat * i * 2.5;
+                dx += sideX / flat * i * apart;
+                dz += sideZ / flat * i * apart;
             }
             double dy = target.getY() - glob.getY();
             glob.shoot(dx, dy + flat * 0.35, dz, 1.0F, 3.0F);
@@ -905,8 +955,34 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     }
 
     /**
+     * Hollow: the ladle flings one glob at a damper it learned was shut first ({@link RegentStoke}), and the damper bangs
+     * open as the glob reaches it, {@link RegentStoke#FLING_TELL} ticks from the cue.
+     */
+    void flingOpen(ServerLevel level, BlockPos vent) {
+        float yaw = (float) (Mth.atan2(vent.getZ() + 0.5 - getZ(), vent.getX() + 0.5 - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        setYRot(yaw);
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+        cue(FLING_CUE);
+        windup(FLING_RELEASE, () -> {
+            if (parts().broken("ladle")) return;
+            MoltenGlobProjectile glob = new MoltenGlobProjectile(level, this);
+            glob.setPos(getX(), getEyeY() - 0.2, getZ());
+            double dx = vent.getX() + 0.5 - getX();
+            double dz = vent.getZ() + 0.5 - getZ();
+            glob.shoot(dx, vent.getY() + 0.5 - glob.getY() + Math.sqrt(dx * dx + dz * dz) * 0.35, dz, 1.0F, 0.0F);
+            level.addFreshEntity(glob);
+            playSound(SoundEvents.BLAZE_SHOOT, 2.0F, 0.5F);
+        });
+        windup(RegentStoke.FLING_TELL, () -> {
+            if (!parts().broken("ladle") && !RegentFlues.draws(level, vent)) RegentFlues.blowOpen(level, vent);
+        });
+    }
+
+    /**
      * Called by a {@link MoltenGlobProjectile} or {@link FlueJetProjectile} for each cell of slag it lays
-     * ({@link RegentSlag}), so the Regent can crust it over when it falls; the slag cools away on its own.
+     * ({@link RegentSlag}), and by its own tap run and trail, so the Regent can crust it over when it falls; the slag cools
+     * away on its own.
      */
     void rememberFire(BlockPos pos) {
         fires.lay(pos, level().getGameTime() + GLOB_FIRE_TICKS);
@@ -992,9 +1068,11 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public void die(DamageSource source) {
         super.die(source);
         leap.touchDown(); // killed in the air, it falls
+        tap.touchDown();
         if (level() instanceof ServerLevel server) {
             if (!gait().prone()) parts().play("death"); // fallen, it dies where it lies
             putOutFires(server, true);
+            tap.end(server); // the bridges come down and the tap hole is plugged again
             draught.flues().crumble(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer(), FLAG); // and its Dissonant kill, for Smother (#1019)
@@ -1012,6 +1090,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public void remove(RemovalReason reason) {
         if (reason.shouldDestroy() && !isDeadOrDying() && level() instanceof ServerLevel server) {
             putOutFires(server, true);
+            tap.end(server);
             draught.flues().crumble(server);
         }
         super.remove(reason);
@@ -1024,6 +1103,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         draught.save(tag);
         // The globs' fire is saved so it still goes out after a reload; the game time is absolute.
         fires.save(tag, "Fire");
+        tap.save(tag); // the run and its bridges; a scene cut off by a save plays again from its start
     }
 
     @Override
@@ -1032,6 +1112,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         arena.load(tag);
         draught.load(tag);
         leap.touchDown(); // saved mid-leap: back on its feet, under gravity (the arc is not saved)
+        Leap.release(this);
+        tap.load(tag);
         if (phase() >= 2) {
             shedCrust();
         }

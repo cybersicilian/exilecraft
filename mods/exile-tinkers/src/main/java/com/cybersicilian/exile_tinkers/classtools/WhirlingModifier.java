@@ -86,12 +86,22 @@ public final class WhirlingModifier extends NoLevelsModifier implements GeneralI
         return Math.min(1.0F, START + STEP * turn);
     }
 
+    /**
+     * The attack cooldown that lands {@code momentum} of a full blow (#2622). A melee hit scales its damage by
+     * 0.2 + 0.8 x cooldown squared, so passing the momentum itself as the cooldown landed the first turn at about a
+     * third of a blow where the trait says two fifths. This is that curve turned round.
+     */
+    static float cooldownFor(float momentum) {
+        return (float) Math.sqrt(Math.max(0.0F, Math.min(1.0F, momentum) - 0.2F) / 0.8F);
+    }
+
     /** One turn of the chain: strikes every foe within {@link #RADIUS} of the wielder; returns how many it struck. */
     static int strike(IToolStackView tool, LivingEntity wielder, InteractionHand hand, float momentum) {
         int struck = 0;
         for (LivingEntity foe : wielder.level().getEntitiesOfClass(LivingEntity.class,
                 wielder.getBoundingBox().inflate(RADIUS), e -> foe(wielder, e))) {
-            if (ToolAttackUtil.attackEntity(tool, wielder, hand, foe, () -> momentum, true)) {
+            float cooldown = cooldownFor(momentum);
+            if (ToolAttackUtil.attackEntity(tool, wielder, hand, foe, () -> cooldown, true)) {
                 struck++;
             }
         }

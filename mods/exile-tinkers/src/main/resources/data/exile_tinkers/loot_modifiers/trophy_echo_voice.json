@@ -9,7 +9,7 @@
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "exile_frontier:entities/echo_voice"
+      "loot_table_id": "exile_frontier:entities/first_voice"
     }
   ],
   "table": "exile_tinkers:trophies/echo_voice"

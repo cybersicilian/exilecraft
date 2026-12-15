@@ -19,6 +19,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -144,7 +145,10 @@ class StoryBondsTest {
         Set<String> planned = new HashSet<>();
         plain.questlines().forEach(q -> planned.add(q.id()));
 
-        // Friends among the patrons and rivals among the targets of leads the plain plan passed over.
+        // Friends among the patrons and rivals among the targets of leads the plain plan passed over: figures it does
+        // not already cast that way in another questline. Without that the count below can't move in a world where
+        // a few rulers stand in most leads (seed 2027's two great houses hold 63 of its 95), as it was planned
+        // plainly with them in 11 of 17 questlines and for the player with them in 11 again.
         List<Bond> ties = new ArrayList<>();
         Set<PersonId> seen = new HashSet<>();
         for (Lead l : Hooks.find(w, cfg)) {
@@ -152,13 +156,16 @@ class StoryBondsTest {
             if (planned.contains(id) || planned.contains("order:" + id)) continue;
             Optional<Ref> patron = l.role(Role.PATRON);
             Optional<Ref> target = l.role(Role.TARGET);
-            if (ties.size() < 6 && patron.orElse(null) instanceof Ref.PersonRef p && seen.add(p.id())) {
+            if (ties.size() < 6 && patron.orElse(null) instanceof Ref.PersonRef p && !cast(plain, p.id(), ASKS)
+                    && seen.add(p.id())) {
                 ties.add(new Bond(ME, p.id(), Kind.FRIEND, "q0", "made", w.turn()));
             }
-            if (ties.size() < 6 && target.orElse(null) instanceof Ref.PersonRef t && seen.add(t.id())) {
+            if (ties.size() < 6 && target.orElse(null) instanceof Ref.PersonRef t && !cast(plain, t.id(), FACED)
+                    && seen.add(t.id())) {
                 ties.add(new Bond(ME, t.id(), Kind.RIVAL, "q0", "made", w.turn()));
             }
         }
+        assertFalse(ties.isEmpty(), "the plain plan passed some figure over");
         Director.Plan mine = Director.planFor(w, cfg, choices, ties, Variety.Memory.none());
         long before = plain.questlines().stream().filter(q -> casts(q, ties)).count();
         long after = mine.questlines().stream().filter(q -> casts(q, ties)).count();
@@ -206,9 +213,18 @@ class StoryBondsTest {
     }
 
     /** Whether a questline has a friend asking (or fallen) or a rival to act against. */
+    /** The roles a friend is cast in to ask or be mourned, and a rival to be faced. */
+    private static final Set<Role> ASKS = Set.of(Role.PATRON, Role.FALLEN);
+    private static final Set<Role> FACED = Set.of(Role.TARGET, Role.RIVAL, Role.HOLDER);
+
     private static boolean casts(Questline q, List<Bond> ties) {
         return q.cast().stream().anyMatch(c -> c.ref() instanceof Ref.PersonRef p && Bonds.with(ties, p.id())
-                .filter(b -> b.kind().warm() ? Set.of(Role.PATRON, Role.FALLEN).contains(c.role())
-                        : Set.of(Role.TARGET, Role.RIVAL, Role.HOLDER).contains(c.role())).isPresent());
+                .filter(b -> (b.kind().warm() ? ASKS : FACED).contains(c.role())).isPresent());
+    }
+
+    /** Whether a plan already casts this figure in one of these roles. */
+    private static boolean cast(Director.Plan plan, PersonId who, Set<Role> roles) {
+        return plan.questlines().stream().flatMap(q -> q.cast().stream())
+                .anyMatch(c -> roles.contains(c.role()) && c.ref() instanceof Ref.PersonRef p && p.id().equals(who));
     }
 }

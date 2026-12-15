@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:storage_blocks/brass"
+  },
+  "result": {
+    "id": "exile_core:brass_pillar",
+    "count": 4
+  }
+}

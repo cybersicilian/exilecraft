@@ -41,10 +41,26 @@
       "name": "Cat Burglar",
       "nodes": [
         {
+          "id": "case_the_joint",
+          "name": "Case the Joint",
+          "text": "watch a house for a while and learn when it stands empty",
+          "level": 5,
+          "needs": "",
+          "how": "Watch a house from outside for a minute."
+        },
+        {
+          "id": "shoes_off",
+          "name": "Shoes Off",
+          "text": "take your boots off indoors and the floorboards do not creak under you",
+          "level": 10,
+          "needs": "",
+          "how": "Take off your boots inside a building."
+        },
+        {
           "id": "soft_landing",
           "name": "Soft Landing",
           "text": "a drop of four blocks makes no noise and does no harm",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a drop of four blocks makes no noise and does no harm.",
           "effects": [

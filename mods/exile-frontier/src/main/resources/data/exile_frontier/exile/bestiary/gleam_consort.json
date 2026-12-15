@@ -1,0 +1,56 @@
+{
+  "entity": "exile_frontier:gleam_consort",
+  "kind": "boss",
+  "act": 9,
+  "level": 800,
+  "habitat": [
+    "minecraft:end_highlands"
+  ],
+  "drops": "exile_frontier:entities/gleam_consort",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "blunt",
+    "piercing"
+  ],
+  "lore": "exile_frontier.bestiary.gleam_consort.lore",
+  "behaviour": "exile_frontier.bestiary.gleam_consort.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 2,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 5,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 8,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

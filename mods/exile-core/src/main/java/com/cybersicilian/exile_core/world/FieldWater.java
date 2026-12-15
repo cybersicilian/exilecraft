@@ -41,7 +41,8 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  * Sky crops ({@link SkyGround}) grow only high up (the Welkin, or the overworld from y 150), and need no watering (they are {@code crops/dry}).
  * A crop's own genes can make it frost or drought hardy ({@link ExileServices#cropTraits}, Exile Genomics, #54).
  * Moisture from flowing water fed by a source out of reach still counts as watered; the source is charged once
- * one is in reach. Ditches, ollas and cisterns (#475 steps 2 and 3) will become further places to draw from.
+ * one is in reach. An olla or drip line beside the crop, a ditch's stores and a cistern or well in reach pay a
+ * stage's draw before any water block is drunk ({@code world/irrigation}, {@code world/capture}).
  */
 public final class FieldWater {
     /** Crops that need no watering beyond the dry climate bands ({@link CropBands#droughtHardy}): the sky crops. */
@@ -131,7 +132,10 @@ public final class FieldWater {
         FieldWaterData data = FieldWaterData.get(level);
         ChunkPos chunk = new ChunkPos(crop);
         int draw = Irrigation.stageDraw(outdoor, t);
-        draw -= drawFromStores(level, crop.below(), draw);   // a cistern or well in reach pays first (#475 step 3)
+        // An olla or drip line beside the crop pays first, then a ditch's stores, then a cistern or well in reach (#475 steps 3, 4).
+        draw = com.cybersicilian.exile_core.world.irrigation.Irrigators.payBeside(level, crop, draw);
+        if (draw > 0) draw -= com.cybersicilian.exile_core.world.irrigation.Ditches.draw(level, crop.below(), draw);
+        if (draw > 0) draw -= drawFromStores(level, crop.below(), draw);
         Irrigation.Drink drink = Irrigation.drink(data.owed(chunk), draw, t);
         int unpaid = 0;
         for (int i = 0; i < drink.sourcesDrunk(); i++) if (!drinkNearest(level, crop.below())) unpaid++;

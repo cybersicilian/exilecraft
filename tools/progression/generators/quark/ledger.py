@@ -267,7 +267,7 @@ R(q,'recipe:quark:oddities/crafting/tiny_potato_no_heart','Tiny potato from diam
 # mobs
 R(q,'mob:quark:crab','Crab','mob',0,'Beaches',notes='Fauna: drops crab legs (food) and shells. Bestiary entry owed (#18)')
 R(q,'mob:quark:shiba','Shiba','mob',0,'Mountains; tamed with bones',notes='Pet: fetches items')
-R(q,'mob:quark:stoneling','Stoneling','mob',1,'Caves below y 0',change='loot',mech='datapack',notes='Carry loot: no diamonds, emeralds (copper coins instead), lapis, gold, golden apples or horse armor. No pathfinder quill drop')
+R(q,'mob:quark:stoneling','Stoneling','mob',1,'Caves below y 0',change='loot',mech='datapack',notes='Carry loot: no diamonds, emeralds (beads by worth instead), lapis, gold, golden apples or horse armor. No pathfinder quill drop')
 R(q,'mob:quark:forgotten','Forgotten','mob',1,'Caves below y 0 (a skeleton that lived long)',change='loot',mech='datapack',notes='Drops arrows and bones; the hat is cut')
 R(q,'mob:quark:foxhound','Foxhound','mob',4,'Nether wastes and basalt deltas',notes='Tameable; warms furnaces it sits on')
 R(q,'mob:quark:wraith','Wraith','mob',4,'Soul sand valleys',notes='Drops soul beads')
@@ -347,7 +347,7 @@ R(s,'supplementaries:statue','Statue','block',0,'Clay and smooth stone',MT,'cons
 R(s,'supplementaries:planter*','Planters','block',0,'Dirt, bricks and bone meal',MT,'construction',notes='The rich planter uses Farmer\'s Delight rich soil: soil fertility is Core\'s (#21)')
 R(s,'supplementaries:flower_box','Flower box','block',0,'Dirt and wooden slabs',CB,'construction')
 R(s,'supplementaries:fire_pit','Fire pit','block',0,'Copper and coal',FG,'smithing',notes='A Fire-heat source (Act 0)')
-R(s,'supplementaries:urn','Urn','block',0,'Found in caves; crafted from terracotta',change='loot',mech='datapack',notes='Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)')
+R(s,'supplementaries:urn','Urn','block',0,'Found in caves; crafted from terracotta',change='loot',mech='datapack',notes='Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; beads by worth)')
 R(s,'supplementaries:candelabra','Candelabra','block',2,'Gold and candles',FG,'smithing',change='hide',
   notes='No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)')
 R(s,'supplementaries:*sconce*','Sconces','block',0,'An iron nugget and a torch at the forge',FG,'smithing')
@@ -456,7 +456,7 @@ R(s,'mob:supplementaries:red_merchant','Red merchant','mob','-','Cut: emerald tr
 R(s,'structure:supplementaries:galleon','Galleon','structure','-','Cut with the cannon',change='cut',mech='config',rep='bosses family structures')
 R(s,'structure:supplementaries:road_sign','Road signs','structure','-','Cut: not generated (config)',change='cut',mech='config',rep='Via Romana signposts on charted roads (#1462)',notes='road_signs enabled = false in supplementaries-common.toml. Players still craft way signs')
 R(s,'mechanic:supplementaries_cave_urns','Urns in caves','mechanic',0,'Caves',change='loot',mech='datapack',notes='Placement kept; loot rewritten')
-R(s,'loot:supplementaries:loot/urn_loot/*','Urn loot','loot',0,'Cave urns',change='loot',mech='datapack',notes='Uncommon, rare and epic rewritten: copper coins for emeralds, no gear, diamonds, lapis, raw gold or bombs')
+R(s,'loot:supplementaries:loot/urn_loot/*','Urn loot','loot',0,'Cave urns',change='loot',mech='datapack',notes='Uncommon, rare and epic rewritten: beads by worth for emeralds, no gear, diamonds, lapis, raw gold or bombs')
 R(s,'mechanic:supplementaries_wild_flax','Wild flax','mechanic',0,'Worldgen patches',notes='Kept: a fibre plant, not an ore')
 R(s,'mechanic:supplementaries_map_tweaks','Map tweaks (quills, adventurer maps, death marker)','mechanic','-','Off',change='cut',mech='config',rep='the Ledger map (#19)')
 R(s,'mechanic:supplementaries_piston_tweaks','Pistons push containers','mechanic','-','Off',change='cut',mech='config',rep='Create contraptions')

@@ -1,7 +1,41 @@
 {
-  "variants": {
-    "": {
-      "model": "exile_core:block/starfruit_crate"
+  "multipart": [
+    {
+      "apply": {
+        "model": "exile_core:block/starfruit_crate"
+      }
+    },
+    {
+      "when": {
+        "grade": "0"
+      },
+      "apply": {
+        "model": "exile_core:block/crate_fit_g0"
+      }
+    },
+    {
+      "when": {
+        "grade": "2"
+      },
+      "apply": {
+        "model": "exile_core:block/crate_fit_g2"
+      }
+    },
+    {
+      "when": {
+        "grade": "3"
+      },
+      "apply": {
+        "model": "exile_core:block/crate_fit_g3"
+      }
+    },
+    {
+      "when": {
+        "grade": "4"
+      },
+      "apply": {
+        "model": "exile_core:block/crate_fit_g4"
+      }
     }
-  }
+  ]
 }

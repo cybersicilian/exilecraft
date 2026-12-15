@@ -39,6 +39,8 @@ import net.neoforged.neoforge.common.NeoForge;
  *   <li><b>Casting.</b> A spellbook or imbued cast beyond the caster's Channeling circle is refused at Iron's pre-cast.
  *   Scrolls are exempt: anyone can read one, which is how a mage hands a spell to a friend.</li>
  *   <li><b>Writing.</b> Inscribing a spell into a spellbook beyond the caster's Arcana circle is refused.</li>
+ *   <li><b>Card pages.</b> A spellbook page holding another mod's card (an Ars sentence) is a {@link PageSpell}; its
+ *   cast is gated by the card's own circle ({@link IronsTomes}, #735).</li>
  * </ul>
  */
 public final class IronsCards implements CardSource {
@@ -120,7 +122,7 @@ public final class IronsCards implements CardSource {
     @Override
     public Optional<ItemStack> roll(net.minecraft.util.RandomSource random, int highestRarity) {
         java.util.List<AbstractSpell> spells = SpellRegistry.getEnabledSpells().stream()
-                .filter(s -> s.getMinRarity() <= highestRarity).toList();
+                .filter(s -> s.getMinRarity() <= highestRarity && !(s instanceof PageSpell)).toList();
         if (spells.isEmpty()) return Optional.empty();
         AbstractSpell spell = spells.get(random.nextInt(spells.size()));
         int top = Math.min(highestRarity, spell.getMaxRarity());
@@ -176,6 +178,10 @@ public final class IronsCards implements CardSource {
         }
         if (src == CastSource.SCROLL || src == CastSource.COMMAND || src == CastSource.MOB) return;
         AbstractSpell s = SpellRegistry.getSpell(ResourceLocation.parse(e.getSpellId()));
+        if (s instanceof PageSpell page) {   // a card page of a tome (#735): gated by the card on it, not by the stand-in
+            if (!IronsTomes.mayCast(p, page)) e.setCanceled(true);
+            return;
+        }
         if (s != null && s != SpellRegistry.none() && !CircleGate.mayCast(p, circle(s, e.getSpellLevel()))) e.setCanceled(true);
     }
 

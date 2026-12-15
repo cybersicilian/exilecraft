@@ -1,0 +1,20 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    { "tag": "minecraft:wool" },
+    { "item": "minecraft:charcoal" },
+    { "item": "minecraft:charcoal" },
+    { "tag": "c:leathers" }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "exile_tinkers:respirator",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/helmets"
+  }
+}

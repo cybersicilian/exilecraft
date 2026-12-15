@@ -99,6 +99,20 @@
       "parts": ["head", "plate"]
     },
     {
+      "id": "iron",
+      "word": "Iron",
+      "act": 1,
+      "role": "plain work any smith can set right at the anvil",
+      "trait": "anvil_mended",
+      "uses": {
+        "arms": "a plain head any smith can set right at the anvil",
+        "armour": "plain plate any smith can beat back into shape",
+        "accessory": "a plain band any smith can close again",
+        "regalia": "plain ironwork any smith can set right, so it outlasts its makers"
+      },
+      "parts": ["head", "plate", "setting"]
+    },
+    {
       "id": "brass",
       "word": "Brass",
       "act": 1,
@@ -275,6 +289,17 @@
       "parts": ["plate"]
     },
     {
+      "id": "quartz",
+      "word": "Quartz",
+      "act": 4,
+      "role": "an oscillator that keeps true time",
+      "trait": "timekeeping",
+      "uses": {
+        "all": "an oscillator crystal that keeps true time for its bearer"
+      },
+      "parts": ["gem"]
+    },
+    {
       "id": "manasteel",
       "word": "Manasteel",
       "act": 4,
@@ -347,6 +372,17 @@
         "regalia": "calling pixies to attend whoever bears it"
       },
       "parts": ["head", "plate", "setting"]
+    },
+    {
+      "id": "amber",
+      "word": "Amber",
+      "act": 5,
+      "role": "a seal that keeps what it closes from spoiling",
+      "trait": "sealing",
+      "uses": {
+        "all": "a seal of amber that keeps what it closes from spoiling"
+      },
+      "parts": ["gem"]
     },
     {
       "id": "gravewax",

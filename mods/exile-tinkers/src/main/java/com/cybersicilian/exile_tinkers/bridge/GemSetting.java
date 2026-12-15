@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.bridge;
 
+import com.cybersicilian.exile_tinkers.lapidary.GemCut;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -95,11 +96,11 @@ public final class GemSetting implements ItemFitter {
     }
 
     /**
-     * Whether a gem has been cut on the lapidary wheel, so it can be set. TODO(#683): until the wheel adds the
-     * {@code exile_tinkers:cut} component, every Apotheosis gem counts as cut and rough stones don't exist yet.
+     * Whether a gem has been cut on the lapidary wheel, so it can be set (#683): it carries
+     * {@code exile_tinkers:cut} ({@link GemCut}). A gem without it is a rough stone, and no socket takes one.
      */
-    static boolean cut(ItemStack gem) {
-        return gem.is(Apoth.Items.GEM);
+    public static boolean cut(ItemStack gem) {
+        return gem.is(Apoth.Items.GEM) && GemCut.is(gem);
     }
 
     @Override

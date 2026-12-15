@@ -5,6 +5,7 @@
   "habitat": [
     "minecraft:the_end"
   ],
+  "drops": "exile_frontier:entities/ender_dragon",
   "resistances": [
     "fire"
   ],

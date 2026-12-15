@@ -1,8 +1,8 @@
 {
   "parent": "exile_core:block/pack_barrel_g3",
   "textures": {
-    "side": "exile_core:block/mangrove_crate_side",
-    "top": "exile_core:block/mangrove_crate_top",
+    "boards": "exile_core:block/store/mangrove_boards",
+    "staves": "exile_core:block/store/mangrove_staves",
     "fit": "minecraft:block/iron_block"
   }
 }

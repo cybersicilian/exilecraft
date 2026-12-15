@@ -1,0 +1,8 @@
+{
+  "_comment": "A cloth over the face (Highway Robbery's Masked and Legend of the Road, #1501; Exile Legends' roads/RoadAgent reads it on the head, over the face or as an accessory).",
+  "values": [
+    "exile_core:clothes/bandana",
+    { "id": "simplehats:bandana", "required": false },
+    { "id": "simplehats:bandanargb", "required": false }
+  ]
+}

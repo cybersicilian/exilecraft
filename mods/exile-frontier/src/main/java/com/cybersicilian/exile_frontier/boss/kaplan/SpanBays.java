@@ -46,6 +46,12 @@ final class SpanBays {
     /** The tick each bay fell, for the oldest gap. */
     private final long[] fellAt = new long[KaplanArena.BAYS];
     private final FightBlocks[] timber = new FightBlocks[KaplanArena.BAYS];
+    /** The bay whose keys are pinned twice as hard (the King's Bay in the Last Fall), or -1. */
+    private int toughBay = -1;
+    /** Hollow's counter: bays cut out from ahead of him, and whether he has read it ({@link #wary}). */
+    private int cutAhead;
+    static final int READS_AT = 2;
+    static final float TOUGH = 2.0F;
 
     SpanBays(KaplanEntity him) {
         this.him = him;
@@ -109,10 +115,30 @@ final class SpanBays {
     void keyPulled(ServerLevel level, int bay, int corner) {
         keys[bay] &= ~(1 << corner);
         if (keys[bay] == 0 && state[bay] == Bay.STANDING) {
+            // Cut out from ahead of him: the bay beyond either foot, with neither foot on it (Hollow reads this).
+            int lo = Math.min(him.stride().left(), him.stride().right()), hi = Math.max(him.stride().left(), him.stride().right());
+            if (bay == lo - 1 || bay == hi + 1) cutAhead++;
             state[bay] = Bay.CREAKING;
             timer[bay] = CREAK;
             sift(level, him.arena(), bay);
         }
+    }
+
+    /**
+     * Dissonant's Kiln burns a key out of bay {@code bay}: its first standing key goes as if pulled. Not the King's Bay
+     * while it is pinned hard for the Last Fall. False if the bay no longer stands whole enough to lose one.
+     */
+    boolean burnKey(ServerLevel level, int bay) {
+        if (bay < 0 || bay >= KaplanArena.BAYS || bay == toughBay || state[bay] != Bay.STANDING || keys[bay] == 0) return false;
+        int corner = Integer.numberOfTrailingZeros(keys[bay]);
+        for (SpanKey k : keysOf(level, bay)) {
+            if (k.corner() == corner) k.discard();
+        }
+        Vec3 at = him.arena().key(bay, corner);
+        level.sendParticles(FX.get("char_flake"), at.x, at.y + 0.5, at.z, 24, 0.3, 0.5, 0.3, 0.03);
+        BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.slab_crumble", SoundSource.BLOCKS, 2.0F, 0.8F);
+        keyPulled(level, bay, corner);
+        return true;
     }
 
     /** Bay i falls into the lava now: its timber goes, its keys with it, and he hears of it. */
@@ -131,6 +157,66 @@ final class SpanBays {
         BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.bay_crash", SoundSource.BLOCKS, 2.0F, 0.6F);
         if (count() < LEAST) relay(level, oldestGap());
         him.bayFell(level, bay);
+    }
+
+    /**
+     * A pegger hammers a key back in: the missing key of a standing bay nearest {@code z}, as {bay, corner}, or null when
+     * every standing bay is whole. A creaking bay is past pegging.
+     */
+    int[] missingKey(double z) {
+        KaplanArena arena = him.arena();
+        int best = -1;
+        for (int b = 0; b < KaplanArena.BAYS; b++) {
+            if (state[b] != Bay.STANDING || keys[b] == ALL_KEYS) continue;
+            if (best < 0 || Math.abs(arena.bayZ(b) - z) < Math.abs(arena.bayZ(best) - z)) best = b;
+        }
+        if (best < 0) return null;
+        for (int c = 0; c < KaplanArena.KEYS; c++) {
+            if ((keys[best] & (1 << c)) == 0) return new int[] {best, c};
+        }
+        return null;
+    }
+
+    /** Key {@code corner} of bay {@code bay} is hammered back in, whole. False if the bay no longer stands or has it. */
+    boolean repeg(ServerLevel level, int bay, int corner) {
+        if (bay < 0 || bay >= KaplanArena.BAYS || state[bay] != Bay.STANDING || (keys[bay] & (1 << corner)) != 0) return false;
+        keys[bay] |= 1 << corner;
+        pin(level, bay, false);
+        Vec3 at = him.arena().key(bay, corner);
+        BossSound.play(level, at.x, at.y, at.z, "entity.kaplan.bay_set", SoundSource.BLOCKS, 2.0F, 1.4F);
+        return true;
+    }
+
+    /** The chains set bay i back at once, whole, with fresh keys (the Last Fall's King's Bay). */
+    void relayNow(ServerLevel level, int bay) {
+        if (bay < 0 || bay >= KaplanArena.BAYS) return;
+        if (state[bay] == Bay.FALLEN || state[bay] == Bay.RELAYING) {
+            laid(level, bay);
+        } else {
+            state[bay] = Bay.STANDING;
+            timer[bay] = 0;
+            keys[bay] = ALL_KEYS;
+            pin(level, bay, true);
+        }
+    }
+
+    /** Bay i stands whole and its keys are pinned {@link #TOUGH} times as hard, until {@link #soften}. */
+    void toughen(ServerLevel level, int bay) {
+        toughBay = bay;
+        relayNow(level, bay);
+    }
+
+    void soften() {
+        toughBay = -1;
+    }
+
+    /**
+     * Hollow's counter: once the group has cut {@link #READS_AT} bays out from ahead of him he reads it, and won't
+     * stride or plant onto bay i while it has fewer than two keys. Take two keys in one window instead.
+     */
+    boolean wary(int bay) {
+        return cutAhead >= READS_AT && bay >= 0 && bay < KaplanArena.BAYS && standing(bay) && keys(bay) < 2
+                && com.cybersicilian.exile_frontier.boss.Resonance.hollow(him.getServer());
     }
 
     /** At a Climb: every fallen bay but the one he fell through is re-laid. */
@@ -153,9 +239,11 @@ final class SpanBays {
     void restoreAll(ServerLevel level, boolean pinned) {
         for (int b = 0; b < KaplanArena.BAYS; b++) {
             timber[b].restore(level);
+            him.actors().relaid(timber[b].box());
             state[b] = Bay.STANDING;
             timer[b] = 0;
             keys[b] = ALL_KEYS;
+            cutAhead = 0;
             if (pinned) {
                 pin(level, b, true);
             } else {
@@ -183,6 +271,7 @@ final class SpanBays {
 
     private void laid(ServerLevel level, int bay) {
         timber[bay].restore(level);
+        him.actors().relaid(timber[bay].box());
         state[bay] = Bay.STANDING;
         keys[bay] = ALL_KEYS;
         pin(level, bay, true);
@@ -210,6 +299,7 @@ final class SpanBays {
             Vec3 at = him.arena().key(bay, c);
             key.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
             key.pin(him, bay, c);
+            if (bay == toughBay) key.toughen(TOUGH);
             level.addFreshEntity(key);
         }
     }
@@ -245,12 +335,16 @@ final class SpanBays {
             bays.add(bay);
         }
         tag.put("Bays", bays);
+        tag.putInt("ToughBay", toughBay);
+        tag.putInt("CutAhead", cutAhead);
         return tag;
     }
 
     /** Reads what {@link #save} wrote; the timber's boxes are checked against the arena at {@link #settle}. */
     void load(CompoundTag tag, KaplanArena arena, HolderGetter<Block> blocks) {
         ListTag bays = tag.getList("Bays", Tag.TAG_COMPOUND);
+        toughBay = tag.contains("ToughBay") ? tag.getInt("ToughBay") : -1;
+        cutAhead = tag.getInt("CutAhead");
         for (int b = 0; b < Math.min(bays.size(), KaplanArena.BAYS); b++) {
             CompoundTag bay = bays.getCompound(b);
             state[b] = Bay.values()[Math.floorMod(bay.getInt("State"), Bay.values().length)];

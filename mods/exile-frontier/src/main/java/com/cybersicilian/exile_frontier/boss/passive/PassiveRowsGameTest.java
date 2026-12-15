@@ -83,6 +83,32 @@ public final class PassiveRowsGameTest {
         lists(helper, FrontierRegistries.SELENARCH);
     }
 
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_passives")
+    public static void vohrYmTeratListsItsRow(GameTestHelper helper) {
+        lists(helper, FrontierRegistries.VOHR_YM_TERAT);
+    }
+
+    /** The Ooze's gel trail: the cell it stood on is slick once it has moved off it, and dry after its time. */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_passives")
+    public static void gelTrailWetsAndDries(GameTestHelper helper) {
+        Arena.whenLoaded(helper, BlockPos.ZERO, new BlockPos(7, 5, 7), () -> {
+            for (int x = 0; x < 7; x++) {
+                for (int z = 0; z < 7; z++) helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+            }
+            var boss = helper.spawn(FrontierRegistries.OOZE_REGENT.get(), new BlockPos(3, 1, 3));
+            boss.setNoAi(true);
+            boss.setOnGround(true);
+            GelTrail trail = new GelTrail(1.0, net.minecraft.core.particles.ParticleTypes.DRIPPING_WATER);
+            boss.tickCount = 4;
+            trail.tick(boss, helper.getLevel(), Stance.FIGHT);
+            helper.assertTrue(trail.slick(boss.blockPosition()), "the cell under it is not slick");
+            trail.end(boss, helper.getLevel(), false);
+            helper.assertFalse(trail.slick(boss.blockPosition()), "the trail outlived the fight");
+            boss.discard();
+            helper.succeed();
+        });
+    }
+
     /** The Ooze dissolves wool and leaves, not stone; the Orrery strips snow and blows a lit candle out. */
     @GameTest(template = "empty", timeoutTicks = 20, batch = "boss_passives")
     public static void lightWreckersTurnWhatTheirRowNames(GameTestHelper helper) {

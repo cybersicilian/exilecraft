@@ -139,9 +139,9 @@ are recorded under § Ian's answers.
       ten seconds; an 8-high over a seething one, a bucket in under three.
     - The hearth is kept (the real burner, heater, campfire or magma), read by Exile's heat ladder and Create's
       burner heat, whichever is hotter. No FE of its own: the electric heater is the electric road to heat.
-    - The superheated mixer's recipe (`chemlib:mixing/lithium_from_brine`, #946) is left in. Ian's card says the
-      tower takes it over, but design call 21 in DESIGN-CALLS.md records his choice of that route, so cutting it waits
-      for his word.
+    - The superheated mixer's recipe (`chemlib:mixing/lithium_from_brine`, #946) is cut (#2694, 2026-12-13): Ian's
+      card says the tower takes it over, so the tower is brine lithium's one Act 5 road (rule 1). Design call 21 in
+      DESIGN-CALLS.md carries the note.
     - Brine left in the tower when it is unformed boils away.
 
 23. **The three craft tools each get one verb in a system we already have**

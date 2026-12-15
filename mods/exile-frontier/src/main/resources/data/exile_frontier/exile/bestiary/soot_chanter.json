@@ -1,0 +1,61 @@
+{
+  "entity": "exile_frontier:soot_chanter",
+  "kind": "monster",
+  "act": 5,
+  "acts": [
+    5,
+    7
+  ],
+  "role": "skirmisher",
+  "level": 455,
+  "habitat": [
+    "minecraft:nether_wastes",
+    "minecraft:basalt_deltas",
+    "minecraft:crimson_forest",
+    "minecraft:soul_sand_valley"
+  ],
+  "drops": "exile_frontier:entities/soot_chanter",
+  "weaknesses": [
+    "ice",
+    "piercing"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.soot_chanter.lore",
+  "behaviour": "exile_frontier.bestiary.soot_chanter.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

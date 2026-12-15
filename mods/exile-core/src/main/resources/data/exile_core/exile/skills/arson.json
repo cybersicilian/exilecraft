@@ -47,10 +47,26 @@
       "name": "Firebug",
       "nodes": [
         {
+          "id": "tinder_bundle",
+          "name": "Tinder Bundle",
+          "text": "carry a bundle of dry grass that takes a spark even in the rain",
+          "level": 5,
+          "needs": "dry grass and string",
+          "how": "Make the bundle, then strike a spark with it in the off hand."
+        },
+        {
+          "id": "candle_timer",
+          "name": "Candle Timer",
+          "text": "stand a candle in tinder and it sets the fire when it burns down, long after you have gone",
+          "level": 10,
+          "needs": "a candle and tinder",
+          "how": "Place a candle on tinder or straw and light it."
+        },
+        {
           "id": "strike_anywhere",
           "name": "Strike Anywhere",
           "text": "flint in one hand and any tool in the other strikes a spark",
-          "level": 5,
+          "level": 15,
           "needs": "flint in one hand and any tool in the other",
           "how": "Right-click a flammable block with a tool in hand and flint in your off hand."
         },

@@ -3,8 +3,15 @@ package com.cybersicilian.exile_wilderness.world.cannon;
 import static com.cybersicilian.exile_wilderness.world.cannon.CannonPalette.*;
 import static com.cybersicilian.exile_wilderness.world.cannon.CannonPlan.*;
 
+import com.cybersicilian.exile_core.lore.LoreBooks;
 import com.cybersicilian.exile_wilderness.world.keep.KeepCanvas;
 import com.cybersicilian.exile_wilderness.world.noise.HollowShape.Rect;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -120,7 +127,13 @@ final class Vigil {
             c.set(x, top, z, POLISHED_TUFF);
             if (Math.abs(r - rm) < 0.75 && toMid < 0.75) {
                 c.set(x, top + 1, z, CHISELED_TUFF); // the bier
-                c.set(x, top + 2, z, candles(1));
+                int kept = ruin ? -1 : KeepCanvas.roll(ring * 1000 + sector * 50 + j, 11, 17);
+                if (kept >= 0 && kept < WRITINGS.length * 4) {
+                    // about one roofed house in eight keeps a writing where its dead would lie (#1964)
+                    c.lectern(x, top + 2, z, toBore(x, z), writing(kept / 4));
+                } else {
+                    c.set(x, top + 2, z, candles(1));
+                }
             } else if (ro - r < 2 && KeepCanvas.roll(x, 9, z) < 14) {
                 c.set(x, top + 1, z, candles(KeepCanvas.roll(x, 3, z) % 3 + 1));
             }
@@ -128,6 +141,32 @@ final class Vigil {
         if (!ruin) {
             c.set(x, top + HOUSE_HIGH + 1, z, ROOF);
         }
+    }
+
+    /**
+     * The acolytes' writings (#1964; exile_core/exile/books/vigil_*.json): what they believed and what they waited
+     * for, in their own words. Where Maserrinth is now they do not agree on, and no book says.
+     */
+    private static final String[][] WRITINGS = {
+            {"exile_core:vigil_the_count", "The Count"},
+            {"exile_core:vigil_what_we_hold", "What We Hold"},
+            {"exile_core:vigil_the_empty_bier", "The Empty Bier"}};
+
+    private static ItemStack writing(int i) {
+        ItemStack book = new ItemStack(LoreBooks.BOOK.get());
+        CompoundTag tag = new CompoundTag();
+        tag.putString("book", WRITINGS[i][0]);
+        book.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        book.set(DataComponents.ITEM_NAME, Component.literal(WRITINGS[i][1]));
+        return book;
+    }
+
+    /** The way a lectern at (x, z) faces to look at the bore, as the houses' doors do. */
+    private static Direction toBore(int x, int z) {
+        if (Math.abs(x) > Math.abs(z)) {
+            return x > 0 ? Direction.WEST : Direction.EAST;
+        }
+        return z > 0 ? Direction.NORTH : Direction.SOUTH;
     }
 
     private static void wall(KeepCanvas c, int x, int z, double r, double b) {

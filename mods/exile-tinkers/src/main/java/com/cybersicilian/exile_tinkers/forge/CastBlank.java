@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.forging.DrawGrid;
+import com.cybersicilian.exile.rules.forging.MeltFlaws;
 import java.util.Optional;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,8 +27,18 @@ public final class CastBlank {
     private CastBlank() {
     }
 
-    /** {@code cast} as a blank, when its part and metal are forged; else {@code cast} unchanged. */
+    /** {@code cast} as a blank from a clean melt. */
     public static ItemStack of(ItemStack cast, int fluidMb) {
+        return of(cast, fluidMb, MeltFlaws.WASHED);
+    }
+
+    /**
+     * {@code cast} as a blank, when its part and metal are forged; else {@code cast} unchanged. An impure melt
+     * ({@code purity} below {@link MeltFlaws#CLEAN}, #304) leaves slag in the blank, laid the same way every time for
+     * the same part and metal, and the blank's fewest blows rise by one per flaw so working them out costs no grade.
+     * Purity lives on the melt only (Ian, 2026-12-11): the ingots the anvil gives back are plain.
+     */
+    public static ItemStack of(ItemStack cast, int fluidMb, double purity) {
         if (!(cast.getItem() instanceof IMaterialItem)) {
             return cast;
         }
@@ -48,8 +59,10 @@ public final class CastBlank {
         ForgeTable.Part p = part.get();
         int ingots = Math.max(p.ingots(), Math.round(fluidMb / (float) INGOT_MB));
         ItemStack blank = new ItemStack(ingot.get(), ingots);
+        DrawGrid.Work draw = DrawGrid.Work.cast(p.pattern(), p.rootX(), p.rootY());
+        MeltFlaws flaws = MeltFlaws.lay(draw, purity, (p.id() + "|" + material).hashCode());
         blank.set(Forge.WORK.get(), new Work(p.id(), BuiltInRegistries.ITEM.getKey(p.result()), material,
-                DrawGrid.Work.cast(p.pattern(), p.rootX(), p.rootY()), true, Optional.empty()));
+                flaws.price(draw), true, Optional.empty(), flaws.slag()));
         blank.set(DataComponents.ITEM_NAME, Component.translatable("exile_tinkers.forging.blank", cast.getHoverName()));
         return blank;
     }

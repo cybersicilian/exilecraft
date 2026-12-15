@@ -187,6 +187,11 @@ final class MatriarchWeb {
      * standing, either way across, so the new line crosses the gap the group cut. Null before her web is laid out.
      */
     @Nullable Planned gap(ServerLevel level) {
+        return gap(level, List.of());
+    }
+
+    /** {@link #gap(ServerLevel)}, keeping clear of the strands {@code planned} but not yet strung as well. */
+    @Nullable Planned gap(ServerLevel level, List<Planned> planned) {
         if (centre == null) return null;
         double best = 0.0, widest = -1.0;
         for (int k = 0; k < 24; k++) {
@@ -196,6 +201,9 @@ final class MatriarchWeb {
                 if (!s.whole) continue;
                 double b = Math.atan2(s.low.z - centre.z, s.low.x - centre.x);
                 gap = Math.min(gap, Math.min(apart(a, b), apart(a + Math.PI, b)));
+            }
+            for (Planned p : planned) {
+                gap = Math.min(gap, Math.min(apart(a, p.bearing()), apart(a + Math.PI, p.bearing())));
             }
             if (gap > widest) {
                 widest = gap;

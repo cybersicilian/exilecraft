@@ -85,6 +85,22 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "hood_up",
+          "name": "Hood Up",
+          "text": "pull your hood up and no name shows over your head",
+          "level": 5,
+          "needs": "a hooded garment",
+          "how": "Use the hood key."
+        },
+        {
+          "id": "whistle_from_the_corner",
+          "name": "Whistle from the Corner",
+          "text": "an ally you post on a corner whistles when a guard comes near",
+          "level": 10,
+          "needs": "",
+          "how": "Ask an ally to stand watch; they whistle by themselves."
+        },
+        {
           "id": "soft_latch",
           "name": "Soft Latch",
           "text": "doors, gates and containers you open or shut make no vibration",
@@ -93,12 +109,28 @@
           "how": "Works by itself: doors, gates and containers you open or shut make no vibration."
         },
         {
+          "id": "loose_board",
+          "name": "Loose Board",
+          "text": "hide an item under a loose floorboard that only you can find",
+          "level": 25,
+          "needs": "a wooden floor",
+          "how": "Crouch and use an item on a wooden floor block."
+        },
+        {
           "id": "cut_and_run",
           "name": "Cut and Run",
           "text": "train a Criminal skill and you are off at a run for 6 seconds",
           "level": 40,
           "needs": "",
           "how": "Works by itself: whenever you train any criminal skill, you run faster for 6 seconds."
+        },
+        {
+          "id": "alibi",
+          "name": "Alibi",
+          "text": "be seen in a tavern, and for the next hour witnesses elsewhere doubt it was you",
+          "level": 65,
+          "needs": "",
+          "how": "Buy a drink in a tavern."
         },
         {
           "id": "nobody_saw",

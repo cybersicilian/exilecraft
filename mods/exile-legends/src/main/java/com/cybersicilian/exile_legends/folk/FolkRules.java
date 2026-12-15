@@ -412,6 +412,8 @@ public final class FolkRules {
         double[] v = values(n);
         int worst = Breaks.worst(v);
         if (v[worst] < Breaks.NEED_MET) return new Thought("need." + NEEDS[worst], "");
+        // With nothing pressing, they say what they hope for (#1899).
+        if (f.want != null) return new Thought("want." + f.want.kind().id(), f.want.detail());
         return new Thought("content", "");
     }
 

@@ -33,6 +33,9 @@ public final class WildFeatures {
     /** Rock pools on level shores (#1782). */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.reef.TidePoolFeature> TIDE_POOL =
             FEATURES.register("tide_pool", com.cybersicilian.exile_wilderness.world.reef.TidePoolFeature::new);
+    /** Tidewater over the Tidal Flats (docs/oceans.md wave 2). */
+    public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.sea.TideFlatFeature> TIDE_FLAT =
+            FEATURES.register("tide_flat", com.cybersicilian.exile_wilderness.world.sea.TideFlatFeature::new);
     /** The globe's layer seams (#1574): bedrock turned to seam where a floor or roof opens onto another layer. */
     public static final DeferredHolder<Feature<?>, com.cybersicilian.exile_wilderness.world.globe.LayerSeamFeature> LAYER_SEAMS =
             FEATURES.register("layer_seams", com.cybersicilian.exile_wilderness.world.globe.LayerSeamFeature::new);
@@ -65,6 +68,9 @@ public final class WildFeatures {
     /** Places a feature at the drainage plan's springs or small lakes, not by chance (#1580, #1582). */
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<com.cybersicilian.exile_wilderness.world.drainage.PlanWaterPlacement>> PLAN_WATER =
             PLACEMENTS.register("plan_water", () -> () -> com.cybersicilian.exile_wilderness.world.drainage.PlanWaterPlacement.CODEC);
+    /** Tries a feature at the seed-time ore plan's spot for an ore, not by a rarity roll (#1674). */
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<OrePlanPlacement>> ORE_PLAN =
+            PLACEMENTS.register("ore_plan", () -> () -> OrePlanPlacement.CODEC);
 
     private WildFeatures() {
     }

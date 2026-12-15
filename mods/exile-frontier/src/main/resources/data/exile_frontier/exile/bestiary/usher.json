@@ -1,0 +1,61 @@
+{
+  "entity": "exile_frontier:usher",
+  "kind": "monster",
+  "act": 7,
+  "acts": [
+    7,
+    8
+  ],
+  "role": "common",
+  "level": 600,
+  "habitat": [
+    "#exile_frontier:artificer_halls"
+  ],
+  "drops": "exile_frontier:entities/usher",
+  "weaknesses": [
+    "lightning"
+  ],
+  "resistances": [
+    "blades",
+    "fire"
+  ],
+  "lore": "exile_frontier.bestiary.usher.lore",
+  "behaviour": "exile_frontier.bestiary.usher.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

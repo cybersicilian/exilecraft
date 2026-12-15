@@ -4,6 +4,7 @@
     "#exile_core:work_blocks",
     "#exile_core:crafting_stumps",
     "exile_core:prep_table",
+    "exile_core:sewing_table",
     "minecraft:furnace",
     "minecraft:smoker",
     "minecraft:blast_furnace",

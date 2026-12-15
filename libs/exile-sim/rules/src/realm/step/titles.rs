@@ -1,12 +1,19 @@
 //! A ruler whose realms hold half a de jure duchy or kingdom creates or usurps it (the old holder keeps a LOST claim); a
 //! vassal that has long outgrown its unloved liege rises to independence a rank up; a higher title with no holder or no
-//! vassals dissolves. One title change per house per season.
+//! vassals dissolves. One title change per house per season. Each spring a duke or king who holds more baronies himself
+//! than his rank keeps grants the farthest to a reeve's family (the demesne limit, #1562).
 
 use super::ctx::{Ctx, sal};
-use crate::realm::event::Event;
+use super::{court, succession, tithe};
+use crate::realm::event::{Event, Why};
 use crate::realm::ids::{HoldingId, HouseId, LandId};
 use crate::realm::model::{ClaimKind, Holding, Rank};
 use std::collections::BTreeSet;
+
+/// The demesne limit (Ian, 2026-12-14, #1562): the baronies a duke and a king keep in their own hand. Without it a
+/// conqueror held every barony himself, no vassal was left to revolt and some histories ended as one realm.
+const DUKE_KEEPS: usize = 3;
+const KING_KEEPS: usize = 5;
 
 pub fn run(x: &mut Ctx) {
     let ix = x.ix;
@@ -34,6 +41,55 @@ pub fn run(x: &mut Ctx) {
             touched.insert(v.id);
             elevate(x, v, &mut touched);
         }
+    }
+    if x.turn.rem_euclid(4) == 0 {
+        demesne(x, &mut touched);
+    }
+}
+
+/// The demesne limit: a duke or king holding more baronies himself than his rank keeps grants one each spring, the
+/// farthest from his seat (the higher id on a tie), to a reeve's family raised there, sworn to the liege the barony had
+/// (to his own first title if it had none). Never the barony his seat stands in, never a player's (a player grants
+/// their own), and nothing while a title of his changes this season.
+fn demesne(x: &mut Ctx, touched: &mut BTreeSet<HoldingId>) {
+    let ix = x.ix;
+    let mut seen = BTreeSet::new();
+    for t in ix.s.holdings.values() {
+        let Some(p) = t.holder.filter(|_| t.rank != Rank::Barony) else { continue };
+        if !seen.insert(p) {
+            continue;
+        }
+        let Some(ruler) = ix.person(p) else { continue };
+        if !ruler.alive() || x.player(ruler.house) {
+            continue;
+        }
+        let held = ix.held_by(p);
+        let Some(first) = held.iter().copied().min_by_key(|h| (std::cmp::Reverse(h.rank), h.id)) else { continue };
+        if held.iter().any(|h| h.rank != Rank::Barony && touched.contains(&h.id)) {
+            continue;
+        }
+        let keeps = if first.rank == Rank::Kingdom { KING_KEEPS } else { DUKE_KEEPS };
+        let own: Vec<&Holding> = held.iter().copied().filter(|b| b.rank == Rank::Barony).collect();
+        if own.len() <= keeps {
+            continue;
+        }
+        let seat = ix.seat(first);
+        let free = own.iter().copied().filter(|b| !touched.contains(&b.id) && !b.lands.contains(&seat));
+        let Some(far) = free.max_by_key(|b| (ix.geo.hops(seat, ix.seat(b)), b.id)) else { continue };
+        touched.insert(far.id);
+        let at = ix.seat(far);
+        let reeve = succession::raise(x, far, at);
+        let head = x.head(sal(30, far.rank), at, &[], &[reeve.l(), far.id.l()]);
+        let event = Event::HoldingChangedHands {
+            holding: far.id,
+            holder: Some(reeve),
+            liege: far.liege.or(Some(first.id)),
+            opinion: court::GRANT_OPINION,
+            rate: tithe::rate_for(ix, first, ix.culture(&far.culture)),
+            legitimacy: 100,
+            why: Why::Granted,
+        };
+        x.emit(head, event);
     }
 }
 

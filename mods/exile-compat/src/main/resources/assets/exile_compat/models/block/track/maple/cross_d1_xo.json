@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/cross_d1_xo",
+  "textures": {
+    "0": "exile_compat:block/track/maple/standard_track_maple",
+    "1": "exile_compat:block/track/maple/standard_track_mip_maple",
+    "2": "exile_compat:block/track/maple/standard_track_crossing_maple",
+    "particle": "exile_compat:block/track/maple/standard_track_crossing_maple"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

@@ -1,0 +1,63 @@
+{
+  "entity": "exile_frontier:stump_brute",
+  "kind": "monster",
+  "act": 1,
+  "acts": [
+    1,
+    2
+  ],
+  "role": "bruiser",
+  "level": 85,
+  "habitat": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest"
+  ],
+  "drops": "exile_frontier:entities/stump_brute",
+  "weaknesses": [
+    "fire",
+    "piercing"
+  ],
+  "resistances": [
+    "blunt"
+  ],
+  "lore": "exile_frontier.bestiary.stump_brute.lore",
+  "behaviour": "exile_frontier.bestiary.stump_brute.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

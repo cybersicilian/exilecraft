@@ -1,6 +1,7 @@
-//! How two houses' realms stand: R = mean(border town ties) + 20·alliance + 15·marriage − 30·always hostile −
-//! Σ grudge heat/5, clamped to -100..100. Computed fresh from the frozen state and the world's ties.
+//! How two houses' realms stand: R = mean(border town ties) + 20·alliance + 15·marriage + 10·trade pact + 10·goodwill
+//! of a gift − 30·always hostile − Σ grudge heat/5, clamped to -100..100. Computed fresh from the frozen state and the world's ties.
 
+use super::calc::diplomacy;
 use super::ids::HouseId;
 use super::index::Index;
 use super::model::{Pact, PactKind, War};
@@ -71,6 +72,12 @@ impl Index<'_> {
         if let Some(p) = self.pact(a, b, PactKind::Alliance) {
             r += if p.marriage { 35 } else { 20 };
         }
+        if self.pact(a, b, PactKind::Trade).is_some() {
+            r += diplomacy::TRADE_STANDING;
+        }
+        if self.pact(a, b, PactKind::Goodwill).is_some() {
+            r += diplomacy::GOODWILL_STANDING;
+        }
         if self.culture_of(a).hostile_to(self.culture_of(b)) {
             r -= 30;
         }
@@ -84,6 +91,27 @@ impl Index<'_> {
 
     pub fn allied(&self, a: HouseId, b: HouseId) -> bool {
         self.pact(a, b, PactKind::Alliance).is_some()
+    }
+
+    /// The tribute `payer` renders, to whomever; a realm has one protector at most.
+    pub fn tribute_of(&self, payer: HouseId) -> Option<&Pact> {
+        self.s.pacts.values().find(|p| p.kind == PactKind::Tribute && p.payer == Some(payer))
+    }
+
+    /// The house that defends `payer` for its tribute.
+    pub fn protector(&self, payer: HouseId) -> Option<HouseId> {
+        self.tribute_of(payer).and_then(Pact::protector)
+    }
+
+    /// Whether one of the two shuts its roads on the other for an ally's sake (#1916): it is allied to a house that
+    /// leads a war the other fights on the far side of, and is not itself in that war.
+    pub fn embargoed(&self, a: HouseId, b: HouseId) -> bool {
+        let shuts = |ally: HouseId, enemy: HouseId| {
+            self.s.wars.values().filter(|w| !w.involves(ally)).any(|w| {
+                (w.attacks(enemy) && self.allied(ally, w.defender)) || (w.defends(enemy) && self.allied(ally, w.attacker))
+            })
+        };
+        shuts(a, b) || shuts(b, a)
     }
 
     /// Heat of the grudges `holder` bears `against`.

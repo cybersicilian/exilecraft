@@ -1,0 +1,19 @@
+{
+  "_comment": "#2231: replaces ars_additions:crafting/buttons/polished_sourcestone_button, which took the same items as another mod's recipe. Now one smooth sourcestone slab: the block itself reverts to sourcestone.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_additions"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:smooth_sourcestone_slab"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ars_additions:polished_sourcestone_button"
+  }
+}

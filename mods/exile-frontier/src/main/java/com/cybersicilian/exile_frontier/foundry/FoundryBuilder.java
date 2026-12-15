@@ -181,6 +181,8 @@ public final class FoundryBuilder {
             WakeGround.bury(this, surface, mazeTop, ground); // the land lies too far under it to grade to (#1889)
         }
 
+        ColdRoom.build(this, surface); // the Archon's workshop, its stair and the sealed hatch (#3221)
+
         return new Layout(new BlockPos(0, upperFloor + 1, -9), new BlockPos(0, keeperFloor + 1, -8),
                 labyrinth.mechanist(), labyrinth.gate(), List.copyOf(seals), upperFloor + FoundryArchive.H,
                 labyrinth.bottom(),

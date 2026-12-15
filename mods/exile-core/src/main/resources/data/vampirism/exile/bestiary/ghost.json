@@ -2,6 +2,10 @@
   "entity": "vampirism:ghost",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    5
+  ],
   "level": 420,
   "habitat": [
     "vampirism:vampire_forest"

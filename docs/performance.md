@@ -199,7 +199,7 @@ height. Structure starts' `getBaseHeight` was 15%: each ask builds a one-column 
 | Change | Cost it removes | Where |
 |---|---|---|
 | Flat globe reads memoised per thread and column (exact: an entry answers only its own function instance and column) | the 2D fields and their warp re-run at every height of a column outside a chunk's caches | exile-wilderness `FlatMemo`, `SphereNoise`, `SphereShift` |
-| `getBaseHeight` answers kept per world noise, dropped when the globe replaces the router; `-Dexile.baseHeightCache=false` turns it off | a noise chunk and a column scan per repeated ask (jigsaw targets per candidate and turn, start corners, landmark floors) | exile-core `BaseHeights`, `BaseHeightCacheMixin` |
+| `getBaseHeight` answers kept per world noise (65,536 columns), every heightmap from one scan down to the ocean floor, dropped when the globe replaces the router; `-Dexile.baseHeightCache=false` turns it off | a noise chunk and a column scan per repeated ask and per heightmap (jigsaw targets per candidate and turn, start corners, landmark floors, a town's footprints read every two blocks for water: a quarter of server and worker time on 2026-12-12) | exile-core `BaseHeights`, `BaseHeightCacheMixin` |
 | Play server writes regions with LZ4 | deflate on every chunk load and save | `pack/tools/play-server.sh` |
 
 What a flat read is: no vertical scale and a warp built only from flat shifts, constants and vanilla's pass-through

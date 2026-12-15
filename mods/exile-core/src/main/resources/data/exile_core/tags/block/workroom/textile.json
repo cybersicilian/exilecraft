@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    { "id": "chipped:loom_table", "required": false }
+    "exile_core:sewing_table",
+    {
+      "id": "chipped:loom_table",
+      "required": false
+    }
   ]
 }

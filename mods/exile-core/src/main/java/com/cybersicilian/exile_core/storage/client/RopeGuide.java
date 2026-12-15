@@ -44,7 +44,9 @@ import org.joml.Vector3f;
  *   <li>The rope a player holds runs from the post it is tied to into their hand, for them and everyone near.</li>
  *   <li>Holding one and pointing at another post, the span stands there as it would be strung, pale, with a badge over
  *       the post: the cordage and how many it takes. Rope and figure go red when the span won't do (not on one level,
- *       beyond your Construction's reach, already roped, a post with two ropes) or you carry too little cordage.</li>
+ *       beyond your Construction's reach, already roped, a post with two ropes) or you carry too little cordage.
+ *       Over the badge stands the side this span would give against the longest your Construction ropes ("9/8"), in
+ *       chalk, or in red once it is past the cap (#2677).</li>
  *   <li>When that span would close a stockpile you may rope, its trodden floor shows inside the posts.</li>
  *   <li>Pointing at a post that still takes a rope, holding none, the badge shows the cordage alone: what ties it.</li>
  * </ul>
@@ -123,6 +125,26 @@ public final class RopeGuide {
             }
         }
         badge(mc, cam, pose, buffers, b, cordage(me), cost, !ok);
+        int side = Math.max(dx, dz) - 1;
+        if (a.getY() == b.getY() && side > 0) cap(mc, cam, pose, buffers, b, side, h.maxSide());
+    }
+
+    /**
+     * Over the badge: the ground this span would rope between its posts against the longest side the holder's
+     * Construction allows, so the cap is read while roping and not only as a refusal (#2677).
+     */
+    private static void cap(Minecraft mc, Camera cam, PoseStack pose, MultiBufferSource buffers, BlockPos post, int side, int most) {
+        Vec3 c = cam.getPosition();
+        Font font = mc.font;
+        String figure = side + "/" + most;
+        pose.pushPose();
+        pose.translate(post.getX() + 0.5 - c.x, post.getY() + 1.64 - c.y, post.getZ() + 0.5 - c.z);
+        pose.mulPose(cam.rotation());
+        pose.translate(0f, Mth.sin(System.currentTimeMillis() / 260f) * 0.03f, 0.01f);
+        pose.scale(0.02f, -0.02f, 0.02f);
+        font.drawInBatch(figure, -font.width(figure) / 2f, 0, side > most ? RED_INK : CHALK, true, pose.last().pose(), buffers,
+                Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+        pose.popPose();
     }
 
     private static void span(PoseStack pose, MultiBufferSource buffers, ClientLevel level, Vec3 c, Vec3 a, Vec3 b, int rgb,

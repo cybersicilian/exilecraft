@@ -269,6 +269,7 @@ final class VohrAttacks {
         if (taken > 0) {
             her.heal(her.getMaxHealth() * FARE * taken);
             BossSound.play(level, her.position(), "entity.vohr_ym_terat.fare", 2.0F, 1.8F);
+            com.cybersicilian.exile_frontier.boss.passive.PassiveRows.applause(her, level); // the seats of the dead (#2717)
         } else {
             her.unpaid();
         }

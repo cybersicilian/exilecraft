@@ -1,0 +1,24 @@
+{
+  "_comment": "#2231: replaces minecraft:industrial_iron_bars_overlay, which took the same items as another mod's recipe. Now two columns of sheets: two rows stay Exile Core's cast iron trapdoor.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdeco"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "p p",
+    "p p",
+    "p p"
+  ],
+  "key": {
+    "p": {
+      "tag": "c:plates/industrial_iron"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "createdeco:industrial_iron_bars_overlay"
+  }
+}

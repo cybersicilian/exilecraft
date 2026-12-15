@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/segment_left",
+  "textures": {
+    "0": "exile_compat:block/track/haunted/standard_track_haunted",
+    "1": "exile_compat:block/track/haunted/standard_track_mip_haunted",
+    "particle": "exile_compat:block/track/haunted/standard_track_crossing_haunted"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

@@ -1,0 +1,347 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.icebreaker",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 2.5,
+    "visible_bounds_offset": [
+     0,
+     1.25,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      14,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -6,
+        8,
+        -8
+       ],
+       "size": [
+        12,
+        12,
+        16
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hump",
+     "pivot": [
+      0,
+      20,
+      -4
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        20,
+        -8
+       ],
+       "size": [
+        8,
+        4,
+        8
+       ],
+       "uv": [
+        0,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      13,
+      -8
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        8,
+        -16
+       ],
+       "size": [
+        8,
+        8,
+        8
+       ],
+       "uv": [
+        32,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "name": "eyes",
+     "pivot": [
+      0,
+      13,
+      -16
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        13,
+        -17
+       ],
+       "size": [
+        2,
+        1,
+        1
+       ],
+       "uv": [
+        0,
+        44
+       ]
+      },
+      {
+       "origin": [
+        1,
+        13,
+        -17
+       ],
+       "size": [
+        2,
+        1,
+        1
+       ],
+       "uv": [
+        0,
+        44
+       ]
+      }
+     ]
+    },
+    {
+     "name": "horns",
+     "pivot": [
+      0,
+      14,
+      -14
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        13,
+        -22
+       ],
+       "size": [
+        3,
+        3,
+        8
+       ],
+       "uv": [
+        6,
+        44
+       ]
+      },
+      {
+       "origin": [
+        4,
+        13,
+        -22
+       ],
+       "size": [
+        3,
+        3,
+        8
+       ],
+       "uv": [
+        6,
+        44
+       ]
+      }
+     ]
+    },
+    {
+     "name": "horns_stump",
+     "pivot": [
+      0,
+      14,
+      -14
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        13,
+        -16
+       ],
+       "size": [
+        3,
+        3,
+        2
+       ],
+       "uv": [
+        28,
+        44
+       ]
+      },
+      {
+       "origin": [
+        4,
+        13,
+        -16
+       ],
+       "size": [
+        3,
+        3,
+        2
+       ],
+       "uv": [
+        28,
+        44
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_fl",
+     "pivot": [
+      -4,
+      8,
+      -5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -6,
+        0,
+        -7
+       ],
+       "size": [
+        4,
+        8,
+        4
+       ],
+       "uv": [
+        38,
+        44
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_fr",
+     "pivot": [
+      4,
+      8,
+      -5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        2,
+        0,
+        -7
+       ],
+       "size": [
+        4,
+        8,
+        4
+       ],
+       "uv": [
+        38,
+        44
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_bl",
+     "pivot": [
+      -4,
+      8,
+      5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -6,
+        0,
+        3
+       ],
+       "size": [
+        4,
+        8,
+        4
+       ],
+       "uv": [
+        38,
+        44
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_br",
+     "pivot": [
+      4,
+      8,
+      5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        2,
+        0,
+        3
+       ],
+       "size": [
+        4,
+        8,
+        4
+       ],
+       "uv": [
+        38,
+        44
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

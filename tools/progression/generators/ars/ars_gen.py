@@ -122,7 +122,7 @@ def cnt(lo, hi):
     return [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]
 
 
-# the Wilden Chimera (Act 5 boss): gold coins, and the three Ars discs that were dungeon loot
+# the Wilden Chimera (Act 5 boss): sapphire beads, and the three Ars discs that were dungeon loot
 w("loot_table/entities/wilden_boss.json", {"type": "minecraft:entity", "random_sequence": f"{AN}:entities/wilden_boss", "pools": [
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "exile_commons:sapphire_bead", "functions": cnt(6, 10)}]},
     {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.5}], "entries": [

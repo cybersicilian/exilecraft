@@ -38,7 +38,14 @@ import net.minecraft.world.level.Level;
  * began without a history, goes on as it is.
  */
 final class RealmHistory {
-    private static final WorldPrep.Stage STAGE = WorldPrep.declare("exile_legends:ages", 25, 30, "The ages before the Wake");
+    private static final WorldPrep.Stage STAGE = WorldPrep.declare("exile_legends:ages", 25, 300, "The ages before the Wake");
+    /**
+     * The stage's bar, in parts one after another (WorldPrep.Stage#share): reading the lands, the simulation's years,
+     * then reading its seasons back. One bar for all three, so it never starts again from nothing (Ian, 2026-12-13: "the
+     * progress bar jumps back ... during lore generation").
+     */
+    private static final double LANDS_TO = 0.5;
+    private static final double YEARS_TO = 0.9;
     /** Seasons a page ({@link SimService#look}). */
     private static final int PAGE = 400;
     /** Salience past which a line is major. */
@@ -80,6 +87,7 @@ final class RealmHistory {
             survey = kept.get();
             ExileLegends.LOG.info("The world's history: {} lands kept from an earlier start, not read again", survey.lands().size());
         } else {
+            STAGE.share(0, LANDS_TO);
             Optional<LandSurvey> read = survey(server);
             if (read.isEmpty()) return;
             survey = read.get();
@@ -87,14 +95,20 @@ final class RealmHistory {
         }
         SimService.Spec spec = Prehistory.spec(server.overworld().getSeed(), survey, RealmPeoples.INSTANCE.peoples(),
                 PeopleNames.peoples(), ages.get());
+        STAGE.share(LANDS_TO, YEARS_TO);
         ExileServices.sim().make(spec);
-        if (!await(server, () -> ExileServices.sim().records().isPresent() && ExileServices.sim().status().state() == SimService.State.LIVE)) return;
+        if (!await(server, () -> ExileServices.sim().records().isPresent() && ExileServices.sim().status().state() == SimService.State.LIVE,
+                () -> {}, true)) return;
 
         RealmState records = ExileServices.sim().records().orElseThrow();
         Prehistory.Teller teller = new Prehistory.Teller(spec, records.sites(), survey, ages.get(), Reckonings.FALL);
         List<Prehistory.Line> told = new ArrayList<>();
         List<RealmEvent> events = new ArrayList<>();
+        STAGE.share(YEARS_TO, 1);
         for (int from = 1; from <= spec.turns(); from += PAGE) {
+            STAGE.progress(from - 1, spec.turns());
+            STAGE.detail(Component.translatableWithFallback("exile_legends.ages.seasons", "Telling the seasons: %s of %s",
+                    from - 1, spec.turns()));
             CompletableFuture<List<SimService.Past>> page = ExileServices.sim().look(from, Math.min(from + PAGE - 1, spec.turns()));
             if (!await(server, page::isDone)) return;
             List<SimService.Past> seasons = page.join();
@@ -150,7 +164,7 @@ final class RealmHistory {
             return Optional.empty();
         }
         STAGE.detail(Component.translatableWithFallback("exile_legends.ages.lands", "Reading the lands"));
-        if (!await(server, read.get()::isDone, () -> SurveyBar.show(STAGE, lands.get()))) return Optional.empty();
+        if (!await(server, read.get()::isDone, () -> SurveyBar.show(STAGE, lands.get()), false)) return Optional.empty();
         LandSurvey survey = read.get().join();
         ExileLegends.LOG.info("The world's history: {} lands read in {} s", survey.lands().size(),
                 String.format(Locale.ROOT, "%.1f", (System.nanoTime() - began) / 1e9));
@@ -159,11 +173,15 @@ final class RealmHistory {
 
     /** Takes in the simulation's news until it's done; false when the server stops or the simulation will not go on. */
     private static boolean await(MinecraftServer server, BooleanSupplier done) {
-        return await(server, done, () -> {});
+        return await(server, done, () -> {}, false);
     }
 
-    /** As above, running each first on every look (on the server thread: to move the bar). */
-    private static boolean await(MinecraftServer server, BooleanSupplier done, Runnable each) {
+    /**
+     * As above, running each first on every look (on the server thread: to move the bar); {@code years} moves the bar
+     * by the simulation's years, only while this world's history is being made (a status left from before must not
+     * move the bar while the lands are read).
+     */
+    private static boolean await(MinecraftServer server, BooleanSupplier done, Runnable each, boolean years) {
         SimService.State last = null;
         while (!done.getAsBoolean()) {
             each.run();
@@ -174,7 +192,7 @@ final class RealmHistory {
                 ExileLegends.LOG.error("No history for this world yet: {}", s.why());
                 return false;
             }
-            if (s.state() == SimService.State.MAKING) {
+            if (years && s.state() == SimService.State.MAKING) {
                 STAGE.progress(s.turn(), s.until());
                 STAGE.detail(Component.translatableWithFallback("exile_legends.ages.year", "Year %s of %s", s.turn() / 4, s.until() / 4));
             } else if (s.state() == SimService.State.UNREACHABLE && s.state() != last) {

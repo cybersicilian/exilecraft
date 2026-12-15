@@ -30,8 +30,12 @@ import net.minecraft.world.phys.Vec3;
  *   <li><b>The fire</b> on his back, banked under the earth (half damage) until phase 4, then double.</li>
  * </ul>
  * A hoop broken by blows drops a Bellwood billet and the beard Kaplan's Beard ({@link KaplanDrops}); a hoop shed with
- * its layer drops nothing. The Hand's hold (3% frees a held player), the Last Fall's hands and the Bearded Hook come
- * with the slices that build them.
+ * its layer drops nothing.
+ *
+ * <p>Three zones are parts only for a while, and lie broken (quietly) the rest of the fight so blows pass through to
+ * the hand under them ({@link #rest}): <b>the hold</b> on his left hand while the Grab has a player (break it,
+ * {@link KaplanHand#GRAB_FREE} of his health, and they drop free), and <b>the grips</b> of both hands while he hangs
+ * from the dais lip in the Last Fall ({@link KaplanLastFall#GRIP} each: break both, and the beard, and he lets go).
  */
 final class KaplanParts {
     private KaplanParts() {
@@ -62,7 +66,8 @@ final class KaplanParts {
                 BossParts.Hitbox.of("hood", "body"), BossParts.Hitbox.of("mask", "mask", "bare_face"),
                 BossParts.Hitbox.of("left_upper_arm", "body"), BossParts.Hitbox.of("right_upper_arm", "body"),
                 BossParts.Hitbox.of("left_forearm", "body"), BossParts.Hitbox.of("right_forearm", "body"),
-                BossParts.Hitbox.of("left_hand", "hand"), BossParts.Hitbox.of("right_hand", "body"),
+                BossParts.Hitbox.of("left_hand", KaplanHand.HOLD_ZONE, KaplanLastFall.GRIP_LEFT, "hand"),
+                BossParts.Hitbox.of("right_hand", KaplanLastFall.GRIP_RIGHT, "body"),
                 BossParts.Hitbox.of("left_thigh", "legs"), BossParts.Hitbox.of("right_thigh", "legs"),
                 BossParts.Hitbox.of("left_shin", "legs"), BossParts.Hitbox.of("right_shin", "legs"),
                 BossParts.Hitbox.of("fire", "fire_banked", "fire"),
@@ -80,6 +85,10 @@ final class KaplanParts {
             zones.add(BossParts.Zone.breaks("earth_" + layer, 1.0F, SCRIPTED, 0.0F));
             zones.add(BossParts.Zone.breaks(hoop(i), 1.0F, HOOP, 0.0F).chips(Blocks.IRON_BLOCK.defaultBlockState()));
         }
+        // Last in the list: a zone's saved cracks go by its place in it, and these three came after the rest.
+        zones.add(BossParts.Zone.breaks(KaplanHand.HOLD_ZONE, 1.0F, KaplanHand.GRAB_FREE, 0.0F));
+        zones.add(BossParts.Zone.breaks(KaplanLastFall.GRIP_LEFT, 1.0F, KaplanLastFall.GRIP, 0.0F));
+        zones.add(BossParts.Zone.breaks(KaplanLastFall.GRIP_RIGHT, 1.0F, KaplanLastFall.GRIP, 0.0F));
         return new BossParts.Spec(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "kaplan"), 2.0F,
                 List.copyOf(boxes), List.copyOf(zones), Blocks.BLACKSTONE.defaultBlockState(),
                 BossSound.event("entity.kaplan.hit"), BossSound.event("entity.kaplan.part_break"), KaplanLegs::solver);
@@ -102,9 +111,25 @@ final class KaplanParts {
         if (phase >= 4) parts.shatter("fire_banked", true);
     }
 
+    /** Server: the hold and the grips lie broken until the Grab or the hang makes parts of them. */
+    static void rest(BossParts parts) {
+        parts.shatter(KaplanHand.HOLD_ZONE, true);
+        parts.shatter(KaplanLastFall.GRIP_LEFT, true);
+        parts.shatter(KaplanLastFall.GRIP_RIGHT, true);
+    }
+
     /** Server: a zone broke by a blow ({@code onPartBroken}). */
     static void broken(KaplanEntity him, String zone, Vec3 at) {
         if (!(him.level() instanceof ServerLevel level)) return;
+        if (zone.equals(KaplanHand.HOLD_ZONE)) { // his hand broken open: whoever it held drops free
+            him.hand().freed(level);
+            return;
+        }
+        if (zone.equals(KaplanLastFall.GRIP_LEFT) || zone.equals(KaplanLastFall.GRIP_RIGHT)) { // a hand off the lip
+            level.sendParticles(KaplanEntity.FX.get("ember"), at.x, at.y, at.z, 40, 1.0, 0.6, 1.0, 0.15);
+            BossSound.play(level, at, "entity.kaplan.roar", 5.0F, 0.6F);
+            return;
+        }
         for (int i = 0; i < LAYERS.size(); i++) {
             if (!zone.equals(hoop(i))) continue;
             him.parts().shatter("earth_" + LAYERS.get(i) + "_bound", true);
@@ -130,15 +155,15 @@ final class KaplanParts {
         if (!him.fighting()) return;
         Vec3 at = new Vec3(from.x, him.arena().walkY(), from.z);
         level.sendParticles(KaplanEntity.FX.get("char_flake"), from.x, from.y, from.z, 40, 1.5, 1.0, 1.5, 0.1);
-        him.windupFor(SLAB_FALL, new GroundMark(at, SLAB_HALF, KaplanEntity.FX.get("ember")), () -> {
+        him.actors().tells.add(SLAB_FALL, new GroundMark(at, SLAB_HALF, KaplanEntity.FX.get("ember")), () -> {
             AABB under = new AABB(at, at).inflate(SLAB_HALF, 0.0, SLAB_HALF).expandTowards(0.0, 3.0, 0.0);
             for (Player p : level.getEntitiesOfClass(Player.class, under, p -> p.isAlive() && !p.isSpectator())) {
                 p.igniteForTicks(SLAB_BURN);
             }
-            for (SpanKey k : level.getEntitiesOfClass(SpanKey.class, new AABB(at, at).inflate(SLAB_KEYS),
-                    k -> k.heldBy(him) && k.position().distanceTo(at) <= SLAB_KEYS)) {
-                k.strike(SLAB_KEY_CUT);
+            for (SpanKey k : him.actors().keys(level)) {
+                if (k.position().distanceTo(at) <= SLAB_KEYS) k.strike(SLAB_KEY_CUT);
             }
+            him.actors().embers.spill(level, at, SLAB_HALF, SLAB_BURN); // burning earth on the deck, 5 by 5
             level.sendParticles(KaplanEntity.FX.get("ember"), at.x, at.y + 0.3, at.z, 60, SLAB_HALF, 0.2, SLAB_HALF, 0.05);
             BossSound.play(level, at, "entity.kaplan.slab_fall", 3.0F, 0.6F);
             BossSound.play(level, at, "entity.kaplan.slab_crumble", 4.0F, 0.5F);

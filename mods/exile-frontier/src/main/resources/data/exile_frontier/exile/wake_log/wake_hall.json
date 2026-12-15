@@ -11,5 +11,15 @@
     "exile_frontier.wake_log.page.7",
     "exile_frontier.wake_log.page.8",
     "exile_frontier.wake_log.page.9"
+  ],
+  "entries": [
+    {
+      "flag": "boss/archon",
+      "page": "exile_frontier.pod_log.archon.1"
+    },
+    {
+      "flag": "boss/archon",
+      "page": "exile_frontier.pod_log.archon.2"
+    }
   ]
 }

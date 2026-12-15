@@ -1,0 +1,7 @@
+{
+  "only_if_loaded": "exile_frontier",
+  "primitive_soil": "exile_frontier:sour_soil",
+  "acceptable_soils": [
+    "dirt_like"
+  ]
+}

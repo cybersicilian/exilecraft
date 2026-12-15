@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/teleport",
+  "textures": {
+    "1": "exile_compat:block/track/fan_palm/portal_track_fan_palm",
+    "2": "exile_compat:block/track/fan_palm/portal_track_mip_fan_palm",
+    "3": "exile_compat:block/track/fan_palm/standard_track_fan_palm",
+    "particle": "exile_compat:block/track/fan_palm/standard_track_crossing_fan_palm"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

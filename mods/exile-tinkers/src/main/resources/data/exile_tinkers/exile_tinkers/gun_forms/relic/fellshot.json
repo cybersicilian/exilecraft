@@ -1,0 +1,25 @@
+{
+  "part": "barrel",
+  "relic": {
+    "from": [
+      "exile_frontier:kaplan"
+    ]
+  },
+  "effects": [
+    {
+      "when": "sustained",
+      "stat": "damage",
+      "multiply": 1.6
+    },
+    {
+      "when": "sustained",
+      "stat": "piercing",
+      "add": 1
+    },
+    {
+      "when": "always",
+      "stat": "recoil",
+      "multiply": 1.3
+    }
+  ]
+}

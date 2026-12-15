@@ -1,0 +1,20 @@
+{
+  "_doc": "R reveal of the Arc Tyrant (docs/score-and-scenes.md, R; docs/bosses/18-arc-tyrant.md), on B18's clock: 150 bpm (a beat is 8 ticks), 12 beats (96 ticks). Anchored at its foot, z toward the players. Its summon clip (TyrantRig.SUMMON_TICKS = 60) runs under beats 0 to 7.5: a charge builds, thunder breaks on bar 2's downbeat, its name stamps on bar 3's, and one stroke lands on beat 11; the camera starts low looking up its seven and a half blocks and climbs round its left; a hard cut on beat 12, where the fight starts. A seen reveal plays its first 7.5 beats (3 s). Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "clock": "beats", "bpm": 150,
+  "length": 12,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "seen": 7.5,
+  "track": [
+    {"t": 0, "pos": [2.5, 0.8, 17], "look": [0, 4.12, 0]},
+    {"t": 3.96, "pos": [-2.8, 1.4, 13.94], "look": [0, 4.12, 0], "fov": 0.95},
+    {"t": 8.04, "pos": [-8.06, 2.3, 8.84], "look": [0, 4.33, 0], "fov": 0.9},
+    {"t": 11.8, "pos": [-7.72, 2.45, 8.5], "look": [0, 4.33, 0], "fov": 0.88},
+    {"t": 12, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0, "sound": "minecraft:block.beacon.power_select", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.6},
+    {"t": 4, "sound": "minecraft:entity.lightning_bolt.thunder", "at": "anchor", "source": "hostile", "volume": 2.0, "pitch": 0.7},
+    {"t": 8, "card": "entity.exile_frontier.arc_tyrant", "under": "entity.exile_frontier.arc_tyrant.epithet", "length": 3.5},
+    {"t": 11, "sound": "minecraft:entity.lightning_bolt.impact", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.8}
+  ]
+}

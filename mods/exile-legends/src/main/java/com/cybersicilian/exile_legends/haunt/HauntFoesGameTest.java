@@ -47,10 +47,23 @@ public final class HauntFoesGameTest {
                 new ItemStack(Items.NETHERITE_BOOTS)
         );
         self.mirrorPlayer(UUID.nameUUIDFromBytes("haunt_test_exile".getBytes()), "TestExile", 4, gear);
+        // The copy is mirrorPlayer's work, so it is read before the Former Self joins the level. Joining, a mob sheds
+        // vanilla gear where Exile Tinkers is loaded (README rule 6, #2503: TinkersBuilds.dress swaps each vanilla
+        // piece for its Tinkers build), and Legends' dev run has carried Exile Tinkers since rerun pass 5: the vanilla
+        // netherite sword this test stands in with became a Tinkers sword, which is what "carries copied weapon" then
+        // failed on. A player's own gear is never vanilla in the pack, so in play the copy is not swapped.
+        h.assertTrue(self.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.NETHERITE_SWORD), "carries copied weapon: "
+                + self.getItemBySlot(EquipmentSlot.MAINHAND));
+        h.assertTrue(self.getItemBySlot(EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE), "wears copied chestplate: "
+                + self.getItemBySlot(EquipmentSlot.CHEST));
         level.addFreshEntity(self);
 
-        h.assertTrue(self.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.NETHERITE_SWORD), "carries copied weapon");
-        h.assertTrue(self.getItemBySlot(EquipmentSlot.CHEST).is(Items.NETHERITE_CHESTPLATE), "wears copied chestplate");
+        boolean dressed = net.neoforged.fml.ModList.get().isLoaded("exile_tinkers");
+        ItemStack held = self.getItemBySlot(EquipmentSlot.MAINHAND), worn = self.getItemBySlot(EquipmentSlot.CHEST);
+        h.assertTrue(dressed ? tinkers(held) : held.is(Items.NETHERITE_SWORD), "in the level it still carries its weapon ("
+                + (dressed ? "its Tinkers build" : "the copy itself") + "): " + held);
+        h.assertTrue(dressed ? tinkers(worn) : worn.is(Items.NETHERITE_CHESTPLATE), "in the level it still wears its chestplate ("
+                + (dressed ? "its Tinkers build" : "the copy itself") + "): " + worn);
         h.assertFalse(self.shouldDropLoot(), "shouldDropLoot is false");
         h.assertTrue(self.iteration() == 4, "preserves Iteration number");
 
@@ -58,6 +71,11 @@ public final class HauntFoesGameTest {
         List<ItemEntity> drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(4.0));
         h.assertTrue(drops.isEmpty(), "Former Self dropped zero items (no-dupe rule): found " + drops.size());
         h.succeed();
+    }
+
+    /** Whether {@code stack} is a Tinkers' Construct piece: what a mob's vanilla gear becomes as it joins the level. */
+    private static boolean tinkers(ItemStack stack) {
+        return !stack.isEmpty() && "tconstruct".equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace());
     }
 
     @GameTest(template = "empty")

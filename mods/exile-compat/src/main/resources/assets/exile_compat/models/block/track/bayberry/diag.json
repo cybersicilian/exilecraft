@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/diag",
+  "textures": {
+    "0": "exile_compat:block/track/bayberry/standard_track_bayberry",
+    "1": "exile_compat:block/track/bayberry/standard_track_mip_bayberry",
+    "2": "exile_compat:block/track/bayberry/standard_track_crossing_bayberry",
+    "particle": "exile_compat:block/track/bayberry/standard_track_crossing_bayberry"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

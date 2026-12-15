@@ -21,5 +21,15 @@
   "townsfolk_wedding": "{a} and {b} were married in {town}.",
   "players_wedding": "{a} and {b} were married.",
   "townsfolk_born": "A child, {child}, was born to {a} and {b} in {town}.",
-  "townsfolk_came_of_age": "{who} of {town} came of age."
+  "townsfolk_came_of_age": "{who} of {town} came of age.",
+  "townsfolk_hope_mastery": "{who} of {town} made master {what}, as long hoped.",
+  "townsfolk_hope_room": "{who} of {town} saw the {what} built that they had hoped for.",
+  "townsfolk_hope_couple": "{who} of {town} found someone to come home to.",
+  "townsfolk_hope_child": "{who} of {town} had the child they hoped for.",
+  "townsfolk_hope_friends": "{who} of {town}, long alone, had friends at last.",
+  "townsfolk_hope_home": "{who} of {town} had a proper home at last.",
+  "townsfolk_hope_tier": "{who} of {town} saw the town grow, as they had hoped.",
+  "townsfolk_hope_dish": "{who} of {town} had {what} all week and asked for nothing else.",
+  "townsfolk_hope_out_earn": "{who} of {town} had more put by than {what}, and said so.",
+  "townsfolk_hope_rival_gone": "{who} of {town} saw {what} leave, and was glad of it."
 }

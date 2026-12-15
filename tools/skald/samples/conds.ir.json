@@ -1,0 +1,252 @@
+{
+  "$": "package",
+  "schema": "skald.ir/0",
+  "name": "exile.vectors",
+  "version": "1.0",
+  "uses": [
+    "exile.realm"
+  ],
+  "facts": [
+    {
+      "id": 0,
+      "words": [
+        "town.fed",
+        "town"
+      ],
+      "cmp": "<",
+      "value": "600"
+    },
+    {
+      "id": 1,
+      "words": [
+        "town.player",
+        "town"
+      ],
+      "cmp": null,
+      "value": null
+    },
+    {
+      "id": 2,
+      "words": [
+        "town.fed",
+        "town"
+      ],
+      "cmp": ">=",
+      "value": "600"
+    },
+    {
+      "id": 3,
+      "words": [
+        "town.near_players",
+        "town"
+      ],
+      "cmp": null,
+      "value": null
+    },
+    {
+      "id": 4,
+      "words": [
+        "town.population",
+        "town"
+      ],
+      "cmp": ">",
+      "value": "40"
+    },
+    {
+      "id": 5,
+      "words": [
+        "player.tag",
+        "soldier"
+      ],
+      "cmp": null,
+      "value": null
+    }
+  ],
+  "conds": [
+    {
+      "id": 0,
+      "cond": {
+        "$": "Fact",
+        "id": 0
+      },
+      "line": 5
+    },
+    {
+      "id": 1,
+      "cond": {
+        "$": "All",
+        "a": {
+          "$": "Any",
+          "a": {
+            "$": "All",
+            "a": {
+              "$": "Fact",
+              "id": 1
+            },
+            "b": {
+              "$": "Fact",
+              "id": 2
+            }
+          },
+          "b": {
+            "$": "Not",
+            "c": {
+              "$": "Fact",
+              "id": 3
+            }
+          }
+        },
+        "b": {
+          "$": "Fact",
+          "id": 4
+        }
+      },
+      "line": 10
+    },
+    {
+      "id": 2,
+      "cond": {
+        "$": "All",
+        "a": {
+          "$": "Fact",
+          "id": 5
+        },
+        "b": {
+          "$": "Not",
+          "c": {
+            "$": "Fact",
+            "id": 1
+          }
+        }
+      },
+      "line": 20
+    }
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "path": "plain/rumour",
+      "kind": "cue",
+      "args": [
+        "rumour",
+        "town",
+        "rumour.vector.plain",
+        "town"
+      ],
+      "when": null,
+      "line": 7
+    },
+    {
+      "id": 1,
+      "path": "nested/rumour",
+      "kind": "cue",
+      "args": [
+        "rumour",
+        "town",
+        "rumour.vector.nested",
+        "town"
+      ],
+      "when": null,
+      "line": 17
+    },
+    {
+      "id": 2,
+      "path": "gated/journal",
+      "kind": "cue",
+      "args": [
+        "journal",
+        "player",
+        "journal.vector.gated",
+        "town"
+      ],
+      "when": null,
+      "line": 23
+    }
+  ],
+  "beats": [],
+  "endings": [],
+  "quests": [],
+  "triggers": [
+    {
+      "id": 0,
+      "path": "plain",
+      "name": "plain",
+      "on": [
+        "season.turn"
+      ],
+      "when": 0,
+      "limit": {
+        "scope": "town",
+        "count": 1,
+        "per": "year"
+      },
+      "steps": [
+        0
+      ],
+      "line": 4
+    },
+    {
+      "id": 1,
+      "path": "nested",
+      "name": "nested",
+      "on": [
+        "season.turn"
+      ],
+      "when": 1,
+      "limit": {
+        "scope": null,
+        "count": 1,
+        "per": null
+      },
+      "steps": [
+        1
+      ],
+      "line": 9
+    },
+    {
+      "id": 2,
+      "path": "gated",
+      "name": "gated",
+      "on": [
+        "delve.entered"
+      ],
+      "when": 2,
+      "limit": {
+        "scope": null,
+        "count": 2,
+        "per": "season"
+      },
+      "steps": [
+        2
+      ],
+      "line": 19
+    }
+  ],
+  "parts": {
+    "plain": {
+      "table": "triggers",
+      "id": 0
+    },
+    "plain/rumour": {
+      "table": "steps",
+      "id": 0
+    },
+    "nested": {
+      "table": "triggers",
+      "id": 1
+    },
+    "nested/rumour": {
+      "table": "steps",
+      "id": 1
+    },
+    "gated": {
+      "table": "triggers",
+      "id": 2
+    },
+    "gated/journal": {
+      "table": "steps",
+      "id": 2
+    }
+  },
+  "hash": "59e4ac54d0f61c7cfae39291d442419264e2e31a8e652c1383f6dd95a9ef1504"
+}

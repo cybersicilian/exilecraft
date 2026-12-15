@@ -4,12 +4,12 @@ use exile.realm
 quest restless_dead on delve.entered
   tone grim
   cast
-    role place   delve.site
-    role keeper  delve.story
-    role fallen  delve.scar.event
-    role dead    delve.risen
-    role prize   delve.hoard.lost optional
-    role kin     dead.house.living optional
+    role place  delve.site
+    role keeper delve.story
+    role fallen delve.scar.event
+    role dead   delve.risen
+    role prize  delve.hoard.lost optional
+    role kin    dead.house.living optional
   beat threshold
     cue scene place delve.scar.scene fallen place
     goal reach place

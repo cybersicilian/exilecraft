@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge.trip;
 
 import com.cybersicilian.exile.rules.ProcessJob;
+import com.cybersicilian.exile.rules.forging.ForgeHeat;
 import com.cybersicilian.exile.rules.pottery.BlastRules;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
@@ -177,7 +178,10 @@ final class SmithyRun {
         if (metal.isEmpty() || j.piece.isEmpty()) return hold(j, "missing");
         double fire = TripHammerForge.hearth(m).celsius();
         ServerPlayer smith = SmithyHub.smith(m, j);
-        double temp = ForgeEvents.heat(j.piece, fire, 1, now, smith == null ? 0.0 : Smith.heatRetention(smith));
+        // One tick in the fire. Not through Heat.set: a cold ingot's first tick leaves it under ForgeHeat.COLD, where
+        // set drops the heat, and it would start from the air's heat again every tick and never warm.
+        double temp = ForgeHeat.heated(Heat.of(j.piece, now), fire, 1);
+        j.piece.set(Forge.HEAT.get(), new Heat((float) temp, now, smith == null ? 0f : (float) Smith.heatRetention(smith)));
         boolean changed = resume(j);
         if (j.job.left() <= 1 && (temp < target(metal.get(), fire) - 1.0 || anvilClaimed(m, j))) return changed;
         j.job.tick();

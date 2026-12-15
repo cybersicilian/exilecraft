@@ -12,6 +12,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -22,8 +24,10 @@ import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseSettings;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -190,6 +194,39 @@ public final class RegentCourt {
     @SubscribeEvent
     public static void serverStopped(ServerStoppedEvent event) {
         pending = false;
+    }
+
+    // ---- its dampers --------------------------------------------------------------------------------------------
+
+    /**
+     * While a Regent breathes through a stack its damper is cranked shut by holding use on it, not flipped with a click
+     * ({@link RegentCrank}, #3095): the click is taken here, on both sides, and the server counts the hand on the
+     * damper. Sneaking passes through, so a block can still be laid on the stack. With no Regent near, a damper is a
+     * trapdoor like any other.
+     */
+    @SubscribeEvent
+    public static void cranked(PlayerInteractEvent.RightClickBlock event) {
+        Level level = event.getLevel();
+        BlockPos pos = event.getPos();
+        if (event.getEntity().isSecondaryUseActive() || !RegentCrank.damper(level, pos)) {
+            return;
+        }
+        List<SlagRegentEntity> regents = level.getEntitiesOfClass(SlagRegentEntity.class,
+                new AABB(pos).inflate(RegentCrank.NEAR), LivingEntity::isAlive);
+        if (regents.isEmpty()) {
+            return;
+        }
+        if (level instanceof ServerLevel server) {
+            boolean taken = false;
+            for (SlagRegentEntity regent : regents) {
+                taken |= regent.crank().use(server, event.getEntity(), pos);
+            }
+            if (!taken) {
+                return; // a trapdoor on forge pillar that is none of its flues
+            }
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
     }
 
     // ---- the build ----------------------------------------------------------------------------------------------

@@ -19,7 +19,7 @@
   "nodes": {
     "awake": {
       "pillar": "survive",
-      "icon": "minecraft:barrel",
+      "icon": "exile_core:oak_barrel",
       "title": "Awake",
       "description": "You wake in a pod in Wake Hall. The barrels by its south door hold food, bandages and 2-4 flint: take the flint.",
       "criteria": [
@@ -835,14 +835,14 @@
       "parent": "first_night",
       "required": false,
       "icon": "minecraft:clock",
-      "title": "The Red Moon",
-      "description": "Some nights the moon rises red and monsters swarm. Stay in the overworld, and alive, from moonrise to dawn.",
+      "title": "The Sour Moon",
+      "description": "Some nights the moon rises lilac and sour, and monsters swarm. Near sour ground its shardlings walk out and try doors. Stay in the overworld, and alive, from moonrise to dawn.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:event_survived",
-          "match": "enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon",
-          "say": "Live through a blood moon"
+          "match": "exile_core:sour_moon|enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon",
+          "say": "Live through a Sour Moon"
         }
       ]
     },
@@ -1034,7 +1034,7 @@
     "route_awake": {
       "pillar": "survive",
       "required": true,
-      "icon": "minecraft:barrel",
+      "icon": "exile_core:oak_barrel",
       "title": "Wake in the pod",
       "frame": "task",
       "description": "Core step 1 of 25. Any one way does it: Awake (Landfall).",

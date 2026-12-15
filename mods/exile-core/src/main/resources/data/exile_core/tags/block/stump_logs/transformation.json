@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:transformation_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:transformation_wood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_transformation_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_transformation_wood",
+      "required": false
+    }
+  ]
+}

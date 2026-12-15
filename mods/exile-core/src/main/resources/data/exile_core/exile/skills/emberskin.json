@@ -41,10 +41,26 @@
       "name": "Kindling",
       "nodes": [
         {
+          "id": "blow_on_it",
+          "name": "Blow on It",
+          "text": "blow on embers and they come to flame, with no tinder",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on embers or a dying fire."
+        },
+        {
+          "id": "singe",
+          "name": "Singe",
+          "text": "pass a hand through flame to burn off the webs, leeches or burrs stuck to you",
+          "level": 10,
+          "needs": "a flame",
+          "how": "Use an empty hand on fire."
+        },
+        {
           "id": "pat_it_out",
           "name": "Pat It Out",
           "text": "sneak and you put yourself out",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Crouch while burning to put yourself out."
         },

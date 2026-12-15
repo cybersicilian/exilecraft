@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:tide_scuttler_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:shellpicker",
+      "weight": 40,
+      "minCount": 3,
+      "maxCount": 4
+    },
+    {
+      "type": "exile_frontier:mudback",
+      "weight": 20,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

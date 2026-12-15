@@ -280,7 +280,10 @@ public class TideFishingHook extends Projectile {
 
     @Override
     public void tick() {
-        if (this.level().isClientSide()) tickLineTension(); // Exilecraft fork (FORK.md, change 20)
+        if (this.level().isClientSide()) {
+            tickLineTension(); // Exilecraft fork (FORK.md, change 20)
+            if (this.minigameActive) com.li64.tide.client.FightCues.tick(this); // Exilecraft fork (FORK.md, change 21)
+        }
         // Exilecraft fork (FORK.md, change 11): a creature rising holds the line until it is up, rod in hand or not.
         if (this.surfacing != null && !this.level().isClientSide()) {
             this.surfacing.tick(this);

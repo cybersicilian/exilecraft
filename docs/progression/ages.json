@@ -67,9 +67,9 @@
           "createaddition:power",
           "exile_core:chemistry"
         ],
-        "status": "wired",
+        "status": "built",
         "issue": "#2294",
-        "notes": "The cell is in Exile Core (workshop/Workshops.ELECTROLYSIS_CELL, rules units/Electrolysis; recipes in exile/workshop_recipes/lab/electrolysis.json; GameTests LabGameTest.cellMakesABatch and cellNeedsTheWire). Its gases pour into a tank touching the cell (workshop/TankPour, the buckets coming back empty), and it is the lab ladder's tier-3 part (Act 3). Owed on #2294: its art pass (textures are placeholders) and the in-world check. CelesTech's PEM electrolyzer stays the Act 8 tier."
+        "notes": "The cell is in Exile Core (workshop/Workshops.ELECTROLYSIS_CELL, rules units/Electrolysis; recipes in exile/workshop_recipes/lab/electrolysis.json; GameTests LabGameTest.cellMakesABatch and cellNeedsTheWire). Its gases pour into a tank touching the cell (workshop/TankPour, the buckets coming back empty), and it is the lab ladder's tier-3 part (Act 3). Its side, top and rod faces are drawn with a bronze body (block sheet electrolysis_cell, 2026-12-12). Marked built on 2026-12-13 when #2294 closed; the GameTests (LabGameTest, LabTierGameTest) and a wired cell beside a Create tank are still to be run in a build. CelesTech's PEM electrolyzer stays the Act 8 tier."
       }
     },
     "4": {

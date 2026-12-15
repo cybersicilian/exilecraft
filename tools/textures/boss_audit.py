@@ -54,26 +54,22 @@ ROSTER: dict[str, tuple[str, list[str]]] = {
     "slag_regent": ("07-slag-regent.md", ["SlagRegent", "Regent", "MoltenGlob", "FlueJet"]),
     "gale_orrery": ("08-gale-orrery.md", ["GaleOrrery", "Orrery", "LooseStorm"]),
     "sapper_leviathan": ("13-sapper-leviathan.md", []),
-    "siege_loom": ("13-siege-loom.md", []),
-    "cannon_walker": ("14-cannon-walker.md", []),
     "crane_foreman": ("14-crane-foreman.md", []),
-    "drill_abbot": ("15-drill-abbot.md", []),
     "iron_harrier": ("15-iron-harrier.md", []),
     "kaplan": ("23-kaplan.md", ["kaplan/"]),
     "vohr_ym_terat": ("24-vohr-ym-terat.md", ["vohr/"]),
-    "concord_engine": ("25-concord-engine.md", []),
+    "concord_engine": ("25-concord-engine.md", ["concord/"]),
     "selenarch": ("26-selenarch.md", ["selenarch/"]),
 }
-# The three retired by Ian's card (2026-12-03) and the coupling built from them: kept, but not on the ladder.
-RETIRED = {"siege_loom", "cannon_walker", "drill_abbot", "concord_engine"}
+# The three retired by Ian's card (2026-12-03), siege_loom, cannon_walker and drill_abbot, are removed (#3459).
+RETIRED: set[str] = set()
 # model: what its plan has it throw, where that wants a projectile model of its own (README step 4, #2065).
 THROWS: dict[str, str] = {
     "slag_regent": "globs, flue jets", "splinter_matriarch": "venom, web, shards", "ooze_regent": "gel spit",
     "mossback_engine": "cogs", "foundry_keeper": "the cast copy", "selenarch": "regolith slabs",
-    "kaplan": "coal lobs, thrown cages, embers", "cannon_walker": "shells, mortars, star shells",
+    "kaplan": "coal lobs, thrown cages, embers",
     "crane_foreman": "the wrecking ball, the bucket's spoil", "sapper_leviathan": "retched spoil",
-    "drill_abbot": "spoil throws", "iron_harrier": "the grapnel", "gale_orrery": "planets, the loose storm",
-    "concord_engine": "the Walker's shells, the Loom's shuttles",
+    "iron_harrier": "the grapnel", "gale_orrery": "planets, the loose storm",
 }
 # The overhaul list from the hand-judged audit (docs/bosses/audit-2026-12-09.md), worst first: (model, what to redo,
 # its issue). The gallery shows each boss's place on it. Re-rank here when the doc is redone.
@@ -99,10 +95,6 @@ OVERHAUL: list[tuple[str, str, int | None]] = [
     ("tolling_ring", "Fight spec lacks its 20 crack zones (boss_checks fails); Sympathy, Falter and Chords unbuilt",
      3097),
     ("gale_orrery", "Fight spec lacks its 29 crack zones (boss_checks fails); downdraft clip", 3098),
-    ("concord_engine", "Retired trio's coupling: vanilla particles, 2329 collision pairs; re-plan or remove", 2074),
-    ("cannon_walker", "Retired (2026-12-03): vanilla particles, 454 collision pairs; remove or rework", 2074),
-    ("drill_abbot", "Retired (2026-12-03): vanilla particles, 170 collision pairs; remove or rework", 2074),
-    ("siege_loom", "Retired (2026-12-03): vanilla particles, 711 collision pairs; remove or rework", 2074),
 ]
 # Shots that are entities with a model but not in bosses.SHOTS (they are adds, or built another way).
 OTHER_SHOTS = {"mossback_engine": ["mossback_cog"], "selenarch": ["selenarch_slab"],

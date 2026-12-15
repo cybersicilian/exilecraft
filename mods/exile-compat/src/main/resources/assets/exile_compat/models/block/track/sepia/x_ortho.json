@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/x_ortho",
+  "textures": {
+    "1": "exile_compat:block/track/sepia/standard_track_sepia",
+    "2": "exile_compat:block/track/sepia/standard_track_mip_sepia",
+    "3": "exile_compat:block/track/sepia/standard_track_crossing_sepia",
+    "particle": "exile_compat:block/track/sepia/standard_track_crossing_sepia"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

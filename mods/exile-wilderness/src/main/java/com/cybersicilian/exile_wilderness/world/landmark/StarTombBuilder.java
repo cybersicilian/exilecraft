@@ -1,22 +1,30 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.trap.Traps;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.BellBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
+import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BellAttachType;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
  * The star tomb (#1196; Ian, 2026-11-30: "a pyramid that is trap filled and has loot"): the Artificers buried a fallen
@@ -28,8 +36,19 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
  * <p>The traps are the pack's own (#1878) and fire on plates beside them, with no redstone to break: a dart run (plates
  * across the floor, traps in both walls: their faces are the tell), a watching eye (a warding eye stares at a plate; a
  * murder hole above it is the tell), a pit under iron trapdoors (opened by the plate before them; the iron floor is the
- * tell; a ladder climbs out), and a fire run (fire charges, the walls scorched black round the traps). The star-chart
- * puzzle that should seal the chamber, and its loot, are follow-ups (#3429).
+ * tell; a ladder climbs out), and a fire run (fire charges, the walls scorched black round the traps).
+ *
+ * <p>The chamber is sealed, and the way in is the star chart (#3429): three stars are set in the entry hall's ceiling,
+ * and the one that fell is amethyst. At the stair's foot three levers stand by three iron hatches under the same three
+ * stars, carved on the sealed wall. Each lever opens its own hatch: the fallen star's drops to a crawl under the seal
+ * and up into the chamber; the others open on a dead-end pit of dripstone (look down first: the points are the tell)
+ * and loose the dart trap set face-up in the floor behind the lever (its face shows; the fallen star's is unloaded).
+ * Which star fell is the tomb's own, so the chart is read each time.
+ *
+ * <p>There is a second way in, and it is not a safe one (#1196, #3454): Hollowed robbers cut a shaft from the
+ * pyramid's first ledge on its west side, a black banner and their spoil beside the hole, down to the fourth flight.
+ * It passes the dart run, the eye and the pit, and comes out before the fire run, where the robbers lie: their skulls
+ * are that trap's tell. They never reached the seal, so the chart still has to be read.
  *
  * <p>Local frame: origin on the sand at the pyramid's centre; the door faces +z.
  */
@@ -43,11 +62,15 @@ final class StarTombBuilder {
     private StarTombBuilder() {
     }
 
+    /** Where the chart's three stars stand, east to west: in the hall's ceiling, and over the hatches at the stair's foot. */
+    private static final int[] STARS = {-4, -2, 0};
+
     static void build(LandmarkPiece piece, Placer pl, RandomSource rnd) {
+        int fallen = STARS[rnd.nextInt(STARS.length)]; // drawn first: every chunk's replay of the build agrees on it
         pyramid(pl, rnd);
         // Solid ground round the tomb, so the stair is cut in rock and no cave breaks into it.
         Ruin.fill(pl, -13, BOTTOM - 4, -13, 13, -3, 13, Blocks.SANDSTONE.defaultBlockState());
-        hall(pl, rnd);
+        hall(pl, rnd, fallen);
         int y = TOP;
         for (int s = 0; s + 1 < PATH.length; s++) {
             int dx = Integer.signum(PATH[s + 1][0] - PATH[s][0]);
@@ -73,6 +96,39 @@ final class StarTombBuilder {
             }
         }
         chamber(pl, rnd);
+        seal(pl, fallen);
+        robbersDig(pl);
+    }
+
+    /** The robbers' shaft: one column west of the fourth flight's wall, and where it breaks into that flight. */
+    private static final int DIG_X = -13, DIG_Z = 3;
+
+    /**
+     * The dead Hollowed robbers' dig (#1196, #3454). A hole in the first ledge of the west face ({@link #DIG_X},
+     * {@link #DIG_Z}), a step of spoil below it and a heap beside it, and the Star's black banner planted by the hole:
+     * that is what shows from outside. A ladder goes down the shaft's east wall to the fourth flight's level, where
+     * the wall is broken through into the stair two cells before the fire run. Rubble from the breach lies in the
+     * corridor, and the robbers lie where the fire caught them: two skulls short of the plates, one past them.
+     * Nothing here is loot; the tunnel saves three traps and costs none of the chart.
+     */
+    private static void robbersDig(Placer pl) {
+        int floor = TOP - STEPS * 4; // the fourth flight's floor
+        Ruin.clear(pl, DIG_X, floor + 1, DIG_Z, DIG_X, 1, DIG_Z);
+        BlockState ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, pl.turn(Direction.WEST));
+        for (int y = floor + 3; y <= 1; y++) {
+            pl.set(DIG_X, y, DIG_Z, ladder);
+        }
+        Ruin.clear(pl, DIG_X + 1, floor + 1, DIG_Z, DIG_X + 1, floor + 2, DIG_Z); // the breach in the stair's wall
+        // Outside: a step cut from spoil, the heap, and the banner.
+        pl.set(DIG_X - 1, 0, DIG_Z, Blocks.SANDSTONE.defaultBlockState());
+        pl.set(DIG_X, 2, DIG_Z + 1, Blocks.SANDSTONE.defaultBlockState());
+        pl.set(DIG_X + 1, 2, DIG_Z + 1, Blocks.SAND.defaultBlockState());
+        pl.set(DIG_X + 1, 2, DIG_Z - 1, Blocks.BLACK_BANNER.defaultBlockState().setValue(BannerBlock.ROTATION, 4));
+        // Inside: the wall's rubble, and the robbers.
+        pl.set(DIG_X + 2, floor + 1, DIG_Z + 1, Blocks.SANDSTONE_SLAB.defaultBlockState());
+        pl.set(-10, floor + 1, 1, Blocks.SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, 3));
+        pl.set(-11, floor + 1, 0, Blocks.SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, 14));
+        pl.set(-9, floor + 1, -3, Blocks.SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, 9));
     }
 
     /** Eight tiers, two high, each two in from the one below; the lowest sits in the sand. Verdigris cap and spire. */
@@ -99,7 +155,7 @@ final class StarTombBuilder {
     }
 
     /** The entry hall at ground level, the door passage south to the face, and the passage north to the stair's head. */
-    private static void hall(Placer pl, RandomSource rnd) {
+    private static void hall(Placer pl, RandomSource rnd, int fallen) {
         Ruin.clear(pl, -5, 0, -5, 5, 4, 5);
         for (int x = -5; x <= 5; x++) {
             for (int z = -5; z <= 5; z++) {
@@ -122,6 +178,9 @@ final class StarTombBuilder {
         Ruin.clear(pl, -1, 0, -8, 1, 2, -6);
         Ruin.fill(pl, -1, -1, -8, 1, -1, -6, Blocks.SMOOTH_SANDSTONE.defaultBlockState());
         pl.set(0, 3, -6, Blocks.CHISELED_SANDSTONE.defaultBlockState()); // the order's mark over the way down
+        for (int x : STARS) { // the star chart: three stars in the ceiling, the fallen one amethyst
+            pl.set(x, 5, 0, x == fallen ? Blocks.AMETHYST_BLOCK.defaultBlockState() : Blocks.CHISELED_SANDSTONE.defaultBlockState());
+        }
     }
 
     /** One cell of the stair, three wide: floor, three of air (four on a step down, for headroom), lit now and then. */
@@ -236,10 +295,9 @@ final class StarTombBuilder {
     /**
      * The star chamber at the stair's foot, under the hall: the star (crying obsidian set with amethyst) in a bed of
      * wool laid round it to muffle it, its bell hung from the roof above, four chests of the order's along the walls.
+     * One of them is the star's own ({@link #STAR_CHEST}): what only this tomb gives.
      */
     private static void chamber(Placer pl, RandomSource rnd) {
-        Ruin.clear(pl, -1, BOTTOM + 1, -8, 1, BOTTOM + 3, -7);
-        Ruin.fill(pl, -1, BOTTOM, -8, 1, BOTTOM, -7, Blocks.SMOOTH_SANDSTONE.defaultBlockState());
         Ruin.clear(pl, -6, BOTTOM + 1, -6, 6, BOTTOM + 7, 6);
         for (int x = -6; x <= 6; x++) {
             for (int z = -6; z <= 6; z++) {
@@ -263,11 +321,60 @@ final class StarTombBuilder {
             for (int sz = -1; sz <= 1; sz += 2) {
                 pl.loot(5 * sx, BOTTOM + 1, 5 * sz, Blocks.CHEST.defaultBlockState()
                         .setValue(ChestBlock.FACING, pl.turn(sz < 0 ? Direction.SOUTH : Direction.NORTH)),
-                        BuiltInLootTables.DESERT_PYRAMID, rnd);
+                        sx > 0 && sz < 0 ? STAR_CHEST : BuiltInLootTables.DESERT_PYRAMID, rnd);
                 pl.set(6 * sx, BOTTOM + 1, 6 * sz, Blocks.SOUL_LANTERN.defaultBlockState());
             }
         }
     }
+
+    /**
+     * The seal between the stair's foot and the chamber (#3429): a dressed wall where the passage would be, the chart's
+     * three stars carved on it, and under each a lever on the floor beside an iron hatch. A lever powers the floor
+     * block it stands on, which opens the hatch on one side of it and wakes the dart trap in the floor on the other,
+     * and no other lever's. Under the fallen star's hatch a ladder goes down three, a crawl runs under the wall, and a
+     * ladder climbs out through the chamber's floor; its dart trap is empty. Under the others: a pit on dripstone with
+     * a ladder out, and a loaded trap. The open hatch over a ladder is climbed as part of it, so every shaft lets out.
+     */
+    private static void seal(Placer pl, int fallen) {
+        Ruin.fill(pl, -5, BOTTOM + 1, -8, 1, BOTTOM + 3, -8, Blocks.CUT_SANDSTONE.defaultBlockState());
+        BlockState down = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, pl.turn(Direction.SOUTH));
+        for (int x : STARS) {
+            pl.set(x, BOTTOM + 3, -8, Blocks.CHISELED_SANDSTONE.defaultBlockState());
+            pl.set(x, BOTTOM + 1, -10, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR)
+                    .setValue(LeverBlock.FACING, pl.turn(Direction.SOUTH)));
+            pl.set(x, BOTTOM, -9, Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.HALF, Half.TOP)
+                    .setValue(TrapDoorBlock.FACING, pl.turn(Direction.SOUTH)));
+            pl.set(x, BOTTOM, -11, Traps.DART_TRAP.get().defaultBlockState().setValue(DispenserBlock.FACING, Direction.UP));
+            if (x != fallen) {
+                load(pl, x, BOTTOM, -11, "minecraft:arrow");
+            }
+            if (x == fallen) {
+                for (int y = BOTTOM - 3; y <= BOTTOM - 1; y++) {
+                    pl.set(x, y, -9, down);
+                }
+                Ruin.clear(pl, x, BOTTOM - 3, -8, x, BOTTOM - 2, -6);
+                BlockState up = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, pl.turn(Direction.NORTH));
+                for (int y = BOTTOM - 3; y <= BOTTOM; y++) {
+                    pl.set(x, y, -5, up);
+                }
+            } else {
+                pl.set(x, BOTTOM - 4, -9, Blocks.DRIPSTONE_BLOCK.defaultBlockState());
+                pl.set(x, BOTTOM - 3, -9, Blocks.POINTED_DRIPSTONE.defaultBlockState()
+                        .setValue(PointedDripstoneBlock.TIP_DIRECTION, Direction.UP));
+                for (int y = BOTTOM - 2; y <= BOTTOM - 1; y++) {
+                    pl.set(x, y, -9, down);
+                }
+            }
+        }
+    }
+
+    /**
+     * The star chamber's own chest (#3429, docs/progression/terraria/structures.md § Loot): the desert pyramid's table,
+     * and always one movement accessory (Cloud in a Bottle, Helium Flamingo, Aqua-Dashers or Bunny Hoppers) and a
+     * Spirit Orb. A find rolls per player, so each who reaches the chamber takes one.
+     */
+    static final ResourceKey<LootTable> STAR_CHEST =
+            ResourceKey.create(Registries.LOOT_TABLE, ExileWilderness.id("chests/star_tomb_chamber"));
 
     private static BlockState sandstone(RandomSource rnd) {
         float f = rnd.nextFloat();

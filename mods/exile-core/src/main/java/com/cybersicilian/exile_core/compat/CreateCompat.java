@@ -46,6 +46,7 @@ final class CreateCompat {
         MachineWrench.init(game);
         BeltBodies.init(game);   // belt bodies (#2392)
         BeltDrives.init(modBus, game);   // the drive pulley, Belt Mk1 (#2383)
+        com.cybersicilian.exile_core.compat.drill.CarbideHeads.init(modBus, game);   // the carbide drill head (#3295)
         // Drive shards and echo cores (#1116): any kinetic block that draws stress is a machine; it is rushed by extra
         // ticks (Create has no speed multiplier), its stress is scaled in KineticStressMixin.
         MachineBoosts.addAdapter(new MachineBoosts.Adapter() {
@@ -87,6 +88,7 @@ final class CreateCompat {
             e.register(CrafterFirstRunGameTest.class);   // #1383
             e.register(PatternGateGameTest.class);   // #2570
             e.register(BeltBodyGameTest.class);   // #2392
+            e.register(com.cybersicilian.exile_core.compat.drill.CarbideHeadGameTest.class);   // #3295
             e.register(BasinCookingGameTest.class);   // #2924
             e.register(TankSharesGameTest.class);   // #2861
         });

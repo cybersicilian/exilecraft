@@ -4,6 +4,7 @@
   "nodes": [
     "exile_frontier:wither/heart_of_the_deep",
     "exile_frontier:wither/otherside",
+    "exile_frontier:wither/tithe_court",
     "exile_frontier:wither/three_skulls",
     "exile_frontier:wither/certus",
     "exile_frontier:wither/fluix",
@@ -24,6 +25,7 @@
     "exile_frontier:wither/wither_falls",
     "exile_frontier:wither/inscriber",
     "exile_frontier:wither/drive",
+    "exile_frontier:wither/jack_in",
     "exile_frontier:wither/crafting_terminal",
     "exile_frontier:wither/p2p",
     "exile_frontier:wither/level_emitter",
@@ -35,6 +37,7 @@
     "exile_frontier:wither/mirror",
     "exile_frontier:wither/designator",
     "exile_frontier:wither/clean_room",
+    "exile_frontier:wither/smog_night",
     "exile_frontier:wither/route_heart",
     "exile_frontier:wither/route_otherside",
     "exile_frontier:wither/route_otherside_food",
@@ -59,8 +62,7 @@
     "exile_frontier:wither/route_sun",
     "exile_frontier:wither/route_court",
     "exile_frontier:wither/route_skulls",
-    "exile_frontier:wither/route_wither",
-    "exile_frontier:wither/smog_night"
+    "exile_frontier:wither/route_wither"
   ],
   "required": [
     "exile_frontier:wither/processor",

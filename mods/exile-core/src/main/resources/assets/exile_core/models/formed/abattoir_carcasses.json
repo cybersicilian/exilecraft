@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed abattoir's carcasses: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/riveted_copper_panel", "t0": "exile_core:formed/mill/riveted_copper_panel"},
+  "elements": [
+    {"from": [-3.3998, 10.4, -12.3996], "to": [0.2002, 12.7999, -9.9996], "faces": {"north": {"uv": [5.0, 0, 11.0, 4.0], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 4.0], "texture": "#t0"}, "west": {"uv": [6.0, 0, 10.0, 4.0], "texture": "#t0"}, "east": {"uv": [6.0, 0, 10.0, 4.0], "texture": "#t0"}, "down": {"uv": [5.0, 6.0, 11.0, 10.0], "texture": "#t0"}}},
+    {"from": [-3.3998, 12.7999, -12.3996], "to": [0.2002, 16.3998, -9.9996], "faces": {"north": {"uv": [5.0, 10.0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 10.0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [6.0, 10.0, 10.0, 16], "texture": "#t0"}, "east": {"uv": [6.0, 10.0, 10.0, 16], "texture": "#t0"}, "up": {"uv": [5.0, 6.0, 11.0, 10.0], "texture": "#t0"}}},
+    {"from": [6.2, 10.4, -12.3996], "to": [9.8, 12.7999, -9.9996], "faces": {"north": {"uv": [5.0, 0, 11.0, 4.0], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 4.0], "texture": "#t0"}, "west": {"uv": [6.0, 0, 10.0, 4.0], "texture": "#t0"}, "east": {"uv": [6.0, 0, 10.0, 4.0], "texture": "#t0"}, "down": {"uv": [5.0, 6.0, 11.0, 10.0], "texture": "#t0"}}},
+    {"from": [6.2, 12.7999, -12.3996], "to": [9.8, 16.3998, -9.9996], "faces": {"north": {"uv": [5.0, 10.0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 10.0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [6.0, 10.0, 10.0, 16], "texture": "#t0"}, "east": {"uv": [6.0, 10.0, 10.0, 16], "texture": "#t0"}, "up": {"uv": [5.0, 6.0, 11.0, 10.0], "texture": "#t0"}}},
+    {"from": [15.7998, 10.4, -12.3996], "to": [19.3998, 12.7999, -9.9996], "faces": {"north": {"uv": [5.0, 0, 11.0, 4.0], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 4.0], "texture": "#t0"}, "west": {"uv": [6.0, 0, 10.0, 4.0], "texture": "#t0"}, "east": {"uv": [6.0, 0, 10.0, 4.0], "texture": "#t0"}, "down": {"uv": [5.0, 6.0, 11.0, 10.0], "texture": "#t0"}}},
+    {"from": [15.7998, 12.7999, -12.3996], "to": [19.3998, 16.3998, -9.9996], "faces": {"north": {"uv": [5.0, 10.0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 10.0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [6.0, 10.0, 10.0, 16], "texture": "#t0"}, "east": {"uv": [6.0, 10.0, 10.0, 16], "texture": "#t0"}, "up": {"uv": [5.0, 6.0, 11.0, 10.0], "texture": "#t0"}}}
+  ]
+}

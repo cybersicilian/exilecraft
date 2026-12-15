@@ -42,15 +42,25 @@ public final class RaidLairs {
             ServerLevel level = RaidManager.level(server, town.map(t -> t.dimension).orElse("minecraft:overworld"));
             if (level == null) continue;
             BlockPos probe = new BlockPos(l.lairX, level.getSeaLevel(), l.lairZ);
-            boolean seen = false;
+            boolean seen = false, dreaded = false;
             for (ServerPlayer p : level.players()) {
                 double dx = p.getX() - l.lairX, dz = p.getZ() - l.lairZ;
-                if (!p.isSpectator() && dx * dx + dz * dz <= LAIR_SIGHT * LAIR_SIGHT) seen = true;
+                if (p.isSpectator() || dx * dx + dz * dz > LAIR_SIGHT * LAIR_SIGHT) continue;
+                seen = true;
+                dreaded |= CampCrimes.dreads(p, l.force);
             }
             if (!seen || !level.isPositionEntityTicking(probe)) continue;
             BlockPos at = RaidManager.surface(level, probe);
             Optional<RaidForce> force = RaidsInit.Forces.INSTANCE.get(l.force);
             if (!force.flatMap(RaidForce::lair).map(lair -> nest(level, at, lair)).orElse(false)) camp(level, at);
+            CampCrimes.raise(level, at, l.force); // the force's banner: Plundering's Trophy (#1553)
+            if (dreaded) {
+                // Dread Name (#1553): a plunderer this force has learnt to fear rides up, and the camp stands empty,
+                // its fire lit and its store left. The leader is still at large and leads again.
+                l.lairBuilt = true;
+                data.setDirty();
+                continue;
+            }
             int act = RaidManager.act(level, at);
             Mob chief = RaidManager.spawnLeader(level, at.offset(2, 0, 2), l, data, true, force, act);
             if (chief == null) continue;
@@ -134,6 +144,11 @@ public final class RaidLairs {
      * {@link #CAMP_REACH} of a built lair, in its town's dimension. The camp stays a camp after its leader falls.
      */
     public static boolean inLeaderCamp(ServerLevel level, BlockPos pos) {
+        return leaderOfCamp(level, pos).isPresent();
+    }
+
+    /** The raid leader whose built camp {@code pos} lies in, alive or dead (the crime perks on camps, #1553). */
+    public static Optional<RaidLeader> leaderOfCamp(ServerLevel level, BlockPos pos) {
         RaidData data = RaidData.get(level.getServer());
         String dim = level.dimension().location().toString();
         for (RaidLeader l : data.leaders.values()) {
@@ -141,9 +156,9 @@ public final class RaidLairs {
             double dx = pos.getX() - l.lairX, dz = pos.getZ() - l.lairZ;
             if (dx * dx + dz * dz > CAMP_REACH * CAMP_REACH) continue;
             String lairDim = SettlementData.get(level.getServer()).town(l.town).map(t -> t.dimension).orElse("minecraft:overworld");
-            if (lairDim.equals(dim)) return true;
+            if (lairDim.equals(dim)) return Optional.of(l);
         }
-        return false;
+        return Optional.empty();
     }
 
 }

@@ -109,7 +109,9 @@ public final class PrepPanel {
             parts.add(head.detail().getString());
         }
         if (head.counted()) {
-            parts.add(String.format(Locale.ROOT, "%,d / %,d", head.done(), head.total()));
+            if (head.tally()) {
+                parts.add(String.format(Locale.ROOT, "%,d / %,d", head.done(), head.total()));
+            }
             if (secondsLeft >= 0) {
                 parts.add("about " + duration(secondsLeft) + " left");
             }

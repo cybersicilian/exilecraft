@@ -65,6 +65,8 @@ def main() -> None:
         path = OUT / f"field_gantry_{n}.json"
         path.write_text(json.dumps(gantry(n), indent=2) + "\n")
         print(path.relative_to(ROOT))
+    import formed_models   # the formed look keys (model, body, signature, dress) go back onto the definitions just written
+    formed_models.apply()
 
 
 if __name__ == "__main__":

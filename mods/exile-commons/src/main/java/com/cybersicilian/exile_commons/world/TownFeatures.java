@@ -47,11 +47,11 @@ public final class TownFeatures {
     }
 
     /**
-     * Does this feature's block stand where the feature works? Every feature does anywhere on the ground but a dock,
-     * whose block must be at the water: in it, beside or under it, or one block down beside a pier deck (#2936).
+     * Does this feature's block stand where the feature works? Every feature does anywhere on the ground but a dock
+     * and a quay (a cargo hoist, for barges), whose block must be at the water: in it, beside or under it, or one block down beside a pier deck (#2936).
      */
     public static boolean sited(Level level, BlockPos pos, String feature) {
-        if (!feature.equals(Transport.Kind.RIVER.feature)) return true;
+        if (!feature.equals(Transport.Kind.RIVER.feature) && !feature.equals(Transport.Kind.BARGE.feature)) return true;
         if (water(level, pos) || water(level, pos.below())) return true;
         for (Direction side : Direction.Plane.HORIZONTAL)
             if (water(level, pos.relative(side)) || water(level, pos.below().relative(side))) return true;

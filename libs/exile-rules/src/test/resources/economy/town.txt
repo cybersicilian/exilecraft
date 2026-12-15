@@ -1,0 +1,89 @@
+# Shared cases for a town's day beyond its market (#2324): tier, mood and the needs' scores. Read by Commons'
+# TownDayFixtureTest and libs/exile-sim/rules econ::town tests, so a town the game steps and a town the database
+# steps grow, feel and settle alike. Written by hand from the formulas in docs/economy.md and Commons' town/.
+# tier <population> <features|-> <TIER>
+# mood <food> <home> <work> <safety> <community> <modifier> <wFood> <wHome> <wWork> <wSafety> <wCommunity> <mood>
+# band <mood> <BAND>   |   price <mood> <factor>   |   output <mood> <factor>
+# food <fed> <variety> <mealShare> <score>   |   smooth <old> <now> <value>   |   settle <safety> <value>
+# safety <safety> <guards> <postsManned> <rooms> <value>
+tier 0 - HAMLET
+tier 5 - HAMLET
+tier 6 - VILLAGE
+tier 14 mill,smithy VILLAGE
+tier 15 - VILLAGE
+tier 15 mill VILLAGE
+tier 15 mill,smithy TOWN
+tier 29 mill,smithy,train_station,powered_workshop TOWN
+tier 30 mill,smithy TOWN
+tier 30 mill,smithy,train_station TOWN
+tier 30 mill,smithy,train_station,powered_workshop CITY
+tier 200 smithy,powered_workshop,train_station,mill,harbour CITY
+tier 40 train_station,powered_workshop VILLAGE
+mood 50.0 50.0 50.0 50.0 50.0 0.0 1.0 1.0 1.0 1.0 1.0 50.0
+mood 100.0 100.0 100.0 100.0 100.0 25.0 1.0 1.0 1.0 1.0 1.0 100.0
+mood 0.0 0.0 0.0 0.0 0.0 -25.0 1.0 1.0 1.0 1.0 1.0 0.0
+mood 80.0 0.0 20.0 65.0 40.0 0.0 1.0 1.0 1.0 1.0 1.0 43.75
+mood 80.0 0.0 20.0 65.0 40.0 -12.5 1.0 1.0 1.0 2.0 1.0 34.02173913043479
+mood 10.0 90.0 80.0 30.0 55.0 7.0 0.5 1.0 1.0 1.0 3.0 63.30434782608696
+mood 33.0 44.0 55.0 66.0 77.0 0.0 0.0 0.0 0.0 0.0 0.0 50
+mood 33.0 44.0 55.0 66.0 77.0 10.0 0.0 0.0 0.0 1.0 0.0 76.0
+mood 95.36 39.8 10.62 82.27 30.58 -5.82 1.14 0.74 2.84 1.96 1.33 42.406728971962615
+mood 36.9 70.48 71.53 26.65 76.96 -2.44 0.55 2.0 2.49 2.15 1.35 56.80525503778338
+mood 65.59 79.53 90.99 54.22 50.33 -2.96 1.61 0.06 1.21 0.13 2.5 62.95688024745913
+mood 98.38 69.1 71.19 96.02 26.67 -16.7 0.89 0.26 0.05 0.04 1.66 48.00806506849315
+mood 93.64 19.32 39.67 62.14 67.64 -19.94 2.31 2.6 1.86 0.45 1.97 38.519050308008204
+mood 6.4 6.45 44.09 55.1 85.71 -13.51 0.17 0.34 0.07 0.03 0.78 32.29856581532416
+mood 27.16 18.06 55.79 38.6 33.22 -18.95 1.13 1.27 1.31 0.98 0.52 15.010018518518518
+mood 27.93 61.39 87.14 49.46 41.23 -18.3 1.01 2.05 1.36 0.92 0.66 37.54453355155482
+band 0.0 MISERABLE
+band 19.99 MISERABLE
+band 20.0 UNHAPPY
+band 39.9 UNHAPPY
+band 40.0 CONTENT
+band 59.99 CONTENT
+band 60.0 HAPPY
+band 79.5 HAPPY
+band 80.0 JOYFUL
+band 100.0 JOYFUL
+price 0.0 1.2
+price 25.0 1.1
+price 50.0 1.0
+price 75.0 0.9
+price 100.0 0.8
+price 130.0 0.8
+price -20.0 1.2
+price 62.5 0.95
+output 0.0 0.0
+output 19.99 0.0
+output 20.0 0.5
+output 50.0 0.875
+output 60.0 1.0
+output 100.0 1.5
+output 140.0 1.5
+food 1.0 4 1.0 100.0
+food 0.0 0 0.0 0.0
+food 1.0 9 0.0 85.0
+food 0.5 2 0.25 46.25
+food 0.73 3 0.6 71.55
+food 1.0 1 0.0 66.25
+smooth 50.0 80.0 65.0
+smooth 0.0 100.0 50.0
+smooth 100.0 100.0 100.0
+smooth 12.5 0.0 6.25
+smooth 99.0 250.0 100.0
+smooth 3.0 -40.0 0.0
+settle 50.0 50.0
+settle 50.4 50.0
+settle 49.2 50.0
+settle 51.0 50.0
+settle 80.0 79.0
+settle 0.0 1.0
+settle 100.0 99.0
+settle 48.999 49.999
+safety 50.0 0 0 0.0 50.0
+safety 50.0 2 1 0.0 63.0
+safety 50.0 9 0 0.0 75.0
+safety 50.0 3 4 5.0 80.0
+safety 90.0 5 0 10.0 100.0
+safety 10.0 -3 2 0.0 16.0
+safety 0.0 0 0 -4.0 0.0

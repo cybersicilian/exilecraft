@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FF",
+    "CC"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/fulgurium"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:fulgurium_fuse_plate",
+    "count": 1
+  }
+}

@@ -38,7 +38,11 @@ import net.neoforged.neoforge.items.IItemHandler;
  * are fixed for the brew), and bottling. Each player near it gets their own view of the map, fogged by their own
  * Alchemy level and elements ({@link CauldronFog}, #2931); nothing is broadcast to everyone.
  */
-public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState, com.cybersicilian.exile_core.cue.Tell {
+public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState, com.cybersicilian.exile_core.cue.Tell,
+        com.cybersicilian.exile_core.part.Moves {
+    /** The pot's one move (#1842): it tips out and rights itself, once, when its rim is taken. */
+    public static final int TIP = 0;
+    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
     private String mapId;
     private List<AlchemyStep> savedSteps = new ArrayList<>();
     private AlchemySkill.Brewer brewer = AlchemySkill.Brewer.of(1);
@@ -61,6 +65,18 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     }
 
     public CauldronView view() { return view; }
+
+    @Override
+    public com.cybersicilian.exile_core.part.PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    /** Tips the pot out: everything in it is gone, and those near see it go over and come back. */
+    public void tip() {
+        reset();
+        parts.pulse(this, TIP);
+    }
 
     public boolean hasLiquid() { return mapId != null; }
 

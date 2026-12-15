@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:time_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:time_wood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_time_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_time_wood",
+      "required": false
+    }
+  ]
+}

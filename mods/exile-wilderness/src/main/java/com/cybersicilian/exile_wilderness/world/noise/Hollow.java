@@ -40,7 +40,8 @@ public record Hollow(DensityFunction argument, Shape shape) implements DensityFu
             RECT.listOf().optionalFieldOf("wells", List.of()).forGetter(Plinth::wells)
     ).apply(i, Plinth::new));
 
-    static final MapCodec<Shape> SHAPE = RecordCodecBuilder.mapCodec(i -> i.group(
+    /** The shape's fields, for any density function that carves one (Thanok's cavern, #2267). */
+    public static final MapCodec<Shape> SHAPE = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.INT.fieldOf("x").forGetter(Shape::x),
             Codec.INT.fieldOf("z").forGetter(Shape::z),
             Codec.DOUBLE.fieldOf("radius").forGetter(Shape::radius),

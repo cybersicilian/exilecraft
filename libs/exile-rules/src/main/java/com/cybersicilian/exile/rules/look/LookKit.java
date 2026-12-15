@@ -196,6 +196,22 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
     /** What marks a species' body. */
     public Form form(String species) { return find(forms, species, Form::species).orElseGet(() -> Form.plain(species)); }
 
+    /** The slot whose colour a coat of fur grown over a look takes, when the look fills it ({@link #coat}). */
+    public static final String HAIR = "hair";
+
+    /**
+     * The colour a coat of fur grown over this look takes (a werewolf's beast, #3059): its hair's, as the hair would
+     * grow out, or with no hair its skin's (a Mosskin's moss, a Grimalkin's tabby); {@link Layers#NO_TINT} for the own
+     * skin or a tone the kit lacks.
+     */
+    public int coat(Appearance a) {
+        Tone tone = a.own() ? null : tone(a.tone()).orElse(null);
+        if (tone == null) return Layers.NO_TINT;
+        Slot hair = slot(HAIR).orElse(null);
+        if (hair == null || part(HAIR, a.pick(HAIR).part()).isEmpty()) return tone.light();
+        return tint(hair, a, tone, 0);
+    }
+
     /** How a look is built: its species' build, times what its picks change (a physique); the own skin keeps the species'. */
     public Build build(String species, Appearance a) {
         Build b = form(species).build();

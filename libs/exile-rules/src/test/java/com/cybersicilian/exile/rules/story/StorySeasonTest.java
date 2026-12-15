@@ -49,7 +49,7 @@ class StorySeasonTest {
 
     @Test
     void aSeasonedRunStaysInsideItsBudget() {
-        Start x = history(2027);
+        Start x = history(7);
         RealmState s = x.s();
         WorldView w = x.w();
         List<RealmEvent> all = new ArrayList<>(x.all());

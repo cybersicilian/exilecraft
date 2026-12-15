@@ -1,11 +1,11 @@
 package com.hbm.ntm.nuke;
 
+import com.hbm.ntm.Signal;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -82,26 +82,24 @@ public final class NukeBlock extends BaseEntityBlock {
         if (stack.is(NukeRegistry.ARMING_KEY.get())) {
             if (device.armed()) {
                 if (player.isShiftKeyDown()) {
-                    device.disarm(sl);
-                    tell(player, "disarmed");
+                    device.disarm(sl); // the key clicks back and the glow goes out: that is the answer
                 }
                 return ItemInteractionResult.CONSUME;
             }
-            if (!device.loaded()) tell(player, "needs_core");
-            else if (!device.arm(sl, player.getUUID())) tell(player, "forbidden");
-            else tell(player, "armed");
+            // No core, or ground the guard forbids (near the world spawn or a Wake Hall): the key won't turn. Armed, the
+            // device itself answers: the key clicks, it glows, and the horn and ticks count it down.
+            if (!device.loaded() || !device.arm(sl, player.getUUID())) Signal.no(sl, pos);
             return ItemInteractionResult.CONSUME;
         }
         if (stack.getItem() == NukeRegistry.core(kind)) {
             if (device.loaded() || device.armed()) return ItemInteractionResult.CONSUME;
             device.load(sl);
-            if (!player.getAbilities().instabuild) stack.shrink(1);
-            tell(player, "loaded");
+            if (!player.getAbilities().instabuild) stack.shrink(1); // the breech shuts on it (NukeDevice.load)
             return ItemInteractionResult.CONSUME;
         }
         if (stack.is(NukeRegistry.HEU_SLUG.get()) || stack.is(NukeRegistry.PLUTONIUM_PIT.get())
                 || stack.is(NukeRegistry.THERMONUCLEAR_CORE.get())) {
-            tell(player, "wrong_core");
+            Signal.no(sl, pos); // the other device's core: it does not seat
             return ItemInteractionResult.CONSUME;
         }
         if (stack.isEmpty() && player.isShiftKeyDown() && device.loaded() && !device.armed()) {
@@ -110,10 +108,6 @@ public final class NukeBlock extends BaseEntityBlock {
             return ItemInteractionResult.CONSUME;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-    }
-
-    private static void tell(Player player, String key) {
-        player.displayClientMessage(Component.translatable("hbm.nuke." + key), true);
     }
 
     /** A loaded device broken by hand gives its core back too. */

@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/cactus_side",
     "top": "exile_core:block/crate/cactus_top",
+    "boards": "exile_core:block/store/cactus_boards",
     "fit": "exile_core:block/works/brass"
   }
 }

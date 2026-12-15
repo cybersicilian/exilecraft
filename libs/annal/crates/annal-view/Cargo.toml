@@ -1,0 +1,16 @@
+[package]
+name = "annal-view"
+description = "The viewer: a read-only web view of a world's record. It serves the sealed segments by range request, follows the live tail, and answers legends pages and causes, writing nothing to the folder."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[package.metadata.annal]
+tier = 6
+may = ["annal-det", "annal-store", "annal-model"]
+
+[dependencies]
+annal-det = { path = "../annal-det" }
+annal-store = { path = "../annal-store" }
+annal-model = { path = "../annal-model" }

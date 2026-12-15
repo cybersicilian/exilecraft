@@ -7,8 +7,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import com.cybersicilian.exile_core.api.ExileServices;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -77,7 +75,7 @@ public final class GarbageGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void nulliumBinUnmakesWithoutFilling(GameTestHelper helper) {
-        BlockPos bin = new BlockPos(1, 1, 1), above = new BlockPos(1, 2, 1);
+        BlockPos bin = new BlockPos(1, 1, 1);
         helper.setBlock(bin, GarbageRegistry.NULLIUM_BIN.get().defaultBlockState());
         LandfillBlockEntity sink = (LandfillBlockEntity) helper.getBlockEntity(bin);
         if (!sink.unmakes()) {
@@ -104,14 +102,17 @@ public final class GarbageGameTest {
             helper.fail("The Nullium bin filled: fill " + sink.fill() + ", unmade " + sink.unmade());
             return;
         }
-        // and a real hopper over it empties into it
-        helper.setBlock(above, Blocks.HOPPER.defaultBlockState());
-        HopperBlockEntity hopper = (HopperBlockEntity) helper.getBlockEntity(above);
-        hopper.setItem(0, new ItemStack(GarbageRegistry.GARBAGE_ITEM.get(), 2));
-        hopper.setItem(1, new ItemStack(GarbageRegistry.TAILINGS_ITEM.get(), 2));
+        // and what a chute or funnel hands it a stack at a time goes the same way: through the block's item handler,
+        // the pack's one item transfer (a placed hopper moves nothing, RetiredHopperMixin, #959, so none stands here)
+        for (ItemStack handed : new ItemStack[] {new ItemStack(GarbageRegistry.GARBAGE_ITEM.get(), 2),
+                new ItemStack(GarbageRegistry.TAILINGS_ITEM.get(), 2)}) {
+            long before = sink.unmade();
+            helper.assertTrue(cap.insertItem(0, handed.copy(), true).isEmpty() && sink.unmade() == before,
+                    "asking whether the bin takes " + handed + " unmade something, or it would not take it");
+            helper.assertTrue(cap.insertItem(0, handed, false).isEmpty(), "the bin refused " + handed);
+        }
         helper.succeedWhen(() -> {
-            helper.assertTrue(hopper.isEmpty(), "the hopper still holds waste");
-            helper.assertTrue(sink.unmade() == 40 * 64 + 4 && sink.fill() == 0, "the bin did not unmake the hopper's waste");
+            helper.assertTrue(sink.unmade() == 40 * 64 + 4 && sink.fill() == 0, "the bin did not unmake the handed waste");
             helper.assertTrue(pollution.airAt(helper.getLevel(), at) <= air, "the chunk's air rose");
             helper.assertTrue(pollution.garbageIn(helper.getLevel(), at.offset(-8, -1, -8), at.offset(8, 3, 8)) == 0,
                     "the bin left garbage heaps");

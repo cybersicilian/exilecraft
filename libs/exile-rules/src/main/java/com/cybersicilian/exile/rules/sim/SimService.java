@@ -5,6 +5,8 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.history.Genesis;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.world.Land;
+import com.cybersicilian.exile.rules.realm.world.Gift;
+import com.cybersicilian.exile.rules.realm.world.PlayerDeed;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
 import com.cybersicilian.exile.rules.realm.world.Shock;
 import com.cybersicilian.exile.rules.realm.world.SiegeOutcome;
@@ -111,6 +113,14 @@ public interface SimService {
     void deed(String id, PlayerOrder order);
 
     void deed(String id, SiegeOutcome siege);
+
+    /** A gift a player's house gave a realm (#1918); the realm reads it next season as goodwill. */
+    default void deed(String id, Gift gift) {
+    }
+
+    /** What players did in an undertaking (#1662, #3135); the realm reads it first thing next season. */
+    default void deed(String id, PlayerDeed deed) {
+    }
 
     /** Turns the next season on these towns, or on the rules' own when empty. */
     void turn(Optional<Report> report);

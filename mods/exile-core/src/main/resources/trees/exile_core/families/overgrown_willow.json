@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "the_sift",
+  "common_species": "exile_core:overgrown_willow",
+  "common_leaves": "exile_core:overgrown_willow",
+  "primitive_log": "the_sift:overgrown_willow_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Overgrown Willow"
+  },
+  "primitive_stripped_log": "the_sift:stripped_overgrown_willow_log"
+}

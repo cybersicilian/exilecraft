@@ -1,0 +1,32 @@
+{
+  "_doc": "The Hundredcar's water (docs/bosses/30-hundredcar.md, #3078): the ground it swims through without changing. Anything else its body meets breaks and drops.",
+  "replace": false,
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#minecraft:snow",
+    "#minecraft:terracotta",
+    "#minecraft:overworld_carver_replaceables",
+    "#minecraft:stone_ore_replaceables",
+    "#minecraft:deepslate_ore_replaceables",
+    "#c:ores",
+    "#c:stones",
+    "#c:gravels",
+    "#c:sandstone/blocks",
+    "#c:cobblestones",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:mud",
+    "minecraft:packed_ice",
+    "minecraft:ice",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:smooth_basalt",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "minecraft:obsidian",
+    "minecraft:bedrock",
+    "minecraft:water"
+  ]
+}

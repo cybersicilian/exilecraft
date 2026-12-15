@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "wet=false": {
+      "model": "exile_core:block/ditch"
+    },
+    "wet=true": {
+      "model": "exile_core:block/ditch_wet"
+    }
+  }
+}

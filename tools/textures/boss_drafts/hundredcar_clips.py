@@ -2,7 +2,7 @@
 """The Hundredcar head's clips (docs/bosses/30-hundredcar.md § Animations) and what each throws off, for
 ``hundredcar_rig.py``.
 
-    python3 tools/textures/boss_drafts/hundredcar_clips.py      writes hundredcar.choreo.json and hundredcar.effects.json
+    python3 tools/textures/boss_drafts/hundredcar_clips.py      writes hundredcar.choreo.json, hundredcar.effects.json and the car's two
 
 Only the head has clips. Its cars share one model whose hopper lid, lens, lamp and drawbar are driven states, not
 clips (the plan's path buffer draws each car); ``turn_out``, ``stall`` and ``burnout`` play on the cars in code.
@@ -177,6 +177,49 @@ EFFECTS = {
     },
 }
 
+CAR_EFFECTS = {
+    "_doc": "What a Hundredcar car's clips throw off (anim_fx.py bakes it in; BossFx plays it on the car's controller "
+            "once the cars are drawn, #3078). Its own particles, exile_frontier:hundredcar/<name>. The lid's clank and "
+            "the spoil it tips, the cutter unfolding into a crown, the stall's lurch and the burnout's seams. Written "
+            "by hundredcar_clips.py.",
+    "points": {"lenses": {"car_lens_l": [0, 0, 0], "car_lens_r": [0, 0, 0]},
+               "flanks": {"car_flank_l": [0, 0, 0], "car_flank_r": [0, 0, 0]},
+               "spoil": {"car_spoil_l": [0, 0, 0], "car_spoil_r": [0, 0, 0]}},
+    "clips": {
+        "lid_tip": [{"t": 0.2, "sound": "minecraft:block.iron_trapdoor.open", "volume": 1.5, "pitch": 0.6,
+                     "note": "the lid tips with a clank"},
+                    {"t": [0.3, 1.0], "every": 0.1, "particle": P + "spoil", "from": "spoil", "count": 2,
+                     "spread": 0.3, "speed": 0.06, "up": 0.08},
+                    {"t": 1.4, "sound": "minecraft:block.iron_trapdoor.close", "volume": 1.5, "pitch": 0.6}],
+        "turn_out": [{"t": 0.3, "sound": "minecraft:block.piston.extend", "volume": 2.0, "pitch": 0.6,
+                      "note": "the cutter unfolds"},
+                     {"t": [0.3, 1.1], "every": 0.1, "particle": P + "coupling_spark", "bone": "car_cutter_folded",
+                      "count": 2, "spread": 0.3, "speed": 0.08},
+                     {"t": 1.1, "sound": "minecraft:block.grindstone.use", "volume": 2.0, "pitch": 0.5,
+                      "note": "the new crown spins up"},
+                     {"t": [1.1, 1.5], "every": 0.1, "particle": P + "spoil", "bone": "car_cutter_folded", "count": 3,
+                      "spread": 0.5, "speed": 0.1}],
+        "stall": [{"t": 0.15, "sound": "minecraft:block.chain.break", "volume": 2.0, "pitch": 0.5,
+                   "note": "the piece lurches on its drawbar"},
+                  {"t": 0.15, "particle": P + "coupling_spark", "bone": "car_drawbar", "count": 8, "spread": 0.3,
+                   "speed": 0.15},
+                  {"t": 0.35, "sound": "minecraft:block.iron_trapdoor.open", "volume": 1.5, "pitch": 0.5,
+                   "note": "the lid bangs open"},
+                  {"t": [0.35, 0.9], "every": 0.1, "particle": P + "spoil", "from": "spoil", "count": 3,
+                   "spread": 0.4, "speed": 0.12, "up": 0.1},
+                  {"t": 0.6, "sound": "minecraft:block.beacon.deactivate", "volume": 1.0, "pitch": 1.4,
+                   "note": "the lenses go dark"}],
+        "burnout": [{"t": 0.4, "sound": "minecraft:block.anvil.destroy", "volume": 1.5, "pitch": 0.6,
+                     "note": "the seams split"},
+                    {"t": [0.4, 1.2], "every": 0.1, "particle": P + "coupling_spark", "from": "flanks", "count": 3,
+                     "spread": 0.4, "speed": 0.12},
+                    {"t": [0.6, 1.9], "every": 0.15, "particle": P + "spoil", "bone": "car_body", "count": 3,
+                     "spread": 0.6, "speed": 0.05, "up": 0.06},
+                    {"t": 1.2, "sound": "minecraft:block.fire.extinguish", "volume": 1.5, "pitch": 0.6},
+                    {"t": 1.2, "particle": P + "lens_beam", "from": "lenses", "count": 2, "spread": 0.1,
+                     "speed": 0.02}],
+    },
+}
 
 import finisher_chain as fin  # noqa: E402  (boss_drafts/finisher_chain.py)
 
@@ -194,7 +237,7 @@ def main() -> None:
     CHOREO["clips"].update(made)
     EFFECTS["clips"] = fin.with_windows(EFFECTS["clips"], windows)
     for name, data in (("hundredcar.choreo.json", CHOREO), ("hundredcar.effects.json", EFFECTS),
-                       ("hundredcar_car.choreo.json", CAR_CHOREO)):
+                       ("hundredcar_car.choreo.json", CAR_CHOREO), ("hundredcar_car.effects.json", CAR_EFFECTS)):
         with open(os.path.join(HERE, name), "w") as f:
             f.write(json.dumps(data, indent=1) + "\n")
         print("wrote", name)

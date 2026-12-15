@@ -1,0 +1,15 @@
+{
+  "_comment": "Holds (#2050): effects that pin a creature. Shardglass armour's Unbinding halves how long they last on its wearer.",
+  "replace": false,
+  "values": [
+    "minecraft:slowness",
+    {
+      "id": "irons_spellbooks:rooted",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:slowed",
+      "required": false
+    }
+  ]
+}

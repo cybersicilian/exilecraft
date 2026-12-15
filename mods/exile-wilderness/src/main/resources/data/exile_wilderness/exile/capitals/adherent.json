@@ -1,5 +1,5 @@
 {
- "_doc": "Grand Aester, the white city of the Adherents (docs/places/grand-aester.md, #2266): a walled city of white stone climbing in terraces to the Basilica of the Lens. Smooth quartz and calcite, polished diorite courses, smooth stone in the shadows, smooth sandstone for warm paving and the gilt look, light blue glass. Real gold only at the altars (DESIGN-CALLS.md \u00a7 The Adherents in scope). Rooms are first drafts for Jev (tools/capitals/jev_rooms.py).",
+ "_doc": "Grand Aester, the white city of the Adherents (docs/places/grand-aester.md, #2266): a walled city of white stone climbing in terraces to the Basilica of the Lens. Smooth quartz and calcite, polished diorite courses, smooth stone in the shadows, smooth sandstone for warm paving and the gilt look, light blue glass. Real gold only at the altars (DESIGN-CALLS.md \u00a7 The Adherents in scope). Rooms are first drafts for Jev (tools/capitals/jev_rooms.py). The seat is the designed Basilica, placed whole from its structure template (#3415): 84 x 106 on the ground and 99 high, so the city is 112 across its radius and has one terrace, the Basilica's.",
  "culture": "adherent",
  "titles": [
   "%s, Seat of the Light",
@@ -7,7 +7,7 @@
   "Grand %s"
  ],
  "brief": "The Adherents keep faith with the returning Light. Their city is clean, orderly, beautiful and a little severe: white quartz and calcite terraces climbing a plateau above a delta to a domed basilica whose lantern holds a great lens to the sky. Pilgrims' hostels and almshouses below, a market under colonnades, scribes and chandlers; clergy houses, a seminary and its library, an infirmary above; at the top the Basilica of the Lens, with confessionals where the wanted are absolved.",
- "radius": 90,
+ "radius": 112,
  "target": 48,
  "palette": "exile_wilderness:capital_adherent",
  "seat": "basilica",
@@ -16,8 +16,7 @@
   "avenue": 5,
   "lane": 3,
   "rings": [
-   0.68,
-   0.44
+   0.67
   ],
   "spokes": 8,
   "plaza": 8,
@@ -114,40 +113,28 @@
    "name": "the Basilica of the Lens",
    "zone": "seat",
    "width": [
-    19,
-    19
+    84,
+    84
    ],
    "depth": [
-    23,
-    23
+    106,
+    106
    ],
    "floors": [
-    3,
-    3
+    1,
+    1
    ],
-   "height": 8,
+   "height": 99,
    "roof": "dome",
    "shell": "basilica",
-   "floors_rooms": [
-    [
-     "nave",
-     "confessional",
-     "confessional"
-    ],
-    [
-     "choir",
-     "treasury"
-    ],
-    [
-     "lantern"
-    ]
-   ],
+   "floors_rooms": [],
    "residents": [
     {
      "entity": "minecraft:villager",
      "n": 4
     }
-   ]
+   ],
+   "template": "exile_wilderness:grand_aester/basilica"
   },
   {
    "id": "seminary",

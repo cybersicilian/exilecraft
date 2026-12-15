@@ -118,7 +118,7 @@
       "after": [
         "exile_frontier:slag_regent/root"
       ],
-      "icon": "irons_spellbooks:blood_cauldron",
+      "icon": "exile_core:cauldron",
       "title": "The blood cauldron",
       "description": "Place a Blood Cauldron. It takes what the Dead King left behind.",
       "criteria": [

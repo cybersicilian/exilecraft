@@ -50,7 +50,8 @@ public final class FoundrySpawns {
             }
             BlockPos at = player.blockPosition();
             if (Math.abs(at.getX()) > RADIUS || Math.abs(at.getZ()) > RADIUS
-                    || at.getY() > town.foundryTop() || at.getY() < town.foundryBottom()) {
+                    || at.getY() > town.foundryTop() || at.getY() < town.foundryBottom()
+                    || ColdRoom.inside(level.getServer(), player.position())) { // the Archon's room keeps no guardians
                 continue;
             }
             // Any Mob: Iron's casters are pathfinders, and the tag already picks out the guardians.

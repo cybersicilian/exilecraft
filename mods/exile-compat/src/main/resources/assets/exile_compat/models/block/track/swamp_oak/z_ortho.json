@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/z_ortho",
+  "textures": {
+    "1": "exile_compat:block/track/swamp_oak/standard_track_swamp_oak",
+    "2": "exile_compat:block/track/swamp_oak/standard_track_mip_swamp_oak",
+    "3": "exile_compat:block/track/swamp_oak/standard_track_crossing_swamp_oak",
+    "particle": "exile_compat:block/track/swamp_oak/standard_track_crossing_swamp_oak"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

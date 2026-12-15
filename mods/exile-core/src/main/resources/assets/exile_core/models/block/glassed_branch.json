@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "exile_frontier:block/sour_shardglass",
+    "rings": "exile_frontier:block/sour_shardglass"
+  }
+}

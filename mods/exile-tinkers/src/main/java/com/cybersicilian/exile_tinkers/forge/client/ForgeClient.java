@@ -71,6 +71,8 @@ public final class ForgeClient {
                 event.getToolTip().add(forged.smith().isEmpty() ? grade.copy().withStyle(ChatFormatting.AQUA)
                         : Component.translatable("exile_tinkers.forging.tooltip." + forged.craft().id(), grade, forged.smith())
                         .withStyle(ChatFormatting.AQUA));
+                forged.profile().ifPresent(p -> event.getToolTip().add(Component.translatable(
+                        "exile_tinkers.forging.profile." + p.id()).withStyle(ChatFormatting.GRAY)));
                 forged.temper().ifPresent(t -> event.getToolTip().add(Component.translatable(
                         "exile_tinkers.forging.tooltip.temper",
                         Component.translatable("exile_tinkers.forging.temper." + t.id()))

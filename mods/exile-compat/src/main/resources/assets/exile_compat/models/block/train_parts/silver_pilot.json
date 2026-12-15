@@ -1,0 +1,8 @@
+{
+  "parent": "bellsandwhistles:block/pilots/copper_pilot",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "exile_compat:block/train_parts/silver/silver_cowcatcher",
+    "particle": "exile_compat:block/train_parts/silver/silver_cowcatcher"
+  }
+}

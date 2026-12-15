@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,12 +31,15 @@ import software.bernie.geckolib.animation.RawAnimation;
  * #2079) is an iron hull on four sail-wings of four panels each, a tail fan, two talons, a bomb bay and a glass eye
  * under a brass visor.
  *
- * <p>Zones (21 of 32): the hull (hull, prow, beak) ×{@link #HULL_FLYING} in flight and ×{@link #HULL_FLOORED} floored;
+ * <p>Zones (22 of 32): the hull (hull, prow, beak) ×{@link #HULL_FLYING} in flight and ×{@link #HULL_FLOORED} floored;
  * the eye ×{@link #EYE_HIT} floored only (in flight its visor covers it, so its hitbox refuses the blow); each of the
  * sixteen sail panels on its own pool of {@link #SAIL_SHARE}, torn away when broken (a wing with all four torn lowers
  * the stall line a row, {@link #tornWings}); the bay ×{@link #BAY_HIT} while open, nothing shut; the talons and the
- * tail ×1. The talons and tail do not break: they hang straight off the hull with no leg chain to leave a stump on
- * (the 2026-12-09 animation audit), so they wait for the model's leg pass.
+ * tail ×1. The talons and tail do break now: they hang straight off the hull with no leg chain, and the bake leaves a
+ * stump on each (the 2026-12-09 animation audit held them for the model's leg pass; #2094). Each talon's claws break
+ * off at {@link #TALON_SHARE} and the tail's vanes at {@link #TAIL_SHARE}: with both talons clawless it rakes nothing
+ * ({@link #canRake}), and without its tail it cannot brake out of a dive, so it pulls up slow and low ({@link #LIMBS},
+ * {@code IronHarrierEntity.pullOut}).
  */
 final class HarrierRig {
     private HarrierRig() {
@@ -45,7 +49,9 @@ final class HarrierRig {
     static final float SCALE = 1.0F;
 
     // ---- bones and zones ----
-    static final String HULL = "hull", EYE = "eye", BAY = "bay", TALONS = "talons", TAIL = "tail";
+    static final String HULL = "hull", EYE = "eye", BAY = "bay", TAIL = "tail";
+    static final String CLAWS_L = "talon_l_claws", CLAWS_R = "talon_r_claws";
+    static final float TALON_SHARE = 0.04F, TAIL_SHARE = 0.05F;
     static final String[] WINGS = {"fl", "fr", "bl", "br"};
     static final int PANELS = 4;
     static final float HULL_FLYING = 0.5F, HULL_FLOORED = 1.5F, EYE_HIT = 2.0F, BAY_HIT = 1.5F, SAIL_SHARE = 0.025F;
@@ -72,13 +78,30 @@ final class HarrierRig {
         boxes.add(BossParts.Hitbox.of("bay_l", BAY));
         boxes.add(BossParts.Hitbox.of("bay_r", BAY));
         zones.add(BossParts.Zone.breaks(BAY, BAY_HIT, 0.0F, BAY_HIT));
-        boxes.add(BossParts.Hitbox.of("talon_l", TALONS));
-        boxes.add(BossParts.Hitbox.of("talon_r", TALONS));
-        zones.add(BossParts.Zone.breaks(TALONS, 1.0F, 0.0F, 1.0F));
+        boxes.add(BossParts.Hitbox.of("talon_l", CLAWS_L));
+        boxes.add(BossParts.Hitbox.of("talon_r", CLAWS_R));
+        zones.add(BossParts.Zone.breaks(CLAWS_L, 1.0F, TALON_SHARE, 0.0F));
+        zones.add(BossParts.Zone.breaks(CLAWS_R, 1.0F, TALON_SHARE, 0.0F));
         boxes.add(BossParts.Hitbox.of(TAIL));
-        zones.add(BossParts.Zone.breaks(TAIL, 1.0F, 0.0F, 1.0F));
+        zones.add(BossParts.Zone.breaks(TAIL, 1.0F, TAIL_SHARE, 0.0F));
         return new BossParts.Spec(ExileFrontier.id(MODEL), SCALE, List.copyOf(boxes), List.copyOf(zones),
                 Blocks.IRON_BLOCK.defaultBlockState(), SoundEvents.CHAIN_HIT, SoundEvents.WOOL_BREAK);
+    }
+
+    /**
+     * What its lost limbs cost it (#2094). A talon without its claws still hangs, and it reels as each breaks; the rake
+     * needs one clawed talon ({@link #canRake}). The tail is its air brake: lost, it comes out of a dive slow and low.
+     * Its speed is its flight's own, so the tail's slow is nominal.
+     */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            .arm("talon_l_claws")
+            .arm("talon_r_claws")
+            .tail("tail", 0.0F)
+            .build());
+
+    /** Whether it can still rake: one talon at least keeps its claws. */
+    static boolean canRake(Predicate<String> broken) {
+        return !(broken.test(CLAWS_L) && broken.test(CLAWS_R));
     }
 
     /** How many wings have all four panels torn, by which zones {@code broken} says are gone. */

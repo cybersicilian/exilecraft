@@ -21,6 +21,9 @@ public final class LunarOrdeals {
     static final List<String> EVENTS = List.of("blood_moon", "super_blood_moon", "blue_moon", "super_blue_moon",
             "harvest_moon", "super_harvest_moon", "super_moon");
 
+    /** The pack's own night that replaces the blood moon (#1172): the Dissonance pushes out (Frontier's SourMoon). */
+    public static final String SOUR_MOON = "exile_core:sour_moon";
+
     private static MethodHandle forecast, current;
 
     private LunarOrdeals() {}
@@ -38,10 +41,11 @@ public final class LunarOrdeals {
             String id = MODID + ":" + e;
             Ordeals.add(id, (player, witness) -> id.equals(now(player.level())));
         }
+        Ordeals.add(SOUR_MOON, (player, witness) -> SOUR_MOON.equals(now(player.level())));
     }
 
     /** The lunar event over this level now ({@code enhancedcelestials:blood_moon}), or null on a plain night. */
-    static String now(Level level) {
+    public static String now(Level level) {
         try {
             if (!(forecast.invoke(level) instanceof Optional<?> data) || data.isEmpty()) return null;
             if (!(current.invoke(data.get()) instanceof Holder<?> h)) return null;
