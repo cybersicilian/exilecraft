@@ -77,6 +77,8 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 **Exile: SCP GameTests 12/15**: `:exile-scp:runGameTestServer` compiles and passes 17 of 18 tests, the power leech's drain (#1057) among them. The failure is the pest swarm test, #3532. The leech's in-pack check is #3533.
 
+**Glass chain done 12/15** — #984 closed: flask bodies also cast in the smeltery (molten glass over a glass bottle, `exile_core/recipe/casting/flask_body.json`), data only, not booted. Gotcha: `curve_graph.py` now writes the pack scope and `curve PROOF.curve` overflows its stack on it (the committed gtnh graph proves); noted on #3235, so don't commit a regenerated `curve/graph.curve`.
+
 **Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
 
 ## Triage
