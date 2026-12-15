@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 07:41 MST, by claude-code: #3451: the Wayworks far-terrain code (six world/wayworks/far files plus ExileWilderness.java) compiles cleanly with plain javac against the 12/14 Gradle classes and the DH API jar. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 08:21 MST, by me: Pest (#1056) verified: :exile-scp:runGameTestServer passes all 19 tests. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -75,7 +75,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 **Vanilla structures rebuilt 12/15** — #157 is done on main for the Overworld: every vanilla set (and YUNG's jungle temples, mineshafts, monuments) is at frequency 0, each has a landmark rebuild on the landmarks Lens tour, and the ledger's structure rows point at their rebuilds. Hooks keyed on the old ids now follow the rebuilds (docs/worldgen.md "What pointed at a vanilla structure follows its rebuild"): the Delver is seated in the Hushed City (he could not be found before), Tide's monument catches bite in the Drowned Resonator, bestiary homes and mob-level bands name the rebuilds. Not compiled or booted. Left: #3527 (Windbass, trial treasure, modded mobs), Sealed Gate guardian (Ian's call, #2849), YUNG's jungle temple/mineshaft/monument jars to retire once the tour passes.
 
-**Exile: SCP GameTests 12/15**: `:exile-scp:runGameTestServer` compiles and passes 17 of 18 tests, the power leech's drain (#1057) among them. The failure is the pest swarm test, #3532. The leech's in-pack check is #3533.
+**Exile: SCP GameTests 12/15**: `:exile-scp:runGameTestServer` compiles and passes all 19 tests (2026-12-15 08:18), the power leech's drain (#1057) and the pest swarm (#1056, #3532: the test hurt the pest on its spawn tick, which HurtByTargetGoal ignores) among them. The leech's in-pack check is #3533.
 
 **Glass chain done 12/15** — #984 closed: flask bodies also cast in the smeltery (molten glass over a glass bottle, `exile_core/recipe/casting/flask_body.json`), data only, not booted. Gotcha: `curve_graph.py` now writes the pack scope and `curve PROOF.curve` overflows its stack on it (the committed gtnh graph proves); noted on #3235, so don't commit a regenerated `curve/graph.curve`.
 
@@ -259,9 +259,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 08:21 MST** · me · `h-f7259f` — Pest (#1056) verified: :exile-scp:runGameTestServer passes all 19 tests. **Next:** The missing pest texture stays tracked in #3281. **Issues:** closed #1056.
 - **2026-12-15 07:41 MST** · claude-code · `h-9e3e4a` — #3451: the Wayworks far-terrain code (six world/wayworks/far files plus ExileWilderness.java) compiles cleanly with plain javac against the 12/14 Gradle classes and the DH API jar. **Next:** Ian: build :exile-wilderness through build.py, then boot seed 27 with far-terrain source = WAYWORKS.
 - **2026-12-15 07:22 MST** · claude-code · `h-cb994f` — #3451: the Wayworks far-terrain source for Distant Horizons now draws the drainage plan's streams, lakes and cut valleys (FarWater, using Carve's rules). **Next:** Compile :exile-wilderness. **Issues:** opened #3535.
 - **2026-12-15 05:39 MST** · claude-code · `h-5627eb` — #3452: a new world's TerrainHeight (quick_terrain_reads) now reads the surface through a per-thread LandSurface#forThread copy (ColumnReads caches, weak-keyed per-thread map as in Drainage), not the shared uncached LandSurface from ce80151f4. **Next:** #3452 stays open until measured.
+- **2026-12-15 05:26 MST** · claude-code · `h-3330d9` — #3353 steps 2-4. **Next:** Compile Command and boot a test world with -Dexile.annal: grow a town away, load it, and check its steps are set and paid.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
