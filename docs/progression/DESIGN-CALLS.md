@@ -15196,6 +15196,8 @@ The S8 wiring for the ported gnomes, Gob and the Trial Spire (#668). Data and do
   Building them is [#3486](https://github.com/cybersicilian/exilecraft/issues/3486). Their names and pages land
   with the entities (§ "Bestiary pages wait for their creatures").
 - Agent defaults, Ian may overrule:
+  - *Overruled by Ian 2026-12-14:* the next default. The clockwork class Artificia moved into Automata
+    (§ "The clockwork class moves into Automata").
   - **Machinae stays as it is.** The earlier note that "the Systema has no kingdom for machines" was wrong:
     Machinae already holds the golems and the old order's engines (27 genera, the Foundry Keeper and the Stillwork's
     brass fauna among them). Nothing was moved out of it; moving its class Artificia into Automata is a rename of
@@ -16873,3 +16875,36 @@ building them (agent's choices, Ian may overrule):
   default). Checked in the code: `SkaldPlay` turns it off only for `-Dexile.skald.recovery=false`. Nothing changed.
 - 26 JUnit tests (`ClaudeWireTest`, `ClaudeHttpWriterTest`) pass under plain `javac` and the JUnit console, the
   second against a stub of the API on localhost. Not built with Gradle, the mods not compiled, no live call.
+
+## The clockwork class moves into Automata; the roster's other answers stand (#2487; Ian's calls of 2026-12-14)
+
+- **Ian's answer: move the clockwork class into Automata** (asked as "leave Machinae, Automata holds only the
+  Artificers' wardens" or "move the clockwork class (about 20 genera) into Automata"). This overrules the agent
+  default of 2026-12-13 ("Machinae stays as it is", § "Automata are a Systema kingdom of their own").
+  - **What moved:** the class Artificia whole, its ten orders and twenty genera (*Teletor*, *Ferrobotus*, *Notor*,
+    *Mensor*, *Minaguardia*, *Campana*, *Fusor*, *Orrerium*, *Planetula*, *Machinula*, *Stimulator*, *Machinaquila*,
+    *Geranos*, *Funambulus*, *Horologapis*, *Rotarius*, *Oscillator*, *Horologium*, *Concordia*, *Focus*), which
+    name 24 creatures: the Foundry Keeper and Slag Regent, the Tolling Ring, the Gale Orrery, the Act 9 engines and
+    the Stillwork's brass fauna among them. Only the kingdom column of `tools/bestiary/genera.csv` changed.
+  - **What stayed stable:** every genus, family, order, class and species name, every entity id and every page.
+    Nothing in a save names a kingdom (the Systema is read from data at load), so worlds need no migration.
+  - **Automata now has two classes:** Artificia (the old order's engines and clockwork) and Elaterata (the wardens,
+    genus *Vigilator*). **Machinae keeps one,** Golemata: the golems, seven genera.
+  - **Agent default: no built page's weaknesses change.** The kingdom rule in `gen_fauna.py` (Automata take
+    lightning and turn blades; Machinae take blunt and turn blades) is applied when that generator writes a page,
+    and none of the 24 moved creatures is in its table: the engines' weaknesses were set by hand with their fights
+    (the Foundry Keeper takes blunt and cold) and stay as they are. A clockwork page written from now on takes the
+    Automata rule.
+  - **Agent default: verdigris oil is unchanged.** "Machines take it double" is the entity tag
+    `exile_core:corrodes_double`, not the kingdom.
+  - Followed through: `SystemaDataTest` (the Foundry Keeper's lineage starts Automata, Artificia; the iron golem's
+    Machinae, Golemata), the kingdom lines of `tools/encyclopedia/natural_history.py`, docs/bestiary.md,
+    docs/progression/families/fauna.md, and the shipped `genera.json` and `systema.json` (`gen_systema.py`).
+- **Closing the act floors (Act 0 short by 24, Act 7 by 9, Act 8 by 16): the default stands.** The ports (Ice and
+  Fire, Whisperwoods, Sully's Mod) are approved for Acts 7 and 8 once their jars are indexed, plus two small own
+  families for Act 0. The ports cannot be judged or wired without the jars and the content index, which are on
+  Ian's Mac.
+- **The stonewasp hive is woken by machine drills too, once the cell block exists: the default stands.** The jelly
+  cell block is still art owed (§ "Wild fauna built"), so only a player's own digging stirs the hive today
+  (`WildWakes`).
+- **Acts 9 and 10 keep the cap** at the built forms until #2660's models exist (§ "Act 9-10 roster cap").

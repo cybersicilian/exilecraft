@@ -175,7 +175,9 @@ def weaknesses(entity, taxon, lineage, habitat):
     elif kingdom == "Machinae":
         w.append("blunt"); r.append("blades")
     elif kingdom == "Automata":
-        w.append("lightning"); r.append("blades")  # a surge overwinds the cell (Ian, 2026-12-13: their own kingdom)
+        # A surge overwinds the works (Ian, 2026-12-13: their own kingdom; 2026-12-14: the clockwork class Artificia
+        # moved here from Machinae). No Artificia mob is in this generator's table, so no written page changes.
+        w.append("lightning"); r.append("blades")
     elif kingdom == "Fae":
         w.append("blades")  # cold iron
     elif kingdom == "Animalia":

@@ -116,10 +116,11 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   *Larvatus solaris*), and the book lists them as kin.
 - **The tree:** real kingdoms where they apply (Animalia, Plantae, Protozoa), and the pack's own kingdoms for the
   rest: Necrota (the undead), Animae (spirits), Vacua (the End's), Sidera (star-born), Elementa (blazes, breezes,
-  ice cores), Inferna (the Nether's), Sculcata (the Deep Dark's), Fae (the fair folk), Machinae (golems and the old
-  artificer order's engines) and Automata (the Artificers' self-acting wardens, which sit cold until a cell wakes
-  them; Ian, 2026-12-13: automata are a kingdom of their own. Its first genus, *Vigilator*, is the family designed in
-  `docs/progression/balance/roster.json`). A name sits at one rank only, and each family under one order.
+  ice cores), Inferna (the Nether's), Sculcata (the Deep Dark's), Fae (the fair folk), Machinae (golems, class
+  Golemata) and Automata (clockwork and engines that act of themselves; Ian, 2026-12-13: automata are a kingdom of
+  their own, and 2026-12-14: the clockwork class Artificia, the old artificer order's engines, moved into it from
+  Machinae. Its other class, Elaterata, holds the Artificers' wardens, genus *Vigilator*, which sit cold until a
+  cell wakes them). A name sits at one rank only, and each family under one order.
 - **What the book shows:** the page reveals the full name at the habitat stage, with the lineage (kingdom to
   species) drawn as a tree whose last branches are the kin studied so far, each of which opens its page. The client
   reads the lineages from `assets/exile_core/systema.json`, which `gen_systema.py` writes too.

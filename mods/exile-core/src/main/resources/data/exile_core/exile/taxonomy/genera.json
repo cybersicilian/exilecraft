@@ -804,7 +804,7 @@
     "Camelidae"
   ],
   "Campana": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Campaniformes",
     "Campanidae"
@@ -1200,7 +1200,7 @@
     "Compsognathidae"
   ],
   "Concordia": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Concordiformes",
     "Concordiidae"
@@ -1872,7 +1872,7 @@
     "Ferripiscidae"
   ],
   "Ferrobotus": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Magnetiformes",
     "Ferrobotidae"
@@ -1902,7 +1902,7 @@
     "Rosaceae"
   ],
   "Focus": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Fusoriformes",
     "Focidae"
@@ -2016,7 +2016,7 @@
     "Grongylaceae"
   ],
   "Funambulus": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Ancilliformes",
     "Funambulidae"
@@ -2040,7 +2040,7 @@
     "Furunculidae"
   ],
   "Fusor": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Fusoriformes",
     "Fusoridae"
@@ -2124,7 +2124,7 @@
     "Geotrupidae"
   ],
   "Geranos": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Geraniformes",
     "Geranidae"
@@ -2418,13 +2418,13 @@
     "Poaceae"
   ],
   "Horologapis": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Horologiformes",
     "Horologapidae"
   ],
   "Horologium": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Horologiformes",
     "Horologiidae"
@@ -2970,13 +2970,13 @@
     "Proteaceae"
   ],
   "Machinaquila": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Ornithopteriformes",
     "Machinaquilidae"
   ],
   "Machinula": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Volatiliformes",
     "Machinulidae"
@@ -3114,7 +3114,7 @@
     "Phasianidae"
   ],
   "Mensor": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Volatiliformes",
     "Mensoridae"
@@ -3156,7 +3156,7 @@
     "Milleporidae"
   ],
   "Minaguardia": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Fusoriformes",
     "Minaguardiidae"
@@ -3438,7 +3438,7 @@
     "Nosferatidae"
   ],
   "Notor": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Volatiliformes",
     "Notoridae"
@@ -3576,7 +3576,7 @@
     "Ornithorhynchidae"
   ],
   "Orrerium": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Astrariformes",
     "Orreriidae"
@@ -3594,7 +3594,7 @@
     "Poaceae"
   ],
   "Oscillator": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Horologiformes",
     "Oscillatoridae"
@@ -3996,7 +3996,7 @@
     "Pixiidae"
   ],
   "Planetula": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Astrariformes",
     "Orreriidae"
@@ -4416,7 +4416,7 @@
     "Muridae"
   ],
   "Rotarius": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Horologiformes",
     "Rotariidae"
@@ -4902,7 +4902,7 @@
     "Araceae"
   ],
   "Stimulator": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Ancilliformes",
     "Stimulatoridae"
@@ -5004,7 +5004,7 @@
     "Cupressaceae"
   ],
   "Teletor": [
-    "Machinae",
+    "Automata",
     "Artificia",
     "Magnetiformes",
     "Teletoridae"
