@@ -522,6 +522,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:duskwing",
+      "required": false
+    },
+    {
       "id": "exile_frontier:gale_rider",
       "required": false
     },
@@ -538,6 +542,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:gloamhound",
+      "required": false
+    },
+    {
       "id": "exile_frontier:gloom_skink",
       "required": false
     },
@@ -550,6 +558,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:knocker",
+      "required": false
+    },
+    {
       "id": "exile_frontier:mare_lurker",
       "required": false
     },
@@ -559,6 +571,10 @@
     },
     {
       "id": "exile_frontier:moonram",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mudback",
       "required": false
     },
     {

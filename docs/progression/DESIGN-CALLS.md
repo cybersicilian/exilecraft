@@ -17332,3 +17332,14 @@ and mobs both". The numbers below are defaults. All of it is uncompiled (#3515).
 5. **Act bosses at the low end of the road window:** Matriarch 1500, Mossback 2300, Keeper 3450. Side bosses (Ooze
    Regent, Thrummother) are untouched. Later bosses are #3517.
 6. **Not decided here:** how Act 0 reaches its mob floor (#3468 is still Ian's), and the bow (#3516).
+
+## Mob rosters, wave 1: seven Act 0 mobs (2026-12-15; Ian asked for the plan and the build, the forms and defaults are agent drafts he may overrule)
+
+Ian: "first come up with a plan, and then execute on it on how you're going to fill out mobs in each act, especially to act 5. This also includes mob scaling". The plan is [docs/plans/mob-rosters.md](../plans/mob-rosters.md). Wave 1 is written and unbuilt ([#3519](https://github.com/cybersicilian/exilecraft/issues/3519)).
+
+- **A mob gets a role, a span and a level band, never its own numbers.** Health and damage come from the role budgets, beads from the role, elite hosting from the role. The balance windows in `budgets.json` were not touched.
+- **Each mob is one threat verb with two answers**, entered in `problems.json`: Shellpicker takes goods left on the sand (goods-on-the-sand), Cindermoth smothers open fires (keep-the-fire), Knocker loosens a cave roof (cave-roof), Gleaner flocks strip ripe crops (ripening-field), Gloamhound stalks a lone walker on a dark road (night-road). Mudback and Duskwing share the sand and the fire problems.
+- **Drops are Act 0 goods only** (clay, string, flint and loose stone, feathers and seeds, bone and leather). The Shellpicker drops nothing of its own: it gives back what it took.
+- **Defaults taken, each a dashboard call:** Act 0's floor at 24 hostile, not 40 (the act is three hours long); the Gloamhound as a rare spawn; the Knocker really drops stone (gravity blocks, mob griefing rule obeyed); Gleaners really eat crops (a scarecrow or a roofed bed stops them); the Pyre Kite moves to Act 5.
+- **Stand-in art is generated** (`tools/textures/landfall_fauna.py`); PixelLab skins replace the textures without code changes.
+- **Mobs feel like Minecraft (Ian, 2026-12-15: "mobs should really feel minecrafty").** A ruling, not a default. The plan's § "Mobs feel like Minecraft" turns it into rules: built of at most 16 whole-pixel boxes, flat skins of at most 24 colours on a 64 x 64 sheet, vanilla-style motion (idle, walk, one tell and one act per form), one idea a player can say in a word, a verb that plays with blocks, plain drops, myth turned blocky and never copied. `tools/textures/minecrafty.py --check` holds the built models to the countable ones; all ten wild models pass.

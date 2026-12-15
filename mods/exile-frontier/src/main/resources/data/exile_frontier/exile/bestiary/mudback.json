@@ -1,0 +1,60 @@
+{
+  "entity": "exile_frontier:mudback",
+  "kind": "monster",
+  "act": 0,
+  "acts": [
+    0,
+    2
+  ],
+  "role": "bruiser",
+  "level": 40,
+  "habitat": [
+    "minecraft:beach",
+    "minecraft:stony_shore",
+    "minecraft:river"
+  ],
+  "drops": "exile_frontier:entities/mudback",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.mudback.lore",
+  "behaviour": "exile_frontier.bestiary.mudback.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

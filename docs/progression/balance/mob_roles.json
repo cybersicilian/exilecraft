@@ -569,6 +569,10 @@
    "role": "skirmisher",
    "why": "bestiary page"
   },
+  "exile_frontier:cindermoth": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md wave 1"
+  },
   "exile_frontier:coilgnaw": {
    "role": "bruiser",
    "why": "bestiary page"
@@ -580,6 +584,10 @@
   "exile_frontier:doorward": {
    "role": "bruiser",
    "why": "bestiary page"
+  },
+  "exile_frontier:duskwing": {
+   "role": "skirmisher",
+   "why": "docs/plans/mob-rosters.md wave 1"
   },
   "exile_frontier:dustskipper": {
    "role": "swarm",
@@ -601,9 +609,17 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_frontier:gleaner": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md wave 1"
+  },
   "exile_frontier:glint_hunter": {
    "role": "skirmisher",
    "why": "bestiary page"
+  },
+  "exile_frontier:gloamhound": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md wave 1; the Wake's rare spawn, a bruiser until the rare flag is read (#3521)"
   },
   "exile_frontier:gloom_skink": {
    "role": "bruiser",
@@ -616,6 +632,10 @@
   "exile_frontier:kiln_stalker": {
    "role": "common",
    "why": "bestiary page"
+  },
+  "exile_frontier:knocker": {
+   "role": "common",
+   "why": "docs/plans/mob-rosters.md wave 1"
   },
   "exile_frontier:mare_lurker": {
    "role": "bruiser",
@@ -632,6 +652,10 @@
   "exile_frontier:moonram": {
    "role": "common",
    "why": "bestiary page"
+  },
+  "exile_frontier:mudback": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md wave 1"
   },
   "exile_frontier:orrery_planet": {
    "role": "skirmisher",
@@ -680,6 +704,10 @@
   "exile_frontier:shardskipper": {
    "role": "skirmisher",
    "why": "bestiary page"
+  },
+  "exile_frontier:shellpicker": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md wave 1"
   },
   "exile_frontier:slag_raider": {
    "role": "bruiser",

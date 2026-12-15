@@ -1,0 +1,64 @@
+{
+  "entity": "exile_frontier:cindermoth",
+  "kind": "monster",
+  "act": 0,
+  "acts": [
+    0,
+    1
+  ],
+  "role": "swarm",
+  "level": 25,
+  "habitat": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:beach"
+  ],
+  "drops": "exile_frontier:entities/cindermoth",
+  "weaknesses": [
+    "blades",
+    "blunt"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.cindermoth.lore",
+  "behaviour": "exile_frontier.bestiary.cindermoth.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

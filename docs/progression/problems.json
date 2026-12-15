@@ -322,6 +322,65 @@
         {"lens": "summon", "how": "A Goety host or a clay warband fights at the gate.", "verb": "field a host", "by": ["goety:necromancy", "clay:warband"], "status": "wired", "issue": "#557"}
       ],
       "notes": "The systems exist and the Hollowed Muster uses them at Act 1; the Act 9 roster that tests them is owed (#557)."
+    },
+    {
+      "id": "goods-on-the-sand",
+      "act": 0,
+      "problem": "Keep your stores: Shellpickers carry off goods left lying on the shore, and a Mudback lies under the sand you cross to reach them.",
+      "test": "a stack left on the ground near the shore; a tread on soft ground",
+      "roads": [
+        {"lens": "build", "how": "Put stores in a crate, a basket or a staked stockpile: a Shellpicker takes only what lies loose.", "verb": "store it off the sand", "by": ["exile_core:stockpiles"], "status": "wired", "issue": "#3519"},
+        {"lens": "fight", "how": "Kill the runner before the water (a thrown javelin reaches it), and strike a mound before you step on it: the Mudback comes up dazed.", "verb": "stop the runner; strike the mound", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3519"},
+        {"lens": "knowledge", "how": "Read the flat: a low mound and a line of bubbles on wet sand mark a Mudback; walk the grass line.", "verb": "read the sand", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3519"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 0 threat verbs Snatch and Bury."
+    },
+    {
+      "id": "keep-the-fire",
+      "act": 0,
+      "problem": "Keep a fire lit through the night: Cindermoths beat it out, and a Duskwing dives at whoever stands in the dark.",
+      "test": "block light at the player's feet at night; a lit fire within a moth's reach",
+      "roads": [
+        {"lens": "fight", "how": "Swat the Cindermoths as they settle (one blow each) and set a spear against the Duskwing's dive.", "verb": "guard the fire", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3519"},
+        {"lens": "build", "how": "Roof the fire and close the way in, or light more than one: they cannot put out what they cannot reach.", "verb": "shelter the flame", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3519"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 0 threat verbs Smother and Dive."
+    },
+    {
+      "id": "cave-roof",
+      "act": 0,
+      "problem": "Go under a natural stone roof where a Knocker raps: the third knock drops a stone where you stood at the first.",
+      "test": "natural stone within six blocks over the player's head, in a Knocker's sight",
+      "roads": [
+        {"lens": "knowledge", "how": "Count the knocks and move on the third: the stone falls where you were.", "verb": "move on the third knock", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3519"},
+        {"lens": "build", "how": "Prop the roof: a ceiling of anything you placed cannot be knocked.", "verb": "roof it yourself", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3519"},
+        {"lens": "gear", "how": "Raise a shield overhead, or break the Knocker's hands so it has nothing to knock with.", "verb": "block or break its hands", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3519"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 0 threat verb Knock."
+    },
+    {
+      "id": "ripening-field",
+      "act": 0,
+      "problem": "Bring a sown field to harvest while a flock of Gleaners pecks half-grown crops back to seedlings by day.",
+      "test": "a crop at half growth or more under open sky by day, with nothing standing watch within eight blocks",
+      "roads": [
+        {"lens": "husbandry", "how": "Stand a scarecrow (an armour stand, a carved pumpkin or a bell) within eight blocks of the crop: they will not land near it.", "verb": "stand a scarecrow", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3519"},
+        {"lens": "fight", "how": "Strike one, or walk in among them: the whole flock goes up and keeps off the field for a minute.", "verb": "scatter the flock", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3519"},
+        {"lens": "build", "how": "Grow under a roof: Gleaners come only under open sky.", "verb": "roof the plot", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3519"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 0 threat verb Glean. The crop is set back, never destroyed."
+    },
+    {
+      "id": "night-road",
+      "act": 0,
+      "problem": "Cross open ground at night with the Gloamhound keeping pace: it charges whoever runs or turns their back, and it is banded two acts above the Wake.",
+      "test": "sprinting, or a look turned away from it for two seconds, outside firelight",
+      "roads": [
+        {"lens": "knowledge", "how": "Back away facing it, at a walk, to a fire: it will not enter firelight and gives up after half a minute.", "verb": "face it and walk", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3519"},
+        {"lens": "build", "how": "Light the way: torches along a path keep it off the path.", "verb": "light the road", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3519"},
+        {"lens": "fight", "how": "Come back with Act 2's kit, stand, and strike the head.", "verb": "return and fight it", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3519"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, the Wake's rare spawn (a soft 'not yet', mobs-for-scaling P7)."
     }
   ]
 }
