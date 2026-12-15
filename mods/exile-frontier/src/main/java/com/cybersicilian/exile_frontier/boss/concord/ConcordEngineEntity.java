@@ -853,6 +853,17 @@ public class ConcordEngineEntity extends PartedBoss implements GeoEntity, BossLo
                 && body.contains(Engine.LEVIATHAN) && body.contains(Engine.FOREMAN) && couplings.holds(Coupling.BEDPLATE);
     }
 
+    /** Fed to the Worm is the crane's hook and the worm's jaws: they play its beats too (their {@code shared_*} clips). */
+    @Override
+    protected List<FrontierBoss> finisherPartners() {
+        List<FrontierBoss> out = new ArrayList<>(2);
+        for (Engine kind : new Engine[] {Engine.FOREMAN, Engine.LEVIATHAN}) {
+            FrontierBoss e = muster.engine(kind);
+            if (e != null) out.add(e);
+        }
+        return out;
+    }
+
     @Override
     public void die(DamageSource source) {
         super.die(source);

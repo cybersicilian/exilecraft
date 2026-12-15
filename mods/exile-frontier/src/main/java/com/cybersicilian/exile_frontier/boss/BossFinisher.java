@@ -62,10 +62,16 @@ import software.bernie.geckolib.animation.RawAnimation;
  *
  * <p>Each beat is an entity event ({@link #MARK} to {@link #BREAK}) that plays the boss's clip for it on its "action"
  * controller and its part hitboxes; a clip is cued so its impact frame meets the seize or the kill.
+ *
+ * <p>A boss whose finisher is done with other bosses' bodies (the Concord's crane lifts, its worm takes:
+ * {@link FrontierBoss#finisherPartners}) lends each beat to them as well ({@link #SHARED_MARK} to {@link #SHARED_BREAK}):
+ * each plays its own {@code shared_<beat>} clip, cued with the beat, so its impacts are the same ticks.
  */
 public final class BossFinisher {
     /** Entity events: the mark, the seize, the kill and a break; each plays its clip from the boss's {@link Clips}. */
     public static final byte MARK = 100, SEIZE = 101, KILL = 102, BREAK = 103;
+    /** Entity events on a boss lending its body to another's finisher: each plays its {@code shared_<beat>} clip. */
+    public static final byte SHARED_MARK = 104, SHARED_SEIZE = 105, SHARED_KILL = 106, SHARED_BREAK = 107;
     /** Spent: at or under this share of max health. */
     static final float SPENT = 0.25F, SPENT_DISSONANT = 1.0F / 3.0F;
     /** Healed this far past the line, a marked or held player is out of it (so a regen tick doesn't flicker it). */
@@ -435,6 +441,9 @@ public final class BossFinisher {
 
     /** Ends any finisher without a stagger (the boss died or left, the player left): a held player drops, spared. */
     void end() {
+        if ((state == State.MARK || state == State.HOLD) && boss.level() instanceof ServerLevel level) {
+            for (FrontierBoss partner : boss.finisherPartners()) lend(level, partner, BREAK); // they let go too
+        }
         ServerPlayer p = victim;
         if (p != null && state == State.HOLD) {
             release(p);
@@ -463,10 +472,37 @@ public final class BossFinisher {
         level.broadcastEntityEvent(boss, beat);
         String clip = boss.finisherClip(spec.clips().of(beat));
         if (clip != null && boss instanceof PartedBoss parted) parted.parts().play(clip);
+        for (FrontierBoss partner : boss.finisherPartners()) lend(level, partner, beat);
+    }
+
+    /** Server: plays a beat's {@code shared_} clip on a boss lending its body to this finisher, and its hitboxes. */
+    private static void lend(ServerLevel level, FrontierBoss partner, byte beat) {
+        if (partner.isRemoved() || !partner.isAlive()) return;
+        level.broadcastEntityEvent(partner, (byte) (beat - MARK + SHARED_MARK));
+        if (partner instanceof PartedBoss parted) parted.parts().play(shared(beat));
+    }
+
+    /** A lent body's clip for a beat: {@code shared_mark} to {@code shared_break}. */
+    static String shared(byte beat) {
+        return SHARED + switch (beat) {
+            case MARK -> "mark";
+            case SEIZE -> "seize";
+            case KILL -> "kill";
+            default -> "break";
+        };
     }
 
     /** Client: plays a beat's clip on the boss's "action" controller; false if {@code id} is no finisher beat. */
     static boolean onEvent(FrontierBoss boss, byte id) {
+        if (id >= SHARED_MARK && id <= SHARED_BREAK) {
+            byte beat = (byte) (id - SHARED_MARK + MARK);
+            String clip = shared(beat);
+            if (boss instanceof GeoEntity geo) {
+                own(boss, geo, clip, beat);
+                geo.triggerAnim("action", clip);
+            }
+            return true;
+        }
         if (id < MARK || id > BREAK) return false;
         Spec s = boss.finisher().spec();
         String clip = s == null ? null : boss.finisherClip(s.clips().of(id));
@@ -479,6 +515,8 @@ public final class BossFinisher {
 
     /** A finisher's own clips are named {@code finisher_mark} to {@code finisher_break} (tools/textures/boss_drafts/boss_finishers.py). */
     static final String OWN = "finisher_";
+    /** A lent body's clips are named {@code shared_mark} to {@code shared_break} (its own moves script). */
+    static final String SHARED = "shared_";
 
     /**
      * Client: puts a finisher's own clip on the boss's "action" controller, so a boss's class needn't list them: from
