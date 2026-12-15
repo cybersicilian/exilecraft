@@ -144,11 +144,14 @@ impl Server {
                 let prior = if previous == 0 { None } else { Some(self.book.get(previous, BUILDING)?) };
                 let ask: building::Ask = serde_json::from_str(string(&a[2])?).map_err(err)?;
                 let time = ask.time();
-                let fresh = self.building.insert(level);
+                // Fresh until a round of this process has been written for the level, so a failed first round
+                // does not lose the time the server was off.
+                let fresh = !self.building.contains(&level);
                 let round = building::Round::run(prior, ask, fresh, &self.schema)?;
                 let given = self.book.commit(round.lanes.clone())?;
                 let (works, towns) = round.settle(&given)?;
                 let seq = self.book.put(BUILDING, time, &works)?;
+                self.building.insert(level);
                 return Ok(json!([{"checkpoint": seq, "towns": towns}]));
             }
             _ => {

@@ -81,7 +81,9 @@ final class AnnalGrowth {
         for (CommonsTowns.View town : CommonsTowns.in(level)) {
             TownBuilds.Town t = book.existing(town.id()).orElse(null);
             if (t == null || t.seen < 0) continue; // never seen: founded when its chunk loads
-            boolean seen = level.isLoaded(town.hall());
+            // Seen since the last round counts as seen: the book then drops the steps the hall's loading set in the
+            // world, so a town in and out of sight between two rounds is never given them twice.
+            boolean seen = level.isLoaded(town.hall()) || t.seen > now - AwayGrowth.AWAY_EVERY;
             Map<String, Object> r = new LinkedHashMap<>();
             r.put("id", town.id().toString());
             r.put("seen", seen);
@@ -115,11 +117,12 @@ final class AnnalGrowth {
                 server.execute(() -> {
                     try {
                         if (CoreAnnal.wire().orElse(null) == wire) take(book, answer, watched, now);
+                        else SENT.clear();
                     } finally {
                         BUSY.remove(dim);
                     }
                 });
-            } catch (RuntimeException ex) {
+            } catch (Throwable ex) { // anything, or the dimension's round stays out for good
                 LOG.error("Annal building round failed in {} at checkpoint {}", dim.location(), previous, ex);
                 server.execute(() -> {
                     SENT.clear(); // the book may lack what this round carried
@@ -198,7 +201,9 @@ final class AnnalGrowth {
                     book.upgrade(t, s); // an upgrade Annal began while nobody was near
                     work = t.works.get(key);
                 }
-                if (work.stage == stage) work.due = due;
+                if (work.stage != stage) continue;
+                work.due = due;
+                SENT.remove(work); // Annal may raise it while away and forget its steps: send them again when seen
             }
         }
     }

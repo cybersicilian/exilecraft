@@ -119,12 +119,12 @@ final class AwayGrowth {
         VillageGrowth.Pending p = t.awayPick;
         if (p == null) return false;
         t.awayPick = null;
+        int due = t.awayDue;
+        t.awayDue = 0;
         Optional<Blueprint> bp = Blueprints.INSTANCE.get(p.blueprint());
         Optional<Blueprint.Variant> v = bp.flatMap(b -> b.variant(p.variant()));
         if (v.isEmpty()) return true;
         Optional<Sites.Placement> at = Sites.find(level, town, bp.get(), v.get(), t.sites.values());
-        int due = t.awayDue;
-        t.awayDue = 0;
         if (at.isEmpty()) {
             t.growth.struck(p.blueprint(), now);
             return true;
