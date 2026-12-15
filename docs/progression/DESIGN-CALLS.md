@@ -17088,3 +17088,35 @@ and have no GameTest yet. Art owed: part sprites for the six (they show as tinte
 - **No wording check in `coin_worth.py`** (agent default): "platinum", "gold coin" and "copper coin" are also a
   metal, other mods' item names and history notes in the same columns, so a check would need an allow-list longer
   than the rule.
+
+## Crime skills: the fifth-wave calls, built (#1501; Ian's calls of 2026-12-14)
+
+Ian answered the "Fifth wave (crime skills #1501)" calls on 2026-12-14. The bold default stands for four; he overruled
+one. Built 2026-12-15, not compiled.
+
+1. **Yard Rules: spawn an NPC prisoner in occupied cells** (Ian, overruling the default "player cellmates only").
+   While a player serves a sentence in a cell, online and inside it, the cell holds one more prisoner
+   (`law/watch/Inmates`, rules in `InmateRules`). Agent defaults inside his call: "occupied" means a player is serving
+   there now (no townsperson is ever jailed, so nothing else occupies a cell); the prisoner is a townsperson on no
+   town's ledger, as a coach stop's carter is; they take no harm; they are never saved (one that loads from disk is
+   dropped), so they are simply gone when the cell empties rather than walked out; using them is talk (four lines, and
+   Cellmate's rumour in their voice); with Yard Rules they go for whoever strikes their cellmate, guards included,
+   and let go 8 blocks from the cell. No jailbreak hook: the crime skills define none for another prisoner.
+2. **Cash Only waives the fence's cut on coin sales** (default stands). A fence pays every sale in coin, so with
+   Cash Only a fence keeps no cut (`LawPerks.cutOff`). This is the same switch as Fencing's Made (90) at Tax Evasion
+   30; left so, as balance does not block. If it should be narrower, the choice is Ian's.
+3. **Charitable Foundation is re-pointed at the town's treasury and the next toll** (default stands). No new verb:
+   the gift is coin already put on a town's books at its ledger. A toll that town keeps is met from that account
+   first, each copper counting as two, and goes to the treasury; the purse owes what is left (`TaxRules.gift`,
+   `TollGate.gift`). Nothing on the books, or a toll no town keeps, and the toll stands.
+4. **Towns post wanted posters on raid leaders, on the reeve's board, paid from the treasury** (default stands). The
+   poster is the board's existing clear-the-lair card; it now names a bounty of 150 copper, 75 more for each further
+   escape, at most 600 (`BountyRules.posted`). The town pays it from its treasury when the leader is ended, shared
+   equally with the party near, each share raised by the hunter's bounty-coin bonus; a poor town pays what it has
+   (`reeve/Posters`). **Wanted** (20) puts a taken poster's leader on the compass bar within 128 blocks. **Retainer**
+   is 60 copper a week from the treasury of a town whose poster the hunter cleared, first a week after the poster,
+   only while none of its leaders is at large and the hunter is in the world. **Bring Them In** and **Most Wanted**
+   are not built: the first needs a bound foe that walks to a guardhouse, the second the realm's titles (#1501).
+5. **Masked means no report and no lost regard** (default stands, as built).
+6. **An empty town is lawless** (the first GameTest run's call; default stands, as coded): `Law.charter` gives a town
+   with no residents the lawless charter. `LawGameTest.anEmptyTownIsLawless` now holds it.

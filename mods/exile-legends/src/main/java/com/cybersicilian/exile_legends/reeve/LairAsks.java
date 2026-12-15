@@ -38,7 +38,8 @@ import net.minecraft.world.item.ItemStack;
  * save, not kept apart, so it stands exactly as long as the leader is at large; only who took it on is the board's
  * ({@link ReeveData#lairTakers}). It is met when the leader dies (wherever it falls, while escaped), and then pays as a
  * delivery ask does: the town warms to whoever ended it (and their party near, a CLEAR ask being a party's), and
- * every townsperson remembers it.
+ * every townsperson remembers it. The card is also the town's wanted poster on the leader: it names a bounty, paid
+ * from the treasury when the ask is met ({@link Posters}, #1501).
  */
 public final class LairAsks {
     /** Lair ask ids start so ("lair:" and the leader's id), apart from the reeve's asks and bounties on the same board. */
@@ -80,7 +81,7 @@ public final class LairAsks {
         UUID me = Characters.id(player);
         List<Row> rows = new ArrayList<>();
         for (RaidLeader l : open(server, town.settlement)) {
-            MutableComponent line = line(town, l);
+            MutableComponent line = line(town, l).append(Posters.line(l));   // the poster's bounty (#1501)
             if (ReeveData.get(server).lairTakers.getOrDefault(id(l), none).contains(me)) {
                 line.append(Component.translatable("exile_legends.notice.taken"));
             }
@@ -163,9 +164,13 @@ public final class LairAsks {
         UUID first = by.isEmpty() ? null : Characters.id(by.get(0));
         for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("lair_cleared", 4, day, 6, first, l.name), day);
         folk.setDirty();
+        java.util.Map<UUID, Long> paid = Posters.pay(server, town.get(), l, by);   // the poster's bounty, from the treasury (#1501)
         for (ServerPlayer p : by) {
             for (Townsperson t : s.people) t.feel(Characters.id(p), Relationship.Event.WORK_ORDER_DONE);
-            Cue.read(p, List.of(Component.translatable("exile_legends.lair.met", l.name, s.name)));
+            List<Component> note = new ArrayList<>(List.of(Component.translatable("exile_legends.lair.met", l.name, s.name)));
+            long coin = paid.getOrDefault(p.getUUID(), 0L);
+            if (coin > 0) note.add(Posters.paid(coin, l, s));
+            Cue.read(p, note);
         }
         SettlementData.get(server).setDirty();
     }

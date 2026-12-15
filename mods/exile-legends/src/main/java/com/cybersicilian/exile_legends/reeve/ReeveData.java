@@ -28,6 +28,10 @@ public final class ReeveData extends SavedData {
     final Set<String> met = new HashSet<>();
     /** Who took each clear-the-lair ask on (#2939, {@link LairAsks}), by its id; the asks themselves are the raid save's. */
     final Map<String, Set<UUID>> lairTakers = new HashMap<>();
+    /** Wanted posters each character cleared for each town, keyed "town/character" ({@link Posters}, #1501). */
+    final Map<String, Integer> postersCleared = new HashMap<>();
+    /** The day each town last paid each such character a retainer (or, before the first, the day of their poster). */
+    final Map<String, Long> retainerPaid = new HashMap<>();
     /** The day each town was last struck by each kind of disaster, keyed "town/kind" (relief/ReliefHooks). */
     final Map<String, Long> struck = new HashMap<>();
     long nextId = 1;
@@ -138,6 +142,12 @@ public final class ReeveData extends SavedData {
         CompoundTag st = new CompoundTag();
         struck.forEach(st::putLong);
         tag.put("struck", st);
+        CompoundTag cleared = new CompoundTag();
+        postersCleared.forEach(cleared::putInt);
+        tag.put("postersCleared", cleared);
+        CompoundTag retained = new CompoundTag();
+        retainerPaid.forEach(retained::putLong);
+        tag.put("retainerPaid", retained);
         return tag;
     }
 
@@ -172,6 +182,10 @@ public final class ReeveData extends SavedData {
         d.nextId = Math.max(1, tag.getLong("nextId"));
         CompoundTag st = tag.getCompound("struck");
         for (String k : st.getAllKeys()) d.struck.put(k, st.getLong(k));
+        CompoundTag cleared = tag.getCompound("postersCleared");
+        for (String k : cleared.getAllKeys()) d.postersCleared.put(k, cleared.getInt(k));
+        CompoundTag retained = tag.getCompound("retainerPaid");
+        for (String k : retained.getAllKeys()) d.retainerPaid.put(k, retained.getLong(k));
         return d;
     }
 }

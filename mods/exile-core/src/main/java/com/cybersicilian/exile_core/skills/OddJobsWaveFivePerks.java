@@ -253,20 +253,7 @@ public final class OddJobsWaveFivePerks {
             return;
         }
 
-        // 8. Retainer: bare-handed crouch with a townsperson once per week to draw your bounty retainer
-        // (a stand-in until towns post bounties, #1501)
-        if (target instanceof AbstractVillager && held.isEmpty() && ExileSkills.has(p, RETAINER)) {
-            long week = (level.getDayTime() / 24000L) / 7L;
-            if (p.getPersistentData().getLong(RETAINER_WEEK_KEY) < week + 1L) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                p.getPersistentData().putLong(RETAINER_WEEK_KEY, week + 1L);
-                ItemStack pay = new ItemStack(Items.GOLD_NUGGET, 6);
-                if (!p.getInventory().add(pay)) p.drop(pay, false);
-                Cue.done(level, target.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("bounty_hunting"), 5.0, "retainer:" + week);
-            }
-        }
+        // 8. Retainer is the town's own weekly pay to a hunter who cleared its poster (Exile Legends reeve/Posters, #1501).
     }
 
     /** Burglary Swap, Ghost, Make Yourself at Home, and Carousing On the House block interactions. */

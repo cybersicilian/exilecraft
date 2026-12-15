@@ -238,4 +238,43 @@ public final class TollGameTest {
         MockPlayers.leave(friend);
         h.succeed();
     }
+
+    /**
+     * Charitable Foundation (#1501; Ian, 2026-12-14): a toll kept by a town where the traveller has coin on the books
+     * is met from that account at two for one, into the town's treasury; without the perk, or with nothing on the
+     * books, the purse owes it all. (The keeping town is given by hand: a GameTest world has no realm to name one.)
+     */
+    @GameTest(template = "empty")
+    public static void aGiftFromTheTownsBooksMeetsItsToll(GameTestHelper h) {
+        net.minecraft.server.level.ServerLevel level = h.getLevel();
+        com.cybersicilian.exile_commons.world.SettlementData towns =
+                com.cybersicilian.exile_commons.world.SettlementData.get(level.getServer());
+        com.cybersicilian.exile_commons.world.SettlementData.Town town = towns.found(level, h.absolutePos(POST), "Giftwick");
+        java.util.Optional<com.cybersicilian.exile_commons.world.SettlementData.Town> keeper = java.util.Optional.of(town);
+        ServerPlayer giver = MockPlayers.join(h, "toll_giver");
+        UUID who = com.cybersicilian.exile_core.character.Characters.id(giver);
+        towns.deposit(town, who, 100);
+        String wrong = null;
+        try {
+            var plain = TollGate.gift(level, giver, keeper, 40);
+            if (plain.given() != 0 || plain.owed() != 40) wrong = "without the perk the purse owes the whole toll, not " + plain;
+            MockPlayers.trained(giver, giver.blockPosition(), com.cybersicilian.exile.rules.Skill.named("tax_evasion"), 40,
+                    TollGate.CHARITABLE_FOUNDATION);
+            var gift = TollGate.gift(level, giver, keeper, 40);
+            long treasury = town.settlement.market.treasury();
+            if (wrong == null && (gift.given() != 20 || gift.owed() != 0)) wrong = "a toll of 40 should take 20 from the books and nothing from the purse, not " + gift;
+            if (wrong == null) {
+                TollGate.settle(level, who, town, gift);
+                wrong = towns.balance(town, who) != 80 ? "the account should hold 80 after the gift, holds " + towns.balance(town, who)
+                        : town.settlement.market.treasury() != treasury + 20 ? "the gift did not reach the treasury" : null;
+            }
+            var none = TollGate.gift(level, giver, java.util.Optional.empty(), 40);
+            if (wrong == null && (none.given() != 0 || none.owed() != 40)) wrong = "a toll no town keeps takes no gift";
+        } finally {
+            towns.deposit(town, who, -towns.balance(town, who));
+            MockPlayers.leave(giver);
+        }
+        if (wrong != null) h.fail(wrong);
+        else h.succeed();
+    }
 }

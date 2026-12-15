@@ -456,8 +456,8 @@
   "how": "Hit a named raid leader; for a minute it cannot escape when the raid ends."
  },
  "bounty_hunting.retainer": {
-  "needs": "a town whose bounties you cleared",
-  "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
+  "needs": "a town whose wanted poster you cleared",
+  "how": "Works by itself: end a raid leader on a town's wanted poster and the town pays you a retainer each week, while none of its raid leaders is at large."
  },
  "bounty_hunting.stakeout": {
   "needs": "a raid leader's camp",
@@ -4250,12 +4250,12 @@
   "how": "Once a year, tell a town's guard you can't pay: your heat and warrants there are wiped, and you stay a Suspect there."
  },
  "tax_evasion.cash_only": {
-  "needs": "coins",
-  "how": "Pay a trade in coin in hand to skip a market's fee."
+  "needs": "",
+  "how": "Works by itself: sell marked goods to a fence and it keeps no cut."
  },
  "tax_evasion.charitable_foundation": {
-  "needs": "",
-  "how": "Give gifts to a Starwatch chapterhouse and they come off your tithe."
+  "needs": "coins on the town's ledger",
+  "how": "Put coin on a town's ledger; a toll that town keeps is met from it first, each bead counting as two."
  },
  "tax_evasion.cooked_books": {
   "needs": "",

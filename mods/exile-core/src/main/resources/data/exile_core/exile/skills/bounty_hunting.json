@@ -20,14 +20,13 @@
       "stat": "bounty_hunting.bounty_coin",
       "at99": 0.3,
       "text": "bounty coin",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [
     {
       "level": 20,
-      "text": "Wanted: take a poster and its target shows on your map once you're within 128 blocks"
+      "text": "Wanted: take a poster and its target shows on your compass once you're within 128 blocks"
     },
     {
       "level": 45,
@@ -98,10 +97,10 @@
         {
           "id": "retainer",
           "name": "Retainer",
-          "text": "a town whose bounties you've cleared pays you weekly to keep its roads",
+          "text": "a town whose wanted poster you cleared pays you weekly while its roads stay kept",
           "level": 90,
-          "needs": "a town whose bounties you cleared",
-          "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
+          "needs": "a town whose wanted poster you cleared",
+          "how": "Works by itself: end a raid leader on a town's wanted poster and the town pays you a retainer each week, while none of its raid leaders is at large."
         }
       ]
     }

@@ -240,8 +240,8 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   counts a third less of its stock. 70 Offshore: one hidden chest the tithe, the sack and the taxman never count. 99
   Loophole: once a season, one of your liege's laws doesn't apply to you.
 - **Branch, Dodger:** 15 Small Change (a toll keeper lets you through at half if you look poor: no armour) · 30 Cash
-  Only (a trade paid coin in hand skips a market's fee) · 50 Charitable Foundation (gifts to a Starwatch
-  chapterhouse come off your tithe) · 70 Cooked Books (the steward's books never show your shortfall) · 90
+  Only (a fence pays coin in hand and keeps no cut of the sale) · 50 Charitable Foundation (coin on a town's books
+  is a gift toward its toll, and counts double) · 70 Cooked Books (the steward's books never show your shortfall) · 90
   Bankruptcy (once a year, wipe every fine and debt you owe one holding, at the price of a mark there).
 - **Bonus:** −30% tolls and tithes you pay; −30% chance a toll dodge is seen.
 
@@ -315,14 +315,20 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Trained by:** hunting down a named raid leader (Legends' raider who escapes and comes back; the kill that drops
   its trophy), more for each time it escaped. When the law's board (#1427) carries wanted posters for raid leaders,
   faction captains and Wreckers captains, claiming one trains it too. Never players.
-- **Unlocks:** 20 Wanted: take a poster and its target shows on your map once you're within 128 blocks. 45 Bring
+- **Unlocks:** 20 Wanted: take a poster and its target shows on your compass once you're within 128 blocks. 45 Bring
   Them In: bind a beaten named foe with rope and walk it to the guardhouse for double the bounty. 70 Trail: a named
   foe that escapes you leaves a trail toward its camp. 99 Most Wanted: a realm's most dangerous named foe gets a
   poster only you can take, and its bounty carries a title (R8).
 - **Branch, Manhunter:** 15 Description (you know a named foe on sight in a crowd or warband) · 30 Manacles (smithed
   cuffs hold a bound foe; it can't slip away) · 50 Stakeout (wait crouched near a camp at dusk and its captain comes out
-  to you alone) · 70 No Escape (a named foe you've hit can't flee the fight) · 90 Retainer (a town whose bounties you've
-  cleared pays you weekly to keep its roads).
+  to you alone) · 70 No Escape (a named foe you've hit can't flee the fight) · 90 Retainer (a town whose wanted poster
+  you cleared pays you weekly while its roads stay kept).
+- **Built (2026-12-15, Ian's call of 2026-12-14):** the poster is the reeve's board's card on a raid leader who got
+  away (`reeve/LairAsks`); it names a bounty (`BountyRules.posted`: 150 copper, 75 more for each further escape, at
+  most 600) that the town pays from its treasury to whoever ends the leader, shared with their party near
+  (`reeve/Posters`). Wanted puts a taken poster's leader on the compass bar within 128 blocks. Retainer is 60 copper
+  a week from the treasury of a town whose poster you cleared, while none of its leaders is at large. Bring Them In
+  and Most Wanted are not built.
 - **Bonus:** +30% bounty coin; −30% damage from named foes.
 
 ## Two new crime kinds

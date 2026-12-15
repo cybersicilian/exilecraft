@@ -116,4 +116,24 @@ public final class LawGameTest {
         }
         h.succeed();
     }
+
+    /**
+     * An empty town is lawless (Ian, 2026-12-14: keep, as coded): with nobody living in it a town's charter counts no
+     * crime, whatever temper it was given, so a murder there is no heat; the day someone lives there its own law stands.
+     */
+    @GameTest(template = "empty")
+    public static void anEmptyTownIsLawless(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        SettlementData.Town town = SettlementData.get(level.getServer()).found(level, h.absolutePos(AT), "Empty Test");
+        UUID id = town.settlement.id, killer = UUID.randomUUID();
+        LawData.get(level.getServer()).temper(id, Charter.Temper.STRICT);
+        Crime murder = Crime.of(CrimeKind.MURDER, killer, UUID.randomUUID(), 900);
+        if (town.settlement.population() != 0) { h.fail("a new-founded town should have nobody in it"); return; }
+        if (Law.charter(level, id).temper() != Charter.Temper.LAWLESS) { h.fail("a town with no residents should be lawless"); return; }
+        if (Heat.of(murder, Law.charter(level, id)) != 0) { h.fail("a crime in an empty town should weigh nothing"); return; }
+        town.settlement.people.add(new Townsperson(UUID.randomUUID(), null));
+        if (Law.charter(level, id).temper() != Charter.Temper.STRICT) { h.fail("with a resident, the town's own law stands"); return; }
+        if (Heat.of(murder, Law.charter(level, id)) <= 0) { h.fail("a murder in a peopled strict town is heat"); return; }
+        h.succeed();
+    }
 }

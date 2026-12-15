@@ -159,9 +159,16 @@ public final class LawPerks {
         return artifact(stack) && !ExileSkills.has(seller, NO_QUESTIONS);
     }
 
-    /** The share of the fence's cut taken off: all of it with Made, else the seller's Fence's Cut bonus. */
+    /** Tax Evasion's Cash Only (Ian, 2026-12-14): a fence pays in coin, and keeps no cut of a sale it pays so. */
+    public static final String CASH_ONLY = "tax_evasion.cash_only";
+
+    /**
+     * The share of the fence's cut taken off: all of it with Made or with Cash Only (every fence sale is paid in
+     * coin), else the seller's Fence's Cut bonus.
+     */
     public static double cutOff(ServerPlayer seller) {
-        return ExileSkills.has(seller, MADE) ? 1 : ExileSkills.bonus(seller, "fencing.fence_s_cut");
+        return ExileSkills.has(seller, MADE) || ExileSkills.has(seller, CASH_ONLY) ? 1
+                : ExileSkills.bonus(seller, "fencing.fence_s_cut");
     }
 
     /** Far From Home's addition to the marked-goods bonus for selling {@code stack} where the seller stands. */
