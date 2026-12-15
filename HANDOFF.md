@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 09:19 MST, by claude-code: #3446: the tuff wall is noise terrain. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 09:37 MST, by claude-code: #3092: two GameTest chunk watchdogs had landed (this branch's mixin and Antigravity's GameTestWatchdog), so they are now one. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -264,7 +264,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-15 09:19 MST** · claude-code (after codex-mcp-client) · `h-78e9a6` — #3446: the tuff wall is noise terrain. **Next:** Ian or a build-enabled agent: build :exile-wilderness through tools/game-slot/build.py.
+- **2026-12-15 09:37 MST** · claude-code (after codex-mcp-client) · `h-7bd614` — #3092: two GameTest chunk watchdogs had landed (this branch's mixin and Antigravity's GameTestWatchdog), so they are now one. **Next:** #3539: the next time a GameTest log shows the '#3092' WARN, read the chunk states, then find and fix why canPositionTick stays false on forced chunks. **Issues:** opened #3537, #3539; closed #3092, #3537.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
