@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.folk.Towns;
 import com.cybersicilian.exile_legends.raids.RaidData;
@@ -142,9 +143,15 @@ public final class PostersGameTest {
             }
             if (wrong == null) {
                 long purse = Purse.balance(hunter), treasury = s.market.treasury();
-                long alive = BountyRules.posted(vosk.raidsLed, true);
+                // Double the poster, then the hunter's own bounty_coin bonus on their share, as for a kill
+                // (Posters.pay; BountyRules.pays): at 45 this hunter is paid more than the bare double.
+                long doubled = BountyRules.posted(vosk.raidsLed, true);
+                double bonus = ExileSkills.bonus(hunter, Posters.BOUNTY_COIN);
+                long alive = BountyRules.pays(doubled, bonus, treasury);
                 BringIn.handOver(level, hunter, body, vosk, null);
-                wrong = Purse.balance(hunter) != purse + alive ? "alive should pay " + alive + ", paid " + (Purse.balance(hunter) - purse)
+                wrong = doubled != 2 * Posters.offered(vosk) ? "alive should double the poster's " + Posters.offered(vosk) + ", doubled to " + doubled
+                        : Purse.balance(hunter) != purse + alive ? "alive should pay " + alive + " (twice the poster, " + doubled
+                                + ", raised by a bounty_coin bonus of " + bonus + "), paid " + (Purse.balance(hunter) - purse)
                         : s.market.treasury() != treasury - alive ? "the treasury should pay the doubled bounty"
                         : vosk.status != RaidLeader.Status.DEAD ? "handed over, the leader's raiding is not over"
                         : body.isAlive() ? "handed over, the body still stands"

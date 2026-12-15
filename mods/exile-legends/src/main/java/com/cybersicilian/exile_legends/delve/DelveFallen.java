@@ -158,7 +158,9 @@ final class DelveFallen {
         s.safety = 0;
         s.freeBedrooms = 0;
         s.freeBeds = 0;
-        town.lastDay.put(FELL, Math.max(1L, s.day));
+        // The day itself, also for a town that falls on its day 0: clamped to 1, such a town stayed shut a day past
+        // SHUT_DAYS (aFallenTownsRecordIsRewritten, 2026-12-14). fallen() asks for the key, not for a day above 0.
+        town.lastDay.put(FELL, s.day);
         town.lastDay.put(GROUND, (long) ground);
         SettlementData.get(server).setDirty();
 

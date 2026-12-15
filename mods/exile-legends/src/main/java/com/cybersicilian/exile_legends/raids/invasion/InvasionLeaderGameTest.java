@@ -106,6 +106,12 @@ public final class InvasionLeaderGameTest {
         return a;
     }
 
+    /** The factor Core's role budget puts on what this mob deals (MobBudgets), 1 when it has none. */
+    private static float budget(Mob m) {
+        net.minecraft.nbt.CompoundTag tag = m.getPersistentData().getCompound(com.cybersicilian.exile_core.event.MobBudgets.TAG);
+        return tag.isEmpty() || tag.getFloat("d") <= 0 ? 1F : tag.getFloat("d");
+    }
+
     /** The Wildfire's verb is its own fight; ours is the bar, the health, the name and a player's grace after a big hit. */
     @GameTest(template = "empty", batch = "exile_legends_leader_bar", timeoutTicks = 120, skyAccess = true)
     public static void aLeaderCarriesItsBarAndGivesGraceAfterABigHit(GameTestHelper helper) {
@@ -124,12 +130,24 @@ public final class InvasionLeaderGameTest {
             if (!InvasionLeader.bar().map(b -> b.getPlayers().contains(watcher)).orElse(false)) {
                 helper.fail("a watcher should see the leader's bar");
             }
-            p.hurt(level.damageSources().mobAttack(m), p.getMaxHealth() * 0.4F);
+            // A hit is big by what lands (a fifth of the player's health, AttackDirector.hitTaken), and by now the
+            // leader's blows are scaled to its role's budget (MobBudgets, the tick after it joined): the blow is sized
+            // so that four tenths land whatever that factor is. Before, 0.4 of health was thrown and less than a
+            // fifth could land, so no grace began ("a player in grace takes no hit from the leader", 2026-12-14).
+            float budget = budget(m);
+            float before = p.getHealth();
+            float thrown = p.getMaxHealth() * 0.4F / budget;
+            p.hurt(level.damageSources().mobAttack(m), thrown);
             float after = p.getHealth();
-            if (after >= p.getMaxHealth()) helper.fail("the big hit should land");
+            String blow = "threw " + thrown + ", landed " + (before - after) + " of " + p.getMaxHealth() + ", the leader's budget factor "
+                    + budget + ", difficulty " + level.getDifficulty() + ", in grace "
+                    + InvasionLeader.director(m).inGrace(p.getUUID(), level.getGameTime());
+            if (after >= before) helper.fail("the big hit should land (" + blow + ")");
+            if (before - after < p.getMaxHealth() * 0.2F) helper.fail("the big hit should land as a fifth of the player's health (" + blow + ")");
             p.invulnerableTime = 0;
             p.hurt(level.damageSources().mobAttack(m), 2F);
-            if (p.getHealth() != after) helper.fail("a player in grace takes no hit from the leader");
+            if (p.getHealth() != after) helper.fail("a player in grace takes no hit from the leader (" + blow + ", then lost "
+                    + (after - p.getHealth()) + ")");
         });
         helper.runAfterDelay(60, () -> {
             float before = p.getHealth();
@@ -151,13 +169,23 @@ public final class InvasionLeaderGameTest {
         m.setHealth(m.getMaxHealth() / 2);
         Player p = helper.makeMockPlayer(GameType.SURVIVAL);
         m.setTarget(p);
-        float hurt = m.getHealth();
+        // Its share of health, not the number: the tick after it joins, the leader is set to its role's budget
+        // (MobBudgets) and keeps its share of a different maximum, and party scaling does the same once a second. A
+        // budget that lowered the maximum left it below the number taken here for good ("walking home, it heals",
+        // 2026-12-14). One heal on the way home is a hundredth of the maximum; half of one is asked for.
+        float hurt = m.getHealth() / m.getMaxHealth();
         InvasionData.Active a = active(m, (int) InvasionPlan.LEADER_LEASH + 20, m.blockPosition());
         ServerLevel level = helper.getLevel();
         helper.onEachTick(() -> InvasionLeader.tick(level, a, l, List.of()));
         helper.succeedWhen(() -> {
             if (m.getTarget() != null) helper.fail("past the leash it drops its target");
-            if (m.getHealth() <= hurt) helper.fail("walking home, it heals");
+            if (m.getHealth() / m.getMaxHealth() < hurt + 0.005F) {
+                helper.fail("walking home, it heals (its share of health was " + hurt + " and is " + m.getHealth() / m.getMaxHealth()
+                        + ": " + m.getHealth() + " of " + m.getMaxHealth() + ", lived " + m.tickCount + " ticks, its budget factor "
+                        + budget(m) + ", in water or rain " + m.isInWaterRainOrBubble() + ", " + Math.sqrt(m.distanceToSqr(
+                                net.minecraft.world.phys.Vec3.atBottomCenterOf(new BlockPos(a.centerX, a.centerY, a.centerZ))))
+                        + " blocks from the centre, leash " + InvasionPlan.LEADER_LEASH + ")");
+            }
             m.discard();
             InvasionLeader.clear();
         });

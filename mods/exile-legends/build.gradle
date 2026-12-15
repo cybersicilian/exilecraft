@@ -62,6 +62,15 @@ neoForge {
     }
 }
 
+// The GameTest server keeps its world between runs, and Legends saves towns, delves and their quests with it: a test
+// that passed on a fresh world met its own leftovers on the next run (DelveQuestGameTest's "rest road completes" in the
+// reruns of 2026-12-14). As Frontier's (#1022): a world of its own, wiped before each run; the wipe waits for the
+// GameTest slot (game-slot.init.gradle takes it in an onlyIf, ahead of this doFirst, #1750).
+neoForge.runs.gameTestServer.programArguments.addAll '--world', 'gametestworld'
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete file('run/gametestworld') }
+}
+
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 }

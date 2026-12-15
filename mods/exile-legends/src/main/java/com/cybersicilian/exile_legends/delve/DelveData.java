@@ -230,6 +230,11 @@ public final class DelveData extends SavedData {
         if (slainBeasts.add(beastId)) setDirty();
     }
 
+    /** Takes a beast off the slain list: for a GameTest's own beasts, since the test world is kept between runs (#1022). */
+    void forgetSlain(int beastId) {
+        if (slainBeasts.remove(beastId)) setDirty();
+    }
+
     boolean built(int site) {
         return built.contains(site);
     }

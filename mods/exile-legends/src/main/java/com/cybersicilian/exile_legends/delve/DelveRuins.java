@@ -160,6 +160,16 @@ final class DelveRuins {
         boolean starfall = d.contents().stream().anyMatch(c -> c instanceof Content.Scar s && s.wound() == Delve.Wound.STARFALL);
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+        // What stands in the open on top of the column and stops nothing (a torch on the ground or a wall's top, a
+        // lantern, a carpet, a crop) is above that heightmap: the scan below never met it, so a ruin's street torches
+        // stayed lit (aBurntTownReadsAsItsDelve, 2026-12-14: "an ancient ruin's lights are out"). Only the fragile
+        // is taken up there; grass and flowers are left to the land.
+        int open = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+        for (int y = open; y > top; y--) {
+            p.set(x, y, z);
+            BlockState state = level.getBlockState(p);
+            if (!state.isAir() && fragile(state)) wreck(level, p, state, planned.site(), way, strength, moss, starfall);
+        }
         for (int y = top; y > top - DEPTH && y >= level.getMinBuildHeight(); y--) {
             p.set(x, y, z);
             BlockState state = level.getBlockState(p);

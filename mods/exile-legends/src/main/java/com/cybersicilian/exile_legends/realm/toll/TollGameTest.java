@@ -56,12 +56,22 @@ public final class TollGameTest {
         TollPostEntity post = (TollPostEntity) h.getBlockEntity(POST);
         post.settle(h.getLevel());
         post.fix(h.getLevel(), permille, shut);
+        // Set down between no lands the post reads a free road and lifts its boom, and a law fixed after that leaves
+        // the boom as it is (someone may be under it) for the post's next look to lower, at most SCAN_TICKS on. These
+        // tests ask within the tick, and past the world border a block entity gets no tick at all (BorderTicks), so
+        // the look is taken here ("a tolled boom stands down" and "unpaid, the boom stays down" both met a boom still
+        // up from the free reading, 2026-12-14).
+        post.look(h.getLevel(), post.getBlockState());
         return post;
     }
 
     /** A traveller west of the boom (going east, ahead) with a purse and a load of wheat. */
     private static ServerPlayer traveller(GameTestHelper h, long purse, int wheat) {
-        ServerPlayer p = FakePlayerFactory.get(h.getLevel(), TRAVELLER);
+        return traveller(h, FakePlayerFactory.get(h.getLevel(), TRAVELLER), purse, wheat);
+    }
+
+    /** As {@link #traveller(GameTestHelper, long, int)}, for a player of the test's own. */
+    private static ServerPlayer traveller(GameTestHelper h, ServerPlayer p, long purse, int wheat) {
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         p.stopRiding();
         p.getInventory().clearContent();
@@ -153,22 +163,29 @@ public final class TollGameTest {
     @GameTest(template = "empty")
     public static void goodsInARiddenChestBoatPayAsLooseGoodsDo(GameTestHelper h) {
         TollPostEntity post = post(h, 120, false);
-        ServerPlayer p = traveller(h, 1000, 0);
-        ChestBoat boat = EntityType.CHEST_BOAT.create(h.getLevel());
-        h.assertTrue(boat != null, "a chest boat is made");
-        boat.moveTo(p.getX(), p.getY(), p.getZ());
-        h.getLevel().addFreshEntity(boat);
-        boat.setItem(0, new ItemStack(Items.WHEAT, 20));
-        // Every test here shares the one traveller (a fake player is kept by its profile): get them out of the boat and
-        // take the boat away whatever happens, or the tests after this one pay for its wheat too.
+        // A logged-in player, not the shared traveller: NeoForge's FakePlayer.startRiding returns false whatever is
+        // asked, so the traveller never sat in the boat ("the traveller rides the boat", 2026-12-14).
+        ServerPlayer p = traveller(h, MockPlayers.join(h, "toll_boatman"), 1000, 0);
+        ChestBoat boat = null;
+        // Get them out of the boat, take the boat away and log them out whatever happens.
         try {
-            h.assertTrue(p.startRiding(boat, true) && p.getVehicle() == boat, "the traveller rides the boat");
+            p.teleportTo(p.getX(), p.getY(), p.getZ());
+            boat = EntityType.CHEST_BOAT.create(h.getLevel());
+            h.assertTrue(boat != null, "a chest boat is made");
+            boat.moveTo(p.getX(), p.getY(), p.getZ());
+            h.assertTrue(h.getLevel().addFreshEntity(boat), "the chest boat joins the level");
+            boat.setItem(0, new ItemStack(Items.WHEAT, 20));
+            boolean rides = p.startRiding(boat, true);
+            h.assertTrue(rides && p.getVehicle() == boat, "the traveller rides the boat (startRiding " + rides
+                    + ", vehicle " + p.getVehicle() + ", boat alive " + boat.isAlive() + ")");
             long owed = due(20, 120);
+            h.assertTrue(owed > 0, "twenty wheat owe a toll");
             post.pay(p, post.getBlockState(), true);
             h.assertValueEqual(p.getData(Purse.COPPER), 1000 - owed, "the boat's wheat pays the loose wheat's toll");
         } finally {
             p.stopRiding();
-            boat.discard();
+            if (boat != null) boat.discard();
+            MockPlayers.leave(p);
         }
         h.succeed();
     }
