@@ -17233,3 +17233,78 @@ Not compiled. Each is a thing done; the figures are first guesses and nothing wa
 - **Left unbuilt, each for a system the pack lacks** (reasons in `skills-niche-6.md` under each skill): Case the
   Joint, Heist, Back Roads, Creative Accounting, Offshore, Loophole, Friends in High Places, Shopping List, Front, and
   Most Wanted's title.
+
+## Defaults Ian kept, checked against main and built where they were not (Ian's calls of 2026-12-14; #3461, #3433, #2993, #3457, #1562, the first GameTest run)
+
+Ian answered the calls file's rows from "Fourth wave" on, and on these the bold default stands. Each was read against
+the code and data on main on 2026-12-15; what was not yet as the default says was built then. Java in the mods is not
+compiled; the rules library (`libs/exile-rules`) was compiled with plain javac and its tests run, the Rust port with
+`cargo test`.
+
+- **The 240 aim is retired; the pool rule stands alone (#3461).** Built now (e3a6863054). `tools/skills/perk_budget.py` no longer closes a
+  sum on "up to 240 stat increases": its `--strict` mode and its list of perks "owed" by superskill are gone. It
+  counts the pool against the 998 picks a character gets by level 999 (one card a level, no stat raise, #3107), and
+  `--check` fails only if perks or feats are lost. `check_pool.py --strict` is the rule. This supersedes § "The perk
+  budget against the 240 rule" above and call 5 of § level 999. #3461 stays open for its other two boxes (423
+  deferred perks, 314 deferred feats).
+- **Fishing gives world cues only (#3433).** As built: `minigame.worldCues` is on in
+  `pack/config/tide/tide_client.json`, so the bar is not drawn and the fight is the bobber's swing and the ring of
+  ripples. Nothing to build. The agent default of § "The fishing fight is shown on the water" is now Ian's.
+- **Portals keep the flat glow under other shader packs (#2993).** As built: the pack ships Exile Lantern, which
+  lights the far side; no unshaded far image is composited for third-party packs. Nothing to build.
+- **Generator pages stay (#3457).** "Exists" means registered in code: the 25 bestiary pages stay and nothing is held
+  (`tools/bestiary/held/` is empty). `gen_systema.py --check` still fails on main for `exile_frontier:hundredcar`
+  alone (a page with no name in `species.csv`), which is not this call.
+- **Realm history: the demesne limit, and crypts stop claiming the beasts' caves (#1562).** Built now (9f631beebb) in the rules and
+  the Rust port, golden histories written again.
+  - A duke keeps three baronies in his own hand and a king five (`Titles.DUKE_KEEPS`, `KING_KEEPS`). Each spring a
+    ruler over his limit grants one barony, the farthest from his seat, to a reeve's family raised there as a new
+    house (`Succession.raise`), sworn to the liege the barony had, at the opinion and by the tithe rule of any grant.
+    Never the barony his seat stands in, never a player's house (a player grants their own), and nothing in a season
+    when one of his higher titles changes. A baron with no duchy is not limited: the rule is the duke's and the king's.
+  - A house's crypt no longer keeps a beast out of its cave (`Beasts.wake`): a tomb is the one standing site that does
+    not hold a den. Vaults, shrines, seats and hamlets still do, and a den that ever held a lair is still never used
+    again.
+  - **What it does** over ten 300-year fixture histories (seeds 1 to 8, 11, 2027): none ends as one realm (2 to 13
+    realms; before, 1 to 23, with seeds 3 and 8 at one; the spread narrows from the top too, seeds 4 and 5 falling
+    from 21 and 23 realms to 2 and 8), the most baronies one person holds falls from 5 to 39 down to
+    4 to 11, 36 to 111 grants a history, and revolts rise from 5 to 47 a history to 13 to 118, because a far barony
+    granted away is the one least held. `RealmHistoryTest.noHistoryEndsAsOneRealm` holds the floor (two realms at
+    least in each of seeds 1 to 8, five on average).
+  - **What it costs, for Ian to know:** a beast alive at the Wake is rarer. A granted barony's house is a family with
+    an untitled adult to send, so a wronged house nearly always has its hero and most beasts are slain within a few
+    years: 4 of featured seeds 1 to 90 end with a beast awake (24, 42, 46, 74), where 3 of seeds 1 to 20 did before.
+    The story tests that need a living beast (`StorySitesTest`, `StoryDelvesTest`) now also read seed 24; nothing they
+    assert was changed. The cause under it is older: a den is used once ever, so a 40-land history has run out of
+    dens by about year 275. Worth an issue of its own (dens that can be used again after a generation, or a hero
+    roll that does not grow with the house).
+  - **Found on the way:** a chronicle told from the start named the wrong house when a grudge that had passed to an
+    heir was laid down (`Annals` kept the grudge as sworn; the ledger passes it with the headship). Fixed; a resumed
+    chronicle and a whole one now tell the same line (`AnnalsResumeTest`).
+- **Iron, quartz and amber join the artifact material table (#1562).** Built now (9f631beebb). Each has its own verb, a palette row and the
+  parts that fit it (`legends/artifacts/materials.json`, `tools/artifacts/materials.json`, 24 new ids in
+  `library.txt`): **iron** (Act 1; head, plate, setting) is plain work any smith can set right at the anvil
+  (`anvil_mended`); **quartz** (Act 4; gem) is an oscillator that keeps true time (`timekeeping`); **amber** (Act 5;
+  gem) is a seal that keeps what it closes from spoiling (`sealing`). So a settler's iron blade and a Starwatch quartz
+  crown carry a trait of their own and not the fallback "mark of the hands that made it". The three traits are named
+  and registered like the table's others; like dense, tuned and most of them they have no hook in
+  `ArtifactTraitModifiers` yet. Art owed: three trait icons and the 24 parts (`docs/art/queue.json`). Generated
+  artifacts draw from the wider table, so those of Act 1 and later in an existing world may come out renamed.
+  Still open on #1562: heirloom materials that fit the form (an amethyst blade).
+- **A broken controller spills its slots (the first GameTest run).** As built (66fc84540c, 9bc8fdc7d4): a smeltery or
+  foundry controller drops itself once with its tank of metal; the items in its melting slots spill beside it and do
+  not ride the item (`keeps_state/pack.json`, `SmelteryKeepsStateGameTest`). The test's first expectation (one drop)
+  was the wrong side, and was changed then.
+- **An "any of" step with none of its ways loaded counts as met.** As built (56aef09a4d): `EarnedTrigger`, mirrored
+  in `walk.py`.
+- **Hold the volley (the Warden's Triple Lance).** Built now (7518411643). The plan (`LancePlan.fan`) looks for its clear 2 x 2
+  patch on a finer ring (32 bearings, quarter-block steps) and, where the struck player's own Sound Marks cover every
+  patch within 3 blocks, returns no fan at all. The Warden then holds the charge unlocked, looks again every 4 ticks
+  as marks burst and the target moves, locks when a patch exists, and lets the charge go unfired after 60 ticks (one
+  mark's fuse), so a player who keeps laying marks cannot pin it. The test was the wrong side, by this ruling:
+  `theTripleLanceAlwaysLeavesAClearPatch` asked that all 500 shots fire with a patch. It now asks that every volley
+  that fires has its patch, that the same shot with no marks is never held, and that holds stay rare (10 of 500 at
+  most; a port of the plan gives 4, runs 28, 53, 225 and 439).
+- **The Foundry tends its hall's fires while the Keeper lives.** As built (21e28e81a0, `KeepersHallCools.tend`).
+- **Tree icons:** not the default. Ian's answer was "draw the art"; see § "Tree icons for four formed machines:
+  drawn" above.
