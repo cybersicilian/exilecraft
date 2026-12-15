@@ -187,29 +187,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3247](https://github.com/cybersicilian/exilecraft/issues/3247) — Check Draconic Evolution and Re:Avaritia in game; DE config file; content index run for the endgame family.
 One line per piece of work lives in the issues; the full open-work list (every item with its issue links) is [docs/handoff/history-2026-12.md § Open work, in full](docs/handoff/history-2026-12.md). Open items by area: CK3 #2309, processing #2331, delves #1677, ages #2294, progression #2291, town NPCs #2282, bosses (Kaplan #1942, Selenarch #2290), conlang #2197, crafting stations, factions #2111, superskills #2011, Stellar Cannon #1500s, perks #2421, upgrades #2402, sim core #2319-#2327, Spacetime epic #1442 (#1756 story port, now #2433-#2439, #2216 played check, #2428 factory sales), room panel #2454 (unbuilt: compile and see it in a client), room verbs #3198 (50 room kinds as data, docs/rooms.md; room tests pass; each storey is its own room; every town style and world family fitted with `tools/structures/room_census.py` and `room_fit.py`, fits in `tools/structures/room_fits/`, all 0 off), room rule misreads #3216, themes with no room #3217, out-of-act blocks left in structures #3218.
 
-- [#3156](https://github.com/cybersicilian/exilecraft/issues/3156) — Lock packwiz runs machine-wide: parallel runs corrupted its cache index and `export.sh` panicked.
-- [#2902](https://github.com/cybersicilian/exilecraft/issues/2902) — Focused factory passed at 8 GiB. Repeat with a functioning full pack and obtain paired busy-conveyor frame and allocation capture.
-- [#2905](https://github.com/cybersicilian/exilecraft/issues/2905) — Verify the scoped cutting-tool expansion cache in the real JEI registration and measure the first Craft open.
-- [#3077](https://github.com/cybersicilian/exilecraft/issues/3077) — Verify the Creative search result clear with broad and narrow queries, tag search and tab changes.
-- [#3076](https://github.com/cybersicilian/exilecraft/issues/3076) — Reuse Chisels & Bits reflection metadata during first Creative inventory entry. Verify survival inventory separately.
-- [#3082](https://github.com/cybersicilian/exilecraft/issues/3082) — Skip Every Compat dedicated-tab stack creation on unrelated Creative tab events.
-- [#3083](https://github.com/cybersicilian/exilecraft/issues/3083) — Apply Ledger search filters only to new matches under the existing frame budget.
-- [#3087](https://github.com/cybersicilian/exilecraft/issues/3087) — Append to Ledger recipe layouts and draw or hit-test only the visible page.
-- [#3089](https://github.com/cybersicilian/exilecraft/issues/3089) — Skip shared-buffer flushes when no machine-plate geometry was submitted.
-- [#3085](https://github.com/cybersicilian/exilecraft/issues/3085) — Coalesce overlapping feature-replay chunk packets within the same tick.
-- [#3084](https://github.com/cybersicilian/exilecraft/issues/3084) — Use the existing hidden-world skip behind the opaque sleeper register.
-- [#3079](https://github.com/cybersicilian/exilecraft/issues/3079) — Limit Punchy model preparation to mapped and requested models per reload.
-- [#3081](https://github.com/cybersicilian/exilecraft/issues/3081) — Move save-list roster reads and decompression off the render thread.
-- [#3086](https://github.com/cybersicilian/exilecraft/issues/3086) — Skip ViewerTables compression for host-only sync and test a reload-scoped payload.
-- [#3080](https://github.com/cybersicilian/exilecraft/issues/3080) — Compare equivalent folder and archive datapacks for client world preparation.
-- [#3088](https://github.com/cybersicilian/exilecraft/issues/3088) — Read town stores and claims only when a growth decision checks affordability.
-- [#3090](https://github.com/cybersicilian/exilecraft/issues/3090) — Reprofile the Superb Warfare bounds hook in the current full pack.
-- [#3075](https://github.com/cybersicilian/exilecraft/issues/3075) — Move cold full-size creation previews off the first render frame while preserving the existing appearance.
-- [#3126](https://github.com/cybersicilian/exilecraft/issues/3126) — Compare AE2 facade lookup and creation preview behavior and stalls at 8 GiB.
-- [#3074](https://github.com/cybersicilian/exilecraft/issues/3074) — Measure and slice first-open Catalogue materialization, Ledger page writers and recipe category lookup.
-- [#3073](https://github.com/cybersicilian/exilecraft/issues/3073) — Verify incremental Make now preparation and complete order after inventory changes, reload and reconnect.
-- [#2906](https://github.com/cybersicilian/exilecraft/issues/2906) — Restore curved conveyor models and verify both turn directions in the focused and full clients.
-- [#2901](https://github.com/cybersicilian/exilecraft/issues/2901) — Reuse stockpile cell reads for height and tally updates. Profile a busy storehouse.
+- Pack tooling and performance items (#3156, #2902, #2905, #3073–#3090, #3126, #2906, #2901): [docs/handoff/open-work-infra-perf.md](docs/handoff/open-work-infra-perf.md).
 
 ## Known issues and gotchas
 
