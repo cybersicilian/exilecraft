@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 10:14 MST, by claude-code: #3449 root causes found statically and fixed, uncompiled. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 10:16 MST, by claude-code: #3260 verified: exile-core/commons/frontier compile, SpecialistVerbsTest passes, rockhound GameTests 6/6 (every gem home, kiln route, Specimens). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -67,6 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13](docs/handoff/current-state-2026-12-13-merge.md) first.
 
+**Gem finds 12/15** (#3260 done): Core/Commons/Frontier compile; `EXILE_GAMETEST_BATCHES=rockhound` GameTests pass 6/6; citrine fires in a kiln (vanilla furnace retired, #2409). In-pack Gemcutter check: #3542.
 **Welkin first wave 12/15 (#3426):** compiled (`:exile-rules:test` WaterCapture, `:exile-core`/`:exile-wilderness` compileJava). `WelkinLifeGameTest` (6 tests) passes: starheath opens at night above 320 and gives a flower, bolts fuse summit sand to fulgurite, dew cairns stand in cloud, the star chart's rule holds only in the Welkin, the Starwatch dome keeps its log, the windspar family and Core's crate/stump/specimen case register. Windspar's own art in `tools/textures/designs_windspar.py` (placeholder script gone); crates and stores redrawn. Left in #3426: the client look (motes, fog, art in game, windspar on summits and Gale Isles), Every Compat's pick-up, windspar track textures (`gen_train_parts.py` reads the installed jar: rerun after the next pack install). Wind-flagged crown: #3540. Wilderness GameTests 55/56: #3541 (Core floor, not Welkin).
 
 **12/15 GameTest watchdog** ([#3092](https://github.com/cybersicilian/exilecraft/issues/3092) closed): a test stuck on its structure chunks logs `#3092` at 15 s, re-forces them and fails at 120 s (`GameTestWatchdog`); core (929) and frontier (410) suites ran to the end. Stall cause: [#3539](https://github.com/cybersicilian/exilecraft/issues/3539).
@@ -95,12 +96,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
-**Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), open until booted). Three fixes, all uncompiled:
-- Grand Aester's `/locate` error was `LandmarkNames.Culture` lacking `ADHERENT`. That would also crash chunk generation at the city. Added the constant, an adherent voice, and `CapitalCulturesTest`.
-- Settler, Starwatch and Hollowed found nothing because the survey dropped a capital whose five close candidates were all wet or rough, the norm on the Wayworks Normal world. Candidates now reach to the 8-chunk reference limit, and the least-bad candidate builds on fill.
-- `LandmarkLocate` logs and skips a throwing spot and also tries the pre-history ring spot.
-
-Verification needs Ian's build and the game slot.
+**Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), open until booted): Adherent culture added, capitals build on fill instead of cancelling, `/locate` skips throwing spots and finds pre-history starts. Uncompiled; details on the issue.
 
 **Apothic invaders 12/15** — #3410 closed: nine pack dimensions (Welkin, Core, Delves, Reaches x4, the Quiet, biter dimension) have Apotheosis invader spawn rules and 24 invaders (`exile_core/apothic_invaders/<dim>/`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json`). Verified from the 13 Dec pack boot: 45 to 69 invaders registered, no invader errors. In-play spawns not yet seen.
 
@@ -154,6 +150,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3542](https://github.com/cybersicilian/exilecraft/issues/3542) — Gemcutter in a pack client: Sell gem pays by purity, the ring wares show their Apotheosis gem and purity (Apotheosis is absent from the dev runs; #3260 verified the rest).
 - [#3515](https://github.com/cybersicilian/exilecraft/issues/3515), [#3516](https://github.com/cybersicilian/exilecraft/issues/3516), [#3517](https://github.com/cybersicilian/exilecraft/issues/3517) · The weapon curve and mobs (Ian, 2026-12-15; docs/progression/balance.md § "The weapon curve and the mobs"): build and play-check what landed; bows still at a quarter to half of the road; bosses of Acts 5 to 10 under their road windows.
 
 - [#3519](https://github.com/cybersicilian/exilecraft/issues/3519), [#3522](https://github.com/cybersicilian/exilecraft/issues/3522), [#3523](https://github.com/cybersicilian/exilecraft/issues/3523), [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) · Mob rosters and scaling (Ian, 2026-12-15; docs/plans/mob-rosters.md): wave 1's seven Act 0 mobs and wave 2's twelve Act 1 and 2 mobs ([#3522](https://github.com/cybersicilian/exilecraft/issues/3522)) are written and unbuilt; the sixteen Act 3 to 5 mobs ([#3523](https://github.com/cybersicilian/exilecraft/issues/3523)) are written and unbuilt too; the `rare` page flag (`tools/progression/spawn_packs.py` writes Core's `exile/spawn_packs/rare.json` from the pages), eight spawn packs (Frontier `exile/spawn_packs/wilds.json`, read by Core `world/SpawnPacks`) and Act 0's Moth Night (`wilds/MothNight`) are written and unbuilt ([#3521](https://github.com/cybersicilian/exilecraft/issues/3521)). Five calls wait on the dashboard (Act 0 floor 24, rare spawns, Knocker's falling stone, Gleaners eating crops, Pyre Kite to Act 5).
@@ -247,11 +244,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-15 10:16 MST** · claude-code (after codex-mcp-client) · `h-2bb1b6` — #3260 verified: exile-core/commons/frontier compile, SpecialistVerbsTest passes, rockhound GameTests 6/6 (every gem home, kiln route, Specimens). **Next:** #3542: in a pack client, press the Gemcutter's Sell gem with a cut Apotheosis gem (pays 15 copper cracked, doubling per purity) and check the stall shows the ring's gems at the named purity. **Issues:** opened #3542; closed #3260.
 - **2026-12-15 10:14 MST** · claude-code (after codex-mcp-client) · `h-b38034` — #3449 root causes found statically and fixed, uncompiled. **Next:** Ian's build of :exile-wilderness (with #3447), then on new Normal worlds (seed 27 client, seed 314 server): run /locate for all four capitals, visit each, and check it is walled, accessible and inhab…
 - **2026-12-15 10:12 MST** · claude-code (after codex-mcp-client) · `h-987322` — #3426: the Welkin's first wave compiles (:exile-rules:test WaterCapture, :exile-core and :exile-wilderness compileJava). **Next:** #3426 still needs a client look while the game slot is free: motes at night, the art in game, windspar on summits and Gale Isles. **Issues:** opened #3540, #3541.
 - **2026-12-15 09:37 MST** · me · `h-ea93ad` — #3410 verified and closed: the 13 Dec pack boot registers 69 apothic invaders (45 before 56ba1bd7, +24 ours) with no invader or spawn-rule errors; all nine pack dimensions have spawn rules and 2-3 constrained invaders with ledger rows. **Next:** Watch for Apotheosis 'no bosses were made available' in play in a pack dimension (spawn-time only). **Issues:** closed #3410.
-- **2026-12-15 09:37 MST** · claude-code (after codex-mcp-client) · `h-7bd614` — #3092: two GameTest chunk watchdogs had landed (this branch's mixin and Antigravity's GameTestWatchdog), so they are now one. **Next:** #3539: the next time a GameTest log shows the '#3092' WARN, read the chunk states, then find and fix why canPositionTick stays false on forced chunks. **Issues:** opened #3537, #3539; closed #3092, #3537.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 09:37 MST** · claude-code (after codex-mcp-client) · `h-7bd614` — #3092: two GameTest chunk watchdogs had landed (this branch's mixin and Antigravity's GameTestWatchdog), so they are now one. **Next:** #3539: the next time a GameTest log shows the '#3092' WARN, read the chunk states, then find and fix why canPositionTick stays false on forced chunks. **Issues:** opened #3537, #3539; closed #3092, #3537.
 - **2026-12-15 09:27 MST** · claude-code · `h-89c31c` — #958 parts half written, uncompiled. **Next:** Ian's build: tools/game-slot/build.py :exile-compat:build, then :exile-compat:runGameTestServer (TrainPartsGameTest), then place a curved pack-wood track in a client.
 - **2026-12-15 09:19 MST** · claude-code (after codex-mcp-client) · `h-78e9a6` — #3446: the tuff wall is noise terrain. **Next:** Ian or a build-enabled agent: build :exile-wilderness through tools/game-slot/build.py.
 - **2026-12-15 09:16 MST** · claude-code · `h-fdcaeb` — #3326 verified: Cook's Table research gating (92286bca) compiles and EXILE_GAMETEST_BATCHES=cooks_table ./gradlew :exile-core:runGameTestServer passes all 4 Cook's Table GameTests, aResearchGatedDishWaitsForItsPattern included. **Next:** None for #3326. **Issues:** closed #3326.
