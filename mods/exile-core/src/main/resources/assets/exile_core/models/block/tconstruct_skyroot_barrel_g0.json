@@ -1,8 +1,8 @@
 {
   "parent": "exile_core:block/pack_barrel_g0",
   "textures": {
-    "side": "exile_core:block/crate/tconstruct_skyroot_side",
-    "top": "exile_core:block/crate/tconstruct_skyroot_top",
+    "boards": "exile_core:block/store/tconstruct_skyroot_boards",
+    "staves": "exile_core:block/store/tconstruct_skyroot_staves",
     "fit": "exile_core:block/twine"
   }
 }

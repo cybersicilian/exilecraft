@@ -187,6 +187,12 @@ def stance(*parts: dict, **bones) -> dict:
     return merge(STANCE, *parts, **bones)
 
 
+# How far all of her comes down in the death's bow (the front knee bent 50 degrees over its planted foot, the back leg
+# reaching to its toe) and in the heap after it (on her knees, the shins folded under the thighs).
+BOW, KNELT, HEAP = 4.5, 19.0, 40.0
+BOWED = 28.0  # her head's nod in that bow
+
+
 def idle() -> dict:
     """Never quite still: she circles slowly over her toes while her head floats level above it, and her left arm
     rises through second and falls, wrist leading and fingers last. Twice a loop the wrongness shows: her head skips
@@ -654,24 +660,41 @@ def summon() -> dict:
 
 
 def death() -> dict:
-    """A révérence: the left foot drawn back, a deep bend of the knees, the left arm swept out and down, the head
-    bowed; the spike slides up out of her and the mask falls and rings on the floor; the shadow thins away; the empty
-    costume folds down onto it."""
-    bow_ = stance(torso(1.0, [55, 0, 0]), rise(-6), arms(-30, 40), legs(-30, 30), shin("left", 1.0, (50, 0, 0)),
-                  shin("right", 1.0, (45, 0, 0)), tails(30), right_arm=[-15, 0, 10], shade=[30, 0, 0],
-                  left_arm=[-20, 0, -70], left_forearm=[-20, 0, 0], left_hand=[0, 0, 20], right_foot=[20, 0, 0])
-    loose = merge(bow_, spike={"position": [0, 7, 0]}, mask={"rotation": [20, 0, -30], "position": [0, -3, -1]})
-    fallen = merge(bow_, spike={"rotation": [80, 0, 30], "position": [2, -40, -20]},
-                   mask={"rotation": [95, 0, -20], "position": [0, -46, -18]},
-                   shade={"rotation": [30, 0, 0], "scale": [0.6, 0.6, 0.6]}, neck={"scale": [1, 0.5, 1]})
-    heap = merge(fallen, rise(-34), torso(0.3, [85, 0, 0]), arms(10, 70), coat_back=[85, 0, 0],
-                 coat_left=[0, 0, -80], coat_right=[0, 0, 80], shade={"rotation": [30, 0, 0], "scale": [0, 0, 0]},
-                 neck={"scale": [1, 0, 1]}, left_leg={"rotation": [-80, 0, -30], "scale": [1, 0.35, 1]},
-                 right_leg={"rotation": [-80, 0, 30], "scale": [1, 0.35, 1]})
+    """A révérence: the right foot drawn back on its toe, a deep bend of the front knee, the left arm swept out and
+    down, the head bowed; the spike slides up out of her and the mask falls and rings on the floor; the shadow thins
+    away; the empty costume sinks onto its knees and folds down over them.
+
+    All of her comes down (``drop``), the legs with the hips, the knees taking it up over feet that stay on the
+    boards: lowering the body alone (``rise``) drove the waist and belt down into thighs that stayed where they
+    stood, which no turn of a joint could clear (#2962, #2161)."""
+    bow_ = stance(torso(1.0, [55, 0, 0]), drop(-BOW), arms(-30, 40), legs(-30, 12), shin("left", 1.0, (50, 0, 0)),
+                  shin("right", 1.0, (25, 0, 0)), tails(40), right_arm=[-15, 0, 10], shade=[BOWED, 0, 0],
+                  left_arm=[-20, 0, -70], left_forearm=[-20, 0, 0], left_hand=[0, 0, 20], left_foot=[-20, 0, 0],
+                  right_foot=[20, 0, 0])
+    # The mask and the spike fall clear of her, forward and down from the bowed head, and lie flat on the boards before
+    # her (their moves are read in the bowed head's frame, where forward is +y and down is -z; found with the model
+    # posed, #2962). Once drawn they fell back along her body, through her bodice, and hung at her waist.
+    loose = merge(bow_, spike={"position": [0, 7, 0]}, mask={"rotation": [8, 0, -30], "position": [0, 3, -4]})
+    fallen = merge(bow_, spike={"rotation": [-6, 0, 30], "position": [-29.7, 17.7, -107.3]},
+                   mask={"rotation": [-6, 0, -20], "position": [11.1, 42.8, -97.0]},
+                   shade={"rotation": [BOWED, 0, 0], "scale": [0.6, 0.6, 0.6]}, neck={"scale": [1, 0.5, 1]})
+    settled = merge(fallen, mask={"rotation": [-6, 0, -26]})
+    # They thin away where they lie, before the costume comes down: the shadow's own shrinking would drag them back in.
+    # Her coat's panels spread as they go, so the hems are clear of the boards before the hips come down on them.
+    gone = merge(settled, mask={"scale": [0, 0, 0]}, spike={"scale": [0, 0, 0]}, coat_back=[60, 0, 0],
+                 coat_left=[0, 0, -55], coat_right=[0, 0, 55])
+    # Down onto her knees first (the feet stay on the boards as the knees come forward), then the fold over them.
+    knelt = merge(gone, drop(-KNELT), legs(-45, -45, 14), shin("left", 1.0, (110, 0, 0)), shin("right", 1.0, (110, 0, 0)),
+                  left_foot=[20, 0, 0], right_foot=[20, 0, 0], coat_back=[75, 0, 0], coat_left=[0, 0, -60],
+                  coat_right=[0, 0, 70])
+    heap = merge(gone, drop(-HEAP), torso(0.3, [85, 0, 0]), arms(10, 70), coat_back=[85, 0, 0], peplum=[-44, 0, 0],
+                 right_arm=[10, 0, 80],
+                 coat_left=[0, 0, -80], coat_right=[0, 0, 80], shade={"rotation": [BOWED, 0, 0], "scale": [0, 0, 0]},
+                 neck={"scale": [1, 0, 1]}, left_leg=[-80, -TURN, -30], right_leg=[-80, TURN, 30],
+                 left_shin=[165, 0, 0], right_shin=[165, 0, 0], left_foot=[15, 0, 0], right_foot=[15, 0, 0], scythe=[15, 0, 0])  # the scythe laid level on the boards
     return {"length": 3.0, "loop": "hold", "keys": [
         key(0.0, None, stance()), key(1.0, "in_out_quint", bow_), key(1.35, "in_out", loose), key(1.6, "in_quad", fallen),
-        key(1.7, "out", fallen, mask={"rotation": [88, 0, -24], "position": [0, -45, -18]}),
-        key(2.6, "in_out", heap), key(3.0, "out", heap)],
+        key(1.7, "out", settled), key(2.0, "in_out", gone), key(2.35, "in", knelt), key(2.75, "out", heap), key(3.0, "out", heap)],
         "marks": [{"t": 1.6, "label": "The mask rings on the floor"},
                   {"t": 3.0, "label": "The body is removed (deathTicks 60)", "end": True}]}
 

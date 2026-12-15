@@ -1,0 +1,8 @@
+{
+  "_comment": "Stand-in: vanilla textures until its own art is drawn (docs/sprite-style.md; #2293).",
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "minecraft:block/soul_fire_0"
+  }
+}

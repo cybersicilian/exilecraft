@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:hundredcar",
+  "kind": "boss",
+  "act": 7,
+  "level": 52,
+  "habitat": ["minecraft:overworld"],
+  "drops": "exile_frontier:entities/hundredcar",
+  "weaknesses": ["blunt"],
+  "resistances": ["blades", "piercing"],
+  "lore": "exile_frontier.bestiary.hundredcar.lore",
+  "behaviour": "exile_frontier.bestiary.hundredcar.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 2, "reveals": ["habitat", "level", "health"]},
+    {"at": 3, "reveals": ["drops"]},
+    {"at": 5, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 8, "reveals": ["lore"]}
+  ]
+}

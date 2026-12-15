@@ -41,10 +41,26 @@
       "name": "Bird Brain",
       "nodes": [
         {
+          "id": "scatter_seed",
+          "name": "Scatter Seed",
+          "text": "throw seed and the birds land where it falls",
+          "level": 5,
+          "needs": "seed",
+          "how": "Throw seed at the ground."
+        },
+        {
+          "id": "perch",
+          "name": "Perch",
+          "text": "hold out an arm and a fed bird lands on it",
+          "level": 10,
+          "needs": "",
+          "how": "Hold use with an empty hand near a bird you have fed."
+        },
+        {
           "id": "birdsong",
           "name": "Birdsong",
           "text": "whistle a bird's call and it comes to you",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Whistle a bird's call and it comes to you."
         },

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -28,6 +29,9 @@ public final class RegentSlagGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 200, batch = "regent_slag_burn")
     public static void slagBurnsOnlyThoseStandingInIt(GameTestHelper helper) {
+        // The runner's barrier cage roofs the template at y 2: the cell the first pig stands in was a barrier, so the
+        // slag was laid a block over its head and it smothered unburned. Open the cage before the floor goes down.
+        Arena.open(helper, new BlockPos(-1, 1, -1), new BlockPos(1, 2, 1));
         for (int x = -1; x <= 6; x++) {
             for (int z = -1; z <= 5; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
         }

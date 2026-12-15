@@ -8,9 +8,9 @@ import com.cybersicilian.exile_tinkers.ExileTinkers;
 import dev.shadowsoffire.apotheosis.affix.Affix;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
 import dev.shadowsoffire.apotheosis.affix.AffixInstance;
+import dev.shadowsoffire.apotheosis.affix.ItemAffixes;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
-import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -247,30 +247,15 @@ public final class Hollowing {
         return 0.5f;
     }
 
+    /**
+     * Writes the item's affixes afresh from {@code levels}. Through Apotheosis's own builder, as
+     * {@code artefact/ArtifactAdapter} does: this used to reach the builder by reflection, guessing at its constructor,
+     * and when the guess missed nothing was written: a stripped affix stayed on the item (GameTest first run,
+     * 2026-12-14).
+     */
     private static void writeAffixes(ItemStack stack, Map<DynamicHolder<Affix>, Float> levels) {
-        try {
-            Class<?> itemAffixes = Class.forName("dev.shadowsoffire.apotheosis.affix.ItemAffixes");
-            Class<?> builderClass = Class.forName("dev.shadowsoffire.apotheosis.affix.ItemAffixes$Builder");
-            Object builder = builderClass.getDeclaredConstructor().newInstance();
-            Method put = builderClass.getMethod("put", DynamicHolder.class, float.class);
-            for (Map.Entry<DynamicHolder<Affix>, Float> e : levels.entrySet()) {
-                put.invoke(builder, e.getKey(), e.getValue());
-            }
-            Object built = builderClass.getMethod("build").invoke(builder);
-            Method setter = AffixHelper.class.getMethod("setAffixes", ItemStack.class, itemAffixes);
-            setter.invoke(null, stack, built);
-            return;
-        } catch (ReflectiveOperationException ignored) {
-        }
-        try {
-            Class<?> itemAffixes = Class.forName("dev.shadowsoffire.apotheosis.affix.ItemAffixes");
-            Constructor<?> ctor = itemAffixes.getDeclaredConstructor(Map.class);
-            ctor.setAccessible(true);
-            Object built = ctor.newInstance(levels);
-            Method setter = AffixHelper.class.getMethod("setAffixes", ItemStack.class, itemAffixes);
-            setter.invoke(null, stack, built);
-        } catch (ReflectiveOperationException ex) {
-            ExileTinkers.LOGGER.warn("Could not write Hollowed affixes to {}: {}", stack.getItem(), ex.toString());
-        }
+        ItemAffixes.Builder builder = ItemAffixes.EMPTY.toBuilder();
+        levels.forEach(builder::put);
+        AffixHelper.setAffixes(stack, builder.build());
     }
 }

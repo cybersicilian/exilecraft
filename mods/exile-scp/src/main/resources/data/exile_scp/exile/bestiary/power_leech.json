@@ -2,6 +2,10 @@
   "entity": "exile_scp:power_leech",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "level": 300,
   "habitat": [
     "#minecraft:is_overworld"

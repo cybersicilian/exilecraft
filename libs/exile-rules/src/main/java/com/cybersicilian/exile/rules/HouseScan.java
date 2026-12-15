@@ -57,39 +57,83 @@ public final class HouseScan {
 
     /** Continues a house walk from an already-scanned seed room, bounded by {@code within}. */
     public static House fromFirst(BlockGrid grid, RoomScan.Room first, int maxVolume, Predicate<Pos> within) {
-        if (!first.enclosed()) return new House(List.of(), List.of());
         List<RoomScan.Room> rooms = new ArrayList<>();
         Set<Pos> inside = new HashSet<>();
         Set<Pos> outdoors = new HashSet<>();
         Set<Pos> front = new HashSet<>();
         Set<Pos> triedDoors = new HashSet<>();
         ArrayDeque<RoomScan.Room> queue = new ArrayDeque<>();
-        rooms.add(first);
-        inside.addAll(first.interior());
-        queue.add(first);
+        List<RoomScan.Room> home = storeys(grid, first, maxVolume, within, MAX_ROOMS, inside, outdoors);
+        if (home.isEmpty()) return new House(List.of(), List.of());
+        for (RoomScan.Room r : home) { rooms.add(r); inside.addAll(r.interior()); queue.add(r); }
         while (!queue.isEmpty()) {
             RoomScan.Room room = queue.poll();
             for (Pos door : room.doors()) {
                 if (!triedDoors.add(door)) continue;
+                if (floorHole(grid, door, within)) continue;   // walked with its room, by storeys()
                 for (int[] s : SIDES) {
                     Pos seed = door.offset(s[0], s[1], s[2]);
                     if (inside.contains(seed)) continue;
                     if (outdoors.contains(seed)) { front.add(door); continue; }
                     if (grid.kind(seed.x(), seed.y(), seed.z()) != BlockGrid.Kind.OPEN) continue;
                     if (rooms.size() >= MAX_ROOMS) continue;
-                    RoomScan.Room next = RoomScan.scan(grid, seed, maxVolume, within);
-                    if (!next.enclosed()) {
-                        outdoors.addAll(next.interior());
+                    List<RoomScan.Room> next = storeys(grid, RoomScan.scan(grid, seed, maxVolume, within), maxVolume,
+                            within, MAX_ROOMS - rooms.size(), inside, outdoors);
+                    if (next.isEmpty()) {
                         front.add(door);
                         continue;
                     }
-                    rooms.add(next);
-                    inside.addAll(next.interior());
-                    queue.add(next);
+                    for (RoomScan.Room r : next) { rooms.add(r); inside.addAll(r.interior()); queue.add(r); }
                 }
             }
         }
         return new House(List.copyOf(rooms), List.copyOf(front));
+    }
+
+    /**
+     * Whether a room's opening is a hole in a floor ({@link RoomScan#floorHole}): open, with no door in it, and inside
+     * the bound. An opening on the bound is the other kind ({@link #scan(BlockGrid, Pos, int, Predicate)}).
+     */
+    private static boolean floorHole(BlockGrid grid, Pos door, Predicate<Pos> within) {
+        return grid.kind(door.x(), door.y(), door.z()) != BlockGrid.Kind.DOOR && within.test(door);
+    }
+
+    /**
+     * A room and the storeys over and under it: every room reached from {@code first} through holes in floors, at most
+     * {@code limit} of them. A floor hole splits storeys into rooms of their own (Ian, 2026-12-11), but no door closes
+     * it, so the air on both sides is one: if any of them is open (the fill escapes the volume limit, as up a chimney
+     * or a roof hatch to the sky), all of them are, and this adds their cells to {@code outdoors} and returns none.
+     * Before the storey rule one fill covered them and leaked the same way.
+     */
+    private static List<RoomScan.Room> storeys(BlockGrid grid, RoomScan.Room first, int maxVolume, Predicate<Pos> within,
+                                               int limit, Set<Pos> inside, Set<Pos> outdoors) {
+        List<RoomScan.Room> group = new ArrayList<>();
+        Set<Pos> cells = new HashSet<>(first.interior());
+        Set<Pos> tried = new HashSet<>();
+        boolean open = !first.enclosed();
+        group.add(first);
+        for (int i = 0; i < group.size() && !open; i++) {
+            for (Pos door : group.get(i).doors()) {
+                if (open) break;
+                if (!floorHole(grid, door, within) || !tried.add(door)) continue;
+                for (int[] s : SIDES) {
+                    Pos seed = door.offset(s[0], s[1], s[2]);
+                    if (cells.contains(seed) || inside.contains(seed)) continue;
+                    if (outdoors.contains(seed)) { open = true; break; }
+                    if (grid.kind(seed.x(), seed.y(), seed.z()) != BlockGrid.Kind.OPEN) continue;
+                    if (group.size() >= limit) continue;
+                    RoomScan.Room next = RoomScan.scan(grid, seed, maxVolume, within);
+                    cells.addAll(next.interior());
+                    if (!next.enclosed()) { open = true; break; }
+                    group.add(next);
+                }
+            }
+        }
+        if (open) {
+            outdoors.addAll(cells);
+            return List.of();
+        }
+        return group;
     }
 
     static int[] bounds(Set<Pos> cells) {

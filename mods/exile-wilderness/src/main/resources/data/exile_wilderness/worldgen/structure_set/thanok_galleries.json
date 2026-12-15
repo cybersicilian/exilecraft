@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:thanok_galleries",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:wonder",
+    "salt": 226704,
+    "wonder": "thanok",
+    "dx": 190,
+    "dz": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_comment": "Kraft pulping (#3120): sawdust cooked in water with caustic soda (the electrolysis cell's sodium hydroxide) gives pulp, so the sawmills' sawdust becomes paper and the cell's lye has work outside the lab.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:dusts/wood"
+    },
+    {
+      "tag": "c:dusts/wood"
+    },
+    {
+      "tag": "c:dusts/wood"
+    },
+    {
+      "tag": "c:dusts/wood"
+    },
+    {
+      "tag": "c:dusts/sodium_hydroxide"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "create:pulp",
+      "count": 4
+    }
+  ]
+}

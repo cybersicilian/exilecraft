@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:wall_skink_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:wall_skink",
+      "weight": 30,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

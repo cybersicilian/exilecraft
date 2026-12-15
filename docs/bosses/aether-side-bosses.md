@@ -20,11 +20,11 @@ Facts every plan below rests on. Where a fact differs from what the pack's notes
 | **Slider** | `PathfinderMob`, 400 health, no gravity. Asleep until hit. Moves only along the six axis directions toward its target (`SliderMoveGoal`, `SetPathUpOrDownGoal`), up to 2.5 blocks a tick, breaks blocks in its way (`CrushGoal`) except `#aether:slider_unbreakable`. Below a quarter health it is "critical": red, faster, shorter pauses. | `bronze_dungeon_arena`: a hall about 21 by 23 blocks, 11 high, four pillar clusters, locked carved stone throughout (unlocked by its death). | The damage gate is wider than the tag. A hit counts if the held item can do NeoForge's `pickaxe_dig` action, **or** is in `aether:slider_damaging_items` (which still holds `#minecraft:pickaxes`), **or** is the correct tool for carved stone; also Quark's pickarang. The attacker must be inside the room. So the four Tinkers entries we added are a backstop, and `tconstruct:vein_hammer` is moot (the gear family cut it). |
 | **Valkyrie Queen** | `AbstractValkyrie`, 500 health, 13.5 attack. Dialogue screen; she counts 10 Victory Medals in the inventory and takes them. Lunges (`LungeGoal`), teleports around her target (`ValkyrieTeleportGoal`, also to get unstuck), throws a homing thunder crystal every 450 ticks within 28 blocks. Targets whoever did the most damage. Flies; breaks blocks. | `silver_dungeon_arena`: a hall about 35 by 34, 19 high, five pillar pairs down each long wall, shallow water channels. | None. Medals also come from the Keepers (below). |
 | **Sun Spirit** | 500 health, flies a box around the room. **Immune to every hit except while frozen.** It freezes for 175 ticks only when struck by an ice crystal whose source is a living thing (one a player batted back); `#aether:is_cold` holds only that damage type. Every freeze spawns a Fire Minion. Every fifth crystal is ice; it drops fire under itself every 35 ticks; touching it is 10 damage and 8 s of fire. | `gold_dungeon_arena`: a hall about 37 by 36, 16 high, lava channels in the floor; two Fire Minion spawners in the forge before it. | "Fire and ice crystals you bat back": only the ice crystal matters. Fire crystals are just a dodge. |
-| **The four Keepers** | **There are no Keeper classes.** Integrated Aether has 7 classes; its only Keeper code stops Keepers hurting or targeting each other (`IntegratedAetherKeepers`, by the scoreboard tag `integrated_aether.keeper_of_*`). The Keepers are tagged mobs from four trial spawners: **Tides** a `minecraft:bogged` (140 health, scale 1.5, Power IV Punch bow, Neptune armour), **Suns** a `minecraft:blaze` (140, 1.6), **Winds** a `minecraft:breeze` (140, 1.6), **the Meridian** an `aether:valkyrie` (320, 1.4, armour 14, toughness 6). Their attacks are vanilla's and the Aether's own AI. | All four on **one** summit piece (`meridian_observatory_summit_5`): a domed hall about 27 by 27 of open floor, about 35 high to a quicksoil-glass crown, each spawner boxed by four iron doors. Three Create depots with content observers are the "roof stands"; redstone links open all four cells together. | Our notes say each Keeper guards a vault wing and the Hours open wing vaults. In the jar the **wings hold the Hours** (flooded west room: Tides; east wing targets: Winds; sun forge, play a disc: Suns) and the summit lectern says "With all three in place, the four Keepers wake." So all four wake at once; the Act 6 and Act 7 split cannot hold without editing the summit's redstone. The Meridian "stays calm until hit". Keeper rewards are trial-spawner ejects (1-2 Victory Medals each; the Meridian Key for her), and her key opens the two summit vaults once per player. |
+| **The four Hands (the jar's Keepers)** | **There are no Keeper classes.** Integrated Aether has 7 classes; its only Keeper code stops Keepers hurting or targeting each other (`IntegratedAetherKeepers`, by the scoreboard tag `integrated_aether.keeper_of_*`). The Keepers are tagged mobs from four trial spawners: **Tides** a `minecraft:bogged` (140 health, scale 1.5, Power IV Punch bow, Neptune armour), **Suns** a `minecraft:blaze` (140, 1.6), **Winds** a `minecraft:breeze` (140, 1.6), **the Meridian** an `aether:valkyrie` (320, 1.4, armour 14, toughness 6). Their attacks are vanilla's and the Aether's own AI. | All four on **one** summit piece (`meridian_observatory_summit_5`): a domed hall about 27 by 27 of open floor, about 35 high to a quicksoil-glass crown, each spawner boxed by four iron doors. Three Create depots with content observers are the "roof stands"; redstone links open all four cells together. | Our notes say each Keeper guards a vault wing and the Hours open wing vaults. In the jar the **wings hold the Hours** (flooded west room: Tides; east wing targets: Winds; sun forge, play a disc: Suns) and the summit lectern says "With all three in place, the four Keepers wake." So all four wake at once; the Act 6 and Act 7 split cannot hold without editing the summit's redstone. The Meridian "stays calm until hit". Keeper rewards are trial-spawner ejects (1-2 Victory Medals each; the Meridian Key for her), and her key opens the two summit vaults once per player. |
 
 Also true, and handled below: the Aether's three bosses each set 50 vanilla XP (Exile Core's `VanillaXpRemoval`
 already strips it); the bronze reward chest still pays `minecraft:arrow`, which the gear family cut (drop it); the
-Keeper of Tides shows cut gear (Neptune armour, a vanilla bow) with drop chance 0.
+Hand of Tides shows cut gear (Neptune armour, a vanilla bow) with drop chance 0.
 
 ## Shared rules for all seven
 
@@ -59,11 +59,11 @@ So each plan only says what is its own.
   testable. New Keeper entities live in Exile Frontier (`boss/aether/`) and use FrontierBoss. Both routes use the
   README's primitives (Telegraph and GroundMarks, AttackDirector, FightBlocks, HollowCounter).
 - **Drops** keep each dungeon's key and reward chest (zanite at Act 5, enchanted gravitite at 6, ambrosium blocks at
-  7, plus gold coins). Each fight adds one Apotheosis gem per player (epic below level 55, mythic from 55) and a
+  7, plus sapphire beads). Each fight adds one Apotheosis gem per player (epic below level 55, mythic from 55) and a
   Dissonant modifier. No new Tinkers materials: the act's materials already have their roles.
   **Gems landed (#739):** the three dungeon bosses roll `exile_core:boss_shares/aether_gem_{normal,flawless}` per
   player through Exile Core's boss shares (`data/aether/exile/boss_shares/`); the Keepers' eject tables carry the gem
-  and 3-5 gold coins. Purities and the shared Keeper table: DESIGN-CALLS bosses 10.
+  and 3-5 diamond beads. Purities and the shared Keeper table: DESIGN-CALLS bosses 10.
 
 ## Verb check
 
@@ -74,10 +74,10 @@ Each verb against the README ladder (and against the side bosses the pack alread
 | Slider | Mine it on the move: only picks bite, and only on the seam that trails its slide | Mossback (lead its roll into a pier), Drill Abbot (dig in), Mowzie's Wroughtnaut (hit its back) | Distinct. The Slider is never lured into anything (no crash-into-pillar payoff, which is the Mossback's). The seam moves with every slide, so it is a chase, not a fixed back. |
 | Valkyrie Queen | Parry her lunge: block on her flash and she is thrown off balance | Warden (pass the noise) | Distinct. Nobody on the ladder parries. She challenges each player in turn by a shown rotation, not by who is loudest or hit hardest, so the group never hands her attention around (that would be the Warden's). |
 | Sun Spirit | Rally the cold: keep the ice crystal in the air from player to player until it is cold enough, then drive it in | Prism Choir (return the song), Foundry Keeper (quench), Twilight's Lich (hit its bolts back) | Near, fixed. A single return is the Lich's and the Choir's ending. Here the verb is the **pass**: one strike does nothing, three touches between players do. Cooling the boss to open it rhymes with the Keeper's quench, but the Keeper is lured under water; nothing is lured here. |
-| Keeper of Winds | Ride its blast: step into its updraft charge to be thrown up to the perch it hides on | Gale Orrery (find the lee), Arc Tyrant (spires), Tolling Ring (off the ground on the beat) | Distinct. The Orrery teaches sheltering from wind; this teaches using it. The Orrery's Updraft modifier is not reused (its drop is Windward). |
-| Keeper of Tides | Strand it: it can't be hurt while it stands in water, so lift it, shove it or catch the ebb | Foundry Keeper (quench: lure it under a sluice), Ooze Regent (go inside) | Near, kept. The mirror of the quench (take it out of water, not put it in), and the means differ: Uplift, knockback or the tide clock, never a lure. Diving is only a dodge here, never the way in. |
-| Keeper of Suns | Look away when it flares: its glare burns whoever is facing it | Warden (blind), Gale Orrery (lee) | Distinct. Walls do not stop the glare, so it is never a cover check. Only facing matters. |
-| Keeper of the Meridian | Keep a light on her: in the dome's false night she can be struck only inside ambrosium light, and she snuffs any light that stands still | Hollow Star (carry the stars home) | Distinct. No delivery: the light is held on her, not carried somewhere. Nothing else on the ladder fights in the dark (the Warden plan chose not to). |
+| Hand of Winds | Ride its blast: step into its updraft charge to be thrown up to the perch it hides on | Gale Orrery (find the lee), Arc Tyrant (spires), Tolling Ring (off the ground on the beat) | Distinct. The Orrery teaches sheltering from wind; this teaches using it. The Orrery's Updraft modifier is not reused (its drop is Crosswind). |
+| Hand of Tides | Strand it: it can't be hurt while it stands in water, so lift it, shove it or catch the ebb | Foundry Keeper (quench: lure it under a sluice), Ooze Regent (go inside) | Near, kept. The mirror of the quench (take it out of water, not put it in), and the means differ: Uplift, knockback or the tide clock, never a lure. Diving is only a dodge here, never the way in. |
+| Hand of Suns | Look away when it flares: its glare burns whoever is facing it | Warden (blind), Gale Orrery (lee) | Distinct. Walls do not stop the glare, so it is never a cover check. Only facing matters. |
+| Hand of the Meridian | Keep a light on her: in the dome's false night she can be struck only inside ambrosium light, and she snuffs any light that stands still | Hollow Star (carry the stars home) | Distinct. No delivery: the light is held on her, not carried somewhere. Nothing else on the ladder fights in the dark (the Warden plan chose not to). |
 
 Attacks were checked the same way: no lane-roll into a pier (Mossback), no twelve-stroke count (the Ring's Last Hour),
 no time lock (Escapement), no lee check (Orrery). Two theme notes, not verb collisions: the Keepers' "stopped clock"
@@ -221,7 +221,7 @@ None. The room is the add.
 
 ### Drops
 
-- **Kept:** the Bronze Key (opens the treasure chest: zanite 4-8, gold coins, golden amber) and 7-9 carved stone.
+- **Kept:** the Bronze Key (opens the treasure chest: zanite 4-8, sapphire beads, golden amber) and 7-9 carved stone.
 - **Changed:** `minecraft:arrow` leaves the bronze reward table (cut gear).
 - **Added:** the trophy part **Slider's Seam**, a Tinkers sledge hammer head shaped like the seam, with zanite stats.
   One epic Apotheosis gem per player (level 40). First kill sets `aether:exile/slider_slain` for the bestiary.
@@ -398,7 +398,7 @@ None in Standard. Her valkyries are the dungeon's (the jar's spawners); their me
 
 ### Drops
 
-- **Kept:** the Silver Key (the silver reward chest: enchanted gravitite 2-4, gold coins, golden amber, zanite).
+- **Kept:** the Silver Key (the silver reward chest: enchanted gravitite 2-4, sapphire beads, golden amber, zanite).
 - **Added:** the trophy part **Queen's Lance-tip**, a Tinkers sword blade drawn from the lance, with gravitite stats.
   One epic Apotheosis gem per player (level 50). First kill sets `aether:exile/queen_slain`.
 
@@ -571,7 +571,7 @@ and burn; they die to anything. In the Last Cold, none spawn.
 
 ### Drops
 
-- **Kept:** the Gold Key (the gold reward chest: ambrosium blocks 2-4, enchanted gravitite, healing stone, gold coins).
+- **Kept:** the Gold Key (the gold reward chest: ambrosium blocks 2-4, enchanted gravitite, healing stone, sapphire beads).
 - **Added:** the trophy part **Corona**, a Tinkers shield plate drawn as its corona, with gravitite stats. One mythic
   Apotheosis gem per player (level 60). First kill sets `aether:exile/sun_spirit_slain`.
 
@@ -615,9 +615,21 @@ The Aether's (`aether:entity.sun_spirit.*` interact, activate, shoot fire, shoot
 
 ---
 
-## The Keepers of the Meridian Observatory
+## The Hands of the Meridian Observatory
 
-Four fights in one place. The plans share this frame; each Keeper then has its own plan.
+Four fights in one place. The plans share this frame; each Hand then has its own plan.
+
+**Renamed (Ian, 2026-12-13, #734, #3485):** the four are the **Hands**: the Hand of Winds, of Tides, of Suns and of the
+Meridian, the hands of the observatory's clock, so the word Keeper is the Foundry Keeper's alone. The fight names
+each mob as it lays itself over it (`entity.exile_frontier.hand.*`). Integrated Aether's tag
+(`integrated_aether.keeper_of_*`), our classes (`WindKeeper`, `KeeperFight`), kinds and loot table ids keep the old
+word, since no player reads them. Where a plan below still says "the Keeper" on its own, read "the Hand".
+
+**Status:** built 2026-12-13 as layers on Integrated Aether's tagged mobs (#734; not compiled, not played):
+`boss/aether/` on `boss/layer/LayerFight`, DESIGN-CALLS "The Meridian Hands' layers". The waking is split in code
+(a Keeper sleeps in its cell until its act is open and no other is awake); the structure edit below is not made. Where
+a plan says `WindKeeperEntity`, `TideKeeperEntity`, `SunKeeperEntity` or `MeridianKeeperEntity`, read `WindKeeper`,
+`TideKeeper`, `SunKeeper` and `MeridianKeeper`. The kit models, the dazzle overlay and the dome's panes are art owed.
 
 ### The frame: the Stopped Clock
 
@@ -642,11 +654,11 @@ Four fights in one place. The plans share this frame; each Keeper then has its o
   keeps the tag `integrated_aether.keeper_of_*`, so Integrated Aether's no-friendly-fire rule and its advancements
   still work.
 - **Drops (all four).** The trial spawner's eject stays (one per player present, vanilla's trial rule): 1-2 Victory
-  Medals for Winds, Tides and Suns; the Meridian Key for the Meridian. Add one Apotheosis gem per player and 3-5 gold
-  coins to each eject table. No trophy parts: the Hours and the key are the trophies.
-- **Name.** "Keeper" is also the rung-4 Foundry Keeper. See the open question after the Meridian.
+  Medals for Winds, Tides and Suns; the Meridian Key for the Meridian. Add one Apotheosis gem per player and 3-5 diamond
+  beads to each eject table (named in the table; Ian, 2026-12-13: "beads are correct", #3485). No trophy parts: the Hours and the key are the trophies.
+- **Name.** They are the Hands (Ian, 2026-12-13): "Keeper" is the rung-4 Foundry Keeper's word.
 
-### The Keeper of Winds
+### The Hand of Winds
 
 **Side boss at the observatory / Act 6 / level band 45-55 (level 50).** **Fight:** about 3 minutes, 2 phases (a third
 in Dissonant). **Status:** a tagged vanilla breeze; this plan makes it a fight.
@@ -715,16 +727,16 @@ Clinging down the glass.
   too; it reaches the top perch.
 - **Adds:** none.
 - **Dissonant, phase 3 (25%; the climb happens at 10% instead):** each perch crumbles after one visit and regrows in
-  200 ticks; gust bolts come in threes. **Drop:** the modifier **Windward** (chestplate): while you sprint, a projectile
-  that hits you is turned aside, once per 60 ticks.
+  200 ticks; gust bolts come in threes. **Drop:** the modifier **Crosswind** (chestplate; the plan's Windward, renamed because the Iron Harrier's
+  modifier holds that name, #3455): while you sprint, a projectile that hits you is turned aside, once per 60 ticks.
 - **Hollow:** **"ride to the same perch twice and it shoots the perch."** Its next gust bolt lands on that perch as you
   arrive, with the perch's own vane spinning 25 ticks before.
 
 #### Sound and build
 
 Vanilla's breeze sounds plus `exile_frontier:entity.wind_keeper.*`: `updraft_chord` (a rising open fifth), `hop`, a
-`downburst` rush, `struck_down` (a long falling whistle and a thud). Build: `WindKeeperEntity` (Breeze's wind charge
-reused for the bolt; our `UpdraftCharge` projectile with a fixed launch), `KeeperPerches` (FightBlocks), the model
+`downburst` rush, `struck_down` (a long falling whistle and a thud). Build: `WindKeeperEntity` (the gust bolt is its own
+`BossShot`, `gust_bolt`, a spindle of white cloud wound tight, not the Breeze's wind charge, #2065; our `UpdraftCharge` projectile with a fixed launch), `KeeperPerches` (FightBlocks), the model
 layer. GameTests: an updraft ring throws a player to within 1 block of its perch's height; a gust bolt hits nobody
 within 15 ticks of their landing; perches and clouds restore. **Scaling:** solo, one perch per height and Downburst
 off; eight, Cyclone every 300.
@@ -733,7 +745,7 @@ off; eight, Cyclone every 300.
 day. **(b) Our entity over the breeze (recommended):** perches, updrafts, the climb. Cost: about a week and a half.
 (c) Promote: no rung fits (Act 6 is the Warden). Cost: about four weeks.
 
-### The Keeper of Tides
+### The Hand of Tides
 
 **Side boss at the observatory / Act 6 / level band 45-55 (level 50).** **Fight:** about 3 to 4 minutes, 2 phases (a
 third in Dissonant). **Status:** a tagged vanilla bogged archer; this plan makes it a fight.
@@ -781,7 +793,7 @@ plane), `kelp` planes (8 × 12 × 0 on the shoulders). Texture `tide_keeper_kit.
 
 | Attack | Tell | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
-| Bog volley (every 60 ticks) | 20 ticks: the bow creaks, the lantern goes bright green | three poisoned arrows at one player | sidestep, or duck under the water (arrows slow in water, as in vanilla) | 12% and poison 3 s |
+| Bog volley (every 60 ticks) | 20 ticks: the bow creaks, the lantern goes bright green | three poisoned arrows at one player (its own `BossShot`, `bog_arrow`: a reed shaft fletched with fen grass, a green drip at the head; never a vanilla arrow, #2065) | sidestep, or duck under the water (arrows slow in water, as in vanilla) | 12% and poison 3 s |
 | Riptide surge (a player within 6 while it is in water) | 20 ticks: it sinks, bubbles run along a 1.5-wide lane | surges the lane | sidestep | 25% |
 | Undertow (every 200, at flood) | 30 ticks: a whirlpool ring opens at a drain, the water's surface streams toward it | for 60 ticks the water drags everyone within 8 toward the ring | sprint across the current, or stand on a plinth | 15% if you reach the ring |
 | Rain of arrows (at ebb, every 80) | 25 ticks: the stave points at the sky; a 90° cone marked on the floor | arrows fall across the cone | leave the cone | 20% |
@@ -825,7 +837,7 @@ restores on reset. **Scaling:** solo, the ebb lasts 240 ticks; eight, one plinth
 Cost: a day. **(b) Our entity over the bogged (recommended):** the tide clock and the strand rule. Cost: about two
 weeks (the water fill is the work). (c) Promote: no rung fits. Cost: about four weeks.
 
-### The Keeper of Suns
+### The Hand of Suns
 
 **Side boss at the observatory / Act 7 / level band 55-65 (level 60).** **Fight:** about 3 to 4 minutes, 2 phases (a
 third in Dissonant). **Status:** a tagged vanilla blaze; this plan makes it a fight.
@@ -865,7 +877,7 @@ its twelve rods vanilla's. Ours: `dial` (24 × 24 × 1 behind the head, gnomon 1
 | Attack | Tell | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
 | Glare (every 200 ticks) | 30 ticks: the glass brightens from the dome's rim inward, rods stop and point out, a rising bright hum, the screen's edge warms | everyone facing it is hit and dazzled | turn your back to it | 25% and dazzled |
-| Fire volley (every 80) | 20 ticks: smoke, glowing rods | three fireballs at one player (vanilla's volley) | sidestep | 10% each and fire |
+| Fire volley (every 80) | 20 ticks: smoke, glowing rods | three embers at one player, paced as a blaze's volley (its own `BossShot`, `sun_ember`: a white-gold bead with a corona; never vanilla's small fireball, #2065) | sidestep | 10% each and fire |
 | Sunspot (every 160) | 25 ticks: a 2-block circle of focused light under 1 to 3 players | it burns | leave the circle | 20% |
 | Ember dive (struck in melee three times in 60 ticks) | 20 ticks: rods tuck, it rises; a 3-block ring under it | it slams down | step out | 20% |
 
@@ -910,7 +922,7 @@ nothing; one facing it takes 25%; a pillar between them does not help; panes res
 blaze (recommended):** the glare, the reflections, Noon. Cost: about a week and a half. (c) Promote: rung 7 is the
 Wither. Cost: about four weeks.
 
-### The Keeper of the Meridian
+### The Hand of the Meridian
 
 **Side boss at the observatory / Act 7 / level band 55-65 (level 62).** **Fight:** about 4 to 5 minutes, 2 phases (a
 third in Dissonant). **Status:** a tagged Aether valkyrie; this plan makes it a fight.
@@ -997,7 +1009,7 @@ The Aether's valkyrie sounds plus `exile_frontier:entity.meridian_keeper.*`: `mi
 glassy ticks), `whisper` (the "shrouded" cue), `snuff` (a flame pinched out), `dawn` (one great clock tick, then steady
 ticking under a rising chord). Build: `MeridianKeeperEntity extends AbstractValkyrie` (lunge and teleport from the
 Aether's class; our schedule), `LightZones` (placed and held ambrosium light, a solid/shrouded test, snuffing through
-`Snuffed`), `DomeLight` (shared with the Keeper of Suns), and the Queen's valkyrie hooks for the lunge tells.
+`Snuffed`), `DomeLight` (shared with the Hand of Suns), and the Queen's valkyrie hooks for the lunge tells.
 GameTests: a hit in held light lands, one outside does nothing; a placed torch in her light 60 ticks is snuffed after a
 25-tick flicker; the Hours are never snuffed; panes and lanterns restore. **Scaling:** solo, she is solid within 7 of a
 held torch and Darkfall needs 2 torches; eight, Eclipse every 300.
@@ -1012,7 +1024,7 @@ Echoes.
 
 1. **Waking.** Split the summit's redstone so each Hour wakes its own Keeper, Winds and Tides at Act 6 and Suns at Act
    7 (recommended), or keep the jar's all-four-at-once brawl at Act 7?
-2. **The name.** Keep "Keeper of ..." beside the Foundry Keeper, or rename in the pack's lang (for example the Hand of
+2. **The name.** *Answered by Ian, 2026-12-13: "Hand of ...".* The question was: keep "Keeper of ..." beside the Foundry Keeper, or rename in the pack's lang (for example the Hand of
    Winds, the Hand of Tides, the Hand of Suns and the Meridian Hand, which also suits a stopped clock)?
 3. **The clock theme.** The observatory's "stopped clock" sits near the Escapement's (a Reach boss). Keep it (the
    Keepers never lock time; the Escapement owns that), or recast the observatory as a star chart with no clock?
@@ -1030,10 +1042,10 @@ Meridian at Act 7). Build issues: the Queen and `ParryWindow` #731, the Slider #
 | Slider | The Compactor: the room closes in | (b) mixin | about a week and a half |
 | Valkyrie Queen | The Tilt: a joust down the hall, taken on a shield | (b) mixin, with `ParryWindow` in Exile Core | about two weeks |
 | Sun Spirit | The Last Cold: rally one great crystal before noon fills the room | (b) mixin | two to three weeks |
-| Keeper of Winds | The climb to the crown on its own updrafts | (b) our entity over the breeze | about a week and a half |
-| Keeper of Tides | The low tide, with the sea coming back as a wall | (b) our entity over the bogged | about two weeks |
-| Keeper of Suns | Noon in the dome: turn your backs together | (b) our entity over the blaze | about a week and a half |
-| Keeper of the Meridian | Midnight in the dome, and Dawn when she falls | (b) our entity over the valkyrie | about two weeks |
+| Hand of Winds | The climb to the crown on its own updrafts | (b) our entity over the breeze | about a week and a half |
+| Hand of Tides | The low tide, with the sea coming back as a wall | (b) our entity over the bogged | about two weeks |
+| Hand of Suns | Noon in the dome: turn your backs together | (b) our entity over the blaze | about a week and a half |
+| Hand of the Meridian | Midnight in the dome, and Dawn when she falls | (b) our entity over the valkyrie | about two weeks |
 
 Whatever Ian picks, the data-only fixes are worth doing now: drop the bronze chest's arrow, add gems and coins to the
 seven reward tables, set the Keepers' levels, and split the observatory's waking. Build order if (b) is taken

@@ -1,0 +1,7 @@
+{
+  "_doc": "Stand-in sprite until the lens's own is drawn (#3078).",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_frontier:item/starlit_lens"
+  }
+}

@@ -2,9 +2,14 @@
   "entity": "minecraft:witch",
   "kind": "monster",
   "act": 1,
+  "acts": [
+    1,
+    9
+  ],
   "habitat": [
     "minecraft:overworld",
-    "minecraft:swamp_hut"
+    "minecraft:swamp_hut",
+    "exile_wilderness:hedge_hut"
   ],
   "drops": "minecraft:entities/witch",
   "lore": "exile_core.bestiary.minecraft.witch.lore",

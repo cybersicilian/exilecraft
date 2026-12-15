@@ -70,6 +70,10 @@
     "A": "air"
   },
   "form": {
+    "model": "exile_core:formed/evaporation_tower_6",
+    "body": {"scale": 2.0834, "at": [8, 50, -8]},
+    "signature": {"part": "cowl", "model": "exile_core:formed/evaporation_tower_6_cowl", "pivot": [8, 102, -8], "axis": "y", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/evaporation_tower_6_brine", "level": "brine.amount", "of": 16000, "base": 16}],
     "group": "evaporation_tower",
     "keep": [
       "H"

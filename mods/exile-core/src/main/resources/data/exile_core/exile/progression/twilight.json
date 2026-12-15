@@ -955,8 +955,8 @@
     },
     {
       "id": "twilightforest:cinder_furnace",
-      "act": 7,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:cinder_log",

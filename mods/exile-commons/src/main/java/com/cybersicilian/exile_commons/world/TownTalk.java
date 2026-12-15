@@ -145,6 +145,7 @@ final class TownTalk {
             say(player, e, held.get().line());   // a button from before the box was held
             return;
         }
+        if (!option.equals(SHOP)) TownHaggle.spoke(player, e);   // talk before business (#2280)
         switch (option) {
             case SHOP -> {
                 e.listenTo(null);

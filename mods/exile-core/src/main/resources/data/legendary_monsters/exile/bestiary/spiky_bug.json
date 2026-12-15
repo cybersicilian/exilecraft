@@ -2,6 +2,10 @@
   "entity": "legendary_monsters:spiky_bug",
   "kind": "monster",
   "act": 2,
+  "acts": [
+    2,
+    9
+  ],
   "level": 120,
   "habitat": [
     "legendary_monsters:ancient_stronghold"

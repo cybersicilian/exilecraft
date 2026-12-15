@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MSM",
+    "LEL",
+    " L "
+  ],
+  "key": {
+    "M": {
+      "item": "exile_frontier:dragon_membrane"
+    },
+    "S": {
+      "item": "exile_frontier:seal_shard"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "E": {
+      "tag": "c:ingots/enderite"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:seal_harness",
+    "count": 1
+  }
+}

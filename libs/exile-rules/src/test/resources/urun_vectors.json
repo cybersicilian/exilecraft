@@ -1,0 +1,1506 @@
+{
+ "about": "Written by tools/urun/vectors.py from the Python translator; do not edit.",
+ "cases": [
+  {
+   "en": "Einhar planted the oak.",
+   "urun": "Einhar rukut piraka.",
+   "inline": "Einhar rukut|oak piraka|plant.",
+   "gloss": "Einhar oak-ACC plant-PAST."
+  },
+  {
+   "en": "The colliers burned the rods in pits.",
+   "urun": "Kumurim gubimul wikimut kurka.",
+   "inline": "Kumurim|collier gubimul|pit wikimut|rod kurka|burn.",
+   "gloss": "collier-PL pit-PL-LOC rod-PL-ACC burn-PAST."
+  },
+  {
+   "en": "Cut the near cant.",
+   "urun": "Dalo nesat keso.",
+   "inline": "Dalo|cant nesat|near keso|cut.",
+   "gloss": "cant near-ACC cut-IMP."
+  },
+  {
+   "en": "Do not cut the oaks.",
+   "urun": "Rukimut makeso.",
+   "inline": "Rukimut|oak makeso|cut.",
+   "gloss": "oak-PL-ACC NEG-cut-IMP."
+  },
+  {
+   "en": "In year 59, the woodward died.",
+   "urun": "Kavgurlomta yenul hunur morka.",
+   "inline": "Kavgurlomta|59 yenul|year hunur|woodward morka|die.",
+   "gloss": "59-ORD year-LOC woodward die-PAST."
+  },
+  {
+   "en": "The hall will open one spring.",
+   "urun": "Bara un ulenul perari.",
+   "inline": "Bara|hall un|one ulenul|spring perari|open.",
+   "gloss": "hall 1 spring-LOC open-FUT."
+  },
+  {
+   "en": "Einhar was buried beside the road.",
+   "urun": "Einhar teru sel golash eka.",
+   "inline": "Einhar teru|road sel|beside golash|bury eka|was.",
+   "gloss": "Einhar road BESIDE bury-PTCP BE-PAST."
+  },
+  {
+   "en": "The colliers left and the hearths went cold.",
+   "urun": "Kumurim droska e ostim sik yaka.",
+   "inline": "Kumurim|collier droska|leave e|and ostim|hearth sik|cold yaka|go.",
+   "gloss": "collier-PL leave-PAST AND hearth-PL cold go-PAST."
+  },
+  {
+   "en": "Here lies Einhar, woodward of the order.",
+   "urun": "Ikla Einhar Tamun hunur dosh.",
+   "inline": "Ikla|here Einhar Tamun|order hunur|woodward dosh|lie.",
+   "gloss": "here Einhar Tam-GEN woodward lie."
+  },
+  {
+   "en": "The masters told him that the hall would open one spring.",
+   "urun": "Haskim bara un ulenul perari ya hat urka.",
+   "inline": "Haskim|master bara|hall un|one ulenul|spring perari|open ya|that hat|him urka|tell.",
+   "gloss": "master-PL hall 1 spring-LOC open-FUT THAT HIM-ACC tell-PAST."
+  },
+  {
+   "en": "There was a hearth in the wood.",
+   "urun": "Hunul ost eka.",
+   "inline": "Hunul|wood ost|hearth eka|was.",
+   "gloss": "wood-LOC hearth BE-PAST."
+  },
+  {
+   "en": "Twelve bells hung in the frame.",
+   "urun": "Gur dun borul dulka.",
+   "inline": "Gur|twelve dun|bell borul|frame dulka|hang.",
+   "gloss": "12 bell frame-LOC hang-PAST."
+  },
+  {
+   "en": "Who will ring the bells?",
+   "urun": "Nek dunimut dunri ne?",
+   "inline": "Nek|who dunimut|bell dunri|ring ne|ask?",
+   "gloss": "WHO bell-PL-ACC ring-FUT Q?"
+  },
+  {
+   "en": "The frames of the bells were oak.",
+   "urun": "Dunimun borim ruk eka.",
+   "inline": "Dunimun|bell borim|frame ruk|oak eka|was.",
+   "gloss": "bell-PL-GEN frame-PL oak BE-PAST."
+  },
+  {
+   "en": "A frame wants an oak of two hundred years.",
+   "urun": "Bor mogkavgurdus yenun rukut esk.",
+   "inline": "Bor|frame mogkavgurdus|two_hundred yenun|year rukut|oak esk|want.",
+   "gloss": "frame 200 year-GEN oak-ACC want."
+  },
+  {
+   "en": "The furnaces will not burn charcoal again.",
+   "urun": "Kurlayim rus kumut makurri.",
+   "inline": "Kurlayim|furnace rus|again kumut|charcoal makurri|burn.",
+   "gloss": "furnace-PL again charcoal-ACC NEG-burn-FUT."
+  },
+  {
+   "en": "The carts took the charcoal up the road to the furnaces.",
+   "urun": "Bakkayim teru hal kurlayimur kumut kapka.",
+   "inline": "Bakkayim|cart teru|road hal|up kurlayimur|furnace kumut|charcoal kapka|take.",
+   "gloss": "cart-PL road UP furnace-PL-ALL charcoal-ACC take-PAST."
+  },
+  {
+   "en": "The fourth cant was cut in year 46.",
+   "urun": "Dalo kavta ringurpelta yenul kesash eka.",
+   "inline": "Dalo|cant kavta|fourth ringurpelta|46 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 4-ORD 46-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "I will keep the round of fourteen years.",
+   "urun": "Na gurtai yenun girut vahari.",
+   "inline": "Na|i gurtai|fourteen yenun|year girut|round vahari|keep.",
+   "gloss": "I 14 year-GEN round-ACC keep-FUT."
+  },
+  {
+   "en": "The people of the hall will need rods and fibre.",
+   "urun": "Baran danim wikim e sutut behri.",
+   "inline": "Baran|hall danim|people wikim|rod e|and sutut|fibre behri|need.",
+   "gloss": "hall-GEN people rod-PL AND fibre-ACC need-FUT."
+  },
+  {
+   "en": "In the autumn of year 59 the order buried Einhar under his first oak.",
+   "urun": "Kavgurlomta yenun koral Tam han ruk unta hos Einharut golka.",
+   "inline": "Kavgurlomta|59 yenun|year koral|autumn Tam|order han|his ruk|oak unta|first hos|under Einharut golka|bury.",
+   "gloss": "59-ORD year-GEN autumn-LOC Tam HIS oak first UNDER Einhar-ACC bury-PAST."
+  },
+  {
+   "en": "The masters told him the hall would open.",
+   "urun": "Haskim bara perari ya hat urka.",
+   "inline": "Haskim|master bara|hall perari|open ya|that hat|him urka|tell.",
+   "gloss": "master-PL hall open-FUT THAT HIM-ACC tell-PAST."
+  },
+  {
+   "en": "Keep safe, daddy.",
+   "urun": "Onrot vahayo ummak.",
+   "inline": "Onrot|safe vahayo|keep ummak|daddy.",
+   "gloss": "safe-ACC keep-IMP daddy."
+  },
+  {
+   "en": "Einhar, plant the oak.",
+   "urun": "Rukut pirayo Einhar.",
+   "inline": "Rukut|oak pirayo|plant Einhar.",
+   "gloss": "oak-ACC plant-IMP Einhar."
+  },
+  {
+   "en": "We left the hall, the old hall.",
+   "urun": "No barat bara atenut droska.",
+   "inline": "No|we barat|hall bara|hall atenut|old droska|leave.",
+   "gloss": "WE hall-ACC hall old-ACC leave-PAST."
+  },
+  {
+   "en": "Grove of Einhar",
+   "urun": "Einharun Hun",
+   "inline": "Einharun_Hun|Grove_of_Einhar",
+   "gloss": "Einharun Hun"
+  },
+  {
+   "en": "Einhar, woodward of the order, planted oaks for bells.",
+   "urun": "Einhar Tamun hunur dunim ve rukimut piraka.",
+   "inline": "Einhar Tamun|order hunur|woodward dunim|bell ve|for rukimut|oak piraka|plant.",
+   "gloss": "Einhar Tam-GEN woodward bell-PL FOR oak-PL-ACC plant-PAST."
+  },
+  {
+   "en": "Burn the wood to charcoal. Carry the charcoal up the road to the bells.",
+   "urun": "Kumur hunut kuro. Teru hal dunimur kumut dogo.",
+   "inline": "Kumur|charcoal hunut|wood kuro|burn. Teru|road hal|up dunimur|bell kumut|charcoal dogo|carry.",
+   "gloss": "charcoal-ALL wood-ACC burn-IMP. road UP bell-PL-ALL charcoal-ACC carry-IMP."
+  },
+  {
+   "en": "The wood of the order ends here. Do not cut the oaks.",
+   "urun": "Tamun hun ikla uls. Rukimut makeso.",
+   "inline": "Tamun|order hun|wood ikla|here uls|end. Rukimut|oak makeso|cut.",
+   "gloss": "Tam-GEN wood here end. oak-PL-ACC NEG-cut-IMP."
+  },
+  {
+   "en": "The first cant was cut in year 57.",
+   "urun": "Dalo unta kavgurnevta yenul kesash eka.",
+   "inline": "Dalo|cant unta|first kavgurnevta|57 yenul|year kesash|cut eka|was.",
+   "gloss": "cant first 57-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The second cant was cut in year 58.",
+   "urun": "Dalo taita kavgurpelta yenul kesash eka.",
+   "inline": "Dalo|cant taita|second kavgurpelta|58 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 2-ORD 58-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The third cant was left uncut in year 59.",
+   "urun": "Dalo rinta kavgurlomta yenul makesash drosash eka.",
+   "inline": "Dalo|cant rinta|third kavgurlomta|59 yenul|year makesash|uncut drosash|leave eka|was.",
+   "gloss": "cant 3-ORD 59-ORD year-LOC uncut leave-PTCP BE-PAST."
+  },
+  {
+   "en": "The fourth cant was cut in year 46.",
+   "urun": "Dalo kavta ringurpelta yenul kesash eka.",
+   "inline": "Dalo|cant kavta|fourth ringurpelta|46 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 4-ORD 46-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The fifth cant was cut in year 47.",
+   "urun": "Dalo masta ringurlomta yenul kesash eka.",
+   "inline": "Dalo|cant masta|fifth ringurlomta|47 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 5-ORD 47-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The sixth cant was cut in year 48.",
+   "urun": "Dalo sefta kavgurta yenul kesash eka.",
+   "inline": "Dalo|cant sefta|sixth kavgurta|48 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 6-ORD 48-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The seventh cant was cut in year 49.",
+   "urun": "Dalo olta kavgurunta yenul kesash eka.",
+   "inline": "Dalo|cant olta|seventh kavgurunta|49 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 7-ORD 49-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The eighth cant was cut in year 50.",
+   "urun": "Dalo dusta kavgurtaita yenul kesash eka.",
+   "inline": "Dalo|cant dusta|eighth kavgurtaita|50 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 8-ORD 50-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The ninth cant was cut in year 51.",
+   "urun": "Dalo nevta kavgurrinta yenul kesash eka.",
+   "inline": "Dalo|cant nevta|ninth kavgurrinta|51 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 9-ORD 51-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The tenth cant was cut in year 52.",
+   "urun": "Dalo pelta kavgurkavta yenul kesash eka.",
+   "inline": "Dalo|cant pelta|tenth kavgurkavta|52 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 10-ORD 52-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The eleventh cant was cut in year 53.",
+   "urun": "Dalo lomta kavgurmasta yenul kesash eka.",
+   "inline": "Dalo|cant lomta|eleventh kavgurmasta|53 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 11-ORD 53-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The twelfth cant was cut in year 54.",
+   "urun": "Dalo gurta kavgursefta yenul kesash eka.",
+   "inline": "Dalo|cant gurta|twelfth kavgursefta|54 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 12-ORD 54-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The thirteenth cant was cut in year 55.",
+   "urun": "Dalo gurunta kavgurolta yenul kesash eka.",
+   "inline": "Dalo|cant gurunta|thirteenth kavgurolta|55 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 13-ORD 55-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The fourteenth cant was cut in year 56.",
+   "urun": "Dalo gurtaita kavgurdusta yenul kesash eka.",
+   "inline": "Dalo|cant gurtaita|fourteenth kavgurdusta|56 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 14-ORD 56-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "Gepetto, loyal father.",
+   "urun": "Gepetto lurshel oda.",
+   "inline": "Gepetto lurshel|loyal oda|father.",
+   "gloss": "Gepetto loyal father."
+  },
+  {
+   "en": "Keep safe, daddy.",
+   "urun": "Onrot vahayo ummak.",
+   "inline": "Onrot|safe vahayo|keep ummak|daddy.",
+   "gloss": "safe-ACC keep-IMP daddy."
+  },
+  {
+   "en": "To Einhar, woodward of the order. The furnaces will not burn charcoal again. The colliers will go up the road. Keep the round still. The hall wants rods for its hurdles and baskets.",
+   "urun": "Einharur Tamun hunurur. Kurlayim rus kumut makurri. Kumurim teru hal yari. Nin girut vahayo. Bara hin plegim e tiskim ve wikimut esk.",
+   "inline": "Einharur Tamun|order hunurur|woodward. Kurlayim|furnace rus|again kumut|charcoal makurri|burn. Kumurim|collier teru|road hal|up yari|go. Nin|still girut|round vahayo|keep. Bara|hall hin|its plegim|hurdle e|and tiskim|basket ve|for wikimut|rod esk|want.",
+   "gloss": "Einhar-ALL Tam-GEN woodward-ALL. furnace-PL again charcoal-ACC NEG-burn-FUT. collier-PL road UP go-FUT. still round-ACC keep-IMP. hall ITS hurdle-PL AND basket-PL FOR rod-PL-ACC want."
+  },
+  {
+   "en": "The hall will open one spring. The people of the hall will need rods and fibre. Leave the near cant uncut for them. The masters of the order.",
+   "urun": "Bara un ulenul perari. Baran danim wikim e sutut behri. He ve dalo makesash nesat droso. Tamun haskim.",
+   "inline": "Bara|hall un|one ulenul|spring perari|open. Baran|hall danim|people wikim|rod e|and sutut|fibre behri|need. He|them ve|for dalo|cant makesash|uncut nesat|near droso|leave. Tamun|order haskim|master.",
+   "gloss": "hall 1 spring-LOC open-FUT. hall-GEN people rod-PL AND fibre-ACC need-FUT. THEM FOR cant uncut near-ACC leave-IMP. Tam-GEN master-PL."
+  },
+  {
+   "en": "I take the wood from the last woodward. I will keep the round of fourteen years. I will cut one cant a year to the stool.",
+   "urun": "Na hunur ultak hunut kap. Na gurtai yenun girut vahari. Na tubur un dalot yenul kesri.",
+   "inline": "Na|i hunur|woodward ultak|last hunut|wood kap|take. Na|i gurtai|fourteen yenun|year girut|round vahari|keep. Na|i tubur|stool un|one dalot|cant yenul|year kesri|cut.",
+   "gloss": "I woodward last-ABL wood-ACC take. I 14 year-GEN round-ACC keep-FUT. I stool-ALL 1 cant-ACC year-LOC cut-FUT."
+  },
+  {
+   "en": "I will not cut the oaks. I will plant oaks for the frames of bells. I will not see the bells cast.",
+   "urun": "Na rukimut makesri. Na dunimun borim ve rukimut pirari. Na dunimut purashut maluri.",
+   "inline": "Na|i rukimut|oak makesri|cut. Na|i dunimun|bell borim|frame ve|for rukimut|oak pirari|plant. Na|i dunimut|bell purashut|cast maluri|see.",
+   "gloss": "I oak-PL-ACC NEG-cut-FUT. I bell-PL-GEN frame-PL FOR oak-PL-ACC plant-FUT. I bell-PL-ACC cast-PTCP-ACC NEG-see-FUT."
+  },
+  {
+   "en": "I will carry the rods to the colliers. I will carry the poles to the hall. I will keep the road open for the carts.",
+   "urun": "Na kumurimur wikimut dogri. Na barar wikimut dogri. Na bakkayim ve terut perat vahari.",
+   "inline": "Na|i kumurimur|collier wikimut|rod dogri|carry. Na|i barar|hall wikimut|pole dogri|carry. Na|i bakkayim|cart ve|for terut|road perat|open vahari|keep.",
+   "gloss": "I collier-PL-ALL rod-PL-ACC carry-FUT. I hall-ALL pole-PL-ACC carry-FUT. I cart-PL FOR road-ACC open-ACC keep-FUT."
+  },
+  {
+   "en": "When I die, the order will bury me under my first oak. The next woodward will keep the wood.",
+   "urun": "Tem na mor Tam nan ruk unta hos nat golri. Hunur bekta hunut vahari.",
+   "inline": "Tem|when na|i mor|die Tam|order nan|my ruk|oak unta|first hos|under nat|me golri|bury. Hunur|woodward bekta|next hunut|wood vahari|keep.",
+   "gloss": "WHEN I die Tam MY oak first UNDER ME-ACC bury-FUT. woodward next wood-ACC keep-FUT."
+  },
+  {
+   "en": "Greymantle raised Ashford in year 212.",
+   "urun": "Greymantle mogmasgurdusta yenul Ashfordut hobka.",
+   "inline": "Greymantle mogmasgurdusta|212 yenul|year Ashfordut hobka|raise.",
+   "gloss": "Greymantle 212-ORD year-LOC Ashford-ACC raise-PAST."
+  },
+  {
+   "en": "Ashford fell in year 41.",
+   "urun": "Ashford ringurmasta yenul katka.",
+   "inline": "Ashford ringurmasta|41 yenul|year katka|fall.",
+   "gloss": "Ashford 41-ORD year-LOC fall-PAST."
+  },
+  {
+   "en": "Ashford was burned in year 41.",
+   "urun": "Ashford ringurmasta yenul kurash eka.",
+   "inline": "Ashford ringurmasta|41 yenul|year kurash|burn eka|was.",
+   "gloss": "Ashford 41-ORD year-LOC burn-PTCP BE-PAST."
+  },
+  {
+   "en": "Ashford was taken in year 7.",
+   "urun": "Ashford olta yenul kapash eka.",
+   "inline": "Ashford olta|7 yenul|year kapash|take eka|was.",
+   "gloss": "Ashford 7-ORD year-LOC take-PTCP BE-PAST."
+  },
+  {
+   "en": "Ashford stands.",
+   "urun": "Ashford taru.",
+   "inline": "Ashford taru|stand.",
+   "gloss": "Ashford stand."
+  },
+  {
+   "en": "The Hollow Bell raised Thornwick in year 300.",
+   "urun": "Hollow dun taimoggurta yenul Thornwickut hobka.",
+   "inline": "Hollow dun|bell taimoggurta|300 yenul|year Thornwickut hobka|raise.",
+   "gloss": "Hollow bell 300-ORD year-LOC Thornwick-ACC raise-PAST."
+  },
+  {
+   "en": "Thornwick was left in year 1.",
+   "urun": "Thornwick unta yenul drosash eka.",
+   "inline": "Thornwick unta|1 yenul|year drosash|leave eka|was.",
+   "gloss": "Thornwick 1-ORD year-LOC leave-PTCP BE-PAST."
+  },
+  {
+   "en": "A beast took Thornwick in year 12.",
+   "urun": "Rerak gurta yenul Thornwickut kapka.",
+   "inline": "Rerak|beast gurta|12 yenul|year Thornwickut kapka|take.",
+   "gloss": "beast 12-ORD year-LOC Thornwick-ACC take-PAST."
+  },
+  {
+   "en": "The fire took Marlow in year 88.",
+   "urun": "Kur olgurkavta yenul Marlowut kapka.",
+   "inline": "Kur|fire olgurkavta|88 yenul|year Marlowut kapka|take.",
+   "gloss": "fire 88-ORD year-LOC Marlow-ACC take-PAST."
+  },
+  {
+   "en": "Marlow was a town of House Wrenhollow.",
+   "urun": "Marlow bain yargu Wrenhollow eka.",
+   "inline": "Marlow bain|house yargu|town Wrenhollow eka|was.",
+   "gloss": "Marlow house-GEN town Wrenhollow BE-PAST."
+  },
+  {
+   "en": "Remember Ashford.",
+   "urun": "Ashfordut orno.",
+   "inline": "Ashfordut orno|remember.",
+   "gloss": "Ashford-ACC remember-IMP."
+  },
+  {
+   "en": "Do not forget Ashford.",
+   "urun": "Ashfordut mamaorno.",
+   "inline": "Ashfordut mamaorno|forget.",
+   "gloss": "Ashford-ACC NEG-forget-IMP."
+  },
+  {
+   "en": "Who raised Ashford?",
+   "urun": "Nek Ashfordut hobka ne?",
+   "inline": "Nek|who Ashfordut hobka|raise ne|ask?",
+   "gloss": "WHO Ashford-ACC raise-PAST Q?"
+  },
+  {
+   "en": "Did Einhar plant the oaks?",
+   "urun": "Einhar rukimut piraka ne?",
+   "inline": "Einhar rukimut|oak piraka|plant ne|ask?",
+   "gloss": "Einhar oak-PL-ACC plant-PAST Q?"
+  },
+  {
+   "en": "Einhar's oak stands beside the way.",
+   "urun": "Einharun ruk teru sel taru.",
+   "inline": "Einharun ruk|oak teru|way sel|beside taru|stand.",
+   "gloss": "Einhar-GEN oak way BESIDE stand."
+  },
+  {
+   "en": "The woodward's old oak fell in the night.",
+   "urun": "Hunurun ruk aten semul katka.",
+   "inline": "Hunurun|woodward ruk|oak aten|old semul|night katka|fall.",
+   "gloss": "woodward-GEN oak old night-LOC fall-PAST."
+  },
+  {
+   "en": "The colliers and the masters left the wood.",
+   "urun": "Kumurim e haskim hunut droska.",
+   "inline": "Kumurim|collier e|and haskim|master hunut|wood droska|leave.",
+   "gloss": "collier-PL AND master-PL wood-ACC leave-PAST."
+  },
+  {
+   "en": "He gave Einhar the bell.",
+   "urun": "Ha Einharur dunut doka.",
+   "inline": "Ha|he Einharur dunut|bell doka|give.",
+   "gloss": "HE Einhar-ALL bell-ACC give-PAST."
+  },
+  {
+   "en": "The masters will not come.",
+   "urun": "Haskim maeshri.",
+   "inline": "Haskim|master maeshri|come.",
+   "gloss": "master-PL NEG-come-FUT."
+  },
+  {
+   "en": "We must keep the round.",
+   "urun": "No girut vaha tel.",
+   "inline": "No|we girut|round vaha|keep tel|must.",
+   "gloss": "WE round-ACC keep MUST."
+  },
+  {
+   "en": "If the hall opens, ring the bells.",
+   "urun": "Si bara pera dunimut duno.",
+   "inline": "Si|if bara|hall pera|open dunimut|bell duno|ring.",
+   "gloss": "IF hall open bell-PL-ACC ring-IMP."
+  },
+  {
+   "en": "Keep safe, daddy.",
+   "urun": "Onrot vahayo ummak.",
+   "inline": "Onrot|safe vahayo|keep ummak|daddy.",
+   "gloss": "safe-ACC keep-IMP daddy."
+  },
+  {
+   "en": "Daddy, keep safe.",
+   "urun": "Onrot vahayo ummak.",
+   "inline": "Onrot|safe vahayo|keep ummak|daddy.",
+   "gloss": "safe-ACC keep-IMP daddy."
+  },
+  {
+   "en": "The frames of the bells were cut from oak.",
+   "urun": "Dunimun borim rukuk kesash eka.",
+   "inline": "Dunimun|bell borim|frame rukuk|oak kesash|cut eka|was.",
+   "gloss": "bell-PL-GEN frame-PL oak-ABL cut-PTCP BE-PAST."
+  },
+  {
+   "en": "The taller oak is the oldest.",
+   "urun": "Ruk haluyosh atenast.",
+   "inline": "Ruk|oak haluyosh|tall atenast|old.",
+   "gloss": "oak tall-CMP old-SUP."
+  },
+  {
+   "en": "The hearth was not cold.",
+   "urun": "Ost sik maeka.",
+   "inline": "Ost|hearth sik|cold maeka|not.",
+   "gloss": "hearth cold NEG-BE-PAST."
+  },
+  {
+   "en": "They went slowly up the road.",
+   "urun": "He lentayum teru hal yaka.",
+   "inline": "He|they lentayum|slow teru|road hal|up yaka|go.",
+   "gloss": "THEY slow-ADV road UP go-PAST."
+  },
+  {
+   "en": "The order hoped to open the hall.",
+   "urun": "Tam barat perayan anika.",
+   "inline": "Tam|order barat|hall perayan|open anika|hope.",
+   "gloss": "order hall-ACC open-GER hope-PAST."
+  },
+  {
+   "en": "The lanterns burned brightly.",
+   "urun": "Tahayim larpalum kurka.",
+   "inline": "Tahayim|lantern larpalum|bright kurka|burn.",
+   "gloss": "lantern-PL bright-ADV burn-PAST."
+  },
+  {
+   "en": "Two hundred and forty-four oaks stand in the wood.",
+   "urun": "Mogdusgurkav ruk hunul taru.",
+   "inline": "Mogdusgurkav|two_hundred_forty_four ruk|oak hunul|wood taru|stand.",
+   "gloss": "244 oak wood-LOC stand."
+  },
+  {
+   "en": "Two dozen rods; three score bells.",
+   "urun": "Taigur wik; Masgur dun.",
+   "inline": "Taigur|two_dozen wik|rod; Masgur|three_score dun|bell.",
+   "gloss": "24 rod; 60 bell."
+  },
+  {
+   "en": "The Sunken Foundry sank in the Starfall.",
+   "urun": "Dunla Hosash Silkatul hosyaka.",
+   "inline": "Dunla_Hosash|Sunken_Foundry Silkatul|Starfall hosyaka|sink.",
+   "gloss": "Dunla Hosash Silkat-LOC sink-PAST."
+  },
+  {
+   "en": "Here stood the Wake Hall of the order.",
+   "urun": "Ikla Tamun Ishbara taruka.",
+   "inline": "Ikla|here Tamun|order Ishbara|Wake_Hall taruka|stand.",
+   "gloss": "here Tam-GEN Ishbara stand-PAST."
+  },
+  {
+   "en": "There is a grave under the oak.",
+   "urun": "Ruk hos morla.",
+   "inline": "Ruk|oak hos|under morla|grave.",
+   "gloss": "oak UNDER grave."
+  },
+  {
+   "en": "The second cant was cut in year 44.",
+   "urun": "Dalo taita ringurdusta yenul kesash eka.",
+   "inline": "Dalo|cant taita|second ringurdusta|44 yenul|year kesash|cut eka|was.",
+   "gloss": "cant 2-ORD 44-ORD year-LOC cut-PTCP BE-PAST."
+  },
+  {
+   "en": "0 oaks.",
+   "urun": "Nul ruk.",
+   "inline": "Nul|0 ruk|oak.",
+   "gloss": "0 oak."
+  },
+  {
+   "en": "1 oaks.",
+   "urun": "Un ruk.",
+   "inline": "Un|1 ruk|oak.",
+   "gloss": "1 oak."
+  },
+  {
+   "en": "11 oaks.",
+   "urun": "Lom ruk.",
+   "inline": "Lom|11 ruk|oak.",
+   "gloss": "11 oak."
+  },
+  {
+   "en": "12 oaks.",
+   "urun": "Gur ruk.",
+   "inline": "Gur|12 ruk|oak.",
+   "gloss": "12 oak."
+  },
+  {
+   "en": "13 oaks.",
+   "urun": "Gurun ruk.",
+   "inline": "Gurun|13 ruk|oak.",
+   "gloss": "13 oak."
+  },
+  {
+   "en": "59 oaks.",
+   "urun": "Kavgurlom ruk.",
+   "inline": "Kavgurlom|59 ruk|oak.",
+   "gloss": "59 oak."
+  },
+  {
+   "en": "60 oaks.",
+   "urun": "Masgur ruk.",
+   "inline": "Masgur|60 ruk|oak.",
+   "gloss": "60 oak."
+  },
+  {
+   "en": "143 oaks.",
+   "urun": "Lomgurlom ruk.",
+   "inline": "Lomgurlom|143 ruk|oak.",
+   "gloss": "143 oak."
+  },
+  {
+   "en": "144 oaks.",
+   "urun": "Mog ruk.",
+   "inline": "Mog|144 ruk|oak.",
+   "gloss": "144 oak."
+  },
+  {
+   "en": "145 oaks.",
+   "urun": "Mogun ruk.",
+   "inline": "Mogun|145 ruk|oak.",
+   "gloss": "145 oak."
+  },
+  {
+   "en": "200 oaks.",
+   "urun": "Mogkavgurdus ruk.",
+   "inline": "Mogkavgurdus|200 ruk|oak.",
+   "gloss": "200 oak."
+  },
+  {
+   "en": "1728 oaks.",
+   "urun": "Gurmog ruk.",
+   "inline": "Gurmog|1728 ruk|oak.",
+   "gloss": "1728 oak."
+  },
+  {
+   "en": "20735 oaks.",
+   "urun": "Lomgurlommoglomgurlom ruk.",
+   "inline": "Lomgurlommoglomgurlom|20735 ruk|oak.",
+   "gloss": "20735 oak."
+  },
+  {
+   "en": "20736 oaks.",
+   "urun": "Unmogmog ruk.",
+   "inline": "Unmogmog|20736 ruk|oak.",
+   "gloss": "20736 oak."
+  },
+  {
+   "en": "50000 oaks.",
+   "urun": "Taimogmogkavgurlommogtaigurdus ruk.",
+   "inline": "Taimogmogkavgurlommogtaigurdus|50000 ruk|oak.",
+   "gloss": "50000 oak."
+  },
+  {
+   "en": "Einhar wrote the names of the road.",
+   "proper": [],
+   "urun": "Einhar terun shayimut rekka.",
+   "inline": "Einhar terun|road shayimut|name rekka|write.",
+   "gloss": "Einhar road-GEN name-PL-ACC write-PAST."
+  },
+  {
+   "en": "Bellmere Watch was burned 12 years before the Starfall.",
+   "proper": [
+    "Bellmere Watch"
+   ],
+   "urun": "Bellmere Watch Silkat tor gur yenul kurash eka.",
+   "inline": "Bellmere_Watch Silkat|Starfall tor|before gur|12 yenul|year kurash|burn eka|was.",
+   "gloss": "Bellmere Watch Silkat BEFORE 12 year-LOC burn-PTCP BE-PAST."
+  },
+  {
+   "en": "Ashmere was left 4 years before the Starfall.",
+   "proper": [
+    "Ashmere"
+   ],
+   "urun": "Ashmere Silkat tor kav yenul drosash eka.",
+   "inline": "Ashmere Silkat|Starfall tor|before kav|4 yenul|year drosash|leave eka|was.",
+   "gloss": "Ashmere Silkat BEFORE 4 year-LOC leave-PTCP BE-PAST."
+  },
+  {
+   "en": "the crypt of House Vell was taken by a beast 1 year before the Starfall.",
+   "proper": [
+    "the crypt of House Vell"
+   ],
+   "urun": "The crypt of House Vell rerakus Silkat tor un yenul kapash eka.",
+   "inline": "The_crypt_of_House_Vell rerakus|beast Silkat|Starfall tor|before un|1 yenul|year kapash|take eka|was.",
+   "gloss": "the crypt of House Vell beast-INS Silkat BEFORE 1 year-LOC take-PTCP BE-PAST."
+  },
+  {
+   "en": "The beast of the Hollow Bell's Deep was killed 30 years before the Starfall.",
+   "proper": [
+    "the Hollow Bell's Deep"
+   ],
+   "urun": "The Hollow Bell's Deepun rerak Silkat tor taigursef yenul mordoyash eka.",
+   "inline": "The_Hollow_Bell's_Deepun rerak|beast Silkat|Starfall tor|before taigursef|30 yenul|year mordoyash|kill eka|was.",
+   "gloss": "the Hollow Bell's Deep-GEN beast Silkat BEFORE 30 year-LOC kill-PTCP BE-PAST."
+  },
+  {
+   "en": "Thornwick Hall was burned.",
+   "proper": [
+    "Thornwick Hall"
+   ],
+   "urun": "Thornwick Hall kurash eka.",
+   "inline": "Thornwick_Hall kurash|burn eka|was.",
+   "gloss": "Thornwick Hall burn-PTCP BE-PAST."
+  },
+  {
+   "en": "The Foundry stands.",
+   "proper": [
+    "The Foundry"
+   ],
+   "urun": "The Foundry taru.",
+   "inline": "The_Foundry taru|stand.",
+   "gloss": "The Foundry stand."
+  },
+  {
+   "en": "Marlow (the old town) stands.",
+   "proper": [
+    "Marlow (the old town)"
+   ],
+   "urun": "Marlow ru yargu ru aten taru.",
+   "inline": "Marlow ru yargu|town ru aten|old taru|stand.",
+   "gloss": "Marlow ru town ru old stand."
+  },
+  {
+   "en": "Remember them.",
+   "proper": [],
+   "urun": "Het orno.",
+   "inline": "Het|them orno|remember.",
+   "gloss": "THEM-ACC remember-IMP."
+  }
+ ],
+ "numbers": [
+  [
+   0,
+   "nul",
+   "nulta"
+  ],
+  [
+   1,
+   "un",
+   "unta"
+  ],
+  [
+   2,
+   "tai",
+   "taita"
+  ],
+  [
+   3,
+   "rin",
+   "rinta"
+  ],
+  [
+   4,
+   "kav",
+   "kavta"
+  ],
+  [
+   5,
+   "mas",
+   "masta"
+  ],
+  [
+   6,
+   "sef",
+   "sefta"
+  ],
+  [
+   7,
+   "ol",
+   "olta"
+  ],
+  [
+   8,
+   "dus",
+   "dusta"
+  ],
+  [
+   9,
+   "nev",
+   "nevta"
+  ],
+  [
+   10,
+   "pel",
+   "pelta"
+  ],
+  [
+   11,
+   "lom",
+   "lomta"
+  ],
+  [
+   12,
+   "gur",
+   "gurta"
+  ],
+  [
+   13,
+   "gurun",
+   "gurunta"
+  ],
+  [
+   14,
+   "gurtai",
+   "gurtaita"
+  ],
+  [
+   15,
+   "gurrin",
+   "gurrinta"
+  ],
+  [
+   16,
+   "gurkav",
+   "gurkavta"
+  ],
+  [
+   17,
+   "gurmas",
+   "gurmasta"
+  ],
+  [
+   18,
+   "gursef",
+   "gursefta"
+  ],
+  [
+   19,
+   "gurol",
+   "gurolta"
+  ],
+  [
+   20,
+   "gurdus",
+   "gurdusta"
+  ],
+  [
+   21,
+   "gurnev",
+   "gurnevta"
+  ],
+  [
+   22,
+   "gurpel",
+   "gurpelta"
+  ],
+  [
+   23,
+   "gurlom",
+   "gurlomta"
+  ],
+  [
+   24,
+   "taigur",
+   "taigurta"
+  ],
+  [
+   25,
+   "taigurun",
+   "taigurunta"
+  ],
+  [
+   26,
+   "taigurtai",
+   "taigurtaita"
+  ],
+  [
+   27,
+   "taigurrin",
+   "taigurrinta"
+  ],
+  [
+   28,
+   "taigurkav",
+   "taigurkavta"
+  ],
+  [
+   29,
+   "taigurmas",
+   "taigurmasta"
+  ],
+  [
+   30,
+   "taigursef",
+   "taigursefta"
+  ],
+  [
+   31,
+   "taigurol",
+   "taigurolta"
+  ],
+  [
+   32,
+   "taigurdus",
+   "taigurdusta"
+  ],
+  [
+   33,
+   "taigurnev",
+   "taigurnevta"
+  ],
+  [
+   34,
+   "taigurpel",
+   "taigurpelta"
+  ],
+  [
+   35,
+   "taigurlom",
+   "taigurlomta"
+  ],
+  [
+   36,
+   "ringur",
+   "ringurta"
+  ],
+  [
+   37,
+   "ringurun",
+   "ringurunta"
+  ],
+  [
+   38,
+   "ringurtai",
+   "ringurtaita"
+  ],
+  [
+   39,
+   "ringurrin",
+   "ringurrinta"
+  ],
+  [
+   40,
+   "ringurkav",
+   "ringurkavta"
+  ],
+  [
+   41,
+   "ringurmas",
+   "ringurmasta"
+  ],
+  [
+   42,
+   "ringursef",
+   "ringursefta"
+  ],
+  [
+   43,
+   "ringurol",
+   "ringurolta"
+  ],
+  [
+   44,
+   "ringurdus",
+   "ringurdusta"
+  ],
+  [
+   45,
+   "ringurnev",
+   "ringurnevta"
+  ],
+  [
+   46,
+   "ringurpel",
+   "ringurpelta"
+  ],
+  [
+   47,
+   "ringurlom",
+   "ringurlomta"
+  ],
+  [
+   48,
+   "kavgur",
+   "kavgurta"
+  ],
+  [
+   49,
+   "kavgurun",
+   "kavgurunta"
+  ],
+  [
+   50,
+   "kavgurtai",
+   "kavgurtaita"
+  ],
+  [
+   51,
+   "kavgurrin",
+   "kavgurrinta"
+  ],
+  [
+   52,
+   "kavgurkav",
+   "kavgurkavta"
+  ],
+  [
+   53,
+   "kavgurmas",
+   "kavgurmasta"
+  ],
+  [
+   54,
+   "kavgursef",
+   "kavgursefta"
+  ],
+  [
+   55,
+   "kavgurol",
+   "kavgurolta"
+  ],
+  [
+   56,
+   "kavgurdus",
+   "kavgurdusta"
+  ],
+  [
+   57,
+   "kavgurnev",
+   "kavgurnevta"
+  ],
+  [
+   58,
+   "kavgurpel",
+   "kavgurpelta"
+  ],
+  [
+   59,
+   "kavgurlom",
+   "kavgurlomta"
+  ],
+  [
+   60,
+   "masgur",
+   "masgurta"
+  ],
+  [
+   61,
+   "masgurun",
+   "masgurunta"
+  ],
+  [
+   62,
+   "masgurtai",
+   "masgurtaita"
+  ],
+  [
+   63,
+   "masgurrin",
+   "masgurrinta"
+  ],
+  [
+   64,
+   "masgurkav",
+   "masgurkavta"
+  ],
+  [
+   65,
+   "masgurmas",
+   "masgurmasta"
+  ],
+  [
+   66,
+   "masgursef",
+   "masgursefta"
+  ],
+  [
+   67,
+   "masgurol",
+   "masgurolta"
+  ],
+  [
+   68,
+   "masgurdus",
+   "masgurdusta"
+  ],
+  [
+   69,
+   "masgurnev",
+   "masgurnevta"
+  ],
+  [
+   70,
+   "masgurpel",
+   "masgurpelta"
+  ],
+  [
+   71,
+   "masgurlom",
+   "masgurlomta"
+  ],
+  [
+   72,
+   "sefgur",
+   "sefgurta"
+  ],
+  [
+   73,
+   "sefgurun",
+   "sefgurunta"
+  ],
+  [
+   74,
+   "sefgurtai",
+   "sefgurtaita"
+  ],
+  [
+   75,
+   "sefgurrin",
+   "sefgurrinta"
+  ],
+  [
+   76,
+   "sefgurkav",
+   "sefgurkavta"
+  ],
+  [
+   77,
+   "sefgurmas",
+   "sefgurmasta"
+  ],
+  [
+   78,
+   "sefgursef",
+   "sefgursefta"
+  ],
+  [
+   79,
+   "sefgurol",
+   "sefgurolta"
+  ],
+  [
+   80,
+   "sefgurdus",
+   "sefgurdusta"
+  ],
+  [
+   81,
+   "sefgurnev",
+   "sefgurnevta"
+  ],
+  [
+   82,
+   "sefgurpel",
+   "sefgurpelta"
+  ],
+  [
+   83,
+   "sefgurlom",
+   "sefgurlomta"
+  ],
+  [
+   84,
+   "olgur",
+   "olgurta"
+  ],
+  [
+   85,
+   "olgurun",
+   "olgurunta"
+  ],
+  [
+   86,
+   "olgurtai",
+   "olgurtaita"
+  ],
+  [
+   87,
+   "olgurrin",
+   "olgurrinta"
+  ],
+  [
+   88,
+   "olgurkav",
+   "olgurkavta"
+  ],
+  [
+   89,
+   "olgurmas",
+   "olgurmasta"
+  ],
+  [
+   90,
+   "olgursef",
+   "olgursefta"
+  ],
+  [
+   91,
+   "olgurol",
+   "olgurolta"
+  ],
+  [
+   92,
+   "olgurdus",
+   "olgurdusta"
+  ],
+  [
+   93,
+   "olgurnev",
+   "olgurnevta"
+  ],
+  [
+   94,
+   "olgurpel",
+   "olgurpelta"
+  ],
+  [
+   95,
+   "olgurlom",
+   "olgurlomta"
+  ],
+  [
+   96,
+   "dusgur",
+   "dusgurta"
+  ],
+  [
+   97,
+   "dusgurun",
+   "dusgurunta"
+  ],
+  [
+   98,
+   "dusgurtai",
+   "dusgurtaita"
+  ],
+  [
+   99,
+   "dusgurrin",
+   "dusgurrinta"
+  ],
+  [
+   100,
+   "dusgurkav",
+   "dusgurkavta"
+  ],
+  [
+   101,
+   "dusgurmas",
+   "dusgurmasta"
+  ],
+  [
+   102,
+   "dusgursef",
+   "dusgursefta"
+  ],
+  [
+   103,
+   "dusgurol",
+   "dusgurolta"
+  ],
+  [
+   104,
+   "dusgurdus",
+   "dusgurdusta"
+  ],
+  [
+   105,
+   "dusgurnev",
+   "dusgurnevta"
+  ],
+  [
+   106,
+   "dusgurpel",
+   "dusgurpelta"
+  ],
+  [
+   107,
+   "dusgurlom",
+   "dusgurlomta"
+  ],
+  [
+   108,
+   "nevgur",
+   "nevgurta"
+  ],
+  [
+   109,
+   "nevgurun",
+   "nevgurunta"
+  ],
+  [
+   110,
+   "nevgurtai",
+   "nevgurtaita"
+  ],
+  [
+   111,
+   "nevgurrin",
+   "nevgurrinta"
+  ],
+  [
+   112,
+   "nevgurkav",
+   "nevgurkavta"
+  ],
+  [
+   113,
+   "nevgurmas",
+   "nevgurmasta"
+  ],
+  [
+   114,
+   "nevgursef",
+   "nevgursefta"
+  ],
+  [
+   115,
+   "nevgurol",
+   "nevgurolta"
+  ],
+  [
+   116,
+   "nevgurdus",
+   "nevgurdusta"
+  ],
+  [
+   117,
+   "nevgurnev",
+   "nevgurnevta"
+  ],
+  [
+   118,
+   "nevgurpel",
+   "nevgurpelta"
+  ],
+  [
+   119,
+   "nevgurlom",
+   "nevgurlomta"
+  ],
+  [
+   120,
+   "pelgur",
+   "pelgurta"
+  ],
+  [
+   121,
+   "pelgurun",
+   "pelgurunta"
+  ],
+  [
+   122,
+   "pelgurtai",
+   "pelgurtaita"
+  ],
+  [
+   123,
+   "pelgurrin",
+   "pelgurrinta"
+  ],
+  [
+   124,
+   "pelgurkav",
+   "pelgurkavta"
+  ],
+  [
+   125,
+   "pelgurmas",
+   "pelgurmasta"
+  ],
+  [
+   126,
+   "pelgursef",
+   "pelgursefta"
+  ],
+  [
+   127,
+   "pelgurol",
+   "pelgurolta"
+  ],
+  [
+   128,
+   "pelgurdus",
+   "pelgurdusta"
+  ],
+  [
+   129,
+   "pelgurnev",
+   "pelgurnevta"
+  ],
+  [
+   130,
+   "pelgurpel",
+   "pelgurpelta"
+  ],
+  [
+   131,
+   "pelgurlom",
+   "pelgurlomta"
+  ],
+  [
+   132,
+   "lomgur",
+   "lomgurta"
+  ],
+  [
+   133,
+   "lomgurun",
+   "lomgurunta"
+  ],
+  [
+   134,
+   "lomgurtai",
+   "lomgurtaita"
+  ],
+  [
+   135,
+   "lomgurrin",
+   "lomgurrinta"
+  ],
+  [
+   136,
+   "lomgurkav",
+   "lomgurkavta"
+  ],
+  [
+   137,
+   "lomgurmas",
+   "lomgurmasta"
+  ],
+  [
+   138,
+   "lomgursef",
+   "lomgursefta"
+  ],
+  [
+   139,
+   "lomgurol",
+   "lomgurolta"
+  ],
+  [
+   140,
+   "lomgurdus",
+   "lomgurdusta"
+  ],
+  [
+   141,
+   "lomgurnev",
+   "lomgurnevta"
+  ],
+  [
+   142,
+   "lomgurpel",
+   "lomgurpelta"
+  ],
+  [
+   143,
+   "lomgurlom",
+   "lomgurlomta"
+  ],
+  [
+   144,
+   "mog",
+   "mogta"
+  ],
+  [
+   145,
+   "mogun",
+   "mogunta"
+  ],
+  [
+   146,
+   "mogtai",
+   "mogtaita"
+  ],
+  [
+   147,
+   "mogrin",
+   "mogrinta"
+  ],
+  [
+   148,
+   "mogkav",
+   "mogkavta"
+  ],
+  [
+   149,
+   "mogmas",
+   "mogmasta"
+  ],
+  [
+   200,
+   "mogkavgurdus",
+   "mogkavgurdusta"
+  ],
+  [
+   288,
+   "taimog",
+   "taimogta"
+  ],
+  [
+   1000,
+   "sefmoglomgurkav",
+   "sefmoglomgurkavta"
+  ],
+  [
+   1728,
+   "gurmog",
+   "gurmogta"
+  ],
+  [
+   20735,
+   "lomgurlommoglomgurlom",
+   "lomgurlommoglomgurlomta"
+  ],
+  [
+   20736,
+   "unmogmog",
+   "unmogmogta"
+  ],
+  [
+   20737,
+   "unmogmogun",
+   "unmogmogunta"
+  ],
+  [
+   99999,
+   "kavmogmognevgurpelmogmasgurrin",
+   "kavmogmognevgurpelmogmasgurrinta"
+  ]
+ ],
+ "coined": [
+  [
+   "lantern",
+   "taha"
+  ],
+  [
+   "ox",
+   "ham"
+  ],
+  [
+   "Greymantle",
+   "rankukros"
+  ],
+  [
+   "wheelbarrow",
+   "melukun"
+  ],
+  [
+   "sky",
+   "mik"
+  ],
+  [
+   "threshold",
+   "hubulkim"
+  ]
+ ]
+}

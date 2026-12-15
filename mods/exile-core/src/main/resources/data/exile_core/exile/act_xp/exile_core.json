@@ -31,5 +31,6 @@
   "exile_core:factory_port": { "skill": "engineering", "xp": 2 },
   "exile_core:factory_enter": { "skill": "engineering", "xp": 40 },
   "exile_core:field_watered": { "skill": "hydrology", "xp": 2 },
-  "exile_core:trade": { "skill": "trade", "xp": 2, "per_level": 2 }
+  "exile_core:trade": { "skill": "trade", "xp": 2, "per_level": 2 },
+  "exile_core:shard_cut": {"skill": "arcana", "xp": 8, "_why": "a focus crystal knapped from a doped Starglass or Shardglass shard (the shard bath, #1123; exile-tinkers act0/knapping/KnapSurfaceBlockEntity). The soak itself pays Chemistry as a lab recipe: one skill per step (#99)"}
 }

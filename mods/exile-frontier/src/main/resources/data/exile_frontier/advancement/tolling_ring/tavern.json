@@ -1,8 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
   "parent": "exile_frontier:tolling_ring/root",
   "display": {
     "icon": {
-      "id": "minecraft:barrel"
+      "id": "exile_core:oak_barrel"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.tavern"

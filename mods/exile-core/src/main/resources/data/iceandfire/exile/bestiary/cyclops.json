@@ -2,6 +2,10 @@
   "entity": "iceandfire:cyclops",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    9
+  ],
   "habitat": [
     "iceandfire:cyclops_cave",
     "#iceandfire:entity_gen/wandering_cyclops"

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.assembly.ToolGrade;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.forging.Profile;
 import com.cybersicilian.exile.rules.forging.Temper;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.modifier.TinkersModifiers;
@@ -26,7 +27,8 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * ({@code exile_tinkers:quality_<grade>}; Plain adds none; a Masterwork also gets a socket), the first forged steel
  * part's temper another ({@code exile_tinkers:temper_<colour>}), and a loose or askew fit a third that only shows on
  * the tool ({@code exile_tinkers:fit_loose}, {@code fit_askew}), and the first folded part's trait a fourth
- * ({@code exile_tinkers:fold_<id>}, {@link Folds}). The modifiers are data
+ * ({@code exile_tinkers:fold_<id>}, {@link Folds}), and the first shaped part's profile a fifth, the tool's lean
+ * ({@code exile_tinkers:profile_<id>}, {@link Profile}, #2912). The modifiers are data
  * ({@code tinkering/modifiers/}): stat multipliers, and extra modifier slots for the better grades, which is how
  * quality reaches the Apotheosis bridge's slots. Each also draws on the tool ({@code tinkering/modifiers.json} in the
  * assets), so the grade can be seen.
@@ -118,6 +120,7 @@ public final class ForgedTools {
         }
         temper.ifPresent(t -> add(tool, temperModifier(t)));
         fold.ifPresent(f -> add(tool, Folds.modifier(f)));   // the first folded part's trait (#302)
+        Profile.lean(profiles(parts)).ifPresent(p -> add(tool, profileModifier(p)));   // the first shaped part's lean (#2912)
         fit.flatMap(ForgedTools::fitModifier).ifPresent(look -> add(tool, look));
         return true;
     }
@@ -132,6 +135,26 @@ public final class ForgedTools {
 
     public static ModifierId qualityModifier(ForgeQuality quality) {
         return new ModifierId(ExileTinkers.id("quality_" + quality.id()));
+    }
+
+    /** One part's profile: its stamp's, or straight for a part nobody shaped. */
+    public static Profile profileOf(ItemStack part) {
+        Forged forged = part.isEmpty() ? null : part.get(Forge.FORGED.get());
+        return forged == null ? Profile.STRAIGHT : forged.shape();
+    }
+
+    /** The profile of each part laid in, in part order; null for a slot laid empty. */
+    public static List<Profile> profiles(List<ItemStack> parts) {
+        List<Profile> out = new ArrayList<>();
+        for (ItemStack part : parts) {
+            out.add(part.isEmpty() ? null : profileOf(part));
+        }
+        return out;
+    }
+
+    /** The lean a profile gives the tool, {@code exile_tinkers:profile_<id>}. */
+    public static ModifierId profileModifier(Profile profile) {
+        return new ModifierId(ExileTinkers.id("profile_" + profile.id()));
     }
 
     public static ModifierId temperModifier(Temper temper) {

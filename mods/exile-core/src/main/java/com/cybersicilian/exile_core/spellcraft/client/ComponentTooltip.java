@@ -30,12 +30,25 @@ public final class ComponentTooltip {
     }
 
     private static void onTooltip(ItemTooltipEvent event) {
+        pages(event);
         Set<School> schools = Spellcraft.body().focusSchools(event.getItemStack());
         List<Component> lines = event.getToolTip();
         if (schools.isEmpty() || lines.isEmpty()) return;
         for (School s : School.values()) {
             if (!schools.contains(s)) continue;
             lines.add(Math.min(1, lines.size()), words(s));
+        }
+    }
+
+    /** A tome's card pages (#735): each card set on a page, by its page's number, under the tome's own lines. */
+    private static void pages(ItemTooltipEvent event) {
+        ItemStack tome = event.getItemStack();
+        if (!com.cybersicilian.exile_core.spellcraft.deck.Tomes.hasPages(tome)) return;
+        List<ItemStack> cards = com.cybersicilian.exile_core.spellcraft.deck.Tomes.pages(tome);
+        for (int place = 0; place < cards.size(); place++) {
+            if (cards.get(place).isEmpty()) continue;
+            event.getToolTip().add(Component.translatable("exile_core.spellcraft.tome_page", place + 1,
+                    cards.get(place).getHoverName()).withStyle(ChatFormatting.GRAY));
         }
     }
 

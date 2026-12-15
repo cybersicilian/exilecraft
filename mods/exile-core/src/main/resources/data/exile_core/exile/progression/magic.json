@@ -205,6 +205,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:focus_lens",
+      "act": 2,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
       "id": "guideme:guide",
       "act": 0,
       "change": "hide"
@@ -2648,8 +2656,8 @@
     },
     {
       "id": "irons_spellbooks:pocket_dimension_portal_frame",
-      "act": 8,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:poisonward_ring",

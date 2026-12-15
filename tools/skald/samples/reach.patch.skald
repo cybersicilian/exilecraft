@@ -1,0 +1,5 @@
+patch exile.heirlooms 1.* for realm reach
+  set lost_heirloom/setup/letter/key story.recovery.setup_reach
+  set lost_heirloom/tone tender,eerie
+  set bad_harvest/limit 1/season
+  disable taken_heirloom/ransom/gain.2

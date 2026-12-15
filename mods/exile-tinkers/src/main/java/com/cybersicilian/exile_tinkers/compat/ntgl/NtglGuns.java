@@ -188,6 +188,8 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
     public void built(ItemStack gun, GunBuild build, HolderLookup.Provider registries) {
         // NTGL takes its numbers once, here: only the forms' always-on multipliers reach it (docs/gun-forms.md)
         GunStats.Scale scale = GunForm.fold(build.scale(), GunForm.changes(build.effects(), GunForm.Shot.IDLE));
+        // the gun kind's own factor from its plan (GunPlans: where it sits on its act's road)
+        double kind = com.cybersicilian.exile_tinkers.gunsmith.GunPlans.INSTANCE.damage(gun.getItem());
         CompoundTag base = ((WeaponItem) gun.getItem()).getConfig().serializeNBT(registries);
         CompoundTag override = new CompoundTag();
         CompoundTag general = base.getCompound("General");
@@ -207,7 +209,7 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         for (String key : ammo.getAllKeys()) {
             CompoundTag projectile = ammo.getCompound(key).getCompound("projectile");
             if (projectile.contains("Damage")) {
-                projectile.putFloat("Damage", (float) (projectile.getFloat("Damage") * scale.damage()));
+                projectile.putFloat("Damage", (float) (projectile.getFloat("Damage") * scale.damage() * kind));
             }
             if (projectile.contains("Speed")) {
                 projectile.putFloat("Speed", (float) (projectile.getFloat("Speed") * scale.bulletSpeed()));

@@ -1,0 +1,1 @@
+{"_doc": "Stand-in until the wire has its own sheet (#3453): a carpet-thin plate of copper.", "parent": "minecraft:block/carpet", "textures": {"wool": "minecraft:block/copper_block"}, "render_type": "minecraft:cutout"}

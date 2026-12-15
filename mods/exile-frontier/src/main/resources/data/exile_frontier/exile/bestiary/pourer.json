@@ -1,0 +1,58 @@
+{
+  "entity": "exile_frontier:pourer",
+  "kind": "monster",
+  "act": 4,
+  "acts": [
+    4,
+    5
+  ],
+  "role": "skirmisher",
+  "level": 320,
+  "habitat": [
+    "exile_frontier:sunken_foundry"
+  ],
+  "drops": "exile_frontier:entities/pourer",
+  "weaknesses": [
+    "ice",
+    "blunt"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.pourer.lore",
+  "behaviour": "exile_frontier.bestiary.pourer.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

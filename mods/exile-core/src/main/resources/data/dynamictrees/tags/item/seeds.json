@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "exile_core:ash_willow_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:aspen_seed",
       "required": false
     },
@@ -43,6 +47,10 @@
     },
     {
       "id": "exile_core:breadfruit_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:calamites_seed",
       "required": false
     },
     {
@@ -198,6 +206,10 @@
       "required": false
     },
     {
+      "id": "exile_core:lepidodendron_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:lime_seed",
       "required": false
     },
@@ -247,6 +259,10 @@
     },
     {
       "id": "exile_core:orange_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:overgrown_willow_seed",
       "required": false
     },
     {
@@ -319,6 +335,10 @@
     },
     {
       "id": "exile_core:sepia_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:sigillaria_seed",
       "required": false
     },
     {

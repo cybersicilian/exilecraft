@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `loot:tlc:*` Lost Castle chests | loot | 7 | The Lost Castle |  | datapack; rewritten by generators/bosses/fit_structure_mods.py: no vanilla gear, no XP bottles, emerald to gold coins, books unenchanted; herald pool in throne and treasure | Drops only as stated (datapack), not before Act 7. |
+| `loot:tlc:*` Lost Castle chests | loot | 7 | The Lost Castle |  | datapack; rewritten by generators/bosses/fit_structure_mods.py: no vanilla gear, no XP bottles, emeralds to beads by worth, books unenchanted; herald pool in throne and treasure | Drops only as stated (datapack), not before Act 7. |
 
 ### worldgen (1)
 

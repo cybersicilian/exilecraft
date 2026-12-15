@@ -1,7 +1,10 @@
-// exile.realm: exilecraft's vocabulary. A P0 stub with the reward words the sample uses; P1 (#1722) replaces it with
-// data checked against the Java enums (Verb, Deed.Kind, Reward, Role), tones and tenors.
-import type { FactRule, Vocabulary } from "../core/compile.ts";
+// exile.realm: exilecraft's vocabulary. The words are data, `tools/skald/vocab/exile.realm.json` (#1970), held to the
+// Java enums in libs/exile-rules by `SkaldVocabularyTest` (JUnit) and by `test/compile.test.ts`. The one thing code
+// adds is the rule for the `player.tag` gate, which reads Exile Core's dialogue-tag table.
+import type { FactRule, Vocabulary } from "../core/vocabulary.ts";
+import { readVocabulary } from "../core/vocabulary.ts";
 import dialogueTags from "../../../../mods/exile-core/src/main/resources/data/exile_core/exile/characters/dialogue_tags.json" with { type: "json" };
+import data from "../../vocab/exile.realm.json" with { type: "json" };
 
 /** Every dialogue tag a character can carry (docs/characters.md § Dialogue tags). */
 export const TAGS: ReadonlySet<string> = new Set(dialogueTags.tags.map((t) => t.id));
@@ -23,52 +26,4 @@ export const tagFact: FactRule = (fact) => {
   return null;
 };
 
-/** Quest and trigger events known to exile.realm (including delve.entered, #2391). */
-export const EVENTS: readonly string[] = ["lead", "season.turn", "delve.entered"];
-
-/** Role sources known to exile.realm (lead.* and delve.*, #2391). */
-export const ROLE_SOURCES: readonly string[] = [
-  "lead.patron", "lead.prize", "lead.place", "lead.home", "lead.site", "lead.rival",
-  "lead.beast", "lead.claim", "lead.town", "lead.figure", "lead.house",
-  "delve.site", "delve.story", "delve.scar.event", "delve.risen", "delve.hoard.lost", "dead.house.living",
-];
-
-/** Goal verbs, lowercase of libs/exile-rules Verb.java. */
-export const VERBS: readonly string[] = [
-  "reach", "talk", "recover", "deliver", "defend", "escort", "slay", "find", "read", "take",
-];
-
-/** Deed kinds, exact names of libs/exile-rules Deed.Kind (including DEAD_LAID, SITE_PLUNDERED, #2391). */
-export const DEEDS: readonly string[] = [
-  "ARTIFACT_RETURNED", "ARTIFACT_KEPT", "ARTIFACT_RANSOMED", "ARTIFACT_LAID",
-  "FIGURE_SLAIN", "FIGURE_ATONED",
-  "GRUDGE_SETTLED", "WEREGILD_PAID",
-  "TOWN_RELIEVED", "TITHE_REMITTED", "PETITION_CARRIED", "UNREST_PUT_DOWN",
-  "BETRAYER_EXPOSED", "PROOF_BURIED",
-  "CLAIM_PRESSED", "CLAIM_BACKED", "CLAIM_RENOUNCED", "CLAIM_PROVEN",
-  "SIDE_TAKEN", "PEACE_CARRIED", "PACT_OFFERED",
-  "BARGAIN_KEPT", "BARGAIN_REFUSED",
-  "BEAST_SLAIN", "DEAD_LAID", "SITE_PLUNDERED", "OATH_BROKEN",
-];
-
-/** Quest tones, lowercase of libs/exile-rules Mood.java. */
-export const TONES: readonly string[] = [
-  "grim", "wry", "tender", "eerie", "grand", "bitter", "hopeful", "farce",
-];
-
-/** Quest tenors, lowercase of libs/exile-rules Tenor.java. */
-export const TENORS: readonly string[] = [
-  "duty", "ambition", "greed", "grief", "revenge", "mercy", "debt", "truth", "belonging", "faith",
-];
-
-export const realm: Vocabulary = {
-  name: "exile.realm",
-  rewards: ["coin", "gain", "loss", "title", "heirloom"],
-  facts: { "player.tag": tagFact },
-  events: EVENTS,
-  roleSources: ROLE_SOURCES,
-  verbs: VERBS,
-  deeds: DEEDS,
-  tones: TONES,
-  tenors: TENORS,
-};
+export const realm: Vocabulary = readVocabulary(data, { tag_gate: tagFact });

@@ -381,6 +381,21 @@
     ],
     "cracks": "glass"
   },
+  "left_wing_stump": {
+    "material": "chrome",
+    "finish": [
+      "rivets",
+      "chipped"
+    ]
+  },
+  "right_wing_stump": {
+    "material": "chrome",
+    "finish": [
+      "rivets",
+      "chipped"
+    ],
+    "same": "left_wing_stump"
+  },
   "count_frame": {
     "material": "chrome",
     "finish": [

@@ -215,6 +215,14 @@ Calls made by default (Ian may overrule):
   its screen data) and lit when ready; the courier carries what its bottom face gives to the cupboards, in every mode
   but By hand. Ferments are started by hand and take the mod's own time; a keg's fluid ferment is poured by hand.
   The keg's row shows its recipe's result through `KegFermentingMixin` (`LastFerment`). `FermentGameTest`.
+- **A started keg is kept going** ([#2739](https://github.com/cybersicilian/exilecraft/issues/2739), Ian 2026-12-11,
+  "items and the keg's fluid"; written 2026-12-13, not compiled): once a keg that has fermented stands idle (goods
+  taken, any drink poured by hand), the courier lays its last recipe's item inputs back in through the top and fills
+  its base by bucket from the cupboards, the emptied bucket going back (`Ferment.refill`/`load`, `BrewinKeg`, the
+  `refill` carry in `Cellar`; the recipe is read as the keg's worker reads it, `KegBrews`, `KegWork.lack`). It only
+  begins when the cupboards hold the whole batch, so no keg is left half laid, and it never starts a keg that has not
+  fermented before. **Not built: the Vinery barrel's refill.** Its recipe's juice and bottle inputs have to be read
+  off Vinery 1.5.6's jar first (the barrel keeps no last recipe; `VineryBarrel.refill` is the place).
 
 ### The textile room, as built (#2676)
 

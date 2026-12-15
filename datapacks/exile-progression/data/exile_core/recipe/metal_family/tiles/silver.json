@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:storage_blocks/silver"
+  },
+  "result": {
+    "id": "exile_core:silver_tiles",
+    "count": 4
+  }
+}

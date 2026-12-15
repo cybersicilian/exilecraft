@@ -114,11 +114,33 @@ public record Window(UUID id, ResourceKey<Level> level, Vec3 center, Vec3 axisW,
         return center.add(TurnMath.apply(TurnMath.inverse(turn), q.subtract(farCenter)));
     }
 
-    /** The matching window in the far level, entered from the far side and leading back here. */
+    /**
+     * The matching window in the far level, entered from the far side and leading back here. A pool's way back is cut
+     * to the same cells, carried to the far end ({@link #farCells}).
+     */
     public Window reverse(UUID reverseId, boolean carries) {
         return new Window(reverseId, farLevel, farCenter, TurnMath.apply(turn, axisW).scale(-1),
-                TurnMath.apply(turn, axisH), width, height, List.of(), level, center, TurnMath.inverse(turn), "",
+                TurnMath.apply(turn, axisH), width, height, farCells(), level, center, TurnMath.inverse(turn), "",
                 onArrive, carries, Optional.of(id));
+    }
+
+    /**
+     * This window's cells as block columns at the far end: each cell's middle carried through {@link #toFar}. Every
+     * turn keeps a level face level, so a column lands on a column; but only when the far end sits on the block grid
+     * as the near end does. A far end that is off the grid cannot be cut to whole columns, so it gets none and the
+     * way back stays the bounding rectangle.
+     */
+    public List<BlockPos> farCells() {
+        List<BlockPos> out = new ArrayList<>();
+        for (BlockPos c : cells) {
+            Vec3 q = toFar(new Vec3(c.getX() + 0.5, center.y, c.getZ() + 0.5));
+            if (Math.abs(q.x - Math.floor(q.x) - 0.5) > 1.0E-6 || Math.abs(q.z - Math.floor(q.z) - 0.5) > 1.0E-6) {
+                return List.of();
+            }
+            BlockPos column = BlockPos.containing(q.x, farCenter.y, q.z);
+            if (!out.contains(column)) out.add(column);
+        }
+        return out;
     }
 
     public Window withPair(UUID other) {

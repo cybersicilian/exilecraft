@@ -54,10 +54,26 @@
       "name": "Patience",
       "nodes": [
         {
+          "id": "statue",
+          "name": "Statue",
+          "text": "stand still and birds land on you",
+          "level": 5,
+          "needs": "",
+          "how": "Stand still outdoors."
+        },
+        {
+          "id": "people_watch",
+          "name": "People Watch",
+          "text": "stand still in a town and see where each townsperson is going",
+          "level": 10,
+          "needs": "",
+          "how": "Stand still in a town for a few seconds."
+        },
+        {
           "id": "steady",
           "name": "Steady",
           "text": "standing still, sway and aim wobble stop",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: while you stand still, sway and aim wobble stop."
         },

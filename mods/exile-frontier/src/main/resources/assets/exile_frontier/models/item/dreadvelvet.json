@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in: a vanilla texture until its own 16 px sprite is drawn (docs/sprite-style.md, #3113).",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/red_dye"
+  }
+}

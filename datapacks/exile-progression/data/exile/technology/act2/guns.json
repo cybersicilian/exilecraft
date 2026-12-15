@@ -1,6 +1,8 @@
 {
   "_comment": "Act 2 guns (#1145): its 22 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
-  "prerequisites": [],
+  "prerequisites": [
+    "exile:act1/guns"
+  ],
   "ingredients": [
     {
       "item": "exile_core:shardglass_kit"

@@ -10,9 +10,9 @@ public record Feature(Kind kind, String name, String tag, int x, int z) {
     public enum Kind {
         /** A named river through the land. */
         RIVER,
-        /** A shallow crossing of a river: where towns are founded and wars are fought. */
+        /** A shallow crossing of a river: where towns are founded and wars are fought. {@code tag} is the river's name. */
         FORD,
-        /** Where two rivers meet. */
+        /** Where two rivers meet; {@code tag} is the name of the river the other joins. */
         CONFLUENCE,
         /** The low way through a range between two lands. */
         PASS,
@@ -24,7 +24,7 @@ public record Feature(Kind kind, String name, String tag, int x, int z) {
         HARBOUR,
         /** An ore body; {@code tag} is its material. */
         ORE,
-        /** A cave mouth or hollow: dens, warrens, vaults. */
+        /** A cave mouth or hollow: dens, warrens, vaults. {@code tag} is the landform, when one makes it. */
         CAVE,
         /** Standing wet ground, where fevers start. */
         MARSH,
@@ -32,10 +32,14 @@ public record Feature(Kind kind, String name, String tag, int x, int z) {
         FLOODPLAIN,
         /** A Starfall crater. */
         CRATER,
-        /** Volcanic ground. */
+        /** Volcanic ground; {@code tag} is the landform or {@code vent}. */
         VOLCANIC,
-        /** Another generator's structure start; {@code tag} is its structure id. The history adopts it. */
-        STRUCTURE
+        /** A structure start, another mod's or the pack's own; {@code tag} is its structure id. The history adopts it. */
+        STRUCTURE,
+        /** Where a river too wide to ford is crossed into a neighbouring land; {@code tag} is the river's name. */
+        BRIDGE,
+        /** A named lake. */
+        LAKE
     }
 
     public Feature {

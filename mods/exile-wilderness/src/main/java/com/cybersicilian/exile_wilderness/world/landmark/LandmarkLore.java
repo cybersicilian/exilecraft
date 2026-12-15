@@ -93,6 +93,11 @@ public final class LandmarkLore {
         return Charting.mark(item(LandmarkPages.bellKeeperLog(p.story(), draws(rnd))), p, 2);
     }
 
+    /** The Lighthouse: the keeper's log. What the light was for, what it saw fall, and the coast as the keeper knew it. */
+    public static ItemStack lighthouseLog(LandmarkPiece p, RandomSource rnd) {
+        return Charting.mark(item(LandmarkPages.lighthouseLog(p.story(), draws(rnd))), p, 3);
+    }
+
     static ItemStack book(String title, String author, List<String> pages) {
         ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
         List<Filterable<Component>> list = new ArrayList<>();

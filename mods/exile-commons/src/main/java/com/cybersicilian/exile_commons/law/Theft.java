@@ -53,6 +53,8 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * closing. Taken inside an owned room with no townsperson seeing, it trains Burglary ({@code exile_commons:burgle},
  * a level a garnet hundred), whose {@code detection_range_inside} bonus shortens how far you are seen from there.
  * Opening your own, or a container nobody owns, is nothing. Two checks a take, at opening and closing; no ticking.
+ * {@link Burglar} holds Burglary's perks and unlocks read here: who counts as a witness inside, a larder's food, and
+ * a take noticed late.
  */
 final class Theft {
     /** The Burglary act ({@code act_xp/law.json}). */
@@ -75,6 +77,7 @@ final class Theft {
         NeoForge.EVENT_BUS.addListener(Theft::onOpen);
         NeoForge.EVENT_BUS.addListener(Theft::onClose);
         NeoForge.EVENT_BUS.addListener(Theft::onBlockDrops);
+        Burglar.init();   // Burglary's Cat Burglar branch, Soft Soles, Clean Getaway; Grave Robbing's Fill It In (#1501)
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             OPENINGS.remove(e.getEntity().getUUID());
             SESSIONS.remove(e.getEntity().getUUID());
@@ -153,11 +156,16 @@ final class Theft {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         Session s = SESSIONS.remove(p.getUUID());
         if (s == null || !p.serverLevel().dimension().equals(s.dim())) return;
-        taken(p, p.serverLevel(), s, Stores.gained(contents(e.getContainer(), p), s.held()));
+        List<ItemStack> now = contents(e.getContainer(), p);
+        taken(p, p.serverLevel(), s, Stores.gained(now, s.held()), !Stores.gained(s.held(), now).isEmpty());
     }
 
-    /** {@code taken} left the container in {@code s}: mark it, report it, and train Burglary when nobody saw. */
-    private static void taken(ServerPlayer p, ServerLevel level, Session s, List<ItemStack> taken) {
+    /**
+     * {@code taken} left the container in {@code s}: mark it, report it, and train Burglary when nobody saw.
+     * {@code decoy}: something was left in it that was not there before (Burglary's Swap, {@link Burglar}).
+     */
+    private static void taken(ServerPlayer p, ServerLevel level, Session s, List<ItemStack> taken, boolean decoy) {
+        if (s.inside()) taken = Burglar.larder(p, taken);   // Make Yourself at Home: a bite from the larder is no theft
         if (taken.isEmpty()) return;
         long value = 0;
         for (ItemStack t : taken) {
@@ -169,8 +177,14 @@ final class Theft {
         Set<UUID> seen = new LinkedHashSet<>(s.seen());
         seen.addAll(seen(level, p, s.inside()));
         UUID thief = Characters.id(p);
-        Witnesses.report(level, s.pos(), Crime.of(CrimeKind.THEFT, thief, s.owner(), value), List.copyOf(seen));
-        if (s.inside() && !Witnesses.seenByTownsfolk(level.getServer(), seen, thief)) {
+        Crime crime = Crime.of(CrimeKind.THEFT, thief, s.owner(), value);
+        boolean unseen = !Witnesses.seenByTownsfolk(level.getServer(), seen, thief);
+        // Swap and Ghost: an unseen take from a room is noticed late, a day or at the next dawn.
+        long wait = s.inside() && unseen ? Burglar.unnoticedFor(level, p, decoy) : 0;
+        if (wait > 0) Burglar.later(level, s.pos(), crime, wait);
+        else Witnesses.report(level, s.pos(), crime, List.copyOf(seen));
+        Burglar.took(level, p, s.pos(), crime, unseen && wait == 0);   // Grave Robbing's Fill It In may yet cover it
+        if (s.inside() && unseen) {
             NicheActs.credit(p, BURGLE, null, LawRules.burgleLevel(value));
             ExileHints.fire(p, Law.HINT, "unseen");
         }
@@ -203,7 +217,10 @@ final class Theft {
         double radius = LawRules.THEFT_WITNESS_RADIUS
                 * (inside ? 1 - Math.min(1, ExileSkills.bonus(p, "burglary.detection_range_inside")) : 1);
         Set<UUID> out = new LinkedHashSet<>();
-        for (Entity e : ExileServices.sight().witnesses(level, p, radius)) if (!(e instanceof Player)) out.add(e.getUUID());
+        List<Entity> eyes = new ArrayList<>();
+        for (Entity e : ExileServices.sight().witnesses(level, p, radius)) if (!(e instanceof Player)) eyes.add(e);
+        if (inside) Burglar.insideWitnesses(level, p, out, eyes);   // Soft Soles and Clean Getaway thin them
+        else for (Entity e : eyes) out.add(e.getUUID());
         return out;
     }
 

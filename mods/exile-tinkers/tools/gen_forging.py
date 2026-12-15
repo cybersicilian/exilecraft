@@ -3,10 +3,15 @@
 and stone-anvil tags, the quality and temper modifiers, and the steel anvil's block assets with placeholder textures.
 
 Run from anywhere: python3 mods/exile-tinkers/tools/gen_forging.py. Edit the tables below, rerun, commit the output.
+`--profiles` writes only the profile rows, their lean modifiers and their lang (#2912): those read our own sprites,
+so they need no Tinkers jar.
 """
 import json
+import sys
 import zipfile
 from pathlib import Path
+
+from PIL import Image
 
 from tinkers_sprites import jar, rows
 
@@ -71,6 +76,29 @@ METALS = {
     # Enderite (#1073), Act 8: Exile Wilderness's outer-End metal, hot-worked at a seething blaze on the steel anvil.
     "enderite": dict(tag="c:ingots/enderite", material="exile_tinkers:enderite", work_temp=1500, anvil=2,
                      treatment="hot_work"),
+    # Chiavellite (#3002), Act 9: the Iron Harrier's key metal. It is never melted (no smeltery fluid): hot-worked at
+    # a seething blaze on the steel anvil, and pressed hot into hangar keys.
+    "chiavellite": dict(tag="c:ingots/chiavellite", material="exile_tinkers:chiavellite", work_temp=1500, anvil=2,
+                        treatment="hot_work"),
+    # Drawsteel (#3078), Act 7: the Hundredcar's drawbar steel. Never melted (no smeltery fluid): hot-worked at a
+    # seething blaze on the steel anvil.
+    "drawsteel": dict(tag="c:ingots/drawsteel", material="exile_tinkers:drawsteel", work_temp=1500, anvil=2,
+                      treatment="hot_work"),
+    # The six mod metals (#3511; Ian, 2026-12-14: "they all get tinkers materials"). Nickel is worked at a Hot fire;
+    # the rest at a seething blaze, on the steel anvil. Sky steel and iridium alloy have no #c:ingots tag of their
+    # mods' own that the pack can rely on, so INGOT_TAGS below gives them one.
+    "nickel": dict(tag="c:ingots/nickel", material="exile_tinkers:nickel", work_temp=1200, anvil=2,
+                   treatment="hot_work"),
+    "energite": dict(tag="c:ingots/energite", material="exile_tinkers:energite", work_temp=1500, anvil=2,
+                     treatment="hot_work"),
+    "sky_steel": dict(tag="c:ingots/sky_steel", material="exile_tinkers:sky_steel", work_temp=1500, anvil=2,
+                      treatment="hot_work"),
+    "prometheum": dict(tag="c:ingots/prometheum", material="exile_tinkers:prometheum", work_temp=1500, anvil=2,
+                       treatment="hot_work"),
+    "titanium": dict(tag="c:ingots/titanium", material="exile_tinkers:titanium", work_temp=1500, anvil=2,
+                     treatment="hot_work"),
+    "iridium": dict(tag="c:ingots/iridium_alloy", material="exile_tinkers:iridium", work_temp=1500, anvil=2,
+                    treatment="hot_work"),
 }
 # Materials-tab metals with no row, and why (#305).
 NO_ROW = {
@@ -79,11 +107,13 @@ NO_ROW = {
     "platinum": "Tinkers' platinum has no tool stats (catalysts and coins, not gear)",
     "netherite": "no Tinkers material in this Tinkers build; add a hot-worked row (1500 °C, steel anvil) with one",
     "duratium, engine bronze, gunmetal, drill carbide": "machine metals, not gear (material roles, #404)",
-    "nickel, energite, biosteel, prometheum": "machine metals, not gear",
+    "biosteel": "a machine metal, not gear (nickel, energite and prometheum have rows since #3511)",
 }
 # Ingot tags the pack's own metals need (Frontier makes the ingots; Tinkers tags its own).
 INGOT_TAGS = {"bellbronze": "exile_frontier:bellbronze_ingot", "scorchsteel": "exile_frontier:scorchsteel_ingot",
-              "cinderite": "exile_frontier:cinderite_ingot"}
+              "cinderite": "exile_frontier:cinderite_ingot", "chiavellite": "exile_frontier:chiavellite_ingot",
+              "drawsteel": "exile_frontier:drawsteel_ingot",
+              "sky_steel": "megacells:sky_steel_ingot", "iridium_alloy": "celestech:iridium_alloy"}
 
 # The part wheel: result, ingots in, the root (sprite pixel [x, y] where the lump is laid and drawn out from: a
 # head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409);
@@ -107,6 +137,29 @@ PARTS = [
     ("maille", 2, [7, 8], 150),
     # No boots plating yet: its two boots don't touch, so one lump can't be drawn into both (DrawGrid has one root).
 ]
+# Profiles (#2912): a blade or a plate drawn out to another outline. Each is a part-wheel row of its own, right after
+# the straight part it shapes, with the same ingots: (part, sprite set, ingots, the straight row's order). The outline
+# is the profile's own sprite (textures/item/tool/parts/profile/<set>_<profile>.png, docs/sprite-style.md), and the
+# root is where the lump is laid on it. The straight part is the plain row above: a part with no stamp is straight.
+PROFILED = [
+    ("small_blade", "blade", 2, 40),
+    ("broad_blade", "blade", 4, 80),
+    ("large_plate", "plate", 4, 90),
+]
+PROFILE_ROOTS = {
+    "blade": {"curved": [3, 12], "leaf": [3, 12], "broad": [3, 12]},   # the tang, bottom left
+    "plate": {"curved": [8, 8], "leaf": [8, 8], "broad": [8, 8]},     # the centre
+}
+# Profile leans: {stat: multiplier}, name, flavour, description. Straight has none.
+PROFILES = {
+    "curved": ({"tconstruct:attack_speed": 0.10, "tconstruct:durability": -0.05}, "Curved", "Draws as it cuts",
+               "Drawn out to a curve: 10% more attack speed, 5% less durability."),
+    "leaf": ({"tconstruct:attack_damage": 0.08, "tconstruct:attack_speed": -0.05}, "Leaf", "Weight to the point",
+             "Drawn out to a leaf: 8% more damage, 5% less attack speed."),
+    "broad": ({"tconstruct:durability": 0.15, "tconstruct:attack_speed": -0.05}, "Broad", "Metal behind the edge",
+              "Drawn out broad: 15% more durability, 5% less attack speed."),
+}
+
 # Keys of the work bar this replaced, and of the action-bar lines the cue kit replaced (#392), dropped from the lang file.
 DROPPED = ["exile_tinkers.forging.too_cold"] + [f"exile_tinkers.forging.move.{m}"
                                                  for m in ("draw", "hit", "punch", "bend", "upset")] + [
@@ -245,7 +298,65 @@ def textures() -> None:
     make("steel_anvil_top", (128, 134, 146, 255), (74, 78, 88, 255))
 
 
+def profile_rows(path: Path) -> list:
+    """A profile sprite as 16 rows of '#' and '.', top row first; it must be one piece, so one lump draws it all."""
+    img = Image.open(path).convert("RGBA")
+    if img.size != (16, 16):
+        raise SystemExit(f"{path.name}: expected a 16x16 sprite, got {img.size}")
+    px = img.load()
+    grid = ["".join("#" if px[x, y][3] > 0 else "." for x in range(16)) for y in range(16)]
+    cells = {(x, y) for y in range(16) for x in range(16) if grid[y][x] == "#"}
+    if not cells:
+        raise SystemExit(f"{path.name}: draws nothing")
+    seen, todo = set(), [next(iter(cells))]
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in seen:
+            continue
+        seen.add((x, y))
+        todo += [c for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if c in cells]
+    if seen != cells:
+        raise SystemExit(f"{path.name}: the outline is in more than one piece")
+    return grid
+
+
+def profiles() -> dict:
+    """Writes the profile rows and their lean modifiers; returns their lang keys."""
+    lang = {}
+    sprites = ASSETS / "textures" / "item" / "tool" / "parts" / "profile"
+    for part, kind, ingots, order in PROFILED:
+        for step, name in enumerate(PROFILES, start=1):
+            pattern = profile_rows(sprites / f"{kind}_{name}.png")
+            root = PROFILE_ROOTS[kind][name]
+            if pattern[root[1]][root[0]] != "#":
+                raise SystemExit(f"{part} {name}: root {root} is not on the sprite")
+            write(FORGING / "parts" / f"{part}_{name}.json", {"result": f"tconstruct:{part}", "profile": name,
+                                                              "ingots": ingots, "root": root, "order": order + step,
+                                                              "pattern": pattern})
+    for name, (boosts, title, flavor, desc) in PROFILES.items():
+        write(DATA / "tinkering" / "modifiers" / f"profile_{name}.json", modifier(boosts))
+        lang[f"modifier.exile_tinkers.profile_{name}"] = title
+        lang[f"modifier.exile_tinkers.profile_{name}.flavor"] = flavor
+        lang[f"modifier.exile_tinkers.profile_{name}.description"] = desc
+        lang[f"exile_tinkers.forging.profile.{name}"] = f"{title} profile"
+    return lang
+
+
+def write_lang(lang: dict, dropped=()) -> None:
+    lang_path = ASSETS / "lang" / "en_us.json"
+    existing = json.loads(lang_path.read_text(encoding="utf-8"))
+    existing.update(lang)
+    for key in dropped:
+        existing.pop(key, None)
+    lang_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main() -> None:
+    if "--profiles" in sys.argv[1:]:
+        lang = profiles()
+        write_lang(lang)
+        print(f"forging: {len(PROFILED) * len(PROFILES)} profile rows, {len(PROFILES)} leans, {len(lang)} lang keys")
+        return
     for name, row in METALS.items():
         write(FORGING / "metals" / f"{name}.json", row)
     with zipfile.ZipFile(jar()) as z:
@@ -315,12 +426,8 @@ def main() -> None:
                     "exile_tinkers:steel_anvil"))
     textures()
 
-    lang_path = ASSETS / "lang" / "en_us.json"
-    existing = json.loads(lang_path.read_text(encoding="utf-8"))
-    existing.update(lang)
-    for key in DROPPED:
-        existing.pop(key, None)
-    lang_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    lang.update(profiles())
+    write_lang(lang, DROPPED)
     print(f"forging: {len(METALS)} metals, {len(PARTS)} parts, {len(QUENCH)} baths, {len(lang)} lang keys")
 
 

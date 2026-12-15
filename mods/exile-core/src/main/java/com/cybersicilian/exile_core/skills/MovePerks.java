@@ -30,6 +30,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li><b>Jumping's Pounce</b>: drop onto a creature from above and it's knocked down (slowed to a crawl, weakened).</li>
  *   <li><b>Jumping's Bounce</b>: land on a creature and you spring back up off it.</li>
+ *   <li><b>Jumping's Ledge Vault and Wall Kick</b> (#3334, Ian: verbs of their own, not Agility's): a jump that meets
+ *       a ledge goes straight over its lip with no hang, and a jump that meets a wall kicks once more straight up it.
+ *       Agility keeps ParCool's vault (over low walls at a sprint) and wall jump (away from the wall).</li>
  *   <li><b>Sprinting's Barge</b>: sprint into a foe and it's shoved aside (each foe once a second).</li>
  *   <li><b>Sprinting's Kick Up Dust</b>: starting a sprint, the foes behind you lose you for a moment.</li>
  *   <li><b>Running Away's Distraction</b>: toss anything and the creatures chasing you stop to sniff at it.</li>
@@ -49,7 +52,8 @@ public final class MovePerks {
     static final float DROP = 1.5F;
     /** How far the perks reach for the creatures that chase you. */
     static final double CHASERS = 24;
-    static final String BARGED = "exile_barged", KICK_AT = "exile_wall_kick_at", GHOST_AT = "exile_ghost_step_at";
+    static final String BARGED = "exile_barged", KICK_AT = "exile_wall_kick_at", GHOST_AT = "exile_ghost_step_at",
+            KICKED_UP = "exile_wall_kick_up";
 
     private record Gait(boolean sprinting, boolean wet, float yaw) {}
 
@@ -115,7 +119,9 @@ public final class MovePerks {
             if (ExileSkills.has(p, LEDGE_VAULT) && tryLedgeVault(p)) return;
             if (ExileSkills.has(p, LEDGE_CATCH) && tryLedgeCatch(p)) return;
             if (ExileSkills.has(p, AGILITY_WALL_KICK) && tryAgilityWallKick(p)) return;
-            if (ExileSkills.has(p, WALL_KICK)) tryWallKick(p);
+            if (ExileSkills.has(p, WALL_KICK)) tryWallKickUp(p);
+        } else if (p.getPersistentData().contains(KICKED_UP)) {
+            p.getPersistentData().remove(KICKED_UP);   // back on the ground (or in water): the next jump may kick again
         }
     }
 
@@ -218,7 +224,11 @@ public final class MovePerks {
         return true;
     }
 
-    /** Ledge Vault: jump into a 1-block ledge with open headroom and pull cleanly onto it. */
+    /**
+     * Jumping's Ledge Vault (#3334): a jump that meets a ledge one block up, with room on top, carries straight over
+     * its lip in one motion, with no hang and no climb (Agility's ledge climb hangs first; its Vault hops low walls
+     * at a sprint).
+     */
     static boolean tryLedgeVault(ServerPlayer p) {
         Vec3 vel = p.getDeltaMovement();
         if (!p.horizontalCollision || vel.y < -0.15) return false;
@@ -248,7 +258,29 @@ public final class MovePerks {
         return true;
     }
 
-    /** Wall Kick: while airborne against a tall wall, crouch-kick cleanly away and upward (10-tick cooldown). */
+    /**
+     * Jumping's Wall Kick (#3334): at the top of a jump against a wall you face, one kick carries you a second jump's
+     * height straight up it. Once an airtime; crouching declines it (a crouch against a wall is Agility's kick away).
+     * It gains height and nothing else: turning away from the wall in the air is Agility's Kick Off.
+     */
+    static boolean tryWallKickUp(ServerPlayer p) {
+        Vec3 vel = p.getDeltaMovement();
+        if (!p.horizontalCollision || p.isCrouching() || vel.y > 0.08 || vel.y < -0.3
+                || p.getPersistentData().getBoolean(KICKED_UP)) return false;
+        net.minecraft.core.Direction facing = p.getDirection();
+        net.minecraft.core.BlockPos wall = p.blockPosition().relative(facing);
+        if (!p.level().getBlockState(wall).blocksMotion() || !p.level().getBlockState(wall.above()).blocksMotion()) return false;
+        if (p.level().getBlockState(p.blockPosition().above(2)).blocksMotion()) return false;   // no room over your head
+        p.getPersistentData().putBoolean(KICKED_UP, true);
+        p.setDeltaMovement(vel.x * 0.2, 0.55, vel.z * 0.2);
+        p.resetFallDistance();
+        p.hurtMarked = true;
+        p.serverLevel().sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.1, p.getZ(), 4, 0.15, 0.1, 0.15, 0.02);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 0.5F, 1.5F);
+        return true;
+    }
+
+    /** The kick away: while airborne against a tall wall, crouch-kick cleanly away and upward (10-tick cooldown). */
     static boolean tryWallKick(ServerPlayer p) {
         if (!p.horizontalCollision || !p.isCrouching()) return false;
         long now = p.level().getGameTime();

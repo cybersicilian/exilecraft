@@ -18,6 +18,10 @@
     "minecraft:mushroom_fields"
   ],
   "drops": "monsterexpansion:entities/skrythe",
+  "weaknesses": [
+    "cold",
+    "fire"
+  ],
   "lore": "exile_bestiary.account.monsterexpansion.skrythe",
   "behaviour": "exile_core.bestiary.monsterexpansion.skrythe.behaviour"
 }

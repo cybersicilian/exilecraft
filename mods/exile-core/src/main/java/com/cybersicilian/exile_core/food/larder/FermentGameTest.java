@@ -25,7 +25,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 /**
  * Kegs and barrels on the cellar (#2731). A Vinery barrel with a finished wine in its output is a lit row on the
  * larder's board, and the courier carries the wine to the chest; an idle Brewin' and Chewin' keg is known to the
- * cellar, is no cupboard, and makes no row. Each test passes (skips) without its mod ({@code -PwithLetsDo} puts Vinery
+ * cellar, is no cupboard, makes no row, and, never started, is not filled from the chest (#2739). Each test passes (skips) without its mod ({@code -PwithLetsDo} puts Vinery
  * on the GameTest runtime).
  */
 @GameTestHolder(ExileCore.MODID)
@@ -84,6 +84,33 @@ public final class FermentGameTest {
         helper.assertTrue(Cellar.cupboards(level, larder.getBlockPos()).stream().noneMatch(b -> b.at().equals(keg.getBlockPos())),
                 "the keg was taken for a cupboard");
         helper.assertTrue(new CellarPanel(larder).jobs().isEmpty(), "an idle keg makes no row");
+        helper.succeed();
+    }
+
+    /**
+     * The courier keeps a started keg going (#2739) but never starts one: a keg with no last batch asks for nothing,
+     * and a chest full of brewing goods beside it is left alone.
+     */
+    @GameTest(template = "empty")
+    public static void aKegNeverStartedIsNotFilled(GameTestHelper helper) {
+        LarderBlockEntity larder = setUp(helper, "brewinandchewin:keg");
+        if (larder == null) {
+            helper.succeed();
+            return;
+        }
+        ServerLevel level = helper.getLevel();
+        BlockEntity keg = helper.getBlockEntity(VESSEL);
+        helper.assertTrue(keg != null && Ferment.of(keg).isPresent(), "the cellar doesn't know the keg");
+        helper.assertTrue(Ferment.of(keg).get().refill(level, keg).isEmpty(), "a keg never started asks for a refill");
+        IItemHandler chest = level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(CHEST), null);
+        helper.assertTrue(chest != null, "the chest has no item handler");
+        chest.insertItem(0, new ItemStack(Items.WATER_BUCKET), false);
+        chest.insertItem(1, new ItemStack(Items.WHEAT, 16), false);
+        chest.insertItem(2, new ItemStack(Items.SUGAR, 16), false);
+        CompoundTag data = new CellarPanel(larder).data();
+        for (int i = 0; i < MAX_TICKS; i++) Cellar.tick(level, larder, data, Cellar.Mode.BOTH);
+        helper.assertTrue(chest.getStackInSlot(0).is(Items.WATER_BUCKET) && chest.getStackInSlot(1).getCount() == 16
+                && chest.getStackInSlot(2).getCount() == 16, "the courier took brewing goods for a keg nobody started");
         helper.succeed();
     }
 

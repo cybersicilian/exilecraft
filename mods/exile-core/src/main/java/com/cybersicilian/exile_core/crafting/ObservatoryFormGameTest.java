@@ -45,16 +45,25 @@ public final class ObservatoryFormGameTest {
         FormGameTest.Frame f = FormGameTest.build(h, Observatory.ID, FormGameTest.hammer());
         BlockPos bench = f.controller().south(), scope = f.controller().above();
         long was = level.getDayTime();
+        Runnable clean = () -> {
+            level.setDayTime(was);
+            h.setBlock(bench, Blocks.AIR);
+            h.setBlock(scope.above(2), Blocks.AIR);
+            FormGameTest.clear(h, f);
+        };
+        StationLadder arcana;
+        String part = StationTiers.FORMED + Observatory.ID;
+        FormedMasterBlockEntity master;
         try {
             h.setBlock(bench, CraftingRegistry.STATIONS.get(StationKind.ARCANA_BENCH).get());
-            StationLadder arcana = StationLadders.INSTANCE.family("arcana").orElseThrow(() -> new AssertionError("no arcana ladder"));
-            String part = StationTiers.FORMED + Observatory.ID;
+            arcana = StationLadders.INSTANCE.family("arcana").orElseThrow(() -> new AssertionError("no arcana ladder"));
             h.assertTrue(arcana.tier(arcana.top()).parts().contains(part), "the arcana ladder's top tier names the observatory");
             h.assertTrue(FormGameTest.strike(h, f) == FormService.Outcome.FORMED, "the observatory didn't form");
             Set<String> kinds = StationTiers.kinds(level, h.absolutePos(bench), arcana);
             h.assertTrue(kinds.contains(part) && kinds.contains(StationTiers.OPEN_SKY), "the formed observatory under the sky is the bench's part: " + kinds);
-            if (!(level.getBlockEntity(h.absolutePos(f.controller())) instanceof FormedMasterBlockEntity master))
+            if (!(level.getBlockEntity(h.absolutePos(f.controller())) instanceof FormedMasterBlockEntity m))
                 throw new AssertionError("no master at the plinth");
+            master = m;
 
             if (LocalSky.nightAt(level, h.absolutePos(scope))) level.setDayTime(level.getDayTime() + 12000);   // to the bench's day
             if (!LocalSky.nightAt(level, h.absolutePos(scope))) {   // a polar night has no day to test
@@ -62,20 +71,29 @@ public final class ObservatoryFormGameTest {
                 h.assertFalse(SkyWorkings.INSTANCE.allows(level, h.absolutePos(bench), ResourceLocation.parse("ars_nouveau:archmage_book_upgrade")),
                         "by day the bench won't let the archmage book come off");
             }
-            h.setBlock(scope.above(2), Blocks.STONE);
-            h.assertTrue(Observatory.refusal(master).equals(Optional.of(Why.MISSING)), "a stone roof shuts the telescope's sky");
-            h.setBlock(scope.above(2), Blocks.AIR);
-
-            level.destroyBlock(h.absolutePos(f.controller().west()), true);
-            h.assertFalse(level.getBlockState(h.absolutePos(f.controller())).is(FormRegistry.MASTER.get()), "breaking the plinth unforms it");
-            StationTiers.forget(level, h.absolutePos(bench));
-            h.assertFalse(StationTiers.kinds(level, h.absolutePos(bench), arcana).contains(part), "unformed, it is no tier 4 part");
-            h.succeed();
-        } finally {
             level.setDayTime(was);
-            h.setBlock(bench, Blocks.AIR);
-            h.setBlock(scope.above(2), Blocks.AIR);
-            FormGameTest.clear(h, f);
+            h.setBlock(scope.above(2), Blocks.STONE);
+        } catch (RuntimeException | AssertionError e) {
+            clean.run();
+            throw e;
         }
+        // The sky is read from sky light (canSeeSky), which the light engine works out a tick or more after a block is
+        // set, off this thread: the roof shuts the sky once its shadow is in.
+        StationLadder ladder = arcana;
+        FormedMasterBlockEntity formed = master;
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(Observatory.refusal(formed).equals(Optional.of(Why.MISSING)), "a stone roof shuts the telescope's sky"))
+                .thenExecute(() -> {
+                    try {
+                        h.setBlock(scope.above(2), Blocks.AIR);
+                        level.destroyBlock(h.absolutePos(f.controller().west()), true);
+                        h.assertFalse(level.getBlockState(h.absolutePos(f.controller())).is(FormRegistry.MASTER.get()), "breaking the plinth unforms it");
+                        StationTiers.forget(level, h.absolutePos(bench));
+                        h.assertFalse(StationTiers.kinds(level, h.absolutePos(bench), ladder).contains(part), "unformed, it is no tier 4 part");
+                    } finally {
+                        clean.run();
+                    }
+                })
+                .thenSucceed();
     }
 }

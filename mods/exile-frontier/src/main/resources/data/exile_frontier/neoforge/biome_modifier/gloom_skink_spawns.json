@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:gloom_skink_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:gloom_skink",
+      "weight": 6,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:canopy_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:canopy_wood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_canopy_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stripped_canopy_wood",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:storage_blocks/cast_iron"
+  },
+  "result": {
+    "id": "exile_core:cut_cast_iron",
+    "count": 4
+  }
+}

@@ -278,6 +278,36 @@ public final class Sky {
         return best >= 0 && !isDay(skyDarken(lowest, 0, 0)) ? best : -1;
     }
 
+    /**
+     * Ticks from now until dusk at a place: the first moment its clear-weather sky is no longer day (vanilla's own
+     * test, the one a bed asks). 0 if it is night there already; -1 if no dusk comes within {@code within} ticks (a
+     * polar day). For a sleeper who rests by day and rises with the dark (the vampire's Coffin Rest, #1108).
+     */
+    public static long ticksToDusk(SkyCalibration c, double dayTime, double dayOfYear, double latitude,
+                                   double longitude, long within) {
+        if (!sunUp(c, dayTime, dayOfYear, latitude, longitude, 0)) return 0;
+        long step = 50, lo = 0;
+        for (long t = step; t <= within + step - 1; t += step) {
+            long at = Math.min(t, within);
+            if (!sunUp(c, dayTime, dayOfYear, latitude, longitude, at)) {
+                long hi = at;
+                while (hi - lo > 1) {
+                    long mid = (lo + hi) >>> 1;
+                    if (sunUp(c, dayTime, dayOfYear, latitude, longitude, mid)) lo = mid;
+                    else hi = mid;
+                }
+                return hi;
+            }
+            lo = at;
+        }
+        return -1;
+    }
+
+    private static boolean sunUp(SkyCalibration c, double dayTime, double dayOfYear, double lat, double lon, long dt) {
+        double tod = timeOfDay(at(c, dayTime + dt, dayOfYear + dt / DAY), lat, lon);
+        return isDay(skyDarken(Math.cos(TAU * tod), 0, 0));
+    }
+
     private static boolean awake(SkyCalibration c, double dayTime, double dayOfYear, double lat, double lon, long dt) {
         double tod = timeOfDay(at(c, dayTime + dt, dayOfYear + dt / DAY), lat, lon);
         double sin = Math.cos(TAU * tod);

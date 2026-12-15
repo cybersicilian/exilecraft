@@ -120,6 +120,27 @@ impl Town {
         Town { place, rate, most_open, stores: BTreeMap::new(), works: Vec::new(), next_work: first_work }
     }
 
+    /// The id the next planned or adopted work will take; an adapter that keeps the book between calls saves it and
+    /// passes it back to [`Town::new`] as `first_work`.
+    pub fn next_work(&self) -> u64 {
+        self.next_work
+    }
+
+    /// A work the place began while it was watched, handed to the book with `laid` of its `steps` already laid. It is
+    /// recorded as planned with no want (the place chose it, not the book) and goes on from there like any other work.
+    /// It may take the place past its most works open: the watched place decided that, and the book plans no more
+    /// until it is back under.
+    #[allow(clippy::too_many_arguments)]
+    pub fn adopt(&mut self, schema: &Schema, lane: &mut Lane, time: u32, plan: u32, steps: Vec<u32>, laid: usize, causes: Vec<Cause>) -> Result<(u64, Cause), SchemaError> {
+        let id = self.next_work;
+        self.next_work += 1;
+        let laid = laid.min(steps.len());
+        let payload = schema.write(PLANNED, Value::List(vec![int(u64::from(plan)), int(steps.len() as u64), int(0)]))?;
+        let made = lane.propose(Proposal::new(PLANNED, time, vec![(PLACE, self.place), (WORK, id)], causes, payload));
+        self.works.push(Work { id, plan, steps, laid, waiting: None, last: made });
+        Ok((id, made))
+    }
+
     /// Goods come into the stores (a harvest, a trade, a delivery); works waiting for that good may go on.
     pub fn stock(&mut self, schema: &Schema, lane: &mut Lane, time: u32, good: u32, count: u64, causes: Vec<Cause>) -> Result<Cause, SchemaError> {
         *self.stores.entry(good).or_insert(0) += count;
@@ -366,6 +387,24 @@ mod tests {
             }
             assert_eq!(stocked, used + t.stores.values().sum::<u64>(), "case {case}");
         }
+    }
+
+    #[test]
+    fn an_adopted_work_goes_on_from_where_the_watched_place_left_it() {
+        let schema = schema();
+        let mut lane = Lane::new(4);
+        let mut town = Town::new(4, 2, 1, 50);
+        town.stores.insert(1, 3);
+        let (id, _) = town.adopt(&schema, &mut lane, 0, 9, vec![1, 1, 1, 1, NONE], 2, vec![]).unwrap();
+        assert_eq!((id, town.next_work()), (50, 51));
+        assert_eq!(town.free().get(&1), Some(&1), "the two unlaid goods are owed");
+        let shed = Candidate { plan: 3, want: 1, steps: vec![NONE] };
+        assert!(town.plan(&schema, &mut lane, 0, &[shed], vec![]).unwrap().is_none(), "one work open is the most");
+        let a = town.catch_up(&schema, &mut lane, 1, 2).unwrap();
+        assert_eq!((a.laid, a.raised), (3, vec![50]));
+        assert_eq!(town.stores.get(&1), Some(&1));
+        let resumed = Town::new(4, 2, 1, town.next_work());
+        assert_eq!(resumed.next_work(), 51, "a saved book resumes its work ids");
     }
 
     /// Rewrite after a deliberate change of rules with `ANNAL_BLESS=1 cargo test -p annal-std-building`.

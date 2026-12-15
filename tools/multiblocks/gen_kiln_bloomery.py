@@ -111,6 +111,8 @@ def main() -> None:
     for name, body in files.items():
         (OUT / f"{name}.json").write_text(json.dumps(body, indent=2) + "\n")
     print(f"wrote {len(files)} definitions to {OUT}")
+    import formed_models   # the formed look keys (model, body, signature, dress) go back onto the definitions just written
+    formed_models.apply()
 
 
 if __name__ == "__main__":

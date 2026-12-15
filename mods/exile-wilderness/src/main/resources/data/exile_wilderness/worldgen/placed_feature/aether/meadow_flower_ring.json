@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
   "feature": "exile_wilderness:aether/meadow_flower_ring",
   "placement": [
     {

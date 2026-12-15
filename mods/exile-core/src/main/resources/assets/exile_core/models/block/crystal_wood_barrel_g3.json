@@ -1,8 +1,8 @@
 {
   "parent": "exile_core:block/pack_barrel_g3",
   "textures": {
-    "side": "exile_core:block/crate/crystal_wood_side",
-    "top": "exile_core:block/crate/crystal_wood_top",
+    "boards": "exile_core:block/store/crystal_wood_boards",
+    "staves": "exile_core:block/store/crystal_wood_staves",
     "fit": "minecraft:block/iron_block"
   }
 }

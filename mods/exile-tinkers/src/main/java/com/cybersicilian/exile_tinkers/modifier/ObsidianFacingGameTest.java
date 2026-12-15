@@ -27,6 +27,8 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 @PrefixGameTestTemplate(false)
 public final class ObsidianFacingGameTest {
     private static final String SHIELD = "tconstruct:plate_shield";
+    /** Tinkers' persistent-data key for the modifier a tool is being used through. */
+    private static final ResourceLocation ACTIVE_MODIFIER = ResourceLocation.parse("tconstruct:active_modifier");
     /** Yaw toward -z, +z and +x (vanilla: yaw 0 faces south, +z). */
     private static final float NORTH = 180.0F;
     private static final float SOUTH = 0.0F;
@@ -44,7 +46,9 @@ public final class ObsidianFacingGameTest {
         // Vanilla counts a shield raised five ticks after it is lifted.
         helper.runAfterDelay(10, () -> {
             for (Pig pig : new Pig[] {plated, bare, turned}) {
-                helper.assertTrue(pig.isBlocking(), "each bearer has its shield raised");
+                helper.assertTrue(pig.isBlocking(), "each bearer has its shield raised (using " + pig.isUsingItem()
+                        + ", use time " + pig.getUseItem().getUseDuration(pig) + ", left " + pig.getUseItemRemainingTicks()
+                        + ", ticks lived " + pig.tickCount + ")");
             }
             Vec3 center = helper.absoluteVec(new Vec3(2.5, 1.5, 2.5));
             helper.assertTrue(ObsidianFacing.stopsBlast(plated, center), "the plated shield faces the blast");
@@ -82,10 +86,16 @@ public final class ObsidianFacingGameTest {
         helper.assertTrue(BuiltInRegistries.ITEM.get(id) instanceof IModifiable, SHIELD + " is a Tinkers tool");
         ItemStack stack = ToolBuildHandler.buildItemRandomMaterials((IModifiable) BuiltInRegistries.ITEM.get(id),
                 helper.getLevel().random);
+        ToolStack tool = ToolStack.from(stack);
         if (faced) {
-            ToolStack tool = ToolStack.from(stack);
             tool.addModifier(ObsidianFacing.OBSIDIAN_FACED, 1);
-            tool.updateStack(stack);
+        }
+        // A Tinkers tool is only in use for the modifier its use started: the shield's blocking trait writes itself here
+        // on a right click (GeneralInteractionModifierHook.startUsing). A pig doesn't click, so the test writes it;
+        // without it the shield's use time is 0 and it never counts as raised.
+        tool.getPersistentData().putString(ACTIVE_MODIFIER, "tconstruct:blocking");
+        tool.updateStack(stack);
+        if (faced) {
             helper.assertTrue(ObsidianFacing.faced(stack), "the shield carries the plating");
         }
         return stack;

@@ -34,7 +34,8 @@ import net.minecraft.world.level.Level;
  * drawn by its kind (a peak's caret, water's ripple, a lake's ring, a building's house, a region's name lettered faint)
  * around a red cross where you stand, with a compass and a scale; on the right the gazetteer, newest first on ruled
  * paper, each place's mark in the margin, its name and which way it lies, then its kind, region and the day it was
- * found. The search and filters narrow both. Hovering a place on either page rings it on the map; clicking it stands
+ * found. A place with recommended levels (#2843: a region, or a place in a dimension that has a band) leads that
+ * line with its badge, crossed swords and the figures. The search and filters narrow both. Hovering a place on either page rings it on the map; clicking it stands
  * the Works beam on it (#2553), a gilt column for you alone, and clicking again puts it out. Places lie in their own
  * dimensions (#2760): one out of the overworld says which ("in the Undergarden") where no region holds it, its way and
  * beam show only while you are in it, and the sketch map draws the places of the dimension you stand in (the
@@ -135,7 +136,7 @@ final class PlacesPage {
             String name = c.font().plainSubstrByWidth(p.name(), w() - MARGIN - wayW - 4);
             c.text(Component.literal(name), x + MARGIN, y + 1, over ? RED_INK : INK);
             Component in = in(p);
-            String line = depth(p) + (in == null ? tr("place_line", kind(p.kind()), found(p)) : tr("place_line_in", kind(p.kind()), in, found(p))).getString();
+            String line = depth(p) + levels(p) + (in == null ? tr("place_line", kind(p.kind()), found(p)) : tr("place_line_in", kind(p.kind()), in, found(p))).getString();
             c.text(Component.literal(c.font().plainSubstrByWidth(line, w() - MARGIN - 4)), x + MARGIN + 4, y + LINE + 1, FADED);
             c.hot().add(x, y, w(), PLACE - 1, () -> WorksBeam.toggle(at(p)), tip(p, marked));
             y += PLACE;
@@ -158,10 +159,14 @@ final class PlacesPage {
         Component in = in(p);
         if (in != null) tip.add(tr("place_in", in).copy().withStyle(ChatFormatting.GRAY));
         if (p.below() > 0) tip.add(tr("place_below", num(p.below())).copy().withStyle(ChatFormatting.GRAY));
+        if (p.hasLevels()) tip.add(tr("place_levels", p.levels()).copy().withStyle(ChatFormatting.GRAY));
         tip.add(tr("place_at", GeoText.clientPlace(p.dim(), p.x(), p.y(), p.z())).copy().withStyle(ChatFormatting.GRAY));
         tip.add(tr(marked ? "places.unmark" : "places.mark"));
         return tip;
     }
+
+    /** A place with recommended levels leads its line with its badge, crossed swords and the figures ("⚔50–200 "). */
+    private static String levels(Place p) { return p.hasLevels() ? "\u2694" + p.levels() + " " : ""; }
 
     /** A place below the ground leads its line with its depth, a figure under a down arrow ("↓54 "); "" on the ground. */
     private static String depth(Place p) { return p.below() > 0 ? "\u2193" + p.below() + " " : ""; }

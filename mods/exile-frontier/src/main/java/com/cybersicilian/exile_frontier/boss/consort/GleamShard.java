@@ -26,7 +26,11 @@ public class GleamShard extends BossShot {
     /** Its blow if its Consort is gone (unloaded): about the fan's share of an on-band player's health. */
     private static final float ORPHAN_DAMAGE = 8.0F;
 
+    /** Degrees either side a shard leaves a gleamlet it entered (one in, three out, the same volley). */
+    static final double REFRACT = 15.0;
+
     private @Nullable UUID volley;
+    private boolean refracted;
     private float weight = ConsortAttacks.SHARD;
 
     public GleamShard(EntityType<? extends GleamShard> type, Level level) {
@@ -62,9 +66,30 @@ public class GleamShard extends BossShot {
             if (tickCount > RANGE / SPEED) {
                 server.sendParticles(ConsortRig.fx(ConsortRig.P_GLINT), getX(), getY(), getZ(), 3, 0.1, 0.1, 0.1, 0.02);
                 discard();
-            } else if (tickCount % 3 == 0) {
-                server.sendParticles(ConsortRig.fx(ConsortRig.P_GLINT), getX(), getY(), getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+            } else {
+                if (tickCount % 3 == 0) {
+                    server.sendParticles(ConsortRig.fx(ConsortRig.P_GLINT), getX(), getY(), getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+                }
+                refract(server);
             }
+        }
+    }
+
+    /** Through a gleamlet's prism: it leaves as three, at ±{@link #REFRACT}, still one volley. Once a shard. */
+    private void refract(ServerLevel server) {
+        if (refracted || !(getOwner() instanceof GleamConsortEntity consort) || volley == null) return;
+        for (GleamletEntity g : server.getEntitiesOfClass(GleamletEntity.class, getBoundingBox().inflate(0.7),
+                g -> g.isAlive() && g.serves(consort))) {
+            refracted = true;
+            Vec3 dir = getDeltaMovement();
+            for (int side = -1; side <= 1; side += 2) {
+                GleamShard twin = loose(server, consort, position(), dir.yRot((float) Math.toRadians(REFRACT * side)), volley, weight);
+                twin.refracted = true;
+                twin.tickCount = tickCount;
+            }
+            g.light(10);
+            server.sendParticles(ConsortRig.fx(ConsortRig.P_GLINT), g.getX(), g.getY() + 0.5, g.getZ(), 6, 0.2, 0.2, 0.2, 0.05);
+            return;
         }
     }
 

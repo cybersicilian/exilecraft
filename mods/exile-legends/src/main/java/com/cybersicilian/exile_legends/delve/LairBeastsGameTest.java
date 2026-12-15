@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.story.delve.Delve;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile.rules.story.delve.Layouts;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.realm.RealmBeastRaids;
 import com.cybersicilian.exile_legends.realm.RealmPeoples;
@@ -39,8 +40,19 @@ public final class LairBeastsGameTest {
 
     private LairBeastsGameTest() {}
 
-    @GameTest(template = "empty", batch = "lair_beasts")
+    /**
+     * The lairs are laid on a whole plot ({@link DelveLayout#PLOT} blocks square) from the test's corner, far past its
+     * one-block template, and a mob set down in a chunk that doesn't tick entities is in the world but hidden from every
+     * entity query: the den's beast was made and never found ("got 0", 2026-12-14). So the plot is force-loaded and the
+     * lairs are built once all of it ticks ({@link Arena#whenLoaded}).
+     */
+    @GameTest(template = "empty", batch = "lair_beasts", timeoutTicks = 400)
     public static void rosterLoadsAndLivingLairSpawnsNamedBeastWithHistory(GameTestHelper h) {
+        Arena.whenLoaded(h, new BlockPos(0, 0, 0), new BlockPos(2 + DelveLayout.PLOT, 4 + 12 + DelveLayout.HEIGHT, 2 + DelveLayout.PLOT),
+                () -> lairs(h));
+    }
+
+    private static void lairs(GameTestHelper h) {
         h.assertTrue(RealmPeoples.INSTANCE.beasts().size() >= 6,
                 "pack beast roster should load at least 6 kinds from legends/realm/beasts/*.json");
         h.assertTrue(RealmPeoples.INSTANCE.beast("mire_ooze").isPresent()
@@ -49,6 +61,10 @@ public final class LairBeastsGameTest {
 
         ServerLevel level = h.getLevel();
         DelveData data = DelveData.get(level.getServer());
+        // The GameTest server keeps its world between runs (#1022), and the slain list is saved with it: the raider
+        // this test killed in one run was still slain in the next, so the raid spawned nothing ("on-screen beast raid
+        // should spawn the raiding beast", reruns of 2026-12-14). The test's beasts start unslain and are left so.
+        for (int beast : new int[] {LIVE_BEAST, DEAD_BEAST, RAID_BEAST}) data.forgetSlain(beast);
         data.keepBeasts(List.of(
                 new DelveData.LairBeast(LIVE_BEAST, "brood_mother", "Kralg the Pale", 3, List.of("House Varn"), 2),
                 new DelveData.LairBeast(DEAD_BEAST, "mire_ooze", "Siltmaw", 1, List.of("House Oren"), 1)));
@@ -89,12 +105,15 @@ public final class LairBeastsGameTest {
                 DelveData.LairBeast raidInfo = new DelveData.LairBeast(
                         RAID_BEAST, "mire_ooze", "Gelluck", 2, List.of("House Tarn"), 0);
                 Optional<Mob> spawned = RealmBeastRaids.raidTown(level, town, LIVE_SITE, RAID_BEAST, raidInfo);
-                h.assertTrue(spawned.isPresent(), "on-screen beast raid should spawn the raiding beast");
+                h.assertTrue(spawned.isPresent(), "on-screen beast raid should spawn the raiding beast (already slain on the"
+                        + " books: " + data.isBeastSlain(RAID_BEAST) + ", its kind on the roster: "
+                        + RealmPeoples.INSTANCE.beast("mire_ooze").isPresent() + ")");
                 raider = spawned.get();
                 raider.kill();
                 h.assertTrue(data.isBeastSlain(RAID_BEAST), "killing a historical beast should mark it slain in DelveData");
             } finally {
                 if (raider != null) raider.discard();
+                data.forgetSlain(RAID_BEAST);
                 towns.forget(town.settlement.id);
             }
             h.succeed();

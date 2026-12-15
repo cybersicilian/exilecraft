@@ -19,6 +19,8 @@
     "minecraft:brown_mushroom": { "skill": "foraging", "xp": 2, "calories": 1 },
     "minecraft:red_mushroom": { "skill": "foraging", "xp": 2, "calories": 1 },
     "minecraft:cave_vines": { "skill": "foraging", "xp": 2, "calories": 1, "use": { "berries": "true" } },
-    "minecraft:cave_vines_plant": { "skill": "foraging", "xp": 2, "calories": 1, "use": { "berries": "true" } }
+    "minecraft:cave_vines_plant": { "skill": "foraging", "xp": 2, "calories": 1, "use": { "berries": "true" } },
+    "minecraft:suspicious_sand": { "skill": "exploration", "xp": 40, "calories": 3, "use": { "dusted": "3" } },
+    "minecraft:suspicious_gravel": { "skill": "exploration", "xp": 40, "calories": 3, "use": { "dusted": "3" } }
   }
 }

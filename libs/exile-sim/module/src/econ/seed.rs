@@ -4,11 +4,15 @@
 //! step each one is at, and the caravans on the road. A town, market or person the database has never seen comes in
 //! with the game's figures; one it knows keeps its own. The game's local changes (a player's trade) come as deltas
 //! through `econ_sync`, never as a push. The dead are the database's too: a person the realm's season killed
-//! (`econ_gone`, #2321) is not brought back by a push that still has them, before the game has buried them.
+//! (`econ_gone`, #2321) is not brought back by a push that still has them, before the game has buried them. So are
+//! the town day's doings (#2324): a person's five needs and whether their bedroom is their own, once the database has
+//! seen them, and where a migrant lives: one the dawn moved (`econ_move`) stays in the new town however the push has
+//! them, until the game has read the move and pushes them there.
 
 use crate::econ::links;
 use crate::econ::rows::*;
 use crate::econ::snap;
+use exile_sim_rules::econ::dawn::{self, Home, Moved};
 use spacetimedb::{ReducerContext, Table};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -26,16 +30,27 @@ pub fn road_kind(kind: &str) -> (f64, f64) {
 pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
     shape(ctx, w, s);
     let gone = unburied(ctx, w, s);
+    let moved = unread(ctx, w, s, &gone);
+    let away = |town: &str, people: &[snap::Person]| {
+        let left = people.iter().filter(|p| moved.iter().any(|m| m.person == p.id && m.to != town)).count() as i32;
+        let came = moved.iter().filter(|m| m.to == town && !people.iter().any(|p| p.id == m.person)).count() as i32;
+        came - left
+    };
     let old_towns: BTreeMap<String, EconTown> = ctx.db.econ_town().world().filter(w).map(|t| (t.town.clone(), t)).collect();
     for t in &s.towns {
         let dead = t.people.iter().filter(|p| gone.contains(&p.id)).count() as i32;
         let row = EconTown {
             id: 0, world: w, town: t.id.clone(), name: t.name.clone(), tier: t.tier.clone(),
-            population: (t.population - dead).max(0),
+            population: (t.population - dead + away(&t.id, &t.people)).max(0),
             treasury: t.treasury, mood: t.mood, dimension: t.dimension.clone(), x: t.x, z: t.z, purses: t.purses,
             wages: t.wages, spent: t.spent, alms: t.alms, month: t.month.unwrap_or(UNKNOWN_MONTH), swing: t.swing.unwrap_or(1.0),
             features: serde_json::to_string(&t.features).ok(),
             room_verbs: t.room_verbs.as_ref().filter(|v| !v.is_empty()).and_then(|v| serde_json::to_string(v).ok()),
+            // The game counts the rooms; a migrant it has not read yet has theirs already (#2324).
+            census: t.census.as_ref().and_then(|c| {
+                let c = dawn::Census { free_bedrooms: dawn::bedrooms(c.free_bedrooms, &t.id, &moved), ..c.clone() };
+                serde_json::to_string(&c).ok()
+            }),
         };
         match old_towns.get(&t.id) {
             Some(o) => {
@@ -53,7 +68,26 @@ pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
         ctx.db.econ_town().id().delete(o.id);
     }
     markets(ctx, w, s);
-    people(ctx, w, s, &gone);
+    people(ctx, w, s, &gone, &moved);
+}
+
+/// The dawn's moves the game has not caught up with (#2324): a mover its push still has somewhere else. One it has
+/// where they live now, or no longer has at all (or who has died since), is read, and forgotten here.
+fn unread(ctx: &ReducerContext, w: u64, s: &snap::Snapshot, gone: &BTreeSet<String>) -> Vec<Moved> {
+    let pushed: BTreeMap<&str, &str> =
+        s.towns.iter().flat_map(|t| t.people.iter().map(|p| (p.id.as_str(), t.id.as_str()))).collect();
+    let mut moved = Vec::new();
+    for m in ctx.db.econ_move().world().filter(w).collect::<Vec<_>>() {
+        match pushed.get(m.person.as_str()) {
+            Some(town) if *town != m.to_town && !gone.contains(&m.person) => {
+                moved.push(Moved { person: m.person, from: m.from_town, to: m.to_town, freed: m.freed });
+            }
+            _ => {
+                ctx.db.econ_move().id().delete(m.id);
+            }
+        }
+    }
+    moved
 }
 
 /// The dead the game has not yet buried (still in its push); the ones it has are forgotten here.
@@ -155,20 +189,40 @@ fn markets(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
     }
 }
 
-fn people(ctx: &ReducerContext, w: u64, s: &snap::Snapshot, gone: &BTreeSet<String>) {
+/// A person's needs and bedroom as columns: the database's once it has them (`dawn::keep`), the game's before.
+fn settled(old: Option<&EconPerson>, pushed: Option<&Home>) -> (Option<String>, [f64; 5], bool, Option<f64>) {
+    let Some(pushed) = pushed else { return (None, [NEED_UNKNOWN; 5], true, None) };
+    let known = old.filter(|o| o.need_food >= 0.0).map(|o| {
+        let mut h = pushed.clone();
+        (h.needs.food, h.needs.home, h.needs.work, h.needs.safety, h.needs.community) =
+            (o.need_food, o.need_home, o.need_work, o.need_safety, o.need_community);
+        h.owns_bedroom = o.own_room;
+        h
+    });
+    let h = known.map_or_else(|| pushed.clone(), |k| dawn::keep(&k, pushed));
+    let n = &h.needs;
+    (serde_json::to_string(&h).ok(), [n.food, n.home, n.work, n.safety, n.community], h.owns_bedroom, Some(n.mood()))
+}
+
+fn people(ctx: &ReducerContext, w: u64, s: &snap::Snapshot, gone: &BTreeSet<String>, moved: &[Moved]) {
     let mut old: BTreeMap<String, EconPerson> =
         ctx.db.econ_person().world().filter(w).map(|p| (p.person.clone(), p)).collect();
     for t in &s.towns {
         for p in t.people.iter().filter(|p| !gone.contains(&p.id)) {
             // A trade the game works in the world makes no figure here (#2467): an empty trade makes nothing.
             let trade = p.trade.clone().filter(|tr| !t.real_work.contains(tr)).unwrap_or_default();
+            // Someone the dawn moved lives where it put them, until the game has read the move (#2324).
+            let town = moved.iter().find(|m| m.person == p.id).map_or_else(|| t.id.clone(), |m| m.to.clone());
+            let (home, [need_food, need_home, need_work, need_safety, need_community], own_room, mood) =
+                settled(old.get(&p.id), p.home.as_ref());
             let row = EconPerson {
-                id: 0, world: w, town: t.id.clone(), person: p.id.clone(), trade,
+                id: 0, world: w, town, person: p.id.clone(), trade,
                 specialist: p.specialist.clone().unwrap_or_default(), child: p.child, level: p.level.max(1),
-                offset: p.offset, purse: p.purse, wage: p.wage, mood: p.mood, needs_met: p.needs_met.unwrap_or(-1.0),
+                offset: p.offset, purse: p.purse, wage: p.wage, mood: mood.unwrap_or(p.mood), needs_met: p.needs_met.unwrap_or(-1.0),
                 wants_met: p.wants_met.unwrap_or(-1.0), fed: -1.0,
                 appetite: serde_json::to_string(&p.appetite).unwrap_or_default(), phase: String::new(),
                 step: "Idle".into(), step_left: 0, step_index: 0, made: 0.0,
+                home, need_food, need_home, need_work, need_safety, need_community, own_room,
             };
             match old.remove(&p.id) {
                 Some(o) => {

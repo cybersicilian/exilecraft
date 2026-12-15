@@ -26,7 +26,7 @@
             {"from": "minecraft:nether", "via": "material", "what": "glowstone for the frame"}
           ]},
         "dungeons": {"name": "Bronze, silver and gold dungeons: the Slider, the Valkyrie Queen, the Sun Spirit", "pillar": "fight", "act": 5,
-          "role": "Three side bosses beside rungs 5, 6 and 7 (levels 40, 50, 60), each in its dungeon with a key-locked treasure chest that pays the act's Aether material and gold coins.",
+          "role": "Three side bosses beside rungs 5, 6 and 7 (levels 40, 50, 60), each in its dungeon with a key-locked treasure chest that pays the act's Aether material and beads by worth.",
           "gap": "#635",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "the dungeons generate only in the Aether"},

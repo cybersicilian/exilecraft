@@ -81,7 +81,10 @@ public class ShardRidgeBlock extends Block {
         double length = s.length();
         for (double d = 0; d <= length; d += STEP) {
             BlockPos at = floor(level, s.at(d));
-            if (at == null || laid.contains(at) || !open(level, at) || occupied(at, bodies)) continue;
+            // A ridge is one block high: the strand is sampled twice or more over each column, and the second sample
+            // found the ridge the first had just laid as its floor and laid another on top of it.
+            if (at == null || laid.contains(at) || is(level.getBlockState(at.below()))) continue;
+            if (!open(level, at) || occupied(at, bodies)) continue;
             level.setBlock(at, ridge, Block.UPDATE_ALL);
             laid.add(at);
         }

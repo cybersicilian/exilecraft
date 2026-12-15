@@ -1,0 +1,331 @@
+{
+  "_doc": "The Warrens of the Mines of Thanok (docs/places/mines-of-thanok.md, #2267): the collared Runehands' cramped cells against the cavern's west wall, laid by ThanokWarrens through Capitals.lay. Every gang cell has a shackle post (role \"shackle\"): breaking it unchains the gang (Exile Legends).",
+  "culture": "hollowed",
+  "titles": [
+    "the Warrens"
+  ],
+  "brief": "Where Thanok's collared Runehands sleep: low cells of rough deepslate a gang to a room, each gang chained to its post; one shared kitchen in the middle; the overseers' posts at the gates; and a shrine the overseers have not found.",
+  "radius": 36,
+  "target": 26,
+  "palette": "exile_wilderness:thanok",
+  "seat": "kitchen",
+  "layout": {
+    "kind": "grid",
+    "avenue": 3,
+    "lane": 3,
+    "lane_spacing": 12,
+    "plaza": 2
+  },
+  "walls": {
+    "shape": "square",
+    "height": 4,
+    "thickness": 2,
+    "tower_spacing": 40,
+    "tower_size": 5,
+    "tower_height": 6
+  },
+  "ground": {
+    "avenue": "minecraft:cobbled_deepslate|minecraft:gravel",
+    "lane": "minecraft:gravel|minecraft:coarse_dirt|minecraft:cobbled_deepslate",
+    "plaza": "minecraft:cobbled_deepslate|minecraft:smooth_basalt",
+    "yard": "minecraft:gravel|minecraft:cobbled_deepslate|minecraft:coarse_dirt",
+    "approach": "minecraft:coarse_dirt",
+    "wall": "minecraft:deepslate_bricks|minecraft:cobbled_deepslate|minecraft:deepslate_bricks|minecraft:cracked_deepslate_bricks",
+    "wall_top": "minecraft:deepslate_brick_wall",
+    "tower": "minecraft:deepslate_bricks",
+    "tower_roof": "minecraft:dark_oak_stairs",
+    "gate_beam": "minecraft:dark_oak_log",
+    "lamp_pole": "minecraft:dark_oak_fence",
+    "banner": "minecraft:gray_wall_banner",
+    "feature": "brazier"
+  },
+  "shells": {
+    "warren": {
+      "wall": "minecraft:cobbled_deepslate",
+      "upper": "minecraft:cobbled_deepslate",
+      "frame": "minecraft:polished_basalt",
+      "floor": "minecraft:smooth_basalt",
+      "roof": "minecraft:deepslate_tile_stairs",
+      "roof_block": "minecraft:cobbled_deepslate",
+      "window": "minecraft:iron_bars",
+      "door": "minecraft:dark_oak_door",
+      "foundation": "minecraft:cobbled_deepslate"
+    },
+    "stone": {
+      "wall": "minecraft:deepslate_bricks",
+      "upper": "minecraft:deepslate_bricks",
+      "frame": "minecraft:dark_oak_log",
+      "floor": "minecraft:dark_oak_planks",
+      "roof": "minecraft:deepslate_tile_stairs",
+      "roof_block": "minecraft:deepslate_tiles",
+      "window": "minecraft:iron_bars",
+      "door": "minecraft:dark_oak_door",
+      "foundation": "minecraft:cobbled_deepslate",
+      "parapet": "minecraft:deepslate_brick_wall"
+    }
+  },
+  "buildings": [
+    {
+      "id": "kitchen",
+      "name": "the shared kitchen",
+      "zone": "seat",
+      "width": [
+        13,
+        13
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 4,
+      "roof": "flat",
+      "shell": "warren",
+      "floors_rooms": [
+        [
+          "gang_kitchen"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "exile_legends:bondsman",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "shrine",
+      "name": "the hidden shrine",
+      "zone": "any",
+      "min": 1,
+      "max": 1,
+      "width": [
+        7,
+        7
+      ],
+      "depth": [
+        7,
+        7
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 3,
+      "roof": "flat",
+      "shell": "warren",
+      "floors_rooms": [
+        [
+          "hidden_shrine"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "exile_legends:bondsman",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "overseer_post",
+      "name": "an overseers' post",
+      "zone": "outer",
+      "min": 2,
+      "max": 3,
+      "width": [
+        7,
+        7
+      ],
+      "depth": [
+        7,
+        7
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 4,
+      "roof": "crenellated",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "watch_post"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "exile_legends:overseer",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "gang_cell",
+      "name": "a gang cell",
+      "zone": "any",
+      "weight": 10,
+      "width": [
+        7,
+        9
+      ],
+      "depth": [
+        7,
+        7
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 3,
+      "roof": "flat",
+      "shell": "warren",
+      "floors_rooms": [
+        [
+          "gang_cell"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "exile_legends:bondsman",
+          "n": 2
+        }
+      ]
+    }
+  ],
+  "rooms": {
+    "gang_kitchen": {
+      "purpose": "the one kitchen the warrens share",
+      "items": [
+        {
+          "role": "hearth",
+          "at": "focal"
+        },
+        {
+          "role": "pot",
+          "at": "beside_focal",
+          "n": 2
+        },
+        {
+          "role": "long_table",
+          "at": "center",
+          "n": 2
+        },
+        {
+          "role": "bench",
+          "at": "around",
+          "near": "long_table",
+          "n": 6
+        },
+        {
+          "role": "barrel",
+          "at": "corner",
+          "n": 3
+        },
+        {
+          "role": "sack",
+          "at": "wall",
+          "n": 3
+        },
+        {
+          "role": "lamp_hanging",
+          "at": "ceiling",
+          "per": 20
+        }
+      ]
+    },
+    "hidden_shrine": {
+      "purpose": "a shrine kept behind a plain door, which the overseers have not found",
+      "items": [
+        {
+          "role": "altar",
+          "at": "focal"
+        },
+        {
+          "role": "candle",
+          "at": "beside_focal",
+          "n": 2
+        },
+        {
+          "role": "rug",
+          "at": "floor",
+          "n": 1
+        },
+        {
+          "role": "stool",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/thanok/gallery"
+        }
+      ]
+    },
+    "gang_cell": {
+      "purpose": "a cell a gang of collared Runehands sleeps in, chained to its post",
+      "items": [
+        {
+          "role": "shackle",
+          "at": "focal"
+        },
+        {
+          "role": "bedroll",
+          "at": "row",
+          "n": 2,
+          "per": 10,
+          "max": 4
+        },
+        {
+          "role": "chain",
+          "at": "wall_high",
+          "n": 2
+        },
+        {
+          "role": "stool",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "lamp_wall",
+          "at": "wall_high",
+          "n": 1
+        }
+      ]
+    },
+    "watch_post": {
+      "purpose": "a raider watch post",
+      "items": [
+        {
+          "role": "brazier",
+          "at": "focal"
+        },
+        {
+          "role": "weapon_rack",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "stool",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "barrel",
+          "at": "corner",
+          "n": 1
+        },
+        {
+          "role": "sigil",
+          "at": "wall_high",
+          "n": 1,
+          "by": "jev pass2 r1"
+        }
+      ]
+    }
+  }
+}

@@ -3,12 +3,15 @@
     "minecraft:overworld": {
       "type": "minecraft:overworld",
       "generator": {
-        "type": "exile_wilderness:wayworks",
+        "type": "exile_wilderness:wayworks_living",
         "biome_source": {
           "type": "minecraft:multi_noise",
           "preset": "minecraft:overworld"
         },
-        "settings": "minecraft:overworld"
+        "settings": "minecraft:overworld",
+        "quick_terrain_reads": true,
+        "graded_sites": true,
+        "terraces": true
       }
     },
     "minecraft:the_end": {

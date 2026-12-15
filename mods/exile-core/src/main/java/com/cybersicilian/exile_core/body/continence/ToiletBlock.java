@@ -31,9 +31,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * soil collects in it, up to {@link #CAPACITY}, and anything over spills out. Use its {@link #PAN} (the foot of the
  * bowl, where the soil sits) with an empty hand to scoop it out, or put a hopper (or any pipe) under it to carry it off
  * to the fields; the {@link #SEAT} and tank are for going (#1842: parts, not a sneak mode). It is home furniture
- * (category {@code toilet}). No block entity: the stored count is a blockstate, and breaking the toilet spills it.
+ * (category {@code toilet}). The stored count is a blockstate, and breaking the toilet spills it; its block entity
+ * keeps nothing and only shows the soil rising in the bowl (#1842).
  */
-public final class ToiletBlock extends HorizontalDirectionalBlock implements WorldlyContainerHolder, Part.Parted {
+public final class ToiletBlock extends HorizontalDirectionalBlock implements WorldlyContainerHolder, Part.Parted,
+        net.minecraft.world.level.block.EntityBlock {
     public static final int CAPACITY = 8;
     public static final IntegerProperty NIGHT_SOIL = IntegerProperty.create("night_soil", 0, CAPACITY);
     public static final MapCodec<ToiletBlock> CODEC = simpleCodec(ToiletBlock::new);
@@ -86,6 +88,12 @@ public final class ToiletBlock extends HorizontalDirectionalBlock implements Wor
 
     @Override
     public List<Part> parts(BlockState state) { return PARTS; }
+
+    /** Its block entity only draws the night soil rising in the bowl ({@link ToiletBlockEntity}). */
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ToiletBlockEntity(pos, state);
+    }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {

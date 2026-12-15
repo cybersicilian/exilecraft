@@ -135,3 +135,95 @@ fn standing_aggregates_equal_recomputation() {
     assert_eq!(s.in_era(0, 2), 3);
     assert_eq!(s.by_kind[&3], 2);
 }
+
+/// Every ordering of a list, in a fixed order.
+fn orderings<T: Clone>(items: &[T]) -> Vec<Vec<T>> {
+    if items.len() <= 1 {
+        return vec![items.to_vec()];
+    }
+    let mut out = Vec::new();
+    for i in 0..items.len() {
+        let mut rest = items.to_vec();
+        let first = rest.remove(i);
+        for mut tail in orderings(&rest) {
+            tail.insert(0, first.clone());
+            out.push(tail);
+        }
+    }
+    out
+}
+
+/// Draft law M6 (#3208): the answers are one set for every order of a question's atoms and of a program's rules.
+#[test]
+fn every_body_order_and_every_rule_order_gives_the_same_answers() {
+    let schema = schema();
+    let rows = rows(&schema);
+    let facts = Facts { rows: &rows, schema: &schema, claims: &[CK], as_of: rows.len() as u64 };
+    let db = Db::from_text(LINKS, &facts).unwrap();
+    let named = |x: &annal_lorelog::Answers| -> Vec<Vec<i64>> {
+        let idx: Vec<usize> = ["A", "B", "C"].iter().map(|v| x.vars.iter().position(|w| w == v).unwrap()).collect();
+        let mut out: Vec<Vec<i64>> = x.rows.iter().map(|(t, _)| idx.iter().map(|&i| t[i]).collect()).collect();
+        out.sort();
+        out
+    };
+    let atoms = ["link(A, B)", "reach(B, C)", "place(C)", "not alone(C)"];
+    let all = orderings(&atoms);
+    assert_eq!(all.len(), 24);
+    let first = named(&db.query_text(&format!("?- {}.", all[0].join(", "))).unwrap());
+    assert!(!first.is_empty(), "the question has answers to compare");
+    for order in &all {
+        assert_eq!(named(&db.query_text(&format!("?- {}.", order.join(", "))).unwrap()), first, "{order:?}");
+    }
+    // The rules in every rotation and reversed: each derived relation is the same set.
+    let rules: Vec<&str> = LINKS.lines().filter(|l| l.contains(":-")).collect();
+    let preds = ["link", "reach", "place", "alone", "linked", "burned_by_road"];
+    let sorted = |db: &Db, p: &str| {
+        let mut t = db.relation(p);
+        t.sort();
+        t
+    };
+    for turn in 0..rules.len() {
+        for reversed in [false, true] {
+            let mut order = rules.clone();
+            order.rotate_left(turn);
+            if reversed {
+                order.reverse();
+            }
+            let other = Db::from_text(&order.join("\n"), &facts).unwrap();
+            for p in preds {
+                assert_eq!(sorted(&other, p), sorted(&db, p), "{p} with the rules turned {turn}, reversed {reversed}");
+            }
+        }
+    }
+}
+
+/// Draft law M7 (#3208): asked as of a point, every question has the answer it had when the record ended there,
+/// on every longer record; and past the record's end nothing is answered no.
+#[test]
+fn an_answer_as_of_a_point_is_the_same_on_every_longer_record() {
+    let schema = schema();
+    let rows = rows(&schema);
+    let questions = ["?- reach(1, 2).", "?- reach(1, 3).", "?- reach(1, 4).", "?- reach(1, 5).", "?- alone(5).", "?- alone(3).", "?- burned_by_road(3, R).", "?- believes(9, 3, 1, 7).", "?- believes(9, 3, 1, 8).", "?- believes(4, 3, 1, 8)."];
+    for point in 0..=rows.len() {
+        let then = Db::from_text(LINKS, &Facts { rows: &rows[..point], schema: &schema, claims: &[CK], as_of: point as u64 }).unwrap();
+        for longer in point..=rows.len() {
+            let now = Db::from_text(LINKS, &Facts { rows: &rows[..longer], schema: &schema, claims: &[CK], as_of: point as u64 }).unwrap();
+            for q in questions {
+                assert_eq!(now.ask_text(q).unwrap(), then.ask_text(q).unwrap(), "{q} as of {point} on {longer} rows");
+            }
+        }
+        // Asked past the end of what is recorded: never no; and a yes given there is still yes once the record gets
+        // there, whatever rows came (a question on a negation or a belief is unknown until then).
+        let past = Db::from_text(LINKS, &Facts { rows: &rows[..point], schema: &schema, claims: &[CK], as_of: rows.len() as u64 + 50 }).unwrap();
+        let whole = Db::from_text(LINKS, &Facts { rows: &rows, schema: &schema, claims: &[CK], as_of: rows.len() as u64 }).unwrap();
+        for q in questions {
+            let early = past.ask_text(q).unwrap();
+            assert_ne!(early, Truth::No, "{q} asked past row {point}");
+            if early == Truth::Yes {
+                assert_eq!(whole.ask_text(q).unwrap(), Truth::Yes, "{q}: a yes given at row {point} stands");
+            }
+        }
+        assert_eq!(past.ask_text("?- alone(5).").unwrap(), Truth::Unknown, "a road may yet reach 5");
+        assert_eq!(past.ask_text("?- believes(9, 3, 1, 7).").unwrap(), Truth::Unknown, "9 may yet say otherwise");
+    }
+}

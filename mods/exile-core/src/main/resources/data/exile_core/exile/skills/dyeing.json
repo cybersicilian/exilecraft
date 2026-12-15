@@ -42,10 +42,26 @@
       "name": "Dye Works",
       "nodes": [
         {
+          "id": "swatch",
+          "name": "Swatch",
+          "text": "dab dye on a scrap to see the colour before you commit",
+          "level": 5,
+          "needs": "a scrap of cloth",
+          "how": "Use dye on a scrap."
+        },
+        {
+          "id": "tie_dye",
+          "name": "Tie-Dye",
+          "text": "knot cloth before you dip it for a pattern nobody else has",
+          "level": 10,
+          "needs": "string",
+          "how": "Use string on cloth, then dye it."
+        },
+        {
           "id": "wash_out",
           "name": "Wash Out",
           "text": "wash anything dyed back to its base colour in a cauldron",
-          "level": 5,
+          "level": 15,
           "needs": "a cauldron",
           "how": "Use a dyed block or bed on a water cauldron: the stack washes back to its base colour for one level of water."
         },

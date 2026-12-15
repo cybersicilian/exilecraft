@@ -304,15 +304,8 @@ public final class OddJobsWaveTenPerks {
 
         // Tax Evasion: Cash Only, Charitable Foundation, Cooked Books on villagers/merchants
         if (p.isSecondaryUseActive() && target instanceof AbstractVillager v) {
-            if (ExileSkills.has(p, CASH_ONLY)) {
-                p.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 400, 0));
-                ExileXp.awardFirst(p, Skill.named("tax_evasion"), 4.0, "cash_only");
-            }
-            if (ExileSkills.has(p, CHARITABLE_FOUNDATION) && !held.isEmpty()) {
-                stampTaxDocument(held, false);
-                Cue.done(level, v.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("tax_evasion"), 5.0, "charitable_foundation");
-            }
+            // Cash Only is the fence's cut (Exile Commons law/LawPerks) and Charitable Foundation the toll post's
+            // gift (Exile Legends realm/toll/TollGate) now (#1501).
             if (ExileSkills.has(p, COOKED_BOOKS) && (held.is(Items.PAPER) || held.is(Items.BOOK))) {
                 stampTaxDocument(held, true);
                 Cue.done(level, v.blockPosition());

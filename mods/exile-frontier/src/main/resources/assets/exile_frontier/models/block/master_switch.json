@@ -1,0 +1,9 @@
+{
+  "_doc": "Stand-in until the Master Switch has its own sheet (#3459): a copper case, its lamp dark while the blade is up.",
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "minecraft:block/copper_block",
+    "front": "minecraft:block/copper_bulb",
+    "side": "minecraft:block/cut_copper"
+  }
+}

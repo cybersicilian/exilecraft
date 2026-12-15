@@ -50,12 +50,6 @@
   "create_connected:inventory_bridge": {
     "build": 3
   },
-  "create_connected:crank_wheel": {
-    "build": 3
-  },
-  "create_connected:large_crank_wheel": {
-    "build": 3
-  },
   "create_connected:dashboard": {
     "build": 3
   },

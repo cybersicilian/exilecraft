@@ -1,0 +1,10 @@
+{
+  "__comment": "The formed machine shop's chuck, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/gear_window", "t0": "exile_core:formed/mill/gear_window", "t1": "exile_core:formed/mill/brass_fitting"},
+  "elements": [
+    {"from": [7.0, 5.0, 5.0], "to": [9.0, 11.0, 11.0], "faces": {"north": {"uv": [5.0, 1.0, 7.0, 7.0], "texture": "#t0"}, "south": {"uv": [5.0, 1.0, 7.0, 7.0], "texture": "#t0"}, "west": {"uv": [5.0, 1.0, 11.0, 7.0], "texture": "#t0"}, "east": {"uv": [5.0, 1.0, 11.0, 7.0], "texture": "#t0"}, "down": {"uv": [5.0, 5.0, 7.0, 11.0], "texture": "#t0"}, "up": {"uv": [5.0, 5.0, 7.0, 11.0], "texture": "#t0"}}},
+    {"from": [7.5, 7.0, 3.5], "to": [8.5, 9.0, 12.5], "faces": {"north": {"uv": [5.5, 3.0, 6.5, 5.0], "texture": "#t1"}, "south": {"uv": [5.5, 3.0, 6.5, 5.0], "texture": "#t1"}, "west": {"uv": [3.5, 3.0, 12.5, 5.0], "texture": "#t1"}, "east": {"uv": [3.5, 3.0, 12.5, 5.0], "texture": "#t1"}, "down": {"uv": [5.5, 3.5, 6.5, 12.5], "texture": "#t1"}, "up": {"uv": [5.5, 3.5, 6.5, 12.5], "texture": "#t1"}}}
+  ]
+}

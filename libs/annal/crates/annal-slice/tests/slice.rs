@@ -152,7 +152,84 @@ fn no_claim_of_the_record_rests_on_a_distortion_and_every_claim_has_a_source() {
 
 #[test]
 fn people_are_conserved_and_every_row_is_of_a_declared_kind() {
-    let world = World::run(cfg(2028, 3)).unwrap();
+    conserved(World::run(cfg(2028, 3)).unwrap());
+}
+
+/// #3214: with whole-cohort demotion on, people are still conserved; demotions happen only past the fine window,
+/// each a digest row citing the promotions it stands for; and after a coarse year only kept figures are figures.
+#[test]
+fn people_are_conserved_with_cohorts_demoted_past_the_fine_window() {
+    let world = World::run(Config { fine_years: Some(100), ..cfg(2028, 3) }).unwrap();
+    let rows = world.log.rows().unwrap();
+    let demoted: Vec<&Row> = rows.iter().filter(|r| r.kind == demography::DEMOTED).collect();
+    assert!(demoted.len() > 50, "{} demotions", demoted.len());
+    let mut folded = 0;
+    for d in &demoted {
+        assert!(d.time / YEAR_DAYS < 200, "no demotion inside the fine window");
+        assert!(!d.causes.is_empty() && d.causes.iter().all(|c| rows[*c as usize].kind == demography::PROMOTED), "the digest cites the figures' promotions");
+        let annal_model::Read::Event { body: Value::List(f), .. } = world.schema.read(d).unwrap() else { panic!("not culled") };
+        let (Value::Int(n), Value::List(by)) = (&f[1], &f[2]) else { panic!("a count and the callings") };
+        let callings: i64 = by.iter().map(|c| match c {
+            Value::List(p) => match p[1] {
+                Value::Int(k) => k,
+                _ => 0,
+            },
+            _ => 0,
+        }).sum();
+        assert_eq!((*n, callings), (d.causes.len() as i64, d.causes.len() as i64), "counts by calling add up to the figures folded");
+        folded += d.causes.len();
+    }
+    assert!(folded > demoted.len(), "{folded} figures folded");
+    let plain = World::run(cfg(2028, 3)).unwrap();
+    assert!(!plain.log.rows().unwrap().iter().any(|r| r.kind == demography::DEMOTED), "off unless asked for");
+    conserved(world);
+}
+
+/// #3214: a figure's relations are the same whenever asked and agree from both ends; a late-promoted figure's past
+/// puts them only where the record has a place, at events of their own lifetime.
+#[test]
+fn relations_agree_whenever_asked_and_pasts_are_consistent_with_the_record() {
+    let world = World::run(cfg(2029, 3)).unwrap();
+    let rows = world.log.rows().unwrap();
+    let figures: Vec<u64> = rows.iter().filter(|r| r.kind == demography::PROMOTED).map(|r| role(r, demography::FIGURE).unwrap()).collect();
+    let mut ties = 0;
+    for &f in &figures {
+        let mine = world.relations(f);
+        assert_eq!(mine, world.relations(f), "asked twice");
+        for r in &mine {
+            assert!(world.relations(r.other).contains(&demography::Relation { tie: r.tie.back(), other: f }), "{f} and {} agree", r.other);
+        }
+        ties += mine.len();
+    }
+    assert!(figures.len() > 100 && ties > figures.len(), "{} figures, {ties} ties", figures.len());
+    assert!(world.relations(world.regions[0].place).is_empty(), "a place has no kin");
+
+    let settled: BTreeMap<u64, u32> = rows.iter().filter(|r| r.kind == demography::SETTLED).map(|r| (role(r, demography::PLACE).unwrap(), r.time / YEAR_DAYS)).fold(BTreeMap::new(), |mut m, (p, y)| {
+        m.entry(p).or_insert(y);
+        m
+    });
+    let home: BTreeMap<u64, u64> = rows.iter().filter(|r| r.kind == demography::SETTLED).map(|r| (role(r, demography::COHORT).unwrap(), role(r, demography::PLACE).unwrap())).collect();
+    let (mut present, mut away) = (0, 0);
+    for b in rows.iter().filter(|r| r.kind == demography::BACKSTORY) {
+        let figure = role(b, demography::FIGURE).unwrap();
+        let at = role(b, demography::PLACE).unwrap();
+        let made = b.causes.iter().map(|c| &rows[*c as usize]).find(|r| r.kind == demography::PROMOTED).expect("a past cites the promotion");
+        let event = b.causes.iter().map(|c| &rows[*c as usize]).find(|r| r.kind == artifacts::DESTROYED).expect("a past cites the event");
+        assert_eq!(role(made, demography::FIGURE), Some(figure));
+        let annal_model::Read::Event { body: Value::List(f), .. } = world.schema.read(b).unwrap() else { panic!("not culled") };
+        let (Value::Int(year), Value::Int(was_there)) = (&f[0], &f[1]) else { panic!("a year and a flag") };
+        assert_eq!(*year, i64::from(event.time / YEAR_DAYS), "the past is of the event's year");
+        assert!(event.time < made.time && (made.time - event.time) / YEAR_DAYS <= demography::AGE.1, "within the figure's lifetime, before the promotion");
+        let own_home = home[&role(made, demography::COHORT).unwrap()];
+        assert_eq!(*was_there == 1, at == own_home, "present means at home");
+        assert!(settled.get(&at).is_some_and(|y| i64::from(*y) <= *year), "nobody is put where nobody lived yet");
+        present += usize::from(*was_there == 1);
+        away += usize::from(*was_there == 0);
+    }
+    assert!(present > 0 && away > 0, "{present} present, {away} away");
+}
+
+fn conserved(world: World) {
     let rows = world.log.rows().unwrap();
     for row in &rows {
         world.schema.admit(row.kind, &row.roles).unwrap();
@@ -190,6 +267,15 @@ fn people_are_conserved_and_every_row_is_of_a_declared_kind() {
                 let (c, f) = (role(row, demography::COHORT).unwrap(), role(row, demography::FIGURE).unwrap());
                 assert!(figures.get_mut(&c).unwrap().remove(&f));
                 *counts.get_mut(&c).unwrap() += 1;
+            }
+            demography::DEMOTED => {
+                let c = role(row, demography::COHORT).unwrap();
+                for cause in &row.causes {
+                    let f = role(&rows[*cause as usize], demography::FIGURE).unwrap();
+                    assert!(figures.get_mut(&c).unwrap().remove(&f), "a demotion folds only living figures of its cohort");
+                    *counts.get_mut(&c).unwrap() += 1;
+                }
+                assert_eq!(counts[&c], int(0), "the digest's count is the count after the fold");
             }
             demography::MIGRATED => {
                 let (to, from) = (role(row, demography::COHORT).unwrap(), role(row, demography::FROM).unwrap());

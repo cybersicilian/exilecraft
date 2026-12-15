@@ -16,7 +16,8 @@ import java.util.Map;
  * 2026-12-02, #1734: the first finds were worth about 18 levels each), so the rings' shares of the land are measured
  * on the ball: the map's outer rings are drawn several times their size. A place off the overworld's map (a Nether
  * fortress, a Welkin summit) is worth what one in off_map_ring is. Coming back is worth nothing. Pure: no Minecraft
- * types; the densities are estimates to refine with a census.
+ * types; the region, peak and village densities come from the seeded census (#2975, tools/globe/census.mjs), the
+ * rest are estimates.
  */
 public record DiscoveryXp(long level99, double budgetMultiple, double firstBonus, double ringGrowth, int offMapRing,
                           Map<String, Kind> kinds) {
@@ -86,7 +87,10 @@ public record DiscoveryXp(long level99, double budgetMultiple, double firstBonus
                 area += a;
             }
         }
-        double km2 = Math.pow(2.0 * borderRadius / 1000.0, 2);
+        // On a globe the places stand on the disc inside the border (#2975: the square counted 400 km2 where the map
+        // holds 314); a flat grid keeps the square its loop walks.
+        double side = 2.0 * borderRadius / 1000.0;
+        double km2 = ball > 0 ? Math.PI * side * side / 4.0 : side * side;
         double weighted = 0;
         for (Kind k : kinds.values()) {
             weighted += k.weight() * k.perKm2() * km2;

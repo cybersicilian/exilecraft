@@ -38,6 +38,7 @@ public final class CommonsCommands {
                                 }))))
                 .then(Commands.literal("found").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("name", StringArgumentType.greedyString()).executes(CommonsCommands::found)))
+                .then(Commands.literal("shops").executes(CommonsCommands::shops))
                 .then(Commands.literal("appraise").requires(s -> s.hasPermission(2)).executes(CommonsCommands::appraise))
                 .then(Commands.literal("step").requires(s -> s.hasPermission(2)).executes(CommonsCommands::step)));
     }
@@ -93,6 +94,19 @@ public final class CommonsCommands {
         DailyTick.runDay(ctx.getSource().getServer(), data, ctx.getSource().getServer().overworld().getDayTime() / 24000L);
         ctx.getSource().sendSuccess(() -> Component.translatable("command.exile_commons.stepped"), true);
         return 1;
+    }
+
+    /** The roster of shops of the town the source stands in: each shop, who keeps it, its line, imports and odd lots (#2281). */
+    private static int shops(CommandContext<CommandSourceStack> ctx) {
+        CommandSourceStack src = ctx.getSource();
+        Optional<SettlementData.Town> found = here(ctx);
+        if (found.isEmpty()) {
+            src.sendFailure(Component.translatable("message.exile_commons.no_town_here"));
+            return 0;
+        }
+        java.util.List<Component> lines = TownShops.readout(src.getLevel(), found.get());
+        lines.forEach(line -> src.sendSuccess(() -> line, false));
+        return lines.size();
     }
 
     private static int info(CommandContext<CommandSourceStack> ctx) {

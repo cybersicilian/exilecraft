@@ -103,6 +103,18 @@ public final class LedgerNotes extends SavedData {
         n.setDirty();
     }
 
+    /**
+     * Writes {@code key} with the arguments its translation takes into {@code player}'s Diary today (the Journal's
+     * lines of an undertaking, #1660): plain components only, as a {@link Note} keeps them.
+     */
+    public static void add(MinecraftServer server, UUID player, String key, List<Component> args) {
+        LedgerNotes n = get(server);
+        List<Note> list = n.notes.computeIfAbsent(player, u -> new ArrayList<>());
+        list.add(new Note(key, WorldCalendar.today(server), args));
+        while (list.size() > KEEP) list.remove(0);
+        n.setDirty();
+    }
+
     /** {@code player}'s written notes, newest first. */
     public static List<Note> of(MinecraftServer server, UUID player) {
         List<Note> out = new ArrayList<>(get(server).notes.getOrDefault(player, List.of()));

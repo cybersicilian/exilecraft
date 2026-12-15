@@ -70,6 +70,7 @@ public final class BeastSync {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             com.cybersicilian.exile_core.forms.client.BeastLook.init();
             com.cybersicilian.exile_core.forms.client.VampireLook.init();
+            com.cybersicilian.exile_core.forms.client.BeastCoat.init();   // Werewolves' forms on each species (#3059)
         }
     }
 

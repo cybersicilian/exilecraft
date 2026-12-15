@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "exile_frontier:block/dial_keyhole"
+    },
+    "open=true": {
+      "model": "exile_frontier:block/dial_keyhole_open"
+    }
+  }
+}

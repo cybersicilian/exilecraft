@@ -8,35 +8,37 @@ and `budgets.json`. Do not edit: change the data. Plan: [../balance.md](../balan
 | Act | Skill | Sword (head / handle) | Hit | Swings/s | DPS | Armour (material) | Toughness | Landed of a 10-damage hit | Pips |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | 1 | flint / flint | 5.7 | 1.60 | 9.1 | 5.25 (copper) | 0 | 9.6 | lightning −, poison + |
-| 1 | 5 | slimesteel / pig_iron | 7.5 | 1.62 | 12.1 | 15 (slimesteel) | 0 | 6.0 | acid +, poison + |
-| 2 | 10 | slimesteel / pig_iron | 7.7 | 1.63 | 12.6 | 15 (slimesteel) | 0 | 6.0 | acid +, poison + |
-| 3 | 15 | slimesteel / pig_iron | 7.9 | 1.65 | 13.0 | 15 (amethyst_bronze) | 8 | 5.0 | arcane ++ |
-| 4 | 22 | steeleaf / scorchsteel | 8.8 | 1.67 | 14.7 | 16 (steel) | 8 | 4.6 | fire + |
-| 5 | 30 | manyullyn / manyullyn | 10.1 | 1.61 | 16.3 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 6 | 38 | manyullyn / manyullyn | 10.5 | 1.64 | 17.2 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 7 | 46 | starsteel / manyullyn | 14.5 | 1.66 | 24.2 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 8 | 55 | enderite / manyullyn | 22.0 | 1.69 | 37.1 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 9 | 65 | moonhorn / manyullyn | 34.8 | 1.72 | 59.8 | 20 (moonhorn) | 12 | 2.8 | none |
-| 10 | 75 | moonhorn / manyullyn | 36.1 | 1.75 | 63.2 | 20 (moonhorn) | 12 | 2.8 | none |
+| 1 | 5 | iron / pig_iron | 6.7 | 1.62 | 10.8 | 15 (slimesteel) | 0 | 6.0 | acid +, poison + |
+| 2 | 10 | silver / pig_iron | 7.4 | 1.63 | 12.1 | 15 (slimesteel) | 0 | 6.0 | acid +, poison + |
+| 3 | 15 | bronze / pig_iron | 8.2 | 1.65 | 13.5 | 15 (amethyst_bronze) | 8 | 5.0 | arcane ++ |
+| 4 | 22 | steel / scorchsteel | 9.4 | 1.67 | 15.7 | 16 (steel) | 8 | 4.6 | fire + |
+| 5 | 30 | manyullyn / manyullyn | 10.8 | 1.61 | 17.4 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
+| 6 | 38 | gravewax / manyullyn | 11.5 | 1.64 | 18.8 | 20 (warden_carapace) | 12 | 2.8 | none |
+| 7 | 46 | starsteel / manyullyn | 14.5 | 1.66 | 24.2 | 20 (tithebone) | 14 | 2.7 | none |
+| 8 | 55 | enderite / manyullyn | 22.0 | 1.69 | 37.1 | 20 (starborn) | 14 | 2.7 | none |
+| 9 | 65 | moonhorn / manyullyn | 34.8 | 1.72 | 59.8 | 20 (starborn) | 14 | 2.7 | none |
+| 10 | 75 | moonhorn / manyullyn | 36.1 | 1.75 | 63.2 | 20 (starborn) | 14 | 2.7 | none |
 
 ## Budgets in raw numbers
 
 A mob's max health and its raw attack damage (before the player's armour) for each role, so that on band it
 takes the role's hits and lands the role's share of 20 health. Ranges are the role window's low-high.
+A starred act is on the road (`budgets.json` "mobs_on_road"): its health columns are the target's below,
+its damage still set against the armour the act really has.
 
 | Act | Swarm health / dmg | Common health / dmg | Skirmisher health / dmg | Bruiser health / dmg | Mid-boss health (solo) | Boss health (solo) |
 |---|---|---|---|---|---|---|
-| 0 | 6-11 / 0.8-1.2 | 17-28 / 1.9-2.8 | 11-23 / 1.5-2.4 | 46-68 / 3.5-4.5 | 165-329 | 658-1316 |
-| 1 | 8-17 / 1.6-2.5 | 25-42 / 3.8-5.3 | 17-34 / 2.9-4.5 | 67-101 / 6.4-8.0 | 244-489 | 977-1954 |
-| 2 | 10-19 / 1.7-2.8 | 29-48 / 4.1-5.8 | 19-38 / 3.2-5.0 | 77-115 / 7.0-8.7 | 283-565 | 1130-2261 |
-| 3 | 11-22 / 2.0-3.2 | 33-55 / 5.0-7.1 | 22-44 / 3.8-6.1 | 88-132 / 8.6-11.0 | 327-653 | 1307-2614 |
-| 4 | 14-27 / 2.4-3.9 | 41-69 / 6.0-8.4 | 27-55 / 4.6-7.2 | 110-165 / 10.2-12.8 | 413-825 | 1650-3300 |
-| 5 | 18-35 / 4.2-6.4 | 53-88 / 9.2-12.3 | 35-71 / 7.4-10.8 | 142-212 / 14.4-17.5 | 514-1027 | 2055-4110 |
-| 6 | 20-41 / 4.6-7.0 | 62-102 / 10.0-13.3 | 41-82 / 8.0-11.7 | 164-246 / 15.5-18.8 | 604-1207 | 2414-4828 |
-| 7 | 32-64 / 5.1-7.6 | 95-159 / 10.8-14.4 | 64-127 / 8.7-12.7 | 254-381 / 16.7-20.2 | 949-1899 | 3798-7595 |
-| 8 | 54-107 / 5.6-8.3 | 161-268 / 11.7-15.5 | 107-215 / 9.5-13.7 | 429-644 / 18.0-21.8 | 1631-3262 | 6523-13047 |
-| 9 | 95-190 / 6.5-9.8 | 285-475 / 14.0-18.7 | 190-380 / 11.3-16.5 | 760-1244 / 21.8-25.0 | 2939-5879 | 11757-23514 |
-| 10 | 110-220 / 7.1-10.7 | 331-576 / 15.2-19.6 | 220-441 / 12.3-17.8 | 882-1614 / 23.6-25.0 | 3472-6945 | 13889-27778 |
+| 0* | 6-11 / 0.8-1.2 | 17-28 / 1.9-2.8 | 11-23 / 1.5-2.4 | 46-68 / 3.5-4.5 | 165-329 | 658-1316 |
+| 1* | 9-17 / 1.6-2.5 | 26-43 / 3.8-5.3 | 17-34 / 2.9-4.5 | 69-103 / 6.4-8.0 | 248-497 | 993-1986 |
+| 2* | 13-26 / 1.7-2.8 | 39-65 / 4.1-5.8 | 26-52 / 3.2-5.0 | 104-156 / 7.0-8.7 | 375-750 | 1499-2998 |
+| 3* | 20-39 / 2.0-3.2 | 59-98 / 5.0-7.1 | 39-78 / 3.8-6.1 | 157-235 / 8.6-11.0 | 566-1131 | 2263-4525 |
+| 4* | 30-59 / 2.4-3.9 | 89-148 / 6.0-8.4 | 59-118 / 4.6-7.2 | 237-355 / 10.2-12.8 | 854-1707 | 3415-6830 |
+| 5* | 45-89 / 4.2-6.4 | 134-223 / 9.2-12.3 | 89-179 / 7.4-10.8 | 357-536 / 14.4-17.5 | 1289-2577 | 5154-10308 |
+| 6* | 67-135 / 4.9-7.5 | 202-337 / 10.9-14.7 | 135-270 / 8.7-12.9 | 539-809 / 17.3-21.1 | 1945-3890 | 7779-15558 |
+| 7* | 102-203 / 5.5-8.4 | 305-508 / 12.1-16.4 | 203-407 / 9.7-14.3 | 814-1220 / 19.3-23.5 | 2935-5871 | 11741-23482 |
+| 8* | 154-307 / 6.0-9.2 | 460-767 / 13.2-17.8 | 307-614 / 10.6-15.6 | 1228-1842 / 20.8-25.4 | 4430-8860 | 17721-35442 |
+| 9* | 232-463 / 6.6-10.0 | 695-1158 / 14.3-19.3 | 463-927 / 11.5-16.9 | 1853-3034 / 22.5-25.8 | 6687-13373 | 26746-53492 |
+| 10* | 350-699 / 7.2-10.9 | 1049-1829 / 15.6-20.2 | 699-1399 / 12.6-18.3 | 2797-5120 / 24.3-25.8 | 10092-20184 | 40368-80735 |
 
 ## The target: a Terraria-shaped road
 
@@ -48,16 +50,16 @@ bosses move to them as each act's gear reaches its row.
 | Act | DPS now / target | Gap | Effective health now / target | Gap | Common health / dmg (target) | Bruiser health / dmg (target) | Boss health solo (target) |
 |---|---|---|---|---|---|---|---|
 | 0 | 9.1 / 9.1 | 1.00 | 21 / 21 | 1.00 | 17-28 / 1.7-2.5 | 46-68 / 3.1-4.2 | 658-1316 |
-| 1 | 12.1 / 12.3 | 0.98 | 33 / 25 | 1.33 | 26-43 / 2.2-3.4 | 69-103 / 4.2-5.6 | 993-1986 |
-| 2 | 12.6 / 16.7 | 0.75 | 33 / 30 | 1.11 | 39-65 / 3.0-4.5 | 104-156 / 5.6-7.5 | 1499-2998 |
-| 3 | 13.0 / 22.5 | 0.58 | 40 / 36 | 1.11 | 59-98 / 4.0-6.0 | 157-235 / 7.6-10.1 | 2263-4525 |
-| 4 | 14.7 / 30.4 | 0.48 | 44 / 43 | 1.00 | 89-148 / 5.4-8.1 | 237-355 / 10.1-13.5 | 3415-6830 |
-| 5 | 16.3 / 41.0 | 0.40 | 64 / 52 | 1.22 | 134-223 / 7.3-10.9 | 357-536 / 13.6-18.1 | 5154-10308 |
-| 6 | 17.2 / 55.3 | 0.31 | 64 / 62 | 1.02 | 202-337 / 9.7-14.6 | 539-809 / 18.3-24.3 | 7779-15558 |
-| 7 | 24.2 / 74.7 | 0.32 | 64 / 75 | 0.85 | 305-508 / 13.1-19.6 | 814-1220 / 24.5-32.7 | 11741-23482 |
-| 8 | 37.1 / 100.8 | 0.37 | 64 / 90 | 0.71 | 460-767 / 17.5-26.3 | 1228-1842 / 32.9-43.8 | 17721-35442 |
-| 9 | 59.8 / 136.1 | 0.44 | 71 / 108 | 0.66 | 695-1158 / 23.5-35.3 | 1853-3034 / 44.1-53.9 | 26746-53492 |
-| 10 | 63.2 / 183.8 | 0.34 | 71 / 129 | 0.55 | 1049-1829 / 31.5-45.2 | 2797-5120 / 59.2-64.6 | 40368-80735 |
+| 1 | 10.8 / 12.3 | 0.87 | 33 / 25 | 1.33 | 26-43 / 2.2-3.4 | 69-103 / 4.2-5.6 | 993-1986 |
+| 2 | 12.1 / 16.7 | 0.73 | 33 / 30 | 1.11 | 39-65 / 3.0-4.5 | 104-156 / 5.6-7.5 | 1499-2998 |
+| 3 | 13.5 / 22.5 | 0.60 | 40 / 36 | 1.11 | 59-98 / 4.0-6.0 | 157-235 / 7.6-10.1 | 2263-4525 |
+| 4 | 15.7 / 30.4 | 0.52 | 44 / 43 | 1.00 | 89-148 / 5.4-8.1 | 237-355 / 10.1-13.5 | 3415-6830 |
+| 5 | 17.4 / 41.0 | 0.43 | 64 / 52 | 1.22 | 134-223 / 7.3-10.9 | 357-536 / 13.6-18.1 | 5154-10308 |
+| 6 | 18.8 / 55.3 | 0.34 | 71 / 62 | 1.15 | 202-337 / 9.7-14.6 | 539-809 / 18.3-24.3 | 7779-15558 |
+| 7 | 24.2 / 74.7 | 0.32 | 73 / 75 | 0.98 | 305-508 / 13.1-19.6 | 814-1220 / 24.5-32.7 | 11741-23482 |
+| 8 | 37.1 / 100.8 | 0.37 | 73 / 90 | 0.82 | 460-767 / 17.5-26.3 | 1228-1842 / 32.9-43.8 | 17721-35442 |
+| 9 | 59.8 / 136.1 | 0.44 | 73 / 108 | 0.68 | 695-1158 / 23.5-35.3 | 1853-3034 / 44.1-53.9 | 26746-53492 |
+| 10 | 63.2 / 183.8 | 0.34 | 73 / 129 | 0.57 | 1049-1829 / 31.5-45.2 | 2797-5120 / 59.2-64.6 | 40368-80735 |
 
 ## Bosses against their window
 
@@ -66,14 +68,15 @@ the boss's trial, not a verdict: weak spots, part breaks and modifiers raise rea
 
 | Boss | Act | Health | Window today (solo) | Of the low end | Verdict | Target window (solo) |
 |---|---|---|---|---|---|---|
-| TollingRing | 1 | 1000 | 977-1954 | 1.02 | ok | 993-1986 |
-| SplinterMatriarch | 2 | 1150 | 1130-2261 | 1.02 | ok | 1499-2998 |
-| FoundryKeeper | 4 | 1650 | 1650-3300 | 1.00 | ok | 3415-6830 |
-| SlagRegent | 5 | 2400 | 2055-4110 | 1.17 | ok | 5154-10308 |
-| GaleOrrery | 5 | 2100 | 2055-4110 | 1.02 | ok | 5154-10308 |
-| Selenarch | 9 | 4500 | 11757-23514 | 0.38 | low | 26746-53492 |
-| VohrYmTerat | 9 | 4100 | 11757-23514 | 0.35 | low | 26746-53492 |
-| Kaplan | 10 | 4850 | 13889-27778 | 0.35 | low | 40368-80735 |
+| TollingRing | 1 | 1000 | 993-1986 | 1.01 | ok | 993-1986 |
+| SplinterMatriarch | 2 | 1500 | 1499-2998 | 1.00 | ok | 1499-2998 |
+| MossbackEngine | 3 | 2300 | 2263-4525 | 1.02 | ok | 2263-4525 |
+| FoundryKeeper | 4 | 3450 | 3415-6830 | 1.01 | ok | 3415-6830 |
+| SlagRegent | 5 | 2400 | 5154-10308 | 0.47 | low | 5154-10308 |
+| GaleOrrery | 5 | 2100 | 5154-10308 | 0.41 | low | 5154-10308 |
+| Selenarch | 9 | 4500 | 26746-53492 | 0.17 | low | 26746-53492 |
+| VohrYmTerat | 9 | 4100 | 26746-53492 | 0.15 | low | 26746-53492 |
+| Kaplan | 10 | 4850 | 40368-80735 | 0.12 | low | 40368-80735 |
 
 Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21.
 
@@ -86,34 +89,34 @@ open; the reference bolt; the usual constructs; healing per fighting minute; hea
 | Act | Melee DPS (picks, affix rarity) | x plain | Bow DPS (limb) | Gun DPS | Bolt DPS (level) | Constructs DPS | Healing /min (food+brew+ward) | Health (with Vigor) |
 |---|---|---|---|---|---|---|---|---|
 | 0 | 9.1 (none; no affixes) | 1.00 | 4.8 (wood) | none | 0.0 (0) | 0.0 (none x0) | 4 (4+0+0) | 20 (20) |
-| 1 | 16.3 (none; common) | 1.34 | 5.9 (bellbronze) | 10.0 (flintlock) | 7.2 (3) | 3.1 (humanoid_golem (modulargolems:copper) x1) | 19 (6+12+0) | 20 (20) |
-| 2 | 21.1 (none; uncommon) | 1.68 | 6.2 (bellbronze) | 28.9 (blunderbuss) | 8.4 (5) | 9.4 (dog_golem (modulargolems:iron) x1) | 36 (9+12+15) | 21.5 (21.5) |
-| 3 | 21.8 (none; uncommon) | 1.68 | 6.6 (bronze) | 29.6 (blunderbuss) | 9.7 (7) | 16.1 (metal_golem (modulargolems:iron) x1) | 41 (9+13+19) | 21.5 (21.5) |
-| 4 | 32.2 (sharpness 2; rare) | 2.20 | 7.6 (ironwood) | 32.3 (gatling) | 10.0 (7) | 16.7 (metal_golem (modulargolems:iron) x1) | 44 (10+13+20) | 23 (23) |
-| 5 | 36.7 (sharpness 3; rare) | 2.25 | 14.5 (knightmetal) | 33.5 (gatling) | 11.5 (9) | 46.1 (metal_golem (twilightforest:knightmetal) x2) | 61 (11+27+23) | 26 (31.2) |
-| 6 | 58.9 (sharpness 3; epic) | 3.43 | 16.3 (knightmetal) | 34.7 (gatling) | 11.9 (9) | 71.5 (metal_golem (modulargolems:netherite) x2) | 63 (11+28+24) | 29 (34.8) |
-| 7 | 73.0 (sharpness 3; epic) | 3.02 | 21.9 (starsteel) | 35.9 (gatling) | 12.9 (10) | 73.9 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
-| 8 | 98.3 (sharpness 3; epic) | 2.65 | 23.6 (enderite) | 37.2 (gatling) | 13.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
-| 9 | 141.6 (sharpness 3; epic) | 2.37 | 26.4 (moonhorn) | 38.6 (gatling) | 13.9 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
-| 10 | 149.6 (sharpness 3; epic) | 2.37 | 27.4 (moonhorn) | 40.1 (gatling) | 14.5 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
+| 1 | 14.9 (none; common) | 1.38 | 5.9 (bellbronze) | 10.0 (flintlock, iron barrel x1.00, plan x1) | 7.2 (3) | 3.1 (humanoid_golem (modulargolems:copper) x1) | 19 (6+12+0) | 20 (20) |
+| 2 | 20.5 (none; uncommon) | 1.69 | 6.7 (silver) | 18.5 (blunderbuss, silver barrel x1.17, plan x0.55) | 8.4 (5) | 9.4 (dog_golem (modulargolems:iron) x1) | 36 (9+12+15) | 21.5 (21.5) |
+| 3 | 22.4 (none; uncommon) | 1.66 | 6.8 (bronze) | 25.4 (six_shooter, bronze barrel x1.33, plan x0.7) | 9.7 (7) | 16.1 (metal_golem (modulargolems:iron) x1) | 41 (9+13+19) | 21.5 (21.5) |
+| 4 | 33.6 (sharpness 2; rare) | 2.14 | 7.7 (steel) | 33.9 (gatling, steel barrel x1.50, plan x0.7) | 10.0 (7) | 16.7 (metal_golem (modulargolems:iron) x1) | 44 (10+13+20) | 23 (23) |
+| 5 | 38.1 (sharpness 3; rare) | 2.18 | 14.5 (knightmetal) | 44.6 (launcher, manyullyn barrel x1.67, plan x1) | 11.5 (9) | 46.1 (metal_golem (twilightforest:knightmetal) x2) | 61 (11+27+23) | 26 (31.2) |
+| 6 | 61.9 (sharpness 3; epic) | 3.29 | 16.3 (knightmetal) | 48.0 (launcher, gravewax barrel x1.73, plan x1) | 11.9 (9) | 71.5 (metal_golem (modulargolems:netherite) x2) | 63 (11+28+24) | 29 (34.8) |
+| 7 | 73.0 (sharpness 3; epic) | 3.02 | 21.9 (starsteel) | 57.3 (launcher, starsteel barrel x2.00, plan x1) | 12.9 (10) | 73.9 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
+| 8 | 98.3 (sharpness 3; epic) | 2.65 | 23.6 (enderite) | 59.4 (launcher, enderite barrel x2.00, plan x1) | 13.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
+| 9 | 141.6 (sharpness 3; epic) | 2.37 | 26.4 (moonhorn) | 61.8 (launcher, moonhorn barrel x2.00, plan x1) | 13.9 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
+| 10 | 149.6 (sharpness 3; epic) | 2.37 | 27.4 (moonhorn) | 64.1 (launcher, moonhorn barrel x2.00, plan x1) | 14.5 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
 
 Gap melee is the sword with its picks alone, gap bow the longbow alone: each class against the road (#2482).
 
 | Act | DPS all-in / target | Gap all-in | Gap plain | Gap melee | Gap bow | Health gap all-in | Health gap plain |
 |---|---|---|---|---|---|---|---|
 | 0 | 9.1 / 9.1 | 1.00 | 1.00 | 1.00 | 0.53 | 1.00 | 1.00 |
-| 1 | 19.4 / 12.3 | 1.57 | 0.98 | 1.32 | 0.48 | 1.33 | 1.33 |
-| 2 | 38.3 / 16.7 | 2.30 | 0.75 | 1.26 | 0.37 | 1.19 | 1.11 |
-| 3 | 45.7 / 22.5 | 2.03 | 0.58 | 0.97 | 0.29 | 1.19 | 1.11 |
-| 4 | 49.0 / 30.4 | 1.61 | 0.48 | 1.06 | 0.25 | 1.15 | 1.00 |
-| 5 | 82.7 / 41.0 | 2.02 | 0.40 | 0.89 | 0.35 | 1.59 | 1.22 |
-| 6 | 130.4 / 55.3 | 2.36 | 0.31 | 1.06 | 0.29 | 1.48 | 1.02 |
-| 7 | 146.9 / 74.7 | 1.97 | 0.32 | 0.98 | 0.29 | 1.23 | 0.85 |
-| 8 | 200.5 / 100.8 | 1.99 | 0.37 | 0.97 | 0.23 | 1.19 | 0.71 |
-| 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.19 | 1.11 | 0.66 |
-| 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.15 | 0.93 | 0.55 |
+| 1 | 18.0 / 12.3 | 1.46 | 0.87 | 1.21 | 0.48 | 1.33 | 1.33 |
+| 2 | 29.9 / 16.7 | 1.80 | 0.73 | 1.23 | 0.40 | 1.19 | 1.11 |
+| 3 | 41.5 / 22.5 | 1.85 | 0.60 | 1.00 | 0.30 | 1.19 | 1.11 |
+| 4 | 50.6 / 30.4 | 1.67 | 0.52 | 1.11 | 0.25 | 1.15 | 1.00 |
+| 5 | 90.7 / 41.0 | 2.21 | 0.43 | 0.93 | 0.35 | 1.59 | 1.22 |
+| 6 | 133.4 / 55.3 | 2.41 | 0.34 | 1.12 | 0.29 | 1.66 | 1.15 |
+| 7 | 146.9 / 74.7 | 1.97 | 0.32 | 0.98 | 0.29 | 1.42 | 0.98 |
+| 8 | 200.5 / 100.8 | 1.99 | 0.37 | 0.97 | 0.23 | 1.37 | 0.82 |
+| 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.19 | 1.14 | 0.68 |
+| 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.15 | 0.95 | 0.57 |
 
-Later gear: prefab plans opening by act 0: 5, 1: 23, 2: 23, 3: 24, 4: 8, 5: 22, 6: 9, 7: 4, 8: 31, 9: 4, 10: 4; starsteel (Tinkers, Act 7); platinum not a Tinkers material yet; tungsten not a Tinkers material yet.
+Later gear: prefab plans opening by act 0: 9, 1: 27, 2: 38, 3: 37, 4: 17, 5: 31, 6: 11, 7: 10, 8: 37, 9: 4, 10: 4; starsteel (Tinkers, Act 7); platinum not a Tinkers material yet; tungsten not a Tinkers material yet.
 
 ## Not counted yet
 

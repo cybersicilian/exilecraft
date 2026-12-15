@@ -29,8 +29,13 @@ public final class LogicGateGameTest {
         ((WireBundleBlockEntity) h.getBlockEntity(at)).add(c);
     }
 
+    /**
+     * A lever on a charged cell: a switch passes on only the power it is given
+     * ({@link com.cybersicilian.exile_core.power.PowerCells#NEEDS_POWER}). The cell is under the lever and beside no
+     * wire tile, so it is not itself a trigger.
+     */
     private static void lever(GameTestHelper h, BlockPos at) {
-        h.setBlock(at.below(), Blocks.STONE);
+        h.setBlock(at.below(), Blocks.REDSTONE_BLOCK);
         h.setBlock(at, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR));
     }
 

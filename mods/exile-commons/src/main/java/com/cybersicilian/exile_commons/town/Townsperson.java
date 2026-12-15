@@ -29,6 +29,8 @@ public final class Townsperson {
     public String voice = "";
     public final Map<String, Long> skillXp = new HashMap<>();
     public final Map<UUID, Integer> relationships = new HashMap<>();
+    /** What they remember of haggling with each customer (#2280): today's talk and counter, an offence still sour. */
+    public final Map<UUID, HaggleMemory> haggles = new HashMap<>();
     public final Needs needs = new Needs();
     /** True until the corresponding world entity has been created successfully. */
     public boolean spawnPending;

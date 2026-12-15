@@ -344,8 +344,8 @@
   "how": "Set a hostile camp alight; its fighters flee and its banner drops."
  },
  "arson.fuse_trail": {
-  "needs": "ethanol",
-  "how": "Pour ethanol in a line, then light one end."
+  "needs": "a bucket of ethanol",
+  "how": "Sneak and use a bucket of ethanol on the ground: it pours a line of up to 16 blocks ahead of you. Light one end."
  },
  "arson.not_me": {
   "needs": "",
@@ -449,19 +449,19 @@
  },
  "bounty_hunting.manacles": {
   "needs": "smithed cuffs",
-  "how": "Use smithed cuffs on a bound foe; it cannot slip away."
+  "how": "Use a chain on a named foe: cuffed, it can never slip away from the fight."
  },
  "bounty_hunting.no_escape": {
   "needs": "",
   "how": "Hit a named raid leader; for a minute it cannot escape when the raid ends."
  },
  "bounty_hunting.retainer": {
-  "needs": "a town whose bounties you cleared",
-  "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
+  "needs": "a town whose wanted poster you cleared",
+  "how": "Works by itself: end a raid leader on a town's wanted poster and the town pays you a retainer each week, while none of its raid leaders is at large."
  },
  "bounty_hunting.stakeout": {
-  "needs": "a camp's road",
-  "how": "Wait by a camp's road at dusk; its captain rides out."
+  "needs": "a raid leader's camp",
+  "how": "Crouch 16 to 48 blocks from a raid leader's camp at dusk for ten seconds; its captain leaves its guards and comes to you."
  },
  "bravery.don_t_look_away": {
   "needs": "a weapon",
@@ -485,7 +485,7 @@
  },
  "bribery.bought": {
   "needs": "a guard captain you own",
-  "how": "Ask a guard captain you own to send the patrols elsewhere."
+  "how": "Ask a guard you've bribed this week to send the patrols elsewhere: the watch looks away for a day, once a day."
  },
  "bribery.hush_money": {
   "needs": "coins",
@@ -501,7 +501,7 @@
  },
  "bribery.wave_through": {
   "needs": "coins",
-  "how": "Pay a gate guard and they wave your whole group through unsearched."
+  "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
  },
  "burglary.ghost": {
   "needs": "",
@@ -513,7 +513,15 @@
  },
  "burglary.soft_landing": {
   "needs": "",
-  "how": "Works by itself: a drop of four blocks makes no noise and does no harm."
+  "how": "Works by itself: a drop of four blocks makes no noise and does no harm.",
+  "effects": [
+   {
+    "kind": "attribute",
+    "attribute": "minecraft:generic.safe_fall_distance",
+    "op": "add",
+    "value": 1.0
+   }
+  ]
  },
  "burglary.swap": {
   "needs": "a worthless copy",
@@ -1121,7 +1129,7 @@
  },
  "doing_time.cellmate": {
   "needs": "",
-  "how": "Talk to the prisoner in the next cell for a rumour."
+  "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
  },
  "doing_time.commissary": {
   "needs": "coins",
@@ -1129,15 +1137,15 @@
  },
  "doing_time.connections": {
   "needs": "",
-  "how": "Works by itself: on release, a fence's job appears on the board."
+  "how": "Works by itself: serve your time and your compass leads to the nearest fence for five minutes."
  },
  "doing_time.file_in_a_cake": {
   "needs": "a groupmate and a kitchen",
-  "how": "A groupmate bakes you a cake with a file hidden in it."
+  "how": "Crouch-use a placed cake to bake a file into it; a prisoner who uses that cake in the cell can walk through the door for a minute."
  },
  "doing_time.yard_rules": {
   "needs": "",
-  "how": "Works by itself: fellow prisoners side with you in a fight."
+  "how": "Works by itself: struck while you serve your time, the other prisoner in your cell goes for whoever hit you."
  },
  "dyeing.banner_mark": {
   "needs": "a banner",
@@ -1456,8 +1464,8 @@
   "how": "Harvest a ripe crop by hand: one seed it drops copies the highest-yield plant in its row."
  },
  "farming.seed_vault": {
-  "needs": "a seed vault",
-  "how": "Keep seeds in a seed vault so they never spoil."
+  "needs": "a seed packet and a fence post",
+  "how": "Pin a seed packet on a fence post: it replants its line and keeps every seed."
  },
  "farming.shake_the_tree": {
   "needs": "",
@@ -1572,7 +1580,19 @@
  },
  "firemaking.fire_walk": {
   "needs": "",
-  "how": "Works by itself: you cross fire and campfires without burning."
+  "how": "Works by itself: you cross fire and campfires without burning.",
+  "effects": [
+   {
+    "kind": "harm",
+    "damage": "minecraft:in_fire",
+    "value": 1.0
+   },
+   {
+    "kind": "harm",
+    "damage": "minecraft:campfire",
+    "value": 1.0
+   }
+  ]
  },
  "firemaking.firebreak": {
   "needs": "",
@@ -1700,7 +1720,7 @@
  },
  "forgery.aged_ink": {
   "needs": "ink and paper",
-  "how": "Works by itself: a forged paper looks years old."
+  "how": "Works by itself: a forged paper looks years old, and is taken a little more readily."
  },
  "forgery.copyist": {
   "needs": "a map or book and paper",
@@ -1712,11 +1732,11 @@
  },
  "forgery.pin_it_on_them": {
   "needs": "a forged confession",
-  "how": "Use a forged confession to move a mark from you to a stranger."
+  "how": "Works by itself: the papers you forge are confessions in a stranger's name. Taken at a guard's stop, one clears your heat however grave."
  },
  "forgery.trade_writ": {
   "needs": "a forged toll writ",
-  "how": "Carry a forged toll writ; a caravan you ride with passes free."
+  "how": "With no town after you, forge at a desk: it makes a toll writ. A toll post takes it in place of coin, once; seen through, it is fraud."
  },
  "freeloading.dine_and_dash": {
   "needs": "a tavern tab",
@@ -1920,7 +1940,7 @@
  },
  "grave_robbing.fill_it_in": {
   "needs": "a shovel",
-  "how": "Fill a grave back in and it looks untouched, with no grudge and no report."
+  "how": "Within five minutes of robbing a grave, crouch-use dirt on it: it looks untouched, with no grudge and no report."
  },
  "grave_robbing.let_them_lie": {
   "needs": "",
@@ -2132,11 +2152,11 @@
  },
  "highway_robbery.spook_the_horses": {
   "needs": "a bow or gun",
-  "how": "Shoot over a caravan to scatter its pack animals and their loads."
+  "how": "Land a shot within five blocks of a laden peddler and a quarter of the load spills on the road."
  },
  "highway_robbery.toll_collector": {
   "needs": "a toll sign",
-  "how": "Put up your own toll sign on a road; caravans pay a little."
+  "how": "Crouch-use a sign by a road with a weapon drawn to make it your toll sign for a day; peddlers who pass leave a little of their goods. Use it empty-handed to collect."
  },
  "history.annalist": {
   "needs": "the Chronicle",
@@ -2472,7 +2492,7 @@
  },
  "intimidation.good_cop": {
   "needs": "a groupmate",
-  "how": "Have a groupmate talk kindly after your threat to double the result."
+  "how": "When your threat fails, a groupmate who talks to that witness within a minute talks them round at twice the chance."
  },
  "intimidation.knuckle_crack": {
   "needs": "",
@@ -2496,7 +2516,7 @@
  },
  "jumping.ledge_vault": {
   "needs": "",
-  "how": "Jump at a ledge to pull yourself onto it."
+  "how": "Jump into a ledge one block above you: you go over its lip in one motion."
  },
  "jumping.pounce": {
   "needs": "",
@@ -2504,7 +2524,7 @@
  },
  "jumping.wall_kick": {
   "needs": "",
-  "how": "Jump off a wall you face."
+  "how": "Jump at a wall and keep pressing into it: at the top of the jump you kick up it once. Crouching holds the kick back."
  },
  "last_legs.bad_omen": {
   "needs": "",
@@ -3231,8 +3251,8 @@
   "how": "Take plunder from a store beside your chest boat, chest minecart or pack animal."
  },
  "plundering.trophy": {
-  "needs": "a banner",
-  "how": "Take a camp's or ship's banner and hang it in your hall to cut that faction's raids."
+  "needs": "a camp's banner",
+  "how": "Break the banner standing at a raid leader's camp and hang it inside your town; that faction comes half as often."
  },
  "pottery.cool_pot": {
   "needs": "a clay pot of water",
@@ -3515,7 +3535,7 @@
  },
  "rustling.long_rope": {
   "needs": "leads",
-  "how": "Lead five animals at once."
+  "how": "Crouch-use one lead on an animal and up to four more of the herd nearby come on the same rope."
  },
  "rustling.quiet_gate": {
   "needs": "a pen gate",
@@ -4230,12 +4250,12 @@
   "how": "Once a year, tell a town's guard you can't pay: your heat and warrants there are wiped, and you stay a Suspect there."
  },
  "tax_evasion.cash_only": {
-  "needs": "coins",
-  "how": "Pay a trade in coin in hand to skip a market's fee."
+  "needs": "",
+  "how": "Works by itself: sell marked goods to a fence and it keeps no cut."
  },
  "tax_evasion.charitable_foundation": {
-  "needs": "",
-  "how": "Give gifts to a Starwatch chapterhouse and they come off your tithe."
+  "needs": "coins on the town's ledger",
+  "how": "Put coin on a town's ledger; a toll that town keeps is met from it first, each bead counting as two."
  },
  "tax_evasion.cooked_books": {
   "needs": "",
@@ -4819,5 +4839,1697 @@
  "werewolf.wolf_kin": {
   "needs": "",
   "how": "Works by itself: wild wolves never turn on you and follow you a while."
+ },
+ "alchemy.taste_the_spoon": {
+  "needs": "a wooden spoon",
+  "how": "Use a wooden spoon on a cauldron with a brew in it; the nearest node lights on the chart."
+ },
+ "alchemy.chalk_mark": {
+  "needs": "chalk",
+  "how": "Use chalk on a cauldron mid-brew; the spot stays marked on its chart until you chalk another."
+ },
+ "alchemy.skim_the_scum": {
+  "needs": "an empty bottle",
+  "how": "Use an empty bottle on a cauldron before the brew is finished; the weakest effect leaves with the scum."
+ },
+ "alchemy.decant": {
+  "needs": "a draught and an empty vial",
+  "how": "Hold a draught in one hand and an empty vial in the other, crouch and use."
+ },
+ "alchemy.spill": {
+  "needs": "a draught",
+  "how": "Crouch and use a draught on the ground."
+ },
+ "alchemy.underarm_lob": {
+  "needs": "a splash brew",
+  "how": "Crouch and throw a splash brew at a spot within a few blocks."
+ },
+ "archery.range_stake": {
+  "needs": "an arrow",
+  "how": "Crouch and use an arrow on the ground to plant it; draw a bow and its distance shows above it."
+ },
+ "archery.quiet_loose": {
+  "needs": "a bow",
+  "how": "Loose before the bow is fully drawn."
+ },
+ "archery.pick_the_shaft": {
+  "needs": "a bow and more than one kind of arrow",
+  "how": "Scroll while holding a draw to step through the arrows you carry."
+ },
+ "archery.pull_arrows": {
+  "needs": "",
+  "how": "Use an empty hand on a creature your arrows killed, or on one of your arrows stuck in a block."
+ },
+ "archery.whistler": {
+  "needs": "an arrow and a reed",
+  "how": "Craft a reed onto an arrow, then loose it."
+ },
+ "archery.line_arrow": {
+  "needs": "an arrow and string",
+  "how": "Craft string onto an arrow; after it strikes, use the bow again to haul the line in."
+ },
+ "architect.string_line": {
+  "needs": "a block in your hand",
+  "how": "Crouch while holding a block and look along the row you are building."
+ },
+ "architect.free_hand": {
+  "needs": "scaffolding under your feet and a block in your hand",
+  "how": "Stand on scaffolding and use a block on empty air within reach."
+ },
+ "architect.swap_out": {
+  "needs": "a block in your hand, inside your home",
+  "how": "Crouch and use a block on a block already set in your home."
+ },
+ "architect.course_by_course": {
+  "needs": "enough of that block in your pack",
+  "how": "Crouch and use the block on a straight row of the same block."
+ },
+ "chemistry.litmus_paper": {
+  "needs": "paper",
+  "how": "Use paper on a liquid in the world or in a tub."
+ },
+ "chemistry.scratch_test": {
+  "needs": "a metal nugget",
+  "how": "Use a nugget on a block."
+ },
+ "chemistry.waft": {
+  "needs": "",
+  "how": "Crouch beside a tank or an open pipe end with an empty hand and use it."
+ },
+ "chemistry.second_wash": {
+  "needs": "two leaching tubs",
+  "how": "Take the spent ash from a finished tub and use it on another tub."
+ },
+ "chemistry.skim_the_dross": {
+  "needs": "an iron rod and a crucible with a melt",
+  "how": "Use an iron rod on a crucible holding molten metal."
+ },
+ "chemistry.seed_crystal": {
+  "needs": "a crystal and a tub of its solution",
+  "how": "Use a crystal on a tub of the solution it came from and leave it to cool."
+ },
+ "chemistry.banked_fire": {
+  "needs": "wood ash",
+  "how": "Use wood ash on the fire under a working retort."
+ },
+ "chemistry.reclaim_the_lead": {
+  "needs": "a spent cupel and a leaching tub",
+  "how": "Use a spent cupel on a leaching tub."
+ },
+ "chemistry.slow_match": {
+  "needs": "cord and saltpetre",
+  "how": "Craft cord with saltpetre; hold the match and use it on what you want lit."
+ },
+ "chemistry.coloured_flame": {
+  "needs": "a metal dust or salt",
+  "how": "Use a metal dust on a campfire, torch or brazier."
+ },
+ "chemistry.corned_powder": {
+  "needs": "black powder, water and a sieve",
+  "how": "Work wet powder through a sieve at the bench."
+ },
+ "chemistry.sand_bucket": {
+  "needs": "sand",
+  "how": "Use sand on a fire, or on a lit fuse or charge."
+ },
+ "cooking.laid_ready": {
+  "needs": "a pot, and the ingredients set on the blocks beside it",
+  "how": "Set the ingredients down next to the pot, then stir."
+ },
+ "cooking.render": {
+  "needs": "fat trimmings and a pan",
+  "how": "Cook trimmings in a pan over a fire."
+ },
+ "cooking.wax_seal": {
+  "needs": "wax and a filled crock or jar",
+  "how": "Use wax on a filled crock or jar."
+ },
+ "cooking.salt_down": {
+  "needs": "salt and raw meat",
+  "how": "Hold salt in one hand and raw meat in the other, crouch and use."
+ },
+ "cooking.dinner_bell": {
+  "needs": "a bell near a table with food on it",
+  "how": "Ring a bell within a few blocks of a table that has a dish on it."
+ },
+ "cooking.stock_pot": {
+  "needs": "bones or scraps and a pot of water",
+  "how": "Cook bones or scraps alone in a pot of water."
+ },
+ "enchanting.ring_test": {
+  "needs": "an enchanting table",
+  "how": "Crouch and use an item on an enchanting table."
+ },
+ "enchanting.makers_seal": {
+  "needs": "a book and quill",
+  "how": "Hold a book and quill in your other hand while you enchant."
+ },
+ "enchanting.salt_ring": {
+  "needs": "salt",
+  "how": "Use salt on the ground beside a dropped cursed item."
+ },
+ "enchanting.bury_the_curse": {
+  "needs": "a cursed item and a shovel",
+  "how": "Crouch and use the cursed item on dirt to bury it; dig it up after eight days."
+ },
+ "enchanting.read_the_spines": {
+  "needs": "",
+  "how": "Works by itself: look closely at a shelf of books."
+ },
+ "enchanting.dog_ear": {
+  "needs": "an enchanted book",
+  "how": "Crouch and use an enchanted book in your hand."
+ },
+ "exploration.pace_count": {
+  "needs": "",
+  "how": "Crouch, walk the line you want measured, then stand."
+ },
+ "exploration.cairn": {
+  "needs": "three loose stones",
+  "how": "Use loose stones on the same spot three times."
+ },
+ "exploration.rubbing": {
+  "needs": "paper and charcoal",
+  "how": "Hold charcoal in your other hand and use paper on carved stone."
+ },
+ "exploration.by_ear": {
+  "needs": "",
+  "how": "Works by itself while you stand still."
+ },
+ "exploration.sound_the_ford": {
+  "needs": "a stick",
+  "how": "Use a stick on water."
+ },
+ "exploration.way_to_camp": {
+  "needs": "a clear sky",
+  "how": "Look up at the sun or the night sky with empty hands."
+ },
+ "farming.dibble": {
+  "needs": "seeds",
+  "how": "Crouch and plant on tilled soil."
+ },
+ "farming.mulch": {
+  "needs": "straw or leaves",
+  "how": "Use straw or leaves on planted farmland."
+ },
+ "farming.line_tag": {
+  "needs": "a name tag or paper and string",
+  "how": "Use a tag on a growing crop."
+ },
+ "farming.sprout_test": {
+  "needs": "a seed, cloth and water",
+  "how": "Use a seed on wet cloth and come back in a minute."
+ },
+ "farming.winter_pruning": {
+  "needs": "shears, in winter",
+  "how": "Use shears on a fruit tree's branches in winter."
+ },
+ "farming.picking_ladder": {
+  "needs": "a ladder against a fruit tree",
+  "how": "Stand on a ladder set against the trunk and pick."
+ },
+ "foraging.leave_the_root": {
+  "needs": "",
+  "how": "Crouch while picking a wild plant."
+ },
+ "foraging.nibble_test": {
+  "needs": "an unknown wild plant",
+  "how": "Crouch and use the plant in your hand."
+ },
+ "foraging.turn_a_stone": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a loose stone or log on the ground."
+ },
+ "foraging.cupped_hands": {
+  "needs": "empty hands",
+  "how": "Use both empty hands on a critter."
+ },
+ "foraging.bark_cup": {
+  "needs": "a strip of bark",
+  "how": "Crouch and use a bark strip on water."
+ },
+ "foraging.pitch_glue": {
+  "needs": "a knife and a conifer",
+  "how": "Use a knife on a spruce or pine trunk, then gather the resin next day."
+ },
+ "gunnery.pistol_whip": {
+  "needs": "an empty pistol",
+  "how": "Hit a foe with a pistol that has no round loaded."
+ },
+ "gunnery.tap_and_rack": {
+  "needs": "a misfired gun",
+  "how": "With the misfired gun in one hand, use your empty other hand."
+ },
+ "gunnery.sight_in": {
+  "needs": "a long gun",
+  "how": "Fire three rounds at the same block from where you stand."
+ },
+ "gunnery.sling": {
+  "needs": "a long gun in the back slot",
+  "how": "Hold aim with empty hands while a long gun is on your back."
+ },
+ "gunnery.dig_in": {
+  "needs": "a heavy gun, on dirt, sand or gravel",
+  "how": "Crouch still for two seconds on soft ground."
+ },
+ "gunnery.tracers": {
+  "needs": "",
+  "how": "Works by itself with any gun that fires in bursts."
+ },
+ "gunsmithing.sight_the_bore": {
+  "needs": "a gun or a barrel",
+  "how": "Crouch and use a gun while looking at the sky or a light."
+ },
+ "gunsmithing.lap_the_bore": {
+  "needs": "sand, oil and a vise",
+  "how": "Set the gun in the vise and use sand, then oil, on it."
+ },
+ "gunsmithing.dry_fire": {
+  "needs": "an unloaded gun",
+  "how": "Use an unloaded gun."
+ },
+ "gunsmithing.half_cock": {
+  "needs": "a gun",
+  "how": "Crouch and use a loaded gun to set or lift the half cock."
+ },
+ "gunsmithing.pull_the_ball": {
+  "needs": "a loaded gun and a ramrod",
+  "how": "Use a ramrod on a loaded gun."
+ },
+ "gunsmithing.wadding": {
+  "needs": "a scrap of cloth",
+  "how": "Use cloth on a freshly loaded muzzle-loader."
+ },
+ "hunting.read_the_scat": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on droppings."
+ },
+ "hunting.flushed_birds": {
+  "needs": "",
+  "how": "Works by itself: watch which way the birds go."
+ },
+ "hunting.mud_up": {
+  "needs": "mud",
+  "how": "Use mud on yourself."
+ },
+ "hunting.bait_pile": {
+  "needs": "food an animal eats",
+  "how": "Crouch and use food on the ground where you want the game to come."
+ },
+ "hunting.carry_pole": {
+  "needs": "a pole or a long stick",
+  "how": "Use a pole on a fresh kill; walk it home and set it down."
+ },
+ "hunting.sheds": {
+  "needs": "",
+  "how": "Works by itself: look over ground where deer or elk stood through winter."
+ },
+ "husbandry.feed_bucket": {
+  "needs": "a bucket and grain",
+  "how": "Use a bucket of feed in the open."
+ },
+ "husbandry.knee_halter": {
+  "needs": "cord",
+  "how": "Use cord on an animal; use it again with an empty hand to untie."
+ },
+ "husbandry.bee_line": {
+  "needs": "",
+  "how": "Look at a bee that has just fed on a flower."
+ },
+ "husbandry.bait_hive": {
+  "needs": "an empty hive and wax",
+  "how": "Use wax on an empty hive you have placed."
+ },
+ "husbandry.check_the_teeth": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a calm animal's head."
+ },
+ "husbandry.ear_notch": {
+  "needs": "shears",
+  "how": "Crouch and use shears on your own animal."
+ },
+ "naturalist.open_hand": {
+  "needs": "food the animal eats",
+  "how": "Stand still holding the food and wait."
+ },
+ "naturalist.weather_sign": {
+  "needs": "",
+  "how": "Works by itself: watch an animal for a moment."
+ },
+ "naturalist.foster": {
+  "needs": "",
+  "how": "Lead or carry the young to the adult and use an empty hand on the adult."
+ },
+ "naturalist.messenger_bird": {
+  "needs": "a tamed bird and the item to send",
+  "how": "Use the item on your tamed bird, then choose who it flies to."
+ },
+ "siegecraft.sponge_the_bore": {
+  "needs": "a wet sponge",
+  "how": "Use a wet sponge on a cannon you have just fired."
+ },
+ "siegecraft.lay_the_gun": {
+  "needs": "",
+  "how": "Crouch behind a cannon's breech and look along it."
+ },
+ "siegecraft.tamping": {
+  "needs": "dirt, sand or gravel",
+  "how": "Place earth against a set charge on the side you want shielded."
+ },
+ "siegecraft.ear_to_the_ground": {
+  "needs": "",
+  "how": "Crouch and look straight down for two seconds."
+ },
+ "siegecraft.gabions": {
+  "needs": "a basket and dirt",
+  "how": "Use dirt on a placed basket."
+ },
+ "siegecraft.stakes": {
+  "needs": "sharpened sticks",
+  "how": "Use sharpened sticks on the ground, pointing where the charge will come from."
+ },
+ "summoning.roll_call": {
+  "needs": "",
+  "how": "Crouch and use both empty hands."
+ },
+ "summoning.heel": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a construct."
+ },
+ "summoning.wind_the_key": {
+  "needs": "",
+  "how": "Hold use on your construct with an empty hand."
+ },
+ "summoning.on_loan": {
+  "needs": "an ally beside you",
+  "how": "Crouch and use an ally while your construct is at your side."
+ },
+ "summoning.face_about": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on the sentry."
+ },
+ "summoning.hold_fire": {
+  "needs": "",
+  "how": "Use an empty hand on the sentry."
+ },
+ "tailoring.unpick": {
+  "needs": "shears",
+  "how": "Crouch and use shears on cloth or a cloth garment in your other hand."
+ },
+ "tailoring.darn": {
+  "needs": "a needle and thread",
+  "how": "Hold needle and thread and use them on the garment you wear or hold."
+ },
+ "tailoring.flesh_the_hide": {
+  "needs": "a knife and a log",
+  "how": "Lay the hide on a log and use a knife on it."
+ },
+ "tailoring.cut_thong": {
+  "needs": "a knife and a leather scrap",
+  "how": "Hold a knife and use it on a leather scrap in your other hand."
+ },
+ "tailoring.waxed_cloth": {
+  "needs": "wax",
+  "how": "Use wax on a cloth garment."
+ },
+ "tailoring.take_it_in": {
+  "needs": "a needle and thread",
+  "how": "Use needle and thread on a garment made for another species or build."
+ },
+ "trade.walk_away": {
+  "needs": "",
+  "how": "Close a haggle and take three steps away."
+ },
+ "trade.job_lot": {
+  "needs": "more than one kind of goods",
+  "how": "Put the goods in the offer together."
+ },
+ "trade.ask_after": {
+  "needs": "",
+  "how": "Talk to a townsperson and choose who to ask about."
+ },
+ "trade.stand_a_round": {
+  "needs": "coin, in a tavern",
+  "how": "Pay the keeper for the room."
+ },
+ "trade.pitch_a_stall": {
+  "needs": "a table and goods",
+  "how": "Set goods on a table in a town and stay near."
+ },
+ "trade.tally_stick": {
+  "needs": "a stick",
+  "how": "Offer a stick in place of coin."
+ },
+ "warding.laying_on": {
+  "needs": "empty hands",
+  "how": "Hold use on an ally who is standing still."
+ },
+ "warding.bedside_watch": {
+  "needs": "",
+  "how": "Sit within two blocks of a sleeping or resting ally."
+ },
+ "warding.chalk_line": {
+  "needs": "chalk",
+  "how": "Use chalk along the ground."
+ },
+ "warding.keepsake": {
+  "needs": "any small item to give",
+  "how": "Crouch and give an item to an ally."
+ },
+ "warding.clean_the_wound": {
+  "needs": "clean water or spirits",
+  "how": "Use clean water or spirits on a wounded limb."
+ },
+ "warding.shoulder_carry": {
+  "needs": "empty hands",
+  "how": "Crouch and use both empty hands on a downed ally."
+ },
+ "agility.skid_stop": {
+  "needs": "",
+  "how": "Let go of forward as you reach an edge at a sprint."
+ },
+ "agility.handrail": {
+  "needs": "",
+  "how": "Sprint along a fence or wall top."
+ },
+ "agility.give_a_boost": {
+  "needs": "",
+  "how": "Crouch against a wall; an ally jumps on your shoulders."
+ },
+ "agility.chalk_up": {
+  "needs": "chalk",
+  "how": "Use chalk on yourself before a climb; rain or a swim washes it off."
+ },
+ "agility.breakfall": {
+  "needs": "",
+  "how": "Hold crouch as you land from a fall."
+ },
+ "agility.kip_up": {
+  "needs": "",
+  "how": "Press jump while knocked down."
+ },
+ "bounty_hunting.wanted_poster": {
+  "needs": "a wanted poster from a town board",
+  "how": "Take a raid leader's card from a town's board and you are handed its poster. Hold it and your compass turns to where it was last seen, its camp."
+ },
+ "bounty_hunting.ask_around": {
+  "needs": "a wanted poster",
+  "how": "Use the poster on a townsperson."
+ },
+ "commanding.at_ease": {
+  "needs": "",
+  "how": "Use the command key with no target, out of a fight."
+ },
+ "commanding.colour_party": {
+  "needs": "a banner",
+  "how": "Use a banner on a unit under your orders."
+ },
+ "cybernetics.self_surgery": {
+  "needs": "a workbench",
+  "how": "Crouch and use an empty hand on a workbench, then pick the implant."
+ },
+ "cybernetics.tap_to_wake": {
+  "needs": "",
+  "how": "Press the implant key twice quickly on an implant."
+ },
+ "dodging.duck": {
+  "needs": "",
+  "how": "Crouch just before a projectile lands."
+ },
+ "dodging.feint": {
+  "needs": "",
+  "how": "Tap a dodge direction and at once the other."
+ },
+ "fermentation.sniff_the_bung": {
+  "needs": "a keg with a batch in it",
+  "how": "Crouch and use an empty hand on a working keg."
+ },
+ "fermentation.top_up": {
+  "needs": "must and a working keg",
+  "how": "Use a bucket of must on a keg that is not full."
+ },
+ "fishing.read_the_rise": {
+  "needs": "a rod in hand",
+  "how": "Hold a rod and watch the water."
+ },
+ "fishing.unhook": {
+  "needs": "a baited rod",
+  "how": "Crouch as the fish comes in."
+ },
+ "fishing.dip_net": {
+  "needs": "a hand net",
+  "how": "Use a hand net on a fish in water one block deep."
+ },
+ "fishing.bait_bucket": {
+  "needs": "a bucket of small fish",
+  "how": "Use a rod on a bucket of fish you hold in the other hand."
+ },
+ "fishing.mend_nets": {
+  "needs": "string",
+  "how": "Use string on a torn net."
+ },
+ "fishing.sounding_line": {
+  "needs": "a line with a weight",
+  "how": "Use a weighted line from a boat or a bank."
+ },
+ "fishing.chum": {
+  "needs": "fish scraps",
+  "how": "Throw scraps onto open water."
+ },
+ "gemcutting.loupe": {
+  "needs": "a loupe",
+  "how": "Hold a loupe in the off hand and look at a rough gem in your pack."
+ },
+ "gemcutting.tumble": {
+  "needs": "rough stones and running water",
+  "how": "Drop rough stones into flowing water and collect them in the morning."
+ },
+ "gemcutting.pry": {
+  "needs": "a knife",
+  "how": "Use a knife on a socketed item at the bench."
+ },
+ "gemcutting.test_fit": {
+  "needs": "a gem and the item",
+  "how": "Hold the gem in one hand and the item in the other."
+ },
+ "gemcutting.streak_test": {
+  "needs": "an unglazed sherd or tile",
+  "how": "Use a stone on an unglazed sherd."
+ },
+ "gemcutting.pan_for_chips": {
+  "needs": "a pan and gravel",
+  "how": "Use a pan of gravel in flowing water."
+ },
+ "helm.heave_to": {
+  "needs": "",
+  "how": "Crouch at the helm."
+ },
+ "helm.read_the_wind": {
+  "needs": "",
+  "how": "Use an empty hand while looking up, aboard or ashore."
+ },
+ "history.ask_the_elders": {
+  "needs": "",
+  "how": "Talk to a town's oldest resident."
+ },
+ "history.date_it": {
+  "needs": "",
+  "how": "Crouch and look closely at a ruin's wall."
+ },
+ "hydrology.dowse": {
+  "needs": "a forked stick",
+  "how": "Walk with the stick in hand; it dips when water lies below."
+ },
+ "hydrology.puddle_clay": {
+  "needs": "clay",
+  "how": "Use clay on the bank of a channel."
+ },
+ "lich.speak_with_the_dead": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a body."
+ },
+ "lich.bone_pile": {
+  "needs": "bones",
+  "how": "Crouch and place bones on the ground."
+ },
+ "lich.soul_sight": {
+  "needs": "",
+  "how": "Look at wounded creatures."
+ },
+ "lich.bottle_a_soul": {
+  "needs": "a glass bottle",
+  "how": "Use an empty bottle where a creature just died."
+ },
+ "lich.cold_spot": {
+  "needs": "",
+  "how": "Stand in a lit room."
+ },
+ "lich.death_rattle": {
+  "needs": "",
+  "how": "Use the dread key while looking at a foe."
+ },
+ "linguistics.phrasebook": {
+  "needs": "a book and quill",
+  "how": "Use a book and quill while a foreign speaker talks; hand the book on."
+ },
+ "linguistics.point_and_name": {
+  "needs": "",
+  "how": "Look at an item or block and use an empty hand on the speaker."
+ },
+ "lockpicking.listen_at_the_door": {
+  "needs": "",
+  "how": "Crouch against a closed door."
+ },
+ "lockpicking.rake": {
+  "needs": "a pick",
+  "how": "Crouch and use a pick on a plain wooden lock."
+ },
+ "logistics.manifest": {
+  "needs": "a package",
+  "how": "Crouch and look at a package."
+ },
+ "logistics.fragile": {
+  "needs": "a package and red dye",
+  "how": "Use red dye on a package."
+ },
+ "masonry.scribe_a_line": {
+  "needs": "a chisel",
+  "how": "Use a chisel on two stone blocks in a row."
+ },
+ "masonry.dress_stone": {
+  "needs": "a chisel",
+  "how": "Use a chisel on a cobbled or rough stone block."
+ },
+ "performance.muster": {
+  "needs": "a horn",
+  "how": "Sound the horn with no call chosen."
+ },
+ "performance.sound_the_hour": {
+  "needs": "a horn",
+  "how": "Sound the horn at dawn or dusk."
+ },
+ "performance.tune_up": {
+  "needs": "an instrument",
+  "how": "Crouch and use the instrument before playing."
+ },
+ "performance.play_a_request": {
+  "needs": "an instrument",
+  "how": "Use an instrument on a townsperson, then play what they name."
+ },
+ "performance.count_in": {
+  "needs": "an instrument",
+  "how": "Crouch and use the instrument four times."
+ },
+ "performance.hum_along": {
+  "needs": "",
+  "how": "An ally crouches near you while you play."
+ },
+ "pottery.wedge_the_clay": {
+  "needs": "clay and a board",
+  "how": "Use clay on a cutting board or table."
+ },
+ "pottery.slip": {
+  "needs": "two unfired pots and a bowl of slip",
+  "how": "Use slip on an unfired pot while holding another."
+ },
+ "preserving.hang_to_dry": {
+  "needs": "string",
+  "how": "Use herbs on the underside of a block."
+ },
+ "preserving.pot_in_fat": {
+  "needs": "a crock, cooked meat and fat",
+  "how": "Put cooked meat in a crock and pour fat over it."
+ },
+ "programming.comment": {
+  "needs": "",
+  "how": "Write a line that starts with a note mark."
+ },
+ "programming.step_through": {
+  "needs": "",
+  "how": "Hold crouch while starting a program."
+ },
+ "property.to_let": {
+  "needs": "a sign",
+  "how": "Place a sign on the door of an empty house you own."
+ },
+ "property.inventory": {
+  "needs": "",
+  "how": "Walk each room of the house before a tenant moves in."
+ },
+ "resilience.set_your_feet": {
+  "needs": "",
+  "how": "Crouch just before a hit lands."
+ },
+ "resilience.cold_compress": {
+  "needs": "snow or a wet cloth",
+  "how": "Use snow or a wet cloth on yourself."
+ },
+ "riding.whistle_up": {
+  "needs": "",
+  "how": "Use the whistle key with your mount in earshot."
+ },
+ "riding.ground_tie": {
+  "needs": "",
+  "how": "Crouch as you dismount."
+ },
+ "salvage.pull_nails": {
+  "needs": "a hammer",
+  "how": "Use a hammer on a plank block of a ruin or wreck."
+ },
+ "salvage.strip_wire": {
+  "needs": "a broken machine",
+  "how": "Crouch and use an empty hand on a broken machine."
+ },
+ "sneaking.snuff": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a torch or candle."
+ },
+ "sneaking.shadow_step": {
+  "needs": "",
+  "how": "Sneak in a room with light and shadow."
+ },
+ "socialite.wave": {
+  "needs": "",
+  "how": "Use the wave key while looking at a person."
+ },
+ "socialite.introduce": {
+  "needs": "",
+  "how": "Stand between two people and wave at each."
+ },
+ "socialite.vouch": {
+  "needs": "",
+  "how": "Stand within two blocks of a friend who greets a townsperson."
+ },
+ "socialite.buy_a_round": {
+  "needs": "coin",
+  "how": "Pay the tavern keeper for a round."
+ },
+ "throwing.flick": {
+  "needs": "a pebble",
+  "how": "Throw a pebble at a button, a lever or a small placed item."
+ },
+ "throwing.up_the_sleeve": {
+  "needs": "a knife",
+  "how": "Crouch and swap the knife to your off hand."
+ },
+ "throwing.plant": {
+  "needs": "a spear",
+  "how": "Crouch and use a spear on the ground."
+ },
+ "throwing.walking_staff": {
+  "needs": "a spear",
+  "how": "Walk uphill with a spear in hand."
+ },
+ "throwing.skip_a_stone": {
+  "needs": "a flat stone",
+  "how": "Throw a stone low across water."
+ },
+ "throwing.underhand": {
+  "needs": "any item",
+  "how": "Crouch and drop an item."
+ },
+ "vampire.invitation": {
+  "needs": "",
+  "how": "Use an empty hand on a townsperson's door at dusk."
+ },
+ "vampire.lull": {
+  "needs": "",
+  "how": "Crouch near a fleeing animal."
+ },
+ "vampire.taste": {
+  "needs": "a drop of blood",
+  "how": "Use an empty hand on a bloodstain or a fresh wound."
+ },
+ "vampire.clot": {
+  "needs": "",
+  "how": "Use an empty hand on yourself while bleeding."
+ },
+ "vampire.dark_eyes": {
+  "needs": "",
+  "how": "Stand in darkness."
+ },
+ "vampire.no_reflection": {
+  "needs": "",
+  "how": "Stay behind glass or across still water."
+ },
+ "wayfarer.milestone": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a stone block beside a road."
+ },
+ "wayfarer.beaten_path": {
+  "needs": "",
+  "how": "Walk across open country."
+ },
+ "wayfarer.road_song": {
+  "needs": "",
+  "how": "Hold the song key while you walk with pack animals."
+ },
+ "wayfarer.drop_the_pack": {
+  "needs": "a worn pack",
+  "how": "Crouch and use the pack key."
+ },
+ "werewolf.nose_down": {
+  "needs": "",
+  "how": "Crouch and look at the ground."
+ },
+ "werewolf.howl": {
+  "needs": "",
+  "how": "Use the howl key."
+ },
+ "werewolf.play_bow": {
+  "needs": "",
+  "how": "Crouch twice facing a wild wolf."
+ },
+ "werewolf.share_the_kill": {
+  "needs": "raw meat",
+  "how": "Drop raw meat near wolves."
+ },
+ "werewolf.shake_dry": {
+  "needs": "",
+  "how": "Crouch twice after leaving water."
+ },
+ "werewolf.paw_the_earth": {
+  "needs": "",
+  "how": "Break dirt, sand or gravel bare-handed in beast shape."
+ },
+ "afterglow.count_the_ticks": {
+  "needs": "",
+  "how": "Stand still near a hot spot."
+ },
+ "afterglow.trefoil": {
+  "needs": "yellow dye",
+  "how": "Use yellow dye on a wall near a hot spot."
+ },
+ "antivenom.tie_it_off": {
+  "needs": "cord",
+  "how": "Use cord on yourself while poisoned; use it again to untie."
+ },
+ "antivenom.know_the_bite": {
+  "needs": "",
+  "how": "Crouch and look at your own or an ally's wound."
+ },
+ "arson.tinder_bundle": {
+  "needs": "dry grass and string",
+  "how": "Make the bundle, then strike a spark with it in the off hand."
+ },
+ "arson.candle_timer": {
+  "needs": "a candle and tinder",
+  "how": "Place a candle on tinder or straw and light it."
+ },
+ "bartering.bite_the_coin": {
+  "needs": "a gold item",
+  "how": "Crouch and use the gold item."
+ },
+ "bartering.trade_call": {
+  "needs": "gold in hand",
+  "how": "Use the call key with gold in hand near piglins."
+ },
+ "bomb_squad.sniff_powder": {
+  "needs": "",
+  "how": "Walk near hidden powder or charges."
+ },
+ "bomb_squad.flag_it": {
+  "needs": "a red flag",
+  "how": "Place a flag beside a charge."
+ },
+ "bravery.stand_your_ground": {
+  "needs": "",
+  "how": "Face the creature."
+ },
+ "bravery.stare_down": {
+  "needs": "",
+  "how": "Look straight at a beast that has seen you and stand still."
+ },
+ "bribery.size_up": {
+  "needs": "",
+  "how": "Look at a townsperson for three seconds."
+ },
+ "bribery.leave_a_tip": {
+  "needs": "a coin",
+  "how": "Pay a keeper one coin over the price."
+ },
+ "burglary.case_the_joint": {
+  "needs": "",
+  "how": "Watch a house from outside for a minute."
+ },
+ "burglary.shoes_off": {
+  "needs": "",
+  "how": "Take off your boots inside a building."
+ },
+ "bushcraft.lean_to": {
+  "needs": "branches",
+  "how": "Use branches on a tree trunk."
+ },
+ "bushcraft.fire_reflector": {
+  "needs": "logs",
+  "how": "Place two logs upright behind a campfire."
+ },
+ "caravaneering.hitch_on": {
+  "needs": "a lead",
+  "how": "Use a led animal on a caravan's last wagon."
+ },
+ "caravaneering.road_news": {
+  "needs": "",
+  "how": "Talk to a caravan master."
+ },
+ "coaching.blow_the_whistle": {
+  "needs": "a whistle",
+  "how": "Use a whistle while looking at a spot."
+ },
+ "coaching.spar": {
+  "needs": "wooden weapons",
+  "how": "Both hold a wooden weapon and bow to each other."
+ },
+ "corrosion.litmus": {
+  "needs": "paper",
+  "how": "Use paper on a fluid."
+ },
+ "corrosion.neutralise": {
+  "needs": "lime or ash",
+  "how": "Use lime or ash on acid."
+ },
+ "criminal.hood_up": {
+  "needs": "a hooded garment",
+  "how": "Use the hood key."
+ },
+ "criminal.whistle_from_the_corner": {
+  "needs": "",
+  "how": "Ask an ally to stand watch; they whistle by themselves."
+ },
+ "criminal.loose_board": {
+  "needs": "a wooden floor",
+  "how": "Crouch and use an item on a wooden floor block."
+ },
+ "criminal.alibi": {
+  "needs": "",
+  "how": "Buy a drink in a tavern."
+ },
+ "curating.label": {
+  "needs": "paper",
+  "how": "Use paper on a display."
+ },
+ "curating.dust": {
+  "needs": "a cloth",
+  "how": "Use a cloth on a dusty display."
+ },
+ "cursed.knock_on_wood": {
+  "needs": "a wooden block",
+  "how": "Use an empty hand on wood after a mishap."
+ },
+ "cursed.salt_line": {
+  "needs": "salt",
+  "how": "Use salt on a threshold."
+ },
+ "deep_breaths.test_the_air": {
+  "needs": "a lit candle",
+  "how": "Hold a lit candle in a tunnel."
+ },
+ "deep_breaths.cough_it_up": {
+  "needs": "",
+  "how": "Crouch twice in dusty air."
+ },
+ "digging.test_pit": {
+  "needs": "a shovel",
+  "how": "Crouch and use a shovel on the ground."
+ },
+ "digging.sift": {
+  "needs": "a sieve",
+  "how": "Use dirt, sand or gravel on a sieve."
+ },
+ "disguise.mirror_check": {
+  "needs": "",
+  "how": "Look at a mirror or still water while disguised."
+ },
+ "disguise.walk_the_walk": {
+  "needs": "",
+  "how": "Walk, never run, among the head's mobs."
+ },
+ "dyeing.swatch": {
+  "needs": "a scrap of cloth",
+  "how": "Use dye on a scrap."
+ },
+ "dyeing.tie_dye": {
+  "needs": "string",
+  "how": "Use string on cloth, then dye it."
+ },
+ "eating.savour": {
+  "needs": "",
+  "how": "Hold crouch while you eat."
+ },
+ "eating.clean_plate": {
+  "needs": "bread",
+  "how": "Eat a bowl dish with bread in the off hand."
+ },
+ "emberskin.blow_on_it": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on embers or a dying fire."
+ },
+ "emberskin.singe": {
+  "needs": "a flame",
+  "how": "Use an empty hand on fire."
+ },
+ "fencing.chalk_sign": {
+  "needs": "",
+  "how": "Look for chalk signs near a town's back streets."
+ },
+ "fencing.hand_sign": {
+  "needs": "",
+  "how": "Crouch and greet a fence."
+ },
+ "firemaking.feather_stick": {
+  "needs": "a stick and a knife",
+  "how": "Use a knife on a stick."
+ },
+ "firemaking.read_the_smoke": {
+  "needs": "a lit fire in the open",
+  "how": "Watch a fire's smoke."
+ },
+ "forgery.trace": {
+  "needs": "thin paper and a signed page",
+  "how": "Use thin paper on a signed page."
+ },
+ "forgery.blot": {
+  "needs": "bread",
+  "how": "Use bread on a page written today."
+ },
+ "gardening.weed_mat": {
+  "needs": "sacking or cloth",
+  "how": "Use cloth on the soil by a plant."
+ },
+ "gardening.stake": {
+  "needs": "a stick and string",
+  "how": "Use a stick on a tall flower."
+ },
+ "gift_giving.wrap": {
+  "needs": "paper",
+  "how": "Use paper on an item."
+ },
+ "gift_giving.gift_card": {
+  "needs": "paper and ink",
+  "how": "Use ink on a wrapped gift."
+ },
+ "gliding.wind_sock": {
+  "needs": "dust or sand",
+  "how": "Throw a pinch of dust while aloft or on a height."
+ },
+ "gliding.flare_out": {
+  "needs": "",
+  "how": "Pull back sharply within a few blocks of the ground."
+ },
+ "grave_robbing.read_the_stone": {
+  "needs": "",
+  "how": "Look at a headstone."
+ },
+ "grave_robbing.sound_the_lid": {
+  "needs": "",
+  "how": "Use an empty hand on a coffin."
+ },
+ "grounding.wet_finger": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a wire."
+ },
+ "grounding.earth_stake": {
+  "needs": "a copper rod",
+  "how": "Use a copper rod on the ground."
+ },
+ "highway_robbery.mask_up": {
+  "needs": "a cloth",
+  "how": "Use a cloth on yourself."
+ },
+ "highway_robbery.stand_and_deliver": {
+  "needs": "",
+  "how": "Stand on a road and use the call key at a traveller."
+ },
+ "hosting.lay_the_table": {
+  "needs": "plates",
+  "how": "Place a plate at each seat."
+ },
+ "hosting.light_in_the_window": {
+  "needs": "a candle",
+  "how": "Place a lit candle in a window of your home."
+ },
+ "intimidation.loom": {
+  "needs": "",
+  "how": "Stand beside someone seated."
+ },
+ "intimidation.break_something": {
+  "needs": "a pot",
+  "how": "Break a pot within three blocks of the mark."
+ },
+ "last_legs.lean_on": {
+  "needs": "",
+  "how": "Stand against a wall or beside an ally."
+ },
+ "last_legs.crawl": {
+  "needs": "",
+  "how": "Move while downed."
+ },
+ "looting.turn_out_pockets": {
+  "needs": "",
+  "how": "Look at a body."
+ },
+ "looting.boot_check": {
+  "needs": "",
+  "how": "Crouch and search a body."
+ },
+ "lying.straight_face": {
+  "needs": "",
+  "how": "Lie to a townsperson who likes you."
+ },
+ "lying.change_the_subject": {
+  "needs": "",
+  "how": "Pick the weather line when a guard questions you."
+ },
+ "middle_management.open_door": {
+  "needs": "",
+  "how": "Be in town when a worker is unhappy."
+ },
+ "middle_management.memo": {
+  "needs": "paper",
+  "how": "Use paper on a work station."
+ },
+ "musicianship.hum_a_few_bars": {
+  "needs": "",
+  "how": "Crouch near a playing jukebox, bard or note blocks."
+ },
+ "musicianship.busk": {
+  "needs": "a hat and an instrument",
+  "how": "Place a hat on the ground and play beside it."
+ },
+ "navigation.thumb_a_bearing": {
+  "needs": "",
+  "how": "Look at a far landmark and use the card."
+ },
+ "navigation.follow_the_water": {
+  "needs": "",
+  "how": "Stand by flowing water with the card out."
+ },
+ "observation.second_glance": {
+  "needs": "",
+  "how": "Look away from a thing and back within a second."
+ },
+ "observation.count_heads": {
+  "needs": "",
+  "how": "Look at a group of creatures."
+ },
+ "photography.frame_up": {
+  "needs": "a camera",
+  "how": "Crouch while aiming the camera."
+ },
+ "photography.self_portrait": {
+  "needs": "a camera",
+  "how": "Use the camera while looking straight down."
+ },
+ "pickpocketing.window_shop": {
+  "needs": "",
+  "how": "Look at a mark from behind."
+ },
+ "pickpocketing.cutpurse": {
+  "needs": "a knife",
+  "how": "Use a knife on a mark from behind."
+ },
+ "plundering.all_clear": {
+  "needs": "a fire",
+  "how": "Light a fire in a cleared camp."
+ },
+ "plundering.kick_in": {
+  "needs": "",
+  "how": "Sprint into a camp's door or gate."
+ },
+ "precision.water_level": {
+  "needs": "a water bottle",
+  "how": "Use a water bottle on a block."
+ },
+ "precision.plumb_bob": {
+  "needs": "string and a weight",
+  "how": "Use the plumb bob from a height."
+ },
+ "reading.flick_through": {
+  "needs": "",
+  "how": "Crouch and use a book."
+ },
+ "reading.read_upside_down": {
+  "needs": "",
+  "how": "Look at a book or paper in another's hand."
+ },
+ "recovery.splint": {
+  "needs": "a stick and cloth",
+  "how": "Use a stick on yourself with cloth in the other hand."
+ },
+ "recovery.sleep_it_off": {
+  "needs": "a bed",
+  "how": "Sleep in the daytime while wounded."
+ },
+ "rotproof.salt_the_wound": {
+  "needs": "salt",
+  "how": "Use salt on yourself while withered."
+ },
+ "rotproof.bind_it": {
+  "needs": "cloth",
+  "how": "Use cloth on yourself while withered."
+ },
+ "rummaging.shake_it": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on a container."
+ },
+ "rummaging.leave_it_tidy": {
+  "needs": "",
+  "how": "Close a container you took nothing from."
+ },
+ "scholar.margin_notes": {
+  "needs": "a spyglass and paper",
+  "how": "Use paper while looking through the spyglass."
+ },
+ "scholar.cite": {
+  "needs": "a book",
+  "how": "Use a book on a townsperson."
+ },
+ "scholar.compare": {
+  "needs": "two items of a kind",
+  "how": "Hold one in each hand."
+ },
+ "scholar.footnote": {
+  "needs": "paper",
+  "how": "Crouch and use paper on a block."
+ },
+ "self_awareness.take_your_pulse": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on yourself."
+ },
+ "self_awareness.check_yourself": {
+  "needs": "",
+  "how": "Look at still water or a mirror."
+ },
+ "smuggling.false_bottom": {
+  "needs": "planks",
+  "how": "Use planks on a barrel or crate."
+ },
+ "smuggling.lantern_code": {
+  "needs": "a lantern",
+  "how": "Crouch and use a lantern."
+ },
+ "spellshock.hackles": {
+  "needs": "",
+  "how": "Nothing; you feel it."
+ },
+ "spellshock.ground_out": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on bare earth or stone."
+ },
+ "spelunking.drop_a_stone": {
+  "needs": "a pebble",
+  "how": "Drop a pebble into a shaft."
+ },
+ "spelunking.guide_string": {
+  "needs": "string",
+  "how": "Use string on a block at the cave mouth, and walk."
+ },
+ "sprinting.warm_up": {
+  "needs": "",
+  "how": "Crouch still for a few seconds."
+ },
+ "sprinting.off_the_blocks": {
+  "needs": "",
+  "how": "Sprint out of a crouch."
+ },
+ "survivor.make_do": {
+  "needs": "a stick, bone or stone",
+  "how": "Use it where a recipe or a job wants a tool you lack."
+ },
+ "survivor.sleep_rough": {
+  "needs": "",
+  "how": "Crouch and use an empty hand on the ground at night."
+ },
+ "survivor.signal_fire": {
+  "needs": "green wood or leaves",
+  "how": "Use leaves on a lit campfire."
+ },
+ "survivor.last_match": {
+  "needs": "one tinder left",
+  "how": "Strike a spark with your last tinder."
+ },
+ "swimming.tread_water": {
+  "needs": "",
+  "how": "Stand still in deep water."
+ },
+ "swimming.duck_dive": {
+  "needs": "",
+  "how": "Crouch at the surface."
+ },
+ "teaching.show_me": {
+  "needs": "",
+  "how": "Stand near a friend who fails at a craft or job."
+ },
+ "teaching.chalkboard": {
+  "needs": "a board and chalk",
+  "how": "Use chalk on a board."
+ },
+ "trapfinding.flour_dust": {
+  "needs": "flour",
+  "how": "Use flour while facing a room."
+ },
+ "trapfinding.wedge": {
+  "needs": "an iron spike",
+  "how": "Use a spike on a pressure plate."
+ },
+ "under_pressure.slow_rise": {
+  "needs": "a line or a chain",
+  "how": "Climb a rope or chain to the surface."
+ },
+ "under_pressure.hand_signs": {
+  "needs": "",
+  "how": "Use the ping key underwater."
+ },
+ "waste_management.sort_the_bins": {
+  "needs": "a pile of garbage",
+  "how": "Use a pile of garbage on a table."
+ },
+ "waste_management.compost": {
+  "needs": "scraps",
+  "how": "Use scraps on dirt."
+ },
+ "watchkeeping.sound_off": {
+  "needs": "",
+  "how": "Use the call key on watch at night."
+ },
+ "watchkeeping.shade_the_lantern": {
+  "needs": "a lantern",
+  "how": "Crouch and use your lantern."
+ },
+ "allergies.hold_it_in": {
+  "needs": "",
+  "how": "Hold crouch when a sneeze is coming."
+ },
+ "allergies.bless_you": {
+  "needs": "",
+  "how": "Sneeze within earshot of a townsperson."
+ },
+ "bird_feeding.scatter_seed": {
+  "needs": "seed",
+  "how": "Throw seed at the ground."
+ },
+ "bird_feeding.perch": {
+  "needs": "",
+  "how": "Hold use with an empty hand near a bird you have fed."
+ },
+ "carousing.run_a_tab": {
+  "needs": "",
+  "how": "Order without coin in a tavern that knows you."
+ },
+ "carousing.bar_song": {
+  "needs": "",
+  "how": "Use the song key in a tavern after a drink."
+ },
+ "clumsiness.oops": {
+  "needs": "anything in hand",
+  "how": "Drop your held item beside a foe."
+ },
+ "clumsiness.catch_yourself": {
+  "needs": "",
+  "how": "Stumble next to a wall, a fence or a table."
+ },
+ "collector.tick_it_off": {
+  "needs": "",
+  "how": "Pick things up."
+ },
+ "collector.swap_doubles": {
+  "needs": "a spare item",
+  "how": "Use a spare on another player."
+ },
+ "collector.shelf_space": {
+  "needs": "any item",
+  "how": "Crouch and use an item on the top of a block."
+ },
+ "collector.missing_piece": {
+  "needs": "",
+  "how": "Open a set in the Ledger."
+ },
+ "doing_time.tally_marks": {
+  "needs": "",
+  "how": "Use an empty hand on your cell wall."
+ },
+ "doing_time.tin_cup": {
+  "needs": "a cup",
+  "how": "Use a cup on the cell bars."
+ },
+ "falling.tuck": {
+  "needs": "",
+  "how": "Hold crouch while falling."
+ },
+ "falling.look_out_below": {
+  "needs": "",
+  "how": "Use the call key while falling."
+ },
+ "fasting.tighten_the_belt": {
+  "needs": "a belt",
+  "how": "Crouch and use an empty hand on yourself when hungry."
+ },
+ "fasting.water_fast": {
+  "needs": "water",
+  "how": "Drink water while fasting."
+ },
+ "freeloading.hover": {
+  "needs": "",
+  "how": "Stand beside someone cooking."
+ },
+ "freeloading.borrow_a_cup": {
+  "needs": "",
+  "how": "Use an empty hand on a neighbour's door by day."
+ },
+ "getting_ambushed.over_the_shoulder": {
+  "needs": "",
+  "how": "Tap the look-back key."
+ },
+ "getting_ambushed.one_eye_open": {
+  "needs": "",
+  "how": "Sleep."
+ },
+ "getting_lost.retrace": {
+  "needs": "",
+  "how": "Look at the ground you walked."
+ },
+ "getting_lost.climb_for_a_look": {
+  "needs": "",
+  "how": "Climb to the top of a tree."
+ },
+ "gossip.did_you_hear": {
+  "needs": "",
+  "how": "Tell a townsperson a rumour they have not heard."
+ },
+ "gossip.over_the_fence": {
+  "needs": "",
+  "how": "Greet a townsperson at their work."
+ },
+ "hats.feather_in_your_cap": {
+  "needs": "a feather",
+  "how": "Use a feather on your hat."
+ },
+ "hats.hat_trick": {
+  "needs": "a hat",
+  "how": "Hold your hat out as something is thrown to you."
+ },
+ "hitchhiking.thumb": {
+  "needs": "",
+  "how": "Use an empty hand toward a passing vehicle."
+ },
+ "hitchhiking.good_company": {
+  "needs": "",
+  "how": "Talk to the driver during the ride."
+ },
+ "hoarding.sit_on_it": {
+  "needs": "",
+  "how": "Sit on a chest of your hoard."
+ },
+ "hoarding.squirrel_away": {
+  "needs": "a pot or small chest",
+  "how": "Crouch and use a pot on dirt."
+ },
+ "hugging.group_hug": {
+  "needs": "",
+  "how": "Hug with two friends within reach."
+ },
+ "hugging.open_arms": {
+  "needs": "",
+  "how": "Hold the hug key."
+ },
+ "improvised_armour.pot_lid": {
+  "needs": "a pot lid",
+  "how": "Block with a pot lid in hand."
+ },
+ "improvised_armour.straw_stuffing": {
+  "needs": "straw",
+  "how": "Use straw on yourself."
+ },
+ "improvised_weapons.chair_leg": {
+  "needs": "a chair",
+  "how": "Crouch and break a chair."
+ },
+ "improvised_weapons.fling_a_drink": {
+  "needs": "a drink",
+  "how": "Use a drink on a foe."
+ },
+ "insomnia.night_owl": {
+  "needs": "",
+  "how": "Walk near them at night."
+ },
+ "insomnia.midnight_snack": {
+  "needs": "",
+  "how": "Open a larder at night."
+ },
+ "jumping.tuck_jump": {
+  "needs": "",
+  "how": "Hold crouch at the top of a jump."
+ },
+ "jumping.puddle_jump": {
+  "needs": "",
+  "how": "Land in shallow water."
+ },
+ "licking.salt_lick": {
+  "needs": "",
+  "how": "Use the lick key on stone."
+ },
+ "licking.lick_and_stick": {
+  "needs": "paper",
+  "how": "Use paper on a wall."
+ },
+ "napping.forty_winks": {
+  "needs": "",
+  "how": "Crouch against a wall and hold still."
+ },
+ "napping.hammock": {
+  "needs": "cloth and rope",
+  "how": "Use a hammock on two trunks three blocks apart."
+ },
+ "percussive_maintenance.kick_the_tyres": {
+  "needs": "",
+  "how": "Crouch and hit a machine."
+ },
+ "percussive_maintenance.dislodge": {
+  "needs": "",
+  "how": "Hit a jammed chute, funnel or hopper."
+ },
+ "pest_control.bait": {
+  "needs": "cheese",
+  "how": "Place cheese on the ground."
+ },
+ "pest_control.find_the_hole": {
+  "needs": "",
+  "how": "Look at the floor in an infested room."
+ },
+ "petting.offer_a_hand": {
+  "needs": "",
+  "how": "Hold out an empty hand near a wild animal."
+ },
+ "petting.belly_rub": {
+  "needs": "",
+  "how": "Crouch and pet a tamed animal."
+ },
+ "pyrotechnics.sparkler": {
+  "needs": "a sparkler",
+  "how": "Hold a lit sparkler and swing it."
+ },
+ "pyrotechnics.smoke_pot": {
+  "needs": "a pot, powder and dye",
+  "how": "Place and light a smoke pot."
+ },
+ "running_away.duck_in": {
+  "needs": "",
+  "how": "Crouch into a haystack or tall grass, or use a barrel."
+ },
+ "running_away.slam_the_door": {
+  "needs": "",
+  "how": "Run through an open door."
+ },
+ "rustling.sugar_lump": {
+  "needs": "sugar or a carrot",
+  "how": "Hold the treat near the animal."
+ },
+ "rustling.rebrand": {
+  "needs": "a branding iron",
+  "how": "Use a hot iron on a branded animal."
+ },
+ "seed_spitting.ptooey": {
+  "needs": "a seed",
+  "how": "Spit at a button or a small item."
+ },
+ "seed_spitting.spit_and_sow": {
+  "needs": "a seed",
+  "how": "Spit at farmland."
+ },
+ "shivering.stamp_your_feet": {
+  "needs": "",
+  "how": "Jump in place three times."
+ },
+ "shivering.huddle": {
+  "needs": "",
+  "how": "Stand within a block of an ally."
+ },
+ "skating.snowplough": {
+  "needs": "",
+  "how": "Hold back while skating."
+ },
+ "skating.tow": {
+  "needs": "",
+  "how": "An ally uses an empty hand on you while you skate."
+ },
+ "snowball_fights.stockpile": {
+  "needs": "snowballs",
+  "how": "Crouch and place snowballs."
+ },
+ "snowball_fights.snow_fort": {
+  "needs": "snow",
+  "how": "Crouch and place snow layers."
+ },
+ "standing_still.statue": {
+  "needs": "",
+  "how": "Stand still outdoors."
+ },
+ "standing_still.people_watch": {
+  "needs": "",
+  "how": "Stand still in a town for a few seconds."
+ },
+ "stargazing.name_a_star": {
+  "needs": "",
+  "how": "Look at a star and use the name key."
+ },
+ "stargazing.constellation": {
+  "needs": "",
+  "how": "Look from star to star while holding use."
+ },
+ "storm_chasing.smell_rain": {
+  "needs": "",
+  "how": "Nothing; you smell it."
+ },
+ "storm_chasing.count_the_seconds": {
+  "needs": "",
+  "how": "Watch a strike."
+ },
+ "tax_evasion.not_in": {
+  "needs": "",
+  "how": "Stand still indoors when the collector calls."
+ },
+ "tax_evasion.receipt": {
+  "needs": "paper",
+  "how": "Pay a toll with paper in your pack."
+ },
+ "tidying.sweep": {
+  "needs": "a broom",
+  "how": "Swing a broom over dropped items."
+ },
+ "tidying.straighten": {
+  "needs": "",
+  "how": "Use an empty hand on it."
+ },
+ "undertaking.lay_out": {
+  "needs": "",
+  "how": "Use an empty hand on a friend's body."
+ },
+ "undertaking.flowers": {
+  "needs": "flowers",
+  "how": "Use a flower on a grave."
+ },
+ "vandalism.kick_over": {
+  "needs": "",
+  "how": "Sprint into it."
+ },
+ "vandalism.egg_the_door": {
+  "needs": "an egg",
+  "how": "Throw an egg at a door."
+ },
+ "overachiever.gold_star": {
+  "needs": "a gold nugget",
+  "how": "Use a gold nugget on something you made."
+ },
+ "overachiever.hand_up": {
+  "needs": "",
+  "how": "Use the wave key near a teacher."
+ },
+ "social.head_count": {
+  "needs": "",
+  "how": "Look at a party member."
+ },
+ "social.rendezvous": {
+  "needs": "",
+  "how": "Crouch and use a map on a block."
  }
 }

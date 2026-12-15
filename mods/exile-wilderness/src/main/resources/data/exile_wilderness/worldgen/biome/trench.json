@@ -69,9 +69,9 @@
       "minecraft:seagrass_deep",
       "minecraft:seagrass_simple",
       "minecraft:kelp_cold",
+      "exile_wilderness:trench_nodules",
       "exile_wilderness:trench_cold_seep",
-      "exile_wilderness:trench_abyssal_ribs",
-      "exile_wilderness:trench_nodules"
+      "exile_wilderness:trench_abyssal_ribs"
     ],
     [
       "minecraft:freeze_top_layer"

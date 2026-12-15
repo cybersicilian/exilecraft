@@ -2,6 +2,10 @@
   "entity": "minecraft:ghast",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "habitat": [
     "minecraft:basalt_deltas",
     "minecraft:nether_wastes",

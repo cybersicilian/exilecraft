@@ -43,7 +43,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), c -> new BossGeoRenderer<>(c, new TollingRingGeoModel(), 1.6F));
         event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), c -> new BossGeoRenderer<>(c, new TollingBellGeoModel(), 0.35F));
         event.registerEntityRenderer(com.cybersicilian.exile_frontier.boss.StarStreak.TYPE.get(), NoopRenderer::new); // drawn as its particles
-        event.registerEntityRenderer(FrontierRegistries.ARCHON_PATTERN.get(), NoopRenderer::new); // rime particles until its frost model (#3112)
+        event.registerEntityRenderer(FrontierRegistries.ARCHON_PATTERN.get(), ArchonPatternRenderer::new); // a frost cast of its player (#3112)
         event.registerEntityRenderer(FrontierRegistries.CHORD_NOTE.get(), c -> new BossGeoRenderer<>(c,
                 new software.bernie.geckolib.model.DefaultedEntityGeoModel<com.cybersicilian.exile_frontier.boss.echoes.ChordNoteEntity>(
                         ExileFrontier.id("chord_note")), 0.0F));
@@ -82,6 +82,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.CROWN_BOLT.get(), c -> new BossShotRenderer<>(c, "crown_bolt"));
         event.registerEntityRenderer(FrontierRegistries.PRISM_CHOIR.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.PrismChoirGeoModel(), 3.0F));
+        event.registerEntityRenderer(FrontierRegistries.ECHO_BELL.get(), EchoBellRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.HOLLOW_STAR.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.HollowStarGeoModel(), 0.0F)
                 .withScale(2.0F)); // built at 12 blocks, drawn at its 24
@@ -103,6 +104,9 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.GLEAM_CONSORT.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.GleamConsortGeoModel(), 2.6F));
         event.registerEntityRenderer(FrontierRegistries.GLEAM_SHARD.get(), c -> new BossShotRenderer<>(c, "gleam_shard"));
+        event.registerEntityRenderer(FrontierRegistries.GLEAMLET.get(), c -> new BossGeoRenderer<>(c,
+                new software.bernie.geckolib.model.DefaultedEntityGeoModel<com.cybersicilian.exile_frontier.boss.consort.GleamletEntity>(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "gleamlet")), 0.4F)); // (#3147)
         event.registerEntityRenderer(FrontierRegistries.ESCAPEMENT.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.EscapementGeoModel(), 2.0F));
         event.registerEntityRenderer(FrontierRegistries.ESCAPEMENT_TOOTH.get(), c -> new BossShotRenderer<>(c, "escapement_tooth"));

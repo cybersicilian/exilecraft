@@ -4,6 +4,11 @@
     "match": "cast_lock",
     "text": "exile_frontier.cast_lock.locked"
   },
+  "hangar_lock": {
+    "trigger": "exile_frontier:sealed",
+    "match": "hangar_lock",
+    "text": "exile_frontier.hangar_lock.locked"
+  },
   "keeper_seal": {
     "trigger": "exile_frontier:sealed",
     "match": "keeper_seal",
@@ -13,6 +18,11 @@
     "trigger": "exile_frontier:sealed",
     "match": "descent",
     "text": "exile_frontier.descent.sealed"
+  },
+  "archon_key": {
+    "trigger": "exile_frontier:archon_key",
+    "match": "set",
+    "text": "exile_frontier.archon_key.set"
   },
   "recall": {
     "trigger": "exile_frontier:recall",

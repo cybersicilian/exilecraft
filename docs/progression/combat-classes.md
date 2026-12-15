@@ -143,7 +143,8 @@ ice crystal), Grave bell 5 (blood), Storm coil 7 (Oritech power).
 ### After the Hollow Star (Act 10, Afterlight): the Starforge transfer
 
 The Archon's Starforge is the top Tinkers tier: set the Archon's **Starforge Plate** on a gunsmith's vise to make it
-the Starforge, and spend one **Echo Glass** (from the Echoes) per transfer. Its verb: lift (copy) one trophy part's
+the Starforge, set the three **Echo Cores** in it (one from each Echo; Ian, 2026-12-13, #3485), and spend one
+**Echo Glass** (from the Echoes) per transfer. Its verb: lift (copy) one trophy part's
 modifier onto any tool of another archetype as a free upgrade, once per tool (marked `exile_tinkers:starforged`; the
 trophy part keeps its own verb). A Sentinel can carry the Gale limb's gust on a shield, or a Bard the Slag maw's slag
 on a lash. It is the ladder's one hybrid step.
@@ -151,6 +152,13 @@ on a lash. It is the ladder's one hybrid step.
 **Built (#2987, uncompiled):** `trophy/StarforgeTransfer` (`exile_tinkers:starforge_plate`, `exile_tinkers:echo_glass`,
 vise upgrade on `vise/ViseBlockEntity`, item tags `#exile_tinkers:archetype/*`, modifier tags
 `tinkering/tags/modifiers/trophy/*`), tested by `trophy/StarforgeGameTest`.
+
+**Lineage, the Starforge's second verb (#1175, 2026-12-13, uncompiled).** A tool built with trophy parts from three or
+more rungs can be woken: clamp it in the Starforge, lay an Echo Glass on it and strike. From then on each hand-to-hand
+blow it lands is followed by an echo of the blow on the same foe, and since the echo is the tool's own strike, every
+trophy part's verb fires again in it. The keepers answer in turn, oldest rung first: the first echo lands half a blow,
+each after it three quarters of the one before (never under a fifth), then the round starts again. No new item; the
+mark is `exile_tinkers:lineage` in the tool's data. Rules `combat/Lineage`, mod `trophy/LineageTool`.
 
 ## Trophy parts by boss
 
@@ -163,9 +171,9 @@ vise upgrade on `vise/ViseBlockEntity`, item tags `#exile_tinkers:archetype/*`, 
 | 5 | The Slag Regent | Melee | Slag maw |
 | 5 | The Gale Orrery | Ranged | Gale limb |
 | 5 | Mowzie's bosses | Melee, Magic | Their cut gear as modifiers (design call 2) |
-| 6 | The Warden | Bard | Sculk tine |
-| 7 | The Wither | Healer | Starheart focus |
-| 8 | The Ender Dragon | Summoning | Perch crystal |
+| 6 | The Warden | Bard; Melee | Sculk tine; Tendril Guard (second trophy, #3485) |
+| 7 | The Wither | Healer; Melee | Starheart focus; Tithe Jaw (second trophy, #3485) |
+| 8 | The Ender Dragon | Summoning; Melee | Perch crystal; Seal Plumb (second trophy, #3485) |
 | 9 | Sapper Leviathan, Crane Foreman, Iron Harrier | Sentinel, Ranged, Melee (to re-set) | Sapper's jaw, Wrecking ball, Harrier's talon |
 | 10 | Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir | Sentinel, Summoning, Ranged, Healer | Escapement plate, Wyrm core, Tyrant's coil, Choir prism |
 | 11 | The Echoes | Magic | Echo focus |
@@ -192,6 +200,11 @@ Tolling hammer head (`exile_tinkers:tolling_bell`, Tolling, mended with bell sha
 (made from his core, #3045) and, from one table (`tools/progression/trophies.py`), every other boss above: its
 material, ladder rung and a trophy loot table a loot modifier adds to the boss's own. Their verbs are in
 DESIGN-CALLS § Trophy verbs. Their look is a recolour of Tinkers' sprites until each is drawn.
+
+**Second trophies (Ian, 2026-12-13, #3485).** The Warden, the Wither and the Dragon each drop a second trophy, for
+melee, from the same table: the Tendril Guard (large plate, Afterring), the Tithe Jaw (broad axe head, Withering) and
+the Seal Plumb (hammer head, Smash). A fighter still takes one part, the one for their most-trained archetype; a tie
+takes both. Each sits on its rung of the swap ladder like any other trophy.
 
 ## Findings
 

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "supplementaries:pulley_block",
+      "required": false
+    },
+    {
+      "id": "create:rope_pulley",
+      "required": false
+    }
+  ]
+}

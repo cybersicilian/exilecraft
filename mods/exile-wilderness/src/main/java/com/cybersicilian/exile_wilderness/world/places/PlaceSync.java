@@ -20,10 +20,19 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * the region; the river or lake they stand in, if any: places nest), who discovered the innermost of those first
  * on the server ("" if nobody), and the places
  * the compass bar marks (discovered villages and landmarks nearby, and the Foundry). Sent when any of it changes;
- * empty but for the building outside the overworld. The client keeps the latest in {@link #current()} for the HUD.
+ * empty but for the building outside the overworld. With them go the levels the land here is meant for (#2843; Ian,
+ * 2026-12-11: levels show without a theodolite): the region's ring band in the overworld, a dimension's own band
+ * elsewhere, {@code levelFrom} to {@code levelTo}, both 0 where there is none. The client keeps the latest in
+ * {@link #current()} for the HUD.
  */
-public record PlaceSync(Building building, String place, String region, String water, String by, List<Mark> marks) implements CustomPacketPayload {
-    public static final PlaceSync EMPTY = new PlaceSync(Building.NONE, "", "", "", "", List.of());
+public record PlaceSync(Building building, String place, String region, String water, String by, List<Mark> marks,
+                        int levelFrom, int levelTo) implements CustomPacketPayload {
+    public static final PlaceSync EMPTY = new PlaceSync(Building.NONE, "", "", "", "", List.of(), 0, 0);
+
+    /** Whether the land here has recommended levels. */
+    public boolean hasLevels() {
+        return levelTo > 0;
+    }
     public static final Type<PlaceSync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileWilderness.MODID, "place_sync"));
 
     /** The building stood in: which one (0: none), what it is and the line that says whose. */
@@ -49,14 +58,28 @@ public record PlaceSync(Building building, String place, String region, String w
                 Mark::new);
     }
 
-    public static final StreamCodec<ByteBuf, PlaceSync> CODEC = StreamCodec.composite(
+    /** The names and marks; the levels follow them on the wire ({@link #CODEC}). */
+    private static final StreamCodec<ByteBuf, PlaceSync> NAMES = StreamCodec.composite(
             Building.CODEC, PlaceSync::building,
             ByteBufCodecs.STRING_UTF8, PlaceSync::place,
             ByteBufCodecs.STRING_UTF8, PlaceSync::region,
             ByteBufCodecs.STRING_UTF8, PlaceSync::water,
             ByteBufCodecs.STRING_UTF8, PlaceSync::by,
             Mark.CODEC.apply(ByteBufCodecs.list(64)), PlaceSync::marks,
-            PlaceSync::new);
+            (building, place, region, water, by, marks) -> new PlaceSync(building, place, region, water, by, marks, 0, 0));
+
+    public static final StreamCodec<ByteBuf, PlaceSync> CODEC = StreamCodec.of(
+            (buf, sync) -> {
+                NAMES.encode(buf, sync);
+                ByteBufCodecs.VAR_INT.encode(buf, sync.levelFrom());
+                ByteBufCodecs.VAR_INT.encode(buf, sync.levelTo());
+            },
+            buf -> {
+                PlaceSync names = NAMES.decode(buf);
+                int from = ByteBufCodecs.VAR_INT.decode(buf);
+                int to = ByteBufCodecs.VAR_INT.decode(buf);
+                return new PlaceSync(names.building(), names.place(), names.region(), names.water(), names.by(), names.marks(), from, to);
+            });
 
     private static volatile PlaceSync current = EMPTY;
     private static volatile long changedAt;
@@ -74,14 +97,14 @@ public record PlaceSync(Building building, String place, String region, String w
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("2").optional().playToClient(TYPE, CODEC, PlaceSync::handle);
+        event.registrar("3").optional().playToClient(TYPE, CODEC, PlaceSync::handle);
     }
 
     private static void handle(PlaceSync sync, IPayloadContext context) {
         context.enqueueWork(() -> {
             long now = System.currentTimeMillis();
             if (!sync.building().equals(current.building()) || !sync.place().equals(current.place()) || !sync.region().equals(current.region())
-                    || !sync.water().equals(current.water())) {
+                    || !sync.water().equals(current.water()) || sync.levelFrom() != current.levelFrom() || sync.levelTo() != current.levelTo()) {
                 changedAt = now;
             }
             if (arrived(current, sync, now)) {
@@ -115,6 +138,11 @@ public record PlaceSync(Building building, String place, String region, String w
             } else {
                 land |= fresh;
             }
+        }
+        // Entering land meant for other levels is arriving too (#2843), named or not: another dimension, a new ring.
+        if (now.hasLevels() && (now.levelFrom() != was.levelFrom() || now.levelTo() != was.levelTo())) {
+            Long last = ARRIVED.put("levels:" + now.levelFrom() + "-" + now.levelTo(), t);
+            land |= last == null || t - last > REPEAT_MS;
         }
         if (ARRIVED.size() > 256) {
             ARRIVED.clear();

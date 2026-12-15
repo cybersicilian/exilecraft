@@ -1,3 +1,7 @@
 {
-  "parent": "exile_core:block/crock"
+  "parent": "exile_core:block/crock",
+  "textures": {
+    "clay": "exile_core:block/find_urn_clay",
+    "particle": "exile_core:block/find_urn_clay"
+  }
 }

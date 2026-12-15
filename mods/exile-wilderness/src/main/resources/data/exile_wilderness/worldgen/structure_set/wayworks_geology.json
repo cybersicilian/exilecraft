@@ -1,0 +1,16 @@
+{
+  "_comment": "Wayworks geodes and mine mouths, about one per 420 blocks.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:wayworks_geology",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 26,
+    "separation": 10,
+    "salt": 348800106,
+    "globe": "minecraft:overworld"
+  }
+}

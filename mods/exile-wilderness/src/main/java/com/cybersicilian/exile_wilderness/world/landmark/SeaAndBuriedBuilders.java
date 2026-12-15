@@ -48,13 +48,9 @@ final class SeaAndBuriedBuilders {
         return log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, pl.turn(local).getAxis());
     }
 
-    /** A brushable block holding a find from an archaeology table. */
-    private static void brushable(Placer pl, LandmarkPiece piece, int x, int y, int z, Block block, ResourceKey<LootTable> table) {
-        pl.set(x, y, z, block.defaultBlockState());
-        BlockPos p = pl.world(x, y, z);
-        if (pl.inside(p) && pl.level.getBlockEntity(p) instanceof BrushableBlockEntity be) {
-            be.setLootTable(table, piece.seed ^ p.asLong());
-        }
+    /** A brushable block holding its region's find ({@link Archaeology}, #1478). */
+    private static void brushable(Placer pl, LandmarkPiece piece, int x, int y, int z, Block block) {
+        Archaeology.brushable(pl, piece, x, y, z, block);
     }
 
     /** The shipwreck: a flat-bottomed barge, 5 by 15, sunk to its gunwales, the mast fallen across it. */
@@ -123,8 +119,7 @@ final class SeaAndBuriedBuilders {
             }
             open(pl, cx - 2, 0, cz - 2, cx + 2, h, cz + 2);
             for (int k = 0; k < 3; k++) {
-                brushable(pl, piece, cx - 2 + rnd.nextInt(5), 0, cz - 2 + rnd.nextInt(5), Blocks.SUSPICIOUS_GRAVEL,
-                        cold ? BuiltInLootTables.OCEAN_RUIN_COLD_ARCHAEOLOGY : BuiltInLootTables.OCEAN_RUIN_WARM_ARCHAEOLOGY);
+                brushable(pl, piece, cx - 2 + rnd.nextInt(5), 0, cz - 2 + rnd.nextInt(5), Blocks.SUSPICIOUS_GRAVEL);
             }
             pl.set(cx, h, cz, Blocks.SEA_LANTERN.defaultBlockState());
         }
@@ -181,8 +176,8 @@ final class SeaAndBuriedBuilders {
             }
             for (int k = 0; k < 4; k++) {
                 brushable(pl, piece, cx - 2 + rnd.nextInt(5), -6 + rnd.nextInt(4), cz - 2 + rnd.nextInt(5),
-                        Blocks.SUSPICIOUS_GRAVEL, rnd.nextFloat() < 0.2f ? BuiltInLootTables.TRAIL_RUINS_ARCHAEOLOGY_RARE
-                                : BuiltInLootTables.TRAIL_RUINS_ARCHAEOLOGY_COMMON);
+                        Blocks.SUSPICIOUS_GRAVEL);
+                rnd.nextFloat(); // the draw the rare table's pick used to make, kept so the rest of the village is unchanged
             }
             // The roof ridge at the surface, terracotta tiles through the ash.
             for (int x = cx - 3; x <= cx + 3; x++) {
@@ -207,7 +202,7 @@ final class SeaAndBuriedBuilders {
             pl.set(0, y, 1, Blocks.LADDER.defaultBlockState()
                     .setValue(net.minecraft.world.level.block.LadderBlock.FACING, pl.turn(Direction.NORTH)));
         }
-        brushable(pl, piece, -1, -6, -1, Blocks.SUSPICIOUS_GRAVEL, BuiltInLootTables.TRAIL_RUINS_ARCHAEOLOGY_RARE);
+        brushable(pl, piece, -1, -6, -1, Blocks.SUSPICIOUS_GRAVEL);
     }
 
     private static BlockState villageWall(RandomSource rnd) {

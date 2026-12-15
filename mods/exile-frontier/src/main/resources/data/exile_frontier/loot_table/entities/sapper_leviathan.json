@@ -39,6 +39,16 @@
       ]
     },
     {
+      "name": "coupling",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:yoke_pin"
+        }
+      ]
+    },
+    {
       "name": "teeth_first",
       "rolls": 1,
       "conditions": [
@@ -143,11 +153,14 @@
       ],
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:constant",
-            "value": 2000000
-          }
+          "type": "minecraft:item",
+          "name": "exile_commons:diamond_bead",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2
+            }
+          ]
         }
       ]
     },
@@ -165,11 +178,71 @@
       ],
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:constant",
-            "value": 1000000
+          "type": "minecraft:item",
+          "name": "exile_commons:diamond_bead",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonant_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/sapper_leviathan/dissonant"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:overreach\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonant_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/sapper_leviathan/dissonant"
           }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:overreach\"}"
+            }
+          ]
         }
       ]
     }

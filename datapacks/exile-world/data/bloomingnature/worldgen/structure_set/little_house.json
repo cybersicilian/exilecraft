@@ -1,5 +1,5 @@
 {
-  "_comment": "tools/worldgen/structure_spread.py (on the ball): 788.5 attempts on the ball at spacing 25: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
+  "_comment": "tools/worldgen/structure_spread.py (switched off): a dwelling, farm, well or camp: Wayworks towns and homesteads are the pack's buildings (Ian, 2026-12-13; #3488). Rerun the script to change it; don't edit by hand.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -13,11 +13,11 @@
     }
   ],
   "placement": {
-    "type": "exile_wilderness:globe_spread",
+    "type": "minecraft:random_spread",
     "salt": 66293,
-    "spacing": 35,
-    "separation": 31,
-    "globe": "minecraft:overworld"
+    "spacing": 25,
+    "separation": 22,
+    "frequency": 0.0
   },
   "_original": {
     "source": "jar:letsdo-bloomingnature-neoforge-1.1.13.jar",

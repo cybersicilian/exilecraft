@@ -316,6 +316,7 @@ public final class CounterTrade {
             kind[i] = q.isPresent() ? q.get().market() ? MARKET : BUYS : ShopValues.refuses(p, m, stack) ? MARKED : NONE;
         }
         ToClient.send(p, new Quotes(m.containerId, copper, kind));
+        Haggling.sendTerms(p, m);   // whether prices here can be talked down (#2280)
     }
 
     private static ResourceLocation id(String path) {

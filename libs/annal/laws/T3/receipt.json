@@ -1,0 +1,33 @@
+{
+  "schema": "curve.receipt/1",
+  "toolchain": {
+    "curve": "2.0.40+curve.1",
+    "runtime": "bun 1.3.12",
+    "sources_sha256": "54ded4d2b285067c7c271edfe94221319647df0f5c360392d328190066a8da67",
+    "kernel": {
+      "lean": "4.34.0",
+      "source_sha256": "ad130b4f3d7822c144cfbcb1380e65893e076342fc8b4ea8325502f6d70da01f"
+    }
+  },
+  "mode": "check",
+  "entry": {
+    "path": "LAWS.curve",
+    "sha256": "0b6891ba980b1ec88ed0ea9a4379e7419f02bc0cfd66359c39dd1aa6d1bcb6fd",
+    "bytes": 2744
+  },
+  "sources": [],
+  "selected_exports": [],
+  "checks": [
+    {
+      "engine": "curve-checker",
+      "outcome": "pass"
+    },
+    {
+      "engine": "curvett",
+      "outcome": "skipped"
+    }
+  ],
+  "result": "checker_only",
+  "laws": [],
+  "artifacts": []
+}

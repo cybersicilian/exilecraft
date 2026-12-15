@@ -8,7 +8,7 @@
   "parent": "exile_core:spellcraft/rare_ink",
   "display": {
     "icon": {
-      "id": "irons_spellbooks:blood_cauldron"
+      "id": "exile_core:cauldron"
     },
     "title": {
       "translate": "exile_core.adv.spellcraft.blood_cauldron"

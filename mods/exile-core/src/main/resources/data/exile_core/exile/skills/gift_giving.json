@@ -42,10 +42,26 @@
       "name": "Generous",
       "nodes": [
         {
+          "id": "wrap",
+          "name": "Wrap",
+          "text": "wrap an item in paper so its receiver cannot tell what it is until they open it",
+          "level": 5,
+          "needs": "paper",
+          "how": "Use paper on an item."
+        },
+        {
+          "id": "gift_card",
+          "name": "Gift Card",
+          "text": "write a line that the receiver sees when they open your gift",
+          "level": 10,
+          "needs": "paper and ink",
+          "how": "Use ink on a wrapped gift."
+        },
+        {
           "id": "gift_horse",
           "name": "Gift Horse",
           "text": "a tamed animal given to a friend stays tame for them",
-          "level": 5,
+          "level": 15,
           "needs": "a tamed animal",
           "how": "Give a tamed animal to a friend; it stays tame for them."
         },

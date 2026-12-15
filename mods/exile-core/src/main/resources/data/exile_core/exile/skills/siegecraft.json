@@ -44,10 +44,26 @@
       "name": "Gunner",
       "nodes": [
         {
+          "id": "sponge_the_bore",
+          "name": "Sponge the Bore",
+          "text": "swab a fired cannon with a wet sponge and the next charge you load cannot go off early",
+          "level": 5,
+          "needs": "a wet sponge",
+          "how": "Use a wet sponge on a cannon you have just fired."
+        },
+        {
+          "id": "lay_the_gun",
+          "name": "Lay the Gun",
+          "text": "sight along a cannon's barrel and the line of its shot shows before you fire",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch behind a cannon's breech and look along it."
+        },
+        {
           "id": "ranging_shot",
           "name": "Ranging Shot",
           "text": "the first shell's landing corrects the next shot's aim",
-          "level": 5,
+          "level": 15,
           "needs": "a cannon",
           "how": "Fire a cannon: the first shell's landing corrects the next shot's aim."
         },
@@ -90,10 +106,26 @@
       "name": "Sapper",
       "nodes": [
         {
+          "id": "tamping",
+          "name": "Tamping",
+          "text": "pack earth over a charge and its blast goes all one way, away from the earth",
+          "level": 5,
+          "needs": "dirt, sand or gravel",
+          "how": "Place earth against a set charge on the side you want shielded."
+        },
+        {
+          "id": "ear_to_the_ground",
+          "name": "Ear to the Ground",
+          "text": "put your ear to the ground and you hear digging and footsteps beneath you",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and look straight down for two seconds."
+        },
+        {
           "id": "breaching_charge",
           "name": "Breaching Charge",
           "text": "a charge that opens a door or wall without hurting what's inside",
-          "level": 5,
+          "level": 15,
           "needs": "a charge",
           "how": "A charge of yours that goes off against a door or wall opens it without hurting what's inside."
         },
@@ -136,10 +168,26 @@
       "name": "Fortifier",
       "nodes": [
         {
+          "id": "gabions",
+          "name": "Gabions",
+          "text": "fill a basket with earth for a quick wall that soaks up a blast instead of breaking",
+          "level": 5,
+          "needs": "a basket and dirt",
+          "how": "Use dirt on a placed basket."
+        },
+        {
+          "id": "stakes",
+          "name": "Stakes",
+          "text": "plant sharpened stakes in a row, and a charging raider or beast is stopped on them",
+          "level": 10,
+          "needs": "sharpened sticks",
+          "how": "Use sharpened sticks on the ground, pointing where the charge will come from."
+        },
+        {
           "id": "field_of_fire",
           "name": "Field of Fire",
           "text": "see a turret's reach before you place it",
-          "level": 5,
+          "level": 15,
           "needs": "a turret",
           "how": "Hold a turret and look where it would go to see its reach."
         },

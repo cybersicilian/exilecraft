@@ -143,6 +143,16 @@ public final class SpellcraftGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aParchmentOnATomePageCasts(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, ARS)) ArsDeckChecks.aParchmentOnATomePageCasts(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aSentryFiresAHolyCard(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, ARS)) IronsDeckChecks.aSentryFiresAHolyCard(helper);
+    }
+
+    @GameTest(template = "empty")
     public static void arsCirclesAndATwinWand(GameTestHelper helper) {
         if (!skipped(helper, IRONS, ARS)) ArsDeckChecks.arsCirclesAndATwinWand(helper);
     }

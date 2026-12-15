@@ -25,7 +25,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROLES = ROOT / "docs/progression/balance/mob_roles.json"
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/tags/entity_type/apothic_elite_hosts.json"
 # Boss parts and summons that carry a role for budgets but are never met on their own.
-SKIP = {"exile_frontier:orrery_planet", "exile_frontier:tolling_bell", "exile_frontier:shardling"}
+SKIP = {"exile_frontier:orrery_planet", "exile_frontier:tolling_bell", "exile_frontier:shardling",
+        "exile_frontier:bailey_clamp", "exile_frontier:gleamlet", "exile_frontier:merlin", "exile_frontier:plate_louse",
+        "exile_frontier:rigger", "exile_frontier:spent_iteration", "draconicevolution:guardian_wither",
+        "terramity:royal_gnome", "terramity:stygian_soul"}
 GONE = {"ars_nouveau"}  # removed from the pack (pack/ROSTER.md)
 # Non-boss pack monsters outside mob_roles.json that should still be eligible as Apothic elites (#3425).
 EXTRA_HOSTS = (

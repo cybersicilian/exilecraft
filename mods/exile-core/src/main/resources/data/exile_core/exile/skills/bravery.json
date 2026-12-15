@@ -50,10 +50,26 @@
       "name": "Nerve",
       "nodes": [
         {
+          "id": "stand_your_ground",
+          "name": "Stand Your Ground",
+          "text": "a creature that roars or rears at you cannot make you step back",
+          "level": 5,
+          "needs": "",
+          "how": "Face the creature."
+        },
+        {
+          "id": "stare_down",
+          "name": "Stare Down",
+          "text": "hold a beast's eye and it circles you instead of charging",
+          "level": 10,
+          "needs": "",
+          "how": "Look straight at a beast that has seen you and stand still."
+        },
+        {
           "id": "first_in",
           "name": "First In",
           "text": "your first blow on an unhurt boss, or a foe with twice your health, draws it to you and staggers it",
-          "level": 5,
+          "level": 15,
           "needs": "a weapon",
           "how": "Land your first blow on an unhurt foe with twice your health to draw it and stagger it."
         },

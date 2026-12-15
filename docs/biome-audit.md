@@ -66,13 +66,13 @@ Ian asked to audit every biome for content after the Dissonance look pass (#3358
 | `exile_wilderness:black_sand_coast` | Coast | some | some | some | Keep: black sand, basalt causeways, whale falls. |
 | `exile_wilderness:salt_marsh` | Coast | some | some | some | Keep: marsh grass, causeways, driftwood. |
 | `exile_wilderness:tidal_flats` | Coast | some | some | some | Keep: flats, whale falls, driftwood. |
-| `exile_wilderness:shoals` | Sea | some | thin | some | Thin but fine for a crossing; seagrass and sand. |
+| `exile_wilderness:shoals` | Sea | some | thin | some | Fish weir landmark (`fish_weir`, docs/oceans.md, #3501). |
 | `exile_wilderness:barrier_reef` | Sea | strong | some | some | Keep: the reef. |
-| `exile_wilderness:kelp_forest` | Sea | strong | some | some | Keep: kelp, rocks. |
+| `exile_wilderness:kelp_forest` | Sea | strong | some | some | Kelp cutters' raft (`kelp_cutters_raft`) + holdfast rocks (docs/oceans.md, #3501). |
 | `exile_wilderness:sargasso` | Sea | strong | thin | strong | Dive finds (#3394): sunken drift wreck (`sargasso_drift_wreck`) + seafloor ballast mounds & prismarine pillars; dive stop in `sea-biomes.json`. |
-| `exile_wilderness:ice_shelf` | Sea | some | some | some | Keep: shelf with holes. Snow added. |
+| `exile_wilderness:ice_shelf` | Sea | some | some | some | Shelf with holes, snow; ice fishers' camp (`ice_fishers_camp`, docs/oceans.md, #3501). |
 | `exile_wilderness:trench` | Deep sea | strong | thin | strong | Dive finds (#3394): abyssal whale-fall bone cache (`trench_whale_cache`) + cold seep columns & rib arches; dive stop in `sea-biomes.json`. |
-| `exile_wilderness:vent_field` | Deep sea | strong | thin | some | Keep: smokers on the floor. |
+| `exile_wilderness:vent_field` | Deep sea | strong | thin | some | Smokers; Sunk Bell (`sunk_bell`) + sulphide mounds with copper and zinc ore (docs/oceans.md, #3501). |
 | `exile_wilderness:boundary_sea` | World edge | thin | thin | thin | Empty on purpose: the sea at the world's edge. |
 | `exile_wilderness:brine_caves` | Cave | strong | thin | some | Keep: brine pools. Salt in the damp added. |
 | `exile_wilderness:foxfire_hollows` | Cave | strong | strong | strong | Keep: foxfire, glowworms, spore air. |

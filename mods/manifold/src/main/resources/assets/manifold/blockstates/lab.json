@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "manifold:block/consumer",
+      "model": "manifold:block/lab",
       "y": 90
     },
     "facing=north": {
-      "model": "manifold:block/consumer"
+      "model": "manifold:block/lab"
     },
     "facing=south": {
-      "model": "manifold:block/consumer",
+      "model": "manifold:block/lab",
       "y": 180
     },
     "facing=west": {
-      "model": "manifold:block/consumer",
+      "model": "manifold:block/lab",
       "y": 270
     }
   }

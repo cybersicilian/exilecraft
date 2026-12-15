@@ -47,10 +47,26 @@
       "name": "Black Market",
       "nodes": [
         {
+          "id": "chalk_sign",
+          "name": "Chalk Sign",
+          "text": "a chalk sign on a wall tells you a fence works this town",
+          "level": 5,
+          "needs": "",
+          "how": "Look for chalk signs near a town's back streets."
+        },
+        {
+          "id": "hand_sign",
+          "name": "Hand Sign",
+          "text": "flash the hand sign and a fence shows you the back shelf",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and greet a fence."
+        },
+        {
           "id": "know_a_guy",
           "name": "Know a Guy",
           "text": "in a town with no fence, the tavern keeper points you to the nearest",
-          "level": 5,
+          "level": 15,
           "needs": "a tavern keeper",
           "how": "Ask whoever keeps the tavern in a town with no fence; the nearest town with one shows on your compass card for a day."
         },

@@ -40,10 +40,26 @@
       "name": "Inner Ear",
       "nodes": [
         {
+          "id": "take_your_pulse",
+          "name": "Take Your Pulse",
+          "text": "two fingers on your wrist tell you how near you are to exhaustion",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch and use an empty hand on yourself."
+        },
+        {
+          "id": "check_yourself",
+          "name": "Check Yourself",
+          "text": "look in still water or a mirror to see your own wounds limb by limb",
+          "level": 10,
+          "needs": "",
+          "how": "Look at still water or a mirror."
+        },
+        {
           "id": "gut_feeling",
           "name": "Gut Feeling",
           "text": "the calories bar pulses a minute before it runs low",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: the calories bar pulses a minute before it runs low."
         },

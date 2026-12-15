@@ -62,6 +62,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  *
  * <p>Houses rescan themselves a few seconds after a block changes in or around them, again once the room has
  * settled long enough for the judge (RoomJudge waits a minute), and every ten minutes while the owner is online.
+ * Only a change's rescan walks the house afresh; the others reuse the last walk while none of its chunks has changed
+ * ({@link ChunkStamps}, #3419), and read its rooms again (their animals, the season, what the judge said, the lease).
  */
 public final class Houses {
     /** Quiet time after the last block change before a rescan. */
@@ -130,9 +132,12 @@ public final class Houses {
     /** A room's lack in vacuum: enclosed, but not behind an airlock (the clean room's SEALED test, #1075). */
     public static final String UNSEALED = "unsealed";
 
-    public static Scanned scan(ServerLevel level, BlockPos start, long lastChangeMs) {
+    public static Scanned scan(ServerLevel level, BlockPos start, long lastChangeMs) { return scan(level, start, lastChangeMs, null); }
+
+    /** As {@link #scan(ServerLevel, BlockPos, long)}, reading the rooms of an earlier walk ({@code walked}) when given. */
+    static Scanned scan(ServerLevel level, BlockPos start, long lastChangeMs, HouseScan.House walked) {
         LevelBlockGrid grid = new LevelBlockGrid(level);
-        HouseScan.House house = HouseScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()),
+        HouseScan.House house = walked != null ? walked : HouseScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()),
                 RoomScan.DEFAULT_MAX_VOLUME);
         if (!house.valid()) return Scanned.NONE;
         int[] b = house.bounds();
@@ -209,8 +214,7 @@ public final class Houses {
         h.bed = bed;
         h.lodging = lodging;
         apply(h, s, ConstructionPerks.of(h.owner, player));
-        h.scannedStamp = stamp;
-        h.scannedChunks = ChunkStamps.chunksOf(h.bounds);
+        walked(h, s, stamp);
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
         LAST_SCAN.put(Characters.id(player), System.currentTimeMillis());
@@ -276,14 +280,6 @@ public final class Houses {
             if (!change && !settle && !periodic) continue;
             ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(h.dimension)));
             if (level == null || !level.isLoaded(h.bed)) continue; // stays due until the chunk is loaded
-            if (!change && !settle && h.found() && h.scannedStamp > 0
-                    && h.rooms.stream().noneMatch(r -> r.source().equals("pending"))
-                    && level.getBlockState(h.bed).is(BlockTags.BEDS)
-                    && ChunkStamps.unchanged(level, h.scannedChunks, h.scannedStamp)) {
-                LAST_SCAN.put(h.owner, now);
-                if (owner != null) setScore(owner, h.score);
-                continue;
-            }
             if (change) h.rescanAtMs = 0;
             if (settle) h.settleAtMs = 0;
             rescan(data, h, level, owner, change);
@@ -300,7 +296,9 @@ public final class Houses {
         double before = h.score;
         boolean wasFound = h.found();
         long stamp = ChunkStamps.version(level);
-        Scanned s = scan(level, h.bed, h.lastChangeMs);
+        boolean clean = !byChange && h.walked != null && ChunkStamps.unchanged(level, h.walkedChunks, h.walkedStamp);
+        Scanned s = scan(level, h.bed, h.lastChangeMs, clean ? h.walked : null);
+        if (!clean) walked(h, s, stamp);
         boolean lodging = Leases.lodges(level, h.owner, h.bed, s.house());
         if (!lodging && OthersBeds.theirs(level, h.bed, s.house(), owner)) {
             lose(data, h, owner); // the lease ran out, or it was claimed before this was checked, or joined since to someone's house
@@ -309,8 +307,6 @@ public final class Houses {
         if (lodging) s = s.lodging();
         h.lodging = lodging;
         apply(h, s, ConstructionPerks.of(h.owner, owner));
-        h.scannedStamp = stamp;
-        h.scannedChunks = ChunkStamps.chunksOf(h.bounds);
         data.setDirty();
         if (h.rooms.stream().anyMatch(r -> r.source().equals("pending")) && h.pendingChecks < PENDING_CHECKS) {
             h.pendingChecks++;
@@ -341,6 +337,14 @@ public final class Houses {
             owner.playNotifySound(SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
             motes(owner, level, at, ParticleTypes.SMOKE, 5);
         }
+    }
+
+    /** Keeps a fresh walk of the house for the rescans that follow while its chunks stay clean; none for no house. */
+    private static void walked(HouseData.House h, Scanned s, long stamp) {
+        boolean valid = s.house().valid();
+        h.walked = valid ? s.house() : null;
+        h.walkedStamp = stamp;
+        h.walkedChunks = valid ? ChunkStamps.chunksOf(s.house().bounds(), 2) : null;
     }
 
     private static void lose(HouseData data, HouseData.House h, ServerPlayer owner) {

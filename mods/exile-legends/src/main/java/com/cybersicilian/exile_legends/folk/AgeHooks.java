@@ -9,6 +9,7 @@ import com.cybersicilian.exile_legends.family.FamilyTree;
 import com.cybersicilian.exile_legends.pace.TownPace;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
@@ -44,22 +45,13 @@ final class AgeHooks {
     /** One town day: count it, warn, and bury those whose time came. */
     static void day(MinecraftServer server, Settlement s, FolkData data, long day) {
         if (TownPace.get(server).tension(s.id).lastDay() < day - 1) return;   // nobody near: nobody ages
-        Random r = new Random(s.id.getMostSignificantBits() ^ day * 0x9E37_79B9L);
-        List<Townsperson> dying = new ArrayList<>();
-        for (Townsperson p : s.people) {
-            Folk f = data.folk.get(p.id);
-            if (f == null || p.isSpecialist() || p.isChild(s.day) || f.agedOn == day) continue;
-            f.agedOn = day;
-            f.age++;
-            if (Ageing.turnsElder(f.age)) f.remember(new Memory("slowing_down", -3, day, SLOWING_DAYS, null, ""), day);
-            if (Ageing.diesToday(f.age, false, r.nextDouble())) dying.add(p);
-        }
+        List<Townsperson> dying = count(s, data.folk, day);
         data.setDirty();
         if (dying.isEmpty()) return;
         Optional<SettlementData.Town> town = Towns.town(server, s);
         if (town.isEmpty()) return;
         for (Townsperson p : dying) {
-            if (p.founder && p.profession != null) passOn(server, s, p);
+            if (p.founder && p.profession != null) passOn(FamilyData.get(server).tree, s, p);
             BlockPos at = p.bed != null ? BlockPos.of(p.bed) : null;
             FolkHooks.die(server, new Towns.Found(town.get(), p), "of old age", at);
             for (ServerLevel level : server.getAllLevels()) {   // they don't wake: a body standing in a loaded world goes
@@ -69,9 +61,27 @@ final class AgeHooks {
         }
     }
 
+    /**
+     * The counting half of {@link #day}, with no server in it (#3329): each grown townsperson who is no specialist
+     * ages one seen day, once a day; whoever turns elder today remembers slowing down; those whose time came are
+     * returned for the caller to bury. The rolls are seeded by the town and the day, so a day replays the same.
+     */
+    static List<Townsperson> count(Settlement s, Map<UUID, Folk> folk, long day) {
+        Random r = new Random(s.id.getMostSignificantBits() ^ day * 0x9E37_79B9L);
+        List<Townsperson> dying = new ArrayList<>();
+        for (Townsperson p : s.people) {
+            Folk f = folk.get(p.id);
+            if (f == null || p.isSpecialist() || p.isChild(s.day) || f.agedOn == day) continue;
+            f.agedOn = day;
+            f.age++;
+            if (Ageing.turnsElder(f.age)) f.remember(new Memory("slowing_down", -3, day, SLOWING_DAYS, null, ""), day);
+            if (Ageing.diesToday(f.age, false, r.nextDouble())) dying.add(p);
+        }
+        return dying;
+    }
+
     /** A founder's trade goes to their eldest grown child in town, who keeps it as the founder did; else it opens. */
-    private static void passOn(MinecraftServer server, Settlement s, Townsperson dead) {
-        FamilyTree tree = FamilyData.get(server).tree;
+    static void passOn(FamilyTree tree, Settlement s, Townsperson dead) {
         List<Ageing.Kin> kin = new ArrayList<>();
         for (UUID child : tree.children(dead.id)) {
             Optional<Townsperson> here = s.person(child);

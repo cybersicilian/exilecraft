@@ -1,0 +1,15 @@
+{
+  "entity": "exile_frontier:bailey_clamp",
+  "kind": "monster",
+  "act": 10,
+  "acts": [
+    10,
+    10
+  ],
+  "level": 900,
+  "habitat": [
+    "exile_wilderness:core"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.bailey_clamp",
+  "behaviour": "exile_core.bestiary.exile_frontier.bailey_clamp.behaviour"
+}

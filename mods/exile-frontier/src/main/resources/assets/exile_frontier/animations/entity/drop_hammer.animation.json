@@ -1,0 +1,103 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.drop_hammer.idle": {
+   "animation_length": 3.0,
+   "bones": {
+    "ram": {
+     "position": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "1.5": [
+       0,
+       1,
+       0
+      ],
+      "3": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.drop_hammer.walk": {
+   "animation_length": 1.2,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       12,
+       0,
+       0
+      ],
+      "0.6": [
+       -12,
+       0,
+       0
+      ],
+      "1.2": [
+       12,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.drop_hammer.rear": {
+   "animation_length": 1.5,
+   "bones": {
+    "ram": {
+     "position": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.6": [
+       0,
+       6,
+       0
+      ],
+      "1.5": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.drop_hammer.slam": {
+   "animation_length": 1.0,
+   "bones": {
+    "ram": {
+     "position": {
+      "0": [
+       0,
+       6,
+       0
+      ],
+      "0.8": [
+       0,
+       6,
+       0
+      ],
+      "1": [
+       0,
+       -2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

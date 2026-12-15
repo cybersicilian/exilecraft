@@ -1,0 +1,12 @@
+{
+  "_comment": "Gypsum burned to plaster in the pit kiln (#3383): gypsum from the Selenite Caves' crystal (Exile Wilderness) fires to Hearth & Timber's white plaster, which the carpentry bench also makes. A short, cool burn: plaster of Paris needs far less heat than pottery.",
+  "entries": [
+    {
+      "input": "exile_wilderness:gypsum",
+      "result": "hearth_and_timber:white_plaster",
+      "count": 1,
+      "ticks": 4000,
+      "energy": 600
+    }
+  ]
+}

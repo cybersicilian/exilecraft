@@ -83,7 +83,8 @@ public final class CraftingRegistry {
 
     /**
      * The grid stations after the stump (design: Crafting, The grid): workbench 4x4 (Act 1), engineering bench 5x5
-     * (Act 4), grand assembly table 6x6 (Act 7); and the Arcana bench, the study's 3x3 for magic (Act 1). Each is a
+     * (Act 4), grand assembly table 6x6 (Act 7); the Arcana bench, the study's tray for magic (Act 1); and the sewing table, the textile room's tray for
+     * cloth and leather goods (Act 0, #1809). Each is a
      * {@link CraftingStumpBlock} of its {@link StationKind}.
      */
     public static final Map<StationKind, DeferredBlock<CraftingStumpBlock>> STATIONS = new LinkedHashMap<>();
@@ -94,6 +95,7 @@ public final class CraftingRegistry {
         station(StationKind.ENGINEERING_BENCH, MapColor.METAL, SoundType.COPPER, 3.5f);
         station(StationKind.GRAND_ASSEMBLY_TABLE, MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.0f);
         station(StationKind.ARCANA_BENCH, MapColor.COLOR_BROWN, SoundType.WOOD, 2.5f);
+        station(StationKind.SEWING_TABLE, MapColor.WOOD, SoundType.WOOD, 2.5f);
     }
 
     private static void station(StationKind kind, MapColor color, SoundType sound, float strength) {
@@ -159,6 +161,7 @@ public final class CraftingRegistry {
         IngredientSwaps.register(NeoForge.EVENT_BUS);
         RoleMaterials.init(modBus);
         PackMetals.init(modBus);   // the pack's own metals, verdigris alloy first (#934)
+        MetalFamily.init(modBus);  // dust, rod, wire and gear where no mod has them (#1826)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RecipeSkills.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(SkyWorkings.INSTANCE));

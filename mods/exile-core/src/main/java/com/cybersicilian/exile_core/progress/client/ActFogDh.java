@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.progress.client;
 
 import com.seibel.distanthorizons.api.DhApi;
+import com.seibel.distanthorizons.api.enums.rendering.EDhApiFogFalloff;
+import com.seibel.distanthorizons.api.enums.rendering.EDhApiHeightFogMixMode;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfig;
 import com.seibel.distanthorizons.api.interfaces.config.IDhApiConfigValue;
 import com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBeforeFogRenderEvent;
@@ -39,7 +41,7 @@ final class ActFogDh {
             bound = true;
         }
         IDhApiConfigValue<Boolean> fog = configs.graphics().fog().enableDhFog();
-        if (on) fog.setValue(true);
+        if (on) fog.setValue(true,"exile_core");
         else fog.clearValue();
         return true;
     }
@@ -52,7 +54,7 @@ final class ActFogDh {
         IDhApiConfig configs = DhApi.Delayed.configs;
         if (configs == null) return false;
         IDhApiConfigValue<Boolean> fog = configs.graphics().fog().enableVanillaFog();
-        if (on) fog.setValue(true);
+        if (on) fog.setValue(true,"exile_core");
         else fog.clearValue();
         return true;
     }
@@ -65,6 +67,21 @@ final class ActFogDh {
             if (scale >= 1.0F) return;
             DhApiFogRenderParam own = event.value.getOriginalFogRenderParam();
             DhApiMutableFogRenderParam fog = event.value.getFogRenderParam();
+            boolean near = ActFogClient.hasNearFog();
+            int lod = Math.max(1,lodBlocks());
+            if (near || Math.abs(DhCoverage.edge()-scale*lod)<0.5F) {
+                // A cloud or weather system sets both planes in blocks. Scaling the
+                // player's DH curve alone makes its start a different distance.
+                float start = near ? ActFogClient.nearStart()/lod : scale*0.9F;
+                fog.setFarFogFalloff(EDhApiFogFalloff.LINEAR);
+                fog.setHeightFogMixingMode(!near || ActFogClient.cylindrical()
+                        ? EDhApiHeightFogMixMode.CYLINDRICAL : EDhApiHeightFogMixMode.SPHERICAL);
+                fog.setFarFogStartPercent(Math.max(0,Math.min(start,scale-0.00001F)));
+                fog.setFarFogEndPercent(scale);
+                fog.setFarFogMinThickness(0);
+                fog.setFarFogMaxThickness(1);
+                return;
+            }
             fog.setFarFogStartPercent(own.getFarFogStartPercent() * scale);
             fog.setFarFogEndPercent(own.getFarFogEndPercent() * scale);
             fog.setFarFogMaxThickness(1.0F);

@@ -16,6 +16,20 @@
     "fang_dancer": {"verbs": ["fang_dancer"]},
     "clear_sighted": {"verbs": ["clear_sighted"]},
     "tireless": {"verbs": ["tireless"]},
-    "frostproof": {"damage": {"minecraft:freeze": 0}}
+    "frostproof": {"damage": {"minecraft:freeze": 0}},
+    "mole_s_breath": {"damage": {"minecraft:in_wall": 0}},
+    "elbow_room": {"damage": {"minecraft:cramming": 0}},
+    "soft_nose": {"damage": {"minecraft:fly_into_wall": 0}},
+    "dragonproof": {"damage": {"minecraft:dragon_breath": 0}},
+    "showman_s_skin": {"damage": {"minecraft:fireworks": 0}},
+    "hearth_hands": {"damage": {"minecraft:campfire": 0}},
+    "bad_sleeper": {"damage": {"minecraft:bad_respawn_point": 0}},
+    "gustproof": {"damage": {"minecraft:wind_charge": 0}},
+    "deep_lungs": {"sickness": {"pressure_sickness": 0}},
+    "clean_blood": {"sickness": {"infection": 0}},
+    "high_step": {"attributes": [{"attribute": "minecraft:generic.step_height", "amount": 0.4, "operation": "add_value"}]},
+    "pearl_diver": {"attributes": [{"attribute": "minecraft:player.submerged_mining_speed", "amount": 0.8, "operation": "add_value"}]},
+    "rooted": {"attributes": [{"attribute": "minecraft:generic.explosion_knockback_resistance", "amount": 1, "operation": "add_value"}]},
+    "quenched": {"attributes": [{"attribute": "minecraft:generic.burning_time", "amount": -1, "operation": "add_multiplied_total"}]}
   }
 }

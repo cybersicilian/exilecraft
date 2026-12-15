@@ -106,6 +106,13 @@ public final class RoleGameTest {
         });
     }
 
+    /**
+     * The drop is looked for where the thief fell, by its true place in the level. The test asked for it at
+     * {@code h.relativePos(m.blockPosition())}, and for a test that is not rotated the helper turns that offset half
+     * round: the thief fell at (2, 2, 2), beside the chest, and the stack was looked for round (-2, 2, -2), five blocks
+     * off ("Expected Iron Ingot item at ... (relative: -2,2,-2)" in every run). Each step keeps the first failure, since
+     * a failed step fails the test but the sequence runs on and the last message thrown is the one reported.
+     */
     @GameTest(template = "empty", timeoutTicks = 400, skyAccess = true)
     public static void aThiefDropsWhatItTookWhenKilled(GameTestHelper h) {
         for (int x = 0; x <= 6; x++) {
@@ -120,14 +127,33 @@ public final class RoleGameTest {
         box.setItem(0, new ItemStack(Items.IRON_INGOT, 16));
         Mob m = h.spawn(EntityType.HUSK, new BlockPos(1, 2, 2));
         RaiderRoles.give(m, RaidRole.THIEF, null, h.absolutePos(new BlockPos(1, 2, -20)));
+        String[] first = new String[1];
+        BlockPos[] fell = new BlockPos[1]; // where it fell, in the level's own coordinates
+        java.util.function.Supplier<String> state = () -> " ("
+                + com.cybersicilian.exile_legends.raids.defence.DefenceAnswersGameTest.thief(h, m, chest, chest)
+                + "; the chest holds " + box.getItem(0) + ")";
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(m.getMainHandItem().is(Items.IRON_INGOT) && m.getMainHandItem().getCount() == 16,
-                        "the thief should hold the stack"))
+                        "the thief should hold the stack" + state.get()))
                 .thenExecute(() -> {
-                    h.assertTrue(box.getItem(0).isEmpty(), "the stack should be gone from the chest");
-                    m.kill();
+                    try {
+                        h.assertTrue(box.getItem(0).isEmpty(), "the stack should be gone from the chest" + state.get());
+                        fell[0] = m.blockPosition();
+                        m.kill();
+                    } catch (net.minecraft.gametest.framework.GameTestAssertException e) {
+                        first[0] = e.getMessage();
+                        throw e;
+                    }
                 })
-                .thenWaitUntil(() -> h.assertItemEntityPresent(Items.IRON_INGOT, h.relativePos(m.blockPosition()), 3))
+                .thenWaitUntil(() -> {
+                    if (first[0] != null) throw new net.minecraft.gametest.framework.GameTestAssertException(first[0]);
+                    java.util.List<net.minecraft.world.entity.item.ItemEntity> near = h.getLevel().getEntitiesOfClass(
+                            net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(fell[0]).inflate(3));
+                    h.assertTrue(near.stream().anyMatch(i -> i.getItem().is(Items.IRON_INGOT)),
+                            "killed, the thief should drop the iron within 3 blocks of where it fell, "
+                                    + com.cybersicilian.exile_legends.raids.defence.DefenceAnswersGameTest.offset(h, fell[0])
+                                    + ": items there " + near.stream().map(i -> i.getItem().toString()).toList() + state.get());
+                })
                 .thenSucceed();
     }
 

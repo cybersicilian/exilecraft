@@ -211,6 +211,23 @@ public final class DeckRuntime {
         return new Played(Outcome.CAST, fired, cast.recharge());
     }
 
+    /**
+     * One card cast on its own from the caster's eyes, in full: a tome's page (#735, {@link Tomes}). The circle gate
+     * and a found card's charges hold as they do on a wand; there is no deck, so no deck or logic card can be a page.
+     * Returns whether it went off (false: not a payload card, beyond the caster's circle, spent, or it fizzled).
+     */
+    public static boolean page(ServerPlayer p, ItemStack card) {
+        if (!(card(card).orElse(null) instanceof Card.Payload)) return false;
+        Laid laid = Laid.of(List.of(card));
+        Shot shot = new Shot.Leaf((Card.Payload) laid.cards().get(0));
+        if (!CircleGate.mayCast(p, Circles.ofShot(shot))) return false;
+        Set<Card.Payload> spent = spendCharges(p, laid, shot);
+        if (!spent.isEmpty()) return false;
+        int before = fizzles;
+        walk(new Cast(p, laid, spent, 1f, 0f, 0), shot, Origin.caster(p), 1f);
+        return fizzles == before;
+    }
+
     /** Channeling's Grand Deck (#2421): a staff let go at its full charge plays every cast left in its deck at once. */
     public static final String GRAND_DECK = "channeling.grand_deck";
     static final int MOST_CASTS = 32;

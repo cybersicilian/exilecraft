@@ -1731,7 +1731,7 @@
    "exists": false,
    "hidden": false,
    "title": "Harder Than the Rock",
-   "description": "Tungsten dust from the Moon, pressed with iron and coal in a compactor, is fired under argon in the plasma arc furnace. It never melts. It sinters into carbide.",
+   "description": "Tungsten dust from the Moon, pressed with iron and coal in a compactor, is fired under argon in the Sintering Furnace. It never melts. It sinters into carbide.",
    "pillar": "make",
    "criteria": [
     "Tungsten carbide"
@@ -1764,6 +1764,53 @@
     "give @s minecraft:dragon_breath 4",
     "give @s celestech:plasma_arc_furnace 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Harder Than the Rock\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:above_the_sky/deep_drill",
+   "tab": "above_the_sky",
+   "tabTitle": "Above the Sky",
+   "node": "deep_drill",
+   "act": 9,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Ore from the bedrock",
+   "description": "A carbide bit bites what a diamond cannot. Place a Bedrock Extractor on a spot where the bedrock bleeds ore. It never comes up empty.",
+   "pillar": "make",
+   "criteria": [
+    "Place a Bedrock Extractor"
+   ],
+   "parent": "exile_frontier:above_the_sky/carbide",
+   "after": [],
+   "stage": "/function exile_stage:above_the_sky/deep_drill",
+   "commands": [
+    "# Ore from the bedrock (exile_frontier:above_the_sky/deep_drill), act 9",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s only exile_frontier:above_the_sky/root",
+    "advancement grant @s until exile_frontier:above_the_sky/carbide",
+    "exile trial skill all 65",
+    "give @s minecraft:dragon_breath 4",
+    "give @s superbwarfare:cemented_carbide_ingot 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ore from the bedrock\"}]"
    ]
   },
   {
@@ -5816,54 +5863,6 @@
     "give @s minecraft:nether_star 1",
     "summon goety:apostle ~4 ~ ~",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Apostle\"}]"
-   ]
-  },
-  {
-   "id": "exile_frontier:ender_dragon/deep_drill",
-   "tab": "ender_dragon",
-   "tabTitle": "The Ender Dragon",
-   "node": "deep_drill",
-   "act": 8,
-   "route": "alternate",
-   "boss": false,
-   "challenge": false,
-   "exists": false,
-   "hidden": false,
-   "title": "Ore from the bedrock",
-   "description": "Place a Deep Drill on a spot where the bedrock bleeds ore. It never comes up empty.",
-   "pillar": "make",
-   "criteria": [
-    "Place a deep drill"
-   ],
-   "parent": "exile_frontier:ender_dragon/root",
-   "after": [
-    "exile_frontier:ender_dragon/nether_star"
-   ],
-   "stage": "/function exile_stage:ender_dragon/deep_drill",
-   "commands": [
-    "# Ore from the bedrock (exile_frontier:ender_dragon/deep_drill), act 8",
-    "gamemode survival @s",
-    "exile flag set boss/tolling_ring",
-    "exile flag set boss/splinter_matriarch",
-    "exile flag set boss/mossback_engine",
-    "exile flag set boss/foundry_keeper",
-    "exile flag set boss/slag_regent",
-    "exile flag set boss/gale_orrery",
-    "exile flag set boss/warden",
-    "advancement grant @s from exile_core:landfall/root",
-    "advancement grant @s from exile_frontier:tolling_ring/root",
-    "advancement grant @s from exile_frontier:shards_and_steam/root",
-    "advancement grant @s from exile_frontier:first_spark/root",
-    "advancement grant @s from exile_frontier:foundry_keeper/root",
-    "advancement grant @s from exile_frontier:slag_regent/root",
-    "advancement grant @s from exile_frontier:warden/root",
-    "advancement grant @s from exile_frontier:wither/root",
-    "advancement grant @s only exile_frontier:ender_dragon/root",
-    "advancement grant @s until exile_frontier:ender_dragon/nether_star",
-    "exile trial skill all 55",
-    "give @s minecraft:nether_star 1",
-    "give @s minecraft:nether_star 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ore from the bedrock\"}]"
    ]
   },
   {
@@ -12046,10 +12045,10 @@
    "exists": false,
    "hidden": false,
    "title": "Raising a cut",
-   "description": "Join two gems of one kind and purity with gem dust at the gem cutting table to raise the gem's purity.",
+   "description": "Set a cut gem on the lapidary wheel with a second gem of its kind and purity, gem dust and the rarity's material, then grind the next pattern over it to raise its purity.",
    "pillar": "",
    "criteria": [
-    "Place a gem cutting table",
+    "Place a lapidary wheel",
     "Gem dust"
    ],
    "parent": "exile_core:gemcutting/rough",
@@ -14604,6 +14603,168 @@
     "advancement grant @s only exile_frontier:hollow_star/root",
     "exile trial skill all 75",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Last Muster\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/echoes",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "echoes",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": true,
+   "hidden": false,
+   "title": "The Three Echoes",
+   "description": "With the Hollow Star dead, draw a Starwatch chart (paper, Nullium dust, and blaze powder, an amethyst shard or an echo shard) and unroll it on the Landing in the Dark Realm. Kill all three Echoes, in any order.",
+   "pillar": "fight",
+   "criteria": [
+    "Kill the Remembered Fall",
+    "Kill the Broken Chord",
+    "Kill the First Voice"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/hollow_star"
+   ],
+   "stage": "/function exile_stage:hollow_star/echoes",
+   "commands": [
+    "# The Three Echoes (exile_frontier:hollow_star/echoes), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/hollow_star",
+    "exile trial skill all 75",
+    "summon exile_frontier:remembered_fall ~4 ~ ~",
+    "summon exile_frontier:broken_chord ~4 ~ ~",
+    "summon exile_frontier:first_voice ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Three Echoes\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/archon",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "archon",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": true,
+   "hidden": false,
+   "title": "The Twelfth Pod",
+   "description": "When the Hollow Star falls, a hatch opens in the Wake Hall floor. Go down to the twelfth pod; crossing its door wakes the Archon, who sealed the other eleven. Kill him.",
+   "pillar": "fight",
+   "criteria": [
+    "Kill the Archon"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/hollow_star"
+   ],
+   "stage": "/function exile_stage:hollow_star/archon",
+   "commands": [
+    "# The Twelfth Pod (exile_frontier:hollow_star/archon), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/hollow_star",
+    "exile trial skill all 75",
+    "summon exile_frontier:archon ~4 ~ ~",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Twelfth Pod\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:hollow_star/recurrence",
+   "tab": "hollow_star",
+   "tabTitle": "The Hollow Star",
+   "node": "recurrence",
+   "act": 10,
+   "route": "alternate",
+   "boss": false,
+   "challenge": true,
+   "exists": true,
+   "hidden": false,
+   "title": "The Recurrence",
+   "description": "Turn the Archon's Key in a Wake Hall pod, then charge a Starseed on the Stellar Cannon's crown. Every boss returns in order, the Archon last; a third death ends the run. Clear it to learn Recall.",
+   "pillar": "fight",
+   "criteria": [
+    "Clear the Recurrence"
+   ],
+   "parent": "exile_frontier:hollow_star/root",
+   "after": [
+    "exile_frontier:hollow_star/archon"
+   ],
+   "stage": "/function exile_stage:hollow_star/recurrence",
+   "commands": [
+    "# The Recurrence (exile_frontier:hollow_star/recurrence), act 10",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "exile flag set boss/sapper_leviathan",
+    "exile flag set boss/crane_foreman",
+    "exile flag set boss/iron_harrier",
+    "exile flag set boss/selenarch",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s from exile_frontier:ender_dragon/root",
+    "advancement grant @s from exile_frontier:above_the_sky/root",
+    "advancement grant @s only exile_frontier:hollow_star/root",
+    "advancement grant @s until exile_frontier:hollow_star/archon",
+    "exile trial skill all 75",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Recurrence\"}]"
    ]
   },
   {
@@ -17455,22 +17616,22 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "The Red Moon",
-   "description": "Some nights the moon rises red and monsters swarm. Stay in the overworld, and alive, from moonrise to dawn.",
+   "title": "The Sour Moon",
+   "description": "Some nights the moon rises lilac and sour, and monsters swarm. Near sour ground its shardlings walk out and try doors. Stay in the overworld, and alive, from moonrise to dawn.",
    "pillar": "survive",
    "criteria": [
-    "Live through a blood moon"
+    "Live through a Sour Moon"
    ],
    "parent": "exile_core:landfall/first_night",
    "after": [],
    "stage": "/function exile_stage:landfall/blood_moon",
    "commands": [
-    "# The Red Moon (exile_core:landfall/blood_moon), act 0",
+    "# The Sour Moon (exile_core:landfall/blood_moon), act 0",
     "gamemode survival @s",
     "advancement grant @s only exile_core:landfall/root",
     "advancement grant @s until exile_core:landfall/first_night",
     "exile trial skill all 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Red Moon\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Sour Moon\"}]"
    ]
   },
   {
@@ -17938,10 +18099,10 @@
    "exists": false,
    "hidden": false,
    "title": "Gem cutting",
-   "description": "Place a Gem Cutting Table. A cut gem goes in a socket on your gear.",
+   "description": "Place a lapidary wheel. A gem cut on it goes in a socket on your gear.",
    "pillar": "",
    "criteria": [
-    "Place a gem cutting table"
+    "Place a lapidary wheel"
    ],
    "parent": "exile_core:library/salvage",
    "after": [
@@ -17998,7 +18159,7 @@
     "advancement grant @s until exile_core:library/gem_cutter",
     "advancement grant @s until exile_frontier:foundry_keeper/root",
     "exile trial skill all 22",
-    "give @s apotheosis:gem_cutting_table 1",
+    "give @s exile_tinkers:lapidary_wheel 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Reforging\"}]"
    ]
   },
@@ -24979,6 +25140,48 @@
    ]
   },
   {
+   "id": "exile_frontier:warden/tuning_bell",
+   "tab": "warden",
+   "tabTitle": "The Warden",
+   "node": "tuning_bell",
+   "act": 6,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Sculk Tuning Bell",
+   "description": "At the engineering bench, cast a Sculk Tuning Bell from 4 echo shards, a sculk shrieker and 2 Bellbronze. Rung at the heart of an ancient city, it calls the Warden up.",
+   "pillar": "fight",
+   "criteria": [
+    "A Sculk Tuning Bell"
+   ],
+   "parent": "exile_frontier:warden/echo_shards",
+   "after": [],
+   "stage": "/function exile_stage:warden/tuning_bell",
+   "commands": [
+    "# The Sculk Tuning Bell (exile_frontier:warden/tuning_bell), act 6",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s only exile_frontier:warden/root",
+    "advancement grant @s until exile_frontier:warden/echo_shards",
+    "exile trial skill all 38",
+    "give @s minecraft:echo_shard 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Sculk Tuning Bell\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:warden/warden_falls",
    "tab": "warden",
    "tabTitle": "The Warden",
@@ -24990,7 +25193,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Warden",
-   "description": "Shriekers in the Deep Dark call the Warden. It is blind and tracks you by sound and heartbeat, and can't be outrun in its halls. Kill it.",
+   "description": "Set the Sculk Tuning Bell at the heart of an ancient city and ring it. The Warden comes up blind and hunts by sound, so go quiet or throw it a louder noise. Kill it.",
    "pillar": "fight",
    "criteria": [
     "Kill the Warden"
@@ -25001,6 +25204,7 @@
     "exile_frontier:warden/gimbal",
     "exile_frontier:warden/deep_dark",
     "exile_frontier:warden/echo_shards",
+    "exile_frontier:warden/tuning_bell",
     "exile_frontier:warden/soundproof",
     "exile_frontier:warden/eldritch",
     "exile_frontier:warden/echo_shelf",
@@ -25034,6 +25238,7 @@
     "advancement grant @s until exile_frontier:warden/gimbal",
     "advancement grant @s until exile_frontier:warden/deep_dark",
     "advancement grant @s until exile_frontier:warden/echo_shards",
+    "advancement grant @s until exile_frontier:warden/tuning_bell",
     "advancement grant @s until exile_frontier:warden/soundproof",
     "advancement grant @s until exile_frontier:warden/eldritch",
     "advancement grant @s until exile_frontier:warden/echo_shelf",
@@ -25048,6 +25253,7 @@
     "give @s exile_frontier:cinderite_ingot 1",
     "give @s exile_frontier:orrery_gimbal 1",
     "give @s minecraft:echo_shard 1",
+    "give @s exile_frontier:sculk_tuning_bell 1",
     "give @s deeperdarker:soundproof_glass 1",
     "give @s irons_spellbooks:eldritch_manuscript 1",
     "give @s apothic_enchanting:echoing_deepshelf 1",
@@ -25564,6 +25770,52 @@
    ]
   },
   {
+   "id": "exile_frontier:wither/tithe_court",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "tithe_court",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Tithe Court",
+   "description": "Some Nether fortresses carry a round court on a bridge junction, floored in tithe brick, with a steel-rimmed dais at its centre. The Wither can be called nowhere else.",
+   "pillar": "explore",
+   "criteria": [
+    "Find a Tithe Court"
+   ],
+   "parent": "exile_frontier:wither/root",
+   "after": [
+    "exile_frontier:wither/heart_of_the_deep"
+   ],
+   "stage": "/function exile_stage:wither/tithe_court",
+   "commands": [
+    "# The Tithe Court (exile_frontier:wither/tithe_court), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/heart_of_the_deep",
+    "exile trial skill all 46",
+    "give @s deeperdarker:heart_of_the_deep 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Tithe Court\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:wither/three_skulls",
    "tab": "wither",
    "tabTitle": "The Wither",
@@ -25981,7 +26233,7 @@
    "exists": true,
    "hidden": false,
    "title": "Belt on a beam",
-   "description": "Silver plates, silicon and a glass pane make a Beam Face. Wrench it onto a drive pulley with it in your off hand, then aim a laser at the pulley: the belt runs with no wire, and its signal still sets the speed.",
+   "description": "Silver plates, silicon and a lead glass lens make a Beam Face. Wrench it onto a drive pulley with it in your off hand, then aim a laser at the pulley: the belt runs with no wire, and its signal still sets the speed.",
    "pillar": "move",
    "criteria": [
     "Fit a beam face to a drive pulley"
@@ -26347,7 +26599,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Wither",
-   "description": "Set 4 soul sand in a T and the 3 skulls on top to call the Wither. It breaks stone and withers what it hits. Kill it.",
+   "description": "On the Tithe Court's dais, set 4 soul sand in a T and the 3 skulls on top to call the Wither. It can't be fought from outside the court. Kill it.",
    "pillar": "fight",
    "criteria": [
     "Kill the Wither"
@@ -26356,6 +26608,7 @@
    "after": [
     "exile_frontier:wither/heart_of_the_deep",
     "exile_frontier:wither/otherside",
+    "exile_frontier:wither/tithe_court",
     "exile_frontier:wither/three_skulls",
     "exile_frontier:wither/certus",
     "exile_frontier:wither/fluix",
@@ -26391,6 +26644,7 @@
     "advancement grant @s until exile_frontier:wither/three_skulls",
     "advancement grant @s until exile_frontier:wither/heart_of_the_deep",
     "advancement grant @s until exile_frontier:wither/otherside",
+    "advancement grant @s until exile_frontier:wither/tithe_court",
     "advancement grant @s until exile_frontier:wither/three_skulls",
     "advancement grant @s until exile_frontier:wither/certus",
     "advancement grant @s until exile_frontier:wither/fluix",
@@ -26513,6 +26767,52 @@
     "exile trial skill all 46",
     "give @s ae2:logic_processor 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Goods in Cells\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/jack_in",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "jack_in",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Jack In",
+   "description": "A Cyberspace Store in a drive keeps its goods as tiny blocks on a floor in your own Cyberspace. Wear a Neural Jack and sneak on a terminal with an empty hand to walk among them; take the jack off to come back.",
+   "pillar": "store",
+   "criteria": [
+    "A Cyberspace Store",
+    "A Neural Jack"
+   ],
+   "parent": "exile_frontier:wither/drive",
+   "after": [],
+   "stage": "/function exile_stage:wither/jack_in",
+   "commands": [
+    "# Jack In (exile_frontier:wither/jack_in), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/drive",
+    "exile trial skill all 46",
+    "give @s ae2:drive 1",
+    "give @s ae2:item_storage_cell_1k 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Jack In\"}]"
    ]
   },
   {
@@ -27523,6 +27823,150 @@
      "give @s create:blaze_burner 1",
      "give @s create:blaze_cake 2",
      "give @s minecraft:emerald 9"
+    ]
+   },
+   {
+    "node": "sea_shore_work",
+    "act": 0,
+    "route": "side",
+    "boss": false,
+    "title": "Work the shore",
+    "after": "exile_core:landfall/camp",
+    "status": "built",
+    "issues": [
+     3501
+    ],
+    "description": "The coast's own places show its work: a fish weir on the Shoals, a kelp cutters' raft, a clam diggers' stage on the Tidal Flats, a glasswort ash pit, an iron-sand sluice. Each has a find and a verb to copy.",
+    "commands": [
+     "function exile_stage:act/0",
+     "locate structure exile_wilderness:fish_weir"
+    ]
+   },
+   {
+    "node": "sea_wreck_float",
+    "act": 2,
+    "route": "side",
+    "boss": false,
+    "title": "Follow a float down to a wreck",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "built",
+    "issues": [
+     3501,
+     3502
+    ],
+    "description": "A log float with a lantern on it marks what lies under it. Follow its chain down to the Sargasso drift wreck; wrecks and ruins now lie on the sea floor, not on the surface.",
+    "commands": [
+     "function exile_stage:act/2",
+     "locate structure exile_wilderness:sargasso_drift_wreck"
+    ]
+   },
+   {
+    "node": "sea_lighthouse",
+    "act": 4,
+    "route": "side",
+    "boss": false,
+    "title": "Climb the Lighthouse",
+    "after": "exile_frontier:foundry_keeper/steel",
+    "status": "built",
+    "issues": [
+     3501,
+     3503
+    ],
+    "description": "A settlers' light on the shore, its fire still smoking. The keeper's log by the door charts three places the keeper could see; the gallery is a lookout over the water.",
+    "commands": [
+     "function exile_stage:act/4",
+     "locate structure exile_wilderness:lighthouse"
+    ]
+   },
+   {
+    "node": "sea_low_tide",
+    "act": 0,
+    "route": "side",
+    "boss": false,
+    "title": "Dig the flats at low tide",
+    "after": "exile_core:landfall/camp",
+    "status": "built",
+    "issues": [
+     3505,
+     3506
+    ],
+    "description": "The Tidal Flats flood and drain twice a day, further at the full and new moon. At noon and midnight the mud lies bare and breathing holes show what is buried: dig them by hand for clams and rock oysters. The next flood puts them back.",
+    "commands": [
+     "function exile_stage:act/0",
+     "locate biome exile_wilderness:tidal_flats",
+     "time set 6000"
+    ]
+   },
+   {
+    "node": "sea_farm",
+    "act": 1,
+    "route": "side",
+    "boss": false,
+    "title": "Farm the sea",
+    "after": "exile_frontier:tolling_ring/root",
+    "status": "built",
+    "issues": [
+     3505,
+     3506
+    ],
+    "description": "Hang oyster ropes and kelp lines in salt water and pick them when they are grown; close a piece of sea with stakes, set a pen float on it and feed the fish to keep and breed them.",
+    "commands": [
+     "function exile_stage:act/1",
+     "give @s exile_wilderness:oyster_rope 8",
+     "give @s exile_wilderness:kelp_line 8",
+     "give @s exile_wilderness:pen_float 1"
+    ]
+   },
+   {
+    "node": "sea_quay",
+    "act": 2,
+    "route": "side",
+    "boss": false,
+    "title": "Build a quay and send barges",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "partial",
+    "issues": [
+     3505,
+     3507
+    ],
+    "description": "A hoist at the water makes a town's quay, and a Quay House stores its cargo and takes harbour dues. Two towns with quays on one sea lane send barges, which carry several times what the boats did. Generated coastal towns do not have quays yet.",
+    "commands": [
+     "function exile_stage:act/2",
+     "give @s supplementaries:pulley_block 2"
+    ]
+   },
+   {
+    "node": "sea_sunk_bell",
+    "act": 5,
+    "route": "side",
+    "boss": false,
+    "title": "Rest in the Sunk Bell",
+    "after": "exile_frontier:slag_regent/nether",
+    "status": "built",
+    "issues": [
+     3501,
+     3502
+    ],
+    "description": "An Artificer diving bell left on the Vent Field's floor, found by its float. Swim up through the pool in its deck: the air is still in it, so breath and pressure stop there. Around it the vent mounds hold copper and zinc ore under boiling water.",
+    "commands": [
+     "function exile_stage:act/5",
+     "locate structure exile_wilderness:sunk_bell"
+    ]
+   },
+   {
+    "node": "sea_keel_widow",
+    "act": 5,
+    "route": "side",
+    "boss": true,
+    "title": "The Keel Widow, the Ninth Wave (side boss)",
+    "after": "exile_frontier:slag_regent/nether",
+    "status": "planned",
+    "issues": [
+     3508
+    ],
+    "description": "A great ray asleep on a drowned bank of the open sea, where the amp eels school. Called from a moored ship, she is hurt in earnest only aground: draw her charge over the bank's crest in the trough of the swell. Planned (docs/bosses/32-keel-widow.md), not built.",
+    "commands": [
+     "function exile_stage:act/5"
     ]
    }
   ],
@@ -30064,7 +30508,7 @@
     "title": "The Sculk Tuning Bell",
     "ways": [
      {
-      "new": "Sculk Tuning Bell (#2292)"
+      "ref": "warden/tuning_bell"
      }
     ],
     "needs": [
@@ -30398,7 +30842,7 @@
     "title": "Find the Tithe Court",
     "ways": [
      {
-      "new": "Tithe Court (#2293)"
+      "ref": "wither/tithe_court"
      }
     ],
     "needs": [
@@ -30604,21 +31048,6 @@
     ]
    },
    {
-    "id": "drill",
-    "title": "Ore from the bedrock",
-    "ways": [
-     {
-      "ref": "ender_dragon/deep_drill"
-     }
-    ],
-    "needs": [
-     "8/reactor"
-    ],
-    "locks": [
-     "oritech:deep_drill_block"
-    ]
-   },
-   {
     "id": "cell",
     "title": "Power to carry",
     "ways": [
@@ -30815,9 +31244,7 @@
       "ref": "above_the_sky/titanium_alloy"
      }
     ],
-    "needs": [
-     "8/drill"
-    ]
+    "needs": []
    },
    {
     "id": "shipyard",
@@ -30942,6 +31369,22 @@
     ],
     "needs": [
      "9/moon"
+    ]
+   },
+   {
+    "id": "drill",
+    "title": "Ore from the bedrock",
+    "ways": [
+     {
+      "ref": "above_the_sky/deep_drill"
+     }
+    ],
+    "needs": [
+     "9/carbide",
+     "8/reactor"
+    ],
+    "locks": [
+     "oritech:deep_drill_block"
     ]
    },
    {

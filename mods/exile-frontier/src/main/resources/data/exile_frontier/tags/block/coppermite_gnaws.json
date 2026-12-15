@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:redstone_wire",
+    {
+      "id": "exile_core:wire_bundle",
+      "required": false
+    },
+    {
+      "id": "exile_core:signal_bundle",
+      "required": false
+    }
+  ]
+}

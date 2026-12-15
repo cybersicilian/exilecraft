@@ -45,10 +45,11 @@ pub fn build(seed: u64, n: u64, seal_every: u64) -> Res<Log<MemDir>> {
     Ok(log)
 }
 
-/// One hash over every file of a folder: name and bytes, in name order.
+/// One hash over every file of a folder: name and bytes, in name order. Derived marks files are left out: they
+/// are not the record, and a folder without them holds the same history.
 pub fn digest<D: Dir>(dir: &D) -> Res<Hash> {
     let mut h = Hasher::new();
-    for name in dir.list()? {
+    for name in dir.list()?.into_iter().filter(|name| !crate::marks::is_marks(name)) {
         let bytes = dir.read(&name)?.unwrap_or_default();
         h.update(&(name.len() as u64).to_le_bytes()).update(name.as_bytes());
         h.update(&(bytes.len() as u64).to_le_bytes()).update(&bytes);

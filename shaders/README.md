@@ -117,5 +117,9 @@ and `HAS_SUN`, `WORLD_HOT`, `WORLD_VOID`), so a new world is one `DIM_` id, one 
 place in `currentPlace()` and one line here. The overworld alone is `world0`; `*` goes to `elsewhere`. The Aether
 (`aether:the_aether`), Twilight Forest (`twilightforest:twilight_forest`), Otherside (`deeperdarker:otherside`) and
 Cosmonautics' `rocketnautics:moon` and `deep_space` ids come from their jars. Creating Space's planets are cut, so
-they fall to `elsewhere`. The Reaches and the Dark Realm are mapped to `exile_frontier:gearward`, `kiln`, `stormwire`,
-`prism` and `dark_realm`; those dimensions are not registered yet, so when they are, fix the ids there.
+they fall to `elsewhere`. The Reach folders keep the names they were drawn under and point at the
+dimensions `exile_frontier` registers (#233): `gearward` is `exile_frontier:stillwork`, `kiln` is `glassmelt`,
+`stormwire` is `strikefields` and `prism` is `long_noon`. The Dark Realm is not registered yet; its folder points at
+`exile_frontier:dark_realm`, the id the music and the portal windows already name. The Hollow Star is drawn the same
+at every act: a shader cannot read progression, and no hook hands it the act (DESIGN-CALLS § needs-ian sweep of
+2026-12-13, call 2).

@@ -43,11 +43,18 @@ MOST = 40.0  # degrees a joint may be turned off its clip at most
 COST = 0.0005
 HOLD = 4 * COST  # what moving off the eased turn costs when a frame is solved again: its fix stays near its neighbours'
 PASSES = 4  # easing passes, each solving again the frames it left short, before the last
+# Bones that meet as a joint without being parent and child: the two ends of a body that closes into a ring. They are
+# left out of the pairs, as a bone and the bone it hangs from are (the Mossback's head on its tail, the seventh joint
+# of its wheel, where the keels cross exactly as they do at the six joints the spine has, #3096).
+CLOSES = {"mossback_engine": [("head", "tail")]}
 CLEAR = 20.0  # in the whole-clip solve, what a pixel of sinking in costs against the turns' smoothness: clearing comes first
 SMOOTH = 0.002  # model pixels one squared degree of a joint's added-turn second difference (its jerk) costs
 WIDTHS = ((9, 4), (5, 2), (3, 1), (1, 1))  # the nudges of the whole-clip solve: frames a nudge spans, frames between
 NUDGES = (8.0, 4.0, 2.0, 1.0, 0.5)  # degrees a nudge turns at its peak, coarse to fine
 SWEEPS = 3  # times each nudge size goes over the clip at most
+JERK = 8.0  # degrees of second difference a joint's added turn may have from frame to frame in the whole-clip solve
+SMOOTHING = 2.0  # what a squared degree of second difference weighs against a squared degree off the solved turn, to start
+ROUNDS = 4  # times the whole-clip solve goes round: frames solved, then smoothed
 
 
 def still(geo: dict, materials: dict, hidden: list[str] = ()) -> set[str]:
@@ -90,6 +97,7 @@ class Body:
 
     def __init__(self, geo: dict, hide: set[str], tol: float = 1.0, joint: float = 0.5):
         self.bones = {b["name"]: b for b in geo["bones"]}
+        self._subtrees: dict[str, set[int]] = {}
         self.order = [b["name"] for b in geo["bones"]]
         self.parent = {n: b.get("parent") if b.get("parent") in self.bones else None for n, b in self.bones.items()}
         self.children: dict[str, list[str]] = {n: [] for n in self.order}
@@ -128,6 +136,8 @@ class Body:
                 p = self.parent[p]
             carrier[n] = p
         joined = {frozenset((a, b)) for a, b in carrier.items() if b is not None}
+        ident = str(geo.get("description", {}).get("identifier", "")).rsplit(".", 1)[-1]
+        joined |= {frozenset(pair) for pair in CLOSES.get(ident, ())}
         rest = self.matrices({})
         c0, h0 = self.place(rest)
         meets = set()  # bone pairs meeting at a joint: one's pivot on or in the other's cubes at rest
@@ -196,6 +206,8 @@ class Body:
         rb = np.abs(np.einsum("pkx,pax->pak", h[j], axes)).sum(axis=2)
         overlap = ra + rb - np.abs(np.einsum("px,pax->pa", d, axes))
         out[near] = np.maximum(np.where(valid, overlap, np.inf).min(axis=1), 0.0)
+        gone = np.linalg.norm(h, axis=(1, 2)) < 1e-6  # scaled away to nothing in this pose: a point, not a part
+        out[gone[ii] | gone[jj]] = 0.0
         return out
 
     def excess(self, mats: dict[str, np.ndarray], pick: np.ndarray | None = None) -> np.ndarray:
@@ -205,6 +217,12 @@ class Body:
         return self.depths(c, h, pick) - rest - allow
 
     def subtree(self, name: str) -> set[int]:
+        if name in self._subtrees:
+            return self._subtrees[name]
+        self._subtrees[name] = out = self._subtree(name)
+        return out
+
+    def _subtree(self, name: str) -> set[int]:
         out, todo = set(), [name]
         while todo:
             n = todo.pop()
@@ -254,6 +272,38 @@ def turned(pose: dict, extra: dict[str, np.ndarray]) -> dict:
     return out
 
 
+class Trial:
+    """One joint of one frame, turned again and again: everything it carries keeps its place on it, so a trial turn
+    is the joint's own matrix and one product for the cubes it moves, not the whole pose built anew."""
+
+    def __init__(self, body: Body, pose: dict, joint: str, mats: dict, pick: np.ndarray):
+        self.body, self.pick = body, pick
+        self.bone = body.bones[joint]
+        ch = pose.get(joint, {})
+        self.rot = np.array(ch.get("rotation") or [0, 0, 0], dtype=float)
+        self.rest = {k: ch.get(k) for k in ("scale", "position")}
+        above = body.parent[joint]
+        self.above = mats[above] if above is not None else np.eye(4)
+        self.c, self.h = body.place(mats)
+        self.moved = np.nonzero(np.isin(body.owner, list(body.subtree(joint))))[0]
+        self.rel = None
+        if abs(np.linalg.det(mats[joint][:3, :3])) > 1e-9:
+            inv = np.linalg.inv(mats[joint])
+            self.rel = np.array([inv @ mats[body.names[o]] for o in body.owner[self.moved]]).reshape(-1, 4, 4)
+
+    def excess(self, d: np.ndarray) -> np.ndarray | None:
+        """How far past allowed each picked pair sinks with the joint turned ``d`` off its clip; None where the
+        joint has no size in this frame."""
+        if self.rel is None:
+            return None
+        body = self.body
+        m = (self.above @ local(self.bone, {"rotation": list(self.rot + d), **self.rest})) @ self.rel
+        c, h = self.c.copy(), self.h.copy()
+        c[self.moved] = np.einsum("nij,nj->ni", m, body.local_c[self.moved])[:, :3]
+        h[self.moved] = np.einsum("nij,nkj->nki", m[:, :3, :3], body.local_h[self.moved])
+        return body.depths(c, h, self.pick) - body.rest[self.pick] - body.allow[self.pick]
+
+
 def solve(body: Body, pose: dict, warm: dict[str, np.ndarray], rounds: int = 4,
           fixed: set[str] = frozenset(), hold: float = 0.0) -> dict[str, np.ndarray]:
     """The turns (bone: degrees) that clear this frame's pairs, starting from ``warm``; empty when it is clear. Bones
@@ -269,10 +319,12 @@ def solve(body: Body, pose: dict, warm: dict[str, np.ndarray], rounds: int = 4,
         """The least-cost turn of ``joint`` from ``start`` by coordinate descent, its cost, and how far past allowed
         the worst pair it moves is left."""
         anchor = warm.get(joint, np.zeros(3))
+        fast = Trial(body, pose, joint, mats, pick)
 
         def score(d: np.ndarray) -> tuple[float, float]:
-            m = body.matrices(posed({**turns, joint: d}), mats, joint)
-            ex = body.excess(m, pick)
+            ex = fast.excess(d)
+            if ex is None:  # the joint is scaled away to nothing in this frame: pose its subtree the plain way
+                ex = body.excess(body.matrices(posed({**turns, joint: d}), mats, joint), pick)
             off = d - anchor
             return (float(np.maximum(ex, 0.0).sum() + COST * np.dot(d, d) + hold * np.dot(off, off)),
                     float(ex.max(initial=0.0)))
@@ -467,6 +519,118 @@ def settle(body: Body, poses: list[dict], start: dict[str, np.ndarray], fixed: s
     return {b: s for b, s in series.items() if np.abs(s).max() > 1e-6}
 
 
+def second(x: np.ndarray, loop: bool) -> np.ndarray:
+    """A series' second difference from frame to frame (its jerk), round the loop for a looping clip."""
+    if len(x) < 3:
+        return np.zeros((0,) + x.shape[1:])
+    return np.roll(x, 1, axis=0) - 2 * x + np.roll(x, -1, axis=0) if loop else x[:-2] - 2 * x[1:-1] + x[2:]
+
+
+def jerk(series: dict[str, np.ndarray], loop: bool) -> float:
+    """The worst second difference of any joint's added turn about any axis, in degrees."""
+    return max((float(np.abs(second(s, loop)).max(initial=0.0)) for s in series.values()), default=0.0)
+
+
+def smoothed(y: np.ndarray, weight: float, loop: bool) -> np.ndarray:
+    """The series nearest ``y`` (frames, 3) with ``weight`` a squared degree of second difference against it: one
+    linear solve (a Whittaker smoother), so a turn held for a frame spreads into a rise and a fall."""
+    n = len(y)
+    if n < 3:
+        return y.copy()
+    eye = np.eye(n)
+    d = np.roll(eye, 1, axis=0) - 2 * eye + np.roll(eye, -1, axis=0)
+    if not loop:
+        d = d[1:-1]
+    return np.linalg.solve(eye + weight * d.T @ d, y)
+
+
+def sinking(body: Body, poses: list[dict], series: dict[str, np.ndarray]) -> tuple[int, float]:
+    """How many frames still have a pair in too deep with these turns, and the pixels of it summed."""
+    frames, total = 0, 0.0
+    for k, pose in enumerate(poses):
+        ex = body.excess(body.matrices(turned(pose, {b: s[k] for b, s in series.items()})))
+        over = float(np.maximum(ex, 0.0).sum())
+        frames += over > 0.0
+        total += over
+    return frames, total
+
+
+def consensus(body: Body, poses: list[dict], start: dict[str, np.ndarray], fixed: set[str], loop: bool,
+              say=None) -> dict[str, np.ndarray]:
+    """The whole clip's turns (bone: frames x 3 degrees) solved as one (#2962): every frame clear, and each joint's
+    added turn smooth from frame to frame (its second difference under ``JERK`` degrees).
+
+    Two sets are met by turns: the clear ones, frame by frame (``solve``: the nearest clear turn to where it is
+    asked to start, paying ``HOLD`` to leave it), and the smooth ones (``smoothed``). They are brought together the
+    way ADMM does: each frame is solved from the smooth series less what it has been owed so far, the smooth series
+    is drawn again through the solved frames plus what is owed, and what a frame is owed grows by how far its solved
+    turn still stands off the smooth one. So neighbouring frames are pulled to one shared fix (the jerk is paid for
+    inside each frame's solve, which starts from its neighbours' turn), and a frame that can't have the smooth turn
+    moves the smooth series instead of spiking off it. The best round wins: one under the jerk cap before one over it,
+    then the least sunk, then the least jerk.
+
+    Trial on Vohr's death (2026-12-13, ``unclip_trial.py ... death --whole``): 24 pairs, worst 1.46 px, jerk 5.3
+    degrees, against the frame passes' 17 pairs, 1.31 px and 34.7 degrees. So the smoothness target (10 degrees) is
+    met and the clearance one is not: the leg against the waist and belt stays about 1.3 px in for some 25 frames,
+    which no turn of the joints ``solve`` may use clears. Off by default until those are cleared another way."""
+    n = len(poses)
+    zero = np.zeros((n, 3))
+    x = {b: s.copy() for b, s in start.items()}
+    owed: dict[str, np.ndarray] = {}
+
+    def smooth(series: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+        out = {}
+        for b, y in series.items():
+            weight = SMOOTHING
+            z = smoothed(y, weight, loop)
+            while float(np.abs(second(z, loop)).max(initial=0.0)) > JERK and weight < 1e5:
+                weight *= 2
+                z = smoothed(y, weight, loop)
+            out[b] = np.clip(z, -MOST, MOST)
+        return out
+
+    def score(series: dict[str, np.ndarray]) -> tuple[int, float, float]:
+        frames, total = sinking(body, poses, series)
+        return frames, round(total, 2), round(jerk(series, loop), 2)
+
+    def rank(sc: tuple[int, float, float]) -> tuple[bool, float, float]:
+        """Smooth first, then the least sunk (to a twentieth of the starting sinking: a hair more sinking is not
+        worth a spike), then the least jerk."""
+        grain = max(0.05 * first[1], 0.5)
+        return sc[2] > JERK, round(sc[1] / grain), sc[2]
+
+    z = smooth(x)
+    first = score(x)
+    best, best_score = x, first
+    if say:
+        say(f"start: {best_score}")
+    for turn in range(ROUNDS):
+        new: dict[str, np.ndarray] = {}
+        for k, pose in enumerate(poses):
+            want = {b: np.clip(z[b][k] - owed.get(b, zero)[k], -MOST, MOST) for b in z}
+            want = {b: d for b, d in want.items() if np.abs(d).max() > 1e-6 and b not in fixed}
+            for b, d in solve(body, pose, want, rounds=6, fixed=fixed, hold=HOLD).items():
+                new.setdefault(b, np.zeros((n, 3)))[k] = d
+        x = new
+        for b in set(x) | set(z):
+            x.setdefault(b, np.zeros((n, 3)))
+        z = smooth({b: x[b] + owed.get(b, zero) for b in x})
+        for b in x:
+            owed[b] = owed.get(b, zero) + x[b] - z[b]
+        here = score(x)
+        there = score(z)
+        if say:
+            say(f"round {turn + 1}: solved {here}, smooth {there}")
+        for series, sc in ((x, here), (z, there)):
+            if rank(sc) < rank(best_score):
+                best, best_score = {b: s.copy() for b, s in series.items()}, sc
+        if best_score[0] == 0 and best_score[2] <= JERK:
+            break
+    if say:
+        say(f"kept: {best_score}")
+    return {b: s for b, s in best.items() if np.abs(s).max() > 1e-6}
+
+
 def unclip(geo: dict, clips: dict, hide: set[str], skip: set[str] = frozenset(), tol: float = 1.0,
            joint: float = 0.5, keep: set[str] = frozenset(),
            pins: dict[str, set[str]] | None = None, whole: bool = False) -> tuple[dict, dict[str, int]]:
@@ -475,8 +639,8 @@ def unclip(geo: dict, clips: dict, hide: set[str], skip: set[str] = frozenset(),
     hand and prop together). ``pins`` (clip: bones it plants on the floor) pins a clip's planted hands and feet (#2961):
     nothing above or under a planted bone turns, so only a limb carrying none of them is turned clear (a plate, a cuff,
     a coat's tail) and a crutch hand or a pushing foot stays where its gait solved it. ``whole`` solves each clip's
-    turns as one after the frame-by-frame pass (``settle``, #2962) in place of the easing passes; off by default
-    until it is tuned (see ``settle``)."""
+    turns as one after the frame-by-frame pass (``consensus``, #2962) in place of the easing passes; off by default
+    until it clears as well as they do (see ``consensus``)."""
     body = Body(geo, hide, tol, joint)
     if not body.ok:
         return clips, {}
@@ -502,7 +666,7 @@ def unclip(geo: dict, clips: dict, hide: set[str], skip: set[str] = frozenset(),
             for bone, d in warm.items():
                 raw.setdefault(bone, np.zeros((len(times), 3)))[k] = d
         if whole:  # the frame-by-frame fixes, eased, are where the whole clip's solve starts (#2962)
-            eased = settle(body, poses, {bone: spread(series, loop) for bone, series in raw.items()}, fixed, loop)
+            eased = consensus(body, poses, raw, fixed, loop, say=lambda m: print(f"  {name.split('.')[-1]}: {m}", flush=True))
             last_passes = ()
         else:
             last_passes = (False,) * PASSES + (True,)
@@ -549,7 +713,7 @@ def main() -> int:
     ap.add_argument("--hide", default="", help="bones left out with their children, comma separated")
     ap.add_argument("--materials", help="the model's materials, so soft parts (glow, cloud, gel) are left out")
     ap.add_argument("--out", help="write the turned clips here (default: report only)")
-    ap.add_argument("--whole", action="store_true", help="solve each clip's turns as one (settle, #2962)")
+    ap.add_argument("--whole", action="store_true", help="solve each clip's turns as one (consensus, #2962)")
     args = ap.parse_args()
     geo = json.load(open(args.model))["minecraft:geometry"][0]
     data = json.load(open(args.anim))

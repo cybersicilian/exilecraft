@@ -33,7 +33,7 @@ public final class LandmarkLocate {
     private LandmarkLocate() {
     }
 
-    private record Spot(ChunkPos chunk, LandmarkPlacement placement, Holder<Structure> structure) {
+    private record Spot(ChunkPos chunk, StructurePlacement placement, Holder<Structure> structure) {
     }
 
     /** The nearer of vanilla's answer and the nearest landmark-placed start of one of these structures. */
@@ -47,6 +47,11 @@ public final class LandmarkLocate {
                 if (p instanceof LandmarkPlacement landmark) {
                     for (ChunkPos c : landmark.guaranteed(state)) {
                         spots.add(new Spot(c, landmark, structure));
+                    }
+                } else if (p instanceof com.cybersicilian.exile_wilderness.world.wonder.WonderPlacement wonder) {
+                    // The wonders (Thanok, Olsyippius) stand at one chosen site each: /locate and maps find them too.
+                    for (ChunkPos c : wonder.listed(state)) {
+                        spots.add(new Spot(c, wonder, structure));
                     }
                 }
             }

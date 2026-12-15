@@ -1,0 +1,64 @@
+{
+  "entity": "exile_frontier:pyre_kite",
+  "kind": "monster",
+  "act": 6,
+  "acts": [
+    6,
+    8
+  ],
+  "role": "skirmisher",
+  "level": 500,
+  "habitat": [
+    "minecraft:basalt_deltas",
+    "minecraft:soul_sand_valley",
+    "minecraft:nether_wastes"
+  ],
+  "drops": "exile_frontier:entities/pyre_kite",
+  "weaknesses": [
+    "ranged",
+    "cold"
+  ],
+  "resistances": [
+    "fire",
+    "fall"
+  ],
+  "lore": "exile_frontier.bestiary.pyre_kite.lore",
+  "behaviour": "exile_frontier.bestiary.pyre_kite.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

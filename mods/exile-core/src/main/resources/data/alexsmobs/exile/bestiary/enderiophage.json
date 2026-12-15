@@ -2,6 +2,10 @@
   "entity": "alexsmobs:enderiophage",
   "kind": "monster",
   "act": 8,
+  "acts": [
+    8,
+    8
+  ],
   "level": 800,
   "habitat": [
     "minecraft:the_end"

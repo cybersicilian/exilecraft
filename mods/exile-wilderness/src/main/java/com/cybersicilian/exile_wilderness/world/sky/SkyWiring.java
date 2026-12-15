@@ -63,7 +63,7 @@ public final class SkyWiring {
         ResourceKey<DensityFunction> offset = NoiseRewiring.firstPresent(functions, targets);
         if (offset != null) {
             UnaryOperator<DensityFunction> relief = generator instanceof WayworksGenerator wayworks
-                    ? wayworks.relief(level.getSeed()) : UnaryOperator.identity();
+                    ? wayworks.relief(level) : UnaryOperator.identity();
             wraps.put(offset, inner -> {
                 DensityFunction ground = relief.apply(inner);
                 if (!cfg.on()) return ground;

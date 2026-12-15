@@ -79,9 +79,34 @@ fn same(name: &str, turn: i32, what: &str, got: &Plan, want: &Value) {
     let ids = |v: &Value| v.as_array().expect("questlines").iter().map(|q| q["id"].clone()).collect::<Vec<_>>();
     assert_eq!(ids(g), ids(w), "{name} turn {turn} {what}: the questlines");
     for (i, (a, b)) in g.as_array().unwrap().iter().zip(w.as_array().unwrap()).enumerate() {
-        assert_eq!(a, b, "{name} turn {turn} {what}: questline {i} ({})", b["id"]);
+        if let Some((path, x, y)) = differs(a, b, String::new()) {
+            panic!("{name} turn {turn} {what}: questline {i} ({}) at {path}:\n  rust {x}\n  java {y}", b["id"]);
+        }
     }
     assert_eq!(got, *want, "{name} turn {turn} {what}");
+}
+
+/// Where two JSON values first differ: the path, and what each side holds there.
+fn differs(a: &Value, b: &Value, path: String) -> Option<(String, String, String)> {
+    match (a, b) {
+        (Value::Object(x), Value::Object(y)) => {
+            let keys: std::collections::BTreeSet<&String> = x.keys().chain(y.keys()).collect();
+            keys.into_iter().find_map(|k| {
+                differs(x.get(k).unwrap_or(&Value::Null), y.get(k).unwrap_or(&Value::Null), format!("{path}.{k}"))
+            })
+        }
+        (Value::Array(x), Value::Array(y)) => {
+            let at = x.iter().zip(y).enumerate().find_map(|(i, (p, q))| differs(p, q, format!("{path}[{i}]")));
+            at.or_else(|| {
+                (x.len() != y.len()).then(|| {
+                    let n = x.len().min(y.len());
+                    let rest = |v: &Vec<Value>| v.get(n).map_or("nothing".to_string(), |e| e.to_string());
+                    (format!("{path}[{n}] (lengths {} and {})", x.len(), y.len()), rest(x), rest(y))
+                })
+            })
+        }
+        _ => (a != b).then(|| (path, a.to_string(), b.to_string())),
+    }
 }
 
 #[test]

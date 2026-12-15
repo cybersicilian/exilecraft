@@ -11,6 +11,9 @@
 //! [`ties`] is a player's ties and renown after an ending (the Java's `Bonds`, `Renown`, `Epithet`), held to the Java's
 //! ties at the same cuts (`tests/ties.rs`).
 //!
+//! [`saga`] is the world's one central conflict threaded over the act bands (the Java's `Saga`); the director gives
+//! its tenor to no order line (V5).
+//!
 //! Not ported yet: events and letters (`Storyteller`, `Happenings`, `Circle`, and the event finders that read ties:
 //! `Rivalries`, `Passings`, `Echoes`), delves and the facts' wording. The Java is still the truth for those.
 
@@ -27,6 +30,7 @@ pub mod past;
 pub mod model;
 mod places;
 pub mod refs;
+pub mod saga;
 mod tellings;
 pub mod ties;
 pub mod variety;
@@ -35,5 +39,6 @@ pub mod world;
 pub use director::{Choices, Config, Plan, Seeded, plan, plan_for};
 pub use model::*;
 pub use refs::Ref;
+pub use saga::{Saga, SagaBeat, SagaKind};
 pub use variety::{Memory, Signature};
 pub use world::StoryWorld;

@@ -1,0 +1,7031 @@
+{
+  "schema": "skald.vectors/0",
+  "conds": [
+    {
+      "package": "exile.recovery",
+      "cond": 0,
+      "facts": {
+        "0": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 0,
+      "facts": {
+        "0": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 0,
+      "facts": {
+        "0": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 0,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 1,
+      "facts": {
+        "1": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 1,
+      "facts": {
+        "1": "No"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 1,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 2,
+      "facts": {
+        "2": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 2,
+      "facts": {
+        "2": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 2,
+      "facts": {
+        "2": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 2,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 3,
+      "facts": {
+        "2": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 3,
+      "facts": {
+        "2": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 3,
+      "facts": {
+        "2": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 3,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 4,
+      "facts": {
+        "0": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 4,
+      "facts": {
+        "0": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 4,
+      "facts": {
+        "0": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.recovery",
+      "cond": 4,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "Yes",
+        "1": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "Dunno",
+        "1": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "Yes",
+        "1": "No"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "No",
+        "1": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "Dunno",
+        "1": "No"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "Yes",
+        "1": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "No",
+        "1": "Dunno"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {
+        "0": "Dunno",
+        "1": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.seasons",
+      "cond": 0,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 0,
+      "facts": {
+        "0": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 0,
+      "facts": {
+        "0": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 0,
+      "facts": {
+        "0": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 0,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 1,
+      "facts": {
+        "1": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 1,
+      "facts": {
+        "1": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 1,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "Yes",
+        "3": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "No",
+        "3": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "Dunno",
+        "3": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "Yes",
+        "3": "No"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "No",
+        "3": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "Dunno",
+        "3": "No"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "Yes",
+        "3": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "No",
+        "3": "Dunno"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {
+        "2": "Dunno",
+        "3": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.heirlooms",
+      "cond": 2,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 0,
+      "facts": {
+        "0": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 0,
+      "facts": {
+        "0": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 0,
+      "facts": {
+        "0": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 0,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 1,
+      "facts": {
+        "1": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 1,
+      "facts": {
+        "1": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 1,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 2,
+      "facts": {
+        "1": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 2,
+      "facts": {
+        "1": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 2,
+      "facts": {
+        "1": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 2,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 3,
+      "facts": {
+        "2": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 3,
+      "facts": {
+        "2": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 3,
+      "facts": {
+        "2": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 3,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 4,
+      "facts": {
+        "2": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 4,
+      "facts": {
+        "2": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 4,
+      "facts": {
+        "2": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 4,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 5,
+      "facts": {
+        "1": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 5,
+      "facts": {
+        "1": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 5,
+      "facts": {
+        "1": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.delves",
+      "cond": 5,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 0,
+      "facts": {
+        "0": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 0,
+      "facts": {
+        "0": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 0,
+      "facts": {
+        "0": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 0,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "No",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "No",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "Yes",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "No",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Yes",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "No",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "No",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Yes",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "No",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {
+        "1": "Dunno",
+        "2": "Dunno",
+        "3": "Dunno",
+        "4": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 1,
+      "facts": {},
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "Yes",
+        "5": "Yes"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "Yes",
+        "5": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "Yes",
+        "5": "Dunno"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "No",
+        "5": "Yes"
+      },
+      "answer": "Yes"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "No",
+        "5": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "No",
+        "5": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "Dunno",
+        "5": "Yes"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "Dunno",
+        "5": "No"
+      },
+      "answer": "No"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {
+        "1": "Dunno",
+        "5": "Dunno"
+      },
+      "answer": "Dunno"
+    },
+    {
+      "package": "exile.vectors",
+      "cond": 2,
+      "facts": {},
+      "answer": "Dunno"
+    }
+  ],
+  "flows": [
+    {
+      "package": "exile.recovery",
+      "quest": "lost",
+      "ends": 4
+    },
+    {
+      "package": "exile.recovery",
+      "quest": "taken",
+      "ends": 4
+    },
+    {
+      "package": "exile.heirlooms",
+      "quest": "lost_heirloom",
+      "ends": 2
+    },
+    {
+      "package": "exile.heirlooms",
+      "quest": "taken_heirloom",
+      "ends": 2
+    },
+    {
+      "package": "exile.delves",
+      "quest": "restless_dead",
+      "ends": 2
+    }
+  ],
+  "overs": [
+    {
+      "sets": [],
+      "base": 99,
+      "k": 0,
+      "answer": 99
+    },
+    {
+      "sets": [],
+      "base": 99,
+      "k": 1,
+      "answer": 99
+    },
+    {
+      "sets": [],
+      "base": 99,
+      "k": 2,
+      "answer": 99
+    },
+    {
+      "sets": [],
+      "base": 99,
+      "k": 3,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ]
+      ],
+      "base": 99,
+      "k": 0,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ]
+      ],
+      "base": 99,
+      "k": 1,
+      "answer": 10
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ]
+      ],
+      "base": 99,
+      "k": 2,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ]
+      ],
+      "base": 99,
+      "k": 3,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "base": 99,
+      "k": 0,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "base": 99,
+      "k": 1,
+      "answer": 10
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "base": 99,
+      "k": 2,
+      "answer": 20
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "base": 99,
+      "k": 3,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "base": 99,
+      "k": 0,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "base": 99,
+      "k": 1,
+      "answer": 10
+    },
+    {
+      "sets": [
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "base": 99,
+      "k": 2,
+      "answer": 20
+    },
+    {
+      "sets": [
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "base": 99,
+      "k": 3,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "base": 99,
+      "k": 0,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "base": 99,
+      "k": 1,
+      "answer": 10
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "base": 99,
+      "k": 2,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "base": 99,
+      "k": 3,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "base": 99,
+      "k": 0,
+      "answer": 99
+    },
+    {
+      "sets": [
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "base": 99,
+      "k": 1,
+      "answer": 10
+    },
+    {
+      "sets": [
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "base": 99,
+      "k": 2,
+      "answer": 20
+    },
+    {
+      "sets": [
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "base": 99,
+      "k": 3,
+      "answer": 7
+    }
+  ],
+  "runs": [
+    {
+      "package": "exile.recovery",
+      "quest": "lost",
+      "world": {
+        "cast": {
+          "patron": "p1",
+          "prize": "a1",
+          "place": "l1",
+          "rest": "l2",
+          "home": "t1",
+          "site": null
+        },
+        "tenor": "duty",
+        "facts": {
+          "same.land site place": "no"
+        }
+      },
+      "script": [
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "do": "reach",
+          "target": "place"
+        },
+        {
+          "do": "recover",
+          "target": "prize"
+        },
+        {
+          "do": "deliver",
+          "target": "patron"
+        }
+      ],
+      "state": "ended",
+      "day": 0,
+      "road": "return",
+      "log": [
+        "start lost",
+        "beat setup",
+        "cue letter from p1 to player story.recovery.setup p1 a1",
+        "goal talk p1",
+        "beat complication",
+        "goal reach l1",
+        "goal recover a1",
+        "choice return keep lay price",
+        "goal deliver p1",
+        "end return",
+        "deed ARTIFACT_RETURNED a1 p1.house",
+        "reward gain p1.house",
+        "reward title CHAMPION p1.house",
+        "reward coin t1"
+      ]
+    },
+    {
+      "package": "exile.recovery",
+      "quest": "lost",
+      "world": {
+        "cast": {
+          "patron": "p1",
+          "prize": "a1",
+          "place": "l1",
+          "rest": "l2",
+          "home": "t1",
+          "site": null
+        },
+        "tenor": "grief",
+        "facts": {
+          "same.land site place": "no"
+        }
+      },
+      "script": [
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "do": "slay",
+          "target": "patron"
+        },
+        {
+          "do": "reach",
+          "target": "place"
+        },
+        {
+          "do": "recover",
+          "target": "prize"
+        },
+        {
+          "do": "recover",
+          "target": "prize"
+        },
+        {
+          "do": "reach",
+          "target": "rest"
+        }
+      ],
+      "state": "ended",
+      "day": 0,
+      "road": "lay",
+      "log": [
+        "start lost",
+        "beat setup",
+        "cue letter from p1 to player story.recovery.setup p1 a1",
+        "goal talk p1",
+        "beat complication",
+        "idle slay patron",
+        "goal reach l1",
+        "goal recover a1",
+        "choice return lay",
+        "goal recover a1",
+        "goal reach l2",
+        "end lay",
+        "deed ARTIFACT_LAID a1 l2",
+        "reward gain p1.house"
+      ]
+    },
+    {
+      "package": "exile.recovery",
+      "quest": "lost",
+      "world": {
+        "cast": {
+          "patron": "p1",
+          "prize": "a1",
+          "place": "l1",
+          "rest": "l2",
+          "home": "t1",
+          "site": "s1"
+        },
+        "tenor": "debt",
+        "facts": {
+          "same.land site place": "yes"
+        }
+      },
+      "script": [
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "do": "read",
+          "target": "site"
+        },
+        {
+          "do": "recover",
+          "target": "prize"
+        },
+        {
+          "do": "talk",
+          "target": "patron"
+        }
+      ],
+      "state": "ended",
+      "day": 0,
+      "road": "price",
+      "log": [
+        "start lost",
+        "beat setup",
+        "cue letter from p1 to player story.recovery.setup p1 a1",
+        "goal talk p1",
+        "beat complication",
+        "goal read s1",
+        "goal recover a1",
+        "choice return keep price",
+        "goal talk p1",
+        "end price",
+        "deed ARTIFACT_RANSOMED a1 p1.house",
+        "reward coin t1"
+      ]
+    },
+    {
+      "package": "exile.recovery",
+      "quest": "lost",
+      "world": {
+        "cast": {
+          "patron": "p1",
+          "prize": "a1",
+          "place": "l1",
+          "rest": "l2",
+          "home": null,
+          "site": null
+        },
+        "tenor": "debt"
+      },
+      "script": [
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "do": "recover",
+          "target": "prize"
+        },
+        {
+          "wait": 7
+        },
+        {
+          "do": "deliver",
+          "target": "patron"
+        }
+      ],
+      "state": "lapsed",
+      "day": 12,
+      "road": null,
+      "log": [
+        "start lost",
+        "beat setup",
+        "cue letter from p1 to player story.recovery.setup p1 a1",
+        "goal talk p1",
+        "beat complication",
+        "goal recover a1",
+        "choice return keep",
+        "lapse day 12"
+      ]
+    },
+    {
+      "package": "exile.recovery",
+      "quest": "taken",
+      "world": {
+        "cast": {
+          "patron": "p1",
+          "rival": "p2",
+          "prize": "a1",
+          "place": "l1",
+          "site": "s1"
+        },
+        "tenor": "revenge"
+      },
+      "script": [
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "do": "read",
+          "target": "site"
+        },
+        {
+          "do": "find",
+          "target": "rival"
+        },
+        {
+          "do": "slay",
+          "target": "rival"
+        }
+      ],
+      "state": "ended",
+      "day": 0,
+      "road": "duel",
+      "log": [
+        "start taken",
+        "beat setup",
+        "cue letter from p1 to player story.recovery.setup p1 a1",
+        "goal talk p1",
+        "beat complication",
+        "goal read s1",
+        "goal find p2",
+        "choice steal duel",
+        "goal slay p2",
+        "end duel",
+        "deed FIGURE_SLAIN p2",
+        "deed ARTIFACT_RETURNED a1 p1.house",
+        "reward gain p1.house",
+        "reward title CHAMPION p1.house",
+        "reward loss p2.house"
+      ]
+    },
+    {
+      "package": "exile.recovery",
+      "quest": "taken",
+      "world": {
+        "cast": {
+          "patron": "p1",
+          "rival": "p2",
+          "prize": "a1",
+          "place": "l1",
+          "site": null
+        },
+        "tenor": "belonging"
+      },
+      "script": [
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "do": "find",
+          "target": "rival"
+        },
+        {
+          "do": "talk",
+          "target": "rival"
+        },
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "do": "deliver",
+          "target": "rival"
+        }
+      ],
+      "state": "ended",
+      "day": 0,
+      "road": "ransom",
+      "log": [
+        "start taken",
+        "beat setup",
+        "cue letter from p1 to player story.recovery.setup p1 a1",
+        "goal talk p1",
+        "beat complication",
+        "goal find p2",
+        "choice steal ransom gift",
+        "goal talk p2",
+        "goal talk p1",
+        "goal deliver p2",
+        "end ransom",
+        "deed ARTIFACT_RANSOMED a1 p1.house",
+        "reward gain p1.house",
+        "reward gain p2.house"
+      ]
+    },
+    {
+      "package": "exile.recovery",
+      "quest": "taken",
+      "world": {
+        "cast": {
+          "patron": "p1",
+          "rival": "p2",
+          "prize": "a1",
+          "place": "l1",
+          "site": "s1"
+        },
+        "tenor": "faith"
+      },
+      "script": [
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "do": "read",
+          "target": "site"
+        },
+        {
+          "do": "find",
+          "target": "rival"
+        },
+        {
+          "do": "reach",
+          "target": "place"
+        }
+      ],
+      "state": "choice",
+      "day": 0,
+      "road": null,
+      "log": [
+        "start taken",
+        "beat setup",
+        "cue letter from p1 to player story.recovery.setup p1 a1",
+        "goal talk p1",
+        "beat complication",
+        "goal read s1",
+        "goal find p2",
+        "choice",
+        "  road steal: shut, it is for greed, belonging, revenge, mercy and this is told in faith",
+        "  road ransom: shut, it is for greed, belonging, duty and this is told in faith",
+        "  road duel: shut, it is for revenge, duty and this is told in faith",
+        "  road gift: shut, it is for mercy, belonging and this is told in faith",
+        "idle reach place"
+      ]
+    },
+    {
+      "package": "exile.delves",
+      "quest": "restless_dead",
+      "world": {
+        "cast": {
+          "place": "s9",
+          "keeper": "p3",
+          "fallen": "e4",
+          "dead": "p5",
+          "prize": null,
+          "kin": "h6"
+        },
+        "facts": {
+          "player.tag undying|faithful": "yes"
+        }
+      },
+      "script": [
+        {
+          "do": "reach",
+          "target": "place"
+        },
+        {
+          "do": "read",
+          "target": "place"
+        },
+        {
+          "do": "find",
+          "target": "dead"
+        },
+        {
+          "do": "talk",
+          "target": "dead"
+        }
+      ],
+      "state": "ended",
+      "day": 0,
+      "road": "rest",
+      "log": [
+        "start restless_dead",
+        "beat threshold",
+        "cue scene to s9 delve.scar.scene e4 s9",
+        "goal reach s9",
+        "beat story",
+        "cue journal to player delve.story.told p3 e4",
+        "goal read s9",
+        "beat burial",
+        "cue talk to p5 delve.risen.wrath p5 e4",
+        "cue talk to p5 delve.risen.kinship p5",
+        "goal find p5",
+        "choice rest plunder",
+        "goal talk p5",
+        "end rest",
+        "deed DEAD_LAID p5 s9",
+        "reward gain h6.house",
+        "reward title CHAMPION h6.house"
+      ]
+    },
+    {
+      "package": "exile.delves",
+      "quest": "restless_dead",
+      "world": {
+        "cast": {
+          "place": "s9",
+          "keeper": "p3",
+          "fallen": "e4",
+          "dead": "p5",
+          "prize": "a7",
+          "kin": null
+        }
+      },
+      "script": [
+        {
+          "do": "reach",
+          "target": "place"
+        },
+        {
+          "do": "read",
+          "target": "place"
+        },
+        {
+          "do": "find",
+          "target": "dead"
+        },
+        {
+          "do": "slay",
+          "target": "dead"
+        },
+        {
+          "do": "recover",
+          "target": "prize"
+        },
+        {
+          "do": "take",
+          "target": "place"
+        }
+      ],
+      "state": "ended",
+      "day": 0,
+      "road": "plunder",
+      "log": [
+        "start restless_dead",
+        "beat threshold",
+        "cue scene to s9 delve.scar.scene e4 s9",
+        "goal reach s9",
+        "beat story",
+        "cue journal to player delve.story.told p3 e4",
+        "goal read s9",
+        "beat burial",
+        "cue talk to p5 delve.risen.wrath p5 e4",
+        "goal find p5",
+        "choice rest plunder",
+        "goal slay p5",
+        "goal recover a7",
+        "goal take s9",
+        "end plunder",
+        "deed SITE_PLUNDERED s9",
+        "reward heirloom a7"
+      ]
+    },
+    {
+      "package": "exile.heirlooms",
+      "quest": "taken_heirloom",
+      "world": {
+        "cast": {
+          "patron": "p1",
+          "rival": "p2",
+          "prize": "a1",
+          "place": "l1"
+        }
+      },
+      "script": [
+        {
+          "do": "talk",
+          "target": "patron"
+        },
+        {
+          "do": "find",
+          "target": "rival"
+        },
+        {
+          "do": "talk",
+          "target": "rival"
+        },
+        {
+          "do": "deliver",
+          "target": "rival"
+        }
+      ],
+      "state": "ended",
+      "day": 0,
+      "road": "ransom",
+      "log": [
+        "start taken_heirloom",
+        "beat setup",
+        "goal talk p1",
+        "beat complication",
+        "goal find p2",
+        "choice steal ransom",
+        "goal talk p2",
+        "goal deliver p2",
+        "end ransom",
+        "deed ARTIFACT_RANSOMED a1 p1.house",
+        "reward gain p1.house",
+        "reward gain p2.house"
+      ]
+    }
+  ],
+  "fires": [
+    {
+      "package": "exile.heirlooms",
+      "event": [
+        "season.turn"
+      ],
+      "world": {
+        "facts": {
+          "town.fed town": 400,
+          "town.player town": "no"
+        },
+        "scope": {
+          "town": "t1"
+        }
+      },
+      "days": [
+        0,
+        91,
+        363,
+        364,
+        500
+      ],
+      "logs": [
+        [
+          "fire bad_harvest",
+          "cue rumour to t1 rumour.bad_harvest t1"
+        ],
+        [
+          "held bad_harvest"
+        ],
+        [
+          "held bad_harvest"
+        ],
+        [
+          "fire bad_harvest",
+          "cue rumour to t1 rumour.bad_harvest t1"
+        ],
+        [
+          "held bad_harvest"
+        ]
+      ]
+    },
+    {
+      "package": "exile.heirlooms",
+      "event": [
+        "season.turn"
+      ],
+      "world": {
+        "facts": {
+          "town.fed town": 400
+        },
+        "scope": {
+          "town": "t2"
+        }
+      },
+      "days": [
+        0
+      ],
+      "logs": [
+        []
+      ]
+    },
+    {
+      "package": "exile.vectors",
+      "event": [
+        "season.turn"
+      ],
+      "world": {
+        "facts": {
+          "town.fed town": 700,
+          "town.player town": "yes",
+          "town.population town": 50,
+          "town.near_players town": "yes"
+        },
+        "scope": {
+          "town": "t1"
+        }
+      },
+      "days": [
+        0,
+        1,
+        400
+      ],
+      "logs": [
+        [
+          "fire nested",
+          "cue rumour to t1 rumour.vector.nested t1"
+        ],
+        [
+          "held nested"
+        ],
+        [
+          "held nested"
+        ]
+      ]
+    },
+    {
+      "package": "exile.vectors",
+      "event": [
+        "delve.entered"
+      ],
+      "world": {
+        "facts": {
+          "player.tag soldier": "yes",
+          "town.player town": "no"
+        }
+      },
+      "days": [
+        0,
+        10,
+        20,
+        100,
+        101,
+        102
+      ],
+      "logs": [
+        [
+          "fire gated",
+          "cue journal to player journal.vector.gated town"
+        ],
+        [
+          "fire gated",
+          "cue journal to player journal.vector.gated town"
+        ],
+        [
+          "held gated"
+        ],
+        [
+          "fire gated",
+          "cue journal to player journal.vector.gated town"
+        ],
+        [
+          "fire gated",
+          "cue journal to player journal.vector.gated town"
+        ],
+        [
+          "held gated"
+        ]
+      ]
+    }
+  ],
+  "patches": [
+    {
+      "name": "one patch for its culture",
+      "base": "exile.heirlooms",
+      "patches": [
+        {
+          "file": "samples/frostmarch.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.0",
+            "context": {
+              "kind": "culture",
+              "value": "frostmarch"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_frost"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/lapse/after",
+                "value": "30d"
+              },
+              {
+                "line": 4,
+                "op": "disable",
+                "path": "bad_harvest",
+                "value": null
+              }
+            ],
+            "hash": "68e702203825011b5fc4295c84da305fbd7ff28439c75ea89c5e613012b93fc2"
+          }
+        }
+      ],
+      "context": {
+        "culture": "frostmarch"
+      },
+      "result": {
+        "$": "package",
+        "schema": "skald.ir/0",
+        "name": "exile.heirlooms",
+        "version": "1.0",
+        "uses": [
+          "exile.realm"
+        ],
+        "facts": [
+          {
+            "id": 0,
+            "words": [
+              "cast",
+              "site"
+            ],
+            "cmp": null,
+            "value": null
+          },
+          {
+            "id": 1,
+            "words": [
+              "cast",
+              "home"
+            ],
+            "cmp": null,
+            "value": null
+          }
+        ],
+        "conds": [
+          {
+            "id": 0,
+            "cond": {
+              "$": "Fact",
+              "id": 0
+            },
+            "line": 15
+          },
+          {
+            "id": 1,
+            "cond": {
+              "$": "Fact",
+              "id": 1
+            },
+            "line": 22
+          }
+        ],
+        "steps": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup/letter",
+            "kind": "cue",
+            "args": [
+              "letter",
+              "patron",
+              "player",
+              "story.recovery.setup_frost",
+              "patron",
+              "prize"
+            ],
+            "when": null,
+            "line": 12
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 13
+          },
+          {
+            "id": 2,
+            "path": "lost_heirloom/complication/read",
+            "kind": "goal",
+            "args": [
+              "read",
+              "site"
+            ],
+            "when": 0,
+            "line": 15
+          },
+          {
+            "id": 3,
+            "path": "lost_heirloom/complication/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 16
+          },
+          {
+            "id": 4,
+            "path": "lost_heirloom/complication/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 17
+          },
+          {
+            "id": 5,
+            "path": "lost_heirloom/return/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "patron",
+              "HEIRLOOM",
+              "prize"
+            ],
+            "when": null,
+            "line": 20
+          },
+          {
+            "id": 6,
+            "path": "lost_heirloom/return/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 21
+          },
+          {
+            "id": 7,
+            "path": "lost_heirloom/return/coin",
+            "kind": "coin",
+            "args": [
+              "home"
+            ],
+            "when": 1,
+            "line": 22
+          },
+          {
+            "id": 8,
+            "path": "lost_heirloom/return/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 23
+          },
+          {
+            "id": 9,
+            "path": "lost_heirloom/return/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 24
+          },
+          {
+            "id": 10,
+            "path": "lost_heirloom/keep/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 26
+          },
+          {
+            "id": 11,
+            "path": "lost_heirloom/keep/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_KEPT",
+              "prize"
+            ],
+            "when": null,
+            "line": 27
+          },
+          {
+            "id": 12,
+            "path": "lost_heirloom/keep/heirloom",
+            "kind": "heirloom",
+            "args": [
+              "prize"
+            ],
+            "when": null,
+            "line": 28
+          },
+          {
+            "id": 13,
+            "path": "lost_heirloom/keep/loss",
+            "kind": "loss",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 29
+          },
+          {
+            "id": 14,
+            "path": "taken_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 39
+          },
+          {
+            "id": 15,
+            "path": "taken_heirloom/complication/find",
+            "kind": "goal",
+            "args": [
+              "find",
+              "rival"
+            ],
+            "when": null,
+            "line": 41
+          },
+          {
+            "id": 16,
+            "path": "taken_heirloom/steal/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 44
+          },
+          {
+            "id": 17,
+            "path": "taken_heirloom/steal/take",
+            "kind": "goal",
+            "args": [
+              "take",
+              "prize"
+            ],
+            "when": null,
+            "line": 45
+          },
+          {
+            "id": 18,
+            "path": "taken_heirloom/steal/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 46
+          },
+          {
+            "id": 19,
+            "path": "taken_heirloom/steal/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 47
+          },
+          {
+            "id": 20,
+            "path": "taken_heirloom/steal/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 48
+          },
+          {
+            "id": 21,
+            "path": "taken_heirloom/steal/loss",
+            "kind": "loss",
+            "args": [
+              "rival.house"
+            ],
+            "when": null,
+            "line": 49
+          },
+          {
+            "id": 22,
+            "path": "taken_heirloom/ransom/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "rival"
+            ],
+            "when": null,
+            "line": 51
+          },
+          {
+            "id": 23,
+            "path": "taken_heirloom/ransom/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "rival",
+              "ENVOY_OFFER"
+            ],
+            "when": null,
+            "line": 52
+          },
+          {
+            "id": 24,
+            "path": "taken_heirloom/ransom/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RANSOMED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 53
+          },
+          {
+            "id": 25,
+            "path": "taken_heirloom/ransom/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 54
+          },
+          {
+            "id": 26,
+            "path": "taken_heirloom/ransom/gain.2",
+            "kind": "gain",
+            "args": [
+              "rival.house"
+            ],
+            "when": null,
+            "line": 55
+          }
+        ],
+        "beats": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              0,
+              1
+            ],
+            "line": 11
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              2,
+              3,
+              4
+            ],
+            "line": 14
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              14
+            ],
+            "line": 38
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              15
+            ],
+            "line": 40
+          }
+        ],
+        "endings": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/return",
+            "name": "return",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "line": 19
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/keep",
+            "name": "keep",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              10,
+              11,
+              12,
+              13
+            ],
+            "line": 25
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/steal",
+            "name": "steal",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "line": 43
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/ransom",
+            "name": "ransom",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "line": 50
+          }
+        ],
+        "quests": [
+          {
+            "id": 0,
+            "path": "lost_heirloom",
+            "name": "lost_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_LOST"
+            ],
+            "tones": [],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              },
+              {
+                "name": "home",
+                "source": "lead.home",
+                "optional": true
+              },
+              {
+                "name": "site",
+                "source": "lead.site",
+                "optional": true
+              }
+            ],
+            "beats": [
+              0,
+              1
+            ],
+            "endings": [
+              0,
+              1
+            ],
+            "lapseDays": 30,
+            "flow": {
+              "$": "Beat",
+              "id": 0,
+              "next": {
+                "$": "Beat",
+                "id": 1,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 0
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 1
+                  }
+                }
+              }
+            },
+            "line": 4
+          },
+          {
+            "id": 1,
+            "path": "taken_heirloom",
+            "name": "taken_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_TAKEN"
+            ],
+            "tones": [],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "rival",
+                "source": "lead.rival",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              }
+            ],
+            "beats": [
+              2,
+              3
+            ],
+            "endings": [
+              2,
+              3
+            ],
+            "lapseDays": 12,
+            "flow": {
+              "$": "Beat",
+              "id": 2,
+              "next": {
+                "$": "Beat",
+                "id": 3,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 2
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 3
+                  }
+                }
+              }
+            },
+            "line": 32
+          }
+        ],
+        "triggers": [],
+        "parts": {
+          "lost_heirloom": {
+            "table": "quests",
+            "id": 0
+          },
+          "lost_heirloom/setup": {
+            "table": "beats",
+            "id": 0
+          },
+          "lost_heirloom/setup/letter": {
+            "table": "steps",
+            "id": 0
+          },
+          "lost_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 1
+          },
+          "lost_heirloom/complication": {
+            "table": "beats",
+            "id": 1
+          },
+          "lost_heirloom/complication/read": {
+            "table": "steps",
+            "id": 2
+          },
+          "lost_heirloom/complication/reach": {
+            "table": "steps",
+            "id": 3
+          },
+          "lost_heirloom/complication/recover": {
+            "table": "steps",
+            "id": 4
+          },
+          "lost_heirloom/return": {
+            "table": "endings",
+            "id": 0
+          },
+          "lost_heirloom/return/deliver": {
+            "table": "steps",
+            "id": 5
+          },
+          "lost_heirloom/return/deed": {
+            "table": "steps",
+            "id": 6
+          },
+          "lost_heirloom/return/coin": {
+            "table": "steps",
+            "id": 7
+          },
+          "lost_heirloom/return/gain": {
+            "table": "steps",
+            "id": 8
+          },
+          "lost_heirloom/return/title": {
+            "table": "steps",
+            "id": 9
+          },
+          "lost_heirloom/keep": {
+            "table": "endings",
+            "id": 1
+          },
+          "lost_heirloom/keep/recover": {
+            "table": "steps",
+            "id": 10
+          },
+          "lost_heirloom/keep/deed": {
+            "table": "steps",
+            "id": 11
+          },
+          "lost_heirloom/keep/heirloom": {
+            "table": "steps",
+            "id": 12
+          },
+          "lost_heirloom/keep/loss": {
+            "table": "steps",
+            "id": 13
+          },
+          "lost_heirloom/lapse": {
+            "table": "quests",
+            "id": 0
+          },
+          "taken_heirloom": {
+            "table": "quests",
+            "id": 1
+          },
+          "taken_heirloom/setup": {
+            "table": "beats",
+            "id": 2
+          },
+          "taken_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 14
+          },
+          "taken_heirloom/complication": {
+            "table": "beats",
+            "id": 3
+          },
+          "taken_heirloom/complication/find": {
+            "table": "steps",
+            "id": 15
+          },
+          "taken_heirloom/steal": {
+            "table": "endings",
+            "id": 2
+          },
+          "taken_heirloom/steal/reach": {
+            "table": "steps",
+            "id": 16
+          },
+          "taken_heirloom/steal/take": {
+            "table": "steps",
+            "id": 17
+          },
+          "taken_heirloom/steal/deed": {
+            "table": "steps",
+            "id": 18
+          },
+          "taken_heirloom/steal/gain": {
+            "table": "steps",
+            "id": 19
+          },
+          "taken_heirloom/steal/title": {
+            "table": "steps",
+            "id": 20
+          },
+          "taken_heirloom/steal/loss": {
+            "table": "steps",
+            "id": 21
+          },
+          "taken_heirloom/ransom": {
+            "table": "endings",
+            "id": 3
+          },
+          "taken_heirloom/ransom/talk": {
+            "table": "steps",
+            "id": 22
+          },
+          "taken_heirloom/ransom/deliver": {
+            "table": "steps",
+            "id": 23
+          },
+          "taken_heirloom/ransom/deed": {
+            "table": "steps",
+            "id": 24
+          },
+          "taken_heirloom/ransom/gain": {
+            "table": "steps",
+            "id": 25
+          },
+          "taken_heirloom/ransom/gain.2": {
+            "table": "steps",
+            "id": 26
+          },
+          "taken_heirloom/lapse": {
+            "table": "quests",
+            "id": 1
+          }
+        },
+        "hash": ""
+      },
+      "applied": [
+        "samples/frostmarch.patch.skald"
+      ],
+      "stopped": null,
+      "problems": []
+    },
+    {
+      "name": "not its culture: nothing applies",
+      "base": "exile.heirlooms",
+      "patches": [
+        {
+          "file": "samples/frostmarch.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.0",
+            "context": {
+              "kind": "culture",
+              "value": "frostmarch"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_frost"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/lapse/after",
+                "value": "30d"
+              },
+              {
+                "line": 4,
+                "op": "disable",
+                "path": "bad_harvest",
+                "value": null
+              }
+            ],
+            "hash": "68e702203825011b5fc4295c84da305fbd7ff28439c75ea89c5e613012b93fc2"
+          }
+        }
+      ],
+      "context": {
+        "culture": "emberfolk"
+      },
+      "result": {
+        "$": "package",
+        "schema": "skald.ir/0",
+        "name": "exile.heirlooms",
+        "version": "1.0",
+        "uses": [
+          "exile.realm"
+        ],
+        "facts": [
+          {
+            "id": 0,
+            "words": [
+              "cast",
+              "site"
+            ],
+            "cmp": null,
+            "value": null
+          },
+          {
+            "id": 1,
+            "words": [
+              "cast",
+              "home"
+            ],
+            "cmp": null,
+            "value": null
+          },
+          {
+            "id": 2,
+            "words": [
+              "town.fed",
+              "town"
+            ],
+            "cmp": "<",
+            "value": "600"
+          },
+          {
+            "id": 3,
+            "words": [
+              "town.player",
+              "town"
+            ],
+            "cmp": null,
+            "value": null
+          }
+        ],
+        "conds": [
+          {
+            "id": 0,
+            "cond": {
+              "$": "Fact",
+              "id": 0
+            },
+            "line": 15
+          },
+          {
+            "id": 1,
+            "cond": {
+              "$": "Fact",
+              "id": 1
+            },
+            "line": 22
+          },
+          {
+            "id": 2,
+            "cond": {
+              "$": "All",
+              "a": {
+                "$": "Fact",
+                "id": 2
+              },
+              "b": {
+                "$": "Not",
+                "c": {
+                  "$": "Fact",
+                  "id": 3
+                }
+              }
+            },
+            "line": 59
+          }
+        ],
+        "steps": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup/letter",
+            "kind": "cue",
+            "args": [
+              "letter",
+              "patron",
+              "player",
+              "story.recovery.setup",
+              "patron",
+              "prize"
+            ],
+            "when": null,
+            "line": 12
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 13
+          },
+          {
+            "id": 2,
+            "path": "lost_heirloom/complication/read",
+            "kind": "goal",
+            "args": [
+              "read",
+              "site"
+            ],
+            "when": 0,
+            "line": 15
+          },
+          {
+            "id": 3,
+            "path": "lost_heirloom/complication/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 16
+          },
+          {
+            "id": 4,
+            "path": "lost_heirloom/complication/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 17
+          },
+          {
+            "id": 5,
+            "path": "lost_heirloom/return/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "patron",
+              "HEIRLOOM",
+              "prize"
+            ],
+            "when": null,
+            "line": 20
+          },
+          {
+            "id": 6,
+            "path": "lost_heirloom/return/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 21
+          },
+          {
+            "id": 7,
+            "path": "lost_heirloom/return/coin",
+            "kind": "coin",
+            "args": [
+              "home"
+            ],
+            "when": 1,
+            "line": 22
+          },
+          {
+            "id": 8,
+            "path": "lost_heirloom/return/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 23
+          },
+          {
+            "id": 9,
+            "path": "lost_heirloom/return/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 24
+          },
+          {
+            "id": 10,
+            "path": "lost_heirloom/keep/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 26
+          },
+          {
+            "id": 11,
+            "path": "lost_heirloom/keep/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_KEPT",
+              "prize"
+            ],
+            "when": null,
+            "line": 27
+          },
+          {
+            "id": 12,
+            "path": "lost_heirloom/keep/heirloom",
+            "kind": "heirloom",
+            "args": [
+              "prize"
+            ],
+            "when": null,
+            "line": 28
+          },
+          {
+            "id": 13,
+            "path": "lost_heirloom/keep/loss",
+            "kind": "loss",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 29
+          },
+          {
+            "id": 14,
+            "path": "taken_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 39
+          },
+          {
+            "id": 15,
+            "path": "taken_heirloom/complication/find",
+            "kind": "goal",
+            "args": [
+              "find",
+              "rival"
+            ],
+            "when": null,
+            "line": 41
+          },
+          {
+            "id": 16,
+            "path": "taken_heirloom/steal/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 44
+          },
+          {
+            "id": 17,
+            "path": "taken_heirloom/steal/take",
+            "kind": "goal",
+            "args": [
+              "take",
+              "prize"
+            ],
+            "when": null,
+            "line": 45
+          },
+          {
+            "id": 18,
+            "path": "taken_heirloom/steal/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 46
+          },
+          {
+            "id": 19,
+            "path": "taken_heirloom/steal/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 47
+          },
+          {
+            "id": 20,
+            "path": "taken_heirloom/steal/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 48
+          },
+          {
+            "id": 21,
+            "path": "taken_heirloom/steal/loss",
+            "kind": "loss",
+            "args": [
+              "rival.house"
+            ],
+            "when": null,
+            "line": 49
+          },
+          {
+            "id": 22,
+            "path": "taken_heirloom/ransom/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "rival"
+            ],
+            "when": null,
+            "line": 51
+          },
+          {
+            "id": 23,
+            "path": "taken_heirloom/ransom/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "rival",
+              "ENVOY_OFFER"
+            ],
+            "when": null,
+            "line": 52
+          },
+          {
+            "id": 24,
+            "path": "taken_heirloom/ransom/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RANSOMED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 53
+          },
+          {
+            "id": 25,
+            "path": "taken_heirloom/ransom/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 54
+          },
+          {
+            "id": 26,
+            "path": "taken_heirloom/ransom/gain.2",
+            "kind": "gain",
+            "args": [
+              "rival.house"
+            ],
+            "when": null,
+            "line": 55
+          },
+          {
+            "id": 27,
+            "path": "bad_harvest/rumour",
+            "kind": "cue",
+            "args": [
+              "rumour",
+              "town",
+              "rumour.bad_harvest",
+              "town"
+            ],
+            "when": null,
+            "line": 62
+          }
+        ],
+        "beats": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              0,
+              1
+            ],
+            "line": 11
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              2,
+              3,
+              4
+            ],
+            "line": 14
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              14
+            ],
+            "line": 38
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              15
+            ],
+            "line": 40
+          }
+        ],
+        "endings": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/return",
+            "name": "return",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "line": 19
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/keep",
+            "name": "keep",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              10,
+              11,
+              12,
+              13
+            ],
+            "line": 25
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/steal",
+            "name": "steal",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "line": 43
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/ransom",
+            "name": "ransom",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "line": 50
+          }
+        ],
+        "quests": [
+          {
+            "id": 0,
+            "path": "lost_heirloom",
+            "name": "lost_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_LOST"
+            ],
+            "tones": [],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              },
+              {
+                "name": "home",
+                "source": "lead.home",
+                "optional": true
+              },
+              {
+                "name": "site",
+                "source": "lead.site",
+                "optional": true
+              }
+            ],
+            "beats": [
+              0,
+              1
+            ],
+            "endings": [
+              0,
+              1
+            ],
+            "lapseDays": 12,
+            "flow": {
+              "$": "Beat",
+              "id": 0,
+              "next": {
+                "$": "Beat",
+                "id": 1,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 0
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 1
+                  }
+                }
+              }
+            },
+            "line": 4
+          },
+          {
+            "id": 1,
+            "path": "taken_heirloom",
+            "name": "taken_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_TAKEN"
+            ],
+            "tones": [],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "rival",
+                "source": "lead.rival",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              }
+            ],
+            "beats": [
+              2,
+              3
+            ],
+            "endings": [
+              2,
+              3
+            ],
+            "lapseDays": 12,
+            "flow": {
+              "$": "Beat",
+              "id": 2,
+              "next": {
+                "$": "Beat",
+                "id": 3,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 2
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 3
+                  }
+                }
+              }
+            },
+            "line": 32
+          }
+        ],
+        "triggers": [
+          {
+            "id": 0,
+            "path": "bad_harvest",
+            "name": "bad_harvest",
+            "on": [
+              "season.turn"
+            ],
+            "when": 2,
+            "limit": {
+              "scope": "town",
+              "count": 1,
+              "per": "year"
+            },
+            "steps": [
+              27
+            ],
+            "line": 58
+          }
+        ],
+        "parts": {
+          "lost_heirloom": {
+            "table": "quests",
+            "id": 0
+          },
+          "lost_heirloom/setup": {
+            "table": "beats",
+            "id": 0
+          },
+          "lost_heirloom/setup/letter": {
+            "table": "steps",
+            "id": 0
+          },
+          "lost_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 1
+          },
+          "lost_heirloom/complication": {
+            "table": "beats",
+            "id": 1
+          },
+          "lost_heirloom/complication/read": {
+            "table": "steps",
+            "id": 2
+          },
+          "lost_heirloom/complication/reach": {
+            "table": "steps",
+            "id": 3
+          },
+          "lost_heirloom/complication/recover": {
+            "table": "steps",
+            "id": 4
+          },
+          "lost_heirloom/return": {
+            "table": "endings",
+            "id": 0
+          },
+          "lost_heirloom/return/deliver": {
+            "table": "steps",
+            "id": 5
+          },
+          "lost_heirloom/return/deed": {
+            "table": "steps",
+            "id": 6
+          },
+          "lost_heirloom/return/coin": {
+            "table": "steps",
+            "id": 7
+          },
+          "lost_heirloom/return/gain": {
+            "table": "steps",
+            "id": 8
+          },
+          "lost_heirloom/return/title": {
+            "table": "steps",
+            "id": 9
+          },
+          "lost_heirloom/keep": {
+            "table": "endings",
+            "id": 1
+          },
+          "lost_heirloom/keep/recover": {
+            "table": "steps",
+            "id": 10
+          },
+          "lost_heirloom/keep/deed": {
+            "table": "steps",
+            "id": 11
+          },
+          "lost_heirloom/keep/heirloom": {
+            "table": "steps",
+            "id": 12
+          },
+          "lost_heirloom/keep/loss": {
+            "table": "steps",
+            "id": 13
+          },
+          "lost_heirloom/lapse": {
+            "table": "quests",
+            "id": 0
+          },
+          "taken_heirloom": {
+            "table": "quests",
+            "id": 1
+          },
+          "taken_heirloom/setup": {
+            "table": "beats",
+            "id": 2
+          },
+          "taken_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 14
+          },
+          "taken_heirloom/complication": {
+            "table": "beats",
+            "id": 3
+          },
+          "taken_heirloom/complication/find": {
+            "table": "steps",
+            "id": 15
+          },
+          "taken_heirloom/steal": {
+            "table": "endings",
+            "id": 2
+          },
+          "taken_heirloom/steal/reach": {
+            "table": "steps",
+            "id": 16
+          },
+          "taken_heirloom/steal/take": {
+            "table": "steps",
+            "id": 17
+          },
+          "taken_heirloom/steal/deed": {
+            "table": "steps",
+            "id": 18
+          },
+          "taken_heirloom/steal/gain": {
+            "table": "steps",
+            "id": 19
+          },
+          "taken_heirloom/steal/title": {
+            "table": "steps",
+            "id": 20
+          },
+          "taken_heirloom/steal/loss": {
+            "table": "steps",
+            "id": 21
+          },
+          "taken_heirloom/ransom": {
+            "table": "endings",
+            "id": 3
+          },
+          "taken_heirloom/ransom/talk": {
+            "table": "steps",
+            "id": 22
+          },
+          "taken_heirloom/ransom/deliver": {
+            "table": "steps",
+            "id": 23
+          },
+          "taken_heirloom/ransom/deed": {
+            "table": "steps",
+            "id": 24
+          },
+          "taken_heirloom/ransom/gain": {
+            "table": "steps",
+            "id": 25
+          },
+          "taken_heirloom/ransom/gain.2": {
+            "table": "steps",
+            "id": 26
+          },
+          "taken_heirloom/lapse": {
+            "table": "quests",
+            "id": 1
+          },
+          "bad_harvest": {
+            "table": "triggers",
+            "id": 0
+          },
+          "bad_harvest/rumour": {
+            "table": "steps",
+            "id": 27
+          }
+        },
+        "hash": ""
+      },
+      "applied": [],
+      "stopped": null,
+      "problems": []
+    },
+    {
+      "name": "two patches on different parts, one order",
+      "base": "exile.heirlooms",
+      "patches": [
+        {
+          "file": "samples/frostmarch.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.0",
+            "context": {
+              "kind": "culture",
+              "value": "frostmarch"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_frost"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/lapse/after",
+                "value": "30d"
+              },
+              {
+                "line": 4,
+                "op": "disable",
+                "path": "bad_harvest",
+                "value": null
+              }
+            ],
+            "hash": "68e702203825011b5fc4295c84da305fbd7ff28439c75ea89c5e613012b93fc2"
+          }
+        },
+        {
+          "file": "samples/reach.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.*",
+            "context": {
+              "kind": "realm",
+              "value": "reach"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_reach"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/tone",
+                "value": "tender,eerie"
+              },
+              {
+                "line": 4,
+                "op": "set",
+                "path": "bad_harvest/limit",
+                "value": "1/season"
+              },
+              {
+                "line": 5,
+                "op": "disable",
+                "path": "taken_heirloom/ransom/gain.2",
+                "value": null
+              }
+            ],
+            "hash": "09876156570d476426aeaa5c3f0b4726e49e8f5bd66d72a3eb758a0f114bcde8"
+          }
+        }
+      ],
+      "context": {
+        "culture": "frostmarch",
+        "realm": "reach"
+      },
+      "result": {
+        "$": "package",
+        "schema": "skald.ir/0",
+        "name": "exile.heirlooms",
+        "version": "1.0",
+        "uses": [
+          "exile.realm"
+        ],
+        "facts": [
+          {
+            "id": 0,
+            "words": [
+              "cast",
+              "site"
+            ],
+            "cmp": null,
+            "value": null
+          },
+          {
+            "id": 1,
+            "words": [
+              "cast",
+              "home"
+            ],
+            "cmp": null,
+            "value": null
+          }
+        ],
+        "conds": [
+          {
+            "id": 0,
+            "cond": {
+              "$": "Fact",
+              "id": 0
+            },
+            "line": 15
+          },
+          {
+            "id": 1,
+            "cond": {
+              "$": "Fact",
+              "id": 1
+            },
+            "line": 22
+          }
+        ],
+        "steps": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup/letter",
+            "kind": "cue",
+            "args": [
+              "letter",
+              "patron",
+              "player",
+              "story.recovery.setup_reach",
+              "patron",
+              "prize"
+            ],
+            "when": null,
+            "line": 12
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 13
+          },
+          {
+            "id": 2,
+            "path": "lost_heirloom/complication/read",
+            "kind": "goal",
+            "args": [
+              "read",
+              "site"
+            ],
+            "when": 0,
+            "line": 15
+          },
+          {
+            "id": 3,
+            "path": "lost_heirloom/complication/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 16
+          },
+          {
+            "id": 4,
+            "path": "lost_heirloom/complication/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 17
+          },
+          {
+            "id": 5,
+            "path": "lost_heirloom/return/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "patron",
+              "HEIRLOOM",
+              "prize"
+            ],
+            "when": null,
+            "line": 20
+          },
+          {
+            "id": 6,
+            "path": "lost_heirloom/return/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 21
+          },
+          {
+            "id": 7,
+            "path": "lost_heirloom/return/coin",
+            "kind": "coin",
+            "args": [
+              "home"
+            ],
+            "when": 1,
+            "line": 22
+          },
+          {
+            "id": 8,
+            "path": "lost_heirloom/return/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 23
+          },
+          {
+            "id": 9,
+            "path": "lost_heirloom/return/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 24
+          },
+          {
+            "id": 10,
+            "path": "lost_heirloom/keep/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 26
+          },
+          {
+            "id": 11,
+            "path": "lost_heirloom/keep/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_KEPT",
+              "prize"
+            ],
+            "when": null,
+            "line": 27
+          },
+          {
+            "id": 12,
+            "path": "lost_heirloom/keep/heirloom",
+            "kind": "heirloom",
+            "args": [
+              "prize"
+            ],
+            "when": null,
+            "line": 28
+          },
+          {
+            "id": 13,
+            "path": "lost_heirloom/keep/loss",
+            "kind": "loss",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 29
+          },
+          {
+            "id": 14,
+            "path": "taken_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 39
+          },
+          {
+            "id": 15,
+            "path": "taken_heirloom/complication/find",
+            "kind": "goal",
+            "args": [
+              "find",
+              "rival"
+            ],
+            "when": null,
+            "line": 41
+          },
+          {
+            "id": 16,
+            "path": "taken_heirloom/steal/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 44
+          },
+          {
+            "id": 17,
+            "path": "taken_heirloom/steal/take",
+            "kind": "goal",
+            "args": [
+              "take",
+              "prize"
+            ],
+            "when": null,
+            "line": 45
+          },
+          {
+            "id": 18,
+            "path": "taken_heirloom/steal/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 46
+          },
+          {
+            "id": 19,
+            "path": "taken_heirloom/steal/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 47
+          },
+          {
+            "id": 20,
+            "path": "taken_heirloom/steal/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 48
+          },
+          {
+            "id": 21,
+            "path": "taken_heirloom/steal/loss",
+            "kind": "loss",
+            "args": [
+              "rival.house"
+            ],
+            "when": null,
+            "line": 49
+          },
+          {
+            "id": 22,
+            "path": "taken_heirloom/ransom/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "rival"
+            ],
+            "when": null,
+            "line": 51
+          },
+          {
+            "id": 23,
+            "path": "taken_heirloom/ransom/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "rival",
+              "ENVOY_OFFER"
+            ],
+            "when": null,
+            "line": 52
+          },
+          {
+            "id": 24,
+            "path": "taken_heirloom/ransom/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RANSOMED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 53
+          },
+          {
+            "id": 25,
+            "path": "taken_heirloom/ransom/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 54
+          }
+        ],
+        "beats": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              0,
+              1
+            ],
+            "line": 11
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              2,
+              3,
+              4
+            ],
+            "line": 14
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              14
+            ],
+            "line": 38
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              15
+            ],
+            "line": 40
+          }
+        ],
+        "endings": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/return",
+            "name": "return",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "line": 19
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/keep",
+            "name": "keep",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              10,
+              11,
+              12,
+              13
+            ],
+            "line": 25
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/steal",
+            "name": "steal",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "line": 43
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/ransom",
+            "name": "ransom",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              22,
+              23,
+              24,
+              25
+            ],
+            "line": 50
+          }
+        ],
+        "quests": [
+          {
+            "id": 0,
+            "path": "lost_heirloom",
+            "name": "lost_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_LOST"
+            ],
+            "tones": [
+              "tender",
+              "eerie"
+            ],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              },
+              {
+                "name": "home",
+                "source": "lead.home",
+                "optional": true
+              },
+              {
+                "name": "site",
+                "source": "lead.site",
+                "optional": true
+              }
+            ],
+            "beats": [
+              0,
+              1
+            ],
+            "endings": [
+              0,
+              1
+            ],
+            "lapseDays": 30,
+            "flow": {
+              "$": "Beat",
+              "id": 0,
+              "next": {
+                "$": "Beat",
+                "id": 1,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 0
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 1
+                  }
+                }
+              }
+            },
+            "line": 4
+          },
+          {
+            "id": 1,
+            "path": "taken_heirloom",
+            "name": "taken_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_TAKEN"
+            ],
+            "tones": [],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "rival",
+                "source": "lead.rival",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              }
+            ],
+            "beats": [
+              2,
+              3
+            ],
+            "endings": [
+              2,
+              3
+            ],
+            "lapseDays": 12,
+            "flow": {
+              "$": "Beat",
+              "id": 2,
+              "next": {
+                "$": "Beat",
+                "id": 3,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 2
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 3
+                  }
+                }
+              }
+            },
+            "line": 32
+          }
+        ],
+        "triggers": [],
+        "parts": {
+          "lost_heirloom": {
+            "table": "quests",
+            "id": 0
+          },
+          "lost_heirloom/setup": {
+            "table": "beats",
+            "id": 0
+          },
+          "lost_heirloom/setup/letter": {
+            "table": "steps",
+            "id": 0
+          },
+          "lost_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 1
+          },
+          "lost_heirloom/complication": {
+            "table": "beats",
+            "id": 1
+          },
+          "lost_heirloom/complication/read": {
+            "table": "steps",
+            "id": 2
+          },
+          "lost_heirloom/complication/reach": {
+            "table": "steps",
+            "id": 3
+          },
+          "lost_heirloom/complication/recover": {
+            "table": "steps",
+            "id": 4
+          },
+          "lost_heirloom/return": {
+            "table": "endings",
+            "id": 0
+          },
+          "lost_heirloom/return/deliver": {
+            "table": "steps",
+            "id": 5
+          },
+          "lost_heirloom/return/deed": {
+            "table": "steps",
+            "id": 6
+          },
+          "lost_heirloom/return/coin": {
+            "table": "steps",
+            "id": 7
+          },
+          "lost_heirloom/return/gain": {
+            "table": "steps",
+            "id": 8
+          },
+          "lost_heirloom/return/title": {
+            "table": "steps",
+            "id": 9
+          },
+          "lost_heirloom/keep": {
+            "table": "endings",
+            "id": 1
+          },
+          "lost_heirloom/keep/recover": {
+            "table": "steps",
+            "id": 10
+          },
+          "lost_heirloom/keep/deed": {
+            "table": "steps",
+            "id": 11
+          },
+          "lost_heirloom/keep/heirloom": {
+            "table": "steps",
+            "id": 12
+          },
+          "lost_heirloom/keep/loss": {
+            "table": "steps",
+            "id": 13
+          },
+          "lost_heirloom/lapse": {
+            "table": "quests",
+            "id": 0
+          },
+          "taken_heirloom": {
+            "table": "quests",
+            "id": 1
+          },
+          "taken_heirloom/setup": {
+            "table": "beats",
+            "id": 2
+          },
+          "taken_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 14
+          },
+          "taken_heirloom/complication": {
+            "table": "beats",
+            "id": 3
+          },
+          "taken_heirloom/complication/find": {
+            "table": "steps",
+            "id": 15
+          },
+          "taken_heirloom/steal": {
+            "table": "endings",
+            "id": 2
+          },
+          "taken_heirloom/steal/reach": {
+            "table": "steps",
+            "id": 16
+          },
+          "taken_heirloom/steal/take": {
+            "table": "steps",
+            "id": 17
+          },
+          "taken_heirloom/steal/deed": {
+            "table": "steps",
+            "id": 18
+          },
+          "taken_heirloom/steal/gain": {
+            "table": "steps",
+            "id": 19
+          },
+          "taken_heirloom/steal/title": {
+            "table": "steps",
+            "id": 20
+          },
+          "taken_heirloom/steal/loss": {
+            "table": "steps",
+            "id": 21
+          },
+          "taken_heirloom/ransom": {
+            "table": "endings",
+            "id": 3
+          },
+          "taken_heirloom/ransom/talk": {
+            "table": "steps",
+            "id": 22
+          },
+          "taken_heirloom/ransom/deliver": {
+            "table": "steps",
+            "id": 23
+          },
+          "taken_heirloom/ransom/deed": {
+            "table": "steps",
+            "id": 24
+          },
+          "taken_heirloom/ransom/gain": {
+            "table": "steps",
+            "id": 25
+          },
+          "taken_heirloom/lapse": {
+            "table": "quests",
+            "id": 1
+          }
+        },
+        "hash": ""
+      },
+      "applied": [
+        "samples/frostmarch.patch.skald",
+        "samples/reach.patch.skald"
+      ],
+      "stopped": null,
+      "problems": []
+    },
+    {
+      "name": "two patches on different parts, the other order",
+      "base": "exile.heirlooms",
+      "patches": [
+        {
+          "file": "samples/reach.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.*",
+            "context": {
+              "kind": "realm",
+              "value": "reach"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_reach"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/tone",
+                "value": "tender,eerie"
+              },
+              {
+                "line": 4,
+                "op": "set",
+                "path": "bad_harvest/limit",
+                "value": "1/season"
+              },
+              {
+                "line": 5,
+                "op": "disable",
+                "path": "taken_heirloom/ransom/gain.2",
+                "value": null
+              }
+            ],
+            "hash": "09876156570d476426aeaa5c3f0b4726e49e8f5bd66d72a3eb758a0f114bcde8"
+          }
+        },
+        {
+          "file": "samples/frostmarch.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.0",
+            "context": {
+              "kind": "culture",
+              "value": "frostmarch"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_frost"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/lapse/after",
+                "value": "30d"
+              },
+              {
+                "line": 4,
+                "op": "disable",
+                "path": "bad_harvest",
+                "value": null
+              }
+            ],
+            "hash": "68e702203825011b5fc4295c84da305fbd7ff28439c75ea89c5e613012b93fc2"
+          }
+        }
+      ],
+      "context": {
+        "culture": "frostmarch",
+        "realm": "reach"
+      },
+      "result": {
+        "$": "package",
+        "schema": "skald.ir/0",
+        "name": "exile.heirlooms",
+        "version": "1.0",
+        "uses": [
+          "exile.realm"
+        ],
+        "facts": [
+          {
+            "id": 0,
+            "words": [
+              "cast",
+              "site"
+            ],
+            "cmp": null,
+            "value": null
+          },
+          {
+            "id": 1,
+            "words": [
+              "cast",
+              "home"
+            ],
+            "cmp": null,
+            "value": null
+          }
+        ],
+        "conds": [
+          {
+            "id": 0,
+            "cond": {
+              "$": "Fact",
+              "id": 0
+            },
+            "line": 15
+          },
+          {
+            "id": 1,
+            "cond": {
+              "$": "Fact",
+              "id": 1
+            },
+            "line": 22
+          }
+        ],
+        "steps": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup/letter",
+            "kind": "cue",
+            "args": [
+              "letter",
+              "patron",
+              "player",
+              "story.recovery.setup_reach",
+              "patron",
+              "prize"
+            ],
+            "when": null,
+            "line": 12
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 13
+          },
+          {
+            "id": 2,
+            "path": "lost_heirloom/complication/read",
+            "kind": "goal",
+            "args": [
+              "read",
+              "site"
+            ],
+            "when": 0,
+            "line": 15
+          },
+          {
+            "id": 3,
+            "path": "lost_heirloom/complication/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 16
+          },
+          {
+            "id": 4,
+            "path": "lost_heirloom/complication/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 17
+          },
+          {
+            "id": 5,
+            "path": "lost_heirloom/return/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "patron",
+              "HEIRLOOM",
+              "prize"
+            ],
+            "when": null,
+            "line": 20
+          },
+          {
+            "id": 6,
+            "path": "lost_heirloom/return/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 21
+          },
+          {
+            "id": 7,
+            "path": "lost_heirloom/return/coin",
+            "kind": "coin",
+            "args": [
+              "home"
+            ],
+            "when": 1,
+            "line": 22
+          },
+          {
+            "id": 8,
+            "path": "lost_heirloom/return/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 23
+          },
+          {
+            "id": 9,
+            "path": "lost_heirloom/return/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 24
+          },
+          {
+            "id": 10,
+            "path": "lost_heirloom/keep/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 26
+          },
+          {
+            "id": 11,
+            "path": "lost_heirloom/keep/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_KEPT",
+              "prize"
+            ],
+            "when": null,
+            "line": 27
+          },
+          {
+            "id": 12,
+            "path": "lost_heirloom/keep/heirloom",
+            "kind": "heirloom",
+            "args": [
+              "prize"
+            ],
+            "when": null,
+            "line": 28
+          },
+          {
+            "id": 13,
+            "path": "lost_heirloom/keep/loss",
+            "kind": "loss",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 29
+          },
+          {
+            "id": 14,
+            "path": "taken_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 39
+          },
+          {
+            "id": 15,
+            "path": "taken_heirloom/complication/find",
+            "kind": "goal",
+            "args": [
+              "find",
+              "rival"
+            ],
+            "when": null,
+            "line": 41
+          },
+          {
+            "id": 16,
+            "path": "taken_heirloom/steal/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 44
+          },
+          {
+            "id": 17,
+            "path": "taken_heirloom/steal/take",
+            "kind": "goal",
+            "args": [
+              "take",
+              "prize"
+            ],
+            "when": null,
+            "line": 45
+          },
+          {
+            "id": 18,
+            "path": "taken_heirloom/steal/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 46
+          },
+          {
+            "id": 19,
+            "path": "taken_heirloom/steal/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 47
+          },
+          {
+            "id": 20,
+            "path": "taken_heirloom/steal/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 48
+          },
+          {
+            "id": 21,
+            "path": "taken_heirloom/steal/loss",
+            "kind": "loss",
+            "args": [
+              "rival.house"
+            ],
+            "when": null,
+            "line": 49
+          },
+          {
+            "id": 22,
+            "path": "taken_heirloom/ransom/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "rival"
+            ],
+            "when": null,
+            "line": 51
+          },
+          {
+            "id": 23,
+            "path": "taken_heirloom/ransom/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "rival",
+              "ENVOY_OFFER"
+            ],
+            "when": null,
+            "line": 52
+          },
+          {
+            "id": 24,
+            "path": "taken_heirloom/ransom/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RANSOMED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 53
+          },
+          {
+            "id": 25,
+            "path": "taken_heirloom/ransom/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 54
+          }
+        ],
+        "beats": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              0,
+              1
+            ],
+            "line": 11
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              2,
+              3,
+              4
+            ],
+            "line": 14
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              14
+            ],
+            "line": 38
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              15
+            ],
+            "line": 40
+          }
+        ],
+        "endings": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/return",
+            "name": "return",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "line": 19
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/keep",
+            "name": "keep",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              10,
+              11,
+              12,
+              13
+            ],
+            "line": 25
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/steal",
+            "name": "steal",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "line": 43
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/ransom",
+            "name": "ransom",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              22,
+              23,
+              24,
+              25
+            ],
+            "line": 50
+          }
+        ],
+        "quests": [
+          {
+            "id": 0,
+            "path": "lost_heirloom",
+            "name": "lost_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_LOST"
+            ],
+            "tones": [
+              "tender",
+              "eerie"
+            ],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              },
+              {
+                "name": "home",
+                "source": "lead.home",
+                "optional": true
+              },
+              {
+                "name": "site",
+                "source": "lead.site",
+                "optional": true
+              }
+            ],
+            "beats": [
+              0,
+              1
+            ],
+            "endings": [
+              0,
+              1
+            ],
+            "lapseDays": 30,
+            "flow": {
+              "$": "Beat",
+              "id": 0,
+              "next": {
+                "$": "Beat",
+                "id": 1,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 0
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 1
+                  }
+                }
+              }
+            },
+            "line": 4
+          },
+          {
+            "id": 1,
+            "path": "taken_heirloom",
+            "name": "taken_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_TAKEN"
+            ],
+            "tones": [],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "rival",
+                "source": "lead.rival",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              }
+            ],
+            "beats": [
+              2,
+              3
+            ],
+            "endings": [
+              2,
+              3
+            ],
+            "lapseDays": 12,
+            "flow": {
+              "$": "Beat",
+              "id": 2,
+              "next": {
+                "$": "Beat",
+                "id": 3,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 2
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 3
+                  }
+                }
+              }
+            },
+            "line": 32
+          }
+        ],
+        "triggers": [],
+        "parts": {
+          "lost_heirloom": {
+            "table": "quests",
+            "id": 0
+          },
+          "lost_heirloom/setup": {
+            "table": "beats",
+            "id": 0
+          },
+          "lost_heirloom/setup/letter": {
+            "table": "steps",
+            "id": 0
+          },
+          "lost_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 1
+          },
+          "lost_heirloom/complication": {
+            "table": "beats",
+            "id": 1
+          },
+          "lost_heirloom/complication/read": {
+            "table": "steps",
+            "id": 2
+          },
+          "lost_heirloom/complication/reach": {
+            "table": "steps",
+            "id": 3
+          },
+          "lost_heirloom/complication/recover": {
+            "table": "steps",
+            "id": 4
+          },
+          "lost_heirloom/return": {
+            "table": "endings",
+            "id": 0
+          },
+          "lost_heirloom/return/deliver": {
+            "table": "steps",
+            "id": 5
+          },
+          "lost_heirloom/return/deed": {
+            "table": "steps",
+            "id": 6
+          },
+          "lost_heirloom/return/coin": {
+            "table": "steps",
+            "id": 7
+          },
+          "lost_heirloom/return/gain": {
+            "table": "steps",
+            "id": 8
+          },
+          "lost_heirloom/return/title": {
+            "table": "steps",
+            "id": 9
+          },
+          "lost_heirloom/keep": {
+            "table": "endings",
+            "id": 1
+          },
+          "lost_heirloom/keep/recover": {
+            "table": "steps",
+            "id": 10
+          },
+          "lost_heirloom/keep/deed": {
+            "table": "steps",
+            "id": 11
+          },
+          "lost_heirloom/keep/heirloom": {
+            "table": "steps",
+            "id": 12
+          },
+          "lost_heirloom/keep/loss": {
+            "table": "steps",
+            "id": 13
+          },
+          "lost_heirloom/lapse": {
+            "table": "quests",
+            "id": 0
+          },
+          "taken_heirloom": {
+            "table": "quests",
+            "id": 1
+          },
+          "taken_heirloom/setup": {
+            "table": "beats",
+            "id": 2
+          },
+          "taken_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 14
+          },
+          "taken_heirloom/complication": {
+            "table": "beats",
+            "id": 3
+          },
+          "taken_heirloom/complication/find": {
+            "table": "steps",
+            "id": 15
+          },
+          "taken_heirloom/steal": {
+            "table": "endings",
+            "id": 2
+          },
+          "taken_heirloom/steal/reach": {
+            "table": "steps",
+            "id": 16
+          },
+          "taken_heirloom/steal/take": {
+            "table": "steps",
+            "id": 17
+          },
+          "taken_heirloom/steal/deed": {
+            "table": "steps",
+            "id": 18
+          },
+          "taken_heirloom/steal/gain": {
+            "table": "steps",
+            "id": 19
+          },
+          "taken_heirloom/steal/title": {
+            "table": "steps",
+            "id": 20
+          },
+          "taken_heirloom/steal/loss": {
+            "table": "steps",
+            "id": 21
+          },
+          "taken_heirloom/ransom": {
+            "table": "endings",
+            "id": 3
+          },
+          "taken_heirloom/ransom/talk": {
+            "table": "steps",
+            "id": 22
+          },
+          "taken_heirloom/ransom/deliver": {
+            "table": "steps",
+            "id": 23
+          },
+          "taken_heirloom/ransom/deed": {
+            "table": "steps",
+            "id": 24
+          },
+          "taken_heirloom/ransom/gain": {
+            "table": "steps",
+            "id": 25
+          },
+          "taken_heirloom/lapse": {
+            "table": "quests",
+            "id": 1
+          }
+        },
+        "hash": ""
+      },
+      "applied": [
+        "samples/frostmarch.patch.skald",
+        "samples/reach.patch.skald"
+      ],
+      "stopped": null,
+      "problems": []
+    },
+    {
+      "name": "the same part at one level: a conflict",
+      "base": "exile.heirlooms",
+      "patches": [
+        {
+          "file": "samples/frostmarch.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.0",
+            "context": {
+              "kind": "culture",
+              "value": "frostmarch"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_frost"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/lapse/after",
+                "value": "30d"
+              },
+              {
+                "line": 4,
+                "op": "disable",
+                "path": "bad_harvest",
+                "value": null
+              }
+            ],
+            "hash": "68e702203825011b5fc4295c84da305fbd7ff28439c75ea89c5e613012b93fc2"
+          }
+        },
+        {
+          "file": "samples/thaw.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": ">=1.0",
+            "context": {
+              "kind": "culture",
+              "value": "*"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_thaw"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/lapse/after",
+                "value": "4w"
+              }
+            ],
+            "hash": "034ccda68b5bec0c6fdf94c7c6fec52a144d6d7a11066feace863a53657a7314"
+          }
+        }
+      ],
+      "context": {
+        "culture": "frostmarch"
+      },
+      "result": null,
+      "applied": [],
+      "stopped": "patch",
+      "problems": [
+        {
+          "file": "samples/thaw.patch.skald",
+          "line": 3
+        },
+        {
+          "file": "samples/thaw.patch.skald",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "name": "the more specific context wins",
+      "base": "exile.heirlooms",
+      "patches": [
+        {
+          "file": "samples/frostmarch.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.0",
+            "context": {
+              "kind": "culture",
+              "value": "frostmarch"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_frost"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/lapse/after",
+                "value": "30d"
+              },
+              {
+                "line": 4,
+                "op": "disable",
+                "path": "bad_harvest",
+                "value": null
+              }
+            ],
+            "hash": "68e702203825011b5fc4295c84da305fbd7ff28439c75ea89c5e613012b93fc2"
+          }
+        },
+        {
+          "file": "samples/reach.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.*",
+            "context": {
+              "kind": "realm",
+              "value": "reach"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_reach"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/tone",
+                "value": "tender,eerie"
+              },
+              {
+                "line": 4,
+                "op": "set",
+                "path": "bad_harvest/limit",
+                "value": "1/season"
+              },
+              {
+                "line": 5,
+                "op": "disable",
+                "path": "taken_heirloom/ransom/gain.2",
+                "value": null
+              }
+            ],
+            "hash": "09876156570d476426aeaa5c3f0b4726e49e8f5bd66d72a3eb758a0f114bcde8"
+          }
+        },
+        {
+          "file": "samples/thaw.patch.skald",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": ">=1.0",
+            "context": {
+              "kind": "culture",
+              "value": "*"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/setup/letter/key",
+                "value": "story.recovery.setup_thaw"
+              },
+              {
+                "line": 3,
+                "op": "set",
+                "path": "lost_heirloom/lapse/after",
+                "value": "4w"
+              }
+            ],
+            "hash": "034ccda68b5bec0c6fdf94c7c6fec52a144d6d7a11066feace863a53657a7314"
+          }
+        }
+      ],
+      "context": {
+        "culture": "thawfolk",
+        "realm": "reach"
+      },
+      "result": {
+        "$": "package",
+        "schema": "skald.ir/0",
+        "name": "exile.heirlooms",
+        "version": "1.0",
+        "uses": [
+          "exile.realm"
+        ],
+        "facts": [
+          {
+            "id": 0,
+            "words": [
+              "cast",
+              "site"
+            ],
+            "cmp": null,
+            "value": null
+          },
+          {
+            "id": 1,
+            "words": [
+              "cast",
+              "home"
+            ],
+            "cmp": null,
+            "value": null
+          },
+          {
+            "id": 2,
+            "words": [
+              "town.fed",
+              "town"
+            ],
+            "cmp": "<",
+            "value": "600"
+          },
+          {
+            "id": 3,
+            "words": [
+              "town.player",
+              "town"
+            ],
+            "cmp": null,
+            "value": null
+          }
+        ],
+        "conds": [
+          {
+            "id": 0,
+            "cond": {
+              "$": "Fact",
+              "id": 0
+            },
+            "line": 15
+          },
+          {
+            "id": 1,
+            "cond": {
+              "$": "Fact",
+              "id": 1
+            },
+            "line": 22
+          },
+          {
+            "id": 2,
+            "cond": {
+              "$": "All",
+              "a": {
+                "$": "Fact",
+                "id": 2
+              },
+              "b": {
+                "$": "Not",
+                "c": {
+                  "$": "Fact",
+                  "id": 3
+                }
+              }
+            },
+            "line": 59
+          }
+        ],
+        "steps": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup/letter",
+            "kind": "cue",
+            "args": [
+              "letter",
+              "patron",
+              "player",
+              "story.recovery.setup_reach",
+              "patron",
+              "prize"
+            ],
+            "when": null,
+            "line": 12
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 13
+          },
+          {
+            "id": 2,
+            "path": "lost_heirloom/complication/read",
+            "kind": "goal",
+            "args": [
+              "read",
+              "site"
+            ],
+            "when": 0,
+            "line": 15
+          },
+          {
+            "id": 3,
+            "path": "lost_heirloom/complication/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 16
+          },
+          {
+            "id": 4,
+            "path": "lost_heirloom/complication/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 17
+          },
+          {
+            "id": 5,
+            "path": "lost_heirloom/return/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "patron",
+              "HEIRLOOM",
+              "prize"
+            ],
+            "when": null,
+            "line": 20
+          },
+          {
+            "id": 6,
+            "path": "lost_heirloom/return/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 21
+          },
+          {
+            "id": 7,
+            "path": "lost_heirloom/return/coin",
+            "kind": "coin",
+            "args": [
+              "home"
+            ],
+            "when": 1,
+            "line": 22
+          },
+          {
+            "id": 8,
+            "path": "lost_heirloom/return/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 23
+          },
+          {
+            "id": 9,
+            "path": "lost_heirloom/return/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 24
+          },
+          {
+            "id": 10,
+            "path": "lost_heirloom/keep/recover",
+            "kind": "goal",
+            "args": [
+              "recover",
+              "prize"
+            ],
+            "when": null,
+            "line": 26
+          },
+          {
+            "id": 11,
+            "path": "lost_heirloom/keep/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_KEPT",
+              "prize"
+            ],
+            "when": null,
+            "line": 27
+          },
+          {
+            "id": 12,
+            "path": "lost_heirloom/keep/heirloom",
+            "kind": "heirloom",
+            "args": [
+              "prize"
+            ],
+            "when": null,
+            "line": 28
+          },
+          {
+            "id": 13,
+            "path": "lost_heirloom/keep/loss",
+            "kind": "loss",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 29
+          },
+          {
+            "id": 14,
+            "path": "taken_heirloom/setup/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "patron"
+            ],
+            "when": null,
+            "line": 39
+          },
+          {
+            "id": 15,
+            "path": "taken_heirloom/complication/find",
+            "kind": "goal",
+            "args": [
+              "find",
+              "rival"
+            ],
+            "when": null,
+            "line": 41
+          },
+          {
+            "id": 16,
+            "path": "taken_heirloom/steal/reach",
+            "kind": "goal",
+            "args": [
+              "reach",
+              "place"
+            ],
+            "when": null,
+            "line": 44
+          },
+          {
+            "id": 17,
+            "path": "taken_heirloom/steal/take",
+            "kind": "goal",
+            "args": [
+              "take",
+              "prize"
+            ],
+            "when": null,
+            "line": 45
+          },
+          {
+            "id": 18,
+            "path": "taken_heirloom/steal/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RETURNED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 46
+          },
+          {
+            "id": 19,
+            "path": "taken_heirloom/steal/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 47
+          },
+          {
+            "id": 20,
+            "path": "taken_heirloom/steal/title",
+            "kind": "title",
+            "args": [
+              "CHAMPION",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 48
+          },
+          {
+            "id": 21,
+            "path": "taken_heirloom/steal/loss",
+            "kind": "loss",
+            "args": [
+              "rival.house"
+            ],
+            "when": null,
+            "line": 49
+          },
+          {
+            "id": 22,
+            "path": "taken_heirloom/ransom/talk",
+            "kind": "goal",
+            "args": [
+              "talk",
+              "rival"
+            ],
+            "when": null,
+            "line": 51
+          },
+          {
+            "id": 23,
+            "path": "taken_heirloom/ransom/deliver",
+            "kind": "goal",
+            "args": [
+              "deliver",
+              "rival",
+              "ENVOY_OFFER"
+            ],
+            "when": null,
+            "line": 52
+          },
+          {
+            "id": 24,
+            "path": "taken_heirloom/ransom/deed",
+            "kind": "deed",
+            "args": [
+              "ARTIFACT_RANSOMED",
+              "prize",
+              "patron.house"
+            ],
+            "when": null,
+            "line": 53
+          },
+          {
+            "id": 25,
+            "path": "taken_heirloom/ransom/gain",
+            "kind": "gain",
+            "args": [
+              "patron.house"
+            ],
+            "when": null,
+            "line": 54
+          },
+          {
+            "id": 26,
+            "path": "bad_harvest/rumour",
+            "kind": "cue",
+            "args": [
+              "rumour",
+              "town",
+              "rumour.bad_harvest",
+              "town"
+            ],
+            "when": null,
+            "line": 62
+          }
+        ],
+        "beats": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              0,
+              1
+            ],
+            "line": 11
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              2,
+              3,
+              4
+            ],
+            "line": 14
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/setup",
+            "name": "setup",
+            "steps": [
+              14
+            ],
+            "line": 38
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/complication",
+            "name": "complication",
+            "steps": [
+              15
+            ],
+            "line": 40
+          }
+        ],
+        "endings": [
+          {
+            "id": 0,
+            "path": "lost_heirloom/return",
+            "name": "return",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "line": 19
+          },
+          {
+            "id": 1,
+            "path": "lost_heirloom/keep",
+            "name": "keep",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              10,
+              11,
+              12,
+              13
+            ],
+            "line": 25
+          },
+          {
+            "id": 2,
+            "path": "taken_heirloom/steal",
+            "name": "steal",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ],
+            "line": 43
+          },
+          {
+            "id": 3,
+            "path": "taken_heirloom/ransom",
+            "name": "ransom",
+            "tenors": [],
+            "when": null,
+            "steps": [
+              22,
+              23,
+              24,
+              25
+            ],
+            "line": 50
+          }
+        ],
+        "quests": [
+          {
+            "id": 0,
+            "path": "lost_heirloom",
+            "name": "lost_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_LOST"
+            ],
+            "tones": [
+              "tender",
+              "eerie"
+            ],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              },
+              {
+                "name": "home",
+                "source": "lead.home",
+                "optional": true
+              },
+              {
+                "name": "site",
+                "source": "lead.site",
+                "optional": true
+              }
+            ],
+            "beats": [
+              0,
+              1
+            ],
+            "endings": [
+              0,
+              1
+            ],
+            "lapseDays": 28,
+            "flow": {
+              "$": "Beat",
+              "id": 0,
+              "next": {
+                "$": "Beat",
+                "id": 1,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 0
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 1
+                  }
+                }
+              }
+            },
+            "line": 4
+          },
+          {
+            "id": 1,
+            "path": "taken_heirloom",
+            "name": "taken_heirloom",
+            "on": [
+              "lead",
+              "HEIRLOOM_TAKEN"
+            ],
+            "tones": [],
+            "tenors": [],
+            "variantOf": null,
+            "cast": [
+              {
+                "name": "patron",
+                "source": "lead.patron",
+                "optional": false
+              },
+              {
+                "name": "rival",
+                "source": "lead.rival",
+                "optional": false
+              },
+              {
+                "name": "prize",
+                "source": "lead.prize",
+                "optional": false
+              },
+              {
+                "name": "place",
+                "source": "lead.place",
+                "optional": false
+              }
+            ],
+            "beats": [
+              2,
+              3
+            ],
+            "endings": [
+              2,
+              3
+            ],
+            "lapseDays": 12,
+            "flow": {
+              "$": "Beat",
+              "id": 2,
+              "next": {
+                "$": "Beat",
+                "id": 3,
+                "next": {
+                  "$": "Choice",
+                  "left": {
+                    "$": "Ending",
+                    "id": 2
+                  },
+                  "right": {
+                    "$": "Ending",
+                    "id": 3
+                  }
+                }
+              }
+            },
+            "line": 32
+          }
+        ],
+        "triggers": [
+          {
+            "id": 0,
+            "path": "bad_harvest",
+            "name": "bad_harvest",
+            "on": [
+              "season.turn"
+            ],
+            "when": 2,
+            "limit": {
+              "scope": "town",
+              "count": 1,
+              "per": "season"
+            },
+            "steps": [
+              26
+            ],
+            "line": 58
+          }
+        ],
+        "parts": {
+          "lost_heirloom": {
+            "table": "quests",
+            "id": 0
+          },
+          "lost_heirloom/setup": {
+            "table": "beats",
+            "id": 0
+          },
+          "lost_heirloom/setup/letter": {
+            "table": "steps",
+            "id": 0
+          },
+          "lost_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 1
+          },
+          "lost_heirloom/complication": {
+            "table": "beats",
+            "id": 1
+          },
+          "lost_heirloom/complication/read": {
+            "table": "steps",
+            "id": 2
+          },
+          "lost_heirloom/complication/reach": {
+            "table": "steps",
+            "id": 3
+          },
+          "lost_heirloom/complication/recover": {
+            "table": "steps",
+            "id": 4
+          },
+          "lost_heirloom/return": {
+            "table": "endings",
+            "id": 0
+          },
+          "lost_heirloom/return/deliver": {
+            "table": "steps",
+            "id": 5
+          },
+          "lost_heirloom/return/deed": {
+            "table": "steps",
+            "id": 6
+          },
+          "lost_heirloom/return/coin": {
+            "table": "steps",
+            "id": 7
+          },
+          "lost_heirloom/return/gain": {
+            "table": "steps",
+            "id": 8
+          },
+          "lost_heirloom/return/title": {
+            "table": "steps",
+            "id": 9
+          },
+          "lost_heirloom/keep": {
+            "table": "endings",
+            "id": 1
+          },
+          "lost_heirloom/keep/recover": {
+            "table": "steps",
+            "id": 10
+          },
+          "lost_heirloom/keep/deed": {
+            "table": "steps",
+            "id": 11
+          },
+          "lost_heirloom/keep/heirloom": {
+            "table": "steps",
+            "id": 12
+          },
+          "lost_heirloom/keep/loss": {
+            "table": "steps",
+            "id": 13
+          },
+          "lost_heirloom/lapse": {
+            "table": "quests",
+            "id": 0
+          },
+          "taken_heirloom": {
+            "table": "quests",
+            "id": 1
+          },
+          "taken_heirloom/setup": {
+            "table": "beats",
+            "id": 2
+          },
+          "taken_heirloom/setup/talk": {
+            "table": "steps",
+            "id": 14
+          },
+          "taken_heirloom/complication": {
+            "table": "beats",
+            "id": 3
+          },
+          "taken_heirloom/complication/find": {
+            "table": "steps",
+            "id": 15
+          },
+          "taken_heirloom/steal": {
+            "table": "endings",
+            "id": 2
+          },
+          "taken_heirloom/steal/reach": {
+            "table": "steps",
+            "id": 16
+          },
+          "taken_heirloom/steal/take": {
+            "table": "steps",
+            "id": 17
+          },
+          "taken_heirloom/steal/deed": {
+            "table": "steps",
+            "id": 18
+          },
+          "taken_heirloom/steal/gain": {
+            "table": "steps",
+            "id": 19
+          },
+          "taken_heirloom/steal/title": {
+            "table": "steps",
+            "id": 20
+          },
+          "taken_heirloom/steal/loss": {
+            "table": "steps",
+            "id": 21
+          },
+          "taken_heirloom/ransom": {
+            "table": "endings",
+            "id": 3
+          },
+          "taken_heirloom/ransom/talk": {
+            "table": "steps",
+            "id": 22
+          },
+          "taken_heirloom/ransom/deliver": {
+            "table": "steps",
+            "id": 23
+          },
+          "taken_heirloom/ransom/deed": {
+            "table": "steps",
+            "id": 24
+          },
+          "taken_heirloom/ransom/gain": {
+            "table": "steps",
+            "id": 25
+          },
+          "taken_heirloom/lapse": {
+            "table": "quests",
+            "id": 1
+          },
+          "bad_harvest": {
+            "table": "triggers",
+            "id": 0
+          },
+          "bad_harvest/rumour": {
+            "table": "steps",
+            "id": 26
+          }
+        },
+        "hash": ""
+      },
+      "applied": [
+        "samples/thaw.patch.skald",
+        "samples/reach.patch.skald"
+      ],
+      "stopped": null,
+      "problems": []
+    },
+    {
+      "name": "a patch that leaves one road is stopped by the checks",
+      "base": "exile.heirlooms",
+      "patches": [
+        {
+          "file": "one_road.patch",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.0",
+            "context": {
+              "kind": "world",
+              "value": "w1"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "disable",
+                "path": "lost_heirloom/keep",
+                "value": null
+              }
+            ],
+            "hash": "7619cf0789c5d3ba83360398bcfd34f488123715f33601dba93df28e3bfafb0b"
+          }
+        }
+      ],
+      "context": {
+        "world": "w1"
+      },
+      "result": null,
+      "applied": [],
+      "stopped": "checks",
+      "problems": [
+        {
+          "file": "exile.heirlooms",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "name": "a patch to a part that is gone",
+      "base": "exile.heirlooms",
+      "patches": [
+        {
+          "file": "gone.patch",
+          "patch": {
+            "$": "patch",
+            "schema": "skald.ir/0",
+            "target": "exile.heirlooms",
+            "version": "1.*",
+            "context": {
+              "kind": "ring",
+              "value": "2"
+            },
+            "ops": [
+              {
+                "line": 2,
+                "op": "set",
+                "path": "lost_heirloom/epilogue/letter/key",
+                "value": "story.none"
+              }
+            ],
+            "hash": "93efe5cb11a5d93501649a69e21ca47387976e244fc90912118e91836459a909"
+          }
+        }
+      ],
+      "context": {
+        "ring": "2"
+      },
+      "result": null,
+      "applied": [],
+      "stopped": "patch",
+      "problems": [
+        {
+          "file": "gone.patch",
+          "line": 2
+        }
+      ]
+    }
+  ]
+}

@@ -34,6 +34,7 @@ of appliances you can see and use.
 | Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579. Spice mix used on it rubs the meat or sausage it holds: smoked, it comes out spiced (`food/Spicing`, #1402) |
 | Dry | Twilight Forest drying rack | Twilight Forest | In-world already; Cooking XP (#169) |
 | Stew, soup, pot dishes | Farmer's Delight cooking pot | Farmer's Delight | Menu: goes in-world by the vessel rule |
+| Fry and grill | Farmer's Delight skillet (placed) and stove top | Farmer's Delight | In-world already. What they cook is stamped, keeps the raw item's loads and pays Cooking to the last player who used the block (`SkilletDishMixin`, `FarmersStoveDishMixin`, `SurfaceWork.beginHot`, #3327; not compiled or played yet). The skillet held in the hand is not hooked |
 | Ferment, brew, tea | Brewin' and Chewin' keg, Vinery barrel, HerbalBrews kettle | Those mods | By hand, no menus (#498, #2561) |
 | Keep cold | Ice box, then cold room | **Core gap** | #84 |
 
@@ -116,8 +117,11 @@ six follow what the dish is called (`dish_stats.EFFECT_WORDS`); the other six fo
 | Bee Friend (`bee_friend`) | Bees never turn on you: take a hive without smoke | Bakery, Create Confectionery, Create Crafts & Additions |
 | Thorn Walk (`thorn_walk`) | Berry bushes, cacti and thorns don't hurt | Twilight Delight, the Twilight Forest, Fruits Delight |
 | Strong Gut (`strong_gut`) | Spoiled and raw food don't make you sick | Brewin' and Chewin', Wok and Bowl, Ube's Delight |
+| Jaw Walk (`jaw_walk`) | The Otherside's sculk jaws don't close on you | The Deep Table (Act 6): Lamplit Chowder, Bloom Berry Tart ([late-tables.md](late-tables.md)) |
+| Light Bones (`light_bones`) | When a shulker's lift lets go, you drift down | The Void Table (Act 8): Chorus Dumplings, Chorus Brittle ([late-tables.md](late-tables.md)) |
 
-The cuisine verbs act in `food/TableVerbs.java`. `refine_foods.py --effects` names the effect of every complex dish that
+The last two are late-table verbs (2026-12-14, uncompiled): only their own dishes carry them, and a signature can't
+choose them (`TableEffects.LATE`). The cuisine verbs act in `food/TableVerbs.java`. `refine_foods.py --effects` names the effect of every complex dish that
 lacks one or carries another than its kitchen's; `--check` fails on either.
 
 ## What is reusable

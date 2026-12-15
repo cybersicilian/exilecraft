@@ -2,6 +2,10 @@
   "entity": "quark:foxhound",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "habitat": [
     "minecraft:nether_wastes",
     "minecraft:basalt_deltas"

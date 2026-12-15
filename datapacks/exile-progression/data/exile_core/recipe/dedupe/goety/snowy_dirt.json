@@ -1,0 +1,26 @@
+{
+  "_comment": "#2231: replaces goety:snowy_dirt, which took the same items as another mod's recipe. Now a snow layer on dirt: dirt and snowballs stay Alpine Whispers' frozen dirt.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "D"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:snow"
+    },
+    "D": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:snowy_dirt"
+  }
+}

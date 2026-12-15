@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SCS",
+    "LSL",
+    " L "
+  ],
+  "key": {
+    "S": {
+      "item": "exile_frontier:scorchsteel_ingot"
+    },
+    "C": {
+      "item": "exile_frontier:keepers_crucible"
+    },
+    "L": {
+      "tag": "c:leathers"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:crucible_harness",
+    "count": 1
+  }
+}

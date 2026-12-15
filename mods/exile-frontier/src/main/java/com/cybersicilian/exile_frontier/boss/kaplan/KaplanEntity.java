@@ -47,16 +47,23 @@ import java.util.Comparator;
  * phase's top, and the Span is made whole.
  *
  * <p>Slice 1 (#1942): the floor ({@link SpanBays}, {@link SpanKey}), his stride ({@link KaplanStride}), the lines, brought
- * low, the Fall and the Climb, and the Axe's Felling Stroke ({@link KaplanAxe}). The Hand, the Clamp, the trespasser,
- * the ash hoist, the adds and the scenes come in later slices. His look (#2067) is a GeckoLib model drawn at scale 2,
- * its clips cued by {@link KaplanBody}, and his parts are {@link KaplanParts}.
+ * low, the Fall and the Climb, and the Axe's Felling Stroke. Slice 2 (not compiled): the Hand's Palm, Rake, Swat and
+ * Ember Fan, the trespasser (a player on the dais turns him and walks him back, a stride each {@link
+ * #TRESPASS_STRIDE} ticks), the Summons ({@link KaplanSummons}) and the ash hoist ({@link AshHoist}). Slice 3 (not
+ * compiled): his three actors at once ({@link KaplanActors}: the {@link KaplanAxe Axe}'s strings, the {@link
+ * KaplanHand Hand}'s Grab and Cage Throw, the {@link KaplanClamp Clamp}, the gaps' {@link GapSpouts spouts}), the
+ * Ember Wake, the colliers' two jobs and the Bailey clamps' hearts ({@link KaplanAdds}), placed blocks charring
+ * ({@link KaplanChar}), the {@link KaplanLastFall Last Fall} (at his last line he walks to the King's Bay, and when it
+ * drops he hangs from the dais lip until his grip is broken), and the keep seating him ({@link KeepSeat}). In phase
+ * 4 the fire on his back burns in the open and he takes {@link #BLAZE_TAKEN} from everything. His look (#2067) is a
+ * GeckoLib model drawn at scale 2, its clips cued by {@link KaplanBody}, and his parts are {@link KaplanParts}.
  */
 public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     public static final float WIDTH = 10.0F;
     public static final float HEIGHT = 38.0F;
     static final BossParticles.Set FX = BossParticles.of("kaplan");
 
-    public enum Mode { KNEEL, STAND, LOW, HAUL, FALLEN, CLIMB }
+    public enum Mode { KNEEL, STAND, LOW, HAUL, FALLEN, CLIMB, HANG }
 
     static final int PHASES = 4;
     /** Ticks between strides, by phase. */
@@ -69,7 +76,11 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     static final float LOW_COST = 0.08F;
     static final float FALL_COST = 0.15F;
     static final float LOW_TAKEN = 1.5F;
+    /** Phase 4, Blaze: the last of the clamp gone, he takes this from everything. */
+    static final float BLAZE_TAKEN = 1.25F;
     static final int IDLE_RESET = 600;
+    /** With a trespasser on the dais he strides back toward it this often. */
+    static final int TRESPASS_STRIDE = 15;
     /**
      * Ticks from his rise to the end of his reveal ({@code kaplan_reveal}: 80 bpm, he rises on beat 12 of 17). He
      * kneels through its close shots and the pull-out that shows his size, and rises in its wide shot (Ian, 2026-12-04).
@@ -93,7 +104,10 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     private boolean settled;
     private final SpanBays bays = new SpanBays(this);
     private final KaplanStride stride = new KaplanStride();
-    private final KaplanAxe axe = new KaplanAxe(this);
+    private final KaplanActors actors = new KaplanActors(this);
+    private final KaplanLastFall last = new KaplanLastFall(this);
+    private final KaplanSummons summons = new KaplanSummons(this);
+    private final AshHoist hoist = new AshHoist(this);
     /** His smoke's colour, and Flared: a stoker's {@code smoke.flare(this)} (#1942), Clamp attacks' {@code flared}. */
     final KaplanSmoke smoke = new KaplanSmoke();
     /** Set as the first Fall ends phase 1: at that Climb he tears his left hand off the haft (KaplanBody.Cue.SHED). */
@@ -168,6 +182,49 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         return arena;
     }
 
+    /** For the GameTests: puts him in {@code phase} as a Fall at his line would. */
+    void enterPhase(int phase) {
+        setPhase(phase);
+    }
+
+    KaplanHand hand() {
+        return actors.hand;
+    }
+
+    KaplanActors actors() {
+        return actors;
+    }
+
+    KaplanLastFall last() {
+        return last;
+    }
+
+    /** Planted on the King's Bay for the Last Fall: he won't step off it, and his actors throw what the stand asks. */
+    boolean lastStand() {
+        return last.standing();
+    }
+
+    /** Whether the Clamp may throw: on his feet or brought low (it is all he has then), not held by a reveal. */
+    boolean clampActs() {
+        return (mode() == Mode.STAND || mode() == Mode.LOW) && !revealing() && isAlive();
+    }
+
+    KaplanSummons summons() {
+        return summons;
+    }
+
+    AshHoist hoist() {
+        return hoist;
+    }
+
+    /** The trespasser: a living player on the dais, the nearest to the throne. Nobody passes to his master. */
+    @Nullable Player trespasser(ServerLevel level) {
+        Vec3 throne = arena().throne();
+        return level.getEntitiesOfClass(Player.class, arena().dais(),
+                        p -> p.isAlive() && !p.isSpectator() && !p.isCreative()).stream()
+                .min(Comparator.comparingDouble(p -> p.distanceToSqr(throne))).orElse(null);
+    }
+
     SpanBays bays() {
         return bays;
     }
@@ -215,12 +272,36 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         arena = at;
         bays.settle(level, at);
         stride.kneel(at);
-        settled = true;
+        settled(level);
         bays.pinAll(level);
         place();
     }
 
+    /** What every settling does, new or loaded: the cages and the lip noted, his passing parts at rest, the seal set. */
+    private void settled(ServerLevel level) {
+        actors.settle(level, arena());
+        last.settle(level, arena());
+        // His passing parts lie at rest; loaded mid-hang, his grips stay as the save left them.
+        if (mode() == Mode.HANG) parts().shatter(KaplanHand.HOLD_ZONE, true);
+        else KaplanParts.rest(parts());
+        // The Hollow seal stands round the Pit Hall and the Bailey together, as the gatehouse's portcullis would.
+        seal.anchorAt(arena().sealCentre());
+        seal.setRadius(KaplanArena.SEAL_RADIUS);
+        settled = true;
+    }
+
     // ---- the fight ----
+
+    /**
+     * His rise is timed inside his reveal, and the reveal holds him ({@link #isImmobile}: no AI step runs), so its
+     * count is kept here. Counted in {@link #customServerAiStep} it only began when the reveal ended, and he rose a
+     * reveal's length late (a GameTest with a watcher near timed out on its knee, 2026-12-14).
+     */
+    @Override
+    public void aiStep() {
+        if (level() instanceof ServerLevel level && isAlive() && riseIn > 0 && --riseIn == 0) rise(level);
+        super.aiStep();
+    }
 
     @Override
     protected void customServerAiStep() {
@@ -231,15 +312,15 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
                 settle(level, KaplanArena.kneelingAt(position()));
             } else {
                 bays.settle(level, arena);
-                settled = true;
+                settled(level);
             }
         }
         KaplanArena at = arena();
         bays.tick(level);
+        if (fighting()) actors.always(level);
         if (tickCount % 40 == 0) bays.pinAll(level);
         int down = stride.tick(at);
         if (down >= 0) footfall(level, down);
-        if (riseIn > 0 && --riseIn == 0) rise(level);
         switch (mode()) {
             case KNEEL -> {
                 if (tickCount % 10 == 0 && !level.getEntitiesOfClass(Player.class, at.overSpan(),
@@ -273,8 +354,12 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
             case CLIMB -> {
                 if (--timer <= 0) climbed(level);
             }
+            case HANG -> {
+                if (last.tickHang(level)) hurt(damageSources().genericKill(), Float.MAX_VALUE); // he lets go
+            }
         }
         place();
+        if (mode() != Mode.KNEEL) hoist.tick(level);
         if (mode() != Mode.KNEEL && tickCount % 20 == 0) watchFloor(level);
         entityData.set(FEET, new Vector3f((float) (stride.footZ(0) - stride.z()), (float) (stride.footZ(1) - stride.z()),
                 lowFoot + 1));
@@ -293,9 +378,18 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         if (!revealing()) rise(level);
     }
 
-    /** His reveal starts, {@code ticks} long as the longest watcher sees it: he rises {@link #RISE_TAIL} before its end. */
+    /**
+     * His reveal starts, {@code ticks} long as the longest watcher sees it: he rises {@link #RISE_TAIL} before its end.
+     * A reveal nobody watches has no length ({@code ticks} 0: no player near enough, or no scene), and he rises on the
+     * spot. Counting one more tick left him woken, on his knee and not revealing for a tick: unhurt, his keys uncut and
+     * no bay able to take him down (six GameTests that waited for the reveal's end acted in that tick, 2026-12-15).
+     */
     @Override
     protected void onReveal(int ticks) {
+        if (ticks <= 0 && level() instanceof ServerLevel level) {
+            if (mode() == Mode.KNEEL) rise(level);
+            return;
+        }
         riseIn = Math.max(1, ticks - RISE_TAIL);
     }
 
@@ -308,13 +402,31 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     }
 
     private void fight(ServerLevel level) {
-        Player target = pickTarget(level);
+        // A trespasser on the dais takes all of him: every actor aims at them and he strides back toward the throne.
+        Player trespasser = trespasser(level);
+        Player target = trespasser != null ? trespasser : pickTarget(level);
+        if (trespasser != null) {
+            setTarget(trespasser);
+            strideIn = Math.min(strideIn, TRESPASS_STRIDE);
+        }
         face(target);
         if (still || revealing()) return;
-        axe.tick(level, target);
-        if (axe.busy() || windingUp() || stride.stepping() || --strideIn > 0) return;
-        strideIn = strideEvery();
-        if (target != null) stride.stride(bays, arena().nearestBay(target.getZ()));
+        // The Last Fall: at his last line he walks to the King's Bay and plants there, facing the gate.
+        if (last.tick(level)) return;
+        boolean lastFall = last.begun();
+        // The Summons: planted to the throne, the Axe and the Hand still, until it is broken or the keep answers.
+        if (!lastFall && summons.tick(level, trespasser != null,
+                actors.axe.busy() || actors.hand.busy() || windingUp() || stride.stepping())) return;
+        actors.onFeet(level, target);
+        if (lastFall) return; // he won't step off it
+        if (actors.axe.busy() || windingUp() || stride.stepping() || --strideIn > 0) return;
+        strideIn = trespasser != null ? TRESPASS_STRIDE : strideEvery();
+        if (target != null) {
+            int toward = trespasser != null ? KaplanArena.KINGS_BAY : arena().nearestBay(target.getZ());
+            int next = stride.next(toward > Math.max(stride.left(), stride.right()));
+            if (bays.wary(next)) return; // Hollow: he has read the cut, and won't tread a bay with fewer than two keys
+            stride.stride(bays, toward);
+        }
     }
 
     private int strideEvery() {
@@ -336,6 +448,7 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     private void face(@Nullable LivingEntity target) {
         if (target == null || windingUp()) return;
         float want = (float) (Mth.atan2(target.getZ() - getZ(), target.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        if (lastStand() && !arena().dais().contains(target.position())) want = 0.0F; // planted, he faces the gate
         float yaw = Mth.approachDegrees(getYRot(), want, TURN);
         setYRot(yaw);
         setYHeadRot(yaw);
@@ -350,6 +463,13 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
             y = arena.wadeY();
         } else if (mode() == Mode.CLIMB) {
             y = arena.wadeY() + (arena.walkY() - arena.wadeY()) * (1.0 - (double) timer / CLIMB_TICKS);
+        } else if (mode() == Mode.HANG) { // by his hands from the dais lip, his hood and shoulders above it, facing the throne
+            setPos(arena.x(), arena.walkY() - KaplanLastFall.HANG_DROP, arena.origin().getZ() + KaplanArena.DAIS_SOUTH + 5.0);
+            setDeltaMovement(Vec3.ZERO);
+            setYRot(180.0F);
+            setYHeadRot(180.0F);
+            setYBodyRot(180.0F);
+            return;
         }
         setPos(arena.x(), y, stride.z());
         setDeltaMovement(Vec3.ZERO);
@@ -361,6 +481,11 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         double z = stride.footZ(foot);
         BossSound.play(level, new Vec3(x, at.walkY(), z), "entity.kaplan.stride", 4.0F, 0.4F);
         level.sendParticles(FX.get("sawdust"), x, at.walkY() - 1.5, z, 20, 2.5, 0.1, 3.0, 0.02);
+        if (mode() != Mode.STAND) return;
+        // The Ember Wake, from phase 3: his footprints burn. Don't follow in his steps.
+        if (phase() >= 3) actors.embers.footprint(level, new Vec3(x, at.walkY(), z));
+        actors.kiln.footfall(level, at.bayAt(z)); // Dissonant's Kiln, phase 4: the bay he treads catches
+        actors.axe.footfall(level, foot); // a Felling Run's footfall lands, and may tear a bay out under it
     }
 
     // ---- the floor under him ----
@@ -394,8 +519,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         setMode(Mode.LOW);
         timer = LOW_TICKS;
         cost(LOW_COST);
-        director.clear();
-        axe.reset();
+        actors.drop();
+        summons.broken(level);
         BossSound.play(level, position().add(0, 8, 0), "entity.kaplan.low", 5.0F, 0.3F);
     }
 
@@ -404,19 +529,22 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         boolean atLine = unbowed();
         fellThrough = bay;
         lowFoot = -1;
-        director.clear();
-        axe.reset();
+        actors.drop();
+        summons.broken(level);
+        // The Last Fall: at his last line only the King's Bay going from under him ends it, and then he catches the
+        // dais lip. Dropped anywhere else at that line, he goes down, climbs back and walks on to it.
+        if (atLine && phase() >= PHASES && bay == KaplanArena.KINGS_BAY) {
+            setMode(Mode.HANG);
+            last.hang(level);
+            return;
+        }
         KaplanArena at = arena();
         double lava = at.walkY() + KaplanArena.WADE + 8;
         level.sendParticles(FX.get("lava_spark"), at.x(), lava, stride.z(), 240, 6.0, 4.0, 6.0, 0.6);
         Vec3 plunge = new Vec3(at.x(), at.walkY(), stride.z());
         BossSound.play(level, plunge, "entity.kaplan.plunge", 6.0F, 0.5F);
         BossSound.play(level, plunge, "entity.kaplan.lava_splash", 6.0F, 0.6F);
-        if (atLine) {
-            if (phase() >= PHASES) {
-                hurt(damageSources().genericKill(), Float.MAX_VALUE); // the Last Fall
-                return;
-            }
+        if (atLine && phase() < PHASES) {
             setPhase(phase() + 1);
             KaplanParts.shed(parts(), phase());
             shedAtClimb = phase() == 2;
@@ -440,6 +568,14 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         shedAtClimb = false;
     }
 
+    /** The hang ran out: he hauls himself up over {@code ticks} and stands on the Span again. */
+    void hauledUp(ServerLevel level, int ticks) {
+        fellThrough = -1;
+        setMode(Mode.CLIMB);
+        timer = ticks;
+        BossSound.play(level, position().add(0, HEIGHT * 0.8, 0), "entity.kaplan.climb", 5.0F, 0.4F);
+    }
+
     /** A share of his whole health, never past his line. */
     private void cost(float share) {
         setHealth(Math.max(line(), getHealth() - getMaxHealth() * share));
@@ -454,12 +590,14 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     }
 
     void reset(ServerLevel level) {
+        last.reset(level);
         bays.restoreAll(level, true);
         stride.kneel(arena());
         setMode(Mode.KNEEL);
         setHealth(top());
-        director.clear();
-        axe.reset();
+        actors.reset(level, true); // nothing in flight or burning; the cages hung and the clamps lit again
+        summons.reset();
+        hoist.reset();
         idle = 0;
         lowFoot = -1;
         fellThrough = -1;
@@ -478,13 +616,19 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
             return false;
         }
         if (mode == Mode.FALLEN || mode == Mode.CLIMB) return false;
-        if (unbowed() || amount <= 0.0F) { // at his line, or on the axe head: a clang
+        // Unbowed, a blow still lands where a part can break: the hand that holds a player, his grip on the lip.
+        boolean gripped = mode == Mode.HANG || actors.hand.hold().holding();
+        if ((unbowed() && !gripped) || amount <= 0.0F) { // at his line, or on the axe head: a clang
             spark(level, source);
             return false;
         }
+        summons.struck(level, source, amount); // 6% to his head breaks the Summons
+        actors.hand.struck(level, source, amount); // alone, a held player strikes their own way out
+        if (mode == Mode.LOW) amount *= LOW_TAKEN;
+        if (phase() >= PHASES) amount *= BLAZE_TAKEN;
         clamping = true;
         try {
-            return super.hurt(source, mode == Mode.LOW ? amount * LOW_TAKEN : amount);
+            return super.hurt(source, amount);
         } finally {
             clamping = false;
         }
@@ -505,7 +649,24 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        if (level() instanceof ServerLevel level && arena != null) bays.restoreAll(level, false);
+        if (!(level() instanceof ServerLevel level) || arena == null) return;
+        bays.restoreAll(level, false);
+        actors.reset(level, false); // the colliers leave; the cages hang again, dark
+        last.fell(level); // the lip set back, and the keep's fire out with him
+        if (KeepSeat.keeps(this)) KeepSeat.fell(level); // the keep seats him again in seven days
+        // With his flag, so the Smoulder crystal tells his first Dissonant kill from a repeat.
+        com.cybersicilian.exile_frontier.boss.Resonance.bossFell(level.getServer(), "boss/kaplan");
+    }
+
+    /** Let go of the lip, his death is the fall itself: the drop, the lava's column, the throne toppling after him. */
+    @Override
+    protected int deathTicks() {
+        return last.stage() == KaplanLastFall.Stage.HANG ? KaplanLastFall.FALL : super.deathTicks();
+    }
+
+    @Override
+    protected void deathBeat(int deathTime) {
+        if (level() instanceof ServerLevel level && arena != null) last.deathBeat(level, deathTime);
     }
 
     @Override // his theme, on the reveal's 80 bpm clock (docs/music.md, B24; #2200)
@@ -539,6 +700,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         tag.putInt("ModeTimer", timer);
         tag.putInt("LowFoot", lowFoot);
         tag.putInt("FellThrough", fellThrough);
+        actors.save(tag);
+        tag.put("LastFall", last.save());
     }
 
     @Override
@@ -553,6 +716,8 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         timer = tag.getInt("ModeTimer");
         lowFoot = tag.getInt("LowFoot");
         fellThrough = tag.getInt("FellThrough");
+        actors.load(tag, arena, BuiltInRegistries.BLOCK.asLookup());
+        last.load(tag.getCompound("LastFall"), arena, BuiltInRegistries.BLOCK.asLookup());
     }
 
     // ---- his look (#2067) ----

@@ -789,6 +789,8 @@
   "text.autoconfig.tide.option.client.minigame": "Minigame",
   "text.autoconfig.tide.option.client.minigame.doFeedback": "Do Feedback",
   "text.autoconfig.tide.option.client.minigame.doFeedback.@Tooltip": "Enables scoring messages after a minigame (ex. Perfect Catch!)",
+  "text.autoconfig.tide.option.client.minigame.worldCues": "World Cues",
+  "text.autoconfig.tide.option.client.minigame.worldCues.@Tooltip": "Shows the minigame on the water (the hooked fish runs the bobber from side to side; strike as it crosses the ring of ripples) instead of on a bar",
   "text.autoconfig.tide.option.server.general": "General",
   "text.autoconfig.tide.option.server.general.autoFishDataBlacklist": "Auto Fish Data Blacklist",
   "text.autoconfig.tide.option.server.general.autoFishDataBlacklist.@Tooltip": "Item IDs added to this list will never have their fish data auto-generated",

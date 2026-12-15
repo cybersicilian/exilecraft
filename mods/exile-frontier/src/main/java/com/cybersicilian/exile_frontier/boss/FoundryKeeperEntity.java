@@ -209,7 +209,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     /** Solo max health 1650: the low end of its act's boss window in docs/progression/balance/yardstick.md (solo, 3-6 minutes at 40% uptime; Ian, 2026-12-06), before party scaling. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1650.0)
+                .add(Attributes.MAX_HEALTH, 3450.0)
                 .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.ATTACK_DAMAGE, 12.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.5)
@@ -580,8 +580,14 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     }
 
     /** Its passives: its row of docs/bosses/wreck-and-passives.md (#2717). */
+    /** Its round at rest (#2717): its casting bench and its basin, three blocks either side of its hall's centre. */
+    private List<BlockPos> benchPosts() {
+        BlockPos c = arena.centre();
+        return c.equals(BlockPos.ZERO) ? List.of() : List.of(c.offset(3, 0, 0), c.offset(-3, 0, 0));
+    }
+
     @Override
     protected List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
-        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.foundryKeeper(this);
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.foundryKeeper(this, this::benchPosts);
     }
 }

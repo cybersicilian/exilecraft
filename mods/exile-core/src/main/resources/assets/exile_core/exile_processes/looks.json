@@ -7,7 +7,8 @@
       "skill": "tailoring",
       "blocks": [
         "chipped:loom_table",
-        "amendments:dye_cauldron"
+        "amendments:dye_cauldron",
+        "exile_core:sewing_table"
       ],
       "hint": "exile_core.hint.process.workshop_table",
       "kit": "textile",
@@ -19,7 +20,8 @@
       ],
       "tests": [
         "TextileRoomGameTest",
-        "LoomXpGameTest"
+        "LoomXpGameTest",
+        "SewingTableGameTest"
       ],
       "hub": "textile"
     },

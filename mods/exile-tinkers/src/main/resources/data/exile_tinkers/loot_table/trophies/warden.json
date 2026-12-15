@@ -25,6 +25,47 @@
             }
           ]
         }
+      ],
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/warden"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "exile_frontier:trained_fighters",
+        "archetype": "summoning"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:focus_crystal",
+          "functions": [
+            {
+              "function": "exile_tinkers:random_part",
+              "materials": [
+                "exile_tinkers:sculk_tine"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance",
+              "chance": 0.1
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/warden"
+          }
+        }
       ]
     }
   ]

@@ -74,6 +74,8 @@ public final class TownBuilds extends SavedData {
          * For a cavern room ({@link CavernRooms#afford}, #2791): whether the stores could dress it, so its digging began.
          */
         public boolean grounded;
+        /** Steps Annal laid for it while its town was out of sight and the world has not had yet ({@link AnnalGrowth}, #3353). */
+        public int due;
         /** The scaffold poles standing round the work ({@link Scaffolds}), by position, struck when it stands. */
         public final List<Long> scaffold = new ArrayList<>();
 
@@ -116,6 +118,8 @@ public final class TownBuilds extends SavedData {
         public int owed;
         public final Map<ResourceLocation, Long> tally = new HashMap<>();
         @Nullable public VillageGrowth.Pending awayPick;
+        /** With Annal deciding ({@link AnnalGrowth}): the steps it laid for {@link #awayPick}, given to its work when sited. */
+        public int awayDue;
         /**
          * The town's own fittings ({@link TownFixtures}): its stockpile yard's first corner post and its notice board,
          * set once; null until laid. The yard's side is {@link TownFixtures#YARD_SIDE}.
@@ -145,6 +149,8 @@ public final class TownBuilds extends SavedData {
     private final Map<UUID, Town> towns = new HashMap<>();
     /** The settlement starts already founded as towns (their start chunks, {@code SettlementFounding}). */
     private final Set<Long> founded = new HashSet<>();
+    /** The Annal book of this dimension's towns at the last round taken in ({@link AnnalGrowth}); 0 before the first. */
+    public long annalCheckpoint;
 
     public static TownBuilds get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(TownBuilds::new, TownBuilds::load, null), NAME);
@@ -239,6 +245,7 @@ public final class TownBuilds extends SavedData {
                 ap.putString("variant", t.awayPick.variant());
                 ap.putInt("stage", t.awayPick.stage());
                 c.put("away_pick", ap);
+                if (t.awayDue > 0) c.putInt("away_due", t.awayDue);
             }
             if (t.yard != null) c.putLong("yard", t.yard.asLong());
             if (t.board != null) c.putLong("board", t.board.asLong());
@@ -267,12 +274,14 @@ public final class TownBuilds extends SavedData {
         });
         tag.put("towns", list);
         tag.put("founded", new LongArrayTag(founded.stream().mapToLong(Long::longValue).toArray()));
+        if (annalCheckpoint > 0) tag.putLong("annal_checkpoint", annalCheckpoint);
         return tag;
     }
 
     private static TownBuilds load(CompoundTag tag, HolderLookup.Provider registries) {
         TownBuilds b = new TownBuilds();
         for (long f : tag.getLongArray("founded")) b.founded.add(f);
+        b.annalCheckpoint = tag.getLong("annal_checkpoint");
         for (Tag tt : tag.getList("towns", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) tt;
             Town t = b.town(c.getUUID("id"));
@@ -296,6 +305,7 @@ public final class TownBuilds extends SavedData {
             if (c.contains("away_pick")) {
                 CompoundTag ap = c.getCompound("away_pick");
                 t.awayPick = new VillageGrowth.Pending(ap.getString("blueprint"), ap.getString("variant"), ap.getInt("stage"), null);
+                t.awayDue = c.getInt("away_due");
             }
             if (c.contains("yard")) t.yard = BlockPos.of(c.getLong("yard"));
             if (c.contains("board")) t.board = BlockPos.of(c.getLong("board"));
@@ -338,6 +348,7 @@ public final class TownBuilds extends SavedData {
         wt.putString("site", w.site);
         wt.putInt("stage", w.stage);
         wt.putInt("cursor", w.cursor);
+        if (w.due > 0) wt.putInt("due", w.due);
         wt.putInt("skipped", w.skipped);
         wt.putBoolean("grounded", w.grounded);
         wt.put("outstanding", new LongArrayTag(w.outstanding.stream().mapToLong(Long::longValue).toArray()));
@@ -348,6 +359,7 @@ public final class TownBuilds extends SavedData {
     private static Work loadWork(CompoundTag w) {
         Work work = new Work(w.getString("site"), w.getInt("stage"));
         work.cursor = w.getInt("cursor");
+        work.due = w.getInt("due");
         work.skipped = w.getInt("skipped");
         // A work saved before ground work (#2519) that had begun its steps stands on its ground already.
         work.grounded = w.contains("grounded") ? w.getBoolean("grounded") : work.cursor > 0;

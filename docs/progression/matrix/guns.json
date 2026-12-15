@@ -19,7 +19,7 @@
             {"from": "alloyed:alloys", "via": "material", "what": "steel in clockwork components and the steel core (Act 4)", "optional": true}
           ]},
         "mobs": {"name": "The illificer and gun-wielding illagers", "pillar": "fight", "act": 2,
-          "role": "Armed illagers: the gun ladder's threat, with gunpowder and copper coins as drops.",
+          "role": "Armed illagers: the gun ladder's threat, with gunpowder as drops and beads from the kill hook.",
           "leaf": "A threat: its drops are shared materials.",
           "takes": [
             {"from": "minecraft:structures", "via": "place", "what": "illager camps and raids"}

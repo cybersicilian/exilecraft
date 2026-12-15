@@ -2,6 +2,10 @@
   "entity": "minecraft:bogged",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "habitat": [
     "minecraft:mangrove_swamp",
     "minecraft:swamp"

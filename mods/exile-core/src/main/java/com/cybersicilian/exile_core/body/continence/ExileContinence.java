@@ -61,6 +61,12 @@ public final class ExileContinence {
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.8f)
                     .sound(SoundType.DECORATED_POT).noOcclusion());
     public static final DeferredItem<BlockItem> TOILET_ITEM = ITEMS.registerSimpleBlockItem(TOILET);
+    static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
+    /** Only moves the night soil in the bowl (#1842); the count stays in the block's state. */
+    public static final Supplier<net.minecraft.world.level.block.entity.BlockEntityType<ToiletBlockEntity>> TOILET_BE =
+            BLOCK_ENTITIES.register("toilet", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(ToiletBlockEntity::new, TOILET.get()).build(null));
     public static final DeferredItem<Item> UNFIRED_TOILET =
             ITEMS.registerSimpleItem("unfired_toilet", new Item.Properties().stacksTo(16));
 
@@ -85,6 +91,7 @@ public final class ExileContinence {
         ATTACHMENTS.register(modBus);
         ITEMS.register(modBus);
         BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         EFFECTS.register(modBus);
         // pipes, funnels and hoppers take night soil out of the bottom (hoppers also through WorldlyContainerHolder)
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlock(Capabilities.ItemHandler.BLOCK,

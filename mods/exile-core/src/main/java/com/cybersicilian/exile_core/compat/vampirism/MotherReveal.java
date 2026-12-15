@@ -26,7 +26,6 @@ public final class MotherReveal {
     static final ResourceLocation DUMMY = ResourceLocation.fromNamespaceAndPath("vampirism", "vulnerable_remains_dummy");
     static final ResourceLocation SCENE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "mother_reveal");
     /** Who watches: everyone this close to the first remains to stir. */
-    private static final double PRESENT = 40;
     /** One chamber: remains this close to a recent reveal belong to it. */
     private static final double CHAMBER = 48;
     /** How long a chamber's reveal holds before a woken fight shows it again (a reset, a second try). */
@@ -56,7 +55,8 @@ public final class MotherReveal {
 
     private static void reveal(ServerLevel level, Vec3 at) {
         if (!Scenes.exists(SCENE)) return;
-        List<ServerPlayer> near = level.getPlayers(p -> p.isAlive() && !p.isSpectator() && p.distanceToSqr(at) < PRESENT * PRESENT);
+        // Who watches is in the scene's file ("audience": everyone within 40 blocks of the remains).
+        List<ServerPlayer> near = Scenes.audience(SCENE, level, Scenes.Anchor.at(at, 0), null, null);
         if (near.isEmpty()) return;
         Vec3 c = Vec3.ZERO;
         for (ServerPlayer p : near) c = c.add(p.position());

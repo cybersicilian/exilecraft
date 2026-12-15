@@ -27,6 +27,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -48,13 +49,18 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
  *   <li>Restless Help: at night, the dead a grave you rob wakes fight beside you for a minute, Hush Now or not.</li>
  *   <li>Let Them Lie: a crypt's spawners raise nothing while you're within 16 blocks.</li>
  * </ul>
- * Heirloom (45) waits on lost artifacts (R9) and Barrow King (99) on a crypt's master tomb (#1553).
+ * 45 Heirloom: opening a grave in a tomb shows, over the grave or hoard that holds it, a lost heirloom lying within 32
+ * blocks (Exile Legends' delves lay the realm's lost artifacts in their graves, R9; anyone may take one, the unlock
+ * is knowing where). 99 Barrow King is Exile Legends' ({@code delve/DelveRising}): the lord's room lies still (#1553).
  */
 public final class Graves {
     public static final String QUIET_SPADE = "grave_robbing.quiet_spade", WITCHING_HOUR = "grave_robbing.witching_hour",
             RESTLESS_HELP = "grave_robbing.restless_help", LET_THEM_LIE = "grave_robbing.let_them_lie";
     public static final String GRAVE_GOODS = "grave_robbing.grave_goods", WAKE = "grave_robbing.chance_robbed_grave";
-    public static final int FRESH_EARTH = 20, HUSH_NOW = 70;
+    public static final int FRESH_EARTH = 20, HEIRLOOM = 45, HUSH_NOW = 70, BARROW_KING = 99;
+    /** Custom-data key Exile Legends stamps on a realm heirloom ({@code DelveGoods.HEIRLOOM}). */
+    static final String HEIRLOOM_KEY = "exile_heirloom";
+    static final double HEIRLOOM_REACH = 32;
     static final double WAKE_CHANCE = 1.0 / 3, FRESH_REACH = 16, LIE_REACH = 16;
     static final int ALLY_TICKS = 1200, MAX_MARKS = 12;
     /** On a risen dead fighting for a player: whose. Its glow is its minute; when the glow ends, it lies down. */
@@ -147,6 +153,49 @@ public final class Graves {
     /** A crypt container opened: from 20, the other graves near that still hold goods are marked. */
     static void opened(ServerPlayer p, ServerLevel level, BlockPos from) {
         if (level(p) >= FRESH_EARTH) freshEarth(p, level, from);
+        if (level(p) >= HEIRLOOM) heirlooms(p, level, from);
+    }
+
+    /** Heirloom: shows each lost heirloom lying in a grave or hoard of this tomb within reach; returns how many. */
+    public static int heirlooms(ServerPlayer p, ServerLevel level, BlockPos from) {
+        int n = 0;
+        ChunkPos c = new ChunkPos(from);
+        for (int cx = c.x - 2; cx <= c.x + 2; cx++) {
+            for (int cz = c.z - 2; cz <= c.z + 2; cz++) {
+                if (!level.hasChunk(cx, cz)) continue;
+                for (BlockEntity be : level.getChunk(cx, cz).getBlockEntities().values()) {
+                    BlockPos at = be.getBlockPos();
+                    if (!at.closerThan(from, HEIRLOOM_REACH) || !CrimeActs.inCrypt(level, at)) continue;
+                    ItemStack held = heirloomIn(be);
+                    if (held.isEmpty()) continue;
+                    Cue.show(p, at, held);
+                    if (++n >= MAX_MARKS) return n;
+                }
+            }
+        }
+        return n;
+    }
+
+    /** The realm heirloom a grave or hoard holds, or empty. A find's goods are read as laid, before anyone's take. */
+    static ItemStack heirloomIn(BlockEntity be) {
+        if (be instanceof com.cybersicilian.exile_core.loot.find.FindBlockEntity find) {
+            for (int i = 0; i < com.cybersicilian.exile_core.loot.find.FindBlockEntity.SLOTS; i++) {
+                if (heirloom(find.fixed(i))) return find.fixed(i);
+            }
+            return ItemStack.EMPTY;
+        }
+        if (be instanceof RandomizableContainer r && r.getLootTable() != null) return ItemStack.EMPTY; // not rolled yet
+        if (!(be instanceof Container box)) return ItemStack.EMPTY;
+        for (int i = 0; i < box.getContainerSize(); i++) {
+            if (heirloom(box.getItem(i))) return box.getItem(i);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    static boolean heirloom(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        net.minecraft.world.item.component.CustomData data = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        return data != null && data.contains(HEIRLOOM_KEY);
     }
 
     /** Marks the graves within reach of {@code from} that still hold goods; returns how many. */

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "minecraft:block/chiseled_nether_bricks"
+    },
+    "lit=true": {
+      "model": "minecraft:block/magma_block"
+    }
+  }
+}

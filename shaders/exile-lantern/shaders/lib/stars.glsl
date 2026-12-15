@@ -27,7 +27,8 @@ vec3 starfield(vec3 dir, float visibility) {
     vec2 cell = floor(g);
     vec2 seed = cell + face * 371.0;
     float h = hash12(seed);
-    float threshold = 1.0 - 0.055 * STAR_DENSITY;
+    // Once the stars are home (the Hollow Star fell) the field is three times as thick.
+    float threshold = 1.0 - 0.055 * STAR_DENSITY * (1.0 + 2.0 * exileStarsHome);
     if (h < threshold) return vec3(0.0);
     vec2 pos = hash22(seed) * 0.6 + 0.2;
     float d = length(fract(g) - pos);
@@ -36,6 +37,7 @@ vec3 starfield(vec3 dir, float visibility) {
     // The gaps: low-frequency noise on the sphere, so whole regions are empty.
     float gap = smoothstep(0.38, 0.55, valueNoise3(c * 2.6 + 11.0));
     gap *= smoothstep(0.25, 0.4, valueNoise3(c * 6.0 - 3.0));
+    gap = mix(gap, 1.0, exileStarsHome); // and the Starfall's scars are filled
     float twinkle = 0.75 + 0.25 * sin(frameTimeCounter * (1.5 + 3.0 * hash12(seed + 3.0)) + h * 40.0);
     // Most stars are starglass-warm, a few are platinum-cold. None are Resonance-blue.
     vec3 col = mix(P_STARGLASS, P_PLATINUM, step(0.7, hash12(seed + 11.0)));
@@ -55,7 +57,7 @@ vec3 hollowStar(vec3 dir, vec3 bg, float nightness, out float cover) {
     float ang = acos(clamp(cosA, -1.0, 1.0));
     const float R = 0.028; // angular radius
     cover = 0.0;
-    if (ang > R * 6.0) return bg;
+    if (ang > R * 6.0 || exileStarsHome > 0.5) return bg; // it gave back what it kept: nothing hangs there now
     // tangent frame for the swirl
     vec3 t1 = normalize(cross(hs, abs(hs.z) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0)));
     vec3 t2 = cross(hs, t1);

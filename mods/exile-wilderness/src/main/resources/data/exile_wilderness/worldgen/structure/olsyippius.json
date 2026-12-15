@@ -1,0 +1,13 @@
+{
+  "type": "exile_wilderness:olsyippius",
+  "part": "citadel",
+  "biomes": "#exile_wilderness:has_structure/wonder",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "terrain_adaptation": "none"
+}

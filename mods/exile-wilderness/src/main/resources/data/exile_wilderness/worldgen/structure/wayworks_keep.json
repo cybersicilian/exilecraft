@@ -1,0 +1,15 @@
+{
+  "_comment": "A small walled keep with corner towers. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
+  "type": "exile_wilderness:wayworks_site",
+  "kinds": [
+    "keep"
+  ],
+  "foundation": {
+    "Name": "minecraft:cobblestone"
+  },
+  "loot": "minecraft:chests/pillager_outpost",
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
