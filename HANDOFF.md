@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 11:46 MST, by claude-code: #2550 (card c-4f38ff) closed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 12:37 MST, by claude-code: #3546 closed: :exile-core compiles with the first #3461 run's 57 perks and 16 feats, and PerkVerbsGameTest plays one verb per new class (all pass). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -239,13 +239,17 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 12:37 MST** · claude-code · `h-f2d479` — #3546 closed: :exile-core compiles with the first #3461 run's 57 perks and 16 feats, and PerkVerbsGameTest plays one verb per new class (all pass). **Next:** #3461: next batch of deferred perks/feats that have a host system in code; add a perk_verbs GameTest per class. **Issues:** opened #3554; closed #3546.
+- **2026-12-15 12:14 MST** · claude-code (after codex-mcp-client) · `h-6d141e` — #3445 live Wayworks survey on a dedicated server, fresh normal worlds on seeds 27 and 314, built through the rolling build. **Next:** #3552: old-generator replay, seed 314 reload and client boot with screenshots. **Issues:** opened #3543, #3552; closed #3446.
+- **2026-12-15 11:59 MST** · claude-code · `h-b6d085` — #3449 verified live and closed. **Next:** #3550: give capitals built on fill in open sea a landing at their gates (seed 314 Starwatch). **Issues:** opened #3550, #3551; closed #3449.
 - **2026-12-15 11:46 MST** · claude-code · `h-e198f6` — #2550 (card c-4f38ff) closed. **Next:** Sculpt the grain silo next (#3548). **Issues:** opened #3548, #3549; closed #2550.
 - **2026-12-15 11:37 MST** · claude-code · `h-86633d` — #3459 finished: Escapement tooth_rain and summon reposed (wheel rides up its arbor and lies flat over the hood; the climb's arms spread wide), 303 to 247 self-collision pairs, none in those clips. **Next:** #3547: the Escapement's remaining 247 pairs (13 clips to repose, the UNCLIP_SKIP clips to accept or repose). **Issues:** opened #3547; closed #3459.
 - **2026-12-15 11:32 MST** · claude-code (after codex-mcp-client) · `h-cd5140` — #3439: compiled (Command, Compat, Legends, then buildMods and Tide); Command GameTests 150/162 after pass 7, none failing on sites, the shore ring or the board; the pack server boots clean. **Next:** With the screen unlocked: caffeinate -d ./gradlew :exile-lens:runClient -PlensPack=<staged instance> -PlensPreset=minecraft:normal -PlensTour=town-looks -PlensXmx=8G, then judge lens-town-looks-* (fi…
 - **2026-12-15 11:19 MST** · claude-code · `h-6bd224` — #2550 (card c-4f38ff): the kiln (1-5, mirrored), bloomery (3-8), greenhouse (5/7/9) and curing chamber are sculpted in Blender (17 definitions), replacing their generated cuboids. **Next:** Sculpt the next machine in act order (grain silo, fish weir, Spring House) as a sculpts/ module and take it out of formed_models.MACHINES.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-15 11:09 MST** · claude-code · `h-cb1dbe` — #3461: 57 deferred ladder perks and 16 written feats now have verbs (uncompiled); perks 1253/1617 live (364 deferred), feats 298 deferred. **Next:** #3546: build :exile-core and play-check one verb per new class. **Issues:** opened #3546.
 - **2026-12-15 10:57 MST** · claude-code · `h-37ed50` — #3485's last two lines built and ticked. **Next:** #2375: Ian's build of :exile-core, then a boot: capture a room with a Spatial IO Port, jack in to see it in Cyberspace, swap it back.
+- **2026-12-15 10:16 MST** · claude-code (after codex-mcp-client) · `h-2bb1b6` — #3260 verified: exile-core/commons/frontier compile, SpecialistVerbsTest passes, rockhound GameTests 6/6 (every gem home, kiln route, Specimens). **Next:** #3542: in a pack client, press the Gemcutter's Sell gem with a cut Apotheosis gem (pays 15 copper cracked, doubling per purity) and check the stall shows the ring's gems at the named purity. **Issues:** opened #3542; closed #3260.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
