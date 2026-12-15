@@ -29,18 +29,20 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
 /**
  * Guns as plans on the assembly bench, from data: {@code data/<ns>/exile_tinkers/gun_plans/<gun>.json}.
  *
- * <pre>{@code {"output": "irons_artifice:musket", "act": 1, "fittings": [{"item": "minecraft:flint"}]}}</pre>
+ * <pre>{@code {"output": "irons_artifice:musket", "act": 1, "damage": 1.5, "fittings": [{"item": "minecraft:flint"}]}}</pre>
  *
  * Every gun is a barrel, a lock and a stock ({@link GunBuild#parts()}) plus its fittings (ingredients: a Create part,
  * an air tank, clockwork components), which carry its act: {@code act} is recorded for the ledger and viewers, the
  * fittings' own recipes are the gate. A plan whose output isn't registered (its mod absent) or whose fittings don't
  * parse is skipped. The finished gun carries {@link GunBuild} and is handed to its mod's {@link GunAdapter}.
+ * {@code damage} (1 when absent) is the kind's own factor on its mod's damage, so each gun sits on its act's road
+ * (docs/progression/balance.md; the yardstick reads the same field); the adapters apply it with the parts' scale.
  */
 public final class GunPlans extends SimpleJsonResourceReloadListener implements PlanSource {
     public static final GunPlans INSTANCE = new GunPlans();
 
     /** A gun plan as data. */
-    public record Spec(ResourceLocation id, Item output, int act, List<Ingredient> fittings) {
+    public record Spec(ResourceLocation id, Item output, int act, List<Ingredient> fittings, double damage) {
     }
 
     private volatile List<Spec> specs = List.of();
@@ -51,6 +53,16 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
 
     public List<Spec> specs() {
         return specs;
+    }
+
+    /** The damage factor of this gun kind's plan; 1 for a gun with no plan or a plan that names none. */
+    public double damage(Item gun) {
+        for (Spec spec : specs) {
+            if (spec.output() == gun) {
+                return spec.damage();
+            }
+        }
+        return 1.0;
     }
 
     @Override
@@ -78,7 +90,9 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
             }
             fittings.add(parsed.getOrThrow());
         }
-        return Optional.of(new Spec(id, output.get(), json.has("act") ? json.get("act").getAsInt() : 0, fittings));
+        double damage = json.has("damage") ? Math.max(0.1, Math.min(4.0, json.get("damage").getAsDouble())) : 1.0;
+        return Optional.of(new Spec(id, output.get(), json.has("act") ? json.get("act").getAsInt() : 0, fittings,
+                damage));
     }
 
     @Override

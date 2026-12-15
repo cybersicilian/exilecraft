@@ -29,4 +29,14 @@ class TaxRulesTest {
         assertFalse(TaxRules.offRoad(1000, 1200, 700L), "a post passed them just before the border");
         assertTrue(TaxRules.offRoad(1000, 1200, 300L), "an old pass is spent");
     }
+
+    @Test
+    void aGiftFromTheTownsBooksCountsDoubleAgainstItsToll() {
+        assertEquals(new TaxRules.Gift(0, 40), TaxRules.gift(40, 0), "nothing on the books: the toll stands");
+        assertEquals(new TaxRules.Gift(20, 0), TaxRules.gift(40, 500), "no more is given than covers the toll");
+        assertEquals(new TaxRules.Gift(5, 30), TaxRules.gift(40, 5));
+        assertEquals(new TaxRules.Gift(21, 0), TaxRules.gift(41, 500), "an odd toll rounds the gift up, never the purse");
+        assertEquals(new TaxRules.Gift(0, 0), TaxRules.gift(0, 500));
+        assertEquals(new TaxRules.Gift(0, 40), TaxRules.gift(40, -9));
+    }
 }

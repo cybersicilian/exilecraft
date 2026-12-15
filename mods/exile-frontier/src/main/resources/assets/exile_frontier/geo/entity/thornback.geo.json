@@ -1,0 +1,277 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.thornback",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      7,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        3,
+        -7
+       ],
+       "size": [
+        10,
+        8,
+        14
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      6,
+      -7
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        3,
+        -12
+       ],
+       "size": [
+        6,
+        5,
+        5
+       ],
+       "uv": [
+        0,
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "name": "quills",
+     "pivot": [
+      0,
+      11,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        11,
+        -6
+       ],
+       "size": [
+        1,
+        5,
+        12
+       ],
+       "uv": [
+        22,
+        22
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        11,
+        -6
+       ],
+       "size": [
+        2,
+        6,
+        12
+       ],
+       "uv": [
+        0,
+        39
+       ]
+      },
+      {
+       "origin": [
+        3,
+        11,
+        -6
+       ],
+       "size": [
+        1,
+        5,
+        12
+       ],
+       "uv": [
+        22,
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "name": "quills_stump",
+     "pivot": [
+      0,
+      11,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        11,
+        -5
+       ],
+       "size": [
+        8,
+        1,
+        10
+       ],
+       "uv": [
+        28,
+        39
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_fl",
+     "pivot": [
+      -3,
+      3,
+      -5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        -6
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        0,
+        57
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_fr",
+     "pivot": [
+      3,
+      3,
+      -5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        2,
+        0,
+        -6
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        0,
+        57
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_bl",
+     "pivot": [
+      -3,
+      3,
+      5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        3
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        0,
+        57
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_br",
+     "pivot": [
+      3,
+      3,
+      5
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        2,
+        0,
+        3
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        0,
+        57
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

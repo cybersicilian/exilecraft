@@ -79,6 +79,13 @@ public final class PrismChoirRig {
     /** A bell takes the blow at its own share of the Choir's health and never breaks to blows: only a returned beam
      * silences and shatters one ({@code shatter}). The heart is the Choir's own box. */
     static final float BELL_HIT = 1.0F, HEART_HIT = 1.0F;
+    /**
+     * A bell's share: one no blow reaches before the Choir dies, so only the fight itself breaks it
+     * ({@link BossParts#shatter}), as Kaplan's scripted parts are. At a share of 0 a zone is one that never breaks at
+     * all, and {@code shatter} leaves it be: no bell ever burst, in the Octave or after two returns (the Octave's two
+     * GameTests counted 0 bells gone on every run, 2026-12-15).
+     */
+    private static final float BELL_SHARE = 10.0F;
 
     static final BossParts.Spec PARTS = parts();
 
@@ -87,7 +94,7 @@ public final class PrismChoirRig {
         List<BossParts.Zone> zones = new ArrayList<>();
         for (String bell : BELLS) {
             boxes.add(BossParts.Hitbox.of(bell));
-            zones.add(BossParts.Zone.breaks(bell, BELL_HIT, 0.0F, 0.0F).chips(Blocks.GLASS.defaultBlockState()));
+            zones.add(BossParts.Zone.breaks(bell, BELL_HIT, BELL_SHARE, 0.0F).chips(Blocks.GLASS.defaultBlockState()));
         }
         boxes.add(BossParts.Hitbox.of(HEART));
         zones.add(BossParts.Zone.breaks(HEART, HEART_HIT, 0.0F, 1.0F));

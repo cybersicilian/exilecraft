@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.galerider;
 
+import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
@@ -11,7 +13,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -23,6 +24,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * The Gale-rider's dive (#2702), headless: its own goals are stilled and {@link GaleDive} is driven tick by tick against
  * a survival mock player in the open. In the open, it stalls through its whole tell, then stoops on the marked spot
  * and strikes; under a roof, the same tell ends in a pull-up and nobody is struck.
+ *
+ * <p>The player is Exile Core's ({@link MockPlayers#join}), not vanilla's mock: that one reads as creative whatever
+ * its game mode and, as an unmade character, takes no harm at all, so the stoop "struck nobody". The player stands at
+ * (1, 2, 1), a corner of the barrier cage the runner puts round the 1-block template (walls and a roof, two high): the
+ * floor replaces its lower course and its upper one is opened, or the rider stoops into a barrier.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -87,6 +93,7 @@ public final class GaleRiderGameTest {
             BlockPos centre = helper.absolutePos(new BlockPos(1, 2, 1));
             ChunkHold hold = ChunkHold.around(level, new ChunkPos(centre), 1);
             fill(level, centre, -1, Blocks.STONE);
+            Arena.open(helper, new BlockPos(-1, 2, -1), new BlockPos(1, 2, 1));
             if (roofed) fill(level, centre, 3, Blocks.STONE);
             Vec3 at = Vec3.atBottomCenterOf(centre);
             GaleRiderEntity rider = GaleRiders.GALE_RIDER.get().create(level);
@@ -94,14 +101,13 @@ public final class GaleRiderGameTest {
             rider.moveTo(at.x + 3.0, at.y + HIGH, at.z, 0.0F, 0.0F);
             level.addFreshEntity(rider);
             rider.quietForTest();
-            ServerPlayer prey = helper.makeMockServerPlayerInLevel();
-            prey.setGameMode(GameType.SURVIVAL);
+            ServerPlayer prey = MockPlayers.join(helper, roofed ? "gale_rider_roofed" : "gale_rider_open");
             prey.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
             rider.setTarget(prey);
             AABB around = new AABB(at, at).inflate(32.0);
             TestEnd.then(helper, () -> {
                 level.getEntitiesOfClass(GaleRiderEntity.class, around).forEach(Entity::discard);
-                level.getServer().getPlayerList().remove(prey);
+                MockPlayers.leave(prey);
                 fill(level, centre, -1, Blocks.AIR);
                 fill(level, centre, 3, Blocks.AIR);
                 hold.release();

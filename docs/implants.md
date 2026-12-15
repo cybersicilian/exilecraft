@@ -7,7 +7,17 @@ mechanism and the body; CelesTech's implants (Acts 8-10) keep their own surgery 
 
 - Pure rules: `libs/exile-rules/.../rules/implant` (`ImplantKind`, `ImplantSpec`, `ImplantConfig`, `ImplantLoadout`).
 - Parts reuse `BodyPart`. Kinds: optic = head, core = torso, servo = arms and legs.
-- Each part holds `base_slots` implants (1). The implant frame adds `frame_slots` (1) to every part, once.
+- **The frame on CelesTech's body (#3389).** CelesTech's surgery chair opens one socket per zone at level 1, two at
+  level 2, three at level 3 (`ReglasZona.abiertos`). The fitted frame opens `frame_slots` (1) more in every zone,
+  never past CelesTech's three (`ImplantConfig.sockets`, `CelestechImplants.sockets`): a level-1 chair works two
+  sockets per zone, a level-2 chair three, and at level 3 the frame adds no socket. Only the socket count moves; the
+  chair's level still gates each implant's tier, and CelesTech's energy core, one-implant-per-family and neural-load
+  checks stand. The chair screen draws the extra socket and offers shelf implants for it (the frame flag is synced to
+  the player's own client, `ImplantData.Sync`). Mixins: `celestech.ImplantFrameSocketsMixin` (the rule),
+  `ImplantSurgeryPatientMixin` (names the patient in `OperacionesImplantes.instalar`), and the client's
+  `SurgeryChairSocketsMixin` and `SurgeryChairScreenSocketsMixin`.
+- Each Core adapter part holds `base_slots` implants (1); the frame adds `frame_slots` (1) to every Core adapter part,
+  once. No pack content uses Core adapter implants today (#2969); the slots wait for any other mod's adapter.
 - The fitted frame also adds two slots to the accessory pool (#2968; `Accessories.FRAME_POOL`), never past the pool's
   six (a Mantlefolk body, already at six, gains none). They are pool slots, not a slot kind of their own (Ian's "only
   these" slot list). A transient Curios modifier (`exile_core:pool/implant_frame`, `AccessoryPool.grow`), re-applied
@@ -66,8 +76,8 @@ They keep CelesTech's own recipes at its implant table (Acts 8-10) and its art.
 
 ## Player interface
 
-Use a non-CelesTech adapter implant item or the frame to fit it (the frame is consumed once: two more accessory-pool
-slots per `#2968`, plus an extra per-part adapter slot). The **implant mirror** (`exile_core:implant_mirror`,
+Use a non-CelesTech adapter implant item or the frame to fit it (the frame is consumed once: one more socket in every
+CelesTech zone up to three, two more accessory-pool slots per `#2968`, and an extra per-part adapter slot). The **implant mirror** (`exile_core:implant_mirror`,
 #2967) is a standing mirror whose glass faces whoever places it: your reflection fills the glass the way the player
 model fills its skin (head the top quarter; arms, torso, arms across the middle three eighths; legs below; your right
 side on your right, `rules/implant/MirrorFace`). Use the glass on a part to read what is fitted there — both

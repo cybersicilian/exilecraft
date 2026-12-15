@@ -77,6 +77,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 public final class GreatHunts extends SimpleJsonResourceReloadListener {
     public static final String FOLDER = "exile/hunts";
+    // Before INSTANCE: the constructor hands GSON to the reload listener.
+    private static final Gson GSON = new GsonBuilder().create();
     public static final GreatHunts INSTANCE = new GreatHunts();
     /** Hunt card ids start so, apart from the other cards on the same board. */
     static final String PREFIX = "hunt:";
@@ -93,7 +95,6 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
     /** How long the quarry's place stays on the compass card: twenty minutes. */
     static final long LEAD_TICKS = 20L * 60 * 20;
 
-    private static final Gson GSON = new GsonBuilder().create();
     private static volatile Map<ResourceLocation, Hunt> hunts = Map.of();
 
     /**

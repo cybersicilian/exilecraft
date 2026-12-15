@@ -154,6 +154,7 @@
     "world.BaseHeightCacheMixin",
     "world.ParallelStepsMixin",
     "world.StructureRewriteMixin",
+    "world.TemplateAccess", "world.PaletteAccess",
     "world.TemplateIdMixin",
     "world.StructureVetoMixin",
     "world.StructureVetoCheckMixin",
@@ -187,7 +188,10 @@
     "measure.BucketPartMixin",
     "measure.IngredientPartMixin",
     "world.ServerChunkCacheDistanceAccess",
-    "gametest.GameTestWatchdogMixin"
+    "gametest.GameTestWatchdogMixin",
+    "gametest.GameTestScheduleMixin",
+    "gametest.GameTestDimensionsMixin",
+    "gametest.GameTestMockPlayerMixin"
   ],
   "client": [
     "CoversWorldMixin",

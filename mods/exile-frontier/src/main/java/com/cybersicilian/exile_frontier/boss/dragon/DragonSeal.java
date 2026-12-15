@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -80,13 +81,26 @@ public final class DragonSeal extends LayerFight {
     static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.6F, 0.25F, 0.85F), 1.5F);
     private static final ResourceLocation LOOT = ExileFrontier.id("entities/ender_dragon");
     private static final int[][] WINCH_AT = {{0, -WINCH_OUT}, {WINCH_OUT, 0}, {0, WINCH_OUT}, {-WINCH_OUT, 0}};
+    /** The way from each winch to the portal: the face its crank is on. Its drum's back face is the other. */
+    private static final Direction[] WINCH_IN = {Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST};
+    /** A Create shaft into a drum's back face counts as one cranker at this speed (RPM) or more. */
+    static final float DRIVE_RPM = 128.0F;
+    /** Ticks a drive's clutch stays thrown after a Thrash. */
+    static final int CLUTCH = 100;
 
     enum State { COILED, WAKE, FLY, CRASH, GROUNDED, BREAK_FREE, SKY, PERCH, FLOOD, UNBOUND, LAST }
 
-    /** One Seal winch: where it stands, when it may fire, how long its chain holds and whose hands are on its crank. */
+    /**
+     * One Seal winch: where it stands, when it may fire, how long its chain holds and whose hands are on its crank.
+     * It is 3 by 3 and 3 tall; {@code pos} is the middle of its lowest course.
+     */
     static final class Winch {
         BlockPos pos = BlockPos.ZERO;
+        /** The way to the portal: its crank's face. */
+        Direction inner = Direction.SOUTH;
         long reloadAt, chainUntil, scorchedUntil;
+        /** A Thrash threw its drive's clutch: the shaft counts for nothing until this game time. */
+        long clutchUntil;
         int latches;
         final Map<UUID, Long> hands = new HashMap<>();
 
@@ -94,8 +108,20 @@ public final class DragonSeal extends LayerFight {
             return chainUntil > now;
         }
 
+        /** Over its launcher, where the harpoon leaves and the chain runs from. */
         Vec3 top() {
-            return new Vec3(pos.getX() + 0.5, pos.getY() + 1.6, pos.getZ() + 0.5);
+            return new Vec3(pos.getX() + 0.5, pos.getY() + 3.6, pos.getZ() + 0.5);
+        }
+
+        /** Whether {@code p} is one of its 27 blocks. */
+        boolean holds(BlockPos p) {
+            int dy = p.getY() - pos.getY();
+            return Math.abs(p.getX() - pos.getX()) <= 1 && Math.abs(p.getZ() - pos.getZ()) <= 1 && dy >= 0 && dy <= 2;
+        }
+
+        /** Where a shaft stands to turn its drum: against the middle of its back face. */
+        BlockPos shaft() {
+            return pos.above().relative(inner.getOpposite(), 2);
         }
     }
 
@@ -157,7 +183,7 @@ public final class DragonSeal extends LayerFight {
     public static @Nullable DragonSeal ofWinch(ServerLevel level, BlockPos pos) {
         for (LayerFight fight : LayerFights.of(level).all()) {
             if (!(fight instanceof DragonSeal seal)) continue;
-            for (Winch w : seal.winches) if (w.pos.equals(pos)) return seal;
+            for (Winch w : seal.winches) if (w.holds(pos)) return seal;
         }
         return null;
     }
@@ -362,19 +388,28 @@ public final class DragonSeal extends LayerFight {
         }
     }
 
-    /** Stands winch {@code i} on the ground 38 blocks out, on a 3×3 foot where the island falls short. */
+    /**
+     * Stands winch {@code i} on the ground 38 blocks out, on a 3×3 foot where the island falls short: 3 by 3 and 3
+     * tall, its crank toward the portal, its drum through to the back face, its launcher on top.
+     */
     private void standWinch(ServerLevel level, int i) {
         int x = centre.getX() + WINCH_AT[i][0], z = centre.getZ() + WINCH_AT[i][1];
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        if (top > level.getMinBuildHeight() && level.getBlockState(new BlockPos(x, top - 1, z)).is(DragonRegistry.SEAL_WINCH.get())) top--;
+        // A winch that stands already (one block from before, or three courses) is stood again where it is.
+        for (int k = 0; k < 3 && top > level.getMinBuildHeight()
+                && level.getBlockState(new BlockPos(x, top - 1, z)).is(DragonRegistry.SEAL_WINCH.get()); k++) top--;
         if (top <= level.getMinBuildHeight() + 1) top = centre.getY();
         BlockPos at = new BlockPos(x, top, z);
         for (BlockPos foot : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, -1, 1))) {
             if (level.getBlockState(foot).canBeReplaced()) level.setBlock(foot, Blocks.OBSIDIAN.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
-        level.setBlock(at, DragonRegistry.SEAL_WINCH.get().defaultBlockState(), Block.UPDATE_ALL);
         Winch w = winches[i];
         w.pos = at;
+        w.inner = WINCH_IN[i];
+        w.clutchUntil = 0;
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-1, 0, -1), at.offset(1, 2, 1))) {
+            level.setBlock(p, DragonRegistry.SEAL_WINCH.get().defaultBlockState().setValue(SealWinchBlock.PART, part(w, p)), Block.UPDATE_ALL);
+        }
         w.reloadAt = 0;
         w.chainUntil = 0;
         w.scorchedUntil = 0;
@@ -469,7 +504,36 @@ public final class DragonSeal extends LayerFight {
         return dx * dx + dz * dz;
     }
 
-    /** The hands on latched cranks this tick: two a winch at most, each held within the last eight ticks. */
+    /** What the block at {@code p} of winch {@code w} is: the launcher on top, the crank inside, the drum through to the back. */
+    static SealWinchBlock.Part part(Winch w, BlockPos p) {
+        int dx = p.getX() - w.pos.getX(), dy = p.getY() - w.pos.getY(), dz = p.getZ() - w.pos.getZ();
+        if (dx == 0 && dz == 0) return dy == 2 ? SealWinchBlock.Part.LAUNCHER : dy == 1 ? SealWinchBlock.Part.DRUM : SealWinchBlock.Part.FRAME;
+        if (dy != 1) return SealWinchBlock.Part.FRAME;
+        if (dx == w.inner.getStepX() && dz == w.inner.getStepZ()) return SealWinchBlock.Part.CRANK;
+        if (dx == -w.inner.getStepX() && dz == -w.inner.getStepZ()) return SealWinchBlock.Part.DRUM;
+        return SealWinchBlock.Part.FRAME;
+    }
+
+    /**
+     * Whether a Create shaft turns winch {@code w}'s drum now (docs/bosses/11-ender-dragon.md § The haul, Create
+     * drive): a block against the middle of its back face, its axis into the face, turning at {@link #DRIVE_RPM} or
+     * more, with its clutch not thrown by a Thrash. Read through Exile Core's {@code KineticSpeed}, so Frontier names
+     * no Create class; without Create nothing turns.
+     */
+    boolean driven(ServerLevel level, Winch w, long now) {
+        if (now < w.clutchUntil) return false;
+        BlockPos shaft = w.shaft();
+        if (!level.isLoaded(shaft)) return false;
+        net.minecraft.world.level.block.state.BlockState state = level.getBlockState(shaft);
+        var axis = net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS;
+        if (!state.hasProperty(axis) || state.getValue(axis) != w.inner.getAxis()) return false;
+        return com.cybersicilian.exile_core.compat.KineticSpeed.at(level, shaft) >= DRIVE_RPM;
+    }
+
+    /**
+     * The hands on latched cranks this tick: two a winch at most, each held within the last eight ticks; a turning
+     * shaft is one of the two ({@link Haul#hands}).
+     */
     private int hands(ServerLevel level, long now) {
         int hands = 0;
         for (Winch w : winches) {
@@ -482,7 +546,7 @@ public final class DragonSeal extends LayerFight {
                 if (now - e.getValue() > 8 || !(who instanceof Player p) || !p.isAlive() || p.distanceToSqr(w.top()) > 36.0) it.remove();
                 else here++;
             }
-            hands += Math.min(2, here);
+            hands += Haul.hands(here, driven(level, w, now));
         }
         return hands;
     }
@@ -513,16 +577,6 @@ public final class DragonSeal extends LayerFight {
         haul.drop();
         BossSound.play(level, dragon.position(), "boss.dragon.haul_down", 6.0F, 1.0F);
         go(State.CRASH);
-    }
-
-    static boolean inLane(GroundLane lane, Vec3 at) {
-        Vec3 along = lane.to().subtract(lane.from());
-        double len = along.length();
-        if (len < 1.0E-3) return false;
-        Vec3 d = along.scale(1.0 / len);
-        Vec3 rel = at.subtract(lane.from());
-        double t = rel.x * d.x + rel.z * d.z;
-        return t >= 0 && t <= len && Math.abs(rel.x * d.z - rel.z * d.x) <= lane.halfWidth();
     }
 
     void shove(ServerPlayer player, Vec3 from, double strength, long now) {
@@ -580,7 +634,7 @@ public final class DragonSeal extends LayerFight {
         Winch winch = null;
         int index = -1;
         for (int i = 0; i < 4; i++) {
-            if (winches[i].pos.equals(pos)) {
+            if (winches[i].holds(pos)) {
                 winch = winches[i];
                 index = i;
             }
@@ -910,6 +964,7 @@ public final class DragonSeal extends LayerFight {
             one.putLong("Chain", w.chainUntil);
             one.putLong("Scorched", w.scorchedUntil);
             one.putInt("Latches", w.latches);
+            one.putLong("Clutch", w.clutchUntil);
             list.add(one);
         }
         tag.put("Winches", list);
@@ -954,6 +1009,8 @@ public final class DragonSeal extends LayerFight {
             w.chainUntil = one.getLong("Chain");
             w.scorchedUntil = one.getLong("Scorched");
             w.latches = one.getInt("Latches");
+            w.clutchUntil = one.getLong("Clutch");
+            w.inner = WINCH_IN[i];
         }
         for (Tag t : tag.getList("Toppled", Tag.TAG_COMPOUND)) {
             CompoundTag one = (CompoundTag) t;

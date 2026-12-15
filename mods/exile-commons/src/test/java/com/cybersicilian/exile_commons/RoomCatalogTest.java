@@ -42,7 +42,7 @@ class RoomCatalogTest {
         try (var in = RoomCatalogTest.class.getResourceAsStream("/assets/exile_commons/lang/en_us.json")) {
             lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         }
-        assertEquals(57, RoomCatalog.types().size());
+        assertEquals(59, RoomCatalog.types().size());   // 57, the Hunting Lodge (#1818) and the Quay House (#3504)
         RoomSummary empty = room(Map.of(), Set.of());
         Set<String> names = new HashSet<>();
         for (RoomType t : RoomCatalog.types()) {

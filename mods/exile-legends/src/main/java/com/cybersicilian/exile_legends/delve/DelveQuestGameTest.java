@@ -47,6 +47,14 @@ public final class DelveQuestGameTest {
             return;
         }
         ServerPlayer player = FakePlayerFactory.get(interior, new GameProfile(UUID.randomUUID(), "exile_test_2391"));
+        // The GameTest server keeps its world between runs (#1022), and a quest is saved with it: from the second run
+        // on, start() handed back the first run's quest, its road already taken, and "rest road completes" failed
+        // (reruns of 2026-12-14). The two sites start with no quest, and leave none behind.
+        DelveQuestData quests = DelveQuestData.get(interior.getServer());
+        Runnable forget = () -> {
+            if (quests.all().removeIf(q -> q.site == SITE_REST || q.site == SITE_PLUNDER)) quests.markChanged();
+        };
+        forget.run();
 
         // Road 1: lay the dead to rest -> DEAD_LAID
         DelvePlanned restPlan = crypt(SITE_REST);
@@ -60,7 +68,8 @@ public final class DelveQuestGameTest {
         DelveQuests.stepRoom(interior, player, qRest, 1);
         DelveQuests.stepRoom(interior, player, qRest, 2);
         h.assertTrue(qRest.thresholdSeen() && qRest.storySeen() && qRest.burialSeen(), "all three room beats played");
-        h.assertTrue(DelveQuests.layToRest(interior, player, SITE_REST), "rest road completes");
+        h.assertTrue(DelveQuests.layToRest(interior, player, SITE_REST), "rest road completes (the quest on the books "
+                + quests.of(SITE_REST).map(q -> "is this one " + (q == qRest) + ", its road " + q.road()).orElse("is missing") + ")");
         h.assertTrue(qRest.road() == Road.REST && qRest.deed().equals(Optional.of(Deed.Kind.DEAD_LAID)),
                 "rest road records DEAD_LAID");
 
@@ -74,6 +83,7 @@ public final class DelveQuestGameTest {
         h.assertTrue(DelveQuests.plunder(interior, player, SITE_PLUNDER), "plunder road completes");
         h.assertTrue(qPlunder.road() == Road.PLUNDER && qPlunder.deed().equals(Optional.of(Deed.Kind.SITE_PLUNDERED)),
                 "plunder road records SITE_PLUNDERED");
+        forget.run();
         h.succeed();
     }
 

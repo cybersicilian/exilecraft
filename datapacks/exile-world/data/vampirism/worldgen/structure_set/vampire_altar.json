@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 214.0 attempts on the ball at spacing 32: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "vampirism:vampire_altar",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 573190874,
+    "spacing": 45,
+    "separation": 21,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:Vampirism-1.21-1.10.13.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 573190874,
+      "separation": 15,
+      "spacing": 32
+    }
+  }
+}

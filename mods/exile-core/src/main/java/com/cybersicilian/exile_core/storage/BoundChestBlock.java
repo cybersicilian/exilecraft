@@ -56,4 +56,13 @@ public final class BoundChestBlock extends GradedBoxBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+
+    /**
+     * No mob paths through it, as through no vanilla chest. Its shape is not a full block, which the default reads as
+     * open ground, and the walker takes a cell's floor from the block under it: a path ran straight through the chest
+     * at floor height, so a mob walked into its 13-pixel side (higher than a step) and never jumped or went round.
+     * A raiding thief bound for the crate beyond it stood against it for good (Legends' aThiefPassesABoundChestBy).
+     */
+    @Override
+    protected boolean isPathfindable(BlockState state, net.minecraft.world.level.pathfinder.PathComputationType type) { return false; }
 }

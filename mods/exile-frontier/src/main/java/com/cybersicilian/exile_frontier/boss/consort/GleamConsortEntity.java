@@ -295,6 +295,27 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
         return super.hurt(source, amount);
     }
 
+    /** The tick its rim last rose or kept its rules on, so the reveal's last tick doesn't count twice. */
+    private int rimTick = -1;
+
+    /**
+     * The rim rises as it does, out of the bed, and keeps the arena's rules through its reveal. The reveal holds it
+     * ({@link #isImmobile}: no AI step runs), so while it lasts the rim is kept from here; counted only in {@link
+     * #customServerAiStep}, the rim stood a reveal's length late and nobody falling in that time was caught.
+     */
+    @Override
+    public void aiStep() {
+        if (level() instanceof ServerLevel level && isAlive() && revealing() && !pair.twin()) tickRim(level);
+        super.aiStep();
+    }
+
+    private void tickRim(ServerLevel level) {
+        if (rimTick == tickCount) return;
+        rimTick = tickCount;
+        if (!rim.up()) rim.raise(level);
+        rim.tick(level);
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -303,8 +324,7 @@ public class GleamConsortEntity extends PartedBoss implements GeoEntity {
             tickTwin(level);
             return;
         }
-        if (!rim.up()) rim.raise(level); // the rim rises as it does, out of the bed
-        rim.tick(level);
+        tickRim(level);
         if (revealing()) return;
         tickFlight();
         swallow.tick(level);

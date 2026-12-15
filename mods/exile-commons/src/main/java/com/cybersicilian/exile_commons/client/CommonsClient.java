@@ -25,6 +25,7 @@ public final class CommonsClient {
         event.registerEntityRenderer(CommonsRegistries.TOWNSPERSON.get(), FolkRenderer::of);
         event.registerEntityRenderer(net.minecraft.world.entity.EntityType.ZOMBIE_VILLAGER, ZombieFolkRenderer::new);
         event.registerEntityRenderer(CommonsRegistries.COIN_SHOT.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        VampirismFolkRenderer.register(event);   // its vampires and hunters as folk, when it is loaded (#3059)
     }
 
     // The town blocks' moving parts (#1838; models by tools/textures/working_blocks.py), hinges in texels facing north.

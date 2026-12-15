@@ -128,6 +128,9 @@ def affix(apoth, affix_id, rarity):
     return None if not v else (v["min"] + v["max"]) / 2
 
 
+GUN_REF_ATTACK = 2.0  # libs/exile-rules gunsmithing/GunStats.REF_ATTACK
+
+
 def picks(by_act, act):
     """The usual pick in force at an act: the entry for the latest act at or before it."""
     keys = [int(k) for k in by_act if not k.startswith("_") and int(k) <= act]
@@ -181,6 +184,12 @@ def ranged(act, stats, open_ids, cfg, apoth, tinkers_jar, bonus, level):
         if not bow or hit / seconds > bow["dps"]:
             bow = {"limb": mid, "hit": round(hit, 2), "seconds": round(seconds, 2), "dps": round(hit / seconds, 2)}
     gun = None
+    # A built gun's damage follows its barrel's head attack against iron's (libs/exile-rules GunStats: REF_ATTACK 2.0,
+    # clamped to 0.5-2), so the act's best head is its usual barrel; a Plain grade adds nothing. A plan's "damage" is
+    # the gun kind's own factor (Exile Tinkers GunPlans), which sets where the kind sits on its act's road.
+    attack, barrel = max([(stats[m]["head"].get("melee_attack", 0.0), m) for m in open_ids if "head" in stats[m]]
+                         or [(GUN_REF_ATTACK, None)])
+    bore = min(2.0, max(0.5, (1 + attack) / (1 + GUN_REF_ATTACK)))
     plans = glob.glob(os.path.join(TINKERS, "exile_tinkers/exile_tinkers/gun_plans/*.json"))
     for p in sorted(plans):
         plan = json.load(open(p, encoding="utf-8"))
@@ -188,9 +197,10 @@ def ranged(act, stats, open_ids, cfg, apoth, tinkers_jar, bonus, level):
         if plan["act"] > act or not g:
             continue
         cycle = g["magazine"] * g["fire_delay_ticks"] + g["reload_ticks"]
-        dps = g["magazine"] * g["damage"] / cycle * 20 * (1 + bonus("gunnery", "gunnery.damage", level))
+        dps = g["magazine"] * g["damage"] / cycle * 20 * (1 + bonus("gunnery", "gunnery.damage", level)) * bore * plan.get("damage", 1.0)
         if not gun or dps > gun["dps"]:
-            gun = {"gun": plan["output"], "dps": round(dps, 2)}
+            gun = {"gun": plan["output"], "dps": round(dps, 2), "barrel": barrel, "barrel_scale": round(bore, 3),
+                   "plan_factor": plan.get("damage", 1.0)}
     unread = sorted(p for p in (json.load(open(x, encoding="utf-8"))["output"] for x in plans) if p not in o["guns"])
     best = max([x["dps"] for x in (bow, gun) if x] or [0.0])
     return {"bow": bow, "gun": gun, "power": power, "affix": round(elven, 3) if elven else None, "dps": round(best, 2),

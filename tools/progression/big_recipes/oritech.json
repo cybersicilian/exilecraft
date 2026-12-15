@@ -224,7 +224,7 @@
     " G "
    ],
    "key": {
-    "f": "#c:ingots/duratium",
+    "f": "#c:ingots/steel",
     "s": "oritech:overcharged_crystal",
     "m": "oritech:motor",
     "c": "oritech:heisenberg_compensator",
@@ -232,9 +232,9 @@
     "W": "oritech:magnetic_coil",
     "o": "#c:ingots/osmium",
     "D": "#c:plates/steel",
-    "G": "#c:gems/diamond"
+    "G": "superbwarfare:cemented_carbide_ingot"
    },
-   "why": "A tall drill string: steel stem (steel's role: drill heads) turning on an osmium pivot that never wears (osmium's role, #1507), diamond bit (diamond's role: quarry bits) (3x6, Act 8)."
+   "why": "A tall drill string in a steel derrick (duratium is late machine frames only, and was only its gate): steel stem turning on an osmium pivot that never wears (osmium's role, #1507), ending in a tungsten carbide bit (tungsten's role: every bit that bites rock; Ian 2026-12-13, #1386) (3x6, Act 9)."
   },
   {
    "item": "oritech:particle_collector_block",

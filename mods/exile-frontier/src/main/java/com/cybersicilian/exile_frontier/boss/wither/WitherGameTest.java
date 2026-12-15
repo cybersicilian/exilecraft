@@ -138,4 +138,41 @@ public final class WitherGameTest {
             helper.succeed();
         });
     }
+
+    /** A wipe returns the Wither to the dais (Ian, 2026-12-13, #2293): whole, asleep, out of reach, its fight kept. */
+    @GameTest(template = "empty", timeoutTicks = 60, batch = "wither")
+    public static void aWipeReturnsTheWitherToTheDais(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos dais = helper.absolutePos(new BlockPos(1, 2, 1));
+        level.setBlockAndUpdate(dais, WitherRegistry.TITHE_DAIS.get().defaultBlockState());
+        WitherBoss wither = EntityType.WITHER.create(level);
+        wither.moveTo(dais.getX() + 0.5, dais.getY() + 1.55, dais.getZ() + 0.5, 0.0F, 0.0F);
+        wither.makeInvulnerable();
+        level.addFreshEntity(wither);
+        WitherTithe fight = LayerFights.of(wither, WitherTithe.class);
+        helper.assertTrue(fight != null, "no fight was laid over a Wither that woke on a dais");
+        BlockPos put = dais.offset(2, 0, 0);
+        level.setBlockAndUpdate(put, Blocks.COBBLESTONE.defaultBlockState());
+        fight.placed(level, put, null);
+        helper.runAtTickTime(10, () -> {
+            wither.setInvulnerableTicks(0);
+            wither.setHealth(wither.getMaxHealth() * 0.4F);
+            wither.setPos(wither.getX() + 6.0, wither.getY() + 5.0, wither.getZ());
+            fight.emptied(level, wither);
+            helper.assertTrue(fight.state == WitherTithe.State.RESTING, "a wipe did not put it to rest");
+            helper.assertTrue(wither.isAlive() && !wither.isRemoved(), "a wipe discarded the Wither: the skulls were lost");
+            helper.assertTrue(LayerFights.of(wither, WitherTithe.class) == fight, "a wipe ended its fight");
+            helper.assertTrue(wither.getHealth() == wither.getMaxHealth(), "it did not heal on the dais");
+            helper.assertTrue(wither.position().distanceTo(fight.restAt()) < 0.01, "it is not back over the dais");
+            helper.assertTrue(fight.phase() == 1, "it kept its phase through a wipe");
+            helper.assertTrue(!level.getBlockState(put).is(Blocks.COBBLESTONE), "a wipe left a placed block in the court");
+            helper.assertTrue(fight.bossHurt(level, wither, level.damageSources().generic(), 10.0F) == 0.0F, "it could be hurt asleep on the dais");
+            fight.emptied(level, wither); // a second empty spell changes nothing
+            helper.assertTrue(fight.state == WitherTithe.State.RESTING && wither.isAlive(), "a second empty spell disturbed it");
+            LayerFights.of(level).end(level, fight.boss);
+            wither.discard();
+            level.setBlockAndUpdate(dais, Blocks.AIR.defaultBlockState());
+            helper.succeed();
+        });
+    }
 }

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,pan=empty": {
+      "model": "exile_frontier:block/weighing_altar"
+    },
+    "facing=north,pan=heart": {
+      "model": "exile_frontier:block/weighing_altar_heart"
+    },
+    "facing=north,pan=sunk": {
+      "model": "exile_frontier:block/weighing_altar_sunk"
+    },
+    "facing=east,pan=empty": {
+      "model": "exile_frontier:block/weighing_altar",
+      "y": 90
+    },
+    "facing=east,pan=heart": {
+      "model": "exile_frontier:block/weighing_altar_heart",
+      "y": 90
+    },
+    "facing=east,pan=sunk": {
+      "model": "exile_frontier:block/weighing_altar_sunk",
+      "y": 90
+    },
+    "facing=south,pan=empty": {
+      "model": "exile_frontier:block/weighing_altar",
+      "y": 180
+    },
+    "facing=south,pan=heart": {
+      "model": "exile_frontier:block/weighing_altar_heart",
+      "y": 180
+    },
+    "facing=south,pan=sunk": {
+      "model": "exile_frontier:block/weighing_altar_sunk",
+      "y": 180
+    },
+    "facing=west,pan=empty": {
+      "model": "exile_frontier:block/weighing_altar",
+      "y": 270
+    },
+    "facing=west,pan=heart": {
+      "model": "exile_frontier:block/weighing_altar_heart",
+      "y": 270
+    },
+    "facing=west,pan=sunk": {
+      "model": "exile_frontier:block/weighing_altar_sunk",
+      "y": 270
+    }
+  }
+}

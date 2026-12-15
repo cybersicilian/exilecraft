@@ -283,7 +283,17 @@ public final class Drainage {
                 check.setPriority(Thread.MIN_PRIORITY);
                 check.start(); // a log line only: the plan doesn't wait on it
             }
-            Channel channel = new Channel(plan, seed, land::surfaceNear);
+            // A reach samples the same column at several elevations. Share flat and 2-D
+            // reads as the grid pass does. Keep probes owned by this plan, not by long-lived
+            // worker threads, and retain the old point sampler for existing worlds.
+            com.cybersicilian.exile_wilderness.geo.drainage.Ground ground = land::surfaceNear;
+            if (com.cybersicilian.exile_core.world.gen.GradedSites.terraces(generator)) {
+                java.util.concurrent.ConcurrentMap<Thread, LandSurface> probes =
+                        new com.google.common.collect.MapMaker().weakKeys().makeMap();
+                ground = (x,z,guess) -> probes.computeIfAbsent(Thread.currentThread(),
+                        t -> land.forThread()).surfaceNear(x,z,guess);
+            }
+            Channel channel = new Channel(plan, seed, ground);
             Watercourses courses = Watercourses.of(channel, config.riverArea());
             ExileWilderness.LOGGER.info("Drainage: {} of the plan's {} lakes carve deep enough to be named.",
                     courses.lakeCount(), s.lakes());

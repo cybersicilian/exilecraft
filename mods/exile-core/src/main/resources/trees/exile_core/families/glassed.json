@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "exile_frontier",
+  "common_species": "exile_core:glassed",
+  "common_leaves": "dynamictrees:bare",
+  "primitive_log": "exile_frontier:sour_shardglass",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Glassed Tree"
+  },
+  "generate_stripped_branch": false
+}

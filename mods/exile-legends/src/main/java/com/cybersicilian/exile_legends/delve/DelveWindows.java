@@ -34,7 +34,9 @@ import net.minecraft.world.phys.Vec3;
 final class DelveWindows {
     static final String TAG = "exile_legends:delve_door";
     /** Ticks between looks; how near (blocks, flat) a player must be for the window to open; the arch's offset. */
-    private static final int EVERY = 40, NEAR = 32, AHEAD = 3;
+    private static final int EVERY = 40, NEAR = 32;
+    /** How far north of the hatch the doorway stands. */
+    static final int AHEAD = 3;
     /** Sites whose window is open this session (Exile Portals keeps the window itself with the world). */
     private static final Set<Integer> OPEN = new HashSet<>();
 
@@ -82,6 +84,7 @@ final class DelveWindows {
         DelvePalette palette = DelvePalette.of(p.delve().shell(), p.delve().style());
         BlockPos door = data.door(p.site()).orElseGet(() -> {
             BlockPos at = arch(overworld, mouth, palette);
+            DelveShells.raise(overworld, at, p, palette);   // the shell round it, once (#2344)
             data.door(p.site(), at);
             return at;
         });

@@ -15,6 +15,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -65,6 +66,8 @@ public abstract class KeeperFight extends LayerFight {
         if (scale != null) scale.setBaseValue(fight.scale());
         mob.setPersistenceRequired();
         mob.setNoAi(true);
+        // Ian, 2026-12-13 (#734): the four are the Hands ("Hand of Winds"); the jar's tag and our kinds still say keeper.
+        mob.setCustomName(Component.translatable("entity.exile_frontier.hand." + fight.kind()));
         LayerFights.of(level).begin(fight);
         return fight;
     }

@@ -167,6 +167,24 @@ fn vacant(x: &mut Ctx, h: &Holding, d: Option<&Person>, done: &mut Done) {
 
 /// A reeve's family takes a masterless seat.
 fn escheat(x: &mut Ctx, h: &Holding, seat: LandId, dissolved: &BTreeSet<HoldingId>) -> Cause {
+    let subject = h.id.l();
+    let id = raise(x, h, seat);
+    let head = x.head(sal(40, h.rank), seat, &[], &[id.l(), subject]);
+    let what = Event::HoldingChangedHands {
+        holding: h.id,
+        holder: Some(id),
+        liege: h.liege.filter(|l| !dissolved.contains(l)),
+        opinion: h.opinion,
+        rate: h.tithe_rate_permille,
+        legitimacy: 40,
+        why: Why::Escheat,
+    };
+    x.emit(head, what)
+}
+
+/// A reeve's family is raised to a house for the barony `h`: the founder, a spouse and a child, so the house does not
+/// end with its founder (#1562). The caller hands the barony over.
+pub(super) fn raise(x: &mut Ctx, h: &Holding, seat: LandId) -> PersonId {
     let ix = x.ix;
     let subject = h.id.l();
     let cu = ix.culture(&h.culture);
@@ -183,6 +201,8 @@ fn escheat(x: &mut Ctx, h: &Holding, seat: LandId, dissolved: &BTreeSet<HoldingI
     };
     let sex = if x.roll(subject, 5) < 0.5 { Sex::Female } else { Sex::Male };
     let id = PersonId::new(x.new_id());
+    let sid = PersonId::new(x.new_id());
+    let cid = PersonId::new(x.new_id());
     let (given, _) = x.name(cu, house.id, id.l(), &[]);
     let founder = Person {
         id,
@@ -194,24 +214,53 @@ fn escheat(x: &mut Ctx, h: &Holding, seat: LandId, dissolved: &BTreeSet<HoldingI
         sex,
         mother: None,
         father: None,
-        spouse: None,
+        spouse: Some(sid),
         traits: BTreeSet::from([vitals::rolled(x, cu, subject)]),
         deeds: vec![],
         epithet_key: None,
     };
-    let head = x.head(40, seat, &[], &[house.id.l(), id.l()]);
-    x.emit(head, Event::HouseRaised { house, founder });
-    let head = x.head(sal(40, h.rank), seat, &[], &[id.l(), subject]);
-    let what = Event::HoldingChangedHands {
-        holding: h.id,
-        holder: Some(id),
-        liege: h.liege.filter(|l| !dissolved.contains(l)),
-        opinion: h.opinion,
-        rate: h.tithe_rate_permille,
-        legitimacy: 40,
-        why: Why::Escheat,
+    let wife = sex == Sex::Male;
+    let (given, _) = x.name(cu, house.id, sid.l(), &[]);
+    let spouse = Person {
+        id: sid,
+        house: house.id,
+        given,
+        ordinal: 1,
+        born_turn: x.turn - x.t.adult_turns - x.pick(sid.l(), 6, 40) as i32,
+        died_turn: 0,
+        sex: if wife { Sex::Female } else { Sex::Male },
+        mother: None,
+        father: None,
+        spouse: Some(id),
+        traits: BTreeSet::from([vitals::rolled(x, cu, sid.l())]),
+        deeds: vec![],
+        epithet_key: None,
     };
-    x.emit(head, what)
+    let (mother, father) = if wife { (sid, id) } else { (id, sid) };
+    let (given, _) = x.name(cu, house.id, cid.l(), &[]);
+    let child = Person {
+        id: cid,
+        house: house.id,
+        given,
+        ordinal: 1,
+        born_turn: x.turn - 4 - x.pick(cid.l(), 6, 40) as i32,
+        died_turn: 0,
+        sex: if x.roll(cid.l(), 5) < 0.5 { Sex::Female } else { Sex::Male },
+        mother: Some(mother),
+        father: Some(father),
+        spouse: None,
+        traits: BTreeSet::from([vitals::rolled(x, cu, cid.l())]),
+        deeds: vec![],
+        epithet_key: None,
+    };
+    let house_id = house.id;
+    let head = x.head(40, seat, &[], &[house_id.l(), id.l()]);
+    x.emit(head, Event::HouseRaised { house, founder });
+    let head = x.head(5, seat, &[], &[sid.l(), house_id.l()]);
+    x.emit(head, Event::PersonBorn { person: spouse });
+    let head = x.head(5, seat, &[], &[cid.l(), mother.l(), father.l()]);
+    x.emit(head, Event::PersonBorn { person: child });
+    id
 }
 
 /// The houses raised so far this step, with their founders.

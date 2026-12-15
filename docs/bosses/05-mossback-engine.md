@@ -350,6 +350,62 @@ with a shower of sparks and a squeal (`brake`). It uncurls facing the nearest pl
 rear. Each pier is good for one flip in Hollow, so the group has to spread its leads and use the toppled plates.
 Hollow also seals the arches with vine walls.
 
+## Starborn: the Engine returned (after the Seal)
+
+Tempered reruns ([#3380](https://github.com/cybersicilian/exilecraft/issues/3380);
+[mobs for scaling](../inspiration/2026-12-06-mobs-for-scaling.md) § P10). Ian, 2026-12-14: the Mossback Engine is the
+first boss to return, there is one shared Starborn Plate, and the returned form comes only after the Seal is broken.
+Ian, 2026-12-14 again ([#3509](https://github.com/cybersicilian/exilecraft/issues/3509)): the plate is also Tinkers
+plating, the Recurrence's Mossback rung is the Starborn form, and after the Seal the shrine always wakes the Starborn
+form (no choice at the crank). **Status:** written 2026-12-14 and 2026-12-15, not compiled, not seen in a game.
+
+**When.** Once the Seal is broken (Act 8, `killed/minecraft:ender_dragon`) and the world has beaten the Engine
+(`boss/mossback_engine`), the heart plinth wakes it **Starborn**: the gear line carries starlight while the crank
+turns, the bar reads "The Starborn Mossback Engine", and motes of starlight lift off its seams all fight. Until both
+hold, the plinth wakes the Engine you know. From then on the shrine wakes the Starborn form every time (Ian,
+2026-12-14: there is no choice at the crank; the first form is called only by `/exile boss mossback_engine`). Its first
+Starborn kill sets `boss/mossback_engine/starborn`.
+
+**In the Recurrence.** The Mossback rung is the Starborn form (Ian, 2026-12-14; `Recurrence.returned`,
+`Tempered.recurs`): same piers, with the Lodestar. The Recurrence does not ask the world's flags, so an operator's
+early run meets the same rung. Like every rung it drops nothing, Starborn Plates included: the Recurrence pays once,
+at its end, and a run that could be seeded for plates would be a second farm.
+
+**What changes.** Nothing is a bigger number of its own. Its level moves from Act 3's band to the same place in Act
+8's (the band-up Starborn mobs already take, `Tempered.level`), so Exile Core's level gap weighs the fight against an
+Act 8 character. Phases, attacks, legs, finisher, loot table and Resonance modes are the Engine's. Two things are new:
+
+| New | What it is |
+| --- | --- |
+| **The Lodestar** (its one new move, every phase, every 20 s, first at 8 s) | Its heart lifts clear of the shell. For 30 ticks two rings of starlight show on the floor: how far the heart sees (16 blocks) and where its flare will land (5). Then for 60 ticks it **draws in every player it can see**, a thread of light from each to the heart, at a walk's pace; running only slows it. When the draw ends the heart flares on everyone within 5 blocks (the burrow's blow) and throws them out. **Answer: put a pier between you and the heart.** A player the heart cannot see is not drawn at all, so the piers you lead its burrow into are now also your cover, and a pier broken to rubble is cover lost. It needs no legs, so an Engine on its belly still does it. It stands still and can be struck throughout |
+| **Starborn Plates** | Each part broken off the returned form (a leg; the shell if it ever breaks) drops one Starborn Plate where it broke, once a part: a leg that regrows after a reset pays nothing the second time. **A part then rests for a day of world time** (24000 ticks; a bed does not shorten it), and the rest is kept with the world, not the body: leave the shrine to reset, crank it again, and the new Engine's same leg pays nothing until the day is out (`Tempered.rested`, `Tempering.Rests`; [#3509](https://github.com/cybersicilian/exilecraft/issues/3509)). So a day's fighting pays six plates at most, one a leg. The form you first beat drops none, and a boss the Recurrence called drops nothing, as ever |
+
+**Starborn Plate** (`exile_frontier:starborn_plate`) is the one part every returned boss will share. It is star matter
+(`#exile_frontier:star_matter`): one wakes a charger on the Stellar Cannon's crown, as CelesTech's star matter does.
+It is also armour plating (Ian, 2026-12-14): Exile Tinkers' **Starborn** material (`exile_tinkers:starborn`, tier 4,
+dropped only, like the other boss materials) makes the four armour platings and the shield's, at one plate an ingot's
+worth. Its armour is the Wither's Tithebone's, no more; what it brings is its trait, **Lodestar**: while you sneak,
+every foe within 8 blocks that can see you is drawn toward you at a slow walk (0.1 blocks a tick, half the Engine's
+draw), to arm's length and no nearer. The verb is to gather a fight onto yourself. It keeps the Lodestar's answer
+turned round (a foe behind a wall is not drawn), strikes nobody, slows nobody, and knockback resistance scales it, so
+a boss stays put. One worn piece is enough; more pieces draw no harder.
+
+**Trials.** `/exile boss mossback_engine_starborn` (and its row on the trial screen's Bosses tab) calls the returned
+form anywhere, whatever the Seal; a recorded fight carries `context.form` (`base` or `starborn`) and the form's own
+name, and the Fights tab filters by form ([trials.md](trials.md)).
+
+**Code.** The rule is Exile Rules' `boss/Tempered` (with `Tempered.Lodestar`, JUnit `TemperedTest`); the shared half is
+Frontier's `boss/Tempering` (the item, `returns`, `raise`, `partBroke`) and `FrontierBoss.form`; the Engine's is
+`MossbackEngineEntity.temper`, `MossbackLodestar`, and `MossbackPlinthBlockEntity.returnsStarborn`. GameTests:
+`MossbackStarbornGameTest` (plates once a part; a new Engine's legs rest a day; the Recurrence's rung is Starborn and
+pays none; the draw and a pier's shelter; the plinth's form by the two flags). The plating is Exile Tinkers'
+`LodestarModifier` on the `starborn` material (rule `Tempered.Plating`; GameTest `StarbornPlatingGameTest`).
+
+**Owed.** Art: the Starborn Plate's sprite (a vanilla stand-in now), a `lodestar` clip (it plays the lift of
+`shed_plates`), a Starborn skin or glowmask, and its own sounds (it borrows `brake`, `slam` and the beacon's hum).
+Play: whether the level gap makes the Act 3 health pool a fair Act 8 fight, and how the plating's draw feels in a
+crowd.
+
 ## Drops
 
 | Drop | First kill | Repeat kill |
@@ -358,7 +414,7 @@ Hollow also seals the arches with vine walls.
 | **Verdigris scrapings** (raw verdigris; mixed with copper in a Create mixer into Verdigris alloy, the Tinkers head, binding and armor material, "Grows back durability in sunlight", act 3; see Open questions) | 8-12 | 4-6 |
 | **Mossback plating** (trophy part: Tinkers chestplate plating, moss-grown look, Verdigris alloy stats) | 1 | 1 in 10 |
 | Apotheosis gems | 1 uncommon, 20% chance of a rare | 1 common, 10% chance of an uncommon |
-| Exile Core coins | 15-20 silver | 6-10 silver |
+| Beads | 15-20 topaz beads | 6-10 topaz beads (the table as built pays 15-20 on every kill) |
 | Dissonant only: **Curl** modifier | 1 | 1 in 4 |
 
 No finished non-Tinkers gear. Death sets the flag `boss/mossback_engine` and calls `Resonance.bossFell`. The plinth's

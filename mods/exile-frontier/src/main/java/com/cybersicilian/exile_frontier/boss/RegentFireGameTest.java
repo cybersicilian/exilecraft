@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
@@ -10,6 +11,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -35,13 +37,20 @@ public final class RegentFireGameTest {
         helper.setBlock(fire, Blocks.FIRE);
         BlockPos at = helper.absolutePos(fire);
         ServerLevel level = helper.getLevel();
+        // The runner keeps only the template's own chunk ticking; the Regent stands a block east and south of it and
+        // the fire five, so on a plot near a chunk's east or south edge either is in a chunk that never ticks ("the
+        // Regent has not ticked", 2026-12-15). The chunks round them are held for the test.
+        ChunkHold.around(level, new ChunkPos(helper.absolutePos(new BlockPos(1, 2, 1))), 1).untilEnd(helper);
         SlagRegentEntity first = helper.spawn(FrontierRegistries.SLAG_REGENT.get(), new BlockPos(1, 2, 1));
         Entity[] reloaded = new Entity[1];
         TestEnd.then(helper, () -> {
             first.discard();
             if (reloaded[0] != null) reloaded[0].discard();
         });
-        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(first.tickCount > 0, "the Regent has not ticked"))
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(first.tickCount > 0, "the Regent has not ticked: at "
+                        + first.position() + ", removed " + first.isRemoved() + ", his chunk ticks entities "
+                        + level.isPositionEntityTicking(first.blockPosition()) + ", the test stands at "
+                        + helper.absolutePos(BlockPos.ZERO)))
                 .thenExecute(() -> {
                     first.rememberFire(at);
                     CompoundTag saved = new CompoundTag();

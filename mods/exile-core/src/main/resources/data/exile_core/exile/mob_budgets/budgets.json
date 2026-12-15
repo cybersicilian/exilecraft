@@ -59,8 +59,8 @@
    "roles": {
     "swarm": {
      "health": [
-      8.4,
-      16.8
+      8.6,
+      17.2
      ],
      "damage": [
       1.56,
@@ -69,8 +69,8 @@
     },
     "common": {
      "health": [
-      25.2,
-      42.0
+      25.8,
+      43.0
      ],
      "damage": [
       3.76,
@@ -79,8 +79,8 @@
     },
     "skirmisher": {
      "health": [
-      16.8,
-      33.6
+      17.2,
+      34.4
      ],
      "damage": [
       2.93,
@@ -89,8 +89,8 @@
     },
     "bruiser": {
      "health": [
-      67.2,
-      100.8
+      68.8,
+      103.2
      ],
      "damage": [
       6.36,
@@ -108,8 +108,8 @@
    "roles": {
     "swarm": {
      "health": [
-      9.6,
-      19.2
+      13.0,
+      26.0
      ],
      "damage": [
       1.73,
@@ -118,8 +118,8 @@
     },
     "common": {
      "health": [
-      28.8,
-      48.1
+      39.0,
+      64.9
      ],
      "damage": [
       4.14,
@@ -128,8 +128,8 @@
     },
     "skirmisher": {
      "health": [
-      19.2,
-      38.4
+      26.0,
+      51.9
      ],
      "damage": [
       3.23,
@@ -138,8 +138,8 @@
     },
     "bruiser": {
      "health": [
-      76.9,
-      115.3
+      103.9,
+      155.8
      ],
      "damage": [
       6.96,
@@ -157,8 +157,8 @@
    "roles": {
     "swarm": {
      "health": [
-      11.0,
-      22.0
+      19.6,
+      39.2
      ],
      "damage": [
       2.0,
@@ -167,8 +167,8 @@
     },
     "common": {
      "health": [
-      33.0,
-      55.1
+      58.8,
+      98.0
      ],
      "damage": [
       4.97,
@@ -177,8 +177,8 @@
     },
     "skirmisher": {
      "health": [
-      22.0,
-      44.0
+      39.2,
+      78.4
      ],
      "damage": [
       3.83,
@@ -187,8 +187,8 @@
     },
     "bruiser": {
      "health": [
-      88.1,
-      132.1
+      156.8,
+      235.2
      ],
      "damage": [
       8.62,
@@ -206,8 +206,8 @@
    "roles": {
     "swarm": {
      "health": [
-      13.7,
-      27.4
+      29.6,
+      59.2
      ],
      "damage": [
       2.44,
@@ -216,8 +216,8 @@
     },
     "common": {
      "health": [
-      41.2,
-      68.6
+      88.7,
+      147.9
      ],
      "damage": [
       5.96,
@@ -226,8 +226,8 @@
     },
     "skirmisher": {
      "health": [
-      27.4,
-      54.9
+      59.2,
+      118.3
      ],
      "damage": [
       4.62,
@@ -236,8 +236,8 @@
     },
     "bruiser": {
      "health": [
-      109.7,
-      164.6
+      236.6,
+      354.9
      ],
      "damage": [
       10.15,
@@ -255,8 +255,8 @@
    "roles": {
     "swarm": {
      "health": [
-      17.7,
-      35.4
+      44.6,
+      89.3
      ],
      "damage": [
       4.22,
@@ -265,8 +265,8 @@
     },
     "common": {
      "health": [
-      53.1,
-      88.5
+      133.9,
+      223.2
      ],
      "damage": [
       9.17,
@@ -275,8 +275,8 @@
     },
     "skirmisher": {
      "health": [
-      35.4,
-      70.8
+      89.3,
+      178.6
      ],
      "damage": [
       7.37,
@@ -285,8 +285,8 @@
     },
     "bruiser": {
      "health": [
-      141.5,
-      212.3
+      357.1,
+      535.7
      ],
      "damage": [
       14.38,
@@ -304,42 +304,42 @@
    "roles": {
     "swarm": {
      "health": [
-      20.5,
-      41.0
+      67.4,
+      134.8
      ],
      "damage": [
-      4.63,
-      6.98
+      4.9,
+      7.51
      ]
     },
     "common": {
      "health": [
-      61.5,
-      102.4
+      202.1,
+      336.9
      ],
      "damage": [
-      9.96,
-      13.31
+      10.88,
+      14.74
      ]
     },
     "skirmisher": {
      "health": [
-      41.0,
-      81.9
+      134.8,
+      269.5
      ],
      "damage": [
-      8.03,
-      11.7
+      8.69,
+      12.89
      ]
     },
     "bruiser": {
      "health": [
-      163.9,
-      245.8
+      539.0,
+      808.6
      ],
      "damage": [
-      15.52,
-      18.82
+      17.31,
+      21.15
      ]
     }
    }
@@ -353,42 +353,42 @@
    "roles": {
     "swarm": {
      "health": [
-      31.7,
-      63.5
+      101.7,
+      203.4
      ],
      "damage": [
-      5.08,
-      7.61
+      5.46,
+      8.37
      ]
     },
     "common": {
      "health": [
-      95.2,
-      158.7
+      305.1,
+      508.5
      ],
      "damage": [
-      10.8,
-      14.38
+      12.12,
+      16.41
      ]
     },
     "skirmisher": {
      "health": [
-      63.5,
-      127.0
+      203.4,
+      406.8
      ],
      "damage": [
-      8.74,
-      12.67
+      9.69,
+      14.35
      ]
     },
     "bruiser": {
      "health": [
-      253.9,
-      380.9
+      813.6,
+      1220.4
      ],
      "damage": [
-      16.74,
-      20.24
+      19.26,
+      23.53
      ]
     }
    }
@@ -402,42 +402,42 @@
    "roles": {
     "swarm": {
      "health": [
-      53.6,
-      107.3
+      153.5,
+      307.0
      ],
      "damage": [
-      5.56,
-      8.28
+      6.01,
+      9.16
      ]
     },
     "common": {
      "health": [
-      160.9,
-      268.2
+      460.5,
+      767.4
      ],
      "damage": [
-      11.7,
-      15.52
+      13.2,
+      17.79
      ]
     },
     "skirmisher": {
      "health": [
-      107.3,
-      214.6
+      307.0,
+      614.0
      ],
      "damage": [
-      9.49,
-      13.69
+      10.58,
+      15.58
      ]
     },
     "bruiser": {
      "health": [
-      429.2,
-      643.8
+      1227.9,
+      1841.9
      ],
      "damage": [
-      18.03,
-      21.76
+      20.83,
+      25.38
      ]
     }
    }
@@ -451,42 +451,42 @@
    "roles": {
     "swarm": {
      "health": [
-      95.0,
-      189.9
+      231.7,
+      463.3
      ],
      "damage": [
-      6.5,
-      9.8
+      6.6,
+      10.0
      ]
     },
     "common": {
      "health": [
-      284.9,
-      474.8
+      695.0,
+      1158.3
      ],
      "damage": [
-      14.0,
-      18.72
+      14.35,
+      19.26
      ]
     },
     "skirmisher": {
      "health": [
-      189.9,
-      379.9
+      463.3,
+      926.6
      ],
      "damage": [
-      11.28,
-      16.46
+      11.53,
+      16.9
      ]
     },
     "bruiser": {
      "health": [
-      759.7,
-      1243.9
+      1853.3,
+      3034.4
      ],
      "damage": [
-      21.84,
-      25.0
+      22.51,
+      25.8
      ]
     }
    }
@@ -500,42 +500,42 @@
    "roles": {
     "swarm": {
      "health": [
-      110.2,
-      220.4
+      349.6,
+      699.3
      ],
      "damage": [
-      7.12,
-      10.69
+      7.24,
+      10.92
      ]
     },
     "common": {
      "health": [
-      330.6,
-      576.3
+      1048.9,
+      1828.7
      ],
      "damage": [
-      15.18,
-      19.61
+      15.58,
+      20.18
      ]
     },
     "skirmisher": {
      "health": [
-      220.4,
-      440.8
+      699.3,
+      1398.6
      ],
      "damage": [
-      12.28,
-      17.81
+      12.56,
+      18.31
      ]
     },
     "bruiser": {
      "health": [
-      881.6,
-      1613.7
+      2797.2,
+      5120.2
      ],
      "damage": [
-      23.56,
-      25.0
+      24.3,
+      25.8
      ]
     }
    }
@@ -680,38 +680,91 @@
   "exile_frontier:airleech": "skirmisher",
   "exile_frontier:amp_eel": "skirmisher",
   "exile_frontier:arc_stalker": "skirmisher",
+  "exile_frontier:ashpicker": "swarm",
   "exile_frontier:bailey_clamp": "common",
+  "exile_frontier:barrow_thrall": "common",
+  "exile_frontier:bonebreaker": "bruiser",
+  "exile_frontier:cairn_warden": "bruiser",
+  "exile_frontier:canyon_leaper": "skirmisher",
+  "exile_frontier:cast_husk": "common",
+  "exile_frontier:cindermoth": "swarm",
+  "exile_frontier:clinker": "swarm",
   "exile_frontier:coilgnaw": "bruiser",
   "exile_frontier:collier": "common",
+  "exile_frontier:coppermite": "swarm",
+  "exile_frontier:doorward": "bruiser",
+  "exile_frontier:dronehorn": "bruiser",
+  "exile_frontier:drop_hammer": "bruiser",
+  "exile_frontier:duskwing": "skirmisher",
   "exile_frontier:dustskipper": "swarm",
+  "exile_frontier:emberling": "swarm",
+  "exile_frontier:fire_eater": "bruiser",
+  "exile_frontier:flitterfang": "swarm",
   "exile_frontier:gale_rider": "skirmisher",
+  "exile_frontier:gallows_bird": "skirmisher",
   "exile_frontier:gear_raider": "common",
   "exile_frontier:gel_cork": "skirmisher",
   "exile_frontier:gleamlet": "common",
+  "exile_frontier:gleaner": "swarm",
   "exile_frontier:glint_hunter": "skirmisher",
+  "exile_frontier:gloamhound": "bruiser",
+  "exile_frontier:gloom_skink": "bruiser",
   "exile_frontier:goad_hand": "common",
+  "exile_frontier:gulpjaw": "common",
+  "exile_frontier:hookburr": "swarm",
+  "exile_frontier:icebreaker": "bruiser",
   "exile_frontier:kiln_stalker": "common",
+  "exile_frontier:knocker": "common",
   "exile_frontier:mare_lurker": "bruiser",
   "exile_frontier:merlin": "common",
   "exile_frontier:mirror_raider": "common",
   "exile_frontier:moonram": "common",
+  "exile_frontier:mouldmaker": "bruiser",
+  "exile_frontier:mudback": "bruiser",
   "exile_frontier:orrery_planet": "skirmisher",
   "exile_frontier:pendulum_stalker": "skirmisher",
+  "exile_frontier:pitfiller": "bruiser",
   "exile_frontier:plate_louse": "common",
+  "exile_frontier:pourer": "skirmisher",
+  "exile_frontier:pyre_kite": "skirmisher",
+  "exile_frontier:quillcaster": "skirmisher",
+  "exile_frontier:reedmare": "bruiser",
   "exile_frontier:rigger": "common",
+  "exile_frontier:rime_mother": "bruiser",
+  "exile_frontier:rimeling": "swarm",
   "exile_frontier:ringhorn": "bruiser",
+  "exile_frontier:rootling": "swarm",
+  "exile_frontier:rootling_mender": "skirmisher",
   "exile_frontier:sand_swimmer": "common",
+  "exile_frontier:scoria_back": "bruiser",
   "exile_frontier:shardling": "common",
   "exile_frontier:shardskipper": "skirmisher",
+  "exile_frontier:shellpicker": "swarm",
   "exile_frontier:slag_raider": "bruiser",
+  "exile_frontier:soot_chanter": "skirmisher",
   "exile_frontier:sparkcur": "swarm",
   "exile_frontier:spent_iteration": "common",
   "exile_frontier:spire_raider": "common",
   "exile_frontier:splinterling": "common",
+  "exile_frontier:stonewasp_grub": "swarm",
+  "exile_frontier:stonewasp_spitter": "skirmisher",
+  "exile_frontier:stonewasp_warder": "bruiser",
   "exile_frontier:stormhound": "skirmisher",
+  "exile_frontier:strangler": "common",
+  "exile_frontier:strix": "skirmisher",
+  "exile_frontier:stump_brute": "bruiser",
+  "exile_frontier:sump_matron": "bruiser",
   "exile_frontier:surveyor": "common",
+  "exile_frontier:tadshoal": "swarm",
+  "exile_frontier:thorn_piper": "skirmisher",
+  "exile_frontier:thornback": "common",
   "exile_frontier:tidewraith": "common",
   "exile_frontier:tolling_bell": "skirmisher",
+  "exile_frontier:usher": "common",
+  "exile_frontier:wall_skink": "common",
+  "exile_frontier:watchlamp": "skirmisher",
+  "exile_frontier:whiteout": "skirmisher",
+  "exile_frontier:winder": "swarm",
   "exile_legends:wanderer": "common",
   "exile_legends:winter_giant": "bruiser",
   "exile_scp:carbuncle": "common",

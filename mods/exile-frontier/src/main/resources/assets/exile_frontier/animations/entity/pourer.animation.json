@@ -1,0 +1,122 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.pourer.idle": {
+   "animation_length": 3.0,
+   "bones": {
+    "ladle": {
+     "rotation": {
+      "0": [
+       3,
+       0,
+       0
+      ],
+      "1.5": [
+       -3,
+       0,
+       0
+      ],
+      "3": [
+       3,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.pourer.walk": {
+   "animation_length": 0.8,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       16,
+       0,
+       0
+      ],
+      "0.4": [
+       -16,
+       0,
+       0
+      ],
+      "0.8": [
+       16,
+       0,
+       0
+      ]
+     }
+    },
+    "arm": {
+     "rotation": {
+      "0": [
+       -12,
+       0,
+       0
+      ],
+      "0.4": [
+       12,
+       0,
+       0
+      ],
+      "0.8": [
+       -12,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.pourer.raise": {
+   "animation_length": 1.25,
+   "bones": {
+    "ladle": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": [
+       -50,
+       0,
+       0
+      ],
+      "1.25": [
+       -50,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.pourer.pour": {
+   "animation_length": 0.5,
+   "bones": {
+    "ladle": {
+     "rotation": {
+      "0": [
+       -50,
+       0,
+       0
+      ],
+      "0.2": [
+       20,
+       0,
+       90
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

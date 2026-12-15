@@ -16,6 +16,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * Wild materials no jar in the pack has: ores placed by the one ore data pack (datapacks/exile-ores, docs/worldgen.md
  * "Ores"), and the blocks of the microbiomes and rubber trees.
  * Tin stone (cassiterite, SnO2) is the Act 1 tin (#7): it breaks into cassiterite dust, which smelts to tin.
+ * Deepslate tin stone is the same ore where a vein runs down into the deepslate (the full ore set; Ian, 2026-12-13,
+ * #3485): a block with an item of its own, the same loot, placed by the ore pack's tin row.
  * Echo-bearing deepslate is the Act 6 rung (#782): deep deepslate that breaks into echo shards.
  * The fumarole is a fumarole field's vent (#503): a steaming hazard whose crust breaks into sulphur.
  * The rubber log is the jungle's rubber tree (#7): tapped with a bowl for latex from Act 0.
@@ -28,6 +30,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class WildOres {
     public static final DeferredBlock<Block> CASSITERITE_ORE = WildBlocks.BLOCKS.register("cassiterite_ore",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)));
+    public static final DeferredBlock<Block> DEEPSLATE_CASSITERITE_ORE = WildBlocks.BLOCKS.register("deepslate_cassiterite_ore",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)));
     /**
      * Tin stone in the other ore-bearing rocks (#3129): Seamless Ores has no host variants for our own ore, so these
      * are ours, placed by the ore pack's host targets (gen_ores.py HOSTED, same ids). Each drops the base ore's loot and
@@ -86,6 +90,7 @@ public final class WildOres {
 
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(CASSITERITE_ORE);
+        WildBlocks.ITEMS.registerSimpleBlockItem(DEEPSLATE_CASSITERITE_ORE);
         WildBlocks.ITEMS.registerSimpleBlockItem(ECHO_ORE);
         WildBlocks.ITEMS.registerSimpleBlockItem(ENDERITE_ORE);
         WildBlocks.ITEMS.registerSimpleBlockItem(ENDERITE_BLOCK);
@@ -100,6 +105,7 @@ public final class WildOres {
     /** Has Exile Core read each host variant of tin stone as tin stone (mining XP, makeup); called at common setup. */
     public static void readHostedAsBase() {
         for (DeferredBlock<Block> b : HOSTED.values()) com.cybersicilian.exile_core.compat.SeamlessOres.hosted(b.get(), CASSITERITE_ORE.get());
+        com.cybersicilian.exile_core.compat.SeamlessOres.hosted(DEEPSLATE_CASSITERITE_ORE.get(), CASSITERITE_ORE.get());
     }
 
     /** Loads this class, so its blocks join WildBlocks' registers before they are registered. */

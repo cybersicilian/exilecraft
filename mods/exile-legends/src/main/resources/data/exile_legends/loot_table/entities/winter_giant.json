@@ -44,8 +44,8 @@
       ],
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": 10000
+          "type": "minecraft:item",
+          "name": "exile_commons:sapphire_bead"
         }
       ]
     }

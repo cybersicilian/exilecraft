@@ -88,6 +88,8 @@ impl<D: Dir> Log<D> {
         let cold = SegRef { id: Hash::of(&bytes), first_seq: span.start, count: rows.len() as u64, closes: Some(segments[to - 1].chain()) };
         let wrote = self.dir.write_atomic(&cold.file(), &bytes);
         self.guard(wrote)?;
+        let wrote = self.dir.write_atomic(&crate::marks::file(&cold), &crate::marks::build(&bytes)?);
+        self.guard(wrote)?;
         let current = self.manifest.current.clone();
         self.manifest.branches.get_mut(&current).expect("the current branch exists").segments.splice(from..to, [cold]);
         self.write_manifest()?;
@@ -124,6 +126,7 @@ impl<D: Dir> Log<D> {
                 if !fits {
                     return Err(StoreError::Chain { at });
                 }
+                used.insert(crate::marks::file(seg));
                 let fresh = used.insert(seg.file());
                 if fresh {
                     audit.segments += 1;
@@ -232,7 +235,9 @@ mod tests {
         let rows = log.rows().unwrap();
         let audit = log.audit().unwrap();
         assert_eq!((audit.segments, audit.cold, audit.rows, audit.snapshots), (1, 1, 1000, 1));
-        assert!(audit.loose_files.iter().filter(|name| name.starts_with("seg-")).count() == 10);
+        let loose_segments = audit.loose_files.iter().filter(|name| name.starts_with("seg-") && !crate::marks::is_marks(name)).count();
+        assert_eq!(loose_segments, 10);
+        assert_eq!(audit.loose_files.iter().filter(|name| crate::marks::is_marks(name)).count(), 10, "and their marks");
         let gone = log.sweep().unwrap();
         assert_eq!(gone, audit.loose_files.len());
         let mut log = Log::open(log.into_dir()).unwrap();

@@ -9,7 +9,6 @@ import com.cybersicilian.exile.rules.ai.Writer;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.AiService;
 import com.cybersicilian.exile_core.api.ExileServices;
-import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -32,9 +31,12 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * is never in config, logs, the pack or the repo.
  *
  * <p>The claim judge is Jev ({@link JevClaims} over {@code ExileServices.judge()}, read on every call), unless
- * {@link #installJudge} puts another in. The live writer is {@link ClaudeWriter} on the official {@code anthropic-java}
- * SDK, unless {@link #installWriter} puts another in (a test's). With a writer and no Jev key no piece passes the
- * second pass, so every text is still its template. The writer's client is closed when the server stops.
+ * {@link #installJudge} puts another in. Exile Core installs no writer of its own: the live one, Claude over the JDK's
+ * HTTP client (exile-rules' {@code ClaudeHttpWriter}; Ian, 2026-12-14: plain {@code java.net.http}, no new
+ * dependency), is installed here through {@link #installWriter} by Exile Writer ({@code exile_writer}), a host-only
+ * jar, as it loads (#3465), so only the machine that runs the world calls the API. Without that jar the
+ * writer is off and every text is its template. With a writer and no Jev key no piece passes the second pass, so every
+ * text is still its template. The writer's client is closed when the server stops.
  *
  * <p>The world's bible (#3464) is kept in the world's {@link AiStore} by whoever holds the ledger (Exile Legends, through
  * {@link #bibleKeeper}), once, and the writer reads it from there at each call as its cached prefix.
@@ -57,10 +59,9 @@ public final class AiSetup {
     public record Config(String model, String effort, int timeoutMs, Supplier<String> bible) {
     }
 
-    /** Claude, unless a test installs another. */
-    private static final Function<Config, Writer> CLAUDE =
-            c -> ClaudeWriter.create(c.model(), c.effort(), Duration.ofMillis(c.timeoutMs()), c.bible());
-    private static volatile Function<Config, Writer> writers = CLAUDE;
+    /** No writer until Exile Writer (or a test) installs one. */
+    private static final Function<Config, Writer> NONE = c -> Writer.NONE;
+    private static volatile Function<Config, Writer> writers = NONE;
     /** The writer of the running server, closed when it stops. */
     private static volatile Writer live = Writer.NONE;
     /** Jev's claim check over whichever judge is installed now. */
@@ -91,9 +92,12 @@ public final class AiSetup {
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
     }
 
-    /** Another writer in Claude's place (a test's); null puts Claude back. Takes effect at the next server start. */
+    /**
+     * The writer adapter: Exile Writer installs Claude as it loads, a test its own; null leaves none. Takes effect at
+     * the next server start.
+     */
     public static void installWriter(Function<Config, Writer> factory) {
-        writers = factory == null ? CLAUDE : factory;
+        writers = factory == null ? NONE : factory;
     }
 
     /** Another claim judge in Jev's place (a test's); null puts Jev's claim check back. */
@@ -151,7 +155,7 @@ public final class AiSetup {
             return;
         }
         if (writer == null || writer == Writer.NONE) {
-            ExileCore.LOGGER.info("Writer off: no writer adapter installed");
+            ExileCore.LOGGER.info("Writer off: no writer adapter installed (Exile Writer is not in this install)");
             return;
         }
         live = writer;

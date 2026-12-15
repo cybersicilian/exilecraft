@@ -1395,6 +1395,377 @@
       ]
     },
     {
+      "entity": "exile_frontier:wall_skink",
+      "levels": [
+        50,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:canyon_leaper",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:gloom_skink",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:rootling",
+      "levels": [
+        1,
+        50
+      ]
+    },
+    {
+      "entity": "exile_frontier:rootling_mender",
+      "levels": [
+        1,
+        50
+      ]
+    },
+    {
+      "entity": "exile_frontier:stump_brute",
+      "levels": [
+        50,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:shellpicker",
+      "levels": [
+        1,
+        50
+      ]
+    },
+    {
+      "entity": "exile_frontier:mudback",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:cindermoth",
+      "levels": [
+        1,
+        50
+      ]
+    },
+    {
+      "entity": "exile_frontier:duskwing",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:knocker",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:gleaner",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:gloamhound",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:pitfiller",
+      "levels": [
+        50,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:gallows_bird",
+      "levels": [
+        50,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:strix",
+      "levels": [
+        120,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:tadshoal",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:gulpjaw",
+      "levels": [
+        50,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:sump_matron",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:reedmare",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:hookburr",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:barrow_thrall",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:cairn_warden",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:flitterfang",
+      "levels": [
+        50,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:dronehorn",
+      "levels": [
+        120,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:thornback",
+      "levels": [
+        1,
+        50
+      ]
+    },
+    {
+      "entity": "exile_frontier:quillcaster",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:stonewasp_grub",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:stonewasp_warder",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:stonewasp_spitter",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:ashpicker",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:pyre_kite",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:bonebreaker",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:winder",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:watchlamp",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:usher",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
+      "entity": "exile_frontier:doorward",
+      "levels": [
+        650,
+        750
+      ]
+    },
+    {
+      "entity": "exile_frontier:rimeling",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:whiteout",
+      "levels": [
+        200,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:icebreaker",
+      "levels": [
+        200,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:rime_mother",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:strangler",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:thorn_piper",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:coppermite",
+      "levels": [
+        200,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:cast_husk",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:pourer",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:mouldmaker",
+      "levels": [
+        280,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:clinker",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:drop_hammer",
+      "levels": [
+        450,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:emberling",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "exile_frontier:soot_chanter",
+      "levels": [
+        360,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:scoria_back",
+      "levels": [
+        360,
+        550
+      ]
+    },
+    {
+      "entity": "exile_frontier:fire_eater",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
       "entity": "goety:apostle",
       "levels": [
         550,

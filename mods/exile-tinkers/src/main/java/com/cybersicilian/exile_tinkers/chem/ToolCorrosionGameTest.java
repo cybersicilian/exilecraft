@@ -7,10 +7,12 @@ import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -34,6 +36,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 @PrefixGameTestTemplate(false)
 public final class ToolCorrosionGameTest {
     private static final int USES = 20;
+    private static final String BRONZE = "tconstruct:amethyst_bronze";
     private static final GameProfile WORKER =
             new GameProfile(UUID.fromString("f1e7c400-0000-4000-8000-000000000982"), "corrosion_test");
 
@@ -43,7 +46,14 @@ public final class ToolCorrosionGameTest {
     @GameTest(template = "empty")
     public static void ironRustsWetUnlessOiledAndBronzeResists(GameTestHelper helper) {
         helper.assertTrue(ToolCorrosion.kind("tconstruct:iron") == Corrosion.Kind.RUSTS, "iron rusts by its makeup");
-        helper.assertTrue(ToolCorrosion.kind("tconstruct:bronze") == Corrosion.Kind.RESISTS, "bronze resists by its makeup");
+        // Tinkers' own bronze, which every run has. Plain bronze's ingot is Alloyed's (#c:ingots/bronze), which this
+        // dev run does not carry, and a metal with no ingot here has no makeup to read: it is checked when it is here.
+        helper.assertTrue(ToolCorrosion.kind(BRONZE) == Corrosion.Kind.RESISTS, "amethyst bronze resists by its makeup");
+        boolean plainBronze = BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM,
+                ResourceLocation.parse("c:ingots/bronze"))).filter(tag -> tag.size() > 0).isPresent();
+        if (plainBronze) {
+            helper.assertTrue(ToolCorrosion.kind("tconstruct:bronze") == Corrosion.Kind.RESISTS, "bronze resists by its makeup");
+        }
         helper.assertTrue(ToolCorrosion.kind("tconstruct:wood") == Corrosion.Kind.INERT, "wood is no metal");
 
         BlockPos dry = new BlockPos(1, 1, 1);
@@ -63,7 +73,10 @@ public final class ToolCorrosionGameTest {
         ToolCorrosion.oil(oiled, helper.getLevel().getGameTime());
         helper.assertTrue(wear(worker, oiled) == USES, "oiled iron keeps the wet off");
 
-        helper.assertTrue(wear(worker, pickaxe(helper, "tconstruct:bronze")) == USES, "wet bronze wears as dry");
+        helper.assertTrue(wear(worker, pickaxe(helper, BRONZE)) == USES, "wet amethyst bronze wears as dry");
+        if (plainBronze) {
+            helper.assertTrue(wear(worker, pickaxe(helper, "tconstruct:bronze")) == USES, "wet bronze wears as dry");
+        }
         helper.succeed();
     }
 

@@ -89,9 +89,16 @@ public final class WardenGameTest {
         helper.succeed();
     }
 
+    /**
+     * A Triple Lance that fires leaves a clear patch, every time. Where the struck player's own Sound Marks cover every
+     * patch the Warden holds the volley instead (Ian, 2026-12-14: the first run showed "always fires and always leaves
+     * a patch" cannot be kept, about 1 fight in 250). So: a planned fan always has its patch, a hold is only ever the
+     * marks' doing (the same shot with no marks is never held), and holds stay rare.
+     */
     @GameTest(template = "empty", batch = "warden")
     public static void theTripleLanceAlwaysLeavesAClearPatch(GameTestHelper helper) {
         Random random = new Random(2292);
+        int held = 0;
         for (int run = 0; run < 500; run++) {
             Vec3 from = new Vec3(random.nextDouble() * 10 - 5, 0, random.nextDouble() * 10 - 5);
             double a = random.nextDouble() * Math.PI * 2, r = 6 + random.nextDouble() * 12;
@@ -101,10 +108,18 @@ public final class WardenGameTest {
                 marks.add(target.add(random.nextDouble() * 6 - 3, 0, random.nextDouble() * 6 - 3));
             }
             List<LancePlan.Beam> fan = LancePlan.fan(from, target, 3, marks);
-            helper.assertTrue(fan.size() == 3, "a Triple Lance is three beams");
-            helper.assertTrue(LancePlan.clearPatch(fan, target, marks) != null,
-                    "run " + run + ": no clear 2 x 2 patch within 3 blocks of the target");
+            if (fan.isEmpty()) {
+                held++;
+            } else {
+                helper.assertTrue(fan.size() == 3, "a Triple Lance is three beams");
+                helper.assertTrue(LancePlan.clearPatch(fan, target, marks) != null,
+                        "run " + run + ": a volley was planned with no clear 2 x 2 patch within 3 blocks of the target");
+            }
+            List<LancePlan.Beam> unmarked = LancePlan.fan(from, target, 3, List.of());
+            helper.assertTrue(unmarked.size() == 3 && LancePlan.clearPatch(unmarked, target, List.of()) != null,
+                    "run " + run + ": with no Sound Marks the volley was held or left no patch");
         }
+        helper.assertTrue(held <= 10, "the Triple Lance was held in " + held + " of 500 shots: a hold should be rare");
         helper.succeed();
     }
 

@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/bloodshroom_side",
     "top": "exile_core:block/crate/bloodshroom_top",
+    "boards": "exile_core:block/store/bloodshroom_boards",
     "fit": "minecraft:block/copper_block"
   }
 }

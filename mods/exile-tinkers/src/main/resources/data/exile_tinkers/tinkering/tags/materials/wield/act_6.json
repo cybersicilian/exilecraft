@@ -17,6 +17,10 @@
       "required": false
     },
     {
+      "id": "exile_tinkers:tendril_guard",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:valkyrie_silver",
       "required": false
     }

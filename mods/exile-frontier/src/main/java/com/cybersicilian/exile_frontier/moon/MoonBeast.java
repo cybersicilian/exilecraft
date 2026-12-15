@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.moon;
 
 import com.cybersicilian.exile_frontier.boss.parts.PartedMob;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -49,6 +50,13 @@ public abstract class MoonBeast extends PartedMob implements GeoEntity {
     /** A blow of {@code weight} times its attack damage on {@code victim}, as its own melee. True when it landed. */
     boolean strike(LivingEntity victim, float weight) {
         return victim.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * weight);
+    }
+
+    /** The slip of what it stands on now (a block's friction), which its next tick's drag takes; 1 off the ground. */
+    double slip() {
+        if (!onGround()) return 1.0;
+        BlockPos below = getBlockPosBelowThatAffectsMyMovement();
+        return level().getBlockState(below).getFriction(level(), below, this);
     }
 
     /** GameTests: its own goals stop, so a test drives its verb alone (its body, gravity and drag still work). */

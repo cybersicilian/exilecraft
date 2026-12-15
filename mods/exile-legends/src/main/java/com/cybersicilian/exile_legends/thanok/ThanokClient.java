@@ -7,7 +7,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-/** Thanok's overseers and collared hands are drawn by the one character engine (guard and miner clothes). */
+/** Thanok's overseers and collared hands are drawn by the one character engine (guard, merchant and miner clothes). */
 @EventBusSubscriber(modid = ExileLegends.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ThanokClient {
     private ThanokClient() {}
@@ -15,6 +15,7 @@ public final class ThanokClient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ThanokInit.OVERSEER.get(), FolkRenderer::of);
+        event.registerEntityRenderer(ThanokInit.FACTOR.get(), FolkRenderer::of);
         event.registerEntityRenderer(ThanokInit.BONDSMAN.get(), FolkRenderer::of);
     }
 }

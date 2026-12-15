@@ -1,0 +1,62 @@
+{
+  "entity": "exile_frontier:wall_skink",
+  "kind": "monster",
+  "act": 1,
+  "acts": [
+    1,
+    2
+  ],
+  "role": "common",
+  "level": 85,
+  "habitat": [
+    "minecraft:windswept_hills",
+    "minecraft:stony_peaks"
+  ],
+  "drops": "exile_frontier:entities/wall_skink",
+  "weaknesses": [
+    "cold",
+    "piercing"
+  ],
+  "resistances": [
+    "fall"
+  ],
+  "lore": "exile_frontier.bestiary.wall_skink.lore",
+  "behaviour": "exile_frontier.bestiary.wall_skink.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

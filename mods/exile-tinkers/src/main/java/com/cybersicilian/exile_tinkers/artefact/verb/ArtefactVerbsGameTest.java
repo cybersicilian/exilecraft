@@ -82,7 +82,12 @@ public final class ArtefactVerbsGameTest {
         slime.kill();
         h.runAfterDelay(40, () -> {
             AABB box = new AABB(h.absolutePos(BlockPos.ZERO)).inflate(8);
-            h.assertTrue(h.getLevel().getEntitiesOfClass(Slime.class, box, Slime::isAlive).isEmpty(), "no little slimes");
+            // what is there, for the message: the killed slime still alive, its halves, or another test's slimes
+            List<String> found = h.getLevel().getEntitiesOfClass(Slime.class, box, Slime::isAlive).stream()
+                    .map(s -> EntityType.getKey(s.getType()) + " size " + s.getSize() + (s == slime ? " (the one killed)" : "")
+                            + " at " + s.blockPosition() + " lived " + s.tickCount).toList();
+            h.assertTrue(found.isEmpty(), "no little slimes, found " + found + "; the killed one: health " + slime.getHealth()
+                    + ", removed " + slime.isRemoved() + ", lived " + slime.tickCount + ", death time " + slime.deathTime);
             h.succeed();
         });
     }

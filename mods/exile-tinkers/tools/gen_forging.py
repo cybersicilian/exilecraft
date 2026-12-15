@@ -84,6 +84,21 @@ METALS = {
     # seething blaze on the steel anvil.
     "drawsteel": dict(tag="c:ingots/drawsteel", material="exile_tinkers:drawsteel", work_temp=1500, anvil=2,
                       treatment="hot_work"),
+    # The six mod metals (#3511; Ian, 2026-12-14: "they all get tinkers materials"). Nickel is worked at a Hot fire;
+    # the rest at a seething blaze, on the steel anvil. Sky steel and iridium alloy have no #c:ingots tag of their
+    # mods' own that the pack can rely on, so INGOT_TAGS below gives them one.
+    "nickel": dict(tag="c:ingots/nickel", material="exile_tinkers:nickel", work_temp=1200, anvil=2,
+                   treatment="hot_work"),
+    "energite": dict(tag="c:ingots/energite", material="exile_tinkers:energite", work_temp=1500, anvil=2,
+                     treatment="hot_work"),
+    "sky_steel": dict(tag="c:ingots/sky_steel", material="exile_tinkers:sky_steel", work_temp=1500, anvil=2,
+                      treatment="hot_work"),
+    "prometheum": dict(tag="c:ingots/prometheum", material="exile_tinkers:prometheum", work_temp=1500, anvil=2,
+                       treatment="hot_work"),
+    "titanium": dict(tag="c:ingots/titanium", material="exile_tinkers:titanium", work_temp=1500, anvil=2,
+                     treatment="hot_work"),
+    "iridium": dict(tag="c:ingots/iridium_alloy", material="exile_tinkers:iridium", work_temp=1500, anvil=2,
+                    treatment="hot_work"),
 }
 # Materials-tab metals with no row, and why (#305).
 NO_ROW = {
@@ -92,12 +107,13 @@ NO_ROW = {
     "platinum": "Tinkers' platinum has no tool stats (catalysts and coins, not gear)",
     "netherite": "no Tinkers material in this Tinkers build; add a hot-worked row (1500 °C, steel anvil) with one",
     "duratium, engine bronze, gunmetal, drill carbide": "machine metals, not gear (material roles, #404)",
-    "nickel, energite, biosteel, prometheum": "machine metals, not gear",
+    "biosteel": "a machine metal, not gear (nickel, energite and prometheum have rows since #3511)",
 }
 # Ingot tags the pack's own metals need (Frontier makes the ingots; Tinkers tags its own).
 INGOT_TAGS = {"bellbronze": "exile_frontier:bellbronze_ingot", "scorchsteel": "exile_frontier:scorchsteel_ingot",
               "cinderite": "exile_frontier:cinderite_ingot", "chiavellite": "exile_frontier:chiavellite_ingot",
-              "drawsteel": "exile_frontier:drawsteel_ingot"}
+              "drawsteel": "exile_frontier:drawsteel_ingot",
+              "sky_steel": "megacells:sky_steel_ingot", "iridium_alloy": "celestech:iridium_alloy"}
 
 # The part wheel: result, ingots in, the root (sprite pixel [x, y] where the lump is laid and drawn out from: a
 # head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409);

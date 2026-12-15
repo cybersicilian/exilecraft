@@ -164,11 +164,14 @@
       ],
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:constant",
-            "value": 6000000
-          }
+          "type": "minecraft:item",
+          "name": "exile_commons:diamond_bead",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 6
+            }
+          ]
         }
       ]
     },
@@ -189,11 +192,14 @@
       ],
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:constant",
-            "value": 2000000
-          }
+          "type": "minecraft:item",
+          "name": "exile_commons:diamond_bead",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2
+            }
+          ]
         }
       ]
     },

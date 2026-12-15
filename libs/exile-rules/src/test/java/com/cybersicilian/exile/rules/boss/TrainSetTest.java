@@ -145,4 +145,25 @@ class TrainSetTest {
         run(set, TrainSet.STALL_TICKS, 4);
         assertEquals(Doing.BURNS, set.pieces().get(1).doing(), "re-coupling off: it burns");
     }
+
+    @Test
+    void aSavedTrainComesBackInItsPieces() {
+        TrainSet was = whole(false, false);
+        Piece train = was.pieces().get(0);
+        was.cut(train, 59);
+        Piece second = was.pieces().get(1);
+        TrainSet set = TrainSet.restored(false, false);
+        for (Piece p : was.pieces()) {
+            TrainPath path = new TrainPath(p.cars());
+            path.lay(p.path().head(), 0.0, 0.0, 1.0);
+            set.restore(path, p.doing(), p.ticks());
+        }
+        assertEquals(2, set.pieces().size());
+        assertEquals(was.cars(), set.cars(), "no car is lost or made by a save");
+        assertEquals(train.cars(), set.pieces().get(0).cars());
+        assertEquals(second.doing(), set.pieces().get(1).doing(), "a piece comes back doing what it was doing");
+        assertEquals(second.ticks(), set.pieces().get(1).ticks());
+        assertEquals(0.0, set.drain(), 1.0E-12, "coming back takes nothing off the bar");
+        assertFalse(set.cut(set.pieces().get(0), 30).isEmpty(), "a restored train can be cut");
+    }
 }

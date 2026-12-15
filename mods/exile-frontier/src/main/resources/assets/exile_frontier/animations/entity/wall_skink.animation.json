@@ -1,0 +1,236 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.wall_skink.idle": {
+   "animation_length": 2.0,
+   "bones": {
+    "tail": {
+     "rotation": {
+      "0": [
+       0,
+       6,
+       0
+      ],
+      "1": [
+       0,
+       -6,
+       0
+      ],
+      "2": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.wall_skink.walk": {
+   "animation_length": 0.4,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       0,
+       10,
+       0
+      ],
+      "0.2": [
+       0,
+       -10,
+       0
+      ],
+      "0.4": [
+       0,
+       10,
+       0
+      ]
+     }
+    },
+    "tail": {
+     "rotation": {
+      "0": [
+       0,
+       12,
+       0
+      ],
+      "0.2": [
+       0,
+       -12,
+       0
+      ],
+      "0.4": [
+       0,
+       12,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.wall_skink.hiss": {
+   "animation_length": 0.5,
+   "bones": {
+    "head": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.2": [
+       -20,
+       0,
+       0
+      ],
+      "0.5": [
+       -20,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.wall_skink.drop": {
+   "animation_length": 0.6,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       25
+      ],
+      "0.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.wall_skink.brace": {
+   "animation_length": 1.0,
+   "bones": {
+    "body": {
+     "position": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       -1.5,
+       2
+      ],
+      "1": [
+       0,
+       -1.5,
+       2
+      ]
+     }
+    },
+    "tail": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "1": [
+       25,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.wall_skink.spring": {
+   "animation_length": 1.0,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       -35,
+       0,
+       0
+      ],
+      "1": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.wall_skink.anchor": {
+   "animation_length": 1.25,
+   "bones": {
+    "throat": {
+     "scale": {
+      "0": [
+       1,
+       1,
+       1
+      ],
+      "0.6": [
+       1.6,
+       2.4,
+       1.6
+      ],
+      "1.25": [
+       1.8,
+       3,
+       1.8
+      ]
+     }
+    }
+   }
+  },
+  "animation.wall_skink.snare": {
+   "animation_length": 0.75,
+   "bones": {
+    "head": {
+     "rotation": {
+      "0": [
+       -15,
+       0,
+       0
+      ],
+      "0.2": [
+       10,
+       0,
+       0
+      ],
+      "0.75": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "throat": {
+     "scale": {
+      "0": [
+       1.8,
+       3,
+       1.8
+      ],
+      "0.3": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  }
+ }
+}

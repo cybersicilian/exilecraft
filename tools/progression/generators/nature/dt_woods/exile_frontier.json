@@ -1,0 +1,42 @@
+{
+  "_comment": "The Dissonance's glassed tree as a Dynamic Trees species (#812, #3358; Ian, 14 Dec 2026: dynamic trees EVERYWHERE, said of the Dissonance). One of the old dark forest's trees turned to shardglass: a leafless tree whose trunk and limbs are sour shardglass (the family's log), growing on sour turf and soil. It replaces exile_frontier's GlassedTreeFeature, whose placed feature is removed by remove_static_trees/exile_frontier.json; world generation in trees/exile_core/world_gen/default.json. It has no seed or sapling (nothing plants glass), does not rot and does not burn. Lost with the static tree, to win back as a gen feature if the look needs it: the dark oak stump and the shardglass clusters at the limb ends. Shape from Dynamic Trees' acacia (limbs out and up on the slant); tune by Lens tour (rule 10).",
+  "families": {
+    "glassed": {
+      "mod": "exile_frontier",
+      "log": "exile_frontier:sour_shardglass",
+      "bark": "exile_frontier:block/sour_shardglass",
+      "rings": "exile_frontier:block/sour_shardglass",
+      "burns": false,
+      "name": "Glassed Tree"
+    }
+  },
+  "species": {
+    "glassed": {
+      "family": "glassed",
+      "mod": "exile_frontier",
+      "leaves": "dynamictrees:bare",
+      "name": "Glassed Tree",
+      "seed_drop": false,
+      "jo_codes": "dynamictrees:acacia",
+      "extra": {
+        "tapering": 0.25,
+        "signal_energy": 14.0,
+        "up_probability": 2,
+        "lowest_branch_height": 3,
+        "does_rot": false,
+        "climate_tolerance": 1.0,
+        "generate_seed": false,
+        "generate_sapling": false
+      }
+    }
+  },
+  "soils": {
+    "sour_turf": {
+      "primitive": "exile_frontier:sour_turf"
+    },
+    "sour_soil": {
+      "primitive": "exile_frontier:sour_soil"
+    }
+  },
+  "files": {}
+}

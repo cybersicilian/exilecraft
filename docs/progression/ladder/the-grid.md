@@ -36,8 +36,8 @@ Target: at most 5 gear materials per act: a climb of at most one material per ty
 | 4 | steel (head), ironwood (handle) | scorchsteel, froststeel, utherium, ichor slime | 6 (over) | obsidian (trim: the obsidian-faced shield's facing) |
 | 5 | cobalt (head), hepatizon (plate), skyroot (handle) | manyullyn, knightmetal, forgotten metal, queen's slime, fiery, dragon bone, dragon scale, sea serpent scale, gloamroot | 12 (over) | netherite (upgrade: the Tinkers netherite modifier, never a head or armour (C7)); nethersteel (not gear: cannon barrels); pyrium (not gear: the Echo of Tyros's proof) |
 | 6 | gravitite (head), resonarium (plate) | echo shard, gravewax, dreadvelvet, terrasteel, elementium, shadow silk, corrodent teeth | 9 (over) |  |
-| 7 | starsteel (head) | adamant | 2 | diamond (ingredient: adamant's) |
-| 8 | enderite (head) | ender slime | 2 |  |
+| 7 | starsteel (head) | adamant, tithebone, drawsteel | 4 | diamond (ingredient: adamant's) |
+| 8 | enderite (head) | ender slime, starborn | 3 |  |
 | 9 | drill carbide (head) | Moonhorn, chiavellite | 3 | engine bronze (folded: into tungsten (C8)); gunmetal (folded: into nethersteel (C8)) |
 | 10 | nullium (head) | tensium, fulgurium, infinity | 4 |  |
 
@@ -149,39 +149,47 @@ Each live row of the role table and the cells that use it.
 | 6 | Sculk bone (Deeper and Darker) | gear | Explore 6 |
 | 6 | Shadow silk (Alex's Caves) | gear | Fight 6 |
 | 6 | Soul crystal (Deeper and Darker) | gear | Survive 6 |
+| 6 | Warden carapace | gear | Explore 6 |
 | 7 | Adamant | gear | Fight 7 |
 | 7 | Alumina | machine | Make 7 |
 | 7 | Certus quartz | magic | Magic 7 |
 | 7 | Chromatic compound | machine | Build 7 |
 | 7 | Chromium oxide | machine | Make 7 |
-| 7 | Energite | machine | Power 7 |
+| 7 | Drawsteel | gear | Fight 7 |
+| 7 | Energite | machine, gear | Power 7 |
 | 7 | Fluix | machine | Store 7 |
-| 7 | Nickel | machine | Make 7 |
+| 7 | Nickel | machine, gear | Make 7 |
 | 7 | Plastic | machine | Make 7 |
 | 7 | Refined radiance, shadow steel | machine | Build 7 |
 | 7 | Silicon | machine | Make 7, Store 7 |
 | 7 | Starsteel | gear, magic | Fight 7 |
+| 7 | Tithebone | gear | Fight 7 |
 | 8 | Beryllium | machine | Power 8 |
 | 8 | Depleted uranium | machine | Power 8 |
 | 8 | Draconium | machine | Power 8 |
+| 8 | Dragon membrane | gear | Move 8 |
 | 8 | Duratium | machine | Make 8 |
 | 8 | Ender slime | gear | Fight 8 |
 | 8 | Enderite (outer-End ore) | gear | Fight 8 |
-| 8 | Osmium | machine | Make 8 |
+| 8 | Osmium | machine | Make 9 |
 | 8 | Overcharged crystal (Oritech) | machine | Make 8 |
 | 8 | Platinum | machine, alchemy | Make 8, Survive 9 |
 | 8 | Radon | world | Survive 8 |
+| 8 | Sky steel (MEGA Cells) | machine, gear | Store 8 |
+| 8 | Starborn (the Starborn Plate) | gear | Fight 8 |
 | 8 | Thorium | machine | Power 8 |
 | 8 | Uranium | world | Power 8 |
 | 8 | Zirconium | machine | Power 8 |
 | 9 | Aluminium | machine | Make 9 |
 | 9 | Chiavellite | gear | Fight 9 |
+| 9 | Helium | machine | Power 9 |
+| 9 | Iridium | machine, gear | Power 9 |
 | 9 | Moonhorn | gear | Fight 9 |
-| 9 | Prometheum | machine | Build 9, Store 9 |
+| 9 | Prometheum | machine, gear | Build 9, Store 9 |
 | 9 | Pulsing crystal (CelesTech) | machine | Power 9 |
 | 9 | Starlight crystal (CelesTech) | machine | Power 9 |
-| 9 | Titanium, iridium, helium | machine | Move 9 |
-| 9 | Tungsten | machine | Make 9 |
+| 9 | Titanium | machine, gear | Move 9 |
+| 9 | Tungsten | machine | Make 9, Make 9 |
 | 10 | Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | gear, world | Fight 10, Fight 10, Fight 10, Magic 10, Magic 10, Magic 10, Magic 10, Magic 10, Magic 10, Magic 10, Magic 10, Magic 10, Make 10, Make 10, Make 10, Power 10, Store 10 |
 
 ## Survive
@@ -264,8 +272,9 @@ Each live row of the role table and the cells that use it.
 | 7 also | Grow a gem in the lab: alum spun clean and calcined is alumina, flame fusion grows it into corundum, and a pinch of chromium oxide washed from nickel ore turns it to ruby (and regrown beryl to emerald). | alumina, chromium oxide | Act 7: the centrifuge and a superheated mixer | `oritech:machines`, `create:processing` | ● built |
 | 7 also | Tune the spoil by lens: the Deep Bore, a tower fed by an Enderic Laser's beam, brings up rubble mixed with the ore its lens gem marks (hematite iron, malachite copper, pyrite gold), or water through an opal; less and more mixed than Oritech's deep drill. |  | A 3x3 tower 4 high: girder legs, brass casing, a Create drill, a glass lens and a laser port, struck with any hammer; a beam on the port | `oritech:power` | ◐ wired #2347 |
 | 7 also | Cure plantation latex into plastic: a formed latex works sets tapped latex with water in its coagulation tank, dries the batches on its racks and presses them into plastic sheets, a second road to plastic beside the oil refinery. | rubber | A casing line with a cauldron tank, fence racks, a Create press over a depot, a water tank and two barrels, struck with any hammer; latex from rubber taps | `exile_core:stations`, `oritech:power` | ◐ wired #2351 |
-| 8 | Reduce with plasma: CelesTech's arc furnace frees titanium from ilmenite under argon and its electrolyzer splits gases from water, on platinum electrodes and catalysts. _Titanium's role row is Act 9, so it is placed on Move 9 (the rocket hull). Oritech's deep drill (endless ore from bedrock nodes, on duratium) and atomic forge also open here._ | platinum | The Ender Dragon (Act 8): platinum from the End, titanium ore; Engineering 55 | `celestech:refining`, `rocketnautics:titanium_ore` | ● built |
-| 8 also | Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore. | duratium, osmium | Act 8 | `oritech:deep_drill` | ● built |
+| 8 | Reduce with plasma: CelesTech's arc furnace frees titanium from ilmenite under argon and its electrolyzer splits gases from water, on platinum electrodes and catalysts. _Titanium's role row is Act 9, so it is placed on Move 9 (the rocket hull). Oritech's atomic forge also opens here; its deep drill waits for Act 9's carbide bit (#1386)._ | platinum | The Ender Dragon (Act 8): platinum from the End, titanium ore; Engineering 55 | `celestech:refining`, `rocketnautics:titanium_ore` | ● built |
 | 8 also | Overcharge: spend a crystal that holds more charge than a cell to force a change: two make Prometheum at the atomic forge, one seeds a budding amethyst in the assembler. | overcharged crystal | Act 8: fluix and energite dust collided, or an advanced battery, amethyst and superconductor | `oritech:atomic` | ● built |
-| 9 | Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet. _The dissolving plant (#2343, a formed multiblock: acid tank, washer, crystallizer column) dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust, one for one; written, not compiled. Sintering and rolling are written (#1080, not booted): the tungsten powder is pressed with iron and coal in Create's compactor into raw carbide powder and fired under argon in CelesTech's plasma arc furnace into tungsten carbide; aluminium ingots are rolled on the rolling mill into airframe sheet (the Sputnik's plates). Still to come: the Moon's ore rows (#943) and carbide's drill-bit use._ | tungsten, aluminium | Second Starfall (Act 9): the Moon; Engineering 65 | `celestech:refining`, `rocketnautics:space`, `exile_core:dissolving_plant` | ● built #1080 |
+| 8 also | Frame the late machines: duratium is the frame metal of the atomic forge, the condenser and the accelerator's controller and motor, and nothing else. | duratium | Act 8: the atomic forge | `oritech:atomic` | ● built |
+| 9 | Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet. _The dissolving plant (#2343, a formed multiblock: acid tank, washer, crystallizer column) dissolves the Moon's wolframite and bauxite in hydrochloric acid into tungsten powder and aluminium dust, one for one; written, not compiled. Sintering and rolling are written (#1080, not booted): the tungsten powder is pressed with iron and coal in Create's compactor into raw carbide powder and fired under argon in CelesTech's plasma arc furnace into tungsten carbide; aluminium ingots are rolled on the rolling mill into airframe sheet (the Sputnik's plates). Still to come: the Moon's ore rows (#943). Carbide's bit uses: the carbide drill head and the Bedrock Extractor's bit (#1386)._ | tungsten, aluminium | Second Starfall (Act 9): the Moon; Engineering 65 | `celestech:refining`, `rocketnautics:space`, `exile_core:dissolving_plant` | ● built #1080 |
+| 9 also | Mine a bedrock node: the deep drill, a steel string on an osmium pivot ending in a tungsten carbide bit, draws an endless ore from a bedrock resource node. | tungsten, osmium | Act 9: a cemented carbide ingot for the bit (Ian, 2026-12-13, #1386); Engineering 65 | `oritech:deep_drill` | ● built |
 | 10 | Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens. _Pyrrhium is on the Power ladder (fuel-free Starfire, #448)._ | tensium, fulgurium, prismium | The four Reaches (Act 10): each Reach's exotic; Starfire heat | `celestech:stellar`, `exile_frontier:reaches` | ● built #52 |

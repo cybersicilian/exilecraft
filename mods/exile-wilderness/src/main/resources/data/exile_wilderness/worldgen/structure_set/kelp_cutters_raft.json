@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:kelp_cutters_raft",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 20,
+    "separation": 7,
+    "salt": 570727121,
+    "globe": "minecraft:overworld"
+  }
+}

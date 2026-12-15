@@ -321,9 +321,13 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
         return leap != null;
     }
 
-    /** Out of a dive or a pass: it pulls up and climbs back to its cruise. */
+    /**
+     * Out of a dive or a pass: it pulls up and climbs back to its cruise. Without its tail's vanes it cannot brake:
+     * it comes out at half the climb, low over the floor for longer.
+     */
     void pullOut() {
-        velocity = new Vec3(velocity.x * 0.5, 0.7, velocity.z * 0.5);
+        double climb = parts().broken(HarrierRig.TAIL) ? 0.35 : 0.7;
+        velocity = new Vec3(velocity.x * 0.5, climb, velocity.z * 0.5);
     }
 
     void windUp(int ticks, @Nullable GroundTell mark, Runnable land) {
@@ -566,7 +570,8 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
         HarrierRig.sound(level, position(), HarrierRig.S_HORN, 6.0F, 1.0F);
         Entity q = quarry;
         windup(HarrierRig.STALL_TICKS, null, () -> {
-            if (q instanceof LivingEntity body && body.isAlive() && body.distanceTo(this) <= RAKE_REACH + 2.0) {
+            if (q instanceof LivingEntity body && body.isAlive() && body.distanceTo(this) <= RAKE_REACH + 2.0
+                    && HarrierRig.canRake(parts()::broken)) {
                 strike(body, Blow.RAKE, HarrierMoves.RAKE, 0.3, position());
             }
         });
@@ -716,6 +721,9 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
         if (!(level() instanceof ServerLevel level)) return;
         level.sendParticles(HarrierRig.fx(HarrierRig.P_THREAD), at.x, at.y, at.z, 24, 0.8, 0.6, 0.8, 0.05);
         if (zone.startsWith("sail_")) HarrierRig.sound(level, at, HarrierRig.S_TUMBLE, 2.0F, 1.6F);
+        else if (zone.equals(HarrierRig.TAIL) || zone.equals(HarrierRig.CLAWS_L) || zone.equals(HarrierRig.CLAWS_R)) {
+            HarrierRig.sound(level, at, HarrierRig.S_CRASH, 2.0F, 1.4F); // iron shearing off it
+        }
     }
 
     /** Stooped On needs it cruising low over the floor: never while it climbs, stalls, lies floored or is carried. */

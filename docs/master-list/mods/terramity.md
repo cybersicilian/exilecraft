@@ -76,8 +76,8 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mob:terramity:gob` Gob, King of Gnomes | boss | 3 | offer a Red Gnome Hat at the Golden Gnome Statue in a Court of Gnomes; optional side boss, never a gate; level band 200… |  | datapack; drops: gold 4-7 and coins by worth, 300-500 copper, untuned (#1500); no tier core. Side boss off the main ladder (FORK.md); plan to the boss BRIEF: docs/bosses/side-gob.md | Drops only as stated (datapack), not before Act 3. |
-| `mob:terramity:trial_guardian` Trial Guardian | boss | 5 | open a Guardian's Padlock at the top of a Trial Spire with a Spire Key; optional side boss, never a gate; level band 36… |  | datapack; drops: a spire key and coins by worth, 800-1200 copper, untuned (#1500); its hand is cut; no tier core. Side boss off the main ladder (FORK.md); plan to the boss BRIEF: docs/bosses/side-trial-guardian.md | Drops only as stated (datapack), not before Act 5. |
+| `mob:terramity:gob` Gob, King of Gnomes | boss | 3 | offer a Red Gnome Hat at the Golden Gnome Statue in a Court of Gnomes; optional side boss, never a gate; level band 200… |  | datapack; drops: gold 4-7 and 3-5 topaz beads, untuned (#3487); no tier core. Side boss off the main ladder (FORK.md); plan to the boss BRIEF: docs/bosses/side-gob.md | Drops only as stated (datapack), not before Act 3. |
+| `mob:terramity:trial_guardian` Trial Guardian | boss | 5 | open a Guardian's Padlock at the top of a Trial Spire with a Spire Key; optional side boss, never a gate; level band 36… |  | datapack; drops: a spire key and 8-12 topaz beads, untuned (#3487); its hand is cut; no tier core. Side boss off the main ladder (FORK.md); plan to the boss BRIEF: docs/bosses/side-trial-guardian.md | Drops only as stated (datapack), not before Act 5. |
 
 ### merge (3)
 

@@ -94,9 +94,14 @@ public final class WallSurveyGameTest {
         h.setBlock(new BlockPos(2, 2, 0), Blocks.OAK_PLANKS);
         h.setBlock(new BlockPos(2, 3, 0), Blocks.OAK_PLANKS);
         h.setBlock(new BlockPos(2, 2, 2), DefenseRegistry.LISTENING_DRUM.get());
-        Front f = WallSurvey.front(h.getLevel(), h.absolutePos(new BlockPos(0, 2, 0)), 0, 4, 0, List.of());
-        h.assertTrue(f.walled() && f.footing() == 0, "the plank wall reads shallow: " + f);
-        h.assertTrue(f.heard() && f.sapperAnswered(), "the drum two blocks off hears under it: " + f);
-        h.succeed();
+        // A drum signs in with the world's drums as its block entity loads (ListeningDrumBlockEntity.onLoad), which is
+        // the tick after it is set down: read in the tick it was placed, no drum hears anything.
+        h.startSequence()
+                .thenWaitUntil(() -> {
+                    Front f = WallSurvey.front(h.getLevel(), h.absolutePos(new BlockPos(0, 2, 0)), 0, 4, 0, List.of());
+                    h.assertTrue(f.walled() && f.footing() == 0, "the plank wall reads shallow: " + f);
+                    h.assertTrue(f.heard() && f.sapperAnswered(), "the drum two blocks off hears under it: " + f);
+                })
+                .thenSucceed();
     }
 }

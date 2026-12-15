@@ -48,10 +48,23 @@ public final class Stamps {
         return BY_TURNS[Math.floorMod(turns, 4)];
     }
 
-    /** The town round {@code post}, if one stands there. */
+    /**
+     * The town round {@code post}, if one stands there: where two towns' ground overlaps, the one whose hall is nearer,
+     * as Commons reads a spot's town ({@code SettlementData.townAt}). The first town on the books that held the spot
+     * was once taken, so a stamp could go on the books of a town a hundred blocks off whose land ended under it.
+     */
     public static Optional<CommonsTowns.View> townAt(ServerLevel level, BlockPos post) {
-        for (CommonsTowns.View t : CommonsTowns.in(level)) if (t.contains(post.getX(), post.getZ())) return Optional.of(t);
-        return Optional.empty();
+        CommonsTowns.View best = null;
+        double bestD = Double.MAX_VALUE;
+        for (CommonsTowns.View t : CommonsTowns.in(level)) {
+            if (!t.contains(post.getX(), post.getZ())) continue;
+            double dx = t.hall().getX() - post.getX(), dz = t.hall().getZ() - post.getZ(), d = dx * dx + dz * dz;
+            if (d < bestD) {
+                best = t;
+                bestD = d;
+            }
+        }
+        return Optional.ofNullable(best);
     }
 
     /** The templates a town of {@code act} may stamp, by id: each with the first variant whose first stage is within the act. */

@@ -166,33 +166,41 @@ its own, and the prime meridian's equator at an equinox has vanilla's day tick f
 
 ## Climate by latitude
 
-Ian, 2026-12-11 (#3372): "Full latitude climate". Both poles cold, the equator ring (5,009 out) hot, temperate bands
-between. **The mechanism is written and off (2026-12-13, not compiled); the ring palettes are not yet moved.**
+Ian, 2026-12-11 (#3372): "Full latitude climate". Ian, 2026-12-13, on what that would move: lower the weight so
+**latitude only tints**. Both poles run a little cooler and the equator ring (5,009 out) a little warmer; the climate
+map's own noise still decides each column's band, and no ring's palette moves. **On in the ring data (2026-12-13, not
+compiled, not seen on a map).**
 
 - **Rule:** exile-rules `world/LatitudeClimate` (`LatitudeClimateTest`). A column `r` blocks from (0, 0) stands at
   latitude 90 degrees less its arc on the sphere. Its climate temperature becomes the map's own noise blended toward
   the latitude's target (`pole` at 90 north or south, `equator` at 0, by the sun's cosine) at `weight`; the rest stays
-  noise, so a band's edge is ragged. A home ground round the north pole can be left alone (`home_radius`,
-  `home_fade`). Wetness and the ground's shape are untouched, so terrain doesn't move.
+  noise, so a band's edge is ragged. Wetness and the ground's shape are untouched, so terrain doesn't move.
 - **Wiring:** Wilderness `world/rings/LatitudeSampler` gives the climate map a sampler with that temperature;
   `RingBiomeSource.climate` uses it for every column, and `RingInstaller` and `RingAudit` read the map through it, so
   niches, anchors and the audit see the same climate the world is laid with.
-- **Switch:** a `latitude_climate` block in `rings/overworld.json`, for example
-  `{"weight": 0.75, "equator": 0.75, "pole": -0.75, "home_radius": 1200, "home_fade": 1800}`. With no block (today)
-  nothing changes. Adding it changes the ring cache's key, so niches and anchors are sampled again.
+- **The pack's setting:** the `latitude_climate` block in `rings/overworld.json`,
+  `{"weight": 0.15, "equator": 0.75, "pole": -0.75}` (`LatitudeClimate.TINT`). Adding it changed the ring cache's
+  key, so niches and anchors are sampled again on the next start. With no block nothing is tinted.
+- **What keeps it a tint:** `LatitudeClimate.TINT_MAX` (0.16). Up to that weight a column the noise makes frozen
+  still reads frozen on the equator and one it makes hot still reads hot at a pole, so every band is found at every
+  latitude (`tints()`, held by the test). No home ground is set: at this weight the Wake needs none.
 
-What that example gives at zero noise, against what each ring guarantees now:
+What the tint does to a column with no noise of its own (the lean), ring by ring:
 
-| Ring | Blocks out | Latitude | Temperature | Reads | Clash with the ring's guaranteed biomes |
+| Ring | Blocks out | Latitude | Latitude's target | Lean on the temperature | Guaranteed biomes |
 | --- | --- | --- | --- | --- | --- |
-| Wake | 0 to 1,200 | 90 to 68 N | the map's own | as now | none with a home ground; with none it is polar, and plains and birch forest are out |
-| Settling | 1,200 to 3,000 | 68 to 36 N | 0.0 to 0.35 | temperate to warm | savanna only fits the outer edge; taiga the inner |
-| Frontier | 3,000 to 5,400 | 36 N to 7 S | 0.35 to 0.56 | warm to hot | fits jungle, desert, badlands, mangrove; redwood and old-growth taiga are too cool |
-| Hardlands | 5,400 to 7,800 | 7 to 50 S | 0.55 to 0.16 | hot to temperate | **snowy plains, snowy taiga, ice spikes, frozen peaks and snowy slopes no longer fit**; an anchor never brings snow to rain |
-| Outlands | 7,800 to 9,763 | 50 to 85 S | 0.16 to -0.47 | temperate to frozen | the volcanic and skyland set is not cold |
+| Wake | 0 to 1,200 | 90 to 68 N | -0.75 to -0.20 | -0.11 to -0.03 | kept |
+| Settling | 1,200 to 3,000 | 68 to 36 N | -0.20 to 0.46 | -0.03 to +0.07 | kept |
+| Frontier | 3,000 to 5,400 | 36 N to 7 S | 0.46 to 0.75 | +0.07 to +0.11 | kept |
+| Hardlands | 5,400 to 7,800 | 7 to 50 S | 0.74 to 0.21 | +0.11 to +0.03 | kept: its snow biomes still find frozen ground, a little less of it |
+| Outlands | 7,800 to 9,763 | 50 to 85 S | 0.21 to -0.63 | +0.03 to -0.09 | kept |
 
-So switching it on needs step 3 of #3372 first: where the Hardlands' snow act goes (its ice and snow biomes belong
-in the Outlands by latitude), and whether the Wake is polar or a home ground. Those are Ian's.
+A climate band is 0.30 to 0.35 wide, so the largest lean is a third of a band. The full version (weight 0.75) would
+have made the Hardlands hot to temperate and thrown out their five snow biomes, and the Wake polar; that is what
+Ian's answer avoids, and why no act's biomes are moved.
+
+**To see on Ian's build:** a world-map export where snow and ice are a little commoner toward both poles and hot
+biomes toward the equator ring, with every ring's guaranteed biomes still placed, and `biome_audit.py --check`.
 
 ## The poles
 

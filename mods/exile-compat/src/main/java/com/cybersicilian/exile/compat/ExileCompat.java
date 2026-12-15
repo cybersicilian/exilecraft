@@ -23,6 +23,7 @@ public final class ExileCompat {
                     e.register(com.cybersicilian.exile.compat.benches.BenchMigrationGameTest.class));
         }
         NeoForge.EVENT_BUS.addListener(Extinguishing::onPlace);
+        if (net.neoforged.fml.ModList.get().isLoaded("celestech")) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.celestech.StellarArrival::onTick);  // #1766
         if (CompatPatch.ACCESSORIES_PLAYER_SLOTS.active()) com.cybersicilian.exile.compat.accessories.PoolKinds.install();
         if (CompatPatch.NUMISMATICS.active()) com.cybersicilian.exile.compat.numismatics.TownSalepoints.install();  // #3283
         if (CompatPatch.SABLE_PLACED_ABOARD.active()) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.sable.PlacedAboard::onPlace);  // #907

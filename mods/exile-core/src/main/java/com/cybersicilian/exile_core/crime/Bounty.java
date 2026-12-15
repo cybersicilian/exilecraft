@@ -28,14 +28,15 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  *       heading, not the camp; a hunter who is away when it flees finds the trail cold (#1553).</li>
  * </ul>
  * Stakeout is Exile Legends' ({@code raids/CampCrimes}): the captain of a camp rides out to a hunter who waits at dusk.
- * The poster unlocks, Bring Them In, Manacles, Retainer and the bounty coin wait on the law's board (#1427).
+ * Manacles: a chain on a named foe pins it for good. The poster unlocks, Bring Them In, Retainer and the bounty coin
+ * wait on towns posting bounties.
  */
 public final class Bounty {
     public static final String NO_ESCAPE = "bounty_hunting.no_escape", NAMED_FOE_DAMAGE = "bounty_hunting.damage_named_foes";
     /** On a named foe: the game time until which a No Escape hunter has it pinned. */
     static final String PINNED = "exile_pinned_until";
     static final int PIN_TICKS = 1200;
-    public static final String DESCRIPTION = "bounty_hunting.description";
+    public static final String DESCRIPTION = "bounty_hunting.description", MANACLES = "bounty_hunting.manacles";
     public static final int TRAIL = 70;
     static final double SIGHT = 48;
     static final int TRAIL_STEP = 8, TRAIL_LENGTH = 64;
@@ -60,6 +61,29 @@ public final class Bounty {
             e.getEntity().getPersistentData().putUUID(HUNTER, by.getUUID());
             if (ExileSkills.has((ServerPlayer) by, NO_ESCAPE)) e.getEntity().getPersistentData().putLong(PINNED, e.getEntity().level().getGameTime() + PIN_TICKS);
         }
+    }
+
+    /**
+     * Manacles (Bounty Hunting 30): a chain used on a named foe cuffs it: pinned for good, so it never slips away from
+     * the fight (No Escape's hold, without the minute's limit). One chain a foe; a foe already cuffed takes no second.
+     */
+    @SubscribeEvent
+    public void onChain(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !namedFoe(e.getTarget())
+                || !e.getItemStack().is(net.minecraft.world.item.Items.CHAIN)) return;
+        Entity foe = e.getTarget();
+        if (!ExileSkills.has(p, MANACLES)) {
+            Cue.no(p, foe, com.cybersicilian.exile_core.cue.Why.UNSKILLED);
+            return;
+        }
+        if (foe.getPersistentData().getLong(PINNED) == Long.MAX_VALUE) return;
+        foe.getPersistentData().putLong(PINNED, Long.MAX_VALUE);
+        foe.getPersistentData().putUUID(HUNTER, p.getUUID());
+        if (!p.getAbilities().instabuild) e.getItemStack().shrink(1);
+        foe.level().playSound(null, foe.blockPosition(), net.minecraft.sounds.SoundEvents.CHAIN_PLACE,
+                net.minecraft.sounds.SoundSource.PLAYERS, 0.9f, 0.85f);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        e.setCanceled(true);
     }
 
     /** Description: every two seconds, a named foe the hunter can see is marked for a hunter who knows it on sight. */

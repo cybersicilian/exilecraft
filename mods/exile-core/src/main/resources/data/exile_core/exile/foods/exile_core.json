@@ -26,5 +26,45 @@
     "tier": "complex",
     "group": "never",
     "table_effect": "green_thumb"
+  },
+  "exile_core:lamplit_chowder": {
+    "calories": 900,
+    "carbs": 8,
+    "protein": 22,
+    "fat": 10,
+    "vitamins": 12,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "jaw_walk"
+  },
+  "exile_core:bloom_berry_tart": {
+    "calories": 700,
+    "carbs": 26,
+    "protein": 4,
+    "fat": 8,
+    "vitamins": 14,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "jaw_walk"
+  },
+  "exile_core:chorus_dumplings": {
+    "calories": 950,
+    "carbs": 24,
+    "protein": 18,
+    "fat": 10,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "light_bones"
+  },
+  "exile_core:chorus_brittle": {
+    "calories": 500,
+    "carbs": 28,
+    "protein": 1,
+    "fat": 4,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "light_bones"
   }
 }

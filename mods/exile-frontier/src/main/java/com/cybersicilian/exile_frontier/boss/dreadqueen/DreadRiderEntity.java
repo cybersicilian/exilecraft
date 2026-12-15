@@ -7,6 +7,7 @@ import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.dreadqueen.DreadQueenEntity.Blow;
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedMob;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import java.util.HashSet;
@@ -81,6 +82,15 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
                     BossParts.Zone.breaks(LEG_BL, 1.0F, 0.0F, 1.0F),
                     BossParts.Zone.breaks(LEG_BR, 1.0F, 0.0F, 1.0F)),
             Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.SKELETON_HORSE_HURT, SoundEvents.CHAIN_BREAK);
+
+    /**
+     * The horse's legs as limbs (#2094). A broken foreleg throws the knight and lames the horse, which this class does
+     * itself ({@link #onPartBroken}, {@link #lame}), so the loss slows nothing more here; the hind legs wound and
+     * never break.
+     */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            .legs(0.0F, LEG_FL, LEG_FR, LEG_BL, LEG_BR)
+            .build());
 
     /** The lane's half width (4 wide), the gallop's speed in blocks a tick, and the walk round the track's. */
     static final double LANE_HALF = 2.0, GALLOP = 1.1, WALK = 0.12;

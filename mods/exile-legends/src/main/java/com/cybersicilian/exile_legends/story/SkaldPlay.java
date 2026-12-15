@@ -605,9 +605,9 @@ public final class SkaldPlay extends SimpleJsonResourceReloadListener {
             CompoundTag h = new CompoundTag();
             heard.forEach((listener, all) -> {
                 ListTag list = new ListTag();
-                for (String s : all) {
+                for (String line : all) {
                     CompoundTag one = new CompoundTag();
-                    one.putString("r", s);
+                    one.putString("r", line);
                     list.add(one);
                 }
                 h.put(listener.toString(), list);

@@ -81,6 +81,17 @@ public record Looks(Casting casting, Map<String, Role> roles, Map<String, Map<St
 
     public static final String HUMAN = "human";
 
+    /**
+     * The species of someone the world keeps no record of (another mod's wandering vampire or hunter, #3059), from their
+     * id alone so every client agrees: human half the time, else any species the kit has its own tones for.
+     */
+    public static String anyone(LookKit kit, UUID id) {
+        List<String> species = kit.tones().stream().flatMap(t -> t.species().stream()).distinct().sorted().toList();
+        long roll = mix(id, 6);
+        if (species.isEmpty() || (roll & 1L) == 0) return HUMAN;
+        return species.get((int) ((roll >>> 1) % species.size()));
+    }
+
     /** A person's sex, from their id alone, so every mod that draws or names them agrees. */
     public static boolean female(UUID id) {
         return (mix(id, 0x5EED) & 1L) == 1L;

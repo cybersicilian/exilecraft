@@ -14,7 +14,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * realm's fleshing), kept with the world ({@link DelveData}), their interiors in {@code exile_legends:delves}
  * ({@link DelvePlots}), their mouths on the surface ({@link DelveMouths}), their doorway windows ({@link DelveWindows}),
  * their Skald quests ({@link DelveQuests}, #2391) and {@code /legends delve} for ops. A site the live turn changes is
- * planned again each season ({@link DelveSeasons}), and a town that fell is brought to ruin ({@link DelveRuins}, #2328).
+ * planned again each season ({@link DelveSeasons}), and a town that fell is brought to ruin ({@link DelveRuins}) with
+ * its record rewritten ({@link DelveFallen}, #2328).
  */
 public final class DelveInit {
     private DelveInit() {}
@@ -26,6 +27,7 @@ public final class DelveInit {
         DelveQuests.init();     // each delve's Skald quest cast from its plan (#2391)
         DelveBeasts.init();     // live historical beasts at lairs and slaying records (#1694)
         DelveSeasons.init();    // a site the live turn changed is planned again while the season is in hand (#2328)
+        DelveFallen.init();     // a town that fell takes nobody in for a spell (#2328)
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(DelveQuestGameTest.class);
             e.register(LairBeastsGameTest.class);

@@ -31,12 +31,11 @@ public final class SourMoonGameTest {
         helper.assertTrue(pack.size() == 3, "the push set down " + pack.size() + " shardlings, not 3");
         for (ShardlingEntity shardling : pack) {
             helper.assertTrue(shardling.getPersistentData().getBoolean(SourMoon.PUSHED), "a pushed shardling is unmarked");
-            helper.assertTrue(shardling.getNavigation() instanceof GroundPathNavigation ground && ground.canOpenDoors(),
-                    "a pushed shardling cannot open doors");
+            helper.assertTrue(SourMoon.opensDoors(shardling), "a pushed shardling cannot open doors");
         }
         ShardlingEntity plain = Shardlings.SHARDLING.get().create(level);
-        helper.assertTrue(plain != null && !(plain.getNavigation() instanceof GroundPathNavigation ground
-                && ground.canOpenDoors()), "a shardling of a plain night opens doors");
+        helper.assertTrue(plain != null && plain.getNavigation() instanceof GroundPathNavigation
+                && !SourMoon.opensDoors(plain), "a shardling of a plain night opens doors");
         helper.assertTrue(SourMoon.toward(level, floor) == null, "a bearing was found with no Dissonance near");
         helper.assertTrue(!SourMoon.over(level), "a Sour Moon is over the test level");
         for (ShardlingEntity shardling : pack) shardling.discard();

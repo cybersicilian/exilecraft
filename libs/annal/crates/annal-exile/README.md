@@ -15,10 +15,20 @@ Core owns one child per server. Its inherited pipes carry a length-prefixed requ
 
 Legends uses its usual land survey, peoples, Starfall and Chronicle renderer. Pages of 32 seasons precede the ledger that references them. A ledger is visible only after its final commit row. Saved town balances and the sequence of their last completed simulation round share one SavedData record. Each round takes exact current game balances, resumes work phases, partial tasks, market tallies and caravans from that sequence, then applies the response on the server thread with concurrent player changes preserved. A newer unacknowledged economy round cannot overwrite that save.
 
+## Town growth away
+
+The `building` operation (`[checkpoint, dimension, report]`) keeps one dimension's towns as places of
+[`annal-std-building`](../annal-std-building/src/lib.rs) ([#3353](https://github.com/cybersicilian/exilecraft/issues/3353)).
+Command's `AnnalGrowth` sends it once a game minute. A town in sight hands its stores and works to the book; a town
+out of sight lays the steps the time pays for and plans from the candidates given. On the first round of a process the
+wall-clock gap counts as well, so time with the server off builds too. The pack's events (kinds 2600-2604) go into
+this log, and the book is a checkpoint document (kind 5) like the economy's. `cargo test --offline -p annal-exile`
+covers it in `src/building.rs` and `tests/building.rs` (a restart, the time off, a plan).
+
 ## Limits before default use
 
 - This is a compatibility adapter. It keeps legacy numeric representations inside compressed contract documents in canonical byte rows. Native fixed-point packs, the authenticated socket protocol and the JVM fallback remain separate work.
-- The ledger rejects a realm turn mismatch. It does not branch older saves. There is no wall-clock catch-up while the game is closed, seven-day aggregation, compaction of repeated market checkpoints or hosted data import.
+- The ledger rejects a realm turn mismatch. It does not branch older saves. Apart from town growth (above), there is no wall-clock catch-up while the game is closed, seven-day aggregation, compaction of repeated market checkpoints or hosted data import.
 - Economy routes carry goods. Factory handoff, road construction, in-world caravan interaction and writing seasonal losses back to town ledgers are outside this adapter. Do not use it for a shared campaign.
 - [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) tracks dual-run qualification. [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) tracks catch-up and cutover. Neither a local run nor a seat file qualifies the existing hosted service.
 

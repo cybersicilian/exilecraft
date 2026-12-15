@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:river",
+    {
+      "id": "exile_wilderness:sedgemere",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:salt_marsh",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:wild_rice_mere",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:sphagnum_hollow",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:blackmoss_fen",
+      "required": false
+    }
+  ]
+}

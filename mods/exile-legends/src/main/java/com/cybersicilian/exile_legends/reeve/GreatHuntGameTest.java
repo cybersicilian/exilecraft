@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.border.WorldBorder;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -48,7 +49,10 @@ public final class GreatHuntGameTest {
         town.settlement.tier = Tier.VILLAGE;
         Townsperson ada = new Townsperson(UUID.randomUUID(), null);
         town.settlement.people.add(ada);
-        String biome = level.getBiome(centre).unwrapKey().map(k -> k.location().toString()).orElse("minecraft:plains");
+        // The quarry's place is read from the generator's biomes, with no chunk loaded (GreatHunts.place), so the hunt's
+        // biome is read the same way: the chunks' own biomes here may have been painted by another test (Arena.inBiome).
+        String biome = level.getUncachedNoiseBiome(centre.getX() >> 2, level.getSeaLevel() >> 2, centre.getZ() >> 2)
+                .unwrapKey().map(k -> k.location().toString()).orElse("minecraft:plains");
         GreatHunts.Hunt hunt = new GreatHunts.Hunt(ResourceLocation.withDefaultNamespace("wolf"), 3, biome, List.of(),
                 Optional.empty(), 0);
         Map<ResourceLocation, GreatHunts.Hunt> was = GreatHunts.loaded();
@@ -61,7 +65,19 @@ public final class GreatHuntGameTest {
         try {
             if (hunt.purse() != 3 * GreatHunts.COPPER_PER_ACT) { h.fail("an act 3 hunt should pay three acts' purse: " + hunt.purse()); return; }
             long today = Towns.day(server);
-            Optional<GreatHunts.Standing> taken = GreatHunts.take(server, level, town, ID, hunt, me, today);
+            // The GameTest server lays its tests out at a random origin up to 15 million blocks from the middle, far
+            // past the world border Wilderness sets round the land (its biome there is the Boundary Seas), and a
+            // quarry's place is never looked for past the border: for the search alone the border is opened.
+            WorldBorder border = level.getWorldBorder();
+            double size = border.getSize();
+            boolean beyond = !border.isWithinBounds(centre);
+            Optional<GreatHunts.Standing> taken;
+            if (beyond) border.setSize(WorldBorder.MAX_SIZE);
+            try {
+                taken = GreatHunts.take(server, level, town, ID, hunt, me, today);
+            } finally {
+                if (beyond) border.setSize(size);
+            }
             if (taken.isEmpty()) { h.fail("no place found for the quarry in its own biome (" + biome + ")"); return; }
             GreatHunts.Standing s = taken.get();
             double far = Math.sqrt(s.place.distSqr(new BlockPos(centre.getX(), s.place.getY(), centre.getZ())));

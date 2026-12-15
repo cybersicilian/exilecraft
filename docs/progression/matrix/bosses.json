@@ -106,11 +106,11 @@
       "name": "Mowzie's Mobs",
       "subsystems": {
         "bosses": {"name": "Wroughtnaut, Frostmaw, Umvuthi, the Sculptor", "pillar": "fight", "act": 4,
-          "role": "The overworld bosses of Acts 4-5, each in its ring's biomes: the Wroughtnaut under the Frontier, the other three in the Hardlands; they drop steel, cobalt, gold and coins of their act.",
+          "role": "The overworld bosses of Acts 4-5, each in its ring's biomes: the Wroughtnaut under the Frontier, the other three in the Hardlands; they drop steel, cobalt, gold and a fixed count of beads each (topaz from the Wroughtnaut, sapphire from the other three).",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "Wrought Chamber, Frostmaw's snow, the Umvuthana Grove, the Monastery"},
             {"from": "tconstruct:modifiers", "via": "gate", "what": "Act 3-4 Tinkers gear to win"},
-            {"from": "exile_commons:market", "via": "trade", "what": "the Sun's Blessing costs 7 gold coins"}
+            {"from": "exile_commons:market", "via": "trade", "what": "the Sun's Blessing costs 7 sapphire beads"}
           ]},
         "creatures": {"name": "Naga, Grottol, Lantern, Foliaath, Elokosa", "pillar": "fight", "act": 1,
           "role": "Wild creatures of Acts 1-3 with one odd drop each: Luminous Jelly (food), Naga Fang, the moon-phase Elokosa paws, the Foliaath seed.",

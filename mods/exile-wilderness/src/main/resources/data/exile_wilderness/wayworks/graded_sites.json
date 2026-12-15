@@ -1,0 +1,116 @@
+{
+  "_comment": "Structure sets whose starts Wayworks levels the land for before generation (#3488): flat radius and blend in blocks around each start chunk's middle. Only worlds whose generator says graded_sites get pads, and only random-spread placements (vanilla's or the globe's), whose starts the seed alone decides. Landmark-placed sets (capitals, landmarks) read the realm survey, which reads the terrain, so they can't shape it yet. A set listed here whose start can't stand still leaves a level clearing.",
+  "sets": [
+    {
+      "set": "exile_command:settlement_steadings",
+      "flat": 28,
+      "blend": 24,
+      "town": "steading"
+    },
+    {
+      "set": "exile_command:settlement_hamlets",
+      "flat": 72,
+      "blend": 32,
+      "town": "hamlet"
+    },
+    {
+      "set": "exile_command:settlement_hubs",
+      "flat": 96,
+      "blend": 40,
+      "town": "hub"
+    },
+    {
+      "set": "trek:overworld/rare",
+      "flat": 20,
+      "blend": 16,
+      "biomes": true
+    },
+    {
+      "set": "explorify:desert_shrines",
+      "flat": 10,
+      "blend": 12,
+      "biomes": true
+    },
+    {
+      "set": "nova_structures:shrines",
+      "flat": 10,
+      "blend": 12,
+      "biomes": true
+    },
+    {
+      "set": "create_ltab:jungle_structures",
+      "flat": 12,
+      "blend": 12,
+      "biomes": true
+    },
+    {
+      "set": "exile_frontier:mossback_shrine",
+      "flat": 12,
+      "blend": 12,
+      "biomes": true
+    },
+    {
+      "set": "exile_frontier:sepulchre",
+      "flat": 16,
+      "blend": 16,
+      "biomes": true
+    },
+    {
+      "set": "tlc:structure_lost_castle_set",
+      "flat": 40,
+      "blend": 24,
+      "biomes": true
+    },
+    {
+      "set": "exile_wilderness:wayworks_towers",
+      "flat": 16,
+      "blend": 14
+    },
+    {
+      "set": "exile_wilderness:wayworks_keeps",
+      "flat": 28,
+      "blend": 20
+    },
+    {
+      "set": "exile_wilderness:wayworks_camps",
+      "flat": 8,
+      "blend": 10
+    }
+  ],
+  "history": {
+    "_comment": "The history's sites (realm Site.Kind) levelled like starts: [flat, blend] in blocks. A seat holds its people's capital; the rest are the buildings the history put up. Mines, battlefields, roads, bridges and lairs keep the land as it lies.",
+    "SEAT": [
+      96,
+      48
+    ],
+    "HAMLET": [
+      48,
+      32
+    ],
+    "ORDER_HOUSE": [
+      28,
+      20
+    ],
+    "SHRINE": [
+      24,
+      20
+    ],
+    "WATCHTOWER": [
+      20,
+      16
+    ],
+    "TOMB": [
+      20,
+      16
+    ],
+    "VAULT": [
+      20,
+      16
+    ],
+    "CAMP": [
+      20,
+      16
+    ]
+  },
+  "_biomes": "\"biomes\": true pads a start only where one of the set's structures may stand in the biome at its middle (other mods' sets, which have no quick word of their own). These are the surface sets with no terrain adaptation of their own; the rest are fitted by their beard."
+}

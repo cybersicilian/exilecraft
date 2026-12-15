@@ -49,6 +49,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.BossLoot.register(modBus); // first-kill and per-player boss loot (#2730)
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
+        com.cybersicilian.exile_frontier.boss.Tempering.register(modBus); // the Starborn Plate, every returned boss's part (#3380)
         com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichRegistry.register(modBus); // the Sepulchre's lids, lectern and Register (#3201)
         com.cybersicilian.exile_frontier.boss.hollowstar.HollowRegistry.register(modBus); // the Hollow Star's Nullium and motes (#3200)
         com.cybersicilian.exile_frontier.boss.leviathan.LeviathanRegistry.register(modBus); // the Sapper Leviathan (#2999)
@@ -57,6 +58,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.prism.PrismRegistry.register(modBus); // the Belfry's mirrors (#3101)
         com.cybersicilian.exile_frontier.boss.echoes.EchoRegistry.register(modBus); // the Echoes' shard stone (#3111)
         com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.register(modBus); // the Iron Harrier (#3001)
+        com.cybersicilian.exile_frontier.boss.anu.AnuRegistry.register(modBus); // the Weighing Hall and the Canopic Heart (#3099)
         com.cybersicilian.exile_frontier.boss.concord.ConcordRegistry.register(modBus); // the Concord Engine and its dais (#2074)
         com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarRegistry.register(modBus); // the Hundredcar and its Sounding Charge (#3078)
         com.cybersicilian.exile_frontier.boss.escapement.EscapementRegistry.register(modBus); // the Winding Key and its keyhole (#3453)
@@ -65,7 +67,16 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry.register(modBus); // the Stellar Cannon's frame, chargers and keys (#1962)
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
+        com.cybersicilian.exile_frontier.wilds.WildFauna.register(modBus); // wall skinks, rootlings, thornbacks, stonewasps, ash kites (#2487)
+        com.cybersicilian.exile_frontier.wilds.LandfallFauna.register(modBus); // Act 0: tide scuttlers, ember moths, Knocker, Gleaner, Gloamhound (docs/plans/mob-rosters.md)
+        com.cybersicilian.exile_frontier.wilds.RingFauna.register(modBus); // Acts 1-2: Pitfiller, birds, mirejaws, Reedmare, Hookburr, wights, Flitterfang, Dronehorn (docs/plans/mob-rosters.md wave 2)
+        com.cybersicilian.exile_frontier.wilds.RimekinFauna.register(modBus); // Act 3: Rimeling, Whiteout, Icebreaker, Rime Mother (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.CanopyFauna.register(modBus); // Act 3: Strangler, Thorn Piper, Coppermite (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.CastingsFauna.register(modBus); // Act 4: Cast Husk, Pourer, Mouldmaker, Clinker, Drop Hammer (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.CinderFauna.register(modBus); // Act 5: Emberling, Soot Chanter, Scoria Back, Fire Eater (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.MothNight.register(); // Act 0's event: a moonless night and three campfires (#3521)
         com.cybersicilian.exile_frontier.reach.ReachFauna.register(modBus);   // Act 10 Reach mobs (#3299)
+        com.cybersicilian.exile_frontier.wardens.Wardens.register(modBus); // the Artificer automata: Winder, Watchlamp, Usher, Doorward (#3486)
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
         com.cybersicilian.exile_frontier.ampeel.AmpEels.register(modBus); // Act 3 electric-draining sea mob (#3377)
         com.cybersicilian.exile_frontier.boss.kaplan.KeepGarrison.register(modBus); // Kaplan's Keep's colliers (#1944)

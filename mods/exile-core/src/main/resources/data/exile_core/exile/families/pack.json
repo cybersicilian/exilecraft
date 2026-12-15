@@ -3487,7 +3487,8 @@
               "item": "garnished:nut_leaves"
             },
             "sapling": {
-              "item": "exile_core:nut_seed"
+              "item": "exile_core:nut_seed",
+              "requires": "garnished"
             },
             "crafting_stump": {
               "item": "exile_core:nut_crafting_stump",
@@ -9218,13 +9219,16 @@
               "item": "exile_wilderness:cassiterite_ore"
             },
             "deepslate_ore": {
-              "cut": "cassiterite forms in granite country above y -16; it has no deepslate host"
+              "item": "exile_wilderness:deepslate_cassiterite_ore"
             },
             "raw": {
               "item": "chemlib:tin_oxide_dust"
             },
             "raw_block": {
-              "cut": "cassiterite gives tin oxide dust, a dust, which has no raw block"
+              "item": "exile_core:raw_tin_block",
+              "tags": [
+                "c:storage_blocks/raw_tin"
+              ]
             },
             "crushed_ore": {
               "item": "create:crushed_raw_tin"
@@ -9551,16 +9555,25 @@
         "silver": {
           "members": {
             "ore": {
-              "cut": "silver is not in the ore table (datapacks/exile-ores): it is not mined in the overworld"
+              "item": "immersiveengineering:ore_silver",
+              "tags": [
+                "c:ores/silver"
+              ]
             },
             "deepslate_ore": {
-              "cut": "silver is not in the ore table (datapacks/exile-ores): it is not mined in the overworld"
+              "item": "immersiveengineering:deepslate_ore_silver"
             },
             "raw": {
-              "cut": "no silver ore, so no raw silver"
+              "item": "immersiveengineering:raw_silver",
+              "tags": [
+                "c:raw_materials/silver"
+              ]
             },
             "raw_block": {
-              "cut": "no silver ore, so no raw silver"
+              "item": "immersiveengineering:raw_block_silver",
+              "tags": [
+                "c:storage_blocks/raw_silver"
+              ]
             },
             "crushed_ore": {
               "item": "create:crushed_raw_silver"
@@ -12625,7 +12638,8 @@
               "note": "#1831 (agent default, by Ian's rule for wands): any Golem Magicka construct casting from a holy book or scroll (Act 5, mana from its parts)"
             },
             "sentry": {
-              "open": "#3398"
+              "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/spellcraft/deck/Sentries.java",
+              "note": "#3398 (by #1831's rule): any sentry (Ars' spell turret) whose deck holds holy cards, laid as Iron's scrolls; no new block"
             },
             "pages": {
               "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/IronsCards.java",
@@ -12648,7 +12662,8 @@
               "note": "#1831 (agent default, by Ian's rule for wands): any Golem Magicka construct casting from a blood book or scroll (Act 5, mana from its parts)"
             },
             "sentry": {
-              "open": "#3398"
+              "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/spellcraft/deck/Sentries.java",
+              "note": "#3398 (by #1831's rule): any sentry (Ars' spell turret) whose deck holds blood cards, laid as Iron's scrolls; no new block"
             },
             "pages": {
               "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/IronsCards.java",

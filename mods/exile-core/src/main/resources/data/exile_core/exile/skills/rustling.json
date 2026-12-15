@@ -14,8 +14,7 @@
       "stat": "rustling.speed_leading_animals",
       "at99": 0.3,
       "text": "speed leading animals",
-      "kind": "custom",
-      "pending": "#2421"
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -25,11 +24,11 @@
     },
     {
       "level": 45,
-      "text": "Rebrand: shear, dye or re-collar a rustled animal and it loses its owner's mark"
+      "text": "Rebrand: shear or dye a town's animal where it stands and it loses its owner's mark; unseen, it is yours to walk out"
     },
     {
       "level": 70,
-      "text": "Stampede: spook a pen and its animals scatter, the town busy rounding them up while you take one"
+      "text": "Stampede: a shot that lands by a pen scatters its animals, the town busy rounding them up while you take one"
     },
     {
       "level": 99,
@@ -95,7 +94,7 @@
           "text": "lead five animals at once",
           "level": 90,
           "needs": "leads",
-          "how": "Lead five animals at once."
+          "how": "Crouch-use one lead on an animal and up to four more of the herd nearby come on the same rope."
         }
       ]
     }

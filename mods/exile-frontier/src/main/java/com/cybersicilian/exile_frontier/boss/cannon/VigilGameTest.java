@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.cannon;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
@@ -34,6 +35,9 @@ public final class VigilGameTest {
             if (wasFired) flags.setFlag(CannonShot.FLAG);
             else flags.clearFlag(CannonShot.FLAG);
         };
+        // The runner's barrier cage roofs the template at y 2, where the acolyte's pew is: it did not fit there
+        // (station refuses a place the dead would collide in). Open the cage first.
+        Arena.open(helper, new BlockPos(-1, 1, -1), new BlockPos(1, 2, 1));
         BlockPos pew = helper.absolutePos(new BlockPos(1, 2, 1));
         BlockPos post = helper.absolutePos(new BlockPos(3, 2, 3));
         level.setBlockAndUpdate(pew.below(), Blocks.TUFF_BRICKS.defaultBlockState());

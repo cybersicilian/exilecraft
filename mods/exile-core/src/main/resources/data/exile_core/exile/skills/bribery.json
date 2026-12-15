@@ -92,7 +92,7 @@
           "text": "a gate guard you've paid waves your whole group through, cargo unsearched",
           "level": 65,
           "needs": "coins",
-          "how": "Pay a gate guard and they wave your whole group through unsearched."
+          "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
         },
         {
           "id": "bought",
@@ -100,7 +100,7 @@
           "text": "a guard captain you own sends the patrols elsewhere when you ask",
           "level": 90,
           "needs": "a guard captain you own",
-          "how": "Ask a guard captain you own to send the patrols elsewhere."
+          "how": "Ask a guard you've bribed this week to send the patrols elsewhere: the watch looks away for a day, once a day."
         }
       ]
     }

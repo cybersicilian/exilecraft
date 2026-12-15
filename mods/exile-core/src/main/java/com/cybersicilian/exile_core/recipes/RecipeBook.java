@@ -75,6 +75,9 @@ public final class RecipeBook {
     public interface Library extends Source, Screens {
         List<Thing> everything();
 
+        /** Ordered client-thread enumeration; implementations may avoid materializing the whole catalogue. */
+        default java.util.Iterator<Thing> everythingIterator() { return everything().iterator(); }
+
         /** The thing with this key, of a kind only another mod knows, or null. */
         @Nullable
         Thing byKey(String key);

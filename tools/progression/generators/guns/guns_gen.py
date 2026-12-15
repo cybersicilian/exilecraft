@@ -10,7 +10,7 @@ Writes (idempotent; it owns these folders and clears them first):
   - docs/progression/ledger/guns.csv (then run tools/progression/build.py --write)
   - datapacks/exile-progression/data/irons_artifice/: gun, hat and black powder recipes off; black powder becomes
     minecraft:gunpowder in every recipe and loot table (and a stray one converts); components and two cores rewritten
-    to act metals; a lead bullet recipe (Act 2) for the iron one; emeralds in its mobs' loot become copper coins.
+    to act metals; a lead bullet recipe (Act 2) for the iron one; emeralds leave its mobs' loot (the bead drop hook pays them, #3487).
   - datapacks/exile-progression/data/cgs/: gun recipes off; the cut guns' parts, attachments and ammo off; its own
     lead, steel, niter and guano production off (the pack's #c: metals and ChemLib do it); its ores' biome modifiers
     off; every weapon config overridden with modules.attachmentScreen false.
@@ -221,9 +221,9 @@ def irons(z, rows):
         row("irons_artifice", "mechanic:modifier_menu", "The gun modifier menu (G)", "mechanic", "-", "none", "cut",
             "core-hook", "exile_tinkers:gunsmith_vise", "packet refused server-side (mixin); key unbound"),
         row("irons_artifice", "mob:irons_artifice:illificer", "Illificer", "mob", 2, "raids and patrols", "loot",
-            "datapack", notes="emeralds drop as copper coins; the Hollowed Muster's gunner from its second wave (#494)"),
+            "datapack", notes="its emeralds are out; it drops beads from the kill hook (CoinDrops, #3487); the Hollowed Muster's gunner from its second wave (#494)"),
         row("irons_artifice", "mob:irons_artifice:drowned_pirate", "Drowned Pirate", "mob", 1, "oceans", "loot",
-            "datapack", notes="emeralds drop as copper coins"),
+            "datapack", notes="its emeralds are out; it drops beads from the kill hook (CoinDrops, #3487)"),
     ]
 
 

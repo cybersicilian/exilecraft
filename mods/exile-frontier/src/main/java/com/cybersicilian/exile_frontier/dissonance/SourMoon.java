@@ -114,9 +114,18 @@ public final class SourMoon {
         }
     }
 
+    /**
+     * Whether the shardling's paths open doors. Read from the node evaluator: vanilla's
+     * {@code GroundPathNavigation.canOpenDoors()} answers whether it may <i>pass</i> doors, which is true of every
+     * ground mob, so asked there every shardling already "opened doors" and none was ever taught to.
+     */
+    static boolean opensDoors(ShardlingEntity shardling) {
+        return shardling.getNavigation() instanceof GroundPathNavigation ground && ground.getNodeEvaluator().canOpenDoors();
+    }
+
     /** Lets the shardling path through wooden doors and open the one in its way. */
     static void triesDoors(ShardlingEntity shardling) {
-        if (!(shardling.getNavigation() instanceof GroundPathNavigation ground) || ground.canOpenDoors()) return;
+        if (!(shardling.getNavigation() instanceof GroundPathNavigation ground) || opensDoors(shardling)) return;
         ground.setCanOpenDoors(true);
         shardling.goalSelector.addGoal(1, new OpenDoorGoal(shardling, false));
     }

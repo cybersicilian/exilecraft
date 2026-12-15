@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.world.places.Places;
+import com.cybersicilian.exile_wilderness.world.wayworks.SiteSurveys;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -92,22 +93,16 @@ public final class LandmarkStructure extends Structure {
             LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
             return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
         }
-        SiteSearch.Site site = SiteSearch.find(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ(), k.wetDepth, k.maxSlope, k.reach,
-                new SiteSearch.Ground() {
-                    @Override
-                    public int floor(int x, int z) {
-                        return gen.getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, height, noise);
-                    }
-
-                    @Override
-                    public int surface(int x, int z) {
-                        return gen.getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
-                    }
-                });
+        SiteSearch.Site site = SiteSurveys.landmark(ctx,k.reach,k.wetDepth,k.maxSlope);
         if (site == null || site.surface() <= height.getMinBuildHeight() + 4) {
             return Optional.empty(); // no site, or no ground at all: the void between the End's islands (#3431)
         }
-        BlockPos origin = new BlockPos(site.x(), site.surface() + 1, site.z());
+        // The survey gives the water's top where water stands. A kind that lies on the sea floor (a wreck, the Drowned
+        // Quarter, the Sunk Bell) starts on the ground under it instead; before this they were laid on the surface.
+        int top = k.seabed()
+                ? gen.getFirstOccupiedHeight(site.x(), site.z(), Heightmap.Types.OCEAN_FLOOR_WG, height, noise)
+                : site.surface();
+        BlockPos origin = new BlockPos(site.x(), top + 1, site.z());
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;
         // Its title from where it stands (the region, peak or river it is in), when the world has named geography.
         Geography g = k.announce ? Places.of(ctx.chunkGenerator(), ctx.randomState(), ctx.heightAccessor()) : null;

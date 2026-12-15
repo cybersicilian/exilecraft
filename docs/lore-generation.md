@@ -109,8 +109,15 @@ generates for any of them:
 - **Vents**: the lava plan's vents, `VOLCANIC` tagged `vent`.
 - **Structure starts**: candidate chunks of every random-spread set spaced 12 chunks or more that pass placement,
   radius band and biome (`SpreadFinder.inCell`), surface structures only. `exile_frontier:starfall_crater` is a
-  `CRATER`; another mod's structure a `STRUCTURE` tagged with its id (the nearest four in a region); the pack's own
-  `exile_*` places are left out, having their stories already. A start the ground refuses is still listed.
+  `CRATER`; every other structure a `STRUCTURE` tagged with its id. Other mods' are the nearest four in a region.
+  **The pack's own `exile_*` structures are adopted too** (Ian, 2026-12-13, overruling the default that left them
+  out), from an allowance of their own: four a region, the rarest set first (a Sepulchre before a hay rick), then
+  the nearest. Only `exile_command:settlement_*` is left out, being a living town the game founds. A start the
+  ground refuses is still listed.
+- **Wonders**: Olsyippius and the Mines of Thanok's pithead, each a `STRUCTURE` in the region its site lies in
+  (`WonderSites`), once the site search has stood them.
+- **Not read: the landmark sets** (`exile_wilderness:landmark`). They run the other way and stand on the history's
+  own sites (`HistorySeats`), so the survey the history is made from can't read them.
 
 Not read: confluences of the rivers the biomes draw (they are no graph; the drainage plan's joins are the
 confluences), and the caves the noise router and carvers cut (no plan holds them; the landforms above are the cave
@@ -210,7 +217,8 @@ Their kinds are a roster in the config, as the peoples are (`people/BeastKind`: 
 it takes a ruin, its might, how far it raids, how often it wakes and raids, its slayer's epithet). Step `BEASTS`
 runs after the wars each season:
 
-- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site holds and no lair ever did,
+- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site but a crypt holds (a house's
+  crypt does not keep a beast out of its cave; Ian, 2026-12-14, #1562) and no lair ever did,
   or a ruin on a land no town stands on; a Starfall that strikes a crater wakes a beast that dens there at once. At
   most one beast is awake per 12 lands. The people whose land it wakes on name it (`calc.BeastNames` spells a given
   name from the Peoples data); a beast in empty country is named by the first people it raids.

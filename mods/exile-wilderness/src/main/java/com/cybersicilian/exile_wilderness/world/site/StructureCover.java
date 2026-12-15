@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
  * Whether a structure's piece covers a box, for features that run after the structures and must not build into them
  * (#3446: a loess pillar of silt stood in the Wayworks market's square). It reads the structure references of the
  * chunks the box spans and their starts, as vanilla's structure pass does during the same feature step, so it needs
- * no structure manager. A piece's box counts as it reports it, a site's graded apron included.
+ * no structure manager. A piece's box counts as it reports it.
  *
  * <p>During generation only the chunks within one of the one being decorated hold their references: farther ones are
  * at the structure-starts stage, and asking a {@link WorldGenRegion} for more throws whatever {@code requireChunk}

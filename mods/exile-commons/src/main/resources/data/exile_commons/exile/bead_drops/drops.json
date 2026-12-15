@@ -1,0 +1,17 @@
+{
+  "_note": "What a monster's death pays in beads (Ian, 2026-12-14: every mob has a bead reward like Terraria's coin rewards; #3487). acts: a common mob's worth in garnets at each act (index = act, at the middle of the act's level band; levels between take the geometric step). roles: each role's share (the roles of exile_core's mob budgets). unlisted: a hostile mob with no role is sized by its native max health over health_per_common, inside [min, max]. elite: an elite's worth is multiplied by this. spread: a kill pays the worth strayed this far either side. Bosses and #exile_commons:pays_own_beads are not paid here: their own loot tables name fixed beads. The same numbers are BeadDrops.DEFAULT in libs/exile-rules; tools/progression/coin_worth.py --check compares them.",
+  "acts": [12, 20, 35, 60, 100, 170, 300, 500, 850, 1500, 2500],
+  "roles": {
+    "swarm": 0.5,
+    "common": 1.0,
+    "skirmisher": 1.5,
+    "bruiser": 5.0
+  },
+  "unlisted": {
+    "health_per_common": 20,
+    "min": 0.5,
+    "max": 10
+  },
+  "elite": 5,
+  "spread": 0.3333333333333333
+}

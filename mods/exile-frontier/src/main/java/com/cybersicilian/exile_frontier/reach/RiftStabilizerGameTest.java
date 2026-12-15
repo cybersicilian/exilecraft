@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -106,6 +107,8 @@ public final class RiftStabilizerGameTest {
             }
 
             ServerPlayer player = h.makeMockServerPlayerInLevel();
+            // Vanilla's mock player stays logged in when the test ends: take them out, or later tests' bosses play to them.
+            TestEnd.then(h, () -> overworld.getServer().getPlayerList().remove(player));
             player.teleportTo(overworld, plateAbs.getX() + 0.5, plateAbs.getY() + 1.0, plateAbs.getZ() + 0.5, 0F, 0F);
             BlockHitResult plateHit = new BlockHitResult(Vec3.atCenterOf(plateAbs), Direction.UP, plateAbs, false);
             RiftStabilizer.INSTANCE.use(master, RiftStabilizer.PLATE, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, plateHit);

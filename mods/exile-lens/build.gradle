@@ -42,6 +42,8 @@ sourceSets.main.resources {
     }
 }
 
+apply from: rootProject.file('gradle/worldgen-dev-mods.gradle')
+
 repositories {
     // The worldgen stack under test comes straight from Modrinth's Maven (versions match pack/mods/*.pw.toml).
     exclusiveContent {
@@ -128,21 +130,8 @@ dependencies {
     if (!lensPack) {
         // The world generation stack, as pinned in pack/mods/ (Modrinth version ids). Create: Let The Adventure Begin
         // is left out here because it needs Create, which joins with the first wave (#4).
-        localRuntime 'maven.modrinth:lithostitched:cZu4cHY3'
-        localRuntime 'maven.modrinth:tectonic:n4iyW7aB'
-        localRuntime 'maven.modrinth:terralith:IY93YaEe'
-        localRuntime 'maven.modrinth:terrablender:6e8GCrLb'
-        localRuntime 'maven.modrinth:incendium:7mVvV9Th'
-        localRuntime 'maven.modrinth:amplified-nether:agiByWs3'
-        localRuntime 'maven.modrinth:nullscape:3fv8O3xX'
-        localRuntime 'maven.modrinth:yungs-api:2prKITKh'
-        localRuntime 'maven.modrinth:yungs-better-dungeons:D6aZn0Em'
-        localRuntime 'maven.modrinth:yungs-better-mineshafts:Go3nbneL'
-        localRuntime 'maven.modrinth:yungs-better-jungle-temples:P00i2hJn'
-        localRuntime 'maven.modrinth:yungs-better-ocean-monuments:yFjEcj2g'
-        localRuntime 'maven.modrinth:yungs-better-nether-fortresses:iopJiJQp'
-        localRuntime 'maven.modrinth:yungs-better-end-island:I52NZ1qK'
-        localRuntime 'maven.modrinth:abridged:5Tdb8ziQ'
+        // (the list lives in gradle/worldgen-dev-mods.gradle, shared with Wilderness and Frontier)
+        worldgenTerrainMods.each { localRuntime it }
         // Our own world generation mod, from its last build (run `./gradlew build` in mods/exile-wilderness first).
         localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
         // Wilderness requires Exile Core (its name engine names landmark founders, #1541): from the root build,

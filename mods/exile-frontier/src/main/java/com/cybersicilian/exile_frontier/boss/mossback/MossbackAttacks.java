@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.mossback;
 
+import com.cybersicilian.exile.rules.boss.Tempered.Lodestar;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundArc;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
@@ -33,6 +34,9 @@ import org.jetbrains.annotations.Nullable;
  * Phase 2 on, beside the rest: the <b>Vent Cycle</b> ({@link MossbackVents}). Dissonant's rolling plates are shed as
  * phase 3 begins ({@link MossbackPlate}, #3100).
  *
+ * <p>Returned Starborn after the Seal (#3380) it has one move more, in every phase: the <b>Lodestar</b>
+ * ({@link MossbackLodestar}), every {@link Lodestar#EVERY} ticks.
+ *
  * <p>Its legs answer (#3096): on its belly, three legs or more gone ({@link MossbackRig#grounded}), it can't lift its
  * feet for the Stamp or rear for a Slam, so neither starts, and its burrows come {@link #BELLY_BURROW} of the way
  * sooner: breaking its legs trades the sprouts and the slams for more of the lane it must be led down.
@@ -63,12 +67,18 @@ final class MossbackAttacks {
     private final MossbackCogToss cogs;
     private final MossbackGyre gyre;
     private final MossbackVents vents;
+    private final MossbackLodestar lodestar;
 
     MossbackAttacks(MossbackEngineEntity engine) {
         this.engine = engine;
         this.cogs = new MossbackCogToss(engine);
         this.gyre = new MossbackGyre(engine);
         this.vents = new MossbackVents(engine);
+        this.lodestar = new MossbackLodestar(engine);
+    }
+
+    MossbackLodestar lodestar() {
+        return lodestar;
     }
 
     MossbackVents vents() {
@@ -106,7 +116,9 @@ final class MossbackAttacks {
             return;
         }
         tickExhaust(level);
+        lodestar.tick(level);
         if (engine.busy()) return;
+        lodestar.cool();
         burrowIn--;
         stampIn--;
         slamIn--;
@@ -131,6 +143,10 @@ final class MossbackAttacks {
                 stampIn = Math.min(stampIn, STAMP_AFTER_BURROW);
                 return;
             }
+        }
+        if (lodestar.ready() && admit(null, Lodestar.TELL + Lodestar.DRAW)) {
+            lodestar.start(level);
+            return;
         }
         if (engine.phase() >= 3 && gyre.due(level)) return;
         if (engine.phase() >= 2 && exhaustIn <= 0 && exhaust(level, players)) return;
@@ -298,6 +314,7 @@ final class MossbackAttacks {
     void burnOff(ServerLevel level) {
         engine.burrow().stop();
         gyre.stop();
+        lodestar.stop();
         exhaustLeft = 0;
         ploughIn = -1;
         engine.director().clear();

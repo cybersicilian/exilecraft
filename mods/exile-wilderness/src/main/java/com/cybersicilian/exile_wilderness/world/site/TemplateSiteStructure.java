@@ -26,7 +26,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  *
  * <pre>
  * {"type": "exile_wilderness:template_site", "template": "exile_wilderness:sites/basilica_of_the_lens",
- *  "ground": "surface", "sink": 1, "clear": true, "foundation": {"Name": "minecraft:polished_diorite"}, "apron": 0,
+ *  "ground": "surface", "sink": 1, "clear": true, "foundation": {"Name": "minecraft:polished_diorite"},
  *  "biomes": "#minecraft:is_overworld", "step": "surface_structures", "spawn_overrides": {}, "terrain_adaptation": "none"}
  * </pre>
  */
@@ -37,8 +37,7 @@ public final class TemplateSiteStructure extends Structure {
             Ground.CODEC.optionalFieldOf("ground", Ground.SURFACE).forGetter(s -> s.ground),
             Codec.intRange(-64, 64).optionalFieldOf("sink", 0).forGetter(s -> s.sink),
             Codec.BOOL.optionalFieldOf("clear", true).forGetter(s -> s.clear),
-            BlockState.CODEC.optionalFieldOf("foundation").forGetter(s -> s.foundation),
-            Codec.intRange(0, 48).optionalFieldOf("apron", 0).forGetter(s -> s.apron)
+            BlockState.CODEC.optionalFieldOf("foundation").forGetter(s -> s.foundation)
     ).apply(i, TemplateSiteStructure::new));
 
     /** Furthest a template may reach from its centre: a start's pieces must stay within eight chunks of it. */
@@ -71,18 +70,15 @@ public final class TemplateSiteStructure extends Structure {
     final int sink;
     final boolean clear;
     final Optional<BlockState> foundation;
-    /** How wide a band round the footprint is graded into walkable slopes ({@link SiteApron}); 0, none. */
-    final int apron;
 
     public TemplateSiteStructure(StructureSettings settings, ResourceLocation template, Ground ground, int sink, boolean clear,
-                                 Optional<BlockState> foundation, int apron) {
+                                 Optional<BlockState> foundation) {
         super(settings);
         this.template = template;
         this.ground = ground;
         this.sink = sink;
         this.clear = clear;
         this.foundation = foundation;
-        this.apron = apron;
     }
 
     @Override
@@ -92,7 +88,7 @@ public final class TemplateSiteStructure extends Structure {
             return Optional.empty();
         }
         Vec3i size = t.getSize();
-        if (Math.max(size.getX(), size.getZ()) / 2 + apron > MAX_HALF || size.getX() < 1 || size.getZ() < 1) {
+        if (Math.max(size.getX(), size.getZ()) / 2 > MAX_HALF || size.getX() < 1 || size.getZ() < 1) {
             return Optional.empty();
         }
         ChunkPos chunk = ctx.chunkPos();
@@ -104,7 +100,7 @@ public final class TemplateSiteStructure extends Structure {
         Rotation rotation = Rotation.getRandom(ctx.random());
         BlockPos pos = TemplateSitePiece.origin(size, new BlockPos(cx, baseY, cz));
         return Optional.of(new GenerationStub(pos, builder -> builder.addPiece(new TemplateSitePiece(
-                ctx.structureTemplateManager(), template, pos, rotation, clear, foundation, apron))));
+                ctx.structureTemplateManager(), template, pos, rotation, clear, foundation))));
     }
 
     /** The median ground height over a square of half-side {@code half} round x, z. */

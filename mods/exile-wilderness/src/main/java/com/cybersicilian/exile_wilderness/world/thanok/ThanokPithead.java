@@ -25,7 +25,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  *   without a jump and is never shut: the lift is the quick way, the stair the sure one.</li>
  * </ul>
  *
- * The yard holds the weigh house and the guard post, and the overseers stand at its gate.
+ * The yard holds the weigh house, where the overseers' factor keeps their counter, and the guard post, and the
+ * overseers stand at its gate.
  */
 final class ThanokPithead {
     /** The yard reaches this far from the lift, and past the stair tower to the east. */
@@ -174,6 +175,8 @@ final class ThanokPithead {
         WonderBlocks.loot(m.level(), m.box(), m.world(x0 + 1, ground, z0 + 1), barrel, LOOT, m.seed());
         c.set(x1 - 1, ground, z0 + 1, Blocks.IRON_BLOCK.defaultBlockState());
         c.set(x1 - 1, ground + 3, z1 - 1, ThanokForgeFloor.LANTERN);
+        // The factor keeps the overseers' counter here: Thanok's ore, iron and coal for coin (#3460).
+        WonderBlocks.station(m.level(), m.box(), m.world(sx, ground, z0 + 4), ThanokForgeFloor.FACTOR, 0f);
     }
 
     /** The guard post in the yard's south-west corner: a tower five square with a ladder to its fighting top. */

@@ -175,8 +175,8 @@ deep lukewarm ocean, Sargasso on lukewarm ocean, Salt Marsh and Tidal Flats on b
 Features and spawns start from that water's own; sea floors are disks of their own ground, the Vent Field has tuff and
 basalt smokers crowned with magma and the fumarole in its floor, the Ice Shelf freezes solid with fishing holes cut
 after the freeze. Tide's saltwater fish bite in all nine by Tide's tags. Stand-ins until their issues land: each
-biome's own catch and owed rows #3347, giant kelp and iodine #3348, manganese nodules, sargassum and a deeper Trench
-#3349, glasswort and soda ash #3350, black sand and iron sand #3351. Lens tour `sea-biomes`.
+biome's own catch and owed rows #3347, manganese nodules, sargassum and a deeper Trench
+#3349, glasswort and soda ash #3350, black sand and iron sand #3351. The Kelp Forest grows its own giant kelp, dried for the Chemist's iodine (#3348). Lens tour `sea-biomes`.
 
 | Biome | Where | The one thing it gives | Plugs into | New blocks |
 |---|---|---|---|---|
@@ -331,3 +331,10 @@ toured like the first wave (biomes.md § Microbiomes). Two new shapes are needed
 
 After each wave, rerun `biome_audit.py --check` on a fresh export. A new biome that comes out a ghost needs a better
 `like`, a ring that fits it, or a cut.
+
+## Latitude tints the climate (Ian, 2026-12-13, #3372)
+
+The climate map's temperature leans toward the latitude's by a third of a band at the most (`latitude_climate` in
+`rings/overworld.json`, weight 0.15; docs/globe.md § Climate by latitude). It moves no palette: every ring keeps the
+biomes listed here, and slot sharing and the niches are learnt from the tinted climate, so they agree with what is
+laid. The measured shares in the table above were taken before the tint and need a fresh export to be re-read.

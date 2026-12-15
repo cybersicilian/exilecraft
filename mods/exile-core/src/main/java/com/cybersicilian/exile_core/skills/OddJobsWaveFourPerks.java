@@ -324,13 +324,7 @@ public final class OddJobsWaveFourPerks {
         BlockPos pos = e.getPos();
         BlockState placed = e.getPlacedBlock();
 
-        if (p.isSecondaryUseActive() && placed.is(BlockTags.DIRT) && ExileSkills.has(p, FILL_IT_IN)) {
-            p.getPersistentData().putLong(GRAVE_CLEAR_KEY, level.getGameTime() + 1200L);
-            level.sendParticles(ParticleTypes.COMPOSTER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
-                    4, 0.25, 0.1, 0.25, 0);
-            ExileXp.awardFirst(p, Skill.require("grave_robbing"), 3.0, "fill_it_in");
-            return;
-        }
+        // Fill It In: the real behaviour lives with the law now (#1501).
         // Plundering's Trophy is Exile Legends' camp banner, hung in a town (raids/CampCrimes, #1553).
     }
 

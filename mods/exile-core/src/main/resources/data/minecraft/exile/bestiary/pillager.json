@@ -8,7 +8,8 @@
   ],
   "habitat": [
     "minecraft:pillager_outpost",
-    "minecraft:overworld"
+    "minecraft:overworld",
+    "exile_wilderness:hollowed_watch"
   ],
   "drops": "minecraft:entities/pillager",
   "lore": "exile_core.bestiary.minecraft.pillager.lore",

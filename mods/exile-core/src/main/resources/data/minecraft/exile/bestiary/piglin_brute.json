@@ -4,10 +4,11 @@
   "act": 5,
   "acts": [
     5,
-    5
+    9
   ],
   "habitat": [
-    "minecraft:bastion_remnant"
+    "minecraft:bastion_remnant",
+    "exile_wilderness:gilded_hold"
   ],
   "prey": [
     "minecraft:player",

@@ -27,7 +27,8 @@ templates belong to the gear family, so this ledger has no rows for them.
     `data/minecraft/recipe/brewing_stand.json`).
   - Frontier: Nether portals never light (`NetherPortalLockout`). Respawn without a bed wakes you in your cryopod
     (`CryoWake`, which honours beds and respawn anchors).
-  - Exile Commons: player-killed hostiles drop coins (`CoinDrops`).
+  - Exile Commons: every hostile mob a player kills drops beads, scaled by its level, role and elite rank
+    (`CoinDrops`, the table `exile/bead_drops/drops.json`, #3487); no mob's loot table carries money.
   - World generation: finite water and lava (exile-world game rules) and every Overworld ore (exile-ores).
 
 ## Act ladder

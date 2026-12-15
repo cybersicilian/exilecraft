@@ -63,6 +63,7 @@
   "block.exile_wilderness.chalk_brick_wall": "Chalk Brick Wall",
   "block.exile_wilderness.flinty_chalk": "Flinty Chalk",
   "block.exile_wilderness.cassiterite_ore": "Tin Stone",
+  "block.exile_wilderness.deepslate_cassiterite_ore": "Deepslate Tin Stone",
   "block.exile_wilderness.granite_cassiterite_ore": "Tin Stone",
   "block.exile_wilderness.diorite_cassiterite_ore": "Tin Stone",
   "block.exile_wilderness.andesite_cassiterite_ore": "Tin Stone",
@@ -996,5 +997,10 @@
   "book.exile_wilderness.olsyippius.toll_ledger.2": "Grain, salt fish, rope and timber: landed free, as the council holds a hungry port is a poor one. Worked metal, glass and cloth: tolled by the crate. Passengers for the Spire: nothing. The stair is never shut.",
   "book.exile_wilderness.olsyippius.toll_ledger.3": "Note in another hand: three hulls this season flew no house's colours and paid in old coin. The council has asked who they were. Nobody on the quay will say.",
   "block.exile_wilderness.enderite_block": "Block of Enderite",
-  "item.exile_wilderness.enderite_nugget": "Enderite Nugget"
+  "item.exile_wilderness.enderite_nugget": "Enderite Nugget",
+  "block.exile_wilderness.oyster_rope": "Oyster Rope",
+  "block.exile_wilderness.kelp_line": "Kelp Line",
+  "block.exile_wilderness.pen_float": "Pen Float",
+  "block.exile_wilderness.tidewater": "Tidewater",
+  "item.exile_wilderness.rock_oyster": "Rock Oyster"
 }

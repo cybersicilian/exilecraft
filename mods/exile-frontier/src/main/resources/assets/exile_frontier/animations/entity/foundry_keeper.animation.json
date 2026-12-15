@@ -30653,6 +30653,43 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.3000": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.3001": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.4000": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.4001": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.5000": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.5001": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    }
+   },
+   "sound_effects": {
+    "0.0500": {
+     "effect": "minecraft:block.chain.place|1.6|0.5"
+    }
    }
   },
   "animation.foundry_keeper.finisher_seize": {
@@ -30772,18 +30809,28 @@
        0.0,
        32.0
       ],
-      "0.15": [
+      "0.05": [
+       0.062,
        0.0,
+       32.0
+      ],
+      "0.1": [
+       0.312,
+       0.0,
+       32.0
+      ],
+      "0.15": [
+       0.688,
        0.0,
        32.0
       ],
       "0.2": [
-       0.0,
+       0.938,
        0.0,
        12.5
       ],
       "0.25": [
-       0.0,
+       1.0,
        0.0,
        0.0
       ]
@@ -31068,30 +31115,73 @@
        0.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.0000": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
     },
-    "left_forearm": {
-     "rotation": {
-      "0": [
-       0.0,
-       0.0,
-       0.0
-      ],
-      "0.05": [
-       0.062,
-       0.0,
-       0.0
-      ],
-      "0.2": [
-       0.938,
-       0.0,
-       0.0
-      ],
-      "0.25": [
-       1.0,
-       0.0,
-       0.0
-      ]
-     }
+    "0.0001": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.1000": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.1001": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.1900": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 3; v.spread = 0.25; v.oy = -10;"
+    },
+    "0.1901": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 3; v.spread = 0.25; v.oy = -10;"
+    },
+    "0.2000": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.2001": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 1; v.spread = 0.15; v.oy = -10;"
+    },
+    "0.2300": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 3; v.spread = 0.25; v.oy = -10;"
+    },
+    "0.2301": {
+     "effect": "exile_frontier:foundry_keeper/flare",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 3; v.spread = 0.25; v.oy = -10;"
+    },
+    "0.2500": {
+     "effect": "exile_frontier:foundry_keeper/spark",
+     "locator": "right_tongs",
+     "pre_effect_script": "v.count = 12; v.spread = 0.2; v.speed = 0.35; v.oy = -10;"
+    },
+    "0.2501": {
+     "effect": "exile_frontier:foundry_keeper/spark",
+     "locator": "left_tongs",
+     "pre_effect_script": "v.count = 12; v.spread = 0.2; v.speed = 0.35; v.oy = -10;"
+    }
+   },
+   "sound_effects": {
+    "0.2500": {
+     "effect": "minecraft:block.anvil.land|1.8|1.6"
     }
    }
   },
@@ -31801,22 +31891,22 @@
     "left_tongs": {
      "rotation": {
       "0": [
-       1.0,
+       0.0,
        0.0,
        0.0
       ],
       "1.6": [
-       0.999,
+       -0.001,
        0.0,
        0.0
       ],
       "1.8": [
-       1.206,
+       0.206,
        0.0,
        0.0
       ],
       "2": [
-       0.797,
+       -0.203,
        0.0,
        0.0
       ]
@@ -32396,6 +32486,105 @@
        0.0
       ]
      }
+    },
+    "left_jaw_in": {
+     "rotation": {
+      "0": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "2": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "particle_effects": {
+    "0.4000": {
+     "effect": "exile_frontier:foundry_keeper/soot",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 2; v.spread = 0.2; v.up = 0.03; v.oy = 1; v.oz = -2;"
+    },
+    "0.5500": {
+     "effect": "exile_frontier:foundry_keeper/soot",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 2; v.spread = 0.2; v.up = 0.03; v.oy = 1; v.oz = -2;"
+    },
+    "0.7000": {
+     "effect": "exile_frontier:foundry_keeper/soot",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 2; v.spread = 0.2; v.up = 0.03; v.oy = 1; v.oz = -2;"
+    },
+    "0.8500": {
+     "effect": "exile_frontier:foundry_keeper/soot",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 2; v.spread = 0.2; v.up = 0.03; v.oy = 1; v.oz = -2;"
+    },
+    "1.0000": {
+     "effect": "exile_frontier:foundry_keeper/soot",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 2; v.spread = 0.2; v.up = 0.03; v.oy = 1; v.oz = -2;"
+    },
+    "1.1000": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.1500": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.2000": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.2500": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.3000": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.3500": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.4000": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.4500": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.5000": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    },
+    "1.5500": {
+     "effect": "exile_frontier:foundry_keeper/spatter",
+     "locator": "spout_glow",
+     "pre_effect_script": "v.count = 2; v.spread = 0.05; v.oz = -1;"
+    }
+   },
+   "sound_effects": {
+    "0.1000": {
+     "effect": "minecraft:block.chain.step|1.6|0.6"
+    },
+    "1.2000": {
+     "effect": "minecraft:block.lava.extinguish|1.2|0.6"
     }
    }
   },
@@ -32732,92 +32921,92 @@
     "left_jaw_in": {
      "rotation": {
       "0": [
-       0.0,
+       1.0,
        0.0,
        0.0
       ],
       "0.05": [
-       0.0,
+       1.0,
        0.0,
        12.246
       ],
       "0.1": [
-       0.0,
+       1.0,
        0.0,
        22.627
       ],
       "0.15": [
-       0.0,
+       1.0,
        0.0,
        29.564
       ],
       "0.2": [
-       0.0,
+       1.0,
        0.0,
        32.0
       ],
       "0.25": [
-       0.0,
+       1.0,
        0.0,
        31.599
       ],
       "0.3": [
-       0.0,
+       1.0,
        0.0,
        30.416
       ],
       "0.35": [
-       0.0,
+       1.0,
        0.0,
        28.509
       ],
       "0.4": [
-       0.0,
+       1.0,
        0.0,
        25.976
       ],
       "0.45": [
-       0.0,
+       1.0,
        0.0,
        22.942
       ],
       "0.5": [
-       0.0,
+       1.0,
        0.0,
        19.56
       ],
       "0.6": [
-       0.0,
+       1.0,
        0.0,
        12.44
       ],
       "0.65": [
-       0.0,
+       1.0,
        0.0,
        9.058
       ],
       "0.7": [
-       0.0,
+       1.0,
        0.0,
        6.024
       ],
       "0.75": [
-       0.0,
+       1.0,
        0.0,
        3.491
       ],
       "0.8": [
-       0.0,
+       1.0,
        0.0,
        1.584
       ],
       "0.85": [
-       0.0,
+       1.0,
        0.0,
        0.401
       ],
       "0.9": [
-       0.0,
+       1.0,
        0.0,
        0.0
       ]
@@ -32994,17 +33183,17 @@
     "left_tongs": {
      "rotation": {
       "0": [
-       1.0,
+       -0.0,
        0.0,
        0.0
       ],
       "0.4": [
-       0.829,
+       -0.171,
        0.0,
        0.0
       ],
       "0.9": [
-       1.174,
+       0.174,
        0.0,
        0.0
       ]
@@ -33532,6 +33721,71 @@
        0.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.0000": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.up = 0.08; v.oy = 1; v.oz = -2;"
+    },
+    "0.0001": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "left_arm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.1; v.oy = 3;"
+    },
+    "0.0002": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "right_arm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.1; v.oy = 3;"
+    },
+    "0.1000": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.up = 0.08; v.oy = 1; v.oz = -2;"
+    },
+    "0.1500": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "left_arm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.1; v.oy = 3;"
+    },
+    "0.1501": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "right_arm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.1; v.oy = 3;"
+    },
+    "0.2000": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.up = 0.08; v.oy = 1; v.oz = -2;"
+    },
+    "0.3000": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.up = 0.08; v.oy = 1; v.oz = -2;"
+    },
+    "0.3001": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "left_arm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.1; v.oy = 3;"
+    },
+    "0.3002": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "right_arm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.1; v.oy = 3;"
+    },
+    "0.4000": {
+     "effect": "exile_frontier:foundry_keeper/steam",
+     "locator": "crucible_molten",
+     "pre_effect_script": "v.count = 3; v.spread = 0.4; v.up = 0.08; v.oy = 1; v.oz = -2;"
+    }
+   },
+   "sound_effects": {
+    "0.1200": {
+     "effect": "minecraft:entity.iron_golem.hurt|2.4|0.5"
+    },
+    "0.3000": {
+     "effect": "minecraft:block.fire.extinguish|1|1.4"
     }
    }
   },

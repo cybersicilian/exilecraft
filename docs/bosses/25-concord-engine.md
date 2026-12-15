@@ -118,8 +118,9 @@ engines' zones are their own.
 while sprung or cold; the hoists show only in `summon`, `couple` and `split`; the sheared bolts are hidden; the whole
 of it is hidden while the engines are apart. The Harrier needs no hiding: it is always its own entity.
 
-**Retire still owed:** the old `siege_loom`, `cannon_walker` and `drill_abbot` models, sheets and `bosses.BOSSES`
-entries (the audit's recommendation, 2026-12-09). The old `concord_engine` model is replaced by the hardware above.
+**Retired (#3459):** the old `siege_loom`, `cannon_walker` and `drill_abbot` models (and the Abbot's `lay_brother`),
+their sheets, particles, drafts and `bosses.BOSSES` entries are removed; no code named them. Plans 13 to 15 of the old
+trio keep their history. The old `concord_engine` model is replaced by the hardware above.
 
 ## Animations
 
@@ -240,7 +241,7 @@ quarry for one sortie. Same tells, marked red.
 | The three engines' Tinkers materials (carbide teeth, nethersteel plate, chiavellite) | Half of each engine's first-kill count | A third of each engine's repeat count |
 | Trophy part: **the coupling ring**, a Tinkers shield frame with its own model | One | Never |
 | Apotheosis gem at the boss's level (mythic-eligible) | One per player, epic or better | One, rolled |
-| Exile Core coins | 3 platinum per player | 1 platinum |
+| Exile Core coins | 3 diamond beads per player | 1 diamond bead |
 | Concord modifier (Dissonant and Hollow only) | One | One, 25% chance |
 
 No core (the three engines' cores already go into the Stellar Cannon's frame), no finished gear and no new material:
@@ -301,8 +302,8 @@ Build issue: [#2074](https://github.com/cybersicilian/exilecraft/issues/2074). I
 - **The three couplings** as items (`yoke_pin`, `slew_ring`, `jess_shackle`), one from every kill of their engines.
 
 **Left:** a first compile and a play check of all of it; the art (the dais's own texture and model, the hardware's
-skin judged in game, the four sounds, a reveal scene); the three engines' clips for Fed to the Worm; retiring the old
-trio's three models; a boss share is not written because it has no core to pay per player (its gems and coins roll
+skin judged in game, the four sounds, a reveal scene); the three engines' clips for Fed to the Worm (the old
+trio's models are retired, #3459); a boss share is not written because it has no core to pay per player (its gems and coins roll
 once a fighter on the first kill, as its engines' do).
 
 **Depends on:** the three engines' fights compiled (#2999, #3000, #3001). Their levers now tell the Concord

@@ -54,16 +54,25 @@ final class RealmTithes {
                 if (!seated.person().equals(vassal.holder().get())) continue;
                 ServerPlayer p = player(server, seated.character());
                 if (p == null || !NicheActs.real(p)) continue;
-                NicheActs.credit(p, SHORT_TITHE, null, TaxRules.level(shortBy));
-                if (ExileSkills.has(p, COOKED_BOOKS) || court.isEmpty()) continue;   // the books never show it
-                ServerLevel level = server.overworld();
-                RealmBorders.townIn(server, court.get().land(), p.blockPosition()).ifPresent(town -> {
-                    UUID at = town.settlement.id, who = Characters.id(p);
-                    Crime crime = Crime.of(CrimeKind.FRAUD, who, at, shortBy);
-                    Law.addHeat(level, at, who, Heat.of(crime, Law.charter(level, at)), Optional.of(crime));
-                });
+                fellShort(server.overworld(), p, shortBy, court.flatMap(c ->
+                        RealmBorders.townIn(server, c.land(), p.blockPosition()).map(town -> town.settlement.id)));
             }
         }
+    }
+
+    /**
+     * {@code p}'s seat sent {@code shortBy} copper less than it owed: it trains Tax Evasion, and is fraud against
+     * {@code court}, the town at the liege's seat, unless Cooked Books keeps it off the steward's books. True when
+     * the steward counted it.
+     */
+    static boolean fellShort(ServerLevel level, ServerPlayer p, long shortBy, Optional<UUID> court) {
+        if (shortBy <= 0) return false;
+        NicheActs.credit(p, SHORT_TITHE, null, TaxRules.level(shortBy));
+        if (ExileSkills.has(p, COOKED_BOOKS) || court.isEmpty()) return false;   // the books never show it
+        UUID at = court.get(), who = Characters.id(p);
+        Crime crime = Crime.of(CrimeKind.FRAUD, who, at, shortBy);
+        Law.addHeat(level, at, who, Heat.of(crime, Law.charter(level, at)), Optional.of(crime));
+        return true;
     }
 
     private static ServerPlayer player(MinecraftServer server, String character) {

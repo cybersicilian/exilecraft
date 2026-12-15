@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.raids.DeathCause;
 import com.cybersicilian.exile_legends.raids.Trick;
@@ -70,8 +71,30 @@ public final class InvasionAftermathGameTest {
     }
 
     /** After a win where most of it burnt, it comes a step bigger and fire-warded. */
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "exile_legends_repeat_invasion")
     public static void aRepeatAfterAWinComesBiggerAndFireWarded(GameTestHelper helper) {
+        // The muster stands 48 blocks out and needs ticking ground there; the one invasion a server holds is shared, so
+        // this runs in a batch of its own.
+        int reach = InvasionSpawner.MUSTER + 16;
+        BlockPos middle = new BlockPos(1, 2, 1);
+        Arena.whenLoaded(helper, middle.offset(-reach, -2, -reach), middle.offset(reach, 2, reach), () -> {
+            InvasionData data = InvasionData.get(helper.getLevel().getServer());
+            try {
+                repeat(helper);
+            } finally {
+                if (data.active != null) {
+                    for (UUID u : List.copyOf(data.active.alive.keySet())) {
+                        Entity e = helper.getLevel().getEntity(u);
+                        if (e != null) e.discard();
+                    }
+                    data.records.remove(InvasionRecord.key(HOLLOWED, data.active.town));
+                }
+                data.active = null;
+            }
+        });
+    }
+
+    private static void repeat(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         InvasionDefinition def = InvasionDefinitions.INSTANCE.get(HOLLOWED)
                 .orElseThrow(() -> new GameTestAssertException("the Hollowed Muster should load from data"));
@@ -82,7 +105,10 @@ public final class InvasionAftermathGameTest {
         r.beaten(Map.of(DeathCause.FIRE, 5));
         InvasionAftermath.begun(data, a);
         if (a.steps != 1 || a.trick != Trick.FIRE_WARD) helper.fail("the record should make it a step bigger and fire-warded");
-        InvasionManager.sendWave(level, a, def, new BlockPos(a.centerX, a.centerY, a.centerZ), level.getGameTime());
+        BlockPos center = new BlockPos(a.centerX, a.centerY, a.centerZ);
+        // A wave is scaled for the players watching it before it grows (InvasionPlan.count); other tests' players may be in range.
+        int players = Math.max(1, InvasionManager.watchers(level, center).size());
+        InvasionManager.sendWave(level, a, def, center, level.getGameTime());
         int pillagers = 0;
         for (UUID u : a.alive.keySet()) {
             Entity e = level.getEntity(u);
@@ -91,15 +117,9 @@ public final class InvasionAftermathGameTest {
                 if (!m.hasEffect(MobEffects.FIRE_RESISTANCE)) helper.fail("a fire-warded repeat walks through fire");
             }
         }
-        int base = def.wave(0).groups().stream().filter(g -> g.entity().equals("minecraft:pillager"))
-                .mapToInt(InvasionDefinition.Group::count).sum();
-        if (pillagers != InvasionRecord.grown(base, 1)) helper.fail("wave one should bring " + InvasionRecord.grown(base, 1) + " pillagers, not " + pillagers);
-        for (UUID u : List.copyOf(a.alive.keySet())) {
-            Entity e = level.getEntity(u);
-            if (e != null) e.discard();
-        }
-        data.records.remove(InvasionRecord.key(HOLLOWED, a.town));
-        data.active = null;
+        int grown = def.wave(0).groups().stream().filter(g -> g.entity().equals("minecraft:pillager"))
+                .mapToInt(g -> InvasionRecord.grown(InvasionPlan.count(g.count(), players), 1)).sum();
+        if (pillagers != grown) helper.fail("wave one should bring " + grown + " pillagers with " + players + " watching, not " + pillagers);
         helper.succeed();
     }
 }

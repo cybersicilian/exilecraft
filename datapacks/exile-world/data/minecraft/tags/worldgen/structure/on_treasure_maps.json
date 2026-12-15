@@ -1,0 +1,7 @@
+{
+  "_comment": "Shipwreck maps lead to the Smuggler's Cache, which replaces buried treasure (#157).",
+  "replace": true,
+  "values": [
+    "exile_wilderness:smugglers_cache"
+  ]
+}

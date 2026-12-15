@@ -62,6 +62,7 @@ public class WindingKeyItem extends Item {
         Player player = context.getPlayer();
         if (player == null || !(level.getBlockState(pos).getBlock() instanceof DialKeyholeBlock)) return InteractionResult.PASS;
         if (level instanceof ServerLevel server && (level.getBlockState(pos).getValue(DialKeyholeBlock.OPEN)
+                || !com.cybersicilian.exile_frontier.reach.StillworkDial.arbor(server, pos)
                 || !server.getEntitiesOfClass(EscapementEntity.class, player.getBoundingBox().inflate(ALONE)).isEmpty())) {
             if (player instanceof ServerPlayer sp) {
                 sp.playNotifySound(SoundEvents.CHAIN_BREAK, SoundSource.PLAYERS, 0.8F, 0.6F);
@@ -126,9 +127,10 @@ public class WindingKeyItem extends Item {
 
     /**
      * The last click: the arbor at {@code keyhole} opens and the Escapement climbs out of it, the dial centred there.
-     * Null if a clock already stands near or none could be made.
+     * Null if the keyhole is not the Great Dial's own, a clock already stands near or none could be made.
      */
     public static @Nullable EscapementEntity wind(ServerLevel server, Player player, BlockPos keyhole) {
+        if (!com.cybersicilian.exile_frontier.reach.StillworkDial.arbor(server, keyhole)) return null;
         if (!server.getEntitiesOfClass(EscapementEntity.class, player.getBoundingBox().inflate(ALONE)).isEmpty()) return null;
         EscapementEntity clock = com.cybersicilian.exile_frontier.registry.FrontierRegistries.ESCAPEMENT.get().create(server);
         if (clock == null) return null;

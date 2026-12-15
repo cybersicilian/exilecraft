@@ -100,7 +100,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
 | `goety:sculk_*` Sculk converter, devourer, grower and r… | block | 6 | Echo-bearing: after the Warden (Act 6) | goety:dark_altar, summoning 38 | none; Spread and feed sculk for the necromancer; check against Deeper Darker at #632 | Cannot be had before Echo-bearing: after the Warden (Act 6) at goety:dark_altar with Summoning 38. |
-| `goety:flying_focus` Flight Focus | item | 9 | Flight waits for Act 9: an apparatus recipe (sky) with a prometheum ingot | ars_nouveau:enchanting_apparatus, channeling 65 | datapack; Goety spell; its recipe takes a prometheum ingot (Act 9) in place of one shulker shell | Cannot be had before Flight waits for Act 9: an apparatus recipe (sky) with a prometheum ingot at ars_nouveau:enchanting_apparatus with Channeling 65. |
+| `goety:flying_focus` Flight Focus | item | 9 | Flight waits for Act 9: an apparatus recipe (sky) with an aluminium ingot | ars_nouveau:enchanting_apparatus, channeling 65 | datapack; Goety spell; its recipe takes an aluminium ingot (Act 9, what flies) in place of one shulker shell | Cannot be had before Flight waits for Act 9: an apparatus recipe (sky) with an aluminium ingot at ars_nouveau:enchanting_apparatus with Channeling 65. |
 
 ### recipe (3)
 

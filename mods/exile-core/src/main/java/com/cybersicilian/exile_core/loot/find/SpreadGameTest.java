@@ -18,8 +18,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * A spread find (#3324): its things are laid once for the place, a click takes the one thing aimed at, what one
- * player takes the next still finds, and a spread taken bare gives nothing more.
+ * A spread find (#3324): each player's things are their own roll (Ian, 2026-12-13), a click takes the one thing aimed
+ * at, what one player takes the next still finds, and a spread taken bare gives nothing more.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -50,17 +50,19 @@ public final class SpreadGameTest {
 
         if (!find.spread()) faults.add("the spread does not know it is one");
         for (int i = 0; i < THINGS.length; i++) {
-            if (!find.laid().get(i).is(THINGS[i])) faults.add("slot " + i + " holds " + find.laid().get(i) + ", not " + THINGS[i]);
+            if (!find.laid(first).get(i).is(THINGS[i])) faults.add("slot " + i + " holds " + find.laid(first).get(i) + ", not " + THINGS[i]);
         }
-        if (!find.laid().get(THINGS.length).isEmpty()) faults.add("more is laid out than was put there");
+        if (!find.laid(first).get(THINGS.length).isEmpty()) faults.add("more is laid out than was put there");
+        if (find.laid(first) == find.laid(second)) faults.add("two players share one roll of the spread");
+        if (find.laid(first) != find.laid(first)) faults.add("a player's roll of the spread is not kept");
 
         // aimed right at the second thing's spot, the click takes that one and only that
         Spread.Spot aim = Spread.spot(world, 1);
         ItemStack got = find.takeNearest(first, aim.x(), aim.z());
         if (!got.is(THINGS[1]) || got.getCount() != 2) faults.add("aimed at the wheat, the first player took " + got);
-        if (find.left(first.getUUID(), 1)) faults.add("the wheat is still there for the player who took it");
-        if (!find.left(first.getUUID(), 0) || !find.left(first.getUUID(), 2)) faults.add("taking one thing took another too");
-        if (!find.left(second.getUUID(), 1)) faults.add("the second player lost what the first took");
+        if (find.left(first, 1)) faults.add("the wheat is still there for the player who took it");
+        if (!find.left(first, 0) || !find.left(first, 2)) faults.add("taking one thing took another too");
+        if (!find.left(second, 1)) faults.add("the second player lost what the first took");
 
         // the rest come one a click, wherever the player aims, and then there is nothing
         int more = 0;
@@ -68,7 +70,7 @@ public final class SpreadGameTest {
         if (more != 2) faults.add("the first player took " + more + " more things, not 2");
         if (!find.takeNearest(first, aim.x(), aim.z()).isEmpty()) faults.add("a bare spread gave something");
         int theirs = 0;
-        for (int i = 0; i < FindBlockEntity.SLOTS; i++) if (find.left(second.getUUID(), i)) theirs++;
+        for (int i = 0; i < FindBlockEntity.SLOTS; i++) if (find.left(second, i)) theirs++;
         if (theirs != THINGS.length) faults.add("the second player has " + theirs + " things left, not " + THINGS.length);
 
         // a crowded spread shows the lowest slot on each spot

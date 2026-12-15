@@ -221,60 +221,13 @@ public final class OddJobsWaveFivePerks {
             return;
         }
 
-        // 2. Manacles: sneak-use iron chains on a hostile mob to cuff it in place
-        if (target instanceof Monster m && held.is(Items.CHAIN) && ExileSkills.has(p, MANACLES)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 4));
-            m.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 1));
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            level.playSound(null, m.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.9F, 0.85F);
-            ExileXp.awardFirst(p, Skill.named("bounty_hunting"), 5.0, "manacles:" + BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()));
-            return;
-        }
+        // Manacles: crime/Bounty holds a chained named foe for good (#1501).
 
-        // 3. Bought: sneak-use gold ingot on a guard/iron golem to redirect patrols elsewhere
-        if (target instanceof IronGolem golem && held.is(Tags.Items.INGOTS_GOLD) && ExileSkills.has(p, BOUGHT)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            golem.stopBeingAngry();
-            for (Monster patroller : level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(24.0), LivingEntity::isAlive)) {
-                patroller.setTarget(null);
-            }
-            Cue.done(level, golem.blockPosition());
-            ExileXp.awardFirst(p, Skill.named("bribery"), 6.0, "bought");
-            return;
-        }
+        // Bought: the real behaviour lives with the law now (#1501).
 
-        // 4. Wave Through: sneak-use coin/gold nugget on a guard or villager to wave your group through unsearched
-        if ((target instanceof IronGolem || target instanceof AbstractVillager) && isCoinLike(held)
-                && ExileSkills.has(p, WAVE_THROUGH)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            for (ServerPlayer ally : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                ally.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 200, 0, true, false, true));
-            }
-            level.playSound(null, target.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.7F, 1.3F);
-            ExileXp.awardFirst(p, Skill.named("bribery"), 4.0, "wave_through");
-            return;
-        }
+        // Wave Through: the real behaviour lives with the law now (#1501).
 
-        // 5. IOU: sneak-use paper on a villager/guard to bribe on credit (repayable within a week)
-        if ((target instanceof AbstractVillager || target instanceof IronGolem) && held.is(Items.PAPER)
-                && ExileSkills.has(p, IOU)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            long due = (level.getDayTime() / 24000L) + 7L;
-            ItemStack note = makeIou(due);
-            if (!p.getInventory().add(note)) p.drop(note, false);
-            p.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 2400, 0, true, false, true));
-            level.playSound(null, target.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.0F);
-            ExileXp.awardFirst(p, Skill.named("bribery"), 4.0, "iou");
-            return;
-        }
+        // Iou: the real behaviour lives with the law now (#1501).
 
         // 6. Drinking Contest: sneak-use a drink on a villager/townsperson to challenge them for their purse
         if (target instanceof AbstractVillager && isDrink(held) && ExileSkills.has(p, DRINKING_CONTEST)) {
@@ -300,19 +253,7 @@ public final class OddJobsWaveFivePerks {
             return;
         }
 
-        // 8. Retainer: bare-handed crouch with a townsperson once per week to draw your bounty retainer
-        if (target instanceof AbstractVillager && held.isEmpty() && ExileSkills.has(p, RETAINER)) {
-            long week = (level.getDayTime() / 24000L) / 7L;
-            if (p.getPersistentData().getLong(RETAINER_WEEK_KEY) < week + 1L) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                p.getPersistentData().putLong(RETAINER_WEEK_KEY, week + 1L);
-                ItemStack pay = new ItemStack(Items.GOLD_NUGGET, 6);
-                if (!p.getInventory().add(pay)) p.drop(pay, false);
-                Cue.done(level, target.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("bounty_hunting"), 5.0, "retainer:" + week);
-            }
-        }
+        // 8. Retainer is the town's own weekly pay to a hunter who cleared its poster (Exile Legends reeve/Posters, #1501).
     }
 
     /** Burglary Swap, Ghost, Make Yourself at Home, and Carousing On the House block interactions. */
@@ -324,13 +265,7 @@ public final class OddJobsWaveFivePerks {
         BlockState state = level.getBlockState(pos);
         ItemStack held = p.getMainHandItem();
 
-        // 1. Make Yourself at Home: napping in a stranger's bed quietly restores health and saturation
-        if (state.is(BlockTags.BEDS) && !Houses.inHome(p, pos) && ExileSkills.has(p, MAKE_YOURSELF_AT_HOME)) {
-            p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0, true, false, false));
-            p.getFoodData().eat(2, 0.4F);
-            ExileXp.awardFirst(p, Skill.named("burglary"), 3.0, "make_home:" + (level.getDayTime() / 24000L));
-            return;
-        }
+        // Make Yourself At Home: the real behaviour lives with the law now (#1501).
 
         if (!p.isSecondaryUseActive()) return;
 
@@ -354,40 +289,15 @@ public final class OddJobsWaveFivePerks {
 
         // 3. Swap: sneak-use a worthless decoy on a chest/barrel to swap it in for a real item inside
         BlockEntity be = level.getBlockEntity(pos);
-        if (be instanceof Container box && isWorthlessDecoy(held) && ExileSkills.has(p, SWAP)) {
-            for (int i = 0; i < box.getContainerSize(); i++) {
-                ItemStack inside = box.getItem(i);
-                if (!inside.isEmpty() && !isWorthlessDecoy(inside)) {
-                    e.setCanceled(true);
-                    e.setCancellationResult(InteractionResult.SUCCESS);
-                    ItemStack taken = inside.copy();
-                    box.setItem(i, held.copyWithCount(1));
-                    box.setChanged();
-                    if (!p.getAbilities().instabuild) held.shrink(1);
-                    if (!p.getInventory().add(taken)) p.drop(taken, false);
-                    ExileXp.awardFirst(p, Skill.named("burglary"), 5.0, "swap:" + BuiltInRegistries.ITEM.getKey(taken.getItem()));
-                    return;
-                }
-            }
-        }
+        // Swap: the real behaviour lives with the law now (#1501).
 
-        // 4. Ghost: crouching at a container unseen keeps the raid silent and veils your exit
-        if (be instanceof Container && held.isEmpty() && ExileSkills.has(p, GHOST)) {
-            boolean seen = !level.getEntitiesOfClass(AbstractVillager.class, new AABB(pos).inflate(6.0), LivingEntity::isAlive).isEmpty();
-            if (!seen) {
-                p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 80, 0, true, false, false));
-                ExileXp.awardFirst(p, Skill.named("burglary"), 4.0, "ghost:" + pos.asLong());
-            }
-        }
+        // Ghost: the real behaviour lives with the law now (#1501).
     }
 
     /** Soft Landing: drops up to 4.5 blocks make no noise and deal no harm. */
     private static void onFall(LivingFallEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        if (e.getDistance() <= 4.5F && ExileSkills.has(p, SOFT_LANDING)) {
-            e.setCanceled(true);
-            e.setDamageMultiplier(0F);
-        }
+        // Soft Landing: the real behaviour lives with the law now (#1501).
     }
 
     /** Last One Standing: clears your drink's nausea/hangover and passes it to whoever drank beside you. */

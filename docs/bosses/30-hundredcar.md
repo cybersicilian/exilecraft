@@ -244,7 +244,7 @@ turns amber.
 - **The Hundredcar's crown**, a trophy and wall decor (its six petals, broken ones included, as they were at the kill).
 - **A ruby lens** from a car, whole: a laser emitter's gain rod without the lapidary wheel, once per first kill.
 - Its bestiary page (kind `boss`, scholarly voice), and a boss share row in `exile/boss_shares/`.
-- Apotheosis gems and Exile Core coins at Act 7's rate. No gear (the pack's drop rules).
+- Apotheosis gems, and 50 sapphire beads on the first kill, 15 after (named in its table). No gear (the pack's drop rules).
 
 ### Drawsteel: its material
 
@@ -313,7 +313,11 @@ compiled or booted; the fight's numbers are flat until a playtest.
   heap, the head's pitch, the car bones' signs, the mirror's drift, the boxes round a player.
 - Art: the charge, the crown and the lens (stand-ins now), ten sounds, an amber outline for Tail Lamp, Drawsteel's
   tool-part sprites (`gen_material_parts.py` needs a Tinkers jar), a Disjoint modifier icon.
-- The crown as a wall block; a recipe that takes the ruby lens; the charge's Act 7 bench gate.
+- Built since (#3459, not compiled): the crown is a wall block (`HundredcarCrownBlock`), six petal states stamped on
+  the item at the kill and copied back by its loot table, in stand-in cuboids; the ruby lens crafts 1:1 into
+  `exile_core:ruby_rod`; the charge is a five-wide `exile_core:shaped` recipe (the engineering bench, Engineering 46);
+  a saved fight comes back in its pieces (`TrainSet.restored`, the head's `Pieces` list; pins and bends are found
+  again as it runs); Disjoint scales part damage on Monster Expansion's monsters (`DisjointOnMonsters`, FORK.md).
 - No boss share row (it has no core). Choices made on the way are in `docs/progression/DESIGN-CALLS.md`.
 
 ## Open questions

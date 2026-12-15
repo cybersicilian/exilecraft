@@ -28,6 +28,12 @@ public final class TalkLines {
             BRIBE_REFUSED = k("bribe.refused"), THREATEN_DONE = k("threaten.done"), THREATEN_FAILED = k("threaten.failed"),
             LIE_DONE = k("lie.done"), LIE_FAILED = k("lie.failed"), FAVOUR_DONE = k("favour.done"),
             BLAME_DONE = k("blame.done");
+    // Bribery's and Intimidation's perks (CrimePerks, Leverage).
+    public static final String BRIBE_CREDIT = k("bribe.credit"), THREATEN_LEAVES = k("threaten.leaves"),
+            IOU_SETTLE = k("iou"), IOU_DONE = k("iou.done"), PATROLS = k("patrols"), PATROLS_DONE = k("patrols.done"),
+            GOOD_COP = k("good_cop"), GOOD_COP_DONE = k("good_cop.done"), GOOD_COP_FAILED = k("good_cop.failed"),
+            SHAKEDOWN = k("shakedown"), SHAKEDOWN_DONE = k("shakedown.done"), PROTECTION = k("protection"),
+            COLLECT = k("collect"), COLLECT_DONE = k("collect.done"), COLLECT_SHORT = k("collect.short");
     // Fencing's asks.
     public static final String GUY_DONE = k("know_a_guy.done"), GUY_NONE = k("know_a_guy.none"),
             BACK_ROOM_DONE = k("back_room.done");

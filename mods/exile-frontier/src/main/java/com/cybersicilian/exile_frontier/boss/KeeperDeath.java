@@ -93,7 +93,7 @@ final class KeeperDeath {
         level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.0F, 0.5F);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 3.0F, 0.7F);
         // Out of the split shell, its vault (#1482): a Cast Key from its drops, one per fighter, opens one roll of its
-        // scorchsteel and gold for each player (loot_table/vaults/foundry_keeper).
+        // scorchsteel and topaz beads for each player (loot_table/vaults/foundry_keeper).
         BossVault.place(level, keeper.blockPosition(), Direction.fromYRot(keeper.yBodyRot),
                 BossVault.table("foundry_keeper"), new ItemStack(FrontierRegistries.CAST_KEY.get()));
     }

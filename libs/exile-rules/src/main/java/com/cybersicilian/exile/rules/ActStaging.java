@@ -5,8 +5,9 @@ package com.cybersicilian.exile.rules;
  * and widens with each act, so early on the frontier is the next hill, not the horizon. It is a look, never a gate:
  * chunks still load past it.
  *
- * <p>{@link #fogFraction} is the share of the player's own render distance at which fog closes in: Act 0 sees a bit
- * over half, each act adds about a tenth, and from Act 5 the fog sits where vanilla puts it.
+ * <p>{@link #fogFraction} is the share of the player's full view (Distant Horizons' LOD distance) at which the far fog
+ * closes in: Act 0 sees a bit over half, each act adds about a tenth, and from Act 5 the fog sits where the player set
+ * it. The client never draws it nearer than the render distance (Ian, 2026-12-14), so loaded terrain is never fogged.
  */
 public final class ActStaging {
     private static final double[] FOG = {0.55, 0.62, 0.70, 0.79, 0.89, 1.0};

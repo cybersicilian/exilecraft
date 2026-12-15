@@ -35,6 +35,18 @@
      "tint": "none"
     }
    ]
+  },
+  {
+   "id": "bounty_hunter",
+   "name": "Bounty hunter",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_legends:textures/entity/folk/outfit/bounty_hunter.png",
+     "slim": "exile_legends:textures/entity/folk/outfit/bounty_hunter_slim.png",
+     "tint": "none"
+    }
+   ]
   }
  ]
 }

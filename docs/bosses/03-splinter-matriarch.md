@@ -193,7 +193,7 @@ Refined by Ian's cards (2026-12-03):
 - **Drops and reveal (#2050):** Splinter Core, Shardglass 5 to 7 (it fills `c:gems/shardglass`, so the Tinkers
   material works) and the Fang at 20%; the reveal scene `splinter_matriarch_reveal` on her arrive clip's 120 ticks.
   First-kill and repeat tables (2026-12-09, #2050): Shardglass 9 / 5 to 7, the Fang 1 / 20%, a chipped Apotheosis gem
-  (`splinter_matriarch_gems`) 1 / 50%, coins 12 silver / 8 to 10 silver, all keyed on `boss/splinter_matriarch`
+  (`splinter_matriarch_gems`) 1 / 50%, 12 topaz beads / 8 to 10 topaz beads, all keyed on `boss/splinter_matriarch`
   (`exile_frontier:first_kill`). Shardglass is now a Tinkers binding and plating material too (Act 2 plating: armour
   2 / 5 / 4 / 1.5, no toughness), its trait **Unbinding** (`exile_tinkers:unbinding`, data): double damage to
   `#exile_tinkers:tethers` (the Tolling Ring's bells, the Orrery's planets) and cobweb (`#exile_tinkers:silk`) cut at
@@ -415,7 +415,7 @@ healer's limb wards have a job.
 | Shardglass, Tinkers binding and armor material. Trait **Unbinding**: a Shardglass binding deals double damage to anything that tethers or shields another creature (her pegs, the Tolling Ring's bells, the Orrery's planets, leashed mobs) and cuts cobweb and silk at once; Shardglass armor halves holds on you (webs, roots, pulls, slows) | 9 | 5 to 7 |
 | Trophy: the Splinter Fang, a Shardglass small-blade part with its own model | 1 | 20% |
 | A Dissonant gem (Apotheosis) | 1 | 50% |
-| Coins | 12 silver | 8 to 10 silver |
+| Beads | 12 topaz beads | 8 to 10 topaz beads |
 
 Her death sets `boss/splinter_matriarch`. On the first kill the cocoon hanging under the knot cracks and the
 Gemcutter climbs out (the roster's "found bound in the Dissonance"); the web falls and its ridges fade after 60 s.

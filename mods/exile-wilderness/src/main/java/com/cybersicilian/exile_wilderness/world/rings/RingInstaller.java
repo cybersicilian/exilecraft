@@ -116,7 +116,7 @@ public final class RingInstaller {
             sea = json.has("boundary_sea") ? BoundarySea.parse(json.getAsJsonObject("boundary_sea"), borderRadius)
                     : BoundarySea.NONE;
             rings.setSea(sea);
-            // Latitude climate (#3372): off unless the ring data asks for it; set before the niches are sampled.
+            // Latitude climate (#3372): a tint, by the ring data's latitude_climate; set before the niches are sampled.
             rings.setLatitude(json.has("latitude_climate") ? latitude(json.getAsJsonObject("latitude_climate")) : null,
                     sea.on() ? sea.sphere() : 0);
             double sphere = RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
@@ -207,7 +207,7 @@ public final class RingInstaller {
     /** The ring data's {@code latitude_climate}: weight, equator, pole, and the home ground it leaves alone. */
     private static com.cybersicilian.exile.rules.world.LatitudeClimate latitude(JsonObject o) {
         return new com.cybersicilian.exile.rules.world.LatitudeClimate(
-                o.has("weight") ? o.get("weight").getAsDouble() : 0.75,
+                o.has("weight") ? o.get("weight").getAsDouble() : com.cybersicilian.exile.rules.world.LatitudeClimate.TINT,
                 o.has("equator") ? o.get("equator").getAsDouble() : 0.75,
                 o.has("pole") ? o.get("pole").getAsDouble() : -0.75,
                 o.has("home_radius") ? o.get("home_radius").getAsDouble() : 0,

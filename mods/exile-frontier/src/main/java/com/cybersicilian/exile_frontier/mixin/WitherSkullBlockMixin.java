@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(WitherSkullBlock.class)
 public abstract class WitherSkullBlockMixin {
-    @Inject(method = "checkSpawn", at = @At("HEAD"), cancellable = true, require = 0)
+    // The three-argument overload: the two-argument one only finds the skull's block entity and hands it on (#2293).
+    @Inject(method = "checkSpawn(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/SkullBlockEntity;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private static void exileFrontier$onlyOnADais(Level level, BlockPos pos, SkullBlockEntity blockEntity, CallbackInfo ci) {
         if (!level.isClientSide && !WitherRegistry.mayWake(level, pos)) ci.cancel();
     }

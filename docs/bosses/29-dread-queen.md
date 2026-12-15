@@ -243,7 +243,7 @@ fall on the dais. It uses the shared tell. **Freed by** unseating any rider (her
   (`FrontierBoss.finisherClip`).
 - **The horses' wounded gait:** a horse with a broken foreleg hobbles on three legs (`hobble_left`, `hobble_right`)
   at half pace once its knight is up, is not sent to charge, and mends 200 ticks later.
-- **Drops and data:** the Seal, cracked (core), Dreadvelvet, the Seneschal's Crown, coins, and Levied in Dissonant
+- **Drops and data:** the Seal, cracked (core), Dreadvelvet, the Seneschal's Crown, 9 to 18 topaz beads, and Levied in Dissonant
   (`exile_tinkers:levied`); Heraldry is `exile_tinkers:heraldry`. Her bestiary page, boss share row and
   `entity.dread_queen.*` sounds (vanilla stand-ins in `sounds.json`).
 - **GameTests** (`DreadQueenGameTest`): an unseating frees Knighted and staggers her; a hand on the cloth takes the

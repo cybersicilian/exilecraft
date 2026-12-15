@@ -13,6 +13,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -31,7 +32,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li>the <b>shackle post</b> in each gang cell of the warrens: break it and the gang is unchained;</li>
  *   <li>the <b>shaft winch</b> in the Gilded Hall: cut it, with gangs enough unchained, and the rising is won
  *   ({@link ThanokRising});</li>
- *   <li>the <b>overseers</b> and the collared <b>bondsmen</b>.</li>
+ *   <li>the <b>overseers</b>, their <b>factors</b> who keep the counter, and the collared <b>bondsmen</b>.</li>
  * </ul>
  *
  * {@link #init} is the one line ExileLegends calls.
@@ -58,6 +59,10 @@ public final class ThanokInit {
     public static final DeferredHolder<EntityType<?>, EntityType<OverseerEntity>> OVERSEER =
             ENTITIES.register("overseer", () -> EntityType.Builder.<OverseerEntity>of(OverseerEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileLegends.MOD_ID + ":overseer"));
+    /** The overseers' factor: an overseer who keeps their counter ({@link OverseerShop}, #3460). */
+    public static final DeferredHolder<EntityType<?>, EntityType<OverseerEntity>> FACTOR =
+            ENTITIES.register("factor", () -> EntityType.Builder.<OverseerEntity>of(OverseerEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileLegends.MOD_ID + ":factor"));
     public static final DeferredHolder<EntityType<?>, EntityType<BondsmanEntity>> BONDSMAN =
             ENTITIES.register("bondsman", () -> EntityType.Builder.<BondsmanEntity>of(BondsmanEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.6F).clientTrackingRange(10).build(ExileLegends.MOD_ID + ":bondsman"));
@@ -70,6 +75,7 @@ public final class ThanokInit {
         ENTITIES.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(OVERSEER.get(), OverseerEntity.createAttributes().build());
+            e.put(FACTOR.get(), OverseerEntity.createAttributes().build());
             e.put(BONDSMAN.get(), BondsmanEntity.createAttributes().build());
         });
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
@@ -81,5 +87,6 @@ public final class ThanokInit {
         });
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(ThanokGameTest.class));
         NeoForge.EVENT_BUS.addListener(ThanokRising::onBreak);
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(ThanokWares.INSTANCE));
     }
 }

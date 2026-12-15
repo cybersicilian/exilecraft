@@ -38,7 +38,7 @@ import java.util.UUID;
  * stops at the line; the Climb re-lays every gap but the one he fell through; and a fall that would leave fewer than
  * two bays re-lays the oldest gap. Slices 2 and 3 add the trespasser, the hoist, the Summons' three lenses and its
  * answer, the actors' tell and landing caps, the Bailey's hearts, the leash reset of the Span, cages and clamps, the
- * Last Fall, the char rule, the pegs, the shared Hold and the spouts' reach.
+ * Last Fall, the char rule, the pegs, the shared Hold and the spouts' reach; and Dissonant's Kiln.
  *
  * <p>Each test is a batch of its own (a Span is 31 by 67 blocks) and waits for what it needs rather than counting
  * ticks where it can. He, his keys, the player, the laid timber and the held chunks ({@link ChunkHold}) are cleared when it ends.
@@ -456,6 +456,64 @@ public final class KaplanGameTest {
                 .thenSucceed();
     }
 
+    /**
+     * Dissonant's Kiln (#1942, Ian 2026-12-13): his footfall in the last phase sets a bay alight with real fire, the
+     * fire holds (the fight floor is fireproof, so the oak under it stays), the bay loses a key every {@link
+     * KaplanKiln#EVERY} ticks, and beating every fire out stops it.
+     */
+    @GameTest(template = "empty", timeoutTicks = 700, batch = "kaplan_kiln")
+    public static void theKilnBurnsABaysKeysUntilItsFiresAreBeatenOut(GameTestHelper helper) {
+        Span span = Span.open(helper, "kiln");
+        net.minecraft.server.MinecraftServer server = span.level.getServer();
+        com.cybersicilian.exile_frontier.boss.Resonance.Mode was = com.cybersicilian.exile_frontier.boss.Resonance.mode(server);
+        TestEnd.then(helper, () -> com.cybersicilian.exile_frontier.boss.Resonance.set(server, was));
+        helper.startSequence()
+                .thenExecute(span.him::wake)
+                .thenWaitUntil(() -> helper.assertTrue(span.him.mode() == Mode.STAND, "he is " + span.him.mode()))
+                .thenWaitUntil(() -> helper.assertTrue(span.keys(1).size() == KaplanArena.KEYS,
+                        "bay 1 has " + span.keys(1).size() + " keys"))
+                .thenExecute(() -> {
+                    KaplanKiln kiln = span.him.actors().kiln;
+                    kiln.footfall(span.level, 1);
+                    helper.assertFalse(kiln.burning(1), "a footfall in phase 1 set the bay alight");
+                    span.him.enterPhase(KaplanKiln.FROM_PHASE);
+                    if (!com.cybersicilian.exile_frontier.boss.Resonance.dissonant(server)) {
+                        kiln.footfall(span.level, 1);
+                        helper.assertFalse(kiln.burning(1), "the Kiln burns in Standard");
+                        helper.assertTrue(com.cybersicilian.exile_frontier.boss.Resonance.set(server,
+                                com.cybersicilian.exile_frontier.boss.Resonance.Mode.DISSONANT), "Dissonant could not be set");
+                    }
+                    kiln.footfall(span.level, 1);
+                    span.him.enterPhase(1); // the peggers stay home: only the fire takes keys here
+                    helper.assertTrue(kiln.fires(1).size() == KaplanKiln.CELLS.length, "bay 1 has " + kiln.fires(1).size() + " fires");
+                    for (BlockPos p : kiln.fires(1)) {
+                        helper.assertTrue(span.level.getBlockState(p).is(Blocks.FIRE), "no fire at " + p + ": "
+                                + span.cells(kiln.fires(1)));
+                    }
+                })
+                .thenIdle(2)
+                .thenExecute(() -> helper.assertTrue(KaplanKiln.fireproof(span.level,
+                        span.him.actors().kiln.fires(1).iterator().next()), "the fight floor is not fireproof"))
+                .thenIdle(KaplanKiln.EVERY + 2)
+                .thenExecute(() -> {
+                    KaplanKiln kiln = span.him.actors().kiln;
+                    helper.assertFalse(kiln.dark(), "no fire asked the hook: FireBlockMixin is not applied");
+                    helper.assertTrue(span.bays().keys(1) == KaplanArena.KEYS - 1, "a burning bay has " + span.bays().keys(1) + " keys");
+                    helper.assertTrue(span.keys(1).size() == KaplanArena.KEYS - 1, "the burnt key still stands");
+                    helper.assertTrue(span.deck(1), "the fire burnt the deck");
+                    helper.assertTrue(kiln.fires(1).size() == KaplanKiln.CELLS.length, "fires burnt out or spread: " + kiln.fires(1).size());
+                    for (BlockPos p : List.copyOf(kiln.fires(1))) {
+                        span.level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL); // beaten out
+                    }
+                })
+                .thenIdle(KaplanKiln.EVERY + 2)
+                .thenExecute(() -> {
+                    helper.assertFalse(span.him.actors().kiln.burning(1), "a bay with no fire still burns");
+                    helper.assertTrue(span.bays().keys(1) == KaplanArena.KEYS - 1, "a bay beaten out lost another key");
+                })
+                .thenSucceed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 400, batch = "kaplan_pegs")
     public static void aPulledKeyIsHammeredBackAndTheHoldLetsGo(GameTestHelper helper) {
         Span span = Span.open(helper, "pegs");
@@ -521,6 +579,7 @@ public final class KaplanGameTest {
             KaplanArena arena = new KaplanArena(at.offset(0, 0, 40));
             ChunkHold hold = hold(level, arena);
             lay(level, arena, DECK, BEARER);
+            clearOver(level, arena);
             KaplanEntity him = FrontierRegistries.KAPLAN.get().create(level);
             helper.assertTrue(him != null, "no Kaplan made");
             him.moveTo(arena.x(), arena.walkY(), arena.bayZ(KaplanArena.KINGS_BAY), 0.0F, 0.0F);
@@ -581,9 +640,44 @@ public final class KaplanGameTest {
             return true;
         }
 
+        /**
+         * For a failed fire: each cell the Kiln lit, east and south of the Span's origin, with the block in it, the
+         * block under it, and whether a fire could stand there by the fire block's own rule.
+         */
+        String cells(java.util.Collection<BlockPos> lit) {
+            StringBuilder out = new StringBuilder();
+            for (BlockPos p : lit) {
+                BlockState in = level.getBlockState(p), under = level.getBlockState(p.below());
+                out.append('[').append(p.getX() - arena.origin().getX()).append(',').append(p.getY() - arena.origin().getY())
+                        .append(',').append(p.getZ() - arena.origin().getZ()).append(' ')
+                        .append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(in.getBlock())).append(" on ")
+                        .append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(under.getBlock()))
+                        .append(Blocks.FIRE.defaultBlockState().canSurvive(level, p) ? " can stand" : " cannot stand")
+                        .append("] ");
+            }
+            return out.append("raining ").append(level.isRaining()).append(", test origin ")
+                    .append(helper.absolutePos(BlockPos.ZERO)).toString();
+        }
+
         void near(float got, float want, String what) {
             helper.assertTrue(Math.abs(got - want) <= Math.max(0.5F, Math.abs(want) * 0.02F),
                     what + ": " + got + ", not " + want);
+        }
+
+        /**
+         * Empties the air over every bay's deck. The Span lies across the runner's grid, where this test's barrier cage
+         * and the cages of the tests run before it still stand at walk level (the grid is never cleared), and the Kiln
+         * sets no fire in a cell that isn't air (two of bay 1's six were lost to them, 2026-12-14).
+         */
+        private static void clearOver(ServerLevel level, KaplanArena arena) {
+            BlockState air = Blocks.AIR.defaultBlockState();
+            for (int b = 0; b < KaplanArena.BAYS; b++) {
+                var box = arena.bayBox(b);
+                for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.maxY() + 1, box.minZ(),
+                        box.maxX(), box.maxY() + 5, box.maxZ())) {
+                    if (!level.getBlockState(p).isAir()) level.setBlock(p, air, Block.UPDATE_CLIENTS);
+                }
+            }
         }
 
         /** Lays each bay's deck and bearers and hangs a brazier where each fire cage is (or clears them, with air). */

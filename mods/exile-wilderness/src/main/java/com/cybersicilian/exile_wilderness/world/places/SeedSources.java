@@ -16,6 +16,7 @@ import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
 import com.cybersicilian.exile_wilderness.world.rings.RingFilter;
 import com.cybersicilian.exile_wilderness.world.rings.RingLayout;
 import com.cybersicilian.exile_wilderness.world.rock.RockFilter;
+import com.cybersicilian.exile_wilderness.world.wonder.WonderSites;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -54,15 +55,32 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
  *   <li><b>Vents.</b> The lava plan's vents (VOLCANIC, tagged {@code vent}), when the world has lava streams.</li>
  *   <li><b>Structure starts.</b> The candidate chunks of every random-spread structure set that pass its placement,
  *   its radius band and its biome ({@link SpreadFinder#inCell}), surface structures only and sets spaced at least
- *   {@link #LEAST_SPACING} chunks apart. {@code exile_frontier:starfall_crater} reads as a CRATER; another mod's
- *   structure as a STRUCTURE tagged with its id. The pack's own places ({@code exile_*}) have their stories already
- *   and are left out. A set of several structures is read as its first whose biome fits, since which one a chunk
- *   rolls is the chunk's to decide; and a start the ground refuses (too steep, too wet) is still listed.</li>
+ *   {@link #LEAST_SPACING} chunks apart. {@code exile_frontier:starfall_crater} reads as a CRATER; every other
+ *   structure as a STRUCTURE tagged with its id, the pack's own ({@code exile_*}) with the rest (Ian, 2026-12-13:
+ *   lore features adopt the pack's own structures too). The pack's come out of their own allowance
+ *   ({@link #MOST_OWN}, the rarest set first), so its many wayside finds crowd out neither other mods' structures
+ *   nor its own great places. Only a settlement ({@code exile_command:settlement_*}) is left out: it is a living
+ *   town the game founds, not a place with a past. A set of several structures is read as its first whose biome
+ *   fits, since which one a chunk rolls is the chunk's to decide; and a start the ground refuses (too steep, too
+ *   wet) is still listed.</li>
+ *   <li><b>Wonders.</b> The one-a-world places the site search stands ({@link WonderSites}: Olsyippius, the Mines of
+ *   Thanok's pithead), each a STRUCTURE tagged with its structure id in the region its site lies in. A world whose
+ *   wonders are not sited yet lists none.</li>
  * </ul>
+ *
+ * <p>The landmark sets ({@code exile_wilderness:landmark}) are not read here: they run the other way, standing their
+ * copies on the history's own sites ({@code HistorySeats}), so reading them into the survey the history is made from
+ * would turn in a circle.
  */
 final class SeedSources {
     /** At most this many of each planned feature and of structure starts in one region, nearest its middle first. */
     private static final int MOST = 3, MOST_STARTS = 4;
+    /** At most this many of the pack's own structure starts in one region, the rarest set first, then the nearest. */
+    private static final int MOST_OWN = 4;
+    /** The wonders the site search stands, by {@link WonderSites} id, and the structure each is adopted as. */
+    private static final Map<String, String> WONDERS = Map.of(
+            "olsyippius", "exile_wilderness:olsyippius",
+            "thanok", "exile_wilderness:thanok_pithead");
     /** Structure sets closer-spaced than this many chunks are wayside finds, not sites with a past. */
     private static final int LEAST_SPACING = 12;
     private static final ResourceLocation STARFALL_CRATER =
@@ -78,6 +96,7 @@ final class SeedSources {
             out.add(planned(level, geo));
             out.add(vents(geo));
             out.add(starts(level, geo));
+            out.add(wonders(geo));
         } catch (RuntimeException ex) {
             ExileWilderness.LOGGER.error("Land survey: the seed-time sources failed; the lands are read without them.", ex);
             return List.of();
@@ -199,7 +218,7 @@ final class SeedSources {
                 if (id == null || e.structure().value().step() != GenerationStep.Decoration.SURFACE_STRUCTURES) {
                     continue;
                 }
-                if (id.equals(STARFALL_CRATER) || !id.getNamespace().startsWith("exile_")) {
+                if (!settlement(id)) {
                     take.add(e.structure());
                 }
             }
@@ -224,6 +243,7 @@ final class SeedSources {
                 sz += p.z();
             }
             long mx = sx / outline.points().size(), mz = sz / outline.points().size();
+            Map<String, Integer> spacingOf = new HashMap<>();   // the pack's own, by structure id: how rare its set is
             for (Spread s : spreads) {
                 int spacing = s.placement().spacing();
                 for (int gx = Math.floorDiv(x0 >> 4, spacing); gx <= Math.floorDiv(x1 >> 4, spacing); gx++) {
@@ -236,6 +256,9 @@ final class SeedSources {
                             int x = c.getMiddleBlockX(), z = c.getMiddleBlockZ();
                             if (geo.regions().keyAt(x, z).equals(outline.key())) {
                                 ResourceLocation id = structure.unwrapKey().map(ResourceKey::location).orElseThrow();
+                                if (own(id)) {
+                                    spacingOf.merge(id.toString(), spacing, Math::max);
+                                }
                                 found.add(id.equals(STARFALL_CRATER) ? new Feature(Feature.Kind.CRATER, "", "starfall", x, z)
                                         : new Feature(Feature.Kind.STRUCTURE, "", id.toString(), x, z));
                             }
@@ -248,13 +271,50 @@ final class SeedSources {
                     .comparingLong((Feature f) -> (f.x() - mx) * (f.x() - mx) + (f.z() - mz) * (f.z() - mz))
                     .thenComparing(Feature::tag).thenComparingInt(Feature::x).thenComparingInt(Feature::z);
             found.sort(nearest);
-            // Every crater is the history's to strike; of the rest, the nearest few.
+            // Every crater is the history's to strike; of other mods' structures, the nearest few; of the pack's
+            // own, the rarest sets' first (a Sepulchre before a hay rick), and among those the nearest.
             List<Feature> out = new ArrayList<>();
+            List<Feature> ours = new ArrayList<>();
             int starts = 0;
             for (Feature f : found) {
-                if (f.is(Feature.Kind.CRATER) || starts++ < MOST_STARTS) {
+                if (f.is(Feature.Kind.CRATER)) {
+                    out.add(f);
+                } else if (spacingOf.containsKey(f.tag())) {
+                    ours.add(f);
+                } else if (starts++ < MOST_STARTS) {
                     out.add(f);
                 }
+            }
+            ours.sort(Comparator.comparingInt((Feature f) -> -spacingOf.get(f.tag())).thenComparing(nearest));
+            out.addAll(ours.subList(0, Math.min(MOST_OWN, ours.size())));
+            out.sort(nearest);
+            return out;
+        };
+    }
+
+    /** One of the pack's own structures. */
+    private static boolean own(ResourceLocation id) {
+        return id.getNamespace().startsWith("exile_") && !id.equals(STARFALL_CRATER);
+    }
+
+    /** A settlement Exile Command founds: a living town, which the history does not adopt as a place with a past. */
+    private static boolean settlement(ResourceLocation id) {
+        return id.getNamespace().equals("exile_command") && id.getPath().startsWith("settlement_");
+    }
+
+    /** The wonders, each in the region its site lies in. Read when asked, since they are sited as the overworld loads. */
+    private static SeedSource wonders(Geography geo) {
+        return outline -> {
+            List<Feature> out = new ArrayList<>();
+            if (outline.points().isEmpty()) {
+                return out;
+            }
+            for (String wonder : new java.util.TreeSet<>(WONDERS.keySet())) {
+                WonderSites.site(wonder).ifPresent(site -> {
+                    if (geo.regions().keyAt(site.x(), site.z()).equals(outline.key())) {
+                        out.add(new Feature(Feature.Kind.STRUCTURE, "", WONDERS.get(wonder), site.x(), site.z()));
+                    }
+                });
             }
             return out;
         };

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exile_frontier:hundredcar_ruby_lens"
+    }
+  ],
+  "result": {
+    "id": "exile_core:ruby_rod",
+    "count": 1
+  }
+}

@@ -37,7 +37,7 @@ bosses (`depths.md`, which files them as `mob` rows), by act:
 | 4 | Foundry Keeper | Twilight Naga and Lich, Maze Mother, Wroughtnaut, Overgrown Colossus, Lava Eater, Warped Fungussus, Luxtructosaurus | Full |
 | 5 | Slag Regent, Gale Orrery | About 20: Mowzie's three, Iron's two, Goety five, Twilight three, Cornelia, Slider, Wilden Chimera, Hullbreaker, Gum Worm, Wildfire, Frostbitten Golem, Skeletosaurus, Forgotten Guardian | **Crowded: add nothing** |
 | 6 | Warden | Twilight Ur-Ghast, Alpha Yeti, Snow Queen; Goety three; Valkyrie Queen; Keepers of Winds and Tides; Stalker; Forsaken; Hovering Inferno; Withered Abomination | Full |
-| 7 | Wither | Apostle, Sun Spirit, Possessed Paladin and its knights, Twilight plateau, Keepers of Suns and the Meridian | Full, but **the Hollowed have no boss of their own** |
+| 7 | Wither | Apostle, Sun Spirit, Possessed Paladin and its knights, Twilight plateau, Hands of Suns and the Meridian | Full, but **the Hollowed have no boss of their own** |
 | 8 | Ender Dragon | Gaia, Ender Keeper, the Foreman, the Obliterator, Void Worm, Chorusent, Shulker Mimic, Annihilation Pursuer, Tremorzilla; cast mimics (planned) | Full |
 | 9 | Sapper Leviathan, Crane Foreman, Iron Harrier (2026-12-03; were the Loom, Walker and Abbot) | Gleam Consort (side, drafted, in the End) | **Thinnest late act**: the Moon has no fight at all |
 | 10 | Four Reach bosses, four citadel mid-bosses, Hollow Star; Afterlight (3 Echoes, Archon); Recurrence | none | Lean by design, matching the Primordials/pillars shape |
@@ -62,7 +62,7 @@ Status: **covered** (our pack teaches that lesson; cite), **partial** (the shape
 | Terraria | Brain of Cthulhu | Kill the orbiting shields first, then see through illusions | covered (shields) / partial (illusions) | Linked adds that shield the boss (takes 1/5 while they live): README primitives (Ring bells, Orrery planets, Choir bells, Echoes' notes) | No new boss: decoy-reading is close to the Echoes' Voice ("strike the first voice", `21-echoes.md`) | Exile Frontier |
 | Terraria | Queen Bee | A bee queen in a hive, called by breaking a larva; charges and swarms | covered, with a placement defect | `docs/bosses/04-thrummother.md` (Act 2 side, "read her dance"; Waxen Hollow "jungle and Verdigris Wilds climates", line 19); `rings/overworld.json` puts every jungle and `verdigris_wilds` in the **frontier** ring (Acts 3-4) | **Thin spot 4**: let Waxen Hollows also place in Settling (1-2) biomes, so the Act 2 boss sits in an Act 2 ring | Exile Frontier (structure set), Exile Wilderness (ring tags) |
 | Terraria | Skeletron | A gate boss called through a cursed keeper; hands, then head | covered | `docs/bosses/06-foundry-keeper.md`; roster in `03-celestech-evaluation.md` (called by the bound Archivist; its kill opens the next tier) | none | Exile Frontier |
-| Terraria | Deerclops | A stalker in snow and darkness; shadow hands; debris walls | partial | Dark fight: Keeper of the Meridian (`aether-side-bosses.md`); blizzard exposure (`docs/weather.md` line 16) | Skip: Acts 5-6 ice is the most crowded slot (Frostmaw, Frostbitten Golem, Alpha Yeti, Snow Queen in `families/bosses.md`, `twilight.md`) | none |
+| Terraria | Deerclops | A stalker in snow and darkness; shadow hands; debris walls | partial | Dark fight: Hand of the Meridian (`aether-side-bosses.md`); blizzard exposure (`docs/weather.md` line 16) | Skip: Acts 5-6 ice is the most crowded slot (Frostmaw, Frostbitten Golem, Alpha Yeti, Snow Queen in `families/bosses.md`, `twilight.md`) | none |
 | Terraria | Wall of Flesh | A wall that advances; prepare a runway; the hardmode switch | partial | Hardmode switch: the Ender Dragon's Seal Shard (`11-ender-dragon.md`; story doc Act 8); Nether gate: the Keeper; a closing room: the Slider's Compactor (`aether-side-bosses.md`) | Skip: Acts 4-5 in the Nether already hold seven fights (ledger), and the world change is the Starwake (`2026-11-29-acts-5-onward.md`) | none |
 | Terraria | Queen Slime | A crystal slime of the hallowed biome, with a flight phase | covered | `docs/bosses/12-gleam-consort.md` (Act 9 side, "cut your friend out") | none | Exile Frontier |
 | Terraria | The Twins | Two linked bodies, one ranged and one melee; split attention | partial | The four Keepers wake together (`aether-side-bosses.md`; Ian split them Acts 6 and 7); the Echoes' Chord, "stand together or apart on call" (`21-echoes.md`) | None: a duo would be a third "position the group on call" verb (Warden, Chord) | none |
@@ -245,7 +245,7 @@ no core, never a gate; drops per BRIEF rule 9).
    into a sinkhole at night, it must surface at an open sinkhole; the group caps the holes it doesn't want (blocks,
    ice, a hatch), waits at the one left open, and strikes when it rises. Bubbles show the hole 30 ticks early.
    **Hook:** it grew huge on Resonance leaking from a drowned artificer pump-house (the Drowned Quarter, `worldgen.md`
-   line 154). Near-verbs checked: the Keeper of Tides takes its boss out of water; the Abbot digs; neither manages
+   line 154). Near-verbs checked: the Hand of Tides takes its boss out of water; the Abbot digs; neither manages
    which opening a boss must use. Terraria shape: Duke Fishron's bait, Calamity's Great Sand Shark (make it surface).
 8. **The Settling ring's own biomes have no fight.** *Act 2, Blackmoss Fen (drafted; `bloomingnature:fen` is in the
    Settling ring today). Size M.* **The Peatmaw**, a bog pike grown old in the peat. **Verb: lay your footing.** It
@@ -264,7 +264,7 @@ superboss (Primordial Wyrm; lean), Rage (one meter).
 
 - **F1. The Thrummother is off its act** (thin spot 4): an Act 2 side boss whose only sites are in the Acts 3-4 ring.
   Answered 2026-12-10 (#53): Waxen Hollows also place in the Heathmoor, which is now guaranteed in the Settling ring.
-- **F2. The Occultor and the Keeper of the Meridian share a verb.** The Occultor (`19-prism-choir.md`, "Citadel
+- **F2. The Occultor and the Hand of the Meridian share a verb.** The Occultor (`19-prism-choir.md`, "Citadel
   mid-boss"): "keep it lit. It is hurt only while a beam is on it, and it drifts." The Meridian
   (`aether-side-bosses.md` verb check): "she can be struck only inside ambrosium light, and she snuffs any light that
   stands still"; that check says "Nothing else on the ladder fights in the dark", which predates or missed the

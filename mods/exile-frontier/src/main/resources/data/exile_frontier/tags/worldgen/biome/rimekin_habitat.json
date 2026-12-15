@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean",
+    "minecraft:snowy_plains",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_taiga",
+    "minecraft:frozen_river",
+    "minecraft:snowy_beach",
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft:grove",
+    {
+      "id": "exile_wilderness:ice_shelf",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:polygon_tundra",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:alpine_tundra",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:rime_caves",
+      "required": false
+    }
+  ]
+}

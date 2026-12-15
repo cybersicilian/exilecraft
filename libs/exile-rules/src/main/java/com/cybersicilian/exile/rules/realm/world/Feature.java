@@ -34,7 +34,7 @@ public record Feature(Kind kind, String name, String tag, int x, int z) {
         CRATER,
         /** Volcanic ground; {@code tag} is the landform or {@code vent}. */
         VOLCANIC,
-        /** Another generator's structure start; {@code tag} is its structure id. The history adopts it. */
+        /** A structure start, another mod's or the pack's own; {@code tag} is its structure id. The history adopts it. */
         STRUCTURE,
         /** Where a river too wide to ford is crossed into a neighbouring land; {@code tag} is the river's name. */
         BRIDGE,

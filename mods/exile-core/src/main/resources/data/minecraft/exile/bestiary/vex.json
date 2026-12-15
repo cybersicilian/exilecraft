@@ -8,7 +8,8 @@
   ],
   "habitat": [
     "minecraft:mansion",
-    "#minecraft:village"
+    "#minecraft:village",
+    "exile_wilderness:hollowed_hall"
   ],
   "resistances": [
     "fire"

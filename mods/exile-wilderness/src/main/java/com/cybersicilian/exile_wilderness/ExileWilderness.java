@@ -40,6 +40,8 @@ public final class ExileWilderness {
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
+        com.cybersicilian.exile_wilderness.world.wayworks.far.FarSource.register(container); // DH far terrain (#3451)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.far.FarCheck::register); // /exile_wilderness far check
         // Trapdoor railings, fence-post tables and the like in every structure become real decor (Ian, 2026-12-02).
         com.cybersicilian.exile_wilderness.world.motif.StructureMotifs.register(container);
         // Other mods' monotone masonry ruins weather as they are placed (#3434).
@@ -48,6 +50,7 @@ public final class ExileWilderness {
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.SeaBlocks.bootstrap(); // the sea and coast biomes' blocks (#1667)
+        com.cybersicilian.exile_wilderness.block.sea.SeaFarmBlocks.bootstrap(); // sea farming and the tide (docs/oceans.md wave 2)
         com.cybersicilian.exile_wilderness.block.PaletteStones.bootstrap(); // Create palette stones' missing looks (#2932)
         com.cybersicilian.exile_wilderness.block.CavernStones.bootstrap(); // Larvikite Caverns and Marble Galleries stones
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
@@ -103,6 +106,14 @@ public final class ExileWilderness {
         // The Welkin draws the overworld's sun, moon and stars, so its sun is local too (docs/sky.md).
         com.cybersicilian.exile_core.sky.LocalSky.shareOverworldSky(com.cybersicilian.exile_wilderness.world.sky.Welkin.LEVEL.location());
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
+        // Wayworks plans towns on the host as the world is explored (#3488)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::beforeStart);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureStarts::bind);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureStarts::unbind);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureAudit::onStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onStopping);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onTick);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.places.Arrivals::changed); // arrival vistas (#1257)
         com.cybersicilian.exile_core.credits.Credits.about(com.cybersicilian.exile_wilderness.world.places.Discoveries::credit); // first finds in the credits
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.keep.CausewaySpits::onLevelTick); // Kaplan's Keep (#1944)

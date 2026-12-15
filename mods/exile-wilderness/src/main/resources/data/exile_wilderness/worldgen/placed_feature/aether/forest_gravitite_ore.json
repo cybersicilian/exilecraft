@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
   "feature": "exile_wilderness:aether/forest_gravitite_ore",
   "placement": [
     {

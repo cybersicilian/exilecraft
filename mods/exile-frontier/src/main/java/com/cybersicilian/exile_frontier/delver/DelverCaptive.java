@@ -18,18 +18,18 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The Delver, Act 6's rescued resident (#1074; Ian, 2026-12-05: "a rescued resident per act", kept): a caver held in
- * the Ancient City (DnT's overhaul replaces the vanilla city under the same id). The first time a player walks into
- * an Ancient City he is found there, bound by the city's heart. While the Warden lives he won't move ("it hears the
+ * the deep city: the Hushed City, Exile Wilderness's rebuild of the Ancient City (#157), or vanilla's city where it
+ * still generates ({@code #exile_frontier:delver_maps}, the tag his charts lead to). The first time a player walks
+ * into one he is found there, bound by the city's heart. While the Warden lives he won't move ("it hears the
  * door"); once it has fallen ({@code boss/warden}, the boss ladder's flag) talking to him sets {@code rescued/delver}
  * and he goes to the Wake Hall's lodge until the player gives him a town ({@code Lodgings}). In his town he charts
- * the next Ancient City ({@link ChartDeep}) and sells sculk parts. Talk reaches him through {@code BoundCaptives}, as
+ * the next deep city ({@link ChartDeep}) and sells sculk parts. Talk reaches him through {@code BoundCaptives}, as
  * it does the Foundry's captives.
  *
  * <p>He is seated once per world ({@code delver/seated}), never again: like the Mechanist, there is one of him.
@@ -55,7 +55,7 @@ public final class DelverCaptive {
         if (level.dimension() != Level.OVERWORLD) return;
         FoundryData data = FoundryData.get(level.getServer());
         if (data.hasFlag(SEATED) || data.hasFlag(RESCUED)) return;
-        StructureStart city = level.structureManager().getStructureWithPieceAt(player.blockPosition(), h -> h.is(BuiltinStructures.ANCIENT_CITY));
+        StructureStart city = level.structureManager().getStructureWithPieceAt(player.blockPosition(), h -> h.is(ChartDeep.CITIES));
         if (!city.isValid()) return;
         seat(level, city.getBoundingBox()).ifPresent(at -> data.setFlag(SEATED));
     }

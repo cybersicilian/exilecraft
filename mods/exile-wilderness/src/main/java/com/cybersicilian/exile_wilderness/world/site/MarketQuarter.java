@@ -19,11 +19,6 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 /** A furnished four-parcel market. The chosen template and rotation are persisted by TemplateSitePiece. */
 final class MarketQuarter extends Structure {
     static final MapCodec<MarketQuarter> CODEC = simpleCodec(MarketQuarter::new);
-    /**
-     * How far round the square the ground is graded to meet its streets (#3446): at one block of rise in two, the
-     * apron absorbs up to twelve blocks of difference, more than the footprint's own allowed relief.
-     */
-    static final int APPROACH = 24;
     private MarketQuarter(StructureSettings settings) { super(settings); }
 
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
@@ -52,8 +47,9 @@ final class MarketQuarter extends Structure {
         var centre = new BlockPos(x, heights[40]-1, z);
         var pos = TemplateSitePiece.origin(template.getSize(),centre);
         var rotation = Rotation.getRandom(ctx.random());
-        return Optional.of(new GenerationStub(centre, builder -> builder.addPiece(new TemplateSitePiece(
-                templates,id,pos,rotation,true,Optional.of(Blocks.STONE.defaultBlockState()),APPROACH))));
+        var piece = new TemplateSitePiece(templates,id,pos,rotation,true,Optional.of(Blocks.STONE.defaultBlockState()));
+        if (!piece.followLand(ctx)) return Optional.empty();
+        return Optional.of(new GenerationStub(centre, builder -> builder.addPiece(piece)));
     }
 
     @Override public StructureType<?> type() { return TemplateSites.MARKET.get(); }

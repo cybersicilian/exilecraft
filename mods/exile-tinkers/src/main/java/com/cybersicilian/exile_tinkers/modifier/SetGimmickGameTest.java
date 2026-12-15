@@ -104,14 +104,72 @@ public final class SetGimmickGameTest {
     public static void ragingArmorHitsHarderWhenHurt(GameTestHelper helper) {
         Husk attacker = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(1, 1, 1));
         Pig target = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 1));
-        attacker.setItemSlot(EquipmentSlot.CHEST, withModifier(helper, "tconstruct:plate_chestplate", RagingPlate.RAGING));
         attacker.setHealth(attacker.getMaxHealth() / 2);
+        // The same blow from the same plate before Raging goes on it, on a pig of its own: what a blow of 4 from this
+        // husk lands as with everything else that touches a mob's blow, the plate's own materials included. Two runs on
+        // the Mac (2026-12-14) took 4.375 where the bare husk's 4 x 1.0625 = 4.25 was expected: an eighth that the
+        // bare blow doesn't have. The plate is built of random materials, whose traits are not under test, so the
+        // control wears it too and only the Raging modifier differs between the two blows.
+        ItemStack plate = withModifier(helper, "tconstruct:plate_chestplate", null);
+        Pig bareControl = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 3));
+        float bareBefore = bareControl.getHealth();
+        bareControl.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
+        float bare = bareBefore - bareControl.getHealth();
+        attacker.setItemSlot(EquipmentSlot.CHEST, plate.copy());
+        Pig control = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 3));
+        float controlBefore = control.getHealth();
+        control.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
+        float plain = controlBefore - control.getHealth();
+        helper.assertTrue(plain > 0, "the blow without Raging lands");
+        ItemStack raging = plate.copy();
+        ToolStack ragingTool = ToolStack.from(raging);
+        ragingTool.addModifier(RagingPlate.RAGING, 1);
+        ragingTool.updateStack(raging);
+        helper.assertTrue(Worn.has(raging, RagingPlate.RAGING) && !Worn.has(plate, RagingPlate.RAGING),
+                "only the second plate carries Raging");
+        attacker.setItemSlot(EquipmentSlot.CHEST, raging);
+        helper.assertTrue(Worn.pieces(attacker, RagingPlate.RAGING) == 1, "one raging piece is worn, counted "
+                + Worn.pieces(attacker, RagingPlate.RAGING));
         float before = target.getHealth();
-        target.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
-        float expected = 4 * RagingPlate.factor(1, attacker.getHealth(), attacker.getMaxHealth());
-        helper.assertTrue(expected > 4, "a hurt wearer's blow is raised");
+        float health = attacker.getHealth(), max = attacker.getMaxHealth();
+        // What the blow is worth as it enters the damage event, as it leaves, and as it lands: three runs took 4.375
+        // for 4.25 with the cause not found, and these say whether the extra eighth is put on by a listener before
+        // Raging's, by one after it, or past the event altogether (2026-12-15, reading pass 7).
+        float[] stages = {Float.NaN, Float.NaN, Float.NaN};
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> first =
+                e -> { if (e.getEntity() == target) stages[0] = e.getAmount(); };
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> last =
+                e -> { if (e.getEntity() == target) stages[1] = e.getAmount(); };
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> landing =
+                e -> { if (e.getEntity() == target) stages[2] = e.getNewDamage(); };
+        var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, true,
+                net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, first);
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, last);
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre.class, landing);
+        try {
+            target.hurt(helper.getLevel().damageSources().mobAttack(attacker), 4);
+        } finally {
+            bus.unregister(first);
+            bus.unregister(last);
+            bus.unregister(landing);
+        }
+        String ragingClass = ragingTool.getModifiers().getModifiers().stream()
+                .filter(e -> e.getId().equals(RagingPlate.RAGING)).map(e -> e.getModifier().getClass().getName())
+                .findFirst().orElse("none");
+        float factor = RagingPlate.factor(1, health, max);
+        float expected = plain * factor;
+        helper.assertTrue(factor > 1, "a hurt wearer's blow is raised");
         helper.assertTrue(Math.abs(before - target.getHealth() - expected) < 0.01F,
-                "the blow took " + (before - target.getHealth()) + ", expected " + expected);
+                "the blow took " + (before - target.getHealth()) + ", expected " + expected + " (in the damage event "
+                        + stages[0] + " in, " + stages[1] + " out, " + stages[2] + " landing; Raging is "
+                        + ragingClass + "; the same plate without"
+                        + " Raging " + plain + ", no plate " + bare + ", factor " + factor + " at " + health + " of " + max
+                        + " before the blow and " + attacker.getHealth() + " of " + attacker.getMaxHealth()
+                        + " after; the plate's materials " + ragingTool.getMaterials().getList() + ", its modifiers "
+                        + ragingTool.getModifiers().getModifiers() + ")");
         helper.assertTrue(RagingPlate.factor(4, 20, 20) == 1, "an unhurt wearer hits as usual");
         helper.succeed();
     }
@@ -175,7 +233,9 @@ public final class SetGimmickGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void fullBoneSetFoolsSkeletonsUntilHit(GameTestHelper helper) {
-        Pig wearer = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        // A husk wears the set: the guise breaks when its wearer strikes, and a mob's blow is read for its attack
+        // damage on the way in, an attribute a pig does not have (the test threw on it, GameTest first run, 2026-12-14).
+        Husk wearer = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(1, 1, 1));
         Skeleton skeleton = helper.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(4, 1, 1));
         String[] pieces = {"tconstruct:plate_helmet", "tconstruct:plate_chestplate", "tconstruct:plate_leggings",
                 "tconstruct:plate_boots"};
@@ -200,6 +260,7 @@ public final class SetGimmickGameTest {
         helper.assertTrue(BuiltInRegistries.ITEM.get(id) instanceof IModifiable, itemId + " is a Tinkers tool");
         IModifiable item = (IModifiable) BuiltInRegistries.ITEM.get(id);
         ItemStack stack = ToolBuildHandler.buildItemRandomMaterials(item, helper.getLevel().random);
+        if (modifier == null) return stack;   // the bare tool, for a control
         ToolStack tool = ToolStack.from(stack);
         tool.addModifier(modifier, 1);
         tool.updateStack(stack);

@@ -189,6 +189,11 @@ public final class MatriarchGameTest {
                     helper.assertTrue(other >= 0, "no other strand stands to snap");
                     hollow.peg(her.web().strand(other).lowPeg).hurt(
                             hollow.player.damageSources().playerAttack(hollow.player), her.getMaxHealth());
+                })
+                // Her verb breaks the hold on her next tick (BossFinisher.free), not on the blow's own: looked at on
+                // the tick the peg snapped, the player was still held.
+                .thenIdle(3)
+                .thenExecute(() -> {
                     helper.assertFalse(BossFinisher.pinned(hollow.player), "a peg snapped and she still holds them");
                     helper.assertTrue(hollow.player.isAlive(), "the gripped player died");
                 })

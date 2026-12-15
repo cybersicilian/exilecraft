@@ -519,7 +519,7 @@ R("dimension:minecraft:the_end", "The End", "dimension", 8, "After the Wither; H
 
 # ---------------------------------------------------------------- loot tables
 LOOT = [("chests/*", "Structure chests", "Act of where each is found; gear becomes Tinkers casts, emeralds coins, diamonds and gold the act's material; coin pools added"),
-        ("entities/*", "Mob drops", "Zombie and husk iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops"),
+        ("entities/*", "Mob drops", "Zombie and husk iron becomes copper, witch glowstone goes, a mob's emeralds go with its money; every hostile mob a player kills drops beads from Commons' one hook (CoinDrops, #3487)"),
         ("gameplay/*", "Gameplay loot", "Fishing, bartering and hero gifts lose gear, enchanted books and brewed potions"),
         ("archaeology/*", "Archaeology", "Emeralds become coins; diamonds become lapis (deserts, act 3); hoes and axes become casts"),
         ("equipment/*", "Trial chamber equipment", "Emptied: no vanilla armor or weapons; the gear family's bridge equips Tinkers builds"),

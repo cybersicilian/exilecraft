@@ -2,6 +2,8 @@ package com.cybersicilian.exile_commons.law.talk;
 
 import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
+import com.cybersicilian.exile.rules.crime.Heat;
+import com.cybersicilian.exile_commons.law.CrimePerks;
 import com.cybersicilian.exile.rules.crime.LawEnds;
 import com.cybersicilian.exile.rules.crime.Persuasion;
 import com.cybersicilian.exile.rules.crime.Persuasion.Approach;
@@ -135,35 +137,54 @@ final class Witness {
     private static Component bribe(Ask a, Case c) {
         long price = price(a, c);
         double chance = chance(a, c, Approach.BRIBE);
-        if (!Purse.pay(a.player(), price)) {
+        // IOU (Bribery 30): short of the beads, the bribe is offered on credit, against the heat it buys off.
+        boolean credit = Purse.spendable(a.player()) < price && CrimePerks.lend(a.player(), a.townId(), price,
+                Heat.of(c.gravest().crime(), Law.charter(a.level(), a.townId())));
+        if (!credit && !Purse.pay(a.player(), price)) {
             Cue.no(a.player(), a.entity(), Why.EMPTY);
             return Ask.line(TalkLines.SHORT);
         }
         if (roll(a) < chance) {
             if (silence(a, LawEnds.Silence.BRIBED) == 0) {
-                Purse.refund(a.player(), price);
+                handBack(a, price, credit);
                 return Ask.line(TalkLines.WITNESS_LATE);
             }
             if (a.perk("bribery.hush_money")) hush(a, c);
             NicheActs.credit(a.player(), ACT_BRIBE, null, c.severity());
             Cue.took(a.level(), a.entity().blockPosition());
-            return Ask.line(TalkLines.BRIBE_DONE);
+            return Ask.line(credit ? TalkLines.BRIBE_CREDIT : TalkLines.BRIBE_DONE);
         }
-        Purse.refund(a.player(), price);
+        handBack(a, price, credit);
         fail(a, c, Approach.BRIBE);
         if (!a.perk("bribery.no_hard_feelings")) heat(a, c, Persuasion.failHeat(Approach.BRIBE, c.severity(), 0));
         return Ask.line(TalkLines.BRIBE_REFUSED);
     }
 
-    /** Costs regard whether it works or not. */
+    /** A refused or late bribe costs nothing: the beads come back, or the IOU is torn up. */
+    private static void handBack(Ask a, long price, boolean credit) {
+        if (credit) CrimePerks.tearUp(a.player());
+        else Purse.refund(a.player(), price);
+    }
+
+    /**
+     * Costs regard whether it works or not. Worked, Leave Town sends the witness away for a week and Bogeyman quiets
+     * every other witness in town; failed, Good Cop leaves the door open for a friend to talk them round
+     * ({@link Leverage}).
+     */
     private static Component threaten(Ask a, Case c) {
         double chance = chance(a, c, Approach.INTIMIDATE);
         a.regard(-Persuasion.threatRegard(a.bonus("intimidation.standing_lost_threats")));
         if (roll(a) < chance) {
             if (silence(a, LawEnds.Silence.SCARED_OFF) == 0) return Ask.line(TalkLines.WITNESS_LATE);
             NicheActs.credit(a.player(), ACT_THREATEN, null, c.severity());
+            if (a.perk(CrimePerks.BOGEYMAN)) CrimePerks.quiet(a.level(), a.townId(), a.me());
+            if (a.perk(CrimePerks.LEAVE_TOWN)) {
+                CrimePerks.leaveTown(a.level(), a.entity().getUUID());
+                return Ask.line(TalkLines.THREATEN_LEAVES);
+            }
             return Ask.line(TalkLines.THREATEN_DONE);
         }
+        if (a.perk(CrimePerks.GOOD_COP)) Leverage.softened(a, c);
         fail(a, c, Approach.INTIMIDATE);
         heat(a, c, Persuasion.failHeat(Approach.INTIMIDATE, c.severity(), 0));
         return Ask.line(TalkLines.THREATEN_FAILED);
