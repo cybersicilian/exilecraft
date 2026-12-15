@@ -11882,6 +11882,10 @@ counterplay or arena contradicts. Default applied: (b). Ian can overrule any row
 
 ## Tinkers metal members: tin, zinc, brass, cast iron (2026-12-09, agent defaults, #1827)
 
+**Extended by Ian's call of 2026-12-14 (#3511):** tin and zinc stay ruled out as below. Nickel, sky steel, energite,
+prometheum, titanium and iridium, which this ruling would have covered as machine metals too, each get a Tinkers
+material with one verb: see "The six mod metals get Tinkers materials" at the end.
+
 1. **Tin, zinc and brass get no Tinkers material.** Their roles are machine roles (material-roles.md: tin is solder,
    plating and bronze's other half; zinc is brass's other half; brass is Create's precision tier), and #934 already
    settled brass as a machine metal. A Tinkers head with only stats would be a stat-only tier, a collision. Their
@@ -17014,3 +17018,49 @@ Ian answered the three calls the Starborn rerun raised (dashboard rows "From the
   `test_coin_worth.py` (14 tests) and CI run it.
 - Not compiled, not booted: `BeadDropsTest` (10 tests) passes under plain `javac`; `CoinDrops`, `BeadDropTable`
   and `BeadDropsGameTest` are unbuilt. Owed in play: that a kill's beads feel right against prices at each act.
+
+## The six mod metals get Tinkers materials (#3511; Ian's call of 2026-12-14; verbs are agent defaults)
+
+The question (ledger row `mechanic:tconstruct:mod_metals`): do nickel, sky steel, energite, prometheum, titanium and
+iridium stay machine metals like tin and zinc (#1827), or get Tinkers materials? Ian: **"they all get tinkers
+materials"**, one verb each and no bigger numbers. Tin, zinc and brass stay ruled out (#1827 stands for them).
+
+Built in Exile Tinkers (`tinkering/materials/*/<metal>.json`, `modifier/metal/`, rules `gear/MetalVerbs`). Each verb is
+the gear end of the metal's machine job in `material-roles.md`. The verbs, stats and sources are agent defaults; Ian
+can overrule any of them here.
+
+| Metal | Act | Trait | What it does | Parts | Made from |
+| --- | --- | --- | --- | --- | --- |
+| Nickel (magnets) | 7 | Disarming | A fully charged hit pulls what a mob holds out of its hand for 5 seconds. It has the weapon back after, and before it dies, so no drop is lost or gained. Not bosses, not players | head, handle, binding | `#c:ingots/nickel` |
+| Energite (power cores) | 7 | Dynamo | Each block broken and each blow landed makes charge by the work done (10 to 400 FE) and puts it in the first carried thing that takes charge, off hand first | head, handle, binding | `#c:ingots/energite` |
+| Sky steel (MEGA's cell alloy) | 8 | Holdover | What a killing blow did not need is held for 10 seconds and lands with the next blow; never more than the dead foe's whole health | head, handle, binding | `megacells:sky_steel_ingot` |
+| Prometheum (non-locality) | 9 | Entangled | Sneak-use on a container links the tool to it; what the tool mines, and the drops of what it kills, arrive there from any distance and dimension while that chunk is loaded | head, handle, binding | `#c:ingots/prometheum` |
+| Titanium (takes rocket exhaust) | 9 | Ablative | Fire and blast that would hurt the wearer are taken by the plating: a quarter a piece, 2 durability a point | plating (four pieces), maille | `#c:ingots/titanium` |
+| Iridium (contains stellar matter) | 9 | Containment | A struck foe cannot teleport for 5 seconds, and a blast it sets off goes nowhere | head, handle, binding | `celestech:iridium_alloy` |
+
+Calls made on the way (agent defaults):
+
+1. **Acts follow the materials ledger, not the old hook row.** The row said nickel 6, sky steel, energite and
+   prometheum 7, titanium 8. The ingots are Act 7 (nickel, energite), 8 (sky steel), 9 (prometheum, titanium), and
+   iridium alloy is Act 9, so the wield tags (`#exile_tinkers:wield/act_N`) and the role table use those. A material
+   that asked an act below its ingot's would gate nothing.
+2. **Iridium is made from CelesTech's iridium alloy.** ChemLib's iridium ingot has no source in the pack and is
+   hidden; the alloy is the pack's one iridium metal. Exile Tinkers tags it `#c:ingots/iridium_alloy` for the forge
+   (not `#c:ingots/iridium`, so Almost Unified leaves it alone).
+3. **Titanium is armour only.** Its job is to stand in exhaust, so its verb is the plate's. A titanium head would have
+   been a stat-only head. Its plating matches moonhorn's armour and toughness, so no act's best set changes.
+4. **No stat tier.** Every head sits under its act's best (starsteel at 7, enderite at 8, chiavellite and moonhorn at
+   9), so the yardstick's on-band player is unchanged and the metal is picked for its verb.
+5. **Forged, not cast.** Like every pack metal since #1494 they are hot-worked on the steel anvil (nickel at a Hot
+   fire, the rest at a seething blaze); the smeltery melts and casts their ingots where a molten fluid exists, and
+   casts no parts.
+6. **Andesite alloy and titanium alloy get no material.** The old row named them too. Andesite alloy is Create's
+   first kinetic tier, a machine metal by #1827's reasoning. Titanium alloy is titanium's hull stock: a second
+   titanium material would differ only in numbers (the swap test), so it rides titanium.
+7. **Verbs passed over, and why.** Nickel: a pull toward the struck foe (the Starborn plate's Lodestar, the Gaff and
+   Undertow already pull), bending arrows into a struck foe (the Arc Wand's Magnetise) and finding ore (the resource
+   scanner, vein sense and the prospecting chip). Iridium: also stopping a slime's split (the Gelcutter's Gelcut).
+
+Not compiled, not booted. `MetalVerbsTest` (6 tests) passes under plain `javac`; the six trait classes are unbuilt
+and have no GameTest yet. Art owed: part sprites for the six (they show as tinted grey metal until
+`gen_material_parts.py` runs against Tinkers' jar) and six modifier icons.

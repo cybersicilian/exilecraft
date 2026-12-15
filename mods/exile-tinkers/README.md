@@ -59,6 +59,15 @@ rarity. Everything that crosses is data.
   forgiving its damage, a point of durability per bite. Gravitite (netherite tier, Act 6) carries `uplift`
   (`modifier/UpliftModifier`): a full-strength hit throws the target about three blocks up, less by knockback
   resistance. `AetherTraitGameTest` checks both (boot deferred to #632).
+- **The six mod metals** (#3511; Ian, 2026-12-14: "they all get tinkers materials") are Tinkers materials with one
+  verb each, the gear end of the metal's machine job (`modifier/metal/`, rules `gear/MetalVerbs`): **nickel** (Act 7)
+  `disarming`, a full hit pulls a mob's weapon from its hand for 5 seconds; **energite** (Act 7) `dynamo`, work with
+  the tool charges what you carry; **sky steel** (Act 8) `holdover`, what a killing blow did not need lands with the
+  next blow; **prometheum** (Act 9) `entangled`, drops arrive in a container the tool was linked to; **titanium**
+  (Act 9, plating and maille only) `ablative`, the plate takes fire and blast for the wearer; **iridium** (Act 9, from
+  CelesTech's iridium alloy) `containment`, a struck foe cannot teleport or burst. Head, handle and binding for the
+  five tool metals; all forged on the steel anvil. `MetalVerbsTest` checks the arithmetic; not compiled, no GameTest
+  yet. Part sprites and modifier icons are owed (tinted grey metal until `tools/gen_material_parts.py` runs).
 - **Depth drops** (#347) are worktable modifiers, each loaded only with its mod: heavyweight `wrecking` (melee: a full
   hit shoves harder and a wall hit hurts), corrodent teeth `burrowing` (launchers: arrows bore five blocks, dropping
   nothing), shadow silk `shrouded` (armour: a quarter of mobs' range in the dark), abyssal amethyst `abyssal_sight`
