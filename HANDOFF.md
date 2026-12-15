@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](docs/handoff/current-state-2026-12-13-merge.md), [Dec 14](docs/handoff/current-state-2026-12-14.md) and [Dec 15, closed work](docs/handoff/current-state-2026-12-15.md) first.
 
+**Boss leftovers 12/15** ([#3459](https://github.com/cybersicilian/exilecraft/issues/3459), all lines built or ruled out; nothing compiled): the Escapement's tooth rain and summon reposed (303 to 247 pairs; the rest is [#3547](https://github.com/cybersicilian/exilecraft/issues/3547)); Fed to the Worm plays the crane's and worm's own `shared_*` clips through a new lend hook (`FrontierBoss.finisherPartners`, `BossFinisher.SHARED_*`); `boss_checks --parts` already passed; `check_ladder.py` now splits `ladder.md` as it writes (its `--check` passes). Play check owed: whether the crane's hook meets `ConcordFinisher`'s grip point.
+
 **Formed machines in Blender 12/15** ([#2550](https://github.com/cybersicilian/exilecraft/issues/2550), open): the trip-hammer forge, kiln, bloomery, greenhouse and curing chamber (18 definitions) are sculpted, not cuboids. Pipeline: `blender -b --factory-startup --python tools/multiblocks/sculpts/run.py -- [machine ...]`, `python3 tools/multiblocks/sculpts/run.py --check` (no Blender); general kit `tools/blender/sculpt.py` and `model_look.py`; renders in `docs/media/formed/`; `look_check.py --check` passes (18 sculpted, 32 not yet). Not compiled or seen in a client.
 
 **Gem finds 12/15** (#3260 done): Core/Commons/Frontier compile; `EXILE_GAMETEST_BATCHES=rockhound` GameTests pass 6/6; citrine fires in a kiln (vanilla furnace retired, #2409). In-pack Gemcutter check: #3542.
