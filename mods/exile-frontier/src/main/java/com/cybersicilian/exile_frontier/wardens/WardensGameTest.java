@@ -182,7 +182,18 @@ public final class WardensGameTest {
         WatchlampFix fix = (WatchlampFix) lamp.verb();
         float[] health = {0.0F};
         int[] fixed = {0};
+        // A failed thenExecute fails the test but the sequence runs on through the same tick, and the last failure's
+        // message is the one reported: the last count waits on this, so an earlier step's failure is not written over.
+        boolean[] walled = {false};
         BlockPos wall = ground.centre().offset(0, 0, 4);
+        java.util.function.Supplier<String> state = () -> " [count " + fix.count() + ", over " + fix.over()
+                + "; lamp tick " + lamp.tickCount + ", health " + lamp.getHealth() + ", cold " + lamp.isCold()
+                + ", still " + lamp.still() + ", lamp level " + lamp.parts().level(WardenParts.LAMP)
+                + ", broken " + lamp.broken(WardenParts.LAMP) + ", sees its mark " + lamp.hasLineOfSight(prey)
+                + ", eye " + lamp.getEyePosition() + "; prey alive " + prey.isAlive() + ", health " + prey.getHealth()
+                + ", at " + prey.position() + ", level " + (prey.level() == lamp.level())
+                + "; chunk ticking " + ground.level().isPositionEntityTicking(lamp.blockPosition())
+                + ", test at " + helper.absolutePos(BlockPos.ZERO) + "]";
         helper.startSequence()
                 .thenIdle(SPAWN_GRACE)
                 .thenExecute(() -> {
@@ -197,19 +208,25 @@ public final class WardensGameTest {
                 })
                 .thenIdle(2) // the crack is seen on its next tick
                 .thenExecute(() -> {
-                    helper.assertTrue(fix.count() == 0, "a blow on the lamp left its count at " + fix.count());
+                    helper.assertTrue(fix.count() == 0 && !fix.over(),
+                            "a blow on the lamp left its count at " + fix.count() + state.get());
                     for (int i = 0; i < 4; i++) ground.level().setBlock(wall.above(i), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
-                    for (int i = 0; i < 10; i++) fix.tick();
-                    helper.assertTrue(fix.count() == 0 && !fix.over(), "it counted through a wall: " + fix.count());
+                    for (int i = 0; i < 10; i++) {
+                        fix.tick();
+                        helper.assertTrue(!fix.over(), "behind a wall it gave up on tick " + (i + 1) + " of 10" + state.get());
+                    }
+                    helper.assertTrue(fix.count() == 0 && !fix.over(), "it counted through a wall: " + fix.count() + state.get());
                     for (int i = 0; i < 4; i++) ground.level().setBlock(wall.above(i), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    walled[0] = true;
                 })
                 .thenWaitUntil(drive(helper, () -> {
+                    if (!walled[0]) return false; // an earlier step failed: its message stands
                     if (!fix.over()) fixed[0]++;
                     fix.tick();
                     return fix.over();
                 }, "it never burned"))
                 .thenExecute(() -> {
-                    helper.assertTrue(fixed[0] >= WatchlampFix.FIX && fixed[0] >= LEAST_TELL, "its last count ran " + fixed[0] + " ticks");
+                    helper.assertTrue(fixed[0] >= WatchlampFix.FIX && fixed[0] >= LEAST_TELL, "its last count ran " + fixed[0] + " ticks" + state.get());
                     helper.assertTrue(prey.getHealth() < health[0], "its burn struck nobody");
                     helper.assertTrue(prey.getRemainingFireTicks() > 0, "its burn set nobody alight");
                     lamp.parts().shatter(WardenParts.LAMP, false);

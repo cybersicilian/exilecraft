@@ -60,6 +60,19 @@ public final class DissonantDropsGameTest {
         return level.getServer().reloadableRegistries().getLootTable(key).getRandomItems(params);
     }
 
+    /**
+     * For a failed roll: what the table paid. An empty roll means the table did not load: every Frontier boss table
+     * names {@code tconstruct:} items, and the Tolling Ring's also the loot function {@code exile_tinkers:random_part},
+     * which only Exile Tinkers registers (2026-12-15).
+     */
+    private static String rolled(List<ItemStack> drops) {
+        ResourceLocation part = ResourceLocation.fromNamespaceAndPath("exile_tinkers", "random_part");
+        return ": rolled " + drops.stream().map(s -> s.getCount() + " " + BuiltInRegistries.ITEM.getKey(s.getItem())).toList()
+                + "; loot function " + part + " registered " + BuiltInRegistries.LOOT_FUNCTION_TYPE.containsKey(part)
+                + ", tconstruct:modifier_crystal registered " + BuiltInRegistries.ITEM.containsKey(
+                        ResourceLocation.fromNamespaceAndPath("tconstruct", "modifier_crystal"));
+    }
+
     /** Modifier crystals in {@code drops}, and fails if any carries another modifier than {@code modifier}. */
     private static int crystals(GameTestHelper helper, List<ItemStack> drops, String modifier) {
         int n = 0;
@@ -90,8 +103,9 @@ public final class DissonantDropsGameTest {
         for (Drop d : DROPS) {
             String dissonantKill = d.flag + Resonance.DISSONANT_KILL;
             if (!data.hasFlag(dissonantKill)) {
-                helper.assertTrue(crystals(helper, roll(level, at, d.table), d.modifier) == 1,
-                        d.table + ": its first Dissonant kill did not pay one crystal");
+                List<ItemStack> first = roll(level, at, d.table);
+                helper.assertTrue(crystals(helper, first, d.modifier) == 1,
+                        d.table + ": its first Dissonant kill did not pay one crystal" + rolled(first));
                 data.setFlag(dissonantKill);
             }
             int paid = 0;

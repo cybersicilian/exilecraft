@@ -378,9 +378,18 @@ public class KaplanEntity extends PartedBoss implements GeoEntity, FxSwap {
         if (!revealing()) rise(level);
     }
 
-    /** His reveal starts, {@code ticks} long as the longest watcher sees it: he rises {@link #RISE_TAIL} before its end. */
+    /**
+     * His reveal starts, {@code ticks} long as the longest watcher sees it: he rises {@link #RISE_TAIL} before its end.
+     * A reveal nobody watches has no length ({@code ticks} 0: no player near enough, or no scene), and he rises on the
+     * spot. Counting one more tick left him woken, on his knee and not revealing for a tick: unhurt, his keys uncut and
+     * no bay able to take him down (six GameTests that waited for the reveal's end acted in that tick, 2026-12-15).
+     */
     @Override
     protected void onReveal(int ticks) {
+        if (ticks <= 0 && level() instanceof ServerLevel level) {
+            if (mode() == Mode.KNEEL) rise(level);
+            return;
+        }
         riseIn = Math.max(1, ticks - RISE_TAIL);
     }
 

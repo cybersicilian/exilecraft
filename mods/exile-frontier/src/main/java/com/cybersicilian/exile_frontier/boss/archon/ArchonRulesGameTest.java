@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.foundry.ColdRoom;
 import com.cybersicilian.exile_frontier.foundry.PodLog;
 import com.cybersicilian.exile_frontier.foundry.WakeLogText;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -15,6 +16,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -127,12 +129,20 @@ public final class ArchonRulesGameTest {
      */
     @GameTest(template = "empty", timeoutTicks = 320, batch = "archon_home")
     public static void withNobodyInTheRoomHeGoesHomeAndHeals(GameTestHelper helper) {
+        // He stands a block east and south of the template, whose chunk is the only one the runner keeps ticking: on
+        // a plot at a chunk's last column or row he never ticked, and so never counted the empty room (2026-12-15).
+        ChunkHold.around(helper.getLevel(), new ChunkPos(helper.absolutePos(new BlockPos(1, 2, 1))), 1).untilEnd(helper);
         ArchonEntity archon = archon(helper);
         helper.runAfterDelay(5, () -> archon.setHealth(archon.getMaxHealth() * 0.9F));
         helper.runAfterDelay(ArchonAttacks.EMPTY - 20, () ->
                 helper.assertTrue(!archon.attacks().atHome(), "under 200 empty ticks he has not gone home"));
         helper.runAfterDelay(ArchonAttacks.EMPTY + 70, () -> {
-            helper.assertTrue(archon.attacks().atHome(), "with nobody in the room for 200 ticks he is home");
+            helper.assertTrue(archon.attacks().atHome(), "with nobody in the room for 200 ticks he is home: he ticked "
+                    + archon.tickCount + " times, revealing " + archon.revealing() + ", his chunk ticks entities "
+                    + helper.getLevel().isPositionEntityTicking(archon.blockPosition()) + ", in his room "
+                    + archon.players().stream().map(q -> q.getScoreboardName() + " " + q.getClass().getSimpleName()
+                            + " at " + q.blockPosition()).toList() + ", the test stands at "
+                    + helper.absolutePos(BlockPos.ZERO));
             helper.assertTrue(archon.getHealth() > archon.getMaxHealth() * 0.9F, "and healing, at " + archon.getHealth());
             helper.assertTrue(archon.count() == 0 || archon.toZero() < 0, "and the Count has started over");
             helper.succeed();

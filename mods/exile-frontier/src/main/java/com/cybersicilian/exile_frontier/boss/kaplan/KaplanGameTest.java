@@ -487,7 +487,8 @@ public final class KaplanGameTest {
                     span.him.enterPhase(1); // the peggers stay home: only the fire takes keys here
                     helper.assertTrue(kiln.fires(1).size() == KaplanKiln.CELLS.length, "bay 1 has " + kiln.fires(1).size() + " fires");
                     for (BlockPos p : kiln.fires(1)) {
-                        helper.assertTrue(span.level.getBlockState(p).is(Blocks.FIRE), "no fire at " + p);
+                        helper.assertTrue(span.level.getBlockState(p).is(Blocks.FIRE), "no fire at " + p + ": "
+                                + span.cells(kiln.fires(1)));
                     }
                 })
                 .thenIdle(2)
@@ -637,6 +638,25 @@ public final class KaplanGameTest {
                 if (!level.getBlockState(p).is(Blocks.OAK_PLANKS)) return false;
             }
             return true;
+        }
+
+        /**
+         * For a failed fire: each cell the Kiln lit, east and south of the Span's origin, with the block in it, the
+         * block under it, and whether a fire could stand there by the fire block's own rule.
+         */
+        String cells(java.util.Collection<BlockPos> lit) {
+            StringBuilder out = new StringBuilder();
+            for (BlockPos p : lit) {
+                BlockState in = level.getBlockState(p), under = level.getBlockState(p.below());
+                out.append('[').append(p.getX() - arena.origin().getX()).append(',').append(p.getY() - arena.origin().getY())
+                        .append(',').append(p.getZ() - arena.origin().getZ()).append(' ')
+                        .append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(in.getBlock())).append(" on ")
+                        .append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(under.getBlock()))
+                        .append(Blocks.FIRE.defaultBlockState().canSurvive(level, p) ? " can stand" : " cannot stand")
+                        .append("] ");
+            }
+            return out.append("raining ").append(level.isRaining()).append(", test origin ")
+                    .append(helper.absolutePos(BlockPos.ZERO)).toString();
         }
 
         void near(float got, float want, String what) {

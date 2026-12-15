@@ -57,12 +57,25 @@ public final class TrophyDropGameTest {
         return n;
     }
 
+    /**
+     * For a failed roll: what the table paid, and whether the loot function its trophy pools use is registered. The
+     * table names {@code exile_tinkers:random_part}, which only Exile Tinkers registers: on a run without that mod the
+     * whole table fails to parse and every roll is empty (2026-12-15).
+     */
+    private static String loaded(List<ItemStack> drops) {
+        ResourceLocation part = ResourceLocation.fromNamespaceAndPath("exile_tinkers", "random_part");
+        return ": rolled " + drops.stream().map(s -> s.getCount() + " " + BuiltInRegistries.ITEM.getKey(s.getItem())).toList()
+                + "; loot function " + part + " registered " + BuiltInRegistries.LOOT_FUNCTION_TYPE.containsKey(part)
+                + " (when it is not, entities/tolling_ring does not parse and pays nothing: put Exile Tinkers on this run)";
+    }
+
     /** Hammer heads over {@code tries} kills (one for a first kill, {@link #REPEATS} for repeats); fails without bellbronze. */
     private static int heads(GameTestHelper helper, ServerLevel level, Entity at, int tries) {
         int heads = 0;
         for (int i = 0; i < tries; i++) {
             List<ItemStack> drops = roll(level, at);
-            helper.assertTrue(count(drops, "exile_frontier:bellbronze_ingot") > 0, "every fighter still takes the material");
+            helper.assertTrue(count(drops, "exile_frontier:bellbronze_ingot") > 0, "every fighter still takes the material"
+                    + loaded(drops));
             heads += count(drops, "tconstruct:hammer_head");
         }
         return heads;
