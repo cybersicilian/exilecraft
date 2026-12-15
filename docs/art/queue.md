@@ -116,6 +116,7 @@ Pipelines:
 | # | Entry | Issues | Pipeline | Calls | Prompt | Owner | Status | Asked by |
 |---|-------|--------|----------|-------|--------|-------|--------|----------|
 | 9.1 | Act 10 Reaches: sprites, ladder cells, foci, stabilizer GameTest (label antigravity: Antigravity owns it; standins-07 draws the keys) | [#3303](https://github.com/cybersicilian/exilecraft/issues/3303) | check | 0 | - | Antigravity | not ours | Space; systems/space |
+| 9.2 | Delve shells: authored shell per kind and culture (code-built shells stand in; templates are design inspiration for Wayworks since 2026-12-14), and the first look in game | [#3484](https://github.com/cybersicilian/exilecraft/issues/3484) | check | 0 | - | Ian's build | waits on a build | systems/delves |
 
 ## Staged prompts with no drawing yet
 
@@ -162,7 +163,3 @@ Pipelines:
 - stand-in: exile_tinkers:item/echo_core_voice  (exile_tinkers:item/echo_glass)
 - stand-in: exile_tinkers:item/gloamroot  (minecraft:item/nether_wart)
 - stand-in: exile_wilderness:item/gypsum  (exile_wilderness:item/gypsum)
-
-## Unqueued (fix queue.json)
-
-- #3484 is named on an art line of docs/systems/delves.md but has no queue entry

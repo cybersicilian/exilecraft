@@ -762,6 +762,18 @@
    "draws": 0,
    "owner": "Antigravity",
    "status": "not ours"
+  },
+  {
+   "id": "delve-shells",
+   "wave": 9,
+   "issues": [
+    3484
+   ],
+   "title": "Delve shells: authored shell per kind and culture (code-built shells stand in; templates are design inspiration for Wayworks since 2026-12-14), and the first look in game",
+   "pipeline": "check",
+   "draws": 0,
+   "owner": "Ian's build",
+   "status": "waits on a build"
   }
  ],
  "ignore": {
