@@ -1,0 +1,27 @@
+{
+  "_note": "Who spawns together, Acts 0 to 5 (docs/plans/mob-rosters.md, spawn packs; read by Exile Core's SpawnPacks, checked by tools/progression/spawn_packs.py). Act 0 has no packs on purpose: singles and same-kind bands teach counting. From Act 1 a leader brings other kinds, so a fight grows by who is in it.",
+  "packs": [
+    {"leader": "exile_frontier:gulpjaw", "chance": 0.5, "with": [
+      {"entity": "exile_frontier:tadshoal", "min": 2, "max": 3}]},
+    {"leader": "exile_frontier:pitfiller", "chance": 0.6, "with": [
+      {"entity": "exile_frontier:knocker", "min": 1, "max": 2}]},
+    {"leader": "exile_frontier:strix", "chance": 0.7, "with": [
+      {"entity": "exile_frontier:barrow_thrall", "min": 2, "max": 2},
+      {"entity": "exile_frontier:duskwing", "min": 1, "max": 1, "chance": 0.6}]},
+    {"leader": "exile_frontier:sump_matron", "chance": 0.5, "with": [
+      {"entity": "exile_frontier:gulpjaw", "min": 1, "max": 1},
+      {"entity": "exile_frontier:tadshoal", "min": 2, "max": 4}]},
+    {"leader": "exile_frontier:icebreaker", "chance": 0.7, "with": [
+      {"entity": "exile_frontier:rimeling", "min": 2, "max": 3},
+      {"entity": "exile_frontier:whiteout", "min": 1, "max": 1, "chance": 0.4}]},
+    {"leader": "exile_frontier:thorn_piper", "chance": 0.5, "with": [
+      {"entity": "exile_frontier:strangler", "min": 1, "max": 2}]},
+    {"leader": "exile_frontier:cast_husk", "chance": 0.5, "with": [
+      {"entity": "exile_frontier:pourer", "min": 1, "max": 1},
+      {"entity": "exile_frontier:clinker", "min": 2, "max": 3},
+      {"entity": "exile_frontier:mouldmaker", "min": 1, "max": 1, "chance": 0.3}]},
+    {"leader": "exile_frontier:soot_chanter", "chance": 0.8, "with": [
+      {"entity": "exile_frontier:emberling", "min": 3, "max": 4},
+      {"entity": "exile_frontier:scoria_back", "min": 1, "max": 1, "chance": 0.4}]}
+  ]
+}

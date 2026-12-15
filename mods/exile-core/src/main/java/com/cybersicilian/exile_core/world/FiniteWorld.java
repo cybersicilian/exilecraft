@@ -60,6 +60,7 @@ public final class FiniteWorld {
         DrySpawners.init();
         NeverSpawns.init();
         SpawnRules.init();       // spawn height and weather rules (#2184)
+        SpawnPacks.init();       // who spawns together, and rare spawns (#3521)
         AnimalPopulations.init();   // regional wild animal populations (#3341)
         Provocations.init();        // regional felling/hunting/drilling provocations (#3375)
         StructureSpawns.init();  // spawns added inside structures (mineshaft cave spiders, #2875)

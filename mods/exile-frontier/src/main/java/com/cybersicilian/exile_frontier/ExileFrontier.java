@@ -74,6 +74,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.wilds.CanopyFauna.register(modBus); // Act 3: Strangler, Thorn Piper, Coppermite (docs/plans/mob-rosters.md waves 3-4)
         com.cybersicilian.exile_frontier.wilds.CastingsFauna.register(modBus); // Act 4: Cast Husk, Pourer, Mouldmaker, Clinker, Drop Hammer (docs/plans/mob-rosters.md waves 3-4)
         com.cybersicilian.exile_frontier.wilds.CinderFauna.register(modBus); // Act 5: Emberling, Soot Chanter, Scoria Back, Fire Eater (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.MothNight.register(); // Act 0's event: a moonless night and three campfires (#3521)
         com.cybersicilian.exile_frontier.reach.ReachFauna.register(modBus);   // Act 10 Reach mobs (#3299)
         com.cybersicilian.exile_frontier.wardens.Wardens.register(modBus); // the Artificer automata: Winder, Watchlamp, Usher, Doorward (#3486)
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)

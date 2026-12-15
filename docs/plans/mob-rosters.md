@@ -213,9 +213,9 @@ forms. Each gets the same seven layers, checked by the census.
 | Wave | What | Forms | State |
 |---|---|---|---|
 | 1 | Act 0: tide scuttlers, ember moths, the Knocker, the Gleaner, the Gloamhound; the `rare` flag | 7 | Built with this plan, uncompiled |
-| 2 | Acts 1 and 2: Pitfiller, Gallows Bird, mirejaws, Reedmare, Hookburr, cairn wights, Strix, Flitterfang, Dronehorn | 12 | Built, uncompiled ([#3522](https://github.com/cybersicilian/exilecraft/issues/3522)). Moth Night and the spawn packs are still owed ([#3521](https://github.com/cybersicilian/exilecraft/issues/3521)) |
+| 2 | Acts 1 and 2: Pitfiller, Gallows Bird, mirejaws, Reedmare, Hookburr, cairn wights, Strix, Flitterfang, Dronehorn | 12 | Built, uncompiled ([#3522](https://github.com/cybersicilian/exilecraft/issues/3522)). Moth Night (`wilds/MothNight`) and the spawn packs are written, uncompiled ([#3521](https://github.com/cybersicilian/exilecraft/issues/3521)) |
 | 3 | Acts 3 and 4: rimekin, Strangler, Thorn Piper, Coppermite, castings, and the rare Rime Mother and Drop Hammer | 12 | Built, uncompiled ([#3523](https://github.com/cybersicilian/exilecraft/issues/3523)) |
-| 4 | Act 5: the cinder court and the rare Fire Eater | 4 | Built, uncompiled ([#3523](https://github.com/cybersicilian/exilecraft/issues/3523)). The Pyre Kite's move to Act 5 and all spawn packs are still owed ([#3521](https://github.com/cybersicilian/exilecraft/issues/3521)) |
+| 4 | Act 5: the cinder court and the rare Fire Eater | 4 | Built, uncompiled ([#3523](https://github.com/cybersicilian/exilecraft/issues/3523)). Spawn packs and rare spawns are written, uncompiled (Core `world/SpawnPacks`, data `exile/spawn_packs`, [#3521](https://github.com/cybersicilian/exilecraft/issues/3521)); the Pyre Kite's move to Act 5 waits on Ian's call |
 | With a build | Boot the normaliser (#2250) and run the wild fauna GameTests through the game slot | | Needs Ian's go-ahead for a build |
 
 A form is done when it has: a registered entity with its verb as one goal; breakable parts where its answers
