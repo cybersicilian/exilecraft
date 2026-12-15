@@ -77,6 +77,8 @@
   "biomass": ["252a11", "363d18", "4a5220", "5e6829", "757f35", "8c9542"],
   "pear_bark": ["1f1c1a", "2d2926", "3c3632", "4b443e", "5a524a", "6a6157", "7b7166"],
   "pear_wood": ["6b4639", "845a4a", "9a6d5a", "ac7e6a", "bb8f79", "c9a089", "d6b29b"],
+  "windspar_bark": ["2a2a2d", "3e3d3f", "545250", "6b6865", "837f79", "9c978f", "b6b1a8"],
+  "windspar_wood": ["6d5a3b", "86714d", "9e8961", "b4a075", "c6b387", "d5c49a", "e3d5b0"],
   "peach_bark": ["26100f", "381816", "4a201d", "5c2924", "6e332c", "803e35", "934b40"],
   "peach_wood": ["45201a", "5e2c22", "76392b", "8b4635", "9e5440", "b0634c", "c07459"],
   "peach_sap": ["7d6048", "957659", "ab8b6c", "be9e7f", "cdb092", "dac0a3", "e5cfb4"],
@@ -97,6 +99,7 @@
   "hawthorn_bark": ["1f1e1b", "2e2c28", "3e3a35", "4f4a43", "605a51", "726b60", "857d71"],
   "hawthorn_wood": ["85695a", "9e8170", "b29583", "c2a795", "cfb7a6", "dbc6b6", "e6d4c5"],
   "pear_wood_tone": {"stops": ["6b4639", "845a4a", "9a6d5a", "ac7e6a", "bb8f79", "c9a089", "d6b29b"], "key": "bb8f79"},
+  "windspar_wood_tone": {"stops": ["6d5a3b", "86714d", "9e8961", "b4a075", "c6b387", "d5c49a", "e3d5b0"], "key": "c6b387"},
   "peach_wood_tone": {"stops": ["45201a", "5e2c22", "76392b", "8b4635", "9e5440", "b0634c", "c07459"], "key": "9e5440"},
   "lychee_wood_tone": {"stops": ["33180e", "452014", "572a1a", "683420", "783e27", "87492f", "975538"], "key": "783e27"},
   "mango_wood_tone": {"stops": ["6e4520", "8b5b29", "a67034", "bb833f", "cc954d", "daa65e", "e6b872"], "key": "cc954d"},
@@ -216,8 +219,7 @@
   {"glob": "mods/exile-core/*/textures/block/crafting_stump_inlay.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-compat/*/textures/block/snuffed/**", "by": "tools/extinguish/gen_snuffed.py (#639): each burning block's own texture with its flame charred, so it keeps that block's UV layout"},
   {"glob": "mods/exile-frontier/*/textures/block/descent_gate_*.png", "by": "tools/textures/frontier_relics.py (#801), run by frontier_items.py"},
-  {"glob": "mods/exile-core/*/textures/block/herb/*.png", "by": "tools/textures/keystone_herbs.py (#1310): the keystone herbs in bud and bloom"},
-  {"glob": "mods/exile-wilderness/*/textures/*/*windspar*.png", "by": "PLACEHOLDER (#3393) by tools/textures/windspar_placeholders.py until the windspar's own art is drawn: the redwood's art recoloured"}
+  {"glob": "mods/exile-core/*/textures/block/herb/*.png", "by": "tools/textures/keystone_herbs.py (#1310): the keystone herbs in bud and bloom"}
  ],
  "families": [
   {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "blocks": {"loot": "breaker:exile_frontier:foundry_breaker", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["exile_frontier:foundry_stone", "minecraft:mineable/pickaxe", "minecraft:wither_immune", "minecraft:dragon_immune"], "shapes": {"cobbled_foundry_stone": "cobbled_foundry_stone", "polished_foundry_stone": "polished_foundry_stone", "foundry_bricks": "foundry_brick", "foundry_tiles": "foundry_tile"}, "drops": {"foundry_stone": "cobbled_foundry_stone"}, "smelting": {"cobbled_foundry_stone": "foundry_stone"}, "mossy": {"mossy_foundry_bricks": "foundry_bricks"}, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "foundry", "stairs_of": "foundry_brick", "chisel_variants": "chiseled_foundry_stone"}}, "members": [
@@ -285,6 +287,27 @@
    {"out": "entity/signs/redwood", "from": "entity/signs/spruce", "ramp": "redwood_wood_tone", "pbr": "none"},
    {"out": "entity/signs/hanging/redwood", "from": "entity/signs/hanging/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]},
    {"out": "gui/hanging_signs/redwood", "from": "gui/hanging_signs/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]}
+  ]},
+  {"name": "windspar", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "_doc": "The Welkin's rigging wood (#3393, #3426; designs_windspar.py): wind-scoured twisted bark, off-centre rings, straw timber, a ship's door and grating, flagged needles (greyscale, tinted by WildClient); entity sheets recolour spruce's UV layout.", "members": [
+   {"out": "block/windspar_log", "draw": "windspar_log", "compare": "block/spruce_log"},
+   {"out": "block/windspar_log_top", "draw": "windspar_log_top", "compare": "block/spruce_log_top"},
+   {"out": "block/stripped_windspar_log", "draw": "stripped_windspar_log", "compare": "block/stripped_spruce_log"},
+   {"out": "block/stripped_windspar_log_top", "draw": "stripped_windspar_log_top", "compare": "block/stripped_spruce_log_top"},
+   {"out": "block/windspar_planks", "draw": "windspar_planks", "compare": "block/spruce_planks"},
+   {"out": "block/windspar_door_top", "draw": "windspar_door_top", "compare": "block/spruce_door_top"},
+   {"out": "block/windspar_door_bottom", "draw": "windspar_door_bottom", "compare": "block/spruce_door_bottom"},
+   {"out": "block/windspar_trapdoor", "draw": "windspar_trapdoor", "compare": "block/spruce_trapdoor"},
+   {"out": "block/windspar_leaves", "draw": "windspar_leaves", "compare": "block/spruce_leaves", "pbr": "leaves"},
+   {"out": "item/windspar_door", "draw": "windspar_door_item", "compare": "item/spruce_door", "pbr": "none"},
+   {"out": "item/windspar_sign", "draw": "windspar_sign_item", "compare": "item/spruce_sign", "pbr": "none"},
+   {"out": "item/windspar_hanging_sign", "draw": "windspar_hanging_sign_item", "compare": "item/spruce_hanging_sign", "pbr": "none"},
+   {"out": "item/windspar_boat", "draw": "windspar_boat_item", "compare": "item/spruce_boat", "pbr": "none"},
+   {"out": "item/windspar_chest_boat", "draw": "windspar_chest_boat_item", "compare": "item/spruce_chest_boat", "pbr": "none"},
+   {"out": "entity/boat/windspar", "from": "entity/boat/spruce", "ramp": "windspar_wood_tone", "pbr": "none"},
+   {"out": "entity/chest_boat/windspar", "from": "entity/chest_boat/spruce", "pbr": "none", "max_dist": 16, "regions": [{"like": "entity/boat/spruce", "ramp": "windspar_wood_tone"}]},
+   {"out": "entity/signs/windspar", "from": "entity/signs/spruce", "ramp": "windspar_wood_tone", "pbr": "none"},
+   {"out": "entity/signs/hanging/windspar", "from": "entity/signs/hanging/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "windspar_wood_tone"}]},
+   {"out": "gui/hanging_signs/windspar", "from": "gui/hanging_signs/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "windspar_wood_tone"}]}
   ]},
   {"name": "salt_crust", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/salt_crust", "draw": "salt_crust", "compare": "block/calcite"}

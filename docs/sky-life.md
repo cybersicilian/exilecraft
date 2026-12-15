@@ -70,8 +70,11 @@ on Gale Isles too.
 Code: `block/sky/StarheathBlock` (`OPEN`, `MIN_Y`), `SkyBlocks.STARHEATH`, `STARHEATH_FLOWER`; worldgen
 `configured_feature/starheath`, `placed_feature/starheath{,_isle}` in `welkin.json` and `gale_isle.json`;
 `WildBlocks.WINDSPAR`, `WINDSPAR_LEAVES`, `WildBoats.WINDSPAR`; Exile Core `trees/exile_core/{families,species,leaves_properties}/windspar.json`
-and its `world_gen/default.json` entry. Art: starheath in `tools/textures/sky_crops.py`; the flower's icon and every
-windspar texture are **placeholders** (`tools/textures/windspar_placeholders.py`, the redwood's art recoloured).
+and its `world_gen/default.json` entry. Art: starheath in `tools/textures/sky_crops.py`; the flower's icon fitted from
+a ChatGPT draft (`tools/textures/starheath_draft/`); the windspar's own art in `tools/textures/designs_windspar.py`
+(wind-scoured twisted bark, off-centre rings, straw timber, a ship's door and grating hatch, needles streaming leeward),
+built by `build_families.py --family windspar`. Its crates and stores redraw from the planks (`gen_crates.py`,
+`gen_pack_chests.py`). Checked by `WelkinLifeGameTest`.
 
 ## Rim updrafts
 
