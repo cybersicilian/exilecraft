@@ -2397,11 +2397,8 @@
     },
     {
       "id": "bloomingnature:bird_of_paradise",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "bloomingnature:blooming_oak_leaves",
@@ -4921,11 +4918,8 @@
     },
     {
       "id": "bloomingnature:potted_bird_of_paradise",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "bloomingnature:potted_blooming_oak_sapling",
@@ -8112,7 +8106,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farm_and_charm:barley_crop",
@@ -8307,10 +8301,11 @@
     },
     {
       "id": "farm_and_charm:corn_bag",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "farm_and_charm:corn_crop",
@@ -8521,10 +8516,11 @@
     },
     {
       "id": "farm_and_charm:lettuce_bag",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "farm_and_charm:lettuce_crop",
@@ -8603,7 +8599,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 5,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "farm_and_charm:oat_crop",
@@ -8871,10 +8867,11 @@
     },
     {
       "id": "farm_and_charm:strawberry_bag",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "farm_and_charm:strawberry_crop",
@@ -16775,10 +16772,11 @@
     },
     {
       "id": "wildernature:truffle_bag",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "exploration",
-      "level": 1
+      "level": 1,
+      "station": "create:mechanical_press"
     },
     {
       "id": "wildernature:venison",
@@ -17102,7 +17100,7 @@
       "change": "keep",
       "skill": "cooking",
       "level": 10,
-      "station": "exile:kitchen"
+      "station": "create:mechanical_press"
     },
     {
       "id": "wok_and_bowl:sticky_rice_crop",
