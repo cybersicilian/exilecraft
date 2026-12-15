@@ -240,6 +240,18 @@
           ],
           "status": "built",
           "notes": "Tier I implants still take it as Act 8's gate (C18); the Bedrock Extractor takes one too, at Act 9."
+        },
+        {
+          "verb": "Frame the late machines: duratium is the frame metal of the atomic forge, the condenser and the accelerator's controller and motor, and nothing else.",
+          "materials": [
+            "duratium"
+          ],
+          "gate": "Act 8: the atomic forge",
+          "by": [
+            "oritech:atomic"
+          ],
+          "status": "built",
+          "notes": "Machine frames only since 2026-12-13 (#1386): no armor, no Tinkers row, not an implant part."
         }
       ]
     },

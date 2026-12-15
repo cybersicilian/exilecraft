@@ -1415,9 +1415,9 @@
    "material": "Nickel",
    "act": 7,
    "acts": "7",
-   "role": "Magnets: permanent poles, magnetic coils and through them every Oritech motor and later machine (Ian, #1386). A nickel and an iron ingot make four magnets, the cheap way; before Act 7 a magnet is iron stroked on a neodymium lodestone (two for a neodymium ingot)",
-   "where": "machine",
-   "status": "ok (#1386 Ian 2026-12-11, 2026-12-12)"
+   "role": "Magnets: permanent poles, magnetic coils and through them every Oritech motor and later machine (Ian, #1386). A nickel and an iron ingot make four magnets, the cheap way; before Act 7 a magnet is iron stroked on a neodymium lodestone (two for a neodymium ingot). In gear the magnet is swung, Disarming: a fully charged hit pulls what a mob holds out of its hand for 5 seconds (it has it back after, and before it dies; not bosses). Not Tinkers' Magnetic (gathers drops) or the Arc Wand's Magnetise (bends arrows)",
+   "where": "machine, gear",
+   "status": "ok (#1386 Ian 2026-12-11, 2026-12-12; gear #3511 Ian 2026-12-14)"
   },
   {
    "material": "Adamant",
@@ -1431,9 +1431,9 @@
    "material": "Energite",
    "act": 7,
    "acts": "7",
-   "role": "Power cores: Oritech's generators, flux gates, the solar array, the advanced battery's core",
-   "where": "machine",
-   "status": "ok (C6 applied)"
+   "role": "Power cores: Oritech's generators, flux gates, the solar array, the advanced battery's core. In gear the core is turned by the arm, Dynamo: each block broken and each blow landed makes charge by the work done and puts it in the first thing you carry that takes charge. The only gear that makes charge; Manaborne spends Resonance to save wear",
+   "where": "machine, gear",
+   "status": "ok (C6 applied; gear #3511 Ian 2026-12-14)"
   },
   {
    "material": "Fluix",
@@ -1647,9 +1647,9 @@
    "material": "Prometheum",
    "act": 9,
    "acts": "9",
-   "role": "Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade",
-   "where": "machine",
-   "status": "ok (C7 applied)"
+   "role": "Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade. In gear the tool is in two places, Entangled: sneak and use it on a container to link them, and what it mines, and the drops of what it kills, arrive there from any distance while the container's chunk is loaded. Not Magnetic (pulls drops to you) or Displace (moves you)",
+   "where": "machine, gear",
+   "status": "ok (C7 applied; gear #3511 Ian 2026-12-14)"
   },
   {
    "material": "Dragon bone (Ice and Fire)",
@@ -1732,6 +1732,14 @@
    "status": "built (#3455, not compiled)"
   },
   {
+   "material": "Starborn (the Starborn Plate)",
+   "act": 8,
+   "acts": "8",
+   "role": "Lodestar: while you sneak, every foe within 8 blocks that can see you is drawn toward you at a slow walk, to arm's length; a foe behind a wall is not, and a boss holds its ground. It gathers a fight onto the wearer and strikes nobody (Displace, the Gaff and Undertow move one foe on a blow). Off a part broken from a boss returned Starborn (`docs/bosses/05-mossback-engine.md` § Starborn): plating only, tier 4, Tithebone's armour, trait `exile_tinkers:lodestar`; the plate is also star matter for the Stellar Cannon",
+   "where": "gear",
+   "status": "built (#3509, Ian 2026-12-14; not compiled)"
+  },
+  {
    "material": "Chiavellite",
    "act": 9,
    "acts": "9",
@@ -1748,10 +1756,26 @@
    "status": "ok (#2290)"
   },
   {
-   "material": "Titanium, iridium, helium",
+   "material": "Titanium",
    "act": 9,
    "acts": "9",
-   "role": "Titanium takes rocket exhaust (nozzles); iridium alloy contains stellar matter (containment cells, top tanks and pipes); helium is what the condenser packs into star cores",
+   "role": "Takes rocket exhaust: nozzles. In gear the plate takes it for you, Ablative: fire and blast that would hurt you are taken by the plating instead, a quarter by each piece, and the plate pays in durability. Plating and maille only, no head. Not Dragonhide (a share off fire and magic for nothing) or Obsidian Faced (a raised shield stops a blast)",
+   "where": "machine, gear",
+   "status": "ok (C9 applied; gear #3511 Ian 2026-12-14)"
+  },
+  {
+   "material": "Iridium",
+   "act": 9,
+   "acts": "9",
+   "role": "Iridium alloy contains stellar matter: containment cells, top tanks and pipes. In gear the vessel closes round what it strikes, Containment: a struck foe cannot teleport for 5 seconds, and a blast it sets off goes nowhere. The material is made from CelesTech's iridium alloy (the element has no source). Not Taproot (holds a foe to the ground), Hush (no healing) or Put Back",
+   "where": "machine, gear",
+   "status": "ok (C9 applied; gear #3511 Ian 2026-12-14)"
+  },
+  {
+   "material": "Helium",
+   "act": 9,
+   "acts": "9",
+   "role": "What the condenser packs into star cores",
    "where": "machine",
    "status": "ok (C9 applied)"
   },
@@ -1786,6 +1810,14 @@
    "role": "None: a stat tier of End tools",
    "where": "-",
    "status": "cut for platinum (2026-11-29): ore feature off, recipes off, drops become platinum (bosses family)"
+  },
+  {
+   "material": "Sky steel (MEGA Cells)",
+   "act": 8,
+   "acts": "8",
+   "role": "The cell alloy: the housing of MEGA's cells, which hold more than they should (charged certus, iron and sky stone in water). In gear it holds a blow, Holdover: what a killing blow did not need stays in the tool for 10 seconds and lands with the next blow, never more than the dead foe's whole health. Not Afterring, Resonant or Broadhead (each pays one hit twice on one foe)",
+   "where": "machine, gear",
+   "status": "ok (#3511 Ian 2026-12-14)"
   },
   {
    "material": "Enderite (outer-End ore)",
@@ -4948,7 +4980,7 @@
    "name": "Market and the four coins",
    "pillar": "settle",
    "act": 0,
-   "role": "Copper, silver and gold coins and diamond chips with prices from supply and need; coins only come from loot, drops, trade and bounties.",
+   "role": "Garnet, topaz, sapphire and diamond beads with prices from supply and need; coins only come from loot, drops, trade and bounties.",
    "gap": "",
    "takes": [
     {
@@ -4968,7 +5000,7 @@
     {
      "from": "neovitae:demon_realm",
      "via": "drop",
-     "what": "gold coins and diamond chips from the Demon Realm's chests",
+     "what": "beads by worth from the Demon Realm's chests",
      "known": true,
      "optional": false
     },
@@ -5047,7 +5079,7 @@
     {
      "to": "mowziesmobs:bosses",
      "via": "trade",
-     "what": "the Sun's Blessing costs 7 gold coins"
+     "what": "the Sun's Blessing costs 7 sapphire beads"
     },
     {
      "to": "nova_structures:structures",
@@ -20726,7 +20758,7 @@
    "name": "The illificer and gun-wielding illagers",
    "pillar": "fight",
    "act": 2,
-   "role": "Armed illagers: the gun ladder's threat, with gunpowder and copper coins as drops.",
+   "role": "Armed illagers: the gun ladder's threat, with gunpowder as drops and beads from the kill hook.",
    "gap": "",
    "takes": [
     {
@@ -22035,7 +22067,7 @@
    "name": "Wilden dens and the Wilden Chimera",
    "pillar": "fight",
    "act": 3,
-   "role": "Ars' Act 3 hunting ground: hunters, stalkers and defenders in the wilden dens drop horn, wing and spike, and three of them at the brazier summon the Act 5 Chimera (gold coins, a disc, the wilden tribute for the archmage book).",
+   "role": "Ars' Act 3 hunting ground: hunters, stalkers and defenders in the wilden dens drop horn, wing and spike, and three of them at the brazier summon the Act 5 Chimera (6-10 sapphire beads, a disc, the wilden tribute for the archmage book).",
    "gap": "",
    "takes": [
     {
@@ -25709,7 +25741,7 @@
    "name": "Wroughtnaut, Frostmaw, Umvuthi, the Sculptor",
    "pillar": "fight",
    "act": 4,
-   "role": "The overworld bosses of Acts 4-5, each in its ring's biomes: the Wroughtnaut under the Frontier, the other three in the Hardlands; they drop steel, cobalt, gold and coins of their act.",
+   "role": "The overworld bosses of Acts 4-5, each in its ring's biomes: the Wroughtnaut under the Frontier, the other three in the Hardlands; they drop steel, cobalt, gold and a fixed count of beads each (topaz from the Wroughtnaut, sapphire from the other three).",
    "gap": "",
    "takes": [
     {
@@ -25729,7 +25761,7 @@
     {
      "from": "exile_commons:market",
      "via": "trade",
-     "what": "the Sun's Blessing costs 7 gold coins",
+     "what": "the Sun's Blessing costs 7 sapphire beads",
      "known": true,
      "optional": false
     }
@@ -26505,7 +26537,7 @@
    "name": "Bronze, silver and gold dungeons: the Slider, the Valkyrie Queen, the Sun Spirit",
    "pillar": "fight",
    "act": 5,
-   "role": "Three side bosses beside rungs 5, 6 and 7 (levels 40, 50, 60), each in its dungeon with a key-locked treasure chest that pays the act's Aether material and gold coins.",
+   "role": "Three side bosses beside rungs 5, 6 and 7 (levels 40, 50, 60), each in its dungeon with a key-locked treasure chest that pays the act's Aether material and beads by worth.",
    "gap": "#635",
    "takes": [
     {
@@ -29133,7 +29165,7 @@
    "name": "The Demon Realm and the Mines",
    "pillar": "explore",
    "act": 7,
-   "role": "The blood school's dungeon dimension: the Antechamber and Endless Realm (Act 7, opened by the two kept dungeon rituals) and the Mines with the Foreman (Act 8, the Mine Entrance Key); a loot dungeon: chests pay gold coins and diamond chips (demonite and the hellforged ingot are cut, #430).",
+   "role": "The blood school's dungeon dimension: the Antechamber and Endless Realm (Act 7, opened by the two kept dungeon rituals) and the Mines with the Foreman (Act 8, the Mine Entrance Key); a loot dungeon: chests pay beads by worth (demonite and the hellforged ingot are cut, #430).",
    "gap": "",
    "takes": [
     {
@@ -29169,7 +29201,7 @@
     {
      "to": "exile_commons:market",
      "via": "drop",
-     "what": "gold coins and diamond chips from the Demon Realm's chests"
+     "what": "beads by worth from the Demon Realm's chests"
     }
    ]
   },
@@ -31851,6 +31883,19 @@
        "tconstruct:tools"
       ],
       "status": "built"
+     },
+     {
+      "verb": "Gather the fight: Starborn plating's Lodestar draws every foe that can see a sneaking wearer in to arm's length; it strikes nobody, and a wall or a boss resists it.",
+      "materials": [
+       "starborn"
+      ],
+      "gate": "the Seal broken, then the Starborn Mossback Engine's broken parts (Starborn Plates); plating and shields only",
+      "by": [
+       "tconstruct:tools"
+      ],
+      "status": "wired",
+      "issue": "#3450",
+      "notes": "Built in code, not compiled or play-checked; art owed (art queue boss-mossback-starborn)."
      }
     ]
    },
@@ -32299,6 +32344,18 @@
       ],
       "status": "built",
       "notes": "Tier I implants still take it as Act 8's gate (C18); the Bedrock Extractor takes one too, at Act 9."
+     },
+     {
+      "verb": "Frame the late machines: duratium is the frame metal of the atomic forge, the condenser and the accelerator's controller and motor, and nothing else.",
+      "materials": [
+       "duratium"
+      ],
+      "gate": "Act 8: the atomic forge",
+      "by": [
+       "oritech:atomic"
+      ],
+      "status": "built",
+      "notes": "Machine frames only since 2026-12-13 (#1386): no armor, no Tinkers row, not an implant part."
      }
     ]
    },
@@ -32638,7 +32695,9 @@
     "verb": "Draw power from stars: the star radar finds a star, the Stellar Cannon breaks it, and star generators and nebula condensers turn star matter into power.",
     "materials": [
      "starlight crystal",
-     "pulsing crystal"
+     "pulsing crystal",
+     "iridium",
+     "helium"
     ],
     "gate": "Second Starfall (Act 9); Engineering 65",
     "status": "built",
@@ -32924,7 +32983,9 @@
    },
    "8": {
     "verb": "Keep one store everywhere: every ender chest opens onto the same personal store, and a shulker box carries a full chest whole.",
-    "materials": [],
+    "materials": [
+     "sky steel"
+    ],
     "gate": "The Ender Dragon; shulker shells from End cities",
     "status": "built",
     "issue": null,
@@ -33501,18 +33562,18 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 26869,
+   "rows": 26877,
    "byChange": {
-    "keep": 13721,
+    "keep": 13726,
     "loot": 523,
     "cut": 5626,
-    "hide": 2648,
+    "hide": 2652,
     "merge": 1233,
     "retag": 52,
     "recipe": 1758,
     "config": 100,
     "gate": 924,
-    "hook": 94,
+    "hook": 93,
     "worldgen": 190
    },
    "byActChange": {
@@ -33520,7 +33581,7 @@
      "keep": 2772,
      "merge": 236,
      "recipe": 440,
-     "hook": 9,
+     "hook": 8,
      "hide": 459,
      "loot": 48,
      "cut": 20,
@@ -33570,12 +33631,12 @@
     },
     "8": {
      "loot": 25,
-     "keep": 727,
+     "keep": 729,
      "recipe": 56,
      "gate": 160,
      "hide": 158,
      "worldgen": 17,
-     "hook": 6,
+     "hook": 5,
      "config": 6,
      "merge": 87,
      "cut": 10,
@@ -33585,7 +33646,7 @@
      "cut": 5535
     },
     "0": {
-     "hide": 1162,
+     "hide": 1166,
      "keep": 4049,
      "merge": 477,
      "loot": 53,
@@ -33598,7 +33659,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1330,
+     "keep": 1329,
      "merge": 72,
      "recipe": 183,
      "gate": 116,
@@ -33606,7 +33667,7 @@
      "loot": 36,
      "cut": 8,
      "worldgen": 22,
-     "hook": 15,
+     "hook": 16,
      "config": 10,
      "retag": 10
     },
@@ -33624,7 +33685,7 @@
      "config": 1
     },
     "7": {
-     "keep": 506,
+     "keep": 510,
      "loot": 35,
      "hide": 137,
      "recipe": 101,
@@ -33708,7 +33769,7 @@
     "bosses": {
      "5": 133,
      "0": 124,
-     "3": 122,
+     "3": 123,
      "1": 121,
      "6": 32,
      "4": 56,
@@ -33824,13 +33885,13 @@
      "1": 153,
      "4": 15,
      "5": 45,
-     "3": 163,
-     "8": 13,
+     "3": 162,
+     "8": 14,
      "2": 77,
      "6": 8,
      "9": 2,
      "10": 3,
-     "7": 2
+     "7": 5
     },
     "fishing": {
      "0": 195,
@@ -33866,8 +33927,8 @@
      "5": 6
     },
     "gear": {
-     "1": 326,
-     "0": 339,
+     "1": 325,
+     "0": 343,
      "4": 167,
      "8": 99,
      "6": 58,
@@ -33875,7 +33936,7 @@
      "2": 106,
      "3": 118,
      "10": 25,
-     "7": 50,
+     "7": 51,
      "9": 47
     },
     "goety": {

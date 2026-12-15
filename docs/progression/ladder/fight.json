@@ -394,6 +394,19 @@
             "tconstruct:tools"
           ],
           "status": "built"
+        },
+        {
+          "verb": "Gather the fight: Starborn plating's Lodestar draws every foe that can see a sneaking wearer in to arm's length; it strikes nobody, and a wall or a boss resists it.",
+          "materials": [
+            "starborn"
+          ],
+          "gate": "the Seal broken, then the Starborn Mossback Engine's broken parts (Starborn Plates); plating and shields only",
+          "by": [
+            "tconstruct:tools"
+          ],
+          "status": "wired",
+          "issue": "#3450",
+          "notes": "Built in code, not compiled or play-checked; art owed (art queue boss-mossback-starborn)."
         }
       ],
       "gear": {
@@ -401,7 +414,8 @@
           "head": "enderite"
         },
         "sidegrades": [
-          "ender slime"
+          "ender slime",
+          "starborn"
         ],
         "parts": {}
       }
