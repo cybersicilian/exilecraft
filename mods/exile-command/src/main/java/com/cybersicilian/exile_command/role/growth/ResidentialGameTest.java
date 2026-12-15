@@ -58,6 +58,7 @@ public final class ResidentialGameTest {
         int side = 2 * Math.max(house.stage().size().getX(), house.stage().size().getZ()) + 4;
         // The quarter lies past the field template, whose chunks alone the runner keeps ticking: all the test's ground ticks.
         com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
+        RaiseGameTest.ownGround(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
 
         // Flat ground: dirt over stone, open at y 2, from the hall to past the quarter.
         for (int x = 0; x <= X0 + side + 2; x++) {
@@ -161,10 +162,11 @@ public final class ResidentialGameTest {
                         if (s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock) doors++;
                         if (s.is(net.minecraft.tags.BlockTags.BEDS)) beds++;
                     }
-                    h.fail("the raised house should give the room ledger a free bedroom on its lot: " + town.settlement.freeBedrooms
-                            + " free in town, the ledger whole " + TownRooms.loaded(level, town) + ", lot " + lot + " of "
-                            + house.blueprint().id() + " holds " + doors + " door halves and " + beds + " bed halves; rooms read: "
-                            + town.placedRooms);
+                    // The lot's own count first: a cut message must still say whether the house has a door and a bed.
+                    h.fail("the raised house should give the room ledger a free bedroom on its lot: the lot holds " + doors
+                            + " door halves and " + beds + " bed halves, " + town.settlement.freeBedrooms + " free in town of "
+                            + town.placedRooms.size() + " rooms read, the ledger whole " + TownRooms.loaded(level, town) + ", lot " + lot
+                            + " of " + house.blueprint().id() + "; rooms read: " + town.placedRooms);
                 }
                 Townsperson newcomer = new Townsperson(UUID.randomUUID(), null);
                 if (!town.settlement.settle(newcomer)) h.fail("a newcomer should take the house's bedroom");

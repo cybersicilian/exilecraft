@@ -53,10 +53,11 @@ public final class PiecesGameTest {
         com.cybersicilian.exile_commons.world.TownspersonEntity builder = person(h, new BlockPos(6, 1, 6), "builder");
         h.succeedWhen(() -> {
             if (!h.getBlockState(spot).is(Blocks.BIRCH_DOOR)) {   // says why before the plain check below fails
-                h.fail("Expected Birch Door at " + spot.toShortString() + ", got " + h.getBlockState(spot) + ": the plan book "
+                h.fail("Expected Birch Door at " + spot.toShortString() + ", got " + h.getBlockState(spot).getBlock() + ":"
+                        + RoleGameTest.doing(h, builder) + " the plan book "
                         + (plans.at(h.absolutePos(spot)).isPresent() ? "still plans" : "no longer plans") + " its lower half and "
                         + (plans.at(h.absolutePos(spot.above())).isPresent() ? "still plans" : "no longer plans") + " its top, the stores hold "
-                        + count(stores, Items.BIRCH_DOOR) + " of 2 doors" + RoleGameTest.doing(h, builder));
+                        + count(stores, Items.BIRCH_DOOR) + " of 2 doors");
             }
             half(h, spot, Blocks.BIRCH_DOOR, DoubleBlockHalf.LOWER);
             half(h, spot.above(), Blocks.BIRCH_DOOR, DoubleBlockHalf.UPPER);
@@ -116,8 +117,12 @@ public final class PiecesGameTest {
         if (!PlanBook.plannable(state)) h.fail("a turret in #exile_command:plannable_pieces should be plannable");
         PlanBook.get(h.getLevel()).plan(h.getLevel(), List.of(h.absolutePos(spot)), state);
         BarrelBlockEntity stores = barrel(h, new BlockPos(10, 1, 2), new ItemStack(turret.asItem(), 1));
-        person(h, new BlockPos(6, 1, 6), "builder");
+        com.cybersicilian.exile_commons.world.TownspersonEntity builder = person(h, new BlockPos(6, 1, 6), "builder");
         h.succeedWhen(() -> {
+            if (!h.getBlockState(spot).is(turret)) {   // says why before the plain check below fails
+                h.fail("Expected Musket Turret at " + spot.toShortString() + ", got " + h.getBlockState(spot).getBlock() + ":"
+                        + RoleGameTest.doing(h, builder) + " the stores hold " + count(stores, turret.asItem()) + " of 1");
+            }
             h.assertBlockPresent(turret, spot);
             if (h.getBlockEntity(spot) == null) h.fail("the raised turret should have its block entity");
             if (count(stores, turret.asItem()) != 0) h.fail("the turret should have come from the barrel");

@@ -75,6 +75,19 @@ public final class RoleGoal extends Goal {
         return Optional.empty();
     }
 
+    /**
+     * What a mob's role work has in hand, in the work's own words ({@code toString}: a mender's gap, book and store),
+     * for a GameTest's failure message; empty when it has no worker loop or the work says nothing.
+     */
+    public static String describe(PathfinderMob m) {
+        for (WrappedGoal g : m.goalSelector.getAvailableGoals()) {
+            if (!(g.getGoal() instanceof RoleGoal r)) continue;
+            Work w = r.busy && r.active != null ? r.active : r.work;
+            return w instanceof Mender ? w.toString() : "";
+        }
+        return "";
+    }
+
     private static Work workFor(RoleKind role, PathfinderMob mob) {
         return switch (role) {
             case MENDER -> new Mender(mob);

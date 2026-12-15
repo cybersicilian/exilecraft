@@ -61,6 +61,15 @@ public final class RoleGameTest {
     }
 
     /**
+     * {@code pos} as an offset from the test's corner, for a message. Not {@code h.relativePos}: for a test that is not
+     * turned it gives the offset with x and z negated (it turns the position half round about the corner), which is
+     * how rerun pass 5 read a miner's pit cell 2, 5, 6 as "-2, 5, -6" and every worker as standing outside its field.
+     */
+    public static BlockPos rel(GameTestHelper h, BlockPos pos) {
+        return pos.subtract(h.absolutePos(BlockPos.ZERO));
+    }
+
+    /**
      * What a unit is doing, for a failed assertion's message: its role and task, where it stands (relative), what it
      * holds, the hour its goals read, and any hostile near enough to send it to shelter.
      */
@@ -68,8 +77,10 @@ public final class RoleGameTest {
         net.minecraft.server.level.ServerLevel level = h.getLevel();
         java.util.List<net.minecraft.world.entity.Mob> hostiles = com.cybersicilian.exile_command.role.work.Work.hostiles(mob,
                 com.cybersicilian.exile_command.role.work.Shelter.CLEAR);
+        String work = RoleGoal.describe(mob);
         StringBuilder out = new StringBuilder(" [").append(mob.isAlive() ? "" : "dead, ").append(Roles.role(mob)).append('/').append(Roles.task(mob))
-                .append(" at ").append(h.relativePos(mob.blockPosition()).toShortString())
+                .append(work.isEmpty() ? "" : " (" + work + ", test origin " + h.absolutePos(BlockPos.ZERO).toShortString() + ")")
+                .append(" at ").append(rel(h, mob.blockPosition()).toShortString())
                 .append(mob.tickCount == 0 ? " (never ticked)" : "").append(mob.isSleeping() ? " asleep" : "")
                 .append(", holding ").append(mob.getMainHandItem())
                 .append(", hour ").append(com.cybersicilian.exile_command.compat.CommonsRoles.tickOfDay(level, mob))
@@ -78,7 +89,7 @@ public final class RoleGameTest {
             out.append(", hostiles within ").append((int) com.cybersicilian.exile_command.role.work.Shelter.CLEAR).append(':');
             for (net.minecraft.world.entity.Mob e : hostiles) {
                 out.append(' ').append(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())).append(" at ")
-                        .append(h.relativePos(e.blockPosition()).toShortString());
+                        .append(rel(h, e.blockPosition()).toShortString());
             }
         }
         return out.append(']').toString();
@@ -174,6 +185,7 @@ public final class RoleGameTest {
         BlockPos c = h.absolutePos(new BlockPos(6, 2, 6));
         h.getLevel().explode(null, c.getX() + 0.5, c.getY() + 0.5, c.getZ() + 0.5, 3F, Level.ExplosionInteraction.TNT);
         if (DamageLedger.get(h.getLevel()).size() <= before) h.fail("the blast's planks should be in the ledger");
+        forgetDamage(h);
         h.succeed();
     }
 
@@ -190,7 +202,18 @@ public final class RoleGameTest {
         h.getLevel().addFreshEntity(tnt);
         h.succeedWhen(() -> {
             if (DamageLedger.get(h.getLevel()).size() <= before) h.fail("the TNT's planks should be in the ledger");
+            forgetDamage(h);
         });
+    }
+
+    /**
+     * Strikes off the damage recorded in this test's field. The test world's ledger is one book for every test, and
+     * menders mend before they raise a plan: planks a finished test left on it sent the builders of the tests round it
+     * (48 blocks) off to fetch planks for a wall on the far side of their cages.
+     */
+    static void forgetDamage(GameTestHelper h) {
+        DamageLedger ledger = DamageLedger.get(h.getLevel());
+        for (GapBook.Gap g : ledger.within(h.absolutePos(new BlockPos(6, 1, 6)), 9)) ledger.clear(g.pos());
     }
 
     @GameTest(template = "field", timeoutTicks = 400)
@@ -206,11 +229,11 @@ public final class RoleGameTest {
         h.getLevel().addFreshEntity(wheat);
         h.succeedWhen(() -> {
             if (count(stores, Items.WHEAT) != 5) h.fail("the wheat should be in the stores at home (#784): farmer "
-                    + Roles.role(farmer) + "/" + Roles.task(farmer) + " at " + h.relativePos(farmer.blockPosition())
-                    + (farmer.isSleeping() ? " asleep" : "") + ", restricted to " + h.relativePos(farmer.getRestrictCenter())
+                    + Roles.role(farmer) + "/" + Roles.task(farmer) + " at " + rel(h, farmer.blockPosition())
+                    + (farmer.isSleeping() ? " asleep" : "") + ", restricted to " + rel(h, farmer.getRestrictCenter())
                     + " r" + (int) farmer.getRestrictRadius() + ", holding " + farmer.getMainHandItem() + ", stores "
                     + count(stores, Items.WHEAT) + ", wheat " + (wheat.isAlive() ? "on the ground at "
-                    + h.relativePos(wheat.blockPosition()) + (wheat.onGround() ? "" : " (falling)") : "picked up")
+                    + rel(h, wheat.blockPosition()) + (wheat.onGround() ? "" : " (falling)") : "picked up")
                     + ", day time " + h.getLevel().getDayTime());
         });
     }
