@@ -16623,7 +16623,7 @@ next session on a machine with Blender builds:
 - #2550 is reopened to carry this. The per-machine issues the cuboid pass closed (#2596, #2628, #2634, #2693, #2727,
   #3118, #3210, #2632, #2773) name the machines.
 
-## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; not built yet)
+## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; built 2026-12-15, not booted)
 
 Ian, on the dashboard's Your calls: replace AE2's Spatial IO with moving a build into Cyberspace. This answers the
 item left for him in § "Cyberspace as AE2's store and network view".
@@ -16644,6 +16644,25 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
   (its first user's, as the store's does); what happens to a player standing in a volume that is swapped out.
 - **The spine already names it**: step `spatial` ("A room in a cell", `above_the_sky/spatial`) and the steps that
   need it stay; the node's text should say the room stands in Cyberspace once this is built.
+
+**Built (2026-12-15, 53df6ce06; type-checked against the AE2 19.2.20 and Cyberspace 5.0.2 jars, not booted).** The
+defaults taken (agent calls; Ian may overrule):
+
+- **The Cyberspace mod's layout, read from its jar:** each player's region is 4096 blocks square on an 8192 stride,
+  entered 128 blocks in from its north-west corner at y 1, on a one-block flat floor (height 256). The anchor is
+  where a player first stands there.
+- **Bays:** one a plot, sized by the plot, given once and kept (`CyberBays`, saved in `CyberData` by AE2 plot id).
+  Rows run east from 8 west of the anchor, starting 8 south of it (the store's floor is north), 1024 long and 132
+  deep (AE2's largest plot, 128, and a gap of 4), 24 rows: always inside the owner's region. A bay's floor is the
+  anchor's level, so the room stands on the Cyberspace floor. A deleted plot frees its bay; its blocks stay.
+- **Whose:** the plot owner's, which AE2 sets to the player who first ran the port with the cell. An owner with no
+  Cyberspace floor yet, or with full rows, is refused at the port (as a cell of the wrong size is).
+- **A player in a swapped volume stays in their own world.** AE2 would carry them along; Cyberspace is entered only
+  by the jack or the Virtual Machine, so the swap leaves players out and lifts any it leaves inside blocks to the
+  first open space above. Other entities still go with the room.
+- **Old captures** (a plot that holds a build in AE2's dimension and has no bay) stay in AE2's dimension so nothing
+  is lost; every new capture goes to Cyberspace. The dimension's ledger row is `cut`, replaced by the Virtual Machine.
+- A jacked-in player may build in a bay; what they change goes back to the world with the room.
 
 ## Rules library: what the eight failing tests settled (#3482, 2026-12-13; agent defaults, Ian may overrule)
 
