@@ -143,6 +143,25 @@ for the Mill sheet (the dressings above stand in with the nearest tile of the er
 JSON body plus GeckoLib only for the moving parts (docs/bosses/README.md pipeline), texture sheet fitted to 16 px per
 block. The trip-hammer forge is redrawn first as the proof.
 
+**The pipeline as built (#2550, 2026-12-15).** A sculpt is a script, the source of truth, in `tools/multiblocks/sculpts/<machine>.py`:
+boxes in model texels from `tools/blender/sculpt.py`, each with its era tile per face and at most one game turn
+(±22.5° or ±45° about one axis). `sculpt.py` cuts every box at the block edges, so each face takes its tile one texel a
+texel and the sheet's grain runs on across the machine (no mixels); a small detail (a dial, a fire door, a hub) can show
+the middle of its tile instead. `blender -b --python tools/multiblocks/sculpts/run.py -- <machine>` builds the sculpt in
+Blender, reads the models back out of the meshes (`block_export.read`, so a hand edit in the scene exports the same way)
+into `models/formed/`, and renders four views to `docs/media/formed/<machine>.png` (`tools/blender/model_look.py`, which
+also renders any block model from the command line). `python3 tools/multiblocks/sculpts/run.py --check` needs no Blender:
+it fails on a missing model, a mixel, a missing tile, or a machine that `formed_models.py` still makes. A sculpted
+machine leaves `formed_models.py`'s `MACHINES`; its form block (`model`, `body`, `signature`, `dress`) is kept.
+
+The trip-hammer forge is the first: a cast-iron A-frame gantry with raking struts and knee braces, the hazard-painted
+fulcrum beam carrying the helve's pillow blocks, the cast hearth with its fire door and coals, a centrifugal blower with
+its duct and pulley, the cam wheel and tappet, a quench tank and an air gauge (49 elements); the hammer is a banded helve
+with a pin boss, tappet plate, head and die (9). Not yet done for it: a ChatGPT concept sheet (the brief is written in
+the sculpt's docstring instead), and GeckoLib, which the hammer does not need (`FormLook`'s `lift` moves it).
+
+![The trip-hammer forge, sculpted](media/formed/trip_hammer_forge.png)
+
 ## Part 2: screens that work
 
 A machine keeps its hand verbs: you still pump the bellows and tap the taphole at their parts. What changes is that

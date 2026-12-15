@@ -16599,7 +16599,7 @@ unbuilt for want of a registered item and a use. Not compiled, not booted.
 - **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
   source, so purple keeps its dye).
 
-## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; not built yet)
+## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the pipeline and the trip-hammer proof built 2026-12-15)
 
 Ian, on the dashboard's Your calls: redo the formed machines now in Blender. This overrules "Cuboid models, generated"
 in § "Formed machines get cuboid models from their own patterns": the generated cuboids were a stopgap, and the look
@@ -16622,6 +16622,20 @@ next session on a machine with Blender builds:
 - **Each machine's loop and particles** (rule 7) are owed with its sculpt.
 - #2550 is reopened to carry this. The per-machine issues the cuboid pass closed (#2596, #2628, #2634, #2693, #2727,
   #3118, #3210, #2632, #2773) name the machines.
+
+**Built (2026-12-15).** Blender 5.2 is on the machine now. The pipeline (`tools/blender/sculpt.py`, `model_look.py`,
+`tools/multiblocks/sculpts/run.py`; docs/multiblock-look-and-panels.md § "The pipeline as built") and its proof, the
+trip-hammer forge, sculpted on the Foundry sheet. Agent calls, Ian may overrule:
+
+- **A sculpt is a script of boxes, run through Blender**, not a free mesh: the game draws axis boxes with one turn
+  each, so the sculpt is written in those terms and Blender builds, exports and renders it. A hand edit in Blender
+  exports the same way.
+- **No concept sheet from ChatGPT** for the proof: none is reachable from the agent's machine. The brief is the
+  sculpt's docstring; a concept can still be drawn and the sculpt fitted to it.
+- **No GeckoLib for signature parts** that `FormLook`'s motions already move (lift, spin, rock, slide): the baked JSON
+  part is enough. GeckoLib stays for a part that bends or has more than one joint.
+- **Order for the rest:** by act, Hearth first (kiln, bloomery, curing chamber, grain silo, fish weir, spring house),
+  one machine (all its sizes) a commit, each with its loop and particles where it has none.
 
 ## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; built 2026-12-15, not booted)
 
