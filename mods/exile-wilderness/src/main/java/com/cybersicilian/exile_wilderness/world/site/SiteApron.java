@@ -93,9 +93,7 @@ final class SiteApron {
                     level.setBlock(at, air, 2);
                 }
             }
-            if (solid(level.getBlockState(at.set(x, hi, z)))) {
-                level.setBlock(at, cap, 2);
-            }
+            level.setBlock(at.set(x, hi, z), cap, 2); // over a cave too, so the top never drops below the slope
         } else if (ground < lo) {
             for (int y = ground + 1; y < lo; y++) {
                 level.setBlock(at.set(x, y, z), fill, 2);
