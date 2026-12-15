@@ -56,6 +56,33 @@ public final class DeepMineGameTest {
                 (sky ? "the sky's light reaches " : "the roof's shadow reaches ") + rel);
     }
 
+    /**
+     * Waits until no cell of the sealed working reads the sky. {@link Ventilation#ventilated} walks every open cell and
+     * asks {@code canSeeSky} of each, and the light engine takes the old sky light out on its own thread, cell by cell:
+     * the face alone going dark (what the tests waited for before) says nothing of the corners, and one cell still at
+     * full sky light sweeps the whole pocket out ("the sealed working holds gas: Pocket[methane=0.0, ...]", pass 5).
+     * Once the roof is on a cell that has gone dark never reads full sky light again.
+     */
+    private static Runnable dark(GameTestHelper h) {
+        return () -> {
+            String lit = seesSky(h);
+            h.assertTrue(lit.isEmpty(), "the roof's shadow has not reached all of the working:" + lit);
+        };
+    }
+
+    /** The cells of the working's 5x2x5 middle that read open sky now, with their sky light; empty when none does. */
+    private static String seesSky(GameTestHelper h) {
+        StringBuilder lit = new StringBuilder();
+        for (int x = 1; x <= 5; x++) for (int y = 2; y <= 3; y++) for (int z = 1; z <= 5; z++) {
+            BlockPos at = h.absolutePos(new BlockPos(x, y, z));
+            if (h.getLevel().canSeeSky(at)) {
+                lit.append(' ').append(x).append(',').append(y).append(',').append(z).append('=')
+                        .append(h.getLevel().getBrightness(net.minecraft.world.level.LightLayer.SKY, at));
+            }
+        }
+        return lit.toString();
+    }
+
     /** The world's rules with the depth line above the test, so the room is deep. */
     private static Rules deep(GameTestHelper h) {
         return MineAirData.withDepthLine(MineAirData.INSTANCE.rules(), h.absolutePos(FACE).getY() + 64);
@@ -75,7 +102,7 @@ public final class DeepMineGameTest {
     public static void sealedSeamGathersFiredamp(GameTestHelper h) {
         seal(h);
         h.startSequence()
-                .thenWaitUntil(lightIs(h, FACE, false))
+                .thenWaitUntil(dark(h))
                 .thenExecute(() -> {
                     Rules r = deep(h);
                     Pocket p = gas(h, r, 1);
@@ -91,7 +118,7 @@ public final class DeepMineGameTest {
     public static void canaryFallsQuiet(GameTestHelper h) {
         seal(h);
         h.startSequence()
-                .thenWaitUntil(lightIs(h, FACE, false))
+                .thenWaitUntil(dark(h))
                 .thenExecute(() -> {
                     Rules r = deep(h);
                     h.assertTrue(MineAir.canary(Pocket.EMPTY, r) == Canary.SINGS, "a canary sings in good air");
@@ -113,7 +140,7 @@ public final class DeepMineGameTest {
     public static void torchSetsFiredampOff(GameTestHelper h) {
         seal(h);
         h.startSequence()
-                .thenWaitUntil(lightIs(h, FACE, false))
+                .thenWaitUntil(dark(h))
                 .thenExecute(() -> {
                     Rules r = deep(h);
                     Pocket p = gas(h, r, (int) Math.ceil(r.explodeAt() / r.seamMethane()) + 1);
@@ -136,10 +163,13 @@ public final class DeepMineGameTest {
         seal(h);
         Rules r = deep(h);
         h.startSequence()
-                .thenWaitUntil(lightIs(h, FACE, false))
+                .thenWaitUntil(dark(h))
                 .thenExecute(() -> {
                     Pocket p = gas(h, r, 2);
-                    h.assertTrue(p.methane() > 0, "the sealed working holds gas: " + p);
+                    h.assertTrue(p.methane() > 0, "the sealed working holds gas: " + p + " (air moves at the face "
+                            + Ventilation.ventilated(h.getLevel(), h.absolutePos(FACE), r.ventReach()) + ", reach " + r.ventReach()
+                            + ", depth line " + r.depthLine() + ", face y " + h.absolutePos(FACE).getY() + ", coal ore is a seam "
+                            + Blocks.COAL_ORE.defaultBlockState().is(DeepMine.SEAMS) + ", cells that read the sky:" + seesSky(h) + ")");
                     h.setBlock(new BlockPos(3, 4, 3), Blocks.AIR.defaultBlockState());
                 })
                 .thenWaitUntil(lightIs(h, FACE.above(), true))
@@ -155,7 +185,7 @@ public final class DeepMineGameTest {
         seal(h);
         Rules deep = deep(h);
         h.startSequence()
-                .thenWaitUntil(lightIs(h, FACE, false))
+                .thenWaitUntil(dark(h))
                 .thenExecute(() -> {
                     h.assertTrue(gas(h, deep, 2).methane() > 0, "the seam fills the sealed working");
                     h.setBlock(new BlockPos(3, 4, 3), Blocks.AIR.defaultBlockState());
@@ -202,7 +232,7 @@ public final class DeepMineGameTest {
     public static void heldTorchIsANakedFlame(GameTestHelper h) {
         seal(h);
         h.startSequence()
-                .thenWaitUntil(lightIs(h, FACE, false))
+                .thenWaitUntil(dark(h))
                 .thenExecute(() -> {
                     Rules r = deep(h);
                     Pocket p = gas(h, r, (int) Math.ceil(r.explodeAt() / r.seamMethane()) + 1);
