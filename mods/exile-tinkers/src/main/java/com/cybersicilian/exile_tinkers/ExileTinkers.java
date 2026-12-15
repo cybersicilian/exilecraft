@@ -87,6 +87,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.station.Worktops.register();
         BridgeTables.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_tinkers.molten.CastIron.register(NeoForge.EVENT_BUS);   // the smith's cast-iron line (#3320)
         ResonanceCosts.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.bridge.WorldTiers.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.bridge.TinkersBuilds.register(NeoForge.EVENT_BUS);   // elites' and invaders' gear as Tinkers builds (#2503)
