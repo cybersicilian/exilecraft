@@ -113,12 +113,10 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 - Agents (pure Java + Rust): [#3474](https://github.com/cybersicilian/exilecraft/issues/3474) medium: the realm goldens (history, plans, adaptations; 21 cases) drift from turn 1-2, probably since the diplomacy change; done when the goldens are rewritten, the Rust port matches and all pass.
 - Agents (pure Java): [#3476](https://github.com/cybersicilian/exilecraft/issues/3476) small: `SetPiecesTest` throws `NumberFormatException: "x"` in two tests; done when both pass.
 - Agents (pure Java): [#3479](https://github.com/cybersicilian/exilecraft/issues/3479) small: `HouseTest.openRoomMakesNoHouse` fails (a room with a chimney to the sky scans as a valid house); done when it passes with the scan fixed.
-- Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
 - Blocked on a build [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (M) · Fixes landed uncompiled. Next: Ian's `:exile-wilderness` build, then `/locate` and a visit to all four capitals on Normal seeds 27 and 314, plus a pre-history save.
-- Agents: [#3461](https://github.com/cybersicilian/exilecraft/issues/3461) (L) · next batch of deferred perks/feats with a host system already in code (pick from `perk_status/deferred.json`); add a `perk_verbs` GameTest for each class.
-- Agents: [#3554](https://github.com/cybersicilian/exilecraft/issues/3554) (S) · Cybernetics' Interface remote use listens to a client-only event; route it through StrikeVerbs' gesture packet.
-- Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
+- Agents: [#3461](https://github.com/cybersicilian/exilecraft/issues/3461) (L) · next deferred perks/feats whose host system exists; a `perk_verbs` GameTest per class.
+- Agents: [#3554](https://github.com/cybersicilian/exilecraft/issues/3554) (S) · Interface's remote use hears a client-only event; route it via StrikeVerbs' gesture.
 
 Ian's build: the 2026-12-10 sweep landed about 90 fixes uncompiled; [docs/changelog/2026-12-10-to-check.md](docs/changelog/2026-12-10-to-check.md) is the build, test and in-game list. Medium-large; done when every line is ticked or has a bug issue.
 - Agents: progression laws in Curve ([docs/progression/curve-laws.md](docs/progression/curve-laws.md)): `python3 tools/progression/curve_graph.py --explain` then `curve PROOF.curve` (about 3 min on a loaded Mac) before landing recipe, ledger or gtnh.json changes. Three laws drafted for Ian (inputs ready by their act, parts machine-made, yields rise); widen to the whole pack: [#3235](https://github.com/cybersicilian/exilecraft/issues/3235).
