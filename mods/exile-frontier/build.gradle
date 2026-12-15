@@ -123,8 +123,9 @@ dependencies {
     worldgenOverworldMods.each { localRuntime it }
     // Neo Tinkers' and Neo Mantle (the files pack/mods and exile-tinkers pin), dev runtime only: 29 boss loot tables name
     // tconstruct: items and do not parse without them (GameTest triage, 2026-12-14).
-    localRuntime 'curse.maven:neotinkers-1809650:9674115'
-    localRuntime 'curse.maven:neomantle-1809664:9645601'
+    // Exile Tinkers itself, for exile_tinkers:random_part and its gear tables in boss loot (reading pass 6).
+    localRuntime project(':exile-tinkers')
+    exileTinkersRuntimeMods.each { localRuntime it }
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
 }

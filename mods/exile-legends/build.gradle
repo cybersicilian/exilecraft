@@ -83,6 +83,11 @@ repositories {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    // CurseMaven, for Neo Tinkers' and Neo Mantle on the dev runtime (Exile Tinkers needs them).
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
 }
 
 dependencies {
@@ -101,6 +106,10 @@ dependencies {
     // features are made of; localRuntime does not carry over (#1994), so they come here too.
     localRuntime project(':exile-wilderness')
     worldgenOverworldMods.each { localRuntime it }
+    // Exile Tinkers and its required mods, dev runtime only: Legends' loot calls exile_tinkers:random_part and its gear
+    // tables (GameTest reading pass 6, 2026-12-14).
+    localRuntime project(':exile-tinkers')
+    exileTinkersRuntimeMods.each { localRuntime it }
     // Exile Command is optional: an allied faction's fighters enlist as its units (factions/CommandUnits, #1282),
     // behind ModList.isLoaded.
     compileOnly project(':exile-command')

@@ -58,3 +58,16 @@ ext.worldgenOverworldMods = [
         'maven.modrinth:fUmGbGfK:eJNr3phb',   //   Let's Do: Foundation
         'maven.modrinth:iGEl6Crx:EAjbdreT',   //   Biolith
 ]
+
+// Exile Tinkers' own required mods (its neoforge.mods.toml), at the versions exile-tinkers pins: Neo Tinkers', Neo Mantle,
+// Apotheosis and Apothic Attributes, and Placebo, which Apotheosis needs. A build that runs Exile Tinkers in dev adds
+// project(':exile-tinkers') and these. Frontier and Legends do, since their loot tables call
+// exile_tinkers:random_part and its gear tables (GameTest reading pass 6, 2026-12-14). Neo Tinkers' and Neo Mantle
+// come from CurseMaven: such a build lists that repository too.
+ext.exileTinkersRuntimeMods = [
+        'curse.maven:neotinkers-1809650:9674115',   // Neo Tinkers' 3.12.1-v1.33-dev
+        'curse.maven:neomantle-1809664:9645601',    // Neo Mantle 1.21.0-v1.28
+        'maven.modrinth:rqFWfVlz:veL1ccTb',         // Apotheosis 8.9.0
+        'maven.modrinth:tCkE8p2N:B5zbSVlT',         // Placebo 9.9.4
+        'maven.modrinth:DGaH8Rh0:64fZbLnj',         // Apothic Attributes 2.11.0
+]
