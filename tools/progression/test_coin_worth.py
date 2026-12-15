@@ -93,6 +93,15 @@ class MobTables(unittest.TestCase):
         self.assertEqual(cw.rewrite(t, self.CHEST, owners=self.OWN), 1)
         self.assertEqual(t["pools"][0]["entries"], [{"type": "exile_commons:coins", "value": 300}])
 
+    def test_a_boss_vault_named_by_path_keeps_its_beads(self):
+        vault = "mods/exile-frontier/src/main/resources/data/exile_frontier/loot_table/vaults/foundry_keeper.json"
+        bead = {"type": "minecraft:item", "name": "exile_commons:topaz_bead",
+                "functions": [{"function": "minecraft:set_count", "count": 40}]}
+        t = table([bead])
+        self.assertEqual(cw.rewrite(t, vault, owners=self.OWN), 0)
+        self.assertEqual(t, table([bead]))
+        self.assertEqual(cw.main(["--check", os.path.join(cw.ROOT, vault)]), 0)
+
     def test_a_reward_table_under_entities_is_no_mob(self):
         self.assertIsNone(cw.mob_id("datapacks/exile-progression/data/twilightforest/loot_table/entities/questing_ram_reward_blocks.json"))
         self.assertEqual(cw.mob_id(self.MOB), "goety:sorcerer")

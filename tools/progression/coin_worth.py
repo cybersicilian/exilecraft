@@ -326,8 +326,8 @@ def rewrite(tbl, path, left=None, owners=None):
     own beads) names beads, any other mob's holds no money, and a find pays by worth. Returns how many entries
     changed. The generators' pool file (boss_pools.json) is boss pools keyed by table id."""
     owners = own() if owners is None else owners
-    if path.replace(os.sep, "/").endswith("/boss_pools.json"):
-        return own_beads(tbl, left)
+    if path.replace(os.sep, "/").endswith(("/boss_pools.json",) + KEEP):
+        return own_beads(tbl, left)   # a boss's reward (the Keeper's vault too) or a pile's own drops, named by path
     mob = mob_id(path)
     if mob is None:
         return convert(tbl, left, emeralds=not in_blocks(path))
