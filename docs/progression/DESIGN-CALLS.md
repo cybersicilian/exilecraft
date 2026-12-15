@@ -17069,7 +17069,7 @@ and have no GameTest yet. Art owed: part sprites for the six (they show as tinte
 
 - Follows "Yep, we ditched coins. We're on beads" (Ian, 2026-12-13) and § "Every mob drops beads". No amount
   changed; each sentence now says what the loot table pays.
-- **Ledger rows** (71 rows in 12 CSVs): a boss or miniboss row names its table's beads (Frostmaw 8-14 sapphire
+- **Ledger rows** (65 rows in 12 CSVs): a boss or miniboss row names its table's beads (Frostmaw 8-14 sapphire
   beads, the Obliterator 12-20 diamond beads, the Echoes "15 then 8 diamond beads", the Archon "20 then 8"); an
   ordinary mob's row says it drops beads from the kill hook; a find's row says "beads by worth"; the fourteen
   accessory combos cost "a topaz bead" (the recipes already did) and the market stall "a garnet bead"; Umvuthi's
