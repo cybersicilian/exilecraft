@@ -17372,3 +17372,23 @@ Written by four parallel workers and unbuilt ([#3523](https://github.com/cybersi
 - **Packs are data.** `exile/spawn_packs/*.json` names a leader and who comes with it; Core's `world/SpawnPacks` spawns the followers beside a leader that spawned naturally or from a structure roster. Followers never lead a pack of their own, so packs don't chain. Eight packs for Acts 1 to 5: each puts one new verb beside the bodies that make it matter (a Gulpjaw with its Tadshoals, a Soot Chanter with Emberlings and a Scoria Back).
 - **Rare means one time in four, and alone.** A mob whose bestiary page says `"rare": true` passes one natural spawn in four and never within 128 blocks of another of its kind. The six rares (Gloamhound, Reedmare, Cairn Warden, Rime Mother, Drop Hammer, Fire Eater) come from the pages through `tools/progression/spawn_packs.py`, so the page stays the one place the flag lives.
 - **Moth Night is drawn by the camp.** On a new-moon night, a player beside three or more lit campfires draws six Cindermoths and two Duskwings from the dark, at most once every two minutes and never with eight moths already about. No message: the moths arriving is the tell, and dousing fires is the answer.
+
+## Flask bodies from the smeltery, and #984 closes (2026-12-15; agent defaults Ian may overrule)
+
+The last open piece of the glass chain (#984): flask bodies made from it. Not compiled, not booted.
+
+- **One flask body, two roads.** The stump keeps its Act 0 craft (five glass, two bodies). In the smeltery, half a
+  block of molten glass (500 mB of `#tconstruct:molten_glass`) poured over a glass bottle on the casting table cases it
+  into one flask body (`exile_core/recipe/casting/flask_body.json`). The bottle is the gather the glass is cased on, so
+  no new cast item: a body costs a bottle and half a block, where the stump takes two and a half glass, so the
+  smeltery is the cheaper road once a player has one. Tinkers melts a bottle to a full block, so the round trip loses
+  nothing worth farming.
+- **No Starglass, Shardglass or kiln glass bodies.** The issue named them, but a flask body has one verb (hold a
+  flask brew), and a second body that held it the same way would be a number, not a verb. Starglass and Shardglass
+  keep their own jobs (Reach foci, research kits, the apiary); kiln glass is still only a boss's look, not an item.
+  A better flask (more charges, a stronger brew) belongs to the alchemy bench's finishes, where the Deep finish
+  already takes a flask body.
+- **Manganese purple is done** by #3349: the Trench's manganese nodule breaks to `chemlib:manganese_oxide_dust`, which
+  tints glass amethyst in a heated mixer. The other dyed colours keep their dyes; no oxide in the pack gives them.
+- With the batch (dd1ecbc0), five oxide colours, lead glass (1a6cb2bee) and this, every glass in #984 has one recipe
+  and a ledger row naming its verb, so #984 closes.
