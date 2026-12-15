@@ -50,4 +50,46 @@ class BountyRulesTest {
         assertFalse(BountyRules.shown(99, false, 10), "the poster was not taken");
         assertFalse(BountyRules.shown(99, true, 128.5));
     }
+
+    @Test
+    void aliveIsWorthTwiceAndOnlyABeatenPosteredFoeIsBound() {
+        assertEquals(300, BountyRules.posted(1, true));
+        assertEquals(150, BountyRules.posted(1, false));
+        assertEquals(2 * BountyRules.MOST_COPPER, BountyRules.posted(40, true));
+        assertTrue(BountyRules.beaten(5, 20));
+        assertFalse(BountyRules.beaten(5.5, 20));
+        assertFalse(BountyRules.beaten(0, 20), "a dead foe is not bound");
+        assertTrue(BountyRules.binds(45, true, true, false));
+        assertFalse(BountyRules.binds(44, true, true, false));
+        assertFalse(BountyRules.binds(99, false, true, false), "no poster, no bounty to bring it in for");
+        assertFalse(BountyRules.binds(99, true, false, false), "it still has fight in it");
+        assertFalse(BountyRules.binds(99, true, true, true), "one rope a foe");
+    }
+
+    @Test
+    void aBoundFoeIsHandedOverOnlyWhileItsHunterHoldsTheRope() {
+        assertTrue(BountyRules.held(true, true));
+        assertFalse(BountyRules.held(false, true));
+        assertFalse(BountyRules.held(true, false), "the rope snapped: it is loose again");
+        assertTrue(BountyRules.handedOver(true, BountyRules.HAND_OVER_REACH));
+        assertFalse(BountyRules.handedOver(true, BountyRules.HAND_OVER_REACH + 1));
+        assertFalse(BountyRules.handedOver(false, 1));
+    }
+
+    @Test
+    void theMostWantedGotAwayOftenestAndOnlyAMasterTakesItsPosterAbroad() {
+        assertTrue(BountyRules.mostWanted(3, 3));
+        assertTrue(BountyRules.mostWanted(5, 4));
+        assertFalse(BountyRules.mostWanted(2, 2), "twice away is not yet a legend");
+        assertFalse(BountyRules.mostWanted(3, 4), "another has got away more often");
+        assertTrue(BountyRules.takesMostWanted(99));
+        assertFalse(BountyRules.takesMostWanted(98));
+    }
+
+    @Test
+    void aTownHasSeenTheLeaderThatRaidsItOrCampsNear() {
+        assertTrue(BountyRules.passedThisWay(true, 9000));
+        assertTrue(BountyRules.passedThisWay(false, BountyRules.ASKED_REACH));
+        assertFalse(BountyRules.passedThisWay(false, BountyRules.ASKED_REACH + 1));
+    }
 }

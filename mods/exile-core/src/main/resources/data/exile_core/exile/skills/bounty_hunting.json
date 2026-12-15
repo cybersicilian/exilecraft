@@ -30,7 +30,7 @@
     },
     {
       "level": 45,
-      "text": "Bring Them In: bind a beaten named foe with rope and walk it to the guardhouse for double the bounty"
+      "text": "Bring Them In: bind a beaten raid leader with a lead and walk it to the watch of the town that posted it for double the bounty"
     },
     {
       "level": 70,
@@ -38,7 +38,7 @@
     },
     {
       "level": 99,
-      "text": "Most Wanted: a realm's most dangerous named foe gets a poster only you can take, and its bounty carries a title"
+      "text": "Most Wanted: the raid leader that has got away oftenest is on every town's board, for you alone to take"
     }
   ],
   "branches": [
@@ -52,7 +52,7 @@
           "text": "take a poster off a town's board and it points the way to where its foe was last seen",
           "level": 5,
           "needs": "a wanted poster from a town board",
-          "how": "Take the poster and hold it; its arrow turns toward the last sighting."
+          "how": "Take a raid leader's card from a town's board and you are handed its poster. Hold it and your compass turns to where it was last seen, its camp."
         },
         {
           "id": "ask_around",

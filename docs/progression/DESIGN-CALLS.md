@@ -17187,3 +17187,22 @@ both brought by the player's own work (the mobs-for-scaling P4 shape):
   torch), Duskwing (skirmisher, Dive: only at someone standing in the dark).
 - Names, verbs and Latin are first drafts. Not built: no entities, pages or Systema rows (those land with the
   entities). Four forms leave Act 0 about 20 short of its floor of 40.
+
+## Bounty Hunting's poster verbs (#1501, 2026-12-15; agent defaults, Ian may overrule)
+
+Built on the wanted posters of Ian's call of 2026-12-14 (the reeve board's card on a raid leader who got away). Not
+compiled.
+
+- **Wanted Poster is a sheet of paper**, no new item: a hunter with the perk who takes a card is handed vanilla paper
+  made out to the leader ("Wanted: Grask"). Held in either hand it turns the compass to the leader's camp, which is
+  where it was last seen. Everyone still gets the twenty-minute lead for taking the card; the sheet is the lasting one.
+- **Ask Around is answered by distance, not by a recorded path**: a townsperson has seen the leader if it raids their
+  town or camps within 1,500 blocks, and says which way the camp lies. Leaders keep no path to answer from.
+- **Bring Them In uses a lead as the rope and the watch as the guardhouse.** A lead on a postered leader at a quarter
+  health or less binds it: it is leashed to the hunter (vanilla's ten-block rope) and picks no fight. Within 6 blocks of
+  a guard of the town that posted it, it is handed over: double the bounty from the treasury, the leader's raiding is
+  over (chronicled as its end at its camp, so undertakings that wait on that still close), no trophy drops. A snapped
+  rope or a hunter who leaves looses it. Only raid leaders with a standing poster can be bound, not every named foe.
+- **Most Wanted is the leader that has got away oftenest, three times at least.** A hunter at 99 finds its poster on
+  every reeve's board, not only its own town's, and can take it there; its own town still pays. **The title is not
+  built:** the pack has no titles a player carries for a deed (R8).

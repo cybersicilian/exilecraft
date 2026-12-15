@@ -5330,7 +5330,7 @@
  },
  "bounty_hunting.wanted_poster": {
   "needs": "a wanted poster from a town board",
-  "how": "Take the poster and hold it; its arrow turns toward the last sighting."
+  "how": "Take a raid leader's card from a town's board and you are handed its poster. Hold it and your compass turns to where it was last seen, its camp."
  },
  "bounty_hunting.ask_around": {
   "needs": "a wanted poster",

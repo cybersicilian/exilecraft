@@ -14,6 +14,16 @@ import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_legends.folk.Towns;
 import com.cybersicilian.exile_legends.raids.RaidData;
 import com.cybersicilian.exile_legends.raids.RaidLeader;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_legends.raids.RaidManager;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,13 +50,20 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  *   <li><b>Retainer</b> (the Manhunter perk): a town one of whose posters the hunter cleared pays them a week's
  *       retainer from its treasury every {@link BountyRules#RETAINER_DAYS} days, while none of its leaders is at
  *       large and they are in the world to be paid.</li>
+ *   <li><b>Wanted Poster</b> (the Manhunter perk): taking a card hands the hunter the poster itself, a sheet of
+ *       paper made out to the leader; held in either hand it turns the compass to the leader's camp.</li>
+ *   <li><b>Ask Around</b>: that poster used on a townsperson; they say which way the leader made off, if it raids
+ *       their town or camps within {@link BountyRules#ASKED_REACH} blocks of it.</li>
  * </ul>
- * Bring Them In (a bound foe walked to the guardhouse for double) and Most Wanted are not built.
+ * Bring Them In is {@link BringIn}; Most Wanted's poster is on {@link LairAsks}' board.
  */
 public final class Posters implements TownEvents.Listener {
     public static final Posters INSTANCE = new Posters();
     static final String SKILL = "bounty_hunting", BOUNTY_COIN = "bounty_hunting.bounty_coin",
-            RETAINER = "bounty_hunting.retainer";
+            RETAINER = "bounty_hunting.retainer", WANTED_POSTER = "bounty_hunting.wanted_poster",
+            ASK_AROUND = "bounty_hunting.ask_around";
+    /** Custom data on a poster sheet: its leader's id. */
+    static final String POSTER = "exile_wanted";
     private static final int WANTED_TICKS = 40;
     /** How long the leader's place stays on a taker's compass bar after each look: a little over one look's wait. */
     private static final long WANTED_LEAD_TICKS = 60;
@@ -69,14 +86,16 @@ public final class Posters implements TownEvents.Listener {
 
     /**
      * The poster on {@code l} is cleared by {@code by} (the killer and their party near): each is paid their share from
-     * {@code town}'s treasury and counted as having cleared one of its posters. Returns what each was paid, by player.
+     * {@code town}'s treasury and counted as having cleared one of its posters; {@code alive}, the leader was handed to
+     * the watch ({@link BringIn}) and the bounty is doubled. Returns what each was paid, by player.
      */
-    static Map<UUID, Long> pay(MinecraftServer server, SettlementData.Town town, RaidLeader l, List<ServerPlayer> by) {
+    static Map<UUID, Long> pay(MinecraftServer server, SettlementData.Town town, RaidLeader l, List<ServerPlayer> by,
+                               boolean alive) {
         Map<UUID, Long> out = new HashMap<>();
         if (by.isEmpty()) return out;
         Settlement s = town.settlement;
         ReeveData data = ReeveData.get(server);
-        long share = BountyRules.share(offered(l), by.size()), day = Towns.day(server);
+        long share = BountyRules.share(BountyRules.posted(l.raidsLed, alive), by.size()), day = Towns.day(server);
         for (ServerPlayer p : by) {
             long paid = BountyRules.pays(share, ExileSkills.bonus(p, BOUNTY_COIN), s.market.treasury());
             if (paid > 0) {
@@ -96,6 +115,73 @@ public final class Posters implements TownEvents.Listener {
     /** "Bounty paid: 1 topaz 50 garnets for Grask, from the treasury of Hollowmere." */
     static Component paid(long copper, RaidLeader l, Settlement s) {
         return Component.translatable("exile_legends.lair.paid", Coins.format(copper), l.name, s.name);
+    }
+
+    // ---- The poster in the hand (Wanted Poster, Ask Around) -----------------------------------------------------------
+
+    /** A sheet of paper made out as {@code l}'s poster: it carries the leader's id and reads "Wanted: Grask". */
+    static ItemStack poster(RaidLeader l) {
+        ItemStack sheet = new ItemStack(Items.PAPER);
+        CustomData.update(DataComponents.CUSTOM_DATA, sheet, tag -> tag.putString(POSTER, l.id.toString()));
+        sheet.set(DataComponents.ITEM_NAME, Component.translatable("exile_legends.poster.name", l.name));
+        return sheet;
+    }
+
+    /** The leader a sheet is the poster of, alive or dead; empty for any other paper. */
+    static Optional<RaidLeader> posterOf(MinecraftServer server, ItemStack stack) {
+        if (!stack.is(Items.PAPER)) return Optional.empty();
+        String id = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(POSTER);
+        if (id.isEmpty()) return Optional.empty();
+        try {
+            return Optional.ofNullable(RaidData.get(server).leaders.get(UUID.fromString(id)));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
+    }
+
+    /**
+     * Wanted Poster (the Manhunter perk): a hunter with it who takes a poster's card at the board is handed the
+     * poster itself, once (not while they still carry one for that leader). True when a sheet was handed over.
+     */
+    static boolean hand(ServerPlayer p, RaidLeader l) {
+        if (!ExileSkills.has(p, WANTED_POSTER)) return false;
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            if (posterOf(p.server, p.getInventory().getItem(i)).filter(o -> o == l).isPresent()) return false;
+        }
+        ItemStack sheet = poster(l);
+        if (!p.getInventory().add(sheet)) p.drop(sheet, false);
+        return true;
+    }
+
+    /** The poster {@code p} holds in either hand whose leader is still at large, for the compass. */
+    static Optional<RaidLeader> holding(ServerPlayer p) {
+        for (InteractionHand hand : InteractionHand.values()) {
+            Optional<RaidLeader> l = posterOf(p.server, p.getItemInHand(hand)).filter(LairAsks::stands);
+            if (l.isPresent()) return l;
+        }
+        return Optional.empty();
+    }
+
+    /** What a townsperson of {@code town} says to {@code l}'s poster: where it made off to, that it was never seen, or that it is done for. */
+    static Component asked(SettlementData.Town town, RaidLeader l) {
+        if (!LairAsks.stands(l)) return Component.translatable("exile_legends.poster.done");
+        BlockPos c = town.center;
+        double far = Math.sqrt((double) (l.lairX - c.getX()) * (l.lairX - c.getX()) + (double) (l.lairZ - c.getZ()) * (l.lairZ - c.getZ()));
+        return BountyRules.passedThisWay(l.town.equals(town.settlement.id), far)
+                ? Component.translatable("exile_legends.poster.seen", RaidManager.compass(c.getX(), c.getZ(), l.lairX, l.lairZ))
+                : Component.translatable("exile_legends.poster.unseen");
+    }
+
+    /** Ask Around (the Manhunter perk): a poster used on a townsperson; they say whether its leader passed their town. */
+    static void onAsk(PlayerInteractEvent.EntityInteract e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || e.getHand() != InteractionHand.MAIN_HAND
+                || !(e.getTarget() instanceof TownspersonEntity person) || !ExileSkills.has(p, ASK_AROUND)) return;
+        Optional<RaidLeader> l = posterOf(p.server, e.getItemStack());
+        Optional<Towns.Found> home = Towns.find(p.server, person.getUUID());
+        if (l.isEmpty() || home.isEmpty()) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        Cue.say(person, asked(home.get().town(), l.get()));
     }
 
     /** The town's day: every hunter in the world whose retainer here is due is paid it. */
@@ -134,10 +220,15 @@ public final class Posters implements TownEvents.Listener {
         MinecraftServer server = e.getServer();
         if (server.getTickCount() % WANTED_TICKS != 0) return;
         ReeveData data = ReeveData.get(server);
-        if (data.lairTakers.isEmpty()) return;
         RaidData raids = RaidData.get(server);
+        if (raids.leaders.isEmpty()) return;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p instanceof FakePlayer) continue;
+            // Wanted Poster: the poster in hand turns the compass to where its leader was last seen, its camp.
+            if (ExileSkills.has(p, WANTED_POSTER)) {
+                holding(p).ifPresent(l -> NavigationPerks.lead(p,
+                        new BlockPos(l.lairX, p.serverLevel().getSeaLevel(), l.lairZ), WANTED_LEAD_TICKS));
+            }
             int level = CrimeActs.level(p, SKILL);
             if (level < BountyRules.WANTED) continue;
             UUID me = Characters.id(p);

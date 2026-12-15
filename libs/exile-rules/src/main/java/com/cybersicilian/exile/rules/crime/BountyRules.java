@@ -16,6 +16,17 @@ public final class BountyRules {
     public static final long RETAINER_COPPER = 60;
     public static final int RETAINER_DAYS = 7;
 
+    /** Bring Them In: the level, how beaten a foe must be to be bound (its health as a share), and what alive pays. */
+    public static final int BRING_THEM_IN = 45;
+    public static final double BEATEN_SHARE = 0.25;
+    public static final long ALIVE_TIMES = 2;
+    /** A bound foe is handed over once it is this near a guard of the town that posted it (blocks). */
+    public static final double HAND_OVER_REACH = 6;
+    /** Most Wanted: the level, and how often a leader must have got away to be a realm's most wanted. */
+    public static final int MOST_WANTED = 99, MOST_WANTED_ESCAPES = 3;
+    /** Ask Around: a town's people have seen a leader whose camp lies within this many blocks of them. */
+    public static final double ASKED_REACH = 1500;
+
     private BountyRules() {}
 
     /** What the poster offers for a leader who has got away {@code escapes} times (once, to have a poster at all). */
@@ -55,5 +66,51 @@ public final class BountyRules {
     /** Wanted: whether a poster's target shows on a hunter's compass. */
     public static boolean shown(int bountyHunting, boolean tookPoster, double distance) {
         return bountyHunting >= WANTED && tookPoster && distance <= WANTED_REACH;
+    }
+
+    /** What the poster pays for a leader handed to the watch alive: {@link #ALIVE_TIMES} the bounty ("alive pays better"). */
+    public static long posted(int escapes, boolean alive) {
+        return posted(escapes) * (alive ? ALIVE_TIMES : 1);
+    }
+
+    /** Whether a foe is beaten enough to bind: alive, at or under {@link #BEATEN_SHARE} of its health. */
+    public static boolean beaten(double health, double maxHealth) {
+        return health > 0 && maxHealth > 0 && health <= maxHealth * BEATEN_SHARE;
+    }
+
+    /** Bring Them In: whether a hunter's rope binds a foe: skilled, a poster stands for it, it is beaten and not yet bound. */
+    public static boolean binds(int bountyHunting, boolean posterStands, boolean beaten, boolean alreadyBound) {
+        return bountyHunting >= BRING_THEM_IN && posterStands && beaten && !alreadyBound;
+    }
+
+    /** Whether a bound foe stays bound: its hunter is in the world and still holds its rope. */
+    public static boolean held(boolean hunterHere, boolean ropeInHunterHand) {
+        return hunterHere && ropeInHunterHand;
+    }
+
+    /** Whether a bound foe is handed over: still held, and a guard of the posting town within {@link #HAND_OVER_REACH}. */
+    public static boolean handedOver(boolean held, double toNearestGuard) {
+        return held && toNearestGuard <= HAND_OVER_REACH;
+    }
+
+    /**
+     * Most Wanted: whether a leader at large is the realm's most wanted: it has got away at least
+     * {@link #MOST_WANTED_ESCAPES} times, and no leader at large has got away more often.
+     */
+    public static boolean mostWanted(int escapes, int mostEscapesAtLarge) {
+        return escapes >= MOST_WANTED_ESCAPES && escapes >= mostEscapesAtLarge;
+    }
+
+    /** Whether a hunter may take the most wanted's poster from a board that is not its own town's. */
+    public static boolean takesMostWanted(int bountyHunting) {
+        return bountyHunting >= MOST_WANTED;
+    }
+
+    /**
+     * Ask Around: whether a town's people have seen a poster's leader: it raids their town, or its camp lies within
+     * {@link #ASKED_REACH} blocks of them.
+     */
+    public static boolean passedThisWay(boolean raidsTheirTown, double campFromTown) {
+        return raidsTheirTown || campFromTown <= ASKED_REACH;
     }
 }

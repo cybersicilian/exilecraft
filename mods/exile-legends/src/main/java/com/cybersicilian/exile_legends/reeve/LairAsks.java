@@ -8,6 +8,8 @@ import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile_core.event.CrimeActs;
+import com.cybersicilian.exile.rules.crime.BountyRules;
 import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
@@ -64,6 +66,23 @@ public final class LairAsks {
         return RaidData.get(server).leaders.values().stream().filter(l -> l.town.equals(s.id) && stands(l)).toList();
     }
 
+    /**
+     * Most Wanted (Bounty Hunting 99): the realm's most dangerous leader at large, the one that has got away oftenest
+     * ({@link BountyRules#mostWanted}); empty while none has got away often enough.
+     */
+    static Optional<RaidLeader> mostWanted(MinecraftServer server) {
+        List<RaidLeader> atLarge = RaidData.get(server).leaders.values().stream().filter(LairAsks::stands).toList();
+        int most = atLarge.stream().mapToInt(l -> l.raidsLed).max().orElse(0);
+        return atLarge.stream().filter(l -> BountyRules.mostWanted(l.raidsLed, most)).findFirst();
+    }
+
+    /** Whether {@code player} may take {@code l}'s poster from the board of {@code s}: its own town's, or any board for the most wanted. */
+    static boolean posted(MinecraftServer server, Settlement s, ServerPlayer player, RaidLeader l) {
+        if (!ReeveRules.hasReeve(s) || !stands(l)) return false;
+        return l.town.equals(s.id) || BountyRules.takesMostWanted(CrimeActs.level(player, Posters.SKILL))
+                && mostWanted(server).filter(m -> m == l).isPresent();
+    }
+
     @Nullable
     static RaidLeader leader(MinecraftServer server, String id) {
         if (!id.startsWith(PREFIX)) return null;
@@ -87,6 +106,18 @@ public final class LairAsks {
             }
             rows.add(new Row(id(l), icon(), 1, false, line));
         }
+        // Most Wanted: a master hunter finds the realm's most wanted on every reeve's board, not only its own town's.
+        mostWanted(server).filter(l -> !l.town.equals(town.settlement.id) && posted(server, town.settlement, player, l)).ifPresent(l -> {
+            BlockPos c = town.center;
+            int far = (int) Math.round(Math.sqrt((double) (l.lairX - c.getX()) * (l.lairX - c.getX())
+                    + (double) (l.lairZ - c.getZ()) * (l.lairZ - c.getZ())));
+            MutableComponent line = Component.translatable("exile_legends.lair.most_wanted", l.name, far,
+                    RaidManager.compass(c.getX(), c.getZ(), l.lairX, l.lairZ), l.townName).append(Posters.line(l));
+            if (ReeveData.get(server).lairTakers.getOrDefault(id(l), none).contains(me)) {
+                line.append(Component.translatable("exile_legends.notice.taken"));
+            }
+            rows.add(new Row(id(l), icon(), 1, false, line));
+        });
         return rows;
     }
 
@@ -101,7 +132,7 @@ public final class LairAsks {
     /** A lair card picked: taken on, and the camp's place put on the compass bar. Sneak-pick has nothing to hand in. */
     static void pick(ServerLevel level, BlockPos pos, ServerPlayer player, SettlementData.Town town, String id, boolean deliver) {
         RaidLeader l = leader(level.getServer(), id);
-        if (l == null || !stands(l) || !l.town.equals(town.settlement.id)) return;
+        if (l == null || !posted(level.getServer(), town.settlement, player, l)) return;
         if (deliver) {
             Cue.no(player, pos, Why.MISSING);   // the leader's death is the proof; nothing is brought to the board
             return;
@@ -111,6 +142,7 @@ public final class LairAsks {
             data.setDirty();
             Cue.took(level, pos);
         }
+        Posters.hand(player, l);   // Wanted Poster: the sheet itself, for a hunter with the perk (#1501)
         NavigationPerks.lead(player, new BlockPos(l.lairX, level.getSeaLevel(), l.lairZ), LEAD_TICKS);
     }
 
@@ -150,6 +182,11 @@ public final class LairAsks {
      * for a delivery ask, and the town remembers it. The takers' record goes either way.
      */
     public static void ended(MinecraftServer server, RaidLeader l, boolean stood, List<ServerPlayer> by) {
+        ended(server, l, stood, by, false);
+    }
+
+    /** As {@link #ended(MinecraftServer, RaidLeader, boolean, List)}; {@code alive}, it was handed to the watch ({@link BringIn}) and pays double. */
+    static void ended(MinecraftServer server, RaidLeader l, boolean stood, List<ServerPlayer> by, boolean alive) {
         ReeveData data = ReeveData.get(server);
         String id = PREFIX + l.id;
         if (data.lairTakers.remove(id) != null) data.setDirty();
@@ -164,7 +201,7 @@ public final class LairAsks {
         UUID first = by.isEmpty() ? null : Characters.id(by.get(0));
         for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("lair_cleared", 4, day, 6, first, l.name), day);
         folk.setDirty();
-        java.util.Map<UUID, Long> paid = Posters.pay(server, town.get(), l, by);   // the poster's bounty, from the treasury (#1501)
+        java.util.Map<UUID, Long> paid = Posters.pay(server, town.get(), l, by, alive);   // the poster's bounty, from the treasury (#1501)
         for (ServerPlayer p : by) {
             for (Townsperson t : s.people) t.feel(Characters.id(p), Relationship.Event.WORK_ORDER_DONE);
             List<Component> note = new ArrayList<>(List.of(Component.translatable("exile_legends.lair.met", l.name, s.name)));
