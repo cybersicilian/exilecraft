@@ -75,6 +75,8 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 **Vanilla structures rebuilt 12/15** — #157 is done on main for the Overworld: every vanilla set (and YUNG's jungle temples, mineshafts, monuments) is at frequency 0, each has a landmark rebuild on the landmarks Lens tour, and the ledger's structure rows point at their rebuilds. Hooks keyed on the old ids now follow the rebuilds (docs/worldgen.md "What pointed at a vanilla structure follows its rebuild"): the Delver is seated in the Hushed City (he could not be found before), Tide's monument catches bite in the Drowned Resonator, bestiary homes and mob-level bands name the rebuilds. Not compiled or booted. Left: #3527 (Windbass, trial treasure, modded mobs), Sealed Gate guardian (Ian's call, #2849), YUNG's jungle temple/mineshaft/monument jars to retire once the tour passes.
 
+**Exile: SCP GameTests 12/15**: `:exile-scp:runGameTestServer` compiles and passes 17 of 18 tests, the power leech's drain (#1057) among them. The failure is the pest swarm test, #3532. The leech's in-pack check is #3533.
+
 **Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
 
 ## Triage
