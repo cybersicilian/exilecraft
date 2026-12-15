@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 09:37 MST, by me: #3410 verified and closed: the 13 Dec pack boot registers 69 apothic invaders (45 before 56ba1bd7, +24 ours) with no invader or spawn-rule errors; all nine pack dimensions have spawn rules and 2-3 constrained invaders w… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 10:14 MST, by claude-code: #3449 root causes found statically and fixed, uncompiled. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -93,6 +93,13 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
+**Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), open until booted). Three fixes, all uncompiled:
+- Grand Aester's `/locate` error was `LandmarkNames.Culture` lacking `ADHERENT`. That would also crash chunk generation at the city. Added the constant, an adherent voice, and `CapitalCulturesTest`.
+- Settler, Starwatch and Hollowed found nothing because the survey dropped a capital whose five close candidates were all wet or rough, the norm on the Wayworks Normal world. Candidates now reach to the 8-chunk reference limit, and the least-bad candidate builds on fill.
+- `LandmarkLocate` logs and skips a throwing spot and also tries the pre-history ring spot.
+
+Verification needs Ian's build and the game slot.
+
 **Apothic invaders 12/15** — #3410 closed: nine pack dimensions (Welkin, Core, Delves, Reaches x4, the Quiet, biter dimension) have Apotheosis invader spawn rules and 24 invaders (`exile_core/apothic_invaders/<dim>/`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json`). Verified from the 13 Dec pack boot: 45 to 69 invaders registered, no invader errors. In-play spawns not yet seen.
 
 ## Triage
@@ -119,7 +126,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 - Agents (pure Java): [#3479](https://github.com/cybersicilian/exilecraft/issues/3479) small: `HouseTest.openRoomMakesNoHouse` fails (a room with a chimney to the sky scans as a valid house); done when it passes with the scan fixed.
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
-- Agents [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (L) · Reproduce the failed capital lookups on both seeds and verify reachable seats.
+- Blocked on a build [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (M) · Fixes landed uncompiled. Next: Ian's `:exile-wilderness` build, then `/locate` and a visit to all four capitals on Normal seeds 27 and 314, plus a pre-history save.
 - Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
 
 Ian's build: the 2026-12-10 sweep landed about 90 fixes uncompiled; [docs/changelog/2026-12-10-to-check.md](docs/changelog/2026-12-10-to-check.md) is the build, test and in-game list. Medium-large; done when every line is ticked or has a bug issue.
@@ -238,17 +245,22 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 10:14 MST** · claude-code (after codex-mcp-client) · `h-b38034` — #3449 root causes found statically and fixed, uncompiled. **Next:** Ian's build of :exile-wilderness (with #3447), then on new Normal worlds (seed 27 client, seed 314 server): run /locate for all four capitals, visit each, and check it is walled, accessible and inhab…
+- **2026-12-15 10:12 MST** · claude-code (after codex-mcp-client) · `h-987322` — #3426: the Welkin's first wave compiles (:exile-rules:test WaterCapture, :exile-core and :exile-wilderness compileJava). **Next:** #3426 still needs a client look while the game slot is free: motes at night, the art in game, windspar on summits and Gale Isles. **Issues:** opened #3540, #3541.
 - **2026-12-15 09:37 MST** · me · `h-ea93ad` — #3410 verified and closed: the 13 Dec pack boot registers 69 apothic invaders (45 before 56ba1bd7, +24 ours) with no invader or spawn-rule errors; all nine pack dimensions have spawn rules and 2-3 constrained invaders with ledger rows. **Next:** Watch for Apotheosis 'no bosses were made available' in play in a pack dimension (spawn-time only). **Issues:** closed #3410.
 - **2026-12-15 09:37 MST** · claude-code (after codex-mcp-client) · `h-7bd614` — #3092: two GameTest chunk watchdogs had landed (this branch's mixin and Antigravity's GameTestWatchdog), so they are now one. **Next:** #3539: the next time a GameTest log shows the '#3092' WARN, read the chunk states, then find and fix why canPositionTick stays false on forced chunks. **Issues:** opened #3537, #3539; closed #3092, #3537.
 - **2026-12-15 09:27 MST** · claude-code · `h-89c31c` — #958 parts half written, uncompiled. **Next:** Ian's build: tools/game-slot/build.py :exile-compat:build, then :exile-compat:runGameTestServer (TrainPartsGameTest), then place a curved pack-wood track in a client.
 - **2026-12-15 09:19 MST** · claude-code (after codex-mcp-client) · `h-78e9a6` — #3446: the tuff wall is noise terrain. **Next:** Ian or a build-enabled agent: build :exile-wilderness through tools/game-slot/build.py.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-15 09:16 MST** · claude-code · `h-fdcaeb` — #3326 verified: Cook's Table research gating (92286bca) compiles and EXILE_GAMETEST_BATCHES=cooks_table ./gradlew :exile-core:runGameTestServer passes all 4 Cook's Table GameTests, aResearchGatedDishWaitsForItsPattern included. **Next:** None for #3326. **Issues:** closed #3326.
 - **2026-12-15 09:10 MST** · me · `h-5c7053` — #3389: the implant frame now opens one more socket in every CelesTech zone (up to CelesTech's three) via ImplantConfig.sockets + CelestechImplants.sockets, mixins ImplantFrameSocketsMixin/ImplantSurgeryPatientMixin and two chair-screen client mixins; frame fl… **Next:** Ian or a build-enabled agent: build :exile-core and :exile-rules:test through tools/game-slot/build.py, run runGameTestServer (ImplantGameTest), and in a client with -PwithCelestech fit the frame, th…
 - **2026-12-15 08:21 MST** · me · `h-f7259f` — Pest (#1056) verified: :exile-scp:runGameTestServer passes all 19 tests. **Next:** The missing pest texture stays tracked in #3281. **Issues:** closed #1056.
 - **2026-12-15 07:41 MST** · claude-code · `h-9e3e4a` — #3451: the Wayworks far-terrain code (six world/wayworks/far files plus ExileWilderness.java) compiles cleanly with plain javac against the 12/14 Gradle classes and the DH API jar. **Next:** Ian: build :exile-wilderness through build.py, then boot seed 27 with far-terrain source = WAYWORKS.
 - **2026-12-15 07:22 MST** · claude-code · `h-cb994f` — #3451: the Wayworks far-terrain source for Distant Horizons now draws the drainage plan's streams, lakes and cut valleys (FarWater, using Carve's rules). **Next:** Compile :exile-wilderness. **Issues:** opened #3535.
 - **2026-12-15 05:39 MST** · claude-code · `h-5627eb` — #3452: a new world's TerrainHeight (quick_terrain_reads) now reads the surface through a per-thread LandSurface#forThread copy (ColumnReads caches, weak-keyed per-thread map as in Drainage), not the shared uncached LandSurface from ce80151f4. **Next:** #3452 stays open until measured.
+- **2026-12-15 05:26 MST** · claude-code · `h-3330d9` — #3353 steps 2-4. **Next:** Compile Command and boot a test world with -Dexile.annal: grow a town away, load it, and check its steps are set and paid.
+- **2026-12-15 04:05 MST** · claude-code · `h-527a22` — #984 closed: flask bodies now also cast in the Tinkers smeltery (500 mB molten glass over a glass bottle, exile_core/recipe/casting/flask_body.json); ledger, master list, map, DESIGN-CALLS updated. **Next:** Play-check on the next build: a casting table holding a glass bottle, poured with molten glass, gives a Flask Body. **Issues:** closed #984.
+- **2026-12-15 02:26 MST** · claude-code (after me) · `h-b6f5a2` — #1057 power leech verified: :exile-scp:runGameTestServer (game slot, 2026-12-15) compiled exile-scp and ran all 18 exile_scp GameTests; PowerLeechGameTest.aLeechDrainsPowerAndMendsOnIt passed (drain, mend, flat battery gives nothing). **Next:** #3532: fix the pest swarm rally so all three pests target the attacker (or fix the test). **Issues:** opened #3532, #3533; closed #1057.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
