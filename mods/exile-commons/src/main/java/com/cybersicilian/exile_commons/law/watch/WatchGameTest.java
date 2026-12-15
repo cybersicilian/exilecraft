@@ -99,14 +99,40 @@ public final class WatchGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void aGuardStopsAWantedPlayer(GameTestHelper h) {
+        // The guard stands eight blocks south of the template and forty over it, and only the template's own chunk
+        // ticks entities: where the plot lies near its chunk's south edge (the run's origin and the number of tests
+        // decide that), the guard stood in a chunk that never ticked it, so it never looked up. The scene's ground is
+        // made to tick first.
+        com.cybersicilian.exile_core.gametest.Arena.whenLoaded(h, BASE.offset(-2, -1, 6), BASE.offset(8, 3, 12), () -> stops(h));
+    }
+
+    private static void stops(GameTestHelper h) {
         Scene s = scene(h, "Stop Test");
         ServerLevel level = h.getLevel();
         Watch.call(s.town().settlement.id, s.who(), level.getGameTime());   // seen for sure, whatever the light
+        int born = s.guard().tickCount;
         h.succeedWhen(() -> {
-            h.assertTrue(Challenge.line(s.player(), s.guard()).isPresent(), "the guard has not stopped the wanted player");
+            h.assertTrue(Challenge.line(s.player(), s.guard()).isPresent(), "the guard has not stopped the wanted player: " + stopState(s, born));
             h.assertTrue(!Challenge.options(s.player(), s.guard(), s.town()).isEmpty(), "the stop offers no way out");
             done(s);
         });
+    }
+
+    /** What the guard and its quarry are at, for the stop test's failure message. */
+    private static String stopState(Scene s, int born) {
+        ServerLevel level = s.player().serverLevel();
+        UUID town = s.town().settlement.id;
+        TownspersonEntity g = s.guard();
+        return "the guard " + (g.isAlive() ? "lives" : "is gone (" + g.getRemovalReason() + ")") + ", has ticked " + (g.tickCount - born)
+                + " times at " + g.blockPosition().toShortString() + " (its chunk ticks entities: " + level.isPositionEntityTicking(g.blockPosition())
+                + "), is a guard " + g.isGuard() + ", asleep " + g.isSleeping() + ", of the town "
+                + Watch.townOf(level, g).map(t -> t.settlement.id.equals(town)).orElse(false) + ", after " + g.getTarget()
+                + "; the player is " + String.format(java.util.Locale.ROOT, "%.1f", g.distanceTo(s.player())) + " blocks off, alive "
+                + s.player().isAlive() + ", creative " + s.player().isCreative() + ", in the town's ground "
+                + s.town().contains(level, s.player().blockPosition()) + ", standing " + Law.standing(level, town, s.who()).band()
+                + ", hunted " + Watch.hunted(town, s.who(), level.getGameTime()) + ", called " + Watch.called(town, s.who(), level.getGameTime())
+                + ", looked away from " + Watch.looksAway(level, town, g.getUUID(), s.who()) + ", a stop underway " + Challenge.underway(s.who())
+                + " (this guard's: " + Challenge.heldBy(s.who(), g.getUUID()) + "), serving " + Jail.serving(level, s.who());
     }
 
     /**
@@ -119,13 +145,15 @@ public final class WatchGameTest {
         ServerLevel level = h.getLevel();
         UUID townId = s.town().settlement.id;
         Challenge.claim(s.who(), s.guard().getUUID(), townId);
+        // The stop is opened before its ways out are asked for: a stop claimed but not yet opened offers none
+        // (Challenge.options), so asked first, no paper of any town was ever offered.
+        Challenge.open(s.player(), s.guard(), s.town());
         s.player().getInventory().add(com.cybersicilian.exile_commons.law.Forgery.paper(UUID.randomUUID(), "Elsewhere", 60, 0, false));
         boolean strangers = Challenge.options(s.player(), s.guard(), s.town()).stream().anyMatch(o -> o.id().equals(Challenge.FORGED));
         s.player().getInventory().clearContent();
         s.player().getInventory().add(com.cybersicilian.exile_commons.law.Forgery.paper(townId, "Paper Test", 60, 0, false));
         boolean offered = Challenge.options(s.player(), s.guard(), s.town()).stream().anyMatch(o -> o.id().equals(Challenge.FORGED));
         int before = Law.standing(level, townId, s.who()).heat();
-        Challenge.open(s.player(), s.guard(), s.town());
         s.guard().choose(s.player(), Challenge.FORGED);
         boolean kept = com.cybersicilian.exile_commons.law.Forgery.heldFor(s.player(), townId).isEmpty();
         int after = Law.standing(level, townId, s.who()).heat();
@@ -273,13 +301,26 @@ public final class WatchGameTest {
             if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "below Doing Time 99 the lock holds";
             MockPlayers.trained(s.player(), s.player().blockPosition(), time, 99);
             if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "the day they are put in, the lock holds";
-            sentence.sinceDay = Watch.day(level) - 1;
-            if (wrong == null && !Jail.slip(s.player(), sentence)) wrong = "at the first dawn the lock gives";
-            if (wrong == null && Locks.passUntil(level, s.player(), sentence.doors.get(0)) <= 0) {
-                wrong = "the door does not let the escape artist through";
+            // The next dawn is the clock a day on, not the sentence a day back: a GameTest world is in its first day
+            // (day 0), where "a day back" is -1, which a sentence reads as "not yet stamped" and stamps with today.
+            ServerLevel overworld = level.getServer().overworld();
+            long clock = overworld.getDayTime();
+            long jailed = sentence.sinceDay;
+            try {
+                overworld.setDayTime(clock + 24000L);
+                if (wrong == null && !Jail.slip(s.player(), sentence)) {
+                    wrong = "at the first dawn the lock gives (jailed on day " + jailed + ", now day " + Watch.day(level)
+                            + ", last gave on day " + sentence.slipDay + ", Doing Time " + Watch.level(s.player(), "doing_time")
+                            + ", " + sentence.doors.size() + " doors)";
+                }
+                if (wrong == null && Locks.passUntil(level, s.player(), sentence.doors.get(0)) <= 0) {
+                    wrong = "the door does not let the escape artist through";
+                }
+                if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "once a dawn";
+                if (wrong == null && !Jail.serving(level, s.who())) wrong = "the lock giving is not the sentence served";
+            } finally {
+                overworld.setDayTime(clock);
             }
-            if (wrong == null && Jail.slip(s.player(), sentence)) wrong = "once a dawn";
-            if (wrong == null && !Jail.serving(level, s.who())) wrong = "the lock giving is not the sentence served";
         }
         WatchData.get(level.getServer()).free(s.who());
         Inmates.tend(level.getServer());

@@ -29,8 +29,15 @@ public final class RustlingGameTest {
 
     private RustlingGameTest() {}
 
-    private static void moveOut(SettlementData.Town town, Cow cow) {
+    /**
+     * Stands {@code cow} east of {@code town}'s ground, on ground no town holds. Every Commons test founds its town at
+     * its own plot, six blocks from the next, and none is ever unfounded, so a fixed step past this town's bounds lands
+     * inside a town some test farther along the row founded: a cow leashed there was that town's, not the player's.
+     */
+    private static void moveOut(ServerLevel level, SettlementData.Town town, Cow cow) {
+        SettlementData data = SettlementData.get(level.getServer());
         BlockPos away = town.center.east(TownGround.RADIUS + 16);
+        for (int i = 0; i < 512 && data.townAt(level, away).isPresent(); i++) away = away.east(TownGround.RADIUS);
         cow.setPos(away.getX() + 0.5, away.getY(), away.getZ() + 0.5);
     }
 
@@ -48,11 +55,15 @@ public final class RustlingGameTest {
             Cow towns = h.spawn(EntityType.COW, AT.east(2)), own = h.spawn(EntityType.COW, AT.east(3));
             towns.setNoAi(true);
             own.setNoAi(true);
-            moveOut(town, own);
+            moveOut(level, town, own);
             Rustling.leashed(level, own);
             Rustling.leashed(level, towns);
             if (Rustling.townOf(towns).isEmpty() || Rustling.townOf(own).isPresent()) {
-                h.fail("a cow leashed in town is the town's; one leashed out of town is the player's");
+                h.fail("a cow leashed in town is the town's; one leashed out of town is the player's: the cow in town is "
+                        + Rustling.townOf(towns).map(id -> id.equals(town.settlement.id) ? "this town's" : "another town's").orElse("no town's")
+                        + ", the cow out of town (" + own.blockPosition().toShortString() + ") is "
+                        + Rustling.townOf(own).map(id -> "a town's: " + SettlementData.get(level.getServer()).town(id)
+                                .map(t -> t.settlement.name + " at " + t.center.toShortString()).orElse(id.toString())).orElse("no town's"));
                 return;
             }
             double safety = town.settlement.safety;
@@ -60,7 +71,7 @@ public final class RustlingGameTest {
                 h.fail("leading a town's cow about town, or your own anywhere, is nothing");
                 return;
             }
-            moveOut(town, towns);
+            moveOut(level, town, towns);
             if (Rustling.ledOff(level, p, List.of(towns, own)) != 1 || town.settlement.safety >= safety) {
                 h.fail("a town's cow led off its ground is one theft the town feels: safety " + town.settlement.safety);
                 return;
@@ -111,17 +122,17 @@ public final class RustlingGameTest {
                 wrong = "shears on a town's cow at Rustling 45 make it the rustler's";
             }
             double safety = town.settlement.safety;
-            moveOut(town, branded);
+            moveOut(level, town, branded);
             if (wrong == null && (Rustling.ledOff(level, p, List.of(branded)) != 0 || town.settlement.safety != safety)) {
                 wrong = "a rebranded cow led off is nothing";
             }
             net.minecraft.world.phys.Vec3 shot = net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(AT.east(3)));
             if (wrong == null && Rustling.stampede(level, p, shot) < 2) wrong = "a shot by a town's cows scatters them";
-            moveOut(town, first);
+            moveOut(level, town, first);
             if (wrong == null && (Rustling.ledOff(level, p, List.of(first)) != 1 || town.settlement.safety != safety)) {
                 wrong = "the first cow led off in a stampede is rustled and not missed: safety " + town.settlement.safety;
             }
-            moveOut(town, second);
+            moveOut(level, town, second);
             if (wrong == null && (Rustling.ledOff(level, p, List.of(second)) != 1 || town.settlement.safety >= safety)) {
                 wrong = "the stampede hides one; the second is a theft the town feels";
             }

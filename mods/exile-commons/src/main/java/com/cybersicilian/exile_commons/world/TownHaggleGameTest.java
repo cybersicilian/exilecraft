@@ -52,8 +52,14 @@ public final class TownHaggleGameTest {
      * Barter at the town's own valuation: the same grain is credit worth more on the counter while the town has none
      * than while it has plenty, and with an empty purse it pays for the butcher's meat. One town stands for both, at
      * two stock levels (a town's price is its stock against its target, whichever town it is).
+     *
+     * <p>A batch of its own, as the sold-out shop's (#2917): pricing a sale first brings the books up to what the
+     * town's stores hold ({@code TownStock.refresh}, which only ever raises them), and a town's ground reaches over
+     * every other test's plot, so "none" on the books became whatever grain the other shop tests had sold into their
+     * chests, and the town short of grain paid the same as the town with plenty. The test takes the grain out of every
+     * store on its ground first, which only a test running alone may do.
      */
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "town_haggle_short")
     public static void goodsATownIsShortOfBuyMoreAcrossTheCounter(GameTestHelper helper) {
         TownShopGameTest.Shop1 s = TownShopGameTest.shop(helper, "butcher");
         Item grain = TownShop.goods("grain").orElseThrow(), meat = TownShop.goods("meat").orElseThrow();
@@ -62,10 +68,15 @@ public final class TownHaggleGameTest {
         ServerPlayer p = TownShopGameTest.customer(helper, 0);
         ItemStack lot = new ItemStack(grain, 16);
         try {
+            ServerLevel level = helper.getLevel();
+            while (TownStock.take(level, s.town(), "grain", 64, false) > 0) {
+                // a stack at a time, till the town's ground holds no grain
+            }
             s.market().setStock("grain", Math.max(64, target * 4));
             s.entity().setTradingPlayer(p);
             p.containerMenu = new MerchantMenu(1, p.getInventory(), s.entity());
             long plenty = ShopValues.quote(p, (MerchantMenu) p.containerMenu, lot).map(ShopValues.Quote::copper).orElse(0L);
+            double plentyStock = s.market().stock("grain");
             s.entity().setTradingPlayer(null);
 
             s.market().setStock("grain", 0);
@@ -74,7 +85,14 @@ public final class TownHaggleGameTest {
             p.containerMenu = m;
             long shortOf = ShopValues.quote(p, m, lot).map(ShopValues.Quote::copper).orElse(0L);
             if (plenty <= 0 || shortOf <= plenty) {
-                helper.fail("Grain should buy more where the town has none: " + shortOf + "c short, " + plenty + "c with plenty");
+                boolean here = SettlementData.get(level.getServer()).townAt(level, p.blockPosition()).filter(t -> t == s.town()).isPresent();
+                helper.fail("Grain should buy more where the town has none: " + shortOf + "c short, " + plenty + "c with plenty"
+                        + " (books: " + plentyStock + " with plenty, " + s.market().stock("grain") + " when short, after the stores were counted;"
+                        + " target " + target + ", base value " + c.baseValue() + "c, price level " + com.cybersicilian.exile_commons.economy.Market.priceLevel()
+                        + ", treasury " + s.market().treasury() + "c; the customer stands in this town: " + here
+                        + ", the town is big enough to want grain: " + (c.minTier().ordinal() <= s.town().settlement.tier.ordinal())
+                        + ", its stores have room for " + (lot.getCount() - TownStock.put(level, s.town(), lot, true).getCount())
+                        + " of the " + lot.getCount() + ")");
                 return;
             }
             int index = sells(m.getOffers(), meat);
