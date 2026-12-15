@@ -37,8 +37,41 @@ public final class SnifferGameTest {
     private static final int PAD = 14;
     private static final BlockPos BOSS = new BlockPos(0, 1, 0);
 
-    /** A boss, its husk target {@code z} blocks south, and the helper that owns them. */
-    private record Arena<B extends SnifferBoss>(GameTestHelper h, B boss, Husk husk) {
+    /** A boss, its husk target {@code z} blocks south, and what the husk went through, for the failure messages. */
+    private static final class Arena<B extends SnifferBoss> {
+        final GameTestHelper h;
+        final B boss;
+        final Husk husk;
+        int firstHurt = -1;
+        String source = "nothing";
+        double top;
+
+        Arena(GameTestHelper h, B boss, Husk husk) {
+            this.h = h;
+            this.boss = boss;
+            this.husk = husk;
+            this.top = husk.getY();
+            h.onEachTick(() -> {
+                top = Math.max(top, husk.getY());
+                if (firstHurt < 0 && hurt()) {
+                    firstHurt = (int) h.getTick();
+                    source = husk.getLastDamageSource() == null ? "?" : husk.getLastDamageSource().getMsgId();
+                }
+            });
+        }
+
+        GameTestHelper h() {
+            return h;
+        }
+
+        B boss() {
+            return boss;
+        }
+
+        Husk husk() {
+            return husk;
+        }
+
         boolean hurt() {
             return !husk.isAlive() || husk.getHealth() < husk.getMaxHealth();
         }
@@ -48,7 +81,14 @@ public final class SnifferGameTest {
         }
 
         void check(boolean ok, String what) {
-            if (!ok) h.fail(what);
+            if (!ok) h.fail(what + " [tick " + h.getTick() + "; husk " + fmt(husk.position()) + " hp " + husk.getHealth()
+                    + " top y " + String.format("%.1f", top) + ", first hurt " + firstHurt + " by " + source + "; boss "
+                    + fmt(boss.position()) + (boss.isRemoved() ? " removed" : "") + " busy " + boss.busy() + "; floor y "
+                    + h.absolutePos(BlockPos.ZERO).getY() + "]");
+        }
+
+        static String fmt(Vec3 v) {
+            return String.format("(%.1f %.1f %.1f)", v.x, v.y, v.z);
         }
     }
 
@@ -126,12 +166,10 @@ public final class SnifferGameTest {
     @GameTest(template = "empty", batch = "super_uppercut", timeoutTicks = 60)
     public static void superUppercut(GameTestHelper h) {
         Arena<SuperSnifferEntity> a = arena(h, PortEntities.SUPER_SNIFFER.get(), 3, false);
-        double[] top = {a.husk().getY()};
-        h.onEachTick(() -> top[0] = Math.max(top[0], a.husk().getY()));
         force(a, 4);
         end(h, 25, () -> {
             a.check(a.hurt(), "the uppercut should hurt the husk");
-            a.check(top[0] > h.absolutePos(BOSS).getY() + 2, "the uppercut should launch the husk");
+            a.check(a.top > h.absolutePos(BOSS).getY() + 2, "the uppercut should launch the husk");
         });
     }
 
@@ -165,7 +203,8 @@ public final class SnifferGameTest {
         h.runAtTickTime(1, () -> a.boss().finisher(a.husk()));
         h.runAtTickTime(50, () -> a.check(bombs(h).size() == 1, "one Spirit Bomb should hang over the boss"));
         end(h, 250, () -> {
-            a.check(bombs(h).isEmpty(), "the Spirit Bomb should have burst and gone");
+            a.check(bombs(h).isEmpty(), "the Spirit Bomb should have burst and gone: " + bombs(h).stream()
+                    .map(b -> "age " + b.tickCount + " at " + Arena.fmt(b.position())).toList());
             a.check(a.hurt(), "the Spirit Bomb should hurt the husk");
             a.check(!a.boss().isNoGravity(), "the boss should come back down");
         });
@@ -250,7 +289,8 @@ public final class SnifferGameTest {
     public static void ultraFlip(GameTestHelper h) {
         Arena<UltraSnifferEntity> a = arena(h, PortEntities.ULTRA_SNIFFER.get(), 6, true);
         force(a, 8);
-        end(h, 150, () -> {
+        // Read before its lock ends (140): phase 2's clock rolls the next move at once after it.
+        end(h, 130, () -> {
             a.check(a.hurt(), "the flip's strikes should land on the husk");
             a.check(!a.boss().isInvisible() && !a.boss().isNoGravity(), "the boss should be back, visible and grounded");
         });
@@ -260,7 +300,7 @@ public final class SnifferGameTest {
     public static void ultraCounter(GameTestHelper h) {
         Arena<UltraSnifferEntity> a = arena(h, PortEntities.ULTRA_SNIFFER.get(), 6, true);
         force(a, 9);
-        end(h, 85, () -> {
+        end(h, 76, () -> {
             a.check(a.hurt(), "the counter's strikes should land on the husk");
             a.check(!a.boss().isInvisible(), "the boss should be visible again");
         });
@@ -324,7 +364,8 @@ public final class SnifferGameTest {
         Vec3 toHusk = new Vec3(a.husk().getX(), a.husk().getY(0.5), a.husk().getZ()).subtract(beam.position()).normalize();
         double degrees = Math.toDegrees(Math.acos(Math.min(1, dir.dot(toHusk))));
         a.check(degrees < 5, "the beam should point at the husk; it is " + degrees + "° off");
-        a.check(beam.length() > beam.position().distanceTo(a.husk().position()) - 1, "the beam should reach the husk");
+        a.check(beam.length() > beam.position().distanceTo(a.husk().position()) - 1, "the beam should reach the husk: length "
+                + beam.length() + " from " + Arena.fmt(beam.position()) + " yaw " + beam.yaw() + " pitch " + beam.pitch());
     }
 
     // ---- set-up and tear-down
@@ -333,6 +374,7 @@ public final class SnifferGameTest {
         pad(h);
         B boss = h.spawn(type, BOSS);
         boss.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0);
+        boss.getAttribute(Attributes.ATTACK_KNOCKBACK).setBaseValue(0);
         boss.setPhase2(phase2);
         Husk husk = h.spawn(EntityType.HUSK, new BlockPos(0, 1, z));
         husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);
@@ -355,8 +397,13 @@ public final class SnifferGameTest {
         });
     }
 
-    /** A stone floor and clear air above it, wide enough for the rings, beams and teleports. */
+    /**
+     * A stone floor and clear air above it, wide enough for the rings, beams and teleports, with every chunk the fight
+     * can reach kept ticking: a GameTest only ticks its own template's chunk, and a boss that dashes, or a beam or bomb
+     * that sits, across a chunk border would freeze there.
+     */
     private static void pad(GameTestHelper h) {
+        forceChunks(h, true);
         for (int x = -PAD; x <= PAD; x++) {
             for (int z = -PAD; z <= PAD; z++) {
                 h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
@@ -407,6 +454,15 @@ public final class SnifferGameTest {
     private static void clear(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         level.getEntitiesOfClass(Entity.class, box(h), e -> !(e instanceof Player)).forEach(Entity::discard);
+        forceChunks(h, false);
+    }
+
+    private static void forceChunks(GameTestHelper h, boolean on) {
+        BlockPos o = h.absolutePos(BOSS);
+        int r = (PAD >> 4) + 2;
+        for (int cx = (o.getX() >> 4) - r; cx <= (o.getX() >> 4) + r; cx++) {
+            for (int cz = (o.getZ() >> 4) - r; cz <= (o.getZ() >> 4) + r; cz++) h.getLevel().setChunkForced(cx, cz, on);
+        }
     }
 
     private static void check(GameTestHelper h, boolean ok, String what) {
