@@ -34,7 +34,7 @@ import net.minecraft.util.RandomSource;
  */
 public final class LandmarkNames {
     public enum Culture {
-        ARTIFICER, STARWATCH, SETTLER, HOLLOWED;
+        ARTIFICER, STARWATCH, SETTLER, HOLLOWED, ADHERENT;
 
         /** The culture's id in both naming tables (voices.json and Core's cultures/{id}.json). */
         public String id() {
