@@ -21,6 +21,11 @@ models built from the definition's own pattern, so a model always fits its frame
 
 Axes are the pattern's: x is the column, y the layer (bottom first), z the row, and the front faces south (+z).
 
+The kiln, bloomery, curing chamber and greenhouse left this tool when they were sculpted in Blender
+(tools/multiblocks/sculpts/, built by sculpts/run.py; Ian, 2026-12-13): their look keys are kept in
+sculpts/forms.json and re-applied here, so a generator that rewrites their definitions keeps their look. A machine
+that is sculpted next leaves MACHINES the same way.
+
 The definitions' look keys (`model`, `body`, `signature`, `dress`, and `act` where a definition had none) are written
 into the file as it stands, one key a line at the head of the form block; the generators that write definitions
 (gen_kiln_bloomery.py, greenhouse.py, grain_silo.py, field_gantry.py, evaporation_tower.py, rbmk.py) call `apply()`
@@ -337,90 +342,6 @@ def cubes(look: Look, keys: str, side, **faces):
         if key in p.plate_keys:
             tex[p.plate_face] = PLATE[look.era]
         look.body.cube(c, **tex)
-
-
-def kiln(p: Pattern) -> Look:
-    k = Look(p, "hearth")
-    cubes(k, "F", "sooty_brick")
-    cubes(k, "WP", "fired_brick_wall")
-    cubes(k, "LC", "fired_brick_wall", up="sooty_brick")
-    cx, cy, cz = p.ctrl
-    k.body.px((cx, cy + 1, cz), 3, 0, 3, 13, 10, 13, {"side": "sooty_brick", "up": "ember_grate"})   # the chimney over the flue
-    k.body.px((cx, cy + 1, cz), 2, 10, 2, 14, 12, 14, "fired_brick_wall")
-    damper = k.signature("damper", (cx + 0.5, cy + 1.8125, cz + 0.1875), "x", "rock", 18)
-    damper.px((cx, cy + 1, cz), 2, 12.5, 2, 14, 13.5, 14, "clay_hatch")
-    (x0, y0, z0), (x1, _, z1) = p.span("F")
-    fire = k.dressing("fire", when=["working"], lit=True)
-    fire.box(x0 - 0.02, y0 + 0.125, z0 + 0.125, x0, y0 + 0.875, z1 - 0.125, "ember_grate")
-    fire.box(x1, y0 + 0.125, z0 + 0.125, x1 + 0.02, y0 + 0.875, z1 - 0.125, "ember_grate")
-    if "F" not in p.plate_keys:
-        fire.box(x0 + 0.125, y0 + 0.125, z1, x1 - 0.125, y0 + 0.875, z1 + 0.02, "ember_grate")
-    k.also("fire", when=["hot"], lit=True)
-    return k
-
-
-def bloomery(p: Pattern) -> Look:
-    k = Look(p, "hearth")
-    cubes(k, "CBWP", "fired_brick_wall")
-    cubes(k, "R", "fired_brick_wall", up="sooty_brick")
-    for c in p.cells("W"):   # a lashed hoop round every ring of the stack
-        x, y, z = c
-        if x == 0:
-            k.body.px(c, -0.5, 6, 0, 0, 10, 16, "rope_lashing")
-        elif x == p.w - 1:
-            k.body.px(c, 16, 6, 0, 16.5, 10, 16, "rope_lashing")
-        elif z == 0:
-            k.body.px(c, 0, 6, -0.5, 16, 10, 0, "rope_lashing")
-        else:
-            k.body.px(c, 0, 6, 16, 16, 10, 16.5, "rope_lashing")
-    sides = p.cells("B")
-    y = sides[0][1]
-    bellows = k.signature("bellows", (p.w / 2, y + 0.75, p.ctrl[2] + 1.5), "y", "slide", -4)
-    for c in sides:   # a bellows on each flank: the board that the signature pumps, over a hide bag on the body
-        out = -1 if c[0] == 0 else 1
-        x0 = c[0] - 0.5 if out < 0 else c[0] + 1
-        k.body.box(x0, y + 0.125, c[2] + 0.1875, x0 + 0.5, y + 0.5, c[2] + 0.8125, "rawhide_panel")
-        bellows.box(x0, y + 0.6875, c[2] + 0.125, x0 + 0.5, y + 0.8125, c[2] + 0.875, "timber_frame")
-    return k
-
-
-def curing_chamber(p: Pattern) -> Look:
-    k = Look(p, "hearth")
-    corners = {(x, z) for x in (0, p.w - 1) for z in (0, p.d - 1)}
-    for c in p.cells("WP"):
-        tex = {"side": "timber_frame" if (c[0], c[2]) in corners else "wattle_and_daub_panel"}
-        if p.key(c) in p.plate_keys:
-            tex["south"] = HEARTH_PLATE
-        k.body.cube(c, **tex)
-    cubes(k, "RB", "thatch", down="plank_deck")
-    for c in p.cells("H"):
-        k.body.post(c, "rope_lashing", 2)
-    cx, cy, cz = p.ctrl
-    k.body.px((cx, cy + 1, cz), 5, 0, 5, 11, 4, 11, "timber_frame")   # the smoke cowl's seat on the ridge
-    cowl = k.signature("cowl", (cx + 0.5, cy + 1.375, cz + 0.5), "y", "spin")
-    cowl.px((cx, cy + 1, cz), 3, 4, 7, 13, 9, 9, "plank_deck")
-    cowl.px((cx, cy + 1, cz), 7, 4, 3, 9, 9, 13, "plank_deck")
-    cowl.px((cx, cy + 1, cz), 4, 9, 4, 12, 10, 12, "thatch")
-    return k
-
-
-def greenhouse(p: Pattern) -> Look:
-    k = Look(p, "mill")
-    filled = set(p.at) - set(p.cells("I"))
-    cubes(k, "F", "oak_frame_with_iron_strap", up="oak_floor")
-    for c in p.cells("P"):
-        k.body.post(c, "oak_frame_with_iron_strap", 8)
-    for c in p.cells("GR"):
-        k.body.glaze(c, "iron_strap_grid", filled)
-    cubes(k, "S", "riveted_copper_panel", up="copper_corner", north="iron_hatch")
-    sx, sy, sz = p.ctrl
-    fire = k.dressing("fire", when=["until:burns_until"], lit=True)   # the stove burns (#2632): its door glows inside the house
-    fire.box(sx + 0.1875, sy + 0.1875, sz - 0.03, sx + 0.8125, sy + 0.6875, sz, "brass_fitting")
-    fire.box(sx + 0.3125, sy + 1, sz + 0.3125, sx + 0.6875, sy + 1.03, sz + 0.6875, "brass_fitting")
-    vx, vy, vz = p.cells("V")[0]
-    louvre = k.signature("louvre", (vx + 0.5, vy + 0.6875, vz - 1), "x", "rock", 22)
-    louvre.box(vx - 0.5, vy + 0.625, vz - 1, vx + 1.5, vy + 0.75, vz, "painted_plank")
-    return k
 
 
 def grain_silo(p: Pattern) -> Look:
@@ -1035,8 +956,9 @@ def rbmk(p: Pattern) -> Look:
     return k
 
 
+# The kiln, bloomery, curing chamber and greenhouse are sculpted in Blender (tools/multiblocks/sculpts/, #2550): this
+# tool no longer writes their models, and re-applies their look keys from sculpts/forms.json (SCULPTED) instead.
 MACHINES = {
-    "kiln_": (kiln, 1), "bloomery_": (bloomery, 1), "curing_chamber": (curing_chamber, 2), "greenhouse_": (greenhouse, None),
     "grain_silo_": (grain_silo, None), "fish_weir": (fish_weir, None), "milking_parlour": (milking_parlour, None),
     "abattoir": (abattoir, None), "stoneworks_yard": (lambda p: saw_line(p, "B", "", "iron_hatch"), None),
     "lumber_factory": (lambda p: saw_line(p, "D", "E", "oak_frame_with_iron_strap"), None),
@@ -1163,9 +1085,17 @@ def targets():
                 yield res, ns, path, data, entry
 
 
+SCULPTED = Path(__file__).resolve().parent / "sculpts/forms.json"
+
+
 def plan():
-    """Every file this tool owns, as path -> text."""
+    """Every file this tool owns, as path -> text (and the sculpted machines' definitions, their keys re-applied)."""
     out: dict[Path, str] = {}
+    looks = json.loads(SCULPTED.read_text()) if SCULPTED.exists() else {}
+    for name, look in looks.items():
+        path = CORE / f"data/exile_core/exile/multiblocks/{name}.json"
+        if path.exists():
+            out[path] = rewrite(path.read_text(), look["keys"], look["act"])
     for res, ns, path, data, (make, act) in targets():
         p = Pattern(path.stem, data, ns)
         look = make(p)

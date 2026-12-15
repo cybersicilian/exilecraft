@@ -46,8 +46,8 @@
           "name": "Dowse",
           "text": "hold a forked stick and it dips over water under the ground",
           "level": 5,
-          "needs": "a forked stick",
-          "how": "Walk with the stick in hand; it dips when water lies below."
+          "needs": "a stick",
+          "how": "Walk with a stick in hand; it dips over water hidden under the ground."
         },
         {
           "id": "puddle_clay",

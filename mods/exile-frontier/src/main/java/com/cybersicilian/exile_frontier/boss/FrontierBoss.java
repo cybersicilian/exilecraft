@@ -221,6 +221,14 @@ public abstract class FrontierBoss extends Monster {
         return clip;
     }
 
+    /**
+     * The bosses whose bodies its finisher is done with (the Concord's crane and worm): each beat plays their own
+     * {@code shared_<beat>} clips too ({@link BossFinisher#SHARED_MARK}). None by default. Server side.
+     */
+    protected List<FrontierBoss> finisherPartners() {
+        return List.of();
+    }
+
     /** A finisher turned it to its mark: it keeps that facing, as through a wind-up. */
     void faceFor(float yaw) {
         if (windups.isEmpty()) windupYaw = yaw;

@@ -2934,7 +2934,8 @@
     {
       "id": "aether:zanite_block",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "aether:zanite_boots",
@@ -4370,11 +4371,8 @@
     },
     {
       "id": "ascended_quark:zanite_button",
-      "act": 5,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "ascended_quark:zanite_rod",

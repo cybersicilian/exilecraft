@@ -176,5 +176,158 @@
         "stream": false
       }
     ]
+  },
+  "super_sniffer_extreme_sniff": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_extreme_sniff",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_beam_charge": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_beam_charge",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_beam_fire": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_beam_fire",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_warp": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_warp",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_random": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_random",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_aura": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_aura",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_phase_transition": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_phase_transition",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_spirit_bomb_start": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_spirit_bomb_start",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_kill": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_kill",
+        "stream": false
+      }
+    ]
+  },
+  "super_sniffer_death": {
+    "sounds": [
+      {
+        "name": "terramity:super_sniffer_death",
+        "stream": false
+      }
+    ]
+  },
+  "summon_ultra_sniffer": {
+    "sounds": [
+      {
+        "name": "terramity:summon_ultra_sniffer",
+        "stream": false
+      }
+    ]
+  },
+  "ultra_sniffer_teleport": {
+    "sounds": [
+      {
+        "name": "terramity:ultra_sniffer_teleport",
+        "stream": false
+      }
+    ]
+  },
+  "ultra_sniffer_punch": {
+    "sounds": [
+      {
+        "name": "terramity:ultra_sniffer_punch",
+        "stream": false
+      }
+    ]
+  },
+  "ultra_sniffer_beam_charge": {
+    "sounds": [
+      {
+        "name": "terramity:ultra_sniffer_beam_charge",
+        "stream": false
+      }
+    ]
+  },
+  "ultra_sniffer_extreme_sniff": {
+    "sounds": [
+      {
+        "name": "terramity:ultra_sniffer_extreme_sniff",
+        "stream": false
+      }
+    ]
+  },
+  "bassy_thud": {
+    "subtitle": "subtitles.bassy_thud",
+    "sounds": [
+      {
+        "name": "terramity:bassy_thud",
+        "stream": false
+      }
+    ]
+  },
+  "slash1": {
+    "sounds": [
+      {
+        "name": "terramity:slash1",
+        "stream": false
+      }
+    ]
+  },
+  "slash2": {
+    "sounds": [
+      {
+        "name": "terramity:slash2",
+        "stream": false
+      }
+    ]
+  },
+  "slash3": {
+    "sounds": [
+      {
+        "name": "terramity:slash3",
+        "stream": false
+      }
+    ]
   }
 }

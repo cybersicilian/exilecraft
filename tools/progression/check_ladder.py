@@ -17,6 +17,7 @@ from check_matrix import PILLARS, load_matrix, resolve, act as sub_act
 from world import ROOT
 from acts import acts as declared_acts
 import ages
+import split_report
 
 LADDER = os.path.join(ROOT, "docs/progression/ladder")
 ROLES = os.path.join(ROOT, "docs/progression/material-roles.md")
@@ -228,12 +229,13 @@ def main(argv):
     problems, used = check(ladder, rows, subs, mods)
     text = render(ladder, rows, used, problems)
     problems += ages.run(rows, subs, mods, "--check" in argv)
+    # split into parts past the size limit, as the committed report is (split_report.py, #1069); the parts sit in
+    # ladder/ beside the pillar files, and only files marked as parts are ever replaced or removed there (#3459)
     if "--check" in argv:
-        old = open(REPORT, encoding="utf-8").read() if os.path.exists(REPORT) else ""
-        if old != text:
+        if split_report.check(REPORT, text):
             problems.append("docs/progression/ladder.md is stale: run tools/progression/check_ladder.py")
     else:
-        open(REPORT, "w", encoding="utf-8").write(text)
+        split_report.write(REPORT, text)
     for x in problems:
         print(x)
     for x in gear_warnings(ladder):

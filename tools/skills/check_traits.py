@@ -111,7 +111,13 @@ def main():
 
     for fid, f in feats.items():
         need(fid in levers or f'"{fid}"' in java, f"boon {fid}: nothing carries it out")
-    need(set(levers) <= set(feats), f"levers for no boon: {sorted(set(levers) - set(feats))}")
+    # Feats written for the pool (#2232) come into play at level-ups when their "deferred" is dropped (#3461); their
+    # levers sit beside the boons', and each must be carried out just as a boon's is.
+    pool = {f["id"]: f for f in load("feats/written.json")["feats"] if "deferred" not in f}
+    for fid in pool:
+        need(fid not in feats, f"feat {fid}: both a boon and written for the pool")
+        need(fid in levers or f'"{fid}"' in java, f"feat {fid}: in play, but nothing carries it out")
+    need(set(levers) <= set(feats) | set(pool), f"levers for no feat in play: {sorted(set(levers) - set(feats) - set(pool))}")
 
     for fid, f in flaws.items():
         need(f.get("effects"), f"flaw {fid}: does nothing")

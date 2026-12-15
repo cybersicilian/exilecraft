@@ -1,10 +1,10 @@
 {
-  "__comment": "The formed greenhouse 7x7's fire: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "__comment": "The formed greenhouse 7x7's fire: state on its body, in the body's space (FormLook.Dress), sculpted (tools/multiblocks/sculpts/greenhouse.py).",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/mill/brass_fitting", "t0": "exile_core:formed/mill/brass_fitting"},
+  "textures": {"particle": "exile_core:formed/mill/brass_fitting", "brass_fitting": "exile_core:formed/mill/brass_fitting"},
   "elements": [
-    {"from": [-0.9997, 0.5002, 24.9367], "to": [3.2858, 3.9287, 25.1424], "faces": {"north": {"uv": [3.0, 5.0, 13.0, 13.0], "texture": "#t0"}, "south": {"uv": [3.0, 5.0, 13.0, 13.0], "texture": "#t0"}, "west": {"uv": [15.52, 5.0, 16, 13.0], "texture": "#t0"}, "east": {"uv": [15.52, 5.0, 16, 13.0], "texture": "#t0"}, "down": {"uv": [3.0, 15.52, 13.0, 16], "texture": "#t0"}, "up": {"uv": [3.0, 15.52, 13.0, 16], "texture": "#t0"}}},
-    {"from": [-0.1426, 6.0715, 27.2852], "to": [2.4287, 6.2772, 29.8565], "faces": {"north": {"uv": [5.0, 15.52, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 15.52, 11.0, 16], "texture": "#t0"}, "west": {"uv": [5.0, 15.52, 11.0, 16], "texture": "#t0"}, "east": {"uv": [5.0, 15.52, 11.0, 16], "texture": "#t0"}, "down": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "up": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}}}
+    {"from": [-0.364, -8.053, 25.431], "to": [2.981, -5.544, 25.498], "faces": {"north": {"uv": [4, 7, 12, 13], "texture": "#brass_fitting"}, "south": {"uv": [4, 7, 12, 13], "texture": "#brass_fitting"}, "west": {"uv": [1.68, 7, 1.84, 13], "texture": "#brass_fitting"}, "east": {"uv": [14.16, 7, 14.32, 13], "texture": "#brass_fitting"}, "up": {"uv": [4, 1.68, 12, 1.84], "texture": "#brass_fitting"}, "down": {"uv": [4, 14.16, 12, 14.32], "texture": "#brass_fitting"}}},
+    {"from": [0.681, 31.23, 26.192], "to": [1.936, 31.297, 27.447], "faces": {"north": {"uv": [6.5, 14.91, 9.5, 15.07], "texture": "#brass_fitting"}, "south": {"uv": [6.5, 14.91, 9.5, 15.07], "texture": "#brass_fitting"}, "west": {"uv": [3.5, 14.91, 6.5, 15.07], "texture": "#brass_fitting"}, "east": {"uv": [9.5, 14.91, 12.5, 15.07], "texture": "#brass_fitting"}, "up": {"uv": [6.5, 3.5, 9.5, 6.5], "texture": "#brass_fitting"}, "down": {"uv": [6.5, 9.5, 9.5, 12.5], "texture": "#brass_fitting"}}}
   ]
 }

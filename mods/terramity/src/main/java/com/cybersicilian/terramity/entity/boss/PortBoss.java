@@ -7,6 +7,9 @@ import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -173,9 +176,14 @@ public abstract class PortBoss extends Monster implements GeoEntity {
     @Override
     protected void tickDeath() {
         if (++deathTime >= deathTicks && !level().isClientSide && !isRemoved()) {
-            vanish(position());
+            deathDone(position());
             remove(RemovalReason.KILLED);
         }
+    }
+
+    /** The end of the death clip, just before the body is removed; most bosses leave as they despawn. */
+    protected void deathDone(Vec3 at) {
+        vanish(at);
     }
 
     /** Bosses leave when a player dies near them; minions stay. */
@@ -197,6 +205,14 @@ public abstract class PortBoss extends Monster implements GeoEntity {
             sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y, at.z, 75, 1, 1, 1, 0.1);
             sl.sendParticles(ParticleTypes.SOUL, at.x, at.y, at.z, 75, 1, 1, 1, 0.1);
             sl.playSound(null, at.x, at.y, at.z, sound, SoundSource.NEUTRAL, 1F, 1F);
+        }
+    }
+
+    /** A boss's name card on every player's screen within {@code radius} (upstream ran /title for it). */
+    public static void announce(ServerLevel level, Vec3 at, double radius, Component title, @Nullable Component subtitle) {
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(at, at).inflate(radius))) {
+            if (subtitle != null) p.connection.send(new ClientboundSetSubtitleTextPacket(subtitle));
+            p.connection.send(new ClientboundSetTitleTextPacket(title));
         }
     }
 

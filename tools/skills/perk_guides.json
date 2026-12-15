@@ -5145,12 +5145,12 @@
   "how": "Works by itself: look over ground where deer or elk stood through winter."
  },
  "husbandry.feed_bucket": {
-  "needs": "a bucket and grain",
-  "how": "Use a bucket of feed in the open."
+  "needs": "an empty bucket and the feed",
+  "how": "Hold the feed in your other hand and use the empty bucket in the air."
  },
  "husbandry.knee_halter": {
   "needs": "cord",
-  "how": "Use cord on an animal; use it again with an empty hand to untie."
+  "how": "Use cord on an animal; crouch and use an empty hand on it to untie."
  },
  "husbandry.bee_line": {
   "needs": "",
@@ -5389,8 +5389,8 @@
   "how": "Use string on a torn net."
  },
  "fishing.sounding_line": {
-  "needs": "a line with a weight",
-  "how": "Use a weighted line from a boat or a bank."
+  "needs": "string, and a nugget or pebble for the weight",
+  "how": "Crouch and use the string toward the water, with the weight in your other hand."
  },
  "fishing.chum": {
   "needs": "fish scraps",
@@ -5437,8 +5437,8 @@
   "how": "Crouch and look closely at a ruin's wall."
  },
  "hydrology.dowse": {
-  "needs": "a forked stick",
-  "how": "Walk with the stick in hand; it dips when water lies below."
+  "needs": "a stick",
+  "how": "Walk with a stick in hand; it dips over water hidden under the ground."
  },
  "hydrology.puddle_clay": {
   "needs": "clay",
@@ -5478,7 +5478,7 @@
  },
  "lockpicking.listen_at_the_door": {
   "needs": "",
-  "how": "Crouch against a closed door."
+  "how": "Crouch and use an empty hand on a closed door."
  },
  "lockpicking.rake": {
   "needs": "a pick",
@@ -5862,11 +5862,11 @@
  },
  "emberskin.blow_on_it": {
   "needs": "",
-  "how": "Crouch and use an empty hand on embers or a dying fire."
+  "how": "Crouch and use an empty hand on an unlit campfire."
  },
  "emberskin.singe": {
   "needs": "a flame",
-  "how": "Use an empty hand on fire."
+  "how": "Use an empty hand on fire while webs, leeches or burrs cling to you."
  },
  "fencing.chalk_sign": {
   "needs": "",
@@ -6038,11 +6038,11 @@
  },
  "precision.water_level": {
   "needs": "a water bottle",
-  "how": "Use a water bottle on a block."
+  "how": "Use a water bottle on a block that is not dirt; the row ahead of you is read."
  },
  "precision.plumb_bob": {
-  "needs": "string and a weight",
-  "how": "Use the plumb bob from a height."
+  "needs": "string, and a nugget or pebble for the weight",
+  "how": "Crouch and use the string, with the weight in your other hand."
  },
  "reading.flick_through": {
   "needs": "",
@@ -6185,8 +6185,8 @@
   "how": "Use a pile of garbage on a table."
  },
  "waste_management.compost": {
-  "needs": "scraps",
-  "how": "Use scraps on dirt."
+  "needs": "scraps (anything a composter takes)",
+  "how": "Use scraps on coarse dirt, rooted dirt or a worn path."
  },
  "watchkeeping.sound_off": {
   "needs": "",
