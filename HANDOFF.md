@@ -85,6 +85,8 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
+**Wayworks live survey 12/15** ([#3445](https://github.com/cybersicilian/exilecraft/issues/3445)): seeds 27 and 314 surveyed on a dedicated server (docs/wayworks.md § Live acceptance; tools `tools/worldgen/live_survey.py`, `world_blocks.py`, `world_features.py`). Left: #3552, #3543, #3092; keep the preset unpromoted.
+
 **Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), closed): verified live on seeds 27 and 314, results on the issue; follow-ups #3550 and #3551.
 **Perk and feat verbs 12/15** (#3461): 57 perks and 16 written feats got verbs, uncompiled (check: #3546); 364 perks and 298 feats wait. Gotcha: a pool feat stays in `feats/written.json` and only drops `"deferred"`.
 
@@ -97,7 +99,8 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 - Agents (Blender, no build): [#3548](https://github.com/cybersicilian/exilecraft/issues/3548) (L) · sculpt the next formed machine in act order (grain silo, fish weir, Spring House) as `tools/multiblocks/sculpts/<machine>.py` and take it out of `formed_models.MACHINES`; done for each when `sculpts/run.py --check` and `look_check.py --check` pass (32 left). The five sculpted need a client look: [#3549](https://github.com/cybersicilian/exilecraft/issues/3549) (needs Ian's go-ahead for a build).
 - Agents: [#3500](https://github.com/cybersicilian/exilecraft/issues/3500) (M) · build the Moon Table (meat on two Moon fauna, two dishes, a pressure verb of its own), a GameTest for Jaw Walk and Light Bones, and check the sculk jaw's damage type id in the jar; done when docs/late-tables.md § To build has only the Reach row.
 
-- Agents · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Recheck seed 27 with history and verify the town against vanilla, including approaches and distant views.
+- Agents · [#3552](https://github.com/cybersicilian/exilecraft/issues/3552) (S) · rest of #3445: old save, 314 reload, client.
+- Agents · [#3543](https://github.com/cybersicilian/exilecraft/issues/3543) (M) · make Waterside crossings fit; done when seed 27 has one.
 
 - Agents (Ian's build, one client): [#3515](https://github.com/cybersicilian/exilecraft/issues/3515) (M) · compile and play-check the 2026-12-15 weapon ladder, gun plan factors and road mob health; done when the named GameTests pass and three boss fights time at 3 to 6 minutes solo.
 - Agents (needs the Tinkers jar): [#3516](https://github.com/cybersicilian/exilecraft/issues/3516) (M) · count arrow heads in the yardstick, then bring the bow to 0.8-1.2 of the road in Acts 0 to 5.
@@ -156,8 +159,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3168](https://github.com/cybersicilian/exilecraft/issues/3168) · Local Annal catch-up and cutover depend on [#3166](https://github.com/cybersicilian/exilecraft/issues/3166) and [#3444](https://github.com/cybersicilian/exilecraft/issues/3444).
 
-- [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Test [Wayworks living worlds](docs/wayworks.md) in the pack including dimension travel, settlement placement and legacy saves.
-- [#3488](https://github.com/cybersicilian/exilecraft/issues/3488) and [#3446](https://github.com/cybersicilian/exilecraft/issues/3446) · Check terraced settlements, the seed-27 market's north approach and no silt pillar in it.
+- [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) · Wayworks acceptance: surveyed 12/15 ([docs](docs/wayworks.md)); rest in #3552, #3543.
+- [#3488](https://github.com/cybersicilian/exilecraft/issues/3488) · Check terraced settlements.
 - [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) and [#3495](https://github.com/cybersicilian/exilecraft/issues/3495) · Verify DH transitions and repeat JFR timings with features and working history. Also: Far terrain from the seed: build, seed-27 DH boot and fit check (see Triage, human lane). Then [#3535](https://github.com/cybersicilian/exilecraft/issues/3535): structure footprints far off, after which WAYWORKS can become the default.
 - [#3493](https://github.com/cybersicilian/exilecraft/issues/3493) · Migrate remaining structure types using tools/worldgen/structure_model.py --list.
 - [#3494](https://github.com/cybersicilian/exilecraft/issues/3494) and [#3492](https://github.com/cybersicilian/exilecraft/issues/3492) · Inspect occupied homes, doors, padlocks, furniture and framed materials after reload.
@@ -194,6 +197,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - Pack tooling and performance items (#3156, #2902, #2905, #3073–#3090, #3126, #2906, #2901): [docs/handoff/open-work-infra-perf.md](docs/handoff/open-work-infra-perf.md).
 
 ## Known issues and gotchas
+
+- `tools/game-slot/game-slot.sh status` is not a status command: any argument is a label, so it queues for the slot and launches nothing. See holders with `pgrep -f "unix_args.txt nogui"`. A server hung in `stop` (#3092) survives SIGTERM (only `run.sh` dies) and holds the slot until killed.
 
 - **Stale content index (2026-12-15):** `pack-run/content-index` is from 12-07, and `build.py --write` against it drops thousands of hidden and food entries. Boot the pack and run `regen.sh` first.
 - **Running exile-rules tests without Gradle (2026-12-13):** `javac -d OUT -cp JUNIT $(find libs/exile-rules/src/main/java libs/exile-rules/src/test/java -name '*.java')` takes about 7 s; copy `src/test/resources` into OUT, then run the JUnit 5.11.3 launcher jars from `~/.gradle/caches/modules-2` from `libs/exile-rules` (tests find pack data at `../../mods/...`). On d4f4023 the whole suite had 2346 tests and 29 failures after #3288's fixes, all tracked: #3474, #3475, #3476, #3479.
@@ -248,10 +253,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-15 11:19 MST** · claude-code · `h-6bd224` — #2550 (card c-4f38ff): the kiln (1-5, mirrored), bloomery (3-8), greenhouse (5/7/9) and curing chamber are sculpted in Blender (17 definitions), replacing their generated cuboids. **Next:** Sculpt the next machine in act order (grain silo, fish weir, Spring House) as a sculpts/ module and take it out of formed_models.MACHINES.
 - **2026-12-15 11:09 MST** · claude-code · `h-cb1dbe` — #3461: 57 deferred ladder perks and 16 written feats now have verbs (uncompiled); perks 1253/1617 live (364 deferred), feats 298 deferred. **Next:** #3546: build :exile-core and play-check one verb per new class. **Issues:** opened #3546.
-- **2026-12-15 10:57 MST** · claude-code · `h-37ed50` — #3485's last two lines built and ticked. **Next:** #2375: Ian's build of :exile-core, then a boot: capture a room with a Spatial IO Port, jack in to see it in Cyberspace, swap it back.
-- **2026-12-15 10:16 MST** · claude-code (after codex-mcp-client) · `h-2bb1b6` — #3260 verified: exile-core/commons/frontier compile, SpecialistVerbsTest passes, rockhound GameTests 6/6 (every gem home, kiln route, Specimens). **Next:** #3542: in a pack client, press the Gemcutter's Sell gem with a cut Apotheosis gem (pays 15 copper cracked, doubling per purity) and check the stall shows the ring's gems at the named purity. **Issues:** opened #3542; closed #3260.
-- **2026-12-15 10:14 MST** · claude-code (after codex-mcp-client) · `h-b38034` — #3449 root causes found statically and fixed, uncompiled. **Next:** Ian's build of :exile-wilderness (with #3447), then on new Normal worlds (seed 27 client, seed 314 server): run /locate for all four capitals, visit each, and check it is walled, accessible and inhab…
-- **2026-12-15 10:12 MST** · claude-code (after codex-mcp-client) · `h-987322` — #3426: the Welkin's first wave compiles (:exile-rules:test WaterCapture, :exile-core and :exile-wilderness compileJava). **Next:** #3426 still needs a client look while the game slot is free: motes at night, the art in game, windspar on summits and Gale Isles. **Issues:** opened #3540, #3541.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
