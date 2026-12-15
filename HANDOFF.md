@@ -65,12 +65,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13](docs/handoff/current-state-2026-12-13-merge.md) first.
+Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](docs/handoff/current-state-2026-12-13-merge.md) and [Dec 15, closed work](docs/handoff/current-state-2026-12-15.md) first.
 
 **Gem finds 12/15** (#3260 done): Core/Commons/Frontier compile; `EXILE_GAMETEST_BATCHES=rockhound` GameTests pass 6/6; citrine fires in a kiln (vanilla furnace retired, #2409). In-pack Gemcutter check: #3542.
 **Welkin first wave 12/15 (#3426):** compiled (`:exile-rules:test` WaterCapture, `:exile-core`/`:exile-wilderness` compileJava). `WelkinLifeGameTest` (6 tests) passes: starheath opens at night above 320 and gives a flower, bolts fuse summit sand to fulgurite, dew cairns stand in cloud, the star chart's rule holds only in the Welkin, the Starwatch dome keeps its log, the windspar family and Core's crate/stump/specimen case register. Windspar's own art in `tools/textures/designs_windspar.py` (placeholder script gone); crates and stores redrawn. Left in #3426: the client look (motes, fog, art in game, windspar on summits and Gale Isles), Every Compat's pick-up, windspar track textures (`gen_train_parts.py` reads the installed jar: rerun after the next pack install). Wind-flagged crown: #3540. Wilderness GameTests 55/56: #3541 (Core floor, not Welkin).
-
-**12/15 GameTest watchdog** ([#3092](https://github.com/cybersicilian/exilecraft/issues/3092) closed): a test stuck on its structure chunks logs `#3092` at 15 s, re-forces them and fails at 120 s (`GameTestWatchdog`); core (929) and frontier (410) suites ran to the end. Stall cause: [#3539](https://github.com/cybersicilian/exilecraft/issues/3539).
 
 **2026-12-15 implants #3389:** The implant frame opens one more socket in every CelesTech zone, up to CelesTech's three (`ImplantConfig.sockets`, `celestech.ImplantFrameSocketsMixin` + `ImplantSurgeryPatientMixin`, and two chair-screen client mixins); the frame flag syncs to its owner's client (`ImplantData.Sync`). The mirror reads CelesTech implants (`CelestechImplants.installedIn`). `ImplantGameTest` checks the frame's socket. Written unbuilt: not compiled, GameTest not run, not tried with CelesTech in a client; #3389 stays open for that check. Decision in DESIGN-CALLS.
 
@@ -84,8 +82,6 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 **Exile: SCP GameTests 12/15**: `:exile-scp:runGameTestServer` compiles and passes all 19 tests (2026-12-15 08:18), the power leech's drain (#1057) and the pest swarm (#1056, #3532: the test hurt the pest on its spawn tick, which HurtByTargetGoal ignores) among them. The leech's in-pack check is #3533.
 
-**Glass chain done 12/15** — #984 closed: flask bodies also cast in the smeltery (molten glass over a glass bottle, `exile_core/recipe/casting/flask_body.json`), data only, not booted. Gotcha: `curve_graph.py` now writes the pack scope and `curve PROOF.curve` overflows its stack on it (the committed gtnh graph proves); noted on #3235, so don't commit a regenerated `curve/graph.curve`.
-
 **Town growth in Annal 12/15** — #3353 steps 2-4: on servers with the save-local adapter (`-Dexile.annal`), `annal-exile` runs a `building` round of `annal-std-building` per dimension once a minute. Command's `AnnalGrowth` sends towns in sight (stores, works) and away (candidates). It applies the steps laid per work as `Work.due`, which `AwayGrowth.catchUp` sets on load, server-off time included. Rust: `cargo test --offline -p annal-exile -p annal-std-building` passes. The Command Java is uncompiled and not booted. Step 5 (retire the Java away books) waits for the cutover, #3168. See docs/town-growth.md § "In the simulation layer".
 
 **Wayworks 12/14** — #3493 built 232 opt-in. Isolated test copy only. Keep game stopped and providers enabled. See docs/wayworks.md.
@@ -96,16 +92,16 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
-**Perk and feat verbs 12/15** ([#3461](https://github.com/cybersicilian/exilecraft/issues/3461)): 57 deferred ladder perks and 16 written feats built, uncompiled (compile and play-check: [#3546](https://github.com/cybersicilian/exilecraft/issues/3546)). Perks: 1253 of 1617 live, 364 deferred; verbs in `skills/` `StancePerks`, `HandVerbPerks`, `WeatherAndSensePerks`, `BuilderPerks`, `FieldcraftPerks`, `HandlerPerks` and `chemistry/ChemistryFieldPerks`, on shared `Stance` (crouch/sprint edges) and `Tether` (pin a creature). Feats: 298 still deferred; verbs in `character/WrittenFeatVerbs`. Gotcha: a pool feat stays in `feats/written.json` and only loses `"deferred"` (feats/feats.json is the backgrounds' boons, one each, per `check_traits.py`).
-
+**Perk and feat verbs 12/15** (#3461): 57 perks and 16 written feats got verbs, uncompiled (check: #3546); 364 perks and 298 feats wait. Gotcha: a pool feat stays in `feats/written.json` and only drops `"deferred"`.
 
 **Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), open until booted): Adherent culture added, capitals build on fill instead of cancelling, `/locate` skips throwing spots and finds pre-history starts. Uncompiled; details on the issue.
 
-**Apothic invaders 12/15** — #3410 closed: nine pack dimensions (Welkin, Core, Delves, Reaches x4, the Quiet, biter dimension) have Apotheosis invader spawn rules and 24 invaders (`exile_core/apothic_invaders/<dim>/`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json`). Verified from the 13 Dec pack boot: 45 to 69 invaders registered, no invader errors. In-play spawns not yet seen.
+**Ian's overrule calls 12/15 ([#3485](https://github.com/cybersicilian/exilecraft/issues/3485)):** the last two build lines are done. **Spatial IO into Cyberspace** ([#2375](https://github.com/cybersicilian/exilecraft/issues/2375)): a captured build stands at full size in a bay in its owner's Cyberspace (`cyber/CyberBays`, `compat/ae2/CyberSpatial`, three `mixin/compat/ae2/Spatial*` mixins). AE2's spatial dimension is cut. Written against the AE2 19.2.20 and Cyberspace 5.0.2 jars and type-checked with `javac`; `CyberBaysTest` passes; no Gradle build or boot yet (#2375 open for that). **Formed machines in Blender** ([#2550](https://github.com/cybersicilian/exilecraft/issues/2550)): the pipeline is built (`tools/blender/sculpt.py`, `model_look.py`, `tools/multiblocks/sculpts/run.py`, docs/multiblock-look-and-panels.md § "The pipeline as built"), and the trip-hammer forge is sculpted as its proof (picture: `docs/media/formed/trip_hammer_forge.png`). The other machines are still on their cuboid models (#2550 open).
 
 ## Triage
 
 - Agents (Ian's build): [#958](https://github.com/cybersicilian/exilecraft/issues/958) (S) · compile `:exile-compat` and run `TrainPartsGameTest` (55 wood tracks, 27 metal parts), then place a curved pack-wood track in a client; done when the tests pass and the curve draws in the wood's colours.
+- Agents (Blender, no build): [#2550](https://github.com/cybersicilian/exilecraft/issues/2550) (L) · sculpt the next formed machine in act order (Hearth first: kiln, bloomery, curing chamber, grain silo, fish weir, spring house) as `tools/multiblocks/sculpts/<machine>.py`, run it through Blender, and take it out of `formed_models.py`'s `MACHINES`; done for each when `python3 tools/multiblocks/sculpts/run.py --check` and `look_check.py --check` pass.
 - Agents: [#3500](https://github.com/cybersicilian/exilecraft/issues/3500) (M) · build the Moon Table (meat on two Moon fauna, two dishes, a pressure verb of its own), a GameTest for Jaw Walk and Light Bones, and check the sculk jaw's damage type id in the jar; done when docs/late-tables.md § To build has only the Reach row.
 
 - Agents · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Recheck seed 27 with history and verify the town against vanilla, including approaches and distant views.
@@ -127,8 +123,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
 - Blocked on a build [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (M) · Fixes landed uncompiled. Next: Ian's `:exile-wilderness` build, then `/locate` and a visit to all four capitals on Normal seeds 27 and 314, plus a pre-history save.
-- Agents (Ian's build, one client): [#3546](https://github.com/cybersicilian/exilecraft/issues/3546) (S) · compile `:exile-core` and play-check the #3461 verbs; done when each listed verb is seen or has a bug issue.
-- Agents: [#3461](https://github.com/cybersicilian/exilecraft/issues/3461) (L) · keep building deferred perk and feat verbs skill by skill (364 perks, 298 feats); done when both deferred lists are empty.
+- Agents: [#3546](https://github.com/cybersicilian/exilecraft/issues/3546) (S) · build `:exile-core`, play-check the #3461 verbs; then #3461 (L) goes on skill by skill.
 - Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
 
 Ian's build: the 2026-12-10 sweep landed about 90 fixes uncompiled; [docs/changelog/2026-12-10-to-check.md](docs/changelog/2026-12-10-to-check.md) is the build, test and in-game list. Medium-large; done when every line is ticked or has a bug issue.
@@ -235,6 +230,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-15 · [#2375](https://github.com/cybersicilian/exilecraft/issues/2375) · Spatial IO sets a room in a bay in its plot owner's Cyberspace (rows south of the anchor, one bay per plot). An owner with no Cyberspace floor is refused. Players are never carried between their world and Cyberspace by the swap. Old captures stay in AE2's dimension. Details: DESIGN-CALLS § "Spatial IO is replaced by moving a build into Cyberspace".
+- 2026-12-15 · [#2550](https://github.com/cybersicilian/exilecraft/issues/2550) · A sculpt is a script of game boxes (cut at block edges, no mixels) built and exported through Blender, not a free mesh. No GeckoLib where `FormLook`'s motions already move the part. Details: DESIGN-CALLS § "The formed machines are redone in Blender".
 - 2026-12-15 · [#958](https://github.com/cybersicilian/exilecraft/issues/958) · Vehicle parts follow the family manifest: every wood variant with planks and a slab, and every metal variant. No rubber track (jungle planks) and no door steps (cut). Textures are recolours.
 - 2026-12-15 · [#3451](https://github.com/cybersicilian/exilecraft/issues/3451) · The Wayworks far-terrain source is a config setting (`exile_wilderness-far-terrain.toml`), not a JVM flag. It defaults to CHUNKS until it draws structures ([#3535](https://github.com/cybersicilian/exilecraft/issues/3535)) and passes the seed-27 fit check. This keeps the 2026-12-13 call that guessed columns must not hide bridges and towns. Far sections with columns 4 blocks or narrower paint streams and banks. Coarser ones draw lakes only, because painting a box kilometres wide costs more than the streams it would show.
 - 2026-12-15 · [#3520](https://github.com/cybersicilian/exilecraft/issues/3520) · Ian: "mobs should really feel minecrafty". Every wild mob holds to docs/plans/mob-rosters.md § "Mobs feel like Minecraft" (few whole-pixel boxes, flat skins, vanilla-style motion, one plain idea, a verb that plays with blocks); `python3 tools/textures/minecrafty.py --check` before landing a model or skin, PixelLab skins included.
@@ -249,12 +246,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-15 11:09 MST** · claude-code · `h-cb1dbe` — #3461: 57 deferred ladder perks and 16 written feats now have verbs (uncompiled); perks 1253/1617 live (364 deferred), feats 298 deferred. **Next:** #3546: build :exile-core and play-check one verb per new class. **Issues:** opened #3546.
 - **2026-12-15 10:57 MST** · claude-code · `h-37ed50` — #3485's last two lines built and ticked. **Next:** #2375: Ian's build of :exile-core, then a boot: capture a room with a Spatial IO Port, jack in to see it in Cyberspace, swap it back.
 - **2026-12-15 10:16 MST** · claude-code (after codex-mcp-client) · `h-2bb1b6` — #3260 verified: exile-core/commons/frontier compile, SpecialistVerbsTest passes, rockhound GameTests 6/6 (every gem home, kiln route, Specimens). **Next:** #3542: in a pack client, press the Gemcutter's Sell gem with a cut Apotheosis gem (pays 15 copper cracked, doubling per purity) and check the stall shows the ring's gems at the named purity. **Issues:** opened #3542; closed #3260.
 - **2026-12-15 10:14 MST** · claude-code (after codex-mcp-client) · `h-b38034` — #3449 root causes found statically and fixed, uncompiled. **Next:** Ian's build of :exile-wilderness (with #3447), then on new Normal worlds (seed 27 client, seed 314 server): run /locate for all four capitals, visit each, and check it is walled, accessible and inhab…
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-15 10:12 MST** · claude-code (after codex-mcp-client) · `h-987322` — #3426: the Welkin's first wave compiles (:exile-rules:test WaterCapture, :exile-core and :exile-wilderness compileJava). **Next:** #3426 still needs a client look while the game slot is free: motes at night, the art in game, windspar on summits and Gale Isles. **Issues:** opened #3540, #3541.
+- **2026-12-15 09:37 MST** · me · `h-ea93ad` — #3410 verified and closed: the 13 Dec pack boot registers 69 apothic invaders (45 before 56ba1bd7, +24 ours) with no invader or spawn-rule errors; all nine pack dimensions have spawn rules and 2-3 constrained invaders with ledger rows. **Next:** Watch for Apotheosis 'no bosses were made available' in play in a pack dimension (spawn-time only). **Issues:** closed #3410.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

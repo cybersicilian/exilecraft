@@ -478,6 +478,156 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_tinkers:aqua_round",
+      "act": 3,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:brain_storm",
+      "act": 5,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:cast_no_shadows",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:desperado",
+      "act": 5,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:fair_means",
+      "act": 3,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:field_doctor",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:firefly",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:fourth_times_the_charm",
+      "act": 5,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:gutshot_straight",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:head_seeker",
+      "act": 3,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:heal_clip",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:high_impact_reserves",
+      "act": 3,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:jhp_round",
+      "act": 2,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:kill_clip",
+      "act": 3,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:killing_tally",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:magnificent_howl",
+      "act": 6,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:monster_hunter",
+      "act": 2,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:one_two_punch",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:powerful_cooler",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:riot_round",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:silver_round",
+      "act": 2,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:subsistence",
+      "act": 3,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:target_lock",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:turbocharger",
+      "act": 4,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:vorpal",
+      "act": 5,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
       "id": "irons_artifice:antigravity_modifer",
       "act": 0,
       "change": "hide"

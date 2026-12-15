@@ -1658,7 +1658,7 @@
   "exile_frontier.adv.above_the_sky.nebula_condenser.desc": "Place a Nebula Condenser. It turns the cloud a broken star leaves into fuel a generator can burn.",
   "betteradvancements.criterion.exile_frontier:above_the_sky/nebula_condenser.c0": "Place a nebula condenser",
   "exile_frontier.adv.above_the_sky.spatial": "A Room in a Cell",
-  "exile_frontier.adv.above_the_sky.spatial.desc": "Make a spatial storage cell and place a Spatial IO Port. The network can store a whole room in the cell.",
+  "exile_frontier.adv.above_the_sky.spatial.desc": "Make a spatial storage cell and place a Spatial IO Port. The port lifts a whole room out of the world and sets it down in your Cyberspace, beside your store, where you can jack in and walk through it.",
   "betteradvancements.criterion.exile_frontier:above_the_sky/spatial.c0": "A spatial storage cell",
   "betteradvancements.criterion.exile_frontier:above_the_sky/spatial.c1": "Place a spatial IO port",
   "betteradvancements.criterion.exile_frontier:above_the_sky/spatial.after": "After: The Network",
