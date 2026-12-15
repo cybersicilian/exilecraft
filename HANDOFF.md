@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 04:05 MST, by claude-code: #984 closed: flask bodies now also cast in the Tinkers smeltery (500 mB molten glass over a glass bottle, exile_core/recipe/casting/flask_body.json); ledger, master list, map, DESIGN-CALLS updated. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 05:26 MST, by claude-code: #3353 steps 2-4. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -254,11 +254,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 05:26 MST** · claude-code · `h-3330d9` — #3353 steps 2-4. **Next:** Compile Command and boot a test world with -Dexile.annal: grow a town away, load it, and check its steps are set and paid.
 - **2026-12-15 04:05 MST** · claude-code · `h-527a22` — #984 closed: flask bodies now also cast in the Tinkers smeltery (500 mB molten glass over a glass bottle, exile_core/recipe/casting/flask_body.json); ledger, master list, map, DESIGN-CALLS updated. **Next:** Play-check on the next build: a casting table holding a glass bottle, poured with molten glass, gives a Flask Body. **Issues:** closed #984.
 - **2026-12-15 02:26 MST** · claude-code (after me) · `h-b6f5a2` — #1057 power leech verified: :exile-scp:runGameTestServer (game slot, 2026-12-15) compiled exile-scp and ran all 18 exile_scp GameTests; PowerLeechGameTest.aLeechDrainsPowerAndMendsOnIt passed (drain, mend, flat battery gives nothing). **Next:** #3532: fix the pest swarm rally so all three pests target the attacker (or fix the test). **Issues:** opened #3532, #3533; closed #1057.
 - **2026-12-15 01:58 MST** · claude-code · `h-404d61` — #1517 follow-up: landed the never-merged gem staff branch (#1515) onto #684's jewelry (one jewel_setting, spell gems only widen to staves; stale regenerations dropped); a crystalback now lives in every gem pocket and the 28 #1509 kinds have critter rows (#151… **Next:** Build exile-tinkers + exile-wilderness (+core) when Ian allows; run GemPocketGameTest, CrystalbackGameTest, GemFindsGameTest, SpecimenGameTest, GemStavesGameTest (-PwithSpells); /place feature exile_…
 - **2026-12-15 01:16 MST** · me · `h-2e620f` — Verified #1123 (shard bath, built on main in 156c7fbc2): compiled in main's build, ShardBathGameTest ran in the 14 Dec Tinkers GameTest run (226/226 registered, not among the 4 unrelated failures), recipe/tag/lang data checked; dropped the unused duplicate ex… **Next:** Optional: hand-test a tub soak and a knap of the doped shard in game. **Issues:** closed #1123.
-- **2026-12-15 01:02 MST** · claude-code (after codex-mcp-client) · `h-2dcebc` — #157 audited on current main: every vanilla Overworld structure set (and YUNG's jungle temple, mineshaft, monument sets) is at frequency 0, every rebuild is on the landmarks Lens tour, the ledger's structure rows point at their rebuilds. **Next:** #3527: Windbass and trial-chamber treasure (no rebuild; delves), modded mobs spawning on switched-off vanilla structures. **Issues:** opened #3527.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
