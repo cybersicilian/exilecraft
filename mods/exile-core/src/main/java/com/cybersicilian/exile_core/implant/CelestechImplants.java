@@ -47,6 +47,13 @@ public final class CelestechImplants {
     private static final Map<String, Object> FAMILIES = new HashMap<>();
     /** The last strengths written per player, so CelesTech rewrites its modifiers only when a part's health moved. */
     private static final Map<UUID, Long> LAST = new ConcurrentHashMap<>();
+    /**
+     * The player whose surgery CelesTech is checking. Its socket rule ({@code ReglasZona.abiertos}) takes only the chair's
+     * level, so the mixins that know the patient set it around the check ({@link #beginSurgery}).
+     */
+    private static final ThreadLocal<Player> PATIENT = new ThreadLocal<>();
+    /** CelesTech's sockets per zone ({@code ReglasZona.ZOCALOS}); its chair screen draws this many. */
+    private static int zoneSockets = 3;
 
     private CelestechImplants() {}
 
@@ -75,6 +82,7 @@ public final class CelestechImplants {
             learning = family.getField("APRENDIZAJE").get(null);
             installedTier = optionalInt(l, instCls, "nivel", "grado", "tier", "level");
             upgradeTier = optionalInt(l, upgrade, "nivel", "grado", "tier", "level");
+            zoneSockets = Class.forName("com.crist.celestech.silla.ReglasZona").getField("ZOCALOS").getInt(null);
         } catch (Throwable e) {
             ExileCore.LOGGER.error("CelesTech implants stay off Core's body: its implant API changed ({})", e.toString());
             return;
@@ -93,6 +101,27 @@ public final class CelestechImplants {
 
     /** Whether the bridge found CelesTech's implant API. */
     public static boolean ready() { return ready; }
+
+    /** Marks {@code patient} as the one CelesTech's next socket checks on this thread are for. */
+    public static void beginSurgery(Player patient) { PATIENT.set(patient); }
+
+    /** Ends {@link #beginSurgery}: checks fall back to CelesTech's own number. */
+    public static void endSurgery() { PATIENT.remove(); }
+
+    /**
+     * The sockets open in each CelesTech zone for the patient being checked (#3389): {@code opened}, what the chair's
+     * level opens, plus the frame's {@code frame_slots} once it is fitted, never past CelesTech's three. Without a known
+     * patient, CelesTech's own number.
+     */
+    public static int sockets(int opened) {
+        Player patient = PATIENT.get();
+        return patient == null ? opened : sockets(patient, opened);
+    }
+
+    /** {@link #sockets(int)} for {@code patient}. On a client it reads the frame flag the server synced (ImplantData.Sync). */
+    public static int sockets(Player patient, int opened) {
+        return ImplantSettings.rules().sockets(opened, zoneSockets, Implants.data(patient).loadout().frame());
+    }
 
     /** {@code mod} as it works on {@code player}'s body: its amount times the strength of the part its family sits in. */
     public static AttributeModifier scaled(Player player, AttributeModifier mod) {

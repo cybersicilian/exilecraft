@@ -13599,3 +13599,13 @@ docs/warfare.md's table:
   - `grain`: Wheat porridge = `accdelight:pewen_porridge`; Barley/Rice `straw` = `farmersdelight:straw`, barley porridge = `farm_and_charm:barley_soup`, rice bread/porridge = `kaleidoscope_cookery:sticky_rice_cake` / `pamhc2foodextended:ricepuddingitem`; merged redundant raw grain flour/dough/barley bread back to `create:wheat_flour`, `create:dough`, and `minecraft:bread` (Rules 1, 2, 11).
   - `milk`: Standardized kept `farm_and_charm:butter`, `pamhc2foodcore:creamitem`, and `expandeddelight:cheese_wheel` across cow/goat/sheep/buffalo alongside `expandeddelight:goat_cheese_wheel` (Rules 1, 11).
   - `magic_school.blood`: Proved `wand` and `staff` from `exile_tinkers/tinkering/materials/stats/dead_kings_bone.json` (Dead King's Bone, Act 5, alongside Starheart, Act 10), leaving Act 2 shard-bath tuning on `#1123` and sentries on `#3398`.
+
+## The implant frame opens a CelesTech socket (#3389, 2026-12-15; agent default, Ian may overrule)
+
+Core ships no implants (#2969), so the frame's per-part slot held nothing. Option 1 of #3389, the agent default:
+the frame now opens one more socket in every CelesTech zone (a level-1 surgery chair works two sockets, a level-2 chair
+three), never past CelesTech's three, because the chair screen draws three and a fourth would need CelesTech's UI
+rebuilt. Its verb: **widen** (a zone takes one more implant before the chair is upgraded). At a level-3 chair the frame
+adds no socket, and its two accessory-pool slots (#2968) are what it gives. Only the socket count moves; tier gating,
+the energy core, one implant per family and neural load stay CelesTech's. The mirror stays a reader of CelesTech's
+implants; their surgery (fitting and taking out) stays at CelesTech's chair and table. See docs/implants.md.
