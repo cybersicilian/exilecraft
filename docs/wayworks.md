@@ -103,3 +103,40 @@ root=../exilecraft/mods/exile-wilderness/src/main
 ```
 
 [Normal creation and legacy saves](https://github.com/cybersicilian/exilecraft/issues/3440) and [living world acceptance](https://github.com/cybersicilian/exilecraft/issues/3445) require a guarded client and dedicated server check after an authorized build. Use seed 27 and a second seed. Check dry approaches, structure collisions, cave wetness, capital access, Sealed Gates, dimension travel, generation time and persistence after editing a block and reloading. Offline tests exercise arithmetic and templates only.
+
+## Live acceptance (#3445)
+
+`tools/worldgen/live_survey.py` boots a disposable clone of `pack-run/server` on a seed and runs a script of console commands. It waits for each reply and logs it with its time. Script directives cover timed forceloads (`!loaded`, any dimension), surfaces, the saved generator IDs, restarts, and replaying a world on another generator version (`!retype`, `!wipe`). A hung stop is dumped with `jstack` and killed. Afterwards, `tools/worldgen/world_blocks.py` reads the saved chunks without the game: columns, surfaces, headroom, namespaces and finds. `tools/worldgen/world_features.py` lists waterfalls, sheltered crossings, bank plants, arches and caves. Each launch takes the game slot. The scripts and reports from the 2026-12-15 run are in `pack-run/survey-3445/` (outside git).
+
+### 2026-12-15, dedicated server, current jars on a heavily loaded Mac (load 40 to 180)
+
+Both seeds saved `minecraft:overworld` as `exile_wilderness:wayworks_living`. The Nether and End saved as `minecraft:noise` with the vanilla settings.
+
+| | Seed 27 | Seed 314 |
+| --- | --- | --- |
+| Market | `wayworks/forge` at (-848, 656), bounds x -872..-809, z 632..695 | (-864, 656) |
+| Capitals (after #3449's fixes) | Settler (-1728, -944) with 48 townspeople; Starwatch (1408, 3680) with 43; Adherent (768, -2640) with 45; Hollowed (5760, -2624) | Settler (1600, -1904), Starwatch (2784, -3120), Hollowed (3216, 6048), Adherent (1872, -2096) |
+| Native village | Steading (-224, 480), with Lootr chests, campsite barrels and Exile finds | Steading (320, 144) |
+| Sealed Gate | (-5424, -3008) | (6288, -1200) |
+| Waterfalls from the surface | (-1008, 59, 564), (636, 88, -1020), (672, 87, -988) | |
+| Bank plants | lily pads round (-961, 63, 665) and (-223, 63, 520); oxeye daisy (801, 142, 29) | |
+| Arch or overhang candidates | (-984, 90, 976), 10 rock over 4 air; (-888, 69, 1008), 25 over 9 | |
+| Caves (Karst and native) | (834, 77, 2), 21 air 126 under the surface; (148, 115, -160) | |
+| Sheltered stream crossing | none in 2,333 full chunks ([#3543](https://github.com/cybersicilian/exilecraft/issues/3543)) | |
+
+Generation cost (`!loaded`, with Chunky pre-generating the Foundry's 1,728-block circle at about 20 to 30 chunks a second alongside):
+
+| Area | Seed 27 | Seed 314 |
+| --- | --- | --- |
+| Overworld 256 x 256 at the origin | 146 to 177 s | 146 s |
+| Overworld 128 x 128 at x 768..895 (Karst) | 53 to 75 s | 46 s |
+| Market quarter, 192 x 192 | 147 to 156 s | |
+| Nether 128 x 128 at x 192..319 | 39 to 45 s | 47 s |
+| End shelf 64 x 64 at x 1120..1183 | 14 to 15 s | 15 s |
+
+What the saved blocks show:
+- **Realms.** The End shelf beyond radius 1088 matches `RealmTerrain` in 99.9% of 12,595 cells on seed 27 and 99.7% on seed 314. The Nether vaults beyond radius 128 match in 99.3% of 37,959 cells on seed 27. On seed 314 the match is 95.6%; the rest is fungi, vines and Ice and Fire stone growing in the open vaults. The pack's upper Nether (128 to 140) and mantle seam are untouched. The End arena keeps all ten obsidian spikes (96 to 127 high). The coral at the End's edge is Nullscape's Shadowlands surface.
+- **Market.** The streets are walkable, with at least 3 blocks of headroom, and meet the ground within 0 to 3 blocks at the edges. It has 6 beds and 41 door blocks, plus Chipped, Handcrafted, Lili's Pottery and Exile Core blocks, and no loot containers. A loess pillar had buried its north street ([#3446](https://github.com/cybersicilian/exilecraft/issues/3446)); landforms now keep off surface structures.
+- **Persistence.** A block set before a save and restart was still there after it, on both seeds. Ground generated after the reload meets the old ground with a mean step of 0.70 blocks, against 0.92 to 1.36 on interior lines.
+- **Ores.** In the 256 x 256 area at the seed 27 origin, coal, copper, iron, cassiterite, zinc, lead, nickel, silver, titanium, spodumene and redstone all generate.
+- **Shutdown.** After a world has been reopened and areas forceloaded, `stop` can hang after saving, with the server thread in `ChunkMap.processUnloads` ([#3092](https://github.com/cybersicilian/exilecraft/issues/3092)).
