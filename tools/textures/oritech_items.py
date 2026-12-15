@@ -88,6 +88,7 @@ ITEMS: dict[str, tuple[str, str]] = {
     **{f"{m}_gem": ("gem", m) for m in ("gold", "iron", "platinum", "uranium")},
     **{f"{m}_ingot": ("ingot", m) for m in ("biosteel", "duratium", "electrum", "platinum")},
     "prometheum_ingot": ("ingot", "prometheum"),
+    "prometheum_nugget": ("nugget", "prometheum"),
     **{f"{m}_nugget": ("nugget", m) for m in ("nickel", "platinum")},
     **{f"raw_{m}": ("raw", m) for m in ("nickel", "platinum", "silicon", "uranium")},
     "plutonium_pellet": ("pellet", "plutonium"), "uranium_pellet": ("pellet", "uranium"),

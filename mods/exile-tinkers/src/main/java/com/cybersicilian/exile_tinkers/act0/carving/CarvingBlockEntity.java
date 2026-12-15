@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
@@ -50,7 +51,7 @@ import org.jetbrains.annotations.Nullable;
  * crossed. A fresh hit after a pause starts a new stroke.
  */
 @KeepsState.Exempt("A worksite: a stick or bone laid down to carve; breaking it untouched returns the stock.")
-public class CarvingBlockEntity extends BlockEntity {
+public class CarvingBlockEntity extends BlockEntity implements ScenePose {
     /** Ticks between two hits of one held stroke (vanilla repeats a held use every 4). */
     static final int STROKE_GAP = 6;
     /** Construction XP for a finished part (five times for the first of each kind, Core's "first" rule). */
@@ -111,6 +112,22 @@ public class CarvingBlockEntity extends BlockEntity {
         display = row.display();
         medium = row.medium();
         choose(patterns.getFirst());
+        return true;
+    }
+
+    /**
+     * Ponder (#2544): stock laid as a sneak-use lays it, then a knife's beat shows the blank trimmed to its rough
+     * outline, as the strokes along the grain leave it.
+     */
+    @Override
+    public boolean pose(ItemStack used) {
+        if (source.isEmpty()) {
+            return KnapTable.stoneFor(used).filter(s -> s.medium().carved()).map(s -> lay(used, s)).orElse(false);
+        }
+        if (!used.is(Act0.CARVING_KNIVES)) {
+            return false;
+        }
+        work = new CarveGrid.Work(work.piece(), work.piece().grow(CarveGrid.MARGIN), work.rough(), false, work.grain());
         return true;
     }
 

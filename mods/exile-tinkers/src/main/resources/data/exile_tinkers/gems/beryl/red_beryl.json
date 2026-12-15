@@ -29,6 +29,18 @@
         "flawless": 0.24,
         "perfect": 0.3
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_hook.stamina_on_kill",
+      "operation": "add_value",
+      "values": {
+        "flawed": 3,
+        "normal": 4,
+        "flawless": 5,
+        "perfect": 6
+      }
     }
   ]
 }

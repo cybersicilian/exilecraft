@@ -1,8 +1,8 @@
 """Checklist lines for the tree (guide: docs/progression/advancements.md § What the player sees).
 
-Better Advancements lists an unearned node's criteria under its description, `+ done` in green and `x to do` in red
-(`criteriaDetail = "All"` in pack/config/betteradvancements-client.toml), when the node has two or more requirements.
-Each line is the lang key Better Advancements asks for, betteradvancements.criterion.<advancement id>.<criterion name>,
+The Ledger's Advancements page lists a picked node's criteria as a checklist when the node has two or more
+requirements (ledger/client/AdvancementsPage). Each line is the lang key betteradvancements.criterion.<advancement
+id>.<criterion name> (the prefix Better Advancements read, kept so no save's lang moves),
 which gen.py writes beside the node's title. A source criterion's `say` is its line; without one, a line is made from
 its kind and match (a stopgap, never as plain as a written one). Every trade tab, and every act tab up to
 LABELLED_THROUGH_ACT (all of them since #1895), must `say` every criterion and keep its descriptions short.

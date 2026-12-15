@@ -1,10 +1,9 @@
 package com.cybersicilian.exile_frontier.boss.dreadlich;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -108,7 +107,7 @@ public class ColdSkull extends BossShot {
     private void gutter(ServerLevel level) {
         level.sendParticles(DreadLichRig.fx(DreadLichRig.P_FIRE), getX(), getY() + 0.2, getZ(), 10, 0.15, 0.15, 0.15, 0.03);
         level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), getX(), getY() + 0.2, getZ(), 6, 0.1, 0.1, 0.1, 0.05);
-        level.playSound(null, getX(), getY(), getZ(), SoundEvents.SKELETON_HURT, SoundSource.HOSTILE, 1.2F, 1.6F);
+        BossSound.play(level, position(), "entity.dread_lich.skull_break", 1.2F, 1.0F);
         discard();
     }
 }

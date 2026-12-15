@@ -73,6 +73,30 @@ class HouseTest {
     }
 
     @Test
+    void aStoreyThroughALadderHoleJoinsTheHouse() {
+        Block b = new Block();
+        b.carve(1, 1, 1, 5, 3, 5);
+        b.carve(1, 5, 1, 5, 7, 5);
+        b.carve(5, 4, 5, 5, 4, 5); // a ladder hole in the corner of the floor between them
+        HouseScan.House h = HouseScan.scan(b, new Pos(2, 1, 2), RoomScan.DEFAULT_MAX_VOLUME);
+        assertTrue(h.valid());
+        assertEquals(2, h.rooms().size(), "each storey is a room of its own");
+        assertEquals(75, h.rooms().get(0).volume());
+        assertEquals(75, h.rooms().get(1).volume());
+        assertTrue(h.frontDoors().isEmpty(), "a hole between storeys is no front door");
+    }
+
+    @Test
+    void aBackRoomOpenToTheSkyIsOutdoors() {
+        Block b = twoRooms();
+        b.carve(8, 4, 4, 8, 20, 4); // the second room's chimney: no door closes it, so that room is outdoors
+        HouseScan.House h = HouseScan.scan(b, new Pos(2, 1, 2), RoomScan.DEFAULT_MAX_VOLUME);
+        assertTrue(h.valid());
+        assertEquals(1, h.rooms().size());
+        assertTrue(h.frontDoors().stream().anyMatch(p -> p.x() == 6), "the door to it is a front door now");
+    }
+
+    @Test
     void planHasOneCellPerColumn() {
         HouseScan.House h = HouseScan.scan(twoRooms(), new Pos(2, 1, 2), RoomScan.DEFAULT_MAX_VOLUME);
         int[] plan = HouseScan.plan(h.rooms().get(0), 1, 1);

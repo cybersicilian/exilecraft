@@ -41,10 +41,26 @@
       "name": "Runner",
       "nodes": [
         {
+          "id": "false_bottom",
+          "name": "False Bottom",
+          "text": "fit a second floor in a barrel or crate that holds one stack unseen",
+          "level": 5,
+          "needs": "planks",
+          "how": "Use planks on a barrel or crate."
+        },
+        {
+          "id": "lantern_code",
+          "name": "Lantern Code",
+          "text": "flash a lantern to tell a waiting partner it is safe",
+          "level": 10,
+          "needs": "a lantern",
+          "how": "Crouch and use a lantern."
+        },
+        {
           "id": "nothing_to_see",
           "name": "Nothing to See",
           "text": "a search of you misses each banned stack about one time in three",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: when a guard or a toll post searches you, each banned stack has a 35% chance to be missed."
         },

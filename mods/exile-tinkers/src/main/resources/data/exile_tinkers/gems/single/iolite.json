@@ -32,6 +32,20 @@
         "flawless": 0.8,
         "perfect": 1
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.navigation.distance_found_places",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.04,
+        "chipped": 0.07,
+        "flawed": 0.1,
+        "normal": 0.13,
+        "flawless": 0.16,
+        "perfect": 0.2
+      }
     }
   ]
 }

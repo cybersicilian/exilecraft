@@ -2,6 +2,10 @@
   "entity": "legendary_monsters:fractured",
   "kind": "monster",
   "act": 7,
+  "acts": [
+    7,
+    9
+  ],
   "level": 550,
   "habitat": [
     "legendary_monsters:collapsed_kingdom"

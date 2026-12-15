@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/pack_chest_g1",
+  "textures": {
+    "side": "exile_core:block/crate/windspar_side",
+    "top": "exile_core:block/crate/windspar_top",
+    "boards": "exile_core:block/store/windspar_boards"
+  }
+}

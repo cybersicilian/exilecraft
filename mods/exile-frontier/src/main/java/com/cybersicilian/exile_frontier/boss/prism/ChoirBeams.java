@@ -45,6 +45,8 @@ final class ChoirBeams {
         final int group;
         int age;
         boolean returned, ended;
+        /** Hollow: a player stood within {@link PrismChoirSong#CAMP} blocks of its mirror when its tell began. */
+        boolean camped;
         Vec3 aim;
         final Set<UUID> struck = new HashSet<>();
 
@@ -80,6 +82,11 @@ final class ChoirBeams {
 
     boolean any() {
         return !beams.isEmpty();
+    }
+
+    /** Every beam told or held now. */
+    List<Beam> all() {
+        return List.copyOf(beams);
     }
 
     boolean singing(int bell) {

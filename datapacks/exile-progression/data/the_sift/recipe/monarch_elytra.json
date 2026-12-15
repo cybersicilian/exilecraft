@@ -8,7 +8,7 @@
   ],
   "key": {
     "M": {"item": "the_sift:monarch_membrane"},
-    "E": {"item": "minecraft:elytra"}
+    "E": {"item": "exile_tinkers:wing_membrane"}
   },
   "result": {"id": "the_sift:monarch_elytra", "count": 1},
   "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "the_sift"}]

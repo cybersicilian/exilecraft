@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "fish_weir",
+  "biomes": "#exile_wilderness:has_structure/fish_weir",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

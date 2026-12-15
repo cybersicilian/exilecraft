@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/chemists_bench_wood", "ware": "exile_core:block/chemists_bench_ware"},
+  "elements": [
+    {"from": [10, 14, 10], "to": [14, 17, 14], "faces": {"north": {"uv": [6, 0, 10, 3], "texture": "#ware"}, "south": {"uv": [6, 0, 10, 3], "texture": "#ware"}, "west": {"uv": [6, 0, 10, 3], "texture": "#ware"}, "east": {"uv": [6, 0, 10, 3], "texture": "#ware"}, "up": {"uv": [6, 3, 10, 7], "texture": "#ware"}}},
+    {"from": [11, 17, 11], "to": [13, 19, 13], "faces": {"north": {"uv": [10, 0, 12, 2], "texture": "#ware"}, "south": {"uv": [10, 0, 12, 2], "texture": "#ware"}, "west": {"uv": [10, 0, 12, 2], "texture": "#ware"}, "east": {"uv": [10, 0, 12, 2], "texture": "#ware"}, "up": {"uv": [10, 2, 12, 4], "texture": "#ware"}}}
+  ]
+}

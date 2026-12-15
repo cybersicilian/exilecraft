@@ -40,10 +40,26 @@
       "name": "Extra Credit",
       "nodes": [
         {
+          "id": "gold_star",
+          "name": "Gold Star",
+          "text": "stick a star on a thing you made with a skill at 99",
+          "level": 5,
+          "needs": "a gold nugget",
+          "how": "Use a gold nugget on something you made."
+        },
+        {
+          "id": "hand_up",
+          "name": "Hand Up",
+          "text": "raise a hand and whoever is teaching nearby turns to you first",
+          "level": 10,
+          "needs": "",
+          "how": "Use the wave key near a teacher."
+        },
+        {
           "id": "humblebrag",
           "name": "Humblebrag",
           "text": "townsfolk who see you work a skill at 99 like you more",
-          "level": 5,
+          "level": 15,
           "needs": "a skill at 99",
           "how": "Works by itself: townsfolk who see you work a skill at 99 like you more."
         },

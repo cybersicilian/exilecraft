@@ -1,0 +1,515 @@
+{
+ "_note": "The shard bath (#1123, docs/progression/chemistry-early.md § 3.1; chemistry/ShardBath): a Starglass (Act 1) or Shardglass (Act 2) shard soaked in the leaching tub with vinegar and a pinch of one element's salt (#exile_core:shard_bath/<element>). result.dope stamps the shard with exile_core:doped, its element (the chart's symbol) and the school it tunes a focus to: calcium evocation, copper lightning, silver ice, potassium nature, sodium holy, sulfur fire, iron blood, mercury eldritch. The soak pays Chemistry (xp); cutting the crystal pays Arcana (act_xp exile_core:shard_cut). A dope for a school that is not open yet takes; the crystal can't be knapped before the school's act.",
+ "exile_core:lab/shard_bath/starglass_evocation": {
+  "result": {
+   "item": "exile_core:starglass_shard",
+   "count": 1,
+   "dope": {
+    "element": "ca",
+    "school": "evocation"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:starglass_shard"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/calcium"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/shardglass_evocation": {
+  "result": {
+   "item": "exile_frontier:shardglass",
+   "count": 1,
+   "dope": {
+    "element": "ca",
+    "school": "evocation"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_frontier:shardglass"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/calcium"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/starglass_lightning": {
+  "result": {
+   "item": "exile_core:starglass_shard",
+   "count": 1,
+   "dope": {
+    "element": "cu",
+    "school": "lightning"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:starglass_shard"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/copper"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/shardglass_lightning": {
+  "result": {
+   "item": "exile_frontier:shardglass",
+   "count": 1,
+   "dope": {
+    "element": "cu",
+    "school": "lightning"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_frontier:shardglass"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/copper"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/starglass_ice": {
+  "result": {
+   "item": "exile_core:starglass_shard",
+   "count": 1,
+   "dope": {
+    "element": "ag",
+    "school": "ice"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:starglass_shard"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/silver"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/shardglass_ice": {
+  "result": {
+   "item": "exile_frontier:shardglass",
+   "count": 1,
+   "dope": {
+    "element": "ag",
+    "school": "ice"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_frontier:shardglass"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/silver"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/starglass_nature": {
+  "result": {
+   "item": "exile_core:starglass_shard",
+   "count": 1,
+   "dope": {
+    "element": "k",
+    "school": "nature"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:starglass_shard"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/potassium"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/shardglass_nature": {
+  "result": {
+   "item": "exile_frontier:shardglass",
+   "count": 1,
+   "dope": {
+    "element": "k",
+    "school": "nature"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_frontier:shardglass"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/potassium"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/starglass_holy": {
+  "result": {
+   "item": "exile_core:starglass_shard",
+   "count": 1,
+   "dope": {
+    "element": "na",
+    "school": "holy"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:starglass_shard"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/sodium"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/shardglass_holy": {
+  "result": {
+   "item": "exile_frontier:shardglass",
+   "count": 1,
+   "dope": {
+    "element": "na",
+    "school": "holy"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_frontier:shardglass"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/sodium"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/starglass_fire": {
+  "result": {
+   "item": "exile_core:starglass_shard",
+   "count": 1,
+   "dope": {
+    "element": "s",
+    "school": "fire"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:starglass_shard"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/sulfur"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/shardglass_fire": {
+  "result": {
+   "item": "exile_frontier:shardglass",
+   "count": 1,
+   "dope": {
+    "element": "s",
+    "school": "fire"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_frontier:shardglass"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/sulfur"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/starglass_blood": {
+  "result": {
+   "item": "exile_core:starglass_shard",
+   "count": 1,
+   "dope": {
+    "element": "fe",
+    "school": "blood"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:starglass_shard"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/iron"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/shardglass_blood": {
+  "result": {
+   "item": "exile_frontier:shardglass",
+   "count": 1,
+   "dope": {
+    "element": "fe",
+    "school": "blood"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_frontier:shardglass"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/iron"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/starglass_eldritch": {
+  "result": {
+   "item": "exile_core:starglass_shard",
+   "count": 1,
+   "dope": {
+    "element": "hg",
+    "school": "eldritch"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:starglass_shard"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/mercury"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ },
+ "exile_core:lab/shard_bath/shardglass_eldritch": {
+  "result": {
+   "item": "exile_frontier:shardglass",
+   "count": 1,
+   "dope": {
+    "element": "hg",
+    "school": "eldritch"
+   }
+  },
+  "ingredients": [
+   {
+    "item": "exile_frontier:shardglass"
+   },
+   {
+    "tag": "exile_core:vinegar"
+   },
+   {
+    "tag": "exile_core:shard_bath/mercury"
+   }
+  ],
+  "needs": [
+   "tub"
+  ],
+  "ring": 3,
+  "seconds": 20,
+  "calories": 10,
+  "first_xp": 30,
+  "perks": {
+   "chemistry.quick_leach": "half_time"
+  },
+  "xp": 4
+ }
+}

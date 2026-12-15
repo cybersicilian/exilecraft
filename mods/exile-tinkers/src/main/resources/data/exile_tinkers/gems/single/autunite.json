@@ -64,6 +64,20 @@
           "cooldown": 100
         }
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_level.afterglow",
+      "operation": "add_value",
+      "values": {
+        "cracked": 1,
+        "chipped": 2,
+        "flawed": 3,
+        "normal": 4,
+        "flawless": 4,
+        "perfect": 5
+      }
     }
   ]
 }

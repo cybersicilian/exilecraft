@@ -1,0 +1,13 @@
+{
+  "__comment": "The formed grain silo 7's grain: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/thatch", "t0": "exile_core:formed/hearth/thatch"},
+  "elements": [
+    {"from": [-0.1426, -9.1424, 25.0738], "to": [2.4287, -2.2854, 25.3481], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "down": {"uv": [5.0, 0, 11.0, 0.64], "texture": "#t0"}}},
+    {"from": [-0.1426, -2.2854, 25.0738], "to": [2.4287, 4.5715, 25.3481], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [-0.1426, 4.5715, 25.0738], "to": [2.4287, 11.4285, 25.3481], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [-0.1426, 11.4285, 25.0738], "to": [2.4287, 18.2854, 25.3481], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}}},
+    {"from": [-0.1426, 18.2854, 25.0738], "to": [2.4287, 25.1424, 25.3481], "faces": {"north": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "south": {"uv": [5.0, 0, 11.0, 16], "texture": "#t0"}, "west": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "east": {"uv": [0, 0, 0.64, 16], "texture": "#t0"}, "up": {"uv": [5.0, 0, 11.0, 0.64], "texture": "#t0"}}}
+  ]
+}

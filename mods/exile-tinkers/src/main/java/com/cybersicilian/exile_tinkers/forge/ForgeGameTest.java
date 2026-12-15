@@ -136,8 +136,14 @@ public final class ForgeGameTest {
         }
         WorkpieceBlockEntity coldIron = lay(helper, new BlockPos(3, 1, 1), Forge.IRON_ANVIL.get().defaultBlockState(),
                 new ItemStack(Items.IRON_INGOT, 2), now);
-        // The first blow chalks the first part (a pick head, its lump at (9, 3)) and lands on the lump, cold.
-        WorkpieceBlockEntity.Strike cold = coldIron.blow(smith, 9, 3, now + 10);
+        // The first blow below working heat is knocked back with the heat mark and chalks nothing (#2677); the next
+        // chalks the first part (a pick head, its lump at (9, 3)) and lands on the lump, cold.
+        WorkpieceBlockEntity.Strike warned = coldIron.blow(smith, 9, 3, now + 10);
+        if (warned != WorkpieceBlockEntity.Strike.NONE || coldIron.piece().has(Forge.WORK.get())) {
+            helper.fail("the first cold blow should be knocked back: " + warned + " " + coldIron.piece().get(Forge.WORK.get()));
+            return;
+        }
+        WorkpieceBlockEntity.Strike cold = coldIron.blow(smith, 9, 3, now + 10 + WorkpieceBlockEntity.STRIKE_TICKS);
         Work struck = coldIron.piece().get(Forge.WORK.get());
         if (cold != WorkpieceBlockEntity.Strike.STRUCK || struck == null || !struck.draw().cracked().has(9, 3)) {
             helper.fail("cold iron should crack where it is struck: " + cold + " " + struck);

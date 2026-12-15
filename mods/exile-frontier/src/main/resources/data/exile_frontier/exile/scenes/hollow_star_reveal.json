@@ -1,0 +1,21 @@
+{
+  "_doc": "R reveal of the Hollow Star (docs/score-and-scenes.md, moment 23; docs/bosses/20-hollow-star.md § Animations, wake), on B20's clock: 140 bpm, 16 beats (about 137 ticks). Anchored at it, z toward the players; it is 24 blocks across, so the camera stands far back and low and the shot is of scale. Its wake clip (90 ticks) runs under beats 0 to 10.5: three of its faces seat home on beats 2, 4 and 6, the heart beats once on bar 3's downbeat, where its name stamps, and the shell turns on beat 12; the camera drifts a little to its left and never comes near; a hard cut on beat 16, where the fight starts. No short form: it wakes once in a world. Written from the plan and the rig's numbers, not yet seen in a dev world: tune the keys with /exile scene play.",
+  "clock": "beats", "bpm": 140,
+  "length": 16,
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
+  "track": [
+    {"t": 0, "pos": [6, 1.0, 58], "look": [0, 12, 0], "fov": 1.05},
+    {"t": 6, "pos": [0, 2.0, 52], "look": [0, 12, 0], "fov": 1.0},
+    {"t": 12, "pos": [-10, 4.0, 44], "look": [0, 12.5, 0], "fov": 0.95},
+    {"t": 15.8, "pos": [-11, 4.5, 43], "look": [0, 12.5, 0], "fov": 0.93},
+    {"t": 16, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 2, "sound": "exile_frontier:boss.hollow_star.latch", "source": "hostile", "volume": 2.0, "pitch": 0.8},
+    {"t": 4, "sound": "exile_frontier:boss.hollow_star.latch", "source": "hostile", "volume": 2.0, "pitch": 0.85},
+    {"t": 6, "sound": "exile_frontier:boss.hollow_star.latch", "source": "hostile", "volume": 2.0, "pitch": 0.9},
+    {"t": 8, "sound": "minecraft:entity.warden.heartbeat", "source": "hostile", "volume": 2.0, "pitch": 0.5},
+    {"t": 8, "card": "entity.exile_frontier.hollow_star", "under": "entity.exile_frontier.hollow_star.epithet", "length": 6},
+    {"t": 12, "sound": "exile_frontier:boss.hollow_star.turn", "source": "hostile", "volume": 1.8, "pitch": 0.8}
+  ]
+}

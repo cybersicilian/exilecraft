@@ -116,7 +116,12 @@ public final class VariantGameTest {
         });
     }
 
-    /** A Dissonant splitter dies into two of its rule's kind. */
+    /**
+     * A Dissonant splitter dies into two of its rule's kind. The two are counted in the tick of the death: they are
+     * ordinary monsters, not held as {@code helper.spawn}'s are, so a mock player another test left more than 128
+     * blocks off (never logged out, and {@code Mob.checkDespawn} asks for the nearest player in the whole level) has
+     * them despawn on their first tick, which is what the old count two ticks later read as "got 0".
+     */
     @GameTest(template = "empty")
     public static void aSplitterDiesIntoTwo(GameTestHelper helper) {
         Arena.whenLoaded(helper, LO, HI, () -> {
@@ -126,11 +131,21 @@ public final class VariantGameTest {
             Zombie z = still(helper, at);
             MobTraits.apply(z, with(rule("dissonant"), "minecraft:silverfish", ""), List.of(Variants.Trait.SPLIT));
             z.kill();
-            helper.runAfterDelay(2, () -> {
-                int split = helper.getLevel().getEntitiesOfClass(Silverfish.class, box).size() - before;
-                if (split != 2) helper.fail("a splitter should die into two, got " + split);
-                else helper.succeed();
-            });
+            List<Silverfish> born = helper.getLevel().getEntitiesOfClass(Silverfish.class, box);
+            int split = born.size() - before;
+            if (split != 2) {
+                net.minecraft.world.entity.player.Player near = helper.getLevel().getNearestPlayer(z, -1.0);
+                helper.fail("a splitter should die into two, got " + split + " in the tick of its death (" + before
+                        + " silverfish there before; the splitter dead " + z.isDeadOrDying() + ", health " + z.getHealth()
+                        + ", removed " + z.isRemoved() + ", its traits " + MobTraits.traits(z) + ", its tag "
+                        + z.getPersistentData().getCompound(MobTraits.TAG) + ", difficulty " + helper.getLevel().getDifficulty()
+                        + ", nearest player " + (near == null ? "none" : (int) near.distanceTo(z) + " blocks off") + ")");
+                return;
+            }
+            for (Silverfish s : born) {
+                if (!s.isAlive()) helper.fail("a split child should be born alive: " + s);
+            }
+            helper.succeed();
         });
     }
 
@@ -184,28 +199,36 @@ public final class VariantGameTest {
         });
     }
 
-    /** Act-keyed affix table gates tricks by act, syncs the overhead icon, and drives shielding/hushed/burning (#3373). */
+    /** Act-keyed affix table gates tricks by act, syncs the overhead icon, and drives shielding/hushed/burning/rallying (#3373, #3425). */
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void actKeyedAffixTableOpensAndIconsWork(GameTestHelper helper) {
         Arena.whenLoaded(helper, LO, HI, () -> {
             VariantRules.Rule apothic = rule("apothic");
             helper.assertTrue(apothic.traitsForAct(1).contains(Variants.Trait.BURNING), "Act 1 opens burning");
+            helper.assertTrue(apothic.traitsForAct(1).contains(Variants.Trait.VENOMOUS), "Act 1 opens venomous");
             helper.assertFalse(apothic.traitsForAct(1).contains(Variants.Trait.CHARGED), "Act 1 excludes charged");
+            helper.assertFalse(apothic.traitsForAct(1).contains(Variants.Trait.BULWARK), "Act 1 excludes bulwark");
             helper.assertTrue(apothic.traitsForAct(3).contains(Variants.Trait.CHARGED), "Act 3 opens charged");
+            helper.assertTrue(apothic.traitsForAct(4).contains(Variants.Trait.BULWARK), "Act 4 opens bulwark");
             helper.assertTrue(apothic.traitsForAct(5).contains(Variants.Trait.SHIELDING), "Act 5 opens shielding");
+            helper.assertTrue(apothic.traitsForAct(5).contains(Variants.Trait.RALLYING), "Act 5 opens rallying");
             helper.assertTrue(apothic.traitsForAct(6).contains(Variants.Trait.HUSHED), "Act 6 opens hushed");
+            helper.assertFalse(apothic.traitsForAct(6).contains(Variants.Trait.SIPHONING), "Act 6 excludes siphoning");
+            helper.assertTrue(apothic.traitsForAct(7).contains(Variants.Trait.SIPHONING), "Act 7 opens siphoning");
+            helper.assertFalse(apothic.traitsForAct(7).contains(Variants.Trait.DISPLACING), "Act 7 excludes displacing");
             helper.assertTrue(apothic.traitsForAct(8).contains(Variants.Trait.FRENZY), "Act 8 opens frenzy");
+            helper.assertTrue(apothic.traitsForAct(8).contains(Variants.Trait.DISPLACING), "Act 8 opens displacing");
 
             Zombie shielder = still(helper, new BlockPos(1, 2, 1));
             Zombie packmate = still(helper, new BlockPos(3, 2, 1));
-            MobTraits.apply(shielder, apothic, List.of(Variants.Trait.SHIELDING));
+            MobTraits.apply(shielder, apothic, List.of(Variants.Trait.SHIELDING, Variants.Trait.RALLYING));
             MobTraits.apply(packmate, apothic, List.of(Variants.Trait.HUSHED));
             helper.assertTrue(MobTraits.iconTrait(shielder).equals(Optional.of(Variants.Trait.SHIELDING)),
                     "synced overhead icon reflects primary affix");
             helper.assertTrue(packmate.isSilent(), "hushed mobs are silent");
             helper.succeedWhen(() -> {
-                if (!packmate.hasEffect(MobEffects.DAMAGE_RESISTANCE)) {
-                    throw new GameTestAssertException("shielding has not warded its packmate yet");
+                if (!packmate.hasEffect(MobEffects.DAMAGE_RESISTANCE) || !packmate.hasEffect(MobEffects.DAMAGE_BOOST)) {
+                    throw new GameTestAssertException("shielding/rallying has not buffed its packmate yet");
                 }
                 shielder.discard();
                 packmate.discard();

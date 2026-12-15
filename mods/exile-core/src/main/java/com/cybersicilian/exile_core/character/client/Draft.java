@@ -220,7 +220,11 @@ final class Draft {
         return lastRoll;
     }
 
-    /** A whole sleeper at random: species, class (and its clothes), background, traits within the budget, look and name. */
+    /**
+     * A whole sleeper at random: species, class (and its clothes), background, look and name, and every trait slot
+     * filled: a flaw in each flaw slot, then a boon in each boon slot the points pay for, the species' own points
+     * (the Adami's extra one) included, so no slot is left to pick.
+     */
     void rollAll() {
         if (!view.species().isEmpty()) species = view.species().get(rng.nextInt(view.species().size()));
         if (!view.backgrounds().isEmpty()) background = view.backgrounds().get(rng.nextInt(view.backgrounds().size()));
@@ -230,7 +234,7 @@ final class Draft {
         List<Line> flawPool = new ArrayList<>(view.flaws());
         flawPool.removeIf(f -> !open(f.id()));
         Collections.shuffle(flawPool, rng);
-        int flawCount = rng.nextInt(Math.min(view.maxFlaws(), flawPool.size()) + 1);
+        int flawCount = Math.min(view.maxFlaws(), flawPool.size());
         for (int i = 0; i < flawCount; i++) flaws.add(flawPool.get(i).id());
         List<Line> boonPool = new ArrayList<>(view.feats());
         boonPool.removeIf(f -> background != null && f.id().equals(background.boon()));

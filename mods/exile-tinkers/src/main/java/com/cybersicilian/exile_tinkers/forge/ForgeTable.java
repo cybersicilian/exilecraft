@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.forging.Profile;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
@@ -44,8 +45,9 @@ import org.jetbrains.annotations.Nullable;
  *       hardens in).</li>
  *   <li>{@code parts/<name>.json}: the part wheel. {@code result} (a Tinkers part), {@code ingots} (how many go in),
  *       {@code pattern} (the part's sprite, 16 rows of {@code #} and {@code .}, drawn out on the anvil pixel for
- *       pixel), {@code root} ({@code [x, y]}, where the lump is laid: a blade's tang, a head's eye) and
- *       {@code order}.</li>
+ *       pixel), {@code root} ({@code [x, y]}, where the lump is laid: a blade's tang, a head's eye),
+ *       {@code order}, and optionally {@code profile} ({@link Profile}, #2912): the row is the same part drawn out
+ *       to another outline, its {@code pattern} that outline. A row with none is the straight part.</li>
  *   <li>{@code heat_sources.json}: {@code sources}, each a {@code block} (id or {@code #tag}), optional {@code state}
  *       ({@code {"lit": "true"}}) and the {@code heat} rung it gives ({@link HeatLevel}).</li>
  *   <li>{@code anvils.json}: {@code anvils}, each {@code blocks} (id or {@code #tag}), its {@code tier} and the best
@@ -68,7 +70,7 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
 
     /** A part the anvil makes: its sprite's pixels ({@code pattern}), drawn out from the lump laid at {@code root}. */
     public record Part(ResourceLocation id, Item result, int ingots, PixelMask pattern, int rootX, int rootY,
-                       int order) {
+                       int order, Profile profile) {
         public boolean makes(Metal metal) {
             return TinkersParts.canMake(result, metal.material());
         }
@@ -206,8 +208,11 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
             throw new IllegalArgumentException("part " + id + " has an empty pattern");
         }
         JsonArray root = json.getAsJsonArray("root");
+        Profile profile = json.has("profile") ? Profile.byId(json.get("profile").getAsString())
+                .orElseThrow(() -> new IllegalArgumentException("part " + id + " names an unknown profile")) : Profile.STRAIGHT;
         return Optional.of(new Part(id, result.get(), Math.max(1, json.get("ingots").getAsInt()), pattern,
-                root.get(0).getAsInt(), root.get(1).getAsInt(), json.has("order") ? json.get("order").getAsInt() : 100));
+                root.get(0).getAsInt(), root.get(1).getAsInt(), json.has("order") ? json.get("order").getAsInt() : 100,
+                profile));
     }
 
     private static Quench quench(ResourceLocation id, JsonObject json) {
@@ -268,6 +273,11 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
     /** The parts a metal can be forged into, in wheel order. */
     public static List<Part> partsFor(Metal metal) {
         return parts.stream().filter(p -> p.makes(metal)).toList();
+    }
+
+    /** The straight parts a metal can be forged into, in wheel order: what a hub or a cast picks from (#2912). */
+    public static List<Part> plainPartsFor(Metal metal) {
+        return parts.stream().filter(p -> !p.profile().leans() && p.makes(metal)).toList();
     }
 
     public static Optional<Part> part(ResourceLocation id) {

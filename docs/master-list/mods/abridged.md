@@ -38,5 +38,5 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `loot:abridged:chests/pillager_bridge` Pillager bridge chest | loot | 1 | Pillager-held canyon bridges |  | datapack; rewritten by tools/progression/rewrite_loot.py: crossbow and trim template to act-1 ingots, emeralds to copper coins, book unenchanted (#596) | Drops only as stated (datapack), not before Act 1. |
+| `loot:abridged:chests/pillager_bridge` Pillager bridge chest | loot | 1 | Pillager-held canyon bridges |  | datapack; rewritten by tools/progression/rewrite_loot.py: crossbow and trim template to act-1 ingots, emeralds to beads by worth, book unenchanted (#596) | Drops only as stated (datapack), not before Act 1. |
 | `loot:abridged:chests/badlands_mining` Badlands mining bridge chest | loot | 3 | Badlands canyons, Frontier ring |  | datapack; rewritten by tools/progression/rewrite_loot.py: iron pickaxe and trim template to act-3 materials, book unenchanted (#596) | Drops only as stated (datapack), not before Act 3. |

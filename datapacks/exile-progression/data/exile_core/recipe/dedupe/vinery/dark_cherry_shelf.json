@@ -1,0 +1,28 @@
+{
+  "_comment": "#2231: replaces vinery:dark_cherry_shelf (a generator writes it), which took the same items as another mod's recipe. Now slabs above and below (a cabinet shelf): cherry slabs over iron-nugget legs stay Candlelight's cherry shelf.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vinery"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "group": "shelf",
+  "pattern": [
+    "###",
+    "_ _",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:cherry_slab"
+    },
+    "_": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "vinery:dark_cherry_shelf"
+  }
+}

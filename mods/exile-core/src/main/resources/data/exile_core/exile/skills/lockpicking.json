@@ -47,10 +47,26 @@
       "name": "Light Fingers",
       "nodes": [
         {
+          "id": "listen_at_the_door",
+          "name": "Listen at the Door",
+          "text": "put your ear to a door and hear what moves behind it",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch against a closed door."
+        },
+        {
+          "id": "rake",
+          "name": "Rake",
+          "text": "rake a plain wooden lock open in one pass, and loudly",
+          "level": 10,
+          "needs": "a pick",
+          "how": "Crouch and use a pick on a plain wooden lock."
+        },
+        {
           "id": "quiet_pick",
           "name": "Quiet Pick",
           "text": "only those half as near notice you picking",
-          "level": 5,
+          "level": 15,
           "needs": "a lockpick",
           "how": "Pick a lock: only those within half the usual distance notice you."
         },

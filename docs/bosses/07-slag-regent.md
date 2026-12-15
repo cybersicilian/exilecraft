@@ -12,8 +12,35 @@ slab or sail laid over the stack, or a summoned servant on the wheel are others,
 **Built (#1130), a stand-in until the court is built:** `Draught` in exile-rules, `RegentFlues` and `RegentDraught`.
 The summon stamps four 3-tall forge-pillar stacks at (±7, ±7) from where it stands, each topped with a crimson
 trapdoor for its damper (shut by hand, by redstone or by a machine). Draught, gutter, backdraft and stoke run as below,
-except that Stoke is a 20-tick tell (a line of flame from the Regent to the flue) and the flue blows open from where
-it stands, with no walk. The stacks crumble when it dies.
+and the stacks crumble when it dies.
+
+**Built (#3095, 2026-12-13; not compiled, not played):** the slag wave is cut and the plan's replacements stand in its
+place, each a class beside the entity in `boss/`.
+- `RegentBellows`: Bellows Breath, phase 1 only (24-tick tell, a marked 60° cone 8 blocks long, 30/35 of the slam and
+  3 s burning).
+- `RegentCrank` and `RegentCourt.cranked`: a damper is cranked shut by holding use on it (60/90/120/160 crank-ticks by
+  party, one per hand per tick, half again in the Overpour; a hit pauses, progress is kept). **Stand-in:** the wheel
+  is the damper itself, the crimson trapdoor; the damper wheel block is art and a block owed. A block or redstone
+  over the vent still chokes it at once.
+- `RegentStoke`: Stoke is the walk (2.5 blocks/s banked) and the 30-tick wrench, a slam first on whoever stands at
+  the damper; fallen, the stack blows open at its call as before. It also keeps the Hollow counter (the first damper
+  shut last cycle is flung open from range, a soot ring on its stack).
+- `RegentTap`: the Tapping (100 ticks, 45% floor, the leap and three strikes, the plug bursting on the third), the
+  tap run (the Regent's slag kept molten on the floor from the tap hole to the south wall, three wide), three
+  polished-blackstone bridges that rise as the front passes, and the Tap Surge (every 400 ticks, 40-tick tell, seven
+  wide for 60). **As built, not the plan's:** the run lies on the floor rather than in a sunk channel with a sump;
+  the bridges cross at z −9, 0 and 9 so the north one clears the furnace's face; away from the court there is no run
+  and the crust simply sheds at half health.
+- `RegentOverpour`: Dissonant's third phase (60-tick surge, 20% floor, every damper banged open, the run seven wide,
+  Stoke every 160 ticks, a 60-tick gutter), Slag Trail and Crucible Rain. It stands for the surge rather than
+  climbing into the furnace.
+- Stoke's pace is the plan's: 300 ticks banked and 200 tapped (400 and 300 solo), through `Draught.pace`.
+- Ladle Fling now comes in phase 1 too (every 7 s), aims at whoever is cranking, and throws five globs beside the run.
+- Clips `bellows`, `stoke_wrench`, `tapping`, `overpour`, `crucible_rain`, `stagger` and its own four finisher clips
+  are baked (`boss_drafts/slag_regent_plan07.py`).
+
+**Not built from this plan:** the gutter's plate shatter and crust slabs, the clinker mortars, the pillar eruption in
+every mode, the 22-block leash and `BossDamage.share`.
 
 **Wreck and passives (Ian, 2026-12-07: "certain bosses, like the Slag Regent, should be more destructive";
 [wreck-and-passives.md](wreck-and-passives.md), `RegentWreck`).** The Regent is heavy. The maul's slam dents the
@@ -365,7 +392,7 @@ it). That stack wears a soot ring so the group sees what it learned. Change your
 | Cinderite ingots (Tinkers head and binding metal; its one role is breaker: it cuts Foundry and Forge stone, #65) | 8 | 2 |
 | Trophy part: the Regent's maul head, a Tinkers hammer head cast in Cinderite with its own look | 1 | 10% |
 | Apotheosis gem, epic (Act 5's rarity floor is 36) | 1 | 50% |
-| Exile Core coins | 3 gold | 1 gold |
+| Exile Core coins | 3 sapphire beads | 1 sapphire bead |
 | Dissonant only: Smother modifier | 1 | 1 |
 
 The death sets `boss/slag_regent` and calls `Resonance.bossFell` (as built). The Stoker resident (Act 5 plan) moves
@@ -468,8 +495,8 @@ Exile Core's per-limb health and Adrenaline.
 - Recurrence: spawned with no court, it lays its portable kit and clears it on death.
 
 **What changes from the code as it is:**
-- The slag wave goes: jumping a ring is the Tolling Ring's verb, so the two collided. Its `Wave` code moves into
-  `FloorMarker` and `Telegraph` for others to use.
+- The slag wave goes: jumping a ring is the Tolling Ring's verb, so the two collided. (Done, #3095; its `Wave` code
+  was dropped, `GroundArc` and `GroundMark` already serving as the shared tells.)
 - The phase-2 crust-shed (armour 18 to 4, speed 0.2 to 0.3) becomes the draught multiplier; armour drops to the
   vanilla base so Apotheosis and level scaling don't stack on it.
 - The Dissonant twin waves become the Overpour; the Hollow pillar eruption becomes the rule in every mode, and Hollow

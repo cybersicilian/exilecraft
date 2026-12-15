@@ -1,0 +1,10 @@
+{
+  "modifiers": [
+    "exile_core:sour_moon_sky_light_color",
+    "exile_core:sour_moon_moon_texture_color",
+    "exile_core:sour_moon_name_color",
+    "exile_core:sour_moon_spawn_category_multiplier",
+    "enhancedcelestials2defaultlunarevents:blood_moon_force_surface_spawning",
+    "enhancedcelestials2defaultlunarevents:blood_moon_block_sleeping"
+  ]
+}

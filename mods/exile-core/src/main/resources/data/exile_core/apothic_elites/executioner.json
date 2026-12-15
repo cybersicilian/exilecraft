@@ -1,0 +1,84 @@
+{
+  "type": "apotheosis:elite",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "basic_data": {
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:is_monster"
+      },
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_egg",
+            "spawner",
+            "trial_spawner",
+            "mob_summoned"
+          ]
+        }
+      }
+    ],
+    "weights": {
+      "summit": {
+        "weight": 80,
+        "quality": 0.5
+      },
+      "pinnacle": {
+        "weight": 85,
+        "quality": 0.5
+      }
+    }
+  },
+  "affix_data": {
+    "affix_chance": 0.5
+  },
+  "entities": "#exile_core:apothic_elite_hosts",
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_multiplied_base",
+        "value": {
+          "min": 0.55,
+          "max": 0.95
+        }
+      },
+      {
+        "attribute": "exile_core:skill_level.combat",
+        "operation": "add_value",
+        "value": {
+          "min": 16,
+          "max": 32
+        }
+      },
+      {
+        "attribute": "exile_core:skill_stat.warrior.damage",
+        "operation": "add_value",
+        "value": {
+          "min": 0.12,
+          "max": 0.25
+        }
+      },
+      {
+        "attribute": "exile_core:skill_stat.precision.critical_hit_damage",
+        "operation": "add_value",
+        "value": {
+          "min": 0.15,
+          "max": 0.3
+        }
+      }
+    ],
+    "enchant_chance": 0.0,
+    "enchantment_levels": {
+      "primary": 0,
+      "secondary": 0
+    }
+  },
+  "success_chance": 0.025
+}

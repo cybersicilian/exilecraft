@@ -601,12 +601,28 @@
       "frame": "goal",
       "icon": "superbwarfare:cemented_carbide_ingot",
       "title": "Harder Than the Rock",
-      "description": "Tungsten dust from the Moon, pressed with iron and coal in a compactor, is fired under argon in the plasma arc furnace. It never melts. It sinters into carbide.",
+      "description": "Tungsten dust from the Moon, pressed with iron and coal in a compactor, is fired under argon in the Sintering Furnace. It never melts. It sinters into carbide.",
       "criteria": [
         {
           "kind": "have",
           "match": "superbwarfare:cemented_carbide_ingot",
           "say": "Tungsten carbide"
+        }
+      ]
+    },
+    "deep_drill": {
+      "pillar": "make",
+      "parent": "carbide",
+      "required": false,
+      "icon": "oritech:deep_drill_block",
+      "title": "Ore from the bedrock",
+      "description": "A carbide bit bites what a diamond cannot. Place a Bedrock Extractor on a spot where the bedrock bleeds ore. It never comes up empty.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "oritech:deep_drill_block",
+          "say": "Place a Bedrock Extractor"
         }
       ]
     },
@@ -686,13 +702,30 @@
       ],
       "required": false
     },
+    "starwatch_wakes": {
+      "pillar": "fight",
+      "parent": "moon",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:spyglass",
+      "title": "The Starwatch Wakes",
+      "description": "If the Surveyor's report reaches the observatory's dish, the Starwatch sends its drones and a hangar crew for your base on the Moon. Hold the base until the last of them falls.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:starwatch_wakes",
+          "say": "Hold against the Starwatch"
+        }
+      ]
+    },
     "route_breath": {
       "pillar": "fight",
       "required": true,
       "icon": "minecraft:dragon_breath",
       "title": "Dragon's breath",
       "frame": "task",
-      "description": "Core step 1 of 25. Any one way does it: The dragon's breath (Above the Sky).",
+      "description": "Core step 1 of 26. Any one way does it: The dragon's breath (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -710,7 +743,7 @@
       "icon": "minecraft:shulker_shell",
       "title": "The outer islands",
       "frame": "task",
-      "description": "Core step 2 of 25. Any one way does it: The Outer Islands (Above the Sky).",
+      "description": "Core step 2 of 26. Any one way does it: The Outer Islands (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -726,7 +759,7 @@
       "icon": "minecraft:ender_chest",
       "title": "One chest, everywhere",
       "frame": "task",
-      "description": "Core step 3 of 25. Any one way does it: One chest, everywhere (Above the Sky).",
+      "description": "Core step 3 of 26. Any one way does it: One chest, everywhere (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -742,7 +775,7 @@
       "icon": "minecraft:shulker_box",
       "title": "A shulker box",
       "frame": "task",
-      "description": "Core step 4 of 25. Any one way does it: A chest that travels full (Above the Sky).",
+      "description": "Core step 4 of 26. Any one way does it: A chest that travels full (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -758,7 +791,7 @@
       "icon": "ars_additions:ender_source_jar",
       "title": "One pool, everywhere",
       "frame": "task",
-      "description": "Core step 5 of 25. Any one way does it: One pool, everywhere (Above the Sky).",
+      "description": "Core step 5 of 26. Any one way does it: One pool, everywhere (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -774,7 +807,7 @@
       "icon": "exile_wilderness:enderite_ingot",
       "title": "Enderite",
       "frame": "task",
-      "description": "Core step 6 of 25. Any one way does it: Enderite (Above the Sky), Enderite (Smithing).",
+      "description": "Core step 6 of 26. Any one way does it: Enderite (Above the Sky), Enderite (Smithing).",
       "criteria": [
         {
           "kind": "advancement",
@@ -790,16 +823,13 @@
       "icon": "rocketnautics:titanium_alloy",
       "title": "A hull for the sky",
       "frame": "task",
-      "description": "Core step 7 of 25. Any one way does it: A hull for the sky (Above the Sky).",
+      "description": "Core step 7 of 26. Any one way does it: A hull for the sky (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/titanium_alloy",
           "say": "Any way: A hull for the sky"
         }
-      ],
-      "after": [
-        "exile_frontier:ender_dragon/route_drill"
       ]
     },
     "route_shipyard": {
@@ -808,7 +838,7 @@
       "icon": "celestech:rocket_shipyard",
       "title": "A rocket shipyard",
       "frame": "task",
-      "description": "Core step 8 of 25. Any one way does it: A shipyard (The Ender Dragon).",
+      "description": "Core step 8 of 26. Any one way does it: A shipyard (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -824,7 +854,7 @@
       "icon": "celestech:implant_table",
       "title": "An implant",
       "frame": "task",
-      "description": "Core step 9 of 25. Any one way does it: Under the skin (Above the Sky).",
+      "description": "Core step 9 of 26. Any one way does it: Under the skin (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -840,7 +870,7 @@
       "icon": "celestech:implante_sellado_hermetico_1",
       "title": "The hermetic seal",
       "frame": "task",
-      "description": "Core step 10 of 25. Any one way does it: Sealed from inside (Above the Sky).",
+      "description": "Core step 10 of 26. Any one way does it: Sealed from inside (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -856,7 +886,7 @@
       "icon": "rocketnautics:rocket_thruster",
       "title": "A crewed rocket",
       "frame": "challenge",
-      "description": "Core step 11 of 25. Any one way does it: A crewed rocket (Above the Sky).",
+      "description": "Core step 11 of 26. Any one way does it: A crewed rocket (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -875,7 +905,7 @@
       "icon": "rocketnautics:rocket_thruster",
       "title": "Orbit",
       "frame": "task",
-      "description": "Core step 12 of 25. Any one way does it: Orbit (Above the Sky).",
+      "description": "Core step 12 of 26. Any one way does it: Orbit (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -891,7 +921,7 @@
       "icon": "celestech:star_radar",
       "title": "Listen to the stars",
       "frame": "task",
-      "description": "Core step 13 of 25. Any one way does it: Listening to Stars (Above the Sky).",
+      "description": "Core step 13 of 26. Any one way does it: Listening to Stars (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -907,7 +937,7 @@
       "icon": "ae2:spatial_storage_cell_2",
       "title": "A room in a cell",
       "frame": "task",
-      "description": "Core step 14 of 25. Any one way does it: A Room in a Cell (Above the Sky).",
+      "description": "Core step 14 of 26. Any one way does it: A Room in a Cell (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -926,7 +956,7 @@
       "icon": "rocketnautics:lunar_regolith",
       "title": "The Moon",
       "frame": "task",
-      "description": "Core step 15 of 25. Any one way does it: The Moon (Above the Sky).",
+      "description": "Core step 15 of 26. Any one way does it: The Moon (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -942,7 +972,7 @@
       "icon": "minecraft:red_bed",
       "title": "A sealed home on the Moon",
       "frame": "task",
-      "description": "Core step 16 of 25. Any one way does it: A Home on the Moon (Above the Sky).",
+      "description": "Core step 16 of 26. Any one way does it: A Home on the Moon (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -958,7 +988,7 @@
       "icon": "superbwarfare:cemented_carbide_ingot",
       "title": "Tungsten carbide",
       "frame": "task",
-      "description": "Core step 17 of 25. Any one way does it: Harder Than the Rock (Above the Sky).",
+      "description": "Core step 17 of 26. Any one way does it: Harder Than the Rock (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -968,13 +998,32 @@
       ],
       "parent": "route_moon"
     },
+    "route_drill": {
+      "pillar": "make",
+      "required": true,
+      "icon": "oritech:deep_drill_block",
+      "title": "Ore from the bedrock",
+      "frame": "task",
+      "description": "Core step 18 of 26. Any one way does it: Ore from the bedrock (Above the Sky).",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:above_the_sky/deep_drill",
+          "say": "Any way: Ore from the bedrock"
+        }
+      ],
+      "parent": "route_carbide",
+      "after": [
+        "exile_frontier:ender_dragon/route_reactor"
+      ]
+    },
     "route_factory": {
       "pillar": "build",
       "required": true,
       "icon": "exile_core:factory_controller",
       "title": "Bigger on the inside",
       "frame": "task",
-      "description": "Core step 18 of 25. Any one way does it: Bigger on the inside (Above the Sky).",
+      "description": "Core step 19 of 26. Any one way does it: Bigger on the inside (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -990,7 +1039,7 @@
       "icon": "magnumtorch:diamond_magnum_torch",
       "title": "A ward over the yard",
       "frame": "task",
-      "description": "Core step 19 of 25. Any one way does it: A ward over the whole yard (Above the Sky).",
+      "description": "Core step 20 of 26. Any one way does it: A ward over the whole yard (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1006,7 +1055,7 @@
       "icon": "minecraft:chain",
       "title": "The Sapper Leviathan falls",
       "frame": "challenge",
-      "description": "Core step 20 of 25. Any one way does it: The Sapper Leviathan (Above the Sky).",
+      "description": "Core step 21 of 26. Any one way does it: The Sapper Leviathan (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1027,7 +1076,7 @@
       "icon": "minecraft:iron_block",
       "title": "The Crane Foreman falls",
       "frame": "challenge",
-      "description": "Core step 21 of 25. Any one way does it: The Crane Foreman (Above the Sky).",
+      "description": "Core step 22 of 26. Any one way does it: The Crane Foreman (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1048,7 +1097,7 @@
       "icon": "minecraft:feather",
       "title": "The Iron Harrier falls",
       "frame": "challenge",
-      "description": "Core step 22 of 25. Any one way does it: The Iron Harrier (Above the Sky).",
+      "description": "Core step 23 of 26. Any one way does it: The Iron Harrier (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1069,7 +1118,7 @@
       "icon": "mobs_of_mythology:gear",
       "title": "Repel the engine crews",
       "frame": "challenge",
-      "description": "Core step 23 of 25. Any one way does it: The Engine Crews (Above the Sky).",
+      "description": "Core step 24 of 26. Any one way does it: The Engine Crews (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1087,7 +1136,7 @@
       "icon": "exile_frontier:air_lure",
       "title": "An Air Lure",
       "frame": "task",
-      "description": "Core step 24 of 25. Any one way does it: The Air Lure (Above the Sky).",
+      "description": "Core step 25 of 26. Any one way does it: The Air Lure (Above the Sky).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1103,7 +1152,7 @@
       "icon": "minecraft:map",
       "title": "The Selenarch falls",
       "frame": "task",
-      "description": "Core step 25 of 25, not in the pack yet: The Selenarch falls.",
+      "description": "Core step 26 of 26, not in the pack yet: The Selenarch falls.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1116,23 +1165,6 @@
       ],
       "after": [
         "route_lure"
-      ]
-    },
-    "starwatch_wakes": {
-      "pillar": "fight",
-      "parent": "moon",
-      "frame": "challenge",
-      "required": false,
-      "icon": "minecraft:spyglass",
-      "title": "The Starwatch Wakes",
-      "description": "If the Surveyor's report reaches the observatory's dish, the Starwatch sends its drones and a hangar crew for your base on the Moon. Hold the base until the last of them falls.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:event_survived",
-          "match": "exile_legends:starwatch_wakes",
-          "say": "Hold against the Starwatch"
-        }
       ]
     }
   }

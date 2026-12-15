@@ -10,6 +10,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
 import com.cybersicilian.exile_wilderness.geo.drainage.LavaChannel;
+import com.cybersicilian.exile_wilderness.geo.drainage.Reach;
 import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import com.cybersicilian.exile_wilderness.world.globe.Globes;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
@@ -160,6 +161,37 @@ public final class Drainage {
         return start(level).join().orElse(null);
     }
 
+    /**
+     * Whether the plan's water, or a valley side it cuts down ({@link Banks}), comes within {@code reach} blocks of
+     * column (x, z). The carve runs last of every feature, so whatever stands there before it is cut from under: a
+     * landform placed there was left hanging over the gorge (Ian, 2026-12-12: "floating shit over rivers"). False with
+     * no plan (another dimension, drainage off).
+     */
+    public static boolean nearWater(ServerLevel level, int x, int z, int reach) {
+        if (level.dimension() != Level.OVERWORLD) {
+            return false;
+        }
+        Planned planned = plan(level);
+        if (planned == null) {
+            return false;
+        }
+        int pad = reach + Reach.BANK + 1; // the box reaches a bank's width past the footprint, so its banks are drawn
+        Channel.Columns cols = planned.channel().paint(x - pad, z - pad, 2 * pad + 1, 2 * pad + 1);
+        for (int dz = -reach; dz <= reach; dz++) {
+            for (int dx = -reach; dx <= reach; dx++) {
+                if (dx * dx + dz * dz > reach * reach) {
+                    continue;
+                }
+                int k = cols.index(x + dx, z + dz);
+                if (k >= 0 && (cols.level[k] != DrainagePlan.DRY || cols.lake[k] != DrainagePlan.DRY
+                        || cols.bank[k] != DrainagePlan.DRY)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** Waits for the overworld's plan, off the server thread. */
     public static void await(ServerLevel level) {
         start(level).join();
@@ -251,7 +283,17 @@ public final class Drainage {
                 check.setPriority(Thread.MIN_PRIORITY);
                 check.start(); // a log line only: the plan doesn't wait on it
             }
-            Channel channel = new Channel(plan, seed, land::surfaceNear);
+            // A reach samples the same column at several elevations. Share flat and 2-D
+            // reads as the grid pass does. Keep probes owned by this plan, not by long-lived
+            // worker threads, and retain the old point sampler for existing worlds.
+            com.cybersicilian.exile_wilderness.geo.drainage.Ground ground = land::surfaceNear;
+            if (com.cybersicilian.exile_core.world.gen.GradedSites.terraces(generator)) {
+                java.util.concurrent.ConcurrentMap<Thread, LandSurface> probes =
+                        new com.google.common.collect.MapMaker().weakKeys().makeMap();
+                ground = (x,z,guess) -> probes.computeIfAbsent(Thread.currentThread(),
+                        t -> land.forThread()).surfaceNear(x,z,guess);
+            }
+            Channel channel = new Channel(plan, seed, ground);
             Watercourses courses = Watercourses.of(channel, config.riverArea());
             ExileWilderness.LOGGER.info("Drainage: {} of the plan's {} lakes carve deep enough to be named.",
                     courses.lakeCount(), s.lakes());

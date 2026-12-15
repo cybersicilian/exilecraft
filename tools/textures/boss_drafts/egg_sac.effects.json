@@ -1,0 +1,15 @@
+{
+ "_doc": "What the egg sac's hatch throws off, on the clip's clock (anim_fx.py bakes it into egg_sac.animation.json; BossFx plays it). The sac swells and weeps, shudders, then splits and its tether whips loose. The server plays the first crack as the clip starts and the burst (silk, gel and the wet pop) when the brood runs out, so the clip carries only the swell's drips, the shudder and the tether. Seconds.",
+ "points": {
+ },
+ "clips": {
+  "hatch": [
+   {"t": [0.1, 0.5], "every": 0.1, "particle": "exile_frontier:splinter_matriarch/gel", "bone": "clutch", "count": 1, "spread": 0.18, "speed": 0.0, "note": "swells and weeps"},
+   {"t": 0.55, "sound": "minecraft:block.honey_block.slide", "volume": 0.8, "pitch": 1.4, "note": "shudders"},
+   {"t": 0.62, "sound": "minecraft:block.honey_block.slide", "volume": 0.8, "pitch": 1.7},
+   {"t": [0.55, 0.65], "every": 0.05, "particle": "exile_frontier:splinter_matriarch/sputter", "bone": "clutch", "count": 2, "spread": 0.2, "speed": 0.04},
+   {"t": 0.7, "sound": "minecraft:block.wool.break", "volume": 0.9, "pitch": 1.5, "note": "the tether whips loose"},
+   {"t": 0.7, "particle": "exile_frontier:splinter_matriarch/silk", "bone": "tether", "count": 4, "spread": 0.1, "speed": 0.05, "up": 0.04}
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "id": "tconstruct:swasher"
+  },
+  "weights": {
+    "ascent": {
+      "weight": 5,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 7,
+      "quality": 1.0
+    },
+    "pinnacle": {
+      "weight": 7,
+      "quality": 1.0
+    }
+  }
+}

@@ -77,6 +77,22 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "open_hand",
+          "name": "Open Hand",
+          "text": "hold out food it likes and a wild animal walks up and eats from your hand",
+          "level": 5,
+          "needs": "food the animal eats",
+          "how": "Stand still holding the food and wait."
+        },
+        {
+          "id": "weather_sign",
+          "name": "Weather Sign",
+          "text": "look at any animal and its manner tells you whether rain or storm comes within the hour",
+          "level": 10,
+          "needs": "",
+          "how": "Works by itself: watch an animal for a moment."
+        },
+        {
           "id": "soft_hooves",
           "name": "Soft Hooves",
           "text": "an animal you ride or lead takes no harm from falls",
@@ -85,12 +101,28 @@
           "how": "Works by itself: an animal you ride or lead takes no fall damage."
         },
         {
+          "id": "foster",
+          "name": "Foster",
+          "text": "give an orphaned young to a grown animal of its kind and she raises it as her own",
+          "level": 25,
+          "needs": "",
+          "how": "Lead or carry the young to the adult and use an empty hand on the adult."
+        },
+        {
           "id": "mend_beast",
           "name": "Mend Beast",
           "text": "feed a hurt animal what it eats and it is whole again",
           "level": 40,
           "needs": "food the animal eats",
           "how": "Feed a hurt animal its own food and it is whole again."
+        },
+        {
+          "id": "messenger_bird",
+          "name": "Messenger Bird",
+          "text": "send a bird you have tamed to anyone in your group with one item tied to its leg",
+          "level": 65,
+          "needs": "a tamed bird and the item to send",
+          "how": "Use the item on your tamed bird, then choose who it flies to."
         },
         {
           "id": "rise_up",

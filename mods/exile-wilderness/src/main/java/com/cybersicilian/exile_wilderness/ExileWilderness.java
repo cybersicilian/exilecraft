@@ -42,10 +42,13 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
         // Trapdoor railings, fence-post tables and the like in every structure become real decor (Ian, 2026-12-02).
         com.cybersicilian.exile_wilderness.world.motif.StructureMotifs.register(container);
+        // Other mods' monotone masonry ruins weather as they are placed (#3434).
+        com.cybersicilian.exile_wilderness.world.motif.Weathering.register();
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.SeaBlocks.bootstrap(); // the sea and coast biomes' blocks (#1667)
+        com.cybersicilian.exile_wilderness.block.sea.SeaFarmBlocks.bootstrap(); // sea farming and the tide (docs/oceans.md wave 2)
         com.cybersicilian.exile_wilderness.block.PaletteStones.bootstrap(); // Create palette stones' missing looks (#2932)
         com.cybersicilian.exile_wilderness.block.CavernStones.bootstrap(); // Larvikite Caverns and Marble Galleries stones
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
@@ -93,12 +96,22 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);
         // The Stellar Cannon's muzzle at the south pole and the Vigil round it (docs/stellar-cannon.md, #1576).
         com.cybersicilian.exile_wilderness.world.cannon.StellarCannon.register(modBus);
+        // The two wonders, one of each per world: the Mines of Thanok (#2267) and Olsyippius (#2265).
+        com.cybersicilian.exile_wilderness.world.wonder.Wonders.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)
         // The Welkin draws the overworld's sun, moon and stars, so its sun is local too (docs/sky.md).
         com.cybersicilian.exile_core.sky.LocalSky.shareOverworldSky(com.cybersicilian.exile_wilderness.world.sky.Welkin.LEVEL.location());
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
+        // Wayworks plans towns on the host as the world is explored (#3488)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::beforeStart);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureStarts::bind);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureStarts::unbind);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.StructureAudit::onStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onStopping);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.LiveTowns::onTick);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.places.Arrivals::changed); // arrival vistas (#1257)
         com.cybersicilian.exile_core.credits.Credits.about(com.cybersicilian.exile_wilderness.world.places.Discoveries::credit); // first finds in the credits
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.keep.CausewaySpits::onLevelTick); // Kaplan's Keep (#1944)
@@ -135,6 +148,8 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onEntityTick);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onBreak);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.LayerCrossing::onServerTick);
+        // The Rising: the Cannon's bore through the lower layers, and the hatch that opens from below first (#1576).
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.globe.RisingCrossing::onPlayerTick);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
                 com.cybersicilian.exile_wilderness.world.globe.LayerCrossing.onServerStopped());
         com.cybersicilian.exile_wilderness.world.globe.SphereFields.register(modBus); // fields on the ball (#1614, #1618)
@@ -171,6 +186,10 @@ public final class ExileWilderness {
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.trap.Traps::addBlockEntityBlocks); // spill trap, conjuring frame (#1878)
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.WildOres::readHostedAsBase);   // #3129
+        // Wayworks draws Distant Horizons' far terrain from the seed instead of generated chunks (#3451).
+        if (ModList.get().isLoaded("distanthorizons")) {
+            com.cybersicilian.exile_wilderness.world.wayworks.far.DhFarTerrain.register();
+        }
         if (ModList.get().isLoaded("terrablender")) {
             // Its own class, so TerraBlender's types only load when TerraBlender is present.
             event.enqueueWork(com.cybersicilian.exile_wilderness.world.TerraBlenderCompat::registerRegions);

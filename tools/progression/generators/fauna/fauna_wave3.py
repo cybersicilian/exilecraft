@@ -7,7 +7,7 @@ the two mods like the seven before them. What is new here, and general enough fo
   PLACES       structures and biomes the mods add, as ledger rows (no data written)
   OVERRIDES    whole data files the family replaces (a feature, a loot table, a data-driven gameplay entry), each with
                the ledger row that explains it
-  LOOT_SWAP    items swapped or removed in the loot of LOOT_SWAP_NAMESPACES (emeralds become copper coins; vanilla
+  LOOT_SWAP    items swapped or removed in the loot of LOOT_SWAP_NAMESPACES (emeralds become beads by worth; vanilla
                XP bottles and gear leave), so a mod's chests and dig sites follow rules 6 and 8
 
 Acts follow the existing table: beach, river and field critters 0, Spawn's islands and the tide pool 2, open and deep
@@ -307,7 +307,7 @@ OVERRIDES = [
          "key": {"#": {"tag": "minecraft:sand"}, "D": {"item": "create:deployer"}}, "result": {"id": "spawn:octoduct"}}}),
 ]
 
-# Loot of these namespaces: emeralds become copper coins (rule 8), XP bottles and vanilla gear leave (rules 6 and 8).
+# Loot of these namespaces: emeralds become beads by worth (rule 8), XP bottles and vanilla gear leave (rules 6 and 8).
 # Every fauna mod's own loot (mob drops, gameplay tables, rewards), wave 1's mods too (#644); structure chests are
 # structure_loot.py's.
 LOOT_SWAP_NAMESPACES = ("spawn", "species", "mobs_of_mythology", "alexsmobs", "naturalist", "friendsandfoes",

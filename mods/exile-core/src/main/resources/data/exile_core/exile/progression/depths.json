@@ -1432,11 +1432,8 @@
     },
     {
       "id": "alexscaves:guano",
-      "act": 6,
-      "change": "keep",
-      "skill": "construction",
-      "level": 38,
-      "station": "exile:masonry_table"
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "alexscaves:guano_block",

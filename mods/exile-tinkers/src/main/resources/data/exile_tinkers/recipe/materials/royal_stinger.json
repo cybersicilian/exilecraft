@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_frontier:royal_stinger"
+  },
+  "material": "exile_tinkers:royal_stinger",
+  "needed": 1,
+  "value": 8
+}

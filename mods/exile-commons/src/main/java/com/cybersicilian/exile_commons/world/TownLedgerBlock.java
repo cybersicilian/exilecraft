@@ -23,7 +23,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * A town hall fixture, not a separate portable Ledger (#1838): a writing desk with the town's book open on it. Use the
- * book to read the town (a page turns); use the drawer to draw your account into your purse; put beads on it to pay in
+ * book to read the town and your account in it (a page turns); use the drawer to draw your account into your purse; put beads on it to pay in
  * ({@link CoinItem#useOn}), and the drawer slides out to take them.
  */
 public final class TownLedgerBlock extends FacingEntityBlock implements Part.Parted {
@@ -83,6 +83,11 @@ public final class TownLedgerBlock extends FacingEntityBlock implements Part.Par
                 int below = town.below();
                 if (below > 0) page.add(Component.translatable("command.exile_commons.info.below", below,
                         town.gate().getX(), town.gate().getZ()));
+                // The reader's own account and standing here, so the desk shows what the drawer would give (#2677).
+                java.util.UUID reader = Characters.id(player);
+                page.add(Component.translatable("command.exile_commons.info.you",
+                        Coins.format(SettlementData.get(serverLevel.getServer()).balance(town, reader)),
+                        Math.round(s.standing(reader))));
                 for (var line : LINES) line.apply(serverLevel, town).ifPresent(page::add);
                 if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.read(sp, page);
             }, () -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos, Why.PLACE); });

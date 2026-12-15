@@ -41,10 +41,26 @@
       "name": "Static",
       "nodes": [
         {
+          "id": "hackles",
+          "name": "Hackles",
+          "text": "your skin prickles when a spell is being cast at you from out of sight",
+          "level": 5,
+          "needs": "",
+          "how": "Nothing; you feel it."
+        },
+        {
+          "id": "ground_out",
+          "name": "Ground Out",
+          "text": "touch the ground and a spell's lingering effect on you drains into it",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and use an empty hand on bare earth or stone."
+        },
+        {
           "id": "hold_the_thought",
           "name": "Hold the Thought",
           "text": "a spell that hits you can't break yours",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a spell that hits you can't break yours."
         },

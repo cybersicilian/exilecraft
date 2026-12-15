@@ -54,6 +54,17 @@ public final class Delves {
                 .flatMap(s -> plan(w, s, cfg, at.getOrDefault(s.id().v(), List.of())).stream()).toList();
     }
 
+    /**
+     * The delves of the sites named ({@code sites}, by id) that make one, by site id (#2328): what the live turn asks
+     * for the places a season touched, reading the history once for all of them.
+     */
+    public static List<Delve> plan(StoryWorld w, Director.Config cfg, java.util.Collection<Integer> sites) {
+        if (sites.isEmpty()) return List.of();
+        Map<Integer, List<RealmEvent>> at = eventsAt(w);
+        return w.s.sites().stream().filter(s -> sites.contains(s.id().v())).sorted(Comparator.comparingInt(s -> s.id().v()))
+                .flatMap(s -> plan(w, s, cfg, at.getOrDefault(s.id().v(), List.of())).stream()).toList();
+    }
+
     /** The delve of one site, if it makes one. */
     public static Optional<Delve> plan(StoryWorld w, Site s, Director.Config cfg) {
         return plan(w, s, cfg, eventsAt(w).getOrDefault(s.id().v(), List.of()));

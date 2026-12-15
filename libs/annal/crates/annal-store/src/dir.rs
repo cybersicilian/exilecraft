@@ -28,6 +28,12 @@ pub type Res<T> = Result<T, StoreError>;
 
 pub trait Dir {
     fn read(&self, name: &str) -> Res<Option<Vec<u8>>>;
+    /// Stretches of a file, each `(offset, length)` read exactly, or `None` if the file is not there. A stretch past
+    /// the end is an error. The default reads the whole file; a disk reads only the stretches.
+    fn read_ranges(&self, name: &str, ranges: &[(u64, usize)]) -> Res<Option<Vec<Vec<u8>>>> {
+        let Some(bytes) = self.read(name)? else { return Ok(None) };
+        ranges.iter().map(|&(at, len)| slice(&bytes, at, len).map(<[u8]>::to_vec)).collect::<Res<_>>().map(Some)
+    }
     /// Replaces the whole file, or leaves the old one: never a half-written file.
     fn write_atomic(&mut self, name: &str, bytes: &[u8]) -> Res<()>;
     fn append(&mut self, name: &str, bytes: &[u8]) -> Res<()>;
@@ -40,6 +46,13 @@ pub trait Dir {
     }
 }
 
+const PAST_END: StoreError = StoreError::Corrupt("a stretch past the end of the file");
+
+fn slice(bytes: &[u8], at: u64, len: usize) -> Res<&[u8]> {
+    let at = usize::try_from(at).map_err(|_| PAST_END)?;
+    bytes.get(at..at.checked_add(len).ok_or(PAST_END)?).ok_or(PAST_END)
+}
+
 /// Files in memory.
 #[derive(Default, Clone, Debug, PartialEq, Eq)]
 pub struct MemDir {
@@ -49,6 +62,11 @@ pub struct MemDir {
 impl Dir for MemDir {
     fn read(&self, name: &str) -> Res<Option<Vec<u8>>> {
         Ok(self.files.get(name).cloned())
+    }
+
+    fn read_ranges(&self, name: &str, ranges: &[(u64, usize)]) -> Res<Option<Vec<Vec<u8>>>> {
+        let Some(bytes) = self.files.get(name) else { return Ok(None) };
+        ranges.iter().map(|&(at, len)| slice(bytes, at, len).map(<[u8]>::to_vec)).collect::<Res<_>>().map(Some)
     }
 
     fn write_atomic(&mut self, name: &str, bytes: &[u8]) -> Res<()> {
@@ -80,13 +98,26 @@ pub use fs::FsDir;
 
 #[cfg(not(target_arch = "wasm32"))]
 mod fs {
-    use super::{Dir, Res, StoreError};
+    use super::{Dir, Res, StoreError, PAST_END};
     use std::fs::{self, File, OpenOptions};
     use std::io::Write;
     use std::path::PathBuf;
 
     fn io<T>(r: std::io::Result<T>) -> Res<T> {
         r.map_err(|e| StoreError::Io(e.to_string()))
+    }
+
+    /// An exact read at a place in the file: one positioned read where the system has it, else a seek and a read.
+    #[cfg(unix)]
+    fn read_at(f: &mut File, buf: &mut [u8], at: u64) -> Res<()> {
+        io(std::os::unix::fs::FileExt::read_exact_at(f, buf, at))
+    }
+
+    #[cfg(not(unix))]
+    fn read_at(f: &mut File, buf: &mut [u8], at: u64) -> Res<()> {
+        use std::io::{Read, Seek, SeekFrom};
+        io(f.seek(SeekFrom::Start(at)))?;
+        io(f.read_exact(buf))
     }
 
     /// Files in one folder on disk. A replace is a write to a temporary file, a sync and a rename.
@@ -109,6 +140,26 @@ mod fs {
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
                 Err(e) => Err(StoreError::Io(e.to_string())),
             }
+        }
+
+        /// One open, then a seek and an exact read a stretch.
+        fn read_ranges(&self, name: &str, ranges: &[(u64, usize)]) -> Res<Option<Vec<Vec<u8>>>> {
+            let mut f = match File::open(self.root.join(name)) {
+                Ok(f) => f,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+                Err(e) => return Err(StoreError::Io(e.to_string())),
+            };
+            let size = io(f.metadata())?.len();
+            let mut out = Vec::with_capacity(ranges.len());
+            for &(at, len) in ranges {
+                if at.checked_add(len as u64).is_none_or(|end| end > size) {
+                    return Err(PAST_END);
+                }
+                let mut buf = vec![0; len];
+                read_at(&mut f, &mut buf, at)?;
+                out.push(buf);
+            }
+            Ok(Some(out))
         }
 
         fn write_atomic(&mut self, name: &str, bytes: &[u8]) -> Res<()> {

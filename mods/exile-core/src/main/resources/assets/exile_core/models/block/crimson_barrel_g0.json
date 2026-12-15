@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/pack_barrel_g0",
+  "textures": {
+    "boards": "exile_core:block/store/crimson_boards",
+    "staves": "exile_core:block/store/crimson_staves",
+    "fit": "exile_core:block/twine"
+  }
+}

@@ -494,7 +494,71 @@
       "required": false
     },
     {
+      "id": "exile_frontier:amp_eel",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:arc_stalker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:barrow_thrall",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:bonebreaker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cairn_warden",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:canyon_leaper",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cast_husk",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:coilgnaw",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:collier",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:doorward",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:dronehorn",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:drop_hammer",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:duskwing",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:fire_eater",
+      "required": false
+    },
+    {
       "id": "exile_frontier:gale_rider",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gallows_bird",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gear_raider",
       "required": false
     },
     {
@@ -502,7 +566,43 @@
       "required": false
     },
     {
+      "id": "exile_frontier:glint_hunter",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gloamhound",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gloom_skink",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:goad_hand",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gulpjaw",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:icebreaker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:kiln_stalker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:knocker",
+      "required": false
+    },
+    {
       "id": "exile_frontier:mare_lurker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mirror_raider",
       "required": false
     },
     {
@@ -510,7 +610,47 @@
       "required": false
     },
     {
+      "id": "exile_frontier:mouldmaker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mudback",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:pendulum_stalker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:pitfiller",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:pourer",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:pyre_kite",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:quillcaster",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:reedmare",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:rime_mother",
+      "required": false
+    },
+    {
       "id": "exile_frontier:ringhorn",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:rootling_mender",
       "required": false
     },
     {
@@ -518,7 +658,27 @@
       "required": false
     },
     {
+      "id": "exile_frontier:scoria_back",
+      "required": false
+    },
+    {
       "id": "exile_frontier:shardskipper",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:slag_raider",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:soot_chanter",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sparkcur",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:spire_raider",
       "required": false
     },
     {
@@ -526,11 +686,79 @@
       "required": false
     },
     {
+      "id": "exile_frontier:stonewasp_spitter",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:stonewasp_warder",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:stormhound",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:strangler",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:strix",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:stump_brute",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sump_matron",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:surveyor",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:thorn_piper",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:thornback",
+      "required": false
+    },
+    {
       "id": "exile_frontier:tidewraith",
       "required": false
     },
     {
+      "id": "exile_frontier:usher",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:wall_skink",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:watchlamp",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:whiteout",
+      "required": false
+    },
+    {
+      "id": "exile_legends:former_self",
+      "required": false
+    },
+    {
+      "id": "exile_legends:magpie",
+      "required": false
+    },
+    {
       "id": "exile_legends:wanderer",
+      "required": false
+    },
+    {
+      "id": "exile_legends:winter_giant",
       "required": false
     },
     {
@@ -551,6 +779,30 @@
     },
     {
       "id": "exile_scp:power_leech",
+      "required": false
+    },
+    {
+      "id": "exile_scp:stalker",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gorgon",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hoplite",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:larvikite_elemental",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:larvikite_golem",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:failuresaurus",
       "required": false
     },
     {
@@ -1082,6 +1334,26 @@
       "required": false
     },
     {
+      "id": "terramity:dungeon_effigy",
+      "required": false
+    },
+    {
+      "id": "terramity:dungeon_sentry",
+      "required": false
+    },
+    {
+      "id": "the_sift:pollinator",
+      "required": false
+    },
+    {
+      "id": "the_sift:scavenger",
+      "required": false
+    },
+    {
+      "id": "the_sift:stalker",
+      "required": false
+    },
+    {
       "id": "twilightforest:armored_giant",
       "required": false
     },
@@ -1250,6 +1522,18 @@
       "required": false
     },
     {
+      "id": "vampirism:ghost",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire",
+      "required": false
+    },
+    {
+      "id": "vampirism:vampire_baron",
+      "required": false
+    },
+    {
       "id": "variantsandventures:gelid",
       "required": false
     },
@@ -1263,6 +1547,10 @@
     },
     {
       "id": "variantsandventures:verdant",
+      "required": false
+    },
+    {
+      "id": "werewolves:werewolf_beast",
       "required": false
     }
   ]

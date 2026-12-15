@@ -30,6 +30,20 @@
         "flawless": 0.2,
         "perfect": 0.25
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_hook.skill_xp_gain",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.024,
+        "chipped": 0.042,
+        "flawed": 0.06,
+        "normal": 0.078,
+        "flawless": 0.096,
+        "perfect": 0.12
+      }
     }
   ]
 }

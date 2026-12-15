@@ -49,6 +49,12 @@ public enum Cue {
     }
 
     public boolean holds(ServerPlayer p, Hit hit) {
+        return holdsForEntity(p, hit);
+    }
+
+    /** Evaluates this cue on any living entity (mobs treat player-only HUNGRY as false). */
+    public boolean holdsForEntity(LivingEntity p, Hit hit) {
+        if (p == null) return false;
         BlockPos at = p.blockPosition();
         LivingEntity other = hit.other();
         DamageSource source = hit.source();
@@ -59,7 +65,7 @@ public enum Cue {
             case STORM -> p.level().isRainingAt(at.above());
             case HURT -> p.getHealth() <= p.getMaxHealth() * LOW;
             case DYING -> p.getHealth() <= p.getMaxHealth() * LAST;
-            case HUNGRY -> ExileXp.of(p).calories().fraction() < HUNGRY_BELOW;
+            case HUNGRY -> p instanceof ServerPlayer sp && ExileXp.of(sp).calories().fraction() < HUNGRY_BELOW;
             case STILL -> p.getKnownMovement().lengthSqr() < MOVED;
             case SPRINTING -> p.isSprinting();
             case CRAWLING -> p.isVisuallyCrawling();
@@ -82,7 +88,7 @@ public enum Cue {
         };
     }
 
-    private static boolean cursed(ServerPlayer p) {
+    private static boolean cursed(LivingEntity p) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (EnchantmentHelper.hasTag(p.getItemBySlot(slot), EnchantmentTags.CURSE)) return true;
         }
@@ -99,7 +105,7 @@ public enum Cue {
     }
 
     /** Whether {@code other} stands behind {@code p}, outside the half of the world they face. */
-    private static boolean behind(ServerPlayer p, Entity other) {
+    private static boolean behind(LivingEntity p, Entity other) {
         Vec3 look = p.getLookAngle().multiply(1, 0, 1);
         Vec3 to = other.position().subtract(p.position()).multiply(1, 0, 1);
         return look.lengthSqr() > 0 && to.lengthSqr() > 0 && look.dot(to) < 0;

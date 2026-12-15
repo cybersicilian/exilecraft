@@ -1,0 +1,25 @@
+{
+  "_comment": "#2231: replaces kaleidoscope_cookery:recipe_item, which took the same items as another mod's recipe. Now paper written in ink: four paper stay Dusty Decorations' posters.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:recipe_item"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_frontier:sepulchre",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 320128536,
+    "spacing": 96,
+    "separation": 48,
+    "globe": "minecraft:overworld"
+  }
+}

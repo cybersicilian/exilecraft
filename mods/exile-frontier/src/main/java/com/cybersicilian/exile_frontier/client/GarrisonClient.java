@@ -17,5 +17,6 @@ public final class GarrisonClient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(KeepGarrison.COLLIER.get(), FolkRenderer::of);
+        event.registerEntityRenderer(KeepGarrison.BAILEY_CLAMP.get(), BaileyClampRenderer::new); // a clamp's heart (#1942)
     }
 }

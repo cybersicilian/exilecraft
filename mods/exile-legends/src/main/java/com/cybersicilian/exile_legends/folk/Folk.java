@@ -49,6 +49,10 @@ public final class Folk {
     public long agedOn = -1;
     /** Ledger-backed origin and life event (#1721), or null for children or worlds without history. */
     public Past.Facts past;
+    /** The one thing they hope for (#1899, {@link com.cybersicilian.exile.rules.folk.Wants}), or null between hopes. */
+    public com.cybersicilian.exile.rules.folk.Wants.Want want;
+    /** The Legends day their last want was met, -1 for never: the next is drawn a season on. */
+    public long wantMetOn = -1;
 
     public Folk(UUID id, UUID town, String name) {
         this.id = id;

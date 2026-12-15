@@ -1,0 +1,10 @@
+{
+  "species": "monsterexpansion:rakoth",
+  "act": 4,
+  "biomes": "#monsterexpansion:rakoth_biomes",
+  "rings": [
+    "frontier",
+    "hardlands",
+    "outlands"
+  ]
+}

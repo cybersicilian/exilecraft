@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "kelp_cutters_raft",
+  "biomes": "#exile_wilderness:has_structure/kelp_cutters_raft",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

@@ -3,10 +3,6 @@
   "replace": false,
   "values": [
     {
-      "id": "betterjungletemples:jungle_temples",
-      "required": false
-    },
-    {
       "id": "goety:crypt",
       "required": false
     },

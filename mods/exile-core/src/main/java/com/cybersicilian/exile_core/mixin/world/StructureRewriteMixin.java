@@ -26,6 +26,6 @@ public abstract class StructureRewriteMixin {
             List<StructureTemplate.StructureBlockInfo> infos, ServerLevelAccessor level,
             BlockPos offset, BlockPos pos, StructurePlaceSettings settings,
             List<StructureTemplate.StructureBlockInfo> unprocessed, @Nullable StructureTemplate template) {
-        return PieceStages.run(level, infos, settings);
+        return PieceStages.run(level, infos, settings, template);
     }
 }

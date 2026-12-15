@@ -2498,6 +2498,10 @@
       "required": false
     },
     {
+      "id": "alexscaves:nuclear_bomb",
+      "required": false
+    },
+    {
       "id": "alexscaves:ortholance",
       "required": false
     },
@@ -3734,6 +3738,10 @@
       "required": false
     },
     {
+      "id": "apotheosis:gem_cutting_table",
+      "required": false
+    },
+    {
       "id": "apotheosis:gold_upgrade_smithing_template",
       "required": false
     },
@@ -4474,6 +4482,10 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:archwood_chest",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:battlemage_boots",
       "required": false
     },
@@ -5110,6 +5122,10 @@
       "required": false
     },
     {
+      "id": "ascended_quark:zanite_button",
+      "required": false
+    },
+    {
       "id": "astikorcartsredux:acacia_reaper",
       "required": false
     },
@@ -5683,6 +5699,222 @@
     },
     {
       "id": "avaritia:test_sword",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:alloy_infinity",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:alloy_neutron",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:blood_orb_of_armok",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:creative_compound",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_bolt",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_capacitor",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_dense_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_double_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_dust",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_gear",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_long_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_nugget",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_ring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_screw",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_spring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:crystal_matrix_wire",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:efficiency_addon_crystal_matrix",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:energy_addon_crystal_matrix",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_bolt",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_capacitor",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_control_circuit",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_dense_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_double_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_dust",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_energy_tablet",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_gear",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_grinding_ball",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_long_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_ring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_screw",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_spring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:infinity_wire",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_bolt",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_capacitor",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_control_circuit",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_dense_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_double_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_dust",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_energy_tablet",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_gear",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_grinding_ball",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_long_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_plate",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_ring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_rod",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_screw",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_spring",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:neutron_wire",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:processing_addon_crystal_matrix",
+      "required": false
+    },
+    {
+      "id": "avaritia_integration:speed_addon_crystal_matrix",
       "required": false
     },
     {
@@ -10818,6 +11050,126 @@
       "required": false
     },
     {
+      "id": "celestisynth:aquaflora",
+      "required": false
+    },
+    {
+      "id": "celestisynth:breezebreaker",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_crafting_table",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_debugger",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_netherite_ingot",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_spell_book",
+      "required": false
+    },
+    {
+      "id": "celestisynth:celestial_tier",
+      "required": false
+    },
+    {
+      "id": "celestisynth:crescentia",
+      "required": false
+    },
+    {
+      "id": "celestisynth:frostbound",
+      "required": false
+    },
+    {
+      "id": "celestisynth:keres",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_armor_bonus",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_boots",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_chestplate",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_helmet",
+      "required": false
+    },
+    {
+      "id": "celestisynth:lunar_stone_leggings",
+      "required": false
+    },
+    {
+      "id": "celestisynth:no_more_celestial_workbench",
+      "required": false
+    },
+    {
+      "id": "celestisynth:passive_notice",
+      "required": false
+    },
+    {
+      "id": "celestisynth:poltergeist",
+      "required": false
+    },
+    {
+      "id": "celestisynth:rainfall_serenity",
+      "required": false
+    },
+    {
+      "id": "celestisynth:scroll_notice",
+      "required": false
+    },
+    {
+      "id": "celestisynth:shift_notice",
+      "required": false
+    },
+    {
+      "id": "celestisynth:skill_notice",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_armor_bonus",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_boots",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_chestplate",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_helmet",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solar_crystal_leggings",
+      "required": false
+    },
+    {
+      "id": "celestisynth:solaris",
+      "required": false
+    },
+    {
+      "id": "celestisynth:starlit_factory",
+      "required": false
+    },
+    {
+      "id": "celestisynth:traverser_spawn_egg",
+      "required": false
+    },
+    {
       "id": "cgs:auto_fire",
       "required": false
     },
@@ -11594,14 +11946,6 @@
       "required": false
     },
     {
-      "id": "chemlib:bismuth_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:bismuth_ingot",
-      "required": false
-    },
-    {
       "id": "chemlib:bismuth_metal_block",
       "required": false
     },
@@ -11619,10 +11963,6 @@
     },
     {
       "id": "chemlib:boron",
-      "required": false
-    },
-    {
-      "id": "chemlib:boron_dust",
       "required": false
     },
     {
@@ -12226,10 +12566,6 @@
       "required": false
     },
     {
-      "id": "chemlib:ethylene_bucket",
-      "required": false
-    },
-    {
       "id": "chemlib:europium",
       "required": false
     },
@@ -12443,10 +12779,6 @@
     },
     {
       "id": "chemlib:hydrochloric_acid",
-      "required": false
-    },
-    {
-      "id": "chemlib:hydrochloric_acid_bucket",
       "required": false
     },
     {
@@ -12691,10 +13023,6 @@
     },
     {
       "id": "chemlib:lithium_hydroxide_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:lithium_metal_block",
       "required": false
     },
     {
@@ -12994,10 +13322,6 @@
       "required": false
     },
     {
-      "id": "chemlib:nickel_chloride_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:nickel_nitrate",
       "required": false
     },
@@ -13059,10 +13383,6 @@
     },
     {
       "id": "chemlib:nitrate_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:nitric_acid_bucket",
       "required": false
     },
     {
@@ -13179,10 +13499,6 @@
     },
     {
       "id": "chemlib:polonium_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:polonium_ingot",
       "required": false
     },
     {
@@ -13359,14 +13675,6 @@
     },
     {
       "id": "chemlib:radium",
-      "required": false
-    },
-    {
-      "id": "chemlib:radium_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:radium_ingot",
       "required": false
     },
     {
@@ -13686,10 +13994,6 @@
       "required": false
     },
     {
-      "id": "chemlib:sodium_sulfate_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:starch",
       "required": false
     },
@@ -13891,10 +14195,6 @@
     },
     {
       "id": "chemlib:thorium_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:thorium_ingot",
       "required": false
     },
     {
@@ -14123,10 +14423,6 @@
     },
     {
       "id": "chemlib:zinc_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:zinc_oxide_dust",
       "required": false
     },
     {
@@ -15758,6 +16054,18 @@
       "required": false
     },
     {
+      "id": "create:pulse_extender",
+      "required": false
+    },
+    {
+      "id": "create:pulse_repeater",
+      "required": false
+    },
+    {
+      "id": "create:pulse_timer",
+      "required": false
+    },
+    {
       "id": "create:railway_encased_cogwheel",
       "required": false
     },
@@ -16066,6 +16374,10 @@
       "required": false
     },
     {
+      "id": "create_connected:crank_wheel",
+      "required": false
+    },
+    {
       "id": "create_connected:creative_fluid_vessel",
       "required": false
     },
@@ -16146,6 +16458,10 @@
       "required": false
     },
     {
+      "id": "create_connected:large_crank_wheel",
+      "required": false
+    },
+    {
       "id": "create_connected:light_blue_fan_dyeing_catalyst",
       "required": false
     },
@@ -16175,6 +16491,10 @@
     },
     {
       "id": "create_connected:red_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:sequenced_pulse_generator",
       "required": false
     },
     {
@@ -16727,6 +17047,14 @@
     },
     {
       "id": "create_sa:zinc_handle",
+      "required": false
+    },
+    {
+      "id": "create_submarine:burning_wood",
+      "required": false
+    },
+    {
+      "id": "create_submarine:phycological_membrane",
       "required": false
     },
     {
@@ -17854,6 +18182,22 @@
       "required": false
     },
     {
+      "id": "createdeco:cracked_red_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_bricks",
+      "required": false
+    },
+    {
       "id": "createdeco:cyan_shipping_container",
       "required": false
     },
@@ -17927,6 +18271,22 @@
     },
     {
       "id": "createdeco:magenta_shipping_container",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_bricks",
       "required": false
     },
     {
@@ -23910,6 +24270,10 @@
       "required": false
     },
     {
+      "id": "dustydecorations:burlap",
+      "required": false
+    },
+    {
       "id": "dustydecorations:burlap_awning",
       "required": false
     },
@@ -24566,10 +24930,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:deepslateorethorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:deepslateoretin",
       "required": false
     },
@@ -25170,10 +25530,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:orethorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:oretin",
       "required": false
     },
@@ -25330,10 +25686,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:raworeblockthorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:raworeblocktin",
       "required": false
     },
@@ -25363,10 +25715,6 @@
     },
     {
       "id": "electrodynamics:raworesilver",
-      "required": false
-    },
-    {
-      "id": "electrodynamics:raworethorium",
       "required": false
     },
     {
@@ -27398,6 +27746,10 @@
       "required": false
     },
     {
+      "id": "exile_core:cork_oak_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:crystal_crabapple_branch",
       "required": false
     },
@@ -27455,6 +27807,14 @@
     },
     {
       "id": "exile_core:fir_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:formed_master",
+      "required": false
+    },
+    {
+      "id": "exile_core:formed_part",
       "required": false
     },
     {
@@ -27694,6 +28054,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_cork_oak_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_crystal_crabapple_branch",
       "required": false
     },
@@ -27910,11 +28274,23 @@
       "required": false
     },
     {
+      "id": "exile_frontier:anu_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:ascent_gate",
       "required": false
     },
     {
+      "id": "exile_frontier:boss_omen",
+      "required": false
+    },
+    {
       "id": "exile_frontier:cast_lock",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:crane_foreman_spawn_egg",
       "required": false
     },
     {
@@ -27923,6 +28299,14 @@
     },
     {
       "id": "exile_frontier:descent_gate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:dread_lich_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:dread_queen_spawn_egg",
       "required": false
     },
     {
@@ -27946,7 +28330,27 @@
       "required": false
     },
     {
+      "id": "exile_frontier:iron_harrier_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:keeper_seal",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:looted_corpse",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mossback_engine_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:ooze_regent_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:prism_shard",
       "required": false
     },
     {
@@ -27959,6 +28363,10 @@
     },
     {
       "id": "exile_frontier:resonance_panel",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sapper_leviathan_spawn_egg",
       "required": false
     },
     {
@@ -27978,6 +28386,14 @@
       "required": false
     },
     {
+      "id": "exile_frontier:splinter_matriarch_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:thrummother_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:tolling_ring_spawn_egg",
       "required": false
     },
@@ -27986,11 +28402,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:vohr_ym_terat_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:ziggurat_seal",
       "required": false
     },
     {
       "id": "exile_frontier:ziggurat_ward",
+      "required": false
+    },
+    {
+      "id": "exile_legends:betrothal_ring",
       "required": false
     },
     {
@@ -28019,6 +28443,10 @@
     },
     {
       "id": "exile_scp:power_leech_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:stalker_spawn_egg",
       "required": false
     },
     {
@@ -28059,6 +28487,26 @@
     },
     {
       "id": "exile_wilderness:glowworm_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gorgon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hoplite_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:larvikite_elemental_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:larvikite_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:stream_lava",
       "required": false
     },
     {
@@ -29950,6 +30398,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:jade",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:mammoth_spawn_egg",
       "required": false
     },
@@ -29970,6 +30422,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:nautilus_shell",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:nautilus_spawn_egg",
       "required": false
     },
@@ -29979,6 +30435,10 @@
     },
     {
       "id": "fossilslegacy:pachycephalosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:prehistoric_coin",
       "required": false
     },
     {
@@ -30226,6 +30686,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:time_machine",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:triceratops_spawn_egg",
       "required": false
     },
@@ -30250,11 +30714,19 @@
       "required": false
     },
     {
+      "id": "framedblocks:framed_chest",
+      "required": false
+    },
+    {
       "id": "framedblocks:framed_hopper",
       "required": false
     },
     {
       "id": "framedblocks:framed_one_way_window",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_secret_storage",
       "required": false
     },
     {
@@ -34262,6 +34734,10 @@
       "required": false
     },
     {
+      "id": "iceandfire:tide_trident_inventory",
+      "required": false
+    },
+    {
       "id": "iceandfire:troll_weapon_axe",
       "required": false
     },
@@ -35382,10 +35858,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:deepslate_ore_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:deepslate_ore_uranium",
       "required": false
     },
@@ -35914,10 +36386,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:ore_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:ore_uranium",
       "required": false
     },
@@ -36034,10 +36502,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:raw_block_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:raw_block_uranium",
       "required": false
     },
@@ -36047,10 +36511,6 @@
     },
     {
       "id": "immersiveengineering:raw_nickel",
-      "required": false
-    },
-    {
-      "id": "immersiveengineering:raw_silver",
       "required": false
     },
     {
@@ -39818,6 +40278,10 @@
       "required": false
     },
     {
+      "id": "lilis_pottery:kiln",
+      "required": false
+    },
+    {
       "id": "lootr:decorated_pot",
       "required": false
     },
@@ -42774,6 +43238,10 @@
       "required": false
     },
     {
+      "id": "minecraft:barrel",
+      "required": false
+    },
+    {
       "id": "minecraft:barrier",
       "required": false
     },
@@ -42858,6 +43326,10 @@
       "required": false
     },
     {
+      "id": "minecraft:chest",
+      "required": false
+    },
+    {
       "id": "minecraft:chicken_spawn_egg",
       "required": false
     },
@@ -42875,6 +43347,10 @@
     },
     {
       "id": "minecraft:command_block_minecart",
+      "required": false
+    },
+    {
+      "id": "minecraft:comparator",
       "required": false
     },
     {
@@ -43350,7 +43826,15 @@
       "required": false
     },
     {
+      "id": "minecraft:redstone_wire",
+      "required": false
+    },
+    {
       "id": "minecraft:reinforced_deepslate",
+      "required": false
+    },
+    {
+      "id": "minecraft:repeater",
       "required": false
     },
     {
@@ -43487,6 +43971,10 @@
     },
     {
       "id": "minecraft:trader_llama_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:trapped_chest",
       "required": false
     },
     {
@@ -54278,6 +54766,10 @@
       "required": false
     },
     {
+      "id": "petrolpark:shared/redstone_programmer",
+      "required": false
+    },
+    {
       "id": "petrolpark:shared/rolling_pin",
       "required": false
     },
@@ -54630,6 +55122,10 @@
       "required": false
     },
     {
+      "id": "quark:gold_button",
+      "required": false
+    },
+    {
       "id": "quark:granite_pillar",
       "required": false
     },
@@ -54651,6 +55147,10 @@
     },
     {
       "id": "quark:hammer",
+      "required": false
+    },
+    {
+      "id": "quark:iron_button",
       "required": false
     },
     {
@@ -54975,6 +55475,10 @@
     },
     {
       "id": "quark:red_framed_glass_pane",
+      "required": false
+    },
+    {
+      "id": "quark:redstone_randomizer",
       "required": false
     },
     {
@@ -57959,6 +58463,14 @@
     },
     {
       "id": "simulated:creative_physics_staff/sigma",
+      "required": false
+    },
+    {
+      "id": "simulated:redstone_accumulator",
+      "required": false
+    },
+    {
+      "id": "simulated:redstone_inductor",
       "required": false
     },
     {
@@ -62018,6 +62530,10 @@
       "required": false
     },
     {
+      "id": "terramity:cave_gnome_spawn_egg",
+      "required": false
+    },
+    {
       "id": "terramity:chiseled_dungeon_block",
       "required": false
     },
@@ -62094,6 +62610,10 @@
       "required": false
     },
     {
+      "id": "terramity:gob_spawn_egg",
+      "required": false
+    },
+    {
       "id": "terramity:grate",
       "required": false
     },
@@ -62106,6 +62626,10 @@
       "required": false
     },
     {
+      "id": "terramity:royal_gnome_spawn_egg",
+      "required": false
+    },
+    {
       "id": "terramity:stone_tile_slab",
       "required": false
     },
@@ -62115,6 +62639,10 @@
     },
     {
       "id": "terramity:stone_tiles",
+      "required": false
+    },
+    {
+      "id": "terramity:trial_guardian_spawn_egg",
       "required": false
     },
     {
@@ -65326,6 +65854,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:cinder_furnace",
+      "required": false
+    },
+    {
       "id": "twilightforest:copper_berry",
       "required": false
     },
@@ -67966,6 +68498,22 @@
       "required": false
     },
     {
+      "id": "vampirism:heart_seeker_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_seeker_model",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_seeker_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:heart_seeker_ultimate",
+      "required": false
+    },
+    {
       "id": "vampirism:heart_striker_enhanced",
       "required": false
     },
@@ -68027,6 +68575,70 @@
     },
     {
       "id": "vampirism:hunter_axe_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_chest_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_feet_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_head_ultimate",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs_enhanced",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs_normal",
+      "required": false
+    },
+    {
+      "id": "vampirism:hunter_coat_legs_ultimate",
       "required": false
     },
     {

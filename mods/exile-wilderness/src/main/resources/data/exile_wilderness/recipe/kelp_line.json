@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ropes"
+    },
+    {
+      "item": "exile_wilderness:giant_kelp"
+    },
+    {
+      "item": "exile_wilderness:giant_kelp"
+    }
+  ],
+  "result": {
+    "id": "exile_wilderness:kelp_line",
+    "count": 1
+  }
+}

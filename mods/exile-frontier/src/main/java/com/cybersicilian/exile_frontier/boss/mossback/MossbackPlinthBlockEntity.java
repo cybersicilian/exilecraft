@@ -2,12 +2,14 @@ package com.cybersicilian.exile_frontier.boss.mossback;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_frontier.boss.Tempering;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -30,6 +32,9 @@ import org.jetbrains.annotations.Nullable;
  * from the plinth to the mound {@link #MOUND} blocks along {@code FACING}, the mound clears, and the Engine heaves out
  * of it ({@link MossbackEngineEntity#fromShrine}), its 100-tick wake its own. The frame keeps its parts, so a repeat
  * summon needs only the crank.
+ * <p>Once the Seal is broken, a world that has beaten the Engine wakes it <b>Starborn</b> here (#3380,
+ * {@link Tempering#returns}): the lit gear line carries starlight while the crank turns, and the Engine that heaves out
+ * is the returned form ({@link MossbackEngineEntity#temper}).
  * <p>With no Engine awake and nobody near, it heaps the mound again ({@link MossbackMound}): a fresh shrine's, one
  * slain, one put back to sleep by a reset.
  */
@@ -122,9 +127,11 @@ public class MossbackPlinthBlockEntity extends BlockEntity {
         lastCrank = now;
         Vec3 from = Vec3.atBottomCenterOf(worldPosition), to = Vec3.atBottomCenterOf(home());
         double lit = Math.min(1.0, crank / (double) CRANK);
+        boolean starborn = returnsStarborn(level); // the line carries starlight: what wakes is the returned form
         for (double t = 0.0; t <= lit; t += 0.08) {
             Vec3 at = from.add(to.subtract(from).scale(t));
             level.sendParticles(MossbackRig.fx(MossbackRig.P_SPARK), at.x, at.y + 0.05, at.z, 1, 0.1, 0.0, 0.1, 0.0);
+            if (starborn) level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.3, at.z, 1, 0.1, 0.1, 0.1, 0.0);
         }
         MossbackRig.sound(level, Vec3.atCenterOf(worldPosition), "crank", 0.8F, 0.7F + 0.6F * (float) lit);
         if (crank >= CRANK) wake(level);
@@ -141,9 +148,15 @@ public class MossbackPlinthBlockEntity extends BlockEntity {
         engine.moveTo(at.x, at.y, at.z, facing().getOpposite().toYRot(), 0.0F);
         engine.face(Vec3.atBottomCenterOf(worldPosition));
         engine.fromShrine(worldPosition);
+        if (returnsStarborn(level)) engine.temper();
         level.addFreshEntity(engine);
         setChanged();
         return engine;
+    }
+
+    /** Whether the Engine this plinth wakes now is the Starborn form: the Seal broken, and the Engine beaten once. */
+    boolean returnsStarborn(ServerLevel level) {
+        return Tempering.returns(level, MossbackEngineEntity.FLAG);
     }
 
     /** The Engine awake at this shrine, if any. */

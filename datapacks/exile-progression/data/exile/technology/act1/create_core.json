@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 1 create-core (#1145): its 191 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 create-core (#1145): its 189 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -83,13 +83,11 @@
     "create_connected:andesite_encased_cross_connector",
     "create_connected:brass_chute",
     "create_connected:brass_encased_cross_connector",
-    "create_connected:crank_wheel",
     "create_connected:cross_connector",
     "create_connected:encased_chain_cogwheel",
     "create_connected:fluid_vessel",
     "create_connected:inverted_clutch",
     "create_connected:inverted_gearshift",
-    "create_connected:large_crank_wheel",
     "create_connected:music_disc_elevator",
     "create_connected:music_disc_interlude",
     "create_connected:parallel_gearbox",

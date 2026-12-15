@@ -72,6 +72,20 @@
                 "flawless": 0.1,
                 "perfect": 0.14
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_level.gunnery",
+            "gem_class": "apotheosis:shield",
+            "operation": "add_value",
+            "values": {
+                "cracked": 1,
+                "chipped": 2,
+                "flawed": 2,
+                "normal": 3,
+                "flawless": 4,
+                "perfect": 4
+            }
         }
     ]
 }

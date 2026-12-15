@@ -18,7 +18,8 @@ import net.minecraft.world.level.block.TrapDoorBlock;
  * reading desk, a chest, a heap where the shelves came down, a reader who died at their books). Light is candles and
  * two lamps on chains, in pools, with dark between; the stone is cracked and damp and the corners full of webs. Its
  * furniture comes from the {@code foundry_archive} decor palette ({@link FoundryFurnish}). Seeing him the first time
- * plays his scene ({@link ArchivistSighting}).
+ * plays his scene ({@link ArchivistSighting}). The Wake Hall's ledger lies open on a lectern at the head of the nave,
+ * beside the walk to his cell ({@link ElevenNames}).
  *
  * <p>The footprint is the old one (23 by 23, 8 high, two-thick walls) and the Archivist still stands at
  * (0, f + 1, -9), so the Keeper's summons and its GameTests are unchanged.
@@ -279,6 +280,11 @@ final class FoundryArchive {
             furnish.put(STYLE, "banner_wall", sx * 3, f + 3, R, Direction.NORTH);
         }
         furnish.put(STYLE, "banner_wall", 0, f + 3, R, Direction.NORTH);
+        // The Wake Hall's ledger, open at the head of the nave beside the walk to the cells, facing whoever comes up
+        // it; a candle either side. Reading it is S1 Eleven Names (ElevenNames finds it by where it stands).
+        b.set(ElevenNames.LEDGER_X, f + 1, ElevenNames.LEDGER_Z, Blocks.LECTERN.defaultBlockState()
+                .setValue(LecternBlock.FACING, Direction.SOUTH).setValue(LecternBlock.HAS_BOOK, true));
+        FoundryDecor.candleCluster(b, ElevenNames.LEDGER_X + 1, f + 1, ElevenNames.LEDGER_Z);
         b.jack(0, f + 5, R, Direction.NORTH); // the order's clock over the south door's banner
     }
 

@@ -33,7 +33,7 @@
     },
     {
       "level": 45,
-      "text": "Shiv: make a crude blade from a cell's spoon and bed frame (trains Improvised Weapons too)"
+      "text": "Shiv: crouch-use a cell's bed to pull a crude blade from its frame, once a sentence (an Improvised Weapons shiv)"
     },
     {
       "level": 70,
@@ -41,7 +41,7 @@
     },
     {
       "level": 99,
-      "text": "Escape Artist: no cell holds you past one night"
+      "text": "Escape Artist: no cell holds you past one night; at each dawn its lock gives to your hand"
     }
   ],
   "branches": [
@@ -50,28 +50,44 @@
       "name": "Old Lag",
       "nodes": [
         {
+          "id": "tally_marks",
+          "name": "Tally Marks",
+          "text": "scratch the days on a cell wall and you know when you will be out",
+          "level": 5,
+          "needs": "",
+          "how": "Use an empty hand on your cell wall."
+        },
+        {
+          "id": "tin_cup",
+          "name": "Tin Cup",
+          "text": "rattle a cup on the bars and the jailer comes",
+          "level": 10,
+          "needs": "a cup",
+          "how": "Use a cup on the cell bars."
+        },
+        {
           "id": "commissary",
           "name": "Commissary",
           "text": "buy bread from the jailer",
-          "level": 5,
+          "level": 15,
           "needs": "coins",
           "how": "While serving a sentence, talk to the jailer to buy food."
         },
         {
           "id": "cellmate",
           "name": "Cellmate",
-          "text": "the prisoner in the next cell tells you a rumour",
+          "text": "the other prisoner in your cell tells you a rumour",
           "level": 25,
           "needs": "",
-          "how": "Talk to the prisoner in the next cell for a rumour."
+          "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
         },
         {
           "id": "yard_rules",
           "name": "Yard Rules",
-          "text": "fellow prisoners side with you in a fight",
+          "text": "the other prisoner in your cell goes for whoever strikes you",
           "level": 40,
           "needs": "",
-          "how": "Works by itself: fellow prisoners side with you in a fight."
+          "how": "Works by itself: struck while you serve your time, the other prisoner in your cell goes for whoever hit you."
         },
         {
           "id": "file_in_a_cake",
@@ -79,7 +95,7 @@
           "text": "a groupmate can bake you a way out",
           "level": 65,
           "needs": "a groupmate and a kitchen",
-          "how": "A groupmate bakes you a cake with a file hidden in it."
+          "how": "Crouch-use a placed cake to bake a file into it; a prisoner who uses that cake in the cell can walk through the door for a minute."
         },
         {
           "id": "connections",
@@ -87,7 +103,7 @@
           "text": "on release, the underworld has work for you: a fence's job on the board",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: on release, a fence's job appears on the board."
+          "how": "Works by itself: serve your time and your compass leads to the nearest fence for five minutes."
         }
       ]
     }

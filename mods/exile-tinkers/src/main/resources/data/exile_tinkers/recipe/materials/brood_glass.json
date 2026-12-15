@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_frontier:splinter_fang"
+  },
+  "material": "exile_tinkers:brood_glass",
+  "needed": 1,
+  "value": 8
+}

@@ -81,7 +81,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "supplementaries:sconce_soul": {
     "category": "lamp",

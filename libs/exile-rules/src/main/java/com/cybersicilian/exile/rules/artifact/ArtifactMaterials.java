@@ -16,6 +16,8 @@ import static com.cybersicilian.exile.rules.artifact.Part.SETTING;
 import com.cybersicilian.exile.rules.artifact.ArtifactForm.Family;
 import com.cybersicilian.exile.rules.judge.Json;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -35,11 +37,16 @@ import java.util.Set;
  *
  * <p>The canonical table lives in pack data ({@code data/exile_legends/legends/artifacts/materials.json}); at runtime
  * {@code ArtifactMaterialReload} loads all datapack files under {@code legends/artifacts} and installs the merged table
- * via {@link #install(List)}. In pure-Java tests and build-time tools ({@code ArtSpriteTest}), {@link #all()} reads
- * the checked-in pack data file directly when present, falling back to {@link #STARTER} if neither is available.
+ * via {@link #install(List)}. Before that (Tinkers registers one modifier per trait at mod construction, long before
+ * datapacks load), {@link #all()} reads the same file from the classpath, where the exile_legends jar carries it. In
+ * pure-Java tests and build-time tools ({@code ArtSpriteTest}) it reads the checked-in file beside the working
+ * directory. {@link #STARTER} is the last resort when none of these is available.
  */
 public final class ArtifactMaterials {
     private ArtifactMaterials() {}
+
+    /** The pack table as a classpath resource (inside the exile_legends jar at runtime). */
+    static final String PACK_RESOURCE = "data/exile_legends/legends/artifacts/materials.json";
 
     /** Checked-in pack data relative paths (from repo root, or from {@code libs/exile-rules}). */
     private static final List<Path> PACK_DATA_PATHS = List.of(
@@ -114,7 +121,7 @@ public final class ArtifactMaterials {
 
     /**
      * The active artifact material table: the runtime datapack table installed via {@link #install(List)}, else the
-     * pack's checked-in {@code legends/artifacts/materials.json}, else {@link #STARTER}.
+     * pack's {@code legends/artifacts/materials.json} (checked-in file, then classpath), else {@link #STARTER}.
      */
     public static List<ArtifactMaterial> all() {
         List<ArtifactMaterial> live = installed;
@@ -193,11 +200,31 @@ public final class ArtifactMaterials {
                     List<ArtifactMaterial> parsed = load(p);
                     if (!parsed.isEmpty()) return parsed;
                 } catch (IOException | RuntimeException ignored) {
-                    // Fall through to STARTER if unreadable
+                    // Fall through to the classpath, then STARTER, if unreadable
                 }
             }
         }
+        for (ClassLoader cl : new ClassLoader[] {Thread.currentThread().getContextClassLoader(),
+                ArtifactMaterials.class.getClassLoader()}) {
+            List<ArtifactMaterial> parsed = loadResource(cl, PACK_RESOURCE);
+            if (!parsed.isEmpty()) return parsed;
+        }
         return STARTER;
+    }
+
+    /**
+     * The table in classpath resource {@code name} as {@code loader} sees it, or empty when absent or unreadable. Uses
+     * the loader, not {@code Class.getResource}: under the mod loader the table sits in another mod's jar, which a
+     * class's own module lookup would not search.
+     */
+    static List<ArtifactMaterial> loadResource(ClassLoader loader, String name) {
+        if (loader == null) return List.of();
+        try (InputStream in = loader.getResourceAsStream(name)) {
+            if (in == null) return List.of();
+            return parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+        } catch (IOException | RuntimeException unreadable) {
+            return List.of();
+        }
     }
 
     private static ArtifactMaterial readOne(Object raw) {

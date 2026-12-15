@@ -96,3 +96,16 @@ The journal plays them: a ▶ beside a process (Processes), a skill (its page), 
 on a recipe kind's stations (Recipes) opens that scene first (`ledger/client/WatchMark`, `HowToKey`). A room need no block can show (a new work
 fragment or furniture category) is printed as "left out": add it to `WORK`, `TRAITS` or `PREFER` in
 `gen_room_ponder.py`. The rooms whose needs live in Java (`RoomTypeNeeds`) are mirrored in its `ENUM_ROOMS`.
+
+A block that draws only what it holds (a carving, a knapping surface, a clay blank, a forge workpiece, a wire bundle)
+implements `hints/ScenePose`: each beat hands it the scene's held item and it takes the look that use gives it in play,
+so it never stands empty. Each beat also shows the station's floating verb mark (ADD, FUEL, WORK, TAKE, WAIT, with
+what goes in) beside the block (`compat/ponder/SceneTells`): a beat's own `"tell"` (or `"none"`), else the process's
+`lit` steps, else a left click with a tool is WORK and a right click on a block already standing is ADD.
+On the block's other side the scene shows its dial and, under it, its sneak-look slip (`compat/ponder/SceneReadings`):
+a beat's own `"dial": {"gauge": "heat", "share": 0.6}` and `"slip": [{"icon": "<item>", "value": "<figure>"}]`, else
+what the posed block itself reads as a `Tell`, else a WAIT beat turns a progress dial and a FUEL beat fills a fuel dial.
+Scenes play the Cue kit as the world does (`compat/ponder/SceneCues`, drawn by `CueRenderer.draw`): a beat's
+`"cues": [{"cue": "want|no|mark|show|glance|done|made|took|stirred|burst", "items": [...], "why", "gauge", "share",
+"particle", "at"}]`, and on every scene a set-in step is taken with a knock, a stroke knocks dust, a refusal is the dust
+and the named why-mark, and the last step finishes with the motes and what the process makes popping up.

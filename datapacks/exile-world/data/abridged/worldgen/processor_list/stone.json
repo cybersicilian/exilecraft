@@ -1,0 +1,85 @@
+{
+  "processors": [
+    {
+      "processor_type": "lithostitched:condition",
+      "if_true": {
+        "type": "lithostitched:random_chance",
+        "chance": 0.5
+      },
+      "then": {
+        "processor_type": "lithostitched:block_swap",
+        "blocks": {
+          "minecraft:infested_stone_bricks": "minecraft:air",
+          "minecraft:infested_cobblestone": "minecraft:air"
+        }
+      },
+      "else": {
+        "processor_type": "lithostitched:block_swap",
+        "blocks": {
+          "minecraft:infested_stone_bricks": "minecraft:stone_bricks",
+          "minecraft:infested_cobblestone": "minecraft:cobblestone"
+        }
+      }
+    },
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_block_match",
+            "block": "minecraft:stone_bricks",
+            "probability": 0.18
+          },
+          "output_state": {
+            "Name": "minecraft:cracked_stone_bricks"
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_block_match",
+            "block": "minecraft:stone_bricks",
+            "probability": 0.12
+          },
+          "output_state": {
+            "Name": "minecraft:mossy_stone_bricks"
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_block_match",
+            "block": "minecraft:cobblestone",
+            "probability": 0.25
+          },
+          "output_state": {
+            "Name": "minecraft:mossy_cobblestone"
+          }
+        }
+      ]
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "if_true": {
+        "type": "lithostitched:random_chance",
+        "chance": 0.15
+      },
+      "then": {
+        "processor_type": "lithostitched:block_swap",
+        "blocks": {
+          "minecraft:stone_brick_wall": "minecraft:mossy_stone_brick_wall",
+          "minecraft:stone_brick_stairs": "minecraft:mossy_stone_brick_stairs",
+          "minecraft:stone_brick_slab": "minecraft:mossy_stone_brick_slab",
+          "minecraft:cobblestone_stairs": "minecraft:mossy_cobblestone_stairs"
+        }
+      }
+    }
+  ]
+}

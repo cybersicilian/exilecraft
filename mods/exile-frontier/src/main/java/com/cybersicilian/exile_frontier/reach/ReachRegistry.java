@@ -4,6 +4,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -24,11 +26,14 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class ReachRegistry {
     public static final DeferredHolder<Block, Block> PRISMIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("prismium_ore"));
+    public static final DeferredHolder<Block, Block> PRISMIUM_BLOCK = DeferredHolder.create(Registries.BLOCK, id("prismium_block"));
     public static final DeferredHolder<Block, Block> PYRRHIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("pyrrhium_ore"));
     public static final DeferredHolder<Block, Block> FULGURIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("fulgurium_ore"));
     public static final DeferredHolder<Block, Block> TENSIUM_ORE = DeferredHolder.create(Registries.BLOCK, id("tensium_ore"));
     public static final DeferredHolder<Item, Item> RAW_PRISMIUM = DeferredHolder.create(Registries.ITEM, id("raw_prismium"));
     public static final DeferredHolder<Item, Item> PRISMIUM_INGOT = DeferredHolder.create(Registries.ITEM, id("prismium_ingot"));
+    public static final DeferredHolder<Item, Item> PRISMIUM_NUGGET = DeferredHolder.create(Registries.ITEM, id("prismium_nugget"));
+    public static final DeferredHolder<Item, Item> PRISMIUM_BLOCK_ITEM = DeferredHolder.create(Registries.ITEM, id("prismium_block"));
     public static final DeferredHolder<Item, Item> RAW_FULGURIUM = DeferredHolder.create(Registries.ITEM, id("raw_fulgurium"));
     public static final DeferredHolder<Item, Item> FULGURIUM_INGOT = DeferredHolder.create(Registries.ITEM, id("fulgurium_ingot"));
     public static final DeferredHolder<Item, Item> FULGURIUM_NUGGET = DeferredHolder.create(Registries.ITEM, id("fulgurium_nugget"));
@@ -56,6 +61,9 @@ public final class ReachRegistry {
             h.register(id("prismium_ore"), new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ).strength(5.0F, 9.0F).requiresCorrectToolForDrops()
                     .sound(SoundType.AMETHYST).lightLevel(s -> 3)));
+            h.register(id("prismium_block"), new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ).strength(5.0F, 9.0F).requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL)));
             h.register(id("pyrrhium_ore"), new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE).strength(5.0F, 9.0F).requiresCorrectToolForDrops()
                     .sound(SoundType.BASALT).lightLevel(s -> 7)));
@@ -74,11 +82,13 @@ public final class ReachRegistry {
         });
         e.register(Registries.ITEM, h -> {
             h.register(id("prismium_ore"), new BlockItem(PRISMIUM_ORE.get(), new Item.Properties()));
+            h.register(id("prismium_block"), new BlockItem(PRISMIUM_BLOCK.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
             h.register(id("pyrrhium_ore"), new BlockItem(PYRRHIUM_ORE.get(), new Item.Properties().fireResistant()));
             h.register(id("fulgurium_ore"), new BlockItem(FULGURIUM_ORE.get(), new Item.Properties()));
             h.register(id("tensium_ore"), new BlockItem(TENSIUM_ORE.get(), new Item.Properties()));
             h.register(id("raw_prismium"), new Item(new Item.Properties()));
             h.register(id("prismium_ingot"), new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+            h.register(id("prismium_nugget"), new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
             h.register(id("raw_fulgurium"), new Item(new Item.Properties()));
             h.register(id("fulgurium_ingot"), new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
             h.register(id("fulgurium_nugget"), new Item(new Item.Properties()));
@@ -87,5 +97,11 @@ public final class ReachRegistry {
             h.register(id("tensium_nugget"), new Item(new Item.Properties()));
             h.register(id("starlit_lens"), new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
         });
+    }
+
+    @SubscribeEvent
+    public static void tab(BuildCreativeModeTabContentsEvent e) {
+        if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(PRISMIUM_NUGGET.get());
+        else if (e.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) e.accept(PRISMIUM_BLOCK_ITEM.get());
     }
 }

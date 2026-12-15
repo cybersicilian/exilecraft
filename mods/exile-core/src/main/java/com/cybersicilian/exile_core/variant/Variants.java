@@ -30,14 +30,24 @@ public final class Variants {
         CLIMB(1),
         /** Gathers flame and sets nearby targets alight (Act 1+, #3373). */
         BURNING(1),
+        /** Inflicts poison on hits and drips venom spores (Act 1+, #3425). */
+        VENOMOUS(1),
         /** Builds static charge and arcs lightning to metal-armoured targets (Act 3+, #3373). */
         CHARGED(3),
+        /** Hardens hide against incoming blows and holds its ground (Act 4+, #3425). */
+        BULWARK(4),
         /** Raises a ward over allied monsters nearby (Act 5+, #3373). */
         SHIELDING(5),
+        /** Rallies nearby packmates with swiftness and strength (Act 5+, #3425). */
+        RALLYING(5),
         /** Moves without sound and shrouds itself in sculk motes (Act 6+, #3373). */
         HUSHED(6),
+        /** Drains health from targets on hit to heal itself (Act 7+, #3425). */
+        SIPHONING(7),
         /** Turns when hurt: below half health it quickens and hits harder, once (Act 8+ Starborn's temple-guard trick). */
-        FRENZY(8);
+        FRENZY(8),
+        /** Blinks near distant targets in a violet flash (Act 8+, #3425). */
+        DISPLACING(8);
 
         private final int minAct;
 

@@ -20,6 +20,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -89,27 +90,44 @@ public final class CuriosAccessoryGameTest {
      * #1094: shift-clicking an accessory from the hotbar puts it in the inventory's accessory column. The column's
      * Curios slots once lacked their active states, and CurioSlot.set threw on them. Passes as skipped if no item fits
      * an open place.
+     *
+     * <p>The accessory is the first item a slot of the column itself takes ({@code Slot.mayPlace}), not the first
+     * {@code CuriosApi.isStackValid} passes for a place: Curios answers yes for the {@code curio} pool to any item valid
+     * in any of the wearer's slot types, while the pool's real slot refuses what {@code CuriosPool.fits} refuses
+     * (#2918). Asked that way the test picked a hod's or quiver's item for the pool, which no slot of a bare player's
+     * column takes, so the shift-click rightly sent it to the bag.
      */
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
     public static void shiftClickWearsAnAccessory(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         List<AccessorySlots.Place> column = AccessorySlots.column(player);
-        ItemStack accessory = column.stream().filter(AccessorySlots.Place::open)
-                .flatMap(place -> BuiltInRegistries.ITEM.stream().map(ItemStack::new)
-                        .filter(s -> BodySlots.armourFor(player, s) < 0
-                                && CuriosApi.isStackValid(new SlotContext(place.type(), player, place.index(), false, true), s)))
+        ExileInventoryMenu menu = new ExileInventoryMenu(0, player.getInventory(), column);
+        List<Slot> worn = menu.slots.subList(ExileInventoryMenu.ACCESSORIES, ExileInventoryMenu.ACCESSORIES + menu.accessories());
+        ItemStack accessory = BuiltInRegistries.ITEM.stream().map(ItemStack::new)
+                .filter(s -> BodySlots.armourFor(player, s) < 0
+                        && worn.stream().anyMatch(slot -> slot.isActive() && !slot.hasItem() && slot.mayPlace(s)))
                 .findFirst().orElse(ItemStack.EMPTY);
         if (accessory.isEmpty()) {
             helper.succeed();
             return;
         }
+        String what = BuiltInRegistries.ITEM.getKey(accessory.getItem()) + " (column " + column + ", " + worn.size() + " slots)";
         player.getInventory().setItem(0, accessory.copyWithCount(1));
-        ExileInventoryMenu menu = new ExileInventoryMenu(0, player.getInventory(), column);
         menu.quickMoveStack(player, ExileInventoryMenu.HOTBAR);
-        helper.assertTrue(player.getInventory().getItem(0).isEmpty(), "the accessory left the hotbar");
+        helper.assertTrue(player.getInventory().getItem(0).isEmpty(), "the accessory left the hotbar: " + what);
         helper.assertTrue(menu.slots.subList(ExileInventoryMenu.ACCESSORIES, menu.slots.size()).stream()
-                .anyMatch(s -> s.getItem().is(accessory.getItem())), "the accessory is worn in the column");
+                .anyMatch(s -> s.getItem().is(accessory.getItem())), "the accessory is worn in the column: " + what
+                + ", it went to " + whereIs(menu, accessory));
         helper.succeed();
+    }
+
+    /** The menu slots that hold {@code stack}'s item, for a failure message. */
+    private static String whereIs(ExileInventoryMenu menu, ItemStack stack) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < menu.slots.size(); i++) {
+            if (menu.slots.get(i).getItem().is(stack.getItem())) out.append(out.isEmpty() ? "slot " : ", ").append(i);
+        }
+        return out.isEmpty() ? "no slot of the menu" : out.toString();
     }
 
     /**

@@ -27,7 +27,7 @@
     "category": "food_storage",
     "value": 3,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "exile_core:salt_pan": {
     "category": "pot",

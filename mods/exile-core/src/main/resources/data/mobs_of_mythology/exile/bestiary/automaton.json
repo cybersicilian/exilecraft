@@ -2,6 +2,10 @@
   "entity": "mobs_of_mythology:automaton",
   "kind": "monster",
   "act": 3,
+  "acts": [
+    3,
+    9
+  ],
   "level": 300,
   "habitat": [
     "mobs_of_mythology:automaton_structure"

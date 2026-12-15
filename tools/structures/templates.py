@@ -95,4 +95,8 @@ def templates(jars):
                 continue
             if not isinstance(root, dict) or 'blocks' not in root:
                 continue
-            yield jar, f'{m.group(1)}:{m.group(2)}', root.get('size'), blocks_of(root)
+            try:
+                blocks = blocks_of(root)
+            except (IndexError, KeyError, TypeError):  # a block naming a state past its palette's end
+                continue
+            yield jar, f'{m.group(1)}:{m.group(2)}', root.get('size'), blocks

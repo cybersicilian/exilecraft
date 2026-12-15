@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "S": {
-      "item": "minecraft:iron_sword"
+      "item": "tconstruct:small_blade"
     },
     "I": {
       "tag": "c:ingots/iron"

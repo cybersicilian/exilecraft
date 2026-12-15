@@ -1,0 +1,14 @@
+{
+  "_comment": "A freestanding inn from the regional one-parcel plans. No town ledger or settlement population.",
+  "type": "exile_wilderness:wayworks_site",
+  "kinds": [
+    "tavern"
+  ],
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "foundation": {
+    "Name": "minecraft:dirt"
+  }
+}

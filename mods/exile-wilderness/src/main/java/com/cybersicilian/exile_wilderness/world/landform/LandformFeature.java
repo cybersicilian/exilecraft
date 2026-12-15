@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.landform;
 
+import com.cybersicilian.exile_wilderness.world.drainage.Drainage;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,6 +44,10 @@ public class LandformFeature extends Feature<LandformConfig> {
             return took;
         }
         Site s = new Site(ctx.level(), ctx.random(), ctx.config(), o);
+        if (standsOnLand(s.c) && (Drainage.nearWater(s.level.getLevel(), s.x, s.z, foot(s))
+                || s.c.shape() == LandformConfig.Shape.BOULDERS && !footed(s))) {
+            return false;
+        }
         switch (s.c.shape()) {
             case CONE -> cone(s);
             case BOWL -> bowl(s, false);
@@ -76,6 +81,55 @@ public class LandformFeature extends Feature<LandformConfig> {
         }
         s.c.site().ifPresent(kind -> LandformSite.record(s.level, kind, s.x, s.y0, s.z, s.r));
         return true;
+    }
+
+    /**
+     * A landform built up out of dry ground, which must keep clear of the drainage plan's water and the valley sides it
+     * cuts: the carve runs after every feature, so one built there was cut from under and left floating over the river
+     * (Ian, 2026-12-12). Hollows and shafts are left out (crater lakes and kettle ponds stand on the plan's own lakes),
+     * so are cones that hold a spring (spring heads stand at the plan's springs), and the shapes built into cliffs,
+     * caves or the streams themselves.
+     */
+    private static boolean standsOnLand(LandformConfig c) {
+        return switch (c.shape()) {
+            case BOWL, SHAFT, FLOWSTONE, ALCOVE, CURTAIN, DAM, CUT_BANK -> false;
+            case CONE -> c.fluid().isEmpty();
+            default -> true;
+        };
+    }
+
+    /** How far from its centre a landform may write: a boulder stack's footprint drifts up to four blocks as it rises. */
+    private static int foot(Site s) {
+        return s.c.shape() == LandformConfig.Shape.BOULDERS
+                ? Math.max(s.span, (int) Math.ceil(Math.max(2, s.r) * 1.15) + 5) : s.span;
+    }
+
+    /**
+     * Whether the bottom boulder of a stack sits on the ground: under no more than a sixth of its footprint does the
+     * ground fall away two or more blocks below its underside. On a ledge or a cliff's lip the stack hung half in the
+     * air.
+     */
+    private static boolean footed(Site s) {
+        int br = Math.max(2, s.r);
+        double rx = br * 1.15;
+        double ry = br * 0.85;
+        double cy = s.ground(s.x, s.z) + s.r * 0.3;
+        int cells = 0;
+        int open = 0;
+        for (int dx = -(int) rx; dx <= rx; dx++) {
+            for (int dz = -(int) rx; dz <= rx; dz++) {
+                double v = (dx * dx + dz * dz) / (rx * rx);
+                if (v > 1) {
+                    continue;
+                }
+                cells++;
+                double underside = cy - ry * Math.sqrt(1 - v);
+                if (s.ground(s.x + dx, s.z + dz) < underside - 2) {
+                    open++;
+                }
+            }
+        }
+        return open * 6 <= cells;
     }
 
     /** Where one landform stands: its centre, ground height there, radius and the wobble of its outline. */

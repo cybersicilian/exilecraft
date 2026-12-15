@@ -2,6 +2,10 @@
   "entity": "goety:muck_wraith",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    9
+  ],
   "level": 420,
   "habitat": [
     "#c:is_swamp",

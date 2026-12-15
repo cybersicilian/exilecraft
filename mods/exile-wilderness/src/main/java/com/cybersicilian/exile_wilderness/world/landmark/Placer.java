@@ -226,6 +226,22 @@ public final class Placer {
     }
 
     /**
+     * Loot laid out in the open (docs/loot-finds.md, phase 2; #3324): a spread find at a local block, on top of the
+     * table, bench or floor under it. With nothing to lie on (the block under it weathered away, say) the loot goes
+     * in a crate there instead, so the place never loses it.
+     */
+    public void spread(int x, int y, int z, ResourceKey<LootTable> table, RandomSource rnd) {
+        BlockPos p = world(x, y, z);
+        if (!chunkBox.isInside(p)) return;
+        BlockState under = level.getBlockState(p.below());
+        boolean rests = !under.isAir() && !under.canBeReplaced() && under.getFluidState().isEmpty();
+        level.setBlock(p, rests ? com.cybersicilian.exile_core.loot.find.Finds.block(
+                com.cybersicilian.exile_core.loot.find.FindBlock.Look.SPREAD).defaultBlockState()
+                : LootHolds.forLoot(Blocks.BARREL.defaultBlockState()), 2);
+        RandomizableContainer.setBlockEntityLootTable(level, rnd, p, table);
+    }
+
+    /**
      * Loads saved data into the block entity at a local block, as a structure's block NBT would: how a piece places
      * another mod's block by id and sets it up by that mod's data contract (a boss omen's boss, say).
      */

@@ -344,6 +344,18 @@
     {
       "id": "pamhc2crops:pamcloudberrycrop",
       "required": false
+    },
+    {
+      "id": "expandeddelight:chili_pepper_crop",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_peppers",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:ginger_crop",
+      "required": false
     }
   ]
 }

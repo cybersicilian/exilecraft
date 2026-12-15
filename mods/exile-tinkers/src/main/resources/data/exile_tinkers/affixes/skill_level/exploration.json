@@ -11,7 +11,7 @@
     "exclusive_set": [],
     "weights": {
       "quality": 0.1,
-      "weight": 10
+      "weight": 8
     }
   },
   "operation": "add_value",

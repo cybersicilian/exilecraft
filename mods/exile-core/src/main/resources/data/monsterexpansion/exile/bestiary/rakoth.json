@@ -11,6 +11,12 @@
     "monsterexpansion:rakoth_structure"
   ],
   "drops": "monsterexpansion:entities/rakoth",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
   "lore": "exile_bestiary.account.monsterexpansion.rakoth",
   "behaviour": "exile_core.bestiary.monsterexpansion.rakoth.behaviour"
 }

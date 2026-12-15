@@ -1,0 +1,16 @@
+{
+  "_note": "The sewing table (#1809; DESIGN-CALLS 'Sewing gets a table of its own'): the textile room's tray station. It owns every crafting recipe whose result is in #exile_core:sewn, the items the ledger's station column gives exile:loom (tools/progression/sewn_tag.py writes the tag from exile/progression; beds and plain wool stay on the stump, so the first night has no hole). Tailoring trains by ingredient, one skill per act (#99). Banner patterns are still woven in the loom table's own menu.",
+  "station": "exile_core:sewing_table",
+  "skill": "tailoring",
+  "xp_per_ingredient": 1.0,
+  "reach": 4,
+  "cell_costs": {
+    "3": {
+      "tag": "exile_core:coins/garnet",
+      "count": 3
+    }
+  },
+  "output_tags": [
+    "exile_core:sewn"
+  ]
+}

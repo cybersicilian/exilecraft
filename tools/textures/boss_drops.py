@@ -22,7 +22,7 @@ A problem (exit 1):
 - an id the ledger and our mods don't know (`tools/advancements/ids.py`), or one the ledger cuts, merges or hides;
 - a dye that isn't the source `docs/progression/dyes.json` gives this boss, or a todo dye where dyes.json has one;
 - `artefact=none` for a boss an act's found pool names (`docs/progression/artefacts.json`, `find`);
-- a loot table (`exile_frontier:entities/<boss>`, with the tables our loot modifiers add to the boss's table) that
+- a loot table (`exile_frontier:entities/<boss>`, with the tables our loot modifiers add to it or to the boss's table) that
   doesn't drop the material or trophy id its manifest names.
 A todo slot is listed as `todo`, and so is a built loot table still waiting on a todo material or trophy.
 """
@@ -237,10 +237,14 @@ def report(only: list[str] | None = None) -> tuple[list[str], list[str]]:
                 problems.append(f"{where}: an act's found Artefacts drop from it (artefacts.json), so its artefact slot can't be none")
             table = "entities/" + LOOT_FILE.get(boss, boss)
             drops = loot_items(table)
+            vault_drops = loot_items("vaults/" + LOOT_FILE.get(boss, boss))
+            if vault_drops is not None:
+                drops = vault_drops if drops is None else drops | vault_drops
             # what loot modifiers add to the boss's own table counts as its drop (a trophy part, #2984)
             ns, path = entity.split(":", 1)
             checked = IN_LOOT if drops is not None else ("trophy",)   # another mod's own table: only what we add
-            for extra in added_tables(f"{ns}:entities/{path}"):
+            # ... and to the fight's own table, where a layered fight drops that one instead (#3455)
+            for extra in added_tables(f"{ns}:entities/{path}") + added_tables(f"exile_frontier:{table}"):
                 more = loot_items("", set(), extra) or set()
                 drops = more if drops is None else drops | more
             if drops is not None:

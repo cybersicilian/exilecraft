@@ -42,10 +42,26 @@
       "name": "Lettings",
       "nodes": [
         {
+          "id": "to_let",
+          "name": "To Let",
+          "text": "hang a sign on an empty house and newcomers come to see it",
+          "level": 5,
+          "needs": "a sign",
+          "how": "Place a sign on the door of an empty house you own."
+        },
+        {
+          "id": "inventory",
+          "name": "Inventory",
+          "text": "walk a house before you let it and the Ledger lists every furnishing in it",
+          "level": 10,
+          "needs": "",
+          "how": "Walk each room of the house before a tenant moves in."
+        },
+        {
           "id": "show_round",
           "name": "Show Round",
           "text": "walk a newcomer through a house and they know whether it suits them",
-          "level": 5,
+          "level": 15,
           "needs": "a newcomer",
           "how": "Walk a newcomer through a house to see whether it suits them."
         },

@@ -14,8 +14,9 @@ import java.util.TreeMap;
 /**
  * How goods cross between two realms (docs/realms.md R3 tolls and R5 war; plans/realm-politics-deepening.md): the
  * realms' law on the roads, read from how their houses stand ({@link Relations#tie}, -100..100). Trade is free within a
- * realm, between allies and across land no realm holds. Between realms at war the border is shut, and so it is once
- * standing falls to {@link #EMBARGO_AT}: an embargo. Otherwise the realm goods enter takes a toll, a share of each
+ * realm, between allies, under a trade pact (#1916) and across land no realm holds. Between realms at war the border
+ * is shut; a realm shuts it too on the enemy of an ally at war, though it stays out of the fight itself; and so it is
+ * once standing falls to {@link #EMBARGO_AT}: an embargo. Otherwise the realm goods enter takes a toll, a share of each
  * unit's price, 2‰ for every point of standing below {@link #FREE_AT}, at most {@link #MOST}.
  *
  * <p>Pure, and read from the records alone, so the same records give the same law. The sandbox applies it (Commons'
@@ -35,8 +36,11 @@ public final class TradeLaw {
     /** Whether goods pass freely, for a toll, or not at all. */
     public enum Kind { OPEN, TOLLED, CLOSED }
 
-    /** Why: land no realm holds, one realm, an alliance, the realms' standing, an embargo, a war. */
-    public enum Why { UNCLAIMED, SAME_REALM, ALLIANCE, STANDING, EMBARGO, WAR }
+    /**
+     * Why: land no realm holds, one realm, an alliance, the realms' standing, an embargo, a war, a trade pact, an
+     * embargo kept for an ally at war.
+     */
+    public enum Why { UNCLAIMED, SAME_REALM, ALLIANCE, STANDING, EMBARGO, WAR, PACT, ALLY_AT_WAR }
 
     /** The law on one crossing: its kind, the toll in permille of the price (0 unless TOLLED), why, and the standing. */
     public record Passage(Kind kind, int tollPermille, Why why, int standing) {
@@ -62,7 +66,9 @@ public final class TradeLaw {
         int r = rel.tie(a, b);
         if (rel.atWar(a, b)) return new Passage(Kind.CLOSED, 0, Why.WAR, r);
         if (rel.pact(a, b, Pact.Kind.ALLIANCE).isPresent()) return new Passage(Kind.OPEN, 0, Why.ALLIANCE, r);
+        if (rel.embargoed(a, b)) return new Passage(Kind.CLOSED, 0, Why.ALLY_AT_WAR, r);
         if (r <= EMBARGO_AT) return new Passage(Kind.CLOSED, 0, Why.EMBARGO, r);
+        if (rel.pact(a, b, Pact.Kind.TRADE).isPresent()) return new Passage(Kind.OPEN, 0, Why.PACT, r);
         int toll = toll(r);
         return new Passage(toll > 0 ? Kind.TOLLED : Kind.OPEN, toll, Why.STANDING, r);
     }

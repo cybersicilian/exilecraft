@@ -26,6 +26,18 @@
         "flawless": 0.28,
         "perfect": 0.35
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.warrior.damage",
+      "operation": "add_value",
+      "values": {
+        "flawed": 0.05,
+        "normal": 0.065,
+        "flawless": 0.08,
+        "perfect": 0.1
+      }
     }
   ]
 }

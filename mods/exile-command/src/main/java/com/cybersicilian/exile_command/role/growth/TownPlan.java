@@ -5,7 +5,9 @@ import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile.rules.growth.VillageGrowth;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.SplittableRandom;
 import java.util.function.Function;
@@ -58,6 +60,14 @@ public final class TownPlan {
         default int roof(int x, int z) {
             return Integer.MAX_VALUE;
         }
+
+        /**
+         * How far out from a footprint the ground must also be dry ({@link #dry}): {@link #SHORE} on the surface, none in
+         * a cavern, whose walls read as wet and must not push its buildings off them.
+         */
+        default int shore() {
+            return SHORE;
+        }
     }
 
     /** Level, dry ground whose first open block is at {@code y} everywhere: a cavern's floor, or a test's field. */
@@ -73,6 +83,51 @@ public final class TownPlan {
                 return false;
             }
         };
+    }
+
+    /**
+     * {@code ground} read once a column (#3439, #3457): a layout tries each building at up to a few hundred places, and
+     * the tries overlap, so the same column's height and water were read (two noise reads each at generation) again
+     * and again. The memo lives for one layout; ground that is already a memo is returned as it is.
+     */
+    static Ground memo(Ground ground) {
+        if (ground instanceof Memo) return ground;
+        return new Memo(ground);
+    }
+
+    private static final class Memo implements Ground {
+        private final Ground ground;
+        private final Map<Long, Integer> surface = new HashMap<>();
+        private final Map<Long, Boolean> wet = new HashMap<>();
+        private final Map<Long, Integer> roof = new HashMap<>();
+
+        Memo(Ground ground) {
+            this.ground = ground;
+        }
+
+        private static long key(int x, int z) {
+            return ((long) x << 32) | (z & 0xFFFFFFFFL);
+        }
+
+        @Override
+        public int surface(int x, int z) {
+            return surface.computeIfAbsent(key(x, z), k -> ground.surface(x, z));
+        }
+
+        @Override
+        public boolean wet(int x, int z) {
+            return wet.computeIfAbsent(key(x, z), k -> ground.wet(x, z));
+        }
+
+        @Override
+        public int roof(int x, int z) {
+            return roof.computeIfAbsent(key(x, z), k -> ground.roof(x, z));
+        }
+
+        @Override
+        public int shore() {
+            return ground.shore();
+        }
     }
 
     /** One building laid out: its blueprint, variant, first stage, where its footprint starts and its turn. */
@@ -120,7 +175,8 @@ public final class TownPlan {
      * the start gives up there.
      */
     public static Plan layout(Blueprints.Layout layout, Settlements.Size size, int x, int z, int act, long seed,
-                              Function<String, Optional<Blueprint>> lookup, Ground ground) {
+                              Function<String, Optional<Blueprint>> lookup, Ground given) {
+        Ground ground = memo(given); // each column's height and water read once for the whole layout
         SplittableRandom rng = new SplittableRandom(seed);
         List<VillageGrowth.Slot> chosen = choose(layout.growth(), size, rng, lookup);
         if (chosen.isEmpty()) return Plan.NONE;
@@ -436,7 +492,7 @@ public final class TownPlan {
 
     /**
      * The level a footprint is built at from {@link #SAMPLES} x {@link #SAMPLES} samples of the ground: their median,
-     * or empty when they rise and fall more than {@link Sites#MAX_LEVEL} or any stands in water.
+     * or empty when they rise and fall more than {@link Sites#MAX_LEVEL} or the footprint is not {@link #dry}.
      */
     static Optional<Integer> level(Sites.Rect r, Ground ground) {
         int[] heights = new int[SAMPLES * SAMPLES];
@@ -453,8 +509,41 @@ public final class TownPlan {
                 heights[n++] = y;
             }
         }
+        // The dry check last: it reads a hundred-odd columns, and on hills most tries fail the nine samples above first.
+        if (!dry(r, ground, 2)) return Optional.empty();
         Arrays.sort(heights, 0, n);
         return Optional.of(heights[n / 2]);
+    }
+
+    /** How far from water a building's walls stand at least: a bank's edge, never over the river (Ian, 2026-12-12). */
+    static final int SHORE = 2;
+
+    /**
+     * Whether a footprint stands clear of water: no wet column on a grid every {@code step} blocks over it (its far edges
+     * always read), nor on the ring {@link Ground#shore} blocks out from it. Three by three samples let a house straddle a river
+     * whose banks the samples happened to land on (Ian, 2026-12-12: "Why is it in the middle of the river").
+     */
+    static boolean dry(Sites.Rect r, Ground ground, int step) {
+        for (int x = r.x0(); x < r.x1(); x = next(x, step, r.x1())) {
+            for (int z = r.z0(); z < r.z1(); z = next(z, step, r.z1())) {
+                if (ground.wet(x, z)) return false;
+            }
+        }
+        int shore = ground.shore();
+        if (shore <= 0) return true;
+        int x0 = r.x0() - shore, z0 = r.z0() - shore, x1 = r.x1() - 1 + shore, z1 = r.z1() - 1 + shore;
+        for (int x = x0; x <= x1; x++) {
+            if (ground.wet(x, z0) || ground.wet(x, z1)) return false;
+        }
+        for (int z = z0 + 1; z < z1; z++) {
+            if (ground.wet(x0, z) || ground.wet(x1, z)) return false;
+        }
+        return true;
+    }
+
+    /** The next sample after {@code at}, landing on the last column ({@code end - 1}) before passing it. */
+    private static int next(int at, int step, int end) {
+        return at == end - 1 ? end : Math.min(at + step, end - 1);
     }
 
     static <T> void shuffle(List<T> list, SplittableRandom rng) {

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/tuff"
+    "all": "exile_legends:block/wet_stone"
   }
 }

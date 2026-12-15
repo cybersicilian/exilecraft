@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:prism_choir",
+  "kind": "boss",
+  "act": 10,
+  "level": 900,
+  "habitat": [
+    "exile_frontier:long_noon"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.prism_choir",
+  "behaviour": "exile_core.bestiary.exile_frontier.prism_choir.behaviour"
+}

@@ -138,6 +138,18 @@
                 "flawless": 1.25,
                 "perfect": 1.5
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_level.logging",
+            "gem_class": "apotheosis:leggings",
+            "operation": "add_value",
+            "values": {
+                "flawed": 3,
+                "normal": 4,
+                "flawless": 4,
+                "perfect": 5
+            }
         }
     ]
 }

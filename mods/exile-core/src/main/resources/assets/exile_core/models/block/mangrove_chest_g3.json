@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/pack_chest_g3",
+  "textures": {
+    "side": "exile_core:block/mangrove_crate_side",
+    "top": "exile_core:block/mangrove_crate_top",
+    "boards": "exile_core:block/store/mangrove_boards",
+    "fit": "minecraft:block/iron_block"
+  }
+}

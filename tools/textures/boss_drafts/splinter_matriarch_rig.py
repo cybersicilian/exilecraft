@@ -21,7 +21,7 @@ Writes ``splinter_matriarch.geo.json``, ``splinterling.geo.json``, ``splinter_ma
   its y turn swings it fore and aft. Knees stand 25 to 30 degrees up, shins fall at about 70, and each crystal tip is
   solved so its glint touches the ground.
 
-The clips (the plan's Animations table, ticks over 20): ``idle`` (4 s: palps twitch, spires sway, the abdomen
+The clips (the plan's Animations table, ticks over 20): ``stagger`` (0.9 s: struck hard, she jolts back and sags, then gathers herself), ``idle`` (4 s: palps twitch, spires sway, the abdomen
 breathes, the legs shift their weight), ``walk`` (0.8 s: two alternating sets of four legs), ``volley`` (the rear and
 the shot at 1.0 s), ``pluck`` (a foreleg hooks and draws the strand, released at 1.5 s), ``drop_bite`` (legs fold
 by 1.25 s, she lands at 1.65 and bites), ``bite``, ``dropped`` (4 s on her back, kicking, then rolls upright), ``lay``,
@@ -258,13 +258,14 @@ def idle(t: float) -> dict:
         lift = -4 * math.sin(math.pi * u / 0.18) if u < 0.18 else 0.0
         return lift, 1.5 * math.sin(w + n), -lift * 0.6, 0.0
 
-    twitch = lambda phase: 8 * math.exp(-((((t + phase) % 1.3) - 0.15) / 0.06) ** 2)  # noqa: E731
+    # Three twitches a loop, and every sway a whole number of turns in it, so the loop closes with no seam (#3130).
+    twitch = lambda phase: 8 * math.exp(-((((t + phase) % (4.0 / 3)) - 0.15) / 0.06) ** 2)  # noqa: E731
     pose = {"body": {"rotation": r3([0.8 * math.sin(w), 0, 1.2 * math.sin(w / 2)]),
                      "position": r3([0, 0.4 * math.sin(w), 0])},
-            "abdomen": {"rotation": r3([1.5 * math.sin(w - 0.6), 1.2 * math.sin(w / 2 - 0.4), 0]),
+            "abdomen": {"rotation": r3([1.5 * math.sin(w - 0.6), 1.2 * math.sin(w - 0.4), 0]),
                         "scale": r3([breathe, breathe, breathe])},
-            "head": r3([0, 3 * math.sin(w / 2 + 1.2), 0]),
-            "palp_l": r3([twitch(0) - 4, 6 * math.sin(w * 1.5), 0]), "palp_r": r3([twitch(0.55) - 4, -6 * math.sin(w * 1.5 + 1), 0]),
+            "head": r3([0, 3 * math.sin(w + 1.2), 0]),
+            "palp_l": r3([twitch(0) - 4, 6 * math.sin(w * 2), 0]), "palp_r": r3([twitch(0.55) - 4, -6 * math.sin(w * 2 + 1), 0]),
             "fang_l": r3([0, 0, 3 * math.sin(w * 2)]), "fang_r": r3([0, 0, -3 * math.sin(w * 2)])}
     for i, name in enumerate(SPIRES):
         pose[name] = r3([2 * math.sin(w + i * 0.9), 0, 2 * math.cos(w + i * 1.3)])
@@ -510,6 +511,20 @@ def bite() -> dict:
     return keyed(0.6, [(0.0, "linear", {}), (0.25, "in_out", rear), (0.32, "in_cubic", strike), (0.6, "in_out", {})])
 
 
+def stagger() -> dict:
+    """Struck hard (a leg snapped off, her finisher broken): her body jolts back and rears, legs splayed to catch it,
+    fangs and palps flung wide and the spires whipped back; she sags over her feet, then gathers herself."""
+    jolt = {**all_legs(-7, -8, 9, 3), "body": {"rotation": [-10, 0, 5], "position": [0, 0, 3]},
+            "head": {"rotation": [-18, 8, 0], "position": [0, 0.5, 1]}, "abdomen": [12, -6, 0],
+            "fang_l": [0, 0, -24], "fang_r": [0, 0, 24], "palp_l": [-16, 10, 0], "palp_r": [-16, -10, 0],
+            **{n: [-10, 0, 0] for n in SPIRES}}
+    sag = {**all_legs(-4, -4, 5, 2), "body": {"rotation": [4, 0, -3], "position": [0, 0, 1]}, "head": [10, -4, 0],
+           "abdomen": [-4, 4, 0], **{n: [6, 0, 0] for n in SPIRES}}
+    for pose in (jolt, sag):  # her lowest foot stays on the ground: the body drops only as far as the splay lets it
+        pose["body"]["position"][1] = round(pose["body"]["position"][1] + 0.5 - lowest_foot(pose), 3)
+    return keyed(0.9, [(0.0, "linear", {}), (0.12, "out", jolt), (0.45, "in_out", sag), (0.9, "in_out", {})])
+
+
 def lay() -> dict:
     dip = {"abdomen": {"rotation": [-22, 0, 0], "scale": [1.04, 0.97, 1.06]}, "spinneret_l": [-20, 0, 0],
            "spinneret_r": [-20, 0, 0], "body": {"rotation": [3, 0, 0], "position": [0, -1, 0]},
@@ -600,7 +615,7 @@ def matriarch_choreo() -> dict:
         springs[name] = {"driver": "abdomen", "stiffness": 90 + 20 * i, "damping": 6, "gain": 0.08, "limit": 10,
                          "except": ["shatter", "burst", "reform", "death"]}
     clips = {"idle": sampled(4.0, 0.1, idle, True), "walk": sampled(0.8, 0.05, walk, True),
-             "volley": volley(), "pluck": pluck(), "drop_bite": drop_bite(), "bite": bite(),
+             "volley": volley(), "pluck": pluck(), "drop_bite": drop_bite(), "bite": bite(), "stagger": stagger(),
              "dropped": sampled(4.0, 0.05, dropped, False), "lay": lay(),
              "shatter": sampled(6.0, 0.05, shatter, "hold"), "reform": sampled(1.5, 0.05, reform, False),
              "burst": sampled(1.0, 0.05, burst, "hold"),

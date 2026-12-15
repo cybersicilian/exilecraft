@@ -49,6 +49,10 @@ public final class DrainageFeature extends Feature<NoneFeatureConfiguration> {
         }
         // The stream works (#1671: beaver dams, cut banks) last, on the water just carved, so nothing carves over them.
         carved += StreamWorks.chunk(ctx.level(), chunk, planned.channel(), planned.courses());
+        if (ctx.chunkGenerator() instanceof com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator generator
+                && com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator.living(generator)) {
+            carved += generator.finish(ctx.level(), chunk, cols);
+        }
         return carved > 0;
     }
 }

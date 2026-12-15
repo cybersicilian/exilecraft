@@ -26,7 +26,9 @@ Two shared pieces answer it, both run by `boss/FrontierBoss` for every Frontier 
    through soft blocks and its field changes the ground), **heavy** (its blows crater the floor and breach walls too).
 5. **Never touched:** air and fluids, blocks with a block entity (chests, machines, a boss's own devices), blocks no
    tool breaks, `#exile_frontier:boss_proof` (the vanilla wither- and dragon-immune lists, the Thrummother's comb),
-   and the boss's levers (the Regent's flue stacks). Mob griefing off, a boss breaks nothing.
+   and the boss's levers (the Regent's flue stacks). Mob griefing off, a boss breaks nothing. One exception: the
+   arena floor a grade names (rule 4) goes even when it is boss-proof, since the forge's stone is on the
+   wither-immune list and the Regent's slam cuts it all the same.
 6. **Mending.** Everything a boss changes is noted with what stood there first. A wipe, a reset or a discard mends it
    all, so a second try meets the same ground. A kill mends only the arena's built stone (`#exile_frontier:arena_built`,
    the forge's foundry stone and kin), so a won fight leaves its scars on the wild ground round it. A cell a player has
@@ -51,7 +53,7 @@ mends and the player's block left in place.
 
 ## The roster
 
-Built: the Slag Regent in full (`RegentWreck`). The Tolling Ring, Ooze Regent, Splinter Matriarch, Thrummother, Mossback Engine, Foundry Keeper, Gale Orrery and Selenarch list their rows from `boss/passive/PassiveRows` (#2717), with `Shed` for look-only passives (a boss's own particles from its body, feet, top or a ring on the ground) and `PassiveRowsGameTest`. Their first cut is lighter than some rows: the Ooze's trail is drips, not a slowing gel; the Matriarch's splinters glint and chime but lay no clusters; the Keeper and the Thrummother do their chores in place, not on a `Tend` round; the Orrery snuffs candles but not campfires (a block entity the wreck never touches); the Selenarch's charges do not yet break placed blocks. Kaplan and Vohr Ym Terat are still to wire. Every plan (`NN-*.md`) carries its row as a "Wreck and passives" paragraph at the end of its
+Built: the Slag Regent in full (`RegentWreck`). The Tolling Ring, Ooze Regent, Splinter Matriarch, Thrummother, Mossback Engine, Foundry Keeper, Gale Orrery and Selenarch list their rows from `boss/passive/PassiveRows` (#2717), with `Shed` for look-only passives (a boss's own particles from its body, feet, top or a ring on the ground) and `PassiveRowsGameTest`. The rows' second cut (2026-12-13, #2717, not compiled) filled what the first left light: the Ooze's trail is a gel (`GelTrail`: slick cells that drip, slow whoever stands on them, and dry in 100 ticks); the Matriarch's shed splinters land as small amethyst clusters through her wreck (`BossWreck.lay`, at most 16 a fight, never within two blocks of a peg or the knot, gone with a wipe); the Tolling Ring's shiver runs once for each toll it strikes; the Orrery's gusts put out lit campfires in place (they hold a block entity, so they stay out after a wipe); the Keeper walks a `Tend` round between its bench and basin; the Thrummother's hive patches four comb posts in turn (she stays put: it is the hive's chore); Vohr Ym Terat lists her row, and the seats of the dead applaud a reap that takes someone (`PassiveRows.applause`). The Selenarch's charges already break placed blocks through `SelenarchGuard.smash`. Kaplan's Ember Wake is his own (`boss/kaplan`). Every plan (`NN-*.md`) carries its row as a "Wreck and passives" paragraph at the end of its
 Summon and arena section, checked against its counterplay (#2718; rows changed for a plan's reason are in DESIGN-CALLS,
 "Boss plans take their wreck and passives rows"). The built bosses' code takes them in under
 [#2717](https://github.com/cybersicilian/exilecraft/issues/2717). The superseded Siege Loom, Cannon Walker and Drill
@@ -75,7 +77,7 @@ Abbot carry none.
 | The Crane Foreman | light: knocks scaffolding and placed blocks down; girders and frames spared | In its bay, swings girders from rack to rack | A white tally chalked on the sand where a blow landed, never a head's glyph |
 | The Iron Harrier | none: eyrie stone; nets, ladders and rails spared | Roosts at the shaft's top, preening, rust drifting down | Its downwash rings dust off the deck; its shadow runs ahead of each stoop |
 | The Selenarch | light: its charges break placed blocks; the Shelf is protected | Stands as a statue on the crater floor, dust sloughing from it | Each step throws up regolith dust that hangs in the low gravity; no dents |
-| The Concord Engine | heavy: craters the yard, tramples placed blocks; cover, gantry and trenches spared | Its three engines idle in their cradles, pistons ticking | Its couplings vent steam as they strain |
+| The Concord Engine | heavy: the worm and the crane's feet trample placed blocks and the Wrecking Swing breaks them; stacks, frames, galleries, the cradle and trenches spared | Its three engines idle in their bays: plates rasping, the lamp sweeping, a wing preened | Its couplings vent steam as they strain |
 | Vohr Ym Terat | none (lights-out is an attack, not wreck) | Rehearses a routine alone on her stage | The seats of the dead applaud a reap that takes someone, and stay silent at one that misses |
 | The Escapement | none | Ticks: clocks near it keep its time | Falling sand and water within 6 hang still |
 | The Crucible Wyrm | heavy (its plan's breaches and phase-two decks) | Coiled under the glass at the basin's centre, glow pulsing | Its wake glows: the glass it swam through boils bright for 60 ticks, never solid |

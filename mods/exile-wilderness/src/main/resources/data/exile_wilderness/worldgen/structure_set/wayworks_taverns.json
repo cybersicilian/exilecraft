@@ -1,0 +1,16 @@
+{
+  "_comment": "A freestanding inn from the regional one-parcel plans. No town ledger or settlement population.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:wayworks_tavern",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 38,
+    "separation": 16,
+    "salt": 348800109,
+    "globe": "minecraft:overworld"
+  }
+}

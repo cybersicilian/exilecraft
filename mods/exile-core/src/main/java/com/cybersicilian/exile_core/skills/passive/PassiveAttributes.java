@@ -43,7 +43,7 @@ public final class PassiveAttributes {
 
     @SubscribeEvent
     public static void onHeld(LivingEquipmentChangeEvent e) {
-        if (e.getSlot() == EquipmentSlot.MAINHAND && NicheActs.real(e.getEntity())) refresh((ServerPlayer) e.getEntity());
+        if (NicheActs.real(e.getEntity())) refresh((ServerPlayer) e.getEntity());
     }
 
     @SubscribeEvent

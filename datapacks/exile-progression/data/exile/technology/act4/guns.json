@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 4 guns (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 4 guns (#1145): its 17 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act3/guns"
   ],
@@ -11,9 +11,19 @@
       "item": "exile_core:gearwork_kit"
     }
   ],
-  "count": 42,
+  "count": 45,
   "time": 20,
   "unlocks": [
+    "exile_tinkers:cast_no_shadows",
+    "exile_tinkers:field_doctor",
+    "exile_tinkers:firefly",
+    "exile_tinkers:gutshot_straight",
+    "exile_tinkers:heal_clip",
+    "exile_tinkers:killing_tally",
+    "exile_tinkers:one_two_punch",
+    "exile_tinkers:powerful_cooler",
+    "exile_tinkers:target_lock",
+    "exile_tinkers:turbocharger",
     "irons_artifice:bloodletting_tip_modifier",
     "irons_artifice:clockwork_components",
     "irons_artifice:incendiary_tip_modifier",

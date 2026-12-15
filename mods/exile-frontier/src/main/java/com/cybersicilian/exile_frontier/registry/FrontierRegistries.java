@@ -53,6 +53,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -140,6 +141,11 @@ public final class FrontierRegistries {
             ENTITIES.register("prism_choir", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity>of(
                     com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity::new, MobCategory.MONSTER)
                     .sized(1.5F, 2.25F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":prism_choir"));
+    /** The Prism Choir's echo bells (#3199): small bronze-glass bells that fog a mirror and toll at the ground. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.prism.EchoBellEntity>> ECHO_BELL =
+            ENTITIES.register("echo_bell", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.prism.EchoBellEntity>of(
+                    com.cybersicilian.exile_frontier.boss.prism.EchoBellEntity::new, MobCategory.MONSTER)
+                    .sized(0.75F, 0.75F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":echo_bell"));
     // The Hollow Star, Starving Sun (the Dark Realm's boss, docs/bosses/20-hollow-star.md): a 24-block Nullium cube with
     // a face for each force; its plates, emblems and heart are parts.
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity>> HOLLOW_STAR =
@@ -207,6 +213,11 @@ public final class FrontierRegistries {
             ENTITIES.register("gleam_shard", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.consort.GleamShard>of(
                     com.cybersicilian.exile_frontier.boss.consort.GleamShard::new, MobCategory.MISC)
                     .sized(0.3F, 0.3F).fireImmune().clientTrackingRange(10).updateInterval(2).build(ExileFrontier.MOD_ID + ":gleam_shard"));
+    /** The Consort's gleamlets (#3147): small prism slimes hatched where its stars land. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.consort.GleamletEntity>> GLEAMLET =
+            ENTITIES.register("gleamlet", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.consort.GleamletEntity>of(
+                    com.cybersicilian.exile_frontier.boss.consort.GleamletEntity::new, MobCategory.MONSTER)
+                    .sized(1.04F, 1.04F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":gleamlet"));
     // The Escapement (Act 10's Reach, docs/bosses/16-escapement.md, #3103): a walking longcase clock ten blocks tall,
     // its hood, wheel and anchor arms carried as parts, and the wheel teeth it rolls out.
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.escapement.EscapementEntity>> ESCAPEMENT =
@@ -363,6 +374,9 @@ public final class FrontierRegistries {
 
     public static final DeferredBlock<Block> CAST_LOCK = BLOCKS.registerBlock("cast_lock",
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.CAST_LOCK, p), gateProperties().noOcclusion());
+    /** A hangar's Cast Lock (#3002): the same barrier, opened by a hangar key cast from chiavellite. Placed by structures. */
+    public static final DeferredBlock<Block> HANGAR_LOCK = BLOCKS.registerBlock("hangar_lock",
+            p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.HANGAR_LOCK, p), gateProperties().noOcclusion());
     public static final DeferredBlock<Block> KEEPER_SEAL = BLOCKS.registerBlock("keeper_seal",
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties().noOcclusion());
 
@@ -634,6 +648,12 @@ public final class FrontierRegistries {
     /** Raw Bellbronze. Exile Tinkers turns it into a Tinkers head material; until then it is a plain ingot. */
     public static final DeferredItem<Item> BELLBRONZE_INGOT = ITEMS.registerSimpleItem("bellbronze_ingot",
             new Item.Properties());
+    public static final DeferredItem<Item> BELLBRONZE_NUGGET = ITEMS.registerSimpleItem("bellbronze_nugget",
+            new Item.Properties());
+    public static final DeferredBlock<Block> BELLBRONZE_BLOCK = BLOCKS.registerSimpleBlock("bellbronze_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(4.0F, 6.0F)
+                    .sound(SoundType.COPPER).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> BELLBRONZE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(BELLBRONZE_BLOCK);
     public static final DeferredItem<Item> BELL_SHARD = ITEMS.registerSimpleItem("bell_shard", new Item.Properties());
 
     /**
@@ -645,9 +665,19 @@ public final class FrontierRegistries {
                     .sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops().lightLevel(s -> 7).noOcclusion());
     public static final DeferredItem<KeepersCrucibleItem> KEEPERS_CRUCIBLE = ITEMS.registerItem("keepers_crucible",
             p -> new KeepersCrucibleItem(KEEPERS_CRUCIBLE_BLOCK.get(), p), new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    /** The crucible harness (#3459): made against a Keeper's Crucible; buckled on, it opens a place in the accessory pool. */
+    public static final DeferredItem<com.cybersicilian.exile_frontier.foundry.CrucibleHarnessItem> CRUCIBLE_HARNESS = ITEMS.registerItem("crucible_harness",
+            com.cybersicilian.exile_frontier.foundry.CrucibleHarnessItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
     /** Scorchsteel: the Keeper's metal. Exile Tinkers turns it into a fire-touched head material. */
     public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
             new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> SCORCHSTEEL_NUGGET = ITEMS.registerSimpleItem("scorchsteel_nugget",
+            new Item.Properties().fireResistant());
+    public static final DeferredBlock<Block> SCORCHSTEEL_BLOCK = BLOCKS.registerSimpleBlock("scorchsteel_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5.0F, 1200.0F)
+                    .sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> SCORCHSTEEL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            SCORCHSTEEL_BLOCK, new Item.Properties().fireResistant());
 
     // The Slag Regent: its summon item, its boss core and its metal.
     /** Keeper's Crucible metal rekindled with magma cream. Used in the Nether under the Foundry, it calls the Slag Regent. */
@@ -679,6 +709,13 @@ public final class FrontierRegistries {
      */
     public static final DeferredItem<Item> CINDERITE_INGOT = ITEMS.registerSimpleItem("cinderite_ingot",
             new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> CINDERITE_NUGGET = ITEMS.registerSimpleItem("cinderite_nugget",
+            new Item.Properties().fireResistant());
+    public static final DeferredBlock<Block> CINDERITE_BLOCK = BLOCKS.registerSimpleBlock("cinderite_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(5.0F, 1200.0F)
+                    .sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> CINDERITE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(
+            CINDERITE_BLOCK, new Item.Properties().fireResistant());
 
     /** Opens one Cast Lock in the Sunken Foundry. Found in Foundry chests and on its guardians. */
     public static final DeferredItem<Item> CAST_KEY = ITEMS.registerSimpleItem("cast_key",
@@ -784,14 +821,38 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> DREAD_QUEEN_SPAWN_EGG = ITEMS.registerItem("dread_queen_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(DREAD_QUEEN, 0x9fb2c2, 0x6b1420, p),
             new Item.Properties());
+    // The Gleam Consort's summon and drops (12-gleam-consort.md § Summon and arena, § Drops; #3147).
+    /** The Glazed Crown: set on ender slime grass in the outer End once the stars have fallen, it calls the Consort. */
+    public static final DeferredItem<Item> GLAZED_CROWN = ITEMS.registerItem("glazed_crown",
+            com.cybersicilian.exile_frontier.boss.consort.GlazedCrownItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** The Consort's Prism: its core, and the Prism Reach line's optics gate. */
+    public static final DeferredItem<Item> CONSORTS_PRISM = ITEMS.registerItem("consorts_prism", LoreItem::new,
+            new Item.Properties().rarity(Rarity.EPIC).fireResistant());
+    /** Star glaze, the gel it leaves: Exile Tinkers' gleam gel can be made of it. */
+    public static final DeferredItem<Item> STAR_GLAZE = ITEMS.registerItem("star_glaze", LoreItem::new,
+            new Item.Properties().rarity(Rarity.RARE));
+    // The Dread Queen's seal and drops (29-dread-queen.md § Summon and arena, § Drops; #3113).
+    /** The Seal of the Seneschal: pressed into the seat of the empty throne in the Hall of Standards, it calls her. */
+    public static final DeferredItem<Item> SEAL_OF_THE_SENESCHAL = ITEMS.registerItem("seal_of_the_seneschal",
+            com.cybersicilian.exile_frontier.boss.dreadqueen.SealOfTheSeneschalItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** The Seal, cracked: her core, for her bestiary page and the Recurrence. */
+    public static final DeferredItem<Item> CRACKED_SEAL = ITEMS.registerItem("cracked_seal", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    /** Dreadvelvet, the cloth of her standards. Exile Tinkers turns it into plating and bindings, Heraldry; until then it is plain. */
+    public static final DeferredItem<Item> DREADVELVET = ITEMS.registerItem("dreadvelvet", LoreItem::new, new Item.Properties());
+    /** The Seneschal's Crown, iron spikes on a cracked band (her trophy). */
+    public static final DeferredItem<Item> SENESCHALS_CROWN = ITEMS.registerItem("seneschals_crown", LoreItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
             .displayItems((params, out) -> {
-                List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
-                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT, BELLBRONZE_NUGGET, BELLBRONZE_BLOCK_ITEM,
+                    BELL_SHARD, KEEPERS_CRUCIBLE, CRUCIBLE_HARNESS, SCORCHSTEEL_INGOT, SCORCHSTEEL_NUGGET, SCORCHSTEEL_BLOCK_ITEM, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // The Slag Regent's items.
-                List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
+                List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, CINDERITE_NUGGET, CINDERITE_BLOCK_ITEM, SLAG_REGENT_SPAWN_EGG)
                         .forEach(i -> out.accept(i.get()));
                 List.of(FROSTMAW_CORE, UMVUTHI_CORE, SCULPTOR_CORE, WROUGHTNAUT_CORE, DEAD_KING_CORE, TYROS_CORE).forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
@@ -803,11 +864,12 @@ public final class FrontierRegistries {
                 List.of(AIR_LURE, LODESTAR, MOONHORN, RINGED_HORN, SELENARCH_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 out.accept(ANU_SPAWN_EGG.get());
                 out.accept(DREAD_LICH_SPAWN_EGG.get());
-                out.accept(DREAD_QUEEN_SPAWN_EGG.get());
+                List.of(SEAL_OF_THE_SENESCHAL, CRACKED_SEAL, DREADVELVET, SENESCHALS_CROWN, DREAD_QUEEN_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
                 List.of(TOLLING_RING, OOZE_REGENT, THRUMMOTHER, FOUNDRY_KEEPER, MOSSBACK_ENGINE, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT, SELENARCH, ANU, DREAD_LICH, DREAD_QUEEN)
                         .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
                 out.accept(BossOmenBlock.stack(GLEAM_CONSORT.get())); // the Gleam Consort's (#3025)
+                List.of(GLAZED_CROWN, CONSORTS_PRISM, STAR_GLAZE).forEach(i -> out.accept(i.get())); // (#3147)
                 out.accept(BossOmenBlock.stack(ESCAPEMENT.get())); // the Escapement's (#3103)
                 out.accept(BossOmenBlock.stack(CRUCIBLE_WYRM.get())); // the Crucible Wyrm's (#3104)
                 out.accept(BossOmenBlock.stack(ARC_TYRANT.get())); // the Arc Tyrant's (#3105)

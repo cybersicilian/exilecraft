@@ -1,0 +1,203 @@
+{
+ "_doc": "What a Hundredcar car's clips throw off (anim_fx.py bakes it in; BossFx plays it on the car's controller once the cars are drawn, #3078). Its own particles, exile_frontier:hundredcar/<name>. The lid's clank and the spoil it tips, the cutter unfolding into a crown, the stall's lurch and the burnout's seams. Written by hundredcar_clips.py.",
+ "points": {
+  "lenses": {
+   "car_lens_l": [
+    0,
+    0,
+    0
+   ],
+   "car_lens_r": [
+    0,
+    0,
+    0
+   ]
+  },
+  "flanks": {
+   "car_flank_l": [
+    0,
+    0,
+    0
+   ],
+   "car_flank_r": [
+    0,
+    0,
+    0
+   ]
+  },
+  "spoil": {
+   "car_spoil_l": [
+    0,
+    0,
+    0
+   ],
+   "car_spoil_r": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "lid_tip": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:block.iron_trapdoor.open",
+    "volume": 1.5,
+    "pitch": 0.6,
+    "note": "the lid tips with a clank"
+   },
+   {
+    "t": [
+     0.3,
+     1.0
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:hundredcar/spoil",
+    "from": "spoil",
+    "count": 2,
+    "spread": 0.3,
+    "speed": 0.06,
+    "up": 0.08
+   },
+   {
+    "t": 1.4,
+    "sound": "minecraft:block.iron_trapdoor.close",
+    "volume": 1.5,
+    "pitch": 0.6
+   }
+  ],
+  "turn_out": [
+   {
+    "t": 0.3,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 2.0,
+    "pitch": 0.6,
+    "note": "the cutter unfolds"
+   },
+   {
+    "t": [
+     0.3,
+     1.1
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:hundredcar/coupling_spark",
+    "bone": "car_cutter_folded",
+    "count": 2,
+    "spread": 0.3,
+    "speed": 0.08
+   },
+   {
+    "t": 1.1,
+    "sound": "minecraft:block.grindstone.use",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the new crown spins up"
+   },
+   {
+    "t": [
+     1.1,
+     1.5
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:hundredcar/spoil",
+    "bone": "car_cutter_folded",
+    "count": 3,
+    "spread": 0.5,
+    "speed": 0.1
+   }
+  ],
+  "stall": [
+   {
+    "t": 0.15,
+    "sound": "minecraft:block.chain.break",
+    "volume": 2.0,
+    "pitch": 0.5,
+    "note": "the piece lurches on its drawbar"
+   },
+   {
+    "t": 0.15,
+    "particle": "exile_frontier:hundredcar/coupling_spark",
+    "bone": "car_drawbar",
+    "count": 8,
+    "spread": 0.3,
+    "speed": 0.15
+   },
+   {
+    "t": 0.35,
+    "sound": "minecraft:block.iron_trapdoor.open",
+    "volume": 1.5,
+    "pitch": 0.5,
+    "note": "the lid bangs open"
+   },
+   {
+    "t": [
+     0.35,
+     0.9
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:hundredcar/spoil",
+    "from": "spoil",
+    "count": 3,
+    "spread": 0.4,
+    "speed": 0.12,
+    "up": 0.1
+   },
+   {
+    "t": 0.6,
+    "sound": "minecraft:block.beacon.deactivate",
+    "volume": 1.0,
+    "pitch": 1.4,
+    "note": "the lenses go dark"
+   }
+  ],
+  "burnout": [
+   {
+    "t": 0.4,
+    "sound": "minecraft:block.anvil.destroy",
+    "volume": 1.5,
+    "pitch": 0.6,
+    "note": "the seams split"
+   },
+   {
+    "t": [
+     0.4,
+     1.2
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:hundredcar/coupling_spark",
+    "from": "flanks",
+    "count": 3,
+    "spread": 0.4,
+    "speed": 0.12
+   },
+   {
+    "t": [
+     0.6,
+     1.9
+    ],
+    "every": 0.15,
+    "particle": "exile_frontier:hundredcar/spoil",
+    "bone": "car_body",
+    "count": 3,
+    "spread": 0.6,
+    "speed": 0.05,
+    "up": 0.06
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.5,
+    "pitch": 0.6
+   },
+   {
+    "t": 1.2,
+    "particle": "exile_frontier:hundredcar/lens_beam",
+    "from": "lenses",
+    "count": 2,
+    "spread": 0.1,
+    "speed": 0.02
+   }
+  ]
+ }
+}

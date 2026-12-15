@@ -1,0 +1,9 @@
+{
+  "_comment": "Stand-in: vanilla textures until its own art is drawn (docs/sprite-style.md; #2292).",
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "minecraft:block/sculk_catalyst_top",
+    "side": "minecraft:block/sculk_catalyst_side",
+    "bottom": "minecraft:block/sculk_catalyst_bottom"
+  }
+}

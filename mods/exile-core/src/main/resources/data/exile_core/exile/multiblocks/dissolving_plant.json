@@ -25,6 +25,10 @@
     "E": "minecraft:redstone_block"
   },
   "form": {
+    "model": "exile_core:formed/dissolving_plant",
+    "body": {"scale": 1, "at": [8, 16, 8.25]},
+    "signature": {"part": "agitator", "model": "exile_core:formed/dissolving_plant_agitator", "pivot": [8, 24, 8], "axis": "y", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/dissolving_plant_acid", "level": "acid.amount", "of": 8000, "base": 2}, {"model": "exile_core:formed/dissolving_plant_glow", "when": ["working"], "lit": true}],
     "parts": {
       "T": "tank",
       "W": "washer",

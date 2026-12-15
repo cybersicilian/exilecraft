@@ -24,9 +24,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import slimeknights.tconstruct.smeltery.block.entity.controller.HeatingStructureBlockEntity;
 
 /**
- * #2860: a smeltery or foundry controller broken with molten metal and items in it drops itself carrying them (Exile
- * Core's keep-state table), with nothing else spilled, and placing it again restores the tank and the melting slots
- * without a structure around it.
+ * #2860: a smeltery or foundry controller broken with molten metal in it drops itself, once, carrying the metal
+ * (Exile Core's keep-state table), and placing it again restores the tank without a structure around it. What sat in
+ * its melting slots spills into the world, once: Tinkers drops a controller's slots when it is removed, so the item
+ * never carries a second copy of them (the keep-state rule for contents that spill). The test first expected the slots
+ * to ride the item too; on its first run (2026-12-14) that made two drops, the controller still holding the ore and
+ * the ore.
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -58,15 +61,20 @@ public final class SmelteryKeepsStateGameTest {
         BlockPos abs = h.absolutePos(at);
         h.getLevel().destroyBlock(abs, true);
         List<ItemEntity> drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(abs).inflate(2));
-        h.assertTrue(drops.size() == 1, "one drop, the controller (got " + drops.size() + ")");
-        ItemStack item = drops.get(0).getItem();
-        h.assertTrue(item.is(block.asItem()), "the drop is the controller");
+        String got = drops.stream().map(d -> d.getItem().toString()).toList().toString();
+        List<ItemEntity> controllers = drops.stream().filter(d -> d.getItem().is(block.asItem())).toList();
+        h.assertTrue(controllers.size() == 1 && controllers.get(0).getItem().getCount() == 1,
+                "the controller drops itself, once (got " + got + ")");
+        int ore = drops.stream().filter(d -> d.getItem().is(Items.RAW_IRON)).mapToInt(d -> d.getItem().getCount()).sum();
+        h.assertTrue(ore == 1 && drops.size() == 2, "the raw iron in its slot spills, once, and nothing else (got " + got + ")");
+        ItemStack item = controllers.get(0).getItem();
         CustomData data = item.get(DataComponents.BLOCK_ENTITY_DATA);
         h.assertTrue(data != null, "it carries its state");
         CompoundTag tag = data.copyTag();
-        h.assertTrue(tag.contains("tank") && tag.contains("inventory"), "tank and slots ride the item");
+        h.assertTrue(tag.contains("tank"), "the tank rides the item");
+        h.assertFalse(tag.contains("inventory"), "the slots that spilled do not ride it too: " + tag);
         h.assertFalse(tag.contains("multiblock") || tag.contains("fuel"), "the old structure and fuel stay behind");
-        drops.get(0).discard();
+        drops.forEach(ItemEntity::discard);
 
         BlockPos again = new BlockPos(3, 1, 1);
         h.setBlock(again, block);
@@ -76,12 +84,12 @@ public final class SmelteryKeepsStateGameTest {
         FluidStack held = placed.getTank().getFluidInTank(0);
         h.assertTrue(held.is(iron) && held.getAmount() == 1000, "the 1000 mB of molten iron is back");
         h.assertTrue(placed.getTank().getCapacity() == 4000, "with its old capacity until a new smeltery forms");
-        h.assertTrue(placed.getMeltingInventory().getSlots() == 3, "the three melting slots are back");
-        h.assertTrue(placed.getMeltingInventory().getStackInSlot(1).is(Items.RAW_IRON), "with the raw iron in its slot");
+        for (int slot = 0; slot < placed.getMeltingInventory().getSlots(); slot++) {
+            h.assertTrue(placed.getMeltingInventory().getStackInSlot(slot).isEmpty(), "no second copy of the ore comes back");
+        }
         h.runAfterDelay(40, () -> {
             HeatingStructureBlockEntity later = h.getBlockEntity(again);
             h.assertTrue(later.getTank().getContained() == 1000, "a tick without a structure loses no metal");
-            h.assertTrue(later.getMeltingInventory().getStackInSlot(1).is(Items.RAW_IRON), "nor the item");
             h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(again)).inflate(2)).isEmpty(), "and drops nothing");
             h.succeed();
         });

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "fed=false": {
+      "model": "exile_wilderness:block/pen_float"
+    },
+    "fed=true": {
+      "model": "exile_wilderness:block/pen_float_fed"
+    }
+  }
+}

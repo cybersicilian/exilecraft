@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=frame": {
+      "model": "exile_frontier:block/seal_winch"
+    },
+    "part=drum": {
+      "model": "exile_frontier:block/seal_winch_drum"
+    },
+    "part=crank": {
+      "model": "exile_frontier:block/seal_winch_crank"
+    },
+    "part=launcher": {
+      "model": "exile_frontier:block/seal_winch_launcher"
+    }
+  }
+}

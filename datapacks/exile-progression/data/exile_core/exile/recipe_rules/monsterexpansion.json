@@ -49,6 +49,19 @@
     "monsterexpansion:taunt_shield",
     "monsterexpansion:vigor_belt",
     "monsterexpansion:whistlewind_horn",
-    "monsterexpansion:foundry"
+    "monsterexpansion:foundry",
+    "monsterexpansion:guidebook_crafting",
+    "monsterexpansion:wooden_mace",
+    "monsterexpansion:wooden_spear",
+    "monsterexpansion:stone_mace",
+    "monsterexpansion:stone_spear",
+    "monsterexpansion:iron_mace",
+    "monsterexpansion:iron_spear",
+    "monsterexpansion:golden_mace",
+    "monsterexpansion:golden_spear",
+    "monsterexpansion:diamond_mace",
+    "monsterexpansion:diamond_spear",
+    "monsterexpansion:netherite_mace",
+    "monsterexpansion:netherite_spear"
   ]
 }

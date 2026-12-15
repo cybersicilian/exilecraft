@@ -103,7 +103,12 @@ public enum BodyTrait {
     CHARGED(Items.LIGHTNING_ROD, e -> MobTraits.traits(e).contains(Variants.Trait.CHARGED)),
     SHIELDING(Items.SHIELD, e -> MobTraits.traits(e).contains(Variants.Trait.SHIELDING)),
     HUSHED(Items.SCULK_SENSOR, e -> MobTraits.traits(e).contains(Variants.Trait.HUSHED)),
-    FRENZY(Items.NETHER_STAR, e -> MobTraits.traits(e).contains(Variants.Trait.FRENZY));
+    FRENZY(Items.NETHER_STAR, e -> MobTraits.traits(e).contains(Variants.Trait.FRENZY)),
+    VENOMOUS(Items.SPIDER_EYE, e -> MobTraits.traits(e).contains(Variants.Trait.VENOMOUS)),
+    BULWARK(Items.IRON_CHESTPLATE, e -> MobTraits.traits(e).contains(Variants.Trait.BULWARK)),
+    RALLYING(Items.GOAT_HORN, e -> MobTraits.traits(e).contains(Variants.Trait.RALLYING)),
+    SIPHONING(Items.REDSTONE, e -> MobTraits.traits(e).contains(Variants.Trait.SIPHONING)),
+    DISPLACING(Items.ENDER_PEARL, e -> MobTraits.traits(e).contains(Variants.Trait.DISPLACING));
 
     private final ItemLike icon;
     private final Predicate<LivingEntity> read;

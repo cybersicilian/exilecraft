@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_frontier:kaplans_beard"
+  },
+  "material": "exile_tinkers:kaplans_horn",
+  "needed": 1,
+  "value": 8
+}

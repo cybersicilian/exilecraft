@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "celestech:iridium_alloy"
+  },
+  "material": "exile_tinkers:iridium",
+  "needed": 1,
+  "value": 1
+}

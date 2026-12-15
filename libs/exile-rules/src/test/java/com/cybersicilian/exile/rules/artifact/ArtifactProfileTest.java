@@ -17,7 +17,10 @@ final class ArtifactProfileTest {
         assertEquals(ArtifactForm.BLADE, p.form());
         assertEquals(ArtifactForm.Kind.LEGENDARY, p.kind());
         assertEquals(1, p.modifierSlots(), "below Act 6 legendaries carry 1 modifier slot");
-        assertEquals(3, p.parts().size(), "a blade carries head, binding, handle");
+        List<Part> parts = p.parts().stream().map(ArtifactProfile.PartSpec::part).toList();
+        assertEquals(List.of(Part.HEAD, Part.BINDING, Part.HANDLE), parts.subList(0, 3),
+                "a blade carries head, binding, handle");
+        assertTrue(parts.size() == 3 || parts.get(3) == Part.GEM, "and at most an optional gem: " + parts);
         assertTrue(p.traitId().startsWith("artifact_"));
         assertTrue(p.affixes().isEmpty());
         assertTrue(p.regaliaVerb().isEmpty());

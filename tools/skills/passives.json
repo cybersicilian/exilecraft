@@ -129,8 +129,7 @@
     "stat": "arson.firebomb_radius",
     "at99": 0.3,
     "text": "firebomb radius",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "artisan": [
@@ -192,8 +191,7 @@
     "stat": "bounty_hunting.bounty_coin",
     "at99": 0.3,
     "text": "bounty coin",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "bravery": [
@@ -564,8 +562,7 @@
     "stat": "enchanting.cost",
     "at99": 0.3,
     "text": "less Resonance per enchantment",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    },
    {
     "stat": "enchanting.shelf_power",
@@ -716,8 +713,7 @@
     "stat": "forgery.chance_forgery_passes",
     "at99": 0.3,
     "text": "chance a forgery passes a check",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "freeloading": [
@@ -886,8 +882,7 @@
     "stat": "highway_robbery.cargo_handed_over",
     "at99": 0.3,
     "text": "cargo handed over",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "history": [
@@ -1335,6 +1330,12 @@
     "at99": 0.3,
     "text": "plunder in a store",
     "kind": "custom"
+   },
+   {
+    "stat": "plundering.slow_full_sack",
+    "at99": 0.3,
+    "text": "less slow from a full plunder sack",
+    "kind": "custom"
    }
   ],
   "pottery": [
@@ -1472,8 +1473,7 @@
     "stat": "rustling.speed_leading_animals",
     "at99": 0.3,
     "text": "speed leading animals",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "salvage": [
@@ -1498,8 +1498,7 @@
     "stat": "seed_spitting.spit_range",
     "at99": 0.5,
     "text": "spit range",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "sentinel": [
@@ -1749,8 +1748,7 @@
     "stat": "tax_evasion.tolls_tithes_pay",
     "at99": 0.3,
     "text": "less tolls and tithes you pay",
-    "kind": "custom",
-    "pending": "#2421"
+    "kind": "custom"
    }
   ],
   "teaching": [

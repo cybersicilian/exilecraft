@@ -280,6 +280,7 @@ public final class Sites {
 
     /** As {@link #level(ServerLevel, Rect)}, over {@code ground}: a cavern town's floor (#2826) or the surface. */
     static Optional<Integer> level(ServerLevel level, Rect r, TownPlan.Ground ground) {
+        if (!TownPlan.dry(r, ground, 1)) return Optional.empty(); // no wet column, and none within the shore
         int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
         int[] heights = new int[(r.x1() - r.x0()) * (r.z1() - r.z0())];
         int n = 0;

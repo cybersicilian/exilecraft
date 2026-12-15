@@ -249,14 +249,19 @@ class Posed:
     gone: set[str] = field(default_factory=set)  # bones the clip plays without (a wounded gait's broken shins)
 
 
-def world(m: Model, rot_: dict[str, np.ndarray], pos_: dict[str, np.ndarray], n: int) -> dict[str, np.ndarray]:
+def world(m: Model, rot_: dict[str, np.ndarray], pos_: dict[str, np.ndarray], n: int,
+          scl_: dict[str, np.ndarray] | None = None) -> dict[str, np.ndarray]:
     """Each bone's model-space matrix over n frames, (n, 4, 4): ``geo_preview.transforms`` over every frame at once
-    (``anim.rots`` is ``geo_preview.rot`` for a stack of turns; ``--verify`` checks the two agree)."""
+    (``anim.rots`` is ``geo_preview.rot`` for a stack of turns; ``--verify`` checks the two agree). ``scl_`` is each
+    bone's keyed scale, about its pivot as GeckoLib scales it, so what hangs from a shrunk bone is drawn in with it
+    (Vohr's fallen mask under her thinned shadow read 43 px under the floor without it, #2962)."""
     out: dict[str, np.ndarray] = {}
     for b in m.order:
         bone = m.bones[b]
         piv = np.array(bone.get("pivot", [0, 0, 0]), float)
         r = rots(np.array(bone.get("rotation", [0, 0, 0]), float) + (rot_[b] if b in rot_ else np.zeros((n, 3))))
+        if scl_ and b in scl_:
+            r = r * scl_[b][:, None, :]
         local = np.repeat(np.eye(4)[None], n, 0)
         local[:, :3, :3] = r
         local[:, :3, 3] = piv - r @ piv + (pos_[b] if b in pos_ else 0.0)
@@ -273,7 +278,7 @@ def broken(m: Model, name: str) -> set[str]:
     return {d for b in m.parents if any(b == f"{s}_shin" for s in sides) for d in descendants(m.parents, b)}
 
 
-def pose(m: Model, clip: dict, name: str = "") -> Posed:
+def pose(m: Model, clip: dict, name: str = "", scaled: bool = True) -> Posed:
     length = float(clip.get("animation_length", 0.0))
     n = max(2, int(round(length * FPS)) + 1)
     ts = np.minimum(np.arange(n) * DT, length)
@@ -297,7 +302,7 @@ def pose(m: Model, clip: dict, name: str = "") -> Posed:
                 hide |= shrunk[p]
             p = m.parents[p]
         vis[b] = ~hide
-    mats = world(m, rot_, pos_, n)
+    mats = world(m, rot_, pos_, n, scl if scaled else None)
     corners = {b: np.einsum("nij,kj->nki", mats[b], c)[..., :3] for b, c in m.local.items()}
     rest = {b["name"]: np.array(b.get("rotation", [0, 0, 0]), float) for b in m.geo["bones"]}
     turn = {b: rots(rest[b] + v) for b, v in rot_.items()}
@@ -357,6 +362,14 @@ def slide(m: Model, p: Posed, name: str, loop: bool) -> list[Finding]:
             if loop and b > n:  # the frames past the seam repeat its first: skip the duplicate frame
                 idx = [k for k in idx[: n - a]] + [k for k in range(1, b - n)]
             corner = int(np.argmin(pts[idx[0], :, 1]))
+            # The corner followed is one that bears: of those that stay on the floor the whole time, the stillest. The
+            # lowest corner of the first frame alone can be a shin's, which reaches the floor inside the boot and
+            # swings as the knee folds over a sole that never moves (#3151).
+            run = pts[idx]
+            down = np.nonzero(np.isfinite(run[..., 1]).all(0) & (run[..., 1] < m.floor + 0.5).all(0))[0]
+            if len(down):
+                moved = np.linalg.norm(run[:, down][..., [0, 2]] - run[0, down][:, [0, 2]], axis=2).max(0)
+                corner = int(down[int(np.argmin(moved))])
             path = pts[idx, corner][:, [0, 2]]
             if not np.isfinite(path).all():
                 continue
@@ -831,7 +844,7 @@ def verify(only: set[str]) -> int:
         clips = json.loads(anim_path.read_text()).get("animations", {})
         m = load(stem, kind, geo, clips, set())
         for clip in list(clips.values())[:3]:
-            p = pose(m, clip)
+            p = pose(m, clip, scaled=False)  # geo_preview.transforms, the reference, turns and moves only
             for i in (0, len(p.ts) // 2, len(p.ts) - 1):
                 t = float(p.ts[i])
                 ref = transforms(geo, {b: {"rotation": keyframe(ch.get("rotation"), t), "position": keyframe(ch.get("position"), t)}

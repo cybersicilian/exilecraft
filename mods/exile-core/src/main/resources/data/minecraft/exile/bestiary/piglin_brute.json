@@ -2,6 +2,10 @@
   "entity": "minecraft:piglin_brute",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    5
+  ],
   "habitat": [
     "minecraft:bastion_remnant"
   ],

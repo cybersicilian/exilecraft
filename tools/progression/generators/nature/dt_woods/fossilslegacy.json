@@ -1,0 +1,105 @@
+{
+  "_comment": "Fossils and Archaeology Legacy's three prehistoric woods as Dynamic Trees (#812; Ian, 14 Dec 2026: dynamic trees EVERYWHERE). None generates in its prehistoric biomes (those grow vanilla woods, which world_gen/default.json now grows as Dynamic Trees' own and feature_cancellers.json cancels as static trees); the three grow from saplings only, so each gets a species to keep its sapling dynamic. Calamites, a giant horsetail, from Dynamic Trees' spruce (straight, whorled); lepidodendron, a scale tree with a forked crown on a tall bare trunk, from its acacia; sigillaria, a stout trunk with a tuft, from its birch. Tune in playtest (rule 10).",
+  "families": {
+    "calamites": {
+      "mod": "fossilslegacy",
+      "log": "fossilslegacy:calamites_log",
+      "stripped_log": "fossilslegacy:stripped_calamites_log",
+      "name": "Calamites"
+    },
+    "lepidodendron": {
+      "mod": "fossilslegacy",
+      "log": "fossilslegacy:lepidodendron_log",
+      "stripped_log": "fossilslegacy:stripped_lepidodendron_log",
+      "name": "Lepidodendron",
+      "extra": {
+        "max_branch_radius": 16
+      }
+    },
+    "sigillaria": {
+      "mod": "fossilslegacy",
+      "log": "fossilslegacy:sigillaria_log",
+      "stripped_log": "fossilslegacy:stripped_sigillaria_log",
+      "name": "Sigillaria",
+      "extra": {
+        "max_branch_radius": 16
+      }
+    }
+  },
+  "leaves": {
+    "calamites": {
+      "primitive": "fossilslegacy:calamites_leaves",
+      "extra": {
+        "cell_kit": "dynamictrees:conifer",
+        "smother": 3
+      }
+    },
+    "lepidodendron": {
+      "primitive": "fossilslegacy:lepidodendron_leaves",
+      "extra": {
+        "cell_kit": "dynamictrees:acacia",
+        "smother": 2
+      }
+    },
+    "sigillaria": {
+      "primitive": "fossilslegacy:sigillaria_leaves"
+    }
+  },
+  "species": {
+    "calamites": {
+      "family": "calamites",
+      "leaves": "calamites",
+      "sapling": "fossilslegacy:calamites_sapling",
+      "name": "Calamites",
+      "seed_name": "Calamites Spore Cone",
+      "extra": {
+        "tapering": 0.2,
+        "signal_energy": 14.0,
+        "up_probability": 5,
+        "lowest_branch_height": 3,
+        "growth_rate": 1.0,
+        "growth_logic_kit": "dynamictrees:conifer",
+        "preferred_climate": "tropical",
+        "climate_tolerance": 0.6,
+        "features": [
+          "conifer_topper"
+        ]
+      }
+    },
+    "lepidodendron": {
+      "family": "lepidodendron",
+      "leaves": "lepidodendron",
+      "sapling": "fossilslegacy:lepidodendron_sapling",
+      "name": "Lepidodendron",
+      "seed_name": "Lepidodendron Spore Cone",
+      "jo_codes": "dynamictrees:acacia",
+      "extra": {
+        "tapering": 0.15,
+        "signal_energy": 18.0,
+        "up_probability": 6,
+        "lowest_branch_height": 8,
+        "growth_rate": 0.8,
+        "preferred_climate": "tropical",
+        "climate_tolerance": 0.6
+      }
+    },
+    "sigillaria": {
+      "family": "sigillaria",
+      "leaves": "sigillaria",
+      "sapling": "fossilslegacy:sigillaria_sapling",
+      "name": "Sigillaria",
+      "seed_name": "Sigillaria Spore Cone",
+      "jo_codes": "dynamictrees:birch",
+      "extra": {
+        "tapering": 0.3,
+        "signal_energy": 12.0,
+        "up_probability": 8,
+        "lowest_branch_height": 6,
+        "growth_rate": 0.7,
+        "preferred_climate": "tropical",
+        "climate_tolerance": 0.6
+      }
+    }
+  },
+  "files": {}
+}

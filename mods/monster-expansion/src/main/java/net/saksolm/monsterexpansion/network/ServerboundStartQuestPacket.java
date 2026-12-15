@@ -34,6 +34,8 @@ import net.saksolm.monsterexpansion.quest.SlayQuest;
 import net.saksolm.monsterexpansion.quest.reward.RewardTable;
 
 public class ServerboundStartQuestPacket implements ModPacket {
+   /** Exilecraft (#1472): whether a client may start an upstream quest. Off: the pack's hunts are great hunts on the reeve's board. */
+   public static boolean QUEST_BOARD = false;
    private static final int BIOME_SEARCH_RADIUS = 3000;
    private static final int DESTINATION_DISTANCE = 200;
    private final List<ResourceLocation> entityIds;
@@ -217,6 +219,9 @@ public class ServerboundStartQuestPacket implements ModPacket {
          .enqueueWork(
             () -> {
                ServerPlayer player = ctx.get().getSender();
+               if (!QUEST_BOARD) {
+                  return; // Exilecraft (#1472): the quest board is off; hunts are bounties on the reeve's board
+               }
                if (player != null) {
                   ServerLevel level = (ServerLevel)player.level();
                   List<EntityType<? extends LivingEntity>> types = new ArrayList<>();

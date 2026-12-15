@@ -50,6 +50,7 @@ public final class MineGameTest {
         BlockPos c = h.absolutePos(CENTER), a = h.absolutePos(new BlockPos(1, 1, 1)), b = h.absolutePos(new BlockPos(9, 1, 9));
         SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), c, name);
         town.districts.paint(DistrictKind.MINE, a.getX(), a.getZ(), b.getX(), b.getZ(), (x, z) -> true, c.getX(), c.getZ());
+        RoleGameTest.workingHours(town);   // the pit is dug by day, and the test stands wherever the sun happens to be
         h.setBlock(STORES, Blocks.BARREL);
         BarrelBlockEntity stores = (BarrelBlockEntity) h.getBlockEntity(STORES);
         stores.setItem(0, new ItemStack(Items.COBBLESTONE_STAIRS, 8));
@@ -62,7 +63,7 @@ public final class MineGameTest {
 
     @GameTest(template = "field", timeoutTicks = 8000, skyAccess = true)
     public static void aMinerDigsAPitWithItsRampAndSealsTheWater(GameTestHelper h) {
-        mine(h, "Deepdale");
+        TownspersonEntity miner = mine(h, "Deepdale");
         h.setBlock(PICK, Blocks.BARREL);
         ((BarrelBlockEntity) h.getBlockEntity(PICK)).setItem(0, new ItemStack(Items.IRON_PICKAXE));
         BlockPos a = h.absolutePos(new BlockPos(1, GROUND, 1)), b = h.absolutePos(new BlockPos(9, GROUND, 9));
@@ -73,9 +74,11 @@ public final class MineGameTest {
             for (PitPlan.Step s : plan) {
                 BlockPos p = new BlockPos(s.x(), a.getY() - s.layer(), s.z());
                 if (ramps.contains(p)) {
-                    h.assertTrue(!RampsCompat.loaded() || RampsCompat.isRamp(h.getLevel().getBlockState(p)), "a ramp cell should hold a ramp at " + p);
+                    h.assertTrue(!RampsCompat.loaded() || RampsCompat.isRamp(h.getLevel().getBlockState(p)),
+                            "a ramp cell should hold a ramp at " + RoleGameTest.rel(h, p).toShortString() + RoleGameTest.doing(h, miner));
                 } else {
-                    h.assertTrue(h.getLevel().getBlockState(p).isAir(), "the pit should be dug out at " + p);
+                    h.assertTrue(h.getLevel().getBlockState(p).isAir(), "the pit should be dug out at " + RoleGameTest.rel(h, p).toShortString()
+                            + " (layer " + s.layer() + "), holds " + h.getLevel().getBlockState(p) + RoleGameTest.doing(h, miner));
                 }
             }
             h.assertBlockPresent(Blocks.COBBLESTONE, SPRING);
@@ -86,7 +89,8 @@ public final class MineGameTest {
     public static void aMinerWithNoPickWaitsAndSaysSo(GameTestHelper h) {
         TownspersonEntity miner = mine(h, "Pickless");
         h.succeedWhen(() -> {
-            h.assertTrue(Roles.task(miner) == Task.WAITING_FOR_MATERIALS, "the miner should wait for a pick, is " + Roles.task(miner));
+            h.assertTrue(Roles.task(miner) == Task.WAITING_FOR_MATERIALS, "the miner should wait for a pick, is " + Roles.task(miner)
+                    + RoleGameTest.doing(h, miner));
             h.assertBlockPresent(Blocks.STONE, new BlockPos(5, GROUND, 5));
         });
     }

@@ -229,4 +229,14 @@ class LookKitTest {
         assertEquals(1, merged.palette("dye").size());
         assertEquals("c:iris.png", merged.iris());
     }
+
+    @Test
+    void aCoatOfFurTakesTheHairsColourElseTheSkins() {
+        assertEquals(0x483731, KIT.coat(human()), "black hair grows out as black fur");
+        Appearance bald = new Appearance(false, false, "fair", "blue", Map.of());
+        assertEquals(0xFBDCC0, KIT.coat(bald), "no hair: the skin's own colour");
+        assertEquals(0x7E9A58, KIT.coat(new Appearance(false, false, "moss", "amber", Map.of())));
+        assertEquals(Layers.NO_TINT, KIT.coat(Appearance.OWN));
+        assertEquals(Layers.NO_TINT, KIT.coat(bald.withTone("nowhere")));
+    }
 }

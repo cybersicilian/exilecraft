@@ -476,7 +476,7 @@
       "act": "7",
       "heat": "Hot",
       "source": "Oritech",
-      "tinkers": "An alloying metal, not gear",
+      "tinkers": "Disarming: a full hit pulls a mob's weapon from its hand (#3511)",
       "forging": ""
     },
     {
@@ -496,7 +496,7 @@
       "act": "7",
       "heat": "Blazing",
       "source": "Oritech foundry",
-      "tinkers": "Power parts only, not gear",
+      "tinkers": "Dynamo: work with the tool charges what you carry (#3511)",
       "forging": ""
     },
     {
@@ -536,7 +536,7 @@
       "act": "9",
       "heat": "Starfire",
       "source": "Atomic forge",
-      "tinkers": "Oritech's top material",
+      "tinkers": "Entangled: drops arrive in a linked container (#3511)",
       "forging": ""
     },
     {
@@ -699,6 +699,7 @@
       "froststeel",
       "gravitite",
       "invar",
+      "iridium",
       "knightmetal",
       "manasteel",
       "moonhorn",
@@ -708,8 +709,10 @@
       "pewter",
       "sea_serpent_scale",
       "shardglass",
+      "sky_steel",
       "starglass",
       "terrasteel",
+      "titanium",
       "utherium",
       "zanite"
     ]

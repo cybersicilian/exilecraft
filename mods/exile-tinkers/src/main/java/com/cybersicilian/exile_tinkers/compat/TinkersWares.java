@@ -24,8 +24,10 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
  * slots none of these fit is left to the plain stack.
  */
 public final class TinkersWares {
-    private static final List<String> HARD = List.of("tconstruct:iron", "tconstruct:wood", "tconstruct:string", "tconstruct:leather");
-    private static final List<String> SOFT = List.of("tconstruct:wood", "tconstruct:string", "tconstruct:leather", "tconstruct:iron");
+    private static final List<String> HARD = List.of("tconstruct:iron", "tconstruct:wood", "tconstruct:string",
+            "tconstruct:leather", "exile_tinkers:starglass", "exile_tinkers:shardglass");
+    private static final List<String> SOFT = List.of("tconstruct:wood", "tconstruct:string", "tconstruct:leather",
+            "tconstruct:iron", "exile_tinkers:starglass", "exile_tinkers:shardglass");
 
     private TinkersWares() {}
 
@@ -51,7 +53,8 @@ public final class TinkersWares {
         List<MaterialVariant> materials = new ArrayList<>(slots.size());
         for (MaterialStatsId slot : slots) {
             String path = slot.getPath();
-            List<String> order = path.contains("head") || path.contains("plating") ? hard : SOFT;
+            List<String> order = path.contains("head") || path.contains("plating") || path.contains("limb") || path.contains("crystal")
+                    ? hard : SOFT;
             Optional<MaterialVariantId> fit = order.stream().map(MaterialVariantId::parse)
                     .filter(m -> registry.getMaterialStats(m.getId(), slot).isPresent()).findFirst();
             if (fit.isEmpty()) return Optional.empty();

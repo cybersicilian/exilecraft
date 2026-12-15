@@ -1,0 +1,44 @@
+{
+  "type": "apotheosis:attribute",
+  "attribute": "exile_core:skill_level.burglary",
+  "categories": [
+    "apotheosis:boots",
+    "exile_tinkers:accessory"
+  ],
+  "definition": {
+    "affix_type": "stat",
+    "exclusive_set": [],
+    "weights": {
+      "quality": 0.1,
+      "weight": 4
+    }
+  },
+  "operation": "add_value",
+  "values": {
+    "apotheosis:common": {
+      "min": 1,
+      "max": 1,
+      "step": 1
+    },
+    "apotheosis:uncommon": {
+      "min": 1,
+      "max": 2,
+      "step": 1
+    },
+    "apotheosis:rare": {
+      "min": 2,
+      "max": 3,
+      "step": 1
+    },
+    "apotheosis:epic": {
+      "min": 3,
+      "max": 5,
+      "step": 1
+    },
+    "apotheosis:mythic": {
+      "min": 4,
+      "max": 8,
+      "step": 1
+    }
+  }
+}

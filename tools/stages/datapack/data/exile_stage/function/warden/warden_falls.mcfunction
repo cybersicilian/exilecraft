@@ -18,6 +18,7 @@ advancement grant @s until exile_frontier:warden/cinderite
 advancement grant @s until exile_frontier:warden/gimbal
 advancement grant @s until exile_frontier:warden/deep_dark
 advancement grant @s until exile_frontier:warden/echo_shards
+advancement grant @s until exile_frontier:warden/tuning_bell
 advancement grant @s until exile_frontier:warden/soundproof
 advancement grant @s until exile_frontier:warden/eldritch
 advancement grant @s until exile_frontier:warden/echo_shelf
@@ -32,6 +33,7 @@ exile trial skill all 38
 give @s exile_frontier:cinderite_ingot 1
 give @s exile_frontier:orrery_gimbal 1
 give @s minecraft:echo_shard 1
+give @s exile_frontier:sculk_tuning_bell 1
 give @s deeperdarker:soundproof_glass 1
 give @s irons_spellbooks:eldritch_manuscript 1
 give @s apothic_enchanting:echoing_deepshelf 1

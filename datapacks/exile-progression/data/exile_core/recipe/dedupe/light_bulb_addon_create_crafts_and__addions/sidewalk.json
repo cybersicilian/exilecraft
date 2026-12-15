@@ -1,0 +1,27 @@
+{
+  "_comment": "#2231: replaces light_bulb_addon_create_crafts_and__addions:sidewalk, which took the same items as another mod's recipe. Now smooth stone around an iron nugget (the ledger's iron and stone): four smooth stone stay Dusty Decorations' smooth stone bricks.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "light_bulb_addon_create_crafts_and__addions"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SNS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:smooth_stone"
+    },
+    "N": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "light_bulb_addon_create_crafts_and__addions:sidewalk"
+  }
+}

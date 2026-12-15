@@ -15,6 +15,7 @@ import java.util.function.Predicate;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -93,7 +94,7 @@ public final class Passives {
         return b;
     }
 
-    private static boolean wears(ServerPlayer p, Passive pv) {
+    private static boolean wears(LivingEntity p, Passive pv) {
         for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) {
             if (slot.isArmor() && p.getItemBySlot(slot).is(pv.wearing())) return true;
         }
@@ -104,6 +105,24 @@ public final class Passives {
     public static double own(ServerPlayer p, Kind kind, Predicate<Passive> fits, Cue.Hit hit) {
         double sum = 0;
         for (Passive pv : of(kind)) if (pv.scope() != Scope.ALLIES && fits.test(pv)) sum += bonus(p, pv, hit);
+        return sum;
+    }
+
+    /** A non-player living entity's stat-backed bonus for a row (perk-only rows evaluate to 0). */
+    public static double mobBonus(LivingEntity e, Passive pv, Cue.Hit hit) {
+        if (e == null || pv.perk() != null) return 0;
+        double b = ExileSkills.bonus(e, pv.stat());
+        if (b == 0) return 0;
+        if (pv.wearing() != null && !wears(e, pv)) return 0;
+        for (Cue c : pv.when()) if (!c.holdsForEntity(e, hit)) return 0;
+        return b;
+    }
+
+    /** The summed bonus of a non-player creature's own rows of a kind that fit. */
+    public static double mobOwn(LivingEntity e, Kind kind, Predicate<Passive> fits, Cue.Hit hit) {
+        if (e == null) return 0;
+        double sum = 0;
+        for (Passive pv : of(kind)) if (pv.scope() != Scope.ALLIES && fits.test(pv)) sum += mobBonus(e, pv, hit);
         return sum;
     }
 

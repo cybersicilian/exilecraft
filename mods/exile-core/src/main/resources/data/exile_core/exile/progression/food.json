@@ -5376,7 +5376,7 @@
     },
     {
       "id": "displaydelight:bone_broth",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
       "level": 1
@@ -7829,6 +7829,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:bloom_berry_tart",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 48,
+      "station": "exile:kitchen"
+    },
+    {
       "id": "exile_core:blue_jay_egg",
       "act": 0,
       "change": "keep"
@@ -7858,6 +7866,22 @@
       "id": "exile_core:cassowary_egg",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:chorus_brittle",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 68,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "exile_core:chorus_dumplings",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 65,
+      "station": "exile:kitchen"
     },
     {
       "id": "exile_core:cooks_table",
@@ -8221,6 +8245,14 @@
       "skill": "farming",
       "level": 10,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:lamplit_chowder",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 45,
+      "station": "exile:kitchen"
     },
     {
       "id": "exile_core:lime_seed",
@@ -10649,7 +10681,7 @@
     },
     {
       "id": "farmersdelight:bone_broth",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
       "level": 5,
@@ -25742,7 +25774,7 @@
     },
     {
       "id": "minersdelight:bone_broth_cup",
-      "act": 1,
+      "act": 0,
       "change": "merge"
     },
     {

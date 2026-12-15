@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed cloning vat's sample: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/star/crystal_inlay", "t0": "exile_core:formed/star/crystal_inlay"},
+  "elements": [
+    {"from": [-15.998, -10.8026, 5.0312], "to": [-15.5032, -4.8649, 10.9688], "faces": {"north": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "south": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "west": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "east": {"uv": [5.0, 5.0, 11.0, 11.0], "texture": "#t0"}, "down": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}, "up": {"uv": [15.5, 5.0, 16.0, 11.0], "texture": "#t0"}}}
+  ]
+}

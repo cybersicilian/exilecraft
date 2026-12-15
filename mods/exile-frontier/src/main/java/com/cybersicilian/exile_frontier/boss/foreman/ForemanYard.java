@@ -29,10 +29,16 @@ import org.jetbrains.annotations.Nullable;
  * belly once it stands), the rim (anyone on it {@link #RIM_TICKS} ticks is chalked), the gantry rails along the north
  * and south edges (Dissonant's Rail Grab) and the riggers' muster.
  *
- * <p>Until the Raising Yard is built by the worldgen thread, the pieces are raised round where the work order called it,
- * each as {@link FightBlocks} noting what stood there, given back when the fight ends (a kill, or a reset that heals
- * it). They stand only where the ground is open and level. Their blocks are vanilla stand-ins for the yard's own
- * templates (girders in iron, frames in basalt and chain), which the art pass replaces.
+ * <p>The Raising Yard is the structure {@code exile_frontier:raising_yard} ({@code tools/structures/raising_yard.py};
+ * this class mirrors its figures, change both together). A work order hung on its tally board ({@link TallyBoardBlock})
+ * binds the fight to it ({@link #build}): the board's facing is the yard's turn (toward the bay), the rim is the top
+ * of its walls, and the riggers come from its bay. Away from it (an operator's call) the yard is square to the world
+ * round where the order was held up, and its rim is its outer four blocks.
+ *
+ * <p>The pieces are raised when the fight is called, each as {@link FightBlocks} noting what stood there, given back
+ * when the fight ends (a kill, or a reset that heals it). They stand only where the ground is open and level. Their
+ * blocks are vanilla stand-ins for the yard's own templates (girders in iron, frames in basalt and chain), which the
+ * art pass replaces.
  */
 final class ForemanYard {
     /** Half the yard's side (56 × 56), where its rim begins, and the gantry rails' distance from the middle. */
@@ -40,6 +46,8 @@ final class ForemanYard {
     static final int RIM_TICKS = 40, FRAME_HIGH = 14, PLATFORM = 12, RAIL_LATCH = 20, RAIL_TICKS = 60;
     /** Blocks a tick it drags itself along a rail: a stride's pace. */
     static final double RAIL_PACE = 0.3;
+    /** The built yard: how far the tally board stands from its middle, and how deep it is sunk. */
+    static final int BOARD = 28, DEEP = 16;
 
     private final CraneForemanEntity crane;
     private final List<FightBlocks> pieces = new ArrayList<>();
@@ -51,11 +59,42 @@ final class ForemanYard {
     private int railFor;
     /** The torch's scorched sand: where each patch lies and the game time it cools. */
     private final List<Scorch> scorches = new ArrayList<>();
+    /** The yard's turn: which way its bay lies. East until a tally board says otherwise. */
+    private Direction east = Direction.EAST;
+    /** Whether this is the Raising Yard itself (called from its tally board), walls and all. */
+    private boolean built;
 
     private record Scorch(Vec3 at, long until) {}
 
     ForemanYard(CraneForemanEntity crane) {
         this.crane = crane;
+    }
+
+    // ---- the built yard ----
+
+    /** The fight was called from the Raising Yard's tally board, which faces {@code east}, toward the bay. */
+    void build(Direction east) {
+        this.east = east;
+        this.built = true;
+    }
+
+    boolean built() {
+        return built;
+    }
+
+    /** A plan offset ({@code x} toward the bay, {@code z} to its right) as a world one: {x, z}. */
+    static int[] turn(Direction east, int x, int z) {
+        Direction south = east.getClockWise();
+        return new int[]{east.getStepX() * x + south.getStepX() * z, east.getStepZ() * x + south.getStepZ() * z};
+    }
+
+    /**
+     * Whether {@code at} is on the rim. In the built yard that is the land round the pit: past the walls and above
+     * them. Elsewhere it is the yard's outer four blocks.
+     */
+    static boolean onRim(boolean built, Vec3 centre, Vec3 at) {
+        double reach = Math.max(Math.abs(at.x - centre.x), Math.abs(at.z - centre.z));
+        return built ? reach > HALF + 0.5 && at.y >= centre.y + DEEP - 2.0 : reach >= RIM;
     }
 
     // ---- raising and giving back ----
@@ -65,7 +104,8 @@ final class ForemanYard {
         if (!pieces.isEmpty()) return;
         BlockPos c = BlockPos.containing(centre);
         int[][] stackAt = {{-12, -12}, {12, -12}, {-12, 12}, {12, 12}, {-18, 0}, {18, 0}};
-        for (int[] s : stackAt) {
+        for (int[] plan : stackAt) {
+            int[] s = turn(east, plan[0], plan[1]);
             BoundingBox box = new BoundingBox(c.getX() + s[0] - 2, c.getY(), c.getZ() + s[1] - 1,
                     c.getX() + s[0] + 1, c.getY() + 1, c.getZ() + s[1]);
             if (!open(level, box)) continue;
@@ -79,7 +119,8 @@ final class ForemanYard {
             layers.add(2);
         }
         int[][] frameAt = {{0, -20}, {-20, 16}, {20, 16}};
-        for (int[] f : frameAt) {
+        for (int[] plan : frameAt) {
+            int[] f = turn(east, plan[0], plan[1]);
             BoundingBox box = new BoundingBox(c.getX() + f[0] - 2, c.getY(), c.getZ() + f[1] - 2,
                     c.getX() + f[0] + 2, c.getY() + FRAME_HIGH - 1, c.getZ() + f[1] + 2);
             if (!open(level, box)) continue;
@@ -174,8 +215,7 @@ final class ForemanYard {
     void tickRim(ServerLevel level, Vec3 centre) {
         List<UUID> seen = new ArrayList<>();
         for (Player p : crane.players()) {
-            double dx = Math.abs(p.getX() - centre.x), dz = Math.abs(p.getZ() - centre.z);
-            if (Math.max(dx, dz) < RIM) continue;
+            if (!onRim(built, centre, p.position())) continue;
             seen.add(p.getUUID());
             int t = onRim.merge(p.getUUID(), 1, Integer::sum);
             if (t == RIM_TICKS && crane.booms().chalkOf(p) == null) {
@@ -206,15 +246,17 @@ final class ForemanYard {
      */
     boolean grab(ServerLevel level, Vec3 centre) {
         if (railing() || crane.booms().limp(Head.HOOK)) return false;
+        Vec3 along = new Vec3(east.getStepX(), 0.0, east.getStepZ());
+        Vec3 across = new Vec3(east.getClockWise().getStepX(), 0.0, east.getClockWise().getStepZ());
         double north = 0, south = 0;
         for (Player p : crane.players()) {
-            if (p.getZ() < centre.z) north++;
+            if (p.position().subtract(centre).dot(across) < 0.0) north++;
             else south++;
         }
-        double z = centre.z + (north > south ? HALF - 2 : -(HALF - 2));
-        double dir = crane.getX() < centre.x ? 1 : -1;
-        railFrom = new Vec3(centre.x - dir * (HALF - 6), crane.getY(), z);
-        railTo = new Vec3(centre.x + dir * (HALF - 6), crane.getY(), z);
+        Vec3 wall = centre.add(across.scale(north > south ? HALF - 2 : -(HALF - 2)));
+        double dir = crane.position().subtract(centre).dot(along) < 0.0 ? 1 : -1;
+        railFrom = new Vec3(wall.x - along.x * dir * (HALF - 6), crane.getY(), wall.z - along.z * dir * (HALF - 6));
+        railTo = new Vec3(wall.x + along.x * dir * (HALF - 6), crane.getY(), wall.z + along.z * dir * (HALF - 6));
         ForemanRig.sound(level, railFrom, ForemanRig.sound(Head.HOOK), 5.0F, 0.6F);
         crane.windUp(RAIL_LATCH, new GroundLane(railFrom, railTo, 0.6, Head.HOOK.colour), () -> {
             railFor = RAIL_TICKS;
@@ -267,7 +309,7 @@ final class ForemanYard {
         if (crane.phase() < 2 || crane.knotted() == 0) return;
         int out = level.getEntitiesOfClass(RiggerEntity.class, crane.getBoundingBox().inflate(48.0)).size();
         if (out >= RiggerEntity.CAP || crane.getRandom().nextInt(20) != 0) return;
-        Vec3 bay = centre.add(HALF - 4, 0.0, 0.0);
+        Vec3 bay = centre.add(east.getStepX() * (HALF - 4), 0.0, east.getStepZ() * (HALF - 4));
         RiggerEntity.send(level, crane, bay);
     }
 
@@ -284,12 +326,16 @@ final class ForemanYard {
             list.add(t);
         }
         tag.put("ForemanYard", list);
+        tag.putBoolean("ForemanYardBuilt", built);
+        tag.putInt("ForemanYardEast", east.get2DDataValue());
     }
 
     void load(CompoundTag tag, net.minecraft.world.level.Level level) {
         pieces.clear();
         stacks.clear();
         layers.clear();
+        built = tag.getBoolean("ForemanYardBuilt");
+        if (tag.contains("ForemanYardEast")) east = Direction.from2DDataValue(tag.getInt("ForemanYardEast"));
         for (Tag raw : tag.getList("ForemanYard", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) raw;
             int[] b = t.getIntArray("Box");

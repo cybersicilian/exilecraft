@@ -280,7 +280,7 @@
   "layers.exile_command.feature.powered_workshop": "powered workshop",
   "exile_command.hint.process.alarm_bell": "Use it, shoot it with an arrow, or power it with redstone to call the town to arms. Guards gather at the bell, everyone else takes shelter, and invaders within 48 blocks glow.",
   "screen.exile_command.help_draw": "Hold D and drag over the ground to draw a formation for the selection: a line, an arc, a ring, a wedge, or two lines for a column. Let go of D to send them there (shift queues it).",
-  "item.exile_command.route_slip": "Route slip",
+  "exile_command.item_name.route_slip": "Route Slip",
   "exile_command.route_slip.at": "At %s, %s, %s",
   "exile_command.way.nether_roof": "Down to the Nether's roof: dig the seam",
   "exile_command.way.undergarden_roof": "Down to the Undergarden: dig the seam",

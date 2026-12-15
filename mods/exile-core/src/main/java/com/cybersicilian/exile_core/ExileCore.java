@@ -51,13 +51,16 @@ public final class ExileCore {
         com.cybersicilian.exile_core.work.WorkRegistry.init(modBus);
         com.cybersicilian.exile_core.lumber.LumberRegistry.init(modBus);
         com.cybersicilian.exile_core.dressing.DressingRegistry.init(modBus);   // the ore ladder's hand and crank rungs (#2336)
+        com.cybersicilian.exile_core.quern.QuernRegistry.init(modBus);   // the grain ladder's crank rung (#2331)
         com.cybersicilian.exile_core.stock.StockRegistry.init(modBus);   // the metal stock ladder's hand and crank rungs (#2337)
         com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
         com.cybersicilian.exile_core.rockhound.OreSamples.init(modBus);   // surface ore samples over shallow veins (#792)
+        com.cybersicilian.exile_core.cyber.Cyberspace.init(modBus);   // the Cyberspace store and the neural jack (#2375)
         com.cybersicilian.exile_core.holder.Holders.init(modBus);   // one-kind holders that keep each thing whole (docs/holders.md)
         com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
         com.cybersicilian.exile_core.lore.TreatiseFinds.init(modBus); // treatises in their act's chests (#2926)
         com.cybersicilian.exile_core.skills.SkillLevels.init(modBus);   // bonus skill levels from gear, past 99
+        com.cybersicilian.exile_core.skills.SkillStats.init(modBus);    // direct skill stats & system hooks across entities
         com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
         com.cybersicilian.exile_core.heat.PyrrhiumCoil.init(modBus);   // fuel-free heat as a ring of coils (#448)
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
@@ -107,6 +110,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
         com.cybersicilian.exile_core.bossfight.BossFights.init(modBus);   // respawn waits and wipes in boss fights
         com.cybersicilian.exile_core.scene.Scenes.init(modBus);
+        com.cybersicilian.exile_core.music.StorySilence.init(modBus);   // the night after the Warden (#1256)
         com.cybersicilian.exile_core.research.ResearchKits.init(modBus);   // one research kit per act, for Manifold's lab (#1145)
         com.cybersicilian.exile_core.music.BiomeDiscs.init(modBus);   // biome music discs, recorded on a wax disc (#1181)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.Cinematics.init();
@@ -170,6 +174,7 @@ public final class ExileCore {
         }
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
+        com.cybersicilian.exile_core.progress.TreeIcons.init(modBus);   // emblem items: tree icons of formed machines with no item
         if (FMLEnvironment.dist == Dist.CLIENT) {
             com.cybersicilian.exile_core.progress.client.ActCardClient.init();
             com.cybersicilian.exile_core.progress.client.ActFogClient.init();
@@ -187,6 +192,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.workshop.Workshops.init(modBus);
         com.cybersicilian.exile_core.crafting.AssemblyKits.init(modBus);   // half-built tier parts (gtnh.json)
         com.cybersicilian.exile_core.chemistry.FantasyElements.init(modBus);
+        com.cybersicilian.exile_core.chemistry.ShardBath.init(modBus);   // doped shards (#1123)
         com.cybersicilian.exile_core.chemistry.SaltLine.init(modBus);
         com.cybersicilian.exile_core.chemistry.ChemistsChart.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);

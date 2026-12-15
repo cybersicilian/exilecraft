@@ -552,6 +552,28 @@
     "count": 6,
     "note": "the crucible spits"
    }
+  ],
+  "finisher_mark": [
+   {"t": 0.05, "sound": "minecraft:block.chain.place", "volume": 1.6, "pitch": 0.5, "note": "the arms swing wide, jaws grinding open"},
+   {"t": [0.3, 0.55], "every": 0.1, "particle": "exile_frontier:foundry_keeper/flare", "from": "tongs", "count": 1, "spread": 0.15}
+  ],
+  "finisher_seize": [
+   {"t": [0.0, 0.25], "every": 0.1, "particle": "exile_frontier:foundry_keeper/flare", "from": "tongs", "count": 1, "spread": 0.15},
+   {"t": [0.19, 0.25], "every": 0.04, "particle": "exile_frontier:foundry_keeper/flare", "from": "tongs", "count": 3, "spread": 0.25, "note": "the sweep's trail"},
+   {"t": 0.25, "sound": "minecraft:block.anvil.land", "volume": 1.8, "pitch": 1.6, "note": "the jaws meet with a ringing clang"},
+   {"t": 0.25, "particle": "exile_frontier:foundry_keeper/spark", "from": "tongs", "count": 12, "speed": 0.35, "spread": 0.2}
+  ],
+  "finisher_kill": [
+   {"t": 0.1, "sound": "minecraft:block.chain.step", "volume": 1.6, "pitch": 0.6},
+   {"t": [0.4, 1.1], "every": 0.15, "particle": "exile_frontier:foundry_keeper/soot", "from": "mouth", "count": 2, "spread": 0.2, "up": 0.03},
+   {"t": [1.1, 1.55], "every": 0.05, "particle": "exile_frontier:foundry_keeper/spatter", "from": "spout", "count": 2, "spread": 0.05, "note": "the stream off the spout"},
+   {"t": 1.2, "sound": "minecraft:block.lava.extinguish", "volume": 1.2, "pitch": 0.6}
+  ],
+  "finisher_break": [
+   {"t": [0.0, 0.4], "every": 0.1, "particle": "exile_frontier:foundry_keeper/steam", "from": "mouth", "count": 3, "spread": 0.4, "up": 0.08, "note": "steam pours off the iron"},
+   {"t": [0.0, 0.4], "every": 0.15, "particle": "exile_frontier:foundry_keeper/steam", "from": "shoulders", "count": 2, "spread": 0.3, "up": 0.1, "note": "steam off the iron"},
+   {"t": 0.12, "sound": "minecraft:entity.iron_golem.hurt", "volume": 2.4, "pitch": 0.5},
+   {"t": [0.3, 0.4], "every": 0.15, "sound": "minecraft:block.fire.extinguish", "volume": 1.0, "pitch": 1.4}
   ]
  }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/pack_barrel_g2",
+  "textures": {
+    "boards": "exile_core:block/store/spawn_rotten_boards",
+    "staves": "exile_core:block/store/spawn_rotten_staves",
+    "fit": "minecraft:block/copper_block"
+  }
+}

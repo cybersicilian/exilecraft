@@ -36,7 +36,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * A crock's kind is picked by putting its first produce in by hand; the courier never starts a crock on its own, so the
  * produce in the cupboards is not pickled unasked. Cheese wheels age by hand. Other mods' kegs and barrels
  * ({@link Ferment}, #2731) are vessels too, in every mode but by hand: their ferments are started by hand and take
- * their own time, and the courier carries what they have finished to the cupboards.
+ * their own time, and the courier carries what they have finished to the cupboards. A keg that has fermented once is
+ * kept going like a crock (#2739, Ian 2026-12-11): once it stands idle the courier lays its last batch's inputs back in
+ * and fills its base by bucket from the cupboards ({@link Ferment#refill}), but only when the cupboards hold the whole
+ * batch, so no keg is left half laid.
  *
  * <p>Every vessel at work is a row on the Jobs band: filled, curing or pickling with days left, ready (lit); carries are
  * rows of their own. State lives in the larder's panel data under {@link #TAG}; server side.
@@ -60,7 +63,7 @@ final class Cellar {
     /** Why a vessel waits (keys under {@code exile_core.hub.why.}). */
     static final String VINEGAR = "vinegar", CHESTS_FULL = "chests_full", WARM = "warm", BY_HAND = "by_hand";
     private static final String CARRY = "carry", WHY = "why", IDLE = "idle", KINDS = "kinds",
-            OUT = "out", HANG = "hang", POUR = "pour", PRODUCE = "produce";
+            OUT = "out", HANG = "hang", POUR = "pour", PRODUCE = "produce", REFILL = "refill";
 
     private Cellar() {}
 
@@ -120,7 +123,10 @@ final class Cellar {
         return changed;
     }
 
-    /** Starts the next carry: finished goods out first, then cuts to hooks, then crocks kept going. Else why it waits. */
+    /**
+     * Starts the next carry: finished goods out first, then cuts to hooks, then crocks kept going, then started kegs
+     * kept going. Else why it waits.
+     */
     private static String plan(ServerLevel level, BlockPos hub, CompoundTag cellar, Mode mode) {
         Vessels v = vessels(level, hub);
         List<HubStores.Bin> bins = cupboards(level, hub);
@@ -174,7 +180,31 @@ final class Cellar {
             }
             if (avail <= 0 && crock.pieces() > 0 && c.seal()) return "";   // no more coming: the lid goes on, as by hand
         }
+        for (BlockEntity be : v.ferments()) {   // a started ferment kept going: its last batch laid in again (#2739)
+            Optional<Ferment> f = Ferment.of(be);
+            List<Predicate<ItemStack>> needs = f.isPresent() ? f.get().refill(level, be) : List.<Predicate<ItemStack>>of();
+            if (needs.isEmpty() || !holdsAll(bins, needs)) continue;
+            Optional<HubStores.Taken> load = HubStores.take(bins, needs.get(0), 1);
+            if (load.isPresent()) return go(level, cellar, REFILL, load.get().stack(), load.get().from().at(), be.getBlockPos());
+        }
         return why;
+    }
+
+    /** Whether the cupboards hold something for every one of {@code needs} at once, no item counted twice. */
+    private static boolean holdsAll(List<HubStores.Bin> bins, List<Predicate<ItemStack>> needs) {
+        List<ItemStack> have = new ArrayList<>();
+        for (HubStores.Bin b : bins) {
+            for (int i = 0; i < b.items().getSlots(); i++) {
+                ItemStack s = b.items().getStackInSlot(i);
+                if (!s.isEmpty()) have.add(s.copy());
+            }
+        }
+        for (Predicate<ItemStack> need : needs) {
+            Optional<ItemStack> hit = have.stream().filter(s -> !s.isEmpty() && need.test(s)).findFirst();
+            if (hit.isEmpty()) return false;
+            hit.get().shrink(1);
+        }
+        return true;
     }
 
     private static String go(ServerLevel level, CompoundTag cellar, String kind, ItemStack item, BlockPos from, BlockPos to) {
@@ -182,7 +212,10 @@ final class Cellar {
         return "";
     }
 
-    /** The carry is set down: goods into a cupboard, cuts on hooks, vinegar and produce into the crock; the rest goes back. */
+    /**
+     * The carry is set down: goods into a cupboard, cuts on hooks, vinegar and produce into the crock, a refill into
+     * its keg; the rest goes back.
+     */
     private static void arrive(ServerLevel level, BlockPos hub, Carry c) {
         List<HubStores.Bin> bins = cupboards(level, hub);
         ItemStack item = c.item();
@@ -192,6 +225,12 @@ final class Cellar {
             case HANG -> {
                 if (at instanceof LarderBlockEntity l) while (!item.isEmpty() && l.hang(item)) { /* one cut a hook */ }
                 HubStores.store(level, bins, c.from(), item);
+            }
+            case REFILL -> {
+                ItemStack back = at == null ? ItemStack.EMPTY
+                        : Ferment.of(at).map(f -> f.load(level, c.to(), item)).orElse(ItemStack.EMPTY);
+                HubStores.store(level, bins, c.from(), back);   // the emptied bucket
+                HubStores.store(level, bins, c.from(), item);   // what the vessel would not take
             }
             case POUR -> {
                 if (at instanceof PicklingCrockBlockEntity crock && crock.pour()) {

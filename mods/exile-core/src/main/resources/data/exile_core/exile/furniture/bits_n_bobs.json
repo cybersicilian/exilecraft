@@ -87,7 +87,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "bits_n_bobs:light_blue_large_nixie_tube": {
     "category": "decor",
@@ -141,7 +141,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "bits_n_bobs:orange_large_nixie_tube": {
     "category": "decor",

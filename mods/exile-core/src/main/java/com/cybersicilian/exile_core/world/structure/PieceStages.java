@@ -7,10 +7,13 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import javax.annotation.Nullable;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /**
@@ -34,6 +37,8 @@ public final class PieceStages {
 
     private static volatile List<Entry> stages = List.of();
     private static final Set<Class<?>> FAILED = ConcurrentHashMap.newKeySet();
+    /** The template of the piece the stages are on, per world-generation thread. */
+    private static final ThreadLocal<ResourceLocation> CURRENT = new ThreadLocal<>();
 
     static {
         register(REWRITES, StructureRewrites.STAGE);
@@ -53,7 +58,35 @@ public final class PieceStages {
     /** A piece's processed blocks with every stage's work in; the same list when no stage changes anything. */
     public static List<StructureBlockInfo> run(ServerLevelAccessor level, List<StructureBlockInfo> infos,
                                                StructurePlaceSettings settings) {
+        return run(level, infos, settings, null);
+    }
+
+    /**
+     * As {@link #run(ServerLevelAccessor, List, StructurePlaceSettings)}, for a piece of {@code template}: while the
+     * stages run, {@link #template()} names it (#3434).
+     */
+    public static List<StructureBlockInfo> run(ServerLevelAccessor level, List<StructureBlockInfo> infos,
+                                               StructurePlaceSettings settings, @Nullable StructureTemplate template) {
         if (!(level instanceof WorldGenRegion) && !(level instanceof ServerLevel)) return infos;
+        ResourceLocation previous = CURRENT.get();
+        CURRENT.set(TemplateIds.of(template));
+        try {
+            return runStages(infos, settings);
+        } finally {
+            CURRENT.set(previous);
+        }
+    }
+
+    /**
+     * The id of the template whose piece the stages are working on, or null when it is not known (a piece built in
+     * code, a template loaded before the server noted ids). Only meaningful inside a stage's {@code wants} or
+     * {@code apply}.
+     */
+    public static @Nullable ResourceLocation template() {
+        return CURRENT.get();
+    }
+
+    private static List<StructureBlockInfo> runStages(List<StructureBlockInfo> infos, StructurePlaceSettings settings) {
         PieceView view = null;
         List<StructureBlockInfo> piece = infos;
         for (Entry e : stages) {

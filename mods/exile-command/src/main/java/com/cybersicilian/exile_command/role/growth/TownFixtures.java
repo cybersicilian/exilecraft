@@ -1,16 +1,19 @@
 package com.cybersicilian.exile_command.role.growth;
 
+import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
  * The two things every town has by its hall, whatever its culture (Ian 2026-12-11: "shouldn't settlements have
@@ -27,7 +30,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * Each is laid once, on the first growth pass the hall is loaded with room for it, and remembered; one a player takes
  * away is not put back (the town's own rebuilding is the Rebuilding lane's). Neither is laid where a building stands or
- * will: they are kept off by {@link Sites#cut}.
+ * will: they are kept off by {@link Sites#cut}. Neither is laid on ground the town works ({@link #WORKED}: a field, a
+ * pit, a woodlot, a pasture, a road): a yard roped over a pit's cells put its posts on blocks the miners then left.
  */
 final class TownFixtures {
     /** The yard's ground, each way, and its stack height. */
@@ -37,6 +41,9 @@ final class TownFixtures {
     /** Yards roped beyond the first as the stores fill, before a storehouse must take the rest (#3340). */
     static final int MORE_YARDS = 2;
     static final ResourceLocation BOARD = ResourceLocation.fromNamespaceAndPath("exile_legends", "notice_board");
+    /** The districts whose painted ground is worked as it lies, so nothing of the town's is stood on it. */
+    static final java.util.Set<DistrictKind> WORKED = java.util.EnumSet.of(DistrictKind.FIELD, DistrictKind.MINE,
+            DistrictKind.WOODLOT, DistrictKind.PASTURE, DistrictKind.ROAD);
 
     private TownFixtures() {
     }
@@ -49,7 +56,7 @@ final class TownFixtures {
             if (board.isPresent()) {
                 Optional<BlockPos> at = spot(level, t, town, ground, 1, BOARD_NEAR, BOARD_FAR);
                 if (at.isPresent()) {
-                    BlockState s = board.get().defaultBlockState();
+                    BlockState s = facingHall(board.get().defaultBlockState(), at.get(), town.hall());
                     if (s.canSurvive(level, at.get())) {
                         level.setBlock(at.get(), s, Block.UPDATE_ALL);
                         t.board = at.get();
@@ -75,6 +82,15 @@ final class TownFixtures {
             }
         }
         return changed;
+    }
+
+    /** The board's notes turned to the hall, so folk coming out of it read them (a board without a facing as it is). */
+    static BlockState facingHall(BlockState s, BlockPos at, BlockPos hall) {
+        if (!s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return s;
+        int dx = hall.getX() - at.getX(), dz = hall.getZ() - at.getZ();
+        Direction d = Math.abs(dx) >= Math.abs(dz) ? (dx >= 0 ? Direction.EAST : Direction.WEST)
+                : (dz >= 0 ? Direction.SOUTH : Direction.NORTH);
+        return s.setValue(BlockStateProperties.HORIZONTAL_FACING, d);
     }
 
     /** The ground the town's fixtures take, as rects for {@link Sites#cut}. */
@@ -106,6 +122,7 @@ final class TownFixtures {
                     if (!town.contains(x, z) || !town.contains(x + across - 1, z + across - 1)) continue;
                     Sites.Rect here = new Sites.Rect(x, z, x + across, z + across);
                     if (taken.stream().anyMatch(o -> o.overlaps(here, 1))) continue;
+                    if (worked(town, x, z, across)) continue;
                     Optional<Integer> y = flat(level, ground, x, z, across);
                     if (y.isPresent()) return Optional.of(new BlockPos(x, y.get(), z));
                 }
@@ -114,8 +131,21 @@ final class TownFixtures {
         return Optional.empty();
     }
 
-    /** The open level of a square of ground when every column of it is loaded, dry and level, with air over it. */
+    /** Whether any column of the square is ground one of the town's {@link #WORKED} districts covers. */
+    private static boolean worked(CommonsTowns.View town, int x0, int z0, int across) {
+        for (int x = x0; x < x0 + across; x++) {
+            for (int z = z0; z < z0 + across; z++) {
+                for (com.cybersicilian.exile.rules.district.Districts.District d : town.districts().at(x, z)) {
+                    if (WORKED.contains(d.kind)) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** The open level of a square of ground when every column of it is loaded, dry (and off the shore) and level, with air over it. */
     private static Optional<Integer> flat(ServerLevel level, TownPlan.Ground ground, int x0, int z0, int across) {
+        if (!TownPlan.dry(new Sites.Rect(x0, z0, x0 + across, z0 + across), ground, 1)) return Optional.empty();
         int y = Integer.MIN_VALUE;
         for (int x = x0; x < x0 + across; x++) {
             for (int z = z0; z < z0 + across; z++) {

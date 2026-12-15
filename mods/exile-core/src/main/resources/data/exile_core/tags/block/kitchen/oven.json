@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "exile_core:pit_kiln",
     "minecraft:furnace",
     "minecraft:smoker",
     {

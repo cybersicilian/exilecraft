@@ -36,6 +36,15 @@ public class BossPartEntity<T extends Mob & MonsterPartHost> extends MonsterPart
         return bone;
     }
 
+    /**
+     * Solid underfoot while its owner's body can be stood on ({@link WalkableBody}: the Crucible Wyrm's back while it
+     * is boardable or ridden, #3145), as a boat's hull is. Never otherwise: nothing else's hitboxes block the way.
+     */
+    @Override
+    public boolean canBeCollidedWith() {
+        return parent instanceof WalkableBody body && body.walkable();
+    }
+
     /** Named as its owner, so whatever names what's under the crosshair names the mob. */
     @Override
     public Component getName() {

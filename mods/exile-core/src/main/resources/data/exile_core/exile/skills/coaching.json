@@ -49,10 +49,26 @@
       "name": "Sideline",
       "nodes": [
         {
+          "id": "blow_the_whistle",
+          "name": "Blow the Whistle",
+          "text": "blow a whistle and allies turn to look where you look",
+          "level": 5,
+          "needs": "a whistle",
+          "how": "Use a whistle while looking at a spot."
+        },
+        {
+          "id": "spar",
+          "name": "Spar",
+          "text": "spar with an ally using wooden weapons, and neither of you is hurt",
+          "level": 10,
+          "needs": "wooden weapons",
+          "how": "Both hold a wooden weapon and bow to each other."
+        },
+        {
           "id": "told_you_so",
           "name": "Told You So",
           "text": "when a foe you called out hits an ally, you both gain adrenaline",
-          "level": 5,
+          "level": 15,
           "needs": "an ally",
           "how": "Call out a foe; when it hits an ally, you both gain adrenaline."
         },

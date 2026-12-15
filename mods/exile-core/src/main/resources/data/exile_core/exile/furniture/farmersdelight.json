@@ -81,13 +81,13 @@
     "category": "food_storage",
     "value": 4,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "farmersdelight:warped_cabinet": {
     "category": "food_storage",
     "value": 4,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "farmersdelight:wooden_basket": {
     "category": "storage",

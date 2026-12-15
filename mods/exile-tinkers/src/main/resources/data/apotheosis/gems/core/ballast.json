@@ -76,6 +76,20 @@
                 "flawless": 0.25,
                 "perfect": 0.35
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_level.siegecraft",
+            "gem_class": "apotheosis:helmet",
+            "operation": "add_value",
+            "values": {
+                "cracked": 1,
+                "chipped": 2,
+                "flawed": 2,
+                "normal": 3,
+                "flawless": 4,
+                "perfect": 4
+            }
         }
     ]
 }

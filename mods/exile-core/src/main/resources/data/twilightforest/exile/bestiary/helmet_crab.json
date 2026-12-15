@@ -2,6 +2,10 @@
   "entity": "twilightforest:helmet_crab",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    4
+  ],
   "habitat": [
     "twilightforest:knight_stronghold"
   ],

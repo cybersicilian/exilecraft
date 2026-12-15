@@ -140,6 +140,9 @@ public final class ThiefJade implements IWailaPlugin {
         @Override
         @Nullable
         public LockSight streamData(BlockAccessor accessor) {
+            var block=accessor.getBlockState().getBlock();
+            if (block instanceof net.minecraft.world.level.block.DoorBlock
+                    || block instanceof net.minecraft.world.level.block.FenceGateBlock) return null;
             ServerPlayer p = looker(accessor);
             return p == null ? null : LockSight.of(p.serverLevel(), accessor.getPosition(), p).orElse(null);
         }

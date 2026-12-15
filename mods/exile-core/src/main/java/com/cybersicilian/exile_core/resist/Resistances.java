@@ -98,10 +98,10 @@ public final class Resistances {
         return out;
     }
 
-    /** The share of a harm that lands on a creature as it is dressed, and as a player's affinity has it. */
+    /** The share of a harm that lands on a creature as it is dressed, and as its affinity has it. */
     public static double lands(LivingEntity e, Resist r) {
         double lands = Resists.lands(worn(e).get(r));
-        return NicheActs.real(e) ? lands * Affinities.share((ServerPlayer) e, r) : lands;
+        return !e.level().isClientSide() ? lands * Affinities.share(e, r) : lands;
     }
 
     /** What resists this damage, if anything does. */

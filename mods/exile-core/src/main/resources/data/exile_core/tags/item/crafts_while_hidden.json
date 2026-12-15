@@ -1,0 +1,5 @@
+{
+  "_note": "Results that still craft though they are in #c:hidden_from_recipe_viewers (StationAssignments.allows, #615, #2854). Empty on purpose: no hidden result is known to need crafting. Add an id here when a boot shows an intended craft refused; an owned mechanical crafter or molecular assembler follows, since it only runs patterns its owner has made by hand (#2570, #2575).",
+  "replace": false,
+  "values": []
+}

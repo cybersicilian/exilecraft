@@ -41,10 +41,26 @@
       "name": "Lungs",
       "nodes": [
         {
+          "id": "test_the_air",
+          "name": "Test the Air",
+          "text": "hold a candle out ahead to see if the air there is bad",
+          "level": 5,
+          "needs": "a lit candle",
+          "how": "Hold a lit candle in a tunnel."
+        },
+        {
+          "id": "cough_it_up",
+          "name": "Cough It Up",
+          "text": "cough hard and your throat is clear of dust at once",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch twice in dusty air."
+        },
+        {
           "id": "wet_rag",
           "name": "Wet Rag",
           "text": "a cloth held to your mouth keeps dust out",
-          "level": 5,
+          "level": 15,
           "needs": "a cloth",
           "how": "Hold a bandage, wool or a rag in either hand: no lung sickness from dust or smoke while you do."
         },

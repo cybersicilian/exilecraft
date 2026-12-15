@@ -35,6 +35,20 @@
         "flawless": 0,
         "perfect": 1
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.warding.ward_strength",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.016,
+        "chipped": 0.028,
+        "flawed": 0.04,
+        "normal": 0.052,
+        "flawless": 0.064,
+        "perfect": 0.08
+      }
     }
   ]
 }

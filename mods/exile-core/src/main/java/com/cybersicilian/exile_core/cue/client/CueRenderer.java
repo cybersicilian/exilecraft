@@ -26,7 +26,7 @@ import org.joml.Matrix4f;
  * Both face the camera, are small (under half a block) and gone in about two seconds; nothing is drawn on the HUD.
  */
 public final class CueRenderer {
-    static final long WANT_MS = 1800, NAMED_MS = 3000, GLANCE_MS = 2200, CYCLE_MS = 700, POP_MS = 160;
+    public static final long WANT_MS = 1800, NAMED_MS = 3000, GLANCE_MS = 2200, CYCLE_MS = 700, POP_MS = 160;
     static final int MAX_LIVE = 6;
 
     static final long SETTLE_MS = 350;
@@ -112,12 +112,20 @@ public final class CueRenderer {
             pose.translate(s.at().x - c.x, s.at().y - c.y + 0.75 + rise, s.at().z - c.z);
             pose.mulPose(cam.rotation());   // face the camera
             pose.scale(scale, scale, scale);
-            if (s.reason() != null) WhyMark.draw(pose, buffers, mc, s, age);
-            else if (s.kind() == 1 || s.kind() == 5) ghost(pose, buffers, mc, s.items(), age);
-            else dial(pose, buffers, mc, s, age, l.needle(now));
+            draw(pose, buffers, mc, s, age, l.needle(now));
             pose.popPose();
         }
         buffers.endBatch();
+    }
+
+    /**
+     * One cue's face, in a pose already at its spot and facing the viewer: the why-mark, the ghost of what's wanted or
+     * shown, or the dial at {@code needle}. The world's cues and a Ponder scene's (compat/ponder/SceneCues) both draw it.
+     */
+    public static void draw(PoseStack pose, MultiBufferSource buffers, Minecraft mc, Cue.Show s, long age, float needle) {
+        if (s.reason() != null) WhyMark.draw(pose, buffers, mc, s, age);
+        else if (s.kind() == Cue.WANT || s.kind() == Cue.SHOW) ghost(pose, buffers, mc, s.items(), age);
+        else dial(pose, buffers, mc, s, age, needle);
     }
 
     /**

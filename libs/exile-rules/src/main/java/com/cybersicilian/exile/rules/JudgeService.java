@@ -30,6 +30,24 @@ public interface JudgeService {
     }
 
     /**
+     * The same question, with how sure the judge is of each choice (0 to 1), for askers that hold an answer to a
+     * bar of their own (the writer's fact check keeps a claim at 0.8, #1656). A judge that does not say how sure it
+     * is answers at 0, which no bar passes; Jev says. Not cached: the asker keeps what it decides.
+     */
+    default CompletableFuture<Optional<Map<String, Scored>>> askScored(String question, String summary,
+                                                                      Map<String, Set<String>> schema) {
+        return ask(question, summary, schema).thenApply(answer -> answer.map(choices -> {
+            Map<String, Scored> out = new java.util.LinkedHashMap<>();
+            choices.forEach((field, choice) -> out.put(field, new Scored(choice, 0)));
+            return out;
+        }));
+    }
+
+    /** A choice and the judge's confidence in it, 0 to 1. */
+    record Scored(String choice, double confidence) {
+    }
+
+    /**
      * One picture for the judge.
      *
      * @param label what it shows, e.g. "view 1 of 3, from the doorway"
@@ -45,6 +63,9 @@ public interface JudgeService {
             return png.clone();
         }
     }
+
+    /** The question type of the writer's fact check: is each claim backed by the fact it cites (#1656). */
+    String CLAIM_CHECK = "claim_check";
 
     /** No judge: always empty. Used when Core or the key is missing. */
     JudgeService NONE = (q, s, schema) -> CompletableFuture.completedFuture(Optional.empty());

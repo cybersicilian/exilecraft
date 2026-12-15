@@ -169,6 +169,18 @@
                 "flawless": 3.0,
                 "perfect": 4.5
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_level.trade",
+            "gem_class": "apotheosis:boots",
+            "operation": "add_value",
+            "values": {
+                "flawed": 2,
+                "normal": 3,
+                "flawless": 4,
+                "perfect": 4
+            }
         }
     ]
 }

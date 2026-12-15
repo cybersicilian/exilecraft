@@ -380,6 +380,26 @@
     {
       "id": "exile_wilderness:vanilla_vine",
       "required": false
+    },
+    {
+      "id": "expandeddelight:chili_pepper_crop",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_stem",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_peppers",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:lemongrass_leaf_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:lemongrass_stalk_crop",
+      "required": false
     }
   ]
 }

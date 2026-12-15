@@ -1,0 +1,44 @@
+{
+  "type": "apotheosis:attribute",
+  "attribute": "exile_core:skill_hook.skill_xp_gain",
+  "categories": [
+    "apotheosis:helmet",
+    "exile_tinkers:accessory"
+  ],
+  "definition": {
+    "affix_type": "stat",
+    "exclusive_set": [],
+    "weights": {
+      "quality": 0.1,
+      "weight": 8
+    }
+  },
+  "operation": "add_value",
+  "values": {
+    "apotheosis:common": {
+      "min": 0.03,
+      "max": 0.05,
+      "step": 0.01
+    },
+    "apotheosis:uncommon": {
+      "min": 0.05,
+      "max": 0.08,
+      "step": 0.01
+    },
+    "apotheosis:rare": {
+      "min": 0.08,
+      "max": 0.12,
+      "step": 0.01
+    },
+    "apotheosis:epic": {
+      "min": 0.12,
+      "max": 0.18,
+      "step": 0.01
+    },
+    "apotheosis:mythic": {
+      "min": 0.18,
+      "max": 0.25,
+      "step": 0.01
+    }
+  }
+}

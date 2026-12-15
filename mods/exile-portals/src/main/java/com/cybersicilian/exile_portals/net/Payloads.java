@@ -14,7 +14,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * The messages, all server to client. A window opens with its far box's plan, the box's sections follow once, then
- * block changes as deltas; a window closes; and a crossing is announced just before the server moves the player.
+ * block changes as deltas and the light they change, section by section; a window closes; and a crossing is announced
+ * just before the server moves the player.
  */
 public final class Payloads {
     private Payloads() {
@@ -74,6 +75,33 @@ public final class Payloads {
 
         @Override
         public Type<Delta> type() {
+            return TYPE;
+        }
+    }
+
+    /**
+     * The light of one section of the far box, sent again after a block change near it has settled: sky and block
+     * light as in {@link Section} (empty: none).
+     */
+    public record Light(UUID id, int x, int y, int z, byte[] sky, byte[] block) implements CustomPacketPayload {
+        public static final Type<Light> TYPE = typeOf("light");
+        public static final StreamCodec<FriendlyByteBuf, Light> CODEC = CustomPacketPayload.codec(Light::write, Light::new);
+
+        Light(FriendlyByteBuf b) {
+            this(b.readUUID(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readByteArray(), b.readByteArray());
+        }
+
+        void write(FriendlyByteBuf b) {
+            b.writeUUID(id);
+            b.writeVarInt(x);
+            b.writeVarInt(y);
+            b.writeVarInt(z);
+            b.writeByteArray(sky);
+            b.writeByteArray(block);
+        }
+
+        @Override
+        public Type<Light> type() {
             return TYPE;
         }
     }

@@ -113,7 +113,7 @@ choose: the name with a **Roll** button (a name from the species' people, `docs/
 woman's name, a broad one a man's), the species' verb and price, the class's head start, kit, boon and flaw, the background's head start and keepsake, the
 boons and flaws taken and the points left. Everything starts filled in (first species, first background, its clothes, a rolled
 look and name), so **Wake** works from any page; **Next** walks the pages in order, and **Roll all** draws a whole
-sleeper at random (species, class and its clothes, background, traits within the budget, look and name). A player's first character is made
+sleeper at random (species, class and its clothes, background, look and name, and every trait slot filled: a flaw in each flaw slot, then a boon in each boon slot the points pay for, the Adami's extra point included). A player's first character is made
 in the pod on first login (no way back out of the sheet, unharmed while it is open); Exile Frontier's Wake Hall scene
 plays once it is done. Players from before characters skip the sheet: their old self is their first sleeper, a Human
 in their own skin.

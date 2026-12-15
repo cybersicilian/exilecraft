@@ -137,7 +137,7 @@ _minerals left by drying brine._
 | Gem | Act | Home | Rough | Cut | Verb | What it does | Bonus |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Celestine** `SrSO4` | 3 | Saltcrust Flats | uncut gem | facet | Soft Landing | fall farther without harm (safe fall distance, boots) | data: `exile_tinkers:evaporite/celestine` |
-| **Selenite** `CaSO4·2H2O` | 4 | Saltcrust Flats | uncut gem | cabochon | Clear Mind | Darkness, Blindness and Nausea can't take you (effect ward, helmets) | hook: `exile_tinkers:evaporite/selenite` |
+| **Selenite** `CaSO4·2H2O` | 4 | Selenite Caves | uncut gem | cabochon | Clear Mind | Darkness, Blindness and Nausea can't take you (effect ward, helmets) | hook: `exile_tinkers:evaporite/selenite` |
 
 ## Iron
 
@@ -165,7 +165,7 @@ _gems grown by living things._
 | Gem | Act | Home | Rough | Cut | Verb | What it does | Bonus |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Ammolite** `aragonite, CaCO3` | 0 | Chalk Downs and sandstone fossils | `exile_core:fossil` | cabochon | Scavenger | slain mobs may drop their loot twice (Scavenger, weapons) | data: `exile_tinkers:organic/ammolite` |
-| **Pearl** `CaCO3 (nacre)` | 0 | Sedgemere river mussels; the Abyssal Chasm (Act 4) | `alexscaves:pearl` | whole | Deep Breath | hold your breath longer and dig at full speed underwater | data: `exile_tinkers:organic/pearl` |
+| **Pearl** `CaCO3 (nacre)` | 0 | Sedgemere river mussels; the Abyssal Chasm (Act 4) | `alexscaves:pearl`, `crittersandcompanions:pearl` | whole | Deep Breath | hold your breath longer and dig at full speed underwater | data: `exile_tinkers:organic/pearl` |
 | **Jet** `lignite, C` | 1 | Blackmoss Fen peat; coal's heart (Heartstone) | `exile_core:rough_jet` | cabochon | Mourning | hits wither the target | data: `exile_tinkers:organic/jet` |
 | **Amber** `fossil resin, C10H16O` | 2 | Alex's Caves' Primordial Caves; the Aether's golden amber (Act 5) | `alexscaves:amber`, `aether:golden_amber` | cabochon | Entomb | hits fix the target in place for a moment (Slowness at its strongest, cooldown) | data: `exile_tinkers:organic/amber` |
 
@@ -254,7 +254,7 @@ by `mods/exile-wilderness/tools/gen_gem_pockets.py`; a pocket whose gem the game
 | **Moss Agate** | 4 | `#twilightforest:in_twilight_forest` | `#minecraft:base_stone_overworld` | y -64 to 64 | its own stone | any |
 | **Peridot** | 4 | `minecraft:basalt_deltas` | `#minecraft:base_stone_nether` | y 8 to 120 | its own stone | any |
 | **Rhodonite** | 4 | `minecraft:crimson_forest` | `#c:netherracks` | y 8 to 120 | its own stone | any |
-| **Selenite** | 4 | `exile_wilderness:saltcrust_flats` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |
+| **Selenite** | 4 | `exile_wilderness:selenite_caves` | `#minecraft:base_stone_overworld` | y -56 to 0 | its own stone | any |
 | **Tiger's Eye** | 4 | `exile_wilderness:banded_scarps` | `#exile_core:rockhound/banded_stone` | y 0 to 160 | its own stone | any |
 | **Zircon** | 4 | `minecraft:soul_sand_valley` | `#minecraft:base_stone_nether` | y 8 to 120 | its own stone | any |
 | **Charoite** | 5 | `exile_wilderness:tusk_steppe` | `#minecraft:base_stone_overworld` | y 0 to 64 | its own stone | any |

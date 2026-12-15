@@ -41,10 +41,26 @@
       "name": "Dose",
       "nodes": [
         {
+          "id": "tie_it_off",
+          "name": "Tie It Off",
+          "text": "tie cord above a bite and the poison waits until you untie it",
+          "level": 5,
+          "needs": "cord",
+          "how": "Use cord on yourself while poisoned; use it again to untie."
+        },
+        {
+          "id": "know_the_bite",
+          "name": "Know the Bite",
+          "text": "look at a bite and tell which creature gave it",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and look at your own or an ally's wound."
+        },
+        {
           "id": "strong_stomach",
           "name": "Strong Stomach",
           "text": "spoiled food can't poison you",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: spoiled food can't poison you."
         },

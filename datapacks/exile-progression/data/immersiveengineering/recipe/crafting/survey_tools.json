@@ -7,7 +7,7 @@
       "item": "minecraft:leather"
     },
     {
-      "item": "immersiveengineering:hammer"
+      "tag": "exile_core:forming_hammers"
     },
     {
       "item": "minecraft:glass_bottle"

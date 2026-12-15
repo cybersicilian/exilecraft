@@ -30,7 +30,6 @@ import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -46,8 +45,8 @@ import org.lwjgl.glfw.GLFW;
  * by the tab's fan ({@link LedgerBook}, which draws the book). It stays the full-screen menu Ian chose over the held
  * book on 2026-12-01 (#1503: too many bookmarks, text spilling off the pages, too much prose). A page shows only once it
  * has something on it (Skills once you train one, Fish once you land one, and so on), so an early Ledger
- * is short. The Advancements page writes the progression tree into the book ({@link AdvancementsPage}) and opens the whole
- * tree from a link ({@code docs/progression/advancements.md}).
+ * is short. The Advancements page is the progression tree, drawn in the book ({@link AdvancementsPage}); the advancements
+ * key and the pause menu's button open it, and there is no other tree screen ({@code docs/progression/advancements.md}).
  * The game's settings are the last chapter ({@link SettingsPages}), and the pause menu's and title screen's Options open on them. The
  * scroll wheel, the arrow keys and the pages' lower corners step through the pages.
  *
@@ -357,7 +356,7 @@ public final class LedgerScreen extends Screen {
             case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
             case ADDED_NATURE, ADDED_WORLD -> LedgerPages.draw(spread, c);
-            case TREE -> advancementsPage.draw(c, this::openTree);
+            case TREE -> advancementsPage.draw(c);
             case LAST_PAGE -> LastPageSpread.draw(c);
         }
         g.disableScissor();
@@ -454,13 +453,6 @@ public final class LedgerScreen extends Screen {
         };
     }
 
-    /** The whole advancement tree, a screen of its own; back here when it closes. */
-    private void openTree() {
-        if (minecraft != null && minecraft.player != null) {
-            minecraft.setScreen(new AdvancementsScreen(minecraft.player.connection.getAdvancements(), this));
-        }
-    }
-
     void turnTo(Spread s, Skill skill) {
         if (s == spread && skill == open) return;
         settings.turned();
@@ -555,6 +547,7 @@ public final class LedgerScreen extends Screen {
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         return settings.mouseDragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
                 || LedgerPages.dragged(spread, mouseX / k, mouseY / k, dragX / k, dragY / k)
+                || spread == Spread.TREE && advancementsPage.dragged(mouseX / k, mouseY / k, dragX / k, dragY / k)
                 || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
@@ -582,6 +575,11 @@ public final class LedgerScreen extends Screen {
         if (things() != null && things().key(keyCode, scanCode, mouseX(), mouseY())) return true;
         if (LedgerClient.OPEN.matches(keyCode, scanCode) || minecraft.options.keyInventory.matches(keyCode, scanCode)) {
             onClose();
+            return true;
+        }
+        if (!settingsOnly() && minecraft.options.keyAdvancements.matches(keyCode, scanCode)) {   // the advancements key: to the tree, and shut from it
+            if (spread == Spread.TREE) onClose();
+            else turnTo(Spread.TREE, null);
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_DOWN || keyCode == GLFW.GLFW_KEY_RIGHT || keyCode == GLFW.GLFW_KEY_S || keyCode == GLFW.GLFW_KEY_D) { turn(1); return true; }

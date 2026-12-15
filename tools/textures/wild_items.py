@@ -51,7 +51,8 @@ ATLAS_LEGEND: Legend = {**pal("leather", DIGITS), **{"a": ("parchment", 2), "b":
 
 SPRITES = {"atlas": (ATLAS, ATLAS_LEGEND)}
 # item -> (oritech_items kind, ramp, seed)
-METALS = {"raw_enderite": ("raw", "enderite", 611), "enderite_ingot": ("ingot", "enderite", 612)}
+METALS = {"raw_enderite": ("raw", "enderite", 611), "enderite_ingot": ("ingot", "enderite", 612),
+          "enderite_nugget": ("nugget", "enderite", 613)}
 
 
 def images() -> dict[str, "Image.Image"]:

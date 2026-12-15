@@ -24,7 +24,7 @@
               "function": "minecraft:enchanted_count_increase"
             }
           ],
-          "name": "minecraft:chest",
+          "name": "exile_core:aether_skyroot_chest",
           "type": "minecraft:item"
         }
       ],

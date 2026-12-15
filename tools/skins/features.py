@@ -678,3 +678,12 @@ def iris(columns=(2, 5), L: Layer | None = None) -> Layer:
     for x in columns:
         L.front(HEAD, x, 4, "white", 0)
     return L
+
+
+def fangs() -> Layer:
+    """A vampire's fangs (#3059): one point under each end of the mouth, white for the client to tint. Drawn over a
+    body by Exile Core's VampireLook (players) and Commons' FolkRenderer (an afflicted Wearer), never chosen as a part."""
+    L = Layer()
+    for x in (2, 5):
+        L.front(HEAD, x, 7, "white", 0)
+    return L

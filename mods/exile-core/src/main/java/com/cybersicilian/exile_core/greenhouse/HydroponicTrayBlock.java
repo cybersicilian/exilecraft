@@ -12,6 +12,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -21,8 +22,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.util.TriState;
 
 /**
- * A hydroponic tray (#2348): the greenhouse's Act 9 part, a shallow trough a crop stands in with no soil. A crop is
- * planted on it as on farmland ({@link #canSustainPlant}); it grows only while the tray holds nutrient
+ * A hydroponic tray (#2348): the greenhouse's Act 9 part, a shallow trough a crop stands in with no soil. A crop, a
+ * stem or a tagged plant is planted on it as on farmland ({@link #canSustainPlant}); it grows only while the tray holds nutrient
  * ({@link #NUTRIENT}, doses), one dose a growth stage ({@link HydroponicTrays}). Doses come only from the nutrient
  * loop of a formed greenhouse sealed in vacuum ({@link HydroponicLoop}), so there is no soilless growing before the
  * Moon. An empty hand on a tray reads its doses.
@@ -47,10 +48,14 @@ public final class HydroponicTrayBlock extends Block implements Tell.Source {
     @Override
     protected boolean useShapeForLightOcclusion(BlockState state) { return true; }
 
-    /** Crops stand in it from above, fed or not; anything else asks as usual. */
+    /**
+     * Crops, melon and pumpkin stems and the plants of {@link HydroponicTrays#PLANTS} stand in it from above, fed or
+     * not; anything else asks as usual.
+     */
     @Override
     public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing, BlockState plant) {
-        return facing == Direction.UP && plant.getBlock() instanceof CropBlock ? TriState.TRUE : TriState.DEFAULT;
+        boolean stands = plant.getBlock() instanceof CropBlock || plant.getBlock() instanceof StemBlock || plant.is(HydroponicTrays.PLANTS);
+        return facing == Direction.UP && stands ? TriState.TRUE : TriState.DEFAULT;
     }
 
     /** A fed tray counts as moist farmland in a crop's growth speed. */

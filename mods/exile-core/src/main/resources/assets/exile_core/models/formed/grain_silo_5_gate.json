@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed grain silo 5's gate, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/clay_hatch", "t0": "exile_core:formed/hearth/clay_hatch"},
+  "elements": [
+    {"from": [3.0, 2.0, 7.52], "to": [13.0, 10.0, 8.48], "faces": {"north": {"uv": [3.0, 6.0, 13.0, 14.0], "texture": "#t0"}, "south": {"uv": [3.0, 6.0, 13.0, 14.0], "texture": "#t0"}, "west": {"uv": [0, 6.0, 0.96, 14.0], "texture": "#t0"}, "east": {"uv": [0, 6.0, 0.96, 14.0], "texture": "#t0"}, "down": {"uv": [3.0, 0, 13.0, 0.96], "texture": "#t0"}, "up": {"uv": [3.0, 0, 13.0, 0.96], "texture": "#t0"}}}
+  ]
+}

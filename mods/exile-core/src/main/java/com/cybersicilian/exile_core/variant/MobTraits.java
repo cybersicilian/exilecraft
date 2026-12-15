@@ -22,6 +22,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -40,6 +41,8 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
@@ -166,6 +169,11 @@ public final class MobTraits {
             case SHIELDING -> Items.SHIELD;
             case HUSHED -> Items.SCULK_SENSOR;
             case FRENZY -> Items.NETHER_STAR;
+            case VENOMOUS -> Items.SPIDER_EYE;
+            case BULWARK -> Items.IRON_CHESTPLATE;
+            case RALLYING -> Items.GOAT_HORN;
+            case SIPHONING -> Items.REDSTONE;
+            case DISPLACING -> Items.ENDER_PEARL;
         };
     }
 
@@ -203,11 +211,21 @@ public final class MobTraits {
             if (traits.contains(Variants.Trait.SHARD_SHOT) && t % SHOT_EVERY == 0) shoot(level, m, "");
             if (traits.contains(Variants.Trait.SOURING_BOLT) && t % BOLT_EVERY == BOLT_EVERY / 2) shoot(level, m, tag.getString("sours_to"));
             if (traits.contains(Variants.Trait.BURNING)) tickBurning(level, m, t);
+            if (traits.contains(Variants.Trait.VENOMOUS) && t % 50 == 0) {
+                level.sendParticles(ParticleTypes.SNEEZE, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(), 4, 0.3, 0.3, 0.3, 0.01);
+            }
             if (traits.contains(Variants.Trait.CHARGED)) tickCharged(level, m, t);
+            if (traits.contains(Variants.Trait.BULWARK) && t % 80 == 0) {
+                level.sendParticles(ParticleTypes.CRIT, m.getX(), m.getY() + m.getBbHeight() * 0.5, m.getZ(), 5, 0.35, 0.35, 0.35, 0.02);
+            }
             if (traits.contains(Variants.Trait.SHIELDING)) tickShielding(level, m, t);
+            if (traits.contains(Variants.Trait.RALLYING)) tickRallying(level, m, t);
             if (traits.contains(Variants.Trait.HUSHED) && t % 20 == 0) {
                 m.setSilent(true);
                 level.sendParticles(ParticleTypes.SCULK_CHARGE_POP, m.getX(), m.getY() + 0.3, m.getZ(), 2, 0.25, 0.2, 0.25, 0.01);
+            }
+            if (traits.contains(Variants.Trait.SIPHONING) && t % 50 == 25) {
+                level.sendParticles(ParticleTypes.CRIMSON_SPORE, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(), 6, 0.3, 0.3, 0.3, 0.02);
             }
             if (traits.contains(Variants.Trait.FRENZY) && !tag.getBoolean("frenzied") && m.getHealth() < m.getMaxHealth() / 2) {
                 tag.putBoolean("frenzied", true);
@@ -216,6 +234,7 @@ public final class MobTraits {
                 level.sendParticles(ParticleTypes.ANGRY_VILLAGER, m.getX(), m.getY() + m.getBbHeight(), m.getZ(), 4, 0.3, 0.2, 0.3, 0.0);
                 m.playSound(SoundEvents.RAVAGER_ROAR, 0.8F, 1.6F);
             }
+            if (traits.contains(Variants.Trait.DISPLACING)) tickDisplacing(level, m, t);
         }
     }
 
@@ -257,6 +276,68 @@ public final class MobTraits {
                     a -> a != m && a instanceof Enemy && a.isAlive())) {
                 ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 0));
             }
+        }
+    }
+
+    private static void tickRallying(ServerLevel level, Mob m, int t) {
+        if (t % 100 == 80) {
+            level.sendParticles(ParticleTypes.NOTE, m.getX(), m.getY() + m.getBbHeight() + 0.2, m.getZ(), 4, 0.4, 0.2, 0.4, 0.0);
+            m.playSound(SoundEvents.RAID_HORN.value(), 0.5F, 1.4F);
+        } else if (t % 100 == 0) {
+            for (Mob ally : level.getEntitiesOfClass(Mob.class, m.getBoundingBox().inflate(8.0),
+                    a -> a != m && a instanceof Enemy && a.isAlive())) {
+                ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 80, 0));
+                ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0));
+            }
+        }
+    }
+
+    private static void tickDisplacing(ServerLevel level, Mob m, int t) {
+        if (t % 100 == 80) {
+            level.sendParticles(ParticleTypes.PORTAL, m.getX(), m.getY() + m.getBbHeight() * 0.5, m.getZ(), 8, 0.35, 0.4, 0.35, 0.05);
+        } else if (t % 100 == 0) {
+            LivingEntity target = m.getTarget();
+            if (target == null || !target.isAlive() || !m.hasLineOfSight(target)) return;
+            double dist = m.distanceTo(target);
+            if (dist < 4.0 || dist > 16.0) return;
+            double dx = target.getX() - m.getX();
+            double dz = target.getZ() - m.getZ();
+            double tx = target.getX() - (dx / dist) * 2.0;
+            double tz = target.getZ() - (dz / dist) * 2.0;
+            if (level.noCollision(m, m.getBoundingBox().move(tx - m.getX(), target.getY() - m.getY(), tz - m.getZ()))) {
+                m.teleportTo(tx, target.getY(), tz);
+                m.playSound(SoundEvents.ENDERMAN_TELEPORT, 0.7F, 1.1F);
+                level.sendParticles(ParticleTypes.PORTAL, tx, target.getY() + m.getBbHeight() * 0.5, tz, 12, 0.3, 0.4, 0.3, 0.05);
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    static void onHit(LivingIncomingDamageEvent event) {
+        if (event.isCanceled() || event.getAmount() <= 0 || event.getEntity().level().isClientSide()) return;
+        if (event.getEntity() instanceof Mob victim && traits(victim).contains(Variants.Trait.BULWARK)
+                && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setAmount(event.getAmount() * 0.75F);
+        }
+        if (event.getSource().getEntity() instanceof Mob attacker && attacker != event.getEntity()) {
+            List<Variants.Trait> attackerTraits = traits(attacker);
+            if (attackerTraits.contains(Variants.Trait.VENOMOUS)) {
+                event.getEntity().addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
+            }
+            if (attackerTraits.contains(Variants.Trait.SIPHONING)) {
+                attacker.heal(Math.max(1.0F, event.getAmount() * 0.35F));
+                if (attacker.level() instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.HEART, attacker.getX(), attacker.getY() + attacker.getBbHeight() + 0.1,
+                            attacker.getZ(), 2, 0.2, 0.2, 0.2, 0.0);
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    static void onKnockback(LivingKnockBackEvent event) {
+        if (event.getEntity() instanceof Mob victim && traits(victim).contains(Variants.Trait.BULWARK)) {
+            event.setStrength(event.getStrength() * 0.5F);
         }
     }
 

@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "#c:storage_blocks/bellbronze",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/bronze",
       "required": false
     },
@@ -10,11 +14,19 @@
       "required": false
     },
     {
+      "id": "#c:storage_blocks/cinderite",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/clay",
       "required": false
     },
     {
       "id": "#c:storage_blocks/coal_coke",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/enderite",
       "required": false
     },
     {
@@ -50,11 +62,31 @@
       "required": false
     },
     {
+      "id": "#c:storage_blocks/prismium",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/prometheum",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/scorchsteel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/starsteel",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/tin",
       "required": false
     },
     {
       "id": "#c:storage_blocks/titanium",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/verdigris_alloy",
       "required": false
     },
     {

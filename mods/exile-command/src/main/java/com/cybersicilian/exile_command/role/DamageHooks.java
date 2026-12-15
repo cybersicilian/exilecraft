@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,7 +20,9 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 /**
  * Feeds the {@link DamageLedger}: explosions not set off by a player (event), blocks a mob destroys
  * ({@code mixin/LevelDestroyBlockMixin}), doors a mob breaks down ({@code mixin/BreakDoorGoalMixin}) and blocks fire
- * burns out ({@code mixin/FireBurnOutMixin}, and Burnt's own burns through {@code mixin/BurntCharMixin}). A player
+ * burns out ({@code mixin/FireBurnOutMixin}, and Burnt's own burns through {@code mixin/BurntCharMixin}). What the
+ * town's own units take down at their work (a builder clearing a site, a woodcutter felling, a mason cutting a road's
+ * bed) is building, as a player's is, and is never recorded. A player
  * placing a block on a recorded spot clears it: the player rebuilt it, or wants something else there. Rebuilding it
  * with the same block while the town is at battle trains Siegecraft ({@code exile_command:repair_defence}, #915).
  */
@@ -30,9 +33,15 @@ public final class DamageHooks {
     private DamageHooks() {
     }
 
-    /** A mob (never a player) is about to remove the block at {@code pos}. */
+    /**
+     * A mob (never a player, never one of the town's own units) is about to remove the block at {@code pos}. A unit at
+     * its work removes blocks through the same call (a mender taking down what a site's plan clears, #2519; a
+     * woodcutter's log; a road's bed): recorded as damage, the menders put each one straight back before any plan, so
+     * a site's ground was never ready and the piece planned on a cleared spot was refused for the repair pending there.
+     */
     public static void mobRemoves(Level level, BlockPos pos, Entity by) {
         if (by instanceof Player || !(level instanceof ServerLevel server)) return;
+        if (by instanceof PathfinderMob m && (Roles.unit(m) || Roles.hint(m) != null)) return;
         DamageLedger.get(server).record(server, pos);
     }
 

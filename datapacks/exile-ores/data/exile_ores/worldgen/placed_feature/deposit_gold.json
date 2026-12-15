@@ -8,11 +8,9 @@
   "feature": "exile_ores:deposit_gold",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
+      "type": "exile_wilderness:ore_plan",
+      "ore": "gold",
       "chance": 20
-    },
-    {
-      "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:heightmap",

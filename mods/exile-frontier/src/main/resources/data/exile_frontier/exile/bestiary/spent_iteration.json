@@ -1,0 +1,15 @@
+{
+  "entity": "exile_frontier:spent_iteration",
+  "kind": "monster",
+  "act": 10,
+  "acts": [
+    10,
+    10
+  ],
+  "level": 950,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.spent_iteration",
+  "behaviour": "exile_core.bestiary.exile_frontier.spent_iteration.behaviour"
+}

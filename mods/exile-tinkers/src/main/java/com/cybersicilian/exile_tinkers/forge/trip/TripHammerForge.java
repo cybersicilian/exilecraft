@@ -2,12 +2,14 @@ package com.cybersicilian.exile_tinkers.forge.trip;
 
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.forging.DrawGrid;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -135,7 +137,7 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
         SmithyHub.tick(machine);
         CompoundTag data = machine.data();
         long now = machine.level().getGameTime();
-        if (Math.floorMod(now, UPGRADE_TICKS) == 0) data.putDouble(WORK_TIME, MachinePanels.upgrades(machine).stats().workTime());
+        if (Math.floorMod(now, UPGRADE_TICKS) == 0) data.putDouble(WORK_TIME, upgrades(machine).stats().workTime());
         int period = MachineSettings.running(machine)
                 ? period(speed(machine), MachineSettings.get(machine, TripHammerPanel.PACE) + 1, workTime(data)) : 0;
         if (period != data.getInt(PERIOD)) {   // started, stopped or changed pace: the lift starts over
@@ -156,6 +158,16 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
     /** Ticks per blow at this speed; 0 when still. Never faster than a hand can follow the piece. */
     static int period(float rpm) {
         return period(rpm, 1, 1.0);
+    }
+
+    /**
+     * The upgrades against the frame. A formed machine's body has already searched for them (FormedBody.read, every
+     * 100 ticks), so the hammer takes that result and searches only where there is none yet: a master that has not
+     * read, or a test's stand-in machine (#2614).
+     */
+    private static UpgradeSearch.Result upgrades(FormedMachine machine) {
+        UpgradeSearch.Result read = machine instanceof FormedMasterBlockEntity master ? master.body().upgrades() : null;
+        return read != null ? read : MachinePanels.upgrades(machine);
     }
 
     /** Ticks per blow striking every {@code turns} cam turns, the period scaled by the upgrades' {@code workTime}. */

@@ -2,6 +2,10 @@
   "entity": "aether:fire_minion",
   "kind": "monster",
   "act": 7,
+  "acts": [
+    7,
+    7
+  ],
   "level": 550,
   "habitat": [
     "aether:gold_dungeon",

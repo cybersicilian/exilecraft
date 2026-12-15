@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayList;
@@ -34,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * ({@link WireSignals}). Toward a block a side's mode reads as: extract takes a trigger in, insert gives the signal out.
  */
 @KeepsState.Exempt("Its wires and facade drop as their own items; the side modes belong to where the wire runs.")
-public class WireBundleBlockEntity extends BlockEntity {
+public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
     public static final ModelProperty<WireLook> LOOK = new ModelProperty<>();
 
     private int colours;
@@ -95,6 +96,21 @@ public class WireBundleBlockEntity extends BlockEntity {
     public boolean empty() { return colours == 0; }
 
     public WireMode mode(WireColour c, Direction d) { return WireMode.of(modes[c.ordinal() * 6 + d.get3DDataValue()]); }
+
+    /**
+     * Ponder (#2544): a wire of this tile's kind joins it, as using the wire on the tile does; a facade paints it
+     * (an unpainted one as plain stone).
+     */
+    @Override
+    public boolean pose(ItemStack used) {
+        if (used.getItem() instanceof WireItem w && w.signal == signal) return add(w.colour);
+        if (used.getItem() instanceof FacadeItem f) {
+            net.minecraft.world.level.block.Block paint = used.get(Wiring.FACADE_PAINT.get());
+            setFacade((paint == null ? net.minecraft.world.level.block.Blocks.STONE : paint).defaultBlockState(), f.kind);
+            return true;
+        }
+        return false;
+    }
 
     /** Adds a colour; false when the tile already holds it. */
     public boolean add(WireColour c) {

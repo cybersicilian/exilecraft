@@ -10,9 +10,10 @@ import java.util.Random;
  * Pure act-keyed mob affix table (#3373; docs/inspiration/2026-12-06-mobs-for-scaling.md § P1 and § 3 row 1).
  *
  * <p>Folds Dissonant, Starborn, and Apotheosis elited rolls into one shared table keyed by act and place: base
- * Dissonant traits and {@link Affix#BURNING} open from Act 1, {@link Affix#CHARGED} opens in Act 3,
- * {@link Affix#SHIELDING} in Act 5, {@link Affix#HUSHED} in Act 6, and {@link Affix#FRENZY} (Starborn's trick) in
- * Act 8.
+ * Dissonant traits, {@link Affix#BURNING}, and {@link Affix#VENOMOUS} open from Act 1, {@link Affix#CHARGED} opens in
+ * Act 3, {@link Affix#BULWARK} in Act 4, {@link Affix#SHIELDING} and {@link Affix#RALLYING} in Act 5,
+ * {@link Affix#HUSHED} in Act 6, {@link Affix#SIPHONING} in Act 7, and {@link Affix#FRENZY} and
+ * {@link Affix#DISPLACING} in Act 8.
  */
 public final class AffixTable {
     private AffixTable() {}
@@ -24,10 +25,15 @@ public final class AffixTable {
         SOURING_BOLT("souring_bolt", 1),
         CLIMB("climb", 1),
         BURNING("burning", 1),
+        VENOMOUS("venomous", 1),
         CHARGED("charged", 3),
+        BULWARK("bulwark", 4),
         SHIELDING("shielding", 5),
+        RALLYING("rallying", 5),
         HUSHED("hushed", 6),
-        FRENZY("frenzy", 8);
+        SIPHONING("siphoning", 7),
+        FRENZY("frenzy", 8),
+        DISPLACING("displacing", 8);
 
         private final String id;
         private final int minAct;

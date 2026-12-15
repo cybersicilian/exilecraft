@@ -42,10 +42,26 @@
       "name": "Snowball General",
       "nodes": [
         {
+          "id": "stockpile",
+          "name": "Stockpile",
+          "text": "pile snowballs beside you to grab without stooping",
+          "level": 5,
+          "needs": "snowballs",
+          "how": "Crouch and place snowballs."
+        },
+        {
+          "id": "snow_fort",
+          "name": "Snow Fort",
+          "text": "pack a wall of snow that stops snowballs",
+          "level": 10,
+          "needs": "snow",
+          "how": "Crouch and place snow layers."
+        },
+        {
           "id": "ice_core",
           "name": "Ice Core",
           "text": "a snowball with ice in it slows the friend it hits",
-          "level": 5,
+          "level": 15,
           "needs": "a snowball and ice",
           "how": "Pack ice into a snowball; it slows the friend it hits."
         },

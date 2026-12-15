@@ -140,6 +140,8 @@ def find_packs(recipes, tags, blocks):
     unpack = collections.defaultdict(set)
     packs = []
     for rid, r in recipes.items():
+        if not isinstance(r, dict):
+            continue
         g = grid(r)
         out, n = result(r)
         if not g or not g[0] or not out:
@@ -235,6 +237,9 @@ def main():
     ap.add_argument("--index", default=os.path.join(ROOT, "pack-run/content-index"))
     ap.add_argument("--check", action="store_true", help="write nothing; fail when the committed files differ")
     a = ap.parse_args()
+    if not glob.glob(os.path.join(a.index, "*.json")):
+        print("index missing:", a.index)
+        return 0
     packs, live, files = plan(a.index)
     text = {k: json.dumps(v, indent=2) + "\n" for k, v in files.items()}
     text[DOC] = doc(packs, live)

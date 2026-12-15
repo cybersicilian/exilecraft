@@ -35,14 +35,16 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
 | `mechanic:alloyed_integrated_forges` Alloyed forge datapack | config | 1 | alloyed.toml |  | none; integratedForges stays false (default) | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `alloyed:bronze_nugget`, `alloyed:bronze_block`, `alloyed:bronze_sheet` | item | 3 | bronze |  | none; canonical | Obtainable from Act 3; made of pack materials, no vanilla gear. |
+| `alloyed:bronze_nugget`, `alloyed:bronze_sheet` | item | 3 | bronze |  | none; canonical | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 | `alloyed:bronze_bell` Bronze Bell | block | 3 | bronze | construction 15 | none | Obtainable from Act 3 with Construction 15; made of pack materials, no vanilla gear. |
 | `alloyed:*bronze*` Bronze decor (cut, pillars, weathering,… | block | 3 | bronze (Act 3) | construction 15 | none; metal decor family; bronze weathers like copper | Obtainable from Act 3 with Construction 15; made of pack materials, no vanilla gear. |
 | `alloyed:bronze_encased_*` Bronze encased shafts and cogwheels | block | 3 | bronze casing | engineering 15 | none; casing look, same Create parts | Obtainable from Act 3 with Engineering 15; made of pack materials, no vanilla gear. |
 | `alloyed:bronze_casing` Bronze Casing | block | 3 | bronze on stripped wood | create:deployer, engineering 15 | none | Obtainable from Act 3 at create:deployer with Engineering 15; made of pack materials, no vanilla gear. |
-| `alloyed:steel_nugget`, `alloyed:steel_block`, `alloyed:steel_sheet` | item | 4 | steel |  | none; canonical | Obtainable from Act 4; made of pack materials, no vanilla gear. |
+| `alloyed:bronze_block` | item | 3 | bronze; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1) | create:mechanical_press | none; canonical | Obtainable from Act 3 at create:mechanical_press; made of pack materials, no vanilla gear. |
+| `alloyed:steel_nugget`, `alloyed:steel_sheet` | item | 4 | steel |  | none; canonical | Obtainable from Act 4; made of pack materials, no vanilla gear. |
 | `alloyed:*steel*` Steel decor (bars, catwalks, sheet meta… | block | 4 | steel (Act 4) | construction 22 | none; the one steel decor set | Obtainable from Act 4 with Construction 22; made of pack materials, no vanilla gear. |
 | `alloyed:steel_casing` Steel Casing | block | 4 | steel on stripped wood | create:deployer, engineering 22 | none | Obtainable from Act 4 at create:deployer with Engineering 22; made of pack materials, no vanilla gear. |
+| `alloyed:steel_block` | item | 4 | steel; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1) | create:mechanical_press | none; canonical | Obtainable from Act 4 at create:mechanical_press; made of pack materials, no vanilla gear. |
 
 ### recipe (2)
 

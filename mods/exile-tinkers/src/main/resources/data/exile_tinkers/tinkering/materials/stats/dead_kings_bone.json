@@ -5,6 +5,13 @@
       "melee_attack": 3.0,
       "mining_speed": 6.5,
       "mining_tier": "minecraft:diamond"
+    },
+    "exile_tinkers:crystal": {
+      "capacity": 3,
+      "draw": 2,
+      "schools": [
+        "blood"
+      ]
     }
   }
 }

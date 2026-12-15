@@ -2,6 +2,7 @@
   "type": "apotheosis:attribute",
   "attribute": "exile_core:skill_level.gunsmithing",
   "categories": [
+    "apotheosis:bow",
     "exile_tinkers:accessory"
   ],
   "definition": {
@@ -9,7 +10,7 @@
     "exclusive_set": [],
     "weights": {
       "quality": 0.1,
-      "weight": 10
+      "weight": 8
     }
   },
   "operation": "add_value",

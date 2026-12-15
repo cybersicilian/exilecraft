@@ -26,8 +26,9 @@ import org.jetbrains.annotations.Nullable;
  * Create press. Hung on the tally board at the Raising Yard's west stair, the bay door grinds up and the Foreman crawls
  * out to the middle of the yard (100 ticks, unhurt, its intro card stamping its name). One is spent per summon.
  *
- * <p>Until the Raising Yard and its tally board land (the worldgen thread), the order is held up anywhere with floor
- * ahead: the Foreman comes out {@link #AHEADS} blocks before the player (the first with floor), its yard centred there.
+ * <p>In the Raising Yard the order is hung on the tally board ({@link TallyBoardBlock}, {@link #callAt}). Away from it
+ * (an operator's fight) it is held up anywhere with floor ahead: the Foreman comes out {@link #AHEADS} blocks before
+ * the player (the first with floor), its yard centred there.
  */
 public class WorkOrderItem extends Item {
     static final double[] AHEADS = {14.0, 10.0, 7.0};
@@ -62,14 +63,30 @@ public class WorkOrderItem extends Item {
             if (at != null) break;
         }
         if (at == null) return null;
+        return out(server, player, at, player.getYRot() + 180.0F, null);
+    }
+
+    /**
+     * The work order hung on the Raising Yard's tally board, which faces {@code east}: the Foreman comes out to
+     * {@code middle}, the yard's own, facing the board, and the fight is the yard's.
+     */
+    public static @Nullable CraneForemanEntity callAt(ServerLevel server, Player player, Vec3 middle, Direction east) {
+        Vec3 at = floor(server, middle);
+        if (at == null) return null;
+        return out(server, player, at, east.getOpposite().toYRot(), east);
+    }
+
+    private static @Nullable CraneForemanEntity out(ServerLevel server, Player player, Vec3 at, float yaw,
+            @Nullable Direction east) {
         CraneForemanEntity crane = ForemanRegistry.CRANE_FOREMAN.get().create(server);
         if (crane == null) return null;
-        crane.moveTo(at.x, at.y, at.z, player.getYRot() + 180.0F, 0.0F);
+        if (east != null) crane.yard().build(east);
+        crane.moveTo(at.x, at.y, at.z, yaw, 0.0F);
         crane.setCentre(at);
         crane.setTarget(player);
         crane.setPersistenceRequired();
         server.addFreshEntity(crane);
-        crane.yard().raise(server, at); // its stacks and frames, until the Raising Yard is built
+        crane.yard().raise(server, at); // its stacks and frames
         crane.reveal(); // its reveal and the summon clip: unfolding from the bay
         server.playSound(null, player.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 1.0F, 0.6F);
         ForemanRig.sound(server, at, ForemanRig.S_WHISTLE, 5.0F, 0.8F);

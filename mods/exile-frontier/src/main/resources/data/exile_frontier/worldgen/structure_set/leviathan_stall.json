@@ -1,0 +1,26 @@
+{
+  "_comment": "The Stall, the Sapper Leviathan's hangar (docs/bosses/13-sapper-leviathan.md, #2999): one copy, buried under the Stonewood Barrens in the Outlands (the hangar row of the Act 9 plot), steered up to 2,000 blocks toward that biome. Its stair's head stands on the land; a hangar's Cast Lock shuts the way in.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_frontier:leviathan_stall",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1299913021,
+    "inner_radius": 6000,
+    "outer_radius": 9500,
+    "count": 1,
+    "guaranteed_within": 10000,
+    "min_spacing": 100000,
+    "preferred_biomes": "#exile_frontier:has_leviathan_stall",
+    "steer_radius": 2000
+  }
+}

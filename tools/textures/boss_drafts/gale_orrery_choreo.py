@@ -132,9 +132,9 @@ def idle() -> dict:
         spin("gale_ring", 2, length), spin("orbit_spin", 6, length), spin("orbit_spin_b", -4, length),
         spin("planet_a", -8, length), spin("planet_b", 8, length), spin("pearl", 6, length),
         spin("storm", -2, length),
-        wave("gimbal", 0, 35, 12, length), spin("gimbal_spin", -1, length),
+        wave("gimbal", 0, 30, 12, length), spin("gimbal_spin", -1, length),
         wave("core", 1, 1.5, 6, length, "position"), wave("vane", 0, 3, 3, length),
-        wave("bob", 2, 6, 4, length),
+        wave("bob", 2, 4, 4, length),
     ]
     for n, p in enumerate(PUFFS):
         layers.append(wave(p, 1, 0.8, 3, length, "position", phase=n))
@@ -243,8 +243,11 @@ def death() -> dict:
             th = math.radians(22.5 + 45 * i)
             # Torn outward as they fall, the top ones furthest, so none drops through the arms in the middle.
             out_by = 6 + 20 * max(0.0, math.sin(th)) ** 2 * min(1.0, depth / 12)
-            pos = r3((out_by * math.copysign(1, math.cos(th)) if math.sin(th) > 0 else 6 * math.cos(th),
-                      -depth - 4 * (i % 3) - 8 * math.sin(th) ** 2, 3 * ((i % 2) * 2 - 1)))
+            # The lower ones part round the bob that swings down between them, and neighbours fall a slab's
+            # thickness apart front to back, so none lies through another or through the weight (#2161).
+            pos = r3((out_by * math.copysign(1, math.cos(th)) if math.sin(th) > 0
+                      else (6 + 10 * min(1.0, depth / 12)) * math.copysign(1, math.cos(th)),
+                      -depth - 4 * (i % 3) - 8 * math.sin(th) ** 2, 12 * ((i % 2) * 2 - 1) * min(1.0, depth / 10)))
             rot = r3((spin_by * (1 if i % 2 else -1), spin_by * 0.5, spin_by * (0.7 if i % 3 else -0.7)))
             out[seg] = {"position": pos, "rotation": rot}
             out[edge] = {"position": pos, "rotation": rot}
@@ -260,7 +263,8 @@ def death() -> dict:
     keys += [key(1.5, merge(body((4, 0, 7), (0, -2, 0)), flare(2.2), puffs(-0.6)), "in_out"),
              key(2.4, sagged, "in_out"),
              key(2.5, sagged, "linear"),
-             key(3.6, merge(body((40, 0, -50), (0, -6, 0)), flare(3.0, -2.0), slump, puffs(-0.8)), "in_quad"),
+             key(3.6, merge(body((40, 0, -50), (0, -6, 0)), flare(3.0, -2.0), slump, puffs(-0.8),
+                            {"bob": {"rotation": [0, 0, 0]}}), "in_quad"),  # the bob hangs true until the slabs part
              key(3.75, merge(fallen(10, 80), slump, body((55, 0, -70), (0, -8, 0)), puffs(-0.9)), "in_cubic"),
              key(4.1, merge(fallen(14, 140), slump, body((50, 0, -66), (0, -9, 0)), puffs(-0.9)), "out_back"),
              key(5.0, merge(fallen(16, 150), slump, body((52, 0, -68), (0, -9, 0)), puffs(-0.9)), "out")]
@@ -282,11 +286,13 @@ def sweep() -> dict:
 
 
 def downdraft() -> dict:
-    """2.4 s (``OrreryBlows.DOWN_*``): it hunkers, the ring spread wide and the bob wound up into the cage, the storm
+    """2.4 s (``OrreryBlows.DOWN_*``): it hunkers, the ring spread wide and the bob drawn up taut under the cage, the storm
     drawn in; at 1.3 s it slams down (the server drops it two blocks) and the ring claps; it hangs low after."""
-    # The bob winds up 5, not 8: at 8 it drove the glass and cap_bottom through chain_link_0-2; the slam drops the body
-    # 4 px, not 10, since the server already drops it two blocks and the clip's drop sank it 11 px below its hang (#3098).
-    wound = {"bob": {"position": [0, 5, 0]}, "vane": {"rotation": [-10, 0, 0]}}
+    # The bob winds up 1 px, the slack its chain has in the cap's eye: at 8 and at 5 it drew chain_link_0-2 up through
+    # the cap and the glass, and the unclip pass then kinked the chain 40 degrees aside and left it there. The slam
+    # drops the body 4 px, not 10, since the server already drops it two blocks and the clip's drop sank it 11 px
+    # below its hang (#3098).
+    wound = {"bob": {"position": [0, 1, 0]}, "vane": {"rotation": [-10, 0, 0]}}
     return {"length": 2.4, "loop": False, "keys": [
         key(0.0, {}),
         key(0.2, merge(body((-4, 0, 0), (0, 2, 0)), flare(1.0)), "out"),

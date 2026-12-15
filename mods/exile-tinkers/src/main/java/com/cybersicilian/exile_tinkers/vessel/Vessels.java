@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_tinkers.vessel;
 
+import com.cybersicilian.exile.rules.spellcraft.School;
+import com.cybersicilian.exile_core.chemistry.ShardBath;
+import java.util.Optional;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_core.progress.Acts;
@@ -111,7 +114,13 @@ public final class Vessels {
             else if (slot.equals(VesselStats.Shaft.ID)) shaft = registry.getStatsOrDefault(material, slot);
             else if (slot.equals(VesselStats.Binding.ID)) binding = registry.getStatsOrDefault(material, slot);
         }
-        return Vessel.assemble(crystal.toRules(), shaft.toRules(), binding.toRules(), staff,
+        // a crystal cut from a doped shard takes the one school its salt tuned it to (the shard bath, #1123)
+        Vessel.Crystal cut = crystal.toRules();
+        Optional<School> tuned = ShardBath.school(stack);
+        if (tuned.isPresent()) {
+            cut = new Vessel.Crystal(cut.capacity(), cut.draw(), java.util.EnumSet.of(tuned.get()));
+        }
+        return Vessel.assemble(cut, shaft.toRules(), binding.toRules(), staff,
                 VesselTraits.has(stack, VesselTraits.UNSTABLE));
     }
 }

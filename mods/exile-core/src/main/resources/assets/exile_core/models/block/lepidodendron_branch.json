@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "fossilslegacy:block/lepidodendron_log",
+    "rings": "fossilslegacy:block/lepidodendron_log_top"
+  }
+}

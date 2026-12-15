@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/scorchsteel"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    },
+    {
+      "tag": "c:ingots/scorchsteel"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_frontier:scorchsteel_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ]
+}

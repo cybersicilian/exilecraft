@@ -42,6 +42,8 @@ public final class Adrenaline {
 
     private static final Map<UUID, Float> LEVEL = new HashMap<>();
     private static final Map<UUID, Float> SENT = new HashMap<>();
+    /** The game tick each player's last burst roll ends at. */
+    private static final Map<UUID, Long> BURST_UNTIL = new HashMap<>();
 
     private Adrenaline() {}
 
@@ -65,6 +67,7 @@ public final class Adrenaline {
             UUID id = e.getEntity().getUUID();
             LEVEL.remove(id);
             SENT.remove(id);
+            BURST_UNTIL.remove(id);
         });
     }
 
@@ -90,7 +93,9 @@ public final class Adrenaline {
         if (!on) {
             level = 0.0F;
         } else if (nearBoss(player)) {
-            level = Math.min(1.0F, level + FILL * (quickFill.test(player) ? 2 : 1));
+            float rate = (float) (1.0 + Math.max(0.0,
+                    com.cybersicilian.exile_core.skills.SkillStats.hook(player, com.cybersicilian.exile_core.skills.SkillStats.ADRENALINE_RATE)));
+            level = Math.min(1.0F, level + FILL * rate * (quickFill.test(player) ? 2 : 1));
         } else {
             level = Math.max(0.0F, level - DRAIN);
         }
@@ -117,10 +122,21 @@ public final class Adrenaline {
         UUID id = player.getUUID();
         if (!player.serverLevel().getGameRules().getBoolean(RULE) || LEVEL.getOrDefault(id, 0.0F) < 1.0F) return false;
         LEVEL.put(id, 0.0F);
+        BURST_UNTIL.put(id, player.serverLevel().getGameTime() + BURST_TICKS);
         player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 1.0F, 1.2F);
         SENT.put(id, 0.0F);
         ToClient.send(player, new Sync(0.0F, true));
         return true;
+    }
+
+    /**
+     * Whether {@code entity} is a player inside a burst roll now ({@link #BURST_TICKS} from {@link #spendBurst}), server
+     * side. A fight whose attack is a thing in the world (a beam, a lane) asks this so the burst passes through it,
+     * not only its damage (the Prism Choir's beams, #3454).
+     */
+    public static boolean bursting(Entity entity) {
+        Long until = BURST_UNTIL.get(entity.getUUID());
+        return until != null && until > entity.level().getGameTime();
     }
 
     static void died(LivingDeathEvent event) {

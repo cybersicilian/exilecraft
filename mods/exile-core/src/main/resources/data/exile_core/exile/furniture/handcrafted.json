@@ -9,7 +9,7 @@
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:birch_chair": {
     "category": "seat",
@@ -21,37 +21,37 @@
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_chair": {
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_chair": {
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_chair": {
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_chair": {
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_chair": {
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:crimson_chair": {
     "category": "seat",
@@ -81,13 +81,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:spruce_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:birch_bench": {
     "category": "seat",
@@ -105,73 +105,73 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:jungle_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:crimson_bench": {
     "category": "seat",
@@ -201,13 +201,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:frozen_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:oak_couch": {
     "category": "seat",
@@ -381,7 +381,7 @@
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:birch_table": {
     "category": "table",
@@ -393,37 +393,37 @@
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_table": {
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_table": {
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_table": {
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_table": {
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_table": {
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:crimson_table": {
     "category": "table",
@@ -447,7 +447,7 @@
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:birch_side_table": {
     "category": "table",
@@ -459,37 +459,37 @@
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_side_table": {
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_side_table": {
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_side_table": {
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_side_table": {
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_side_table": {
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:crimson_side_table": {
     "category": "table",
@@ -579,7 +579,7 @@
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 1
   },
   "handcrafted:birch_nightstand": {
     "category": "storage",
@@ -591,37 +591,37 @@
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_nightstand": {
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_nightstand": {
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_nightstand": {
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_nightstand": {
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_nightstand": {
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 1
   },
   "handcrafted:crimson_nightstand": {
     "category": "storage",
@@ -645,7 +645,7 @@
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:birch_drawer": {
     "category": "storage",
@@ -657,37 +657,37 @@
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_drawer": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_drawer": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_drawer": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_drawer": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_drawer": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:crimson_drawer": {
     "category": "storage",
@@ -777,7 +777,7 @@
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "handcrafted:birch_counter": {
     "category": "counter",
@@ -789,37 +789,37 @@
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_counter": {
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_counter": {
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_counter": {
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_counter": {
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_counter": {
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "handcrafted:crimson_counter": {
     "category": "counter",
@@ -843,7 +843,7 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "handcrafted:birch_shelf": {
     "category": "shelf",
@@ -855,37 +855,37 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "handcrafted:acacia_shelf": {
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "handcrafted:dark_oak_shelf": {
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "handcrafted:mangrove_shelf": {
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "handcrafted:cherry_shelf": {
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bamboo_shelf": {
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 1
   },
   "handcrafted:crimson_shelf": {
     "category": "shelf",
@@ -1131,49 +1131,49 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:white_glazed_thick_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:white_glazed_thin_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:white_glazed_wide_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:blue_glazed_medium_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:blue_glazed_thick_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:blue_glazed_thin_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:blue_glazed_wide_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "handcrafted:golden_medium_pot": {
     "category": "decor",
@@ -1209,7 +1209,7 @@
     "category": "decor",
     "value": 1,
     "room": "kitchen",
-    "act": 0
+    "act": 1
   },
   "handcrafted:bear_trophy": {
     "category": "trophy",

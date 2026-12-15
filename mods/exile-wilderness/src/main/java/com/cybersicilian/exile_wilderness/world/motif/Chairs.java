@@ -21,7 +21,8 @@ import net.minecraft.world.level.block.state.properties.StairsShape;
  * so is a stair with another stair of its kind beside it (a bench). Stairs with arms are {@link Seats}'.
  */
 final class Chairs implements Motif {
-    private static final List<String> CHAIR = List.of("handcrafted:{wood}_chair", "everycomp:hc/{ns}/{wood}_chair");
+    private static final List<String> CHAIR = List.of("handcrafted:{wood}_chair", "everycomp:hc/{ns}/{wood}_chair",
+            "mcwfurnitures:{wood}_chair", "furniture:{wood}_desk_chair");
 
     @Override
     public String id() {
@@ -65,7 +66,8 @@ final class Chairs implements Motif {
             return false;
         }
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        return (id.getNamespace().equals("handcrafted") || id.getPath().startsWith("hc/"))
+        return id.getNamespace().equals("furniture") && id.getPath().endsWith("_desk")
+                || (id.getNamespace().equals("mcwfurnitures") || id.getNamespace().equals("handcrafted") || id.getPath().startsWith("hc/"))
                 && id.getPath().endsWith("_table");
     }
 }

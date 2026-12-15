@@ -1,0 +1,9 @@
+{
+  "__comment": "The formed gas wash plant's wheel, its signature part: authored about its pin and drawn at scale 1 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/foundry/steel_plate", "t0": "exile_core:formed/foundry/steel_plate", "t1": "exile_core:formed/foundry/bolted_flange"},
+  "elements": [
+    {"from": [2.0, 7.0, 2.0], "to": [14.0, 9.0, 14.0], "faces": {"north": {"uv": [2.0, 13.0, 14.0, 15.0], "texture": "#t0"}, "south": {"uv": [2.0, 13.0, 14.0, 15.0], "texture": "#t0"}, "west": {"uv": [2.0, 13.0, 14.0, 15.0], "texture": "#t0"}, "east": {"uv": [2.0, 13.0, 14.0, 15.0], "texture": "#t0"}, "down": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t0"}, "up": {"uv": [2.0, 2.0, 14.0, 14.0], "texture": "#t1"}}}
+  ]
+}

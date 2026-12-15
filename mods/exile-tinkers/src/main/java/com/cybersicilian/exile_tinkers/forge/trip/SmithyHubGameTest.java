@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.forging.ForgeHeat;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.gametest.BorderTicks;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
@@ -77,6 +78,10 @@ public final class SmithyHubGameTest {
             BlockPos frame = controller.offset(1, 0, 0);
             h.assertTrue(FormService.strike(level, frame, smith, hammer.get()) == FormService.Outcome.FORMED, "the forge didn't form");
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity m)) throw new AssertionError("no master at the shaft");
+            // The hub runs its jobs on the master's block-entity tick, and the level gives none past the world border,
+            // where the runner's grid lies when Wilderness is on the runtime: out there the test ticks the master
+            // (rerun pass 4, 2026-12-14: "the first head is not made yet" after 1600 ticks).
+            BorderTicks.keepAt(h, controller);
             BlockPos piecePos = TripHammerForge.anvil(m);
             level.setBlockAndUpdate(piecePos.below(), Forge.IRON_ANVIL.get().defaultBlockState());
             smith.teleportTo(piecePos.getX() + 0.5, piecePos.getY(), piecePos.getZ() + 1.5);
@@ -120,7 +125,11 @@ public final class SmithyHubGameTest {
                     Work after = level.getBlockEntity(piecePos) instanceof WorkpieceBlockEntity w2 ? w2.piece().get(Forge.WORK.get()) : null;
                     if (after == null || after.draw().blows() > had) struck[0]++;
                 }
-                h.assertFalse(first.made.isEmpty(), "the first head is not made yet");
+                h.assertFalse(first.made.isEmpty(), "the first head is not made yet (its job at stage " + first.job.index()
+                        + " of " + first.job.stages().size() + " " + first.job.current() + ", " + first.job.left()
+                        + " ticks left, stopped " + first.job.stopped() + ", blows struck " + struck[0] + " of " + blows
+                        + ", on the piece's spot " + level.getBlockState(piecePos) + ", the master past the world border "
+                        + BorderTicks.leftOutAt(h, controller) + ")");
                 h.assertTrue(struck[0] == blows, "the head took " + struck[0] + " blows, the hand's best is " + blows);
                 h.assertTrue(level.getBlockEntity(bench) instanceof AssemblyBlockEntity a && !a.parts().isEmpty(),
                         "the head waits at the bench to be seated");

@@ -1,0 +1,26 @@
+{
+  "_comment": "The Muster Yard, the Concord Engine's yard (docs/bosses/25-concord-engine.md, #2074): one copy, round, sunk 12 into the dunes of the Stormglass Erg toward the Outlands, in the hangar row of the Act 9 plot with the three engines' own arenas, steered up to 2,000 blocks toward that biome. Its wall's top is level with the land and a stair leads down its west side to the muster dais.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_frontier:muster_yard",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1420092074,
+    "inner_radius": 6000,
+    "outer_radius": 9500,
+    "count": 1,
+    "guaranteed_within": 10000,
+    "min_spacing": 100000,
+    "preferred_biomes": "#exile_frontier:has_muster_yard",
+    "steer_radius": 2000
+  }
+}

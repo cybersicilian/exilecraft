@@ -16,38 +16,56 @@ class AffixTableTest {
             Entry.of(Affix.SOURING_BOLT),
             Entry.of(Affix.CLIMB),
             Entry.of(Affix.BURNING),
+            Entry.of(Affix.VENOMOUS),
             Entry.of(Affix.CHARGED),
+            Entry.of(Affix.BULWARK),
             Entry.of(Affix.SHIELDING),
+            Entry.of(Affix.RALLYING),
             Entry.of(Affix.HUSHED),
-            Entry.of(Affix.FRENZY));
+            Entry.of(Affix.SIPHONING),
+            Entry.of(Affix.FRENZY),
+            Entry.of(Affix.DISPLACING));
 
     @Test
     void eachActOpensItsExpectedAffixes() {
         Row apothic = new Row("apothic", ALL_ENTRIES, 1, "", "", "", false, "resonance/dissonant", 2, 0, false, "", "", "", true);
 
         List<Affix> act1 = apothic.availableAt(1);
-        assertTrue(act1.contains(Affix.BURNING));
+        assertTrue(act1.containsAll(List.of(Affix.BURNING, Affix.VENOMOUS)));
         assertTrue(act1.containsAll(List.of(Affix.SHARD_SHOT, Affix.SPLIT, Affix.SOURING_BOLT, Affix.CLIMB)));
         assertFalse(act1.contains(Affix.CHARGED));
+        assertFalse(act1.contains(Affix.BULWARK));
         assertFalse(act1.contains(Affix.SHIELDING));
+        assertFalse(act1.contains(Affix.RALLYING));
         assertFalse(act1.contains(Affix.HUSHED));
+        assertFalse(act1.contains(Affix.SIPHONING));
         assertFalse(act1.contains(Affix.FRENZY));
+        assertFalse(act1.contains(Affix.DISPLACING));
 
         List<Affix> act3 = apothic.availableAt(3);
         assertTrue(act3.contains(Affix.CHARGED));
-        assertFalse(act3.contains(Affix.SHIELDING));
+        assertFalse(act3.contains(Affix.BULWARK));
+
+        List<Affix> act4 = apothic.availableAt(4);
+        assertTrue(act4.contains(Affix.BULWARK));
+        assertFalse(act4.contains(Affix.SHIELDING));
 
         List<Affix> act5 = apothic.availableAt(5);
-        assertTrue(act5.contains(Affix.SHIELDING));
+        assertTrue(act5.containsAll(List.of(Affix.SHIELDING, Affix.RALLYING)));
         assertFalse(act5.contains(Affix.HUSHED));
 
         List<Affix> act6 = apothic.availableAt(6);
         assertTrue(act6.contains(Affix.HUSHED));
-        assertFalse(act6.contains(Affix.FRENZY));
+        assertFalse(act6.contains(Affix.SIPHONING));
+
+        List<Affix> act7 = apothic.availableAt(7);
+        assertTrue(act7.contains(Affix.SIPHONING));
+        assertFalse(act7.contains(Affix.FRENZY));
+        assertFalse(act7.contains(Affix.DISPLACING));
 
         List<Affix> act8 = apothic.availableAt(8);
         assertEquals(ALL_ENTRIES.size(), act8.size());
-        assertTrue(act8.contains(Affix.FRENZY));
+        assertTrue(act8.containsAll(List.of(Affix.FRENZY, Affix.DISPLACING)));
     }
 
     @Test

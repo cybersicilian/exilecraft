@@ -1,0 +1,5 @@
+{
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "exile_tinkers" } ],
+  "type": "minecraft:entity",
+  "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "exile_tinkers:starforge_plate" } ] } ]
+}

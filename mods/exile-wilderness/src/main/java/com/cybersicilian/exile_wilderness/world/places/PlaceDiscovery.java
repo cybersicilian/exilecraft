@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.scene.Scenes;
 import com.cybersicilian.exile_core.world.Towns;
 import com.cybersicilian.exile_core.world.structure.WayIn;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.AreaLevels;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Privileged;
 import com.cybersicilian.exile_wilderness.geo.Landmass;
@@ -104,8 +105,9 @@ public final class PlaceDiscovery {
             String by = innerKey == null ? null : Discoveries.firstBy(player.server, innerKey);
             PlaceSync.Building building = building(player);
             List<PlaceSync.Mark> marks = marks(player, player.blockPosition());
-            PlaceSync sync = building.none() && inner == null && marks.isEmpty() ? PlaceSync.EMPTY
-                    : new PlaceSync(building, inner == null ? "" : inner, "", "", by == null ? "" : by, marks);
+            int[] foes = dimensionLevels(player.serverLevel());   // a dimension's own band (#2843)
+            PlaceSync sync = building.none() && inner == null && marks.isEmpty() && foes[1] == 0 ? PlaceSync.EMPTY
+                    : new PlaceSync(building, inner == null ? "" : inner, "", "", by == null ? "" : by, marks, foes[0], foes[1]);
             if (!sync.equals(was.sent())) {
                 PacketDistributor.sendToPlayer(player, sync);
                 HERE.put(player.getUUID(), new Here(null, null, 0, null, null, null, sync));
@@ -115,6 +117,8 @@ public final class PlaceDiscovery {
         BlockPos pos = player.blockPosition();
         Region.Key regionKey = was.region();
         String regionName = was.sent().region();
+        // Kept until the region under you is known; none carried in from another dimension.
+        int levelFrom = regionKey == null ? 0 : was.sent().levelFrom(), levelTo = regionKey == null ? 0 : was.sent().levelTo();
         String peakKey = null;
         // A privileged place (the Grove of Einhar round the Foundry) stands where the region would: named, found and
         // credited in its stead; the generated region under it is neither (docs/grove-of-einhar.md).
@@ -134,6 +138,10 @@ public final class PlaceDiscovery {
         Optional<Region> region = g.regionNow(pos.getX(), pos.getZ());
         if (region.isPresent()) {
             Region r = region.get();
+            AreaLevels.Band band = Places.levels(g.regions().cells().ringName(r.key().ring()));
+            levelFrom = band == null ? 0 : band.from();
+            levelTo = band == null ? 0 : band.to();
+            levels(player, "region:" + r.key().id(), band);
             BlockPos wake = player.serverLevel().getSharedSpawnPos(); // its region trains nothing: known before any is credited
             if (held.isEmpty()) {
                 regionName = r.title();
@@ -142,6 +150,7 @@ public final class PlaceDiscovery {
                 regionKey = r.key();
                 arrive(player, "region:" + r.key().id(), r.title(), "region/" + r.kind().id,
                         new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(withLevels(g, r)));
+                levels(player, "region:" + r.key().id(), band);
             }
             Region.Peak peak = r.peak();
             if (peak != null && Math.abs(pos.getX() - peak.x()) <= PEAK_REACH && Math.abs(pos.getZ() - peak.z()) <= PEAK_REACH) {
@@ -196,7 +205,7 @@ public final class PlaceDiscovery {
                 : regionKey == null ? null : "region:" + regionKey.id();
         String by = byKey == null ? null : Discoveries.firstBy(player.server, byKey);
         PlaceSync sync = new PlaceSync(building(player), inner == null ? "" : inner, regionName, waterName,
-                by == null ? "" : by, marks(player, pos));
+                by == null ? "" : by, marks(player, pos), levelFrom, levelTo);
         if (!sync.equals(was.sent())) {
             PacketDistributor.sendToPlayer(player, sync);
         }
@@ -292,6 +301,48 @@ public final class PlaceDiscovery {
     }
 
     /** First time: a record, the bell and the credit. Again: the bell (the location tag already says where). */
+    /**
+     * Writes a region's recommended levels on its record ({@code lo}, {@code hi}; #2843), so the Ledger's place entry
+     * shows them. A record kept from before gains them the next time its region is walked; nothing is written twice.
+     */
+    private static void levels(ServerPlayer player, String key, AreaLevels.Band band) {
+        if (band == null) {
+            return;
+        }
+        CompoundTag all = player.getPersistentData().getCompound(KEY);
+        if (!all.contains(key)) {
+            return;
+        }
+        CompoundTag entry = all.getCompound(key);
+        if (entry.getInt("lo") == band.from() && entry.getInt("hi") == band.to()) {
+            return;
+        }
+        entry.putInt("lo", band.from());
+        entry.putInt("hi", band.to());
+        all.put(key, entry);
+        player.getPersistentData().put(KEY, all);
+    }
+
+    /**
+     * A dimension's recommended levels, {from, to}: its mob band from Exile Core's {@code exile/mob_levels}
+     * (places.json, by act; #1825), or {0, 0} when it has none or Exile Core is not installed.
+     */
+    private static int[] dimensionLevels(ServerLevel level) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("exile_core")) {
+            return new int[] {0, 0};
+        }
+        return CoreLevels.of(level.dimension().location().toString());
+    }
+
+    /** Held apart so Exile Core's classes load only when it is installed. */
+    private static final class CoreLevels {
+        static int[] of(String dimension) {
+            return com.cybersicilian.exile_core.event.MobLevelTable.INSTANCE.bands().stream()
+                    .filter(b -> b.scope() == com.cybersicilian.exile.rules.LevelBands.Scope.DIMENSION && b.key().equals(dimension))
+                    .findFirst().map(b -> new int[] {b.min(), b.max()}).orElse(new int[] {0, 0});
+        }
+    }
+
     private static void arrive(ServerPlayer player, String key, String name, String kind, BlockPos at, Component label) {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
         if (all.contains(key)) {

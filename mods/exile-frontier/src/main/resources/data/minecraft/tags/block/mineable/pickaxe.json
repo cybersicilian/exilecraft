@@ -74,6 +74,17 @@
     "exile_frontier:tensium_ore",
     "exile_frontier:starwake_slate",
     "exile_frontier:rift_matter",
-    "exile_frontier:rift_scar"
+    "exile_frontier:rift_scar",
+    "exile_frontier:bellbronze_block",
+    "exile_frontier:scorchsteel_block",
+    "exile_frontier:cinderite_block",
+    "exile_frontier:prismium_block",
+    "exile_frontier:bone_stone",
+    "exile_frontier:bruised_stone",
+    "exile_frontier:slick_stone",
+    "exile_frontier:cyan_vein",
+    "exile_frontier:bone_bricks",
+    "exile_frontier:repeat_tile",
+    "exile_frontier:eye_stone"
   ]
 }

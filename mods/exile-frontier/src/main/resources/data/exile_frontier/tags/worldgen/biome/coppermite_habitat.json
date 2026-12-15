@@ -1,0 +1,43 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:taiga",
+    "minecraft:savanna",
+    "minecraft:desert",
+    "minecraft:swamp",
+    "minecraft:jungle",
+    "minecraft:snowy_plains",
+    "minecraft:windswept_hills",
+    "minecraft:badlands",
+    "minecraft:river",
+    "minecraft:beach",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    {
+      "id": "exile_wilderness:hedgerow_country",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hay_meads",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:orchard_vale",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chalk_downs",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:heathmoor",
+      "required": false
+    }
+  ]
+}

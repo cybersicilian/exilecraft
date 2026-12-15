@@ -30,15 +30,21 @@ knightmetal_pickaxe knightmetal_shield knightmetal_sword seeker_bow steeleaf_axe
 steeleaf_helmet steeleaf_leggings steeleaf_pickaxe steeleaf_shovel steeleaf_sword triple_bow yeti_boots
 yeti_chestplate yeti_helmet yeti_leggings""".split()
 
-# Tinkers gear that drops with affixes: (item id, weights per world tier). Weights follow Apotheosis' own
-# iron/diamond rows: common early, rarer at the pinnacle. Tools arrive with random tier-1 materials.
+# Tinkers gear that drops with affixes: (item id, spec or weights per world tier). Weights follow Apotheosis' own
+# iron/diamond rows: common early, rarer at the pinnacle. Tools arrive with random tier-1/tier-aligned materials.
 COMMON = {"ascent": {"weight": 25}, "summit": {"weight": 25}, "pinnacle": {"weight": 5}}
 LATE = {"ascent": {"weight": 5, "quality": 1.0}, "summit": {"weight": 7, "quality": 1.0}, "pinnacle": {"weight": 7, "quality": 1.0}}
+VESSEL = {
+    "weights": {"haven": {"weight": 10}, "frontier": {"weight": 15}, "ascent": {"weight": 15}, "summit": {"weight": 10}, "pinnacle": {"weight": 5}},
+    "components": {"exile_tinkers:found_deck": {}},
+}
 TINKERS = {
     "tconstruct:sword": COMMON, "tconstruct:dagger": COMMON, "tconstruct:cleaver": LATE,
     "tconstruct:hand_axe": COMMON, "tconstruct:broad_axe": LATE,
-    "tconstruct:pickaxe": COMMON, "tconstruct:sledge_hammer": LATE, "tconstruct:vein_hammer": LATE,
-    "tconstruct:mattock": COMMON, "tconstruct:excavator": LATE,
+    "tconstruct:kama": COMMON, "tconstruct:scythe": LATE, "tconstruct:swasher": LATE,
+    "tconstruct:battlesign": COMMON, "tconstruct:melting_pan": COMMON, "tconstruct:war_pick": LATE,
+    "tconstruct:pickaxe": COMMON, "tconstruct:sledge_hammer": LATE,
+    "tconstruct:mattock": COMMON, "tconstruct:pickadze": COMMON, "tconstruct:excavator": LATE,
     "tconstruct:longbow": COMMON, "tconstruct:crossbow": COMMON, "tconstruct:javelin": LATE,
     "tconstruct:travelers_helmet": COMMON, "tconstruct:travelers_chestplate": COMMON,
     "tconstruct:travelers_leggings": COMMON, "tconstruct:travelers_boots": COMMON,
@@ -46,6 +52,12 @@ TINKERS = {
     "tconstruct:plate_leggings": LATE, "tconstruct:plate_boots": LATE,
     "tconstruct:travelers_shield": COMMON, "tconstruct:plate_shield": LATE,
     "exile_tinkers:spear": COMMON, "exile_tinkers:warhammer": LATE,
+    "exile_tinkers:quarterstaff": COMMON, "exile_tinkers:mace": COMMON,
+    "exile_tinkers:throwing_knife": COMMON, "exile_tinkers:chakram": LATE,
+    "exile_tinkers:sling": COMMON, "exile_tinkers:whip": COMMON,
+    "exile_tinkers:brass_horn": COMMON, "exile_tinkers:lute": COMMON,
+    "exile_tinkers:flail": LATE, "exile_tinkers:repeater": LATE,
+    "exile_tinkers:wand": VESSEL, "exile_tinkers:staff": VESSEL,
 }
 
 
@@ -71,13 +83,27 @@ def main() -> None:
             "weights": {},
         })
     on = ROOT / "data/exile_tinkers/affix_loot_entries"
-    for item, weights in TINKERS.items():
-        write(on / f"{item.replace(':', '_')}.json", {
+    want = set()
+    for item, spec in TINKERS.items():
+        path = on / f"{item.replace(':', '_')}.json"
+        want.add(path)
+        stack = {"id": item}
+        if "components" in spec:
+            stack["components"] = spec["components"]
+            weights = spec["weights"]
+        else:
+            weights = spec
+        write(path, {
             "type": "apotheosis:affix_loot_entry",
-            "stack": {"id": item},
+            "stack": stack,
             "weights": weights,
         })
-    print(f"wrote {len(VANILLA) + len(TWILIGHT)} overrides and {len(TINKERS)} Tinkers entries")
+    removed = 0
+    for existing in on.glob("*.json"):
+        if existing not in want:
+            existing.unlink()
+            removed += 1
+    print(f"wrote {len(VANILLA) + len(TWILIGHT)} overrides and {len(TINKERS)} Tinkers entries (removed {removed} stale)")
 
 
 if __name__ == "__main__":

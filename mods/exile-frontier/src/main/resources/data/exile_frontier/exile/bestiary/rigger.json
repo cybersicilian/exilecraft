@@ -1,0 +1,15 @@
+{
+  "entity": "exile_frontier:rigger",
+  "kind": "monster",
+  "act": 9,
+  "acts": [
+    9,
+    9
+  ],
+  "level": 860,
+  "habitat": [
+    "exile_wilderness:stormglass_erg"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.rigger",
+  "behaviour": "exile_core.bestiary.exile_frontier.rigger.behaviour"
+}

@@ -47,12 +47,18 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
         /** Whether a crafter at this skill level may craft it at all: always, unless the rule is hard. */
         public boolean allows(int skillLevel) { return !hard || skillLevel >= level; }
 
-        public boolean allows(ServerPlayer player) { return allows(ExileXp.of(player).level(skill)); }
+        public boolean allows(ServerPlayer player) { return allows(effective(player)); }
 
         /** How far a crafter at this skill level reaches for it, and the chance a craft botches. */
         public ReachRules.Reach reach(int skillLevel) { return ReachRules.assess(level, skillLevel, ReachRules.Config.DEFAULTS); }
 
-        public ReachRules.Reach reach(ServerPlayer player) { return reach(ExileXp.of(player).level(skill)); }
+        public ReachRules.Reach reach(ServerPlayer player) { return reach(effective(player)); }
+
+        private int effective(ServerPlayer player) {
+            int ease = (int) Math.floor(Math.max(0.0,
+                    com.cybersicilian.exile_core.skills.SkillStats.hook(player, com.cybersicilian.exile_core.skills.SkillStats.REACH_EASE)) + 1e-6);
+            return ExileXp.of(player).level(skill) + ease;
+        }
     }
 
     private final List<Rule> rules = new ArrayList<>();

@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/pack_chest_g3",
+  "textures": {
+    "side": "exile_core:block/crate/guava_side",
+    "top": "exile_core:block/crate/guava_top",
+    "boards": "exile_core:block/store/guava_boards",
+    "fit": "minecraft:block/iron_block"
+  }
+}

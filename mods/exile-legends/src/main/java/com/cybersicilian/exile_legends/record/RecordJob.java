@@ -61,9 +61,13 @@ public final class RecordJob {
         long seed = server.overworld().getSeed();
         List<SiteAccount> accounts = ExileServices.realmSites().sites().stream()
                 .flatMap(p -> p.account().stream()).toList();
+        String urun = tongueFile(server);
         CompletableFuture.supplyAsync(() -> {
             FoundingRecord.Result r = FoundingRecord.fromLedger(seed, accounts);
-            return new Done(r, LoreBooks.write(r));
+            List<LoreBooks.Book> books = new java.util.ArrayList<>(LoreBooks.write(r));
+            LoreBooks.grove(r).ifPresent(books::add);   // the Grove of Einhar's per-world book (#2138)
+            LoreBooks.groveTally(r, urun).ifPresent(books::add);   // and its tally of the road, in Urun (#3462)
+            return new Done(r, books);
         }, Util.backgroundExecutor()).whenCompleteAsync((done, error) -> {
             running = false;
             if (error != null) {
@@ -72,6 +76,22 @@ public final class RecordJob {
                 apply(server, done);
             }
         }, server);
+    }
+
+    /** The Urun tongue file Exile Core ships, as text; "" when it cannot be read (the tally is then not written). */
+    private static String tongueFile(MinecraftServer server) {
+        net.minecraft.resources.ResourceLocation at =
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core", "exile/tongues/urun.json");
+        try {
+            var file = server.getResourceManager().getResource(at);
+            if (file.isEmpty()) return "";
+            try (java.io.InputStream in = file.get().open()) {
+                return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            }
+        } catch (java.io.IOException | RuntimeException e) {
+            ExileLegends.LOG.warn("The Urun tongue file could not be read; the Grove's tally is not written: {}", e.toString());
+            return "";
+        }
     }
 
     private static void apply(MinecraftServer server, Done done) {

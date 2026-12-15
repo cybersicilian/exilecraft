@@ -36,6 +36,20 @@
         "flawless": 3,
         "perfect": 3
       }
+    },
+    {
+      "type": "apotheosis:attribute",
+      "gem_class": "exile_tinkers:accessory",
+      "attribute": "exile_core:skill_stat.mining.hand_ore",
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.024,
+        "chipped": 0.042,
+        "flawed": 0.06,
+        "normal": 0.078,
+        "flawless": 0.096,
+        "perfect": 0.12
+      }
     }
   ]
 }

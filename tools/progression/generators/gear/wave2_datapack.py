@@ -24,9 +24,7 @@ tconstruct:tables/recycling/bow tconstruct:tables/recycling/crossbow tconstruct:
 for r in OFF_IDS:
     w(r, OFF)
 # rewrites of recipes that needed cut gear
-w("apotheosis:gem_cutting_table", {"type": "minecraft:crafting_shaped", "category": "misc", "group": "apotheosis",
-  "key": {"G": {"item": "apotheosis:gem_dust"}, "H": {"item": "tconstruct:kama"}, "P": {"tag": "minecraft:planks"}, "S": {"item": "minecraft:smooth_stone"}},
-  "pattern": ["SHS", "PGP", "P P"], "result": {"count": 1, "id": "apotheosis:gem_cutting_table"}})
+w("apotheosis:gem_cutting_table", OFF)  # cut: gems are cut on exile_tinkers:lapidary_wheel, whose recipe took this one's place (#683)
 w("apotheosis:salvaging_table", {"type": "minecraft:crafting_shaped", "category": "misc", "group": "apotheosis",
   "key": {"G": {"item": "apotheosis:gem_dust"}, "I": {"tag": "c:ingots/copper"}, "L": {"item": "minecraft:lava_bucket"}, "O": {"item": "tconstruct:small_axe_head"}, "R": {"item": "tconstruct:pick_head"}, "S": {"item": "minecraft:smithing_table"}},
   "pattern": ["III", "RSO", "GLG"], "result": {"count": 1, "id": "apotheosis:salvaging_table"}})

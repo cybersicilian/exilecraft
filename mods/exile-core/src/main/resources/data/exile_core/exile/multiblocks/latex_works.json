@@ -43,6 +43,10 @@
     ]
   },
   "form": {
+    "model": "exile_core:formed/latex_works",
+    "body": {"scale": 1.6667, "at": [24, 16, 8]},
+    "signature": {"part": "press", "model": "exile_core:formed/latex_works_press", "pivot": [56, 24, 8], "axis": "y", "motion": "slide", "swing": -6, "scale": 1},
+    "dress": [{"model": "exile_core:formed/latex_works_wet", "when": ["key:hanging", "until:dry_at"]}, {"model": "exile_core:formed/latex_works_dry", "when": ["key:hanging", "!until:dry_at"]}],
     "keep": [
       "W",
       "I",

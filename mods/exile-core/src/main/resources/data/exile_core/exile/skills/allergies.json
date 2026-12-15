@@ -47,10 +47,26 @@
       "name": "Achoo",
       "nodes": [
         {
+          "id": "hold_it_in",
+          "name": "Hold It In",
+          "text": "pinch your nose and hold a sneeze until you choose",
+          "level": 5,
+          "needs": "",
+          "how": "Hold crouch when a sneeze is coming."
+        },
+        {
+          "id": "bless_you",
+          "name": "Bless You",
+          "text": "sneeze near a townsperson and they bless you, and hand you a handkerchief",
+          "level": 10,
+          "needs": "",
+          "how": "Sneeze within earshot of a townsperson."
+        },
+        {
           "id": "clear_the_air",
           "name": "Clear the Air",
           "text": "a sneeze clears smoke, dust and spores in front of you",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Sneeze to clear smoke, dust and spores in front of you."
         },

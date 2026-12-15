@@ -13,7 +13,7 @@
       "tag": "c:ingots/steel"
     },
     "R": {
-      "item": "minecraft:repeater"
+      "item": "exile_core:timer_1s"
     }
   },
   "result": {

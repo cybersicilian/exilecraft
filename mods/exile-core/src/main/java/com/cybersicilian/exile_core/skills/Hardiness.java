@@ -46,10 +46,12 @@ public final class Hardiness {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onHarm(LivingIncomingDamageEvent e) {
-        if (e.isCanceled() || e.getAmount() <= 0 || !NicheActs.real(e.getEntity())
+        if (e.isCanceled() || e.getAmount() <= 0 || e.getEntity().level().isClientSide()
                 || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        double reduction = Math.min(0.9, ExileSkills.bonus(e.getEntity(), "resilience.harm"));
+        if (reduction > 0) e.setAmount((float) (e.getAmount() * (1 - reduction)));
+        if (!NicheActs.real(e.getEntity())) return;
         ServerPlayer p = (ServerPlayer) e.getEntity();
-        e.setAmount((float) (e.getAmount() * (1 - ExileSkills.bonus(p, "resilience.harm"))));
         if (e.getAmount() < SCRATCH && at(p, RESILIENCE, THICK_SKIN)) e.setCanceled(true);
         else if (seen(p, e.getSource().getEntity())) e.setAmount(e.getAmount() * 0.75F);
     }
@@ -93,9 +95,11 @@ public final class Hardiness {
     /** Before First Aid shares the healing out among the parts. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onHeal(LivingHealEvent e) {
-        if (e.isCanceled() || e.getAmount() <= 0 || !NicheActs.real(e.getEntity())) return;
+        if (e.isCanceled() || e.getAmount() <= 0 || e.getEntity().level().isClientSide()) return;
+        double healing = ExileSkills.bonus(e.getEntity(), "recovery.healing");
+        if (healing > 0) e.setAmount((float) (e.getAmount() * (1 + healing)));
+        if (!NicheActs.real(e.getEntity())) return;
         ServerPlayer p = (ServerPlayer) e.getEntity();
-        e.setAmount((float) (e.getAmount() * (1 + ExileSkills.bonus(p, "recovery.healing"))));
         float missing = Math.max(0, p.getMaxHealth() - p.getHealth()), over = e.getAmount() - missing;
         if (over > 0 && at(p, RECOVERY, SECOND_HEART) && p.getAbsorptionAmount() < EXTRA) {
             p.setAbsorptionAmount(Math.min(EXTRA, p.getAbsorptionAmount() + over));

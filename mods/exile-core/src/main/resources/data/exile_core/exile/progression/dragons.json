@@ -1394,7 +1394,8 @@
     {
       "id": "iceandfire:dragonsteel_fire_block",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:dragonsteel_fire_boots",
@@ -1449,7 +1450,8 @@
     {
       "id": "iceandfire:dragonsteel_ice_block",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:dragonsteel_ice_boots",
@@ -1504,7 +1506,8 @@
     {
       "id": "iceandfire:dragonsteel_lightning_block",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:dragonsteel_lightning_boots",
@@ -2189,42 +2192,50 @@
     {
       "id": "iceandfire:sea_serpent_scale_block",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:sea_serpent_scale_block_blue",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:sea_serpent_scale_block_bronze",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:sea_serpent_scale_block_deepblue",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:sea_serpent_scale_block_green",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:sea_serpent_scale_block_purple",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:sea_serpent_scale_block_red",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:sea_serpent_scale_block_teal",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "create:mechanical_press"
     },
     {
       "id": "iceandfire:sea_serpent_scales_blue",
@@ -2684,7 +2695,7 @@
     {
       "id": "iceandfire:tide_trident_inventory",
       "act": 5,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "iceandfire:tide_trident_throwing",

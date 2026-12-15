@@ -353,6 +353,78 @@
     "up": 0.12
    }
   ],
+  "call": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:particle.soul_escape",
+    "volume": 2.5,
+    "pitch": 0.4
+   },
+   {
+    "t": [
+     0.7,
+     1.2
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:anu/soul_ash",
+    "from": "hands",
+    "count": 3,
+    "spread": 0.3,
+    "up": 0.06
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.rooted_dirt.break",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": [
+     1.2,
+     1.7
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:anu/resin_thread",
+    "from": "hands",
+    "count": 2,
+    "spread": 0.3,
+    "up": 0.03
+   }
+  ],
+  "revive": [
+   {
+    "t": 0.2,
+    "sound": "minecraft:particle.soul_escape",
+    "volume": 2.5,
+    "pitch": 0.6
+   },
+   {
+    "t": [
+     0.6,
+     1.2
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:anu/resin_thread",
+    "from": "hand_r",
+    "count": 2,
+    "spread": 0.2,
+    "speed": 0.02
+   },
+   {
+    "t": 1.2,
+    "sound": "minecraft:block.bone_block.break",
+    "volume": 2.5,
+    "pitch": 0.5
+   },
+   {
+    "t": 1.2,
+    "particle": "exile_frontier:anu/soul_ash",
+    "from": "hand_r",
+    "count": 14,
+    "spread": 0.4,
+    "speed": 0.08
+   }
+  ],
   "weigh": [
    {
     "t": 0.5,

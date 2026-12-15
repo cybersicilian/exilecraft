@@ -9,8 +9,6 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
@@ -68,6 +66,11 @@ final class HollowForces {
             }
         }
 
+        /** Its tell's sound, from where it is cast: a given tell always sounds the same. */
+        void sound(String event, float pitch) {
+            BossSound.play(star.level(), origin, event, 5.0F, pitch);
+        }
+
         /** Whether nothing solid stands between {@code a} and {@code b}. */
         boolean clear(ServerLevel level, Vec3 a, Vec3 b) {
             return level.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, star))
@@ -112,6 +115,7 @@ final class HollowForces {
     static final class Inhale extends Cast {
         Inhale(HollowStarEntity star, Vec3 origin) {
             super(star, origin, 60, 80);
+            sound(HollowStarRig.S_INHALE, 1.0F);
         }
 
         @Override
@@ -131,6 +135,7 @@ final class HollowForces {
 
         Glassfall(HollowStarEntity star, Vec3 origin) {
             super(star, origin, 60, 160);
+            sound(HollowStarRig.S_KILN_ROAR, 1.0F);
         }
 
         @Override
@@ -149,7 +154,9 @@ final class HollowForces {
                     level.sendParticles(HollowStarRig.fx(HollowStarRig.P_MOLTEN), p.getX(), p.getY() + 0.1, p.getZ(), 3, 1.5, 0, 1.5, 0);
                 }
                 if (t % 10 != 0 || !low || dx * dx + dz * dz > REACH * REACH) continue;
-                if (star.strikes().hit(level, p, 0.08F, "glassfall")) p.igniteForSeconds(3.0F);
+                // A Pyrrhium lining halves it.
+                float share = 0.08F * (float) (HollowGear.lined(p) ? HollowGear.HALF : 1.0);
+                if (star.strikes().hit(level, p, share, "glassfall")) p.igniteForSeconds(3.0F);
             }
         }
     }
@@ -160,6 +167,7 @@ final class HollowForces {
 
         ArcChain(HollowStarEntity star, Vec3 origin) {
             super(star, origin, 40, 1);
+            sound(HollowStarRig.S_ARC_CHARGE, 1.0F);
         }
 
         private List<Vec3[]> tethers(List<Player> players) {
@@ -194,7 +202,9 @@ final class HollowForces {
             }
             for (Player p : players) {
                 int n = Math.min(2, arcs.getOrDefault(p.getUUID(), 0));
-                if (n > 0) p.hurt(star.strikes().damage("arc"), p.getMaxHealth() * 0.20F * n);
+                // 20% a tether, 40% at most; a Grounding band halves it.
+                float share = 0.20F * n * (float) (HollowGear.grounded(p) ? HollowGear.HALF : 1.0);
+                if (n > 0) p.hurt(star.strikes().damage("arc"), p.getMaxHealth() * share);
             }
             for (Vec3[] e : tethers(players)) line(level, e[0], e[1], HollowStarRig.P_ARC, 0.25);
         }
@@ -206,20 +216,27 @@ final class HollowForces {
 
         Glare(HollowStarEntity star, Vec3 origin) {
             super(star, origin, 40, 1);
+            sound(HollowStarRig.S_GLARE_SWELL, 1.0F);
+        }
+
+        private boolean faces(ServerLevel level, Player p) {
+            Vec3 to = origin.subtract(p.getEyePosition()).normalize();
+            return p.getViewVector(1.0F).dot(to) >= CONE && clear(level, p.getEyePosition(), origin);
         }
 
         @Override
         void told(ServerLevel level, List<Player> players, int t) {
             if (t % 4 == 0) level.sendParticles(HollowStarRig.fx(HollowStarRig.P_GLINT), origin.x, origin.y, origin.z, 10, 3, 3, 3, 0);
+            // The screen's edge whitens for whoever faces the Star, for as long as they do.
+            if (t % 10 == 1) for (Player p : players) if (faces(level, p)) HollowNet.dazzle(p, Math.min(12, tell - t + 1), true);
         }
 
         @Override
         void fired(ServerLevel level, List<Player> players, int t) {
             for (Player p : players) {
-                Vec3 to = origin.subtract(p.getEyePosition()).normalize();
-                if (p.getViewVector(1.0F).dot(to) < CONE || !clear(level, p.getEyePosition(), origin)) continue;
-                // The 85% white wash fades over 60 ticks; blindness stands in until its overlay is drawn (#3200).
-                p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0, false, false));
+                if (!faces(level, p)) continue;
+                // Dazzled: the screen washes 85% white and fades, over 60 ticks, or 20 behind a Prismium lens.
+                HollowNet.dazzle(p, HollowGear.lens(p) ? HollowGear.DAZZLE_LENS : HollowGear.DAZZLE, false);
             }
             star.casts().quiet(60); // no new tell for 60 ticks after a Glare's flash
         }
@@ -237,6 +254,7 @@ final class HollowForces {
             this.length = flat.length();
             this.dir = flat.normalize();
             this.to = to;
+            sound(HollowStarRig.S_FLYWHEEL, 1.0F);
         }
 
         private int rollTicks() {
@@ -287,6 +305,7 @@ final class HollowForces {
         SlagReef(HollowStarEntity star, Vec3 origin, List<Vec3> spots) {
             super(star, origin, 30, 1);
             this.spots = spots;
+            sound(HollowStarRig.S_GLOB_SPIT, 1.0F);
         }
 
         @Override
@@ -318,6 +337,7 @@ final class HollowForces {
         SpireFall(HollowStarEntity star, Vec3 origin, List<Vec3> spots) {
             super(star, origin, 40, 1);
             this.spots = spots;
+            sound(HollowStarRig.S_SPIRE_WHISTLE, 1.0F);
         }
 
         @Override
@@ -349,6 +369,7 @@ final class HollowForces {
             super(star, origin, 30, 120);
             this.target = target;
             this.spot = target.position();
+            sound(HollowStarRig.S_LENS_FOCUS, 1.0F);
         }
 
         @Override

@@ -1502,6 +1502,22 @@
       "required": false
     },
     {
+      "id": "exile_core:lamplit_chowder",
+      "required": false
+    },
+    {
+      "id": "exile_core:bloom_berry_tart",
+      "required": false
+    },
+    {
+      "id": "exile_core:chorus_dumplings",
+      "required": false
+    },
+    {
+      "id": "exile_core:chorus_brittle",
+      "required": false
+    },
+    {
       "id": "exile_scp:cooked_carbuncle",
       "required": false
     },
@@ -1535,6 +1551,10 @@
     },
     {
       "id": "exile_wilderness:truffle",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:rock_oyster",
       "required": false
     },
     {

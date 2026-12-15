@@ -2,6 +2,7 @@
   "type": "apotheosis:attribute",
   "attribute": "exile_core:skill_level.gunnery",
   "categories": [
+    "apotheosis:bow",
     "apotheosis:helmet",
     "exile_tinkers:accessory"
   ],
@@ -10,7 +11,7 @@
     "exclusive_set": [],
     "weights": {
       "quality": 0.1,
-      "weight": 10
+      "weight": 8
     }
   },
   "operation": "add_value",

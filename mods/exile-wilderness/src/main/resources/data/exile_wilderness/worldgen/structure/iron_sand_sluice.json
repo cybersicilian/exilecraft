@@ -1,0 +1,8 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "iron_sand_sluice",
+  "biomes": "#exile_wilderness:has_structure/iron_sand_sluice",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

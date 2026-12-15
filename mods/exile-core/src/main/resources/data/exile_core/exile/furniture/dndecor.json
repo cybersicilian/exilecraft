@@ -51,13 +51,13 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "dndecor:copper_lamp": {
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "dndecor:cyan_container": {
     "category": "storage",

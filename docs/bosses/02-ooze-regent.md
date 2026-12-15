@@ -356,8 +356,9 @@ shadows close. The 40% film cap leaves at least 200 clear blocks at R = 12.
 | The slime binding upgrade: a **Cured Slime Binding**, which sets Cured Binding (one more upgrade slot) in any Tinkers tool, once a tool | 1 | 1 |
 | Tinkers material: **slimesteel** via its ingredient, no new part material (#55). Its one role is overslime: tools that mend themselves | - | - |
 | Trophy part: **crystal crown shield face**, a Neo Tinkers shield face set with the Regent's slime crystals, with the stats of the metal it is cast in | 1 | 5% |
+| Relic: **Gape** (gun barrel, `RELICS` in `gen_gun_forms.py`): rounds go in and out the far side, passing through two targets; slower rounds. "Strike it from within." | 35% (the relic loot modifier) | 35% |
 | Apotheosis gems | 1 uncommon | 1 common |
-| Exile Core copper coins | 30-40 | 20-30 |
+| Garnet beads (named in its table; Ian, 2026-12-13: "we're on beads") | 30-40 | 20-30 |
 | Dissonant: Gummed modifier, as **Clotted Gel** set in a melee weapon | 1 (first Dissonant kill) | 10% |
 
 Built (#2730): the table reads first and repeat kills from the world's `boss/ooze_regent` flag (the shared

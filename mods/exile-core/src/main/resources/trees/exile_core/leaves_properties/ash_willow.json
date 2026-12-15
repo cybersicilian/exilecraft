@@ -1,0 +1,6 @@
+{
+  "only_if_loaded": "the_sift",
+  "primitive_leaves": "the_sift:ash_willow_foliage",
+  "light_requirement": 0,
+  "smother": 5
+}

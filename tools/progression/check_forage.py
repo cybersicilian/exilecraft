@@ -46,6 +46,7 @@ ALSO = ("minecraft:sweet_berry_bush", "autumnity:foul_berry_bush", "autumnity:ta
 
 # Wild food plants of places with no seasons: Serene Seasons only turns the Overworld's year.
 ASEASONAL = {
+    "exile_scp:glowbulb_plant": "The Quiet (dimensional anomaly, #1059)",
     "garnished:sepia_fungus_colony": "the Nether",
     "minersdelight:wild_cave_carrots": "caves, below Serene Seasons' underground fertility level",
 }
@@ -53,7 +54,8 @@ ASEASONAL = {
 NOT_PLANTS = {"bloomingnature:wild_sunflower": "a flower", "bloomingnature:wild_vines": "a vine",
               "bloomingnature:dry_bush": "dead scrub", "bloomingnature:dry_bush_tall": "dead scrub",
               "kaleidoscope_cookery:wild_mushroom_rabbit_soup": "a dish",
-              "farmersdelight:rice_panicle": "an item; the crop block is rice_panicles"}
+              "farmersdelight:rice_panicle": "an item; the crop block is rice_panicles",
+              "exile_wilderness:wild_garden": "a wild herbs/decor bed, not a seasonal food crop"}
 # Farmed crops that need no season tag: they never grow (an attached stem only holds its fruit), or they grow where
 # Serene Seasons turns no year (the sea, the End, the Twilight Forest).
 SEASONLESS_CROPS = {

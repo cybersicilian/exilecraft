@@ -14,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * The Ledger's Places (#348): every place the player has found, buildings and land alike. Exile Wilderness writes two
- * records on the player, both key -> {name, kind, x, y, z, day, in?, below?, dim?}: {@value #KEY} holds landmarks and villages
+ * records on the player, both key -> {name, kind, x, y, z, day, in?, below?, dim?, lo?, hi?}: {@value #KEY} holds landmarks and villages
  * ({@code LandmarkDiscovery.record}), {@value #LAND} the regions, rivers, lakes, peaks and landform sites
  * ({@code PlaceDiscovery}). Wilderness does not depend on Exile Core, so the Ledger reads those records by their keys,
  * coupled by data alone. Any mod that writes the same shape under either key shows up here too.
@@ -36,8 +36,26 @@ public final class LedgerPlaces {
      * blocks under the ground a place below it lies (a cavern town, #2753; x, y, z are then its way in), 0 on the ground.
      * dim: the dimension it lies in (#2760; the record's {@value #DIM}, absent for the overworld), and x, y, z are that
      * dimension's own (an Undergarden town's under the globe at 1:4), so a reader compares a place only with its own.
+     * lo, hi: the levels the place is meant for (#2843; Ian, 2026-12-11): a region's ring band as Exile Wilderness
+     * wrote it on the record, or for a place out of the overworld its dimension's own band ({@code exile/mob_levels});
+     * both 0 where there is none.
      */
-    public record Place(String name, String kind, String in, int x, int y, int z, long day, int below, String dim) {
+    public record Place(String name, String kind, String in, int x, int y, int z, long day, int below, String dim, int lo, int hi) {
+        /** A place with no recommended levels. */
+        public Place(String name, String kind, String in, int x, int y, int z, long day, int below, String dim) {
+            this(name, kind, in, x, y, z, day, below, dim, 0, 0);
+        }
+
+        /** Whether the place has recommended levels. */
+        public boolean hasLevels() {
+            return hi > 0;
+        }
+
+        /** The level badge's figures: "50–200", or "50" for a single level. */
+        public String levels() {
+            return lo == hi ? Integer.toString(lo) : lo + "\u2013" + hi;
+        }
+
         /** The dimension the place lies in. */
         public ResourceKey<Level> level() {
             ResourceLocation id = ResourceLocation.tryParse(dim);
@@ -68,13 +86,27 @@ public final class LedgerPlaces {
             CompoundTag all = player.getPersistentData().getCompound(record);
             for (String key : all.getAllKeys()) {
                 CompoundTag e = all.getCompound(key);
+                String dim = dim(e);
+                int lo = e.getInt("lo"), hi = e.getInt("hi");
+                if (hi <= 0 && !dim.equals(OVERWORLD)) {   // out of the overworld a place takes its dimension's band
+                    int[] band = dimensionLevels(dim);
+                    lo = band[0];
+                    hi = band[1];
+                }
                 out.add(new Place(e.getString("name"), e.getString("kind"), e.getString("in"),
-                        e.getInt("x"), e.getInt("y"), e.getInt("z"), e.getLong("day"), e.getInt("below"), dim(e)));
+                        e.getInt("x"), e.getInt("y"), e.getInt("z"), e.getLong("day"), e.getInt("below"), dim, lo, hi));
             }
         }
         out.addAll(com.cybersicilian.exile_core.lore.LoreBooks.places(player));   // where each lore book was found (#45)
         out.sort(Comparator.comparingLong(Place::day).reversed().thenComparing(Place::name));
         return out;
+    }
+
+    /** A dimension's own level band ({@code exile/mob_levels}, scope dimension), {lo, hi}; {0, 0} when it has none. */
+    static int[] dimensionLevels(String dimension) {
+        return com.cybersicilian.exile_core.event.MobLevelTable.INSTANCE.bands().stream()
+                .filter(b -> b.scope() == com.cybersicilian.exile.rules.LevelBands.Scope.DIMENSION && b.key().equals(dimension))
+                .findFirst().map(b -> new int[] {b.min(), b.max()}).orElse(new int[] {0, 0});
     }
 
     /** How many places both records hold. */
@@ -93,6 +125,7 @@ public final class LedgerPlaces {
             e.putLong("day", p.day());
             if (p.below() > 0) e.putInt("below", p.below());
             if (!p.dim().equals(OVERWORLD)) e.putString(DIM, p.dim());
+            if (p.hasLevels()) e.putIntArray("levels", new int[] {p.lo(), p.hi()});
             list.add(e);
         }
         return list;
@@ -104,7 +137,10 @@ public final class LedgerPlaces {
             CompoundTag e = list.getCompound(i);
             int[] at = e.getIntArray("at");
             if (at.length < 3) at = new int[3];
-            out.add(new Place(e.getString("name"), e.getString("kind"), e.getString("in"), at[0], at[1], at[2], e.getLong("day"), e.getInt("below"), dim(e)));
+            int[] levels = e.getIntArray("levels");
+            if (levels.length < 2) levels = new int[2];
+            out.add(new Place(e.getString("name"), e.getString("kind"), e.getString("in"), at[0], at[1], at[2], e.getLong("day"), e.getInt("below"), dim(e),
+                    levels[0], levels[1]));
         }
         return out;
     }

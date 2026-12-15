@@ -55,6 +55,8 @@ class SystemaDataTest {
         assertTrue(s.kin("minecraft:creeper").contains("creeperoverhaul:desert_creeper"));
         assertEquals(List.of("Plantae", "Ambulophyta", "Displodiales", "Displodiaceae", "Displodia", "Displodia sibilans deserti"),
                 s.lineage("creeperoverhaul:desert_creeper"));
-        assertTrue(s.lineage("exile_frontier:foundry_keeper").contains("Machinae"));
+        // Ian, 2026-12-14 (#2487): the clockwork class Artificia sits in Automata; Machinae keeps the golems.
+        assertEquals(List.of("Automata", "Artificia"), s.lineage("exile_frontier:foundry_keeper").subList(0, 2));
+        assertEquals(List.of("Machinae", "Golemata"), s.lineage("minecraft:iron_golem").subList(0, 2));
     }
 }

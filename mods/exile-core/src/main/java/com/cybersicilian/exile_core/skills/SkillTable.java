@@ -94,6 +94,14 @@ public final class SkillTable {
                 .map(d -> d.bonuses().getOrDefault(stat, 0.0)).orElse(0.0);
     }
 
+    /** Human-readable fallback label for a skill stat from the skill table. */
+    public static String bonusText(String stat) {
+        int dot = stat.indexOf('.');
+        if (dot < 0) return stat;
+        return Skill.byId(stat.substring(0, dot)).flatMap(SkillTable::def)
+                .map(d -> d.bonusText().getOrDefault(stat, stat)).orElse(stat);
+    }
+
     /**
      * A skill's name: its lang key {@code exile_core.skill.<id>}, falling back to the id in title case, so a data skill
      * (a niche one) reads well before it has a lang line.
@@ -270,7 +278,10 @@ public final class SkillTable {
         }
     }
 
-    /** {@code data/<ns>/exile/feats/*.json}: {@code {"feats": [{"id", "name", "text"}]}}. */
+    /**
+     * {@code data/<ns>/exile/feats/*.json}: {@code {"feats": [{"id", "name", "text"}]}}. A feat that carries
+     * {@code "deferred"} (why it is not in play yet) is left out: {@code feats/written.json}.
+     */
     public static final class FeatList extends SimpleJsonResourceReloadListener {
         private FeatList() { super(new Gson(), "exile/feats"); }
 
@@ -282,6 +293,7 @@ public final class SkillTable {
                 try {
                     for (JsonElement e : json.getAsJsonObject().getAsJsonArray("feats")) {
                         JsonObject f = e.getAsJsonObject();
+                        if (f.has("deferred")) continue;   // written, its verb not in code yet: never offered (#2232)
                         String id = f.get("id").getAsString();
                         boolean knack = f.has("knack") && f.get("knack").getAsBoolean();
                         (knack ? KNACK_MAP : FEAT_MAP).put(id, new Feats.Feat(id, f.get("name").getAsString(), f.get("text").getAsString(), knack));

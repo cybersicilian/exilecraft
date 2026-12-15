@@ -76,7 +76,8 @@ class Player:
                     cond = c["conditions"]
                     names = cond.get("advancements", [])
                     if cond.get("any"):
-                        met = not names or any(n in self.advs and self.has(n) for n in names)
+                        known = [n for n in names if n in self.advs]   # none known: met, as EarnedTrigger
+                        met = not known or any(self.has(n) for n in known)
                     else:
                         met = all(n not in self.advs or self.has(n) for n in names)
                     if met:

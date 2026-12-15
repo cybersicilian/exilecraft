@@ -323,7 +323,7 @@ def datapack(d):
         if path == "entities/forgotten_guardian":
             out = gl.boss([gl.it("undergarden:forgotten_ingot", 1, 2), gl.it("undergarden:forgotten_nugget", 4, 12)], DEEP, 4, 8,
                           extra=[{"rolls": 1, "entries": [gl.it("undergarden:music_disc_relict"), {"type": "minecraft:empty", "weight": 9}]}])
-            changes = ["custom: the forgotten ingot (core), nuggets, gold coins, a disc"]
+            changes = ["custom: the forgotten ingot (core), nuggets, 4-8 sapphire beads, a disc"]
         else:
             ctx = gl.Ctx(act, tid); out = gl.rewrite_table(tbl, ctx); changes = sorted(set(ctx.changes))
             if not changes: continue

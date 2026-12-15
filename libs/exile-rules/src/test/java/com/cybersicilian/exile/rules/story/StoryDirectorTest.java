@@ -41,7 +41,14 @@ class StoryDirectorTest {
         return Director.plan(x.w(), Director.Config.defaults(), Choices.seeded(x.seed()));
     }
 
-    private static final long[] SEEDS = {7, 11, 2027, 9, 42};
+    /**
+     * Seed 6 joined on 2026-12-13. Since realm diplomacy redrew every history (#1916 to #1918; the goldens were
+     * printed again in #1562), none of the first five has a plot investigation planned at year 300: 7, 11, 2027 and 9
+     * end with no murder plot afoot or struck unseen whose plotter lives, and 42's one is outweighed by four broken
+     * pacts (an archetype holds four questlines). Of seeds 1 to 24 and 42 to 50, eight have a lead from a plot and six
+     * plan it (6, 18, 22, 45, 47, 48); 6 is the lowest.
+     */
+    private static final long[] SEEDS = {7, 11, 2027, 9, 42, 6};
     private static final Set<Hook.Kind> PLOT_HOOKS = EnumSet.of(Hook.Kind.PLOT_AFOOT, Hook.Kind.MURDER_UNSOLVED,
             Hook.Kind.PLOT_FOUND);
 

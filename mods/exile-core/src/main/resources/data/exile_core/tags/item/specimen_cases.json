@@ -26,6 +26,7 @@
     "exile_core:pawpaw_specimen_case",
     "exile_core:guava_specimen_case",
     "exile_core:starfruit_specimen_case",
+    "exile_core:windspar_specimen_case",
     "exile_core:aether_skyroot_specimen_case",
     "exile_core:pewen_specimen_case",
     "exile_core:thornwood_specimen_case",
@@ -58,6 +59,7 @@
     "exile_core:windswept_specimen_case",
     "exile_core:cottonwood_specimen_case",
     "exile_core:willow_specimen_case",
+    "exile_core:dreadwood_specimen_case",
     "exile_core:charred_specimen_case",
     "exile_core:meadow_pine_specimen_case",
     "exile_core:ancient_specimen_case",
@@ -72,6 +74,14 @@
     "exile_core:crystal_wood_specimen_case",
     "exile_core:grongle_specimen_case",
     "exile_core:smogstem_specimen_case",
-    "exile_core:wigglewood_specimen_case"
+    "exile_core:wigglewood_specimen_case",
+    "exile_core:archwood_specimen_case",
+    "exile_core:twilight_oak_specimen_case",
+    "exile_core:canopy_specimen_case",
+    "exile_core:dark_specimen_case",
+    "exile_core:time_specimen_case",
+    "exile_core:transformation_specimen_case",
+    "exile_core:mining_specimen_case",
+    "exile_core:sorting_specimen_case"
   ]
 }

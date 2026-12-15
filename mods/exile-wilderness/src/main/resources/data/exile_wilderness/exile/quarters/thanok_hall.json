@@ -1,0 +1,454 @@
+{
+  "_doc": "The Gilded Hall of the Mines of Thanok (docs/places/mines-of-thanok.md, #2267): the overseers' black and gold hall on its spur over the forge floor, laid by ThanokHall through Capitals.lay, not a capital of its own. The winch in the hall's shaft room (role \"winch\") stands over the shaft toward the Hearth: cutting it is the rising's last act (Exile Legends).",
+  "culture": "hollowed",
+  "titles": [
+    "the Gilded Hall"
+  ],
+  "brief": "The overseers of Thanok keep their hall on a rock spur over the forges: black stone and gold, an audience hall where fees are paid, a counting house, the forge where collars are closed, cells, and the shaft room whose winch sends Thanok's iron down to the keep in the Hearth.",
+  "radius": 34,
+  "target": 9,
+  "palette": "exile_wilderness:thanok",
+  "seat": "gilded_hall",
+  "layout": {
+    "kind": "grid",
+    "avenue": 3,
+    "lane": 3,
+    "lane_spacing": 12,
+    "plaza": 3
+  },
+  "walls": {
+    "shape": "square",
+    "height": 7,
+    "thickness": 3,
+    "tower_spacing": 26,
+    "tower_size": 7,
+    "tower_height": 10
+  },
+  "ground": {
+    "avenue": "minecraft:cobbled_deepslate|minecraft:deepslate_bricks|minecraft:cobbled_deepslate",
+    "lane": "minecraft:polished_blackstone|minecraft:blackstone",
+    "plaza": "minecraft:polished_blackstone_bricks|minecraft:gilded_blackstone|minecraft:polished_blackstone_bricks|minecraft:polished_blackstone_bricks",
+    "yard": "minecraft:blackstone|minecraft:smooth_basalt",
+    "approach": "minecraft:coarse_dirt",
+    "wall": "minecraft:deepslate_bricks|minecraft:cobbled_deepslate|minecraft:deepslate_bricks|minecraft:cracked_deepslate_bricks",
+    "wall_top": "minecraft:deepslate_brick_wall",
+    "tower": "minecraft:deepslate_bricks",
+    "tower_roof": "minecraft:dark_oak_stairs",
+    "gate_beam": "minecraft:dark_oak_log",
+    "lamp_pole": "minecraft:dark_oak_fence",
+    "banner": "minecraft:yellow_wall_banner",
+    "feature": "brazier"
+  },
+  "shells": {
+    "gilded": {
+      "wall": "minecraft:polished_blackstone_bricks",
+      "upper": "minecraft:polished_blackstone_bricks",
+      "frame": "minecraft:gilded_blackstone",
+      "floor": "minecraft:polished_blackstone",
+      "roof": "minecraft:polished_blackstone_brick_stairs",
+      "roof_block": "minecraft:polished_blackstone_bricks",
+      "window": "minecraft:iron_bars",
+      "door": "minecraft:dark_oak_door",
+      "foundation": "minecraft:blackstone",
+      "parapet": "minecraft:polished_blackstone_brick_wall"
+    },
+    "stone": {
+      "wall": "minecraft:deepslate_bricks",
+      "upper": "minecraft:deepslate_bricks",
+      "frame": "minecraft:dark_oak_log",
+      "floor": "minecraft:dark_oak_planks",
+      "roof": "minecraft:deepslate_tile_stairs",
+      "roof_block": "minecraft:deepslate_tiles",
+      "window": "minecraft:iron_bars",
+      "door": "minecraft:dark_oak_door",
+      "foundation": "minecraft:cobbled_deepslate",
+      "parapet": "minecraft:deepslate_brick_wall"
+    }
+  },
+  "buildings": [
+    {
+      "id": "gilded_hall",
+      "name": "the Gilded Hall",
+      "zone": "seat",
+      "width": [
+        17,
+        17
+      ],
+      "depth": [
+        13,
+        13
+      ],
+      "floors": [
+        2,
+        2
+      ],
+      "height": 5,
+      "roof": "crenellated",
+      "shell": "gilded",
+      "floors_rooms": [
+        [
+          "audience_hall",
+          "shaft_room"
+        ],
+        [
+          "counting_house",
+          "overseer_quarters"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "exile_legends:overseer",
+          "n": 3
+        },
+        {
+          "entity": "exile_legends:factor",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "collar_forge",
+      "name": "the collar forge",
+      "zone": "any",
+      "min": 1,
+      "max": 1,
+      "width": [
+        9,
+        9
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 4,
+      "roof": "flat",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "collar_forge"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "exile_legends:bondsman",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "cells",
+      "name": "the cells",
+      "zone": "any",
+      "min": 1,
+      "max": 1,
+      "width": [
+        11,
+        11
+      ],
+      "depth": [
+        9,
+        9
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 4,
+      "roof": "flat",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "cell_block"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "exile_legends:bondsman",
+          "n": 2
+        },
+        {
+          "entity": "exile_legends:overseer",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "guard_post",
+      "name": "a guard post",
+      "zone": "any",
+      "weight": 4,
+      "min": 1,
+      "max": 3,
+      "width": [
+        7,
+        7
+      ],
+      "depth": [
+        7,
+        7
+      ],
+      "floors": [
+        1,
+        1
+      ],
+      "height": 4,
+      "roof": "crenellated",
+      "shell": "stone",
+      "floors_rooms": [
+        [
+          "watch_post"
+        ]
+      ],
+      "residents": [
+        {
+          "entity": "exile_legends:overseer",
+          "n": 1
+        }
+      ]
+    }
+  ],
+  "rooms": {
+    "audience_hall": {
+      "purpose": "the audience hall where smiths pay the overseers' fee and the collared are judged",
+      "items": [
+        {
+          "role": "throne",
+          "at": "focal"
+        },
+        {
+          "role": "brazier",
+          "at": "beside_focal",
+          "n": 2
+        },
+        {
+          "role": "banner",
+          "at": "wall_high",
+          "n": 6
+        },
+        {
+          "role": "long_table",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "bench",
+          "at": "around",
+          "near": "long_table",
+          "n": 4
+        },
+        {
+          "role": "lamp_hanging",
+          "at": "ceiling",
+          "per": 24
+        },
+        {
+          "role": "chain",
+          "at": "ceiling",
+          "per": 30
+        }
+      ]
+    },
+    "counting_house": {
+      "purpose": "the counting house: the fees, the tallies of iron sent down, the price of each collar",
+      "items": [
+        {
+          "role": "desk",
+          "at": "focal"
+        },
+        {
+          "role": "chest",
+          "at": "wall",
+          "n": 2,
+          "loot": "exile_wilderness:chests/thanok/pithead"
+        },
+        {
+          "role": "shelf",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "books",
+          "at": "on_table",
+          "near": "desk",
+          "n": 1
+        },
+        {
+          "role": "lamp_wall",
+          "at": "wall_high",
+          "n": 2
+        },
+        {
+          "role": "stool",
+          "at": "wall",
+          "n": 1
+        }
+      ]
+    },
+    "overseer_quarters": {
+      "purpose": "the chief overseer's quarters",
+      "items": [
+        {
+          "role": "bed",
+          "at": "focal"
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/thanok/pithead"
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "chair",
+          "at": "around",
+          "near": "table",
+          "n": 2
+        },
+        {
+          "role": "rug",
+          "at": "floor",
+          "n": 1
+        },
+        {
+          "role": "lamp_wall",
+          "at": "wall_high",
+          "n": 2
+        }
+      ]
+    },
+    "shaft_room": {
+      "purpose": "the shaft room behind the audience hall: a winch over the shaft that takes Thanok's iron down toward the Hearth",
+      "items": [
+        {
+          "role": "winch",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "crate",
+          "at": "corner",
+          "n": 3
+        },
+        {
+          "role": "barrel",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "chain",
+          "at": "wall_high",
+          "n": 4
+        },
+        {
+          "role": "lamp_wall",
+          "at": "wall_high",
+          "n": 2
+        }
+      ]
+    },
+    "collar_forge": {
+      "purpose": "the forge where iron collars are closed on new hands",
+      "items": [
+        {
+          "role": "forge",
+          "at": "focal"
+        },
+        {
+          "role": "anvil",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "tool_rack",
+          "at": "wall",
+          "n": 2
+        },
+        {
+          "role": "chain",
+          "at": "wall_high",
+          "n": 4
+        },
+        {
+          "role": "barrel",
+          "at": "corner",
+          "n": 1
+        },
+        {
+          "role": "chest",
+          "at": "corner",
+          "n": 1,
+          "loot": "exile_wilderness:chests/thanok/forge"
+        }
+      ]
+    },
+    "cell_block": {
+      "purpose": "a cell block of barred cells for captives, with a jailer's table",
+      "items": [
+        {
+          "role": "bars",
+          "at": "wall",
+          "per": 2,
+          "max": 10
+        },
+        {
+          "role": "chain",
+          "at": "wall_high",
+          "n": 4
+        },
+        {
+          "role": "table",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "stool",
+          "at": "around",
+          "near": "table",
+          "n": 1
+        },
+        {
+          "role": "cage",
+          "at": "focal"
+        }
+      ]
+    },
+    "watch_post": {
+      "purpose": "a raider watch post",
+      "items": [
+        {
+          "role": "brazier",
+          "at": "focal"
+        },
+        {
+          "role": "weapon_rack",
+          "at": "wall",
+          "n": 1
+        },
+        {
+          "role": "stool",
+          "at": "center",
+          "n": 1
+        },
+        {
+          "role": "barrel",
+          "at": "corner",
+          "n": 1
+        },
+        {
+          "role": "sigil",
+          "at": "wall_high",
+          "n": 1,
+          "by": "jev pass2 r1"
+        }
+      ]
+    }
+  }
+}

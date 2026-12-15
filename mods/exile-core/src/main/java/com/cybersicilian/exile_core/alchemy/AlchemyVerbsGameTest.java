@@ -115,6 +115,55 @@ public final class AlchemyVerbsGameTest {
         h.succeed();
     }
 
+    /**
+     * Gilt oil (#2928): a gilded kill drops its coin again, half as much again per grade; what isn't coin is left
+     * alone, an ungilded kill adds nothing, and the gilding wears off.
+     */
+    @GameTest(template = "empty")
+    public static void aGildedKillDropsItsCoinAgain(GameTestHelper h) {
+        h.assertTrue(OilVerbs.giltExtra(4, 1) == 2 && OilVerbs.giltExtra(3, 1) == 2 && OilVerbs.giltExtra(4, 2) == 4
+                && OilVerbs.giltExtra(0, 3) == 0 && OilVerbs.giltExtra(5, 0) == 0, "half as much again per grade");
+        Zombie zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, 2, 2, 2);
+        long now = h.getLevel().getGameTime();
+        h.assertTrue(OilVerbs.gilded(zombie, now) == 0, "a fresh zombie is not gilded");
+        ServerPlayer p = SpellcraftTestKit.caster(h, "alchemy-gilt");
+        OilVerbs.hit(p, zombie, new AlchemyComponents.Coating("gilt_oil", 2, 30, 30));
+        h.assertTrue(OilVerbs.gilded(zombie, now) == 2, "a gilt-oiled hit gilds at the oil's grade");
+        OilVerbs.hit(p, zombie, new AlchemyComponents.Coating("gilt_oil", 1, 30, 30));
+        h.assertTrue(OilVerbs.gilded(zombie, now) == 2, "a weaker oil doesn't lower the gilding");
+        h.assertTrue(OilVerbs.gilded(zombie, now + OilVerbs.GILT_TICKS) == 0, "the gilding wears off");
+
+        net.minecraft.world.item.Item bead = net.minecraft.core.registries.BuiltInRegistries.ITEM
+                .get(net.minecraft.resources.ResourceLocation.parse("exile_commons:garnet_bead"));
+        if (bead == net.minecraft.world.item.Items.AIR || !OilVerbs.isCoin(new net.minecraft.world.item.ItemStack(bead))) {
+            h.succeed();   // no money beads without Exile Commons: the rule above is all there is to check
+            return;
+        }
+        java.util.List<net.minecraft.world.entity.item.ItemEntity> drops = new java.util.ArrayList<>();
+        drops.add(new net.minecraft.world.entity.item.ItemEntity(h.getLevel(), zombie.getX(), zombie.getY(), zombie.getZ(),
+                new net.minecraft.world.item.ItemStack(bead, 4)));
+        drops.add(new net.minecraft.world.entity.item.ItemEntity(h.getLevel(), zombie.getX(), zombie.getY(), zombie.getZ(),
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ROTTEN_FLESH, 2)));
+        new OilVerbs().onDrops(new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(zombie,
+                h.getLevel().damageSources().playerAttack(p), drops, true));
+        int beads = 0, flesh = 0;
+        for (net.minecraft.world.entity.item.ItemEntity d : drops) {
+            if (d.getItem().is(bead)) beads += d.getItem().getCount();
+            else flesh += d.getItem().getCount();
+        }
+        h.assertTrue(beads == 8, "four beads at grade 2 drop four more: " + beads);
+        h.assertTrue(flesh == 2, "what isn't coin is left alone: " + flesh);
+
+        Zombie plain = h.spawnWithNoFreeWill(EntityType.ZOMBIE, 3, 2, 3);
+        java.util.List<net.minecraft.world.entity.item.ItemEntity> plainDrops = new java.util.ArrayList<>();
+        plainDrops.add(new net.minecraft.world.entity.item.ItemEntity(h.getLevel(), plain.getX(), plain.getY(), plain.getZ(),
+                new net.minecraft.world.item.ItemStack(bead, 4)));
+        new OilVerbs().onDrops(new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(plain,
+                h.getLevel().damageSources().playerAttack(p), plainDrops, true));
+        h.assertTrue(plainDrops.size() == 1, "an ungilded kill drops no more coin");
+        h.succeed();
+    }
+
     /** The fauna-drop brews (#1133): blink steps the drinker the way they look; a thrown wither curse withers. */
     @GameTest(template = "empty")
     public static void blinkStepsAndTheWitherCurseWithers(GameTestHelper h) {

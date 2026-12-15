@@ -29,6 +29,10 @@ import org.jetbrains.annotations.Nullable;
  * blocks, counted every second and never lowered, through Core's {@link PartyScaling#scale}; the bosses that use it
  * are in {@code #exile_core:scales_itself}, so Core does not also scale them on hit. And it keeps every tell audible:
  * while one winds up, the music of the players near is held {@link ExileMusic#TELL_DB} down until it lands (#1256).
+ *
+ * <p>A boss too big to do one thing at a time asks as <b>actors</b> instead ({@link #admit(String, UUID, long, int)};
+ * Kaplan's Axe, Hand and Clamp, #1942): each actor has one tell slot of its own, so as many tells fly as it has
+ * actors, and across them no player takes more than {@link #LANDINGS} landings in any {@link #LANDING_WINDOW} ticks.
  */
 public final class AttackDirector {
     public static final int CAP = 2;
@@ -43,6 +47,14 @@ public final class AttackDirector {
 
     private final List<Tell> tells = new ArrayList<>();
     private final Map<UUID, Long> graceUntil = new HashMap<>();
+    /** An actor's tell: kept {@link #LANDING_WINDOW} ticks past its landing, for the landing cap. */
+    private record ActorTell(String actor, @Nullable UUID target, long landsAt) {
+    }
+
+    /** Across a boss's actors, the most landings one player takes in any {@link #LANDING_WINDOW} ticks. */
+    public static final int LANDINGS = 2;
+    public static final int LANDING_WINDOW = 30;
+    private final List<ActorTell> actorTells = new ArrayList<>();
     /** The game tick the players near have their music ducked to. */
     private long duckedTo = Long.MIN_VALUE;
 
@@ -65,12 +77,64 @@ public final class AttackDirector {
     }
 
     /**
+     * As {@link #admit(UUID, long, int)} for one of a boss's actors: {@code actor} may have one tell in flight, whatever
+     * the others are doing, and the tell is refused if {@code target} is in grace, if it would land within
+     * {@link #SPACING} ticks of another actor's landing on them, or if it would be their third landing in
+     * {@link #LANDING_WINDOW} ticks.
+     */
+    public boolean admit(String actor, @Nullable UUID target, long now, int tellTicks) {
+        actorTells.removeIf(t -> t.landsAt() + LANDING_WINDOW <= now);
+        long lands = now + tellTicks;
+        List<Long> theirs = new ArrayList<>();
+        for (ActorTell t : actorTells) {
+            if (t.landsAt() > now && t.actor().equals(actor)) return false; // its one slot is taken
+            if (target != null && target.equals(t.target())) {
+                if (Math.abs(t.landsAt() - lands) < SPACING) return false;
+                theirs.add(t.landsAt());
+            }
+        }
+        if (target != null) {
+            if (graceUntil.getOrDefault(target, Long.MIN_VALUE) > now) return false;
+            theirs.add(lands);
+            theirs.sort(null);
+            for (int i = 0; i + LANDINGS < theirs.size(); i++) {
+                if (theirs.get(i + LANDINGS) - theirs.get(i) < LANDING_WINDOW) return false;
+            }
+        }
+        actorTells.add(new ActorTell(actor, target, lands));
+        return true;
+    }
+
+    /** Whether {@code actor} has a tell shown and not yet landed. */
+    public boolean inFlight(String actor, long now) {
+        for (ActorTell t : actorTells) {
+            if (t.landsAt() > now && t.actor().equals(actor)) return true;
+        }
+        return false;
+    }
+
+    /** Actors' landings on {@code player} admitted for game ticks {@code from} (inclusive) to {@code to} (exclusive). */
+    public int landings(UUID player, long from, long to) {
+        int n = 0;
+        for (ActorTell t : actorTells) {
+            if (player.equals(t.target()) && t.landsAt() >= from && t.landsAt() < to) n++;
+        }
+        return n;
+    }
+
+    /** Gives {@code actor}'s slot back before its tell lands (the blow was called off). */
+    public void release(String actor, long now) {
+        actorTells.removeIf(t -> t.landsAt() > now && t.actor().equals(actor));
+    }
+
+    /**
      * One tick of a hit-stop ({@link BossImpact#hitStop}): the boss's wind-ups wait a tick, so every tell in flight lands
      * a tick later. Its spacing then holds across the stop, rather than a tell counted as landed while its blow is still
      * held (#2162).
      */
     void hold() {
         tells.replaceAll(t -> new Tell(t.target(), t.landsAt() + 1));
+        actorTells.replaceAll(t -> new ActorTell(t.actor(), t.target(), t.landsAt() + 1));
     }
 
     /** Tells shown and not yet landed. */
@@ -82,6 +146,7 @@ public final class AttackDirector {
     /** Forgets every tell (a reset, a phase change that clears the floor). */
     public void clear() {
         tells.clear();
+        actorTells.clear();
     }
 
     /** Whether new tells may not pick this player yet. */
@@ -115,6 +180,7 @@ public final class AttackDirector {
     private void duck(FrontierBoss boss, long now) {
         long last = Long.MIN_VALUE;
         for (Tell t : tells) last = Math.max(last, t.landsAt());
+        for (ActorTell t : actorTells) last = Math.max(last, t.landsAt());
         if (last <= duckedTo || last <= now || !(boss.level() instanceof ServerLevel level)) return;
         duckedTo = last;
         String key = "exile_frontier:tell/" + boss.getStringUUID();

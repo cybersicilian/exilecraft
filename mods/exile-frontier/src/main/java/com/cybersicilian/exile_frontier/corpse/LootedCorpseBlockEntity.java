@@ -123,8 +123,10 @@ public class LootedCorpseBlockEntity extends BlockEntity {
                 return !isRemoved() && who.distanceToSqr(Vec3.atCenterOf(worldPosition)) < 64;
             }
         };
+        // Filled through the view's own list, never setItem: setItem calls setChanged, which copies the whole view
+        // back over the share, and a half-filled view would wipe every slot after the first (#3442).
         for (int i = 0; i < SLOTS; i++) {
-            view.setItem(i, items.get(i));
+            view.getItems().set(i, items.get(i));
         }
         return view;
     }

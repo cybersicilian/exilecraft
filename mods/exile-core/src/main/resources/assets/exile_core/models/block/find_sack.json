@@ -1,3 +1,8 @@
 {
-  "parent": "exile_core:block/hide_sack"
+  "parent": "exile_core:block/hide_sack",
+  "textures": {
+    "particle": "exile_core:block/find_sack_side",
+    "side": "exile_core:block/find_sack_side",
+    "inside": "exile_core:block/find_sack_inside"
+  }
 }

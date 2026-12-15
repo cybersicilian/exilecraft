@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/pack_chest_g4",
+  "textures": {
+    "side": "exile_core:block/crate/chestnut_side",
+    "top": "exile_core:block/crate/chestnut_top",
+    "boards": "exile_core:block/store/chestnut_boards",
+    "fit": "exile_core:block/works/brass"
+  }
+}

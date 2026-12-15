@@ -1,0 +1,9 @@
+{
+  "parent": "exile_core:block/pack_chest_g3",
+  "textures": {
+    "side": "exile_core:block/crate/redwood_side",
+    "top": "exile_core:block/crate/redwood_top",
+    "boards": "exile_core:block/store/redwood_boards",
+    "fit": "minecraft:block/iron_block"
+  }
+}

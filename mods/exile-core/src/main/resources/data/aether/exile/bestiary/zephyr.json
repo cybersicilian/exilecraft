@@ -2,6 +2,10 @@
   "entity": "aether:zephyr",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    5
+  ],
   "level": 360,
   "habitat": [
     "aether:skyroot_forest",

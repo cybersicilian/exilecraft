@@ -1,0 +1,16 @@
+{
+  "_comment": "Wayworks keeps, about one per 1,150 blocks.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:wayworks_keep",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 72,
+    "separation": 28,
+    "salt": 348800102,
+    "globe": "minecraft:overworld"
+  }
+}

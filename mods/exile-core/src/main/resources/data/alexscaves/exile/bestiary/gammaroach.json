@@ -2,6 +2,10 @@
   "entity": "alexscaves:gammaroach",
   "kind": "monster",
   "act": 8,
+  "acts": [
+    8,
+    9
+  ],
   "habitat": [
     "alexscaves:toxic_caves"
   ],

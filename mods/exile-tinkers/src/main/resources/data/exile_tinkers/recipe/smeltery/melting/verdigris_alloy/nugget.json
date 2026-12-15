@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/verdigris_alloy"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/verdigris_alloy"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_verdigris_alloy"
+  },
+  "temperature": 700,
+  "time": 19
+}

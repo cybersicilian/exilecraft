@@ -1,0 +1,14 @@
+{
+  "__comment": "The formed kiln 2's fire: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/ember_grate", "t0": "exile_core:formed/hearth/ember_grate"},
+  "elements": [
+    {"from": [-2.3069, -14.7359, -0.8417], "to": [-2.1048, -7.1573, 8.0], "faces": {"north": {"uv": [15.68, 2.0, 16, 14.0], "texture": "#t0"}, "west": {"uv": [2.0, 2.0, 16, 14.0], "texture": "#t0"}, "east": {"uv": [2.0, 2.0, 16, 14.0], "texture": "#t0"}, "down": {"uv": [15.68, 2.0, 16, 16], "texture": "#t0"}, "up": {"uv": [15.68, 2.0, 16, 16], "texture": "#t0"}}},
+    {"from": [-2.3069, -14.7359, 8.0], "to": [-2.1048, -7.1573, 16.8417], "faces": {"south": {"uv": [15.68, 2.0, 16, 14.0], "texture": "#t0"}, "west": {"uv": [0, 2.0, 14.0, 14.0], "texture": "#t0"}, "east": {"uv": [0, 2.0, 14.0, 14.0], "texture": "#t0"}, "down": {"uv": [15.68, 0, 16, 14.0], "texture": "#t0"}, "up": {"uv": [15.68, 0, 16, 14.0], "texture": "#t0"}}},
+    {"from": [18.1048, -14.7359, -0.8417], "to": [18.3069, -7.1573, 8.0], "faces": {"north": {"uv": [0, 2.0, 0.32, 14.0], "texture": "#t0"}, "west": {"uv": [2.0, 2.0, 16, 14.0], "texture": "#t0"}, "east": {"uv": [2.0, 2.0, 16, 14.0], "texture": "#t0"}, "down": {"uv": [0, 2.0, 0.32, 16], "texture": "#t0"}, "up": {"uv": [0, 2.0, 0.32, 16], "texture": "#t0"}}},
+    {"from": [18.1048, -14.7359, 8.0], "to": [18.3069, -7.1573, 16.8417], "faces": {"south": {"uv": [0, 2.0, 0.32, 14.0], "texture": "#t0"}, "west": {"uv": [0, 2.0, 14.0, 14.0], "texture": "#t0"}, "east": {"uv": [0, 2.0, 14.0, 14.0], "texture": "#t0"}, "down": {"uv": [0, 0, 0.32, 14.0], "texture": "#t0"}, "up": {"uv": [0, 0, 0.32, 14.0], "texture": "#t0"}}},
+    {"from": [-0.8417, -14.7359, 18.1048], "to": [8.0, -7.1573, 18.3069], "faces": {"north": {"uv": [2.0, 2.0, 16, 14.0], "texture": "#t0"}, "south": {"uv": [2.0, 2.0, 16, 14.0], "texture": "#t0"}, "west": {"uv": [0, 2.0, 0.32, 14.0], "texture": "#t0"}, "down": {"uv": [2.0, 0, 16, 0.32], "texture": "#t0"}, "up": {"uv": [2.0, 0, 16, 0.32], "texture": "#t0"}}},
+    {"from": [8.0, -14.7359, 18.1048], "to": [16.8417, -7.1573, 18.3069], "faces": {"north": {"uv": [0, 2.0, 14.0, 14.0], "texture": "#t0"}, "south": {"uv": [0, 2.0, 14.0, 14.0], "texture": "#t0"}, "east": {"uv": [0, 2.0, 0.32, 14.0], "texture": "#t0"}, "down": {"uv": [0, 0, 14.0, 0.32], "texture": "#t0"}, "up": {"uv": [0, 0, 14.0, 0.32], "texture": "#t0"}}}
+  ]
+}

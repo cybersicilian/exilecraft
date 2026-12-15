@@ -20,6 +20,9 @@ from build import read_rows  # noqa: E402  (the ledger's one reader)
 PREFIX = {"item": "", "mob": "mob:", "dimension": "dimension:", "structure": "structure:"}
 LANG = {"item": ("item", "block"), "mob": ("entity",)}
 VANILLA_DIMENSIONS = {"minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"}
+# Other mods' blocks known to have no item (their jars are not read here): a cauldron's filled states and the like.
+# As an icon each loads its node with no display (the blood cauldron did, GameTest runs of 2026-12-14).
+FOREIGN_BLOCK_ONLY = {"irons_spellbooks:blood_cauldron"}
 
 
 def own_modules():
@@ -71,11 +74,25 @@ class Ids:
         ns, path = ident.split(":", 1)
         module = own_modules().get(ns)
         if module is None:
-            return False   # another mod's block: its item model is in its jar
+            return ident in FOREIGN_BLOCK_ONLY   # another mod's block: its item model is in its jar, unless listed
         dirs = [d for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True)
                 if "/build/" not in d]   # resources/ and generated/, in a module or its subprojects
         if ident not in self.blocks and not any(os.path.exists(f"{d}/blockstates/{path}.json") for d in dirs):
             return False
+        return not any(os.path.exists(f"{d}/models/item/{path}.json") or os.path.exists(f"{d}/items/{path}.json")
+                       for d in dirs)
+
+    def no_item(self, ident):
+        """True for an id in one of our mods' namespaces that has no item model in this repo: a formed machine's id
+        (exile/multiblocks/<name>.json), a block with no item, or a name nothing registers. As an icon it loads the
+        node with no display (four formed machines did, found by the first GameTest run, 2026-12-14)."""
+        if ":" not in ident or self.tree_seed(ident):
+            return False
+        ns, path = ident.split(":", 1)
+        module = own_modules().get(ns)
+        if module is None:
+            return False
+        dirs = [d for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True) if "/build/" not in d]
         return not any(os.path.exists(f"{d}/models/item/{path}.json") or os.path.exists(f"{d}/items/{path}.json")
                        for d in dirs)
 

@@ -2,7 +2,9 @@ package com.cybersicilian.exile_frontier.boss.leviathan;
 
 import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.SpinePath;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -16,8 +18,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * blocks each, and none once the chain breaks; a retch's "outside the reach" is the same line; its parts fit the 32
  * zones a parted mob may have; and an overreach opens its seams for exactly the stretch's ticks.
  *
- * <p>Left for the Stall's slice: bait drawing a lunge with nobody near, the anchor scene's footprint, the Hollow counter
- * and the empty-vault reset, which want the hangar built round it.
+ * <p>With the Stall: the body trails its head's path and "stretched" is the path's span; the hangar is read from its
+ * feed chute whichever way it was turned, its anchor 65 east and its reach line on the gouge ring; the coil's gap closes
+ * as it goes; a louse's crust makes a bare segment a plate again. The whole fight in the placed hangar (bait with
+ * nobody near, the slab's footprint, the Hollow counter, the empty-vault reset) is a play check: it wants the worm run
+ * for minutes in the generated structure.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -91,6 +96,88 @@ public final class LeviathanGameTest {
                 worm.discard();
                 helper.succeed();
             });
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "leviathan_spine")
+    public static void theBodyTrailsWhereTheHeadWent(GameTestHelper helper) {
+        SpinePath spine = new SpinePath(0.5, 44.0);
+        spine.lay(new Vec3(0.0, 64.0, 0.0), new Vec3(-1.0, 0.0, 0.0), false);
+        helper.assertTrue(spine.stretched(40.0, LeviathanChain.STRETCHED), "a body laid out straight is not stretched");
+        helper.assertTrue(spine.at(10.0).distanceTo(new Vec3(-10.0, 64.0, 0.0)) < 1.0E-6, "ten back was " + spine.at(10.0));
+        for (int i = 1; i <= 80; i++) spine.advance(new Vec3(0.0, 64.0, i * 0.5), i > 40); // it turns hard left for 40 blocks
+        helper.assertTrue(spine.at(10.0).distanceTo(new Vec3(0.0, 64.0, 30.0)) < 0.51, "ten back after the turn was " + spine.at(10.0));
+        helper.assertTrue(Math.abs(spine.yaw(10.0)) < 1.0, "its heading ten back was " + spine.yaw(10.0));
+        helper.assertTrue(spine.under(5.0) && !spine.under(30.0), "the burrow flag did not ride the path");
+        helper.assertTrue(spine.stretched(38.0, LeviathanChain.STRETCHED), "forty blocks straight behind the head are not stretched");
+        for (int i = 1; i <= 40; i++) spine.advance(new Vec3(i * 0.5, 64.0, 40.0), false); // then right again: a bend
+        helper.assertFalse(spine.stretched(40.0, LeviathanChain.STRETCHED), "a bent body counted as stretched");
+        helper.assertTrue(LeviathanRig.arcOf("plate_00") < LeviathanRig.arcOf("seam_00")
+                && LeviathanRig.arcOf("seam_00") < LeviathanRig.arcOf("plate_01") && LeviathanRig.arcOf("head") < 0.0
+                && LeviathanRig.arcOf("tail") <= SapperLeviathanEntity.BODY, "its bones are out of order on the path");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "leviathan_stall")
+    public static void theStallIsReadFromItsChute(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        for (net.minecraft.core.Direction east : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            helper.getLevel().setBlockAndUpdate(at, LeviathanRegistry.FEED_CHUTE.get().defaultBlockState()
+                    .setValue(FeedChuteBlock.FACING, east));
+            LeviathanStall stall = LeviathanStall.at(helper.getLevel(), at);
+            helper.assertTrue(stall != null, "no Stall read from a chute facing " + east);
+            helper.assertTrue(stall.cell(0, LeviathanStall.CHUTE_Y, LeviathanStall.MID).equals(at), "the chute is not its own cell");
+            BlockPos far = stall.cell(LeviathanStall.LONG + 1, LeviathanStall.CHUTE_Y, LeviathanStall.MID);
+            helper.assertTrue(far.equals(at.relative(east, LeviathanStall.LONG + 1)), "the east wall is not " + east + " of the chute");
+            Vec3 anchor = stall.anchor();
+            Vec3 plan = stall.plan(anchor);
+            helper.assertTrue(Math.abs(plan.x - (LeviathanStall.LONG + 1)) < 1.0E-6 && Math.abs(plan.y - LeviathanStall.YARD) < 1.0E-6
+                    && Math.abs(plan.z - (LeviathanStall.MID + 0.5)) < 1.0E-6, "the anchor read back as " + plan);
+            helper.assertTrue(stall.inVault(anchor.add(stall.yardward().scale(30.0))), "the yard is not in the vault");
+            helper.assertFalse(stall.inVault(anchor.subtract(stall.yardward().scale(6.0))), "the bore counts as the vault");
+            Vec3 line = anchor.add(stall.yardward().scale(LeviathanStall.GOUGE));
+            Vec3 on = stall.plan(line);
+            helper.assertTrue(LeviathanStall.gouged((int) Math.floor(on.x), (int) Math.floor(on.z)), "the reach line is off the gouge ring");
+        }
+        helper.getLevel().setBlockAndUpdate(at, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        helper.assertTrue(LeviathanStall.at(helper.getLevel(), at) == null, "a Stall was read from thin air");
+        helper.assertTrue(LeviathanStall.yard(30, 20) && !LeviathanStall.yard(3, 20) && !LeviathanStall.yard(30, 2),
+                "the walkway and the yard are confused");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "leviathan_coil")
+    public static void theCoilsGapClosesAsItGoes(GameTestHelper helper) {
+        helper.assertTrue(LeviathanLoose.gapHalf(0) == LeviathanLoose.GAP, "the gap opened at " + LeviathanLoose.gapHalf(0));
+        helper.assertTrue(LeviathanLoose.gapHalf(LeviathanRig.COIL_TELL) == 0.0, "the gap never closed");
+        helper.assertTrue(LeviathanLoose.gapHalf(20) < LeviathanLoose.gapHalf(10), "the gap did not narrow");
+        helper.assertTrue(LeviathanLoose.inGap(180.0, 0) && LeviathanLoose.inGap(-170.0, 0), "the tail end is not the gap");
+        helper.assertFalse(LeviathanLoose.inGap(0.0, 0), "the head's side of the ring is open");
+        helper.assertFalse(LeviathanLoose.inGap(180.0, LeviathanRig.COIL_TELL), "the gap is open when the coil lands");
+        helper.succeed();
+    }
+
+    /**
+     * The worm's path is laid on its first tick ({@code SapperLeviathanEntity.tick}); before it a broken plate's place
+     * on the path is the world's origin, far past any louse's reach, so the test waits for that tick.
+     */
+    @GameTest(template = "empty", timeoutTicks = 60, batch = "leviathan_lice")
+    public static void aLouseCrustsABareSegmentOver(GameTestHelper helper) {
+        Arena.whenLoaded(helper, new BlockPos(-1, 0, -1), new BlockPos(4, 0, 4), () -> {
+            SapperLeviathanEntity worm = helper.spawn(LeviathanRegistry.SAPPER_LEVIATHAN.get(), new BlockPos(1, 2, 1));
+            TestEnd.then(helper, worm::discard);
+            String plate = LeviathanRig.plate(3);
+            helper.startSequence()
+                    .thenWaitUntil(() -> helper.assertFalse(worm.spine().empty(), "the worm has not ticked: no path laid"))
+                    .thenExecute(() -> {
+                        worm.parts().shatter(plate, true);
+                        helper.assertTrue(worm.parts().broken(plate), "the plate did not break");
+                        helper.assertTrue(worm.barePlateNear(worm.position(), 64.0) == 3, "the bare segment was not found");
+                        worm.crust(3);
+                        helper.assertFalse(worm.parts().broken(plate), "a crusted segment is still bare");
+                        helper.assertTrue(worm.barePlateNear(worm.position(), 64.0) < 0, "a whole worm has a bare segment");
+                    })
+                    .thenSucceed();
         });
     }
 }

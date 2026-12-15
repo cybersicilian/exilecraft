@@ -58,7 +58,8 @@ public final class Cue {
         Gauge(int tint) { this.tint = tint; }
     }
 
-    static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5;
+    /** The kinds of {@link Show}; public so a Ponder scene can play the same cues (compat/ponder/SceneCues). */
+    public static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5;
 
     /**
      * Server to client: one cue for this player to see. {@code why} is a refusal's reason ({@link Why} ordinal, -1 for

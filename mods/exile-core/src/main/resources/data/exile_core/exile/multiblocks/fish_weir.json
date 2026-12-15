@@ -25,12 +25,16 @@
       "#minecraft:fences"
     ],
     "B": [
-      "farmersdelight:basket",
+      "farmersdelight:wooden_basket",
       "minecraft:barrel"
     ],
     "W": "minecraft:water"
   },
   "form": {
+    "model": "exile_core:formed/fish_weir",
+    "body": {"scale": 1.4167, "at": [8, 16, -5]},
+    "signature": {"part": "basket", "model": "exile_core:formed/fish_weir_basket", "pivot": [8, 8, 8], "axis": "y", "motion": "slide", "swing": 9, "scale": 1},
+    "dress": [{"model": "exile_core:formed/fish_weir_catch", "when": ["key:basket"]}],
     "keep": [
       "W"
     ],

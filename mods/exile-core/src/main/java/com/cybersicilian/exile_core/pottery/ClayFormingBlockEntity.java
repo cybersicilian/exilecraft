@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -40,7 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * half made).
  */
 @KeepsState.Exempt("A worksite: clay being formed on the ground; breaking it returns the clay.")
-public class ClayFormingBlockEntity extends BlockEntity {
+public class ClayFormingBlockEntity extends BlockEntity implements ScenePose {
     private ClayForm form = new ClayForm();
     private ResourceLocation formId;
     private ClayPattern pattern;
@@ -107,6 +108,37 @@ public class ClayFormingBlockEntity extends BlockEntity {
         if (!forms.isEmpty()) choose(forms.get(0));
         form.addBall();
         changed();
+    }
+
+    /**
+     * Ponder (#2544): the first clay ball lays the board on its first form; each later ball builds the form up by its
+     * next layer, as pressing clay column by column does, so the scene shows the piece rising. Never finishes it.
+     */
+    @Override
+    public boolean pose(ItemStack used) {
+        if (!used.is(Items.CLAY_BALL)) return false;
+        if (pattern == null) {
+            start();
+            return pattern != null;
+        }
+        int layer = form.workingLayer(pattern);
+        boolean any = false;
+        for (int x = 0; x < ClayPattern.SIZE; x++) {
+            for (int z = 0; z < ClayPattern.SIZE; z++) {
+                ClayForm.Add r = form.add(pattern, x, z);
+                if (r == ClayForm.Add.NEEDS_CLAY) {
+                    form.addBall();
+                    r = form.add(pattern, x, z);
+                }
+                any |= r == ClayForm.Add.ADDED;
+                if (form.matches(pattern) || form.workingLayer(pattern) != layer) {
+                    changed();
+                    return true;
+                }
+            }
+        }
+        changed();
+        return any;
     }
 
     private void choose(PotteryTables.Form f) {

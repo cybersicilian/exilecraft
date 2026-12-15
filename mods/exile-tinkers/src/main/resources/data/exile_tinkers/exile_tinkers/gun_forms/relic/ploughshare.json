@@ -1,0 +1,25 @@
+{
+  "part": "barrel",
+  "relic": {
+    "from": [
+      "exile_frontier:mossback_engine"
+    ]
+  },
+  "effects": [
+    {
+      "when": "braced",
+      "stat": "piercing",
+      "add": 2
+    },
+    {
+      "when": "braced",
+      "stat": "knockback",
+      "add": 1.0
+    },
+    {
+      "when": "always",
+      "stat": "fire_rate",
+      "multiply": 0.85
+    }
+  ]
+}

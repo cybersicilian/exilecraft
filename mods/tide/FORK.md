@@ -148,8 +148,32 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     anywhere, so they are not shown twice. The depth meter's hazard band warning (`item.tide.depth_meter.band`, change
     12) keeps its line.
 
+19. **The line leaves the rod's tip.** `TideFishingHookRenderer` knew a rod only as a `FishingRodItem`, so with another
+    mod's rod in hand (the Tinkers rod, change 5) the line was drawn from the other, empty hand: from the left edge of
+    the screen in first person. A rod is now also a `#tide:casts_tide_hook` item, the hand that holds one is used (main
+    hand first), and `FOREIGN_OFFSETS` moves the line's start to each foreign rod's tip by item id, as upstream's
+    `OFFSETS` does for Tide's own rods. Add a row there when a rod with another shape joins the tag.
+
+20. **A slack line and a taut one.** Upstream drew the line in one fixed curve. `TideFishingHook` now keeps a client-side
+    line tension, eased each tick: 1 while a fish bites or the minigame runs, 0 while the hook waits (#3433).
+    `TideFishingHookRenderer` lerps upstream's curve toward a straight line by it, and a waiting line also hangs in a
+    soft droop (3% of its length, at most 0.6 blocks), so the bite reads on the line itself.
+
+21. **The fight on the water.** Upstream draws the catch minigame as a bar over the crosshair. With the client config's
+    `minigame.worldCues` on (off upstream; on in `pack/config/tide/tide_client.json`), the bar is not drawn and the
+    same game shows in the world (#3433, `client/FightCues`): the hooked fish runs the angler's bobber from side to
+    side across the line (0.75 blocks each way at the marker's ends), the taut line following; a ring of ripples
+    around the spot where the bobber sat is the catch window, so the strike is a right-click while the bobber is
+    inside the ring; the bobber is pulled under as it nears the middle, deepest dead centre (the perfect catch); and
+    the reel clicks each time it comes into the ring. `CatchMinigameOverlay` still keeps the marker, the window, the
+    80-tick clock and the click, so difficulty and the server messages are unchanged. Only the angler sees the run;
+    others see the taut line. Lava rings are small flames, void rings end-rod sparks.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
-a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
+a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). `pack/config/tide/tide_client.json`
+turns off the minigame's scoring words ("Perfect Catch!", "Good", "Miss"; `doFeedback=false`), against the no
+expository text rule: the catch, the fail sound and the line say it. It also turns the bar into world cues
+(`worldCues=true`, change 21). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
 (`datapacks/exile-progression/data/tide/recipe/`), from the ledger `docs/progression/ledger/fishing.csv`. Tide's crate and
 treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fishing/tide_loot.py`; rerun after an update).

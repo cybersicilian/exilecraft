@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "c:ingots/drawsteel"
+  },
+  "material": "exile_tinkers:drawsteel",
+  "needed": 1,
+  "value": 1
+}

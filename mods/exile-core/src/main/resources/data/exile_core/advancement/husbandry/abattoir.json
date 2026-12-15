@@ -2,7 +2,7 @@
   "parent": "exile_core:husbandry/parlour",
   "display": {
     "icon": {
-      "id": "exile_core:abattoir"
+      "id": "exile_core:abattoir_emblem"
     },
     "title": {
       "translate": "exile_core.adv.husbandry.abattoir"

@@ -34,6 +34,10 @@
     ]
   },
   "form": {
+    "model": "exile_core:formed/lumber_factory",
+    "body": {"scale": 1.6667, "at": [8, 8.5, 8]},
+    "signature": {"part": "blade", "model": "exile_core:formed/lumber_factory_blade", "pivot": [8, 12, 8], "axis": "x", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/lumber_factory_stock", "when": ["working"]}],
     "parts": {
       "S": "saw",
       "D": "deck",

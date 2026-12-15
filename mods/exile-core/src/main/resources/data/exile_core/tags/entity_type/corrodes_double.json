@@ -1,5 +1,9 @@
 {
   "values": [
-    "minecraft:iron_golem"
+    "minecraft:iron_golem",
+    {"id": "exile_frontier:winder", "required": false},
+    {"id": "exile_frontier:watchlamp", "required": false},
+    {"id": "exile_frontier:usher", "required": false},
+    {"id": "exile_frontier:doorward", "required": false}
   ]
 }

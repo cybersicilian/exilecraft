@@ -176,5 +176,58 @@ def alarm_bell_iron(seed=221):
     return c, None
 
 
+# The notice board's face (Ian, 2026-12-12: "The notice board doesn't look like a notice board"). The model shows
+# rows 2-13 and columns 2-13 (between its posts): 'F' the frame's lit top and left, 'G' its shadowed bottom and right, '.' cork, 'P' a
+# pinned note, 'I' its inked lines, 's' a note's shadow on the cork, 'c' a copper pin, 'b' a brass pin, 'r' a red
+# wax seal (the reeve's ask). The rest repeats the cork so the sheet tiles.
+NOTICE_FACE = [
+    "................",
+    "................",
+    "..FFFFFFFFFFFF..",
+    "..F..........G..",
+    "..FPcP.PPbPP.G..",
+    "..FPIPsPIIIPsG..",
+    "..FPPPsPPPPPsG..",
+    "..FPIPsPIIPPsG..",
+    "..FPPPsPIIIrsG..",
+    "..F.sssPPPPPsG..",
+    "..FPbP..sssssG..",
+    "..FPIPs......G..",
+    "..FPPPs......G..",
+    "..GGGGGGGGGGGG..",
+    "................",
+    "................",
+]
+
+
+def notice_board_face(seed=231):
+    """A cork board in a 1 px oak frame (lit top-left), three pinned notes in parchment with faded writing, each casting
+    a 1 px shadow down and right on the cork, copper and brass pins, and a red wax seal on the reeve's ask."""
+    m = stamp(NOTICE_FACE)
+    c = Canvas("stripped_cork", 3)
+    c.set(ALL, clumps(seed, [2, 3, 4], [3, 5, 2], grain=1))
+    c.set(m["s"], 2)
+    c.set(m["F"], streaks(seed + 1, 1, [4, 5, 6], [2, 5, 2], run=(2, 6)), "oak")
+    c.set(m["G"], streaks(seed + 2, 1, [2, 3], [3, 4], run=(2, 6)), "oak")
+    c.set(m["P"], clumps(seed + 3, [4, 5, 6], [2, 6, 3], grain=1), "parchment")
+    c.set(m["I"], 2, "parchment")
+    c.set(m["c"], 5, "copper")
+    c.set(m["b"], 5, "brass")
+    c.set(m["r"], 3, "copper")
+    return c, None
+
+
+def notice_board_back(seed=232):
+    """The board's back and edges: oak boards laid across, 4 px high with 1 px joints, lit along each board's top."""
+    label, joint = courses([(4, [16], 3), (4, [16], 11), (4, [16], 6), (4, [16], 14)])
+    c = Canvas("oak", 1)
+    c.set(~joint, streaks(seed, 1, [3, 4, 5], [3, 5, 2], run=(2, 7)))
+    per_unit(c, label, seed + 1, choices=(-1, 0, 1))
+    bevel(c, label, top=+1, left=+1, bottom=-1, lo=2, hi=6)
+    c.set(joint, 1)
+    return c, None
+
+
 DESIGNS = {f.__name__: f for f in (command_post_top, command_post_apron, command_post_leg, command_post_brass,
-                                   butcher_block_top, butcher_block_side, alarm_bell_iron)}
+                                   butcher_block_top, butcher_block_side, alarm_bell_iron,
+                                   notice_board_face, notice_board_back)}

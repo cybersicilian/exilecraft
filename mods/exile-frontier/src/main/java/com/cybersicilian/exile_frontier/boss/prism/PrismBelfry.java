@@ -21,10 +21,17 @@ import org.jetbrains.annotations.Nullable;
  * at radius {@link #INNER} on the compass and diagonal bearings, the eight rim mirrors at {@link #RIM} offset half a
  * step (they rise at the phase 2 transition), each homed to face the centre; the Facet Fall's shards; and the floor
  * drawing of a beam's path in its bell's tint. Every block it lays goes when the fight ends ({@link FightBlocks.Laid}).
+ *
+ * <p><b>Placed blocks</b> (#3199): a block a player sets on the Belfry floor during the fight clouds over
+ * ({@link #placed}). It blocks one beam and shatters, or shatters by itself after {@link #CLOUD_TICKS}; shattering
+ * breaks it and drops it, so a one-use shield costs time and no blocks.
  */
 final class PrismBelfry {
     static final int INNER = 11, RIM = 20;
     static final int SHARD_TICKS = 400;
+    /** A placed block stands this long, and counts as on the Belfry floor within this far of its centre. */
+    static final int CLOUD_TICKS = 100;
+    static final double FLOOR = 24.0;
     /** The eight bells' tints, their beams' colours (plan § Texture), and the heart's white. */
     static final int[] TINTS = {0xF4C6CF, 0xF6DDB0, 0xF2F0B8, 0xC8EBD2, 0xC6E2F2, 0xDCCCF0, 0xF7D2BE, 0xE8E4DA};
     static final int WHITE = 0xFFFFFF;
@@ -36,6 +43,15 @@ final class PrismBelfry {
                 || level.getBlockState(pos).is(PrismRegistry.PRISM_SHARD.get())) {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
         }
+    });
+    /** The blocks players have placed since the fight began: clouded, each good for one beam. */
+    private final FightBlocks.Laid clouded = new FightBlocks.Laid((level, pos, early) -> {
+        BlockState state = level.getBlockState(pos);
+        if (state.isAir() || state.getBlock() instanceof ChoirMirrorBlock || state.is(PrismRegistry.PRISM_SHARD.get())
+                || state.getBlock() instanceof TuningStoneBlock) {
+            return;
+        }
+        level.destroyBlock(pos, true); // it shatters, and drops as the block it was
     });
     private @Nullable Vec3 centre;
     private int mirrorY;
@@ -120,6 +136,20 @@ final class PrismBelfry {
         }
     }
 
+    /** Fogs or clears mirror {@code pos} (an echo bell clings to it, or lets go). */
+    static void fog(ServerLevel level, BlockPos pos, boolean on) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ChoirMirrorBlock && state.getValue(ChoirMirrorBlock.FOGGED) != on) {
+            level.setBlock(pos, state.setValue(ChoirMirrorBlock.FOGGED, on), 3);
+        }
+    }
+
+    /** Whether mirror {@code pos} is fogged: it returns nothing, so no hymn sings at it. */
+    static boolean fogged(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getBlock() instanceof ChoirMirrorBlock && state.getValue(ChoirMirrorBlock.FOGGED);
+    }
+
     /** Where a beam meets mirror {@code pos}: its pane's centre. */
     Vec3 pane(BlockPos pos) {
         return Vec3.atBottomCenterOf(pos).add(0.0, LightBeam.PANE_UP, 0.0);
@@ -154,12 +184,37 @@ final class PrismBelfry {
         laid.place(level, pos, PrismRegistry.PRISM_SHARD.get().defaultBlockState(), level.getGameTime() + SHARD_TICKS);
     }
 
-    /** A shard that blocked a beam shatters. */
+    /** A shard that blocked a beam shatters, and so does a clouded placed block: each stops one beam. */
     void shatter(ServerLevel level, BlockPos pos) {
         if (level.getBlockState(pos).is(PrismRegistry.PRISM_SHARD.get())) {
             laid.undo(level, pos);
             level.playSound(null, pos, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.0F, 1.3F);
+        } else if (clouded.undo(level, pos)) {
+            level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.0F, 0.8F);
         }
+    }
+
+    /** Whether {@code pos} is on the Belfry floor of a fight that is on: where a placed block clouds. */
+    boolean onFloor(BlockPos pos) {
+        return centre != null && onFloor(centre, mirrorY, pos);
+    }
+
+    /** The floor as plain numbers: within {@link #FLOOR} of the centre, from the mirrors' height to the dome. */
+    static boolean onFloor(Vec3 centre, int mirrorY, BlockPos pos) {
+        double dx = pos.getX() + 0.5 - centre.x, dz = pos.getZ() + 0.5 - centre.z;
+        return dx * dx + dz * dz <= FLOOR * FLOOR && pos.getY() >= mirrorY - 1 && pos.getY() <= mirrorY + 24;
+    }
+
+    /** A player set a block at {@code pos}: it clouds, to stop one beam or go in {@link #CLOUD_TICKS}. */
+    void placed(ServerLevel level, BlockPos pos) {
+        if (!onFloor(pos)) return;
+        clouded.lay(pos, level.getGameTime() + CLOUD_TICKS);
+        level.sendParticles(PrismChoirRig.FROST, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 12, 0.4, 0.4, 0.4, 0.0);
+    }
+
+    /** Whether the block at {@code pos} is a clouded placed one. */
+    boolean clouded(BlockPos pos) {
+        return clouded.has(pos);
     }
 
     void clearShards(ServerLevel level) {
@@ -170,11 +225,17 @@ final class PrismBelfry {
 
     void tick(ServerLevel level) {
         laid.tick(level);
+        clouded.tick(level);
+        if (clouded.isEmpty() || level.getGameTime() % 10 != 0) return;
+        for (BlockPos p : clouded.positions()) { // the cloud over each: white breath on its faces
+            level.sendParticles(PrismChoirRig.FROST, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 3, 0.45, 0.45, 0.45, 0.0);
+        }
     }
 
     /** The fight is over: every mirror and shard goes. */
     void lower(ServerLevel level) {
         laid.undoAll(level);
+        clouded.undoAll(level);
         inner.clear();
         rim.clear();
         centre = null;
@@ -198,6 +259,7 @@ final class PrismBelfry {
 
     void save(CompoundTag tag) {
         laid.save(tag, "Belfry");
+        clouded.save(tag, "BelfryClouded");
         if (centre == null) return;
         tag.putDouble("BelfryX", centre.x);
         tag.putDouble("BelfryZ", centre.z);
@@ -208,6 +270,7 @@ final class PrismBelfry {
 
     void load(CompoundTag tag) {
         laid.load(tag, "Belfry");
+        clouded.load(tag, "BelfryClouded");
         if (!tag.contains("BelfryX")) return;
         mirrorY = tag.getInt("BelfryY");
         centre = new Vec3(tag.getDouble("BelfryX"), mirrorY, tag.getDouble("BelfryZ"));

@@ -124,6 +124,20 @@
                 "flawless": 2.5,
                 "perfect": 3.5
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_hook.wield_ease",
+            "gem_class": "apotheosis:helmet",
+            "operation": "add_value",
+            "values": {
+                "cracked": 2,
+                "chipped": 3,
+                "flawed": 3,
+                "normal": 4,
+                "flawless": 5,
+                "perfect": 6
+            }
         }
     ]
 }

@@ -1,0 +1,44 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/bellbronze"
+    },
+    {
+      "tag": "c:ingots/bellbronze"
+    },
+    {
+      "tag": "c:ingots/bellbronze"
+    },
+    {
+      "tag": "c:ingots/bellbronze"
+    },
+    {
+      "tag": "c:ingots/bellbronze"
+    },
+    {
+      "tag": "c:ingots/bellbronze"
+    },
+    {
+      "tag": "c:ingots/bellbronze"
+    },
+    {
+      "tag": "c:ingots/bellbronze"
+    },
+    {
+      "tag": "c:ingots/bellbronze"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_frontier:bellbronze_block"
+    }
+  ],
+  "heat_requirement": "heated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ]
+}

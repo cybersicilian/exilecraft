@@ -91,6 +91,17 @@
                 "flawless": 3.0,
                 "perfect": 4.0
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_stat.under_pressure.pressure_harm",
+            "gem_class": "apotheosis:boots",
+            "operation": "add_value",
+            "values": {
+                "normal": 0.0975,
+                "flawless": 0.12,
+                "perfect": 0.15
+            }
         }
     ]
 }

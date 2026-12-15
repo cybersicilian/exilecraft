@@ -27,7 +27,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * card back off into the hand. A plain empty hand still takes the vessel up, deck and all. A card the vessel won't take
  * ({@link Vessel#accepts}: past its slots, the wrong school) is refused with the grid's knock and stays in hand. Each
  * change starts the deck from the top, as laying in the inventory does ({@link DeckLaying}). The bench's renderer draws
- * the cards along the vessel in order.
+ * the cards along the vessel in order. A tome lying on a cell takes cards onto its pages the same way ({@link Tomes}).
  */
 public final class DeckWorktop {
     private DeckWorktop() {}
@@ -41,7 +41,7 @@ public final class DeckWorktop {
         if (bench.kind() != StationKind.ARCANA_BENCH) return false;
         ItemStack vessel = bench.at(row, col);
         Vessel.Stats stats = VesselHolder.of(vessel);
-        if (stats == null) return false;
+        if (stats == null) return Tomes.worktop(p, bench, vessel, held, row, col, sneak);   // a tome's pages (#735)
         BlockPos at = bench.getBlockPos();
         List<ItemStack> cards = DeckRuntime.cards(vessel);
         if (held.isEmpty()) {

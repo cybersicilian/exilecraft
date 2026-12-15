@@ -1,0 +1,15 @@
+{
+  "entity": "terramity:dungeon_sentry",
+  "kind": "monster",
+  "act": 5,
+  "acts": [
+    5,
+    5
+  ],
+  "level": 400,
+  "habitat": [
+    "terramity:trial_spire"
+  ],
+  "lore": "exile_bestiary.account.terramity.dungeon_sentry",
+  "behaviour": "exile_core.bestiary.terramity.dungeon_sentry.behaviour"
+}

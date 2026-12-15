@@ -226,6 +226,18 @@
                 "flawless": 0.12,
                 "perfect": 0.16
             }
+        },
+        {
+            "type": "apotheosis:attribute",
+            "attribute": "exile_core:skill_level.smithing",
+            "gem_class": "apotheosis:helmet",
+            "operation": "add_value",
+            "values": {
+                "flawed": 3,
+                "normal": 4,
+                "flawless": 4,
+                "perfect": 5
+            }
         }
     ]
 }

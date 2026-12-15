@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "oritech:raw_nickel",
+      "required": false
+    },
+    {
       "id": "celestech:pentlandite",
       "required": false
     }

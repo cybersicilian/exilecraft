@@ -111,8 +111,38 @@ def gem_json(g, spec):
     if late:
         out["min_purity"] = "flawed"
     out["weights"] = tiers(g["act"])
-    out["bonuses"] = [bonus(spec, purities)]
+    bonuses = [bonus(spec, purities)]
+    for ex in spec.get("extra_bonuses", []):
+        bonuses.append(bonus(ex, purities))
+    out["bonuses"] = bonuses
     return out
+
+
+def _class_types(cls_name):
+    c = CLASSES.get(cls_name)
+    if isinstance(c, dict):
+        return set(c.get("types", []))
+    return {c} if c else set()
+
+
+def _validate_extra(gid, kind, primary_cls, idx, ex):
+    errs = []
+    t = ex.get("type", "")
+    cls = ex.get("class")
+    if cls not in CLASSES:
+        errs.append(f"{gid} extra_bonuses[{idx}]: unknown class {cls!r}")
+    elif _class_types(cls) & _class_types(primary_cls):
+        errs.append(f"{gid} extra_bonuses[{idx}]: class {cls!r} overlaps primary {primary_cls!r}")
+    if t not in APOTHEOSIS_TYPES + ("resonant",):
+        errs.append(f"{gid} extra_bonuses[{idx}]: must use Apotheosis bonus types or resonant")
+    if kind == "spell" and t != "resonant":
+        errs.append(f"{gid} extra_bonuses[{idx}]: spell gem extras must stay resonant (electrum-gated)")
+    if t == "mob_effect" and ex.get("target") not in EFFECT_TARGETS:
+        errs.append(f"{gid} extra_bonuses[{idx}]: mob effect target must be one of {EFFECT_TARGETS}")
+    keys = [k for k in ("peak", "level", "effect", "flat", "amplifier", "modifiers") if k in ex]
+    if len(keys) != 1:
+        errs.append(f"{gid} extra_bonuses[{idx}]: give exactly one of peak, level, effect, flat, amplifier or modifiers")
+    return errs
 
 
 def errors(gems, specs):
@@ -143,6 +173,8 @@ def errors(gems, specs):
         keys = [k for k in ("peak", "level", "effect", "flat", "amplifier", "modifiers") if k in s]
         if len(keys) != 1:
             errs.append(f"{g['id']}: give exactly one of peak, level, effect, flat, amplifier or modifiers")
+        for idx, ex in enumerate(s.get("extra_bonuses", [])):
+            errs += _validate_extra(g["id"], g["kind"], s.get("class"), idx, ex)
     return errs
 
 

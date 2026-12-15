@@ -221,7 +221,7 @@ from its landings as ambient life and do no harm.
 - **Trophy:** a ringed horn (wall mount). Its rings are the Starwatch's calendar, readable on the Ledger's sky page.
 - **Relic** (`RELICS` in `gen_gun_forms.py`): **Rimshot**, a muzzle whose rounds throw the target back twice as far
   in low gravity. Flavour: "Make it fall farther."
-- **Gems and coins** as the act's band. Repeat kills drop Moonhorn and gems, and no second Lodestar.
+- **Gems and beads** as the act's band (15 to 30 topaz beads, named in her table). Repeat kills drop Moonhorn and gems, and no second Lodestar.
 
 ## Sound
 
