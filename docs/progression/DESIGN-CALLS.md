@@ -13863,6 +13863,20 @@ Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md
 - To overrule: the hats and drops are in `mods/terramity/FORK.md` § Gnomes and Gob and § The Trial Spire; the coins
   are the bosses' rows in the progression datapack.
 
+## Terramity port S6: the sniffers' calls (#3261, 2026-12-15; agent defaults, Ian may overrule)
+
+- **Act bands:** the Super Sniffer at Act 5 (beside the Trial Guardian: 550 health a phase, 30-36 a hit), the Ultra
+  Sniffer at Act 7 (900 a phase, 85-130 a hit). Optional side bosses, no tier core, never a gate (Ian, 2026-11-29).
+- **Beads, untuned:** the Super 10-16 topaz beads, the Ultra 6-10 sapphire beads, named in their tables in the
+  progression datapack; both join `#exile_commons:pays_own_beads` so the hook doesn't pay them twice.
+- **The Super's gem roll stays, as gold:** upstream rolled 3-4 times over six gems; five are cut, so their share rolls
+  nothing, and the pack's table gives gold for the diamond (Act 5 is before diamonds). The Ultra drops only beads.
+- **The Spirit Bomb carves one crater of 8 blocks where it lands** (if mobGriefing), not upstream's 15-block ball
+  every burst along its fall, and each burst hits a victim once for 30 (upstream: 4 to 12 times).
+- **The sniffer egg recipe is cut** (cut gems and daemonium); sniffers come from archaeology's eggs as in vanilla.
+- To overrule: the numbers are in `mods/terramity/FORK.md` § The sniffers (S6) and the two tables in
+  `datapacks/exile-progression/data/terramity/loot_table/entities/`.
+
 ## Chemistry weave: the last eight gaps (#3120, 2026-12-13; agent defaults, Ian may overrule)
 
 The Chart's rule is a source and consumers in two systems (`tools/progression/check_chemistry_weave.py`). Eight

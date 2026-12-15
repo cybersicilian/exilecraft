@@ -18,7 +18,9 @@
     "trial_guardian_spawn_egg",
     "dungeon_effigy_spawn_egg",
     "dungeon_sentry_spawn_egg",
-    "stygian_blood_bucket"
+    "stygian_blood_bucket",
+    "super_sniffer_spawn_egg",
+    "ultra_sniffer_spawn_egg"
   ],
   "entities": [
     "pink_fairy",
@@ -32,7 +34,13 @@
     "dungeon_effigy",
     "dungeon_sentry",
     "stygian_soul",
-    "soul_laser_projectile"
+    "soul_laser_projectile",
+    "super_sniffer",
+    "ultra_sniffer",
+    "sniffer_kamehameha",
+    "galick_gun",
+    "final_kamehameha",
+    "spirit_bomb"
   ],
   "sounds": [
     "fairyambient",
@@ -55,7 +63,26 @@
     "turret_start",
     "ting",
     "moondrill_cannon",
-    "moon_exploding"
+    "moon_exploding",
+    "super_sniffer_extreme_sniff",
+    "super_sniffer_beam_charge",
+    "super_sniffer_beam_fire",
+    "super_sniffer_warp",
+    "super_sniffer_random",
+    "super_sniffer_aura",
+    "super_sniffer_phase_transition",
+    "super_sniffer_spirit_bomb_start",
+    "super_sniffer_kill",
+    "super_sniffer_death",
+    "summon_ultra_sniffer",
+    "ultra_sniffer_teleport",
+    "ultra_sniffer_punch",
+    "ultra_sniffer_beam_charge",
+    "ultra_sniffer_extreme_sniff",
+    "bassy_thud",
+    "slash1",
+    "slash2",
+    "slash3"
   ],
   "files": [
     "geo/bluefairy.",
@@ -73,7 +100,8 @@
     "blockstates/stygian_blood.json",
     "models/block/stygian_blood.json",
     "textures/block/conductite_block.png",
-    "textures/item/moonstone_rock.png"
+    "textures/item/moonstone_rock.png",
+    "textures/entities/kamehameha.png"
   ],
   "lang": [
     "effect.terramity.trembling",
@@ -163,12 +191,13 @@
     "electric_shock_particle"
   ],
   "_doc_particles": "particles: particle ids whose particles/<id>.json and every sprite it lists are copied; registry/PortParticles must list the same.",
-  "_doc_owned": "owned: resource paths (prefix match) the port no longer writes or deletes, because another tool or a person keeps them: chest loot is rebuilt by tools/progression/structure_loot.py, and redrawn sprites follow docs/sprite-style.md.",
+  "_doc_owned": "owned: resource paths (prefix match) the port no longer writes or deletes, because another tool or a person keeps them: chest loot is rebuilt by tools/progression/structure_loot.py, and redrawn sprites follow docs/sprite-style.md; the fairy fountain's biome tag was narrowed by hand (#3406).",
   "owned": [
     "data/terramity/loot_table/chests/",
     "data/terramity/loot_table/blocks/trial_spire_chest_loot.json",
     "assets/terramity/textures/item/grateitem.png",
-    "assets/terramity/textures/item/fairy_dust.png"
+    "assets/terramity/textures/item/fairy_dust.png",
+    "data/terramity/tags/worldgen/biome/has_structure/fairy_fountain_biomes.json"
   ],
   "mineable": [
     "battery",
@@ -180,5 +209,9 @@
   "fluids": [
     "stygian_blood"
   ],
-  "_doc_fluids": "fluids: fluid blocks (Java, block/StygianBlood) that structures may hold; their blockstate and model come through files."
+  "_doc_fluids": "fluids: fluid blocks (Java, block/StygianBlood) that structures may hold; their blockstate and model come through files.",
+  "_doc_skip": "skip: asset paths (prefix match, under assets/terramity/) an entity id would otherwise pull in but nothing uses: the cut Galick Gun weapon's beam texture.",
+  "skip": [
+    "textures/entities/galick_gun_beam"
+  ]
 }

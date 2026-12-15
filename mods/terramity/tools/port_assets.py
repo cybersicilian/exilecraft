@@ -124,7 +124,7 @@ def copy_model(jar, w, path, seen):
         copy_model(jar, w, ref, seen)
 
 
-def port_assets(jar, w, blocks, items, entities):
+def port_assets(jar, w, blocks, items, entities, skip=()):
     seen = set()
     for bid in blocks:
         bs = f'assets/{NS}/blockstates/{bid}.json'
@@ -137,11 +137,14 @@ def port_assets(jar, w, blocks, items, entities):
     for iid in blocks + items:
         copy_model(jar, w, f'item/{iid}', seen)
     for eid in entities:
+        # The entity's own files only: gob.geo.json and gob_2.png, not super_sniffers_pelt.png for super_sniffer.
         for kind in ('geo', 'animations'):
-            for n in jar.glob(f'assets/{NS}/{kind}/{eid}'):
+            for n in jar.glob(f'assets/{NS}/{kind}/{eid}.'):
                 w.bytes(n, jar.read(n))
         for n in jar.glob(f'assets/{NS}/textures/entities/{eid}'):
-            w.bytes(n, jar.read(n))
+            rest = n.rsplit('/', 1)[1][len(eid):]
+            if rest[:1] in ('.', '_') and not any(n.startswith(f'assets/{NS}/{s}') for s in skip):
+                w.bytes(n, jar.read(n))
 
 
 def port_lang(jar, w, blocks, items, entities, extra_keys):
@@ -272,7 +275,7 @@ def main():
     owned = tuple(keep.get('owned', []))
     clean_previous(owned)
     w = Writer(owned)
-    port_assets(jar, w, blocks, items, entities)
+    port_assets(jar, w, blocks, items, entities, keep.get('skip', []))
     subtitles = [f'subtitles.{x}' for x in keep.get('sounds', [])]
     port_lang(jar, w, blocks, items, entities, keep.get('lang', []) + subtitles)
     port_recipes(jar, w, blocks + items)

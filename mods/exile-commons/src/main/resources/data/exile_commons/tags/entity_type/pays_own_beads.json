@@ -306,7 +306,15 @@
       "required": false
     },
     {
+      "id": "terramity:super_sniffer",
+      "required": false
+    },
+    {
       "id": "terramity:trial_guardian",
+      "required": false
+    },
+    {
+      "id": "terramity:ultra_sniffer",
       "required": false
     },
     {
