@@ -526,3 +526,92 @@ into its working copy; then rerun legends, tinkers and frontier (the Mossback St
 - `atownraisesaconvertedbuildingonunevengroundwithitspointswired`: the building is still going up
 - `acapturedroomisstampedandraisedalike`: the copy is still going up
 - `atownshortabedroomraisesahouseinitsquarterandanewcomermovesin`: the raised house should give the room ledger a free bedroom on its lot
+
+## Reruns, pass 4: the wave built to Ian's answers (2026-12-14 night, main 702f7ec15)
+
+Merged origin/main through 4e7eb63a0. One build of every mod needed four compile fixes, landed: TownShop's lambda takes
+a copy of the markup (78d1b8035); wardens use `canDrownInFluidType` since `canBreatheUnderwater` is final (702f7ec15);
+Tinkers registers MetalTraits' modifiers on the mod bus in its constructor (e9e84cfe0); RoomCatalogTest counts 59 rooms
+with the Quay House (dfcf80106). exile-rules: 2451 tests, 0 failed. Rust (libs/annal): all pass. Commons and Legends
+unit tests pass.
+
+| mod | ran | passed | failed | before | new failures |
+|---|---|---|---|---|---|
+| exile-core | 945 | 939 | 6 | 5 | `warmspringwarmsthesnowbesideit` |
+| exile-commons | 84 | 76 | 8 | 10 | `acellsbedgivesashivanditslockgivesanescapeartistatdawn`, `aguardstopsawantedplayer` |
+| exile-frontier | 410 | 390 | 20 | 24 | `globfiregoesoutafterareload`, `jetlandswheretheplayerstood`, `watchlampcountstartsoverwhenstruckorblind` |
+| exile-legends | 127 | 114 | 13 | 14 | `aposterisheldaskedaboutanditsleaderbroughtinalive` |
+| exile-tinkers | 226 | 215 | 11 | 10 | `anentangledtoolsendsitsdropstoitscontainer` |
+
+### exile-core
+
+- `warmspringwarmsthesnowbesideit`: chunk [178374, -104046] is still loading
+- `abuiltshellopensaroomwithitsports`: four cobblestone put in at item_in should reach the room: 4 refused, 0 in the room's chest
+- `coffinrestwantsadarkbedbyday`: the roof's shadow reaches the bed
+- `logginghusbandryandfarmingwavethreeperks`: Wheat beside carrots should count as companion planting
+- `everyloadednodeshowsinthetree`: Nodes loaded with no display (is the icon an item?): [exile_core:spellcraft/blood_cauldron]
+- `shiftclickwearsanaccessory`: the accessory is worn in the column
+
+### exile-commons
+
+- `takingfromtownstockpileyardwithwitnessreportstheftandmarksitem`: could not rope a town yard
+- `takingfromownstockpileisnothing`: could not rope player's stockpile
+- `aforgedpaperisshownatthestop`: a paper made out to this town was not offered
+- `leadingatownscowoffitsgroundisrustling`: a cow leashed in town is the town's; one leashed out of town is the player's
+- `goodsatownisshortofbuymoreacrossthecounter`: Grain should buy more where the town has none: 32c short, 32c with plenty
+- `aguardstopsawantedplayer`: the guard has not stopped the wanted player
+- `acellsbedgivesashivanditslockgivesanescapeartistatdawn`: at the first dawn the lock gives
+- `onlysettlersandvillagesfoundtowns`: a lone villager should keep its post (home there, no bedroom in town)
+
+### exile-frontier
+
+- `weaponsstopattheline`: a killing blow left him: 4850.0, not 3637.5
+- `afallatthelineendsthephase`: a Fall at the line left him in phase 1
+- `abayfallsafteritslastkey`: half a key's health: crack 0
+- `cogbouncestothewall`: it bounced 1 times
+- `jetlandswheretheplayerstood`: the Regent has not landed
+- `withnobodyintheroomhegoeshomeandheals`: with nobody in the room for 200 ticks he is home
+- `hobbleholdsitsstride`: counted still 12 ticks into its hobble (latch 13 ticks, longest wait 11)
+- `bothfeetsbayisafall`: both feet's bay fell and he is KNEEL
+- `onefootsbaybringshimlow`: one foot's bay fell and he is KNEEL
+- `thekilnburnsabayskeysuntilitsfiresarebeatenout`: no fire at BlockPos{x=7753731, y=-59, z=3555262}
+- `thetollinghammerheadgoestomeleefighters`: every fighter still takes the material
+- `airleechdrinksuntilstruck`: it hummed 14 ticks before latching
+- `everyactnodeshowsinthetree`: Nodes loaded with no display (is the icon an item?): [exile_frontier:tolling_ring/casting]
+- `anoctavepartlyreturnedleavesbellsthatsolo`: the five bells whose beams came home burst, 0 did
+- `anoctavewhollyreturnedstunstheheart`: all eight bells burst, 0 did
+- `crankwakesitfromthemound`: the mound was never heaped
+- `globfiregoesoutafterareload`: the Regent has not ticked
+- `watchlampcountstartsoverwhenstruckorblind`: its last count ran 0 ticks
+- `lastloosebellfallingstartsthefalter`: the last loose bell fell and it did not falter
+- `eachbosspaysitsmodifieronlyindissonant`: tolling_ring: its first Dissonant kill did not pay one crystal
+
+### exile-legends
+
+- `aburnttownreadsasitsdelve`: an ancient ruin's lights are out
+- `acryptsdeadriseandthelastgiveskeys`: the strongbox stands in the deepest risen room
+- `afallentownsrecordisrewritten`: after its spell it may be settled again
+- `bothroadsendwiththeirdeeds`: rest road completes
+- `goodsinariddenchestboatpayasloosegoodsdo`: the traveller rides the boat
+- `ashortpurseleavestheboomdown`: unpaid, the boom stays down: pay or go round
+- `arunningmachineisloud`: a loudest invasion first marches on the running machine
+- `aposterisheldaskedaboutanditsleaderbroughtinalive`: alive should pay 1200, paid 1362
+- `aladentravellerpaystheshareandtheboomlifts`: a tolled boom stands down
+- `athiefpassesaboundchestby`: the thief should rob the chest
+- `aleadercarriesitsbarandgivesgraceafterabighit`: a player in grace takes no hit from the leader
+- `aleaderpulledpastitsleashwalkshomeandheals`: walking home, it heals
+- `rosterloadsandlivinglairspawnsnamedbeastwithhistory`: on-screen beast raid should spawn the raiding beast
+
+### exile-tinkers
+
+- `anunhushedkillisheard`: the sensor hears the kill (phase inactive, last frequency 0, death cry frequency 15, in #vibrations true, cancelled on the bus false, chunks ticking true)
+- `anentangledtoolsendsitsdropstoitscontainer`: Expected stacks sent whole to be 2, but was 1
+- `mountwardshieldsmountandrider`: the wearer mounts (a mount event is cancelled: false, the horse is alive: true, in the level: true)
+- `ragingarmorhitsharderwhenhurt`: the blow took 4.375, expected 4.25 (unplated 4.0, factor 1.0625 at 10.0 of 20.0)
+- `starforgeliftsonetrophymodifierandrefusessecond`: plain vise does not accept cross-archetype trophy; taken by StationWork, station recipes [tconstruct:tools/modifiers/ability/throwing (input 0), tcons
+- `theviserepairsmodifiesswapsandnames`: the pickaxe is named
+- `twojobsshowasrowsandoneheadtakesthehandsheatsandblows`: the first head is not made yet
+- `rawcoppermeltsandcastsapickhead`: Melted 0 mB of null [crucible in the world true, removed false, charge 2 minecraft:raw_copper, melt share 0.0, under it Block{minecraft:campfire}[burn=0,facing=
+- `aknifefromtheslotflies`: a thrown knife is in the air (thrower at (5650323.5, -59.0, 2025262.5) in minecraft:overworld, thrown tools in the level [])
+- `agelcutslimedoesnotsplit`: no little slimes, found [minecraft:slime size 2 (the one killed) at BlockPos{x=5650282, y=-58, z=2025291} lived 40]; the killed one: health 1.0, removed false, 
+- `ahushedkillsendsnovibration`: the sensor still hears other deaths (phase inactive, last frequency 0, death cry frequency 15, in #vibrations true, cancelled on the bus false, chunks ticking t
