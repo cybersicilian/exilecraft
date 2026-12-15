@@ -42,7 +42,7 @@ mod('manifold')           // Manifold, the factory simulation engine (Satiscraft
 mod('satiscraftory')      // Satiscraftory, factory content on Manifold (GPLv3), ported to 1.21.1 (#1141)
 mod('hbm-ntm')            // HBM's Nuclear Tech (LGPL-3.0-only), ported to 1.21.1 and trimmed: the fuel cycle first (#2492, #2523)
 mod('exile-earlywindow')  // the startup window: animated logo and bars while NeoForge loads; a service jar, not a mod (#2869)
-mod('exile-writer')       // the writer's Claude adapter and the anthropic-java SDK; host-only, so players don't carry it (#3465)
+mod('exile-writer')       // installs the writer's Claude adapter (java.net.http, no SDK); host-only, so only the world's host calls the API (#3465)
 
 // The pack's pure game rules, plain Java with JUnit (`./gradlew :exile-rules:test`). Exile Core compiles these sources
 // into its own jar; Legends and Wilderness test against them.

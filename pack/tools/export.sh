@@ -4,7 +4,7 @@
 # packwiz's own export carries only the pinned third-party mods, configs and shader zip. This adds what the manifest
 # can't pin, as overrides/mods/*.jar:
 #   - our mods: every mods/<mod>/dist/<modid>.jar from `./gradlew buildMods`, except Exile Lens (dev only); the
-#     host-only ones (Exile Writer and its ~60 MB SDK, #3465) go in server-overrides/mods, so a launcher's player
+#     host-only ones (Exile Writer, which turns the writer on, #3465) go in server-overrides/mods, so a launcher's player
 #     install skips them and a dedicated server gets them (an e4mc host adds them: install-instance.sh EXILE_HOST=1);
 #   - the Tide fork (mods/tide, FORK.md): it is never published, so it has no URL to pin.
 # The Oritech fork is not shipped yet: the pack pins upstream Oritech (pack/mods/oritech.pw.toml).

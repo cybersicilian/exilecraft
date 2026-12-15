@@ -79,7 +79,7 @@ class ArtifactsTest(unittest.TestCase):
             ARTIFACTS["stage"](self.root, self.root, "none", True)
 
     def test_host_only_jars_split_from_shared(self):
-        # Exile Writer (the anthropic-java SDK, #3465) ships to the world's host only.
+        # Exile Writer (it installs the writer's Claude adapter, #3465) ships to the world's host only.
         (self.root / "settings.gradle").write_text(
             "mod('exile-core')\nmod('exile-writer')    // host-only\nmod('exile-lens')\n")
         writer = self.root / "mods/exile-writer"

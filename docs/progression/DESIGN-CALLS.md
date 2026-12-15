@@ -16862,10 +16862,10 @@ building them (agent's choices, Ian may overrule):
   so the template stands.
 - **Host-only is unchanged** (Ian, 2026-12-13, #3465). The adapter's code is in exile-rules (so it is tested like
   `JevJudge`), but only Exile Writer, the host-only jar, installs it.
-- **Agent default, Ian may overrule: the SDK was not taken out in the same change.** `exile_writer.jar` still carries
-  `anthropic-java` (about 60 MB) and the unused `ClaudeWriter`. Ian's "no new dependency" means both go; that is a
-  follow-up, with one question that is his: once the SDK is gone the jar is a few kilobytes, so does host-only stay a
-  separate jar or become a setting in `[ai]`?
+- **The SDK is out** (2026-12-15; the same call covers it): `ClaudeWriter` and the `anthropic-java` dependency
+  (Maven Central, `implementation`, `jarJar`, `additionalRuntimeClasspath`) are removed from `mods/exile-writer`, so
+  `exile_writer.jar` drops about 60 MB to a few kilobytes. It stays the host-only jar (#3465); it is not turned into
+  a setting.
 - **Agent default: no server-side refusal fallback.** A refusal is an empty answer and the template shows, as the
   design says (off is a mode); the API's beta `fallbacks` parameter, which would retry a declined piece on another
   model, is not sent, since `writer_model` is free text and a model that turns the parameter down would fail every

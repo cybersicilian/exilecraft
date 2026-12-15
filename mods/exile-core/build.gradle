@@ -155,8 +155,8 @@ tasks.register('sodiumFrapi', Copy) {
 }
 
 dependencies {
-    // The writer's Claude adapter and the anthropic-java SDK are not in this jar: they ship in Exile Writer
-    // (mods/exile-writer), host-only, so player installs don't carry its ~60 MB (#3465; Ian, 2026-12-13).
+    // The writer's Claude adapter (exile-rules' ClaudeHttpWriter, on the JDK's HTTP client; no SDK, #1656) is in this
+    // jar but is installed only by Exile Writer (mods/exile-writer), the host-only jar (#3465; Ian, 2026-12-13).
 
     // Incubation 5.0.2 (project A4Xrv60A) and Blueprint 8.2.0 (VsM5EDoI), as pinned: every bird nests (#599,
     // compat/incubation). In the dev run only with -PwithIncubation (runs BirdNestGameTest).

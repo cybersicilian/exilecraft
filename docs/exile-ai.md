@@ -669,10 +669,9 @@ template. The .mrpack carries it in `server-overrides` (dedicated servers), and 
 it with `EXILE_HOST=1 pack/tools/install-instance.sh`; every other player's install leaves it out. It adds no
 registries or network channels, so clients without it join a host that has it.
 
-**Owed after the transport call:** `exile_writer.jar` still carries the `anthropic-java` 3.21.0 SDK jar-in-jar (about
-60 MB) and the earlier `ClaudeWriter` on it, neither used any more. Removing both (the class, and the `mavenCentral`,
-`implementation`, `jarJar` and `additionalRuntimeClasspath` lines of `mods/exile-writer/build.gradle`) leaves a jar of
-a few kilobytes whose only job is the host-only switch. Whether that switch stays a jar or becomes a setting is Ian's.
+**The SDK is gone** (2026-12-15, the same call): `exile_writer.jar` no longer carries `anthropic-java` (about 60 MB,
+jar-in-jar) or the earlier `ClaudeWriter` on it, and its build asks Maven Central for nothing. The jar is a few
+kilobytes and stays the host-only switch.
 
 **The world bible (built, [#3464](https://github.com/cybersicilian/exilecraft/issues/3464); not compiled in the mods
 or booted).** `ai/WorldBible` (rules) renders a world's standing facts from its ledger: a header saying it is

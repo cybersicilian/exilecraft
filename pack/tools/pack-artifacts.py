@@ -20,7 +20,7 @@ TIDE_DEFAULT = "1.21.1-fabric"
 OWNED = ".exile-ours"
 JAR_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.+-]*\.jar")
 # Jars only the machine that runs the world needs (a dedicated server, or the player who hosts over e4mc). Exile
-# Writer carries the anthropic-java SDK (~60 MB) for the writer, which only the server calls (#3465).
+# Writer installs the writer's Claude adapter, which only the machine that runs the world may call (#3465).
 HOST_ONLY = frozenset({"exile-writer"})
 JAR_SETS = ("all", "shared", "host")
 

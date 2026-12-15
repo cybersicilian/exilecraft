@@ -17,9 +17,7 @@ import org.slf4j.LoggerFactory;
  * header. Exile Core still decides whether the writer is on at each server start ({@code [ai]} in
  * {@code exile_core-server.toml} and {@code ANTHROPIC_API_KEY} in the environment, docs/exile-ai.md § Cost and
  * budgets); without this jar every written piece is its template.
- *
- * <p>{@link ClaudeWriter}, the earlier adapter on the {@code anthropic-java} SDK, is no longer installed; it and the
- * SDK this jar still carries wait for their removal (docs/exile-ai.md § Cost and budgets).
+ * The jar carries no library: the earlier adapter on the {@code anthropic-java} SDK and the SDK itself are gone.
  */
 @Mod(ExileWriter.MOD_ID)
 public final class ExileWriter {
