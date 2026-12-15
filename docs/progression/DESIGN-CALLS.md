@@ -17402,3 +17402,15 @@ rebuilt. Its verb: **widen** (a zone takes one more implant before the chair is 
 adds no socket, and its two accessory-pool slots (#2968) are what it gives. Only the socket count moves; tier gating,
 the energy core, one implant per family and neural load stay CelesTech's. The mirror stays a reader of CelesTech's
 implants; their surgery (fitting and taking out) stays at CelesTech's chair and table. See docs/implants.md.
+
+## Act 0 and Act 10 mob floors, recorded (#3468, 2026-12-15)
+
+- **Act 0: floor 24, met with 25.** Ian's ruling of 2026-12-15 ("I do like lowering the cap down to 24 as well";
+  § "Mob rosters, wave 2"), in `census-targets.json` `hostile_presence_floor_by_act`. Options 1 (about 24 more forms)
+  and 3 (move wide-habitat vanilla mobs into the Wake) are not taken: the Landfall fauna and the two small own families
+  fill it, and coarse habitats stay as they are.
+- **Act 10: floor stays 40, its 18 short held.** Ian's calls of 2026-12-14 keep the Act 9-10 roster cap (§ "Act 9-10
+  roster cap") until #2660's models exist, so no Reach family is designed to close the gap now. The new
+  `hostile_presence_held_by_act` in `census-targets.json` records that, and the census marks Act 10's Short "held"
+  with the reason, apart from a gap to design for. When #2660 lands, drop the entry: the census shows the 18 as open
+  again, and the next Reach families fill them.
