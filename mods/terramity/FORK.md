@@ -25,7 +25,7 @@ git. Mod and registry ids stay `terramity:*`, so the structure files keep workin
 | Fairies (pink, blue, green) and the Fairy Fountain; fairy dust and fairystone | Ported (`entity/FairyEntity`, one class for three colours). Ours: glow berries fed by hand keep a fairy a day; it follows its keeper and lights where it hovers (pink brightest), and Exile Core's `critters/FairySenses` gives the blue one's ore glint and the green one's hidden-creature shimmer (#1176) | S3 |
 | Gnomes, Royal Gnome, Gob, Court of Gnomes and the gnome statue | Ported, unbooted (`entity/GnomeEntity`, `entity/boss/GobEntity`, `GobSummon`); the shared boss base (`entity/boss/PortBoss`, `Shockwave`, `util/Delayed`, `MobAnims`, `PortParticles`, `PortEffects`) serves S5-S7 | S4 |
 | Trial Spire, spire keys, padlock and keyhole, Trial Guardian, the dungeon effigy and sentry, stygian souls, spikes and battery, stygian blood and bud | Ported, unbooted (`entity/spire/*`, `block/SpireBlocks`, `block/StygianBlood`); the Guardian's hand is cut | S5 |
-| Super Sniffer and Ultra Sniffer, with their beams and the spirit bomb | Ported, compiled, unbooted (`entity/sniffer/*`, `client/SnifferRenderers`); lightning on a vanilla sniffer calls the Super, lightning on a dying phase-2 Super calls the Ultra | S6 |
+| Super Sniffer and Ultra Sniffer, with their beams and the spirit bomb | Ported; the fights pass a server GameTest (`entity/sniffer/SnifferGameTest`, 26 tests: summons, ascent, every move of both tables, beams, bomb, phase changes, deaths, despawn); the client look (clips, beam models, particles) is unplayed, #3545 (`entity/sniffer/*`, `client/SnifferRenderers`); lightning on a vanilla sniffer calls the Super, lightning on a dying phase-2 Super calls the Ultra | S6 |
 | Chthonic dungeon and cathedral, its mobs (Conjurling, Gatmancer, Thunker, cave gnome), stygian blood and bud, the slot machine | To port | S7 |
 | Sword shrine (embedded sword) | To port | S7 |
 
@@ -80,7 +80,11 @@ has its own).
   it alone. It is a block's table, so `tools/progression/structure_loot.py` does not read it: the pack's
   datapack overrides it by hand (`datapacks/exile-progression/data/terramity/loot_table/blocks/`, #3264) with gold
   for its diamonds (Act 6) and a chest's coins by worth.
-- **The sniffers (S6).** Every move, number and timeline of specs/sniffers.md on the S4 base (`PortBoss`,
+- **The sniffers (S6).** Checked on a server by `entity/sniffer/SnifferGameTest` (`./gradlew
+  :terramity:runGameTestServer`): each move is forced through the package-private `pick(n, target, distance)` on a
+  1024-health husk, the boss's melee and knockback zeroed so only the move hurts it. Each scenario is its own batch and
+  force-loads the chunks around its arena: a GameTest ticks only its template's chunk, so a dashing boss or a beam
+  across a chunk border would freeze. Every move, number and timeline of specs/sniffers.md on the S4 base (`PortBoss`,
   `Shockwave`, `SlowTurnMoveControl`, `Delayed`), through `entity/sniffer/SnifferBoss`. Real lightning (a storm, a
   Channeling trident) on a vanilla sniffer calls the Super Sniffer; killing it in phase 1 starts its transformation;
   real lightning on a phase-2 Super at a tenth of its health or less calls the Ultra Sniffer. Both shrink back to a
