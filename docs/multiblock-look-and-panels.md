@@ -15,7 +15,8 @@ Measured in `mods/` on 2026-12-06:
   built from vanilla textures (`bricks`, `iron_block`, `brown_wool`, `magma`, `dark_oak_planks`). The kiln (1³ to 5³),
   the bloomery (3 to 8), the greenhouse and the curing chamber draw their frame blocks back where they stood
   (`FormedMasterRenderer`'s fallback). Twenty-four formed machines are planned (docs/multiblocks.md), and as it stands each
-  would look like the pile of blocks it was built from.
+  would look like the pile of blocks it was built from. (Since 2026-12-15 all of these have models, and the forge, kiln,
+  bloomery, greenhouse and curing chamber are sculpted: § "The pipeline as built".)
 - **No machine has a screen.** docs/multiblocks.md § Rules held says a formed machine is used "with no sneak modes and
   no screen". Exile's mods have 19 screens, none of them a machine's. You can't see a machine's buffers, rate, upgrades,
   recipe or why it stopped except through the cue kit's brief tells (docs/diegetic-tells.md).
