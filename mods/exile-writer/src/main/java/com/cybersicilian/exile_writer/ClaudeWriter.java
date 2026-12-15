@@ -23,7 +23,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 /**
- * The writer on Claude (docs/exile-ai.md § Cost and budgets, #1656): one Messages call a piece through the official
+ * <b>Not installed any more</b> (Ian, 2026-12-14, #1656: plain {@code java.net.http} with no new dependency, not the
+ * SDK jar): {@link ExileWriter} installs exile-rules' {@code ClaudeHttpWriter} instead, which sends the same request.
+ * This class and the SDK dependency in {@code build.gradle} are kept only until they are removed together.
+ *
+ * <p>The writer on Claude (docs/exile-ai.md § Cost and budgets, #1656): one Messages call a piece through the official
  * {@code anthropic-java} SDK, carried jar-in-jar in Exile Writer, the host-only jar (#3465), so players' installs don't
  * carry it. {@link ExileWriter} hands it to Exile Core's {@code AiSetup} as the writer adapter. The house rules ({@link WriterPrompt#RULES}) open every request's
  * system prompt, then the world's bible ({@code WorldBible}, #3464) when the world has one, with the cache breakpoint

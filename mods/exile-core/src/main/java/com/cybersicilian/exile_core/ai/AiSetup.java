@@ -31,9 +31,10 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * is never in config, logs, the pack or the repo.
  *
  * <p>The claim judge is Jev ({@link JevClaims} over {@code ExileServices.judge()}, read on every call), unless
- * {@link #installJudge} puts another in. Exile Core carries no writer of its own: the live one, Claude on the official
- * {@code anthropic-java} SDK, is in Exile Writer ({@code exile_writer}), a host-only jar that installs itself here
- * through {@link #installWriter} as it loads (#3465), so players' installs don't carry the SDK. Without that jar the
+ * {@link #installJudge} puts another in. Exile Core installs no writer of its own: the live one, Claude over the JDK's
+ * HTTP client (exile-rules' {@code ClaudeHttpWriter}; Ian, 2026-12-14: plain {@code java.net.http}, no new
+ * dependency), is installed here through {@link #installWriter} by Exile Writer ({@code exile_writer}), a host-only
+ * jar, as it loads (#3465), so only the machine that runs the world calls the API. Without that jar the
  * writer is off and every text is its template. With a writer and no Jev key no piece passes the second pass, so every
  * text is still its template. The writer's client is closed when the server stops.
  *

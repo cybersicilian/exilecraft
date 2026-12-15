@@ -16846,3 +16846,30 @@ building them (agent's choices, Ian may overrule):
   `c:hidden_from_recipe_viewers`, and `hide` in `ledger/gear.csv`.
 - **To change a drawing**: edit its 16 rows in `tree_icons.py` and run it. Another formed machine with no item gets
   a tree icon the same way: a row there, a line in `TreeIcons`, a name in the lang file and the hide tag.
+
+## The writer calls Claude over java.net.http, no SDK; Skald's Recovery default stands (#1656, #1722; Ian's calls of 2026-12-14)
+
+- **#1656, the Claude adapter's transport: plain `java.net.http` with no new dependency, not the SDK jar** (Ian,
+  2026-12-14). This overrules the agent default of 2026-12-13 ("the official Java SDK jar-in-jar", § "The writer
+  service" above: "The Claude adapter is `ai/ClaudeWriter`, on `anthropic-java` 3.21.0"). Built: `ai/ClaudeWire`
+  (exile-rules) writes the Messages API request and reads the reply with the rules library's own `Json`;
+  `ai/ClaudeHttpWriter` sends it with the JDK's HTTP client. Same request as before (rules and bible as cached system
+  blocks, adaptive thinking, `writer_effort`, a JSON schema for the answer); the key is read from
+  `ANTHROPIC_API_KEY` at each call, goes only into the `x-api-key` header, and is never logged; redirects are not
+  followed; `timeout_ms` bounds the whole call with at most two retries inside it; every failure is an empty answer,
+  so the template stands.
+- **Host-only is unchanged** (Ian, 2026-12-13, #3465). The adapter's code is in exile-rules (so it is tested like
+  `JevJudge`), but only Exile Writer, the host-only jar, installs it.
+- **Agent default, Ian may overrule: the SDK was not taken out in the same change.** `exile_writer.jar` still carries
+  `anthropic-java` (about 60 MB) and the unused `ClaudeWriter`. Ian's "no new dependency" means both go; that is a
+  follow-up, with one question that is his: once the SDK is gone the jar is a few kilobytes, so does host-only stay a
+  separate jar or become a setting in `[ai]`?
+- **Agent default: no server-side refusal fallback.** A refusal is an empty answer and the template shows, as the
+  design says (off is a mode); the API's beta `fallbacks` parameter, which would retry a declined piece on another
+  model, is not sent, since `writer_model` is free text and a model that turns the parameter down would fail every
+  call.
+- **#1656, the 40 calls a day:** left as it is until a live run shows the quality (Ian kept the default).
+- **#1722, Recovery questlines are told from the Skald script by default, with the Java fallback** (Ian kept the
+  default). Checked in the code: `SkaldPlay` turns it off only for `-Dexile.skald.recovery=false`. Nothing changed.
+- 26 JUnit tests (`ClaudeWireTest`, `ClaudeHttpWriterTest`) pass under plain `javac` and the JUnit console, the
+  second against a stub of the API on localhost. Not built with Gradle, the mods not compiled, no live call.

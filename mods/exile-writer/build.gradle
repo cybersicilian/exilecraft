@@ -1,4 +1,7 @@
-// Exile Writer (#3465): the writer's Claude adapter and the anthropic-java SDK, jar-in-jar. Host-only: export.sh puts
+// Exile Writer (#3465): the host-only jar that installs the writer's Claude adapter. Since Ian's call of 2026-12-14
+// (#1656: plain java.net.http, no new dependency) the adapter it installs is exile-rules' ClaudeHttpWriter, compiled
+// into Exile Core, and needs nothing below; the anthropic-java SDK (jar-in-jar) and ClaudeWriter are unused and are
+// to be removed together. Host-only: export.sh puts
 // dist/exile_writer.jar in the .mrpack's server-overrides, and install-instance.sh adds it to a player's instance only
 // with EXILE_HOST=1 (the player who hosts over e4mc). Exile Core works without it, with template text.
 plugins {
