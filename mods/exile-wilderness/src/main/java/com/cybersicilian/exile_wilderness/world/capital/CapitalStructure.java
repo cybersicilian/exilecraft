@@ -28,9 +28,10 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 /**
  * A faction capital: one walled city per style ({@code "capital": "settler"}), placed like a landmark by ring
  * (exile_wilderness:landmark placement). The start looks for dry, fairly level ground round its chunk: a few candidate
- * centres, each sampled across the city's whole footprint, the flattest dry one wins and the city is levelled to its
- * median ground. The city is cut into one piece per chunk ({@link CapitalPiece}), each replanning the same city from
- * the style and seed and laying its own share.
+ * centres, each sampled across the city's whole footprint, the flattest dry one wins (the least wet and uneven one when
+ * none is dry and level, #3449: the capital's one spot is never refused) and the city is levelled to its median
+ * ground. The city is cut into one piece per chunk ({@link CapitalPiece}), each replanning the same city from the style
+ * and seed and laying its own share.
  *
  * <p>In a world with a history, the structure set's {@code "seat"} stands the city on its people's seat (HistorySeats,
  * #1685), and a city on a seat bears the seat's name in its title ("Ashford, Seat of the Crown" with the ledger's name
@@ -80,7 +81,6 @@ public final class CapitalStructure extends Structure {
         }
         int reach = style.radius() + SKIRT;
         SiteSearch.Site best = SiteSurveys.capital(ctx,reach,() -> choose(ctx,reach));
-        if (best==null) return Optional.empty();
         int baseY = Math.max(best.surface()+1,ctx.chunkGenerator().getSeaLevel()+2);
         BlockPos origin = new BlockPos(best.x(),baseY,best.z());
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L ^ capital.hashCode();
@@ -127,21 +127,37 @@ public final class CapitalStructure extends Structure {
         return out;
     }
 
+    /**
+     * The flattest dry candidate; when none is dry and level enough, the least bad one (#3449). A capital has one
+     * guaranteed spot inside the border, so refusing it would leave the world without that city; the city levels to
+     * the median ground and eases back over its skirt, which a rough site only makes steeper.
+     */
     private static SiteSearch.Site choose(GenerationContext ctx, int reach) {
         Site best = null;
+        Site fallback = null;
         var chunk=ctx.chunkPos();
         for (int[] o : OFFSETS) {
             Site s = survey(ctx,chunk.getMiddleBlockX()+o[0],chunk.getMiddleBlockZ()+o[1],reach);
-            if (s!=null && (best==null || s.spread<best.spread)) best = s;
+            if (s.fits() && (best==null || s.spread<best.spread)) best = s;
+            if (fallback==null || s.badness()<fallback.badness()) fallback = s;
             if (best!=null && best.spread==0) break;
         }
-        return best==null ? null : new SiteSearch.Site(best.x,best.median,best.z);
+        Site site = best!=null ? best : fallback;
+        return new SiteSearch.Site(site.x,site.median,site.z);
     }
 
-    private record Site(int x, int z, int median, int spread) {
+    private record Site(int x, int z, int median, int spread, int wet, int samples) {
+        boolean fits() {
+            return wet <= Math.ceil(samples * MAX_WET) && spread <= MAX_SPREAD;
+        }
+
+        /** Spread in blocks, with every 1% of wet footprint counted as a block of spread. */
+        double badness() {
+            return spread + 100.0 * wet / samples;
+        }
     }
 
-    /** The ground under a candidate centre's footprint, or null when too much of it is water or it is too uneven. */
+    /** The ground under a candidate centre's footprint: its median floor, p10-p90 spread and wet share. */
     private static Site survey(GenerationContext ctx, int x, int z, int reach) {
         ChunkGenerator gen = ctx.chunkGenerator();
         LevelHeightAccessor height = ctx.heightAccessor();
@@ -150,20 +166,19 @@ public final class CapitalStructure extends Structure {
         int[] floors = new int[n];
         int count = 0;
         int wet = 0;
-        int allowed = (int) Math.ceil(n * MAX_WET);
         for (int dx = -reach; dx <= reach; dx += STEP) {
             for (int dz = -reach; dz <= reach; dz += STEP) {
                 int floor = gen.getFirstOccupiedHeight(x + dx, z + dz, Heightmap.Types.OCEAN_FLOOR_WG, height, noise);
                 int surface = gen.getFirstOccupiedHeight(x + dx, z + dz, Heightmap.Types.WORLD_SURFACE_WG, height, noise);
-                if (surface > floor && ++wet > allowed) {
-                    return null;
+                if (surface > floor) {
+                    wet++;
                 }
                 floors[count++] = floor;
             }
         }
         Arrays.sort(floors,0,count);
         int spread = floors[count * 9 / 10] - floors[count / 10];
-        return spread > MAX_SPREAD ? null : new Site(x, z, floors[count / 2], spread);
+        return new Site(x, z, floors[count / 2], spread, wet, count);
     }
 
     @Override
