@@ -7,7 +7,7 @@ Finds (chests, pots, digs, gifts and the like; Ian, 2026-12-01: "coins should no
 loot entry that names one coin (`exile_commons:garnet_bead` ... `diamond_bead`) with a count becomes an
 `exile_commons:coins` entry worth the same in copper (Exile Commons' CoinLoot), which pays the fewest coins for the
 amount it rolls. The amounts stay what each table paid; only the coin kinds come loose from the acts, so a hoard
-worth 10,000 copper holds a gold coin at any act and a late chest can pay in silver and copper.
+worth 10,000 garnets holds a sapphire bead at any act and a late chest can pay in topaz and garnets.
 
 An emerald, which is a gem and never money, becomes coins at 100 copper an emerald (900 a block) at every act, the
 rate merchants pay (Ian, 2026-12-01), except in a block's own drops.
@@ -49,9 +49,11 @@ ENTRY = "exile_commons:coins"
 # These four must exist and pay beads; the ledger adds every other boss of ours (boss_tables), which may pay none.
 BOSS_REWARDS = tuple("exile_frontier/loot_table/entities/" + n + ".json"
                      for n in ("warden", "the_wither", "ender_dragon", "keeper_reward"))
-# Fights the ledger does not list as a `boss` mob row but whose tables are a boss's reward: the three Echoes.
+# Fights the ledger does not list as a `boss` mob row but whose tables are a boss's reward: the three Echoes, and the
+# Foundry Keeper's vault, which holds each fighter's share of its reward (#1482).
 BOSS_EXTRA = tuple("exile_frontier/loot_table/entities/" + n + ".json"
-                   for n in ("remembered_fall", "broken_chord", "first_voice"))
+                   for n in ("remembered_fall", "broken_chord", "first_voice")) + (
+    "exile_frontier/loot_table/vaults/foundry_keeper.json",)
 LEDGER = "docs/progression/ledger/bosses.csv"
 # Who pays its own beads (the hook skips these, with #c:bosses): every ledger boss and the hunt's monsters.
 OWN_TAG = "mods/exile-commons/src/main/resources/data/exile_commons/tags/entity_type/pays_own_beads.json"
@@ -333,8 +335,8 @@ def rewrite(tbl, path, left=None, owners=None):
 
 
 def chest_pools(act):
-    """A structure chest's money by its place's act, by worth: copper always, a purse worth a silver or more from Act 2,
-    a gold coin's worth from 5, a diamond chip's at 8. The amounts grow with the place; the coins follow the amount."""
+    """A structure chest's money by its place's act, by worth: garnets always, a purse worth a topaz bead or more from
+    Act 2, a sapphire bead's worth from 5, a diamond bead's at 8. The amounts grow with the place; the coins follow the amount."""
     lo, hi = {0: (2, 6), 1: (4, 12), 2: (6, 20), 3: (10, 30), 4: (15, 40), 5: (20, 60), 6: (25, 70), 7: (30, 80),
               8: (40, 90)}[min(act, 8)]
 

@@ -428,12 +428,12 @@ The Archivist is freed on the first kill, so in-world refights wait on #114. The
 - **Trophy part:** *Keeper's tong jaws*, a Scorchsteel pickaxe or hammer head with the Keeper's look. One per world,
   to the top-damage player.
 - **Gems:** one rare Apotheosis gem per participant. Rare starts at level 20 and the band is 28-36.
-- **Beads:** 40-60 topaz beads per participant, named in the table as a fixed count, never a worth (Ian, 2026-12-13). This replaces the loot table's 3-6 gold ingots. Not built: `entities/foundry_keeper.json` and `vaults/foundry_keeper.json` pay no beads yet (#3487).
+- **Beads:** 40-60 topaz beads per participant, named in the table as a fixed count, never a worth (Ian, 2026-12-13). This replaces the loot table's 3-6 gold ingots. Built, not compiled (#3487): each player's roll of `vaults/foundry_keeper.json` pays 40-60 topaz beads where it paid the gold, first kill and repeat alike.
 - **Repeat** (Recurrence or a #114 refight): Scorchsteel and beads only, with the Crucible once per player who lacks
   one.
 - **Vault** (#1482): the per-player share stands in a vanilla vault set where its shell split (`boss/BossVault`).
   The Keeper drops one Cast Key per fighter; each player turns one in for one roll of
-  `loot_table/vaults/foundry_keeper` (today 8-14 scorchsteel and 3-6 gold, which the topaz beads replace when they land). Each
+  `loot_table/vaults/foundry_keeper` (8-14 scorchsteel and 40-60 topaz beads). Each
   fall sets a fresh vault, so a refight's vault opens again for everyone.
 
 ## Sound

@@ -17120,3 +17120,25 @@ one. Built 2026-12-15, not compiled.
 5. **Masked means no report and no lost regard** (default stands, as built).
 6. **An empty town is lawless** (the first GameTest run's call; default stands, as coded): `Law.charter` gives a town
    with no residents the lawless charter. `LawGameTest.anEmptyTownIsLawless` now holds it.
+
+## The last boss tables name their beads; the Winter Giant is a boss row (#3487; 2026-12-15)
+
+- **Four boss tables that paid no money now pay the plans' beads** (built, not compiled), with the mechanism the
+  other bosses use (`exile_frontier:first_kill` on the boss's flag, `exile_frontier:fighters` for one roll per
+  fighter):
+  - Tolling Ring: 60 garnet beads per fighter on the first kill, 40 after.
+  - Foundry Keeper: 40-60 topaz beads in each player's vault roll (`vaults/foundry_keeper.json`), in place of the
+    3-6 gold ingots, as its plan said. `coin_worth.py` keeps that vault table as a boss reward.
+  - Gale Orrery: 3-5 sapphire beads per fighter, every kill (the plan names no repeat amount).
+  - Vohr ym Terat: the plan's 120-180 topaz per fighter, named as 1 sapphire bead and 20-80 topaz beads (agent
+    default: the fewest beads, since a bead stacks to 100), every kill.
+- **The Gleam Consort pays its plan**: 3 diamond beads on the first kill, 1 after, in place of 10-20 topaz beads
+  every kill. This is a retune upward, to the plan and to its Act 9 neighbours (the Concord Engine pays 3 then 1
+  diamond beads); it overrules the #3455 default "each amount is kept" for this one table.
+- **The Winter Giant is a `boss` row** in `bosses.csv` (moved from `fauna.csv`, where it was a `mob` row): a `hook`
+  row, built and not compiled (#3381), play check #3450. It pays 1 sapphire bead from its own table and is in
+  `#exile_commons:pays_own_beads`. Its trophy and material slots are `todo #3381`. Core's mob budgets still give
+  it the bruiser role; that is left for #3381.
+- Ledger rows for the five bosses above, the Splinter Matriarch and the Thrummother name the beads their tables
+  pay. Coin wording is also out of `tools/wiki/wiki.json`, `tools/encyclopedia/src` and the generators' comments
+  (sources only; the wiki and the Compendium were not rebuilt).

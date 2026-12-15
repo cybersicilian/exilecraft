@@ -374,7 +374,7 @@ clock.
 | Trophy: the Tolling hammer head (a Tinkers hammer head in Bellbronze with its own cracked-bell look) | 1 | 10% |
 | Clapper Charm (accessory: a second jump that rings nearby enemies) | 1 for each player in the fight | 25% |
 | Apotheosis gem, common rarity | 1 | 1 |
-| Garnet beads (planned, fixed beads named in the table; `entities/tolling_ring.json` as built pays none, and the kill hook skips a boss) | 60 for each player | 40 for each player |
+| Garnet beads (built, not compiled: fixed beads named in `entities/tolling_ring.json`, one roll per fighter, split by the `boss/tolling_ring` first-kill flag; #3487) | 60 for each player | 40 for each player |
 | Afterring modifier (Dissonant and Hollow only) | 1 | 20% |
 
 No finished weapons or armour. The Clapper Charm's second jump makes later kills easier, which is the point of a

@@ -353,7 +353,7 @@ def swap_loot(o):
 
 
 def coins_for(e):
-    """An emerald entry as copper coins, ten to the emerald (rule 8: no emeralds; the vanilla family's rate)."""
+    """An emerald entry as garnet beads, ten to the emerald (rule 8: no emeralds; the vanilla family's rate)."""
     def ten(c):
         return c * 10 if isinstance(c, (int, float)) else {k: v * 10 if k in ("min", "max") else v for k, v in c.items()}
     fs = [dict(f, count=ten(f["count"])) if f.get("function", "").endswith("set_count") and "count" in f else f

@@ -329,7 +329,7 @@ None. Her shadow is the pressure; the stage and its lights are the group's tool.
   unseen for 3 seconds (out of every hostile's sight) deals +25%. Placeholder until the materials pass gives it a row.
 - **Trophy part:** *the Harlequin's mask*, a Tinkers helmet plating with her mask's look; one per world, to the
   top-damage player.
-- **Gems and beads:** one epic Apotheosis gem per player present; 120-180 topaz beads each, a fixed count named in the table (Ian, 2026-12-13). Not built: `entities/vohr_ym_terat.json` pays no beads yet (#3487).
+- **Gems and beads:** one epic Apotheosis gem per player present; 120-180 topaz beads' worth each, named in the table as 1 sapphire bead and 20-80 topaz beads (the fewest beads; Ian, 2026-12-13). Built, not compiled (#3487): `entities/vohr_ym_terat.json` rolls both once per fighter, first kill and repeat alike.
 - As built (slice 1): her loot table drops gold nuggets and the obol until the materials land.
 
 ## Sound

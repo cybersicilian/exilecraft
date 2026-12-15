@@ -55,22 +55,43 @@
       ]
     },
     {
-      "rolls": 1,
       "name": "exile_coins",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/gleam_consort"
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_commons:topaz_bead",
+          "name": "exile_commons:diamond_bead",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 10,
-                "max": 20
-              }
+              "count": 3
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "exile_coins_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/gleam_consort"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:diamond_bead"
         }
       ]
     },

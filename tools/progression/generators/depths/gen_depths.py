@@ -267,7 +267,7 @@ def aquamirae(d):
         if path == "entities/captain_cornelia":
             out = gl.boss([gl.it("aquamirae:frozen_key"), gl.tg("c:ingots/cobalt", 2, 4), gl.it("aquamirae:treasure_pouch", 4, 6)], 5, 6, 10,
                           extra=[{"rolls": 1, "entries": [gl.it("aquamirae:music_disc_forsaken_drownage"), {"type": "minecraft:empty", "weight": 9}]}])
-            changes = ["custom: key, cobalt, pouches, gold coins (salvager helmet out)"]
+            changes = ["custom: key, cobalt, pouches, 6-10 sapphire beads (salvager helmet out)"]
         else:
             out, changes = rewrite(tid, tbl, act)
             if not changes: continue
