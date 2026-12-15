@@ -3117,8 +3117,7 @@
     {
       "id": "ars_nouveau:source_gem_block",
       "act": 3,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "ars_nouveau:source_jar",
@@ -3144,9 +3143,8 @@
     },
     {
       "id": "ars_nouveau:sourceberry_sack",
-      "act": 1,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "ars_nouveau:sourcestone",

@@ -999,11 +999,11 @@
     },
     {
       "id": "quark:apple_crate",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:axolotl_bucket_blue",
@@ -1295,7 +1295,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:biome_map",
@@ -1893,19 +1893,19 @@
     },
     {
       "id": "quark:bonded_leather",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "tailoring",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:loom"
     },
     {
       "id": "quark:bonded_rabbit_hide",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "tailoring",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:loom"
     },
     {
       "id": "quark:bonded_ravager_hide",
@@ -2012,11 +2012,11 @@
     },
     {
       "id": "quark:cactus_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:calcite_bricks",
@@ -2113,11 +2113,11 @@
     },
     {
       "id": "quark:charcoal_block",
-      "act": 1,
+      "act": 0,
       "change": "retag",
       "skill": "construction",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:cherry_bookshelf",
@@ -2359,7 +2359,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:colored_frame_empty",
@@ -3019,7 +3019,7 @@
     {
       "id": "quark:ender_watcher",
       "act": 4,
-      "change": "keep",
+      "change": "hook",
       "skill": "engineering",
       "level": 22,
       "station": "exile:workbench"
@@ -3163,7 +3163,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:glowing_glass_item_frame",
@@ -3183,8 +3183,11 @@
     },
     {
       "id": "quark:gold_button",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:workbench"
     },
     {
       "id": "quark:golden_apple_crate",
@@ -3192,7 +3195,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 10,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:golden_carrot_crate",
@@ -3200,7 +3203,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 10,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:granite_bricks",
@@ -3277,7 +3280,7 @@
     {
       "id": "quark:gravisand",
       "act": 1,
-      "change": "keep",
+      "change": "hook",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -3478,11 +3481,11 @@
     },
     {
       "id": "quark:gunpowder_sack",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:hammer",
@@ -3635,8 +3638,11 @@
     },
     {
       "id": "quark:iron_button",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "quark:iron_chain",
@@ -4713,7 +4719,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 22,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:netherrack_bricks",
@@ -4813,7 +4819,7 @@
     {
       "id": "quark:obsidian_pressure_plate",
       "act": 4,
-      "change": "keep",
+      "change": "hook",
       "skill": "engineering",
       "level": 22,
       "station": "exile:workbench"
@@ -6254,8 +6260,11 @@
     },
     {
       "id": "quark:redstone_randomizer",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "quark:root",
@@ -6758,11 +6767,11 @@
     },
     {
       "id": "quark:stick_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:stone_brick_lamp",
@@ -6931,19 +6940,19 @@
     },
     {
       "id": "quark:sturdy_stone",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:sugar_cane_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "quark:thatch",
@@ -8974,11 +8983,11 @@
     },
     {
       "id": "supplementaries:feather_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "tailoring",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:loom"
     },
     {
       "id": "supplementaries:fine_wood",
@@ -9165,11 +9174,11 @@
     },
     {
       "id": "supplementaries:flint_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:masonry_table"
     },
     {
       "id": "supplementaries:flint_shard",
@@ -10177,11 +10186,11 @@
     },
     {
       "id": "supplementaries:sugar_cube",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
       "level": 1,
-      "station": "create:mechanical_press"
+      "station": "exile:kitchen"
     },
     {
       "id": "supplementaries:suspicious_gravel_bricks",

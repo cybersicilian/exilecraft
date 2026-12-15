@@ -778,8 +778,7 @@
     {
       "id": "undergarden:forgotten_block",
       "act": 5,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "undergarden:forgotten_guardian_spawn_egg",
@@ -1456,8 +1455,7 @@
     {
       "id": "undergarden:rogdorium_block",
       "act": 4,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "undergarden:rogdorium_nugget",
@@ -2153,8 +2151,7 @@
     {
       "id": "undergarden:utherium_block",
       "act": 4,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "undergarden:utherium_boots",

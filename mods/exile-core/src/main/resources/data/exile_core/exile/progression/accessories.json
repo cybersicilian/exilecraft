@@ -304,54 +304,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "exile_tinkers:circlet",
-      "act": 4,
-      "change": "keep",
-      "skill": "gemcutting",
-      "level": 20,
-      "station": "exile:assembly_bench"
-    },
-    {
-      "id": "exile_tinkers:jewel_band",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:anvil"
-    },
-    {
-      "id": "exile_tinkers:jewel_chain",
-      "act": 2,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 10,
-      "station": "exile:anvil"
-    },
-    {
-      "id": "exile_tinkers:jewel_setting",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:anvil"
-    },
-    {
-      "id": "exile_tinkers:pendant",
-      "act": 2,
-      "change": "keep",
-      "skill": "gemcutting",
-      "level": 10,
-      "station": "exile:assembly_bench"
-    },
-    {
-      "id": "exile_tinkers:ring",
-      "act": 1,
-      "change": "keep",
-      "skill": "gemcutting",
-      "level": 1,
-      "station": "exile:assembly_bench"
-    },
-    {
       "id": "simplehats:acornhat",
       "act": 0,
       "change": "keep"

@@ -37,19 +37,14 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:archon_key",
-      "act": 10,
-      "change": "loot"
+      "id": "exile_frontier:anu_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:ascent_gate",
       "act": 4,
       "change": "hide"
-    },
-    {
-      "id": "exile_frontier:assessor",
-      "act": 5,
-      "change": "keep"
     },
     {
       "id": "exile_frontier:bell_jack",
@@ -98,38 +93,13 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:bone_bricks",
-      "act": 8,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:bone_stone",
-      "act": 8,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:boss_omen",
       "act": 0,
       "change": "hide"
     },
     {
-      "id": "exile_frontier:bruised_stone",
-      "act": 8,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:cannon_frame",
       "act": 10,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:canopic_heart",
-      "act": 5,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:canopic_heart_fragment",
-      "act": 5,
       "change": "keep"
     },
     {
@@ -153,23 +123,18 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:casting_stone",
-      "act": 10,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:charons_obol",
-      "act": 9,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:chiavellite_ingot",
       "act": 9,
       "change": "keep"
     },
     {
       "id": "exile_frontier:chime_lily_plant",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:chiavellite_ingot",
+      "act": 9,
       "change": "keep"
     },
     {
@@ -264,11 +229,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:consorts_prism",
-      "act": 9,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:cracked_forge_bricks",
       "act": 5,
       "change": "keep"
@@ -289,20 +249,15 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:cracked_seal",
-      "act": 6,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:cracked_tuning_fork",
       "act": 1,
       "change": "recipe",
       "station": "exile:crafting_stump"
     },
     {
-      "id": "exile_frontier:crucible_harness",
-      "act": 4,
-      "change": "recipe"
+      "id": "exile_frontier:crane_foreman_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:cryopod",
@@ -330,11 +285,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:cyan_vein",
-      "act": 8,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:dead_king_core",
       "act": 5,
       "change": "keep"
@@ -355,38 +305,18 @@
       "change": "hide"
     },
     {
-      "id": "exile_frontier:dial_keyhole",
-      "act": 10,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:discord_heart",
       "act": 3,
       "change": "keep"
     },
     {
-      "id": "exile_frontier:dragon_membrane",
-      "act": 8,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:drawsteel_ingot",
-      "act": 7,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:dread_queen_spawn_egg",
+      "id": "exile_frontier:dread_lich_spawn_egg",
       "act": 0,
       "change": "hide"
     },
     {
-      "id": "exile_frontier:dreadvelvet",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:echo_shard_stone",
-      "act": 10,
+      "id": "exile_frontier:dread_queen_spawn_egg",
+      "act": 0,
       "change": "hide"
     },
     {
@@ -395,25 +325,10 @@
       "change": "hide"
     },
     {
-      "id": "exile_frontier:eye_stone",
-      "act": 8,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:falconers_lure",
-      "act": 9,
+      "act": 3,
       "change": "keep",
-      "station": "create:mechanical_press"
-    },
-    {
-      "id": "exile_frontier:falconers_post",
-      "act": 9,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:feed_chute",
-      "act": 9,
-      "change": "keep"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_frontier:foreman_core",
@@ -541,12 +456,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:fulgurium_fuse_plate",
-      "act": 10,
-      "change": "keep",
-      "station": "minecraft:crafting_table"
-    },
-    {
       "id": "exile_frontier:fulgurium_ingot",
       "act": 10,
       "change": "keep"
@@ -560,12 +469,6 @@
       "id": "exile_frontier:fulgurium_ore",
       "act": 10,
       "change": "keep"
-    },
-    {
-      "id": "exile_frontier:fulgurium_wire",
-      "act": 10,
-      "change": "keep",
-      "station": "minecraft:crafting_table"
     },
     {
       "id": "exile_frontier:gale_orrery_spawn_egg",
@@ -583,11 +486,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:glazed_crown",
-      "act": 9,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:glow_propolis",
       "act": 2,
       "change": "keep"
@@ -599,19 +497,9 @@
     },
     {
       "id": "exile_frontier:gorging_cask",
-      "act": 9,
+      "act": 5,
       "change": "keep",
-      "station": "create:mechanical_mixer"
-    },
-    {
-      "id": "exile_frontier:grave_lid",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:gravewax",
-      "act": 6,
-      "change": "keep"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_frontier:hangar_key",
@@ -623,11 +511,6 @@
       "id": "exile_frontier:hangar_lock",
       "act": 9,
       "change": "hide"
-    },
-    {
-      "id": "exile_frontier:hanging_root",
-      "act": 8,
-      "change": "keep"
     },
     {
       "id": "exile_frontier:harmonizer",
@@ -655,24 +538,9 @@
       "change": "cut"
     },
     {
-      "id": "exile_frontier:hundredcar_crown",
-      "act": 7,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:hundredcar_ruby_lens",
-      "act": 7,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:hundredcar_spawn_egg",
+      "id": "exile_frontier:iron_harrier_spawn_egg",
       "act": 0,
       "change": "hide"
-    },
-    {
-      "id": "exile_frontier:jess_shackle",
-      "act": 9,
-      "change": "keep"
     },
     {
       "id": "exile_frontier:kaplans_beard",
@@ -720,11 +588,6 @@
       "change": "hook"
     },
     {
-      "id": "exile_frontier:listener_bud",
-      "act": 6,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:lit_resonance_crystal",
       "act": 0,
       "change": "keep"
@@ -740,20 +603,14 @@
       "change": "hide"
     },
     {
-      "id": "exile_frontier:master_switch",
-      "act": 10,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:mended_fork",
-      "act": 10,
-      "change": "recipe",
-      "station": "exile:crafting_stump"
-    },
-    {
       "id": "exile_frontier:moonhorn",
       "act": 9,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:mossback_engine_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:mossback_plating",
@@ -781,9 +638,9 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:muster_dais",
-      "act": 9,
-      "change": "keep"
+      "id": "exile_frontier:ooze_regent_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:orrery_gimbal",
@@ -925,16 +782,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:register_shut",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:repeat_tile",
-      "act": 8,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:resident_spawn_egg",
       "act": 0,
       "change": "hide"
@@ -980,9 +827,9 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:safety_net",
-      "act": 9,
-      "change": "keep"
+      "id": "exile_frontier:sapper_leviathan_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:scorchsteel_block",
@@ -1001,34 +848,9 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:sculk_tuning_bell",
-      "act": 6,
-      "change": "recipe"
-    },
-    {
       "id": "exile_frontier:sculptor_core",
       "act": 5,
       "change": "keep"
-    },
-    {
-      "id": "exile_frontier:seal_harness",
-      "act": 8,
-      "change": "recipe"
-    },
-    {
-      "id": "exile_frontier:seal_of_the_seneschal",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:seal_shard",
-      "act": 8,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:seal_winch",
-      "act": 8,
-      "change": "hide"
     },
     {
       "id": "exile_frontier:sealed_royal_comb",
@@ -1039,26 +861,6 @@
       "id": "exile_frontier:selenarch_spawn_egg",
       "act": 0,
       "change": "hide"
-    },
-    {
-      "id": "exile_frontier:seneschals_crown",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:sextons_hood",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:sextons_lectern",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:sextons_register",
-      "act": 6,
-      "change": "keep"
     },
     {
       "id": "exile_frontier:shard_ridge",
@@ -1076,11 +878,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:signal_lamp",
-      "act": 9,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:sinking_sand",
       "act": 3,
       "change": "hide"
@@ -1091,16 +888,6 @@
       "change": "hide"
     },
     {
-      "id": "exile_frontier:slew_ring",
-      "act": 9,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:slick_stone",
-      "act": 8,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:smoke_pot",
       "act": 2,
       "change": "keep"
@@ -1109,14 +896,6 @@
       "id": "exile_frontier:soft_wax",
       "act": 2,
       "change": "keep"
-    },
-    {
-      "id": "exile_frontier:sounding_charge",
-      "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_frontier:sounding_weight",
@@ -1165,20 +944,9 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:star_glaze",
-      "act": 9,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:starborn_plate",
-      "act": 8,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:starfire_lure",
-      "act": 10,
-      "change": "keep",
-      "station": "minecraft:crafting_table"
+      "id": "exile_frontier:splinter_matriarch_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:starlit_lens",
@@ -1188,29 +956,6 @@
       "level": 75
     },
     {
-      "id": "exile_frontier:starwatch_chart_chord",
-      "act": 10,
-      "change": "recipe",
-      "station": "exile:crafting_stump"
-    },
-    {
-      "id": "exile_frontier:starwatch_chart_fall",
-      "act": 10,
-      "change": "recipe",
-      "station": "exile:crafting_stump"
-    },
-    {
-      "id": "exile_frontier:starwatch_chart_voice",
-      "act": 10,
-      "change": "recipe",
-      "station": "exile:crafting_stump"
-    },
-    {
-      "id": "exile_frontier:stilled_canopic_heart",
-      "act": 5,
-      "change": "keep"
-    },
-    {
       "id": "exile_frontier:storm_lens",
       "act": 5,
       "change": "recipe"
@@ -1218,11 +963,6 @@
     {
       "id": "exile_frontier:swell_vent",
       "act": 3,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:tally_board",
-      "act": 9,
       "change": "keep"
     },
     {
@@ -1241,20 +981,9 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:tinted_lens",
-      "act": 10,
-      "change": "recipe",
-      "station": "exile:crafting_stump"
-    },
-    {
-      "id": "exile_frontier:tithe_brick",
-      "act": 7,
+      "id": "exile_frontier:thrummother_spawn_egg",
+      "act": 0,
       "change": "hide"
-    },
-    {
-      "id": "exile_frontier:tithebone",
-      "act": 7,
-      "change": "keep"
     },
     {
       "id": "exile_frontier:tolling_ring_spawn_egg",
@@ -1270,11 +999,6 @@
       "id": "exile_frontier:tuned_core",
       "act": 1,
       "change": "keep"
-    },
-    {
-      "id": "exile_frontier:tuning_stone",
-      "act": 10,
-      "change": "hide"
     },
     {
       "id": "exile_frontier:tyros_core",
@@ -1303,40 +1027,19 @@
       "change": "keep"
     },
     {
-      "id": "exile_frontier:wakesteel_ingot",
-      "act": 10,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:warden_carapace",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:weighing_altar",
-      "act": 5,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:winding_key",
-      "act": 10,
-      "change": "keep",
-      "station": "create:mechanical_crafter"
+      "id": "exile_frontier:vohr_ym_terat_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:work_order",
-      "act": 9,
+      "act": 3,
       "change": "keep",
-      "station": "create:mechanical_press"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_frontier:wroughtnaut_core",
       "act": 3,
-      "change": "keep"
-    },
-    {
-      "id": "exile_frontier:yoke_pin",
-      "act": 9,
       "change": "keep"
     },
     {
@@ -1348,11 +1051,6 @@
       "id": "exile_frontier:ziggurat_ward",
       "act": 3,
       "change": "hide"
-    },
-    {
-      "id": "exile_tinkers:gloamroot",
-      "act": 5,
-      "change": "keep"
     },
     {
       "id": "exile_wilderness:burrow",
@@ -3315,66 +3013,6 @@
       "change": "keep"
     },
     {
-      "id": "modifier:exile_tinkers:anchorline",
-      "act": 8,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:cradling",
-      "act": 9,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:crosswind",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:gaff",
-      "act": 10,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:glare",
-      "act": 7,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:grounding_band",
-      "act": 10,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:lampbearer",
-      "act": 7,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:lockspring",
-      "act": 10,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:return_stroke",
-      "act": 10,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:smoulder",
-      "act": 10,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:tithing",
-      "act": 7,
-      "change": "keep"
-    },
-    {
-      "id": "modifier:exile_tinkers:undertow",
-      "act": 6,
-      "change": "keep"
-    },
-    {
       "id": "mowziesmobs:blowgun",
       "act": -1,
       "change": "cut"
@@ -3779,9 +3417,19 @@
       "change": "cut"
     },
     {
+      "id": "terramity:cave_gnome_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "terramity:gnome_statue",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "terramity:gob_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "terramity:golden_gnome_statue",
@@ -3797,6 +3445,11 @@
       "id": "terramity:red_gnome_hat_helmet",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "terramity:royal_gnome_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "terramity:spikes",
@@ -3827,6 +3480,11 @@
       "id": "terramity:stygian_bud",
       "act": 5,
       "change": "keep"
+    },
+    {
+      "id": "terramity:trial_guardian_spawn_egg",
+      "act": 0,
+      "change": "hide"
     }
   ]
 }

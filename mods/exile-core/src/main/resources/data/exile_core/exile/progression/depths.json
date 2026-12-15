@@ -237,8 +237,7 @@
     {
       "id": "alexscaves:block_of_azure_neodymium",
       "act": 3,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "alexscaves:block_of_chiseled_chocolate",
@@ -268,8 +267,7 @@
     {
       "id": "alexscaves:block_of_pearl",
       "act": 4,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "alexscaves:block_of_polished_chocolate",
@@ -279,8 +277,7 @@
     {
       "id": "alexscaves:block_of_scarlet_neodymium",
       "act": 3,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "alexscaves:block_of_uranium",

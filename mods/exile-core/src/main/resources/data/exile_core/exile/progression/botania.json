@@ -348,11 +348,10 @@
     },
     {
       "id": "botania:black_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:black_shimmering_mushroom",
@@ -381,8 +380,7 @@
     {
       "id": "botania:blaze_mesh",
       "act": 4,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "botania:blaze_quartz",
@@ -534,11 +532,10 @@
     },
     {
       "id": "botania:blue_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:blue_shimmering_mushroom",
@@ -715,11 +712,10 @@
     },
     {
       "id": "botania:brown_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:brown_shimmering_mushroom",
@@ -1675,11 +1671,10 @@
     },
     {
       "id": "botania:cyan_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:cyan_shimmering_mushroom",
@@ -1766,8 +1761,7 @@
     {
       "id": "botania:dragonstone_block",
       "act": 6,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "botania:dreadthorne",
@@ -1947,8 +1941,7 @@
     {
       "id": "botania:elementium_block",
       "act": 6,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "botania:elementium_boots",
@@ -2897,11 +2890,10 @@
     },
     {
       "id": "botania:gray_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:gray_shimmering_mushroom",
@@ -3048,11 +3040,10 @@
     },
     {
       "id": "botania:green_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:green_shimmering_mushroom",
@@ -3396,11 +3387,10 @@
     },
     {
       "id": "botania:light_blue_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:light_blue_shimmering_mushroom",
@@ -3501,11 +3491,10 @@
     },
     {
       "id": "botania:light_gray_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:light_gray_shimmering_mushroom",
@@ -3606,11 +3595,10 @@
     },
     {
       "id": "botania:lime_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:lime_shimmering_mushroom",
@@ -4061,11 +4049,10 @@
     },
     {
       "id": "botania:magenta_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:magenta_shimmering_mushroom",
@@ -4114,7 +4101,7 @@
       "id": "botania:mana_diamond_block",
       "act": 6,
       "change": "keep",
-      "station": "create:mechanical_press"
+      "station": "botania:mana_pool"
     },
     {
       "id": "botania:mana_enchanter",
@@ -4330,7 +4317,7 @@
       "id": "botania:manasteel_block",
       "act": 4,
       "change": "recipe",
-      "station": "create:mechanical_press"
+      "station": "botania:mana_pool"
     },
     {
       "id": "botania:manasteel_boots",
@@ -4774,11 +4761,10 @@
     },
     {
       "id": "botania:orange_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:orange_shimmering_mushroom",
@@ -4950,11 +4936,10 @@
     },
     {
       "id": "botania:pink_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:pink_shimmering_mushroom",
@@ -5716,11 +5701,10 @@
     },
     {
       "id": "botania:purple_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:purple_shimmering_mushroom",
@@ -5875,11 +5859,10 @@
     },
     {
       "id": "botania:red_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:red_quartz",
@@ -7112,8 +7095,7 @@
     {
       "id": "botania:terrasteel_block",
       "act": 6,
-      "change": "keep",
-      "station": "create:mechanical_press"
+      "change": "keep"
     },
     {
       "id": "botania:terrasteel_boots",
@@ -7438,11 +7420,10 @@
     },
     {
       "id": "botania:white_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:white_shimmering_mushroom",
@@ -7611,11 +7592,10 @@
     },
     {
       "id": "botania:yellow_petal_block",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "create:mechanical_press"
+      "level": 1
     },
     {
       "id": "botania:yellow_shimmering_mushroom",
