@@ -62,7 +62,6 @@
       "at": 10,
       "reveals": [
         "weaknesses",
-        "resistances",
         "behaviour"
       ]
     },
