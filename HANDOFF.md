@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 10:16 MST, by claude-code: #3260 verified: exile-core/commons/frontier compile, SpecialistVerbsTest passes, rockhound GameTests 6/6 (every gem home, kiln route, Specimens). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 11:09 MST, by claude-code: #3461: 57 deferred ladder perks and 16 written feats now have verbs (uncompiled); perks 1253/1617 live (364 deferred), feats 298 deferred. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -96,6 +96,9 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
+**Perk and feat verbs 12/15** ([#3461](https://github.com/cybersicilian/exilecraft/issues/3461)): 57 deferred ladder perks and 16 written feats built, uncompiled (compile and play-check: [#3546](https://github.com/cybersicilian/exilecraft/issues/3546)). Perks: 1253 of 1617 live, 364 deferred; verbs in `skills/` `StancePerks`, `HandVerbPerks`, `WeatherAndSensePerks`, `BuilderPerks`, `FieldcraftPerks`, `HandlerPerks` and `chemistry/ChemistryFieldPerks`, on shared `Stance` (crouch/sprint edges) and `Tether` (pin a creature). Feats: 298 still deferred; verbs in `character/WrittenFeatVerbs`. Gotcha: a pool feat stays in `feats/written.json` and only loses `"deferred"` (feats/feats.json is the backgrounds' boons, one each, per `check_traits.py`).
+
+
 **Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), open until booted): Adherent culture added, capitals build on fill instead of cancelling, `/locate` skips throwing spots and finds pre-history starts. Uncompiled; details on the issue.
 
 **Apothic invaders 12/15** — #3410 closed: nine pack dimensions (Welkin, Core, Delves, Reaches x4, the Quiet, biter dimension) have Apotheosis invader spawn rules and 24 invaders (`exile_core/apothic_invaders/<dim>/`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json`). Verified from the 13 Dec pack boot: 45 to 69 invaders registered, no invader errors. In-play spawns not yet seen.
@@ -124,6 +127,8 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
 - Blocked on a build [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (M) · Fixes landed uncompiled. Next: Ian's `:exile-wilderness` build, then `/locate` and a visit to all four capitals on Normal seeds 27 and 314, plus a pre-history save.
+- Agents (Ian's build, one client): [#3546](https://github.com/cybersicilian/exilecraft/issues/3546) (S) · compile `:exile-core` and play-check the #3461 verbs; done when each listed verb is seen or has a bug issue.
+- Agents: [#3461](https://github.com/cybersicilian/exilecraft/issues/3461) (L) · keep building deferred perk and feat verbs skill by skill (364 perks, 298 feats); done when both deferred lists are empty.
 - Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
 
 Ian's build: the 2026-12-10 sweep landed about 90 fixes uncompiled; [docs/changelog/2026-12-10-to-check.md](docs/changelog/2026-12-10-to-check.md) is the build, test and in-game list. Medium-large; done when every line is ticked or has a bug issue.
@@ -244,19 +249,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 11:09 MST** · claude-code · `h-cb1dbe` — #3461: 57 deferred ladder perks and 16 written feats now have verbs (uncompiled); perks 1253/1617 live (364 deferred), feats 298 deferred. **Next:** #3546: build :exile-core and play-check one verb per new class. **Issues:** opened #3546.
+- **2026-12-15 10:57 MST** · claude-code · `h-37ed50` — #3485's last two lines built and ticked. **Next:** #2375: Ian's build of :exile-core, then a boot: capture a room with a Spatial IO Port, jack in to see it in Cyberspace, swap it back.
 - **2026-12-15 10:16 MST** · claude-code (after codex-mcp-client) · `h-2bb1b6` — #3260 verified: exile-core/commons/frontier compile, SpecialistVerbsTest passes, rockhound GameTests 6/6 (every gem home, kiln route, Specimens). **Next:** #3542: in a pack client, press the Gemcutter's Sell gem with a cut Apotheosis gem (pays 15 copper cracked, doubling per purity) and check the stall shows the ring's gems at the named purity. **Issues:** opened #3542; closed #3260.
 - **2026-12-15 10:14 MST** · claude-code (after codex-mcp-client) · `h-b38034` — #3449 root causes found statically and fixed, uncompiled. **Next:** Ian's build of :exile-wilderness (with #3447), then on new Normal worlds (seed 27 client, seed 314 server): run /locate for all four capitals, visit each, and check it is walled, accessible and inhab…
 - **2026-12-15 10:12 MST** · claude-code (after codex-mcp-client) · `h-987322` — #3426: the Welkin's first wave compiles (:exile-rules:test WaterCapture, :exile-core and :exile-wilderness compileJava). **Next:** #3426 still needs a client look while the game slot is free: motes at night, the art in game, windspar on summits and Gale Isles. **Issues:** opened #3540, #3541.
-- **2026-12-15 09:37 MST** · me · `h-ea93ad` — #3410 verified and closed: the 13 Dec pack boot registers 69 apothic invaders (45 before 56ba1bd7, +24 ours) with no invader or spawn-rule errors; all nine pack dimensions have spawn rules and 2-3 constrained invaders with ledger rows. **Next:** Watch for Apotheosis 'no bosses were made available' in play in a pack dimension (spawn-time only). **Issues:** closed #3410.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-15 09:37 MST** · claude-code (after codex-mcp-client) · `h-7bd614` — #3092: two GameTest chunk watchdogs had landed (this branch's mixin and Antigravity's GameTestWatchdog), so they are now one. **Next:** #3539: the next time a GameTest log shows the '#3092' WARN, read the chunk states, then find and fix why canPositionTick stays false on forced chunks. **Issues:** opened #3537, #3539; closed #3092, #3537.
-- **2026-12-15 09:27 MST** · claude-code · `h-89c31c` — #958 parts half written, uncompiled. **Next:** Ian's build: tools/game-slot/build.py :exile-compat:build, then :exile-compat:runGameTestServer (TrainPartsGameTest), then place a curved pack-wood track in a client.
-- **2026-12-15 09:19 MST** · claude-code (after codex-mcp-client) · `h-78e9a6` — #3446: the tuff wall is noise terrain. **Next:** Ian or a build-enabled agent: build :exile-wilderness through tools/game-slot/build.py.
-- **2026-12-15 09:16 MST** · claude-code · `h-fdcaeb` — #3326 verified: Cook's Table research gating (92286bca) compiles and EXILE_GAMETEST_BATCHES=cooks_table ./gradlew :exile-core:runGameTestServer passes all 4 Cook's Table GameTests, aResearchGatedDishWaitsForItsPattern included. **Next:** None for #3326. **Issues:** closed #3326.
-- **2026-12-15 09:10 MST** · me · `h-5c7053` — #3389: the implant frame now opens one more socket in every CelesTech zone (up to CelesTech's three) via ImplantConfig.sockets + CelestechImplants.sockets, mixins ImplantFrameSocketsMixin/ImplantSurgeryPatientMixin and two chair-screen client mixins; frame fl… **Next:** Ian or a build-enabled agent: build :exile-core and :exile-rules:test through tools/game-slot/build.py, run runGameTestServer (ImplantGameTest), and in a client with -PwithCelestech fit the frame, th…
-- **2026-12-15 08:21 MST** · me · `h-f7259f` — Pest (#1056) verified: :exile-scp:runGameTestServer passes all 19 tests. **Next:** The missing pest texture stays tracked in #3281. **Issues:** closed #1056.
-- **2026-12-15 07:41 MST** · claude-code · `h-9e3e4a` — #3451: the Wayworks far-terrain code (six world/wayworks/far files plus ExileWilderness.java) compiles cleanly with plain javac against the 12/14 Gradle classes and the DH API jar. **Next:** Ian: build :exile-wilderness through build.py, then boot seed 27 with far-terrain source = WAYWORKS.
-- **2026-12-15 07:22 MST** · claude-code · `h-cb994f` — #3451: the Wayworks far-terrain source for Distant Horizons now draws the drainage plan's streams, lakes and cut valleys (FarWater, using Carve's rules). **Next:** Compile :exile-wilderness. **Issues:** opened #3535.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
