@@ -16,7 +16,10 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -142,7 +145,7 @@ public class SnifferBeamEntity extends Entity implements GeoEntity {
         super.tick();
         if (!(level() instanceof ServerLevel server)) return;
         LivingEntity boss = owner == null ? null : server.getEntity(owner) instanceof LivingEntity l ? l : null;
-        if (boss != null && boss.isAlive()) glue(boss);
+        if (boss != null && (boss instanceof SnifferBoss s ? s.holdsBeam() : boss.isAlive())) glue(boss);
         else if (!turnedOff) {
             turnedOff = true;
             maxLife = life - 1;
@@ -162,20 +165,29 @@ public class SnifferBeamEntity extends Entity implements GeoEntity {
         }
     }
 
+    /** Air and fluids let the beam through; an unloaded chunk stops it (a beam never loads the world). */
     private boolean open(BlockPos pos) {
+        if (!level().isLoaded(pos)) return false;
         BlockState state = level().getBlockState(pos);
         return state.isAir() || state.getBlock() instanceof LiquidBlock;
     }
 
-    /** Sits at the owner's muzzle and takes its aim. */
+    /**
+     * Sits at the owner's muzzle and aims at its target (upstream's boss snapped its gaze to the target every tick and
+     * the beam took the gaze); without a target it keeps the owner's own look.
+     */
     private void glue(LivingEntity boss) {
-        entityData.set(YAW, boss.getYHeadRot());
-        entityData.set(PITCH, boss.getXRot());
+        Vec3 aim = boss instanceof SnifferBoss s ? s.aim() : null;
         Vec3 eye = boss.getEyePosition();
-        Vec3 muzzle = level().clip(new ClipContext(eye, eye.add(boss.getViewVector(1F).scale(3)), ClipContext.Block.COLLIDER,
+        Vec3 look = aim == null ? boss.getViewVector(1F) : aim.subtract(eye).normalize();
+        Vec3 muzzle = level().clip(new ClipContext(eye, eye.add(look.scale(3)), ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, boss)).getLocation();
         Vec3 v = boss.getDeltaMovement();
         setPos(muzzle.x + v.x, boss.getY() + v.y + boss.getBbWidth(), muzzle.z + v.z);
+        Vec3 dir = aim == null ? look : aim.subtract(position());
+        double flat = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
+        entityData.set(YAW, (float) (Mth.atan2(dir.z, dir.x) * Mth.RAD_TO_DEG) - 90F);
+        entityData.set(PITCH, (float) -(Mth.atan2(dir.y, flat) * Mth.RAD_TO_DEG));
     }
 
     private void pulse(ServerLevel server, @Nullable LivingEntity boss, Vec3 from, Vec3 dir, int length) {
@@ -198,9 +210,20 @@ public class SnifferBeamEntity extends Entity implements GeoEntity {
         }
         Vec3 end = from.add(dir.scale(length));
         if (server.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
-            server.explode(boss != null ? boss : this, end.x, end.y, end.z, kind.blast, Level.ExplosionInteraction.MOB);
+            server.explode(boss != null ? boss : this, null, sparing(boss), end.x, end.y, end.z, kind.blast, false,
+                    Level.ExplosionInteraction.MOB);
         }
         server.sendParticles(kind.smoke.type(), end.x, end.y, end.z, 3, 1, 1, 1, 0.175);
+    }
+
+    /** The blast at the beam's end hurts everything but the boss that fired it. */
+    static ExplosionDamageCalculator sparing(@Nullable Entity boss) {
+        return new ExplosionDamageCalculator() {
+            @Override
+            public boolean shouldDamageEntity(Explosion explosion, Entity entity) {
+                return entity != boss && super.shouldDamageEntity(explosion, entity);
+            }
+        };
     }
 
     @Override

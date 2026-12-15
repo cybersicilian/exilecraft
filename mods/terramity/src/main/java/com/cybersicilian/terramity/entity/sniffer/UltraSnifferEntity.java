@@ -33,8 +33,8 @@ import net.minecraft.world.phys.Vec3;
  * flip and the counter, each a flurry of telegraphed strikes around the target), turns at its first death with a
  * second meteor, and below a third of phase 2's health fires the Final Kamehameha once.
  * <p>
- * Kept: upstream's numbers, its lingering charge after a teleport slam (an electrified landing). Armour is vanilla's
- * cap of 30, not upstream's 60, which the game clamps anyway.
+ * Kept: upstream's numbers, and its charge after a teleport slam lingers until its next move (an electrified
+ * landing). Armour is vanilla's cap of 30, not upstream's 60, which the game clamps anyway.
  */
 public class UltraSnifferEntity extends SnifferBoss {
     static final MobAnims ANIMS = new MobAnims("idle", "walk", "attack", "death", 0, "spawn", "transformation", "stomp",
@@ -62,7 +62,7 @@ public class UltraSnifferEntity extends SnifferBoss {
 
     @Override
     protected boolean immuneTo(DamageSource source) {
-        return super.immuneTo(source) || spawning;
+        return super.immuneTo(source) || (spawning && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY));
     }
 
     @Override
@@ -136,7 +136,7 @@ public class UltraSnifferEntity extends SnifferBoss {
             setNoGravity(false);
             fling(new Vec3(0, -40, 0));
         });
-        step(163, () -> blow(at.add(0, -5, 0), STOMP));
+        step(163, () -> blow(position(), STOMP)); // where it landed: 5 below a summon, the floor under an egg
         step(220, () -> spawning = false);
     }
 

@@ -79,9 +79,10 @@ public class SpiritBombEntity extends Entity implements GeoEntity {
             return;
         }
         ServerLevel server = (ServerLevel) level();
-        LivingEntity boss = owner == null ? null : server.getEntity(owner) instanceof LivingEntity l ? l : null;
+        LivingEntity boss = owner == null ? null : server.getEntity(owner) instanceof LivingEntity l && l.isAlive() ? l : null;
         if (boss != null && tickCount == THROW) {
-            Vec3 aim = boss.getViewVector(1F);
+            Vec3 target = boss instanceof SnifferBoss s ? s.aim() : null;
+            Vec3 aim = target == null ? boss.getViewVector(1F) : target.subtract(position()).normalize();
             setNoGravity(false);
             setDeltaMovement(aim.x * 2, aim.y * 0.8, aim.z * 2);
         }

@@ -97,6 +97,22 @@ public abstract class SnifferBoss extends PortBoss {
         entityData.set(PHASE2, on);
     }
 
+    /**
+     * Where its beams and bomb go: the middle of its target's body, or null with no target or mid-transformation.
+     * Read straight from the target, because the look control resets the boss's pitch every tick and turns its
+     * head only 30° a tick, and only while it can chase.
+     */
+    @javax.annotation.Nullable
+    public Vec3 aim() {
+        LivingEntity target = getTarget();
+        return transforming || !alive(target) ? null : new Vec3(target.getX(), target.getY(0.5), target.getZ());
+    }
+
+    /** A beam the boss holds goes out when it dies or begins to transform. */
+    public boolean holdsBeam() {
+        return isAlive() && !transforming;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -214,18 +230,23 @@ public abstract class SnifferBoss extends PortBoss {
         return !level().getBlockState(feet.below()).isAir() || !level().getBlockState(feet.below(2)).isAir();
     }
 
-    /** Upstream's TeleportMath: a free corner 1.5 blocks from the target on solid floor, then a blink of invisibility. */
+    /**
+     * Upstream's TeleportMath: a free corner 1.5 blocks from the target on solid floor, then a blink of invisibility.
+     * Upstream re-rolled the four corners 250 times and went to the last one anyway; with none free, this stays put
+     * rather than teleport into a wall.
+     */
     protected void teleportNear(LivingEntity target) {
-        Vec3 spot = null;
         int first = random.nextInt(4);
         for (int i = 0; i < 4; i++) {
             int corner = (first + i) % 4;
-            spot = new Vec3(target.getX() + ((corner & 1) == 0 ? 1.5 : -1.5), target.getY(),
+            Vec3 spot = new Vec3(target.getX() + ((corner & 1) == 0 ? 1.5 : -1.5), target.getY(),
                     target.getZ() + ((corner & 2) == 0 ? 1.5 : -1.5));
-            if (standable(BlockPos.containing(spot))) break;
+            if (standable(BlockPos.containing(spot))) {
+                teleportTo(spot.x, spot.y, spot.z);
+                invisible(6);
+                return;
+            }
         }
-        teleportTo(spot.x, spot.y, spot.z);
-        invisible(6);
     }
 
     private boolean standable(BlockPos feet) {

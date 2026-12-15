@@ -95,7 +95,8 @@ final class SnifferRenderers {
 
     /**
      * The beam: {@code whole} is the beam's width across and its length along; {@code center} takes its aim. A beam
-     * is not a living thing, so GeckoLib sets no body yaw and the aim goes on the bone, as a head's would.
+     * is not a living thing, so GeckoLib sets no body yaw and the aim goes on the bone, as a head's would. GeckoLib
+     * hands head code its pitch and yaw negated, so the raw synced angles are negated here the same way.
      */
     static final class BeamModel extends PortGeoModel<SnifferBeamEntity> {
         BeamModel() {
@@ -112,8 +113,8 @@ final class SnifferRenderers {
                 whole.setScaleZ(beam.tickCount <= 1 ? 0F : beam.length());
             });
             getBone("center").ifPresent(center -> {
-                center.setRotX(beam.pitch() * Mth.DEG_TO_RAD);
-                center.setRotY(Mth.wrapDegrees(beam.yaw()) * Mth.DEG_TO_RAD);
+                center.setRotX(-beam.pitch() * Mth.DEG_TO_RAD);
+                center.setRotY(-Mth.wrapDegrees(beam.yaw()) * Mth.DEG_TO_RAD);
             });
         }
     }

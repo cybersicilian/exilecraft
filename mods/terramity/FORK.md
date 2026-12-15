@@ -86,7 +86,9 @@ has its own).
   real lightning on a phase-2 Super at a tenth of its health or less calls the Ultra Sniffer. Both shrink back to a
   vanilla sniffer when they die. Fixed (§12): a move is a numbered run of steps, so a phase change or death cancels
   what is left of it and nothing floats or stays charged after a reload; the beams hit only the living, sit on the
-  exact muzzle point, and blast where they meet the block (upstream's blast sat inside the wall); the Final
+  exact muzzle point, aim at the target's body from the server (upstream read the boss's gaze, which the look
+  control resets every tick), stop at unloaded chunks, go out when their boss begins to transform, and blast where
+  they meet the block without hurting their boss (upstream's blast sat inside the wall); the Final
   Kamehameha plays its start and end clips; the Spirit Bomb's inflowing light is drawn (client side), each burst hits
   each victim once, and the bomb stops where it lands, carving one 8-block crater if mobGriefing (upstream: a
   15-block ball every burst along its fall); beams, bomb and shockwave honour mobGriefing; the despawn on a player's
