@@ -3,6 +3,9 @@
   "targets": {
     "hostile_total": 400,
     "hostile_presence_per_act": 40,
+    "hostile_presence_floor_by_act": {
+      "0": 24
+    },
     "hostile_roles": [
       "swarm",
       "common",
@@ -29,8 +32,8 @@
     {
       "act": 0,
       "hostile": 25,
-      "target": 40,
-      "short": 15,
+      "target": 24,
+      "short": 0,
       "spanning": 25,
       "bosses": 0,
       "roles": {
@@ -941,7 +944,7 @@
   "totals": {
     "hostile": 451,
     "hostile_short_of_total": 0,
-    "presence_short": 33,
+    "presence_short": 18,
     "artefacts_short": 0,
     "acts_without_weapon_material": [
       10

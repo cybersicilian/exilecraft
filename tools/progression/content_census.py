@@ -67,9 +67,10 @@ def mobs(pages, targets):
                 hostile[act].append(page)
         elif page.get("kind") == "boss" and page.get("act") is not None:
             bosses[page["act"]] += 1
-    floor = targets["hostile_presence_per_act"]
+    floors = {int(a): n for a, n in targets.get("hostile_presence_floor_by_act", {}).items()}
     rows = []
     for act in ACTS:
+        floor = floors.get(act, targets["hostile_presence_per_act"])  # an act's own floor (Act 0: 24, Ian 2026-12-15)
         here = hostile.get(act, [])
         roles = collections.Counter(p.get("role") or TABLE_ROLES.get(p["entity"], "unrecorded") for p in here)
         sources = collections.Counter(p["entity"].split(":")[0] for p in here)
@@ -176,7 +177,7 @@ def table(data):
              f"no new armour material in acts {', '.join(map(str, tot['acts_without_armour_material'])) or 'none'}; "
              f"archetypes more than {t['form_gap_max']} acts without a new form or trophy part: "
              f"{', '.join(tot['form_droughts_too_long']) or 'none'}.", "",
-             f"## Hostile mobs met in each act (floor {t['hostile_presence_per_act']}, every role)", "",
+             f"## Hostile mobs met in each act (floor {t['hostile_presence_per_act']}{''.join(f', Act {a}: {n}' for a, n in t.get('hostile_presence_floor_by_act', {}).items())}; every role)", "",
              "A mob counts in every act it spans (\"acts\": [first, last]). `tools/progression/mob_spans.py` writes the span",
              "from the places a mob lives, whose levels set it (#2474): first its page's act, last as far as its biomes,",
              "structures or dimension reach (an overworld biome runs out to the Outlands, Act 9). Planned counts our",

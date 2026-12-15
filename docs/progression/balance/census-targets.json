@@ -3,6 +3,8 @@
   "hostile_total": 400,
   "_hostile_presence": "a floor per act on the hostile mobs that can be met in it; a page's \"acts\": [first, last] spans acts, else its \"act\" alone",
   "hostile_presence_per_act": 40,
+  "_hostile_presence_floor_by_act": "an act's own floor where it differs. Act 0 is 24 (Ian, 2026-12-15: \"I do like lowering the cap down to 24\"): the act is three hours long and a first night should not be crowded",
+  "hostile_presence_floor_by_act": {"0": 24},
   "hostile_roles": ["swarm", "common", "skirmisher", "bruiser"],
   "_hostile_kinds": "bestiary kinds that count as hostile monsters (bosses are counted apart)",
   "hostile_kinds": ["monster"],

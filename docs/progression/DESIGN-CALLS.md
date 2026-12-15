@@ -17355,4 +17355,5 @@ Written and unbuilt ([#3522](https://github.com/cybersicilian/exilecraft/issues/
 - **The Dronehorn's shards are a block tag** (`exile_frontier:dronehorn_shards`: amethyst clusters and buds, shardglass, prism shard, shard ridge). The blocks are left standing when they burst.
 - **Rare spawns are banded two acts up**, as the Gloamhound is: Reedmare 200-280, Cairn Warden 280-360.
 - **Stone and gravel fall only under natural stone** and only where mob griefing is on, as with the Knocker.
+- **Act 0's mob floor is 24, not 40 (Ian, 2026-12-15: "I do like lowering the cap down to 24 as well").** A ruling. `census-targets.json` `hostile_presence_floor_by_act` holds it and the census reads it; Act 0 meets it with 25. This settles the Act 0 half of #3468; Act 10 (22 of 40) is still open there.
 

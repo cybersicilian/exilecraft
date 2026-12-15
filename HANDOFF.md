@@ -81,7 +81,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 - Agents · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Recheck seed 27 with history and verify the town against vanilla, including approaches and distant views.
 
-- Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 0 (13 of 40) and Act 10 (22) reach the mob floor; done when DESIGN-CALLS and `census-targets.json` record it.
+- Ian: [#3468](https://github.com/cybersicilian/exilecraft/issues/3468) small: choose how Act 10 (22 of 40) reaches the mob floor (Act 0 is settled: floor 24, met with 25, Ian 2026-12-15); done when DESIGN-CALLS and `census-targets.json` record it.
 - Agents (Ian's build, one client): [#3515](https://github.com/cybersicilian/exilecraft/issues/3515) (M) · compile and play-check the 2026-12-15 weapon ladder, gun plan factors and road mob health; done when the named GameTests pass and three boss fights time at 3 to 6 minutes solo.
 - Agents (needs the Tinkers jar): [#3516](https://github.com/cybersicilian/exilecraft/issues/3516) (M) · count arrow heads in the yardstick, then bring the bow to 0.8-1.2 of the road in Acts 0 to 5.
 - Agents (Ian's build, one client): [#3519](https://github.com/cybersicilian/exilecraft/issues/3519) (M) · compile `:exile-frontier`, boot, see the seven Act 0 mobs spawn and do their verbs, write their GameTests, draw their art; done when each verb shows in a client and the tests pass.
