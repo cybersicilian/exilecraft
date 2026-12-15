@@ -4,6 +4,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
+import com.cybersicilian.exile_core.pottery.KilnRecipes;
+import com.cybersicilian.exile_core.pottery.PotteryTables;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -14,6 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -21,8 +24,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -34,7 +35,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  *       at its depth, in its biome and ring, and its find is that gem's rough: the uncut gem at no less than its floor,
  *       or its rough or specimen item. A row whose gem, biome or rough this game lacks is reported and passed over
  *       (a mod missing from the test run), never silently.</li>
- *   <li>Baking: a lit furnace turns an amethyst shard into citrine rough.</li>
+ *   <li>Baking: a pit and a built kiln fire an amethyst shard into citrine rough (the vanilla furnace is retired,
+ *       #2409, so the kiln is the only heat).</li>
  * </ul>
  * The biome can't be set under a GameTest structure, so a home's fit is asked of its row with that biome's holder;
  * the ring lookup is swapped for the row's ring while the find rolls, and put back.
@@ -44,7 +46,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class GemFindsGameTest {
     private GemFindsGameTest() {}
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "rockhound")
     public static void everyGemHomeFindsItsRough(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
@@ -98,20 +100,21 @@ public final class GemFindsGameTest {
         return Optional.of(level.getBiome(at));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
-    public static void furnaceBakesAmethystIntoCitrine(GameTestHelper helper) {
-        BlockPos rel = new BlockPos(1, 1, 1);
-        helper.setBlock(rel, Blocks.FURNACE);
-        if (!(helper.getBlockEntity(rel) instanceof AbstractFurnaceBlockEntity furnace)) { helper.fail("no furnace"); return; }
-        furnace.setItem(0, new ItemStack(Items.AMETHYST_SHARD));
-        furnace.setItem(1, new ItemStack(Items.COAL));
-        helper.succeedWhen(() -> {
-            ItemStack out = furnace.getItem(2);
-            helper.assertTrue(out.is(Specimens.ROUGH_CITRINE.get()), "the furnace has made " + out + ", not citrine rough");
-        });
+    /** The kiln route (#3260): a pit and a built kiln both fire amethyst into citrine rough from its smelting recipe. */
+    @GameTest(template = "empty", batch = "rockhound")
+    public static void kilnFiresAmethystIntoCitrine(GameTestHelper helper) {
+        for (boolean built : new boolean[] {false, true}) {
+            PotteryTables.Firing firing = KilnRecipes.firing(helper.getLevel(), new ItemStack(Items.AMETHYST_SHARD), built);
+            ResourceLocation want = BuiltInRegistries.ITEM.getKey(Specimens.ROUGH_CITRINE.get());
+            if (firing == null || !want.equals(firing.result())) {
+                helper.fail((built ? "a built kiln" : "a pit") + " fires amethyst into " + (firing == null ? "nothing" : firing.result()));
+                return;
+            }
+        }
+        helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "rockhound")
     public static void outwashPebblesAndTitansRestBlackOpalRollTheirGems(GameTestHelper helper) {
         if (!net.neoforged.fml.ModList.get().isLoaded("exile_wilderness")
                 || !net.neoforged.fml.ModList.get().isLoaded("exile_tinkers")) {
@@ -128,7 +131,7 @@ public final class GemFindsGameTest {
                     new Check("exile_core:gem/alexandrite_pebble", "exile_tinkers:chrysoberyl/alexandrite"),
                     new Check("exile_core:gem/kunzite_pebble", "exile_tinkers:single/kunzite"),
                     new Check("exile_core:gem/black_opal", "exile_tinkers:opal/black_opal"))) {
-                SpecimenTable.Row row = SpecimenTable.row(net.minecraft.resources.ResourceLocation.parse(c.id())).orElse(null);
+                SpecimenTable.Row row = SpecimenTable.row(ResourceLocation.parse(c.id())).orElse(null);
                 if (row == null) { helper.fail("missing specimen row " + c.id()); return; }
                 Optional<Block> host = BuiltInRegistries.BLOCK.getTag(row.in()).flatMap(t -> t.stream().findFirst()).map(Holder::value);
                 Optional<Holder<Biome>> biome = biome(level, at, row);

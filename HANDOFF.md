@@ -65,7 +65,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-12 gem finds (#3260):** Rough citrine redrawn from a saved draft. KilnRecipes accepts eligible smelting recipes, including the amethyst route in principle; runtime verification remains. The requested three-module build is blocked by sandbox denial of the rolling queue; GameTests and dev-world checks remain blocked by process inspection and Gradle wrapper lock permissions. Resume #3260 on a host with access to the shared build and game slots.
+**2026-12-15 gem finds (#3260):** verified. Exile Core, Commons and Frontier compile; `SpecialistVerbsTest` passes; `EXILE_GAMETEST_BATCHES=rockhound ./gradlew :exile-core:runGameTestServer` passes 6/6 (every gem home, the kiln route, Specimens). The vanilla furnace is retired (#2409), so citrine is fired in a pit or built kiln from `recipe/rough_citrine.json` (KilnRecipes reads smelting); the furnace test is gone. Rough citrine sprite redrawn (c1dd7c18). The Gemcutter's Sell gem and Apotheosis gem wares need Apotheosis, absent from the dev runs: their ids check out against the pack's Apotheosis 8.9.0; the in-pack look is #3542.
 
 **2026-12-12 the Welkin's first wave (#3393, #3426; written unbuilt):** cloud water (a dew cairn in the cloud layer drinks it all day), storm-struck summits (thunderhead bolts fuse fulgurite on sand), the draw (canon: motes rise off the islands at night toward the Hollow Star), starheath (the peaks' night-opening cushion: chart ink and alchemy), the windspar (the Welkin's rigging wood: WoodSet, Dynamic Trees conifer, propeller recipe; placeholder art) and the Starwatch dome (a seventh summit landmark with a chart log); the star chart comes off only above the clouds at night. [docs/welkin.md](docs/welkin.md) § Living above the clouds, [docs/sky-life.md](docs/sky-life.md). Not compiled; crates, stumps, art and the play-check in #3426.
 
@@ -93,7 +93,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-11 gem pockets (#1513):** implemented, uncompiled and awaiting GameTest. [Details](docs/handoff/current-state-2026-12-11.md).
 
-**2026-12-11 gem finds (#1512, open until its GameTests run):** every road that today's gems allow is in: rockhounding rows per home (already there) and a lapis heart (a lapis lazuli more; its gem waits on #1509); citrine rough (`exile_core:rough_citrine`) baked from an amethyst shard in a furnace; the Gemcutter buys a held cut gem by purity (`exile_commons:buy_gems`, `VerbRules.gemPrice`) and sells the rough of its town's ring (resident wares gained an optional `ring`). `GemFindsGameTest` checks every home and the furnace. Not compiled or booted; compile, GameTests, dev-world trade, sprite and kiln are #3260.
+**2026-12-11 gem finds (#1512, open until its GameTests run):** every road that today's gems allow is in: rockhounding rows per home (already there) and a lapis heart (a lapis lazuli more; its gem waits on #1509); citrine rough (`exile_core:rough_citrine`) fired from an amethyst shard in a kiln; the Gemcutter buys a held cut gem by purity (`exile_commons:buy_gems`, `VerbRules.gemPrice`) and sells the rough of its town's ring (resident wares gained an optional `ring`). `GemFindsGameTest` checks every home and the kiln; verified 2026-12-15 (#3260), in-pack trade check #3542.
 
 **2026-12-10 entries** (endgame mods DE and Re:Avaritia, Ponder everywhere, research kits #1145, the pack's scenes #1257, atlas continuity #520, boss slice 2s, realms on the atlas and more): [docs/handoff/current-state-2026-12-10.md](docs/handoff/current-state-2026-12-10.md).
 
@@ -155,6 +155,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3542](https://github.com/cybersicilian/exilecraft/issues/3542) — Gemcutter in a pack client: Sell gem pays by purity, the ring wares show their Apotheosis gem and purity (Apotheosis is absent from the dev runs; #3260 verified the rest).
 - [#3436](https://github.com/cybersicilian/exilecraft/issues/3436), [#3437](https://github.com/cybersicilian/exilecraft/issues/3437), [#3438](https://github.com/cybersicilian/exilecraft/issues/3438) — Graded storage (bench grade adds slots plus one trait), the pack's own modelled chest and barrel replacing the vanilla ones, and every furnace a multiblock (dug pit kiln, hearth, smokehouse): design in [docs/plans/graded-storage-and-hearths.md](docs/plans/graded-storage-and-hearths.md) (Ian, 2026-12-12); not yet coded.
 - [#3434](https://github.com/cybersicilian/exilecraft/issues/3434) — Rebuilt bridges (Abridged stone, tuff, sandstone arches; oak/spruce/birch/jungle trestles; `tools/structures/bridges.py`) and the `Weathering` stage for other mods' monotone ruins (`exile/weathering`, template ids via `TemplateIds`): compile, then see them in game (written unbuilt).
 - [#3426](https://github.com/cybersicilian/exilecraft/issues/3426) — The Welkin's first wave (#3393): compile, windspar crates and stumps (needs the Mac content index), windspar and starheath art, play-check in a client (written unbuilt).

@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class SpecimenGameTest {
     private SpecimenGameTest() {}
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "rockhound")
     public static void forcedRollFindsPaysOnceAndIsDecor(GameTestHelper helper) {
         BlockPos rel = new BlockPos(1, 1, 1);
         BlockPos at = helper.absolutePos(rel);
@@ -57,7 +57,7 @@ public final class SpecimenGameTest {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "rockhound")
     public static void gemRowFindsItsGemUncut(GameTestHelper helper) {
         BlockPos rel = new BlockPos(1, 1, 1);
         BlockPos at = helper.absolutePos(rel);
@@ -86,7 +86,7 @@ public final class SpecimenGameTest {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "rockhound")
     public static void heartstoneOnAnIronHeartGivesHematite(GameTestHelper helper) {
         SpecimenTable.Row heart = SpecimenTable.rows().stream()
                 .filter(r -> r.heart() > 0 && r.gem() != null && r.in().location().toString().equals("c:ores/iron")).findFirst().orElse(null);
