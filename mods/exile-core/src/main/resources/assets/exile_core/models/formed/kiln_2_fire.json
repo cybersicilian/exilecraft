@@ -1,5 +1,5 @@
 {
-  "__comment": "The formed kiln 2's fire: state on its body, in the body's space (FormLook.Dress), sculpted in Blender (tools/multiblocks/formed_sculpts.py). Do not edit by hand.",
+  "__comment": "The formed kiln 2's fire: state on its body, in the body's space (FormLook.Dress), sculpted (tools/multiblocks/sculpts/kiln.py).",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {"particle": "exile_core:formed/hearth/ember_grate", "ember_grate": "exile_core:formed/hearth/ember_grate"},

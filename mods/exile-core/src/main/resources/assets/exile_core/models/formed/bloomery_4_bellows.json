@@ -1,5 +1,5 @@
 {
-  "__comment": "The formed bloomery 4's bellows, its signature part, sculpted in Blender (tools/multiblocks/formed_sculpts.py): authored about its pin and drawn at scale 1.8334 (FormLook.Signature). Do not edit by hand.",
+  "__comment": "The formed bloomery 4's bellows, its signature part, sculpted (tools/multiblocks/sculpts/bloomery.py): authored about its pin, drawn at scale 1.8334 (FormLook.Signature).",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {"particle": "exile_core:formed/hearth/timber_frame", "timber_frame": "exile_core:formed/hearth/timber_frame"},

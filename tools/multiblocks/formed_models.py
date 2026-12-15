@@ -22,8 +22,8 @@ models built from the definition's own pattern, so a model always fits its frame
 Axes are the pattern's: x is the column, y the layer (bottom first), z the row, and the front faces south (+z).
 
 The kiln, bloomery, curing chamber and greenhouse left this tool when they were sculpted in Blender
-(tools/multiblocks/formed_sculpts.py, built by formed_sculpt_run.py; Ian, 2026-12-13): their look keys are kept in
-formed_sculpts.json and re-applied here, so a generator that rewrites their definitions keeps their look. A machine
+(tools/multiblocks/sculpts/, built by sculpts/run.py; Ian, 2026-12-13): their look keys are kept in
+sculpts/forms.json and re-applied here, so a generator that rewrites their definitions keeps their look. A machine
 that is sculpted next leaves MACHINES the same way.
 
 The definitions' look keys (`model`, `body`, `signature`, `dress`, and `act` where a definition had none) are written
@@ -956,8 +956,8 @@ def rbmk(p: Pattern) -> Look:
     return k
 
 
-# The kiln, bloomery, curing chamber and greenhouse are sculpted in Blender (formed_sculpts.py, #2550): this tool no
-# longer writes their models, and re-applies their look keys from formed_sculpts.json (SCULPTED) instead.
+# The kiln, bloomery, curing chamber and greenhouse are sculpted in Blender (tools/multiblocks/sculpts/, #2550): this
+# tool no longer writes their models, and re-applies their look keys from sculpts/forms.json (SCULPTED) instead.
 MACHINES = {
     "grain_silo_": (grain_silo, None), "fish_weir": (fish_weir, None), "milking_parlour": (milking_parlour, None),
     "abattoir": (abattoir, None), "stoneworks_yard": (lambda p: saw_line(p, "B", "", "iron_hatch"), None),
@@ -1085,7 +1085,7 @@ def targets():
                 yield res, ns, path, data, entry
 
 
-SCULPTED = Path(__file__).resolve().parent / "formed_sculpts.json"
+SCULPTED = Path(__file__).resolve().parent / "sculpts/forms.json"
 
 
 def plan():

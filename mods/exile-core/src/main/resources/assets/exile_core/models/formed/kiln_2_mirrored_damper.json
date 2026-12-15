@@ -1,5 +1,5 @@
 {
-  "__comment": "The formed kiln 2 mirrored's damper, its signature part, sculpted in Blender (tools/multiblocks/formed_sculpts.py): authored about its pin and drawn at scale 1 (FormLook.Signature). Do not edit by hand.",
+  "__comment": "The formed kiln 2 mirrored's damper, its signature part, sculpted (tools/multiblocks/sculpts/kiln.py): authored about its pin, drawn at scale 1 (FormLook.Signature).",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {"particle": "exile_core:formed/hearth/clay_hatch", "clay_hatch": "exile_core:formed/hearth/clay_hatch", "timber_frame": "exile_core:formed/hearth/timber_frame"},

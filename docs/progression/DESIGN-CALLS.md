@@ -16599,7 +16599,7 @@ unbuilt for want of a registered item and a use. Not compiled, not booted.
 - **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
   source, so purple keeps its dye).
 
-## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the Hearth four and the greenhouse built 2026-12-15)
+## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the pipeline, the trip-hammer proof, the kiln, bloomery, greenhouse and curing chamber built 2026-12-15)
 
 Ian, on the dashboard's Your calls: redo the formed machines now in Blender. This overrules "Cuboid models, generated"
 in § "Formed machines get cuboid models from their own patterns": the generated cuboids were a stopgap, and the look
@@ -16623,15 +16623,28 @@ next session on a machine with Blender builds:
 - #2550 is reopened to carry this. The per-machine issues the cuboid pass closed (#2596, #2628, #2634, #2693, #2727,
   #3118, #3210, #2632, #2773) name the machines.
 
-**Built, 2026-12-15 (card c-4f38ff): the kiln, bloomery, greenhouse and curing chamber** (17 definitions). Agent
+**Built (2026-12-15).** Blender 5.2 is on the machine now. The pipeline (`tools/blender/sculpt.py`, `model_look.py`,
+`tools/multiblocks/sculpts/run.py`; docs/multiblock-look-and-panels.md § "The pipeline as built") and its proof, the
+trip-hammer forge, sculpted on the Foundry sheet. Agent calls, Ian may overrule:
+
+- **A sculpt is a script of boxes, run through Blender**, not a free mesh: the game draws axis boxes with one turn
+  each, so the sculpt is written in those terms and Blender builds, exports and renders it. A hand edit in Blender
+  exports the same way.
+- **No concept sheet from ChatGPT** for the proof: none is reachable from the agent's machine. The brief is the
+  sculpt's docstring; a concept can still be drawn and the sculpt fitted to it.
+- **No GeckoLib for signature parts** that `FormLook`'s motions already move (lift, spin, rock, slide): the baked JSON
+  part is enough. GeckoLib stays for a part that bends or has more than one joint.
+- **Order for the rest:** by act, Hearth first (kiln, bloomery, curing chamber, grain silo, fish weir, spring house),
+  one machine (all its sizes) a commit, each with its loop and particles where it has none.
+
+**Also built, 2026-12-15 (card c-4f38ff): the kiln, bloomery, greenhouse and curing chamber** (17 definitions). Agent
 defaults, Ian may overrule:
 
-- **Sculpted by script in Blender.** `tools/blender/sculpt.py` (general: boxes and 45/22.5-degree turned boxes at true
-  size, octagon prisms, a render, export through `block_export.py`) and `tools/multiblocks/formed_sculpts.py` (the four
-  designs), built by `formed_sculpt_run.py` under `blender -b`. Each design reads its sizes off the pattern, so a sized
-  machine is one design with a body per size, and the scene can be opened (`--keep`) and edited by hand; the export
-  reads the meshes, not the script.
-- **No ChatGPT concept step.** The designs come from the era table (Hearth: brick, timber, daub, rope; Mill: oak,
+- **Families of sizes on the same pipeline.** `sculpts/kiln.py`, `bloomery.py`, `greenhouse.py` and
+  `curing_chamber.py` (sharing `_family.py`) read each definition's pattern, so a sized machine is one design with a
+  body per size. They are authored in blocks and drawn at scale (`sculpt.Part`, `octagon`, `Frame`, `export_scaled`).
+  Built in parallel with the trip-hammer proof and merged into its pipeline (`run.py`).
+- **No ChatGPT concept step** here either. The designs come from the era table (Hearth: brick, timber, daub, rope; Mill: oak,
   iron strap, copper, brass) and were judged from Blender renders from the south-east and north-west. A concept can
   still redirect any one of them.
 - **The designs.** Kiln: an octagonal bottle kiln with a stone footing, timber bonts, a corbelled crown closing to
@@ -16649,13 +16662,14 @@ defaults, Ian may overrule:
   above the top layer, so they have no collision.
 - **Heavier models.** The largest bodies draw about 2,000 (kiln 5) to 3,000 (greenhouse 9) faces each frame, against
   400 to 2,100 for the cuboids. To check in a client with several machines near.
-- **formed_models.py no longer writes them.** Their look keys live in `tools/multiblocks/formed_sculpts.json`, which
-  formed_models.py re-applies when a generator rewrites a definition. `look_check.py` prints how many bodies are
-  sculpted (17) and how many are not yet (33).
+- **formed_models.py no longer writes them.** Their look keys live in `tools/multiblocks/sculpts/forms.json`, which
+  formed_models.py re-applies when a generator rewrites a definition (checked: `gen_kiln_bloomery.py` and
+  `greenhouse.py` leave the definitions unchanged). `look_check.py` prints how many bodies are sculpted (18, with the
+  trip-hammer) and how many are not yet (32).
 
 Not compiled and not seen in a client.
 
-## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; not built yet)
+## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; built 2026-12-15, not booted)
 
 Ian, on the dashboard's Your calls: replace AE2's Spatial IO with moving a build into Cyberspace. This answers the
 item left for him in § "Cyberspace as AE2's store and network view".
@@ -16676,6 +16690,25 @@ AE2's spatial classes, and neither jar is on the sweep's machine. What the next 
   (its first user's, as the store's does); what happens to a player standing in a volume that is swapped out.
 - **The spine already names it**: step `spatial` ("A room in a cell", `above_the_sky/spatial`) and the steps that
   need it stay; the node's text should say the room stands in Cyberspace once this is built.
+
+**Built (2026-12-15, 53df6ce06; type-checked against the AE2 19.2.20 and Cyberspace 5.0.2 jars, not booted).** The
+defaults taken (agent calls; Ian may overrule):
+
+- **The Cyberspace mod's layout, read from its jar:** each player's region is 4096 blocks square on an 8192 stride,
+  entered 128 blocks in from its north-west corner at y 1, on a one-block flat floor (height 256). The anchor is
+  where a player first stands there.
+- **Bays:** one a plot, sized by the plot, given once and kept (`CyberBays`, saved in `CyberData` by AE2 plot id).
+  Rows run east from 8 west of the anchor, starting 8 south of it (the store's floor is north), 1024 long and 132
+  deep (AE2's largest plot, 128, and a gap of 4), 24 rows: always inside the owner's region. A bay's floor is the
+  anchor's level, so the room stands on the Cyberspace floor. A deleted plot frees its bay; its blocks stay.
+- **Whose:** the plot owner's, which AE2 sets to the player who first ran the port with the cell. An owner with no
+  Cyberspace floor yet, or with full rows, is refused at the port (as a cell of the wrong size is).
+- **A player in a swapped volume stays in their own world.** AE2 would carry them along; Cyberspace is entered only
+  by the jack or the Virtual Machine, so the swap leaves players out and lifts any it leaves inside blocks to the
+  first open space above. Other entities still go with the room.
+- **Old captures** (a plot that holds a build in AE2's dimension and has no bay) stay in AE2's dimension so nothing
+  is lost; every new capture goes to Cyberspace. The dimension's ledger row is `cut`, replaced by the Virtual Machine.
+- A jacked-in player may build in a bay; what they change goes back to the world with the room.
 
 ## Rules library: what the eight failing tests settled (#3482, 2026-12-13; agent defaults, Ian may overrule)
 

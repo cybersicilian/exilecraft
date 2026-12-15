@@ -12,7 +12,7 @@ A model no multiblock names, or whose multiblock has no act, is reported as havi
 multiblock its act). Two more faults, of a definition (#2550): a form block that names no model (the machine would
 draw its frame blocks back), and a model, signature or dressing it names that is not a file under models/formed/.
 The models themselves are written by tools/multiblocks/formed_models.py (generated cuboids) or sculpted in Blender
-(formed_sculpts.py, #2550); the last line says how many formed bodies are not yet sculpted (the redo is done when none
+(tools/multiblocks/sculpts/, #2550); the last line says how many formed bodies are not yet sculpted (the redo is done when none
 are), and names them without --check. The era trims and upgrade brackets (trim_<era>, bracket_<era>, #2614) are named by no
 multiblock: FormedBodyRenderer picks them by the machine's grade, and their era is the one in their name. Texture references to another key of the model ("#log") are followed, not judged.
 """
@@ -93,7 +93,7 @@ def sources() -> tuple[list[str], list[str]]:
         file = MODELS / f"{model.removeprefix(FORMED)}.json"
         if model.startswith(FORMED) and file.is_file():
             comment = json.loads(file.read_text()).get("__comment", "")
-            (sculpted if "sculpted in Blender" in comment else generated).append(path.stem)
+            (sculpted if "sculpts/" in comment else generated).append(path.stem)
     return generated, sculpted
 
 

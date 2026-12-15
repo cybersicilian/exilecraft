@@ -256,7 +256,7 @@
       "act": 9,
       "change": "keep",
       "skill": "smithing",
-      "station": "superbwarfare:vehicle_assembling_table"
+      "station": "create:mechanical_press"
     },
     {
       "id": "superbwarfare:cemented_carbide_hammer",
@@ -273,7 +273,7 @@
       "act": 9,
       "change": "keep",
       "skill": "engineering",
-      "station": "celestech:plasma_arc_furnace"
+      "station": "exile_core:sintering_furnace"
     },
     {
       "id": "superbwarfare:cemented_carbide_pickaxe",

@@ -1,5 +1,5 @@
 {
-  "__comment": "The formed curing chamber's cowl, its signature part, sculpted in Blender (tools/multiblocks/formed_sculpts.py): authored about its pin and drawn at scale 1 (FormLook.Signature). Do not edit by hand.",
+  "__comment": "The formed curing chamber's cowl, its signature part, sculpted (tools/multiblocks/sculpts/curing_chamber.py): authored about its pin, drawn at scale 1 (FormLook.Signature).",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {"particle": "exile_core:formed/hearth/plank_deck", "plank_deck": "exile_core:formed/hearth/plank_deck", "thatch": "exile_core:formed/hearth/thatch", "timber_frame": "exile_core:formed/hearth/timber_frame"},

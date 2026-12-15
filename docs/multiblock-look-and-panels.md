@@ -64,12 +64,8 @@ Every definition that forms names a model ([#2550](https://github.com/cybersicil
 per-machine issues after it). `tools/multiblocks/formed_models.py` writes them from each definition's own pattern, so a
 model always fits its frame, and writes the look keys into the form block (the generators that write definitions call
 it, so a regenerated definition keeps its look). Most are cuboid models in the era's sheet. A sculpted machine
-leaves that tool: the **kiln, bloomery, greenhouse and curing chamber are sculpted in Blender** (#2550, 2026-12-15;
-renders in [media/formed/sculpts-hearth-mill.jpg](media/formed/sculpts-hearth-mill.jpg)). They are designed in
-`tools/multiblocks/formed_sculpts.py` on the general kit `tools/blender/sculpt.py` and built, rendered and exported by
-`blender -b --factory-startup --python tools/multiblocks/formed_sculpt_run.py` (`-- --preview DIR`, `--only`, `--check`,
-`--keep` to edit the scene by hand). Their look keys are kept in `tools/multiblocks/formed_sculpts.json`.
-`look_check.py` counts the bodies still to sculpt.
+leaves that tool (below, § "The pipeline as built"): the trip-hammer forge, kiln, bloomery, greenhouse and curing
+chamber so far.
 
 - **Body** (`formed/<id>`): each replaced cell in its part's shape (walls, posts, fences, rails, tables), the control
   part's face in the era's plate tile (a clay hatch, a brass gauge, a pressure dial, a star port), kept cells left to
@@ -148,11 +144,39 @@ for the Mill sheet (the dressings above stand in with the nearest tile of the er
 JSON body plus GeckoLib only for the moving parts (docs/bosses/README.md pipeline), texture sheet fitted to 16 px per
 block. The trip-hammer forge is redrawn first as the proof.
 
-As built (#2550): the machine is modelled by a script in Blender as boxes at true size (16 texels a block). Boxes may be
-turned 22.5 or 45 degrees about one axis, as the game allows, and every face takes its tile at 16 texels a block.
-`sculpt.export` reads the meshes back through `block_export.py` and scales them into -16..32 (`FormLook.Body`). The
-moving parts are JSON signature models, as before, not GeckoLib. The concept step was skipped for the first four
-(DESIGN-CALLS § "The formed machines are redone in Blender").
+**The pipeline as built (#2550, 2026-12-15).** A sculpt is a script, the source of truth, in `tools/multiblocks/sculpts/<machine>.py`:
+boxes in model texels from `tools/blender/sculpt.py`, each with its era tile per face and at most one game turn
+(±22.5° or ±45° about one axis). `sculpt.py` cuts every box at the block edges, so each face takes its tile one texel a
+texel and the sheet's grain runs on across the machine (no mixels); a small detail (a dial, a fire door, a hub) can show
+the middle of its tile instead. `blender -b --python tools/multiblocks/sculpts/run.py -- <machine>` builds the sculpt in
+Blender, reads the models back out of the meshes (`block_export.read`, so a hand edit in the scene exports the same way)
+into `models/formed/`, and renders four views to `docs/media/formed/<machine>.png` (`tools/blender/model_look.py`, which
+also renders any block model from the command line). `python3 tools/multiblocks/sculpts/run.py --check` needs no Blender:
+it fails on a missing model, a mixel, a missing tile, or a machine that `formed_models.py` still makes. A sculpted
+machine leaves `formed_models.py`'s `MACHINES`; its form block (`model`, `body`, `signature`, `dress`) is kept.
+
+The trip-hammer forge is the first: a cast-iron A-frame gantry with raking struts and knee braces, the hazard-painted
+fulcrum beam carrying the helve's pillow blocks, the cast hearth with its fire door and coals, a centrifugal blower with
+its duct and pulley, the cam wheel and tappet, a quench tank and an air gauge (49 elements); the hammer is a banded helve
+with a pin boss, tappet plate, head and die (9). Not yet done for it: a ChatGPT concept sheet (the brief is written in
+the sculpt's docstring instead), and GeckoLib, which the hammer does not need (`FormLook`'s `lift` moves it).
+
+![The trip-hammer forge, sculpted](media/formed/trip_hammer_forge.png)
+
+The kiln, bloomery, greenhouse and curing chamber followed (2026-12-15) as **families of sizes**: one module per
+machine (`sculpts/kiln.py` and the rest, sharing `sculpts/_family.py`) reads each definition's pattern, so every size
+fits its frame. They are authored in blocks at true size (`sculpt.Part`, `sculpt.octagon`) and shrunk into the model's
+bounds by `sculpt.Frame`, and the definition draws them at that scale (`FormLook.Body`). UVs keep their true size, so
+`block_export.check` judges them at their drawn scale. `run.py` writes the models, the form block's look keys and
+`sculpts/forms.json`, which `formed_models.py` re-applies when a generator rewrites a definition. Kiln: an octagonal
+bottle kiln, its damper rocking. Bloomery: a battered lashed shaft, its bellows pumping. Greenhouse: a pitched oak
+glasshouse, its lantern louvres rocking. Curing chamber: a half-timbered smokehouse under thatch, its cowl turning.
+`look_check.py` counts the bodies still to sculpt.
+
+![The kiln, sculpted (size 5)](media/formed/kiln.png)
+![The bloomery, sculpted (size 8)](media/formed/bloomery.png)
+![The greenhouse, sculpted (9x9)](media/formed/greenhouse.png)
+![The curing chamber, sculpted](media/formed/curing_chamber.png)
 
 ## Part 2: screens that work
 
