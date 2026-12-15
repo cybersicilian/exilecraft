@@ -49,6 +49,8 @@ class Server:
         self.dir, self.level, self.boot_timeout = folder, level, boot_timeout
         self.log = folder / 'survey.log'
         self.proc: subprocess.Popen | None = None
+        self.stop_timeout = 300
+        self.hung = False
         self.offset = 0
         self.marks = 0
 
@@ -69,12 +71,22 @@ class Server:
             return 0.0
         began = time.monotonic()
         self.send('stop')
-        try:
-            self.proc.wait(timeout=600)
-        except subprocess.TimeoutExpired:
-            os.killpg(self.proc.pid, 15)
-            self.proc.wait(timeout=120)
+        for sig, wait in ((0, self.stop_timeout), (15, 120), (9, 60)):
+            if sig:  # a shutdown that never ends (#3092: ChunkMap.processUnloads waits on a save that never comes)
+                self.hung = True
+                (self.dir / f'stop-hang-{int(time.time())}.jstack').write_bytes(
+                    subprocess.run(['jstack', str(self.java_pid())], capture_output=True).stdout)
+                os.killpg(self.proc.pid, sig)
+            try:
+                self.proc.wait(timeout=wait)
+                break
+            except subprocess.TimeoutExpired:
+                continue
         return time.monotonic() - began
+
+    def java_pid(self) -> int:
+        out = subprocess.run(['pgrep', '-g', str(self.proc.pid), 'java'], capture_output=True, text=True).stdout
+        return int(out.split()[0]) if out.split() else self.proc.pid
 
     def send(self, command: str) -> None:
         assert self.proc and self.proc.stdin
@@ -159,6 +171,11 @@ def prepare(folder: Path, seed: str, level: str, port: int, jars: list[Path], te
     keep += [f'level-seed={seed}', f'level-name={level}', f'server-port={port}', 'max-tick-time=-1',
              'online-mode=false', 'level-type=minecraft\\:normal', 'sync-chunk-writes=false']
     props.write_text('\n'.join(keep) + '\n')
+    e4mc = folder / 'config/e4mc/e4mc.toml'  # never open the public tunnel from a test server (as play-server.sh)
+    e4mc.parent.mkdir(parents=True, exist_ok=True)
+    lines = [l for l in (e4mc.read_text().splitlines() if e4mc.exists() else [])
+             if l.split('=')[0].strip() not in ('hostEnabled', 'dialtoneHostEnabled')]
+    e4mc.write_text('\n'.join(lines + ['hostEnabled = false', 'dialtoneHostEnabled = false']) + '\n')
     packs = folder / level / 'datapacks'
     packs.mkdir(parents=True, exist_ok=True)
     for pack in sorted((ROOT / 'datapacks').glob('*/pack.mcmeta')):
@@ -184,6 +201,11 @@ def main(argv: list[str] | None = None) -> int:
     report = [f'# Live survey: seed {a.seed}, {time.strftime("%Y-%m-%d %H:%M")}', '',
               f'Server {folder}, world {a.level}, load {os.getloadavg()[0]:.0f}.', '']
 
+    def stopped() -> str:
+        seconds = server.stop()
+        hung, server.hung = server.hung, False
+        return f'{seconds:.0f}s' + (' (hung; thread dump saved, then killed)' if hung else '')
+
     def note(text: str) -> None:
         report.append(text)
         a.report.write_text('\n'.join(report) + '\n')
@@ -204,15 +226,15 @@ def main(argv: list[str] | None = None) -> int:
                 if not server.proc or server.proc.poll() is not None:
                     note(f'- boot: {server.start():.0f}s (load {os.getloadavg()[0]:.0f})')
             elif word == '!stop':
-                note(f'- stop: {server.stop():.0f}s')
+                note(f'- stop: {stopped()}')
             elif word == '!restart':
-                note(f'- restart: stop {server.stop():.0f}s, boot {server.start():.0f}s')
+                note(f'- restart: stop {stopped()}, boot {server.start():.0f}s')
             elif word == '!leveldat':
                 for dim, gen in generators(folder / a.level / 'level.dat').items():
                     note(f'- `{dim}`: {gen}')
             elif word in ('!retype', '!wipe'):
                 if server.proc and server.proc.poll() is None:
-                    note(f'- stop: {server.stop():.0f}s')
+                    note(f'- stop: {stopped()}')
                 if word == '!wipe':
                     wipe(folder / a.level)
                     note('- wiped the world, kept level.dat and data packs')
@@ -249,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
         note(f'\n**Stopped early:** {exc}')
     finally:
         if server.proc and server.proc.poll() is None:
-            note(f'- stop: {server.stop():.0f}s')
+            note(f'- stop: {stopped()}')
     return 0
 
 
