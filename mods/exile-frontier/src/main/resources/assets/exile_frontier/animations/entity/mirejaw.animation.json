@@ -1,0 +1,174 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.mirejaw.idle": {
+   "animation_length": 2.0,
+   "bones": {
+    "belly": {
+     "scale": {
+      "0": [
+       1,
+       1,
+       1
+      ],
+      "1": [
+       1.1,
+       1.3,
+       1.1
+      ],
+      "2": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.mirejaw.walk": {
+   "animation_length": 0.5,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       25,
+       0,
+       0
+      ],
+      "0.25": [
+       -25,
+       0,
+       0
+      ],
+      "0.5": [
+       25,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.mirejaw.snap": {
+   "animation_length": 0.3,
+   "bones": {
+    "jaw": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       25,
+       0,
+       0
+      ],
+      "0.3": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.mirejaw.gape": {
+   "animation_length": 0.75,
+   "bones": {
+    "jaw": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.25": [
+       35,
+       0,
+       0
+      ],
+      "0.75": [
+       35,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.mirejaw.lash": {
+   "animation_length": 0.4,
+   "bones": {
+    "tongue": {
+     "scale": {
+      "0": [
+       1,
+       1,
+       1
+      ],
+      "0.1": [
+       1,
+       1,
+       8
+      ],
+      "0.4": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "jaw": {
+     "rotation": {
+      "0": [
+       35,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.mirejaw.gulp": {
+   "animation_length": 0.5,
+   "bones": {
+    "jaw": {
+     "rotation": {
+      "0": [
+       35,
+       0,
+       0
+      ],
+      "0.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "belly": {
+     "scale": {
+      "0": [
+       1,
+       1,
+       1
+      ],
+      "0.5": [
+       1.2,
+       3,
+       1.2
+      ]
+     }
+    }
+   }
+  }
+ }
+}

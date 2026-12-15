@@ -17343,3 +17343,16 @@ Ian: "first come up with a plan, and then execute on it on how you're going to f
 - **Defaults taken, each a dashboard call:** Act 0's floor at 24 hostile, not 40 (the act is three hours long); the Gloamhound as a rare spawn; the Knocker really drops stone (gravity blocks, mob griefing rule obeyed); Gleaners really eat crops (a scarecrow or a roofed bed stops them); the Pyre Kite moves to Act 5.
 - **Stand-in art is generated** (`tools/textures/landfall_fauna.py`); PixelLab skins replace the textures without code changes.
 - **Mobs feel like Minecraft (Ian, 2026-12-15: "mobs should really feel minecrafty").** A ruling, not a default. The plan's § "Mobs feel like Minecraft" turns it into rules: built of at most 16 whole-pixel boxes, flat skins of at most 24 colours on a 64 x 64 sheet, vanilla-style motion (idle, walk, one tell and one act per form), one idea a player can say in a word, a verb that plays with blocks, plain drops, myth turned blocky and never copied. `tools/textures/minecrafty.py --check` holds the built models to the countable ones; all ten wild models pass.
+
+## Mob rosters, wave 2: twelve Act 1 and 2 mobs (2026-12-15; agent drafts under Ian's "minecrafty" ruling, he may overrule)
+
+Written and unbuilt ([#3522](https://github.com/cybersicilian/exilecraft/issues/3522)); the plan is [docs/plans/mob-rosters.md](../plans/mob-rosters.md).
+
+- **Each planned verb was cut to one tell and one act**, as the Minecraft-feel rule asks. The Gulpjaw only pulls (it no longer takes the held tool). The Cairn Warden's "something taken" is a block broken within six blocks of where it sleeps, and "put it back" is a block placed there. The Hookburr's cling is plain Slowness, a level a burr up to four, and water washes it off.
+- **The Gallows Bird eats meat item stacks left lying** (item tag `exile_frontier:carrion`), four at a time, because the pack has no carcass entity to scavenge.
+- **The Barrow Thrall stays down to fire or to any blow on the fallen body.** Silver is owed: a Tinkers tool's material is not an item tag, so it needs its own check.
+- **The Reedmare is hostile to no one.** Touching it is the player's choice; a sneak dismount is refused while it holds a rider, and the broken mane or fifteen seconds ends it.
+- **The Dronehorn's shards are a block tag** (`exile_frontier:dronehorn_shards`: amethyst clusters and buds, shardglass, prism shard, shard ridge). The blocks are left standing when they burst.
+- **Rare spawns are banded two acts up**, as the Gloamhound is: Reedmare 200-280, Cairn Warden 280-360.
+- **Stone and gravel fall only under natural stone** and only where mob griefing is on, as with the Knocker.
+

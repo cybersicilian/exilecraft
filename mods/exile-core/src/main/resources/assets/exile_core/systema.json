@@ -271,6 +271,12 @@
       "Armaturiformes",
       "Armaturidae"
     ],
+    "Arundequus": [
+      "Animalia",
+      "Mammalia",
+      "Perissodactyla",
+      "Arundequidae"
+    ],
     "Aspergicauda": [
       "Animalia",
       "Actinopterygii",
@@ -402,6 +408,12 @@
       "Insecta",
       "Blattodea",
       "Blattidae"
+    ],
+    "Bombicervus": [
+      "Animalia",
+      "Mammalia",
+      "Artiodactyla",
+      "Bombicervidae"
     ],
     "Bombyx": [
       "Animalia",
@@ -990,6 +1002,12 @@
       "Aves",
       "Piciformes",
       "Picidae"
+    ],
+    "Dentivolans": [
+      "Animalia",
+      "Mammalia",
+      "Chiroptera",
+      "Dentivolantidae"
     ],
     "Desertor": [
       "Animalia",
@@ -1585,6 +1603,12 @@
       "Decapoda",
       "Harpagocancridae"
     ],
+    "Harpagocarpus": [
+      "Plantae",
+      "Magnoliopsida",
+      "Asterales",
+      "Harpagocarpaceae"
+    ],
     "Heliconius": [
       "Animalia",
       "Insecta",
@@ -1836,6 +1860,12 @@
       "Gastropoda",
       "Stylommatophora",
       "Limacidae"
+    ],
+    "Limivorax": [
+      "Animalia",
+      "Amphibia",
+      "Anura",
+      "Limivoracidae"
     ],
     "Lipophrys": [
       "Animalia",
@@ -3193,6 +3223,12 @@
       "Custodiformes",
       "Stridulatoridae"
     ],
+    "Strix": [
+      "Animalia",
+      "Aves",
+      "Strigiformes",
+      "Strigidae"
+    ],
     "Struthio": [
       "Animalia",
       "Aves",
@@ -3390,6 +3426,12 @@
       "Sylvestria",
       "Goblinoformes",
       "Trollidae"
+    ],
+    "Tumulicola": [
+      "Animalia",
+      "Mammalia",
+      "Primates",
+      "Tumulicolidae"
     ],
     "Turbispriggus": [
       "Fae",
@@ -4203,8 +4245,10 @@
     "exile_frontier:archon": "Homo perpetuus",
     "exile_frontier:ashpicker": "Cineraetus minor",
     "exile_frontier:bailey_clamp": "Focus carbonarius",
+    "exile_frontier:barrow_thrall": "Tumulicola servus",
     "exile_frontier:bonebreaker": "Cineraetus ossifragus",
     "exile_frontier:brass_drone": "Horologapis aenea",
+    "exile_frontier:cairn_warden": "Tumulicola custos",
     "exile_frontier:canyon_leaper": "Scansordracus saltator",
     "exile_frontier:caretaker": "Golemus aedituus",
     "exile_frontier:cindermoth": "Flammivora extinguens",
@@ -4217,12 +4261,15 @@
     "exile_frontier:doorward": "Vigilator portarius",
     "exile_frontier:dread_lich": "Mortimagus ordinatus",
     "exile_frontier:dread_queen": "Necrosus sigillatrix",
+    "exile_frontier:dronehorn": "Bombicervus dissonus",
     "exile_frontier:duskwing": "Flammivora umbratilis",
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
     "exile_frontier:escapement": "Horologium tenax",
+    "exile_frontier:flitterfang": "Dentivolans gregalis",
     "exile_frontier:foundry_keeper": "Fusor custos",
     "exile_frontier:gale_orrery": "Orrerium procellarum",
     "exile_frontier:gale_rider": "Procellavis praeceps",
+    "exile_frontier:gallows_bird": "Spicilegus patibuli",
     "exile_frontier:gear_raider": "Rotarius sagittans",
     "exile_frontier:gel_cork": "Gelatinosus obturans",
     "exile_frontier:gleam_consort": "Gelatinosus stellifer",
@@ -4233,7 +4280,9 @@
     "exile_frontier:gloom_skink": "Scansordracus tenax",
     "exile_frontier:goad_hand": "Stimulator ancillaris",
     "exile_frontier:guard_drone": "Apis horrisona",
+    "exile_frontier:gulpjaw": "Limivorax lingua",
     "exile_frontier:hollow_star": "Cavastella esuriens",
+    "exile_frontier:hookburr": "Harpagocarpus saliens",
     "exile_frontier:iron_harrier": "Machinaquila stridens",
     "exile_frontier:kaplan": "Homo carbonarius",
     "exile_frontier:kiln_stalker": "Scoriasaltor ardens",
@@ -4247,11 +4296,13 @@
     "exile_frontier:ooze_regent": "Gelatinosus regnans",
     "exile_frontier:orrery_planet": "Planetula errans",
     "exile_frontier:pendulum_stalker": "Oscillator vigil",
+    "exile_frontier:pitfiller": "Malleolus obstruens",
     "exile_frontier:plate_louse": "Pediculus laminarum",
     "exile_frontier:prism_choir": "Campana prismatica",
     "exile_frontier:prism_grazer": "Prismoceros salinus",
     "exile_frontier:pyre_kite": "Cineraetus flabellans",
     "exile_frontier:quillcaster": "Spinodorsum jaculator",
+    "exile_frontier:reedmare": "Arundequus fluvialis",
     "exile_frontier:resident": "Homo sapiens",
     "exile_frontier:revenant": "Necrosus custos",
     "exile_frontier:rigger": "Funambulus nodator",
@@ -4276,8 +4327,11 @@
     "exile_frontier:stonewasp_spitter": "Petrovespa sputator",
     "exile_frontier:stonewasp_warder": "Petrovespa custos",
     "exile_frontier:stormhound": "Fulgurocanis vector",
+    "exile_frontier:strix": "Strix vocatrix",
     "exile_frontier:stump_brute": "Radicipes robustus",
+    "exile_frontier:sump_matron": "Limivorax matrona",
     "exile_frontier:surveyor": "Mensor sidereus",
+    "exile_frontier:tadshoal": "Limivorax minimus",
     "exile_frontier:thornback": "Spinodorsum commune",
     "exile_frontier:thrummother": "Apis horrisona",
     "exile_frontier:tidewraith": "Hirudovacuus aestuans",

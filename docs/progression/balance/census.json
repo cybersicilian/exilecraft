@@ -28,23 +28,23 @@
   "mobs": [
     {
       "act": 0,
-      "hostile": 23,
+      "hostile": 25,
       "target": 40,
-      "short": 17,
-      "spanning": 23,
+      "short": 15,
+      "spanning": 25,
       "bosses": 0,
       "roles": {
         "common": 11,
-        "swarm": 4,
+        "swarm": 6,
         "skirmisher": 5,
         "bruiser": 3
       },
       "missing_roles": [],
-      "native": 10,
+      "native": 12,
       "planned": 0,
       "planned_roles": [],
       "sources": {
-        "exile_frontier": 10,
+        "exile_frontier": 12,
         "minecraft": 7,
         "creeperoverhaul": 2,
         "butterflies": 1,
@@ -53,23 +53,23 @@
     },
     {
       "act": 1,
-      "hostile": 60,
+      "hostile": 67,
       "target": 40,
       "short": 0,
-      "spanning": 60,
+      "spanning": 67,
       "bosses": 2,
       "roles": {
-        "common": 35,
-        "skirmisher": 15,
-        "swarm": 6,
-        "bruiser": 4
+        "common": 36,
+        "skirmisher": 16,
+        "swarm": 9,
+        "bruiser": 6
       },
       "missing_roles": [],
-      "native": 16,
+      "native": 23,
       "planned": 0,
       "planned_roles": [],
       "sources": {
-        "exile_frontier": 14,
+        "exile_frontier": 21,
         "minecraft": 14,
         "creeperoverhaul": 6,
         "alexsmobs": 3,
@@ -78,24 +78,24 @@
     },
     {
       "act": 2,
-      "hostile": 95,
+      "hostile": 107,
       "target": 40,
       "short": 0,
-      "spanning": 95,
+      "spanning": 107,
       "bosses": 5,
       "roles": {
-        "common": 60,
-        "swarm": 5,
-        "bruiser": 7,
-        "skirmisher": 23
+        "common": 62,
+        "swarm": 8,
+        "bruiser": 12,
+        "skirmisher": 25
       },
       "missing_roles": [],
-      "native": 20,
+      "native": 32,
       "planned": 0,
       "planned_roles": [],
       "sources": {
+        "exile_frontier": 25,
         "minecraft": 18,
-        "exile_frontier": 13,
         "creeperoverhaul": 9,
         "butterflies": 6,
         "endermanoverhaul": 6
@@ -103,44 +103,44 @@
     },
     {
       "act": 3,
-      "hostile": 168,
+      "hostile": 177,
       "target": 40,
       "short": 0,
-      "spanning": 166,
+      "spanning": 175,
       "bosses": 9,
       "roles": {
-        "bruiser": 14,
-        "common": 105,
-        "swarm": 7,
-        "skirmisher": 42
+        "bruiser": 19,
+        "common": 106,
+        "swarm": 8,
+        "skirmisher": 44
       },
       "missing_roles": [],
-      "native": 21,
+      "native": 30,
       "planned": 0,
       "planned_roles": [],
       "sources": {
         "minecraft": 22,
+        "exile_frontier": 18,
         "alexsmobs": 16,
         "creeperoverhaul": 16,
-        "endermanoverhaul": 11,
-        "exile_frontier": 9
+        "endermanoverhaul": 11
       }
     },
     {
       "act": 4,
-      "hostile": 213,
+      "hostile": 216,
       "target": 40,
       "short": 0,
-      "spanning": 178,
+      "spanning": 181,
       "bosses": 10,
       "roles": {
-        "bruiser": 15,
+        "bruiser": 17,
         "common": 133,
-        "skirmisher": 55,
+        "skirmisher": 56,
         "swarm": 10
       },
       "missing_roles": [],
-      "native": 18,
+      "native": 21,
       "planned": 0,
       "planned_roles": [],
       "sources": {
@@ -939,9 +939,9 @@
     }
   },
   "totals": {
-    "hostile": 439,
+    "hostile": 451,
     "hostile_short_of_total": 0,
-    "presence_short": 35,
+    "presence_short": 33,
     "artefacts_short": 0,
     "acts_without_weapon_material": [
       10

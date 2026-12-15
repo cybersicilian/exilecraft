@@ -1,0 +1,60 @@
+{
+  "entity": "exile_frontier:tadshoal",
+  "kind": "monster",
+  "act": 0,
+  "acts": [
+    0,
+    2
+  ],
+  "role": "swarm",
+  "level": 60,
+  "habitat": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:river"
+  ],
+  "drops": "exile_frontier:entities/tadshoal",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.tadshoal.lore",
+  "behaviour": "exile_frontier.bestiary.tadshoal.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

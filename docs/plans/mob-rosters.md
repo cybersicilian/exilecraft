@@ -19,7 +19,7 @@ The pack has 432 hostile mobs, and Acts 1 to 5 pass the floor of 40 on count. Wh
 21 mobs an act are ours, so most places borrow a roster instead of having one; swarms are 1 to 10 an act against
 100 or more commons; and no act has a rare spawn worth a story. This plan adds 17 families of our own, 32 forms,
 for Acts 0 to 5, each form with one verb and two answers in its act's kit, and fixes how mobs scale as six
-layers that already exist in code or data. Wave 1 (Act 0: five families, 7 forms) is built with this plan.
+layers that already exist in code or data. Wave 1 (Act 0: five families, 7 forms) and wave 2 (Acts 1 and 2: 12 forms) are built with this plan, written and not compiled.
 
 ## Where the roster stands
 
@@ -126,7 +126,7 @@ clip per verb).
 | Knockers (Cornish mine spirits) | Knocker | common, 0-2 | **Knock:** raps three times on stone, then a loose stone drops from the roof above you | Move on the third knock; a shield overhead; prop the roof |
 | | Pitfiller | bruiser, 1-3 | **Seal:** brings down loose gravel behind you to close the way out (natural cave stone only) | Break its hands (part); carry a shovel; keep a second way out |
 | Gleaners (carrion and corn birds) | Gleaner | swarm, 0-2 | **Glean:** a flock comes by day for ripening crops, not for you | A scarecrow or a struck pan scatters them; one killed scatters the flock |
-| | Gallows Bird | skirmisher, 1-3 | **Scavenge:** eats a fresh carcass before you can carve it | Carve at once; guard the kill; bait it with offal |
+| | Gallows Bird | skirmisher, 1-3 | **Scavenge:** comes down on meat left lying and eats it | Pick up what you kill; strike it while it pecks |
 | Gloamhound (Black Shuck) | Gloamhound | rare, 0-3 | **Stalk:** walks when you walk at the edge of the light, charges if you run or turn your back; will not enter firelight | Back away facing it to a fire; later, kill it for the drop |
 
 Event: **Moth Night.** On a moonless night in Act 0 a camp with three or more fires draws a cloud of Cindermoths
@@ -137,19 +137,19 @@ and the Duskwings behind them. It is the first "hold the light" lesson and needs
 | Family (root) | Form | Role, acts | Verb | Two answers |
 |---|---|---|---|---|
 | Mirejaws (vodyanoy, kappa) | Tadshoal | swarm, 0-2 | **Shoal:** only bites what is in the water | Stay out, or build a plank walk; fire on the surface |
-| | Gulpjaw | common, 1-2 | **Tongue:** yanks you four blocks toward it, or your held tool out of your hand | Cut the tongue (part); a shield blocks the pull |
+| | Gulpjaw | common, 1-2 | **Tongue:** gapes, then yanks you to it from up to eight blocks | Cut the tongue (part); a shield blocks the pull |
 | | Sump Matron | bruiser, 2-3 | **Swallow:** gulps one creature whole and holds it; her belly is the weak part while full | Strike the belly to be spat out; feed her a decoy animal first |
 | Reedmare (kelpie) | Reedmare | rare, 1-3 | **Drag:** stands at the bank like a calm horse; touched or ridden, it carries you into deep water | Leave it be; a spear from the bank; break its mane to be let go |
-| Hookburrs (clinging seed heads) | Hookburr | swarm, 0-2 | **Cling:** latches on and slows you, more for each one | Sprint or swim to shed them; fire |
+| Hookburrs (clinging seed heads) | Hookburr | swarm, 0-2 | **Cling:** latches on and slows you, more for each one | Stand in water to wash them off; fire |
 
 ### Act 2, Shards and Steam: caves, barrows, the Dissonance, the night sky (wave 2)
 
 | Family (root) | Form | Role, acts | Verb | Two answers |
 |---|---|---|---|---|
-| Cairn wights (Norse mound-dwellers) | Barrow Thrall | common, 2-3 | **Rise again:** gets up once unless finished by silver or fire, or its bones are scattered | A silver edge; burn the body; a blunt blow on the fallen |
-| | Cairn Warden | rare, 2-4 | **Hoard:** sleeps on its cairn until something is taken, then hunts the taker until it is returned or the Warden falls | Put it back; fight it at the cairn mouth where it cannot circle |
+| Cairn wights (Norse mound-dwellers) | Barrow Thrall | common, 2-3 | **Rise again:** the killing blow only fells it, and it gets up once | Strike the fallen body; burn it (silver is owed, [#3522](https://github.com/cybersicilian/exilecraft/issues/3522)) |
+| | Cairn Warden | rare, 2-4 | **Hoard:** sleeps until a block by its cairn is broken, then hunts whoever broke it, however far | Set a block back down by the cairn; fight it in a doorway |
 | Strix (Roman night bird) | Strix | skirmisher, 2-4 | **Call:** its screech marks you, and every night mob in earshot comes | Shoot it first; a roof; the Hushed brew |
-| Flitterfangs (roosting bats) | Flitterfang | swarm, 1-3 | **Flush:** a colony sleeps on the cave roof; light or noise drops all of it at once | Sneak under in the dark; smoke them out from the mouth |
+| Flitterfangs (roosting bats) | Flitterfang | swarm, 1-3 | **Flush:** a colony sleeps on the cave roof; light or a heavy tread drops all of it at once | Sneak under in the dark; wake them from the cave mouth |
 | Dronehorn (a Dissonance stag) | Dronehorn | bruiser, 2-4 | **Resonate:** its hum builds until shards near it burst | Break an antler (part) to detune it; fight it away from shard ground |
 
 ### Act 3, First Spark: the frozen sea, the jungle, the wired town (wave 3)
@@ -213,7 +213,7 @@ forms. Each gets the same seven layers, checked by the census.
 | Wave | What | Forms | State |
 |---|---|---|---|
 | 1 | Act 0: tide scuttlers, ember moths, the Knocker, the Gleaner, the Gloamhound; the `rare` flag | 7 | Built with this plan, uncompiled |
-| 2 | Acts 1 and 2: Pitfiller, Gallows Bird, mirejaws, Reedmare, hookburrs, cairn wights, Strix, flitterfangs, Dronehorn; Moth Night; spawn packs for Acts 0 to 2 | 12 | Next ([#3520](https://github.com/cybersicilian/exilecraft/issues/3520), packs [#3521](https://github.com/cybersicilian/exilecraft/issues/3521)) |
+| 2 | Acts 1 and 2: Pitfiller, Gallows Bird, mirejaws, Reedmare, Hookburr, cairn wights, Strix, Flitterfang, Dronehorn | 12 | Built, uncompiled ([#3522](https://github.com/cybersicilian/exilecraft/issues/3522)). Moth Night and the spawn packs are still owed ([#3521](https://github.com/cybersicilian/exilecraft/issues/3521)) |
 | 3 | Acts 3 and 4: rimekin, stranglers, coppermites, castings; spawn packs for Acts 3 and 4 | 10 | |
 | 4 | Act 5: the cinder court, the kites' move; spawn packs for Act 5; rare spawns for Acts 3 to 5 | 3 and up | |
 | With a build | Boot the normaliser (#2250) and run the wild fauna GameTests through the game slot | | Needs Ian's go-ahead for a build |

@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:savanna",
+    "minecraft:forest",
+    "minecraft:windswept_hills",
+    {
+      "id": "exile_wilderness:chalk_downs",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:tusk_steppe",
+      "required": false
+    }
+  ]
+}

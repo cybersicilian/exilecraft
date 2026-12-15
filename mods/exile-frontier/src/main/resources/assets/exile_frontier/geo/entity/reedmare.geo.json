@@ -1,0 +1,299 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.reedmare",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 2.5,
+    "visible_bounds_height": 3,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      16,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        11,
+        -9
+       ],
+       "size": [
+        10,
+        10,
+        18
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "neck",
+     "pivot": [
+      0,
+      19,
+      -8
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        17,
+        -12
+       ],
+       "size": [
+        4,
+        10,
+        5
+       ],
+       "uv": [
+        0,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      26,
+      -11
+     ],
+     "parent": "neck",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        24,
+        -19
+       ],
+       "size": [
+        6,
+        5,
+        8
+       ],
+       "uv": [
+        18,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mane",
+     "pivot": [
+      0,
+      24,
+      -8
+     ],
+     "parent": "neck",
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        17,
+        -7
+       ],
+       "size": [
+        2,
+        11,
+        2
+       ],
+       "uv": [
+        46,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mane_stump",
+     "pivot": [
+      0,
+      24,
+      -8
+     ],
+     "parent": "neck",
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        17,
+        -7
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        54,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_fl",
+     "pivot": [
+      -3,
+      11,
+      -6
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        -8
+       ],
+       "size": [
+        3,
+        11,
+        3
+       ],
+       "uv": [
+        0,
+        43
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_fr",
+     "pivot": [
+      3,
+      11,
+      -6
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        2,
+        0,
+        -8
+       ],
+       "size": [
+        3,
+        11,
+        3
+       ],
+       "uv": [
+        0,
+        43
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_bl",
+     "pivot": [
+      -3,
+      11,
+      6
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        6
+       ],
+       "size": [
+        3,
+        11,
+        3
+       ],
+       "uv": [
+        0,
+        43
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_br",
+     "pivot": [
+      3,
+      11,
+      6
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        2,
+        0,
+        6
+       ],
+       "size": [
+        3,
+        11,
+        3
+       ],
+       "uv": [
+        0,
+        43
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tail",
+     "pivot": [
+      0,
+      20,
+      9
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        10,
+        9
+       ],
+       "size": [
+        2,
+        10,
+        2
+       ],
+       "uv": [
+        12,
+        43
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

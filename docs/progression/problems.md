@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-31 problems, 118 roads: 48 built, 54 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
+40 problems, 145 roads: 48 built, 81 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -18,6 +18,15 @@ not the answers: anything that meets a problem's test solves it.
 | 0 | keep-the-fire | build, fight (2/1) | 0 of 2 |  |
 | 0 | night-road | build, fight, knowledge (3/1) | 0 of 3 |  |
 | 0 | ripening-field | build, fight, husbandry (3/1) | 0 of 3 |  |
+| 1 | burr-field | fight, knowledge, move (3/1) | 0 of 3 |  |
+| 1 | mire-crossing | build, gear, move (3/1) | 0 of 3 |  |
+| 1 | quiet-horse | alchemy, fight, knowledge (3/1) | 0 of 3 |  |
+| 1 | sealed-cave | build, fight, gear, knowledge (4/1) | 0 of 4 |  |
+| 2 | marked-at-night | alchemy, build, fight (3/1) | 0 of 3 |  |
+| 2 | shard-ground | build, fight, knowledge (3/1) | 0 of 3 |  |
+| 2 | sleeping-roof | build, fight, stealth (3/1) | 0 of 3 |  |
+| 2 | the-cairn | build, knowledge, stealth (3/1) | 0 of 3 |  |
+| 2 | the-dead-rise | fight, gear (2/1) | 0 of 2 |  |
 | 2 | thin-air | alchemy, build, gear, tech (4/1) | 0 of 4 |  |
 | 4 | keeper-quench | build, fight, magic, tech (4/2) | 4 of 4 |  |
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
@@ -153,6 +162,132 @@ _docs/plans/mob-rosters.md, Act 0 threat verb Glean. The crop is set back, never
 | husbandry | stand a scarecrow | Stand a scarecrow (an armour stand, a carved pumpkin or a bell) within eight blocks of the crop: they will not land near it. | `minecraft:terrain` | ◐ wired #3519 |
 | fight | scatter the flock | Strike one, or walk in among them: the whole flock goes up and keeps off the field for a minute. | `tconstruct:tools` | ◐ wired #3519 |
 | build | roof the plot | Grow under a roof: Gleaners come only under open sky. | `minecraft:terrain` | ◐ wired #3519 |
+
+## Act 1: burr-field
+
+Cross a meadow of Hookburrs: each one that latches on slows you a step more, up to four.
+
+**Test:** Slowness that climbs a level with each latch, for six seconds from the last
+
+_docs/plans/mob-rosters.md, Act 1 threat verb Cling._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| move | wash them off | Wade a stream: they cannot latch onto someone standing in water, and a dip clears the slowing. | `minecraft:terrain` | ◐ wired #3520 |
+| fight | burn them | Carry a torch to them: a burning burr is gone at once. | `tconstruct:tools` | ◐ wired #3520 |
+| knowledge | keep to the path | Go round by the path: they keep to the long grass. | `minecraft:terrain` | ◐ wired #3520 |
+
+## Act 1: mire-crossing
+
+Cross swamp water that holds a shoal of Tadshoals, with a Gulpjaw on the far bank whose tongue pulls you in.
+
+**Test:** the player's feet in water within a Tadshoal's sight; a line of sight between three and eight blocks to a Gulpjaw
+
+_docs/plans/mob-rosters.md, Act 1 threat verbs Shoal and Tongue. The Sump Matron (Act 2) adds Swallow to the same water: strike the belly, or drive an animal ahead._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| build | bridge it | Lay a plank walk: Tadshoals bite only what stands in the water. | `minecraft:terrain` | ◐ wired #3520 |
+| move | float over | Take a boat or a raft across. | `minecraft:terrain` | ◐ wired #3520 |
+| gear | block the tongue | Hold a shield up when the Gulpjaw gapes: the shield takes the pull. Or cut the tongue. | `tconstruct:tools` | ◐ wired #3520 |
+
+## Act 1: quiet-horse
+
+Pass the grey horse at the bank: touched, the Reedmare carries its rider into deep water and stands on the bottom, and it is banded two acts above the Ring.
+
+**Test:** a hand laid on the Reedmare; then fifteen seconds under water unless its mane is broken
+
+_docs/plans/mob-rosters.md, the Tolling Ring's rare spawn (a soft 'not yet')._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| knowledge | do not touch it | Leave it be: it goes for no one who does not touch it. | `minecraft:terrain` | ◐ wired #3520 |
+| fight | cut the mane | Carried off, cut the mane from its back: it lets go at once. | `tconstruct:tools` | ◐ wired #3520 |
+| alchemy | breathe water | Drink a water-breathing draught and sit the ride out. | `exile_core:alchemy` | ◐ wired #3520 |
+
+## Act 1: sealed-cave
+
+Get back out of a cave after a Pitfiller has brought gravel down across the way you came in.
+
+**Test:** gravel two deep in three columns behind the player, under natural stone, with the Pitfiller between them and the rest of the cave
+
+_docs/plans/mob-rosters.md, Act 1 threat verb Seal._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| gear | dig out | Carry a shovel: the fall is plain gravel and digs in seconds. | `tconstruct:tools` | ◐ wired #3520 |
+| build | roof the way in | Roof the passage as you go: it cannot bring down a ceiling you placed. | `minecraft:terrain` | ◐ wired #3520 |
+| knowledge | know another exit | Keep a second way out, or mark one before you go deep. | `minecraft:terrain` | ◐ wired #3520 |
+| fight | break its hands | Break its hands and it can bring nothing down. | `tconstruct:tools` | ◐ wired #3520 |
+
+## Act 2: marked-at-night
+
+Travel at night under a Strix: its screech makes you glow and turns every monster in earshot on you.
+
+**Test:** a second and a half of unbroken line of sight from a Strix seven blocks overhead
+
+_docs/plans/mob-rosters.md, Act 2 threat verb Call._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| fight | shoot it down | Shoot it first, or hit it while it screeches: a blow stops the call. | `tconstruct:tools` | ◐ wired #3520 |
+| build | break its sight | Get a roof or a tree between you: without a line of sight it cannot finish. | `minecraft:terrain` | ◐ wired #3520 |
+| alchemy | go unheard | Drink the Hushed brew: nothing answers the call. | `exile_core:alchemy` | ◐ wired #3520 |
+
+## Act 2: shard-ground
+
+Fight a Dronehorn on Dissonance shard ground: its hum bursts every shard within six blocks of it at whatever stands near them.
+
+**Test:** three seconds of hum from a Dronehorn with whole antlers, with shard blocks in reach
+
+_docs/plans/mob-rosters.md, Act 2 threat verb Resonate._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| knowledge | pick the ground | Lead it onto bare ground first: with no shard in reach the ring is only a noise. | `minecraft:terrain` | ◐ wired #3520 |
+| fight | break an antler | Break an antler and it cannot hum. | `tconstruct:tools` | ◐ wired #3520 |
+| build | clear the shards | Clear the shards round where you mean to stand. | `minecraft:terrain` | ◐ wired #3520 |
+
+## Act 2: sleeping-roof
+
+Pass under a cave roof where a colony of Flitterfangs hangs asleep: light or noise drops all of it at once.
+
+**Test:** block light of 8 or more at a roosting bat, or a player within six blocks who is not sneaking
+
+_docs/plans/mob-rosters.md, Act 2 threat verb Flush._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| stealth | sneak past | Shutter the lamp and sneak under in the dark. | `minecraft:terrain` | ◐ wired #3520 |
+| fight | flush them on your terms | Wake them from the cave mouth, where they come at you one way. | `tconstruct:tools` | ◐ wired #3520 |
+| build | wall it off | Wall the roost off and dig round it. | `minecraft:terrain` | ◐ wired #3520 |
+
+## Act 2: the-cairn
+
+Take stone or anything else from beside a sleeping Cairn Warden, which wakes at the first block broken and hunts whoever broke it, however far; it is banded two acts above the Shards.
+
+**Test:** a block broken within six blocks of the Warden's cairn
+
+_docs/plans/mob-rosters.md, the Shards' rare spawn (a soft 'not yet')._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| knowledge | put it back | Put it back: a block set down by the cairn sends the Warden home to sleep. | `minecraft:terrain` | ◐ wired #3520 |
+| build | hold a doorway | Fight it at a doorway one block wide, where it cannot circle. | `minecraft:terrain` | ◐ wired #3520 |
+| stealth | leave it be | Leave the cairn alone and dig elsewhere. | `minecraft:terrain` | ◐ wired #3520 |
+
+## Act 2: the-dead-rise
+
+Put down a Barrow Thrall for good: the blow that should kill it only fells it, and it gets up once.
+
+**Test:** a killing blow that is not fire, on a Thrall that has not yet risen
+
+_docs/plans/mob-rosters.md, Act 2 threat verb Rise again. Silver as a third answer waits on a material check Tinkers tools can pass (#3520)._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| fight | finish the fallen | Strike it again while it lies: any blow on the fallen body finishes it. | `tconstruct:tools` | ◐ wired #3520 |
+| gear | burn it | Burn it: a Thrall on fire, or felled by fire, stays down. | `tconstruct:modifiers` | ◐ wired #3520 |
 
 ## Act 2: thin-air
 

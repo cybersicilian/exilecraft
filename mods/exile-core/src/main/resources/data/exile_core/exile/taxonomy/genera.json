@@ -443,6 +443,12 @@
     "Rosales",
     "Rosaceae"
   ],
+  "Arundequus": [
+    "Animalia",
+    "Mammalia",
+    "Perissodactyla",
+    "Arundequidae"
+  ],
   "Asimina": [
     "Plantae",
     "Magnoliopsida",
@@ -646,6 +652,12 @@
     "Polypodiopsida",
     "Polypodiales",
     "Blechnaceae"
+  ],
+  "Bombicervus": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Bombicervidae"
   ],
   "Bombyx": [
     "Animalia",
@@ -1529,6 +1541,12 @@
     "Piciformes",
     "Picidae"
   ],
+  "Dentivolans": [
+    "Animalia",
+    "Mammalia",
+    "Chiroptera",
+    "Dentivolantidae"
+  ],
   "Deschampsia": [
     "Plantae",
     "Liliopsida",
@@ -2321,6 +2339,12 @@
     "Decapoda",
     "Harpagocancridae"
   ],
+  "Harpagocarpus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Harpagocarpaceae"
+  ],
   "Hedera": [
     "Plantae",
     "Magnoliopsida",
@@ -2788,6 +2812,12 @@
     "Gastropoda",
     "Stylommatophora",
     "Limacidae"
+  ],
+  "Limivorax": [
+    "Animalia",
+    "Amphibia",
+    "Anura",
+    "Limivoracidae"
   ],
   "Linum": [
     "Plantae",
@@ -4949,6 +4979,12 @@
     "Lamiales",
     "Orobanchaceae"
   ],
+  "Strix": [
+    "Animalia",
+    "Aves",
+    "Strigiformes",
+    "Strigidae"
+  ],
   "Struthio": [
     "Animalia",
     "Aves",
@@ -5242,6 +5278,12 @@
     "Liliopsida",
     "Liliales",
     "Liliaceae"
+  ],
+  "Tumulicola": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Tumulicolidae"
   ],
   "Turbispriggus": [
     "Fae",
