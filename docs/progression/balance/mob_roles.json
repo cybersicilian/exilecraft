@@ -561,9 +561,17 @@
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
+  "exile_frontier:barrow_thrall": {
+   "role": "common",
+   "why": "docs/plans/mob-rosters.md wave 2"
+  },
   "exile_frontier:bonebreaker": {
    "role": "bruiser",
    "why": "bestiary page"
+  },
+  "exile_frontier:cairn_warden": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md wave 2"
   },
   "exile_frontier:canyon_leaper": {
    "role": "skirmisher",
@@ -585,6 +593,10 @@
    "role": "bruiser",
    "why": "bestiary page"
   },
+  "exile_frontier:dronehorn": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md wave 2"
+  },
   "exile_frontier:duskwing": {
    "role": "skirmisher",
    "why": "docs/plans/mob-rosters.md wave 1"
@@ -593,9 +605,17 @@
    "role": "swarm",
    "why": "bestiary page"
   },
+  "exile_frontier:flitterfang": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md wave 2"
+  },
   "exile_frontier:gale_rider": {
    "role": "skirmisher",
    "why": "behaviour: \"circles\""
+  },
+  "exile_frontier:gallows_bird": {
+   "role": "skirmisher",
+   "why": "docs/plans/mob-rosters.md wave 2"
   },
   "exile_frontier:gear_raider": {
    "role": "common",
@@ -628,6 +648,14 @@
   "exile_frontier:goad_hand": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:gulpjaw": {
+   "role": "common",
+   "why": "docs/plans/mob-rosters.md wave 2"
+  },
+  "exile_frontier:hookburr": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md wave 2"
   },
   "exile_frontier:kiln_stalker": {
    "role": "common",
@@ -665,6 +693,10 @@
    "role": "skirmisher",
    "why": "bestiary page"
   },
+  "exile_frontier:pitfiller": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md wave 2"
+  },
   "exile_frontier:plate_louse": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
@@ -676,6 +708,10 @@
   "exile_frontier:quillcaster": {
    "role": "skirmisher",
    "why": "bestiary page"
+  },
+  "exile_frontier:reedmare": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md wave 2"
   },
   "exile_frontier:rigger": {
    "role": "common",
@@ -745,13 +781,25 @@
    "role": "skirmisher",
    "why": "bestiary page"
   },
+  "exile_frontier:strix": {
+   "role": "skirmisher",
+   "why": "docs/plans/mob-rosters.md wave 2"
+  },
   "exile_frontier:stump_brute": {
    "role": "bruiser",
    "why": "bestiary page"
   },
+  "exile_frontier:sump_matron": {
+   "role": "bruiser",
+   "why": "docs/plans/mob-rosters.md wave 2"
+  },
   "exile_frontier:surveyor": {
    "role": "common",
    "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_frontier:tadshoal": {
+   "role": "swarm",
+   "why": "docs/plans/mob-rosters.md wave 2"
   },
   "exile_frontier:thornback": {
    "role": "common",

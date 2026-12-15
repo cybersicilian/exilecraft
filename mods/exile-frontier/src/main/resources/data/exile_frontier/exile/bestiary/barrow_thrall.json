@@ -1,0 +1,64 @@
+{
+  "entity": "exile_frontier:barrow_thrall",
+  "kind": "monster",
+  "act": 2,
+  "acts": [
+    2,
+    3
+  ],
+  "role": "common",
+  "level": 160,
+  "habitat": [
+    "minecraft:dark_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest"
+  ],
+  "drops": "exile_frontier:entities/barrow_thrall",
+  "weaknesses": [
+    "fire",
+    "blunt"
+  ],
+  "resistances": [],
+  "lore": "exile_frontier.bestiary.barrow_thrall.lore",
+  "behaviour": "exile_frontier.bestiary.barrow_thrall.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 6,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 10,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 15,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

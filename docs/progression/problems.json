@@ -381,6 +381,114 @@
         {"lens": "fight", "how": "Come back with Act 2's kit, stand, and strike the head.", "verb": "return and fight it", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3519"}
       ],
       "notes": "docs/plans/mob-rosters.md, the Wake's rare spawn (a soft 'not yet', mobs-for-scaling P7)."
+    },
+    {
+      "id": "sealed-cave",
+      "act": 1,
+      "problem": "Get back out of a cave after a Pitfiller has brought gravel down across the way you came in.",
+      "test": "gravel two deep in three columns behind the player, under natural stone, with the Pitfiller between them and the rest of the cave",
+      "roads": [
+        {"lens": "gear", "how": "Carry a shovel: the fall is plain gravel and digs in seconds.", "verb": "dig out", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
+        {"lens": "build", "how": "Roof the passage as you go: it cannot bring down a ceiling you placed.", "verb": "roof the way in", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "knowledge", "how": "Keep a second way out, or mark one before you go deep.", "verb": "know another exit", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "fight", "how": "Break its hands and it can bring nothing down.", "verb": "break its hands", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 1 threat verb Seal."
+    },
+    {
+      "id": "mire-crossing",
+      "act": 1,
+      "problem": "Cross swamp water that holds a shoal of Tadshoals, with a Gulpjaw on the far bank whose tongue pulls you in.",
+      "test": "the player's feet in water within a Tadshoal's sight; a line of sight between three and eight blocks to a Gulpjaw",
+      "roads": [
+        {"lens": "build", "how": "Lay a plank walk: Tadshoals bite only what stands in the water.", "verb": "bridge it", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "move", "how": "Take a boat or a raft across.", "verb": "float over", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "gear", "how": "Hold a shield up when the Gulpjaw gapes: the shield takes the pull. Or cut the tongue.", "verb": "block the tongue", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 1 threat verbs Shoal and Tongue. The Sump Matron (Act 2) adds Swallow to the same water: strike the belly, or drive an animal ahead."
+    },
+    {
+      "id": "quiet-horse",
+      "act": 1,
+      "problem": "Pass the grey horse at the bank: touched, the Reedmare carries its rider into deep water and stands on the bottom, and it is banded two acts above the Ring.",
+      "test": "a hand laid on the Reedmare; then fifteen seconds under water unless its mane is broken",
+      "roads": [
+        {"lens": "knowledge", "how": "Leave it be: it goes for no one who does not touch it.", "verb": "do not touch it", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "fight", "how": "Carried off, cut the mane from its back: it lets go at once.", "verb": "cut the mane", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
+        {"lens": "alchemy", "how": "Drink a water-breathing draught and sit the ride out.", "verb": "breathe water", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, the Tolling Ring's rare spawn (a soft 'not yet')."
+    },
+    {
+      "id": "burr-field",
+      "act": 1,
+      "problem": "Cross a meadow of Hookburrs: each one that latches on slows you a step more, up to four.",
+      "test": "Slowness that climbs a level with each latch, for six seconds from the last",
+      "roads": [
+        {"lens": "move", "how": "Wade a stream: they cannot latch onto someone standing in water, and a dip clears the slowing.", "verb": "wash them off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "fight", "how": "Carry a torch to them: a burning burr is gone at once.", "verb": "burn them", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
+        {"lens": "knowledge", "how": "Go round by the path: they keep to the long grass.", "verb": "keep to the path", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 1 threat verb Cling."
+    },
+    {
+      "id": "marked-at-night",
+      "act": 2,
+      "problem": "Travel at night under a Strix: its screech makes you glow and turns every monster in earshot on you.",
+      "test": "a second and a half of unbroken line of sight from a Strix seven blocks overhead",
+      "roads": [
+        {"lens": "fight", "how": "Shoot it first, or hit it while it screeches: a blow stops the call.", "verb": "shoot it down", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
+        {"lens": "build", "how": "Get a roof or a tree between you: without a line of sight it cannot finish.", "verb": "break its sight", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "alchemy", "how": "Drink the Hushed brew: nothing answers the call.", "verb": "go unheard", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Call."
+    },
+    {
+      "id": "sleeping-roof",
+      "act": 2,
+      "problem": "Pass under a cave roof where a colony of Flitterfangs hangs asleep: light or noise drops all of it at once.",
+      "test": "block light of 8 or more at a roosting bat, or a player within six blocks who is not sneaking",
+      "roads": [
+        {"lens": "stealth", "how": "Shutter the lamp and sneak under in the dark.", "verb": "sneak past", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "fight", "how": "Wake them from the cave mouth, where they come at you one way.", "verb": "flush them on your terms", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
+        {"lens": "build", "how": "Wall the roost off and dig round it.", "verb": "wall it off", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Flush."
+    },
+    {
+      "id": "the-dead-rise",
+      "act": 2,
+      "problem": "Put down a Barrow Thrall for good: the blow that should kill it only fells it, and it gets up once.",
+      "test": "a killing blow that is not fire, on a Thrall that has not yet risen",
+      "roads": [
+        {"lens": "fight", "how": "Strike it again while it lies: any blow on the fallen body finishes it.", "verb": "finish the fallen", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
+        {"lens": "gear", "how": "Burn it: a Thrall on fire, or felled by fire, stays down.", "verb": "burn it", "by": ["tconstruct:modifiers"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Rise again. Silver as a third answer waits on a material check Tinkers tools can pass (#3520)."
+    },
+    {
+      "id": "the-cairn",
+      "act": 2,
+      "problem": "Take stone or anything else from beside a sleeping Cairn Warden, which wakes at the first block broken and hunts whoever broke it, however far; it is banded two acts above the Shards.",
+      "test": "a block broken within six blocks of the Warden's cairn",
+      "roads": [
+        {"lens": "knowledge", "how": "Put it back: a block set down by the cairn sends the Warden home to sleep.", "verb": "put it back", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "build", "how": "Fight it at a doorway one block wide, where it cannot circle.", "verb": "hold a doorway", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "stealth", "how": "Leave the cairn alone and dig elsewhere.", "verb": "leave it be", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, the Shards' rare spawn (a soft 'not yet')."
+    },
+    {
+      "id": "shard-ground",
+      "act": 2,
+      "problem": "Fight a Dronehorn on Dissonance shard ground: its hum bursts every shard within six blocks of it at whatever stands near them.",
+      "test": "three seconds of hum from a Dronehorn with whole antlers, with shard blocks in reach",
+      "roads": [
+        {"lens": "knowledge", "how": "Lead it onto bare ground first: with no shard in reach the ring is only a noise.", "verb": "pick the ground", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"},
+        {"lens": "fight", "how": "Break an antler and it cannot hum.", "verb": "break an antler", "by": ["tconstruct:tools"], "status": "wired", "issue": "#3520"},
+        {"lens": "build", "how": "Clear the shards round where you mean to stand.", "verb": "clear the shards", "by": ["minecraft:terrain"], "status": "wired", "issue": "#3520"}
+      ],
+      "notes": "docs/plans/mob-rosters.md, Act 2 threat verb Resonate."
     }
   ]
 }

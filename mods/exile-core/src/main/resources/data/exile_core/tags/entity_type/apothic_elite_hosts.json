@@ -502,7 +502,15 @@
       "required": false
     },
     {
+      "id": "exile_frontier:barrow_thrall",
+      "required": false
+    },
+    {
       "id": "exile_frontier:bonebreaker",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cairn_warden",
       "required": false
     },
     {
@@ -522,11 +530,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:dronehorn",
+      "required": false
+    },
+    {
       "id": "exile_frontier:duskwing",
       "required": false
     },
     {
       "id": "exile_frontier:gale_rider",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gallows_bird",
       "required": false
     },
     {
@@ -551,6 +567,10 @@
     },
     {
       "id": "exile_frontier:goad_hand",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gulpjaw",
       "required": false
     },
     {
@@ -582,11 +602,19 @@
       "required": false
     },
     {
+      "id": "exile_frontier:pitfiller",
+      "required": false
+    },
+    {
       "id": "exile_frontier:pyre_kite",
       "required": false
     },
     {
       "id": "exile_frontier:quillcaster",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:reedmare",
       "required": false
     },
     {
@@ -634,7 +662,15 @@
       "required": false
     },
     {
+      "id": "exile_frontier:strix",
+      "required": false
+    },
+    {
       "id": "exile_frontier:stump_brute",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sump_matron",
       "required": false
     },
     {

@@ -69,6 +69,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
         com.cybersicilian.exile_frontier.wilds.WildFauna.register(modBus); // wall skinks, rootlings, thornbacks, stonewasps, ash kites (#2487)
         com.cybersicilian.exile_frontier.wilds.LandfallFauna.register(modBus); // Act 0: tide scuttlers, ember moths, Knocker, Gleaner, Gloamhound (docs/plans/mob-rosters.md)
+        com.cybersicilian.exile_frontier.wilds.RingFauna.register(modBus); // Acts 1-2: Pitfiller, birds, mirejaws, Reedmare, Hookburr, wights, Flitterfang, Dronehorn (docs/plans/mob-rosters.md wave 2)
         com.cybersicilian.exile_frontier.reach.ReachFauna.register(modBus);   // Act 10 Reach mobs (#3299)
         com.cybersicilian.exile_frontier.wardens.Wardens.register(modBus); // the Artificer automata: Winder, Watchlamp, Usher, Doorward (#3486)
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)

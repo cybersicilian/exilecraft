@@ -1486,6 +1486,90 @@
       ]
     },
     {
+      "entity": "exile_frontier:pitfiller",
+      "levels": [
+        50,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:gallows_bird",
+      "levels": [
+        50,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:strix",
+      "levels": [
+        120,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:tadshoal",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:gulpjaw",
+      "levels": [
+        50,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:sump_matron",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:reedmare",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
+      "entity": "exile_frontier:hookburr",
+      "levels": [
+        1,
+        120
+      ]
+    },
+    {
+      "entity": "exile_frontier:barrow_thrall",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:cairn_warden",
+      "levels": [
+        280,
+        360
+      ]
+    },
+    {
+      "entity": "exile_frontier:flitterfang",
+      "levels": [
+        50,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:dronehorn",
+      "levels": [
+        120,
+        280
+      ]
+    },
+    {
       "entity": "exile_frontier:thornback",
       "levels": [
         1,
