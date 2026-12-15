@@ -115,10 +115,7 @@ public class MirejawEntity extends RingBeast {
         return hit;
     }
 
-    @Override
-    public boolean canBreatheUnderwater() {
-        return true;
-    }
+    // Breathing under water comes from minecraft:can_breathe_under_water (LivingEntity.canBreatheUnderwater is final).
 
     @Override
     public boolean isPushedByFluid() {

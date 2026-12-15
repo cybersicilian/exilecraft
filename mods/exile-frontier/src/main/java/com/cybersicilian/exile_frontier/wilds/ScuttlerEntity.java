@@ -122,11 +122,7 @@ public class ScuttlerEntity extends WildBeast {
         return hit;
     }
 
-    /** A crab does not drown, and the sea is where it is going. */
-    @Override
-    public boolean canBreatheUnderwater() {
-        return true;
-    }
+    // Breathing under water comes from minecraft:can_breathe_under_water (LivingEntity.canBreatheUnderwater is final).
 
     @Override
     public boolean isPushable() {
