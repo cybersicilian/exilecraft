@@ -108,6 +108,9 @@ public final class TinkersModifiers {
     public static final ModifierId LISTENING = new ModifierId(ExileTinkers.id("listening"));
     public static final ModifierId DENYING = new ModifierId(ExileTinkers.id("denying"));
     public static final ModifierId WINGBEAT = new ModifierId(ExileTinkers.id("wingbeat"));
+    /** The Starborn Plate as plating (Ian 2026-12-14, #3509): {@link LodestarModifier}, a sneaking wearer draws in every
+     * foe that sees them. */
+    public static final ModifierId LODESTAR = new ModifierId(ExileTinkers.id("lodestar"));
     /** The Wither's and the Ender Dragon's Dissonant-only drops (#3455): {@link TithingModifier},
      * {@link AnchorlineModifier}. */
     public static final ModifierId TITHING = new ModifierId(ExileTinkers.id("tithing"));
@@ -203,6 +206,7 @@ public final class TinkersModifiers {
         event.registerStatic(LISTENING, new ListeningModifier());
         event.registerStatic(DENYING, new DenyingModifier());
         event.registerStatic(WINGBEAT, new WingbeatModifier());
+        event.registerStatic(LODESTAR, new LodestarModifier());
         event.registerStatic(TITHING, new TithingModifier());
         event.registerStatic(ANCHORLINE, new AnchorlineModifier());
         event.registerStatic(SMOULDER, new SmoulderModifier());

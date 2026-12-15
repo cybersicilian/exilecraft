@@ -5,9 +5,14 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile.rules.Scaling;
 import com.cybersicilian.exile.rules.boss.Tempered.Form;
 import com.cybersicilian.exile.rules.boss.Tempered.Lodestar;
+import com.cybersicilian.exile.rules.boss.Tempered.Plating;
 import org.junit.jupiter.api.Test;
 
-/** #3380: a beaten boss returns Starborn once the Seal is broken, with one new move and plates off its broken parts. */
+/**
+ * #3380: a beaten boss returns Starborn once the Seal is broken, with one new move and plates off its broken parts.
+ * #3509: the plates cannot be farmed from a shrine that resets, the Recurrence meets the returned form, and the plate
+ * is armour plating too.
+ */
 class TemperedTest {
     @Test
     void returnsOnlyAfterTheSealAndOnlyIfBeaten() {
@@ -45,10 +50,52 @@ class TemperedTest {
 
     @Test
     void eachBrokenPartPaysOnePlateOnce() {
-        assertEquals(1, Tempered.plates(Form.STARBORN, false, false));
-        assertEquals(0, Tempered.plates(Form.STARBORN, true, false), "a regrown leg broken again pays nothing");
-        assertEquals(0, Tempered.plates(Form.BASE, false, false), "the form you first beat drops no Starborn part");
-        assertEquals(0, Tempered.plates(Form.STARBORN, false, true), "the Recurrence's bosses drop nothing");
+        assertEquals(1, Tempered.plates(Form.STARBORN, false, false, true));
+        assertEquals(0, Tempered.plates(Form.STARBORN, true, false, true), "a regrown leg broken again pays nothing");
+        assertEquals(0, Tempered.plates(Form.BASE, false, false, true), "the form you first beat drops no Starborn part");
+        assertEquals(0, Tempered.plates(Form.STARBORN, false, true, true), "the Recurrence's bosses drop nothing");
+    }
+
+    /** #3509: a shrine that resets wakes a new Engine, and its legs must not pay again at every crank. */
+    @Test
+    void aResetShrineCannotFarmPlates() {
+        long first = 5000L;
+        assertTrue(Tempered.rested(first, -1L), "a part that never paid is rested");
+        assertEquals(0, Tempered.plates(Form.STARBORN, false, false, Tempered.rested(first + 200, first)),
+                "a new Engine's leg paid again minutes after the last one's");
+        assertEquals(0, Tempered.plates(Form.STARBORN, false, false, Tempered.rested(first + Tempered.PLATE_REST - 1, first)));
+        assertEquals(1, Tempered.plates(Form.STARBORN, false, false, Tempered.rested(first + Tempered.PLATE_REST, first)),
+                "a day of world time on, the part pays again");
+        assertFalse(Tempered.rested(first - 10, first), "a clock run backwards does not pay");
+        assertEquals(24000L, Tempered.PLATE_REST, "the rest is one day of world time");
+    }
+
+    @Test
+    void theRecurrenceMeetsTheReturnedFormAndStillPaysNothing() {
+        assertEquals(Form.STARBORN, Tempered.recurs(true), "the Mossback rung is Starborn");
+        assertEquals(Form.BASE, Tempered.recurs(false), "a rung with no returned form is the boss as it was");
+        assertEquals(0, Tempered.plates(Tempered.recurs(true), false, true, true), "and its broken legs drop no plate");
+    }
+
+    @Test
+    void thePlatingDrawsWhatSeesASneakingWearer() {
+        assertEquals(Plating.PULL, Plating.pull(6.0, true, 0.0), 1e-9);
+        assertEquals(0.0, Plating.pull(6.0, false, 0.0), "a foe behind a wall is not drawn");
+        assertEquals(0.0, Plating.pull(Plating.REACH + 0.1, true, 0.0), "past its reach");
+        assertEquals(0.0, Plating.pull(Plating.HELD, true, 0.0), "already at arm's length");
+        assertEquals(0.05, Plating.pull(Plating.HELD + 0.05, true, 0.0), 1e-9, "the last step stops at arm's length");
+        assertEquals(0.0, Plating.pull(6.0, true, 1.0), "a boss that cannot be shoved is not drawn");
+        assertEquals(Plating.PULL / 2, Plating.pull(6.0, true, 0.5), 1e-9);
+        assertEquals(Plating.PULL, Plating.pull(6.0, true, -0.5), 1e-9, "a negative resistance draws no harder");
+        assertTrue(Plating.PULL < Lodestar.PULL && Plating.REACH < Lodestar.REACH, "the plate is less than the heart it came off");
+    }
+
+    @Test
+    void theDrawNeverSlowsAFoe() {
+        assertEquals(Plating.PULL, Plating.add(Plating.PULL, 0.0), 1e-9, "a foe standing is set walking in");
+        assertEquals(Plating.PULL + 0.2, Plating.add(Plating.PULL, -0.2), 1e-9, "a foe backing off is turned round");
+        assertEquals(0.0, Plating.add(Plating.PULL, 0.3), "a foe charging faster than the draw keeps its speed");
+        assertEquals(0.0, Plating.add(0.0, -0.2), "no draw, nothing added");
     }
 
     @Test

@@ -642,6 +642,18 @@
    "status": "ships at 1024x1024 at most: bosses.py halves any sheet over 1024 (tools/textures/sheet_cap.py, #2725); pack for 1024 so nothing is halved"
   },
   {
+   "id": "boss-mossback-starborn",
+   "wave": 5,
+   "issues": [
+    3509
+   ],
+   "title": "Starborn Mossback Engine: the Starborn Plate's item sprite (a vanilla stand-in now), a lodestar clip (it borrows shed_plates), a Starborn skin and glowmask, its own sounds",
+   "pipeline": "boss",
+   "draws": 2,
+   "owner": "art lane",
+   "status": "not started; the plate's sprite follows docs/sprite-style.md at 16 px, the skin ships at 1024x1024 at most (#2725)"
+  },
+  {
    "id": "boss-lich",
    "wave": 5,
    "issues": [

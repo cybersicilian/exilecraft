@@ -899,7 +899,7 @@
   "item.exile_frontier.mossback_plating": "Mossback Plating",
   "item.exile_frontier.mossback_plating.lore": "A shell plate off the Mossback Engine, moss and all.",
   "item.exile_frontier.starborn_plate": "Starborn Plate",
-  "item.exile_frontier.starborn_plate.lore": "Broken off a boss that came back after the Seal. Star matter: it wakes a charger on the Stellar Cannon.",
+  "item.exile_frontier.starborn_plate.lore": "Broken off a boss that came back after the Seal. Star matter: it wakes a Stellar Cannon charger. Armourers plate with it.",
   "exile_frontier.bestiary.mossback_engine.lore": "A pill woodlouse bred in the terrace damp until it was the size of a cart, then cased by the order in brass over an andesite keel, with a cogwheel at every joint and Resonance gears set in its belly. The bell masters called it the First Heresy: the order tuned metal and left living things to their own note, and this was the first time it did otherwise. It was not the last. For ninety years it tunnelled under the copper terraces each morning and ploughed out the cogvine roots so the steam lines stayed open. When the order left, nobody shut it down. It dug in on its last instruction and the moss grew over it. Mend its heart and it remembers that one order: keep the floor clear.",
   "exile_frontier.bestiary.mossback_engine.behaviour": "Tunnels down a lane marked in crushed moss, unhurt below ground. Driven into a stone pier it bursts up on its back for 3 seconds, heart bared.",
   "exile_frontier.reckoning.mark_tip": "Click: mark where it waits",

@@ -16781,10 +16781,11 @@ Design: [mobs for scaling](../inspiration/2026-12-06-mobs-for-scaling.md) § P10
    Starborn mobs already take (`AffixTable.bandUp`), so Exile Core's level gap weighs it against an Act 8 character.
 6. **Part breaks pay plates, one a part, once a part** (agent default). A leg that regrows and breaks again pays
    nothing; the first form and a Recurrence boss drop none. No coins and no extra beads: the kill pays the Engine's
-   own fixed beads. Left for play: a shrine Engine that resets is a new Engine, so its legs can pay again.
+   own fixed beads. A shrine Engine that resets is a new Engine, so its legs could pay again: settled by the day's
+   rest in § "Starborn: Ian's answers of 2026-12-14" (#3509).
 7. **What a plate feeds** (agent default). It is star matter (`#exile_frontier:star_matter`), so one wakes a charger
-   on the Stellar Cannon's crown, the use the tag already has. A Tinkers plating use is not built. Ian may prefer the
-   plating and no Cannon use; the tag line is the whole of it.
+   on the Stellar Cannon's crown, the use the tag already has. **Ian, 2026-12-14: it is also a Tinkers plating**, on
+   top of the Cannon use (§ "Starborn: Ian's answers of 2026-12-14").
 8. **Boss trials keep the forms apart** (agent default). `/exile boss mossback_engine_starborn` and its row on the
    Bosses tab call the returned form whatever the Seal (a testing tool, as the other calls skip their climbs); a
    recorded fight carries `context.form` and the form's own name, and the Fights tab filters by form. The first
@@ -16908,3 +16909,48 @@ building them (agent's choices, Ian may overrule):
   cell block is still art owed (§ "Wild fauna built"), so only a player's own digging stirs the hive today
   (`WildWakes`).
 - **Acts 9 and 10 keep the cap** at the built forms until #2660's models exist (§ "Act 9-10 roster cap").
+
+## Starborn: Ian's answers of 2026-12-14, and the plate farm closed (#3509, #3380; built 2026-12-15, not compiled)
+
+Ian answered the three calls the Starborn rerun raised (dashboard rows "From the Starborn rerun"). Plan and status:
+[docs/bosses/05-mossback-engine.md](../bosses/05-mossback-engine.md) § Starborn.
+
+1. **The Starborn Plate is also a Tinkers plating (Ian, 2026-12-14)**, on top of waking a Stellar Cannon charger.
+   Asked as "star matter only (built)", "also a Tinkers plating" or "something else"; this overrules the agent default
+   of 2026-12-14 (star matter only). Built as the other boss materials are (§ "Boss materials and wiring outside
+   Frontier"): Exile Tinkers' `starborn` material, dropped only, tier 4, one plate an ingot's worth. How it is built
+   is the agent's:
+   - **Plating only** (helmet, chestplate, leggings, boots, shield). It is a plate: no maille, no binding, no head.
+   - **Its trait is Lodestar, the Engine's move in the wearer's hands** (rule 2, a verb). While you sneak, every foe
+     within 8 blocks that can see you is drawn toward you at 0.1 blocks a tick (half the Engine's draw), to 2 blocks
+     and no nearer. The verb is to gather a fight onto yourself. A foe behind a wall is not drawn (the Lodestar's
+     answer, turned round); the draw strikes nobody and never slows a foe already charging; knockback resistance
+     scales it, so a boss holds its ground. "Foe" is a hostile kind or anything that has marked the wearer, so pets,
+     townsfolk and livestock are left alone. One worn piece is enough and more draw no harder.
+   - **No bigger number.** Its armour, toughness and durability are Tithebone's (the Act 7 boss plating), to the
+     digit. The swap test passes on the trait alone: Displace, the Gaff and Undertow each move one foe on a blow;
+     Lodestar moves every foe in sight and needs no blow.
+   - Rule `Tempered.Plating` (JUnit `TemperedTest`), `LodestarModifier`, GameTest `StarbornPlatingGameTest`.
+2. **The Recurrence's Mossback rung is the Starborn form (Ian, 2026-12-14)**, overruling the agent default (the base
+   form). `Recurrence.returned` tempers the rung before it joins the world; the Recurrence does not ask the Seal or
+   the kill flag again (it opens after the Archon, and an operator's early run meets the same rung): `Tempered.recurs`.
+   - **Its drops rule is kept on purpose (agent default): the rung pays no Starborn Plates.** `Tempered.plates` still
+     answers none for a boss the Recurrence called. Every rung of the Recurrence drops nothing and the run pays once,
+     at its end (the Infinity Ingot, #3246); a rung that paid plates would be the one exception, and a seeded run
+     would be a second way round the day's rest below. A leg broken there leaves no rest on the world's record either,
+     so a Recurrence run never costs the shrine its plates.
+3. **After the Seal the shrine always wakes the Starborn form (Ian, 2026-12-14: the default stands).** No choice at
+   the crank; the first form is called only by `/exile boss mossback_engine`. Nothing changed in code.
+4. **Plates cannot be farmed by resetting the shrine (agent default, Ian may overrule; #3509 item 1).** A shrine
+   Engine that resets is a new body, so "once a part" on the body alone let its legs pay at every crank. Now a part
+   that pays a plate **rests for a day of world time** (24000 ticks of game time, which a bed does not skip), and the
+   rest is kept with the world by the boss's kind and the part (`mossback_engine/leg_l2`; `Tempering.Rests`, a saved
+   record), not with the body. So the Engine pays six plates a day at most, one a leg, however often it is cranked,
+   and a full suit of plating (about 16 plates by Tinkers' plating costs, not checked against the jar) is some three days' fights. Considered and not taken: plates only on the kill
+   (a wipe after five legs would pay nothing for real work); once a world (the plating would never be finished);
+   a calendar day (a bed would reset it). Rule `Tempered.rested` and `Tempered.PLATE_REST`; JUnit
+   `aResetShrineCannotFarmPlates`; GameTest `aNewEngineCannotBeFarmedForPlates`.
+5. **Art owed is on the queue** (`docs/art/queue.json`, `boss-mossback-starborn`): the plate's sprite, a `lodestar`
+   clip, a Starborn skin and glowmask, its sounds. The Starborn plating's colours are a recolour palette until then.
+6. **Left for play (#3450):** whether the level gap makes the Act 3 health pool a fair Act 8 fight (#3509 item 5),
+   and how the plating's draw feels in a crowd.
