@@ -301,8 +301,8 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 - **Unlocks:** 20 Model Prisoner: good behaviour cuts your sentence by a third. 45 Shiv: make a crude blade from a
   cell's spoon and bed frame (trains Improvised Weapons too). 70 Tunnel: a spoon digs through a cell's wall, slowly,
   a block a night. 99 Escape Artist: no cell holds you past one night.
-- **Branch, Old Lag:** 15 Commissary (buy food and a pillow from the jailer) · 30 Cellmate (the prisoner in the next
-  cell tells you a rumour) · 50 Yard Rules (fellow prisoners side with you in a fight) · 70 File in a Cake (a
+- **Branch, Old Lag:** 15 Commissary (buy food and a pillow from the jailer) · 30 Cellmate (the other prisoner in
+  your cell tells you a rumour) · 50 Yard Rules (the other prisoner in your cell goes for whoever strikes you) · 70 File in a Cake (a
   groupmate can bake you a way out) · 90 Connections (on release, the underworld has work for you: a fence's job on
   the board).
 - **Bonus:** −30% sentence length; +30% dig speed with improvised tools.

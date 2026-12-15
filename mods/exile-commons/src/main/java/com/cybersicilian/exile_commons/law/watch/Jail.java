@@ -55,7 +55,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * The cell (docs/crime/watch.md § The cell). "Come along" takes a wanted player there, takes the town's marked goods
  * off them, locks the door and starts the sentence, in real seconds counted while they are online and inside. Served:
  * the door opens and the slate is clean. Leaving early by any road (a picked lock, a pearl, Tunnel) is breaking out:
- * more heat, and the jailer calls the watch. Dying puts them back in the cell; its bed is no spawn point.
+ * more heat, and the jailer calls the watch. Dying puts them back in the cell; its bed is no spawn point. While they
+ * are in it the cell holds one more prisoner ({@link Inmates}).
  */
 final class Jail {
     /** Ticks between counts of a prisoner's time. */
@@ -156,6 +157,7 @@ final class Jail {
         WatchData.get(level.getServer()).jail(who, new WatchData.Sentence(townId, level.dimension().location().toString(),
                 in, cell.min(), cell.max(), cell.doors(), seconds, st.heat()));
         Watch.unhunt(townId, who);
+        Inmates.tend(level.getServer());   // the cell's other prisoner is there as the dark lifts
         ExileHints.fire(p, Watch.HINT, "cell", com.cybersicilian.exile_core.hints.HintTip.Where.of(level.getBlockState(cell.doors().get(0)), cell.doors().get(0)));
         return true;
     }
@@ -192,6 +194,7 @@ final class Jail {
         ServerLevel level = p.serverLevel();
         UUID who = Characters.id(p);
         WatchData.get(level.getServer()).free(who);
+        Inmates.tend(level.getServer());   // the cell empties: its other prisoner goes too
         if (served) {
             Law.clear(level, s.town, who, LawEnds.Clearance.SERVED);
             if (s.dungeon()) Law.clearWarrant(level, s.court, who);   // the court that held them is answered too
@@ -209,16 +212,31 @@ final class Jail {
     }
 
     /**
-     * Cellmate (Doing Time 15): half a minute into a sentence, a knock on the wall and one rumour of the realm from the
-     * next cell, once a sentence ({@link Watch#cellmate} finds it; with nothing new to tell, the wall stays quiet).
+     * Cellmate (Doing Time 15): half a minute into a sentence the cell's other prisoner ({@link Inmates}) passes on one
+     * rumour of the realm, once a sentence; asked sooner (used), they tell it then.
      */
     private static void cellmate(ServerPlayer p, WatchData.Sentence s) {
-        if (s.cellmateTold || s.servedTicks < CELLMATE_TICKS || !ExileSkills.has(p, CELLMATE)) return;
+        if (s.servedTicks >= CELLMATE_TICKS) rumour(p, s);
+    }
+
+    /**
+     * Tells {@code p} this sentence's rumour if they have Cellmate and haven't had it ({@link Watch#cellmate} finds it;
+     * with nothing new to tell, nothing is said). The cell's prisoner says it; in a cell with no room for one it comes
+     * as a knock on the wall and a note, as it did before there were prisoners. True when a rumour was told.
+     */
+    static boolean rumour(ServerPlayer p, WatchData.Sentence s) {
+        if (s.cellmateTold || !ExileSkills.has(p, CELLMATE)) return false;
         s.cellmateTold = true;
-        Watch.cellmate.apply(p, s.inside).ifPresent(line -> {
+        Optional<net.minecraft.network.chat.Component> line = Watch.cellmate.apply(p, s.inside);
+        if (line.isEmpty()) return false;
+        Optional<TownspersonEntity> inmate = Inmates.in(p.serverLevel(), s);
+        if (inmate.isPresent()) {
+            Cue.say(inmate.get(), line.get());
+        } else {
             p.serverLevel().playSound(null, s.inside, SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.NEUTRAL, 0.5f, 0.6f);
-            Cue.read(p, List.of(line));
-        });
+            Cue.read(p, List.of(line.get()));
+        }
+        return true;
     }
 
     /**
@@ -265,6 +283,7 @@ final class Jail {
         UUID who = Characters.id(p);
         MinecraftServer server = p.getServer();
         WatchData.get(server).free(who);
+        Inmates.tend(server);
         ServerLevel cellLevel = cellLevel(server, s);
         if (cellLevel != null) {
             unlock(cellLevel, s);

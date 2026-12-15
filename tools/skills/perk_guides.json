@@ -1129,7 +1129,7 @@
  },
  "doing_time.cellmate": {
   "needs": "",
-  "how": "Works by itself: half a minute into a sentence, the next cell knocks and passes on a rumour."
+  "how": "Works by itself: half a minute into a sentence the other prisoner in your cell passes on a rumour. Talk to them and they tell it sooner."
  },
  "doing_time.commissary": {
   "needs": "coins",
@@ -1145,7 +1145,7 @@
  },
  "doing_time.yard_rules": {
   "needs": "",
-  "how": "Works by itself: fellow prisoners side with you in a fight."
+  "how": "Works by itself: struck while you serve your time, the other prisoner in your cell goes for whoever hit you."
  },
  "dyeing.banner_mark": {
   "needs": "a banner",

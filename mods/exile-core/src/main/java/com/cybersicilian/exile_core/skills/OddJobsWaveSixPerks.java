@@ -505,16 +505,7 @@ public final class OddJobsWaveSixPerks {
             }
         }
 
-        // Doing Time: Yard Rules — nearby neutral/allied mobs turn on whoever struck you
-        if (victim instanceof ServerPlayer p && NicheActs.real(p)
-                && event.getSource().getEntity() instanceof LivingEntity attacker
-                && ExileSkills.has(p, YARD_RULES)) {
-            for (Mob fellow : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(12.0),
-                    m -> m != attacker && !(m instanceof Monster) && m.isAlive())) {
-                fellow.setTarget(attacker);
-            }
-            ExileXp.awardFirst(p, Skill.named("doing_time"), 5.0, "yard_rules");
-        }
+        // Doing Time's Yard Rules is the cell's own prisoner taking your side (Exile Commons law/watch/Inmates, #1501).
     }
 
     private static void onTarget(LivingChangeTargetEvent event) {
