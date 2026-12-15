@@ -17308,3 +17308,27 @@ compiled; the rules library (`libs/exile-rules`) was compiled with plain javac a
 - **The Foundry tends its hall's fires while the Keeper lives.** As built (21e28e81a0, `KeepersHallCools.tend`).
 - **Tree icons:** not the default. Ian's answer was "draw the art"; see § "Tree icons for four formed machines:
   drawn" above.
+
+## The weapon curve and the mobs, Acts 0 to 4 (2026-12-15; Ian's ruling, agents' numbers he may overrule)
+
+Ian, 2026-12-15, after the comb of Acts 0 to 4 ("Filling out Acts 0 to 4"): "ok we do need to fix the weapon curve
+and mobs both". The numbers below are defaults. All of it is uncompiled (#3515).
+
+1. **Each act's core metal is its best blade.** Head attack: iron 2.0 (unchanged, and the gun barrel's reference),
+   silver 2.5, bronze 3.0, steel 3.5, manyullyn 4.0. Sidegrades sit a quarter to a half under their act's core
+   metal and keep their verb: Act 1 bellbronze, cast iron and slimesteel 1.75 (cast iron's handle 0.1); Act 2 lead
+   2.25, electrum 2.0, rose gold 1.75; Act 3 verdigris alloy 2.75, amethyst bronze 2.5; Act 4 scorchsteel,
+   froststeel and utherium 3.25, ironwood and steeleaf 3.0; Act 5 fiery 3.75, knightmetal 3.5 (the other Act 5
+   sidegrades are untouched). Grips follow their heads. Why these and not the plain road: affixes and Sharpness
+   already carry the sword to the road, so a head on the plain road would put the class at twice it.
+2. **The split between metal and affix is left as it is.** The metal now gives a step each act, but affix rarity by
+   world tier is still most of the rise. Moving that weight onto the metal means retuning Apotheosis's rarities and
+   the late heads together. Not done; Ian's to ask for.
+3. **Guns get a factor per kind, as data.** `gun_plans/<gun>.json` `damage`: blunderbuss 0.55, six-shooter 0.7,
+   nailgun 0.75, gatling 0.7, musket 1.5, arquebus 2.0. Rejected: moving the blunderbuss to Act 3, since scatter
+   and repeat are Act 2's pair (docs/guns-and-brewing.md). The factor applies to the kind, built or not.
+4. **Mob and boss health follow the road at every act; damage follows the act's real armour.** Rejected: the road's
+   own damage column, which would halve Act 1's hits because Act 1's plate is a third ahead of the road.
+5. **Act bosses at the low end of the road window:** Matriarch 1500, Mossback 2300, Keeper 3450. Side bosses (Ooze
+   Regent, Thrummother) are untouched. Later bosses are #3517.
+6. **Not decided here:** how Act 0 reaches its mob floor (#3468 is still Ian's), and the bow (#3516).

@@ -96,6 +96,29 @@ the low end of today's window: Tolling Ring 1000, Splinter Matriarch 1150, Found
 Gale Orrery 2100, Vohr Ym Terat 4100, Selenarch 4500, Kaplan 4850. Phases, splits and parts read shares of max
 health, so their beats are unchanged. The Orrery's planets keep their 36.
 
+**The weapon curve and the mobs, Acts 0 to 4 (Ian, 2026-12-15: "we do need to fix the weapon curve and mobs both").**
+Uncompiled; the build and play check is [#3515](https://github.com/cybersicilian/exilecraft/issues/3515).
+
+- **Blades step every act.** The best Act 2 and Act 3 sword was Act 1's slimesteel on pig iron. Now each act's core
+  metal is its best head: flint 1.25, iron 2.0, silver 2.5, bronze 3.0, steel 3.5, manyullyn 4.0, with the act's
+  sidegrades a quarter to a half under it (they bring a verb, not the number). The sword with its usual picks is
+  1.21, 1.23, 1.00, 1.11 and 0.93 of the road in Acts 1 to 5. Most of the road's rise still comes from affix rarity
+  by world tier, not from the metal (plain gap 0.87 falling to 0.52 by Act 4).
+- **Guns sit on the road.** A built gun's damage follows its barrel's head attack (`GunStats`), which the yardstick
+  now counts, and each gun plan carries a `damage` factor for its kind: blunderbuss 0.55, six-shooter 0.7, nailgun
+  0.75, gatling 0.7, musket 1.5, arquebus 2.0. Best gun by act: 10.0, 18.5, 25.4, 33.9 (0.81 to 1.13 of the road)
+  where the blunderbuss was at twice the road from Act 2.
+- **Bows are not fixed.** Limbs step with the heads, so each act's best bow is its core metal, but the bow is 0.25
+  to 0.5 of the road and Tinkers arrows' heads are not counted yet:
+  [#3516](https://github.com/cybersicilian/exilecraft/issues/3516).
+- **Mob and boss health are on the road at every act** (`budgets.json` `mobs_on_road`). A window's health is the
+  target column's, so a common takes its role's hits from the kit the player really swings (an Act 4 common is
+  89-148 health, was 41-69). Damage stays set against the act's real armour, which is ahead of the road in Acts 1
+  to 3. Every act is on it because an act left off would have softer mobs than the act before.
+- **Bosses raised again to the low end:** Splinter Matriarch 1500, Mossback Engine 2300 (now in the check), Foundry
+  Keeper 3450. Tolling Ring stays 1000. Acts 5 to 10 read low against the road:
+  [#3517](https://github.com/cybersicilian/exilecraft/issues/3517).
+
 **Rising over the tiers, like Terraria (Ian, 2026-12-06).** Content and progression must span and increase over the
 tiers. The yardstick's target road grows Act 0's kit by x1.35 damage and x1.2 effective health an act (about x20 and
 x6 by Act 10; Terraria's road is about x30 and x5-8), and writes each role's budget against it. Today's kit falls off
