@@ -439,3 +439,90 @@ into its working copy; then rerun legends, tinkers and frontier (the Mossback St
 - `ashopkeeperkeepsthemarkethourinthehall`: At work time the herder should be leashed to BlockPos{x=12837022, y=-58, z=-2540767} within 14, but is leashed to BlockPos{x=12837025, y=-58, z=-2540767} withi
 - `akeeplevelchangesthenextdaysflow`: with the keep level cleared, the surplus should go: []
 - `apostkeeperkeepsthemarkethourattheirpost`: at the market hour a post keeper should be leashed to their post BlockPos{x=12837010, y=-58, z=-2540751} within 7, but is leashed to BlockPos{x=12837010, y=-
+
+## Reruns, pass 3 (2026-12-14 night, main 180621235; LandmarkKind.java set to main's copy on Ian's call)
+
+| mod | ran | passed | failed | before |
+|---|---|---|---|---|
+| exile-frontier | 398 | 374 | 24 | 21 (395 ran; now with MossbackStarbornGameTest) |
+| exile-legends | 121 | 107 | 14 | 23 |
+| exile-tinkers | 219 | 209 | 10 | 28 |
+| exile-command | 162 | 144 | 18 | crashed (missing `exile_command:empty`); now no crash |
+
+### exile-frontier (`gametest-exilecraft-exile-frontier-20261214-180611.log`)
+
+- `weaponsstopattheline`: a killing blow left him: 4850.0, not 3637.5
+- `aresetgivestheforkbackandsinksthemirrors`: one Mended Fork lies by the stone, found 0
+- `afallatthelineendsthephase`: a Fall at the line left him in phase 1
+- `abayfallsafteritslastkey`: half a key's health: crack 0
+- `dissonantclusterstandstwocurtains`: phase 1, curtains 0
+- `cogbouncestothewall`: it bounced 1 times
+- `withnobodyintheroomhegoeshomeandheals`: with nobody in the room for 200 ticks he is home
+- `iterationoneisuntouchableandclearstheroom`: under 30% he is in phase 3, was 1
+- `hobbleholdsitsstride`: counted still 12 ticks into its hobble (latch 13 ticks, longest wait 11)
+- `bothfeetsbayisafall`: both feet's bay fell and he is KNEEL
+- `onefootsbaybringshimlow`: one foot's bay fell and he is KNEEL
+- `thekilnburnsabayskeysuntilitsfiresarebeatenout`: no fire at BlockPos{x=-1479847, y=-59, z=-3059665}
+- `thetollinghammerheadgoestomeleefighters`: every fighter still takes the material
+- `airleechdrinksuntilstruck`: it hummed 14 ticks before latching
+- `thetriplelancealwaysleavesaclearpatch`: run 28: no clear 2 x 2 patch within 3 blocks of the target
+- `everyactnodeshowsinthetree`: Nodes loaded with no display (is the icon an item?): [exile_frontier:tolling_ring/casting]
+- `riftliftssurfaceblockanddropsonclose`: a surface stone block lifted around the open rift
+- `anoctavepartlyreturnedleavesbellsthatsolo`: the five bells whose beams came home burst, 0 did
+- `anoctavewhollyreturnedstunstheheart`: all eight bells burst, 0 did
+- `crankwakesitfromthemound`: the mound was never heaped
+- `hollowtakesabrokenpatternagain`: in Hollow, 40 ticks after the break, a fresh Take marks where the player then stands: null
+- `halfhealthdrinksitunder`: half health never started the Drink
+- `lastloosebellfallingstartsthefalter`: the last loose bell fell and it did not falter
+- `eachbosspaysitsmodifieronlyindissonant`: tolling_ring: its first Dissonant kill did not pay one crystal
+
+### exile-legends (`gametest-exilecraft-exile-legends-20261214-182730.log`)
+
+- `acryptsdeadriseandthelastgiveskeys`: the strongbox stands in the deepest risen room
+- `bothroadsendwiththeirdeeds`: rest road completes
+- `afallentownsrecordisrewritten`: after its spell it may be settled again
+- `goodsinariddenchestboatpayasloosegoodsdo`: the traveller rides the boat
+- `aburnttownreadsasitsdelve`: an ancient ruin's lights are out
+- `arunningmachineisloud`: a loudest invasion first marches on the running machine
+- `athiefpassesaboundchestby`: the thief should rob the chest
+- `ashortpurseleavestheboomdown`: unpaid, the boom stays down: pay or go round
+- `aladentravellerpaystheshareandtheboomlifts`: a tolled boom stands down
+- `athiefdropswhatittookwhenkilled`: Expected Iron Ingot item at -11781132,-58,7703004 (relative: -2,2,-2) (t=401)
+- `aleadercarriesitsbarandgivesgraceafterabighit`: a player in grace takes no hit from the leader
+- `aleaderpulledpastitsleashwalkshomeandheals`: walking home, it heals
+- `rosterloadsandlivinglairspawnsnamedbeastwithhistory`: on-screen beast raid should spawn the raiding beast
+- `wreckerscomeashorealongthewholeshore`: chunk [-736327, 481444] is still loading
+
+### exile-tinkers (`gametest-exilecraft-exile-tinkers-20261214-190754.log`)
+
+- `anunhushedkillisheard`: the sensor hears the kill (phase inactive, last frequency 0, death cry frequency 15, in #vibrations true, cancelled on the bus false, chunks ticking true)
+- `mountwardshieldsmountandrider`: the wearer mounts (a mount event is cancelled: false, the horse is alive: true, in the level: true)
+- `ragingarmorhitsharderwhenhurt`: the blow took 4.375, expected 4.25 (unplated 4.0, factor 1.0625 at 10.0 of 20.0)
+- `starforgeliftsonetrophymodifierandrefusessecond`: plain vise does not accept cross-archetype trophy; taken by StationWork, station recipes [tconstruct:tools/modifiers/ability/throwing (input 0), tcons
+- `theviserepairsmodifiesswapsandnames`: the pickaxe is named
+- `twojobsshowasrowsandoneheadtakesthehandsheatsandblows`: the first head is not made yet
+- `rawcoppermeltsandcastsapickhead`: Melted 0 mB of null [crucible in the world true, removed false, charge 2 minecraft:raw_copper, melt share 0.0, under it Block{minecraft:campfire}[burn=0,facing=
+- `aknifefromtheslotflies`: a thrown knife is in the air (thrower at (1.26848875E7, -59.0, -1.28778825E7) in minecraft:overworld, thrown tools in the level [])
+- `agelcutslimedoesnotsplit`: no little slimes, found [minecraft:slime size 2 (the one killed) at BlockPos{x=12684894, y=-58, z=-12877861} lived 40]; the killed one: health 1.0, removed fals
+- `ahushedkillsendsnovibration`: the sensor still hears other deaths (phase inactive, last frequency 0, death cry frequency 15, in #vibrations true, cancelled on the bus false, chunks ticking t
+
+### exile-command (`gametest-exilecraft-exile-command-20261214-191301.log`)
+
+- `atownspreptablekeepsitsfreeinlaywhenbrokenorcarriedoff`: the town's prep table should come inlaid for its order
+- `atownlackingasmithyraisesoneinitsworkshopquarterandasmithworksit`: the workshop is still going up
+- `atownlackingakitchenraisesonefittedwithapreptableandacookworksit`: the workshop is still going up
+- `atownlackingafoodprephouseraisesonefittedwithapreptableandacookworksit`: the workshop is still going up
+- `ahaulersetsdownabarrelonanemptystockpile`: the set-down barrel should hold the logs, has 0
+- `aplanneddoorisraisedasbothhalvesfromoneitem`: Expected Birch Door, got Air at 5345983,-59,14342936 (relative: 4,1,10) (t=601)
+- `aminerwithnopickwaitsandsaysso`: the miner should wait for a pick, is IDLE
+- `ahaulerfillsthestockpilesbarrelbeforethestores`: the logs should be in the stockpile's barrel, has 0
+- `awoodlotpeggedtosprucereplantsanoakstumpwithspruce`: Expected Spruce Sapling, got Oak Log at 5345931,-59,14343007 (relative: 3,1,9) (t=1201)
+- `afarmersowsgrowsandharvestsafieldintotheoutcrate`: Expected Wheat Crops, got Air at 5345963,-59,14343004 (relative: 1,1,6) (t=2401)
+- `amasonpavesaroadoverarisewitharamp`: the road should be paved at x 1
+- `aminerdigsapitwithitsrampandsealsthewater`: the pit should be dug out at BlockPos{x=5345998, y=-55, z=14343018}
+- `crewedgunorderedfrompostfiresattarget`: Command Post VOLLEY order accepted by gun crew without a bow, got 0
+- `astampedstorehouseisraisedfrombarrelsandtypedastorehouse`: exile_command:stamp/storehouse is still going up
+- `astampedsmithyandmillreporttheirfeaturesandopenthetowntier`: the template exile_command:stamp/smithy should stand on flat town ground at BlockPos{x=5345997, y=-58, z=14343145}
+- `atownraisesaconvertedbuildingonunevengroundwithitspointswired`: the building is still going up
+- `acapturedroomisstampedandraisedalike`: the copy is still going up
+- `atownshortabedroomraisesahouseinitsquarterandanewcomermovesin`: the raised house should give the room ledger a free bedroom on its lot
