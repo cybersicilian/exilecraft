@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 09:37 MST, by claude-code: #3092 closed, one GameTest chunk watchdog; core and frontier suites ran clean. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-15 09:37 MST, by me: #3410 verified and closed: the 13 Dec pack boot registers 69 apothic invaders (45 before 56ba1bd7, +24 ours) with no invader or spawn-rule errors; all nine pack dimensions have spawn rules and 2-3 constrained invaders w… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -92,6 +92,8 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 **Vehicle parts 12/15** — [#958](https://github.com/cybersicilian/exilecraft/issues/958): Exile Compat `trains/` adds tracks in 55 pack woods and B&W parts in 9 metals (`tools/gen_train_parts.py`). Family check: 0 gaps. Uncompiled; build and `TrainPartsGameTest` owed.
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
+
+**Apothic invaders 12/15** — #3410 closed: nine pack dimensions (Welkin, Core, Delves, Reaches x4, the Quiet, biter dimension) have Apotheosis invader spawn rules and 24 invaders (`exile_core/apothic_invaders/<dim>/`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json`). Verified from the 13 Dec pack boot: 45 to 69 invaders registered, no invader errors. In-play spawns not yet seen.
 
 ## Triage
 
@@ -187,29 +189,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3247](https://github.com/cybersicilian/exilecraft/issues/3247) — Check Draconic Evolution and Re:Avaritia in game; DE config file; content index run for the endgame family.
 One line per piece of work lives in the issues; the full open-work list (every item with its issue links) is [docs/handoff/history-2026-12.md § Open work, in full](docs/handoff/history-2026-12.md). Open items by area: CK3 #2309, processing #2331, delves #1677, ages #2294, progression #2291, town NPCs #2282, bosses (Kaplan #1942, Selenarch #2290), conlang #2197, crafting stations, factions #2111, superskills #2011, Stellar Cannon #1500s, perks #2421, upgrades #2402, sim core #2319-#2327, Spacetime epic #1442 (#1756 story port, now #2433-#2439, #2216 played check, #2428 factory sales), room panel #2454 (unbuilt: compile and see it in a client), room verbs #3198 (50 room kinds as data, docs/rooms.md; room tests pass; each storey is its own room; every town style and world family fitted with `tools/structures/room_census.py` and `room_fit.py`, fits in `tools/structures/room_fits/`, all 0 off), room rule misreads #3216, themes with no room #3217, out-of-act blocks left in structures #3218.
 
-- [#3156](https://github.com/cybersicilian/exilecraft/issues/3156) — Lock packwiz runs machine-wide: parallel runs corrupted its cache index and `export.sh` panicked.
-- [#2902](https://github.com/cybersicilian/exilecraft/issues/2902) — Focused factory passed at 8 GiB. Repeat with a functioning full pack and obtain paired busy-conveyor frame and allocation capture.
-- [#2905](https://github.com/cybersicilian/exilecraft/issues/2905) — Verify the scoped cutting-tool expansion cache in the real JEI registration and measure the first Craft open.
-- [#3077](https://github.com/cybersicilian/exilecraft/issues/3077) — Verify the Creative search result clear with broad and narrow queries, tag search and tab changes.
-- [#3076](https://github.com/cybersicilian/exilecraft/issues/3076) — Reuse Chisels & Bits reflection metadata during first Creative inventory entry. Verify survival inventory separately.
-- [#3082](https://github.com/cybersicilian/exilecraft/issues/3082) — Skip Every Compat dedicated-tab stack creation on unrelated Creative tab events.
-- [#3083](https://github.com/cybersicilian/exilecraft/issues/3083) — Apply Ledger search filters only to new matches under the existing frame budget.
-- [#3087](https://github.com/cybersicilian/exilecraft/issues/3087) — Append to Ledger recipe layouts and draw or hit-test only the visible page.
-- [#3089](https://github.com/cybersicilian/exilecraft/issues/3089) — Skip shared-buffer flushes when no machine-plate geometry was submitted.
-- [#3085](https://github.com/cybersicilian/exilecraft/issues/3085) — Coalesce overlapping feature-replay chunk packets within the same tick.
-- [#3084](https://github.com/cybersicilian/exilecraft/issues/3084) — Use the existing hidden-world skip behind the opaque sleeper register.
-- [#3079](https://github.com/cybersicilian/exilecraft/issues/3079) — Limit Punchy model preparation to mapped and requested models per reload.
-- [#3081](https://github.com/cybersicilian/exilecraft/issues/3081) — Move save-list roster reads and decompression off the render thread.
-- [#3086](https://github.com/cybersicilian/exilecraft/issues/3086) — Skip ViewerTables compression for host-only sync and test a reload-scoped payload.
-- [#3080](https://github.com/cybersicilian/exilecraft/issues/3080) — Compare equivalent folder and archive datapacks for client world preparation.
-- [#3088](https://github.com/cybersicilian/exilecraft/issues/3088) — Read town stores and claims only when a growth decision checks affordability.
-- [#3090](https://github.com/cybersicilian/exilecraft/issues/3090) — Reprofile the Superb Warfare bounds hook in the current full pack.
-- [#3075](https://github.com/cybersicilian/exilecraft/issues/3075) — Move cold full-size creation previews off the first render frame while preserving the existing appearance.
-- [#3126](https://github.com/cybersicilian/exilecraft/issues/3126) — Compare AE2 facade lookup and creation preview behavior and stalls at 8 GiB.
-- [#3074](https://github.com/cybersicilian/exilecraft/issues/3074) — Measure and slice first-open Catalogue materialization, Ledger page writers and recipe category lookup.
-- [#3073](https://github.com/cybersicilian/exilecraft/issues/3073) — Verify incremental Make now preparation and complete order after inventory changes, reload and reconnect.
-- [#2906](https://github.com/cybersicilian/exilecraft/issues/2906) — Restore curved conveyor models and verify both turn directions in the focused and full clients.
-- [#2901](https://github.com/cybersicilian/exilecraft/issues/2901) — Reuse stockpile cell reads for height and tally updates. Profile a busy storehouse.
+- Pack tooling and performance items (#3156, #2902, #2905, #3073–#3090, #3126, #2906, #2901): [docs/handoff/open-work-infra-perf.md](docs/handoff/open-work-infra-perf.md).
 
 ## Known issues and gotchas
 
@@ -258,11 +238,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-15 09:37 MST** · claude-code · `h-7bd614` — #3092: one GameTest chunk watchdog (`GameTestWatchdog`, wall-clock: logs and re-forces at 15 s, fails at 120 s and tells the listeners); core (929) and frontier (410) suites ran to the end, no stall. **Next:** #3539 when a log shows `#3092`. **Issues:** opened #3537, #3539; closed #3092, #3537.
+- **2026-12-15 09:37 MST** · me · `h-ea93ad` — #3410 verified and closed: the 13 Dec pack boot registers 69 apothic invaders (45 before 56ba1bd7, +24 ours) with no invader or spawn-rule errors; all nine pack dimensions have spawn rules and 2-3 constrained invaders with ledger rows. **Next:** Watch for Apotheosis 'no bosses were made available' in play in a pack dimension (spawn-time only). **Issues:** closed #3410.
+- **2026-12-15 09:37 MST** · claude-code (after codex-mcp-client) · `h-7bd614` — #3092: two GameTest chunk watchdogs had landed (this branch's mixin and Antigravity's GameTestWatchdog), so they are now one. **Next:** #3539: the next time a GameTest log shows the '#3092' WARN, read the chunk states, then find and fix why canPositionTick stays false on forced chunks. **Issues:** opened #3537, #3539; closed #3092, #3537.
 - **2026-12-15 09:27 MST** · claude-code · `h-89c31c` — #958 parts half written, uncompiled. **Next:** Ian's build: tools/game-slot/build.py :exile-compat:build, then :exile-compat:runGameTestServer (TrainPartsGameTest), then place a curved pack-wood track in a client.
 - **2026-12-15 09:19 MST** · claude-code (after codex-mcp-client) · `h-78e9a6` — #3446: the tuff wall is noise terrain. **Next:** Ian or a build-enabled agent: build :exile-wilderness through tools/game-slot/build.py.
-- **2026-12-15 09:16 MST** · claude-code · `h-fdcaeb` — #3326 verified: Cook's Table research gating (92286bca) compiles and EXILE_GAMETEST_BATCHES=cooks_table ./gradlew :exile-core:runGameTestServer passes all 4 Cook's Table GameTests, aResearchGatedDishWaitsForItsPattern included. **Next:** None for #3326. **Issues:** closed #3326.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-15 09:16 MST** · claude-code · `h-fdcaeb` — #3326 verified: Cook's Table research gating (92286bca) compiles and EXILE_GAMETEST_BATCHES=cooks_table ./gradlew :exile-core:runGameTestServer passes all 4 Cook's Table GameTests, aResearchGatedDishWaitsForItsPattern included. **Next:** None for #3326. **Issues:** closed #3326.
 - **2026-12-15 09:10 MST** · me · `h-5c7053` — #3389: the implant frame now opens one more socket in every CelesTech zone (up to CelesTech's three) via ImplantConfig.sockets + CelestechImplants.sockets, mixins ImplantFrameSocketsMixin/ImplantSurgeryPatientMixin and two chair-screen client mixins; frame fl… **Next:** Ian or a build-enabled agent: build :exile-core and :exile-rules:test through tools/game-slot/build.py, run runGameTestServer (ImplantGameTest), and in a client with -PwithCelestech fit the frame, th…
 - **2026-12-15 08:21 MST** · me · `h-f7259f` — Pest (#1056) verified: :exile-scp:runGameTestServer passes all 19 tests. **Next:** The missing pest texture stays tracked in #3281. **Issues:** closed #1056.
 - **2026-12-15 07:41 MST** · claude-code · `h-9e3e4a` — #3451: the Wayworks far-terrain code (six world/wayworks/far files plus ExileWilderness.java) compiles cleanly with plain javac against the 12/14 Gradle classes and the DH API jar. **Next:** Ian: build :exile-wilderness through build.py, then boot seed 27 with far-terrain source = WAYWORKS.
