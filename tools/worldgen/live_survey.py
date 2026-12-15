@@ -44,6 +44,15 @@ READY = re.compile(r'\bDone \(\d+(?:\.\d+)?s\)! For help')
 LINE = re.compile(r'^\[[^\]]*\] \[(?P<thread>[^\]]*)\] \[(?P<source>[^\]]*)\]: (?P<text>.*)$')
 
 
+def alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return subprocess.run(['ps', '-o', 'stat=', '-p', str(pid)], capture_output=True, text=True).stdout.strip()[:1] \
+        not in ('Z', '')
+
+
 class Server:
     def __init__(self, folder: Path, level: str, boot_timeout: int):
         self.dir, self.level, self.boot_timeout = folder, level, boot_timeout
@@ -70,18 +79,25 @@ class Server:
         if not self.proc or self.proc.poll() is not None:
             return 0.0
         began = time.monotonic()
+        java = self.java_pid()
         self.send('stop')
         for sig, wait in ((0, self.stop_timeout), (15, 120), (9, 60)):
             if sig:  # a shutdown that never ends (#3092: ChunkMap.processUnloads waits on a save that never comes)
                 self.hung = True
-                (self.dir / f'stop-hang-{int(time.time())}.jstack').write_bytes(
-                    subprocess.run(['jstack', str(self.java_pid())], capture_output=True).stdout)
-                os.killpg(self.proc.pid, sig)
-            try:
-                self.proc.wait(timeout=wait)
+                if sig == 15:
+                    (self.dir / f'stop-hang-{int(time.time())}.jstack').write_bytes(
+                        subprocess.run(['jstack', str(java)], capture_output=True).stdout)
+                for target in {java, self.proc.pid}:  # run.sh dies on SIGTERM at once; the JVM is what must end
+                    try:
+                        os.kill(target, sig)
+                    except ProcessLookupError:
+                        pass
+            deadline = time.monotonic() + wait
+            while time.monotonic() < deadline and alive(java):
+                time.sleep(1)
+            if not alive(java):
                 break
-            except subprocess.TimeoutExpired:
-                continue
+        self.proc.wait(timeout=60)
         return time.monotonic() - began
 
     def java_pid(self) -> int:
