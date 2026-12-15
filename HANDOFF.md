@@ -96,7 +96,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
-**Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), open until booted): Adherent culture added, capitals build on fill instead of cancelling, `/locate` skips throwing spots and finds pre-history starts. Uncompiled; details on the issue.
+**Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), closed): the Adherent culture is added; capitals build on fill instead of cancelling; `DryLand` lets them start beside water; `/locate` skips spots whose check throws and finds pre-history starts. Verified live on fresh Normal worlds: seed 314 on main's jars (all four locate, survive a restart, 39–42 townspeople, Hollowed has 57 illagers), and seed 27 by the #3445 session. Open follow-ups: [#3550](https://github.com/cybersicilian/exilecraft/issues/3550) (a sea-fill capital has no landing) and [#3551](https://github.com/cybersicilian/exilecraft/issues/3551) (pre-history save replay).
 
 **Apothic invaders 12/15** — #3410 closed: nine pack dimensions (Welkin, Core, Delves, Reaches x4, the Quiet, biter dimension) have Apotheosis invader spawn rules and 24 invaders (`exile_core/apothic_invaders/<dim>/`, `data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json`). Verified from the 13 Dec pack boot: 45 to 69 invaders registered, no invader errors. In-play spawns not yet seen.
 
@@ -123,7 +123,8 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 - Agents (pure Java): [#3479](https://github.com/cybersicilian/exilecraft/issues/3479) small: `HouseTest.openRoomMakesNoHouse` fails (a room with a chimney to the sky scans as a valid house); done when it passes with the scan fixed.
 - Agents [#3444](https://github.com/cybersicilian/exilecraft/issues/3444) (M) · Replay a saved season and its town losses once across a crash.
 
-- Blocked on a build [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) (M) · Fixes landed uncompiled. Next: Ian's `:exile-wilderness` build, then `/locate` and a visit to all four capitals on Normal seeds 27 and 314, plus a pre-history save.
+- [#3550](https://github.com/cybersicilian/exilecraft/issues/3550) (S) · A capital on sea fill (seed 314 Starwatch) needs a landing at its gates. Done: step from a boat onto the ground at a gate.
+- [#3551](https://github.com/cybersicilian/exilecraft/issues/3551) (M) · Replay a pre-history save. Done: `/locate` finds the old capital start, and no duplicate appears at the seat.
 - Agents [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) (M) · Prevent the wind query from stalling the game on reload and quit near the market.
 
 Ian's build: the 2026-12-10 sweep landed about 90 fixes uncompiled; [docs/changelog/2026-12-10-to-check.md](docs/changelog/2026-12-10-to-check.md) is the build, test and in-game list. Medium-large; done when every line is ticked or has a bug issue.
@@ -167,7 +168,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3493](https://github.com/cybersicilian/exilecraft/issues/3493) · Migrate remaining structure types using tools/worldgen/structure_model.py --list.
 - [#3494](https://github.com/cybersicilian/exilecraft/issues/3494) and [#3492](https://github.com/cybersicilian/exilecraft/issues/3492) · Inspect occupied homes, doors, padlocks, furniture and framed materials after reload.
 
-- [#3449](https://github.com/cybersicilian/exilecraft/issues/3449) · Restore reliable capital discovery on seeds 27 and 314.
+- [#3550](https://github.com/cybersicilian/exilecraft/issues/3550) · Landing for capitals built on fill in open sea.
+- [#3551](https://github.com/cybersicilian/exilecraft/issues/3551) · Capitals: pre-history saved starts and seat duplicates.
 - [#3447](https://github.com/cybersicilian/exilecraft/issues/3447) · Verify the Wilderness JUnit runtime fix under Gradle.
 - [#3448](https://github.com/cybersicilian/exilecraft/issues/3448) · Recheck wind, settlement generation and shutdown from the seed 27 market.
 - [#3436](https://github.com/cybersicilian/exilecraft/issues/3436), [#3438](https://github.com/cybersicilian/exilecraft/issues/3438) — Graded storage and multiblock furnaces, written unbuilt: compile Core, Commons and Command, then run `GradedStorageGameTest` and `SpecimenCaseGameTest` and look in a client. Detail: [history-2026-12.md § Open-work detail](docs/handoff/history-2026-12.md); grade models [#3441](https://github.com/cybersicilian/exilecraft/issues/3441).
