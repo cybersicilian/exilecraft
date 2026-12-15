@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.jewel;
 
+import com.cybersicilian.exile_tinkers.lapidary.GemCut;
 import com.cybersicilian.exile.rules.assembly.Fitting;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
@@ -59,7 +60,7 @@ public final class JewelGameTest {
         ItemStack setting = TinkersParts.part(Jewelry.SETTING.get(), "tconstruct:copper");
         DynamicHolder<Gem> gemHolder = GemRegistry.INSTANCE.holder(ResourceLocation.fromNamespaceAndPath("apotheosis", "core/ballast"));
         helper.assertTrue(gemHolder.isBound(), "core/ballast gem loaded");
-        ItemStack gem = GemRegistry.createGemStack(gemHolder.get(), Purity.NORMAL);
+        ItemStack gem = GemCut.stamp(GemRegistry.createGemStack(gemHolder.get(), Purity.NORMAL));   // cut: a rough stone sets nowhere (#683)
         helper.assertTrue(SettingFitter.INSTANCE.seat(setting, gem, smith), "vise seats gem in jewel_setting");
 
         helper.assertTrue(bench.add(smith, band), "bench accepts jewel_band");

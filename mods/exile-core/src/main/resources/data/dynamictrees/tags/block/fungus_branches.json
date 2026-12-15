@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "exile_core:glassed_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:indigo_mushroom_branch",
       "required": false
     },

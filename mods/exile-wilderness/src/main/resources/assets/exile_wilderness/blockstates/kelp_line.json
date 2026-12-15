@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,waterlogged=true": {
+      "model": "exile_wilderness:block/kelp_line_0"
+    },
+    "age=0,waterlogged=false": {
+      "model": "exile_wilderness:block/kelp_line_0"
+    },
+    "age=1,waterlogged=true": {
+      "model": "exile_wilderness:block/kelp_line_1"
+    },
+    "age=1,waterlogged=false": {
+      "model": "exile_wilderness:block/kelp_line_1"
+    },
+    "age=2,waterlogged=true": {
+      "model": "exile_wilderness:block/kelp_line_2"
+    },
+    "age=2,waterlogged=false": {
+      "model": "exile_wilderness:block/kelp_line_2"
+    },
+    "age=3,waterlogged=true": {
+      "model": "exile_wilderness:block/kelp_line_3"
+    },
+    "age=3,waterlogged=false": {
+      "model": "exile_wilderness:block/kelp_line_3"
+    }
+  }
+}

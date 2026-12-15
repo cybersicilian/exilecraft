@@ -123,12 +123,13 @@ class RegionLinksTest {
                 Feature at = features.get(l.feature().orElseThrow());
                 WaterBody river = g.waterAt(l.x(), l.z());
                 if (want == Land.Crossing.FORD) {
-                    assertEquals(new Feature(Kind.FORD, "", "", l.x(), l.z()), at);
+                    assertEquals(new Feature(Kind.FORD, "", river.name(), l.x(), l.z()), at);
                     assertTrue(features.stream().anyMatch(f -> f.is(Kind.RIVER) && f.name().equals(river.name())),
                             "the land lists the river it fords: " + features);
                 } else {
-                    assertEquals(Kind.RIVER, at.kind(), "a bridge spans the river");
-                    assertEquals(river.name(), at.name());
+                    assertEquals(new Feature(Kind.BRIDGE, "", river.name(), l.x(), l.z()), at, "a bridge site on the river");
+                    assertTrue(features.stream().anyMatch(f -> f.is(Kind.RIVER) && f.name().equals(river.name())),
+                            "the land lists the river it bridges: " + features);
                 }
                 seen++;
             }

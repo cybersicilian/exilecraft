@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:amethyst_cluster",
+    "minecraft:large_amethyst_bud",
+    "minecraft:medium_amethyst_bud",
+    "minecraft:small_amethyst_bud",
+    {
+      "id": "exile_frontier:shardglass_cluster",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:sour_shardglass",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:prism_shard",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:shard_ridge",
+      "required": false
+    }
+  ]
+}

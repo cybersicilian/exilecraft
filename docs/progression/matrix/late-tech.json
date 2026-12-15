@@ -56,15 +56,15 @@
           "takes": [
             {"from": "oritech:machines", "via": "part", "what": "pellets are pressed in the assembler from uranium gems and plastic"},
             {"from": "oritech:atomic", "via": "part", "what": "duratium in the better pellets and the reactor parts"},
-            {"from": "oritech:deep_drill", "via": "material", "what": "endless uranium from a bedrock node"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"}
           ]},
-        "deep_drill": {"name": "Deep drill on bedrock resource nodes", "pillar": "make", "act": 8,
-          "role": "Drills endless ore from bedrock resource nodes (iron, copper, gold, nickel, uranium and more); its nodes carry no surface ore before Act 8.",
+        "deep_drill": {"name": "Deep drill on bedrock resource nodes", "pillar": "make", "act": 9,
+          "role": "Drills endless ore from bedrock resource nodes (iron, copper, gold, nickel, uranium and more); its nodes carry no surface ore. Act 9: its bit is tungsten carbide (Ian, 2026-12-13, #1386).",
           "takes": [
-            {"from": "oritech:atomic", "via": "part", "what": "duratium and an overcharged crystal in the drill"},
+            {"from": "oritech:atomic", "via": "part", "what": "an overcharged crystal in the drill"},
+            {"from": "exile_core:dissolving_plant", "via": "material", "what": "the bit is tungsten carbide, sintered from the Moon's tungsten"},
             {"from": "oritech:power", "via": "power", "what": "FE"},
-            {"from": "exile_core:finite", "via": "gate", "what": "endless ore waits for Act 8"}
+            {"from": "exile_core:finite", "via": "gate", "what": "endless ore from the bedrock waits for Act 9"}
           ]}
       }
     },

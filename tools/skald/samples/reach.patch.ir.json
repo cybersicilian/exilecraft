@@ -1,0 +1,37 @@
+{
+  "$": "patch",
+  "schema": "skald.ir/0",
+  "target": "exile.heirlooms",
+  "version": "1.*",
+  "context": {
+    "kind": "realm",
+    "value": "reach"
+  },
+  "ops": [
+    {
+      "line": 2,
+      "op": "set",
+      "path": "lost_heirloom/setup/letter/key",
+      "value": "story.recovery.setup_reach"
+    },
+    {
+      "line": 3,
+      "op": "set",
+      "path": "lost_heirloom/tone",
+      "value": "tender,eerie"
+    },
+    {
+      "line": 4,
+      "op": "set",
+      "path": "bad_harvest/limit",
+      "value": "1/season"
+    },
+    {
+      "line": 5,
+      "op": "disable",
+      "path": "taken_heirloom/ransom/gain.2",
+      "value": null
+    }
+  ],
+  "hash": "09876156570d476426aeaa5c3f0b4726e49e8f5bd66d72a3eb758a0f114bcde8"
+}

@@ -52,6 +52,13 @@ public final class DhFarTerrain implements IDhApiWorldGenerator {
             public void onLevelLoad(DhApiEventParam<EventParam> event) {
                 IDhApiLevelWrapper w = event.value.levelWrapper;
                 if (w.getWrappedMcObject() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+                    // API_DATA_SOURCES replaces DH's chunk generation entirely, so structures (bridges, arches,
+                    // towns) are not drawn far off yet. CHUNKS, the default until the seed-27 check passes, leaves DH
+                    // running the world's real generator (FarSource).
+                    if (FarSource.get() != FarSource.Kind.WAYWORKS) {
+                        ExileWilderness.LOGGER.info("Distant Horizons generates real chunks for far terrain (far-terrain source CHUNKS)");
+                        return;
+                    }
                     DhApi.worldGenOverrides.registerWorldGeneratorOverride(w, new DhFarTerrain(level, w));
                     ExileWilderness.LOGGER.info("Wayworks draws Distant Horizons' far terrain for {}", level.dimension().location());
                 }
@@ -75,13 +82,11 @@ public final class DhFarTerrain implements IDhApiWorldGenerator {
                                                ExecutorService pool, Consumer<IDhApiFullDataSource> done) {
         return CompletableFuture.runAsync(() -> {
             int width = out.getWidthInDataColumns();
-            int step = 1 << detail;
-            int x0 = chunkMinX << 4, z0 = chunkMinZ << 4;
-            for (int i = 0; i < width; i++) {
-                for (int j = 0; j < width; j++) {
-                    // The column's middle stands for the 2^detail blocks it covers.
-                    FarColumn c = terrain.column(x0 + i * step + step / 2, z0 + j * step + step / 2);
-                    out.setApiDataPointColumn(i, j, EDhApiWorldGenerationStep.SURFACE, points(c, detail));
+            // Each column's middle stands for the 2^detail blocks it covers.
+            FarColumn[] columns = terrain.section(chunkMinX << 4, chunkMinZ << 4, 1 << detail, width);
+            for (int j = 0; j < width; j++) {
+                for (int i = 0; i < width; i++) {
+                    out.setApiDataPointColumn(i, j, EDhApiWorldGenerationStep.SURFACE, points(columns[j * width + i], detail));
                 }
             }
             done.accept(out);
@@ -92,8 +97,11 @@ public final class DhFarTerrain implements IDhApiWorldGenerator {
     private List<DhApiTerrainDataPoint> points(FarColumn c, byte detail) {
         IDhApiBiomeWrapper biome = biomes.computeIfAbsent(c.biome(),
                 b -> factory().getBiomeWrapper(new Object[] {b}, wrapper));
-        List<DhApiTerrainDataPoint> out = new ArrayList<>(3);
+        List<DhApiTerrainDataPoint> out = new ArrayList<>(4);
         int top = c.groundTop();
+        if (c.canopy() > 0) {
+            out.add(DhApiTerrainDataPoint.create(detail, 0, SKY, top + 2, top + 2 + c.canopy(), block(c.leaves()), biome));
+        }
         if (c.wet()) {
             out.add(DhApiTerrainDataPoint.create(detail, 0, SKY, top, c.fluidTop(), block(c.fluid()), biome));
         }

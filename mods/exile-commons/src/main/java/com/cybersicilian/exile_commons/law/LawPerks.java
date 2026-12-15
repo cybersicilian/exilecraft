@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.law;
 
 import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
+import com.cybersicilian.exile.rules.crime.CrimeUnlocks;
 import com.cybersicilian.exile.rules.crime.Heat;
 import com.cybersicilian.exile.rules.crime.LawEnds;
 import com.cybersicilian.exile_commons.law.fence.Fences;
@@ -100,6 +101,19 @@ public final class LawPerks {
         return true;
     }
 
+    /**
+     * Wrong Guy (Lying 70): a witness who saw {@code offender} from far off, or with {@code offender} standing in the
+     * dark, names "a stranger": they carry no report against them. True when {@code seen} names a stranger.
+     */
+    static boolean wrongGuy(@Nullable Entity seen, @Nullable ServerPlayer offender) {
+        if (seen == null || offender == null) return false;
+        int lying = com.cybersicilian.exile.rules.Skill.byId("lying").map(s -> ExileSkills.level(offender, s)).orElse(0);
+        int light = offender.level().getMaxLocalRawBrightness(BlockPos.containing(offender.getEyePosition()));
+        if (!CrimeUnlocks.stranger(lying, seen.distanceTo(offender), light)) return false;
+        Cue.say(seen, Component.translatable("exile_commons.law.saw.stranger"));
+        return true;
+    }
+
     /** Seeds of Doubt: the heat a report against an awake holder comes to. */
     static int seedsOfDoubt(@Nullable ServerPlayer offender, int heat) {
         return offender != null && heat > 1 && ExileSkills.has(offender, SEEDS_OF_DOUBT) ? (heat + 1) / 2 : heat;
@@ -159,9 +173,16 @@ public final class LawPerks {
         return artifact(stack) && !ExileSkills.has(seller, NO_QUESTIONS);
     }
 
-    /** The share of the fence's cut taken off: all of it with Made, else the seller's Fence's Cut bonus. */
+    /** Tax Evasion's Cash Only (Ian, 2026-12-14): a fence pays in coin, and keeps no cut of a sale it pays so. */
+    public static final String CASH_ONLY = "tax_evasion.cash_only";
+
+    /**
+     * The share of the fence's cut taken off: all of it with Made or with Cash Only (every fence sale is paid in
+     * coin), else the seller's Fence's Cut bonus.
+     */
     public static double cutOff(ServerPlayer seller) {
-        return ExileSkills.has(seller, MADE) ? 1 : ExileSkills.bonus(seller, "fencing.fence_s_cut");
+        return ExileSkills.has(seller, MADE) || ExileSkills.has(seller, CASH_ONLY) ? 1
+                : ExileSkills.bonus(seller, "fencing.fence_s_cut");
     }
 
     /** Far From Home's addition to the marked-goods bonus for selling {@code stack} where the seller stands. */

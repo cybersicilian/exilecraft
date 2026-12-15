@@ -52,7 +52,8 @@ KINGDOMS = {
     "Inferna": "Natives of the Nether.",
     "Sculcata": "The sculk and what grows in the deep dark.",
     "Fae": "Pixies, sprites and the small folk of magic.",
-    "Machinae": "Built things that walk: golems and engines.",
+    "Machinae": "Golems: bodies raised whole and set walking by a maker.",
+    "Automata": "Clockwork and engines that act of themselves: the old Artificer order's works and its wardens.",
     "Protozoa": "Slimes and other single great cells.",
 }
 FOREIGN = {"cut", "hide", "merge"}

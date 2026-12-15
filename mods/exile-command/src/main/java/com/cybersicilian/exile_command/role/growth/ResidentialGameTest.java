@@ -56,6 +56,9 @@ public final class ResidentialGameTest {
         }
         House house = found.get();
         int side = 2 * Math.max(house.stage().size().getX(), house.stage().size().getZ()) + 4;
+        // The quarter lies past the field template, whose chunks alone the runner keeps ticking: all the test's ground ticks.
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
+        RaiseGameTest.ownGround(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
 
         // Flat ground: dirt over stone, open at y 2, from the hall to past the quarter.
         for (int x = 0; x <= X0 + side + 2; x++) {
@@ -138,18 +141,33 @@ public final class ResidentialGameTest {
         List<ItemStack> stock = new ArrayList<>();
         house.steps().cost().forEach((item, n) -> RaiseGameTest.stacks(stock, item, n + 2));
         RaiseGameTest.barrels(h, stock);
-        for (int i = 0; i < BUILDERS; i++) h.spawn(RoleGameTest.townsperson(), new BlockPos(8, 2, 1 + i)).setOutfit("builder");
+        List<net.minecraft.world.entity.PathfinderMob> builders = new ArrayList<>();
+        for (int i = 0; i < BUILDERS; i++) builders.add(RaiseGameTest.builder(h, new BlockPos(8, 2, 1 + i)));
 
         boolean[] movedIn = {false};
         h.succeedWhen(() -> {
-            if (t.works.containsKey(site.id) || !site.complete) h.fail("the house is still going up");
+            if (t.works.containsKey(site.id) || !site.complete) h.fail("the house is still going up" + RaiseGameTest.progress(h, t, site, builders));
             if (!movedIn[0]) {
                 loadTown(level, hall);
                 TownRooms.refresh(level, town);
                 // Its own bedroom, not one in a neighbouring test's build: a free room standing on the house's lot.
                 boolean own = town.placedRooms.stream().anyMatch(r -> r.freeBed() && r.min().getX() >= lot.x0() && r.max().getX() < lot.x1()
                         && r.min().getZ() >= lot.z0() && r.max().getZ() < lot.z1());
-                if (town.settlement.freeBedrooms <= 0 || !own) h.fail("the raised house should give the room ledger a free bedroom on its lot");
+                if (town.settlement.freeBedrooms <= 0 || !own) {
+                    // What the ledger read instead: rooms are found from doors, so say whether the house has one standing.
+                    int doors = 0, beds = 0;
+                    for (BlockPos p : BlockPos.betweenClosed(new BlockPos(lot.x0(), site.origin.getY() - 1, lot.z0()),
+                            new BlockPos(lot.x1() - 1, site.origin.getY() + house.stage().size().getY(), lot.z1() - 1))) {
+                        net.minecraft.world.level.block.state.BlockState s = level.getBlockState(p);
+                        if (s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock) doors++;
+                        if (s.is(net.minecraft.tags.BlockTags.BEDS)) beds++;
+                    }
+                    // The lot's own count first: a cut message must still say whether the house has a door and a bed.
+                    h.fail("the raised house should give the room ledger a free bedroom on its lot: the lot holds " + doors
+                            + " door halves and " + beds + " bed halves, " + town.settlement.freeBedrooms + " free in town of "
+                            + town.placedRooms.size() + " rooms read, the ledger whole " + TownRooms.loaded(level, town) + ", lot " + lot
+                            + " of " + house.blueprint().id() + "; rooms read: " + town.placedRooms);
+                }
                 Townsperson newcomer = new Townsperson(UUID.randomUUID(), null);
                 if (!town.settlement.settle(newcomer)) h.fail("a newcomer should take the house's bedroom");
                 movedIn[0] = true;

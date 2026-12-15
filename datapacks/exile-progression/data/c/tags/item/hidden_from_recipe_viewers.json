@@ -3738,6 +3738,10 @@
       "required": false
     },
     {
+      "id": "apotheosis:gem_cutting_table",
+      "required": false
+    },
+    {
       "id": "apotheosis:gold_upgrade_smithing_template",
       "required": false
     },
@@ -16370,6 +16374,10 @@
       "required": false
     },
     {
+      "id": "create_connected:crank_wheel",
+      "required": false
+    },
+    {
       "id": "create_connected:creative_fluid_vessel",
       "required": false
     },
@@ -16447,6 +16455,10 @@
     },
     {
       "id": "create_connected:green_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:large_crank_wheel",
       "required": false
     },
     {
@@ -18170,6 +18182,22 @@
       "required": false
     },
     {
+      "id": "createdeco:cracked_red_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_red_bricks",
+      "required": false
+    },
+    {
       "id": "createdeco:cyan_shipping_container",
       "required": false
     },
@@ -18243,6 +18271,22 @@
     },
     {
       "id": "createdeco:magenta_shipping_container",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_red_bricks",
       "required": false
     },
     {
@@ -24226,6 +24270,10 @@
       "required": false
     },
     {
+      "id": "dustydecorations:burlap",
+      "required": false
+    },
+    {
       "id": "dustydecorations:burlap_awning",
       "required": false
     },
@@ -24882,10 +24930,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:deepslateorethorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:deepslateoretin",
       "required": false
     },
@@ -25486,10 +25530,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:orethorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:oretin",
       "required": false
     },
@@ -25646,10 +25686,6 @@
       "required": false
     },
     {
-      "id": "electrodynamics:raworeblockthorium",
-      "required": false
-    },
-    {
       "id": "electrodynamics:raworeblocktin",
       "required": false
     },
@@ -25679,10 +25715,6 @@
     },
     {
       "id": "electrodynamics:raworesilver",
-      "required": false
-    },
-    {
-      "id": "electrodynamics:raworethorium",
       "required": false
     },
     {
@@ -30406,6 +30438,10 @@
       "required": false
     },
     {
+      "id": "fossilslegacy:prehistoric_coin",
+      "required": false
+    },
+    {
       "id": "fossilslegacy:pteranodon_spawn_egg",
       "required": false
     },
@@ -30647,6 +30683,10 @@
     },
     {
       "id": "fossilslegacy:therizinosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:time_machine",
       "required": false
     },
     {
@@ -35818,10 +35858,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:deepslate_ore_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:deepslate_ore_uranium",
       "required": false
     },
@@ -36350,10 +36386,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:ore_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:ore_uranium",
       "required": false
     },
@@ -36470,10 +36502,6 @@
       "required": false
     },
     {
-      "id": "immersiveengineering:raw_block_silver",
-      "required": false
-    },
-    {
       "id": "immersiveengineering:raw_block_uranium",
       "required": false
     },
@@ -36483,10 +36511,6 @@
     },
     {
       "id": "immersiveengineering:raw_nickel",
-      "required": false
-    },
-    {
-      "id": "immersiveengineering:raw_silver",
       "required": false
     },
     {

@@ -53,10 +53,26 @@
       "name": "Aerialist",
       "nodes": [
         {
+          "id": "wind_sock",
+          "name": "Wind Sock",
+          "text": "toss a pinch of dust and see the updrafts near you",
+          "level": 5,
+          "needs": "dust or sand",
+          "how": "Throw a pinch of dust while aloft or on a height."
+        },
+        {
+          "id": "flare_out",
+          "name": "Flare Out",
+          "text": "pull up just before the ground and you land on your feet at a walk",
+          "level": 10,
+          "needs": "",
+          "how": "Pull back sharply within a few blocks of the ground."
+        },
+        {
           "id": "barrel_roll",
           "name": "Barrel Roll",
           "text": "roll mid-glide to dodge projectiles",
-          "level": 5,
+          "level": 15,
           "needs": "wings",
           "how": "Roll mid-glide to dodge projectiles."
         },

@@ -1,0 +1,43 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 237.9 attempts on the ball at spacing 45: thinned to stand evenly on it (globe_spread keeps a candidate with probability k), spacing x1.4 (half as thick). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "vampirism:hunter_outpost_plains",
+      "weight": 1
+    },
+    {
+      "structure": "vampirism:hunter_outpost_desert",
+      "weight": 1
+    },
+    {
+      "structure": "vampirism:hunter_outpost_vampire_forest",
+      "weight": 1
+    },
+    {
+      "structure": "vampirism:hunter_outpost_badlands",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 36413509,
+    "spacing": 63,
+    "separation": 35,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:Vampirism-1.21-1.10.13.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 36413509,
+      "separation": 25,
+      "spacing": 45
+    }
+  }
+}

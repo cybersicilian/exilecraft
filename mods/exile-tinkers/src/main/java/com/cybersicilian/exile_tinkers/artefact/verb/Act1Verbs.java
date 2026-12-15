@@ -76,7 +76,7 @@ final class Act1Verbs {
     static final ModifierId ORBIT = ArtefactVerbs.marker("orbit");
     static final ModifierId SHOTBELL = ArtefactVerbs.marker("shotbell");
     static final ModifierId NUCLEUS_STRIKE = ArtefactVerbs.marker("nucleus_strike");
-    static final ModifierId HUSH = ArtefactVerbs.marker("hush");
+    static final ModifierId HUSH = ArtefactVerbs.marker("hushcall");   // not "hush": Gravewax's trait has that id (#3201)
     static final ModifierId GONG_DOME = ArtefactVerbs.marker("gong_dome");
     static final ModifierId BELL_ROPE = ArtefactVerbs.verb("bell_rope", BellRope::new);
     static final ModifierId CHARGE_CALL = ArtefactVerbs.marker("charge_call");

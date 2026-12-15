@@ -1,0 +1,269 @@
+{
+ "_comment": "Vampirism's people as folk (#3059, VampirismFolkRenderer): vampires in dark coats and cravats, their elders in tall hats; hunters in broad hats, long coats and bandoliers, their elders in tricorns. Existing look-kit garments, tinted; drawn hats and cloaks of their own are still to come.",
+ "roles": {
+  "vampire": {
+   "outfits": [
+    {
+     "part": "scribe"
+    },
+    {
+     "part": "commoner_dress",
+     "female": 2,
+     "male": 0
+    }
+   ],
+   "wears": {
+    "chest": [
+     {
+      "shape": "exile_core:clothes/long_coat",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/long_coat.png",
+        "slim": "exile_core:textures/entity/clothes/long_coat_slim.png",
+        "tint": "#231c22"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/long_coat_trim.png",
+        "slim": "exile_core:textures/entity/clothes/long_coat_trim_slim.png"
+       }
+      ]
+     }
+    ],
+    "neck": [
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "tint": "#6e1823"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
+       }
+      ]
+     }
+    ],
+    "feet": [
+     {
+      "shape": "exile_core:clothes/tall_boots",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_boots.png",
+        "tint": "#1e1a1c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_boots_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "vampire_elder": {
+   "outfits": [
+    {
+     "part": "scribe"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/tall_hat",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_hat.png",
+        "tint": "#1c181c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_hat_second.png",
+        "tint": "#5c1420"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_hat_trim.png"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/long_coat",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/long_coat.png",
+        "slim": "exile_core:textures/entity/clothes/long_coat_slim.png",
+        "tint": "#3a1420"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/long_coat_trim.png",
+        "slim": "exile_core:textures/entity/clothes/long_coat_trim_slim.png"
+       }
+      ]
+     }
+    ],
+    "neck": [
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "tint": "#d8d0c4"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
+       }
+      ]
+     }
+    ],
+    "feet": [
+     {
+      "shape": "exile_core:clothes/tall_boots",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_boots.png",
+        "tint": "#1e1a1c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_boots_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "vampire_hunter": {
+   "outfits": [
+    {
+     "part": "hunter"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#3a2c24"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#1e1a18"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/long_coat",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/long_coat.png",
+        "slim": "exile_core:textures/entity/clothes/long_coat_slim.png",
+        "tint": "#4a4038"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/long_coat_trim.png",
+        "slim": "exile_core:textures/entity/clothes/long_coat_trim_slim.png"
+       }
+      ]
+     }
+    ],
+    "waist": [
+     {
+      "shape": "exile_core:clothes/bandolier",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/bandolier_trim.png",
+        "slim": "exile_core:textures/entity/clothes/bandolier_trim_slim.png"
+       }
+      ]
+     }
+    ],
+    "feet": [
+     {
+      "shape": "exile_core:clothes/tall_boots",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_boots.png",
+        "tint": "#3a2a20"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_boots_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hunter_elder": {
+   "outfits": [
+    {
+     "part": "hunter"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/tricorn",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/tricorn.png",
+        "tint": "#2c2826"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/tricorn_trim.png"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/long_coat",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/long_coat.png",
+        "slim": "exile_core:textures/entity/clothes/long_coat_slim.png",
+        "tint": "#2e3430"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/long_coat_trim.png",
+        "slim": "exile_core:textures/entity/clothes/long_coat_trim_slim.png"
+       }
+      ]
+     }
+    ],
+    "waist": [
+     {
+      "shape": "exile_core:clothes/bandolier",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/bandolier_trim.png",
+        "slim": "exile_core:textures/entity/clothes/bandolier_trim_slim.png"
+       }
+      ]
+     }
+    ],
+    "feet": [
+     {
+      "shape": "exile_core:clothes/tall_boots",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_boots.png",
+        "tint": "#2a201a"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/tall_boots_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

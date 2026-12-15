@@ -12293,6 +12293,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:deepslate_cassiterite_ore",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:chalk",
       "act": 0,
       "change": "keep"
@@ -12961,6 +12966,11 @@
     },
     {
       "id": "exile_wilderness:guava_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:gypsum",
       "act": 0,
       "change": "keep"
     },
@@ -14564,6 +14574,11 @@
     {
       "id": "exile_wilderness:salt_crust",
       "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:selenite_crystal",
+      "act": 0,
       "change": "keep"
     },
     {

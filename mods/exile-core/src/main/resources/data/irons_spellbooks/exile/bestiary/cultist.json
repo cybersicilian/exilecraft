@@ -2,6 +2,10 @@
   "entity": "irons_spellbooks:cultist",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    9
+  ],
   "level": 420,
   "habitat": [
     "irons_spellbooks:catacombs"

@@ -26,7 +26,17 @@ Forms show on the body to everyone near (`forms/BeastSync`): the werewolf's beas
 the vampire's pallor, drawn as its built look on the palest tone of its own family with red irises and fangs (two
 points under the mouth, one layer over any species' face, #3059), from the look kit's art (`forms/client/VampireLook`,
 #2838; an account's own skin has no tones and shows nothing). A townsperson or traveller who says they are a vampire
-(`Wearer.affliction`) is drawn by the same two steps in the folk renderer; no folk say so yet.
+(`Wearer.affliction`) is drawn by the same two steps in the folk renderer.
+
+With Werewolves and Vampirism loaded (the pack), the body still follows the species (#3059). Werewolves' beast and
+four-legged forms take the look's coat colour (`LookKit.coat`: the hair's, else the skin's, multiplied into
+Werewolves' white fur, `forms/client/BeastCoat` and `mixin/compat/werewolves/client/BeastCoatMixin`), the look's
+ears and horns stand on the beast's head and its tail on the beast's hip, and the wolf's own ears or tail give way to
+the species' own. Vampirism's vampires, hunters, their elders, trainers and task masters, and its bitten and angry
+villagers are folk (Commons' `client/VampirismFolkRenderer`): a species from their id (`Looks.anyone`, human half
+the time), dressed by role from `exile_looks/afflicted.json` (dark coats and cravats; broad hats, long coats and
+bandoliers), and the vampires are pale, red-eyed and fanged as a vampire player is. The baron and the minions keep
+Vampirism's renderers.
 
 Vampire and lich have no bodily needs (the form table's `needs_off`); the werewolf keeps them. Silver oil, the Act 2
 coating that already bit the undead, bites werewolves and vampires too (`silver_bane`).

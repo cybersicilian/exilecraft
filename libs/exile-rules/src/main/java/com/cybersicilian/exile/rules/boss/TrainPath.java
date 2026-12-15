@@ -35,7 +35,7 @@ public final class TrainPath {
     }
 
     private int cars;
-    private final Point[] ring;
+    private Point[] ring;
     /** Index of the newest sample, and how many are kept. */
     private int newest = -1, kept;
     /** Where the head is now: at most {@link #STEP} past the newest sample. */
@@ -168,6 +168,19 @@ public final class TrainPath {
         if (a == null || b == null) return 0.0;
         double dot = Math.max(-1.0, Math.min(1.0, a.x * b.x + a.y * b.y + a.z * b.z));
         return Math.toDegrees(Math.acos(dot));
+    }
+
+    /**
+     * Couples {@code more} cars onto the tail (Dissonant's re-coupling, #3078). The history kept is carried over, and
+     * the new cars lie along the path's last stretch carried on straight until the train has run their length.
+     */
+    public void join(int more) {
+        if (more < 1) return;
+        Point[] grown = new Point[(int) Math.ceil((cars + more) * SPACING / STEP) + 8];
+        for (int i = 0; i < kept; i++) grown[i] = sample(kept - 1 - i); // oldest first
+        ring = grown;
+        newest = kept - 1;
+        cars += more;
     }
 
     /**

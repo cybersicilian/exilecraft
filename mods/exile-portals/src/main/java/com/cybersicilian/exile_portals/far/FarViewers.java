@@ -5,6 +5,8 @@ import com.cybersicilian.exile_portals.window.Window;
 import com.cybersicilian.exile_portals.window.Windows;
 import io.netty.buffer.Unpooled;
 import it.unimi.dsi.fastutil.longs.Long2IntLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2LongMap;
+import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -33,10 +35,17 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The server half of the far side. While a player is within {@link #WATCH} blocks of a window, the far box's chunks
  * are held by a ticket (and only then), the player is sent the box once, and block changes inside it follow as deltas.
+ * A change that moves light (a torch set or taken, a wall opened) also has the light of its section and the sections
+ * round it sent again, {@link #LIGHT_DELAY} ticks on, once the light engine has settled (#2993).
  * Out of range the player is told to drop it; with no viewer left the tickets go after {@link #GRACE} ticks.
  */
 public final class FarViewers {
     public static final int WATCH = 64, KEEP = 72, GRACE = 100, PERIOD = 10;
+    /**
+     * Ticks from a block change to the resend of the light round it. The light engine works off the server thread and
+     * has settled a torch's worth of light well inside this; a later change to the same section pushes its resend back.
+     */
+    public static final int LIGHT_DELAY = 4;
     static final TicketType<ChunkPos> TICKET = TicketType.create("exile_portals", Comparator.comparingLong(ChunkPos::toLong));
 
     /** A window with viewers (or lately had some). */
@@ -45,6 +54,8 @@ public final class FarViewers {
         final BoxPlan plan;
         final Set<UUID> sent = new HashSet<>();
         final Long2IntLinkedOpenHashMap pending = new Long2IntLinkedOpenHashMap();
+        /** Sections whose light a block change may have moved, by {@code SectionPos.asLong}, and the tick to resend it. */
+        final Long2LongOpenHashMap relight = new Long2LongOpenHashMap();
         boolean ticketed;
         long idleSince = -1;
 
@@ -185,24 +196,86 @@ public final class FarViewers {
     }
 
     /** From {@code ServerLevel.sendBlockUpdated}: one box test per active window while any are open. */
-    public static void blockChanged(ServerLevel level, BlockPos pos, BlockState state) {
+    public static void blockChanged(ServerLevel level, BlockPos pos, BlockState old, BlockState state) {
         if (ACTIVE.isEmpty()) return;
+        boolean light = movesLight(level, pos, old, state);
         for (Active a : ACTIVE.values()) {
-            if (!a.sent.isEmpty() && a.window.farLevel().equals(level.dimension()) && a.plan.contains(pos)) {
-                a.pending.put(pos.asLong(), Block.getId(state));
+            if (a.sent.isEmpty() || !a.window.farLevel().equals(level.dimension())) continue;
+            if (a.plan.contains(pos)) a.pending.put(pos.asLong(), Block.getId(state));
+            if (light) relight(a, pos, level.getServer().getTickCount() + LIGHT_DELAY);
+        }
+    }
+
+    /** Whether swapping {@code old} for {@code state} can change light: what it gives off, or what it lets through. */
+    public static boolean movesLight(ServerLevel level, BlockPos pos, BlockState old, BlockState state) {
+        if (old == state) return false;
+        return old.getLightEmission() != state.getLightEmission()
+                || old.getLightBlock(level, pos) != state.getLightBlock(level, pos)
+                || old.useShapeForLightOcclusion() || state.useShapeForLightOcclusion();
+    }
+
+    /**
+     * Marks the section of {@code pos} and the 26 round it, where they lie in the box, to have their light sent again
+     * at tick {@code due}: light reaches 15 blocks, so never past a neighbouring section. A change just outside the
+     * box still lights sections inside it.
+     */
+    private static void relight(Active a, BlockPos pos, long due) {
+        int sx = SectionPos.blockToSectionCoord(pos.getX()), sy = SectionPos.blockToSectionCoord(pos.getY()),
+                sz = SectionPos.blockToSectionCoord(pos.getZ());
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (a.plan.index(sx + dx, sy + dy, sz + dz) >= 0) {
+                        a.relight.put(SectionPos.asLong(sx + dx, sy + dy, sz + dz), due);
+                    }
+                }
             }
         }
     }
 
+    /** The light messages of the sections of {@code a} that are due at tick {@code now}; they leave the queue. */
+    static List<Payloads.Light> dueLight(ServerLevel far, Active a, long now) {
+        List<Payloads.Light> out = new ArrayList<>();
+        for (Iterator<Long2LongMap.Entry> it = a.relight.long2LongEntrySet().iterator(); it.hasNext();) {
+            Long2LongMap.Entry e = it.next();
+            if (e.getLongValue() > now) continue;
+            SectionPos sp = SectionPos.of(e.getLongKey());
+            out.add(new Payloads.Light(a.window.id(), sp.x(), sp.y(), sp.z(), light(far, LightLayer.SKY, sp),
+                    light(far, LightLayer.BLOCK, sp)));
+            it.remove();
+        }
+        return out;
+    }
+
+    /** How many sections of window {@code id} wait to have their light sent again (tests). */
+    public static int relightPending(UUID id) {
+        Active a = ACTIVE.get(id);
+        return a == null ? 0 : a.relight.size();
+    }
+
     private static void flush(MinecraftServer server) {
+        long now = server.getTickCount();
         for (Active a : ACTIVE.values()) {
-            if (a.pending.isEmpty()) continue;
-            Payloads.Delta d = new Payloads.Delta(a.window.id(), new ArrayList<>(a.pending.keySet()),
-                    new ArrayList<>(a.pending.values()));
-            a.pending.clear();
-            for (UUID id : a.sent) {
-                ServerPlayer p = server.getPlayerList().getPlayer(id);
-                if (p != null) PacketDistributor.sendToPlayer(p, d);
+            if (!a.pending.isEmpty()) {
+                Payloads.Delta d = new Payloads.Delta(a.window.id(), new ArrayList<>(a.pending.keySet()),
+                        new ArrayList<>(a.pending.values()));
+                a.pending.clear();
+                for (UUID id : a.sent) {
+                    ServerPlayer p = server.getPlayerList().getPlayer(id);
+                    if (p != null) PacketDistributor.sendToPlayer(p, d);
+                }
+            }
+            if (a.relight.isEmpty()) continue;
+            ServerLevel far = server.getLevel(a.window.farLevel());
+            if (far == null || a.sent.isEmpty()) {
+                a.relight.clear();   // nobody is watching: whoever comes next is sent the whole box, light and all
+                continue;
+            }
+            for (Payloads.Light l : dueLight(far, a, now)) {
+                for (UUID id : a.sent) {
+                    ServerPlayer p = server.getPlayerList().getPlayer(id);
+                    if (p != null) PacketDistributor.sendToPlayer(p, l);
+                }
             }
         }
     }

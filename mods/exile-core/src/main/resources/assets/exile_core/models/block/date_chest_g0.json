@@ -3,6 +3,7 @@
   "textures": {
     "side": "exile_core:block/crate/date_side",
     "top": "exile_core:block/crate/date_top",
+    "boards": "exile_core:block/store/date_boards",
     "fit": "exile_core:block/twine"
   }
 }

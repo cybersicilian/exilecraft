@@ -25,8 +25,10 @@ import net.minecraft.world.level.block.state.properties.StairsShape;
  * Taverns' donjons.
  */
 final class Seats implements Motif {
-    private static final List<String> CHAIR = List.of("handcrafted:{wood}_chair", "everycomp:hc/{ns}/{wood}_chair");
-    private static final List<String> COUCH = List.of("handcrafted:{wood}_couch", "everycomp:hc/{ns}/{wood}_couch");
+    private static final List<String> CHAIR = List.of("handcrafted:{wood}_chair", "everycomp:hc/{ns}/{wood}_chair",
+            "mcwfurnitures:{wood}_chair", "furniture:{wood}_desk_chair");
+    private static final List<String> COUCH = List.of("handcrafted:{wood}_couch", "everycomp:hc/{ns}/{wood}_couch",
+            "handcrafted:{wood}_bench", "furniture:{wood}_bench");
     private static final int MAX_ROW = 4;
 
     @Override

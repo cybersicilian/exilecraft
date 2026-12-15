@@ -2,14 +2,11 @@
   "feature": "exile_wilderness:sinkhole",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 150
-    },
-    {
-      "type": "exile_wilderness:globe_density"
-    },
-    {
-      "type": "minecraft:in_square"
+      "type": "exile_wilderness:ore_plan",
+      "ore": "sinkhole",
+      "chance": 150,
+      "reads_as": "cave",
+      "globe": true
     },
     {
       "type": "minecraft:heightmap",

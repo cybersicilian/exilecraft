@@ -5,7 +5,9 @@ import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.dreadqueen.DreadQueenEntity.Blow;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedMob;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import java.util.HashSet;
@@ -13,9 +15,11 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityEvent;
@@ -46,9 +50,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  *   <li>break a foreleg ({@link #LEG_FL}, {@link #LEG_FR});</li>
  *   <li>set a block in its lane: the horse cannot cross it and falls.</li>
  * </ul>
- * The pole is iron and takes nothing (×0). An unseated knight lies {@link #UNSEATED} ticks ({@link #UNSEATED_SOLO}
- * for a lone player), then lifts the pole again and remounts, its standard and legs whole. Fighting on foot and
- * taking the colours are the next slice (#3113). It is never saved: the Queen calls her riders out again on loading.
+ * The pole is iron and takes nothing (×0). An unseated knight fights on foot {@link #UNSEATED} ticks
+ * ({@link #UNSEATED_SOLO} for a lone player; the knight on foot is {@link DreadCourts}'), then lifts the pole again
+ * and remounts, its standard and legs whole, unless its court's colours were taken ({@link DreadCourts#mayRemount}).
+ * Its court's colour ({@link #colour}) is synced: its cloth glows in it. In the Review ({@link DreadReview}) it rides
+ * the track in single file at a gallop ({@link #review}). A horse with a broken foreleg hobbles on three legs
+ * ({@code hobble_left}, {@code hobble_right}) once its knight is up again and until the leg mends. It is never saved: the
+ * Queen calls her riders out again on loading.
  */
 public class DreadRiderEntity extends PartedMob implements GeoEntity {
     static final String MODEL = "dread_rider";
@@ -75,12 +83,30 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
                     BossParts.Zone.breaks(LEG_BR, 1.0F, 0.0F, 1.0F)),
             Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.SKELETON_HORSE_HURT, SoundEvents.CHAIN_BREAK);
 
+    /**
+     * The horse's legs as limbs (#2094). A broken foreleg throws the knight and lames the horse, which this class does
+     * itself ({@link #onPartBroken}, {@link #lame}), so the loss slows nothing more here; the hind legs wound and
+     * never break.
+     */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            .legs(0.0F, LEG_FL, LEG_FR, LEG_BL, LEG_BR)
+            .build());
+
     /** The lane's half width (4 wide), the gallop's speed in blocks a tick, and the walk round the track's. */
     static final double LANE_HALF = 2.0, GALLOP = 1.1, WALK = 0.12;
     static final int UNSEATED = 240, UNSEATED_SOLO = 320, RERAISE_TICKS = 40;
     private static final byte UNSEAT = 110, RERAISE = 111, SHY = 112;
     /** Ticks between two shies: a flurry of blows makes it shy once, not on every one. */
     private static final int SHY_EVERY = 16;
+    /** The Review's gallop round the track, in blocks a tick, and how fast it takes its place in the file before it. */
+    static final double REVIEW_SPEED = 0.9, FILE_SPEED = 0.5;
+    /** What stands in a horse's way: nothing, the hall's own stone (it pulls up), or a block a player set (the lever). */
+    private enum Way { CLEAR, STONE, LEVER }
+    private static final EntityDataAccessor<Integer> COLOUR = SynchedEntityData.defineId(DreadRiderEntity.class,
+            EntityDataSerializers.INT);
+    /** Which foreleg it hobbles on: 0 none, 1 the left, 2 the right (its move controller's clip). */
+    private static final EntityDataAccessor<Integer> LAME = SynchedEntityData.defineId(DreadRiderEntity.class,
+            EntityDataSerializers.INT);
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private @Nullable DreadQueenEntity queen;
@@ -96,6 +122,9 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
     private int tell, tellTotal;
     private double ridden;
     private final Set<UUID> trampled = new HashSet<>();
+    /** The Review: true while it rides the file, and the ticks it still takes its place before the gallop. */
+    private boolean reviewing;
+    private int filing;
 
     public DreadRiderEntity(EntityType<? extends DreadRiderEntity> type, Level level) {
         super(type, level);
@@ -116,13 +145,36 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
     }
 
     @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(COLOUR, 0);
+        builder.define(LAME, 0);
+    }
+
+    @Override
     protected void registerGoals() {
     }
 
-    void serve(DreadQueenEntity queen, Vec3 track, double angle) {
+    void serve(DreadQueenEntity queen, Vec3 track, double angle, int colour) {
         this.queen = queen;
         this.track = track;
         this.angle = angle;
+        entityData.set(COLOUR, colour);
+    }
+
+    /** Its court's colour: 0 to 3 her four courts, {@link DreadCourts#WHITE} the Review's fifth. */
+    public int colour() {
+        return entityData.get(COLOUR);
+    }
+
+    /** The colour its cloth glows in, as RGB ({@link DreadCourts#DYE}). */
+    public int dye() {
+        return DreadCourts.DYE[Mth.clamp(colour(), 0, DreadCourts.DYE.length - 1)];
+    }
+
+    /** Where it is on the track, as an angle about the hall's centre. */
+    double angle() {
+        return angle;
     }
 
     boolean mounted() {
@@ -155,13 +207,15 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
             tell--;
             return;
         }
-        Vec3 ahead = position().add(along.scale(1.2));
-        BlockPos foot = BlockPos.containing(ahead.x, getY() + 0.2, ahead.z);
-        if (!level.getBlockState(foot).getCollisionShape(level, foot).isEmpty()
-                || !level.getBlockState(foot.above()).getCollisionShape(level, foot.above()).isEmpty()) {
-            BossImpact.shake(level, position(), 12.0, 0.4F, 10); // the lever: it cannot cross a block in its lane
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.SKELETON_HORSE_DEATH, SoundSource.HOSTILE, 2.0F, 0.7F);
-            unseat();
+        Way way = ahead(level, along);
+        if (way == Way.LEVER) {
+            thrown(level); // the lever: it cannot cross a block set in its lane
+            return;
+        }
+        if (way == Way.STONE) { // a pillar or the wall: the horse pulls up short, and the pillar was cover
+            lane = null;
+            angle = Math.atan2(getZ() - track.z, getX() - track.x);
+            setDeltaMovement(0.0, getDeltaMovement().y, 0.0);
             return;
         }
         setDeltaMovement(along.x * GALLOP, getDeltaMovement().y, along.z * GALLOP);
@@ -169,43 +223,178 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
         if (tickCount % 3 == 0) {
             level.sendParticles(DreadQueenRig.fx(DreadQueenRig.P_SPARK), getX(), getY() + 0.1, getZ(), 3, 0.5, 0.05, 0.5, 0.05);
         }
-        if (queen != null) {
-            for (Player p : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(LANE_HALF, 1.0, LANE_HALF),
-                    p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
-                if (trampled.add(p.getUUID())) {
-                    queen.strike(p, Blow.CHARGE, DreadQueenAttacks.CHARGE, new Vec3(-along.z, 0.0, along.x), 0.9);
-                }
-            }
-        }
+        trample(level, along);
         if (ridden >= length || horizontalCollision) {
             lane = null;
             angle = Math.atan2(getZ() - track.z, getX() - track.x);
         }
     }
 
+    /**
+     * What stands a stride ahead of the horse, at its feet or its chest: a block a player set during the fight
+     * ({@link DreadQueenEntity#laid}) is the lever; anything else solid is the hall's stone.
+     */
+    private Way ahead(ServerLevel level, Vec3 along) {
+        Way way = Way.CLEAR;
+        for (double d = 0.4; d <= LOOK_AHEAD; d += 0.4) { // every block of the stride: a gallop's step must not skip one
+            Vec3 ahead = position().add(along.scale(d));
+            BlockPos foot = BlockPos.containing(ahead.x, getY() + 0.2, ahead.z);
+            for (BlockPos at : List.of(foot, foot.above())) {
+                if (level.getBlockState(at).getCollisionShape(level, at).isEmpty()) continue;
+                if (queen != null && queen.laid(at)) return Way.LEVER;
+                way = Way.STONE;
+            }
+        }
+        return way;
+    }
+
+    /** How far ahead of its feet a horse reads the ground: past one stride at the gallop. */
+    private static final double LOOK_AHEAD = 2.0;
+
+    /** The horse met a block set in its way and went down over it: its knight is thrown. */
+    private void thrown(ServerLevel level) {
+        BossImpact.shake(level, position(), 12.0, 0.4F, 10);
+        BossSound.play(this, "entity.dread_queen.unseat", 2.0F, 0.7F);
+        unseat();
+    }
+
+    // ---- the Review ----
+
+    /**
+     * The Review: it takes its place in the file at {@code slot} (an angle on the track) over {@code fileTicks}, then
+     * gallops the track in single file until {@link #endReview}. A block set in the track throws it, as in a lane.
+     */
+    void review(double slot, int fileTicks) {
+        if (!mounted) return;
+        lane = null;
+        reviewing = true;
+        filing = fileTicks;
+        angle = slot;
+        trampled.clear();
+    }
+
+    void endReview() {
+        reviewing = false;
+        filing = 0;
+    }
+
+    private void tickReview(ServerLevel level) {
+        Vec3 slot = onTrack(angle);
+        if (filing > 0) { // to its place in the file, at a canter
+            filing--;
+            ride(slot, FILE_SPEED);
+            return;
+        }
+        angle += REVIEW_SPEED / DreadQueenEntity.TRACK;
+        Vec3 next = onTrack(angle);
+        Vec3 along = new Vec3(-Math.sin(angle), 0.0, Math.cos(angle));
+        face(along);
+        if (ahead(level, along) == Way.LEVER) {
+            thrown(level);
+            return;
+        }
+        ride(next, REVIEW_SPEED);
+        if (tickCount % 3 == 0) {
+            level.sendParticles(DreadQueenRig.fx(DreadQueenRig.P_SPARK), getX(), getY() + 0.1, getZ(), 3, 0.5, 0.05, 0.5, 0.05);
+        }
+        trample(level, along);
+    }
+
+    private Vec3 onTrack(double a) {
+        return track.add(Math.cos(a) * DreadQueenEntity.TRACK, 0.0, Math.sin(a) * DreadQueenEntity.TRACK);
+    }
+
+    /** Rides straight at {@code to} at up to {@code speed} blocks a tick, never past it. */
+    private void ride(Vec3 to, double speed) {
+        Vec3 d = new Vec3(to.x - getX(), 0.0, to.z - getZ());
+        double far = d.length();
+        if (far < 1.0E-3) {
+            setDeltaMovement(0.0, getDeltaMovement().y, 0.0);
+            return;
+        }
+        Vec3 step = d.scale(Math.min(speed, far) / far);
+        face(step);
+        setDeltaMovement(step.x, getDeltaMovement().y, step.z);
+    }
+
+    /** Everyone under its hooves, once a ride each: the Charge's blow, thrown clear to the side. */
+    private void trample(ServerLevel level, Vec3 along) {
+        if (queen == null) return;
+        for (Player p : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(LANE_HALF, 1.0, LANE_HALF),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
+            if (trampled.add(p.getUUID())) {
+                queen.strike(p, Blow.CHARGE, DreadQueenAttacks.CHARGE, new Vec3(-along.z, 0.0, along.x), 0.9);
+            }
+        }
+    }
+
     // ---- unseated ----
 
-    /** The knight is down: the queen staggers ({@link DreadQueenEntity#unseated}) and it lies a while. */
+    /**
+     * The knight is down and fights on foot ({@link DreadCourts#unseated}: its court's standard is struck once every
+     * seat of it is empty, and the queen staggers for it); the horse stands where it is.
+     */
     void unseat() {
         if (!mounted || !(level() instanceof ServerLevel level)) return;
         mounted = false;
         lane = null;
+        reviewing = false;
         getNavigation().stop();
         setDeltaMovement(Vec3.ZERO);
         boolean solo = queen != null && queen.players(DreadQueenEntity.PRESENT).size() <= 1;
         down = solo ? UNSEATED_SOLO : UNSEATED;
         level.broadcastEntityEvent(this, UNSEAT);
-        level.playSound(null, getX(), getY(), getZ(), SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.HOSTILE, 2.5F, 0.5F);
-        if (queen != null) queen.unseated(this);
+        BossSound.play(this, "entity.dread_queen.unseat", 2.5F, 0.9F);
+        if (queen != null) queen.courts().unseated(level, this);
+    }
+
+    /**
+     * The standard is lifted now, whatever is left of its lying: Call the Banners (a thrall raised it), the Review
+     * (every standard flies), Dissonant (the wrong colour was unhorsed).
+     */
+    void raise() {
+        if (mounted || !isAlive()) return;
+        if (down > RERAISE_TICKS) down = RERAISE_TICKS;
+        level().broadcastEntityEvent(this, RERAISE);
     }
 
     private void tickDown() {
-        if (--down == RERAISE_TICKS) {
+        if (down > RERAISE_TICKS + 1 || down <= RERAISE_TICKS) {
+            down--;
+        } else if (queen != null && queen.courts().mayRemount(this)) { // the colours still lie: the knight climbs back
+            down--;
             level().broadcastEntityEvent(this, RERAISE);
-        } else if (down <= 0) {
-            mounted = true;
-            for (String zone : List.of(STANDARD, LEG_FL, LEG_FR)) parts().mend(zone);
         }
+        if (down <= 0) {
+            mounted = true;
+            parts().mend(STANDARD);
+            if (queen != null) queen.courts().remounted(this);
+        }
+    }
+
+    /**
+     * A foreleg mends {@link #LEG_MENDS} ticks after its knight is back in the saddle; until then the horse hobbles on
+     * the other three and cannot be sent down a lane.
+     */
+    static final int LEG_MENDS = 200;
+    private int mending;
+
+    private void tickLegs() {
+        boolean left = parts().broken(LEG_FL), right = parts().broken(LEG_FR);
+        int lame = left ? 1 : right ? 2 : 0;
+        if (entityData.get(LAME) != lame) entityData.set(LAME, lame);
+        if (lame == 0 || !mounted) {
+            mending = 0;
+        } else if (++mending >= LEG_MENDS) {
+            parts().mend(LEG_FL);
+            parts().mend(LEG_FR);
+            mending = 0;
+        }
+    }
+
+    /** True while it hobbles on a broken foreleg: it walks the track at half pace and is not sent to charge. */
+    boolean lame() {
+        return entityData.get(LAME) != 0;
     }
 
     @Override
@@ -226,17 +415,23 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
             return;
         }
         orphaned = 0;
+        tickLegs();
         if (!mounted) {
             tickDown();
+            return;
+        }
+        if (reviewing) {
+            tickReview(level);
             return;
         }
         if (lane != null) {
             tickCharge(level, lane);
             return;
         }
-        angle += WALK / DreadQueenEntity.TRACK;
-        Vec3 next = track.add(Math.cos(angle) * DreadQueenEntity.TRACK, 0.0, Math.sin(angle) * DreadQueenEntity.TRACK);
-        getMoveControl().setWantedPosition(next.x, track.y, next.z, 0.6);
+        boolean lame = lame();
+        angle += (lame ? WALK * 0.5 : WALK) / DreadQueenEntity.TRACK;
+        Vec3 next = onTrack(angle);
+        getMoveControl().setWantedPosition(next.x, track.y, next.z, lame ? 0.3 : 0.6);
     }
 
     private void face(Vec3 along) {
@@ -250,7 +445,7 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hit = super.hurt(source, amount);
-        if (hit && mounted && lane == null && !level().isClientSide && tickCount - lastShy >= SHY_EVERY) {
+        if (hit && mounted && lane == null && !reviewing && !level().isClientSide && tickCount - lastShy >= SHY_EVERY) {
             lastShy = tickCount;
             level().broadcastEntityEvent(this, SHY);
         }
@@ -288,12 +483,19 @@ public class DreadRiderEntity extends PartedMob implements GeoEntity {
 
     private static final RawAnimation LOOP_IDLE = RawAnimation.begin().thenLoop(anim("idle"));
     private static final RawAnimation LOOP_GALLOP = RawAnimation.begin().thenLoop(anim("charge"));
+    private static final RawAnimation LOOP_HOBBLE_FL = RawAnimation.begin().thenLoop(anim("hobble_left"));
+    private static final RawAnimation LOOP_HOBBLE_FR = RawAnimation.begin().thenLoop(anim("hobble_right"));
 
     /** It stands (idle) or rides: the gallop at a walk's pace round the track, at full in a Charge. */
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new WorldClockController<>(this, "move", 5, state -> {
             boolean moving = state.isMoving();
+            int lame = entityData.get(LAME);
+            if (moving && lame != 0) { // three legs: the broken one is carried, at the clip's own pace
+                state.getController().setAnimationSpeed(1.0);
+                return state.setAndContinue(lame == 1 ? LOOP_HOBBLE_FL : LOOP_HOBBLE_FR);
+            }
             state.getController().setAnimationSpeed(cadence(getDeltaMovement().horizontalDistance()));
             return state.setAndContinue(moving ? LOOP_GALLOP : LOOP_IDLE);
         }));

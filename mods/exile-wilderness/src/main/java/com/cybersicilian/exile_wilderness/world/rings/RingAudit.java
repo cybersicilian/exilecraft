@@ -67,7 +67,7 @@ public final class RingAudit {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 int x = -radius + i * spacing, z = -radius + j * spacing;
-                Holder<Biome> a = rings.delegate().getNoiseBiome(x >> 2, 20, z >> 2, sampler);
+                Holder<Biome> a = rings.delegate().getNoiseBiome(x >> 2, 20, z >> 2, rings.climate(sampler));
                 Holder<Biome> b = rings.getNoiseBiome(x >> 2, 20, z >> 2, sampler);
                 nat[i][j] = a;
                 ring[i][j] = b;

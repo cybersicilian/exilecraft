@@ -1,5 +1,16 @@
 {
   "stats": {
+    "tconstruct:grip": {
+      "accuracy": 0.2,
+      "durability": -0.35,
+      "melee_damage": 2.0
+    },
+    "tconstruct:head": {
+      "durability": 225,
+      "melee_attack": 2.0,
+      "mining_speed": 8.0,
+      "mining_tier": "minecraft:iron"
+    },
     "exile_tinkers:shaft": {
       "cast_delay": 7,
       "spread": 0.5

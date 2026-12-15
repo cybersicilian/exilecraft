@@ -329,7 +329,7 @@ None. Her shadow is the pressure; the stage and its lights are the group's tool.
   unseen for 3 seconds (out of every hostile's sight) deals +25%. Placeholder until the materials pass gives it a row.
 - **Trophy part:** *the Harlequin's mask*, a Tinkers helmet plating with her mask's look; one per world, to the
   top-damage player.
-- **Gems and coins:** one epic Apotheosis gem per player present; 120-180 silver each.
+- **Gems and beads:** one epic Apotheosis gem per player present; 120-180 topaz beads' worth each, named in the table as 1 sapphire bead and 20-80 topaz beads (the fewest beads; Ian, 2026-12-13). Built, not compiled (#3487): `entities/vohr_ym_terat.json` rolls both once per fighter, first kill and repeat alike.
 - As built (slice 1): her loot table drops gold nuggets and the obol until the materials land.
 
 ## Sound
@@ -406,4 +406,4 @@ an Act 9 side boss, her stage on the Vigil's shore. The stage is still to build 
    Afterlight boss after the Cannon fires, when the Vigil's dead have gone up and she has no one left to dance down.
 2. **Is the Vigil a fight?** The Vigil's acolytes never fight (by Ian's card). She stands on the shore outside it, on
    her own stage. (a) The shore, as written, (b) inside the Vigil after all, (c) somewhere unrelated to the Vigil.
-3. **The material:** (a) Masque gold with *Persona* (as written), (b) no material: the mask trophy and coins only.
+3. **The material:** (a) Masque gold with *Persona* (as written), (b) no material: the mask trophy and beads only.

@@ -42,10 +42,26 @@
       "name": "Repertoire",
       "nodes": [
         {
+          "id": "hum_a_few_bars",
+          "name": "Hum a Few Bars",
+          "text": "hum a tune you heard and write it down later",
+          "level": 5,
+          "needs": "",
+          "how": "Crouch near a playing jukebox, bard or note blocks."
+        },
+        {
+          "id": "busk",
+          "name": "Busk",
+          "text": "set a hat down while you play and passers-by drop coins in it",
+          "level": 10,
+          "needs": "a hat and an instrument",
+          "how": "Place a hat on the ground and play beside it."
+        },
+        {
           "id": "campfire_song",
           "name": "Campfire Song",
           "text": "play by a lit campfire with others around, and everyone warms and cheers up",
-          "level": 5,
+          "level": 15,
           "needs": "an instrument and a lit campfire",
           "how": "Play an instrument by a lit campfire with another player near; everyone there warms and heals a little. Once every two minutes."
         },

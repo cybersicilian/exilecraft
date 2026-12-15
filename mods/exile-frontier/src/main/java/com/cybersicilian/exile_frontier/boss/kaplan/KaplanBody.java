@@ -107,7 +107,7 @@ public final class KaplanBody {
             case LOW -> left ? LOW_LEFT : LOW_RIGHT;
             case HAUL -> left ? HAUL_LEFT : HAUL_RIGHT;
             case FALLEN -> FALL;
-            case CLIMB -> CLIMB;
+            case CLIMB, HANG -> CLIMB; // the hang's own clip (last_hang) is art owed: he hangs as he climbs
         };
     }
 

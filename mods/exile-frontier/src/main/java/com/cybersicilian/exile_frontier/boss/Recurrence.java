@@ -1,16 +1,20 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile.rules.boss.Tempered;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.boss.archon.ArchonEntity;
+import com.cybersicilian.exile_frontier.boss.archon.ArchonKeyItem;
+import com.cybersicilian.exile_frontier.boss.archon.ArchonRegistry;
 import com.cybersicilian.exile_frontier.boss.cannon.CannonChargers;
 import com.cybersicilian.exile_frontier.boss.cannon.CannonData;
 import com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity;
 import com.cybersicilian.exile_frontier.boss.mossback.MossbackEngineEntity;
 import com.cybersicilian.exile_frontier.boss.mossback.MossbackPiers;
+import com.cybersicilian.exile_frontier.foundry.ColdRoom;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
@@ -70,16 +74,23 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * group ends the run. A group that clears it learns <b>Recall</b>: {@code /recall} steps you back into your own
  * cryopod at will, from anywhere, once every {@link #RECALL_COOLDOWN} ticks. A new verb, not a number.
  *
- * <p>A run starts at the Stellar Cannon (#1114): once the Archon has fallen, a Starseed set in one of the crown's
- * woken, empty chargers starts it, and the run is fought on the Kneeling Ring at the Cannon's foot, due east of the
+ * <p>A run starts at the Stellar Cannon (#1114): once the Archon has fallen and his Key has set the Wake Hall's pods
+ * to the Recurrence ({@link ArchonKeyItem}, #3224), a Starseed set in one of the crown's woken, empty chargers starts it, and the run is fought on the Kneeling Ring at the Cannon's foot, due east of the
  * bore ({@link #loadStarseed}). A run that is lost, abandoned or stopped gives the Starseed back at the arena; a run
  * that is won spends it, so a second Recurrence takes a second Starseed. An operator can still start one with
  * {@code /recurrence start}, and that run's arena is where they stand (it wants open sky).
+ *
+ * <p>A rung whose boss has a returned form is fought in that form ({@link #returned}): the Mossback Engine's rung is
+ * the Starborn Mossback Engine, with its Lodestar (Ian, 2026-12-14). Its broken legs still drop no Starborn Plate.
  *
  * <p>A rung whose verb needs its home ground brings it along (#2950): the Regent stamps its flues, the Mossback Engine
  * stands the shrine's four piers ({@link MossbackPiers}), and the Splinter Matriarch strings her web on crystal posts
  * of her own where no wall is near. Props the Recurrence stands are {@link FightBlocks}: what stood there is noted
  * first and put back when the rung falls or the run ends.
+ *
+ * <p>The last rung is the Archon (#3224, docs/bosses/22-archon.md § Build plan). His fight needs his lanes and pods, so
+ * for that rung the group wakes in the Cold Room's wall pods, with no Iteration added, and he steps out of the twelfth
+ * pod again ({@link #summonArchon}). The rung is left out in a world where he has not fallen yet (an operator's run).
  */
 public final class Recurrence extends SavedData {
     private static final String NAME = "exile_frontier_recurrence";
@@ -109,6 +120,7 @@ public final class Recurrence extends SavedData {
     /**
      * The ladder, in order: the main rungs (docs/bosses/README.md), sides left out. New rungs join here as their bosses
      * land, each with its summon branch in {@link #summon} if its verb needs props (#2950). Kaplan waits on his Span.
+     * The Archon is last, and fought in his own room ({@link #summonArchon}).
      */
     private static final List<Supplier<? extends EntityType<? extends Mob>>> LADDER = List.<Supplier<? extends EntityType<? extends Mob>>>of(
             FrontierRegistries.TOLLING_RING,
@@ -116,12 +128,15 @@ public final class Recurrence extends SavedData {
             FrontierRegistries.MOSSBACK_ENGINE,
             FrontierRegistries.FOUNDRY_KEEPER,
             FrontierRegistries.SLAG_REGENT,
-            FrontierRegistries.GALE_ORRERY);
+            FrontierRegistries.GALE_ORRERY,
+            FrontierRegistries.ARCHON);
 
     private boolean active;
     /** Whether this run was started by a Starseed, which a run that ends short of the last rung gives back. */
     private boolean seeded;
     private BlockPos arena = BlockPos.ZERO;
+    /** The Cold Room's centre once the run has gone down to it for its last rung; null before. */
+    private @org.jetbrains.annotations.Nullable BlockPos room;
     private final Set<UUID> group = new HashSet<>();
     private int stage;
     private int deaths;
@@ -158,6 +173,7 @@ public final class Recurrence extends SavedData {
         active = true;
         seeded = false;
         arena = at;
+        room = null;
         group.clear();
         for (ServerPlayer p : level.players()) {
             if (!p.isSpectator() && p.distanceTo(starter) <= GROUP_REACH) {
@@ -223,6 +239,10 @@ public final class Recurrence extends SavedData {
     }
 
     private void summon(ServerLevel level) {
+        if (LADDER.get(stage) == FrontierRegistries.ARCHON) {
+            summonArchon(level);
+            return;
+        }
         Mob mob = LADDER.get(stage).get().create(level);
         if (mob == null) {
             return;
@@ -241,6 +261,7 @@ public final class Recurrence extends SavedData {
             engine.setCentre(arena);
             standProps(level, MossbackPiers.boxes(arena), () -> MossbackPiers.build(level, arena));
         }
+        returned(mob);
         mob.getPersistentData().putBoolean(TAG, true);
         mob.setPersistenceRequired();
         ServerPlayer target = nearest(level);
@@ -252,6 +273,56 @@ public final class Recurrence extends SavedData {
         setDirty();
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, mob.getX(), mob.getY() + 1.0, mob.getZ(), 80, 1.5, 2.0, 1.5, 0.05);
         level.playSound(null, mob.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.HOSTILE, 3.0F, 0.6F);
+    }
+
+    /**
+     * A rung whose boss has a returned form is fought in it (Ian, 2026-12-14; {@link Tempered#recurs}): the Mossback
+     * Engine comes Starborn, the Lodestar and all, whatever the world's flags say. Called before the rung joins the
+     * world. Like every rung it drops nothing, its Starborn Plates included ({@link Tempering#partBroke} reads
+     * {@link #TAG}). The form {@code mob} is now in.
+     */
+    public static Tempered.Form returned(Mob mob) {
+        Tempered.Form form = Tempered.recurs(mob instanceof MossbackEngineEntity);
+        if (form.tempered() && mob instanceof MossbackEngineEntity engine) engine.temper();
+        return form;
+    }
+
+    /**
+     * The last rung: the group wakes in the Cold Room's wall pods (the pod's own cycle, no new Iteration), and the
+     * twelfth pod lets the Archon out again. From here the run is fought, lost and rewarded in the room. In a world
+     * with no Cold Room, or where he has not fallen yet, the rung is left out and the run is complete.
+     */
+    private void summonArchon(ServerLevel level) {
+        MinecraftServer server = level.getServer();
+        BlockPos centre = ColdRoom.centre(server);
+        if (centre == null || !FoundryData.get(server).hasFlag(ArchonEntity.FLAG)) {
+            stage++;
+            setDirty();
+            if (stage >= LADDER.size()) complete(server);
+            return;
+        }
+        ArchonEntity standing = ColdRoom.archon(level, centre);
+        if (standing != null) standing.discard(); // one he left standing from a run that ended on him
+        room = centre;
+        int place = 0;
+        ServerPlayer target = null;
+        for (UUID id : group) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p == null || !p.isAlive() || p.level() != level) continue;
+            while (place < ColdRoom.PLACES && (place == ColdRoom.DOOR || !ColdRoom.wakeIn(p, centre, place))) place++;
+            place++;
+            if (target == null) target = p;
+        }
+        ArchonEntity archon = ColdRoom.wake(level, centre, target);
+        if (archon == null) return;
+        archon.getPersistentData().putBoolean(TAG, true);
+        boss = archon.getUUID();
+        setDirty();
+    }
+
+    /** Where the run stands now: the Cold Room once it has gone down for its last rung, else its arena. */
+    private BlockPos stand() {
+        return room != null ? room : arena;
     }
 
     /** Notes what stands in {@code boxes}, then lets {@code build} stand the rung's props there. */
@@ -284,11 +355,12 @@ public final class Recurrence extends SavedData {
     }
 
     /**
-     * The rule for a Starseed offered to a charger, apart from the world: what refuses it, if anything. The Archon
-     * must have fallen, the charger must be awake and hold no key, and no run may be under way.
+     * The rule for a Starseed offered to a charger, apart from the world: what refuses it, if anything. The Archon's
+     * Key must have set the Wake Hall's pods to the Recurrence (which takes his fall, #3224), the charger must be
+     * awake and hold no key, and no run may be under way.
      */
-    public static Optional<Why> seedRefusal(boolean archonFell, boolean awake, boolean holdsKey, boolean running) {
-        if (!archonFell) return Optional.of(Why.TIME);
+    public static Optional<Why> seedRefusal(boolean podsSet, boolean awake, boolean holdsKey, boolean running) {
+        if (!podsSet) return Optional.of(Why.TIME);
         if (!awake) return Optional.of(Why.MISSING);
         if (holdsKey) return Optional.of(Why.FULL);
         if (running) return Optional.of(Why.BUSY);
@@ -306,10 +378,13 @@ public final class Recurrence extends SavedData {
         MinecraftServer server = level.getServer();
         Recurrence r = get(server);
         CannonData.Charger charger = CannonData.get(server).charger(cradle);
-        Optional<Why> refusal = seedRefusal(FoundryData.get(server).hasFlag(ArchonEntity.FLAG), charger.awake(),
+        Optional<Why> refusal = seedRefusal(ArchonKeyItem.podsSet(server), charger.awake(),
                 charger.loaded(), r.active);
         if (refusal.isPresent()) {
-            if (refusal.get() == Why.MISSING) {
+            if (refusal.get() == Why.TIME && FoundryData.get(server).hasFlag(ArchonEntity.FLAG)) {
+                // He has fallen, but the pods are not set yet: the cradle shows the key it waits on.
+                Cue.want(player, cradle, new ItemStack(ArchonRegistry.ARCHON_KEY.get()));
+            } else if (refusal.get() == Why.MISSING) {
                 Cue.want(player, cradle, Cue.of(CannonRegistry.STAR_MATTER));
             } else {
                 Cue.no(player, cradle, refusal.get());
@@ -368,7 +443,7 @@ public final class Recurrence extends SavedData {
                 com.cybersicilian.exile_core.hints.ExileHints.fire(p, "exile_frontier:recall", "learned");
             }
         }
-        dropInfinityReward(server.overworld(), arena);
+        dropInfinityReward(server.overworld(), stand());
         end(server, Component.translatable("exile_frontier.recurrence.complete", deaths));
     }
 
@@ -407,9 +482,10 @@ public final class Recurrence extends SavedData {
         if (seeded) {
             // The run ended short of its last rung: the Cannon hands the Starseed back where the run was fought.
             seeded = false;
-            dropReward(level, arena, STARSEED);
+            dropReward(level, stand(), STARSEED);
         }
         active = false;
+        room = null;
         boss = null;
         group.clear();
         setDirty();
@@ -432,7 +508,7 @@ public final class Recurrence extends SavedData {
     private boolean anyoneNear(ServerLevel level) {
         for (UUID id : group) {
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
-            if (p != null && p.level() == level && p.blockPosition().closerThan(arena, ARENA_REACH)) {
+            if (p != null && p.level() == level && p.blockPosition().closerThan(stand(), ARENA_REACH)) {
                 return true;
             }
         }
@@ -567,6 +643,9 @@ public final class Recurrence extends SavedData {
         tag.putBoolean("Active", active);
         tag.putBoolean("Seeded", seeded);
         tag.putLong("Arena", arena.asLong());
+        if (room != null) {
+            tag.putLong("Room", room.asLong());
+        }
         tag.putInt("Stage", stage);
         tag.putInt("Deaths", deaths);
         tag.putBoolean("BossFell", bossFell);
@@ -595,6 +674,7 @@ public final class Recurrence extends SavedData {
         r.active = tag.getBoolean("Active");
         r.seeded = tag.getBoolean("Seeded");
         r.arena = BlockPos.of(tag.getLong("Arena"));
+        r.room = tag.contains("Room") ? BlockPos.of(tag.getLong("Room")) : null;
         r.stage = tag.getInt("Stage");
         r.deaths = tag.getInt("Deaths");
         r.bossFell = tag.getBoolean("BossFell");

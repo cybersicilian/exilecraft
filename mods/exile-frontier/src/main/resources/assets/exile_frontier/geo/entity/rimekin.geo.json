@@ -1,0 +1,298 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.exile_frontier.rimekin",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 1.5,
+    "visible_bounds_height": 1.5,
+    "visible_bounds_offset": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        4,
+        -2
+       ],
+       "size": [
+        6,
+        8,
+        4
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      12,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        12,
+        -3
+       ],
+       "size": [
+        6,
+        6,
+        6
+       ],
+       "uv": [
+        20,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "eyes",
+     "pivot": [
+      0,
+      15,
+      -3
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        14,
+        -4
+       ],
+       "size": [
+        1,
+        2,
+        1
+       ],
+       "uv": [
+        44,
+        0
+       ]
+      },
+      {
+       "origin": [
+        1,
+        14,
+        -4
+       ],
+       "size": [
+        1,
+        2,
+        1
+       ],
+       "uv": [
+        44,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crown",
+     "pivot": [
+      0,
+      18,
+      0
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        18,
+        -1
+       ],
+       "size": [
+        2,
+        4,
+        2
+       ],
+       "uv": [
+        48,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -3,
+        18,
+        -1
+       ],
+       "size": [
+        1,
+        2,
+        1
+       ],
+       "uv": [
+        56,
+        0
+       ]
+      },
+      {
+       "origin": [
+        2,
+        18,
+        -1
+       ],
+       "size": [
+        1,
+        2,
+        1
+       ],
+       "uv": [
+        56,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crown_stump",
+     "pivot": [
+      0,
+      18,
+      0
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        18,
+        -1
+       ],
+       "size": [
+        2,
+        1,
+        2
+       ],
+       "uv": [
+        0,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arms",
+     "pivot": [
+      0,
+      11,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        5,
+        -1
+       ],
+       "size": [
+        2,
+        7,
+        2
+       ],
+       "uv": [
+        8,
+        12
+       ]
+      },
+      {
+       "origin": [
+        3,
+        5,
+        -1
+       ],
+       "size": [
+        2,
+        7,
+        2
+       ],
+       "uv": [
+        8,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "name": "legs",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        0,
+        -1
+       ],
+       "size": [
+        2,
+        4,
+        2
+       ],
+       "uv": [
+        16,
+        12
+       ]
+      },
+      {
+       "origin": [
+        1,
+        0,
+        -1
+       ],
+       "size": [
+        2,
+        4,
+        2
+       ],
+       "uv": [
+        16,
+        12
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -119,6 +119,36 @@ public final class JevJudge implements JudgeService, AutoCloseable {
         }
     }
 
+    /**
+     * The question with each choice's confidence ({@link JudgeService#askScored}). One call, taken from the daily
+     * budget, read whatever {@code min_confidence} is set to (the asker has its own bar), and not cached. Never
+     * throws: no key, no budget, a timeout or an answer outside the schema is an empty answer.
+     */
+    @Override
+    public CompletableFuture<Optional<Map<String, Scored>>> askScored(String question, String summary,
+                                                                     Map<String, Set<String>> schema) {
+        try {
+            String apiKey = keySource.get();
+            if (apiKey == null || apiKey.isBlank()) {
+                return CompletableFuture.completedFuture(Optional.empty());
+            }
+            Optional<JevProtocol.Body> body = JevProtocol.build(config.model(), question, summary, schema, List.of());
+            if (body.isEmpty()) {
+                return CompletableFuture.completedFuture(Optional.empty());
+            }
+            return this.<Optional<Map<String, Scored>>>send(apiKey.strip(), body.get(), question, summary, schema,
+                            reply -> JevProtocol.parseScored(reply, schema))
+                    .exceptionally(t -> {
+                        log.accept("Jev call failed: " + t.getClass().getSimpleName());
+                        return null;
+                    })
+                    .thenApply(answer -> answer == null ? Optional.<Map<String, Scored>>empty() : answer);
+        } catch (RuntimeException e) {
+            log.accept("Jev request not built: " + e.getClass().getSimpleName());
+            return CompletableFuture.completedFuture(Optional.empty());
+        }
+    }
+
     public int usedToday() {
         return budget.usedToday();
     }
@@ -136,6 +166,13 @@ public final class JevJudge implements JudgeService, AutoCloseable {
     /** Completes with the parsed answer, or null when there was no usable reply. */
     private CompletableFuture<Optional<Map<String, String>>> send(String apiKey, JevProtocol.Body body, String question,
                                                                  String summary, Map<String, Set<String>> schema) {
+        return send(apiKey, body, question, summary, schema,
+                reply -> JevProtocol.parse(reply, schema, config.minConfidence()));
+    }
+
+    /** {@link #send}, with the reply read by {@code parse}; null when there was no usable reply. */
+    private <T> CompletableFuture<T> send(String apiKey, JevProtocol.Body body, String question, String summary,
+                                          Map<String, Set<String>> schema, java.util.function.Function<String, T> parse) {
         if (!budget.tryTake()) {
             log.accept("Jev daily budget spent (" + budget.cap() + ")");
             return CompletableFuture.completedFuture(null);
@@ -154,17 +191,16 @@ public final class JevJudge implements JudgeService, AutoCloseable {
                 .thenCompose(res -> {
                     int code = res.statusCode();
                     if (code == 200) {
-                        return CompletableFuture.completedFuture(
-                                JevProtocol.parse(res.body(), schema, config.minConfidence()));
+                        return CompletableFuture.completedFuture(parse.apply(res.body()));
                     }
                     log.accept("Jev answered HTTP " + code + (body.images() > 0 ? " (with images)" : ""));
                     if (body.images() > 0 && (code == 400 || code == 413 || code == 415 || code == 422)) {
                         Optional<JevProtocol.Body> text = JevProtocol.build(config.model(), question, summary, schema,
                                 List.of());
-                        return text.isPresent() ? send(apiKey, text.get(), question, summary, schema)
-                                : CompletableFuture.completedFuture(null);
+                        return text.isPresent() ? send(apiKey, text.get(), question, summary, schema, parse)
+                                : CompletableFuture.<T>completedFuture(null);
                     }
-                    return CompletableFuture.completedFuture(null);
+                    return CompletableFuture.<T>completedFuture(null);
                 });
     }
 }

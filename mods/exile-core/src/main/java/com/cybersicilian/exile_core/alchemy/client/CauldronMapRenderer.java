@@ -14,7 +14,8 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import org.joml.Matrix4f;
 
 /**
- * The cauldron's liquid: its base's own fluid ({@link BaseFluids}; sludge goes murky, heat lightens it). The brew map itself is read off the
+ * The cauldron's pot (a moving part, {@code CoreWorks.cauldron}: it tips when its rim is taken, #1842) and its
+ * liquid: its base's own fluid ({@link BaseFluids}; sludge goes murky, heat lightens it). The brew map itself is read off the
  * parchment scheme held up beside the cauldron ({@link SchemeOverlay}), Potion Craft style (Ian, 28 Nov 2026).
  *
  * <p>The cauldron's own volume is the brew's depth (#1219), no gauge: a brew a reagent has lifted shows as a bright mote
@@ -32,6 +33,9 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
     @Override
     public void render(AlchemistCauldronBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers,
                        int light, int overlay) {
+        // the pot itself is a moving part (#1842): it tips out and rights itself
+        com.cybersicilian.exile_core.part.client.PartRenderer.moving(be,
+                com.cybersicilian.exile_core.part.client.CoreWorks.cauldron(be.getBlockState()), partialTick, pose, buffers, light);
         CauldronView v = be.view();
         if (!v.liquid() || be.getLevel() == null) return;
         BaseFluids.Look look = BaseFluids.look(v.base(), be.getLevel(), be.getBlockPos(), baseColour(v.base()));
@@ -44,6 +48,12 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
         surface(buffers.getBuffer(Sheets.translucentCullBlockSheet()), pose.last(), look.still(), vessel.radius() / 16f, surface, tint, light);
         if (!v.sludge()) depthCue(buffers.getBuffer(RenderType.debugQuads()), pose.last().pose(), v, vessel, surface,
                 be.getLevel().getGameTime() + partialTick);
+    }
+
+    /** The pot swings out past its block as it tips. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(AlchemistCauldronBlockEntity be) {
+        return new net.minecraft.world.phys.AABB(be.getBlockPos()).inflate(1);
     }
 
     /**

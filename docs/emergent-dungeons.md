@@ -132,8 +132,50 @@ left, 16 razed by one, 2 asked for by a friend's letter):
   blocks north of the hatch, its opening facing north, holding a window onto the threshold. Walk south through it and
   you are at the entrance, facing in; the entrance's north wall opens into a niche holding the way back, so walking
   north into it brings you out through the arch. The hatch and the sneak-use ways stay as the fallback, and without
-  Exile Portals nothing is raised. The shell template round the arch is still #2344's. Crossing between dimensions
+  Exile Portals nothing is raised. **The shell** (#2344, 2026-12-13, `DelveShells`): when the arch is first raised, a
+  shell in the delve's masonry is built round it and south over the hatch, by the delve's shell and decay: a broken
+  ring of wall (tower 5 courses, keep 4, village, cloister and shrine 3, the rest 2, less what the years took), a
+  roofed house for a crypt, an earth mound for a barrow, mossy rocks for a den. It follows the ground and sets blocks
+  only into air, so it never cuts into what stands there. It is built in code and stands in for authored templates
+  (one per shell and culture), which are art still to make (#3484). Crossing between dimensions
   under shaders still costs Iris's pipeline rebuild (#1611). Ops have `/legends delve list|info|enter|leave`.
+
+## A place that falls in play (#2328)
+
+The world turn keeps writing sites after their chunks generated. The history's events are in hand only while the
+story's ledger holds them (`RealmStory`), so the delves follow the turn season by season. Written 2026-12-13, not
+compiled.
+
+- **Planned again each season** (`DelveSeasons`, a `RealmStory` listener). Every site one of the season's events
+  touched (where it happened, a site that fell or was made, a lair a beast took) is planned again from the ledger
+  (`Delves.plan(world, config, sites)`). A plan that changed (`DelveChange`: RAISED, GREW or REMADE) is resolved as
+  at creation (`DelvePlans.planned`) and kept with `DelveData.replan`. Only the Chronicle's lines for newly told
+  events need the history heard again; that runs off the server's thread on a copy of the events.
+- **The plot follows on the next entry.** `DelvePlots.catchUp` brings a built plot to the new plan
+  (`DelvePlots.bring`): a plan that grew has only its added rooms and contents laid, when every old room keeps its
+  box; anything else is cleared and laid again whole. Never with a player inside.
+- **A town that fell is ruined where it stands** (`DelveRuins`). A site that gains its first delve under a Commons
+  town is marked; every 40 ticks, while no player stands on the town's ground, up to eight of its loaded chunks are
+  laid. Every wound takes doors, shutters, glass, beds, cloth and lights, more with the decay; a burnt or
+  star-struck place loses what burns and is charred (blackstone, some coal); a ravaged one has timber breached and
+  masonry cracked; a place only left stands open and grows moss. The ground is never touched, nor is anything that
+  holds something or bears words. The mouth is a hatch at the town's gate and the story stone, carved with the
+  loudest line of the telling, stands at its square. Every choice is a hash of site and block, so a ruin laid over
+  several sittings is the same ruin. It is laid over the ground the town had when it fell, not the hamlet its
+  emptied roll shrinks to.
+- **Legends rewrites the town's record** (`DelveFallen`; Ian, 2026-12-13, overruling the default that left the
+  record with Commons). As the ruin starts, once: by the scar a share of the people die there (sacked 5 in 10, burnt
+  4, star-struck 6, plague 6, flood 3; left or cleared, none), told and grieved as any death, their coffins on the
+  town's ground. The rest take the road as refugees to the nearest towns with a bedroom free, while the roads have
+  room; those nobody has room for go off the ledger. A hand a player hired, or someone away on a Calling, is spared.
+  A sacked town loses its stores and coin, a burnt, star-struck or drowned one its stores; players' accounts are
+  never touched. Safety falls to nothing and the town takes nobody in for 30 days (`Settlement.SHUT`, a Commons hook
+  Legends answers: no newcomer, no settler, and the room survey counts no bedroom free), after which it may be
+  settled again over the ruin. The fall is kept on the town (`lastDay` `fell`, `fell_ground`) and told in the
+  Chronicle (`town_fell`, `town_emptied`, `town_fell_empty`).
+- **Tested** by `DelveFallGameTest`: a crypt that gains a grave grows by one headstone with a broken one left
+  broken, and a burnt hut on a founded town's ground chars, goes dark, keeps its chest, and gets its hatch and stone. A
+  third test holds the record: each scar's toll, a left town's roll emptied but for its hired hand, and the shut spell.
 
 ## The rising: trial chambers folded in
 
@@ -264,7 +306,8 @@ session owns arrivals, #2287); its battle reports are an input for deeds (#1662)
   is written (§ The rising), with laying them to rest (`DelveQuests.layToRest`) and its GameTests
   (`DelveRisingGameTest`, `DelveQuestGameTest`); closed 2026-12-13, its run and look are on the play-check list.
 - [#2328](https://github.com/cybersicilian/exilecraft/issues/2328) A place that falls in play becomes its delve in
-  place.
+  place: written 2026-12-13 (§ A place that falls in play), not compiled; its run and look are on the play-check
+  list. Left: `Layouts` is not growth-stable, so a grown plan whose rooms moved is laid again whole.
 - [#1660](https://github.com/cybersicilian/exilecraft/issues/1660) Undertakings in play: objectives tested by the
   anchored room's bounds, the Journal, atlas pins.
 - [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Live beasts at their lairs: the den's beast.

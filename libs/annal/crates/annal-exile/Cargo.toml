@@ -6,12 +6,14 @@ publish.workspace = true
 
 [package.metadata.annal]
 tier = 7
-may = ["annal-det", "annal-store", "annal-sim", "annald"]
+may = ["annal-det", "annal-store", "annal-model", "annal-sim", "annal-std-building", "annald"]
 
 [dependencies]
 annal-det = { path = "../annal-det" }
 annal-store = { path = "../annal-store" }
+annal-model = { path = "../annal-model" }
 annal-sim = { path = "../annal-sim" }
+annal-std-building = { path = "../annal-std-building" }
 annald = { path = "../annald" }
 exile-sim-rules = { path = "../../../exile-sim/rules" }
 flate2 = "1"

@@ -3487,7 +3487,8 @@
               "item": "garnished:nut_leaves"
             },
             "sapling": {
-              "item": "exile_core:nut_seed"
+              "item": "exile_core:nut_seed",
+              "requires": "garnished"
             },
             "crafting_stump": {
               "item": "exile_core:nut_crafting_stump",
@@ -9166,7 +9167,10 @@
               ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:copper_gear",
+              "tags": [
+                "c:gears/copper"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_copper_bucket"
@@ -9181,13 +9185,13 @@
               "item": "minecraft:cut_copper"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:copper_bricks"
             },
             "tiles": {
               "item": "create:copper_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:copper_pillar"
             },
             "grate": {
               "item": "minecraft:copper_grate"
@@ -9205,7 +9209,7 @@
               "item": "minecraft:copper_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:copper_lantern"
             }
           }
         },
@@ -9215,19 +9219,25 @@
               "item": "exile_wilderness:cassiterite_ore"
             },
             "deepslate_ore": {
-              "open": "#1826"
+              "item": "exile_wilderness:deepslate_cassiterite_ore"
             },
             "raw": {
-              "open": "#1826"
+              "item": "chemlib:tin_oxide_dust"
             },
             "raw_block": {
-              "open": "#1826"
+              "item": "exile_core:raw_tin_block",
+              "tags": [
+                "c:storage_blocks/raw_tin"
+              ]
             },
             "crushed_ore": {
               "item": "create:crushed_raw_tin"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:tin_dust",
+              "tags": [
+                "c:dusts/tin"
+              ]
             },
             "nugget": {
               "item": "chemlib:tin_nugget",
@@ -9254,13 +9264,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:tin_rod",
+              "tags": [
+                "c:rods/tin"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:tin_wire",
+              "tags": [
+                "c:wires/tin"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:tin_gear",
+              "tags": [
+                "c:gears/tin"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_tin_bucket"
@@ -9272,34 +9291,34 @@
               "recipe": "tconstruct:smeltery/casting/metal/tin/ingot_gold_cast"
             },
             "cut": {
-              "open": "#1826"
+              "item": "exile_core:cut_tin"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:tin_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:tin_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:tin_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:tin_grate"
             },
             "bars": {
-              "open": "#1826"
+              "item": "exile_core:tin_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:tin_chain"
             },
             "door": {
-              "open": "#1826"
+              "item": "exile_core:tin_door"
             },
             "trapdoor": {
-              "open": "#1826"
+              "item": "exile_core:tin_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:tin_lantern"
             }
           }
         },
@@ -9330,7 +9349,10 @@
               "item": "create:crushed_raw_zinc"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:zinc_dust",
+              "tags": [
+                "c:dusts/zinc"
+              ]
             },
             "nugget": {
               "item": "create:zinc_nugget",
@@ -9357,13 +9379,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:zinc_rod",
+              "tags": [
+                "c:rods/zinc"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:zinc_wire",
+              "tags": [
+                "c:wires/zinc"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:zinc_gear",
+              "tags": [
+                "c:gears/zinc"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_zinc_bucket"
@@ -9375,25 +9406,25 @@
               "recipe": "tconstruct:smeltery/casting/metal/zinc/ingot_gold_cast"
             },
             "cut": {
-              "open": "#1826"
+              "item": "exile_core:cut_zinc"
             },
             "bricks": {
               "item": "dndecor:zinc_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:zinc_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:zinc_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:zinc_grate"
             },
             "bars": {
               "item": "createdeco:zinc_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:zinc_chain"
             },
             "door": {
               "item": "createdeco:zinc_door"
@@ -9402,7 +9433,7 @@
               "item": "createdeco:zinc_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:zinc_lantern"
             }
           }
         },
@@ -9463,13 +9494,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:lead_rod",
+              "tags": [
+                "c:rods/lead"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:lead_wire",
+              "tags": [
+                "c:wires/lead"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:lead_gear",
+              "tags": [
+                "c:gears/lead"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_lead_bucket"
@@ -9481,50 +9521,59 @@
               "recipe": "tconstruct:smeltery/casting/metal/lead/ingot_gold_cast"
             },
             "cut": {
-              "open": "#1826"
+              "item": "exile_core:cut_lead"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:lead_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:lead_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:lead_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:lead_grate"
             },
             "bars": {
               "item": "tfmg:lead_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:lead_chain"
             },
             "door": {
-              "open": "#1826"
+              "item": "exile_core:lead_door"
             },
             "trapdoor": {
-              "open": "#1826"
+              "item": "exile_core:lead_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:lead_lantern"
             }
           }
         },
         "silver": {
           "members": {
             "ore": {
-              "open": "#1826"
+              "item": "immersiveengineering:ore_silver",
+              "tags": [
+                "c:ores/silver"
+              ]
             },
             "deepslate_ore": {
-              "open": "#1826"
+              "item": "immersiveengineering:deepslate_ore_silver"
             },
             "raw": {
-              "open": "#1826"
+              "item": "immersiveengineering:raw_silver",
+              "tags": [
+                "c:raw_materials/silver"
+              ]
             },
             "raw_block": {
-              "open": "#1826"
+              "item": "immersiveengineering:raw_block_silver",
+              "tags": [
+                "c:storage_blocks/raw_silver"
+              ]
             },
             "crushed_ore": {
               "item": "create:crushed_raw_silver"
@@ -9560,13 +9609,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:silver_rod",
+              "tags": [
+                "c:rods/silver"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:silver_wire",
+              "tags": [
+                "c:wires/silver"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:silver_gear",
+              "tags": [
+                "c:gears/silver"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_silver_bucket"
@@ -9578,34 +9636,34 @@
               "recipe": "tconstruct:smeltery/casting/metal/silver/ingot_gold_cast"
             },
             "cut": {
-              "open": "#1826"
+              "item": "exile_core:cut_silver"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:silver_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:silver_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:silver_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:silver_grate"
             },
             "bars": {
-              "open": "#1826"
+              "item": "exile_core:silver_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:silver_chain"
             },
             "door": {
-              "open": "#1826"
+              "item": "exile_core:silver_door"
             },
             "trapdoor": {
-              "open": "#1826"
+              "item": "exile_core:silver_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:silver_lantern"
             }
           }
         },
@@ -9675,7 +9733,10 @@
               ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:gold_gear",
+              "tags": [
+                "c:gears/gold"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_gold_bucket"
@@ -9687,16 +9748,16 @@
               "recipe": "tconstruct:smeltery/casting/metal/gold/ingot_gold_cast"
             },
             "cut": {
-              "open": "#1826"
+              "item": "exile_core:cut_gold"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:gold_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:gold_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:gold_pillar"
             },
             "grate": {
               "item": "ars_nouveau:gold_grate"
@@ -9705,7 +9766,7 @@
               "item": "quark:gold_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:gold_chain"
             },
             "door": {
               "item": "supplementaries:gold_door"
@@ -9714,7 +9775,7 @@
               "item": "supplementaries:gold_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:gold_lantern"
             }
           }
         },
@@ -9787,7 +9848,10 @@
               ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:iron_gear",
+              "tags": [
+                "c:gears/iron"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_iron_bucket"
@@ -9802,16 +9866,16 @@
               "item": "immersive_weathering:cut_iron"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:iron_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:iron_tiles"
             },
             "pillar": {
               "item": "quark:iron_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:iron_grate"
             },
             "bars": {
               "item": "minecraft:iron_bars"
@@ -9848,7 +9912,10 @@
               "cut": "an alloy: made, not mined"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:bronze_dust",
+              "tags": [
+                "c:dusts/bronze"
+              ]
             },
             "nugget": {
               "item": "alloyed:bronze_nugget",
@@ -9875,13 +9942,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:bronze_rod",
+              "tags": [
+                "c:rods/bronze"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:bronze_wire",
+              "tags": [
+                "c:wires/bronze"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:bronze_gear",
+              "tags": [
+                "c:gears/bronze"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_bronze_bucket"
@@ -9896,31 +9972,31 @@
               "item": "alloyed:cut_bronze"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:bronze_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:bronze_tiles"
             },
             "pillar": {
               "item": "alloyed:bronze_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:bronze_grate"
             },
             "bars": {
-              "open": "#1826"
+              "item": "exile_core:bronze_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:bronze_chain"
             },
             "door": {
-              "open": "#1826"
+              "item": "exile_core:bronze_door"
             },
             "trapdoor": {
-              "open": "#1826"
+              "item": "exile_core:bronze_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:bronze_lantern"
             }
           }
         },
@@ -9942,7 +10018,10 @@
               "cut": "an alloy: made, not mined"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:brass_dust",
+              "tags": [
+                "c:dusts/brass"
+              ]
             },
             "nugget": {
               "item": "create:brass_nugget",
@@ -9975,7 +10054,10 @@
               ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:brass_wire",
+              "tags": [
+                "c:wires/brass"
+              ]
             },
             "gear": {
               "item": "gnkinetics:brass_gear"
@@ -9990,7 +10072,7 @@
               "recipe": "tconstruct:smeltery/casting/metal/brass/ingot_gold_cast"
             },
             "cut": {
-              "open": "#1826"
+              "item": "exile_core:cut_brass"
             },
             "bricks": {
               "item": "create_things_and_misc:brass_bricks"
@@ -9999,16 +10081,16 @@
               "item": "create_things_and_misc:brass_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:brass_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:brass_grate"
             },
             "bars": {
               "item": "create:brass_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:brass_chain"
             },
             "door": {
               "item": "create:brass_door"
@@ -10017,7 +10099,7 @@
               "item": "createdeco:brass_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:brass_lantern"
             }
           }
         },
@@ -10039,7 +10121,10 @@
               "cut": "an alloy: made, not mined"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:steel_dust",
+              "tags": [
+                "c:dusts/steel"
+              ]
             },
             "nugget": {
               "item": "alloyed:steel_nugget",
@@ -10066,7 +10151,10 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:steel_rod",
+              "tags": [
+                "c:rods/steel"
+              ]
             },
             "wire": {
               "item": "immersiveengineering:wire_steel",
@@ -10075,7 +10163,10 @@
               ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:steel_gear",
+              "tags": [
+                "c:gears/steel"
+              ]
             },
             "molten": {
               "item": "tconstruct:molten_steel_bucket"
@@ -10087,25 +10178,25 @@
               "recipe": "tconstruct:smeltery/casting/metal/steel/ingot_gold_cast"
             },
             "cut": {
-              "open": "#1826"
+              "item": "exile_core:cut_steel"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:steel_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:steel_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:steel_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:steel_grate"
             },
             "bars": {
               "item": "alloyed:steel_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:steel_chain"
             },
             "door": {
               "item": "alloyed:steel_door"
@@ -10114,7 +10205,7 @@
               "item": "alloyed:steel_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:steel_lantern"
             }
           }
         },
@@ -10136,7 +10227,10 @@
               "cut": "an alloy: made, not mined"
             },
             "dust": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_dust",
+              "tags": [
+                "c:dusts/cast_iron"
+              ]
             },
             "nugget": {
               "item": "tfmg:cast_iron_nugget",
@@ -10163,13 +10257,22 @@
               ]
             },
             "rod": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_rod",
+              "tags": [
+                "c:rods/cast_iron"
+              ]
             },
             "wire": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_wire",
+              "tags": [
+                "c:wires/cast_iron"
+              ]
             },
             "gear": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_gear",
+              "tags": [
+                "c:gears/cast_iron"
+              ]
             },
             "molten": {
               "item": "createbigcannons:molten_cast_iron_bucket"
@@ -10181,34 +10284,34 @@
               "recipe": "tconstruct:smeltery/casting/metal/pig_iron/ingot_gold_cast"
             },
             "cut": {
-              "open": "#1826"
+              "item": "exile_core:cut_cast_iron"
             },
             "bricks": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_bricks"
             },
             "tiles": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_tiles"
             },
             "pillar": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_pillar"
             },
             "grate": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_grate"
             },
             "bars": {
               "item": "tfmg:cast_iron_bars"
             },
             "chain": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_chain"
             },
             "door": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_door"
             },
             "trapdoor": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_trapdoor"
             },
             "lantern": {
-              "open": "#1826"
+              "item": "exile_core:cast_iron_lantern"
             }
           }
         }
@@ -12535,7 +12638,8 @@
               "note": "#1831 (agent default, by Ian's rule for wands): any Golem Magicka construct casting from a holy book or scroll (Act 5, mana from its parts)"
             },
             "sentry": {
-              "open": "#3398"
+              "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/spellcraft/deck/Sentries.java",
+              "note": "#3398 (by #1831's rule): any sentry (Ars' spell turret) whose deck holds holy cards, laid as Iron's scrolls; no new block"
             },
             "pages": {
               "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/IronsCards.java",
@@ -12558,7 +12662,8 @@
               "note": "#1831 (agent default, by Ian's rule for wands): any Golem Magicka construct casting from a blood book or scroll (Act 5, mana from its parts)"
             },
             "sentry": {
-              "open": "#3398"
+              "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/spellcraft/deck/Sentries.java",
+              "note": "#3398 (by #1831's rule): any sentry (Ars' spell turret) whose deck holds blood cards, laid as Iron's scrolls; no new block"
             },
             "pages": {
               "source": "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/IronsCards.java",

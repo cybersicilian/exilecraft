@@ -213,13 +213,7 @@ public final class OddJobsWaveSevenPerks {
             }
         }
 
-        // Highway Robbery: Toll Collector — crouch-use sign by a road to set a toll post
-        if (p.isSecondaryUseActive() && state.is(BlockTags.ALL_SIGNS) && ExileSkills.has(p, TOLL_COLLECTOR)) {
-            p.addEffect(new MobEffectInstance(MobEffects.LUCK, 600, 0));
-            Cue.done(level, pos);
-            ExileXp.awardFirst(p, Skill.named("highway_robbery"), 5.0, "toll_collector:" + pos.asLong());
-            return;
-        }
+        // Toll Collector: the real behaviour lives with the law now (#1501).
 
         // Hosting: Next-Day Stew & Dinner Party at a table/campfire/door
         if (p.isSecondaryUseActive() && (state.is(Blocks.CAMPFIRE) || state.is(BlockTags.WOODEN_DOORS) || state.is(Blocks.CRAFTING_TABLE))) {
@@ -332,7 +326,7 @@ public final class OddJobsWaveSevenPerks {
         ServerLevel level = p.serverLevel();
         ItemStack held = p.getMainHandItem();
 
-        // Forgery: Aged Ink, Copyist, Trade Writ, Pin It on Them, Masterwork
+        // Forgery: Copyist
         if (p.isSecondaryUseActive() && (held.is(Items.PAPER) || held.is(Items.FILLED_MAP) || held.is(Items.WRITTEN_BOOK))) {
             boolean any = false;
             if (ExileSkills.has(p, COPYIST) && (held.is(Items.FILLED_MAP) || held.is(Items.WRITTEN_BOOK))) {
@@ -341,18 +335,8 @@ public final class OddJobsWaveSevenPerks {
                 ExileXp.awardFirst(p, Skill.named("forgery"), 4.0, "copyist");
                 any = true;
             }
-            if (ExileSkills.has(p, AGED_INK) || ExileSkills.has(p, TRADE_WRIT)
-                    || ExileSkills.has(p, PIN_IT_ON_THEM) || ExileSkills.has(p, MASTERWORK)) {
-                forgePaper(held, ExileSkills.has(p, MASTERWORK), ExileSkills.has(p, TRADE_WRIT));
-                if (ExileSkills.has(p, AGED_INK)) ExileXp.awardFirst(p, Skill.named("forgery"), 4.0, "aged_ink");
-                if (ExileSkills.has(p, TRADE_WRIT)) ExileXp.awardFirst(p, Skill.named("forgery"), 5.0, "trade_writ");
-                if (ExileSkills.has(p, PIN_IT_ON_THEM)) {
-                    p.removeEffect(MobEffects.BAD_OMEN);
-                    ExileXp.awardFirst(p, Skill.named("forgery"), 6.0, "pin_it_on_them");
-                }
-                if (ExileSkills.has(p, MASTERWORK)) ExileXp.awardFirst(p, Skill.named("forgery"), 7.0, "masterwork");
-                any = true;
-            }
+            // Aged Ink, Trade Writ, Pin It on Them and Masterwork are read where a paper is forged and shown
+            // (Commons' law/Forgery, #1501): they do nothing to a bare sheet waved in the air.
             if (any) {
                 level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
                 Cue.done(level, p.blockPosition());
@@ -360,25 +344,7 @@ public final class OddJobsWaveSevenPerks {
             }
         }
 
-        // Highway Robbery: Spook the Horses & Legend of the Road (bow/shot or mask intimidate)
-        if (p.isSecondaryUseActive() && ExileSkills.has(p, SPOOK_THE_HORSES)) {
-            boolean spooked = false;
-            for (AbstractHorse mount : level.getEntitiesOfClass(AbstractHorse.class, p.getBoundingBox().inflate(18.0), LivingEntity::isAlive)) {
-                Vec3 away = mount.position().subtract(p.position()).normalize().scale(0.8);
-                mount.push(away.x, 0.25, away.z);
-                spooked = true;
-            }
-            if (spooked) {
-                Cue.done(level, p.blockPosition());
-                ExileXp.awardFirst(p, Skill.named("highway_robbery"), 5.0, "spook_the_horses");
-            }
-        }
-        if (p.isSecondaryUseActive() && ExileSkills.has(p, LEGEND_OF_THE_ROAD)) {
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(12.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0));
-            }
-            ExileXp.awardFirst(p, Skill.named("highway_robbery"), 7.0, "legend_of_the_road");
-        }
+        // Legend Of The Road: the real behaviour lives with the law now (#1501).
 
         // Hitchhiking: Backseat & Are We There Yet while riding
         if (p.isPassenger()) {
@@ -425,10 +391,7 @@ public final class OddJobsWaveSevenPerks {
         // Highway Robbery: Over the Hedge — stepping into leaves/brush off-road drops pursuit
         BlockState feet = level.getBlockState(p.blockPosition());
         BlockState below = level.getBlockState(p.blockPosition().below());
-        if (ExileSkills.has(p, OVER_THE_HEDGE) && (feet.is(BlockTags.LEAVES) || below.is(Blocks.GRASS_BLOCK))) {
-            event.setCanceled(true);
-            ExileXp.awardFirst(p, Skill.named("highway_robbery"), 5.0, "over_the_hedge");
-        }
+        // Over The Hedge: the real behaviour lives with the law now (#1501).
     }
 
     private static void onTick(PlayerTickEvent.Post event) {
@@ -454,12 +417,7 @@ public final class OddJobsWaveSevenPerks {
             }
         }
 
-        // Highway Robbery: Lie in Wait — crouched by a road highlights approaching traders/caravans
-        if (p.isCrouching() && ExileSkills.has(p, LIE_IN_WAIT)) {
-            for (AbstractVillager v : level.getEntitiesOfClass(AbstractVillager.class, p.getBoundingBox().inflate(64.0), LivingEntity::isAlive)) {
-                v.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false));
-            }
-        }
+        // Lie In Wait: the real behaviour lives with the law now (#1501).
 
         // Hitchhiking: Lookout (from passenger seat highlight hostiles ahead) & Roof Rider (steady atop moving vehicle)
         if (p.isPassenger() && ExileSkills.has(p, LOOKOUT)) {

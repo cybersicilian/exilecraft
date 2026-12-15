@@ -19,7 +19,7 @@ final class PlannedWater {
     private static final long PLANNED = 0x4000_0000L << 32;
     private static final long LAKE = 1L << 31;
     /** How near a column must be to a stream's water to count as at it, so a quick crossing isn't missed. */
-    private static final int MARGIN = 3;
+    static final int MARGIN = 3;
 
     private final long seed;
     private final Cells cells;

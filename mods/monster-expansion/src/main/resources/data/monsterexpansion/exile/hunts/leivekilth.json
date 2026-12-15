@@ -1,0 +1,9 @@
+{
+  "species": "monsterexpansion:leivekilth",
+  "act": 5,
+  "biomes": "#monsterexpansion:leivekilth_biomes",
+  "rings": [
+    "hardlands",
+    "outlands"
+  ]
+}

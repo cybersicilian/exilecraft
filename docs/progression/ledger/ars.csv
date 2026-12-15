@@ -329,7 +329,7 @@ ars_nouveau,mob:ars_nouveau:wilden_stalker,Wilden Stalker,mob,3,Wilden dens (Act
 ars_nouveau,ars_nouveau:wilden_wing,Wilden Wing,item,3,Wilden Stalkers in wilden dens,,,,keep,none,,
 ars_nouveau,mob:ars_nouveau:wilden_guardian,Wilden Defender,mob,3,Wilden dens (Act 3),,,,keep,none,,Drops wilden_spike
 ars_nouveau,ars_nouveau:wilden_spike,Wilden Spike,item,3,Wilden Defenders in wilden dens,,,,keep,none,,
-ars_nouveau,mob:ars_nouveau:wilden_boss,Wilden Chimera,boss,5,"Ritual of wilden summon with a spike, horn and wing (Act 5 brazier)",,,,loot,datapack,,"Loot: 6-10 gold coins, half the time a music disc. Bosses family: a core, trophy or Tinkers material"
+ars_nouveau,mob:ars_nouveau:wilden_boss,Wilden Chimera,boss,5,"Ritual of wilden summon with a spike, horn and wing (Act 5 brazier)",,,,loot,datapack,,"Loot: 6-10 sapphire beads, half the time a music disc. Bosses family: a core, trophy or Tinkers material"
 ars_nouveau,ars_nouveau:wilden_tribute,Wilden Tribute,item,5,The Wilden Chimera,,,,keep,none,,In the archmage book
 ars_nouveau,structure:ars_nouveau:guardian_wilden_den,Wilden den (guardian),structure,3,Overworld (structure set wilden_den_set),,,,keep,none,,World generation places it in Act 3 land (#106)
 ars_nouveau,structure:ars_nouveau:hunter_wilden_den,Wilden den (hunter),structure,3,Overworld (structure set wilden_den_set),,,,keep,none,,World generation places it in Act 3 land (#106)

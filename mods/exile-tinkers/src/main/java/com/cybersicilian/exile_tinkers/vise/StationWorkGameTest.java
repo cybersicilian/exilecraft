@@ -78,9 +78,26 @@ public final class StationWorkGameTest {
         ItemStack book = new ItemStack(Items.WRITABLE_BOOK);
         book.set(DataComponents.WRITABLE_BOOK_CONTENT,
                 new WritableBookContent(List.of(Filterable.passThrough("Gutbuster"))));
+        // Rerun pass 4 (2026-12-14): the book lay and the strike worked, yet the pickaxe had no name. Engraving is the
+        // last fitter registered, so a fitter before it took the book: the message names which, and what it left.
+        String taker = Vise.fitters(vise.clamped()).stream().filter(f -> f.fits(vise.clamped(), book))
+                .map(f -> f.getClass().getSimpleName()).toList()
+                + ", station recipes " + StationWork.takers(vise.clamped(), book)
+                + ", the page reads " + Engraving.name(book);
         helper.assertTrue(vise.lay(smith, book), "a book and quill lays on the pickaxe");
         helper.assertTrue(vise.strike(smith), "the hammer engraves the name");
-        helper.assertTrue(vise.clamped().getHoverName().getString().equals("Gutbuster"), "the pickaxe is named");
+        // The takers come first: the results file keeps about 250 letters of a message, and pass 5's ended inside the
+        // modifier list, before them. Read with Tinkers' own Writable in mind (a book and quill at the station gives a
+        // tool one more upgrade slot): if "tconstruct:writable" is among the modifiers and a station recipe is named
+        // here, the station's work took the book before Engraving, which is a design call and not a test fault.
+        helper.assertTrue(vise.clamped().getHoverName().getString().equals("Gutbuster"), "the pickaxe is named (fitters"
+                + " that take the book, first one works: " + taker + "; Writable on it "
+                + (ToolStack.isInitialized(vise.clamped()) ? ToolStack.from(vise.clamped()).getModifierLevel(
+                        new ModifierId(ResourceLocation.fromNamespaceAndPath("tconstruct", "writable"))) : -1)
+                + "; it reads '" + vise.clamped().getHoverName().getString() + "', its custom name "
+                + vise.clamped().get(DataComponents.CUSTOM_NAME) + ", in the jaws " + vise.clamped() + " with modifiers "
+                + (ToolStack.isInitialized(vise.clamped()) ? ToolStack.from(vise.clamped()).getModifiers().getModifiers() : "none")
+                + ")");
         helper.assertTrue(smith.getInventory().contains(new ItemStack(Items.WRITABLE_BOOK)), "the book comes back");
         helper.succeed();
     }

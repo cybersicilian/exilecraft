@@ -10,14 +10,28 @@
         {
           "type": "minecraft:item",
           "name": "exile_frontier:bellwood_billet",
-          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ]
     },
     {
       "name": "beard",
       "rolls": 1,
-      "conditions": [{"condition": "minecraft:random_chance", "chance": 0.25}],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -26,8 +40,69 @@
       ]
     },
     {
+      "name": "dissonant_first",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/kaplan/dissonant"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:smoulder\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dissonant_repeat",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "exile_frontier:dissonant"
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "exile_frontier:first_kill",
+            "flag": "boss/kaplan/dissonant"
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.2
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:modifier_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{modifier:\"exile_tinkers:smoulder\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "gems",
-      "rolls": {"type": "minecraft:uniform", "min": 1, "max": 2},
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
       "entries": [
         {
           "type": "minecraft:loot_table",
@@ -42,7 +117,16 @@
         {
           "type": "minecraft:item",
           "name": "exile_commons:diamond_bead",
-          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 8
+              }
+            }
+          ]
         }
       ]
     }

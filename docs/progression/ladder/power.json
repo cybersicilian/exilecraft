@@ -186,14 +186,16 @@
       "verb": "Draw power from stars: the star radar finds a star, the Stellar Cannon breaks it, and star generators and nebula condensers turn star matter into power.",
       "materials": [
         "starlight crystal",
-        "pulsing crystal"
+        "pulsing crystal",
+        "iridium",
+        "helium"
       ],
       "gate": "Second Starfall (Act 9); Engineering 65",
       "by": [
         "celestech:stellar"
       ],
       "status": "built",
-      "notes": "Starlight crystals are stardust's richest source for the condenser and a pulsing crystal seeds the Cepheid variable's nebula core; both are space finds, never made. Helium and iridium (CelesTech) still have no role row of their own (C9).",
+      "notes": "Starlight crystals are stardust's richest source for the condenser and a pulsing crystal seeds the Cepheid variable's nebula core; both are space finds, never made. Iridium alloy contains the star matter and helium is what the condenser packs into star cores; each has its own role row since #3511 (iridium is also a Tinkers material, Containment).",
       "also": [
         {
           "verb": "Ignite and hold a plasma: the fusion reactor's laser port takes an Enderic Laser's charge to light it, and lit it burns tritium that a daylight breeder breeds from lithium while the local sun is up, so the place's latitude and season set the fuel rate.",
@@ -216,12 +218,12 @@
       "materials": [
         "pyrrhium"
       ],
-      "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Glassmelt",
+      "gate": "A stabilized rift to the Glassmelt (exile_frontier:rift_stabilizer); Pyrrhium is mined there",
       "by": [
         "exile_frontier:reach_gates"
       ],
       "status": "built",
-      "notes": "Each Reach gate is a mega multiblock that proves one power line (#461 to #464); Pyrrhium coils and Glassmelt Pyrrhium ore landed (#448, #3297)."
+      "notes": "Each Reach is entered through a rift the Rift Stabilizer holds open, and its one rule for how a base works proves a power line (the redraft, #2286); the mega-multiblock gates were dropped (#461 to #463 closed unbuilt). Pyrrhium coils and Glassmelt Pyrrhium ore landed (#448, #3297)."
     }
   }
 }

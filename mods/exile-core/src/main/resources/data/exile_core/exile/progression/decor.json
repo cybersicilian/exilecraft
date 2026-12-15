@@ -59557,35 +59557,23 @@
     },
     {
       "id": "createdeco:cracked_red_brick_slab",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:cracked_red_brick_stairs",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:cracked_red_brick_wall",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:cracked_red_bricks",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:cracked_scarlet_brick_slab",
@@ -60724,35 +60712,23 @@
     },
     {
       "id": "createdeco:mossy_red_brick_slab",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:mossy_red_brick_stairs",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:mossy_red_brick_wall",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:mossy_red_bricks",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:mossy_scarlet_brick_slab",
@@ -100742,10 +100718,7 @@
     {
       "id": "dustydecorations:burlap",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "dustydecorations:burlap_awning",
@@ -100763,10 +100736,10 @@
     {
       "id": "dustydecorations:burlap_carpet",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
+      "change": "recipe",
+      "skill": "construction",
       "level": 1,
-      "station": "exile:loom"
+      "station": "chipped:loom_table"
     },
     {
       "id": "dustydecorations:burlap_sack",
@@ -103291,6 +103264,11 @@
     },
     {
       "id": "exile_core:find_sack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:find_spread",
       "act": 0,
       "change": "keep"
     },

@@ -1,0 +1,16 @@
+{
+  "_comment": "Wayworks camps, about one per 350 blocks.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:wayworks_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 348800103,
+    "globe": "minecraft:overworld"
+  }
+}

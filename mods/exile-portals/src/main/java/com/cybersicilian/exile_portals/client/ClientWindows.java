@@ -46,6 +46,14 @@ public final class ClientWindows {
         }
     }
 
+    /** A far section's light, sent again after a block change: the section and the ones it touches are remeshed. */
+    public static void light(Payloads.Light l) {
+        ClientWindow w = WINDOWS.get(l.id());
+        if (w == null) return;
+        w.box.light(l);
+        w.mesh.markSection(l.x(), l.y(), l.z());
+    }
+
     public static void close(UUID id) {
         ClientWindow w = WINDOWS.remove(id);
         if (w != null) w.close();

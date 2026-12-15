@@ -16,6 +16,8 @@ public class MonsterPreDamageEvent extends Event {
    private final DamageTypes.ElementType elementType;
    private float rawAmount;
    private float elementalDamage;
+   /** What the struck parts take toward breaking, over what the body takes (added for the pack, #3459). */
+   private float partScale = 1.0F;
 
    public MonsterPreDamageEvent(
       AbstractLargeMonster monster,
@@ -75,5 +77,14 @@ public class MonsterPreDamageEvent extends Event {
 
    public void setElementalDamage(float elementalDamage) {
       this.elementalDamage = elementalDamage;
+   }
+
+   /** How much harder the blow strikes the parts it lands on than the body: 1 unless a listener raises it. */
+   public float getPartScale() {
+      return this.partScale;
+   }
+
+   public void setPartScale(float partScale) {
+      this.partScale = Math.max(0.0F, partScale);
    }
 }

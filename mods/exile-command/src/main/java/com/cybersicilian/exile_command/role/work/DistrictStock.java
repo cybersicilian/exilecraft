@@ -51,10 +51,20 @@ final class DistrictStock {
         return best < 0 ? ItemStack.EMPTY : h.extractItem(best, 1, false);
     }
 
-    /** Puts what was worked into the out crate, else leaves it lying at {@code spot} for the haulers. */
+    /**
+     * Puts what was worked into the out crate, else leaves it lying at {@code spot} for the haulers. A Work Crate takes
+     * it as a station's worker fills one ({@code CoreWork.fill}): through its block capability a crate refuses
+     * everything unless it stands against a station and is chalked "in", so a field's or a pit's out crate, which
+     * stands by no station, took nothing and the whole harvest lay loose.
+     */
     static void output(ServerLevel level, Optional<BlockPos> out, BlockPos spot, ItemStack stack) {
-        IItemHandler h = out.map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
-        ItemStack rest = h == null ? stack : ItemHandlerHelper.insertItemStacked(h, stack, false);
+        ItemStack rest = stack;
+        if (out.isPresent() && CoreWork.isOutCrate(level, out.get())) {
+            rest = CoreWork.fill(level, out.get(), stack);
+        } else if (out.isPresent()) {
+            IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, out.get(), null);
+            if (h != null) rest = ItemHandlerHelper.insertItemStacked(h, stack, false);
+        }
         if (!rest.isEmpty()) level.addFreshEntity(new ItemEntity(level, spot.getX() + 0.5, spot.getY() + 0.5, spot.getZ() + 0.5, rest));
     }
 

@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "B": {
-      "item": "minecraft:gunpowder"
+      "item": "minecraft:fire_charge"
     },
     "I": {
       "tag": "c:ingots/iron"
@@ -20,5 +20,6 @@
   "result": {
     "count": 1,
     "id": "irons_artifice:incendiary_tip_modifier"
-  }
+  },
+  "_comment": "#2231: a fire charge at the base; gunpowder there stays Exile Tinkers' Desperado gun perk."
 }

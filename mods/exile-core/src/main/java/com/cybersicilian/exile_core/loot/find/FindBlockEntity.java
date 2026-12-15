@@ -35,7 +35,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * What a find holds, kept per player as Lootr keeps a chest (and as Frontier's looted corpse does): each player who
  * searches it rolls its loot table once for themself, on top of any fixed items its structure gave it, and what one
- * takes the others never lose. The shares are saved with the block, by UUID.
+ * takes the others never lose. The shares are saved with the block, by UUID. A spread's share is rolled the same
+ * way and lies in the open instead ({@link #laid}).
  *
  * <p>It is a {@link RandomizableContainer} only so that structure templates and builders hand it a loot table the way
  * they hand one to a chest ({@code LootTable}, {@code LootTableSeed}, {@code RandomizableContainer.setBlockEntityLootTable}).
@@ -51,6 +52,15 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
     /** Items the structure put in it by hand (a template's {@code Items}): every player's share starts with them. */
     private final NonNullList<ItemStack> fixed = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private final Map<UUID, NonNullList<ItemStack>> shares = new HashMap<>();
+    /**
+     * A spread (#3324): which slots of their own roll each player has taken, a bit a slot. The roll itself is the
+     * player's share in {@link #shares}, as a crate's is (Ian, 2026-12-13: spread finds roll per player).
+     */
+    private final Map<UUID, Integer> taken = new HashMap<>();
+    /** A spread emptied for good ({@link #clearContent}): nobody rolls it again. */
+    private boolean bare;
+    /** A spread, on the client: what this player has yet to take, by slot (empty where taken). */
+    private List<ItemStack> shown = List.of();
 
     public FindBlockEntity(BlockPos pos, BlockState state) {
         super(Finds.ENTITY.get(), pos, state);
@@ -72,6 +82,76 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
         return lootTable != null || fixed.stream().anyMatch(s -> !s.isEmpty());
     }
 
+    // ---- A spread: loot laid out in the open, rolled and taken per player (#3324) ----
+
+    /** Whether this find is a spread: things lying on a table top, not a box to open. */
+    public boolean spread() {
+        return getBlockState().getBlock() instanceof FindBlock f && f.look() == FindBlock.Look.SPREAD;
+    }
+
+    /** On the client: what this player has yet to take from a spread, by slot. */
+    public List<ItemStack> shown() {
+        return shown;
+    }
+
+    /**
+     * What lies on a spread for this player: the fixed items and the player's own roll of its table (their luck and
+     * their loot modifiers count, as at a crate), packed to the front. Rolled the first time their client is shown
+     * the spread, and kept with the block as their share. Before the world is loaded (worldgen) it is nothing and
+     * stays unrolled.
+     */
+    NonNullList<ItemStack> laid(ServerPlayer player) {
+        NonNullList<ItemStack> mine = shares.get(player.getUUID());
+        if (mine != null) return mine;
+        if (bare || (lootTable != null && !(level instanceof ServerLevel))) return NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+        NonNullList<ItemStack> rolled = roll(player), packed = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+        int n = 0;
+        for (ItemStack s : rolled) {
+            if (!s.isEmpty()) packed.set(n++, s);
+        }
+        shares.put(player.getUUID(), packed);
+        setChanged();
+        return packed;
+    }
+
+    /** Whether slot {@code slot} of this player's roll of a spread still holds its thing. */
+    boolean left(ServerPlayer player, int slot) {
+        return !laid(player).get(slot).isEmpty() && (taken.getOrDefault(player.getUUID(), 0) >> slot & 1) == 0;
+    }
+
+    /** Takes the thing lying nearest (x, z) of the block for this player; empty when nothing of theirs is left. */
+    ItemStack takeNearest(ServerPlayer player, double x, double z) {
+        int slot = Spread.nearest(worldPosition, SLOTS, i -> left(player, i), x, z);
+        return slot < 0 ? ItemStack.EMPTY : take(player, slot);
+    }
+
+    /** Takes slot {@code slot} of a spread for this player and tells their client; the first thing taken is a rummage. */
+    ItemStack take(ServerPlayer player, int slot) {
+        UUID id = player.getUUID();
+        if (!left(player, slot)) return ItemStack.EMPTY;
+        if (!taken.containsKey(id) && lootTable != null) {
+            com.cybersicilian.exile_core.event.NicheMods.rummaged(player);
+        }
+        taken.merge(id, 1 << slot, (a, b) -> a | b);
+        setChanged();
+        show(player);
+        return laid(player).get(slot).copy();
+    }
+
+    /** Sends this player their own view of a spread: what of their own roll they have yet to take. Never broadcast. */
+    public void show(ServerPlayer player) {
+        if (player instanceof net.neoforged.neoforge.common.util.FakePlayer || player.connection == null) return;
+        NonNullList<ItemStack> mine = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+        for (int i = 0; i < SLOTS; i++) {
+            if (left(player, i)) mine.set(i, laid(player).get(i));
+        }
+        player.connection.send(net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this, (be, registries) -> {
+            CompoundTag view = new CompoundTag();
+            view.put("Shown", ContainerHelper.saveAllItems(new CompoundTag(), mine, true, registries));
+            return view;
+        }));
+    }
+
     /** Opens this player's share, take-only. */
     void open(ServerPlayer player, Component title) {
         SimpleContainer share = shareOf(player);
@@ -80,6 +160,15 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
 
     /** Everything left in this player's share, taken out of it (the find is coming apart). */
     List<ItemStack> takeAll(ServerPlayer player) {
+        if (spread()) {
+            List<ItemStack> out = new ArrayList<>();
+            for (int i = 0; i < SLOTS; i++) {
+                if (left(player, i)) out.add(laid(player).get(i).copy());
+            }
+            taken.put(player.getUUID(), -1);
+            setChanged();
+            return out;
+        }
         NonNullList<ItemStack> items = shares.computeIfAbsent(player.getUUID(), id -> roll(player));
         List<ItemStack> out = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
@@ -92,7 +181,7 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
 
     /** Whether this player has yet to search it (Nose for It rustles from such a find, skills.SensePerks). */
     public boolean unsearchedBy(UUID player) {
-        return holdsAnything() && !shares.containsKey(player);
+        return holdsAnything() && !spread() && !shares.containsKey(player);   // a spread is in plain sight
     }
 
     /**
@@ -132,6 +221,7 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
         return view;
     }
 
+    /** One roll of the table on top of the fixed items, for {@code player}. */
     private NonNullList<ItemStack> roll(ServerPlayer player) {
         NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
         for (int i = 0; i < SLOTS; i++) {
@@ -145,13 +235,11 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
         if (table == LootTable.EMPTY) { // one bad entry fails the whole file, and the find would hold nothing
             ExileCore.LOGGER.error("The find at {} rolls {}, which did not load", worldPosition, lootTable.location());
         }
-        LootParams params = new LootParams.Builder(server)
-                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
-                .withParameter(LootContextParams.THIS_ENTITY, player)
-                .withLuck(player.getLuck())
-                .create(LootContextParamSets.CHEST);
-        long seed = (lootTableSeed != 0 ? lootTableSeed : worldPosition.asLong() * 31)
-                ^ player.getUUID().getLeastSignificantBits() ^ player.getUUID().getMostSignificantBits();
+        LootParams.Builder with = new LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition));
+        long seed = lootTableSeed != 0 ? lootTableSeed : worldPosition.asLong() * 31;
+        with.withParameter(LootContextParams.THIS_ENTITY, player).withLuck(player.getLuck());
+        seed ^= player.getUUID().getLeastSignificantBits() ^ player.getUUID().getMostSignificantBits();
+        LootParams params = with.create(LootContextParamSets.CHEST);
         SimpleContainer into = new SimpleContainer(SLOTS); // fill() spreads the roll over the empty slots, as a chest's
         for (int i = 0; i < SLOTS; i++) {
             into.setItem(i, items.get(i));
@@ -233,6 +321,13 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
         for (int i = 0; i < SLOTS; i++) {
             fixed.set(i, ItemStack.EMPTY);
         }
+        if (spread()) {
+            bare = true;   // nothing lies here any more, for anyone: it never rolls again
+            taken.clear();
+            if (level instanceof ServerLevel server) {
+                for (ServerPlayer p : server.getChunkSource().chunkMap.getPlayers(new net.minecraft.world.level.ChunkPos(worldPosition), false)) show(p);
+            }
+        }
         setChanged();
     }
 
@@ -253,11 +348,33 @@ public class FindBlockEntity extends BlockEntity implements RandomizableContaine
             list.add(share);
         });
         tag.put("Shares", list);
+        if (bare) tag.putBoolean("Bare", true);
+        if (!taken.isEmpty()) {
+            ListTag took = new ListTag();
+            taken.forEach((id, mask) -> {
+                CompoundTag t = new CompoundTag();
+                t.putUUID("Player", id);
+                t.putInt("Slots", mask);
+                took.add(t);
+            });
+            tag.put("Taken", took);
+        }
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (tag.contains("Shown", Tag.TAG_COMPOUND)) {   // the client's view of a spread (show): nothing else comes with it
+            NonNullList<ItemStack> mine = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+            ContainerHelper.loadAllItems(tag.getCompound("Shown"), mine, registries);
+            shown = mine;
+            return;
+        }
+        bare = tag.getBoolean("Bare");
+        taken.clear();
+        for (Tag t : tag.getList("Taken", Tag.TAG_COMPOUND)) {
+            taken.put(((CompoundTag) t).getUUID("Player"), ((CompoundTag) t).getInt("Slots"));
+        }
         lootTable = null;
         lootTableSeed = 0;
         tryLoadLootTable(tag);

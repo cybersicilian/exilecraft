@@ -1,0 +1,10 @@
+{
+  "condition": {
+    "type": "neoforge:mod_loaded",
+    "modid": "celestech"
+  },
+  "craftable": false,
+  "hidden": false,
+  "sortOrder": 34,
+  "tier": 4
+}

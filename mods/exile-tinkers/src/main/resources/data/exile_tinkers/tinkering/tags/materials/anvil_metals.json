@@ -87,6 +87,38 @@
     {
       "id": "exile_tinkers:chiavellite",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:drawsteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:wakesteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:nickel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:energite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:sky_steel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:prometheum",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:titanium",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:iridium",
+      "required": false
     }
   ]
 }

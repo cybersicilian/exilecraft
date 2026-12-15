@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:knocker_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:pitfiller",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "exile_frontier:flitterfang",
+      "weight": 10,
+      "minCount": 5,
+      "maxCount": 6
+    }
+  ]
+}

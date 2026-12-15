@@ -20,7 +20,7 @@ The last 20% is Ian's build and play check.
 | --- | --- | --- |
 | 1 | Every storied site is planned as a delve from the history, laid out by seed, rules tested (`StoryDelvesTest`, `StoryLayoutTest`, `StoryHallsTest`, `StoryRisingTest`) | Done in code (f9d4f92b and after); tests run with Ian's build |
 | 2 | Interiors stand in `exile_legends:delves`, built on first entry, with grave goods and the hoard (#2329) | Done in code; play check with #3155 |
-| 3 | The way in at the site is an Exile Portals window (look in, walk in, walk back out), the hatch kept as the fallback | Done in code 2026-12-11 (`DelveWindows`, #2344); first look with Ian's build; the shell template above ground stays open on #2344 |
+| 3 | The way in at the site is an Exile Portals window (look in, walk in, walk back out), the hatch kept as the fallback | Done in code 2026-12-11 (`DelveWindows`, #2344); first look with Ian's build; a code-built shell stands round the arch since 2026-12-13 (`DelveShells`); authored templates are art, #3484 |
 | 4 | A beastless delve is held by its own dead: the rising, Grave Keys and the strongbox (trial chambers folded in) | Written (#3155, #2346); build and run `DelveRisingGameTest`, Ian's build, #3155 / #2346 |
 | 5 | A place that falls in play becomes its delve in place | Not built, #2328 (Claude lane, large) |
 | 6 | The puzzle gate before the hoard | Ian's call, #3158 (is a gate wanted, or are traps, the lord and the way back enough?) |
@@ -35,4 +35,4 @@ The last 20% is Ian's build and play check.
 - **Ian's build:** #3155, #2346, #1060 (and the delve window's first look, #2344).
 - **Art (after Dec 15):** #3281 (gem crab, pest and power leech textures; the stalker's own model, it borrows the zombie frame with a dark placeholder skin).
 - **Antigravity:** #3240, #3241, #3242, #2391.
-- **Claude lane, next:** #2328 (live falls), glowbulbs beside overworld breaches (#3359), #2344's shell template, #1577's other gates.
+- **Claude lane, next:** #2328 (live falls), glowbulbs beside overworld breaches (#3359), #1577's other gates.

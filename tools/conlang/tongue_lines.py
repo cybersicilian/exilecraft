@@ -68,16 +68,20 @@ def spoken(tid: str, t: dict, all_barks: list[dict]) -> list[str]:
     return keys
 
 
-NAMES: set[str] = set()   # words written with a capital inside a sentence somewhere in the lang files: names
+# Words written with a capital inside a sentence somewhere in the lang files, and never in small letters: names. A
+# word the lang files also write small ("Dancing Blades" the perk, "blades" the things) is a plain word that some
+# title capitalises, so a line that opens with it ("Blades, wake!") says the word, not a name (#3457).
+NAMES: set[str] = set()
 OPENER = re.compile(r"(^|[.!?…]\s+)([A-Z][a-z]+)")
 
 
 def names(en: dict[str, str]) -> set[str]:
-    out = set()
+    out, small = set(), set()
     for v in en.values():
         for m in re.finditer(r"(?<=[a-z,;] )([A-Z][a-z]+)", v):
             out.add(m.group(1))
-    return out
+        small.update(re.findall(r"\b[a-z]+\b", v))
+    return {n for n in out if n.lower() not in small}
 
 
 def protect(text: str) -> tuple[str, list[str]]:

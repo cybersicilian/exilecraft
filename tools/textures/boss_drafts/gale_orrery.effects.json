@@ -108,6 +108,34 @@
    {"t": [0.3, 3.0], "every": 0.4, "particle": "exile_frontier:gale_orrery/filings", "from": "sails", "count": 1, "spread": 0.2, "speed": 0.05},
    {"t": [0.5, 3.0], "every": 0.5, "particle": "exile_frontier:gale_orrery/static", "bone": "storm", "count": 1, "spread": 0.4, "speed": 0.04, "ring": 0.95, "note": "it sputters"},
    {"t": 3.1, "sound": "minecraft:entity.breeze.whirl", "volume": 2.0, "pitch": 0.7, "note": "and gathers itself"}
+  ],
+  "finisher_mark": [
+   {"t": 0.0, "sound": "minecraft:entity.breeze.inhale", "volume": 2.5, "pitch": 0.6, "note": "the vane snaps round, the sails spread"},
+   {"t": [0.15, 1.05], "every": 0.15, "particle": "exile_frontier:gale_orrery/gale", "bone": "gale_ring", "ring": 2.6, "count": 10, "speed": -0.09, "note": "air drawn in round the gale ring"},
+   {"t": [0.6, 1.2], "every": 0.3, "particle": "exile_frontier:gale_orrery/stormcloud", "from": "sails", "count": 1, "spread": 0.1, "speed": 0.02},
+   {"t": 0.85, "sound": "minecraft:entity.breeze.charge", "volume": 2.0, "pitch": 0.7}
+  ],
+  "finisher_seize": [
+   {"t": 0.1, "sound": "minecraft:entity.breeze.wind_burst", "volume": 3.0, "pitch": 0.7, "note": "the gust leaves the sails"},
+   {"t": 0.1, "particle": "exile_frontier:gale_orrery/gale", "bone": "storm", "count": 1},
+   {"t": 0.1, "particle": "exile_frontier:gale_orrery/stormcloud", "bone": "gale_ring", "ring": 1.8, "count": 28, "speed": 0.6},
+   {"t": 0.1, "particle": "exile_frontier:gale_orrery/gale", "from": "sails", "count": 1, "spread": 0.2}
+  ],
+  "finisher_kill": [
+   {"t": 0.0, "sound": "minecraft:block.respawn_anchor.charge", "volume": 2.0, "pitch": 0.8, "note": "charge crawls in the storm glass"},
+   {"t": [0.3, 1.4], "every": 0.15, "particle": "exile_frontier:gale_orrery/static", "bone": "storm", "count": 3, "spread": 0.45, "speed": 0.06, "ring": 0.95},
+   {"t": [0.9, 1.4], "every": 0.1, "particle": "exile_frontier:gale_orrery/static", "from": "rod", "count": 2, "spread": 0.15, "speed": 0.04, "note": "and climbs the rod"},
+   {"t": 1.2, "sound": "minecraft:block.beacon.power_select", "volume": 2.0, "pitch": 1.4},
+   {"t": 1.5, "sound": "minecraft:entity.lightning_bolt.impact", "volume": 1.5, "pitch": 1.4, "note": "the lens flashes"},
+   {"t": 1.5, "particle": "exile_frontier:gale_orrery/static", "bone": "storm", "count": 30, "spread": 0.9, "speed": 0.3, "ring": 0.95},
+   {"t": 1.5, "particle": "exile_frontier:gale_orrery/mote", "bone": "pearl", "count": 10, "speed": 0.15}
+  ],
+  "finisher_break": [
+   {"t": 0.1, "sound": "minecraft:entity.breeze.wind_burst", "volume": 3.0, "pitch": 0.7, "note": "the gust leaves the sails"},
+   {"t": 0.1, "particle": "exile_frontier:gale_orrery/gale", "bone": "storm", "count": 1},
+   {"t": 0.1, "particle": "exile_frontier:gale_orrery/stormcloud", "bone": "gale_ring", "ring": 1.8, "count": 28, "speed": 0.6},
+   {"t": 0.1, "particle": "exile_frontier:gale_orrery/gale", "from": "sails", "count": 1, "spread": 0.2},
+   {"t": [0.2, 0.3], "every": 0.1, "particle": "exile_frontier:gale_orrery/gale", "from": "sails", "count": 1, "spread": 0.2, "speed": 0.05}
   ]
  }
 }

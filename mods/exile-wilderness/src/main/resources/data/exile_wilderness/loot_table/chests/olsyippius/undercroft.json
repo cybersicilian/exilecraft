@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/textiles_act3",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/pantry_act3",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/drinks_act3",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/parts_act3",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/minerals_act3",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/valuables_act3",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/charts_act3",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 15,
+            "max": 45
+          }
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
+    }
+  ]
+}

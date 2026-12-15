@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/cast_iron"
+    }
+  },
+  "result": {
+    "id": "exile_core:cast_iron_trapdoor",
+    "count": 2
+  }
+}

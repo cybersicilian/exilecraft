@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_core.bestiary;
 
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
+import com.cybersicilian.exile.rules.bestiary.DietScan;
 import com.cybersicilian.exile_core.mixin.nature.TemptGoalAccess;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,22 +32,26 @@ public final class Diet {
         return BuiltInRegistries.ITEM.stream().filter(i -> i != Items.AIR).map(ItemStack::new).toList();
     }
 
-    /** Every item a creature breeds on or comes to, out of {@code items} ({@link #everyItem}). */
+    /** Every item a creature breeds on or comes to, out of {@code items} ({@link #everyItem}), read at once. */
     static List<String> of(LivingEntity body, List<ItemStack> items) {
-        List<Predicate<ItemStack>> likes = new ArrayList<>();
-        if (body instanceof Animal a) likes.add(a::isFood);
-        BodyTrait.goals(body).filter(TemptGoal.class::isInstance).forEach(g -> likes.add(((TemptGoalAccess) g).exile$items()));
-        if (likes.isEmpty()) return List.of();
-        List<String> liked = new ArrayList<>();
-        for (ItemStack stack : items) {
-            for (Predicate<ItemStack> l : likes) {
-                if (l.test(stack)) {
-                    liked.add(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
-                    break;
-                }
-            }
-        }
-        return List.copyOf(liked);
+        return names(scan(body, items, null).finish());
+    }
+
+    /**
+     * The reading of every item a creature breeds on or comes to, to be run a piece at a time ({@link DietScan}).
+     * {@code mayEat} says which items {@link Animal#isFood} is worth asking about, for an animal whose mod makes the
+     * asking dear ({@code LegacyFoods}); null asks about all. What it comes to is asked of every item either way.
+     */
+    static DietScan<ItemStack> scan(LivingEntity body, List<ItemStack> items, @Nullable Predicate<ItemStack> mayEat) {
+        List<Predicate<ItemStack>> comesTo = new ArrayList<>();
+        BodyTrait.goals(body).filter(TemptGoal.class::isInstance).forEach(g -> comesTo.add(((TemptGoalAccess) g).exile$items()));
+        Predicate<ItemStack> eats = body instanceof Animal a ? a::isFood : null;
+        return new DietScan<>(items, eats, mayEat, comesTo);
+    }
+
+    /** The ids of the liked items a finished scan found. */
+    static List<String> names(List<ItemStack> liked) {
+        return liked.stream().map(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()).toList();
     }
 
     /** The foods a player's page names: all of them once it is full, else those it has been seen to like. */

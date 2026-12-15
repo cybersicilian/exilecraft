@@ -12,7 +12,7 @@
   "parent": "exile_frontier:ender_dragon/dragon_falls",
   "display": {
     "icon": {
-      "id": "minecraft:crossbow"
+      "id": "minecraft:white_banner"
     },
     "title": {
       "translate": "exile_frontier.adv.ender_dragon.starfall_muster"

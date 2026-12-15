@@ -1,0 +1,146 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.knocker.idle": {
+   "animation_length": 3.0,
+   "bones": {
+    "head": {
+     "rotation": {
+      "0": [
+       0,
+       10,
+       0
+      ],
+      "1.5": [
+       0,
+       -10,
+       0
+      ],
+      "3": [
+       0,
+       10,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.knocker.walk": {
+   "animation_length": 0.6,
+   "bones": {
+    "legs": {
+     "rotation": {
+      "0": [
+       16,
+       0,
+       0
+      ],
+      "0.3": [
+       -16,
+       0,
+       0
+      ],
+      "0.6": [
+       16,
+       0,
+       0
+      ]
+     }
+    },
+    "hands": {
+     "rotation": {
+      "0": [
+       -10,
+       0,
+       0
+      ],
+      "0.3": [
+       10,
+       0,
+       0
+      ],
+      "0.6": [
+       -10,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "animation.knocker.knock": {
+   "animation_length": 0.6,
+   "bones": {
+    "hands": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "0.2": [
+       -110,
+       0,
+       0
+      ],
+      "0.3": [
+       -80,
+       0,
+       0
+      ],
+      "0.4": [
+       -110,
+       0,
+       0
+      ],
+      "0.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.knocker.drop": {
+   "animation_length": 0.8,
+   "bones": {
+    "hands": {
+     "rotation": {
+      "0": [
+       -160,
+       0,
+       0
+      ],
+      "0.5": [
+       -160,
+       0,
+       0
+      ],
+      "0.8": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0": [
+       -35,
+       0,
+       0
+      ],
+      "0.8": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -277,7 +277,20 @@ public final class LoreBooks {
         if (def == null) return false;
         record(player, key, def, site);
         show(player, site.map(a -> atSite(def, a)).orElse(def));
+        site.ifPresent(a -> SITE_READERS.forEach(l -> l.accept(player, a.site())));
         return true;
+    }
+
+    /** Who hears that a book told a ledger site's account: the reader, and the site's id. */
+    private static final List<java.util.function.BiConsumer<ServerPlayer, Integer>> SITE_READERS =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /**
+     * Hears every read of a book that tells a ledger site's account (a copy bound to the site, or one opened near
+     * it), each time it is read (#1660's lore-book hook: Legends tells the undertaking that turns on the place).
+     */
+    public static void onSiteRead(java.util.function.BiConsumer<ServerPlayer, Integer> listener) {
+        SITE_READERS.add(listener);
     }
 
     /** Records a first read in the player's library and pays its reward once; true when it was new. */

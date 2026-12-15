@@ -89,7 +89,8 @@ final class CityWalls {
                     if (wall) {
                         boolean door = x == doorX && z == doorZ && (y == 0 || y == 1);
                         boolean slit = mid && !door && y > 2 && y % STOREY == 2;
-                        b = door || slit ? CityCanvas.AIR : stone;
+                        b = door ? CityCanvas.with(CityCanvas.facing(Blocks.SPRUCE_DOOR.defaultBlockState(),
+                                in.opposite()), "half", y == 0 ? "lower" : "upper") : slit ? CityCanvas.AIR : stone;
                     } else if (x == ladderX && z == ladderZ && y >= 0) {
                         b = ladder;
                     } else {

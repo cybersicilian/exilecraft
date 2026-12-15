@@ -50,6 +50,32 @@ The overlap runs both ways: the same things feed the dyes and their first job. B
 apiary, starfish and urchins from rockpools and Naturalist's coasts, the blood sac from the mosquito you killed anyway,
 cochineal from the prickly pear you farm for fruit.
 
+## Dye flowers by season
+
+Written 2026-12-13, not compiled ([#1781](https://github.com/cybersicilian/exilecraft/issues/1781)). Twelve small
+wildflowers show where they are in their year: bud, bloom, seed head. The stage is the flower's own local month
+(`sky/LocalSeasons`, so the two hemispheres bloom half a year apart), read by one rule, exile-rules
+`growth/BloomStage`: a flower blooms for its window, stands in seed for three months after, and is in bud the rest.
+
+| Flower | Blooms (months) |
+| --- | --- |
+| Dandelion | Sowing to Haying |
+| Tulips (red, orange, white, pink) | Sowing, Blossom |
+| Allium, azure bluet | Blossom to Highsun |
+| Lily of the valley | Blossom, Haying |
+| Poppy, oxeye daisy, cornflower | Haying to Reaping |
+| Blue orchid | Highsun to Cider |
+
+- **Dye comes from blooms.** Picked in bloom a flower drops itself, as ever. Picked by hand in bud it drops nothing.
+- **Seed comes from seed heads.** A seed head picked by hand drops nothing and sows up to two new plants on free
+  ground within 2 blocks.
+- **Shears lift a plant whole** at any stage, for moving a garden.
+- No block state changes. The client swaps the model per place (Core `client/bloom/SeasonalFlowers`, the same shape
+  as the swinging doors' wrapper, with the ModernFix on-demand hook); the server reads the same stage when the flower
+  breaks (Core `world/bloom/Blooms`). Potted and tall flowers are untouched. Art: `textures/block/bloom/`.
+- Owed: the look in a client with Sodium, and the measured chunk rebuild at a month's end against
+  `docs/performance.md`. The other 91 Herbarium flowers have no bud or seed-head art yet.
+
 ## Dye slots
 
 Nine dye slots, one per worn row: head, chest, legs, feet, cape, and since 3 Dec 2026 face, neck, waist and hands,

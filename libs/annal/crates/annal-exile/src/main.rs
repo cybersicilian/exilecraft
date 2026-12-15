@@ -1,5 +1,6 @@
 //! Private child of one server. Only the inherited pipes can ask for its records.
 //! Legacy contract documents stay at this boundary, outside the Annal kernel.
+mod building;
 mod economy;
 #[allow(dead_code)]
 #[path = "../../../../exile-sim/module/src/sim.rs"]
@@ -13,7 +14,7 @@ use exile_sim_rules::simcore::contract::CONTRACT;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::io::{Read, Write};
-use store::{Book, ECONOMY, LEDGER, SEASON};
+use store::{BUILDING, Book, ECONOMY, LEDGER, SEASON};
 
 type Res<T> = Result<T, String>;
 fn err(e: impl std::fmt::Debug) -> String {
@@ -99,6 +100,9 @@ struct Server {
     range: (i32, i32),
     deeds: Vec<(String, String)>,
     towns: Option<economy::Towns>,
+    /// Levels whose towns have had a building round from this process: their next round is not fresh.
+    building: std::collections::BTreeSet<String>,
+    schema: annal_model::Schema,
 }
 
 impl Server {
@@ -132,6 +136,23 @@ impl Server {
                 let rows = towns.rows(seq);
                 self.towns = Some(towns);
                 return Ok(rows);
+            }
+            "building" => {
+                // [previous checkpoint, level, report]: one level's towns, growing out of sight (#3353).
+                let previous = a[0].as_u64().ok_or("missing building checkpoint")?;
+                let level = string(&a[1])?.to_owned();
+                let prior = if previous == 0 { None } else { Some(self.book.get(previous, BUILDING)?) };
+                let ask: building::Ask = serde_json::from_str(string(&a[2])?).map_err(err)?;
+                let time = ask.time();
+                // Fresh until a round of this process has been written for the level, so a failed first round
+                // does not lose the time the server was off.
+                let fresh = !self.building.contains(&level);
+                let round = building::Round::run(prior, ask, fresh, &self.schema)?;
+                let given = self.book.commit(round.lanes.clone())?;
+                let (works, towns) = round.settle(&given)?;
+                let seq = self.book.put(BUILDING, time, &works)?;
+                self.building.insert(level);
+                return Ok(json!([{"checkpoint": seq, "towns": towns}]));
             }
             _ => {
                 let l = self.ledger.as_mut().ok_or("no realm")?;
@@ -226,6 +247,8 @@ fn main() -> Res<()> {
         range: (1, 0),
         deeds: vec![],
         towns: None,
+        building: Default::default(),
+        schema: building::schema()?,
     };
     let mut input = std::io::stdin().lock();
     let mut output = std::io::stdout().lock();

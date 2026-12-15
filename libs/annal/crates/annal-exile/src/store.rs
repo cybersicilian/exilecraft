@@ -3,6 +3,7 @@
 //! generations, including a save made while the next round was still in flight.
 use super::{Res, err};
 use annal_det::Value;
+use annal_sim::proposal::{Lane, commit};
 use annal_store::{Draft, Log, dir::FsDir, row::UNCLOCKED};
 use flate2::{Compression, read::ZlibDecoder, write::ZlibEncoder};
 use serde::{Serialize, de::DeserializeOwned};
@@ -13,6 +14,7 @@ const PART: u32 = 1;
 pub const SEASON: u32 = 2;
 pub const LEDGER: u32 = 3;
 pub const ECONOMY: u32 = 4;
+pub const BUILDING: u32 = 5;
 pub struct Book(Log<FsDir>, #[allow(dead_code)] annald::guard::Guard);
 
 impl Book {
@@ -44,7 +46,7 @@ impl Book {
         let row = |kind, payload: Value| Draft {
             kind,
             time: (tick / 20) as u32,
-            precision: if kind == ECONOMY { 0 } else { UNCLOCKED },
+            precision: if kind == ECONOMY || kind == BUILDING { 0 } else { UNCLOCKED },
             roles: vec![],
             causes: vec![],
             payload: payload.encode(),
@@ -92,6 +94,20 @@ impl Book {
             .read_to_end(&mut out)
             .map_err(err)?;
         serde_json::from_slice(&out).map_err(err)
+    }
+
+    /// Writes a round's pack events, lane by lane (each lane one place), and returns the numbers they were given.
+    pub fn commit(&mut self, lanes: Vec<Lane>) -> Res<Vec<(u64, Vec<u64>)>> {
+        if lanes.iter().all(|l| l.proposals.is_empty()) {
+            return Ok(lanes.into_iter().map(|l| (l.target, vec![])).collect());
+        }
+        match commit(&mut self.0, lanes.clone()) {
+            Err(annal_store::StoreError::Limit(_)) => {
+                self.seal()?;
+                commit(&mut self.0, lanes).map_err(err)
+            }
+            r => r.map_err(err),
+        }
     }
 
     pub fn seal(&mut self) -> Res<()> {

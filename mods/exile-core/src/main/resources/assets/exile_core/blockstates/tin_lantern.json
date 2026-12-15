@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "exile_core:block/tin_lantern"
+    },
+    "hanging=true": {
+      "model": "exile_core:block/tin_lantern_hanging"
+    }
+  }
+}

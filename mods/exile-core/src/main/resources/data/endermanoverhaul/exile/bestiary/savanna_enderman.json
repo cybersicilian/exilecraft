@@ -2,6 +2,10 @@
   "entity": "endermanoverhaul:savanna_enderman",
   "kind": "monster",
   "act": 1,
+  "acts": [
+    1,
+    9
+  ],
   "level": 100,
   "habitat": [
     "#endermanoverhaul:savanna_spawns"

@@ -1,2650 +1,1272 @@
 {
  "_doc": "Drafted starting points for perks not yet in play ('impl': the event or system that would carry it) and, for perks in play, where the code and the player text disagree ('mismatch'). Drafted 2026-12-05 by read-only agents from each perk's text and hook files; check against the code before building on one. Remove an entry when its perk lands.",
- "afterglow.glow": {
-  "impl": "Dynamic light/glow while the player's dose is above zero."
+ "alchemy.taste_the_spoon": {
+  "impl": "Cauldron use with a spoon: send the nearest chart node to the client to pulse."
  },
- "afterglow.hear_it_tick": {
-  "impl": "Player tick: play a ticking sound scaled by distance to the nearest radiation source."
+ "alchemy.chalk_mark": {
+  "impl": "Per-player per-cauldron stored chart point, drawn by the chart overlay."
  },
- "afterglow.hot_touch": {
-  "impl": "Hit event: transfer a share of the attacker's dose to the target."
+ "alchemy.skim_the_scum": {
+  "impl": "Cauldron use with a glass bottle before finishing: drop the lowest-strength effect from the brew state."
  },
- "afterglow.take_their_dose": {
-  "impl": "EntityInteract on a player with a dose: move half the dose to the user."
+ "alchemy.decant": {
+  "impl": "Off-hand vial plus main-hand draught: split into two stacks with half duration each."
  },
- "afterglow.wash_it_off": {
-  "impl": "Player tick in water: reduce the skin dose."
+ "alchemy.spill": {
+  "impl": "Place a short-lived puddle marker entity that applies the draught's effects to the first living thing that enters."
  },
- "agility.air_turn": {
-  "impl": "Dash action: accept a steering input while airborne."
+ "alchemy.underarm_lob": {
+  "impl": "On thrown-potion spawn while crouched: set velocity to land at the looked-at block within 6 blocks."
  },
- "agility.chimney": {
-  "impl": "Movement action: climb when blocks stand on opposite sides."
+ "archery.range_stake": {
+  "impl": "Planted-arrow marker; client draws distance labels over the player's own stakes while a bow is drawn."
  },
- "agility.combat_roll": {
-  "impl": "Roll action: grant brief invulnerability to incoming melee and projectile damage."
+ "archery.quiet_loose": {
+  "impl": "On arrow loose under half draw: mark the arrow silent and skip the vibration and hearing events it would raise."
  },
- "agility.flip": {
-  "impl": "Dodge action: grant invulnerability frames for a short window."
+ "archery.pick_the_shaft": {
+  "impl": "Client scroll while using a bow sends the chosen ammo slot; the projectile lookup reads it."
  },
- "agility.ghost_step": {
-  "impl": "Dash action: disable entity collision with mobs for its duration."
+ "archery.pull_arrows": {
+  "impl": "Arrows that hit a creature are kept on a per-corpse list and returned on use; stuck arrows of the same owner within 4 blocks come with them."
  },
- "agility.ledge_catch": {
-  "impl": "Player tick while falling: detect a ledge in reach and start the hang action."
+ "archery.whistler": {
+  "impl": "New arrow variant by component; on landing, set nearby hostiles' walk target to the landing spot for a few seconds."
  },
- "agility.ledge_hang": {
-  "impl": "Stamina.spend hook: free the hang action."
+ "archery.line_arrow": {
+  "impl": "Arrow variant that remembers its target or nearby item; second use pulls it toward the shooter."
  },
- "agility.mountaineer": {
-  "impl": "Movement action: climb any block in a natural stone tag."
+ "architect.string_line": {
+  "impl": "Client ghost outline along the axis of the last two placed blocks, out to reach."
  },
- "agility.rope_climb": {
-  "impl": "Climbable tag on ropes and chains for this player (LivingEvent climb check)."
+ "architect.free_hand": {
+  "impl": "Allow placement against air at the look point while the player stands on a scaffolding block."
  },
- "agility.shimmy": {
-  "impl": "Hang action input: allow lateral movement along the edge."
+ "architect.swap_out": {
+  "impl": "In-home crouch-use: replace the target block with the held one and give back the old block's drop."
  },
- "agility.wall_kick": {
-  "impl": "Wall-jump action end: hit a foe in the path and apply stagger."
+ "architect.course_by_course": {
+  "impl": "Find the contiguous straight run of the same block and place a copy one above each, spending items."
  },
- "agility.windrunner": {
-  "impl": "Stamina.spend hook: free the air-dash action while sprinting."
+ "chemistry.litmus_paper": {
+  "impl": "Use paper on a fluid block or tub: read the fluid's tag (acid, alkali) and tint a returned paper item."
  },
- "alchemy.cask_ageing": {
-  "impl": "Cask block: timed ageing of a Brew component that appends a chosen minor BrewEffect."
+ "chemistry.scratch_test": {
+  "impl": "Compare the block's required tool tier with the best pick carried; answer with a scratch mark or a skid sound."
  },
- "alchemy.counter_stir": {
-  "impl": "Add a reverse-stir input to the cauldron brew screen (net packet) that walks an ingredient path in reverse."
+ "chemistry.waft": {
+  "impl": "Read the fluid capability of the looked-at block and name its gas by smell cue."
  },
- "alchemy.essences": {
-  "impl": "Add an essence item from distilling an ingredient (alchemy_ingredients entry flagged essence) with no side drift in the marker move."
+ "chemistry.second_wash": {
+  "impl": "Spent-ash by-product item from the leaching tub with a recipe giving a smaller second yield."
  },
- "alchemy.infusion": {
-  "impl": "New AlchemyFinish entries (alchemy_finishes data) for dish and coating outputs, gated on the node."
+ "chemistry.skim_the_dross": {
+  "impl": "Crucible use with a rod: remove the slag share from the melt as a slag item."
  },
- "alchemy.mother_liquor": {
-  "impl": "Store the dregs in the cauldron block entity; seed the next brew of the same recipe card with its marker path."
+ "chemistry.seed_crystal": {
+  "impl": "Tub recipe variant keyed by the seed item; output is the next crystal size."
  },
- "allergies.clear_the_air": {
-  "impl": "Sneeze event: remove nearby gas and cloud entities or fields in a cone."
+ "chemistry.banked_fire": {
+  "impl": "Flag the heat source as banked: the retort treats it as lit until its current batch completes."
  },
- "allergies.honey_cure": {
-  "impl": "LivingEntityUseItemEvent.Finish on a honey bottle: suspend the sneeze system for a day."
+ "chemistry.reclaim_the_lead": {
+  "impl": "Spent-cupel item from the cupel hearth; leaching recipe returning lead dust."
  },
- "allergies.pollen_cloud": {
-  "impl": "Use on flower block: apply the sneeze effect to entities within a radius."
+ "chemistry.slow_match": {
+  "impl": "New lighter-behaviour item with a burn-down durability; counts as an ignition source for fuses and matchlocks."
  },
- "allergies.sneeze_of_doom": {
-  "impl": "Sneeze event: once per day, knock back and down all entities within 4 blocks."
+ "chemistry.coloured_flame": {
+  "impl": "Block-attached timed tint read by the flame particle and light colour hooks, keyed by the dust's element."
  },
- "allergies.snot_rocket": {
-  "impl": "Sneeze event: apply blindness to the nearest foe in front."
+ "chemistry.corned_powder": {
+  "impl": "Powder item component 'corned'; the damp-spoil check skips corned powder."
  },
- "antivenom.milking": {
-  "impl": "LivingDropsEvent on venomous mobs: add a venom item for holders."
+ "chemistry.sand_bucket": {
+  "impl": "Use sand on fire, lit TNT or a fuse block: extinguish or defuse, spend one sand."
  },
- "antivenom.spit_it_out": {
-  "impl": "PlayerInteractEvent.EntityInteract with sneak and empty hand: transfer poison effect to the target."
+ "cooking.laid_ready": {
+  "impl": "On stir: pull the next needed ingredient from item frames, plates or dropped stacks adjacent to the pot."
  },
- "antivenom.strong_stomach": {
-  "impl": "Food eat event: skip the poison effect from spoiled food for holders."
+ "cooking.render": {
+  "impl": "Pan recipe to a dripping item tagged as cooking fat for frying recipes."
  },
- "antivenom.suck_it_out": {
-  "impl": "EntityInteract on an ally with poison: move the effect to the player."
+ "cooking.wax_seal": {
+  "impl": "Sealed flag on the vessel: its contents' freshness clock is frozen until first opened."
  },
- "antivenom.venomous": {
-  "impl": "Player melee hit with empty hand while poisoned: apply poison to the target."
+ "cooking.salt_down": {
+  "impl": "Off-hand salt on raw meat: stamp a short preservation extension component, spend salt."
  },
- "arcana.bichrome": {
-  "impl": "Crystal growth: allow a second school component; casts bank marks in both."
+ "cooking.dinner_bell": {
+  "impl": "Bell-ring event near a served table: send a waypoint cue to group members."
  },
- "arcana.copyist": {
-  "impl": "Inscription table menu: second output copying the author's page component onto a blank when the player has the perk."
+ "cooking.stock_pot": {
+  "impl": "Stock fluid or item from a bones-only pot; counts as one filled ingredient slot of any soup recipe."
  },
- "arcana.flaw_reading": {
-  "impl": "Jade/look-at tooltip provider for the crystal block entity, gated on the perk."
+ "enchanting.ring_test": {
+  "impl": "Count remaining enchant or modifier capacity and play that many chimes."
  },
- "arcana.focus_cutting": {
-  "impl": "Arcana bench menu action writing a shape component on the focus crystal; spell cast reads it."
+ "enchanting.makers_seal": {
+  "impl": "Owner component stamped at enchant time; disenchant and grindstone paths refuse other players."
  },
- "arcana.hand_tuning": {
-  "impl": "PlayerInteractEvent.RightClickBlock on a Resonance machine with an empty main hand: step the charge by one."
+ "enchanting.salt_ring": {
+  "impl": "Tag the item entity as ringed: pickup is refused unless the player crouches; hoppers and mobs skip it."
  },
- "arcana.illumination": {
-  "impl": "Lectern block entity holding a gilded page: count it in the decor/room scan and give it a light level."
+ "enchanting.bury_the_curse": {
+  "impl": "Buried-item block entity with a timestamp; on dig after eight days, strip curses and blight the block."
  },
- "arcana.ink_charging": {
-  "impl": "Block-entity/recipe on the Resonance machine charging an ink item (data component); inscription table requires charged ink."
+ "enchanting.read_the_spines": {
+  "impl": "Client overlay listing the stored books of the looked-at shelf block entity."
  },
- "arcana.palimpsest": {
-  "impl": "Inscription table recipe/menu action: owner check on the page's author component, output a blank page."
+ "enchanting.dog_ear": {
+  "impl": "Player attachment remembering one enchantment; the next table roll puts it in the first offer when legal."
  },
- "arcana.scrolls": {
-  "impl": "Inscription table output variant: one-use scroll item that casts the page for any holder, consumed on use."
+ "exploration.pace_count": {
+  "impl": "Track crouch-walk start and end; show the block distance as a ground cue."
  },
- "arcana.second_fusion": {
-  "impl": "Raise the fused-card cap on the crystal growth block entity from one to two for players with the perk."
+ "exploration.cairn": {
+  "impl": "Cairn block from stacking stones; registers a map marker and renders at long distance."
  },
- "arcana.seed_shard": {
-  "impl": "Crystal chip use on a valid bed block places a seed stage of the chip's own crystal."
+ "exploration.rubbing": {
+  "impl": "Use paper on chiseled, carved or structure blocks: record the structure in the Ledger library, return a rubbing item."
  },
- "arcana.shard_shot": {
-  "impl": "Thrown-item entity impact for crystal chips: cast the crystal's school spell at a reduced strength."
+ "exploration.by_ear": {
+  "impl": "Client: on a mob sound from a studied species while stationary, show its name at the sound's direction."
  },
- "arcana.twinned_growth": {
-  "impl": "Resonance cycle completion: spawn a second crystal growth when the owner has the perk."
+ "exploration.sound_the_ford": {
+  "impl": "Scan water depth along the look direction for 8 blocks and show depth marks."
  },
- "archery.barrage": {
-  "impl": "Bow use tick: auto-release at full draw while held, consuming ammo."
+ "exploration.way_to_camp": {
+  "impl": "When pitch is skyward under open sky: show a ground arrow toward the last bed or campfire used."
  },
- "archery.deadeye": {
-  "impl": "Bow draw tick at full draw: slow the player's local time via tick rate or entity speed."
+ "farming.dibble": {
+  "impl": "On crouched seed placement: repeat along the facing row of farmland while seeds last."
  },
- "archery.hold_breath": {
-  "impl": "Bow draw tick: after full draw, cancel sway/jitter on the camera and arrow spread."
+ "farming.mulch": {
+  "impl": "Mulched flag on the farmland's soil record: moisture decay is skipped until harvest."
  },
- "archery.hunter_s_mark": {
-  "impl": "Mark system with glowing seen by group via team packet."
+ "farming.line_tag": {
+  "impl": "Crop genome record gains a line name copied to harvested seed stacks."
  },
- "archery.net_arrows": {
-  "impl": "Arrow hit on a flying entity: apply ground effect."
+ "farming.sprout_test": {
+  "impl": "Consume one seed: reveal the stack's hidden genes on its tooltip."
  },
- "archery.piercing": {
-  "impl": "Arrow spawn: set pierce level one for holders."
+ "farming.winter_pruning": {
+  "impl": "Per-tree pruned-year flag raising the next fruiting roll; only settable in winter."
  },
- "archery.rain": {
-  "impl": "Arrow shot at steep upward pitch: spawn several arrows that fall at the landing area."
+ "farming.picking_ladder": {
+  "impl": "While on a ladder adjacent to a trunk, a pick collects every ripe fruit in that tree's crown."
  },
- "archery.smoke_arrows": {
-  "impl": "Arrow item type: spawn an area cloud that blocks mob line of sight on impact."
+ "foraging.leave_the_root": {
+  "impl": "Crouch-harvest: replace with a regrowing stub block on a short timer instead of removing the plant."
  },
- "archery.snare_arrows": {
-  "impl": "Arrow hit event: apply slowness to the target."
+ "foraging.nibble_test": {
+  "impl": "Reveal the item's forage class in the Ledger without applying its effects."
  },
- "archery.split_shot": {
-  "impl": "Mark system and a second arrow spawn aimed at the second target."
+ "foraging.turn_a_stone": {
+  "impl": "Rationed per block: spawn one biome critter from the critter table."
  },
- "archery.stormfront": {
-  "impl": "Rain volley arrow spawn: copy the coating from the source arrow."
+ "foraging.cupped_hands": {
+  "impl": "Hold the critter as a temporary item with a one-minute timer, then release it."
  },
- "archery.tripwire": {
-  "impl": "Recipe gate on trap items at the workbench."
+ "foraging.bark_cup": {
+  "impl": "Bark-cup item filled on use; one drink, then it is spent."
  },
- "archery.weak_spot": {
-  "impl": "Projectile hit event: if the hit is in the head box, apply the crit multiplier."
+ "foraging.pitch_glue": {
+  "impl": "Scarred-log state that yields a resin item after a day; resin is a repair material for wooden tools."
  },
- "arson.fuse_trail": {
-  "impl": "Ethanol bucket/bottle use on blocks places a fuel-trail block state; fire on one end spreads along it per tick."
+ "gunnery.pistol_whip": {
+  "impl": "Melee with an unloaded handgun: add knockback and a short stagger."
  },
- "arson.not_me": {
-  "impl": "In the crime report for fire spread (Arson.setAlight chain), attribute only the first block's room; skip spread blocks."
+ "gunnery.tap_and_rack": {
+  "impl": "On misfire state plus empty off-hand use: clear the jam and chamber the next round."
  },
- "artisan.left_to_set": {
-  "impl": "Station block entity: continue the job on server ticks while owner is away."
+ "gunnery.sight_in": {
+  "impl": "Gun component storing a zero distance; the ballistics hook cancels drop at that range."
  },
- "artisan.mend_in_passing": {
-  "impl": "Craft complete event at a station: repair the held tool by a small amount."
+ "gunnery.sling": {
+  "impl": "Back-slot weapon swap on aim start and end, client keybind state to server."
  },
- "artisan.off_the_bench": {
-  "impl": "Craft complete event: if a townsperson watches within range, open a buy offer."
+ "gunnery.dig_in": {
+  "impl": "Place a path-height earth slab in front of the player; counts as a rest for heavy guns."
  },
- "artisan.offcuts": {
-  "impl": "Craft complete event: add a scrap item output by recipe type."
+ "gunnery.tracers": {
+  "impl": "Every fifth projectile from one gun gets a glowing trail synced to group members."
  },
- "bartering.brute_respect": {
-  "impl": "Brute anger filter: skip the target when the player has traded with the bastion."
+ "gunsmithing.sight_the_bore": {
+  "impl": "Show barrel wear as rings on the tooltip and a brief cue; needs light level 12 at the eye."
  },
- "bartering.bulk_deal": {
-  "impl": "Piglin barter interaction: process the whole stack in one go."
+ "gunsmithing.lap_the_bore": {
+  "impl": "Vise step sequence that resets fouling on the barrel part."
  },
- "bartering.gold_standard": {
-  "impl": "Piglin barter item check accepts the pack's coin tag."
+ "gunsmithing.dry_fire": {
+  "impl": "On trigger with no round: roll the lock's misfire state now and reveal it with a dull click."
  },
- "bartering.hoglin_calm": {
-  "impl": "Hoglin target filter against players who traded with nearby piglins."
+ "gunsmithing.half_cock": {
+  "impl": "Gun component 'half_cock' blocking accidental-discharge events until lifted."
  },
- "bartering.shiny": {
-  "impl": "ItemTossEvent: attract piglins in range with a goal toward the item."
+ "gunsmithing.pull_the_ball": {
+  "impl": "Return the chambered round's items and empty the gun."
  },
- "bird_feeding.birdsong": {
-  "impl": "A whistle action: pathfind nearby birds to the player."
+ "gunsmithing.wadding": {
+  "impl": "Loaded-gun flag 'wadded'; the roll-out check when aiming below the horizon is skipped."
  },
- "bird_feeding.molt": {
-  "impl": "Bird feed event: spawn a feather item at the feeder."
+ "hunting.read_the_scat": {
+  "impl": "Track-sign block or entity carrying species and timestamp; reading names both."
  },
- "bird_feeding.murmuration": {
-  "impl": "Flock ability: apply blindness to hostiles in an area for a time."
+ "hunting.flushed_birds": {
+  "impl": "Ambient bird particles spawned with a velocity pointing away from the nearest large animal within 48 blocks."
  },
- "bird_feeding.scout_bird": {
-  "impl": "Use on a bird: attach the camera to the bird entity for a few seconds."
+ "hunting.mud_up": {
+  "impl": "Player flag cleared by water or rain contact; scent checks read it."
  },
- "bird_feeding.trinket": {
-  "impl": "Bird feed event: roll a loot table drop to the player."
+ "hunting.bait_pile": {
+  "impl": "Bait marker; at dusk nearby wild animals that eat that food path to it."
  },
- "bomb_squad.hit_the_deck": {
-  "impl": "LivingIncomingDamageEvent for explosions with sneaking: halve knockback and limb damage."
+ "hunting.carry_pole": {
+  "impl": "Carried-carcass state replacing drops until set down at a block."
  },
- "bomb_squad.hot_potato": {
-  "impl": "EntityInteract on PrimedTnt: remove and spawn a thrown charge with velocity."
+ "hunting.sheds": {
+  "impl": "Rationed spring spawn of a shed-antler item near herd bedding chunks."
  },
- "bomb_squad.shaped_charge": {
-  "impl": "Relight action on a snuffed charge: store a facing and clip the explosion to a cone."
+ "husbandry.feed_bucket": {
+  "impl": "Call owned or penned livestock within 32 blocks to path to the player."
  },
- "bounty_hunting.description": {
-  "impl": "Client glow/outline or name tag reveal for Bounty.namedFoe entities in view for holders."
+ "husbandry.knee_halter": {
+  "impl": "Entity flag limiting wander radius to 3 blocks around the tie point."
  },
- "bounty_hunting.manacles": {
-  "impl": "A cuffs item that sets a bound flag (no teleport, no flee) on a pinned or downed named foe."
+ "husbandry.bee_line": {
+  "impl": "Client trail along the bee's hive position, to the player who looked at it while it carried nectar."
  },
- "bounty_hunting.retainer": {
-  "impl": "Weekly settlement tick: pay coin to holders with cleared-bounty standing in that town (merchant_coins)."
+ "husbandry.bait_hive": {
+  "impl": "Baited-hive flag; in spring a rationed roll fills it with a wild-line colony."
  },
- "bounty_hunting.stakeout": {
-  "impl": "Dusk tick near a camp road with the holder idle for a time: spawn or release the camp captain onto the road."
+ "husbandry.check_the_teeth": {
+  "impl": "Read the animal's age and fertility record and show them."
  },
- "bribery.bought": {
-  "impl": "Talk option on an owned guard captain: reroute patrol targets for a time."
+ "husbandry.ear_notch": {
+  "impl": "Owner and line stamped as entity data, shown by the look-at readout."
  },
- "bribery.iou": {
-  "impl": "Bribe talk option: debit later through a debt record that doubles after a week."
+ "naturalist.open_hand": {
+  "impl": "Tempt goal for wild, non-hostile animals toward a still player holding their food; eats from the stack."
  },
- "bribery.wave_through": {
-  "impl": "Gate search check: skip search for the briber's group while the payment holds."
+ "naturalist.weather_sign": {
+  "impl": "Look-at readout driven by the weather engine's forecast for the next 1,000 ticks."
  },
- "burglary.ghost": {
-  "impl": "Crime scan: defer theft detection for rooms left unseen until dawn."
+ "naturalist.foster": {
+  "impl": "Set the young's follow-parent to the adult and mark it fostered for growth bonuses."
  },
- "burglary.make_yourself_at_home": {
-  "impl": "Container take and bed sleep events in another's home: suppress crime reports for food and beds."
+ "naturalist.messenger_bird": {
+  "impl": "Tamed-bird courier task: carry one stack to a chosen group member, then return."
  },
- "burglary.soft_landing": {
-  "impl": "Fall damage event: cancel damage and vibration for falls under about 4 blocks."
+ "siegecraft.sponge_the_bore": {
+  "impl": "Clears the cannon's ember flag, which otherwise gives a chance of premature fire on loading."
  },
- "burglary.swap": {
-  "impl": "Container take: replace the stack with a decoy and delay theft detection by a day."
+ "siegecraft.lay_the_gun": {
+  "impl": "Client arc preview from the cannon's current pitch, yaw and charge."
  },
- "burglary.window_work": {
-  "impl": "Break event on glass panes: store the pane to the player and place it back without crime flags."
+ "siegecraft.tamping": {
+  "impl": "Explosion shape hook: sides covered by soft blocks direct the blast to the open faces."
  },
- "bushcraft.bear_bag": {
-  "impl": "Interact on a tree log with food: store it as a hung bag; exclude it from animal raid goals within the camp."
+ "siegecraft.ear_to_the_ground": {
+  "impl": "Reveal block-break and step sounds below the player within 16 blocks as directional cues."
  },
- "bushcraft.camp_kitchen": {
-  "impl": "Waive the pan station requirement for kitchen recipes near the holder's pitched camp."
+ "siegecraft.gabions": {
+  "impl": "Gabion block with high blast resistance that degrades in three stages."
  },
- "bushcraft.leave_no_trace": {
-  "impl": "On tent pickup, clear camp tracks/scent data for the area (tracking record cleanup)."
+ "siegecraft.stakes": {
+  "impl": "Stake block: stops and wounds sprinting or charging mobs that enter from its front."
  },
- "bushcraft.old_haunt": {
-  "impl": "Count sleeps at a camp; once past a threshold, lower animal flee goals toward the holder within a radius."
+ "summoning.roll_call": {
+  "impl": "Glow outline of the player's own constructs for three seconds, private to them."
  },
- "bushcraft.trench_the_tent": {
-  "impl": "In the tent's rest check, ignore the wet/rain penalty when the owner holds the node."
+ "summoning.heel": {
+  "impl": "Follow mode that replays the owner's recorded path points instead of pathfinding."
  },
- "caravaneering.ambush_sense": {
-  "impl": "Player tick on a road: warn when a raider camp is within a minute's travel."
+ "summoning.wind_the_key": {
+  "impl": "Hold-to-wind adds lifetime ticks up to the construct's cap."
  },
- "caravaneering.fair_share": {
-  "impl": "Trade price modifier at the arrival town for the caravan's owner."
+ "summoning.on_loan": {
+  "impl": "Temporary owner swap with a combat-end timer."
  },
- "caravaneering.load_check": {
-  "impl": "Look-at tooltip on caravan entities listing cargo and destination demand."
+ "summoning.face_about": {
+  "impl": "Set the sentry's facing to the player's look direction."
  },
- "caravaneering.partner": {
-  "impl": "Escort counter per caravan; at three, add a seasonal payout."
+ "summoning.hold_fire": {
+  "impl": "Sentry flag that suppresses casting; shown by its lowered head."
  },
- "caravaneering.spare_wheel": {
-  "impl": "Interaction/proximity on a broken cart entity: clear the breakdown state."
+ "tailoring.unpick": {
+  "impl": "Recipe-less salvage: cloth items return a share of their thread."
  },
- "carousing.belch": {
-  "impl": "A belch action: remove nausea and scare nearby chickens."
+ "tailoring.darn": {
+  "impl": "Repair cloth armour and garments in hand by a small amount per thread."
  },
- "carousing.drinking_contest": {
-  "impl": "Talk option: contest roll, win coin or a rumour, lose teleports you to an odd spot."
+ "tailoring.flesh_the_hide": {
+  "impl": "Hide gains a fleshed component that stops its rot timer."
  },
- "carousing.last_one_standing": {
-  "impl": "Sleep or wake event: move the hangover effect to people who drank with you."
+ "tailoring.cut_thong": {
+  "impl": "Leather scrap to a lead-length cord item."
  },
- "carousing.on_the_house": {
-  "impl": "Tavern talk option: once per day grant one drink at no cost."
+ "tailoring.waxed_cloth": {
+  "impl": "Garment component 'waxed' read by the wetness check."
  },
- "carousing.toast": {
-  "impl": "Toast action on a drink in hand: copy the drink's effects to drinkers within 8 blocks."
+ "tailoring.take_it_in": {
+  "impl": "Rewrite the garment's fit component to the wearer's species and build."
  },
- "channeling.beam": {
-  "impl": "Staff charge tick: past full charge, swap the cast for a continuous beam spell."
+ "trade.walk_away": {
+  "impl": "After a refused haggle, a one-time improved offer bubble when the player walks off."
  },
- "channeling.close_quarters": {
-  "impl": "Spell projectile spawn: snap aim onto a target within 3 blocks."
+ "trade.job_lot": {
+  "impl": "Trade screen bundles selected stacks into a single priced lot."
  },
- "channeling.echo": {
-  "impl": "Spell hit event on bolt spells: spawn a second bolt to the nearest other target."
+ "trade.ask_after": {
+  "impl": "Dialogue option revealing another resident's liked gifts and goods."
  },
- "channeling.grand_deck": {
-  "impl": "Staff full-charge release: cast every card in the deck as one volley."
+ "trade.stand_a_round": {
+  "impl": "Tavern-room action: spend coin per patron for a day-long regard step with each."
  },
- "channeling.mana_skin": {
-  "impl": "LivingIncomingDamageEvent: when mana is full and no fight is on, convert the damage to a mana cost."
+ "trade.pitch_a_stall": {
+  "impl": "Table marked as a stall: residents path to it and buy at the town's price while the owner is within 8 blocks."
  },
- "channeling.overtone": {
-  "impl": "Spell damage event: route the hit to the aimed body part's damage hook."
+ "trade.tally_stick": {
+  "impl": "Debt record per merchant with a due visit; unpaid debt lowers regard."
  },
- "channeling.palm": {
-  "impl": "Wand input handler: move the next card to a held slot played next cast."
+ "warding.laying_on": {
+  "impl": "Channelled touch heal while both stay still; no Resonance cost."
  },
- "channeling.plated_casting": {
-  "impl": "Cast-time calculation: drop the heavy-armour cast-speed penalty when the perk is held."
+ "warding.bedside_watch": {
+  "impl": "Rest-quality step up for sleepers with a seated warder adjacent."
  },
- "channeling.quiet_casting": {
-  "impl": "Spell cast event: skip the cast sound and the game-event vibration that alerts mobs."
+ "warding.chalk_line": {
+  "impl": "Chalk-line block that arthropod pathfinding treats as blocked."
  },
- "channeling.rune_strike": {
-  "impl": "LivingDamageEvent from the player: cast the readied spell at the target."
+ "warding.keepsake": {
+  "impl": "Item component binding giver and bearer; on the bearer going down, cue the giver with a direction."
  },
- "channeling.spell_fusion": {
-  "impl": "Spell cast pipeline: merge two queued spells into one combined cast."
+ "warding.clean_the_wound": {
+  "impl": "Clears the infection chance on the limb's wound record."
  },
- "channeling.spellblade": {
-  "impl": "LivingDamageEvent from the player: add charge to the off-hand wand."
+ "warding.shoulder_carry": {
+  "impl": "Downed player rides the carrier; the carrier is slowed."
  },
- "channeling.storm_within": {
-  "impl": "Allow spell casting while the roll action is active; cancel the cast lockout."
+ "agility.skid_stop": {
+  "impl": "On sprint release within one block of a drop: zero horizontal velocity and hold the player on the edge block."
  },
- "chemistry.assay_grade": {
-  "impl": "On hand-refined outputs, raise the purity component by one grade when the node is held."
+ "agility.handrail": {
+  "impl": "While sprinting on a fence or wall collision top: snap sideways drift back to the centre line."
  },
- "chemistry.flash_test": {
-  "impl": "Flame test on powder items: reveal the grade component in the tooltip result."
+ "agility.give_a_boost": {
+  "impl": "An ally landing on a crouched perk holder facing a wall gets an upward launch of three blocks."
  },
- "chemistry.nose_for_it": {
-  "impl": "Flame test result: list all elements in the dust component instead of only the main one."
+ "agility.chalk_up": {
+  "impl": "Player flag set by chalk use, cleared by water contact; the climb slip roll on wet and ice faces reads it."
  },
- "chemistry.streak_reader": {
-  "impl": "Streak plate use: skip the acid-test requirement when naming the mineral for holders."
+ "agility.breakfall": {
+  "impl": "Crouch on landing: play the roll, keep horizontal velocity and skip the landing stagger."
  },
- "chemistry.true_ratio": {
-  "impl": "In the black powder mixing recipe result, raise the grade by one for holders."
+ "agility.kip_up": {
+  "impl": "Jump input during the knockdown state ends it immediately."
  },
- "clumsiness.chain_of_events": {
-  "impl": "Mishap event: trigger the player's traps and charges within a line."
+ "bounty_hunting.wanted_poster": {
+  "impl": "Poster item bound to a named foe; client arrow toward the sighting position stored on the bounty."
  },
- "clumsiness.disaster_magnet": {
-  "impl": "Mishap event: apply the same mishap to hostile mobs in range."
+ "bounty_hunting.ask_around": {
+  "impl": "Townsperson interaction with a poster: answer from the foe's recorded path through that town's ground in the last three days."
  },
- "clumsiness.fumble": {
-  "impl": "Fumble event: launch the tool as a projectile along the look vector."
+ "commanding.at_ease": {
+  "impl": "Commanded units enter a rest state: they sit and mend slowly, and leave it on the next order."
  },
- "clumsiness.stop_drop_and_roll": {
-  "impl": "Player on fire with a roll input: clear the fire and play the roll animation."
+ "commanding.colour_party": {
+  "impl": "The banner-bearer becomes the formation anchor for the other commanded units."
  },
- "clumsiness.trip": {
-  "impl": "Stumble event on collision: apply fall state to both, longer for the foe."
+ "cybernetics.self_surgery": {
+  "impl": "Workbench interaction opens the implant list; removal skips the surgery station check."
  },
- "coaching.championship_season": {
-  "impl": "Skip charge/combo reset on allies' damage when a holder is within 16 blocks and holding back."
+ "cybernetics.tap_to_wake": {
+  "impl": "Per-implant asleep flag; a sleeping implant skips its tick and its power draw."
  },
- "coaching.hype": {
-  "impl": "Cheer action (emote key) giving adrenaline to allies within 8 blocks, with a cooldown."
+ "dodging.duck": {
+  "impl": "Crouch input within a short window before a projectile hit: the projectile passes through and flies on."
  },
- "coaching.read_the_play": {
-  "impl": "Telegraph packet: show foe attack wind-up direction to the holder and allies in range."
+ "dodging.feint": {
+  "impl": "A dodge cancelled within four ticks turns the facing of a mob in its wind-up toward the first direction."
  },
- "coaching.scouting_report": {
-  "impl": "Look-at timer of 3 seconds sets a shared weak-limb marker (parts hitzone) for the party."
+ "fermentation.sniff_the_bung": {
+  "impl": "Keg interaction shows the batch's remaining days as a row of bubbles over the bung."
  },
- "coaching.told_you_so": {
-  "impl": "Marked-foe attachment; on damage to an ally from it, grant adrenaline (the pack's adrenaline resource) to both."
+ "fermentation.top_up": {
+  "impl": "Adding must to a working keg raises its volume and keeps the batch's age."
  },
- "combat.hot_swap": {
-  "impl": "Hotbar slot change handler: preserve the attack strength ticker."
+ "fishing.read_the_rise": {
+  "impl": "Client-only ring particles at fish spawn spots near a player holding a rod."
  },
- "construction.arches": {
-  "impl": "Waive the unsupported-span check for arch and vault block shapes placed by a holder."
+ "fishing.unhook": {
+  "impl": "Crouch during the reel-in: no catch, no bait use, and the fish entity is released."
  },
- "construction.bastion": {
-  "impl": "On night to dawn tick, restore broken blocks of walls recorded as laid by the holder (repair ledger by owner)."
+ "fishing.dip_net": {
+  "impl": "Hand net use on a fish entity in shallow water turns it into its item."
  },
- "construction.breach_mender": {
-  "impl": "In the breach-repair cost step, set the cost to zero when the repairing player holds the node and the breach is in their town."
+ "fishing.bait_bucket": {
+  "impl": "Fish bucket in the off hand counts as live bait for the cast and loses one fish."
  },
- "construction.built_ins": {
-  "impl": "Placement check for cupboard/shelf blocks flush in a wall: give it a chest-sized container and count it in the furniture scan."
+ "fishing.mend_nets": {
+  "impl": "Net item repair with string, outside the anvil."
  },
- "construction.creaky_boards": {
-  "impl": "Record placed floor blocks by owner; on a non-owner's step (VanillaGameEvent STEP or movement tick) play a creak sound and ping the owner."
+ "fishing.sounding_line": {
+  "impl": "Raycast down through water from the player; show the depth as knots on the line."
  },
- "construction.cullet": {
-  "impl": "Add a cullet item dropped by broken glass and a furnace/kiln recipe returning glass, gated by the node."
+ "fishing.chum": {
+  "impl": "Thrown scraps make a short-lived lure point that raises fish spawn weight around it."
  },
- "construction.dry_stone": {
-  "impl": "Mark dry-stone walls by builder; exempt them from the room damp and crack-decay ticks."
+ "gemcutting.loupe": {
+  "impl": "Tooltip of rough gems shows the flaw roll while a loupe is in the off hand."
  },
- "construction.good_draw": {
-  "impl": "In the pollution/smoke room scan, skip smoke from fireplaces whose builder holds the node and that have a chimney path.",
-  "note": "2026-12-06: no rule fills a room with fireplace smoke yet (the smoke exposure source is machines only: tags/block/exposure/smoke.json), so there is nothing for the perk to lift; build room smoke first or retarget."
+ "gemcutting.tumble": {
+  "impl": "Rough gem item entities in flowing water convert to tumbled stones after a night."
  },
- "construction.grand_hall": {
-  "impl": "In the home-score scan add hall rooms to the score of each resident of the settlement."
+ "gemcutting.pry": {
+  "impl": "Bench action: destroy the host item and return its gems."
  },
- "construction.lamplighter": {
-  "impl": "A timer block or tag on lamps (dusk tick toggles LIT), recipe or placement gated on the node."
+ "gemcutting.test_fit": {
+  "impl": "Tooltip preview of the socket effect when a gem and a socketable item are in opposite hands."
  },
- "construction.master_builder": {
-  "impl": "A furniture designer screen at the carpentry station composing a piece from part blocks, stored as a furniture data entry."
+ "gemcutting.streak_test": {
+  "impl": "Stone-on-sherd use paints a coloured streak particle keyed to the stone's ore tag."
  },
- "construction.mouldings": {
-  "impl": "Add moulding recipes to the carpentry workshop gated on this node (workshop_recipes with a perks field)."
+ "gemcutting.pan_for_chips": {
+  "impl": "Pan use in flowing water rolls the gravel's gem-chip table."
  },
- "construction.murder_holes": {
-  "impl": "Add murder-hole wall pieces as defence features counted by the raid planner (raiders must deal with them)."
+ "helm.heave_to": {
+  "impl": "Crouch at the helm sets a hold flag that cancels drift until the helm is used again."
  },
- "construction.one_way_pane": {
-  "impl": "A silvered-pane block (or block state) blocking mob line of sight from one side; recipe with silver gated on the node."
+ "helm.read_the_wind": {
+  "impl": "Client streamer at the bow, or a particle line, along the weather's wind vector for a minute."
  },
- "construction.rubble_fill": {
-  "impl": "In the wall and room-shell test, treat gravel/rubble cores between two stone faces as solid for breach and strength checks."
+ "history.ask_the_elders": {
+  "impl": "Dialogue option returns the town's founding record line."
  },
- "construction.stained_glass": {
-  "impl": "Register stained glass as a decor style in the room decor scan, gated on the node."
+ "history.date_it": {
+  "impl": "Look-at on a structure block reports the age from the structure's history record."
  },
- "cooking.butchery": {
-  "impl": "Station recipe for carcass items, gated on the perk."
+ "hydrology.dowse": {
+  "impl": "Held-item animation driven by a column scan for water or an aquifer under the player."
  },
- "cooking.canner": {
-  "impl": "Canning recipe at the kitchen: stamp keeps table effects, long shelf life."
+ "hydrology.puddle_clay": {
+  "impl": "Marks the bank block lined: the wetting spread from the channel skips that side."
  },
- "cooking.clamp_storage": {
-  "impl": "Block or structure for a clamp that keeps roots fresh, placeable only with the perk."
+ "lich.speak_with_the_dead": {
+  "impl": "Corpse interaction shows the killer's kind as a brief shade over the body."
  },
- "cooking.feastmaker": {
-  "impl": "Feast event: show a table-effect choice menu to each eater."
+ "lich.bone_pile": {
+  "impl": "Bone pile block; Grave Calling may target a pile in place of a fresh kill."
  },
- "cooking.larder_lord": {
-  "impl": "Storehouse food ticking: clamp freshness grade at Good for the owner's store."
+ "lich.soul_sight": {
+  "impl": "Client glow on living entities under a fifth of their health, for holders only."
  },
- "cooking.live_cultures": {
-  "impl": "Ferment station: a jar item that renews itself and starts new batches."
+ "lich.bottle_a_soul": {
+  "impl": "Bottle use within a few seconds of a death makes a soul bottle; using it frees one soul to the holder."
  },
- "cooking.master_chef": {
-  "impl": "Dish table-effect cap: raise from one to two when the cook has the perk."
+ "lich.cold_spot": {
+  "impl": "Light blocks near the holder render dimmed; townsfolk pathing avoids the holder's room."
  },
- "cooking.seasoning": {
-  "impl": "Cooking station: attach a diner-taste stamp to the dish."
+ "lich.death_rattle": {
+  "impl": "Target mob's look goal is forced away from the holder for two seconds."
  },
- "cooking.signature_dish": {
-  "impl": "Cooking station UI: save a named recipe with a chosen table effect."
+ "linguistics.phrasebook": {
+  "impl": "Phrasebook item with a tongue id; the bearer passes the greeting check of that tongue."
  },
- "cooking.tavern_keeper": {
-  "impl": "Room type check for a tavern with an owner perk; townsfolk visit, pay and talk."
+ "linguistics.point_and_name": {
+  "impl": "Speaker interaction with a looked-at target teaches that one noun of their tongue."
  },
- "cooking.trail_rations": {
-  "impl": "Packing recipe: output a ration item that ignores spoilage in inventories."
+ "lockpicking.listen_at_the_door": {
+  "impl": "While crouched against a door: play the step sounds of entities in the room behind, positioned."
  },
- "corrosion.etch": {
-  "impl": "Use on a locked block with an acid vial: run the lockpick success path."
+ "lockpicking.rake": {
+  "impl": "Skips the pin game on the lowest lock tier and raises a noise event."
  },
- "corrosion.good_catch": {
-  "impl": "Projectile hit on a thrown vial: give the vial to a player with an empty hand."
+ "logistics.manifest": {
+  "impl": "Look-at panel lists package contents for holders."
  },
- "corrosion.pitted": {
-  "impl": "LivingDamageEvent from the player while acid-touched: wear the target's armour."
+ "logistics.fragile": {
+  "impl": "Package flag read by the packing and unloading logic: it rides on top and skips the breakage roll."
  },
- "corrosion.splash_back": {
-  "impl": "Acid damage event: apply acid to the nearest foe."
+ "masonry.scribe_a_line": {
+  "impl": "Marks a line of blocks; mining one of them by the holder skips neighbours' collateral cracking and vein breaks."
  },
- "corrosion.wash_off": {
-  "impl": "Water contact tick: remove the acid effect from the player."
+ "masonry.dress_stone": {
+  "impl": "In-world conversion of rough stone variants to their smooth variant."
  },
- "curating.diorama": {
-  "impl": "Terrarium block entity: scan nearby blocks for habitat match and animate the critter."
+ "performance.muster": {
+  "impl": "Allies in range get a brief direction cue toward the caller."
  },
- "curating.loan": {
-  "impl": "Collection data: a loan link that counts the piece in both collections."
+ "performance.sound_the_hour": {
+  "impl": "At the day's two turning windows: wake sleeping players and townsfolk in range and ring the hour."
  },
- "curating.museum": {
-  "impl": "Home room scan: add a museum room type when display count passes a threshold."
+ "performance.tune_up": {
+  "impl": "Tuned flag for the next song: one missed beat is forgiven."
  },
- "curating.pinned": {
-  "impl": "Item frame/display interaction with a bug item: mark it as non-spoiling."
+ "performance.play_a_request": {
+  "impl": "Townsperson request state; playing the named song near them pays a tip."
  },
- "curating.provenance": {
-  "impl": "Collectable item data: store finder UUID, position and time on pickup, show in tooltip."
+ "performance.count_in": {
+  "impl": "Starts a four-beat lead-in that syncs the song clock of players who join within it."
  },
- "cursed.bad_luck_charm": {
-  "impl": "LivingDamageEvent on the player: chance to make the attacker drop its mainhand item."
+ "performance.hum_along": {
+  "impl": "A crouching ally in range counts as a singer in the song's group."
  },
- "cursed.hexed_ground": {
-  "impl": "Still-timer: mark the block position, and mobs stepping on it get slowness/stumble for a few seconds."
+ "pottery.wedge_the_clay": {
+  "impl": "Wedged component on clay; the kiln's burst roll skips wedged pieces."
  },
- "cursed.mirror_curse": {
-  "impl": "On a curse effect applied to the holder by a source entity, apply it to that source instead."
+ "pottery.slip": {
+  "impl": "Combines two greenware items into a joined form with both patterns."
  },
- "cursed.pass_it_on": {
-  "impl": "On trading a cursed item to another player, remove the binding curse from the giver and apply it to the receiver."
+ "preserving.hang_to_dry": {
+  "impl": "Hanging bundle block that turns into its dried form over time under a roof."
  },
- "cursed.thirteen": {
-  "impl": "Hit counter attachment; on the thirteenth LivingIncomingDamageEvent, cancel and hurt the attacker."
+ "preserving.pot_in_fat": {
+  "impl": "Crock contents flagged potted: the freshness clock stops until the fat is broken."
  },
- "cybernetics.hardened": {
-  "impl": "Implant shock-out check ignores lightning and electric damage for the perk holder."
+ "programming.comment": {
+  "impl": "Notes stored with the program and shown in its viewer to any reader."
  },
- "cybernetics.interface": {
-  "impl": "Terminal screen: enable a touch input mode for players with the perk."
+ "programming.step_through": {
+  "impl": "Debug run mode: the interpreter waits for a key between statements."
  },
- "cybernetics.phantom_feel": {
-  "impl": "Implant failure warning cue (sound and screen) before the fault."
+ "property.to_let": {
+  "impl": "Flags the house as advertised: migration's house pick visits it first."
  },
- "cybernetics.signal_boost": {
-  "impl": "Optic implant tick: glowing outline for hostiles within 8 blocks."
+ "property.inventory": {
+  "impl": "Snapshot of the house's furnishing blocks stored with the lease and shown in the Ledger."
  },
- "cybernetics.uplink": {
-  "impl": "Optic implant sync to allies with implants within 16 blocks."
+ "resilience.set_your_feet": {
+  "impl": "Crouch within the window before a hit: cancel its knockback."
  },
- "deep_breaths.blow_it_back": {
-  "impl": "Cloud source: shift a cloud's field toward a target."
+ "resilience.cold_compress": {
+  "impl": "Clears the bruise slow on one limb."
  },
- "deep_breaths.fan_it_out": {
-  "impl": "Attack swing: push nearby gas fields and smoke away."
+ "riding.whistle_up": {
+  "impl": "Pathfind the player's last-ridden mount to them."
  },
- "deep_breaths.share_a_breath": {
-  "impl": "Interact event on a player: remove their lung sickness."
+ "riding.ground_tie": {
+  "impl": "Mount gets a stay flag until mounted or led."
  },
- "deep_breaths.smoke_sight": {
-  "impl": "Client render: reduce smoke fog and particle blocking for this player."
+ "salvage.pull_nails": {
+  "impl": "Hammer use on structure planks drops nails and leaves the plank."
  },
- "deep_breaths.wet_rag": {
-  "impl": "Sickness shielding: count a cloth item as a dust mask for this perk."
+ "salvage.strip_wire": {
+  "impl": "Broken machine interaction drops wire without dismantling the casing."
  },
- "digging.backfill": {
-  "impl": "Shovel left-click on a hole dug by the player: place back removed blocks."
+ "sneaking.snuff": {
+  "impl": "Turns the torch or candle to its unlit form with no sound or vibration."
  },
- "digging.clay_nose": {
-  "impl": "Player tick: scan 16 blocks for clay and brushable blocks and send glint particles."
+ "sneaking.shadow_step": {
+  "impl": "Client overlay of low-light floor blocks near a sneaking holder."
  },
- "digging.mole": {
-  "impl": "BreakSpeed event: while sprinting on dirt or sand, instant-break and don't cancel sprint."
+ "socialite.wave": {
+  "impl": "Sets a met flag between the two; townsfolk greet a met player by name."
  },
- "digging.sinkhole": {
-  "impl": "Three stamp inputs near a mob: remove blocks under it two deep."
+ "socialite.introduce": {
+  "impl": "Copies the met flag between the two targets."
  },
- "digging.steady_brush": {
-  "impl": "BrushableBlockEntity brush tick: skip the break chance on the item."
+ "socialite.vouch": {
+  "impl": "First-meeting liking of the friend starts from the holder's liking with that person."
  },
- "disguise.costume_change": {
-  "impl": "Allow the head swap action (hotkey or use) between the head slot and an inventory head without the equip delay."
+ "socialite.buy_a_round": {
+  "impl": "Spreads one rumour the player chooses to every townsperson in the tavern."
  },
- "disguise.identity_crisis": {
-  "impl": "On the disguise-failure check, apply a five-second confusion (no targeting) to the mob."
+ "throwing.flick": {
+  "impl": "Pebble projectile triggers buttons and pops small placed items as drops."
  },
- "disguise.in_character": {
-  "impl": "Player tick on crouch with a mob head: play that mob's ambient sound via a head-to-sound table."
+ "throwing.up_the_sleeve": {
+  "impl": "Hidden-in-hand flag: the knife is not rendered and does not count as a drawn weapon to townsfolk."
  },
- "disguise.siren_call": {
-  "impl": "Key or use action raycasts a point, sets navigation targets for nearby mobs of the head's type."
+ "throwing.plant": {
+  "impl": "Places the spear as a small block entity that accepts a lead knot."
  },
- "disguise.turncoat": {
-  "impl": "On the holder's first hit while disguised, retarget hostile mobs to the nearest mob and cancel their aggro on the player."
+ "throwing.walking_staff": {
+  "impl": "A held spear cancels the slope slow."
  },
- "dodging.bullet_time": {
-  "impl": "Per-fight action: tick-rate slow on mobs and projectiles for two seconds."
+ "throwing.skip_a_stone": {
+  "impl": "Stone projectile bounces off water at a shallow angle, up to three times."
  },
- "dodging.dance_partner": {
-  "impl": "Dodge event: teleport the player behind the attacker."
+ "throwing.underhand": {
+  "impl": "Crouch-drop throws the item in an arc to the looked-at block; fragile items skip the break roll."
  },
- "dodging.friendly_fire": {
-  "impl": "Projectile miss handler: continue the projectile to the next hostile along its path."
+ "vampire.invitation": {
+  "impl": "Per-house invited flag; invited houses skip the night lock for the holder."
  },
- "dodging.matador": {
-  "impl": "Dodge event on a charging mob: redirect its attack to the entity behind."
+ "vampire.lull": {
+  "impl": "Clears the flee goal of animals near a crouching holder."
  },
- "dodging.taunt": {
-  "impl": "Track consecutive misses per mob against the player; apply a self-stagger."
+ "vampire.taste": {
+  "impl": "Shows the creature's last food and home biome as icons."
  },
- "doing_time.cellmate": {
-  "impl": "Talk option on jail NPC: hand out a rumour."
+ "vampire.clot": {
+  "impl": "Clears bleeding on the holder at a blood cost."
  },
- "doing_time.connections": {
-  "impl": "Release event: post a fence job to the town's board."
+ "vampire.dark_eyes": {
+  "impl": "Client edge outline for door and opening blocks in low light."
  },
- "doing_time.file_in_a_cake": {
-  "impl": "Baking recipe tagged for a jailed recipient: yields a cake that grants an escape tool."
+ "vampire.no_reflection": {
+  "impl": "Sight checks toward the holder that pass through glass or water fail."
  },
- "doing_time.yard_rules": {
-  "impl": "Prisoner AI: target the player's attackers while both are jailed."
+ "wayfarer.milestone": {
+  "impl": "Marks the block with the distance to the nearest town; any player who looks at it reads it."
  },
- "dyeing.banner_mark": {
-  "impl": "Group data: store the banner pattern, render it on maps and in the world."
+ "wayfarer.beaten_path": {
+  "impl": "Leaves a faint trail overlay along the holder's path for party members for a day."
  },
- "dyeing.camouflage": {
-  "impl": "Mob detection range modifier: matching armour dye and biome reduce range."
+ "wayfarer.road_song": {
+  "impl": "Led and following pack animals match the holder's speed while the key is held."
  },
- "dyeing.colourfast": {
-  "impl": "Repair and reforge recipes: copy the dye component across the result."
+ "wayfarer.drop_the_pack": {
+  "impl": "Places the pack as a block with a personal map marker."
  },
- "dyeing.dip": {
-  "impl": "Dye vat interaction: apply to the full stack instead of one item."
+ "werewolf.nose_down": {
+  "impl": "Shows the kind and age of the most recent entity track through that block."
  },
- "dyeing.wash_out": {
-  "impl": "Cauldron interaction on dyed items: strip the dye component."
+ "werewolf.howl": {
+  "impl": "Wolves in range play a howl at their positions and glow for the holder briefly."
  },
- "eating.eating_contest": {
-  "impl": "Contest interaction with a townsfolk comparing eaten portion counts; set a daily cook-for-player flag."
+ "werewolf.play_bow": {
+  "impl": "Wild wolf target is cleared and it enters a play state toward the holder."
  },
- "eating.leftovers": {
-  "impl": "LivingEntityUseItemEvent.Stop on a dish: return a half-portion item with the bowl instead of consuming."
+ "werewolf.share_the_kill": {
+  "impl": "Wolves that eat meat dropped by the holder are marked friendly to them."
  },
- "eating.pie_face": {
-  "impl": "Use on pie items: launch a projectile that applies blindness and slowness on hit, consuming the pie."
+ "werewolf.shake_dry": {
+  "impl": "Clears the wet, muddy and snow-covered states at once."
  },
- "eating.sniff": {
-  "impl": "Tooltip/hover on food with a rot component: show a fresh/off label for holders."
+ "werewolf.paw_the_earth": {
+  "impl": "Beast shape counts as a shovel for shovel-mineable blocks."
  },
- "eating.spread": {
-  "impl": "Dish block on a table: on eat by any player, apply the dish's table effect to that player."
+ "afterglow.count_the_ticks": {
+  "impl": "While still: tick rate scales audibly with the source's strength in three clear steps."
  },
- "emberskin.flare": {
-  "impl": "Hurt event on the player: set the attacker on fire when the player is burning."
+ "afterglow.trefoil": {
+  "impl": "Painted marker block entity that plays ticks to all players in range."
  },
- "emberskin.forged": {
-  "impl": "On leaving fire with the player alive, set a flag; the next hit sets the target on fire."
+ "antivenom.tie_it_off": {
+  "impl": "Pauses the poison effect's timer and damage while tied; the limb is slowed meanwhile."
  },
- "emberskin.hot_hands": {
-  "impl": "Block pickup/break of lit logs and pots: skip the burn damage when the player has the perk."
+ "antivenom.know_the_bite": {
+  "impl": "Shows the kind of the poisoning's source entity."
  },
- "emberskin.pat_it_out": {
-  "impl": "Player tick: if crouching and on fire, extinguish."
+ "arson.tinder_bundle": {
+  "impl": "Ignition with a bundle in the off hand skips the rain and wet-block checks; uses the bundle."
  },
- "emberskin.trailblazer": {
-  "impl": "Player tick while burning: spawn short-lived fire hazard entities behind."
+ "arson.candle_timer": {
+  "impl": "A lit candle on a flammable block ignites it when its burn-down finishes."
  },
- "enchanting.arcane_mending": {
-  "impl": "Player tick every N seconds: repair one durability on held and worn enchanted items."
+ "bartering.bite_the_coin": {
+  "impl": "Reveals a gilded or false flag on gold items that piglins and merchants would reject."
  },
- "enchanting.bridgework": {
-  "impl": "At the modifier-conversion step offer a choice list instead of the fixed mapping, gated on the node."
+ "bartering.trade_call": {
+  "impl": "Piglins in range pause aggression for five seconds if the caller holds gold."
  },
- "enchanting.catalogue": {
-  "impl": "On enchantment sight (table offer, item tooltip, shelf), record in a player attachment; render a Ledger page."
+ "bomb_squad.sniff_powder": {
+  "impl": "Client cue toward TNT, powder kegs and charges within six blocks, through walls."
  },
- "enchanting.curse_forge": {
-  "impl": "Table mode generating a curse pair (strong effect plus chosen drawback) from a data table."
+ "bomb_squad.flag_it": {
+  "impl": "Flag block that shows an outline of the adjacent charge to party members."
  },
- "enchanting.eterna_sense": {
-  "impl": "Client overlay on enchanting table/bookshelf looks: show power and eterna values for holders (a HUD packet)."
+ "bravery.stand_your_ground": {
+  "impl": "Cancels fear pushback and forced retreat from roar-type attacks."
  },
- "enchanting.grand_library": {
-  "impl": "Room scan (workshops) for all shelf kinds; add a table offer slot chosen from the player's catalogue attachment."
+ "bravery.stare_down": {
+  "impl": "While the holder holds gaze and is still: the beast's charge goal is replaced by a circling goal."
  },
- "enchanting.index": {
-  "impl": "Lectern block entity linked to the library network (nearby_storage): search by enchant name and pull the book."
+ "bribery.size_up": {
+  "impl": "Shows the mark's preferred bribe kind on the look-at panel."
  },
- "enchanting.mirror_shelf": {
-  "impl": "Mirror shelf block: in the table's power scan, count it as the neighbouring shelf's type and power."
+ "bribery.leave_a_tip": {
+  "impl": "Overpaying a keeper returns one current rumour."
  },
- "enchanting.runesmith": {
-  "impl": "A rune recipe at the table combining two enchantment components via a data-driven fusion table."
+ "burglary.case_the_joint": {
+  "impl": "Shows the owner's schedule gaps for that house."
  },
- "enchanting.turn_curse": {
-  "impl": "On the curse effect hook for the held weapon, apply the curse effect to the target instead of the wielder."
+ "burglary.shoes_off": {
+  "impl": "Bootless steps on wooden floors raise no noise event."
  },
- "engineering.belt_sense": {
-  "impl": "Look-at panel provider (Jade): show items or fluid per second for belts and pipes when the perk is held."
+ "bushcraft.lean_to": {
+  "impl": "Places a lean-to structure that counts as cover for rain and rest checks."
  },
- "engineering.blueprints": {
-  "impl": "Blueprint item: scan the room's blocks to NBT, and a place mode that shows ghosts."
+ "bushcraft.fire_reflector": {
+  "impl": "A log wall beside a campfire doubles its warmth reach on the open side and none behind."
  },
- "engineering.clockmaker": {
-  "impl": "New automaton entity and recipe family; craft check on the perk at the engineering bench."
+ "caravaneering.hitch_on": {
+  "impl": "Leashes the animal to the caravan entity."
  },
- "engineering.colour_code": {
-  "impl": "Belt/pipe dye interaction: store colour and filter connection checks by it."
+ "caravaneering.road_news": {
+  "impl": "Dialogue option lists hazards recorded on the route the caravan has travelled."
  },
- "engineering.dual_patterns": {
-  "impl": "Assembler block entity: allow a second recipe slot when the owner holds the perk."
+ "coaching.blow_the_whistle": {
+  "impl": "Pings the looked-at point for allies in range."
  },
- "engineering.factory_mind": {
-  "impl": "Ledger Plan chapter: unlock the production chain view on the perk."
+ "coaching.spar": {
+  "impl": "Sparring state between two players: damage is counted as touches, not health."
  },
- "engineering.freewheel": {
-  "impl": "Machine block entity tick: with a freewheel flag, keep progress running for a few ticks after speed drops to zero and finish the current piece."
+ "corrosion.litmus": {
+  "impl": "Paper turns red or blue by the fluid's acid tag."
  },
- "engineering.hand_crank": {
-  "impl": "PlayerInteractEvent.RightClickBlock on an unpowered small kinetic machine: feed it speed while held, with stamina cost."
+ "corrosion.neutralise": {
+  "impl": "Converts an acid source or puddle to harmless water or residue."
  },
- "engineering.hot_work": {
-  "impl": "Wiring placement/removal event: skip the shock/short check for holders of the perk."
+ "criminal.hood_up": {
+  "impl": "Hides the nameplate and the identity seen by witnesses at range."
  },
- "engineering.insulation": {
-  "impl": "LivingIncomingDamageEvent: cancel the electric damage type for holders."
+ "criminal.whistle_from_the_corner": {
+  "impl": "An ally marked as lookout raises a sound cue to the holder when a guard enters their sight."
  },
- "engineering.logic": {
-  "impl": "Wiring block gate capacity: raise the cap per block for owners with the perk."
+ "criminal.loose_board": {
+  "impl": "Per-player hidden one-slot cache in a floor block."
  },
- "engineering.shear_pin": {
-  "impl": "Create overstress/over-speed break path (CreateBreaks): if the block holds a pin item/flag, stop instead of popping."
+ "criminal.alibi": {
+  "impl": "Timed alibi flag that lowers the weight of witness reports made during it."
  },
- "engineering.stencils": {
-  "impl": "Item use on pipe/belt: write a label onto the block entity and render it for all."
+ "curating.label": {
+  "impl": "Attaches a text card to a display, shown on look-at."
  },
- "engineering.substations": {
-  "impl": "Grid linking rule: allow a transformer to join grids beyond the normal range for holders."
+ "curating.dust": {
+  "impl": "Displays gather a dust state over time that dims them; a cloth clears it."
  },
- "engineering.tolerances": {
-  "impl": "Recipe gating for mechanical crafter: allow smithing-grade recipes when the player who built or fed it holds the perk."
+ "cursed.knock_on_wood": {
+  "impl": "Blocks a repeat of the last mishap kind until another kind occurs."
  },
- "exploration.atlas_keeper": {
-  "impl": "Cartography table copy recipe: skip the material cost for holders."
+ "cursed.salt_line": {
+  "impl": "Salt line block: players carrying cursed items cannot cross, and cursed mobs will not path over it."
  },
- "exploration.blaze_trail": {
-  "impl": "Item use on a block: add a trail marker to the group's map data."
+ "deep_breaths.test_the_air": {
+  "impl": "The held candle flame changes colour or dies by the gas ahead of the player."
  },
- "exploration.contour": {
-  "impl": "Map render: add contour shading to maps for holders."
+ "deep_breaths.cough_it_up": {
+  "impl": "Clears the dust build-up meter, with a loud noise event."
  },
- "exploration.echo_runner": {
-  "impl": "Map run generation: expose or flag secret rooms for holders."
+ "digging.test_pit": {
+  "impl": "Shows the next four blocks down as a column readout; breaks nothing."
  },
- "exploration.map_sense": {
-  "impl": "Map device tooltip: reveal modifiers for holders."
+ "digging.sift": {
+  "impl": "Sieve use rolls the small-finds table of the block's dig site."
  },
- "exploration.naturalist": {
-  "impl": "Map render: draw habitat regions for studied species."
+ "disguise.mirror_check": {
+  "impl": "Shows the disguise's current strength and what weakens it."
  },
- "exploration.worldwalker": {
-  "impl": "Map device portal count: add one for a party with a holder."
+ "disguise.walk_the_walk": {
+  "impl": "While walking at mob pace: skip the periodic see-through check."
  },
- "falling.cannonball": {
-  "impl": "LivingFallEvent in water: splash in a radius of 3."
+ "dyeing.swatch": {
+  "impl": "Makes a swatch item showing the exact mixed colour."
  },
- "falling.comet": {
-  "impl": "LivingFallEvent: for drops of 30+ with empty hands, crater and knock back entities."
+ "dyeing.tie_dye": {
+  "impl": "Applies a seeded per-player pattern overlay to the dyed cloth."
  },
- "falling.soft_target": {
-  "impl": "LivingFallEvent: if a mob is below, shift the fall damage onto it."
+ "eating.savour": {
+  "impl": "Slow eat: afterwards the dish's ingredients are listed for the eater."
  },
- "falling.spring_heels": {
-  "impl": "LivingFallEvent: bounce on those block tags like slime."
+ "eating.clean_plate": {
+  "impl": "Returns a clean bowl and uses the bread; counts both as eaten."
  },
- "falling.walk_it_off": {
-  "impl": "Limb system tick: heal fall-wounded limbs while the player moves."
+ "emberskin.blow_on_it": {
+  "impl": "Relights an ember-state fire block."
  },
- "farming.companion_planting": {
-  "impl": "Crop growth tick: check neighbouring crop pairs and apply a pest-resistance value."
+ "emberskin.singe": {
+  "impl": "Clears web, leech and burr states at a small burn."
  },
- "farming.cover_crops": {
-  "impl": "Growth tick on cover crops raising a soil nitrogen value."
+ "fencing.chalk_sign": {
+  "impl": "Renders a sign near the fence's house for holders only."
  },
- "farming.geneweaver": {
-  "impl": "Gene lock flag on genes; breeding passes locked genes unchanged."
+ "fencing.hand_sign": {
+  "impl": "Opens the fence's second stock list."
  },
- "farming.hot_compost": {
-  "impl": "Compost block heat source feeding the room climate of an adjacent greenhouse."
+ "firemaking.feather_stick": {
+  "impl": "Feather stick item: counts as tinder that never fails a spark roll."
  },
- "farming.mutation_sense": {
-  "impl": "Ledger page reveal gated on the perk: one extra hidden mutation condition."
+ "firemaking.read_the_smoke": {
+  "impl": "Campfire smoke particles lean by the next day's forecast for holders."
  },
- "farming.seed_vault": {
-  "impl": "A seed packet pinned by a holder is vaulted (PinnedPackets.Pin.vaulted): it replants from its line without paying a seed (#3036)."
+ "forgery.trace": {
+  "impl": "Creates a traced signature item usable once on a forged paper."
  },
- "farming.shake_the_tree": {
-  "impl": "LeftClickBlock on a fruiting trunk: drop all ripe fruit in the crown."
+ "forgery.blot": {
+  "impl": "Clears a written page if its ink is under a day old."
  },
- "farming.smudge_pots": {
-  "impl": "Smudge pot block lit state grants the season override in a radius for fruit trees."
+ "gardening.weed_mat": {
+  "impl": "Matted soil flag blocks weed growth on adjacent blocks."
  },
- "farming.terracing": {
-  "impl": "Terrace block shape/placement check marking water-holding farmland on slopes."
+ "gardening.stake": {
+  "impl": "Staked flag: the plant ignores trample and storm break events."
  },
- "farming.topworking": {
-  "impl": "Use item on a log/leaf block with a scion: convert crown to the scion's fruit."
+ "gift_giving.wrap": {
+  "impl": "Wrapped item hides its contents and tooltip until used."
  },
- "farming.twin_graft": {
-  "impl": "Topworking variant: graft a half crown with a second fruit and separate seasons."
+ "gift_giving.gift_card": {
+  "impl": "Stores a message on the wrap, shown on opening."
  },
- "fasting.break_fast": {
-  "impl": "Food eat event: if the player fasted a day, heal all limbs."
+ "gliding.wind_sock": {
+  "impl": "Shows updraft columns as particles for a short while."
  },
- "fasting.grumbling": {
-  "impl": "Hunger low tick: townsfolk AI goal to hand over food when the player is hungry."
+ "gliding.flare_out": {
+  "impl": "A pitch-up inside the landing window cancels landing damage and stagger."
  },
- "fasting.hollow": {
-  "impl": "Mob target goal check: ignore hungry players for smell-based trackers."
+ "grave_robbing.read_the_stone": {
+  "impl": "Shows the grave's loot tier on look-at."
  },
- "fasting.vision_quest": {
-  "impl": "Fast timer reaching three days: generate a marker to an unvisited structure."
+ "grave_robbing.sound_the_lid": {
+  "impl": "Plays a hollow or dull knock by whether the grave holds loot or an occupant."
  },
- "fermentation.blend": {
-  "impl": "Keg recipe: merge effects of two same-kind batches."
+ "grounding.wet_finger": {
+  "impl": "Reports whether the wire carries power; no shock."
  },
- "fermentation.bottle_conditioning": {
-  "impl": "Bottle component with an age timestamp; improve value over a week."
+ "grounding.earth_stake": {
+  "impl": "Rod block: shock damage within four blocks is redirected into it."
  },
- "fermentation.cellar_sense": {
-  "impl": "Look-at tooltip on kegs showing preferred room climates."
+ "highway_robbery.mask_up": {
+  "impl": "Masked flag: road crimes are recorded against the mask, not the player."
  },
- "fermentation.house_style": {
-  "impl": "Tavern order generator reading the player's batches."
+ "highway_robbery.stand_and_deliver": {
+  "impl": "Lone travellers halt and open a demand dialogue."
  },
- "fermentation.skim": {
-  "impl": "Keg block interaction during spoil stage: extract batch."
+ "hosting.lay_the_table": {
+  "impl": "Guests pathfind to seats with a plate first."
  },
- "firemaking.bank_the_fire": {
-  "impl": "Campfire block: a banked state that preserves embers and relights on use."
+ "hosting.light_in_the_window": {
+  "impl": "Raises the chance of social visits to that home while lit."
  },
- "firemaking.ember_eyes": {
-  "impl": "Client render: outline lit furnaces, fires and lava within 16 blocks."
+ "intimidation.loom": {
+  "impl": "Seated townsperson's conversations are cut while the holder stands adjacent."
  },
- "firemaking.fire_walk": {
-  "impl": "LivingIncomingDamageEvent and ignition: cancel fire and campfire burns for the player."
+ "intimidation.break_something": {
+  "impl": "Sets an attentive flag on the mark that lets the next threat skip its opening check."
  },
- "firemaking.firebreak": {
-  "impl": "Fire extinguish event: block spread and swap drops of burnt blocks for charcoal."
+ "last_legs.lean_on": {
+  "impl": "Leg-wound slow is lifted while adjacent to a wall or a willing ally and not sprinting."
  },
- "firemaking.tame_the_blaze": {
-  "impl": "Use action aimed at a fire block: mark it as non-spreading."
+ "last_legs.crawl": {
+  "impl": "Allows slow movement in the downed state."
  },
- "foraging.bark_tan": {
-  "impl": "Tanning recipe: accept bark as the tanning agent."
+ "looting.turn_out_pockets": {
+  "impl": "Look-at panel lists item kinds on a corpse, without counts."
  },
- "foraging.collector": {
-  "impl": "Exhibit room check: count a full critter set toward the museum."
+ "looting.boot_check": {
+  "impl": "A second small table for boots, rolled once per corpse."
  },
- "foraging.critter_lure": {
-  "impl": "Jar block ticking at night: spawn biome critters near it."
+ "lying.straight_face": {
+  "impl": "Skips the doubt mark on a failed or passed lie when liking is positive."
  },
- "foraging.forage_patch": {
-  "impl": "Marker action on a wild plant: add a map decoration with the regrowth timer."
+ "lying.change_the_subject": {
+  "impl": "Ends a guard's questioning dialogue with no result, once per guard per day."
  },
- "foraging.glowkeeper": {
-  "impl": "Jar block with a glow critter inside: emit light."
+ "middle_management.open_door": {
+  "impl": "An unhappy worker walks to the holder and states the cause before the quit roll."
  },
- "foraging.net_sweep": {
-  "impl": "Net swing: catch every critter entity in an arc instead of one."
+ "middle_management.memo": {
+  "impl": "Stores one standing order on the station."
  },
- "foraging.rare_find": {
-  "impl": "Daily biome check: glow or mark the rarest herb nearby."
+ "musicianship.hum_a_few_bars": {
+  "impl": "Stores the heard tune for the holder to transcribe at a desk."
  },
- "foraging.season_sense": {
-  "impl": "Ledger page: list seasonal wild plants from the plant table."
+ "musicianship.busk": {
+  "impl": "Townsfolk who pass a playing holder with a hat block add coins to it."
  },
- "foraging.terrarium": {
-  "impl": "Terrarium block entity holding several critters, rendered as decor."
+ "navigation.thumb_a_bearing": {
+  "impl": "Stores a bearing line on the card toward the looked-at point."
  },
- "foraging.wild_cutting": {
-  "impl": "Shear interaction on wild plants: give a cutting item that plants as a crop."
+ "navigation.follow_the_water": {
+  "impl": "Card arrow along the flow direction of adjacent water."
  },
- "foraging.wild_fibre": {
-  "impl": "Loom recipes for nettle and reed to cordage, gated on the perk."
+ "observation.second_glance": {
+  "impl": "Panel line for anomalies: a trapped chest, a false wall, a disguised mob."
  },
- "forgery.aged_ink": {
-  "impl": "Forged paper item: set an age component years in the past."
+ "observation.count_heads": {
+  "impl": "Counts entities of the looked-at kind within eight blocks of the target."
  },
- "forgery.copyist": {
-  "impl": "Copy recipe: instant at the station and flagged legal."
+ "photography.frame_up": {
+  "impl": "Client grid overlay in the viewfinder."
  },
- "forgery.masterwork": {
-  "impl": "Forgery detection check: always pass for holders."
+ "photography.self_portrait": {
+  "impl": "Takes the photo from in front of the player, facing them."
  },
- "forgery.pin_it_on_them": {
-  "impl": "Bounty/mark system: reassign the mark with the forged item."
+ "pickpocketing.window_shop": {
+  "impl": "Shows silhouettes of the mark's liftable items."
  },
- "forgery.trade_writ": {
-  "impl": "Toll check: accept the forged writ held by a passenger."
+ "pickpocketing.cutpurse": {
+  "impl": "Drops the mark's coin purse as an item behind them, unnoticed for a few seconds."
  },
- "freeloading.dine_and_dash": {
-  "impl": "On leaving a tavern with an unpaid tab, skip the crime and debt once per day (rationed)."
+ "plundering.all_clear": {
+  "impl": "A fire lit in a cleared camp puts a marker on party members' maps."
  },
- "freeloading.doggy_bag": {
-  "impl": "Crouch-use on a friend's dish: give a portion item, reducing the dish's servings."
+ "plundering.kick_in": {
+  "impl": "Sprint collision opens locked camp doors and staggers a mob behind them."
  },
- "freeloading.guilt_trip": {
-  "impl": "On a friend's cooking output with the holder nearby, add one extra portion item to the holder."
+ "precision.water_level": {
+  "impl": "Shows the height difference along the row of blocks ahead."
  },
- "freeloading.seconds": {
-  "impl": "Allow a second serving per player from another player's spread dish block."
+ "precision.plumb_bob": {
+  "impl": "Highlights the first solid block directly under the looked-from edge."
  },
- "freeloading.sob_story": {
-  "impl": "Talk action on a liked townsfolk giving coins with no debt record; daily limit."
+ "reading.flick_through": {
+  "impl": "Shows the book's subject and length without opening it or counting it read."
  },
- "gardening.cutting": {
-  "impl": "Shears interaction: drop a cutting item that places the plant."
+ "reading.read_upside_down": {
+  "impl": "Opens a read-only view of a written item held by a nearby player or townsperson."
  },
- "gardening.deadhead": {
-  "impl": "Shears interaction on a spent flower: reset growth with a shorter timer."
+ "recovery.splint": {
+  "impl": "Splinted limb ignores its wound penalty; hard use breaks the splint."
  },
- "gardening.evergreen": {
-  "impl": "Season check ignores winter for blocks in the player's garden."
+ "recovery.sleep_it_off": {
+  "impl": "Allows day sleep while wounded; wakes the player when the first wound heals."
  },
- "gardening.hedge_maze": {
-  "impl": "Hedge pattern detector; apply confusion to mobs pathing inside."
+ "rotproof.salt_the_wound": {
+  "impl": "Confines wither damage to the limb it started in."
  },
- "gardening.trellis": {
-  "impl": "Climbing flower growth ticks along adjacent wall/fence blocks."
+ "rotproof.bind_it": {
+  "impl": "Withered limb keeps function until the binding is hit off."
  },
- "gemcutting.bezel": {
-  "impl": "On death drops (LivingDropsEvent), keep socketed gems by moving them to the grave item or removing them from loss rolls."
+ "rummaging.shake_it": {
+  "impl": "Plays one of four sounds by the container's dominant content: metal, glass, cloth or nothing."
  },
- "gemcutting.cleave_rough": {
-  "impl": "Lapidary workshop recipe (workshop_recipes) with a perks gate: one rough gem in, two smaller out."
+ "rummaging.leave_it_tidy": {
+  "impl": "Opening without taking raises no owner notice."
  },
- "gemcutting.crack_geode": {
-  "impl": "Right-click or break on a geode block with a hammer tag item: drop crystals unbroken (loot table variant)."
+ "scholar.margin_notes": {
+  "impl": "Stores a sketch entry with the target and place."
  },
- "gemcutting.facet_choice": {
-  "impl": "Add an affix pick to the cut screen; weight the roll toward the chosen affix when the node is held."
+ "scholar.cite": {
+  "impl": "A shown book on the topic passes the listener's belief check once."
  },
- "gemcutting.fossil_hunter": {
-  "impl": "Add suspicious-block dig sites to the vein sense and skip the brush's fail roll (BlockEvent on brush use)."
+ "scholar.compare": {
+  "impl": "Tooltip shows the differences between the two held items."
  },
- "gemcutting.geode_sense": {
-  "impl": "Add the geode block tag to the vein-sense scan (ore sense) for holders."
+ "scholar.footnote": {
+  "impl": "World note visible to players who hold a copy of the writer's Ledger page."
  },
- "gemcutting.heartstone": {
-  "impl": "Worldgen/ore-vein feature: one heart block per vein with a loot table of a crystal item; vein-sense reveals it to holders."
+ "self_awareness.take_your_pulse": {
+  "impl": "Pulses the crown at a rate set by the hidden fatigue value."
  },
- "gemcutting.inlay": {
-  "impl": "Furniture inlay slot taking a gem: count it in the decor scan and apply the gem's effect to players in the room."
+ "self_awareness.check_yourself": {
+  "impl": "Shows the limb wound panel in detail."
  },
- "gemcutting.matched_set": {
-  "impl": "Tag each cut gem with its source stone id; on equipment change, apply the bonus modifier when two or more share it."
+ "smuggling.false_bottom": {
+  "impl": "Adds a hidden slot that searches skip."
  },
- "gemcutting.recut": {
-  "impl": "Cut action on an item's socketed gem component, rerolling in place without removing it."
+ "smuggling.lantern_code": {
+  "impl": "Sends a line-of-sight light cue to party members who can see the lantern."
  },
- "gemcutting.resonant_cut": {
-  "impl": "Cut gems to a pitch value and accept them in the crystal's card slot (Resonance coil card check)."
+ "spellshock.hackles": {
+  "impl": "Directional cue when a spell targets the holder from outside their view."
  },
- "gemcutting.specimen_case": {
-  "impl": "Display-case scan: count cut gems for the museum score and the room furniture value."
+ "spellshock.ground_out": {
+  "impl": "Clears one lingering magical effect; scorches the block."
  },
- "getting_ambushed.back_to_the_wall": {
-  "impl": "LivingIncomingDamageEvent: cancel hits from behind when a wall is behind the player."
+ "spelunking.drop_a_stone": {
+  "impl": "Plays the landing sound after a delay true to the depth."
  },
- "getting_ambushed.check_corners": {
-  "impl": "Peek key action: reveal entities behind the corner via glow for a short time."
+ "spelunking.guide_string": {
+  "impl": "Lays a visible line behind the holder, using string as it goes."
  },
- "getting_ambushed.counter_ambush": {
-  "impl": "Ambush timestamp on hurt; LivingDamageEvent: crit within one second."
+ "sprinting.warm_up": {
+  "impl": "The next sprint started within a minute has no wind-down penalty at its end."
  },
- "getting_ambushed.i_knew_it": {
-  "impl": "Ambush event: apply glowing to the attacker for allies once per day."
+ "sprinting.off_the_blocks": {
+  "impl": "Skips sprint acceleration when starting from a crouch."
  },
- "getting_ambushed.jumpy": {
-  "impl": "Player tick: for hostiles within 6 blocks out of sight, play a cue sound."
+ "survivor.make_do": {
+  "impl": "One-use stand-in for a missing tool in hand jobs and crafts."
  },
- "getting_lost.asking_for_directions": {
-  "impl": "Villager interaction while lost: show the nearest town marker."
+ "survivor.sleep_rough": {
+  "impl": "Allows sleep without a bed; sets no spawn."
  },
- "getting_lost.bushwhack": {
-  "impl": "Lost state tick: remove slowdown from bush, shallow water and snow blocks."
+ "survivor.signal_fire": {
+  "impl": "Tall smoke column visible to party members at long range, with a map marker."
  },
- "getting_lost.feral": {
-  "impl": "Animal AI check: skip hostility and flee for players lost a day."
+ "survivor.last_match": {
+  "impl": "Ignition cannot fail when the stack size is one."
  },
- "getting_lost.lucky_find": {
-  "impl": "Chest loot generation while player is lost: guarantee non-empty roll."
+ "swimming.tread_water": {
+  "impl": "No stamina drain and no sinking while idle at the surface."
  },
- "getting_lost.trail_gone_cold": {
-  "impl": "Mob chase tick: clear the target when the player crosses a water body."
+ "swimming.duck_dive": {
+  "impl": "Fast downward impulse from the surface."
  },
- "gift_giving.care_package": {
-  "impl": "Bundle placed on a bed: pause rot ticks on food inside until opened."
+ "teaching.show_me": {
+  "impl": "Shows the holder the failed check's cause."
  },
- "gift_giving.gift_horse": {
-  "impl": "On a trade/give of a tamed animal, transfer owner UUID to the friend instead of resetting the taming."
+ "teaching.chalkboard": {
+  "impl": "Board block stores one hint from the writer's skills, readable once a day by others."
  },
- "gift_giving.keepsake": {
-  "impl": "Keepsake item stores one chosen perk id; while worn by another player, grant that perk (ExileSkills.has override)."
+ "trapfinding.flour_dust": {
+  "impl": "Reveals tripwires in a cone for a minute."
  },
- "gift_giving.ribbon": {
-  "impl": "Mark chest block entity with a gift flag when a non-owner adds a wrapped gift; render a ribbon until the owner opens."
+ "trapfinding.wedge": {
+  "impl": "Disables the plate until the spike is removed."
  },
- "gift_giving.token": {
-  "impl": "Token item with an owner id: client compass arrow to the owner while it is in the ally's inventory."
+ "under_pressure.slow_rise": {
+  "impl": "Ascent along a rope or chain skips decompression damage."
  },
- "gliding.barrel_roll": {
-  "impl": "Glide input event: i-frames against projectiles for a short roll."
+ "under_pressure.hand_signs": {
+  "impl": "Underwater pings show to allies with a hand icon and need no voice."
  },
- "gliding.dive_bomb": {
-  "impl": "Drop/throw while diving: set projectile velocity along the aim."
+ "waste_management.sort_the_bins": {
+  "impl": "Splits garbage into three item kinds."
  },
- "gliding.flying_v": {
-  "impl": "Glide speed sync for allies behind the leader."
+ "waste_management.compost": {
+  "impl": "Buried scraps turn the block to rich soil after some days."
  },
- "gliding.slipstream": {
-  "impl": "Glide durability/stamina: skip the cost when behind an ally within a cone."
+ "watchkeeping.sound_off": {
+  "impl": "Raises town mood slightly for the night; counts once an hour."
  },
- "gliding.strafe": {
-  "impl": "Remove glide aim penalty for ranged attacks."
+ "watchkeeping.shade_the_lantern": {
+  "impl": "Shuttered lantern: the holder gets low-light sight while on a watch post."
  },
- "gossip.eavesdrop": {
-  "impl": "Townsfolk talk tick near a player: grant the news line."
+ "allergies.hold_it_in": {
+  "impl": "Delays the sneeze while crouch is held, up to ten seconds."
  },
- "gossip.name_drop": {
-  "impl": "Talk option: raise regard using a friendly third party."
+ "allergies.bless_you": {
+  "impl": "Townsperson reacts to a sneeze with a line and gives a handkerchief once a day."
  },
- "gossip.snitch": {
-  "impl": "Guard talk option: queue a guard raid on the camp."
+ "bird_feeding.scatter_seed": {
+  "impl": "Thrown seed makes a feeding point birds path to."
  },
- "gossip.spin_doctor": {
-  "impl": "Talk option: once a week reduce town grudge standing."
+ "bird_feeding.perch": {
+  "impl": "Bird mounts the player's arm until they move fast."
  },
- "gossip.tall_tales": {
-  "impl": "Talk option: unlock extra quests from boss kills."
+ "carousing.run_a_tab": {
+  "impl": "Per-tavern tab settled at dawn or on leaving."
  },
- "grave_robbing.fill_it_in": {
-  "impl": "Block place event on robbed grave: restore state flag and skip crime report."
+ "carousing.bar_song": {
+  "impl": "Townsfolk in the tavern join a song state; mood rises while it lasts."
  },
- "grounding.arc": {
-  "impl": "On shock damage to the holder, halve it and hurt the nearest hostile mob for the same amount."
+ "clumsiness.oops": {
+  "impl": "A dropped heavy item beside a mob stops it for a moment."
  },
- "grounding.jump_start": {
-  "impl": "Right-click a machine within a time of taking shock damage: set it powered for 1200 ticks."
+ "clumsiness.catch_yourself": {
+  "impl": "A stumble beside a solid block is cancelled."
  },
- "grounding.lightning_rod": {
-  "impl": "Thunder tick: redirect lightning to the holder while a metal-tag item is raised in a storm."
+ "collector.tick_it_off": {
+  "impl": "First-pickup record per item id, shown as a ticked list in the Ledger."
  },
- "grounding.overload": {
-  "impl": "On shock damage with an attacker entity, apply shock damage to that attacker."
+ "collector.swap_doubles": {
+  "impl": "Opens a one-for-one swap offer filtered to items each lacks."
  },
- "grounding.rubber_soles": {
-  "impl": "Cancel slowness applied by shock damage types for holders (MobEffectEvent.Applicable on shock source)."
+ "collector.shelf_space": {
+  "impl": "Places the item as a small display entity that can be taken back."
  },
- "gunnery.crippling_shot": {
-  "impl": "Gun hit on legs hitzone: apply heavy slowness or crawl state."
+ "collector.missing_piece": {
+  "impl": "Set page marks the missing ids with their source hint."
  },
- "gunnery.one_shot": {
-  "impl": "Gun hit event: if rested, fully aimed, target unaware, target level below, and not a boss, kill it."
+ "doing_time.tally_marks": {
+  "impl": "Shows the remaining sentence as tally marks on the wall block."
  },
- "gunnery.point_blank": {
-  "impl": "Gun hit event: if distance under about 2 blocks, apply stagger effect."
+ "doing_time.tin_cup": {
+  "impl": "Calls the jailer to the cell."
  },
- "gunnery.rest": {
-  "impl": "Aim state: if the barrel is on a block edge, zero the sway and recoil."
+ "falling.tuck": {
+  "impl": "Fall damage goes to the legs alone."
  },
- "gunnery.shell_shock": {
-  "impl": "Launcher explosion event: apply deafness/target-clear to mobs in the radius."
+ "falling.look_out_below": {
+  "impl": "Allies under the fall path are nudged out of it."
  },
- "gunnery.spin_up": {
-  "impl": "Gatling spin-down timer: extend for holders."
+ "fasting.tighten_the_belt": {
+  "impl": "Silences the hunger noise and its mob attention for an hour."
  },
- "gunnery.suppress": {
-  "impl": "Gun fire near mobs: add a suppression goal that halts advance while shots land close."
+ "fasting.water_fast": {
+  "impl": "Drinking clears the hunger shake without ending the fast."
  },
- "gunnery.through_and_through": {
-  "impl": "Bullet raycast: skip blocks in a set of penetrable tags."
+ "freeloading.hover": {
+  "impl": "A townsperson or player cooking gets a prompt, or gives, one small taste item."
  },
- "gunnery.windage": {
-  "impl": "Sight render: draw a wind offset marker from the weather wind."
+ "freeloading.borrow_a_cup": {
+  "impl": "Once a day per house: the householder hands over one staple."
  },
- "gunsmithing.choke_bore": {
-  "impl": "Assembly bench option writing a spread component read by shotgun fire."
+ "getting_ambushed.over_the_shoulder": {
+  "impl": "Brief rear-view camera flick."
  },
- "gunsmithing.clockwork_feed": {
-  "impl": "Gun feed part with a wind state: auto-chamber rounds on fire."
+ "getting_ambushed.one_eye_open": {
+  "impl": "A hostile step within eight blocks wakes the sleeper before it attacks."
  },
- "gunsmithing.coated_rounds": {
-  "impl": "Reuse the arrow coating recipe for round items."
+ "getting_lost.retrace": {
+  "impl": "Client trail of the holder's own recent steps."
  },
- "gunsmithing.hand_cannon": {
-  "impl": "Assembly bench recipe from cannon blank; fire handler accepting cannon shell items."
+ "getting_lost.climb_for_a_look": {
+  "impl": "From a leaf block above the canopy: highlight the nearest campfire, chimney or lit window."
  },
- "gunsmithing.loads": {
-  "impl": "Load choice component on a round: modifies noise, range and wear."
+ "gossip.did_you_hear": {
+  "impl": "Trading a new rumour returns one of theirs."
  },
- "gunsmithing.many_lock": {
-  "impl": "Gun with a second lock part: second ammo slot and switch action."
+ "gossip.over_the_fence": {
+  "impl": "Working townsfolk accept talk without leaving their station."
  },
- "gunsmithing.metal_rounds": {
-  "impl": "Round casting recipe copying the metal's trait component onto the round."
+ "hats.feather_in_your_cap": {
+  "impl": "Hat decoration that gives party members an outline of the wearer among crowds."
  },
- "gunsmithing.paper_cartridges": {
-  "impl": "Cartridge item recipe; reload handler skips the separate powder step."
+ "hats.hat_trick": {
+  "impl": "Thrown items aimed at a holder with hat in hand go into the inventory."
  },
- "gunsmithing.resonant_rounds": {
-  "impl": "Resonance machine recipe adding a spell card component; impact handler casts it."
+ "hitchhiking.thumb": {
+  "impl": "Townsfolk-driven vehicles slow and allow boarding."
  },
- "gunsmithing.safety_catch": {
-  "impl": "Projectile hit filter: ignore allies when the gun's maker has the perk."
+ "hitchhiking.good_company": {
+  "impl": "Extends a townsperson's route by one stop for the passenger."
  },
- "gunsmithing.swivel_mount": {
-  "impl": "Mount block/entity attachment point accepting long guns and firing from it."
+ "hoarding.sit_on_it": {
+  "impl": "Shows a count list of the connected hoard containers."
  },
- "gunsmithing.twin_barrel": {
-  "impl": "Gun fire handler: second barrel component, with a fire mode choice."
+ "hoarding.squirrel_away": {
+  "impl": "Buried cache hidden from other players' digging."
  },
- "hats.boomerang_brim": {
-  "impl": "Hat throw action with return projectile."
+ "hugging.group_hug": {
+  "impl": "The hug applies to up to two targets."
  },
- "hats.doff": {
-  "impl": "Hat unequip event near a boss: briefly pause its target."
+ "hugging.open_arms": {
+  "impl": "A friend who walks into a waiting holder completes the hug."
  },
- "hats.hats_off": {
-  "impl": "Daily relationship tick for townsfolk wearing hats you gave."
+ "improvised_armour.pot_lid": {
+  "impl": "Pot lid counts as a weak shield with a loud ring."
  },
- "hats.mad_hatter": {
-  "impl": "Daily action: give a hat from the worn list plus a random small item."
+ "improvised_armour.straw_stuffing": {
+  "impl": "Adds a warmth layer that falls out when wet."
  },
- "hats.thinking_cap": {
-  "impl": "Crafting event: refund one ingredient once per day for new hats."
+ "improvised_weapons.chair_leg": {
+  "impl": "Drops a chair-leg club."
  },
- "helm.hard_about": {
-  "impl": "Ship control: allow zero-forward turning."
+ "improvised_weapons.fling_a_drink": {
+  "impl": "Brief blind on the target; uses the drink."
  },
- "helm.ice_run": {
-  "impl": "Boat tick: use water turning values when on ice."
+ "insomnia.night_owl": {
+  "impl": "Night creatures' flee goal ignores the holder."
  },
- "highway_robbery.legend_of_the_road": {
-  "impl": "Caravan robbery event: skip the fight when the legend is held and double the escort spawn."
+ "insomnia.midnight_snack": {
+  "impl": "No noise event or owner wake from opening food containers at night."
  },
- "highway_robbery.lie_in_wait": {
-  "impl": "Player sneak tick near a road: send directional audio for caravans within 64 blocks."
+ "jumping.tuck_jump": {
+  "impl": "Shrinks the collision box briefly so a jump clears a fence-height block."
  },
- "highway_robbery.over_the_hedge": {
-  "impl": "Escort AI chase tick: clear the target when the player is off a road tile."
+ "jumping.puddle_jump": {
+  "impl": "Landing in a shallow water block wets entities within two blocks."
  },
- "highway_robbery.spook_the_horses": {
-  "impl": "Projectile pass near caravan animals: panic AI and drop loads."
+ "licking.salt_lick": {
+  "impl": "Reports a salt deposit within the vein of the licked block."
  },
- "highway_robbery.toll_collector": {
-  "impl": "Sign placement on road: register a toll that caravans pay when passing."
+ "licking.lick_and_stick": {
+  "impl": "Places paper as a wall note without an item frame."
  },
- "hitchhiking.are_we_there_yet": {
-  "impl": "Passenger action: add a map marker at the vehicle's destination."
+ "napping.forty_winks": {
+  "impl": "A short doze state that counts as a nap with no bed."
  },
- "hitchhiking.backseat": {
-  "impl": "Passenger input handler: single steering nudge to the vehicle."
+ "napping.hammock": {
+  "impl": "Hammock entity that works as a bed without setting spawn."
  },
- "hitchhiking.lookout": {
-  "impl": "Passenger tick: glow for hostiles near the vehicle's route."
+ "percussive_maintenance.kick_the_tyres": {
+  "impl": "Plays a full or hollow sound by the machine's inventory fill."
  },
- "hitchhiking.nap_in_transit": {
-  "impl": "Rest meter counts passenger ticks as resting."
+ "percussive_maintenance.dislodge": {
+  "impl": "Clears a stuck item in the block's transfer slot."
  },
- "hitchhiking.roof_rider": {
-  "impl": "Allow standing on vehicles' roofs without falling off; passenger rules."
+ "pest_control.bait": {
+  "impl": "Lure point for vermin within sixteen blocks."
  },
- "hoarding.bulk_lot": {
-  "impl": "Merchant sale: accept a bulk-lot stack and pay as one lot."
+ "pest_control.find_the_hole": {
+  "impl": "Shows a trail to the nearest nest entrance."
  },
- "hoarding.guard_dog": {
-  "impl": "Container take event near a sleeping pet: the pet attacks the taker."
+ "petting.offer_a_hand": {
+  "impl": "Clears the animal's avoid-player goal toward the holder."
  },
- "hoarding.hoard_glare": {
-  "impl": "Mob goal: hostiles path to a hoard in sight."
+ "petting.belly_rub": {
+  "impl": "Sets a stay state with a rolled-over pose."
  },
- "hoarding.jealous": {
-  "impl": "Container take event on the hoard: send a message to the owner."
+ "pyrotechnics.sparkler": {
+  "impl": "Held dynamic light with a short lingering trail along the swing."
  },
- "hoarding.just_in_case": {
-  "impl": "Daily action: take an item from the home hoard into the inventory."
+ "pyrotechnics.smoke_pot": {
+  "impl": "Tall coloured smoke column for a few minutes."
  },
- "hosting.dinner_party": {
-  "impl": "Invitation UI: schedule four named NPCs to pathfind to the home at dusk."
+ "running_away.duck_in": {
+  "impl": "Hidden state while inside; pursuers that did not see the entry lose the target."
  },
- "hosting.doorbell": {
-  "impl": "Home region enter event: send a bell sound and message to the owner."
+ "running_away.slam_the_door": {
+  "impl": "Auto-closes a door the sprinting holder passes through."
  },
- "hosting.next_day_stew": {
-  "impl": "Dawn tick on table leftovers: convert to a stew item in a pot."
+ "rustling.sugar_lump": {
+  "impl": "Follow goal toward the holder for horses, cattle and goats."
  },
- "hosting.regulars": {
-  "impl": "Guest meal counter: at three, grant one-time ally summon in fights."
+ "rustling.rebrand": {
+  "impl": "Rewrites the animal's owner brand."
  },
- "hosting.welcome_mat": {
-  "impl": "Townsperson visit-home event: raise the relationship on leave."
+ "seed_spitting.ptooey": {
+  "impl": "Seed projectile triggers buttons and pops small placed items."
  },
- "hugging.bear_hug": {
-  "impl": "Interact-entity with empty hands on a hostile mob: grab and immobilise it for 40 ticks (hug action)."
+ "seed_spitting.spit_and_sow": {
+  "impl": "Seed projectile plants its crop on farmland it hits."
  },
- "hugging.don_t_let_go": {
-  "impl": "Hand-hold link between two players; on fall damage cancel and teleport/pull the faller to the other."
+ "shivering.stamp_your_feet": {
+  "impl": "Clears the cold slow on the legs for a minute."
  },
- "hugging.long_embrace": {
-  "impl": "Extend the hug hold; at a threshold heal one broken limb (parts system) on the target."
+ "shivering.huddle": {
+  "impl": "Adjacent players share a warmth source."
  },
- "hugging.pep_talk": {
-  "impl": "On hug completion, restore the target player's stamina fully via the Stamina API."
+ "skating.snowplough": {
+  "impl": "Sharp deceleration on ice."
  },
- "hugging.shoulder_to_cry_on": {
-  "impl": "On hug completion, remove the fear effect and apply a pain-suppress effect for 1200 ticks."
+ "skating.tow": {
+  "impl": "Links the ally's movement to the skater's on ice."
  },
- "hunting.bedding_grounds": {
-  "impl": "Species data: show a sleeping-place marker and hours."
+ "snowball_fights.stockpile": {
+  "impl": "Snowball pile block; throwing pulls from an adjacent pile."
  },
- "hunting.bounty": {
-  "impl": "Town quest generator: bounty posts on dangerous mobs near a town."
+ "snowball_fights.snow_fort": {
+  "impl": "Packed snow wall block that absorbs snowballs."
  },
- "hunting.hunting_lodge": {
-  "impl": "Room type check: a lodge needs a set of mounted trophies."
+ "standing_still.statue": {
+  "impl": "Birds may perch on a motionless holder."
  },
- "hunting.legendary_game": {
-  "impl": "Daily sign spawner for the biome legendary, sent to the player."
+ "standing_still.people_watch": {
+  "impl": "Shows each visible townsperson's current destination as a line."
  },
- "hunting.mount": {
-  "impl": "Corpse use: give a trophy-ready drop for that species."
+ "stargazing.name_a_star": {
+  "impl": "Per-player named star rendered with a label."
  },
- "hunting.quarry_sign": {
-  "impl": "Map layer: add track marks for species with a found print."
+ "stargazing.constellation": {
+  "impl": "Shared sky drawing visible to party members."
  },
- "hunting.spoor": {
-  "impl": "Mob tick: place a track decal on blocks the animal walks on."
+ "storm_chasing.smell_rain": {
+  "impl": "Cue a few minutes ahead of a weather change to rain."
  },
- "hunting.trophy_score": {
-  "impl": "Trophy item data and Ledger page: score from species and size."
+ "storm_chasing.count_the_seconds": {
+  "impl": "Marks the strike's direction and distance briefly."
  },
- "husbandry.crossbreed": {
-  "impl": "In the breed-offspring event, allow cross-breed combinations from a data table and set the new breed."
+ "tax_evasion.not_in": {
+  "impl": "Collector visit is deferred one day if the player is unseen and still."
  },
- "husbandry.draft_line": {
-  "impl": "Add a draft trait to the breed table and let vehicles use it for pulling strength."
+ "tax_evasion.receipt": {
+  "impl": "Receipt item that waives a repeat toll at the same gate that day."
  },
- "husbandry.drover": {
-  "impl": "Group-lead mechanic: animals near the holder follow while herding; arrival at a town counts for a market sale."
+ "tidying.sweep": {
+  "impl": "Moves item entities in front of the swing to one spot."
  },
- "husbandry.gentle_touch": {
-  "impl": "Interact-entity on an Animal with empty hand: set a follow-the-player goal (or a virtual leash) while holder stays near."
+ "tidying.straighten": {
+  "impl": "Resets rotation of item frames and snaps hanging things to their grid."
  },
- "husbandry.hardy_line": {
-  "impl": "Animal exposure check (exile/exposure): exempt animals of a hardy line in their home biome tag."
+ "undertaking.lay_out": {
+  "impl": "The body's drops are locked to the owner."
  },
- "husbandry.hive_reading": {
-  "impl": "Client or Jade-style hover on a beehive/bee nest showing its state, gated on the node."
+ "undertaking.flowers": {
+  "impl": "Grave with flowers suppresses undead spawns from it for a week."
  },
- "husbandry.milking_parlour": {
-  "impl": "Add a goal that pathfinds dairy animals (livestock tag) to a nearby milking machine block entity for holders."
+ "vandalism.kick_over": {
+  "impl": "Sprint collision pops small decor blocks as items."
  },
- "husbandry.pedigree": {
-  "impl": "Add a pedigree component to bred animals storing parents; show it on hover and in the Ledger."
+ "vandalism.egg_the_door": {
+  "impl": "Egg mark overlay on the door until washed."
  },
- "husbandry.swarm_calling": {
-  "impl": "Interact on a beehive: spawn a new colony (bees plus a nest item) and reduce the original's occupants."
+ "overachiever.gold_star": {
+  "impl": "Adds a star mark and the maker's name to the item."
  },
- "husbandry.training": {
-  "impl": "Interact-entity with a treat on tame dog/horse to set a trained role (entity attachment); a whistle item triggers it."
+ "overachiever.hand_up": {
+  "impl": "Puts the holder first in a teacher's or trainer's queue."
  },
- "husbandry.true_queen": {
-  "impl": "Bee genetics step: when the colony has a true queen, offspring copy her genes with no drone required."
+ "social.head_count": {
+  "impl": "Lists party members out of sight with their direction."
  },
- "husbandry.wild_blood": {
-  "impl": "Allow tame/wild breeding via the breed event with a trait table drawn from the wild parent."
- },
- "hydrology.both_banks": {
-  "impl": "Water reach for farmland checks both sides of a channel."
- },
- "hydrology.cut_a_ditch": {
-  "impl": "Hoe use while moving: place a channel block behind the player."
- },
- "hydrology.dew_trap": {
-  "impl": "Cauldron night tick: add water when open to sky even in dry biomes."
- },
- "hydrology.oasis": {
-  "impl": "Well block effect on local humidity band."
- },
- "hydrology.sluice": {
-  "impl": "Channel gate block interaction toggling flow."
- },
- "improvised_armour.clang": {
-  "impl": "LivingIncomingDamageEvent on junk armour: stun small attackers."
- },
- "improvised_armour.dented": {
-  "impl": "LivingDamageEvent.Post / LivingIncomingDamageEvent on junk armour: store a dent charge when hit and release it on the next melee strike."
- },
- "improvised_armour.full_bucket": {
-  "impl": "Player tick when on fire with a water bucket on the head: extinguish."
- },
- "improvised_armour.just_a_barrel": {
-  "impl": "Mob target check: ignore a sneaking player with a barrel worn."
- },
- "improvised_armour.spare_parts": {
-  "impl": "LivingDamageEvent.Post on junk armour: shake loose salvage matching the worn junk."
- },
- "improvised_weapons.broken_bottle": {
-  "impl": "Bottle hit event: swap the stack for a short-lived dagger item."
- },
- "improvised_weapons.haymaker": {
-  "impl": "Charged melee hit: force the target to drop its main-hand item."
- },
- "improvised_weapons.pan_block": {
-  "impl": "Held pan/pot item: enable blocking via shield ability."
- },
- "improvised_weapons.table_flip": {
-  "impl": "Interact on a table block: spawn a temporary barrier that blocks projectiles for 5 s."
- },
- "improvised_weapons.tavern_legend": {
-  "impl": "Hit event inside a tavern region: heal the player and trigger cheer."
- },
- "industrialist.tailings": {
-  "impl": "BlockDropsEvent: add a trace dust drop for the Chemist's bench."
- },
- "insomnia.coffee_run": {
-  "impl": "On the coffee item's use finish, reset the tiredness/sleepless counter for holders."
- },
- "insomnia.phantom_bait": {
-  "impl": "Phantom spawner: always include the holder; LivingDropsEvent on phantoms killed by holder adds membrane."
- },
- "insomnia.up_all_night": {
-  "impl": "NPC worker schedule: skip the sleep goal for workers employed by an awake holder."
- },
- "insomnia.witching_hour": {
-  "impl": "Time-of-day check at in-game 3:00 granting a crit flag for 1200 ticks (CriticalHitEvent isVanillaCritical override)."
- },
- "insomnia.zombie_walk": {
-  "impl": "LivingChangeTargetEvent: cancel zombie-tag targeting of a holder with two or more sleepless nights."
- },
- "intimidation.bogeyman": {
-  "impl": "Witness check: if the town's rumours include the player, witnesses decline to testify."
- },
- "intimidation.good_cop": {
-  "impl": "Witness talk: an ally's kind approach within a window doubles the effect."
- },
- "intimidation.leave_town": {
-  "impl": "Witness threat result: mark the witness absent for seven days."
- },
- "intimidation.warning_shot": {
-  "impl": "Projectile near-miss: set the foe to flee."
- },
- "jumping.bounce": {
-  "impl": "LivingFallEvent on a mob: set upward velocity."
- },
- "jumping.hop_to_it": {
-  "impl": "Stamina.spend hook: free the jump action."
- },
- "jumping.pounce": {
-  "impl": "LivingFallEvent on a mob below: apply knockdown to the target."
- },
- "last_legs.bad_omen": {
-  "impl": "Mob AI after a near-kill event: brief retreat goal."
- },
- "last_legs.bite_the_bullet": {
-  "impl": "Limb wound effect application: skip slowness and fatigue when health under 25 percent."
- },
- "last_legs.death_grip": {
-  "impl": "Disarm and dismount events: cancel when health under half."
- },
- "last_legs.grit_teeth": {
-  "impl": "Item use slow modifier: skip combat slowdown below half health."
- },
- "last_legs.not_today": {
-  "impl": "Down event: cancel, teleport to safe block, set health to 1, daily cooldown."
- },
- "lich.bone_armour": {
-  "impl": "Minion death event: grant the owner a one-hit shield effect."
- },
- "lich.chill_touch": {
-  "impl": "Player melee hit event: apply slowness and frost."
- },
- "lich.corpse_burst": {
-  "impl": "Interact with a servant corpse: explode it into bone projectile damage."
- },
- "lich.deaths_door": {
-  "impl": "LivingDamage lethal: cancel, apply brief intangibility for a few seconds, then cooldown."
- },
- "lich.drain": {
-  "impl": "Spell damage event on living target: heal the caster by a share."
- },
- "lich.frightful_presence": {
-  "impl": "Mob AI tick: flee goal for mobs of lower level within range of the player."
- },
- "lich.grave_calling": {
-  "impl": "LivingDeathEvent by the player: spawn a minion of the same type tamed for 60 s."
- },
- "lich.legion": {
-  "impl": "Grave Calling spawn count: raise from one to two."
- },
- "lich.lord_of_bones": {
-  "impl": "Minion lifetime: remove the 60 s despawn timer."
- },
- "lich.reap": {
-  "impl": "LivingDeathEvent: add soul energy to the player's pool."
- },
- "lich.soul_lantern": {
-  "impl": "Player tick: emit dynamic light scaled by soul count."
- },
- "lich.soul_shield": {
-  "impl": "LivingIncomingDamageEvent: spend souls to cancel or reduce damage."
- },
- "lich.soul_storm": {
-  "impl": "Active ability: consume all souls and damage entities in an area over time."
- },
- "lich.undead_dominion": {
-  "impl": "Player hit event on undead: set owner and target selector, convert to ally."
- },
- "lich.withering_gaze": {
-  "impl": "Player look tick on a mob over a few seconds: apply wither effect."
- },
- "licking.acquired_taste": {
-  "impl": "Use on a drop item: add the source mob entry to the bestiary and show its habitats."
- },
- "licking.frozen_pole": {
-  "impl": "Right-click ice (empty hand): apply a stuck state with knockback immunity and no movement until released."
- },
- "licking.lick_your_wounds": {
-  "impl": "Use action on self (crouch plus key) removing the bleed effect from the player."
- },
- "licking.tastes_like_victory": {
-  "impl": "Use action with a weapon after a kill: set a one-hit crit flag for the holder."
- },
- "licking.toad_lick": {
-  "impl": "Interact on a frog entity with empty hand: apply glow-to-holder vision for hostiles for a few seconds."
- },
- "logging.coppicing": {
-  "impl": "Random tick on a stump block with owner perk: regrow a trunk."
- },
- "logging.crown_drop": {
-  "impl": "Tree feller ordering: break leaf/crown blocks first and roll fruit and nest drops."
- },
- "logging.curved_timber": {
-  "impl": "Bucking output variant: curved beam item for hulls, arches and bridges."
- },
- "logging.fine_grain": {
-  "impl": "Tag planks bucked by the player with a fine grade component; furniture materials read it."
- },
- "logging.froe_work": {
-  "impl": "Froe item right-click on a log block/log item: split recipe producing shingles and fence rails."
- },
- "logging.grove_sense": {
-  "impl": "Look-at tooltip on stumps/saplings showing regrowth time, gated on the perk."
- },
- "logging.living_timber": {
-  "impl": "Sapling interaction with a shape choice; growth places the trained block shape."
- },
- "logging.notch": {
-  "impl": "Block break on a log marks the notch face; tree feller uses it as the fall direction."
- },
- "logging.old_growth": {
-  "impl": "Long-term growth check on protected groves: promote saplings to giant trees."
- },
- "logging.pitch_kiln": {
-  "impl": "Kiln recipe type taking resin or stump items and returning pitch and tar, gated by the perk."
- },
- "logging.quarter_sawing": {
-  "impl": "Bucking menu choice stored on planks as a grain component; furniture recipes read it."
- },
- "logging.thinning": {
-  "impl": "On tree fell, mark nearby trees' growth speed upward (random-tick bonus) if the felled tree was the weakest."
- },
- "logging.windbreak": {
-  "impl": "Count tree rows by the planter and add a wind/storm shelter value to blocks behind them."
- },
- "logistics.consolidate": {
-  "impl": "Package merge interaction: combine contents when destinations match."
- },
- "logistics.cross_dock": {
-  "impl": "Package pass-through event at a marked station: rewrite destination by contents."
- },
- "logistics.just_in_time": {
-  "impl": "Station inventory limit: cap per-item requests, route surplus to the depot."
- },
- "logistics.milk_run": {
-  "impl": "Train schedule condition: skip stations with no waiting package."
- },
- "logistics.sealed": {
-  "impl": "Package item: store addressee UUID and block open for others."
- },
- "lying.tall_tale": {
-  "impl": "Witness talk: plant a rumour and send guards to a wrong location."
- },
- "lying.word_of_honour": {
-  "impl": "Court weighing: add your testimony as the weight of one witness."
- },
- "magic.fine_print": {
-  "impl": "Tooltip hook for those items showing the full effect and drawback lines for holders."
- },
- "magic.prickle": {
-  "impl": "On a spell cast event (spell damage or cast hook) within 16 blocks send a directional cue to holders."
- },
- "masonry.hollow_knock": {
-  "impl": "Left-click on stone: play a sound by what lies behind."
- },
- "masonry.living_rock": {
-  "impl": "Nightly repair of owner-built stone walls from the rubble drops."
- },
- "masonry.mortar": {
-  "impl": "Piston push check: refuse blocks flagged as mortared by the owner."
- },
- "masonry.seam_read": {
-  "impl": "Look-at overlay on quarry stone: show seam size."
- },
- "masonry.slab_split": {
-  "impl": "Use with chisel on stone: swap block for two slabs."
- },
- "middle_management.casual_friday": {
-  "impl": "Weekly worker pay tick: halve wages and add a mood bonus."
- },
- "middle_management.hostile_takeover": {
-  "impl": "Hire action: skip the town grudge when poaching."
- },
- "middle_management.pep_rally": {
-  "impl": "Speech action: raise mood on worker NPCs in range."
- },
- "middle_management.restructuring": {
-  "impl": "Worker reassign action: skip the quit chance."
- },
- "middle_management.team_building": {
-  "impl": "Worker AI: allow two adjacent stations to use one shared container."
- },
- "mining.assayer": {
-  "impl": "Item tooltip event on ore items: add the grade line when the perk is held."
- },
- "mining.clean_break": {
-  "impl": "BlockDropsEvent on stone: swap the drop for the cut variant."
- },
- "mining.gas_nose": {
-  "impl": "Gas field check near the player: send a warning cue."
- },
- "mining.gossan": {
-  "impl": "Client render: tint grass over surveyed veins near the surface."
- },
- "mining.lamp_hook": {
-  "impl": "Helmet slot or curio for a lamp item, gated on the perk."
- },
- "mining.lodestar": {
-  "impl": "Map layer: add a predicted-ore marker from the progression ore table."
- },
- "mining.pebble_drop": {
-  "impl": "Thrown stone hits ground: play a clatter with delay by the fall distance."
- },
- "mining.stone_stairs": {
-  "impl": "BlockEvent.BreakEvent on a sneaking player's downward dig: break the stair step too."
- },
- "mining.survey_stakes": {
-  "impl": "Stake block pair defines a region; a queued job breaks it over time."
- },
- "mining.vein_map": {
-  "impl": "Map decoration layer: draw surveyed veins with their size."
- },
- "musicianship.campfire_song": {
-  "impl": "On instrument play near a campfire with other players in range, apply warmth and a morale effect to them."
- },
- "musicianship.encore": {
-  "impl": "Record audiences per player; on a later date spawn more townsfolk listeners at the performance spot."
- },
- "musicianship.perfect_pitch": {
-  "impl": "Client hover on note blocks showing the note, plus a use action that tunes to a chosen note."
- },
- "musicianship.serenade": {
-  "impl": "On instrument play near a house window, raise the resident townsfolk's relationship once per day."
- },
- "musicianship.town_song": {
-  "impl": "Song composition stored per town on performance before the settlement; townsfolk play it at work and on walls."
- },
- "napping.catnap": {
-  "impl": "Bed use in daytime: allow a short rest that heals limb damage."
- },
- "napping.dream_walk": {
-  "impl": "Bed action: spectator-like camera limited to 32 blocks, once per night."
- },
- "napping.early_bird": {
-  "impl": "Raid/invasion pre-start event: wake sleeping players with the perk."
- },
- "napping.sleep_talk": {
-  "impl": "Wake event: read a want or rumour from a townsperson in the same room."
- },
- "napping.well_rested": {
-  "impl": "Wake event at a home bed: apply a work speed effect."
- },
- "observation.tells": {
-  "impl": "Mob attack start event: send a flag that the panel shows in red."
- },
- "observation.weak_spot": {
-  "impl": "Look-at panel provider: show the first breakable part name."
- },
- "overachiever.encore": {
-  "impl": "On the Legendary reset, retain one chosen perk id from that skill in the player's data."
- },
- "overachiever.humblebrag": {
-  "impl": "On skill train at 99 with a townsfolk watching, grant relationship gain (townsfolk watch hook)."
- },
- "overachiever.muscle_memory": {
-  "impl": "Item damage hook: 15% chance to skip durability loss when the used skill is at 99 (wear row with a skill-level condition)."
- },
- "overachiever.no_days_off": {
-  "impl": "Hunger/thirst exhaustion hook: multiply by 0.9 for a short window after a level-99 skill trains."
- },
- "overachiever.study_group": {
-  "impl": "In the XP gain step for a level-99 skill, multiply by 1.1 when a party member is nearby."
- },
- "performance.anthem": {
-  "impl": "Song manager: song duration tied to a boss fight state."
- },
- "performance.call_and_response": {
-  "impl": "Hit event timing check vs song beat adds Inspiration to the performer."
- },
- "performance.charge_call": {
-  "impl": "Instrument play event: apply a no-stamina-cost state to allies within earshot (stamina engine)."
- },
- "performance.dawn_horn": {
-  "impl": "Horn use with a per-fight cooldown: refill allies' stamina."
- },
- "performance.dirge": {
-  "impl": "Song effect: apply slowness to hostiles within earshot."
- },
- "performance.duet": {
-  "impl": "Song manager: detect two bards in range and add a third combined effect."
- },
- "performance.grand_chorus": {
-  "impl": "Song manager: with three performers on one song, apply all active song effects to everyone."
- },
- "performance.harmony": {
-  "impl": "Song tick: share Inspiration between players performing in range."
- },
- "performance.lullaby": {
-  "impl": "Song effect: set sleeping state on animals and non-targeting mobs in range."
- },
- "performance.medley": {
-  "impl": "Song manager: allow two active songs with a doubled Inspiration cost."
- },
- "performance.shatter_note": {
-  "impl": "Instrument play event: remove guard state from glass and crystal mob tag in range."
- },
- "performance.stand_fast": {
-  "impl": "Instrument play event: grant a stagger-immunity effect to allies in earshot."
- },
- "performance.townsong": {
-  "impl": "Song effect on townsfolk: work speed buff and relationship nudge."
- },
- "performance.warning_note": {
-  "impl": "Instrument play event: apply glowing to hostile mobs within 32 blocks for group members only."
- },
- "performance.work_song": {
-  "impl": "Song effect: apply a mining speed bonus to group members in earshot."
- },
- "pest_control.fumigate": {
-  "impl": "Potion splash on a nest block: remove the nest."
- },
- "pest_control.pied_piper": {
-  "impl": "Instrument play event: set nearby vermin to follow the player."
- },
- "pest_control.smoke_out": {
-  "impl": "Campfire tick: push vermin in a nearby tunnel out."
- },
- "pest_control.squeaky_clean": {
-  "impl": "Spawn check: deny vermin spawns inside a cleared house."
- },
- "pest_control.swatter": {
-  "impl": "LivingIncomingDamageEvent: a book or paper hit on vermin tag kills in one."
- },
- "petting.beast_talk": {
-  "impl": "Interact on an animal: show a short thought line."
- },
- "petting.emotional_support": {
-  "impl": "Player tick with a nearby petted animal: clear fear and fatigue effects."
- },
- "petting.pack_leader": {
-  "impl": "Wolf AI: add an assist goal for owners who petted it."
- },
- "petting.scritches": {
-  "impl": "Interact on a tamed animal with empty hand: heal and play a particle/sound."
- },
- "petting.trick": {
-  "impl": "Pet counter on an animal: unlock a trick command at thresholds."
- },
- "photography.candid": {
-  "impl": "Photo action: skip the mob aggro/notice event normally raised by the flash or sound."
- },
- "photography.long_lens": {
-  "impl": "While using the camera, raycast far structures and show the name in the overlay."
- },
- "photography.photo_finish": {
-  "impl": "Add boss photo prints to every town's merchant buy list at a high price once per boss."
- },
- "photography.postcard": {
-  "impl": "Photo item send action: add a map marker for the photo's location to the receiver."
- },
- "photography.spirit_photography": {
-  "impl": "On the photo result, reveal invisible and ghost entities within range in the picture."
- },
- "plundering.dread_name": {
-  "impl": "Camp proximity check: after three plunders, abandon the camp and keep its stores."
- },
- "plundering.trophy": {
-  "impl": "Banner pickup and hall check: lower raid chance for the faction."
- },
- "pottery.cool_pot": {
-  "impl": "Room climate scan: pot of water block lowers temperature."
- },
- "pottery.kintsugi": {
-  "impl": "Recipe on broken pot with gold ingot: yield a mended pot with a higher value component."
- },
- "pottery.one_pull": {
-  "impl": "Potter's wheel recipe: complete in one use for holders."
- },
- "pottery.sherd_reader": {
-  "impl": "Sherd item use: locate and mark the matching buried pot."
- },
- "pottery.terracotta_guard": {
-  "impl": "Figure entity: take priority on raid targeting and absorb the first hit."
- },
- "precision.dead_reckoning": {
-  "impl": "Cache the last navigation fix per player for 1200 ticks when the sky check fails."
- },
- "precision.exact_change": {
-  "impl": "In the merchant price rounding step, round to the nearest or in the player's favour for holders."
- },
- "precision.hairline": {
-  "impl": "LivingDamageEvent: if health after the hit is under 2% of max, set the damage to kill."
- },
- "precision.measure_twice": {
-  "impl": "In the brew and chemistry input consumption, refund 10% of ingredients via chance when the node is held."
- },
- "precision.rule_of_thumb": {
-  "impl": "Client crouch-look overlay showing the raytrace distance to the block for holders."
- },
- "preserving.brine": {
-  "impl": "Brine pail block interaction: item cure timer for fish."
- },
- "preserving.cut_away": {
-  "impl": "Knife use on spoiling food: split into a smaller fresh portion."
- },
- "preserving.jerky": {
-  "impl": "Smoker recipe giving jerky with a light weight component."
- },
- "preserving.siege_stores": {
-  "impl": "Siege event: draw on the larder to feed townsfolk and block hunger."
- },
- "preserving.waxed_rind": {
-  "impl": "Wax recipe adds a keep-anywhere component for spoil rules."
- },
- "programming.puppet_show": {
-  "impl": "Animatronic performance event: attract townsfolk and give regard."
- },
- "programming.remote_hands": {
-  "impl": "Control mode: camera and input routed to an owned turtle for a minute."
- },
- "programming.rubber_duck": {
-  "impl": "Talk action on an animatronic: highlight the offending program line."
- },
- "programming.turtle_recall": {
-  "impl": "Command action: teleport owned turtles with inventory to the player."
- },
- "programming.watchdog": {
-  "impl": "Program crash handler: one automatic restart."
- },
- "property.boarding_house": {
-  "impl": "House capacity: raise tenant cap to four and add friendship between them."
- },
- "property.fix_it": {
-  "impl": "Block repair event in a tenant's home: raise tenant mood."
- },
- "property.notice": {
-  "impl": "Evict action: skip the grudge penalty."
- },
- "property.rent_holiday": {
-  "impl": "Tenant interaction: skip rent for a week and add relationship."
- },
- "property.show_round": {
-  "impl": "Interact on a newcomer within a house: reveal their opinion of the house."
- },
- "pyrotechnics.crowd_pleaser": {
-  "impl": "On firework launch, raise relationship for townsfolk with line of sight once per show."
- },
- "pyrotechnics.finale": {
-  "impl": "Count rocket launches per player over a time window at night; on 30, call townsfolk and fire the flee goal on hostiles."
- },
- "pyrotechnics.fuse_timing": {
-  "impl": "Rocket item component for burst height set at the crafting or hold UI; the entity's lifetime follows it."
- },
- "pyrotechnics.homing_rocket": {
-  "impl": "Firework projectile tick: steer toward the target locked by the crosshair raycast at launch."
- },
- "pyrotechnics.scatter": {
-  "impl": "Firework explosion event: apply a flee goal to mobs within radius for a few seconds."
- },
- "reading.photographic_memory": {
-  "impl": "Ledger page store keyed by the book's id once read."
- },
- "recovery.back_for_more": {
-  "impl": "Health regain event: fill stamina once per fight."
- },
- "recovery.put_your_feet_up": {
-  "impl": "Player tick while seated near a lit campfire: heal slowly."
- },
- "recovery.scab_over": {
-  "impl": "Bleed effect tick: shorten duration while the player is still."
- },
- "recovery.walk_it_off": {
-  "impl": "Limb system tick: heal the leg while walking."
- },
- "recovery.warm_blood": {
-  "impl": "Natural regen: allow regen in cold biomes."
- },
- "resilience.callus": {
-  "impl": "Damage event history by type: cancel secondary effects on the repeat hit."
- },
- "resilience.grit": {
-  "impl": "Damage event during item use: don't cancel the use."
- },
- "resilience.hard_head": {
-  "impl": "Head hitzone damage: skip daze effect."
- },
- "resilience.roll_with_it": {
-  "impl": "Damage taken event: set a flag that makes the next dodge free."
- },
- "resilience.still_standing": {
-  "impl": "Health threshold event once per fight: knockback nearby mobs."
- },
- "riding.bond": {
-  "impl": "Cancel death for the ridden mount (LivingDeathEvent), set a downed state, then pathfind home."
- },
- "riding.gallop": {
-  "impl": "Key double-tap detection (client) sending a gallop request; apply a speed burst to the mount and drain its stamina."
- },
- "riding.read_the_horse": {
-  "impl": "Hover overlay on horses showing attribute values for holders."
- },
- "riding.ride_down": {
-  "impl": "While the mount is galloping, hurt small mobs it collides with (collision check on tick)."
- },
- "riding.string": {
-  "impl": "Raise the lead-chain limit for mounts to three with the node, chaining follow goals."
- },
- "rotproof.already_dead": {
-  "impl": "Effect applicable event: cancel the first wither each day."
- },
- "rotproof.bleed_it_out": {
-  "impl": "Player tick: crouching near a fire removes the wither effect."
- },
- "rotproof.pass_it_on": {
-  "impl": "Hit event: move the wither effect to the target."
- },
- "rotproof.sour_blood": {
-  "impl": "Hit event: apply nausea/poison to the attacker that bites the player."
- },
- "rummaging.grab_bag": {
-  "impl": "Container menu quick-move: filter by junk tag."
- },
- "rummaging.jackpot": {
-  "impl": "Loot table generation: take the best roll once per day."
- },
- "rummaging.junk_sense": {
-  "impl": "Container screen render: tint junk-tag stacks grey."
- },
- "rummaging.nose_for_it": {
-  "impl": "Player tick: find unopened loot containers within 16 blocks and send a cue."
- },
- "rummaging.pawn": {
-  "impl": "Tavern keeper trade table: accept loot items without crime check."
- },
- "running_away.distraction": {
-  "impl": "Item toss event: nearby chasing mobs path to the item and pause."
- },
- "running_away.live_to_run_again": {
-  "impl": "Down event while sprinting away: cancel the hit, daily cooldown."
- },
- "running_away.not_the_fastest": {
-  "impl": "Mob chase tick: retarget to a closer ally the player just passed."
- },
- "running_away.play_dead": {
-  "impl": "Player crawl-still state: clear targets from animals and undead."
- },
- "running_away.scream": {
-  "impl": "Active ability: send a call goal to guards, golems and allies in range."
- },
- "rustling.hide_in_the_herd": {
-  "impl": "Visibility hook: when sneaking with animals within a few blocks, set mob visibility to zero."
- },
- "rustling.horse_thief": {
-  "impl": "Interact on a mounted raider's horse: dismount the rider and make the holder the horse's passenger."
- },
- "rustling.hush": {
-  "impl": "Suppress ambient sound of leashed animals whose holder has the node (PlaySoundEvent / mob ambient)."
- },
- "rustling.long_rope": {
-  "impl": "Raise the per-player lead limit to five for holders."
- },
- "rustling.quiet_gate": {
-  "impl": "Cancel the fence gate's open/close game events and sound for holders (like criminal.soft_latch)."
- },
- "salvage.jury_rig": {
-  "impl": "Tool break event: grant one extra use, once per repair."
- },
- "salvage.parts_catalogue": {
-  "impl": "Ledger page tracking salvaged parts."
- },
- "salvage.pick_clean": {
-  "impl": "Break event on wreck/ruin blocks adding hardware drops."
- },
- "salvage.rebuilt": {
-  "impl": "Salvage record on the machine; rebuild recipe consuming the parts."
- },
- "salvage.sort_the_scrap": {
-  "impl": "Salvage output sorter by metal tag."
- },
- "self_awareness.body_clock": {
-  "impl": "HUD crown diamond: tint by day time."
- },
- "self_awareness.gut_feeling": {
-  "impl": "Calories HUD: pulse when predicted to run low within a minute."
- },
- "self_awareness.last_reserves": {
-  "impl": "Stamina zero event: restore a quarter, daily cooldown."
- },
- "self_awareness.pins_and_needles": {
-  "impl": "Effect HUD: flicker badge in the last seconds."
- },
- "self_awareness.steady_breathing": {
-  "impl": "Stamina regen delay: reduce by half a second for holders."
- },
- "sentinel.aegis": {
-  "impl": "ShieldBlockEvent: set blocked damage to zero once per 1200 ticks (NicheActs.rationed)."
- },
- "sentinel.anchor": {
-  "impl": "LivingKnockBackEvent: cancel while the player is still or in a swing animation."
- },
- "sentinel.bash": {
-  "impl": "Shield-bash action (attack while blocking or a shield technique): knockback plus brief stun on the target in front."
- },
- "sentinel.bulwark_stance": {
-  "impl": "Stance toggle: in LivingIncomingDamageEvent cancel arrow-tag projectiles from any angle while the stance is on."
- },
- "sentinel.cover": {
-  "impl": "In LivingIncomingDamageEvent, when an ally is beside a blocking holder and the hit comes from the front, redirect the block to the holder."
- },
- "sentinel.dead_weight": {
-  "impl": "Cancel mob grabs, lift and carry (passenger-capture events) when the player wears heavy armour (an armour tag)."
- },
- "sentinel.drag_to_safety": {
-  "impl": "Interact-entity on a player under 25% health: attach a leash-like pull that moves the ally with the holder."
- },
- "sentinel.eyes_behind": {
-  "impl": "Tick check of hostiles behind allies in 8 blocks, send a glow outline to the holder only (client-side highlight packet)."
- },
- "sentinel.field_maintenance": {
-  "impl": "A once-per-fight action (rationed) that clears the broken state of worn armour pieces."
- },
- "sentinel.glancing_blow": {
-  "impl": "LivingIncomingDamageEvent on projectile damage: cancel when the arrow's angle is shallow and the player wears plate (armour tag)."
- },
- "sentinel.heavy_frame": {
-  "impl": "Remove the sprint block (armour weight sprint gate) when the player wears heavy armour and holds the node."
- },
- "sentinel.hold_fast": {
-  "impl": "LivingKnockBackEvent for allies within 3 blocks of a blocking holder: cancel."
- },
- "sentinel.interpose": {
-  "impl": "On an ally's incoming damage, teleport/dash the holder in and redirect the damage to them (once per cooldown)."
- },
- "sentinel.iron_grip": {
-  "impl": "Wield rules (exile/wield): allow the two-handed tag in one hand for holders, so the offhand shield stays usable."
- },
- "sentinel.iron_will": {
-  "impl": "Item damage hook (ArmorItem hurtAndBreak / LivingDamageEvent): clamp worn armour durability to at least half."
- },
- "sentinel.lock_shields": {
-  "impl": "LivingIncomingDamageEvent: when both players are blocking within a few blocks, cancel hits from side angles."
- },
- "sentinel.rebuff": {
-  "impl": "ShieldBlockEvent: when the blocked damage is above a heavy threshold, apply slowness and weakness to the attacker."
- },
- "sentinel.shield_rest": {
-  "impl": "Stamina tick: while isBlocking, apply a regen rate (Stamina regen hook with the block state)."
- },
- "sentinel.shield_up": {
-  "impl": "Allow the shield use during the roll action (ParCool roll hook / action cancel rules) by keeping the block state through it."
- },
- "sentinel.thin_line": {
-  "impl": "A ten-second area barrier action: mobs cannot path past the holder's reach (goal override or push-back each tick)."
- },
- "sentinel.war_cry": {
-  "impl": "Action or key (technique) that sets the target of all hostile mobs in 8 blocks to the holder; rationed per fight."
- },
- "shivering.brain_freeze": {
-  "impl": "On the drink's use finish with a cold tag, remove nausea and the drunk effects."
- },
- "shivering.frostbite": {
-  "impl": "On player hit while the cold state is on, apply slowness to the target."
- },
- "shivering.frosted_breath": {
-  "impl": "LivingVisibilityEvent: reduce visibility when the holder is in a snowing biome during a storm."
- },
- "shivering.pity": {
-  "impl": "Townsfolk tick: if a nearby player is cold and liked, hand over a hot drink item once per day."
- },
- "shivering.snow_angel": {
-  "impl": "Crawl-pose timer on snow for 200 ticks: Truce.call equivalent clearing nearby targets."
- },
- "siegecraft.broadside": {
-  "impl": "Cannon fire action: trigger every owned loaded cannon at once."
- },
- "siegecraft.clear_squib": {
-  "impl": "Cannon interaction: clear the stuck-shell state without dismantling."
- },
- "siegecraft.counter_battery": {
-  "impl": "Shell landing event near a player: add a map marker at the origin."
- },
- "siegecraft.crew_call": {
-  "impl": "Cannon use: let a second player load while the first aims."
- },
- "siegecraft.killzone": {
-  "impl": "Zone marker: restrict turret and sentry targeting to the marked area during a raid."
- },
- "siegecraft.patch": {
-  "impl": "Turret use with the matching metal scrap: restore health."
- },
- "siegecraft.ranging_shot": {
-  "impl": "Cannon shell landing event: store an aim correction on the cannon."
- },
- "skating.blade_kick": {
-  "impl": "Kick action while skating: spawn ice shard projectiles."
- },
- "skating.figure_eight": {
-  "impl": "Track a closed loop on ice; apply freeze to mobs inside."
- },
- "skating.packed_snow": {
-  "impl": "Player tick: convert snow under a skating player to packed ice."
- },
- "skating.slapshot": {
-  "impl": "Hit event on item/block entity standing on ice: apply long slide velocity."
- },
- "skating.sled": {
-  "impl": "Boat friction on snow equals ice."
- },
- "smithing.alloy_lore": {
-  "impl": "Alloy recipe ratio tolerance: widen by a perk factor."
- },
- "smithing.articulation": {
-  "impl": "Parkour move gate: skip armour-weight checks for pieces made by the player."
- },
- "smithing.bell_founding": {
-  "impl": "Large casting multiblock/pit recipe, gated on the perk."
- },
- "smithing.damascus": {
-  "impl": "Forge fold step: roll a trait onto the result item."
- },
- "smithing.field_rivets": {
-  "impl": "Item-use on worn armour: consume a rivet and restore durability."
- },
- "smithing.forge_welding": {
-  "impl": "Forge/anvil recipe type for two-metal parts, gated on the perk."
- },
- "smithing.layering": {
-  "impl": "Armour stat calc: add a bonus when mail is worn under a plate piece in the same slot group."
- },
- "smithing.lost_wax_casting": {
-  "impl": "Casting recipes for gears and filigree: gate on the perk."
- },
- "smithing.maker_s_mark": {
-  "impl": "Item craft event: stamp the maker's ID into the item's data; add a recall tracker."
- },
- "smithing.remelt": {
-  "impl": "Casting flaw result: allow the remelt recipe with zero loss."
- },
- "smithing.ringmaker": {
-  "impl": "New recipe family at the workbench: wire to rings to mail, gated on the perk."
- },
- "smithing.slag_glass": {
-  "impl": "Smelting recipes from slag, gated on the perk."
- },
- "smithing.spark_test": {
-  "impl": "Grindstone right-click with a metal item: reveal its identity/alloy in chat or a panel."
- },
- "smithing.tempered_shell": {
-  "impl": "Armour durability/break event: reduce armour-break damage for tempered pieces."
- },
- "smuggling.dead_drop": {
-  "impl": "Marked drop container: at dawn buy the contents and pay the player."
- },
- "smuggling.smuggler_s_cove": {
-  "impl": "Room type check: allow contraband sale in a cellar or sea cave."
- },
- "sneaking.cling": {
-  "impl": "Sneak tick next to a wall: suppress detection by patrolling mobs."
- },
- "sneaking.distraction": {
-  "impl": "Thrown item land event: send a noise at that position to mobs."
- },
- "sneaking.soft_feet": {
-  "impl": "Pressure plate and tripwire trigger check: skip sneaking holders."
- },
- "sneaking.tail": {
-  "impl": "Sneak tick behind a mob unseen: after ten seconds apply a mark."
- },
- "sneaking.vanish": {
-  "impl": "Line-of-sight loss while sneaking: clear the mob's target."
- },
- "snowball_fights.avalanche": {
-  "impl": "Snowball impact on a snow block on a slope: spawn falling snow blocks that hurt entities below."
- },
- "snowball_fights.down_the_collar": {
-  "impl": "Snowball hit on a player: apply the cold/shiver effect for a few seconds."
- },
- "snowball_fights.ice_core": {
-  "impl": "Crafting recipe for an ice-core snowball item; on hit apply slowness to the player hit."
- },
- "snowball_fights.snowman_decoy": {
-  "impl": "Snowman entity attracts mob and snowball targets (aggro entity goal) when built by a holder."
- },
- "snowball_fights.truce": {
-  "impl": "Action (key or use) that discards or neutralises snowball projectiles within range."
- },
- "social.never_alone": {
-  "impl": "LivingDeathEvent: cancel and heal one third when a party member is near, once per day."
- },
- "social.pass_it_over": {
-  "impl": "ItemTossEvent: deliver to the targeted party member."
- },
- "social.tag_team": {
-  "impl": "Damage event: bonus when a party member hit the target within two seconds (damage engine with a party condition)."
- },
- "social.warm_welcome": {
-  "impl": "Party join event: share the leader's map markers."
- },
- "social.watch_your_back": {
-  "impl": "Hurt event on a party member: glow the attacker for nearby party members."
- },
- "spellshock.dead_air": {
-  "impl": "Spell damage event: a two-second immunity to further spells."
- },
- "spellshock.drink_it_in": {
-  "impl": "Spell damage event: refund mana if the player survives."
- },
- "spellshock.hold_the_thought": {
-  "impl": "Concentration break check: ignore spell damage for the player."
- },
- "spellshock.read_it": {
-  "impl": "Spell damage event: send the spell name to the target."
- },
- "spellshock.return_to_sender": {
-  "impl": "Spell projectile miss event near a player: redirect at the caster."
- },
- "spelunking.cave_ears": {
-  "impl": "Player tick: scan fluids behind walls within range and play directional sound."
- },
- "spelunking.cave_in": {
-  "impl": "Hit event on gravel/sand ceiling: collapse connected column."
- },
- "spelunking.deep_dweller": {
-  "impl": "Mob detection range: cap at 4 blocks when player's light level is zero."
- },
- "spelunking.glow_smear": {
-  "impl": "Glow lichen use on a block face: place a marker light that persists."
- },
- "spelunking.stalactite_drop": {
-  "impl": "Hit event on dripstone: make it fall toward the look target."
- },
- "sprinting.barge": {
-  "impl": "Collision check while sprinting: apply knockback to the touched mob."
- },
- "sprinting.corner": {
-  "impl": "Remove the sprint turn penalty (movement hook); no speed loss on large yaw changes."
- },
- "sprinting.kick_up_dust": {
-  "impl": "On sprint start, apply a 20 tick visibility clear to mobs behind the holder (Truce-like call)."
- },
- "sprinting.relay": {
-  "impl": "On passing an ally while sprinting, apply the holder's speed modifier to the ally for 200 ticks."
- },
- "sprinting.slide": {
-  "impl": "Crouch during sprint sets a swimming/crawl pose with forward momentum (pose override)."
- },
- "standing_still.coiled": {
-  "impl": "Still timer sets a flag consumed by the next hit: stagger."
- },
- "standing_still.immovable_object": {
-  "impl": "Hurt event: if the player is still and the attacker charged, stop it and apply a fall effect."
- },
- "standing_still.moss": {
-  "impl": "Still timer of 60 seconds sets a moss state: reduces mob notice in caves and forests."
- },
- "standing_still.steady": {
-  "impl": "Client aim sway scale zero when still."
- },
- "standing_still.waiting_game": {
-  "impl": "Mob search goal: shorten the timer when the target is still."
- },
- "stargazing.lunar_calendar": {
-  "impl": "Ledger or clock UI: show the next seven moon phases."
- },
- "stargazing.make_a_wish": {
-  "impl": "Falling star sighted with a spyglass: set a one-shot best-roll flag."
- },
- "stargazing.meteor_watch": {
-  "impl": "Night watch counter: spawn an extra falling star event."
- },
- "stargazing.north_star": {
-  "impl": "Sky render: mark the north star for the player."
- },
- "stargazing.star_crossed": {
-  "impl": "Paired stargazing check: grant both players a wish."
- },
- "storm_chasing.charged_up": {
-  "impl": "Lightning strike event with player's cause: charge creepers in radius."
- },
- "storm_chasing.eye_of_the_storm": {
-  "impl": "Lightning strike position event: redirect strikes within 8 blocks unless called by the player."
- },
- "storm_chasing.rain_dance": {
-  "impl": "Crouch-jump input during rain: extend rain duration locally."
- },
- "storm_chasing.static": {
-  "impl": "Melee hit event during thunder: apply stagger effect."
- },
- "storm_chasing.thunderclap": {
-  "impl": "Active ability: spawn a lightning bolt at the look target, once per storm."
- },
- "summoning.baton_mark": {
-  "impl": "Whip hit sets a shared target on all owned constructs (LivingAttackEvent or whip item)."
- },
- "summoning.carried_post": {
-  "impl": "Allow a sentry as a passenger of a construct entity and move it with the carrier."
- },
- "summoning.custom_chassis": {
-  "impl": "A head choice component on construct items, picked at the summon crafting step."
- },
- "summoning.familiar": {
-  "impl": "Mark one construct as the familiar so it persists, with a single chosen trick stored as an attachment."
- },
- "summoning.orchestra": {
-  "impl": "Action that despawns nearby owned constructs and spawns a large merged entity for N seconds, then splits back."
- },
- "summoning.pack_up": {
-  "impl": "Interact on an owned sentry (crouch use): return it as one item preserving its deck component."
- },
- "summoning.relay": {
-  "impl": "Sentry tick: line-of-sight pairs share their target list."
- },
- "summoning.salvage": {
-  "impl": "A construct goal that collects item entities near a fight and brings them to the owner."
- },
- "summoning.standing_guard": {
-  "impl": "Exempt owned sentries from despawn/unload on owner logout and keep chunk forcing while placed."
- },
- "summoning.swap": {
-  "impl": "Interact on an owned construct (or key) swapping positions with the player, with a short cooldown."
- },
- "summoning.tripline": {
-  "impl": "Link sentry to a tripwire position; set its targeting to fire only on the tripwire event."
- },
- "swimming.breaststroke": {
-  "impl": "LivingChangeTargetEvent: cancel targeting by fish and drowned while the holder is swimming."
- },
- "swimming.gills": {
-  "impl": "On drinking a water bottle, apply water_breathing for 1200 ticks."
- },
- "swimming.lungful": {
-  "impl": "Player tick: when head clears the surface, set air supply to max immediately."
- },
- "swimming.undertow": {
-  "impl": "Interact/attack action on a mob in water: set its air to zero and apply a downward motion for 60 ticks."
- },
- "swimming.water_fight": {
-  "impl": "Remove the underwater attack speed penalty for holders (attribute or attack-strength reset)."
- },
- "tailoring.dye_vats": {
-  "impl": "Dye vat interaction on placed blocks and cloth: recolour in place."
- },
- "tailoring.hidebound": {
-  "impl": "Leather craft: read the studied beast's trait list and apply one to the result."
- },
- "tailoring.patterns": {
-  "impl": "Decor style registry: register patterned cloth as a style; loom recipe gate."
- },
- "tailoring.resonant_weave": {
-  "impl": "Loom recipe with thread: results have a rune/coating slot."
- },
- "tailoring.saddler": {
-  "impl": "Recipe gate for saddle, pack and harness items."
- },
- "tailoring.tanning_pits": {
-  "impl": "Tanning pit block entity: recipe from hides plus bark tannin to graded leather."
- },
- "tailoring.tapestry": {
-  "impl": "Home decor scoring: add one to the category count for holders."
- },
- "tailoring.tents": {
-  "impl": "Tent block/structure registered as a room in the home scan."
- },
- "tailoring.tooling": {
-  "impl": "Stamp item on leather: write pattern data and register it with decor."
- },
- "tailoring.upholstery": {
-  "impl": "Furniture interaction: swap the variant/style and keep the block."
- },
- "tax_evasion.bankruptcy": {
-  "impl": "Annual action on a holding: clear debts and add a mark."
- },
- "tax_evasion.cash_only": {
-  "impl": "Market trade event: skip the fee for hand-paid coin."
- },
- "tax_evasion.charitable_foundation": {
-  "impl": "Chapterhouse gift records subtract from tithe due."
- },
- "tax_evasion.cooked_books": {
-  "impl": "Steward audit: ignore the player's shortfall."
- },
- "teaching.field_trip": {
-  "impl": "Location check with party: grant the skill hint to each."
- },
- "teaching.hands_on": {
-  "impl": "Interact action: substitute the mentor's level on the friend's next skill roll."
- },
- "teaching.legacy": {
-  "impl": "Legendary event: grant the apprentice a capstone card."
- },
- "teaching.patience": {
-  "impl": "Craft fail event: refund inputs when a mentor is near."
- },
- "teaching.pop_quiz": {
-  "impl": "Interact action on a player: reveal one perk card to each."
- },
- "throwing.dirty_fighting": {
-  "impl": "Throwable sand/ash item; impact applies blindness."
- },
- "throwing.hobble": {
-  "impl": "Thrown hit handler: slowness when the projectile hits at leg height."
- },
- "throwing.impale": {
-  "impl": "Projectile impact handler: apply a pin (heavy slowness) for a second."
- },
- "throwing.poisoner": {
-  "impl": "Allow a second coating slot on thrown blade stacks."
- },
- "throwing.quick_catch": {
-  "impl": "On the returning blade reaching the thrower, reset the attack strength ticker."
- },
- "throwing.ricochet": {
-  "impl": "Projectile impact handler: retarget a nearby foe once."
- },
- "throwing.storm_of_blades": {
-  "impl": "Bandolier item action with a per-fight cooldown: spawn knives toward targets in a cone."
- },
- "throwing.tether": {
-  "impl": "Use handler with a tether state moving the player toward the spear on a second use."
- },
- "throwing.throwing_edge": {
-  "impl": "Thrown projectile with return behaviour to the thrower's inventory after impact or range."
- },
- "throwing.thunderspear": {
-  "impl": "Projectile impact: spawn lightning when raining or thundering or when stormwire is nearby."
- },
- "throwing.twin_throw": {
-  "impl": "Throw action: second knife from the off hand when both hands hold knives."
- },
- "throwing.volley_throw": {
-  "impl": "Throw action: spawn a second projectile at a spread when the perk is held."
- },
- "tidying.assigned_seating": {
-  "impl": "Chest naming data: restrict sort routing of that item to the named chest."
- },
- "tidying.dust_off": {
-  "impl": "Item pickup event in home region: route stack to matching chest."
- },
- "tidying.found_it": {
-  "impl": "Crafting menu inventory source: include chests within range in home region."
- },
- "tidying.matching_set": {
-  "impl": "Home chest grouping: treat adjacent same-kind chests as one inventory."
- },
- "tidying.stocktake": {
-  "impl": "Ledger chapter: aggregate home chest contents when the perk is held."
- },
- "trade.barter": {
-  "impl": "Trade UI: accept goods as payment against value."
- },
- "trade.beloved": {
-  "impl": "Service refusal check: always allow the player."
- },
- "trade.caravans": {
-  "impl": "Route assignment on a pack carrier: simulate trips and yield goods."
- },
- "trade.fence": {
-  "impl": "Merchant buy table: accept broken and salvaged items."
- },
- "trade.guild_founder": {
-  "impl": "Guild action: assign a specialty good to a town's market."
- },
- "trade.guild_ties": {
-  "impl": "Town data: raise the merchant cap by one in towns the player leads."
- },
- "trade.hard_bargain": {
-  "impl": "Haggle count: raise the limit per deal from one to two."
- },
- "trade.investor": {
-  "impl": "Shop talk option: record investment and pay out a share of sales."
- },
- "trade.ledger_keeping": {
-  "impl": "Ledger page: record seen prices per item and town."
- },
- "trade.master_trader": {
-  "impl": "Merchant buy filter: remove the kind restriction."
- },
- "trade.mediator": {
-  "impl": "Dispute talk option: grant standing on settling."
- },
- "trade.patron": {
-  "impl": "Request generator: prioritise helped townsfolk."
- },
- "trade.persuade": {
-  "impl": "Refusal check: once per day override a refusal."
- },
- "trade.sharp_eye": {
-  "impl": "Item tooltip event: add the fair price line."
- },
- "trapfinding.cut_loose": {
-  "impl": "On attack while stuck in a web/net, clear the stuck state and the block immediately."
- },
- "trapfinding.dungeon_sense": {
-  "impl": "On structure entry, send a message/overlay with the trap count from the structure data."
- },
- "trapfinding.light_fingers": {
-  "impl": "Cancel the trap trigger on container open for holders (RightClickBlock on trapped chest)."
- },
- "trapfinding.stepping_stones": {
-  "impl": "Client overlay marking safe tiles of trap floors (trap puzzle blocks) for holders."
- },
- "trapfinding.ten_foot_pole": {
-  "impl": "Use a stick on a block: trigger trap blocks at that position (pressure plate, trap tag) from range."
- },
- "under_pressure.equalise": {
-  "impl": "Pressure damage check skipped while crouching."
- },
- "under_pressure.pass_the_air": {
-  "impl": "EntityInteract: transfer air supply between players."
- },
- "under_pressure.pop_the_cork": {
-  "impl": "Rise-speed trigger at the surface: knockback burst."
- },
- "under_pressure.tremor": {
-  "impl": "Water-tick: rumble cue when large mobs are within range underwater."
- },
- "under_pressure.trench_legs": {
-  "impl": "Submerged movement speed matches land while on the seabed."
- },
- "undertaking.ghost_whisper": {
-  "impl": "Grave interaction: show last damage source and direction."
- },
- "undertaking.grave_robber": {
-  "impl": "Grave block loot: allow opening old graves in structures."
- },
- "undertaking.headstone": {
-  "impl": "Grave block UI: edit a message field for the owner with the perk."
- },
- "undertaking.rest_in_peace": {
-  "impl": "Respawn event: keep table effects if the grave was tended."
- },
- "undertaking.wake": {
-  "impl": "Wake event at a home with a grave marker: apply buff to participants."
- },
- "vampire.blood_bond": {
-  "impl": "Feeding on a thrall adds a bound flag that survives the dawn clear."
- },
- "vampire.blood_sense": {
-  "impl": "Client glow or health overlay on living entities excluding bloodless tag, for holders."
- },
- "vampire.blood_ward": {
-  "impl": "An action that costs health and adds absorption or a blocking ward for a few seconds."
- },
- "vampire.command": {
-  "impl": "LivingAttackEvent by owner: set the target of each thrall within range to the victim."
- },
- "vampire.crimson_lash": {
-  "impl": "Extend the feed raycast to several blocks and draw a blood-lash particle line."
- },
- "vampire.enthrall": {
-  "impl": "After a feed, set a thrall attachment and follow goal until the dawn tick; clear it on day."
- },
- "vampire.hemorrhage": {
-  "impl": "On player melee hit of a fed-from target (attachment), apply a bleed effect."
- },
- "vampire.lord_of_night": {
-  "impl": "Night visibility modifier to zero, cleared for a few seconds after the player attacks (LivingVisibilityEvent plus hit flag)."
- },
- "vampire.master_of_the_house": {
-  "impl": "Thrall goal: stay near the owner's home point when the owner is not nearby, attack intruders."
- },
- "vampire.mesmerize": {
-  "impl": "Sustained look-at action (use-item tick or key): set target mob's AI to idle and facing the player while gaze holds."
- },
- "vampire.sanguine_tide": {
-  "impl": "Feed handler loops through living entities within radius, applying the feed to each."
- },
- "vampire.shroud": {
-  "impl": "In the sun-burn tick, replace burn damage with weakness when bare-headed under open sun."
- },
- "vampire.wall_crawl": {
-  "impl": "Player tick at night: when horizontally colliding with a wall, allow climbing (like ladders) via movement hook."
- },
- "vandalism.brick_through_the_window": {
-  "impl": "Projectile hit on glass: break it, emit noise to mobs."
- },
- "vandalism.bull_in_a_china_shop": {
-  "impl": "Sprint collision with pots and panes: break and heal the player."
- },
- "vandalism.demolition_derby": {
-  "impl": "Vehicle move event: break crate and fence blocks in the path."
- },
- "vandalism.tag": {
-  "impl": "Paint item use on a block: add a group-only waypoint marker."
- },
- "vandalism.tip_over": {
-  "impl": "Interact on shelf/barrel/crate next to a mob: spawn falling block that pins."
- },
- "warding.aegis_ward": {
-  "impl": "Ward spell on a limb: absorb one hit on that limb, then clear."
- },
- "warding.field_surgeon": {
-  "impl": "Interact on an ally with a medical item: treat their limb injuries."
- },
- "warding.last_stand": {
-  "impl": "LivingIncomingDamageEvent: at torso near zero, cancel damage for a few seconds with a per-fight cooldown."
- },
- "warding.lifeline": {
-  "impl": "Link ability: on ally damage below half health, route a share to the linked player."
- },
- "warding.radiance": {
-  "impl": "Spell damage event: heal allies within a radius of the target."
- },
- "warding.rekindle": {
-  "impl": "Interact on a downed ally: revive with a per-fight cooldown."
- },
- "warding.sanctuary": {
-  "impl": "Active ability: set a damage floor on allies within 6 blocks for 10 s."
- },
- "warding.second_breath": {
-  "impl": "LivingDamage lethal event: if health above half before the hit, leave at 1 health."
- },
- "warding.spell_ward": {
-  "impl": "Ward state on an ally: cancel the next spell damage event."
- },
- "warding.splint_self": {
-  "impl": "Self-use of a splint: mend the limb break state."
- },
- "warding.tourniquet": {
-  "impl": "Self-use of a bandage: stop bleeding on a chosen limb."
- },
- "warding.triage": {
-  "impl": "Client overlay: draw limb health for allies in group, through walls."
- },
- "warrior.drop_strike": {
-  "impl": "Extend fall-attack checks to wall slides and ledge drops in the melee hit event."
- },
- "warrior.earthsplitter": {
-  "impl": "Blunt hit/right-click smash that raycasts a line of block damage and particles."
- },
- "warrior.mounted": {
-  "impl": "Remove any mounted-attack penalty; apply the Warrior bonuses while the player is passenger."
- },
- "warrior.sunder": {
-  "impl": "On blunt hit, flag armour pieces as sundered (a component) so they cannot repair."
- },
- "warrior.swordsaint": {
-  "impl": "Intercept projectile hit while the player is parrying with a blade: reflect it (ProjectileImpactEvent)."
- },
- "waste_management.garbage_day": {
-  "impl": "Weekly tick on landfills owned by holders: townsfolk deliver garbage items and pay one coin."
- },
- "waste_management.hold_your_nose": {
-  "impl": "Cancel nausea/poison from the pollution and garbage effects for holders (MobEffectEvent.Applicable)."
- },
- "waste_management.landlord": {
-  "impl": "Add a standing quest/request per town for holders delivering garbage to a landfill."
- },
- "waste_management.litter_pick": {
-  "impl": "Item pickup range for garbage-tag items: pull them into the inventory on walk-over (EntityItemPickupEvent)."
- },
- "waste_management.stink_bomb": {
-  "impl": "Throw action on garbage stacks creating a flee area (AreaEffectCloud or goal) for mobs."
- },
- "watchkeeping.alarm_line": {
-  "impl": "Tripwire line linked to a bell block."
- },
- "watchkeeping.never_surprised": {
-  "impl": "Raid scheduler: broadcast a warning one minute out when a watcher is present."
- },
- "watchkeeping.night_shift": {
-  "impl": "Watch tracking: at dawn credit rest to players who kept watch."
- },
- "watchkeeping.tracks_at_dawn": {
-  "impl": "Dawn event: reveal origin trails of hostiles for the watcher."
- },
- "watchkeeping.wake_the_town": {
-  "impl": "Raid first-sight event: order townsfolk indoors."
- },
- "werewolf.alphas_call": {
-  "impl": "Bite hit handler: set the target of owned wolves to the foe."
- },
- "werewolf.apex": {
-  "impl": "Beast-shape aura: panic goal for mobs below the player's level in range."
- },
- "werewolf.claws": {
-  "impl": "Attack handler in beast shape: set empty-hand damage to blade values."
- },
- "werewolf.hamstring": {
-  "impl": "Bite hit handler with a behind check: apply slowness."
- },
- "werewolf.lord_of_the_hunt": {
-  "impl": "Wolf tick: copy the owner's beast-shape attribute bonus to owned wolves."
- },
- "werewolf.moonlit_mending": {
-  "impl": "Player tick: heal limbs when in beast shape and the moon is overhead and the sky is open."
- },
- "werewolf.moonsworn": {
-  "impl": "Bite interaction: if the target player is crouching and consenting, grant the curse."
- },
- "werewolf.pack_tactics": {
-  "impl": "Damage event: count allied wolves/werewolves in range and scale the bite damage."
- },
- "werewolf.pounce": {
-  "impl": "Landing check after a sprint jump onto a mob: apply a strike damage event."
- },
- "werewolf.run_them_down": {
-  "impl": "Beast-shape speed attribute scaling to match fleeing mobs; or a slowness on fleeing mobs."
- },
- "werewolf.scent_trail": {
-  "impl": "Hit event stores the target; client particles trail the target's footsteps for the perk holder."
- },
- "werewolf.shrug_off": {
-  "impl": "effect_time shortening of poison and bleeding while in beast shape."
- },
- "werewolf.silverscar": {
-  "impl": "On surviving silver damage, store a resistance counter."
- },
- "werewolf.undying_beast": {
-  "impl": "LivingDeathEvent in beast shape: cancel and set health low, once per night."
- },
- "werewolf.wolf_kin": {
-  "impl": "Wolf target filter for the player, plus a follow goal while near."
+ "social.rendezvous": {
+  "impl": "Shared party marker."
  }
 }

@@ -19,7 +19,7 @@
   "nodes": {
     "awake": {
       "pillar": "survive",
-      "icon": "minecraft:barrel",
+      "icon": "exile_core:oak_barrel",
       "title": "Awake",
       "description": "You wake in a pod in Wake Hall. The barrels by its south door hold food, bandages and 2-4 flint: take the flint.",
       "criteria": [
@@ -1034,7 +1034,7 @@
     "route_awake": {
       "pillar": "survive",
       "required": true,
-      "icon": "minecraft:barrel",
+      "icon": "exile_core:oak_barrel",
       "title": "Wake in the pod",
       "frame": "task",
       "description": "Core step 1 of 25. Any one way does it: Awake (Landfall).",

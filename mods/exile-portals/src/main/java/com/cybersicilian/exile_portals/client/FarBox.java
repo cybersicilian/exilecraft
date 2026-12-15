@@ -59,6 +59,14 @@ public final class FarBox implements BlockAndTintGetter {
         block[i] = s.block().length == 0 ? null : new DataLayer(s.block());
     }
 
+    /** New light for a section already here (a block change moved it); its blocks are untouched. */
+    void light(Payloads.Light l) {
+        int i = index(l.x(), l.y(), l.z());
+        if (i < 0) return;
+        sky[i] = l.sky().length == 0 ? null : new DataLayer(l.sky());
+        block[i] = l.block().length == 0 ? null : new DataLayer(l.block());
+    }
+
     boolean complete() { return received == sections.length; }
 
     void set(BlockPos pos, BlockState state) {

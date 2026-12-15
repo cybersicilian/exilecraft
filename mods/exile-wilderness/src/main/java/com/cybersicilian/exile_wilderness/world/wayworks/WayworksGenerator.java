@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.wayworks;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.function.UnaryOperator;
@@ -23,14 +24,31 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class WayworksGenerator extends NoiseBasedChunkGenerator {
     private final boolean living;
+    /**
+     * Geography reads the land's height by a surface search on the terrain's density (the drainage plan's reading,
+     * LandSurface) rather than filling every noise cell up the column (TerrainHeight): several times fewer noise reads
+     * for the region survey, which held a new world's prep for about three minutes (#3452). Answers can differ from the
+     * full fill by a block, so region borders and names can too: saved worlds lack the field and keep the full fill.
+     */
+    private final boolean quickTerrain;
+    /**
+     * Wayworks levels the land for chosen structure starts before they generate (SitePads, #3488), so settlements stop
+     * searching for dry, level ground. It shapes the terrain, so saved worlds lack the field and keep their land.
+     */
+    private final boolean gradedSites;
+    private final boolean terraces;
+    private volatile SitePads pads;
     private static final MapCodec<WayworksGenerator> CODEC = version(false);
     private static final MapCodec<WayworksGenerator> LIVING = version(true);
 
     private static MapCodec<WayworksGenerator> version(boolean living) {
         return RecordCodecBuilder.mapCodec(i -> i.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource),
-            NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoiseBasedChunkGenerator::generatorSettings)
-    ).apply(i, (source, settings) -> new WayworksGenerator(source, settings, living)));
+            NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(NoiseBasedChunkGenerator::generatorSettings),
+            Codec.BOOL.optionalFieldOf("quick_terrain_reads", false).forGetter(g -> g.quickTerrain),
+            Codec.BOOL.optionalFieldOf("graded_sites", false).forGetter(g -> g.gradedSites),
+            Codec.BOOL.optionalFieldOf("terraces", false).forGetter(g -> g.terraces)
+    ).apply(i, (source, settings, quick, graded, terraces) -> new WayworksGenerator(source, settings, living, quick, graded, terraces)));
     }
 
     private static final DeferredRegister<MapCodec<? extends ChunkGenerator>> GENERATORS =
@@ -44,12 +62,32 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
         FUNCTIONS.register("wayworks_spans", () -> SpanDensity.DATA);
         FUNCTIONS.register("wayworks_offset", () -> WayworksOffset.DATA);
         GENERATORS.register(bus);
+        com.cybersicilian.exile_core.world.gen.GradedSites.install(WayworksGenerator::graded, g -> g instanceof WayworksGenerator w && w.terraces);
         FUNCTIONS.register(bus);
     }
 
-    private WayworksGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, boolean living) {
+    private WayworksGenerator(BiomeSource biomes, Holder<NoiseGeneratorSettings> settings, boolean living,
+                              boolean quickTerrain, boolean gradedSites, boolean terraces) {
         super(biomes, settings);
         this.living = living;
+        this.quickTerrain = quickTerrain;
+        this.gradedSites = gradedSites;
+        this.terraces = terraces;
+    }
+
+    /** This world's graded sites, or null. */
+    static SitePads pads(ChunkGenerator generator) {
+        return generator instanceof WayworksGenerator w ? w.pads : null;
+    }
+
+    /** Whether the start whose chunk middle is block x, z stands on a pad this world levelled for it (#3488). */
+    public static boolean graded(ChunkGenerator generator, int x, int z) {
+        return generator instanceof WayworksGenerator w && w.pads != null && w.pads.graded(x, z);
+    }
+
+    /** Whether this world's geography reads heights by surface search ({@link #quickTerrain}). */
+    public static boolean quickTerrain(ChunkGenerator generator) {
+        return generator instanceof WayworksGenerator w && w.quickTerrain;
     }
 
     public static boolean living(ChunkGenerator generator) {
@@ -67,11 +105,14 @@ public final class WayworksGenerator extends NoiseBasedChunkGenerator {
         return waterside.finish(level,chunk,channels);
     }
 
-    public UnaryOperator<DensityFunction> relief(long seed) {
+    public UnaryOperator<DensityFunction> relief(net.minecraft.server.level.ServerLevel level) {
+        long seed = level.getSeed();
         var sea = RingInstaller.sea();
         int shore = sea.on() ? sea.radius() - sea.shore() : Integer.MAX_VALUE;
+        if (gradedSites && pads == null) pads = SitePads.of(level, terraces);
         WayworksTerrain terrain = new WayworksTerrain(seed, shore, living);
-        return inner -> DensityFunctions.flatCache(new WayworksOffset(inner, terrain));
+        SitePads graded = gradedSites ? pads : null;
+        return inner -> DensityFunctions.flatCache(new WayworksOffset(inner, terrain, graded));
     }
 
     @Override

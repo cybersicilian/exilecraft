@@ -2,6 +2,10 @@
   "entity": "endermanoverhaul:flower_fields_enderman",
   "kind": "monster",
   "act": 0,
+  "acts": [
+    0,
+    9
+  ],
   "level": 1,
   "habitat": [
     "#endermanoverhaul:flower_fields_spawns"

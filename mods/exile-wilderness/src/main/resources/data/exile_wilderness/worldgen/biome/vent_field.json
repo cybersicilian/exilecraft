@@ -69,7 +69,8 @@
       "minecraft:patch_pumpkin",
       "minecraft:seagrass_deep_warm",
       "minecraft:seagrass_simple",
-      "minecraft:kelp_warm"
+      "minecraft:kelp_warm",
+      "exile_wilderness:vent_field_sulphide_mound"
     ],
     [
       "minecraft:freeze_top_layer"

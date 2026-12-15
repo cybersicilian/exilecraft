@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/cybersicilian/exilecraft/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''
+The Exilecraft pack's writer on Claude: lore and questline text written through the Anthropic API. Host-only: the
+dedicated server, or the player who hosts the world, installs it; nobody else needs it.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# The writer service (AiSetup) is Exile Core's; this jar only plugs Claude into it.
+[[dependencies.${mod_id}]]
+    modId="exile_core"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

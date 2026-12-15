@@ -87,11 +87,8 @@
     },
     {
       "id": "apotheosis:gem_cutting_table",
-      "act": 2,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 10,
-      "station": "exile:arcana_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apotheosis:gem_dust",
@@ -2840,6 +2837,11 @@
     },
     {
       "id": "exile_core:crank_stone_saw",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:quern",
       "act": 1,
       "change": "keep"
     },
@@ -6405,6 +6407,14 @@
       "id": "exile_tinkers:knapping_surface",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:lapidary_wheel",
+      "act": 1,
+      "change": "keep",
+      "skill": "gemcutting",
+      "level": 1,
+      "station": "exile:arcana_bench"
     },
     {
       "id": "exile_tinkers:leeward_bow",

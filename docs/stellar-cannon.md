@@ -7,7 +7,7 @@ they wait there for the Cannon to fire, which they hold will be the end. The Arc
 the four Reach keys (Act 10), and its shot opens the way to the Hollow Star.
 
 Built: the overworld section (the muzzle, the bore's climb and the Vigil) in Exile Wilderness. Written, not compiled:
-the working chargers, the shot and the acolytes (Exile Frontier `boss/cannon/`). Not built yet: the lower sections.
+the working chargers, the shot and the acolytes (Exile Frontier `boss/cannon/`). The lower sections are written and not compiled (2026-12-13).
 See § Status.
 
 ## Ian's calls
@@ -38,11 +38,26 @@ Each layer's south mouth ([globe.md](globe.md) § The poles) is a section of one
 
 | Layer | Where (x, z) | Section | Built |
 | --- | --- | --- | --- |
-| Core | (0, 610) | The breech: the chamber the shot is fired from | no |
-| Nether | (0, 1,236) | Barrel | no |
-| Undergarden | (0, 2,489) | Barrel | no |
-| Hive | its rim, due south | Barrel | no |
+| Core | (0, 610) | The breech: the chamber the shot is fired from | written 2026-12-13, not compiled |
+| Nether | (0, 1,236) | Barrel | written 2026-12-13, not compiled |
+| Undergarden | (0, 2,488) | Barrel | written 2026-12-13, not compiled |
+| Hive | its rim, due south | Passed by: the bore runs from the Undergarden straight to the muzzle, so the hive stays an Act 7 place reached by burrows | no section |
 | Overworld | (0, 9,876) | The muzzle, the crown with its four chargers, and the Vigil | **yes** |
+
+**The lower sections and the Rising** ([#1576](https://github.com/cybersicilian/exilecraft/issues/1576); Wilderness
+`world/cannon/RisingPlan`, `world/globe/RisingCrossing`; `RisingPlanTest`). Each stands 16 blocks inside its layer's
+rim, due south. The pregen never reaches the rim, so a section is laid the first time a player comes within 48 blocks
+of its axis or arrives by the bore: a shaft four blocks in radius from just over the layer's floor to just under its
+roof, deepslate tiles with a copper band every 12, a ladder up the south side and soul lanterns up the north.
+
+- **Up:** climb to the top of a section and you come out at the foot of the next; from the Undergarden's, on the
+  tompion's dais in the overworld's bore.
+- **The hatch opens from below first.** Sneaking on the dais knocks, locked, until someone has come up through it.
+  After that it goes down to the Undergarden's landing, sneaking on a section's chiselled floor plate goes down to
+  the next, and a cavern town's guide may sell the way (`RisingWay.openedFromAbove`).
+- A layer whose mod is out is skipped, up and down.
+- Owed: a run in a game, the sections' look (the ladder is a stand-in for the rifling's ledge), an Exile Portals
+  window pair in place of the plain crossing (#1572), and the issue's GameTest from the Core to the stack.
 
 The overworld muzzle stands 143 blocks short of the pole, in place of the sea stack (globe.md default b): far enough
 in for the whole city (radius 124.5) to stay clear of the pole, where `SeaWrap` carries ships over, and to lie within
@@ -167,7 +182,7 @@ chargers clear the crown's rails; and that the terraces step down to the sea. No
 
 Open:
 
-- The lower sections, the crossings and the hatch: [#1576](https://github.com/cybersicilian/exilecraft/issues/1576).
+- The lower sections, the crossings and the hatch ([#1576](https://github.com/cybersicilian/exilecraft/issues/1576)): written 2026-12-13, not compiled; a run in a game and the look are owed.
 - After the Archon a charger takes the Starseed and the Recurrence begins on the Kneeling Ring (#1114, written
   2026-12-13 in `boss/Recurrence.loadStarseed`, not compiled; rule in `design-calls-singularities.md` call 9).
 - The acolytes and revenants, and their going up with the shot, are written (#1961, `boss/cannon/VigilDead`, not

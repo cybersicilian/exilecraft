@@ -26,12 +26,22 @@ final class ArtifactNames {
 
     private ArtifactNames() {}
 
-    /** A coined own name: two or three syllables, never one in {@code taken}. */
+    /** The longest a name runs once a second middle and tail are added: Halesric and Galirion, never Halesricithast (#1562). */
+    static final int MAX_COINED = 9;
+
+    /**
+     * A coined own name: one to three syllables, never one in {@code taken}. A second middle and tail are added only
+     * where the name stays within {@link #MAX_COINED} letters, so a tail that is a syllable of its own (ion, mere, holt)
+     * ends the name.
+     */
     static String coin(SplittableRandom rng, Set<String> taken) {
         String name;
         do {
             name = pick(rng, HEADS) + pick(rng, MIDS) + pick(rng, TAILS);
-            if (rng.nextBoolean()) name += pick(rng, MIDS) + pick(rng, TAILS);
+            if (rng.nextBoolean()) {
+                String more = pick(rng, MIDS) + pick(rng, TAILS);
+                if (name.length() + more.length() <= MAX_COINED) name += more;
+            }
         } while (taken.contains(name));
         return name;
     }

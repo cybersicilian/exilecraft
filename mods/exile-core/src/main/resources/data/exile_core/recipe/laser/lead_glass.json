@@ -1,0 +1,49 @@
+{
+  "_comment": "Lead glass (#984; Ian, 2026-12-13): the glass batch with litharge in place of lime. Four sand, a flux (potash or soda ash) and two litharge melt to four lead glass in a heated mixer. Act 7 by the ledger; the Beam Face's lens.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chemlib"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    [
+      {
+        "item": "chemlib:potassium_carbonate_dust"
+      },
+      {
+        "item": "chemlib:sodium_carbonate_dust"
+      }
+    ],
+    {
+      "item": "chemlib:lead_oxide_dust"
+    },
+    {
+      "item": "chemlib:lead_oxide_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:lead_glass",
+      "count": 4
+    }
+  ]
+}

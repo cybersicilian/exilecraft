@@ -42,6 +42,21 @@ This push builds on systems that exist; it does not start new ones beside them.
 - Dialects are partial substitution of common by the home tongue (a mix rate by distance), not separate tongues.
 - Fixed-price cultures exist; trying to haggle there costs goodwill.
 - Requests pay from the giver's own purse and goods, so a poor town's errands pay poorly.
+- Haggling is wired into the shop counter (2026-12-13, not compiled): right-click something a townsperson sells to
+  ask for some percent off (Ctrl-scroll changes the ask); the answer shows on the offer's card and a deal holds for
+  the visit (Core `shop/Haggling`, Commons `world/TownHaggle`). A people's custom is that of the tongue a keeper was
+  born to and stands once as a card (`exile/hints/trade_customs.json`); an offence and a fixed-price people's memory
+  are saved per trader (`town/HaggleMemory`). Two townsfolk swap goods in view at the market hour
+  (`world/FolkSwaps`). `TownHaggleGameTest` covers scarce goods buying more, tongue and Bartering, and fixed price.
+  The rules (`libs/exile-rules` `folk/Haggle`): five tempers drawn per person (stingy 4%, fair 10%, soft 16%, gullible 24%, proud 10% and quick to take
+  offence), six customs by a people's seed (open, gift first, fixed price, tea first, barter only, credit to kin), and
+  a trader's give in four equal shares: their mood, their goodwill, the buyer's Bartering, and the tongue (whole only
+  in the trader's own). One counter, then refusal; a push past what the temper bears costs 10 goodwill for 3 days.
+
+- Shops by place are built (2026-12-13, #2281, not compiled): a town's roster of shops by size, land, people and
+  links (`economy/trade/ShopRoster`, `world/TownShops`; `/commons shops` reads it out), imports dearer the farther
+  with their origin on the stack, odd lots that change every two days, a keeper's word on what they are out of,
+  shop hours by the town's sun, the sign in the town's script. Defaults in DESIGN-CALLS.
 
 ## Questions for Ian (not blocking)
 

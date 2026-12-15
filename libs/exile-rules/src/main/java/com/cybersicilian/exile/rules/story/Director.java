@@ -23,7 +23,8 @@ import java.util.function.Function;
  * the ledger offers, weighs them (the history's weight plus a {@link Choices} nudge), and takes the strongest while
  * spreading them over houses (every house its share before any house more) and capping each archetype. Each is told
  * the way least like what came before ({@link Variety}); a lead that could only repeat something waits until nothing
- * else is left. Then the most powerful houses' crises become their order lines. Every questline is checked; a lead
+ * else is left. Then the most powerful houses' crises become their order lines, none leading with the tenor the world's
+ * saga leads with. Every questline is checked; a lead
  * with no telling that passes is rejected with its reasons, never shown.
  */
 public final class Director {
@@ -41,9 +42,11 @@ public final class Director {
      *                      Hardlands 5, Outlands 7)
      * @param tieWeight     what a player's tie in the cast adds to a lead's weight when planning for them: in full for
      *                      a friend who asks or a fallen friend, a rival to act against; a third of it anywhere else
+     * @param sagaLeads     V5 (#1732): the world's saga is a storyline too, so no order line leads with its tenor. On in
+     *                      play ({@link #inPlay()}); off in the defaults, which the golden plans were printed with
      */
     public record Config(int maxQuestlines, int perHouse, int perArchetype, int orderLines, int memoryYears,
-                         Set<CultureId> bargainers, List<Integer> ringActs, int tieWeight) {
+                         Set<CultureId> bargainers, List<Integer> ringActs, int tieWeight, boolean sagaLeads) {
         public Config {
             bargainers = Set.copyOf(bargainers);
             ringActs = List.copyOf(ringActs);
@@ -51,7 +54,14 @@ public final class Director {
 
         public static Config defaults() {
             return new Config(24, 2, 4, 3, 30, Set.of(new CultureId("hollowed"), new CultureId("gleaning")),
-                    List.of(0, 1, 3, 5, 7), 30);
+                    List.of(0, 1, 3, 5, 7), 30, false);
+        }
+
+        /** The tuning the game plans with: the defaults, with the saga's tenor kept from the order lines. */
+        public static Config inPlay() {
+            Config d = defaults();
+            return new Config(d.maxQuestlines, d.perHouse, d.perArchetype, d.orderLines, d.memoryYears, d.bargainers,
+                    d.ringActs, d.tieWeight, true);
         }
 
         /** The acts a ring spans: from its first act to the act before the next ring's. */
@@ -95,7 +105,10 @@ public final class Director {
      */
     public static Plan planFor(StoryWorld w, Config cfg, Choices choices, List<Bond> ties, Variety.Memory memory) {
         List<Weighed> ranked = new ArrayList<>();
-        for (Lead found : Hooks.find(w, cfg)) {
+        List<Lead> hooks = Hooks.find(w, cfg);
+        // V5 (#1732): the world's saga is a storyline too, and no order line leads with its tenor.
+        Optional<Tenor> saga = cfg.sagaLeads() ? Saga.among(hooks, w, cfg).flatMap(s -> s.tenor(w)) : Optional.empty();
+        for (Lead found : hooks) {
             Lead l = knownWitness(found, ties, w);
             ranked.add(new Weighed(l, l.weight() + 20 * choices.score(l) + tied(l, ties, cfg.tieWeight())));
         }
@@ -110,6 +123,7 @@ public final class Director {
         Map<Lead, List<Questline>> tellings = new HashMap<>();
         Map<String, Lead> leads = new HashMap<>();
         Variety variety = new Variety(memory, w);
+        saga.ifPresent(variety::leads);
         boolean again = false;
         int cap = cfg.perHouse();
         // Spread over houses first; a world with few houses then fills its quota a house's share at a time. Only when

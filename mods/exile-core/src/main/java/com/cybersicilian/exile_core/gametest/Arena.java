@@ -37,32 +37,73 @@ public final class Arena {
     private Arena() {}
 
     /**
+     * How far round a chunk its neighbours must be whole before it ticks entities ({@code ChunkMap}'s entity-ticking
+     * future asks for the 5 x 5 round it at full status).
+     */
+    private static final int TICKING_RING = 2;
+
+    /**
      * Force-loads every chunk the box from {@code a} to {@code b} (inclusive, relative) touches, so all of it ticks.
-     * Each is loaded now, not left to the async loader: a server catching up runs its ticks back to back, and a test's
-     * timeout could run out before a queued chunk arrived ("chunk ... is still loading").
+     * Each is loaded now, and so is every chunk within {@link #TICKING_RING} of it, none left to the async loader: a
+     * chunk ticks entities only once that ring round it is whole, the ring is made on worker threads by the clock,
+     * and a test's timeout counts ticks. A GameTest server never waits between ticks (#3092), so a timeout of any
+     * length could run out before a queued ring arrived ("chunk ... is still loading": the warm spring's 33-block
+     * paint, the widest box any test asks for, spent all 1200 of its ticks that way on a loaded machine). With the
+     * ring loaded here, all that is left is the main thread's own bookkeeping, done within a tick or two whatever
+     * the load.
      */
     public static void forceLoad(GameTestHelper helper, BlockPos a, BlockPos b) {
         ServerLevel level = helper.getLevel();
-        for (ChunkPos c : chunks(helper, a, b)) {
+        List<ChunkPos> chunks = chunks(helper, a, b);
+        for (ChunkPos c : chunks) {
             level.setChunkForced(c.x, c.z, true);
             level.getChunk(c.x, c.z);
+        }
+        // After every ticket is in, so each ring chunk is held by a forced neighbour's ticket once it is loaded.
+        for (ChunkPos c : chunks) {
+            for (int dx = -TICKING_RING; dx <= TICKING_RING; dx++) for (int dz = -TICKING_RING; dz <= TICKING_RING; dz++) {
+                if (dx != 0 || dz != 0) level.getChunk(c.x + dx, c.z + dz);
+            }
         }
     }
 
     /**
      * Force-loads the box (as {@link #forceLoad}) and runs {@code then} on the first tick every chunk of it ticks
      * entities, so what the test spawns anywhere in the box is seen by entity queries. Assertions in {@code then}
-     * fail the test as usual.
+     * fail the test as usual. Should the wait ever run the test out of time, the message names every chunk still
+     * waiting, what each lacks and how many ticks were spent.
      */
     public static void whenLoaded(GameTestHelper helper, BlockPos a, BlockPos b, Runnable then) {
         forceLoad(helper, a, b);
         List<ChunkPos> chunks = chunks(helper, a, b);
         ServerLevel level = helper.getLevel();
+        long from = level.getGameTime();
         helper.startSequence().thenWaitUntil(() -> {
+            StringBuilder waiting = new StringBuilder();
+            int count = 0;
             for (ChunkPos c : chunks) {
-                if (!level.isPositionEntityTicking(c.getWorldPosition())) throw new GameTestAssertException("chunk " + c + " is still loading");
+                if (level.isPositionEntityTicking(c.getWorldPosition())) continue;
+                if (count++ == 0) waiting.append("chunk ").append(c).append(" is still loading");
+                else waiting.append(", ").append(c);
+                waiting.append(lacks(level, c));
+            }
+            if (count > 0) {
+                throw new GameTestAssertException(waiting + " (" + count + " of " + chunks.size() + " chunks, "
+                        + (level.getGameTime() - from) + " ticks waited)");
             }
         }).thenExecute(then);
+    }
+
+    /** What keeps {@code c} from ticking entities, for {@link #whenLoaded}'s message. */
+    private static String lacks(ServerLevel level, ChunkPos c) {
+        int ring = 0, whole = 0;
+        for (int dx = -TICKING_RING; dx <= TICKING_RING; dx++) for (int dz = -TICKING_RING; dz <= TICKING_RING; dz++) {
+            ring++;
+            if (level.getChunkSource().getChunkNow(c.x + dx, c.z + dz) != null) whole++;
+        }
+        long key = c.toLong();
+        return " [forced " + level.getForcedChunks().contains(key) + ", ring " + whole + "/" + ring + " whole, blocks tick "
+                + level.shouldTickBlocksAt(key) + ", entities loaded " + level.areEntitiesLoaded(key) + "]";
     }
 
     /**

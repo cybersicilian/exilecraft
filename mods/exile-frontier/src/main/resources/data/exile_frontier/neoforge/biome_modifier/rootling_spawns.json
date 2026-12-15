@@ -1,0 +1,24 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_frontier:rootling_habitat",
+  "spawners": [
+    {
+      "type": "exile_frontier:rootling",
+      "weight": 15,
+      "minCount": 5,
+      "maxCount": 5
+    },
+    {
+      "type": "exile_frontier:rootling_mender",
+      "weight": 8,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "exile_frontier:stump_brute",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

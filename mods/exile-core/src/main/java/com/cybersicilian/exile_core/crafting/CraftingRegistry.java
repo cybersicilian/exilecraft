@@ -161,6 +161,7 @@ public final class CraftingRegistry {
         IngredientSwaps.register(NeoForge.EVENT_BUS);
         RoleMaterials.init(modBus);
         PackMetals.init(modBus);   // the pack's own metals, verdigris alloy first (#934)
+        MetalFamily.init(modBus);  // dust, rod, wire and gear where no mod has them (#1826)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RecipeSkills.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(SkyWorkings.INSTANCE));

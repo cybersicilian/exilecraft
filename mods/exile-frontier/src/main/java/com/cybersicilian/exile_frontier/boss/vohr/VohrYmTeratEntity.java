@@ -423,4 +423,10 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return geoCache;
     }
+
+    /** Her passives: her row of docs/bosses/wreck-and-passives.md (#2717); her reap calls the applause itself. */
+    @Override
+    protected java.util.List<com.cybersicilian.exile_frontier.boss.passive.Passive> passiveList() {
+        return com.cybersicilian.exile_frontier.boss.passive.PassiveRows.vohrYmTerat(this);
+    }
 }

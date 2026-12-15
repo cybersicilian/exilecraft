@@ -1,10 +1,9 @@
 package com.cybersicilian.exile_frontier.boss.dreadlich;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.BossFinisher;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
 import java.util.List;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 
 /**
  * Entomb, the Dread Lich's finisher (docs/bosses/finishers.md, side bosses): he points the staff at a spent player and
@@ -27,7 +26,7 @@ public final class DreadLichFinisher {
             (level, at) -> {
                 level.sendParticles(DreadLichRig.fx(DreadLichRig.P_DUST), at.x, at.y + 0.2, at.z, 30, 0.6, 0.2, 0.6, 0.06);
                 level.sendParticles(DreadLichRig.fx(DreadLichRig.P_FIRE), at.x, at.y + 0.5, at.z, 16, 0.4, 0.4, 0.4, 0.02);
-                level.playSound(null, at.x, at.y, at.z, SoundEvents.GRAVEL_BREAK, SoundSource.HOSTILE, 3.0F, 0.5F);
+                BossSound.play(level, at, "entity.dread_lich.entomb", 3.0F, 1.0F);
                 BossImpact.shake(level, at, 12.0, 0.4F, 12);
             });
 }

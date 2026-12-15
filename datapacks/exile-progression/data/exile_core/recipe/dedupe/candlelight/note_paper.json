@@ -1,0 +1,23 @@
+{
+  "_comment": "#2231: replaces candlelight:note_paper, which took the same items as another mod's recipe. Now two paper for two: four paper stay Dusty Decorations' posters.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "candlelight"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "candlelight:note_paper"
+  }
+}

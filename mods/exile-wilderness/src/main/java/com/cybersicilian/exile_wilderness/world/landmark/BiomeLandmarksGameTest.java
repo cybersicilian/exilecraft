@@ -51,4 +51,27 @@ public final class BiomeLandmarksGameTest {
         }
         helper.succeed();
     }
+
+    /** The places at sea and on the coast (docs/oceans.md) lay their blocks without error, on dry test ground. */
+    @GameTest(template = "empty")
+    public static void seaLandmarksBuildWithoutError(GameTestHelper helper) {
+        List<LandmarkKind> sea = List.of(
+                LandmarkKind.KELP_CUTTERS_RAFT,
+                LandmarkKind.FISH_WEIR,
+                LandmarkKind.ICE_FISHERS_CAMP,
+                LandmarkKind.SUNK_BELL,
+                LandmarkKind.CLAM_DIGGERS_STAGE,
+                LandmarkKind.GLASSWORT_BURNERS_PIT,
+                LandmarkKind.IRON_SAND_SLUICE,
+                LandmarkKind.LIGHTHOUSE
+        );
+        ServerLevel level = helper.getLevel();
+        BlockPos base = helper.absolutePos(new BlockPos(2, 4, 2));
+        for (int i = 0; i < sea.size(); i++) {
+            LandmarkKind kind = sea.get(i);
+            helper.assertTrue(LandmarkKind.byId(kind.id()) == kind, "LandmarkKind.byId lookup failed for " + kind.id());
+            LandmarkCommands.buildAt(level, kind, base.offset(i * 20, 0, 0), Direction.SOUTH, 0x0CEAL + i);
+        }
+        helper.succeed();
+    }
 }

@@ -281,7 +281,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
         if (level.isClientSide()) return be.view().liquid() ? InteractionResult.SUCCESS : InteractionResult.PASS;
         if (!be.hasLiquid()) return InteractionResult.PASS;
         if (Part.is(RIM, state, pos, hit.getLocation())) {
-            be.reset();
+            be.tip();
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 0.8f);
         } else if (player instanceof ServerPlayer sp) {
             // a bookmarked brew of this base (#1220): followed from memory, as a card would be

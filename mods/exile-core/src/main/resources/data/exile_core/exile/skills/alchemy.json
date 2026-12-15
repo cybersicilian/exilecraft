@@ -67,10 +67,26 @@
       "name": "Steersman",
       "nodes": [
         {
+          "id": "taste_the_spoon",
+          "name": "Taste the Spoon",
+          "text": "dip a spoon in a brew and taste it: the node the marker stands nearest shows on the cauldron chart",
+          "level": 5,
+          "needs": "a wooden spoon",
+          "how": "Use a wooden spoon on a cauldron with a brew in it; the nearest node lights on the chart."
+        },
+        {
+          "id": "chalk_mark",
+          "name": "Chalk Mark",
+          "text": "chalk where the marker stands on the cauldron chart, and the mark is still there for your next brew",
+          "level": 10,
+          "needs": "chalk",
+          "how": "Use chalk on a cauldron mid-brew; the spot stays marked on its chart until you chalk another."
+        },
+        {
           "id": "steady_paddle",
           "name": "Steady Paddle",
           "text": "stirring moves the marker in finer steps",
-          "level": 5,
+          "level": 15,
           "needs": "a cauldron",
           "how": "Stir at the cauldron; the marker moves in finer steps."
         },
@@ -113,10 +129,26 @@
       "name": "Brewer",
       "nodes": [
         {
+          "id": "skim_the_scum",
+          "name": "Skim the Scum",
+          "text": "skim a brew with an empty bottle to take its weakest effect out of it",
+          "level": 5,
+          "needs": "an empty bottle",
+          "how": "Use an empty bottle on a cauldron before the brew is finished; the weakest effect leaves with the scum."
+        },
+        {
+          "id": "decant",
+          "name": "Decant",
+          "text": "pour one draught into an empty vial to make two half doses",
+          "level": 10,
+          "needs": "a draught and an empty vial",
+          "how": "Hold a draught in one hand and an empty vial in the other, crouch and use."
+        },
+        {
           "id": "mother_liquor",
           "name": "Mother Liquor",
           "text": "keep a brew's dregs to start the next batch of the same brew",
-          "level": 5,
+          "level": 15,
           "needs": "a cauldron",
           "how": "Keep a brew's dregs at the cauldron to start the next batch of the same brew."
         },
@@ -159,10 +191,26 @@
       "name": "Finisher",
       "nodes": [
         {
+          "id": "spill",
+          "name": "Spill",
+          "text": "empty a vial on the ground to leave a puddle; the first creature to step in it takes the draught",
+          "level": 5,
+          "needs": "a draught",
+          "how": "Crouch and use a draught on the ground."
+        },
+        {
+          "id": "underarm_lob",
+          "name": "Underarm Lob",
+          "text": "crouch as you throw a splash brew and it drops in a short soft arc, landing where you look",
+          "level": 10,
+          "needs": "a splash brew",
+          "how": "Crouch and throw a splash brew at a spot within a few blocks."
+        },
+        {
           "id": "infusion",
           "name": "Infusion",
           "text": "finish a brew into a dish or a coating instead of a vial",
-          "level": 5,
+          "level": 15,
           "needs": "an alchemy bench",
           "how": "Finish a brew into a dish or a coating at the alchemy bench instead of a vial."
         },

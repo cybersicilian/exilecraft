@@ -31,6 +31,8 @@ public final class FoundryBreakers {
             FrontierCompat.registerBreaker();
             FrontierCompat.registerUnbinder();
             FrontierCompat.registerLocks();   // Passkey opens the Cast Lock and the hangar lock (#3002)
+            FrontierCompat.registerTintedLens();   // a lens set in a helmet answers the Choir's Flare (#3454)
+            FrontierCompat.registerDisjoint();   // Drawsteel strikes a breakable part harder (#3078)
             ExileTinkers.LOGGER.info("Foundry stone breaker registered: heads in #{}", MATERIALS.location());
         }
     }

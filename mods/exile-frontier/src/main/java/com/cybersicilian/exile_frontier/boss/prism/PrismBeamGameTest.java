@@ -31,6 +31,28 @@ public final class PrismBeamGameTest {
         helper.succeed();
     }
 
+    /** #3199: a fogged pane drinks the beam even when it faces home; the echo bell's toll misses a jumper. */
+    @GameTest(template = "empty", batch = "prism_beam")
+    public static void foggedPaneReturnsNothing(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        Vec3 singer = Vec3.atBottomCenterOf(at).add(0.0, LightBeam.PANE_UP, 6.0);
+        helper.getLevel().setBlock(at, PrismRegistry.CHOIR_MIRROR.get().defaultBlockState()
+                .setValue(ChoirMirrorBlock.BEARING, 0), 3);
+        PrismBelfry.fog(helper.getLevel(), at, true);
+        Vec3 pane = Vec3.atBottomCenterOf(at).add(0.0, LightBeam.PANE_UP, 0.0);
+        LightBeam.End fogged = LightBeam.trace(helper.getLevel(), singer, pane, singer, at.getY()).end();
+        PrismBelfry.fog(helper.getLevel(), at, false);
+        LightBeam.End clear = LightBeam.trace(helper.getLevel(), singer, pane, singer, at.getY()).end();
+        helper.assertTrue(fogged == LightBeam.End.STOPPED, "a fogged pane did not absorb the beam: " + fogged);
+        helper.assertTrue(clear == LightBeam.End.RETURNED, "a cleared pane did not return the beam: " + clear);
+        helper.assertTrue(EchoBellEntity.caught(true, new Vec3(3.0, 0.0, 0.0)), "the toll missed a grounded player");
+        helper.assertTrue(!EchoBellEntity.caught(false, new Vec3(1.0, 0.0, 0.0)), "the toll caught a jumper");
+        helper.assertTrue(!EchoBellEntity.caught(true, new Vec3(4.5, 0.0, 0.0)), "the toll reached past its ring");
+        helper.assertTrue(PrismChoirSong.bellCap(1) == 1 && PrismChoirSong.bellCap(4) == 3
+                && PrismChoirSong.bellCap(8) == 5, "the echo bell cap is not 1, 3 and 5");
+        helper.succeed();
+    }
+
     private static LightBeam.End trace(GameTestHelper helper, BlockPos at, int bearing, Vec3 singer) {
         helper.getLevel().setBlock(at, PrismRegistry.CHOIR_MIRROR.get().defaultBlockState()
                 .setValue(ChoirMirrorBlock.BEARING, bearing), 3);

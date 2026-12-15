@@ -52,10 +52,26 @@
       "name": "Enchanter",
       "nodes": [
         {
+          "id": "ring_test",
+          "name": "Ring Test",
+          "text": "tap an item on the enchanting table and it rings once for each enchantment it can still hold",
+          "level": 5,
+          "needs": "an enchanting table",
+          "how": "Crouch and use an item on an enchanting table."
+        },
+        {
+          "id": "makers_seal",
+          "name": "Maker's Seal",
+          "text": "sign an item as you enchant it; it carries your seal, and no one else can strip what you laid on it",
+          "level": 10,
+          "needs": "a book and quill",
+          "how": "Hold a book and quill in your other hand while you enchant."
+        },
+        {
           "id": "eterna_sense",
           "name": "Eterna Sense",
           "text": "see enchanting stats in the world",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: enchanting stats show in the world on shelves and the table."
         },
@@ -98,10 +114,26 @@
       "name": "Hexer",
       "nodes": [
         {
+          "id": "salt_ring",
+          "name": "Salt Ring",
+          "text": "pour salt round a cursed item lying on the ground and nothing picks it up by accident: not you, a hopper or a mob",
+          "level": 5,
+          "needs": "salt",
+          "how": "Use salt on the ground beside a dropped cursed item."
+        },
+        {
+          "id": "bury_the_curse",
+          "name": "Bury the Curse",
+          "text": "bury a cursed item under earth and leave it; after a full turn of the moon the curse has gone into the ground",
+          "level": 10,
+          "needs": "a cursed item and a shovel",
+          "how": "Crouch and use the cursed item on dirt to bury it; dig it up after eight days."
+        },
+        {
           "id": "read_curse",
           "name": "Read Curse",
           "text": "see a curse before you pick an item up",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: a cursed item on the ground near you gives off dark motes only you see."
         },
@@ -144,10 +176,26 @@
       "name": "Librarian",
       "nodes": [
         {
+          "id": "read_the_spines",
+          "name": "Read the Spines",
+          "text": "look at a shelf and see which enchanted books it holds without opening it",
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: look closely at a shelf of books."
+        },
+        {
+          "id": "dog_ear",
+          "name": "Dog-Ear",
+          "text": "fold a page in an enchanted book, and the next table you use offers that book's enchantment first",
+          "level": 10,
+          "needs": "an enchanted book",
+          "how": "Crouch and use an enchanted book in your hand."
+        },
+        {
           "id": "catalogue",
           "name": "Catalogue",
           "text": "the Ledger lists every enchantment you've seen and where",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: the Ledger lists every enchantment you have seen and where."
         },

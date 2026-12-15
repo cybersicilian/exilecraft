@@ -9,6 +9,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
+import com.cybersicilian.exile_wilderness.world.wayworks.SiteSurveys;
+import com.cybersicilian.exile_wilderness.world.landmark.SiteSearch;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -77,29 +79,26 @@ public final class CapitalStructure extends Structure {
             return Optional.empty();
         }
         int reach = style.radius() + SKIRT;
-        Site best = null;
-        for (int[] o : OFFSETS) {
-            Site s = survey(ctx, chunk.getMiddleBlockX() + o[0], chunk.getMiddleBlockZ() + o[1], reach);
-            if (s != null && (best == null || s.spread < best.spread)) {
-                best = s;
-            }
-        }
-        if (best == null) {
-            return Optional.empty();
-        }
-        int baseY = Math.max(best.median + 1, ctx.chunkGenerator().getSeaLevel() + 2);
-        BlockPos origin = new BlockPos(best.x, baseY, best.z);
+        SiteSearch.Site best = SiteSurveys.capital(ctx,reach,() -> choose(ctx,reach));
+        if (best==null) return Optional.empty();
+        int baseY = Math.max(best.surface()+1,ctx.chunkGenerator().getSeaLevel()+2);
+        BlockPos origin = new BlockPos(best.x(),baseY,best.z());
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L ^ capital.hashCode();
         RandomSource rnd = RandomSource.create(seed);
         LandmarkNames.Culture culture = LandmarkNames.culture(style.culture());
         String title = style.titles().get(rnd.nextInt(style.titles().size()));
         // On its people's seat in the history (#1685) the city bears the seat's name, as the Chronicle spells it.
-        String first = HistorySeats.near(ExileServices.realmSites(), capital, chunk.getMiddleBlockX(), chunk.getMiddleBlockZ())
-                .map(RealmSites.Placed::name).orElseGet(() -> LandmarkNames.name(culture, rnd));
+        Optional<RealmSites.Placed> seat = HistorySeats.near(ExileServices.realmSites(), capital,
+                chunk.getMiddleBlockX(), chunk.getMiddleBlockZ());
+        String first = seat.map(RealmSites.Placed::name).orElseGet(() -> LandmarkNames.name(culture, rnd));
+        // What the history did at the seat leaves its set pieces in the city (#3121); nothing without a history.
+        com.cybersicilian.exile_wilderness.city.CityHistory history = seat
+                .map(p -> CityScars.history(ExileServices.realmSites(), p))
+                .orElse(com.cybersicilian.exile_wilderness.city.CityHistory.NONE);
         String name = LandmarkNames.claim("capital:" + capital, String.format(title, first), culture, style.titles(), seed);
         return Optional.of(new GenerationStub(origin, builder -> {
             for (BoundingBox tile : tiles(origin, reach, ABOVE + style.layout().rise())) {
-                builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile));
+                builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile, history));
             }
             // After the tiles, so in each chunk the ground is laid before a designed building stands on it (#3415).
             CapitalTemplates.pieces(ctx.structureTemplateManager(), Capitals.plan(capital, seed), origin)
@@ -128,6 +127,17 @@ public final class CapitalStructure extends Structure {
         return out;
     }
 
+    private static SiteSearch.Site choose(GenerationContext ctx, int reach) {
+        Site best = null;
+        var chunk=ctx.chunkPos();
+        for (int[] o : OFFSETS) {
+            Site s = survey(ctx,chunk.getMiddleBlockX()+o[0],chunk.getMiddleBlockZ()+o[1],reach);
+            if (s!=null && (best==null || s.spread<best.spread)) best = s;
+            if (best!=null && best.spread==0) break;
+        }
+        return best==null ? null : new SiteSearch.Site(best.x,best.median,best.z);
+    }
+
     private record Site(int x, int z, int median, int spread) {
     }
 
@@ -151,10 +161,9 @@ public final class CapitalStructure extends Structure {
                 floors[count++] = floor;
             }
         }
-        int[] sorted = Arrays.copyOf(floors, count);
-        Arrays.sort(sorted);
-        int spread = sorted[count * 9 / 10] - sorted[count / 10];
-        return spread > MAX_SPREAD ? null : new Site(x, z, sorted[count / 2], spread);
+        Arrays.sort(floors,0,count);
+        int spread = floors[count * 9 / 10] - floors[count / 10];
+        return spread > MAX_SPREAD ? null : new Site(x, z, floors[count / 2], spread);
     }
 
     @Override

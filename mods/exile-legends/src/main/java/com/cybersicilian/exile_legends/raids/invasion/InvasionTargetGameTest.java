@@ -102,14 +102,23 @@ public final class InvasionTargetGameTest {
         BlockPos motorAt = new BlockPos(3, 2, 3), shaftAt = motorAt.east();
         helper.setBlock(motorAt, motor.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST));
         helper.setBlock(shaftAt, shaft.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        // A Create machine turns on its block entities' ticks (the motor gives its speed and the shaft takes it there),
+        // and the level ticks no block entity past the world border, where the runner's grid lies with Wilderness on the
+        // runtime: the motor never started ("a loudest invasion first marches on the running machine", 2026-12-14).
+        com.cybersicilian.exile_core.gametest.BorderTicks.keep(helper, motorAt, shaftAt);
         BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1)), step = helper.absolutePos(new BlockPos(2, 2, 2));
         java.util.Set<BlockPos> machine = java.util.Set.of(helper.absolutePos(motorAt), helper.absolutePos(shaftAt));
         helper.startSequence().thenIdle(10).thenExecute(() -> {
             ServerLevel level = helper.getLevel();
             long now = level.getGameTime();
             try {
-                helper.assertTrue(machine.contains(InvasionTargets.first(level, center, RaidTarget.LOUDEST)),
-                        "a loudest invasion first marches on the running machine");
+                BlockPos first = InvasionTargets.first(level, center, RaidTarget.LOUDEST);
+                helper.assertTrue(machine.contains(first),
+                        "a loudest invasion first marches on the running machine (it marches on " + first + ", the machine is "
+                                + machine + ", the motor " + level.getBlockState(helper.absolutePos(motorAt)) + " with "
+                                + level.getBlockEntity(helper.absolutePos(motorAt)) + ", the shaft "
+                                + level.getBlockState(helper.absolutePos(shaftAt)) + ", past the world border "
+                                + com.cybersicilian.exile_core.gametest.BorderTicks.leftOut(helper, motorAt) + ")");
                 InvasionTargets.listen(level, center);
                 InvasionTargets.heard(step, 0.15, now);
                 InvasionTargets.hearMachines(level, center);

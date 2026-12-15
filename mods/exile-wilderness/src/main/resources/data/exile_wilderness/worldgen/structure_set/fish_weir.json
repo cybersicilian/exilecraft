@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:fish_weir",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 20,
+    "separation": 7,
+    "salt": 10109965,
+    "globe": "minecraft:overworld"
+  }
+}

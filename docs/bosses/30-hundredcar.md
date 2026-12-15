@@ -2,7 +2,7 @@
 
 **Rung / act / level band:** Act 7 side boss, beside the Wither (not a ladder gate, so it stays off the Reckoning
 Board). Levels 48 to 56, fought at level 52. **Fight:** 4 to 5 minutes, 2 phases (Dissonant adds a third).
-**Status:** new (2026-12-09; build [#3078](https://github.com/cybersicilian/exilecraft/issues/3078)). Ian: "one of the bosses should be a very long burrowing worm boss like the destroyer from
+**Status:** built, not compiled, never booted (2026-12-13, `boss/hundredcar/`; [#3078](https://github.com/cybersicilian/exilecraft/issues/3078)); planned 2026-12-09. Ian: "one of the bosses should be a very long burrowing worm boss like the destroyer from
 terraria." The genre beat is the mechanical worm that swims through the ground; the fight is ours (BRIEF rule 1).
 **Signature verb:** cut it short. The Hundredcar is a train of a hundred cars, and a cut length too short to dig stalls
 on the surface and burns out, taking its share of the bar with it. A length long enough to dig turns its lead car's
@@ -244,7 +244,7 @@ turns amber.
 - **The Hundredcar's crown**, a trophy and wall decor (its six petals, broken ones included, as they were at the kill).
 - **A ruby lens** from a car, whole: a laser emitter's gain rod without the lapidary wheel, once per first kill.
 - Its bestiary page (kind `boss`, scholarly voice), and a boss share row in `exile/boss_shares/`.
-- Apotheosis gems and Exile Core coins at Act 7's rate. No gear (the pack's drop rules).
+- Apotheosis gems, and 50 sapphire beads on the first kill, 15 after (named in its table). No gear (the pack's drop rules).
 
 ### Drawsteel: its material
 
@@ -287,17 +287,38 @@ train it is pouring from: the train lurches and the head drops short.
 
 ## Build plan
 
-Build issue: [#3078](https://github.com/cybersicilian/exilecraft/issues/3078). Planning only until Ian schedules it.
+Built under [#3078](https://github.com/cybersicilian/exilecraft/issues/3078) (2026-12-13). Nothing here has been
+compiled or booted; the fight's numbers are flat until a playtest.
 
-1. The path buffer (**built** as `TrainPath`, see § The path buffer) and the cars as positions, hitboxes and drawn models; the head's steering; swimming through
-   `#exile_frontier:hundredcar_swims` with the crest. (The riskiest piece: a 150-block entity's server and render
-   cost, checked against the 8 GB heap.)
-2. Couplings, bend reading, the cut rule, stall, burnout, turn-out, and the shared bar. (The rules are **built** as
-   `TrainRules`; the entity's couplings as hitzones and the bar are not.)
-3. Phase 1 attacks, the amber lamps, the Sounding Charge and the leash.
-4. The Coil and phase 2.
-5. Model, rig and skins by the README pipeline (ChatGPT drafts fitted to the box grid).
-6. Dissonant, Hollow, drops, Drawsteel, bestiary page, finisher row, trial tuning.
+**In code (`mods/exile-frontier`, `boss/hundredcar/`):**
+
+- `HundredcarEntity`: the head, and the owner of the whole train (`TrainSet`). Each running piece has a head that
+  steers (`HundredcarDrive`); the entity rides the first. The summon, the leash, the bar, every attack (Breach, Run
+  the Line, Hairpin, Lens Fire, Spoil Cast, the new head's slam, Undercut, Double Breach), the Coil, the Bore, the
+  height rule, the crest, breaking what is not ground, Dissonant's re-coupling and Hollow's deep tail and wall.
+- `HundredcarCarEntity`: a car's or a coupling's box, kept only for cars within 32 blocks of a player and out of the
+  ground. `HundredcarView`: the clients' mirror of every piece's path (a head point a tick, a whole layout at a cut
+  and every 40 ticks). `client/HundredcarRenderer` draws the head and the one car model down every piece.
+- `SoundingChargeBlock`, `HundredcarRegistry`, `HundredcarFinisher` (Overrun), `HundredcarGameTest`; the call-table
+  row and the flag `boss/hundredcar`.
+- The rules gained a join: `TrainPath.join`, `TrainSet.join` and `TrainSet.recouples`, for a crawled piece's cars.
+- Data: `#exile_frontier:hundredcar_swims`, eight damage types, the loot table (Drawsteel, the crown, a ruby lens,
+  gems, coins, the Tail Lamp crystal on Dissonant), the bestiary page, lang, ten stand-in sounds, the charge's recipe.
+- Drawsteel: the ingot here; the material, its stats and the Disjoint trait in Exile Tinkers
+  (`boss/parts/Disjoint` is what the parts ask; `BossParts.wear` and the coupling pins answer it).
+
+**Left:**
+
+- Compile it, then a play check of the whole fight: the 150-block train's server and render cost against the 8 GB
+  heap, the head's pitch, the car bones' signs, the mirror's drift, the boxes round a player.
+- Art: the charge, the crown and the lens (stand-ins now), ten sounds, an amber outline for Tail Lamp, Drawsteel's
+  tool-part sprites (`gen_material_parts.py` needs a Tinkers jar), a Disjoint modifier icon.
+- Built since (#3459, not compiled): the crown is a wall block (`HundredcarCrownBlock`), six petal states stamped on
+  the item at the kill and copied back by its loot table, in stand-in cuboids; the ruby lens crafts 1:1 into
+  `exile_core:ruby_rod`; the charge is a five-wide `exile_core:shaped` recipe (the engineering bench, Engineering 46);
+  a saved fight comes back in its pieces (`TrainSet.restored`, the head's `Pieces` list; pins and bends are found
+  again as it runs); Disjoint scales part damage on Monster Expansion's monsters (`DisjointOnMonsters`, FORK.md).
+- No boss share row (it has no core). Choices made on the way are in `docs/progression/DESIGN-CALLS.md`.
 
 ## Open questions
 

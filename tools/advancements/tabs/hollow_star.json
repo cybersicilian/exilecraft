@@ -1015,7 +1015,7 @@
       ],
       "icon": "minecraft:echo_shard",
       "title": "The Three Echoes",
-      "description": "With the Hollow Star dead, buy a Starwatch chart from the Astronomer and unroll it at the well of pale light on a shard of its shell. An Echo rises there. Kill all three, in any order.",
+      "description": "With the Hollow Star dead, draw a Starwatch chart (paper, Nullium dust, and blaze powder, an amethyst shard or an echo shard) and unroll it on the Landing in the Dark Realm. Kill all three Echoes, in any order.",
       "criteria": [
         {
           "kind": "kill",
@@ -1067,7 +1067,7 @@
       ],
       "icon": "minecraft:recovery_compass",
       "title": "The Recurrence",
-      "description": "After the Archon, set a Starseed in a charger on the Stellar Cannon's crown. Every boss returns in order on the Kneeling Ring below; the third death ends the run and hands the Starseed back. Clear it to learn Recall.",
+      "description": "Turn the Archon's Key in a Wake Hall pod, then charge a Starseed on the Stellar Cannon's crown. Every boss returns in order, the Archon last; a third death ends the run. Clear it to learn Recall.",
       "criteria": [
         {
           "kind": "hint",

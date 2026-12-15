@@ -1,0 +1,22 @@
+HarvestCraft 2 orchard leaves (#2770): each tree its own leaf shape, holed like vanilla leaves so the gaps are see-through.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile, each tile designed to tile seamlessly with itself unless it is a machine face. One square 1024x1024 image. 5 columns by 4 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile unless a tile below says so). No text, labels, numbers or grid lines.
+COLOUR RULE: no magenta, pink or purple anywhere in a tile (use deep indigo-blue for anything violet).
+Tiles, left to right, top to bottom, exactly one per cell:
+1 apricot tree leaves: small oval leaves with apricot-orange blush tips, a seamless leaf canopy tile with small see-through gaps, on magenta
+2 breadfruit tree leaves: big deeply lobed glossy dark leaves, a seamless leaf canopy tile with small see-through gaps, on magenta
+3 candlenut tree leaves: pale dusty silver-green heart-shaped leaves, a seamless leaf canopy tile with small see-through gaps, on magenta
+4 gooseberry tree leaves: small three-lobed matte leaves with thorny twigs, a seamless leaf canopy tile with small see-through gaps, on magenta
+5 grapefruit tree leaves: glossy dark citrus leaves with a few white blossoms, a seamless leaf canopy tile with small see-through gaps, on magenta
+6 guava tree leaves: oval leaves with deep parallel veins, yellow-green, a seamless leaf canopy tile with small see-through gaps, on magenta
+7 jackfruit tree leaves: thick glossy dark elliptic leaves, a seamless leaf canopy tile with small see-through gaps, on magenta
+8 lime tree leaves: small glossy bright citrus leaves, a seamless leaf canopy tile with small see-through gaps, on magenta
+9 nutmeg tree leaves: narrow dark aromatic leaves with a pale underside, a seamless leaf canopy tile with small see-through gaps, on magenta
+10 olive tree leaves: narrow silver-grey leaves in thin sprays, a seamless leaf canopy tile with small see-through gaps, on magenta
+11 papaya tree leaves: large palmate fan leaves in yellow-green, a seamless leaf canopy tile with small see-through gaps, on magenta
+12 pawpaw tree leaves: long drooping broad leaves in fresh green, a seamless leaf canopy tile with small see-through gaps, on magenta
+13 plum tree leaves: small serrated leaves in dark bluish green, a seamless leaf canopy tile with small see-through gaps, on magenta
+14 rambutan tree leaves: long paired leaflets, mid green, a seamless leaf canopy tile with small see-through gaps, on magenta
+15 soursop tree leaves: glossy deep green oblong leaves, a seamless leaf canopy tile with small see-through gaps, on magenta
+16 starfruit tree leaves: tiny paired leaflets in feathery sprays, a seamless leaf canopy tile with small see-through gaps, on magenta
+17 tamarind tree leaves: fine feathery pinnate leaflets in bright green, a seamless leaf canopy tile with small see-through gaps, on magenta

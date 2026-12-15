@@ -1,0 +1,56 @@
+{
+  "entity": "exile_frontier:dread_queen",
+  "kind": "boss",
+  "act": 6,
+  "level": 500,
+  "habitat": [
+    "exile_frontier:hall_of_standards"
+  ],
+  "drops": "exile_frontier:entities/dread_queen",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "cold",
+    "blades"
+  ],
+  "lore": "exile_frontier.bestiary.dread_queen.lore",
+  "behaviour": "exile_frontier.bestiary.dread_queen.behaviour",
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 2,
+      "reveals": [
+        "habitat",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "drops"
+      ]
+    },
+    {
+      "at": 5,
+      "reveals": [
+        "weaknesses",
+        "resistances",
+        "behaviour"
+      ]
+    },
+    {
+      "at": 8,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ]
+}

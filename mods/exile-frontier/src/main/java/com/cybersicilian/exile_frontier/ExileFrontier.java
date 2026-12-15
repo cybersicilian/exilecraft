@@ -49,14 +49,34 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.BossLoot.register(modBus); // first-kill and per-player boss loot (#2730)
         com.cybersicilian.exile_frontier.ziggurat.ZigguratRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
+        com.cybersicilian.exile_frontier.boss.Tempering.register(modBus); // the Starborn Plate, every returned boss's part (#3380)
+        com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichRegistry.register(modBus); // the Sepulchre's lids, lectern and Register (#3201)
+        com.cybersicilian.exile_frontier.boss.hollowstar.HollowRegistry.register(modBus); // the Hollow Star's Nullium and motes (#3200)
         com.cybersicilian.exile_frontier.boss.leviathan.LeviathanRegistry.register(modBus); // the Sapper Leviathan (#2999)
+        com.cybersicilian.exile_frontier.boss.archon.ArchonRegistry.register(modBus); // the Archon's Key (#3223)
         com.cybersicilian.exile_frontier.boss.foreman.ForemanRegistry.register(modBus); // the Crane Foreman (#3000)
         com.cybersicilian.exile_frontier.boss.prism.PrismRegistry.register(modBus); // the Belfry's mirrors (#3101)
+        com.cybersicilian.exile_frontier.boss.echoes.EchoRegistry.register(modBus); // the Echoes' shard stone (#3111)
         com.cybersicilian.exile_frontier.boss.harrier.HarrierRegistry.register(modBus); // the Iron Harrier (#3001)
+        com.cybersicilian.exile_frontier.boss.anu.AnuRegistry.register(modBus); // the Weighing Hall and the Canopic Heart (#3099)
+        com.cybersicilian.exile_frontier.boss.concord.ConcordRegistry.register(modBus); // the Concord Engine and its dais (#2074)
+        com.cybersicilian.exile_frontier.boss.hundredcar.HundredcarRegistry.register(modBus); // the Hundredcar and its Sounding Charge (#3078)
+        com.cybersicilian.exile_frontier.boss.escapement.EscapementRegistry.register(modBus); // the Winding Key and its keyhole (#3453)
+        com.cybersicilian.exile_frontier.boss.tyrant.TyrantRegistry.register(modBus); // Fulgurium wire, for the breaker stands (#3453)
+        com.cybersicilian.exile_frontier.boss.wyrm.WyrmRegistry.register(modBus); // the Starfire lure and its Casting Stone (#3459)
         com.cybersicilian.exile_frontier.boss.cannon.CannonRegistry.register(modBus); // the Stellar Cannon's frame, chargers and keys (#1962)
         com.cybersicilian.exile_frontier.boss.selenarch.SelenarchGuard.listen(); // the Shelf's fight blocks and dig rule (#2425)
         com.cybersicilian.exile_frontier.moon.MoonFauna.register(modBus);
+        com.cybersicilian.exile_frontier.wilds.WildFauna.register(modBus); // wall skinks, rootlings, thornbacks, stonewasps, ash kites (#2487)
+        com.cybersicilian.exile_frontier.wilds.LandfallFauna.register(modBus); // Act 0: tide scuttlers, ember moths, Knocker, Gleaner, Gloamhound (docs/plans/mob-rosters.md)
+        com.cybersicilian.exile_frontier.wilds.RingFauna.register(modBus); // Acts 1-2: Pitfiller, birds, mirejaws, Reedmare, Hookburr, wights, Flitterfang, Dronehorn (docs/plans/mob-rosters.md wave 2)
+        com.cybersicilian.exile_frontier.wilds.RimekinFauna.register(modBus); // Act 3: Rimeling, Whiteout, Icebreaker, Rime Mother (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.CanopyFauna.register(modBus); // Act 3: Strangler, Thorn Piper, Coppermite (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.CastingsFauna.register(modBus); // Act 4: Cast Husk, Pourer, Mouldmaker, Clinker, Drop Hammer (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.CinderFauna.register(modBus); // Act 5: Emberling, Soot Chanter, Scoria Back, Fire Eater (docs/plans/mob-rosters.md waves 3-4)
+        com.cybersicilian.exile_frontier.wilds.MothNight.register(); // Act 0's event: a moonless night and three campfires (#3521)
         com.cybersicilian.exile_frontier.reach.ReachFauna.register(modBus);   // Act 10 Reach mobs (#3299)
+        com.cybersicilian.exile_frontier.wardens.Wardens.register(modBus); // the Artificer automata: Winder, Watchlamp, Usher, Doorward (#3486)
         com.cybersicilian.exile_frontier.galerider.GaleRiders.register(modBus); // storm-riding fliers (#2702)
         com.cybersicilian.exile_frontier.ampeel.AmpEels.register(modBus); // Act 3 electric-draining sea mob (#3377)
         com.cybersicilian.exile_frontier.boss.kaplan.KeepGarrison.register(modBus); // Kaplan's Keep's colliers (#1944)
@@ -71,9 +91,15 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.dissonance.SourMoon.register(); // the Sour Moon's push and door-trying shardlings (#1172)
         com.cybersicilian.exile_frontier.dissonance.SourVeins.register(modBus); // the chasms' blood-ruby lining and the hive crust below
         com.cybersicilian.exile_frontier.dissonance.SourChasms.register(modBus); // the deep chasms and their arteries (structure)
+        com.cybersicilian.exile_frontier.boss.dreadqueen.DreadHalls.register(modBus); // the Hall of Standards (structure, #3113)
         com.cybersicilian.exile_frontier.starwake.StarwakeGround.register(modBus); // Act 8's alien counter-biome (#2288)
         com.cybersicilian.exile_frontier.eldritch.OutsideStone.register(modBus); // the End's outside palette and restyle (#2380)
         com.cybersicilian.exile_frontier.boss.ooze.OozeRegistry.register(modBus); // the Ooze Regent's glob, corks, film, weight
+        com.cybersicilian.exile_frontier.boss.layer.LayerRegistry.register(modBus); // fights laid over mobs not ours, and their shots (#2292)
+        com.cybersicilian.exile_frontier.boss.warden.WardenRegistry.register(modBus); // the Warden rework: bell, buds, drops (#2292)
+        com.cybersicilian.exile_frontier.boss.wither.WitherRegistry.register(modBus); // the Wither rework: the Tithe Court, brands, drops (#2293)
+        com.cybersicilian.exile_frontier.boss.dragon.DragonRegistry.register(modBus); // the Ender Dragon rework: winches, the haul, drops (#2295)
+        com.cybersicilian.exile_frontier.boss.aether.KeeperRegistry.register(modBus); // the four Meridian Keepers, laid over Integrated Aether's tagged mobs (#734)
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
@@ -84,6 +110,9 @@ public final class ExileFrontier {
             e.register(com.cybersicilian.exile_frontier.ziggurat.ZigguratGameTest.class);
             e.register(com.cybersicilian.exile_frontier.delver.DelverGameTest.class);
             e.register(com.cybersicilian.exile_frontier.boss.prism.PrismBeamGameTest.class); // the Prism's beam rules (#3101)
+            e.register(com.cybersicilian.exile_frontier.boss.escapement.EscapementGameTest.class); // the Escapement's dial rules (#3144)
+            e.register(com.cybersicilian.exile_frontier.boss.wyrm.CrucibleWyrmGameTest.class); // the Crucible Wyrm's ride and basin rules (#3145)
+            e.register(com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantGameTest.class); // the Arc Tyrant's wheel and crown rules (#3146)
             e.register(com.cybersicilian.exile_frontier.boss.cannon.CannonGameTest.class); // the Cannon's chargers and shot (#1962)
             e.register(com.cybersicilian.exile_frontier.reach.StrikefieldsGameTest.class); // Strikefields Reach (#3299)
             e.register(com.cybersicilian.exile_frontier.reach.LongNoonGameTest.class); // Long Noon Reach (#3300)
@@ -113,6 +142,9 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.VerdigrisScrape.class); // scrape verdigris off the Wilds' patina boulders (#3395)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.world.RoadElitePatrols.class); // night elites on Via Romana (#3378)
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.foundry.ColdRoom.class); // the hatch, the Archon's wake, his room's stone (#3221)
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.archon.ArchonAttacks.class); // blocks placed in his room go back at the Count's zero (#3112)
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.echoes.EchoArena.class); // Nullium unmakes blocks placed in an Echo's fight (#3111)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.RegentCourt.class); // the Regent's Forge on the Nether's axis (#1594)
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.delver.DelverCaptive.class);
         NeoForge.EVENT_BUS.register(DescentDrop.class);
@@ -177,6 +209,7 @@ public final class ExileFrontier {
         event.put(FrontierRegistries.DREAD_RIDER.get(), com.cybersicilian.exile_frontier.boss.dreadqueen.DreadRiderEntity.createAttributes().build());
         event.put(FrontierRegistries.GLEAM_CONSORT.get(),
                 com.cybersicilian.exile_frontier.boss.consort.GleamConsortEntity.createAttributes().build());
+        event.put(FrontierRegistries.GLEAMLET.get(), com.cybersicilian.exile_frontier.boss.consort.GleamletEntity.createAttributes().build());
         event.put(FrontierRegistries.ESCAPEMENT.get(),
                 com.cybersicilian.exile_frontier.boss.escapement.EscapementEntity.createAttributes().build());
         event.put(FrontierRegistries.CRUCIBLE_WYRM.get(),
@@ -185,6 +218,8 @@ public final class ExileFrontier {
                 com.cybersicilian.exile_frontier.boss.tyrant.ArcTyrantEntity.createAttributes().build());
         event.put(FrontierRegistries.PRISM_CHOIR.get(),
                 com.cybersicilian.exile_frontier.boss.prism.PrismChoirEntity.createAttributes().build());
+        event.put(FrontierRegistries.ECHO_BELL.get(),
+                com.cybersicilian.exile_frontier.boss.prism.EchoBellEntity.createAttributes().build());
         event.put(FrontierRegistries.HOLLOW_STAR.get(),
                 com.cybersicilian.exile_frontier.boss.hollowstar.HollowStarEntity.createAttributes().build());
         for (var echo : java.util.List.of(FrontierRegistries.REMEMBERED_FALL, FrontierRegistries.BROKEN_CHORD, FrontierRegistries.FIRST_VOICE)) {

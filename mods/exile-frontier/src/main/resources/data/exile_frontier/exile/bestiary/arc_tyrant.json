@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:arc_tyrant",
+  "kind": "boss",
+  "act": 10,
+  "level": 900,
+  "habitat": [
+    "exile_frontier:strikefields"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.arc_tyrant",
+  "behaviour": "exile_core.bestiary.exile_frontier.arc_tyrant.behaviour"
+}

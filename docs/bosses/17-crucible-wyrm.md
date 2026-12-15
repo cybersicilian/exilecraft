@@ -316,7 +316,7 @@ tell. The arena seals.
 - **Wyrm core** (trophy construct core, Summoning, from `docs/progression/combat-classes.md`): a construct that swims
   through stone and surfaces under foes.
 - **Gems:** one ancient Apotheosis gem first kill; repeat, 30% ancient, otherwise mythic.
-- **Coins and tokens:** 6-10 platinum coins (Exile Core), 8-12 Kiln beads (the Reach's token).
+- **Coins and tokens:** 6-10 diamond beads, 8-12 Kiln beads (the Reach's token).
 - **The monument:** the set body and its shelves in the basin, about 360 blocks of kiln glass for whoever mines it.
 
 ## Sound
@@ -352,7 +352,8 @@ grate grinding. **gate_ram**: iron grate struck, a basin-wide thud. **final_set*
   lang, bestiary entry `bestiary/crucible_wyrm.json`.
 
 **Reused.** `Resonance` (dissonant, hollow, bossFell), the Slag Regent's leash-and-cool pattern and its
-`MoltenGlobProjectile` (the spit), the Foundry Keeper's entity-event animation start, `FoundryData` flags
+`BossShot` kit for its own spit (`wyrm_glass_glob`: a gather of white-hot glass drawing a thread behind it, not the
+Regent's `MoltenGlobProjectile`; #2065), the Foundry Keeper's entity-event animation start, `FoundryData` flags
 (`boss/crucible_wyrm`), Exile Core's `Heat` and climate for radiant heat, Exile Core limbs for glass burns, Adrenaline.
 
 **Shared boss primitives** (these should live outside this class):
@@ -387,8 +388,81 @@ equals its drawn box; the Hollow counter switches to lunges after 30 s on the St
 (`WyrmLateBlows`): the Blown Bubble (`WyrmBubble`, popped by any hit; one in phase 2, two in phase 3), the Kiln Breath
 (a 60° cone 14 long for 40 ticks, shaded by anything solid between the mouth and you) and the Beach Lunge (a lane 12
 long, then 60 ticks beached). Phase 2 mixes the bubble into phase one's three; phase 3 is lunge, breath, bubbles and
-lash. Still to come: the ride, the beads as trailing parts, the decks, rafts, bells and Strand, the Twin Breach, the
-Coil, the Roll, the Wake slop, the crabs, and the real sounds.
+lash.
+
+**Built, slice 2 part 2 (#3145, not compiled).** The rest of the fight but its last ride:
+
+- **The ride** (`WyrmRide`). A breach's landing, a coil and a beach lunge light its lugs (40 ticks, the coil's whole
+  length, 60 beached); it lies still while they glow, and whoever comes within 2.2 blocks of its back is aboard. Ridden
+  it swims its lap for 160, 120 or 100 ticks by phase (200 out of a coil). Its back is solid underfoot (its hitboxes
+  collide while boardable or ridden, `WalkableBody`) and carries whoever stands on it (each client moves its own
+  player with the stretch of back under them). The crest's four stages are synced; the Roll comes every 80 ticks (20
+  tell; crouch to hold on); the dive tell starts only alongside footing (it swims on up to 80 ticks to find some); the
+  catch sets a thrown rider on the nearest sound deck, raft or stretch of the Strand for 10% and the grace window.
+  Mid-ride it only spits, and never at a lone rider.
+- **The beads trail the head** (`SpinePath`, shared with the Sapper Leviathan): the hitboxes by the rig's solver, the
+  bones by the model on top of the clips. The tail lash strikes from where the tail really is.
+- **The damage gate.** In the glass it takes nothing (a spark and a hiss; the spit's flinch still counts the hit); in
+  the air of a breach or a lunge a fifth; ridden, boardable or beached all of it.
+- **The basin** (`WyrmBasin`), laid about its centre when the fight starts and taken up when it ends: four 9 × 9
+  forge decks at radius 20 (W, NW, NE, E), each round a 3 × 3 forge; in phase 2 the NW bell rings 600 ticks in and the E
+  bell 1,800 ticks in, the other two at phase 3; a bell rings 200 ticks, then the glass takes a ring of the deck every
+  60. From phase 2 a shattered bead throws its shell down as a 3 × 3 raft for 900 ticks; at phase 3 the rafts stand up
+  on the Strand as slabs. Phase 3 opens with 500 ticks of bubbles only.
+- **Twin Breach** (phase 2): a second ring and lane on another player at least 8 blocks off, 20 ticks later; a third
+  from six players. Only the first is the head's and opens a boarding window. No breach lands within 8 blocks of a
+  ringing deck.
+- **The Coil** (`WyrmCoil`, phase 2) and **the Wake slop** (`WyrmWake`, every phase), as the tables have them; a slop
+  never starts while it is coiled, boardable or ridden.
+- **Slagback crabs** (`WyrmCrabs`): a pair after each boarding from phase 2, one a player at most; they crawl to the
+  nearest unspent bead, clack 20 ticks and clamp it shut; washed off when it goes under.
+- Sounds: every `entity.crucible_wyrm.*` event the fight plays has a vanilla stand-in in `sounds.json`.
+- GameTests: `CrucibleWyrmGameTest` (ride lengths and crest, the catch's footing, the decks' places, the coil, slop,
+  lanes and crab cap, the beads' places).
+
+**Built, the leftovers (#3453, not compiled).**
+
+- **Catwalks** (`WyrmBasin.catwalk`): five plank spans hung with the decks, one between each pair of neighbours and
+  one from each end deck out to the Strand, on the decks' ring (outside the lap). A span drops when a deck it hangs
+  from goes under.
+- **A Twin Breach is a body**: the second and third lanes are queued with their tells, and the Wyrm leaps each in turn
+  (`WyrmAttacks.twinLanes`); the boarding window opens after the last.
+- **The last ride at 10%** (`WyrmLastRide`, `WyrmRide.openLast`): it lunges onto the Strand and lies boardable for 60
+  ticks, then runs for the sea gate (about 216 ticks at this basin's size) with rolls every 50 ticks, paired 10 ticks
+  apart in Dissonant, and no crabs. A rider who stays on to the gate rams it shut on the Wyrm's head (the head takes
+  the blow; through the run only the head can be hurt). Missed, it turns for home and tries again after 600 ticks.
+  Glass shelves set beside its path as it runs and hold 400 ticks. On its death the body sets as a monument of tinted
+  glass that crumbles over 6,000 ticks (`WyrmMonument`, kept by the level so it outlives the Wyrm).
+- **Dissonant** (`WyrmModes`): from 25% the tide comes in, one row of the Strand every 1,200 ticks to six rows, with
+  a bell 200 ticks before each; the shallows burn anyone not in Pyrrhium boots. In phase three it rains cullet every
+  400 ticks: twelve marked shards after a 40-tick tell.
+- **Hollow** (`WyrmModes`): anyone who stands on the Strand for 60 seconds running is beached on: the next breach
+  comes up under them there.
+- Sounds: the new events have vanilla stand-ins in `sounds.json`.
+- GameTests: the catwalks' places against the lap, the last ride's length and shelves, the tide, the watch and the
+  twin lanes.
+
+Also fixed: a roll that threw the last rider no longer leaves the Wyrm waiting on a dive that never comes
+(`WyrmRide.tick`).
+
+**Built, the last leftovers (#3459, not compiled).**
+
+- **The Starfire lure and the Casting Stone** (`StarfireLureItem`, `CastingStoneBlock`, `WyrmRegistry`). The lure is
+  two Pyrrhium dust and a glass block (kiln glass and the Pyrrhium hook are not items yet). Use it on the Casting
+  Stone and the stone's rod casts it 27 blocks out the way the stone faces: the Wyrm rises where it lands, looking at
+  the pier, with the basin centred there, so the stone stands on the Strand's edge. One lure is spent a call, and a
+  repeat kill drops the next (`lure_repeat`). The stone is at the end of a basalt pier three wide, run south from the
+  Glassmelt hall's rim (`ReachHalls.buildCastingPier`), so a cast lands on the hall's hearth; an older world gets the
+  pier on its next visit. `/exile boss crucible_wyrm` still calls it ahead of the caller.
+- **The Gaff** (`exile_tinkers:gaff`, `GaffModifier`), Dissonant's drop: on a melee weapon, a hit on a foe that is
+  moving away pulls it about a block and a half back toward you, once every 40 ticks a foe; knockback resistance
+  scales it. The loot table pays its crystal on the first Dissonant kill and one time in five after
+  (`boss/crucible_wyrm/dissonant`).
+
+Known gap: the Glassblower's seat is ten blocks north of the hearth, inside the basin a cast centres there; the seat
+wants moving out past the Strand when the basin is built as a place. Art owed: the lure's and the stone's own
+sheets (vanilla stand-ins), the Gaff's icon, the wake's glow on the glass, the slagback's own body, the lugs' glow overlay, the shelf's and the catwalk's own blocks
+(black glass and dark oak planks stand in), and the real sounds.
 
 ## Open questions
 

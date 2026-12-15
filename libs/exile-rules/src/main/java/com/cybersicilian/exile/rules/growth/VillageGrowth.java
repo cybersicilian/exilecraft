@@ -169,6 +169,17 @@ public final class VillageGrowth {
         return fallback(st, layout, cat, built, needs, purse, now, rng, chosen);
     }
 
+    /**
+     * Every work the town may start now, weighed, for a planner that chooses by itself (Annal's building pack, which
+     * takes the most wanted its stores cover; #3353): the gate's candidates, and the valve's tier once the town has
+     * stalled. Unlike {@link #evaluate} it leaves {@code st} as it is.
+     */
+    public static List<Candidate> options(State st, Layout layout, Catalogue cat, List<Building> built, Needs needs, long now,
+                                          RandomGenerator rng) {
+        if (now < st.noProjectsUntil) return List.of();
+        return candidates(st, layout, cat, built, needs, now, valveTier(st, layout, cat, built, now), rng);
+    }
+
     /** Something the stores can pay after other works' claims, other than the pending project. */
     static Optional<Candidate> fallback(State st, Layout layout, Catalogue cat, List<Building> built, Needs needs,
                                         Purse purse, long now, RandomGenerator rng, Candidate exclude) {

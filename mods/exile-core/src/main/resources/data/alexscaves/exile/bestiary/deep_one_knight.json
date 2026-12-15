@@ -2,6 +2,10 @@
   "entity": "alexscaves:deep_one_knight",
   "kind": "monster",
   "act": 4,
+  "acts": [
+    4,
+    9
+  ],
   "habitat": [
     "alexscaves:abyssal_chasm"
   ],

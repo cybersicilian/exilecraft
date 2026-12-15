@@ -1,0 +1,19 @@
+{
+  "_comment": "The Dissonance's glassed tree was Exile Frontier's own feature (GlassedTreeFeature), built block by block; it grows as Exile Core's Dynamic Trees glassed tree instead (#812, #3358; trees/exile_core/world_gen/default.json), so its placed feature is removed here rather than in the biome's own file.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "exile_frontier:dissonance"
+  ],
+  "features": [
+    "exile_frontier:glassed_tree"
+  ],
+  "steps": [
+    "top_layer_modification"
+  ]
+}

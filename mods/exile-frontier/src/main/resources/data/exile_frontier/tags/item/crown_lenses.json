@@ -1,0 +1,7 @@
+{
+  "_comment": "The Glazed Crown's lens: the Act 8 optics lens once the CelesTech fork names it (#3147); a spyglass until then.",
+  "replace": false,
+  "values": [
+    "minecraft:spyglass"
+  ]
+}

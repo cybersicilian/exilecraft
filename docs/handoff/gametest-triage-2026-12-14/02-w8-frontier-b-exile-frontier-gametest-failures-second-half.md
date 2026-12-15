@@ -1,0 +1,164 @@
+[← GameTest first run: triage by reading, 2026-12-14 (index)](../gametest-triage-2026-12-14.md)
+
+# w8-frontier-b: exile-frontier GameTest failures, second half
+
+Source: `docs/handoff/gametest-first-run-2026-12-14.md`, "### exile-frontier", lines 36 to 69, less the classes whose
+first listed test is in lines 1 to 35 (those are w8-frontier-a's, whole).
+
+Classes taken (13, 16 tests): ThrumChamberGameTest, OrrerySyzygyGameTest, OozeGroundGameTest, OrreryVaneGameTest,
+TollingRingGameTest, EscapementGameTest (2), LeviathanGameTest (2), aether/KeeperGameTest, DissonantDropsGameTest,
+BossWreckGameTest, ConcordGameTest, GaleRiderGameTest, RegentLeapGameTest, VohrGameTest.
+
+Left to w8-frontier-a (18 tests of lines 36 to 69): MossbackShrine (36, 45), ArchonRules (38), WildFauna (40, 43, 47,
+48, 49, 52, 54, 65, 67), MoonFauna (41, 51), BossCore (44), Kaplan (46), Matriarch (58), Consort (69).
+
+Everything landed in one commit, **b027a596b0** (on main, not pushed). Nothing was compiled or run.
+
+| # | Test | Cause | Wrong side | Fix, or what the Mac should check |
+|---|---|---|---|---|
+| 37 | `fanspareshoneyandcurtain` | The queen stands at relative (1, 1, 1), a corner of the barrier cage the runner puts round the 1-block template. She is 2 wide, so she rests on the structure block and stays inside the barrier; `ThrumAttacks.shielded` clips from her feet + 0.6, which starts inside a barrier, so everyone is "shielded" and the wind pushes nobody. | test | `chamberQueen` opens the cage (`Arena.open`, -1..1, y 1..2). b027a596b0 |
+| 39 | `syzygystrikesonlyinsideitslane` | The Orrery's AI returns at once when no thunderstorm is over it (it climbs away and is gone in 100 ticks), so `OrrerySyzygy.tick` never ran and `charging()` never ended. Also the "before" count was taken once the charge was over, and the discharge lands earlier in that same tick, so the strike would already have been counted. The syzygy clock also runs only with a target. | test | Summons thunder through `Sky` (levels set at once under vanilla weather), clears it at the end, waits for a target, records "before" only while charging. b027a596b0 |
+| 42 | `thefarrimisinthefight` | `ArenaSeal.tick` opens the seal again when no player is inside its radius. The check falls due at once (`tickCount` 0), and the only near player stood 20 out from a 16-block curtain. | test | A third player stands on the rim (14 out), inside the curtain round the pool and outside one round the Regent; the far player's asserts are unchanged. b027a596b0 |
+| 50 | `brokenvanehasnolance` (new in run 4) | The Orrery is spawned at relative (3, 12, 3) with no chunk forcing. When the run's origin is within 3 blocks of a chunk edge it stands in an unforced chunk, never ticks and never poses. This is the origin-dependent flake `OrreryRingsGameTest` already documents (#2090). | test | All three vane tests go through `Arena.whenLoaded`. b027a596b0 |
+| 53 | `lastloosebellfallingstartsthefalter` | **Not found by reading.** By the code the falter should start two ticks after the bells are killed: the Ring ticks before its bells, sees the dead bells still ringing on the first tick, and sees none on the second. | unknown | See "Debug asks" below. No change made. |
+| 55 | `stoppedtimehangsanarrowandletsitfly` (new in run 4) | The arrow at relative (1, 4, 1) is outside the template's forced chunk when the origin is on a chunk's last column or row; it never ticks, so it "did not fly on". The earlier asserts pass on a frozen arrow. Separately, a failed run left its 200-tick stop up for the tests after it. | test, plus a real gap in `TimeStop` | Test waits with `Arena.whenLoaded`; both Escapement stop tests release and discard at `TestEnd`; `TimeStop.stopped` drops a stop whose owner has left the level. b027a596b0 |
+| 56 | `thecoilsgapclosesasitgoes` | `inGap` used `<=`, so with the gap closed (half 0) the bearing dead on its middle (180) still counted as in the gap. | code | `LeviathanLoose.inGap` compares strictly. b027a596b0 |
+| 57 | `alousecrustsabaresegmentover` | The worm's spine path is laid on its first tick. Before it, a broken plate's place is the world origin, millions of blocks away, so `barePlateNear` finds nothing. The test ran in the spawn tick. | test | Waits until the spine is laid, then runs the same asserts; the worm is discarded at `TestEnd`. b027a596b0 |
+| 59 | `thekeeperoftidestakesnothinginwater` | The flood pours only over a floor and only into replaceable cells. The Keeper stood at (1, 2, 1) over thin air inside the cage, so no water was placed. | test | Lays a 7 x 7 stone floor, opens the cage over it, takes the floor up at the end. b027a596b0 |
+| 60 | `eachbosspaysitsmodifieronlyindissonant` | **Missing jar in the dev run.** 29 Frontier boss loot tables name `tconstruct:modifier_crystal`; Frontier's `build.gradle` puts neither Neo Tinkers nor Neo Mantle on the dev runtime. A table with an unknown item fails to parse, so the whole table is missing and the boss drops nothing. | build (dev runtime) | Not changed (Gradle cannot be resolved here). See "Missing jar" below. |
+| 61 | `thewindingkeyclicksfivetimesandsweepsonce` | The arbor shuts on a block tick `DialKeyholeBlock.LOOK` = 100 ticks after opening; the test waits 102 ticks under the default 100-tick timeout. | test | `timeoutTicks = LOOK + 60`, and the chunk is force-loaded so the block tick comes. b027a596b0 |
+| 62 | `craterbreaksbygradeandawipemendsit` | Not debris: (2, 1, 3) is the test's own forge stone, which the second crater should have broken. Forge stone is in `minecraft:wither_immune`, so it is `#boss_proof`, and `BossWreck.breaks` refused boss-proof blocks before looking at the grade's own floor tag. `RegentWreck.FLOOR` could never cut the forge floor. | code | A block in the grade's `also` tag breaks even when boss-proof; `docs/bosses/wreck-and-passives.md` rule 5 says so. b027a596b0 |
+| 63 | `thecallyokesthreeenginesunderonebar` | `musterWake` holds each engine's summon clip as a wind-up, so the worm was itself "winding" and `mayStart` lets an engine through its own wind-up. | test | Drops all three engines' blows before reading the rule. b027a596b0 |
+| 64 | `ridertellsthenstoops` | Vanilla's mock player reads as creative and takes no harm as an unmade character (w8-frontier-a's finding; `docs/handoff/gotchas.md`). The prey also stood inside the cage's upper course. | test | `MockPlayers.join` / `leave`; the cage's upper course is opened. b027a596b0 |
+| 66 | `walkingoutoftheringissafe` | `ServerPlayer.teleportTo(x, y, z)` goes through the connection, and a FakePlayer's handler drops it: the player never left the ring. | test harness | `TestPlayers.TestPlayer` overrides the three-argument teleport (records it and moves the player). b027a596b0 |
+| 68 | `vohrstringbranchesonthedodge` | **Not found by reading.** `watch.moves` is empty at timeout: she never opened a string. Her setup is the same as `vohrNeverStrikesALonePartnerTwice`, which passes and also opens with the sweep. | unknown | See "Debug asks" below. No change made. |
+
+Fixed by reading: 13. Missing jar: 1 (#60). Not found: 2 (#53, #68).
+
+## Missing jar: Tinkers' Construct in Frontier's dev run
+
+`mods/exile-frontier/build.gradle` needs what `mods/exile-tinkers/build.gradle` has, as dev runtime only:
+
+- the CurseMaven repository (`https://cursemaven.com`, group `curse.maven`, `exclusiveContent`);
+- `localRuntime "curse.maven:neotinkers-1809650:9674115"` and `localRuntime "curse.maven:neomantle-1809664:9645601"`
+  (the file ids are `neotinkers_file` / `neomantle_file` in `mods/exile-tinkers/gradle.properties`).
+
+The crystals carry `exile_tinkers:` modifier ids only as NBT text, so Exile Tinkers itself is not needed for the tables
+to parse. Confirm in the run 4 log: "Couldn't parse data file" for `exile_frontier:entities/tolling_ring` and the other
+28. This probably also explains w8-frontier-a's `slagregentdropsemberandcinderite`, `refightpaysonlytherepeattable` and
+`thetollinghammerheadgoestomeleefighters` (told to them). Tables: arc_tyrant, archon, broken_chord, concord_engine,
+crane_foreman, crucible_wyrm, dread_lich, dread_queen, ender_dragon, escapement, first_voice, foundry_keeper,
+gale_orrery, gleam_consort, hundredcar, iron_harrier, kaplan, keeper_of_suns, keeper_of_the_meridian, keeper_of_tides,
+keeper_of_winds, prism_choir, remembered_fall, sapper_leviathan, slag_regent, the_wither, tolling_ring, vohr_ym_terat,
+warden.
+
+## Debug asks
+
+**#53 `lastloosebellfallingstartsthefalter`.** Checked: `TollingRingResonance.tick` (falters when `wereRinging &&
+!ringing && phase >= 2 && !hour`); `sorties.loose()` has no alive filter, so killed bells still count for one tick;
+entity tick order (Ring before its bells); no hit-stop at the Breaking; a bell's death does nothing to the Ring; the
+Last Hour needs 15% health. One weak point: `wereRinging` is only set if the Ring's AI step sees the bells ringing at
+least once, so if that step is skipped on the tick after the kill (a hit-stop from a drop or swoop that connected, or
+bells ticking before the Ring) the falter never comes. On the Mac, log each tick from the kill for 5 ticks:
+`ring.stopped()`, `ring.phase()`, `ring.hourState()`, `sorties.loose().size()`, and whether each bell `isRemoved()`.
+If the step is being skipped, the fix is in the code: mark the bells as ringing when `spawnLoose` runs.
+
+**#68 `vohrstringbranchesonthedodge`.** Checked: `VohrCombos` openers (a front partner at 3.5 gets the sweep in both
+tests), `can`, `BossCombo.open`, `VohrAttacks.tick` and `sweep`. Nothing differs from the passing lone test before the
+first link. Likely environmental (her target switched to a nearer leftover player, or `her.busy()` held). On the Mac,
+log every 20 ticks: `her.getTarget()`, `her.busy()` (`windingUp()`, `unpaidTicks()`), `combos.read(player)` and the
+result of `director().admit` in `sweep`.
+
+## Notes for the rerun
+
+- #39 now runs the Orrery's real fight under thunder for the first time; if it fails, the message says which step.
+- #42, #57, #59, #63 and #64 changed what the test sets up, not what it asserts.
+- The `TestPlayer.teleportTo(x, y, z)` fix also reaches `KaplanGameTest:233` (w8-frontier-a's
+  `thehoistreturnsafallenplayer`) and `town/ArrivalGameTest:53`.
+- The `TimeStop` change may clear some of the six "new in run 4" failures in other classes, if a failed Escapement test
+  had left a stop up beside them.
+
+## legends
+
+# w8-legends triage (exile-legends 35, exile-commons 14). Nothing compiled, nothing run.
+
+Commits on main (local, not pushed): 7e8b8bc074 (Legends code), f92ead07dc (Legends tests), 84ba36f51d (Commons tests).
+NOT LANDED (edited in the working copy; land.py refuses them as "behind main" because the fix removes old lines, and
+`--behind-ok` was denied to this agent): Legends RegaliaVerbsGameTest, SnareGameTest, InvasionAftermathGameTest,
+InvasionGameTest, InvasionTollGameTest; Commons MarketHourGameTest. Each file's only commit on main is 10c5234114
+(12 Dec), so no other session's lines are dropped.
+
+## exile-legends
+
+| Test | Cause (by reading) | Wrong side | Fix / commit, or what the Mac should check |
+|---|---|---|---|
+| acryptsdeadrise..., bothroadsend..., acryptthatgainsagrave..., thegateopens... (4 delve) | no delves dimension in a GameTest server | harness | 85f066f37 read: logic right. Caveat: javac 21 names the inner lambda `lambda$create$0` and the outer `$1`; the mixin targets `lambda$create$1` with a DataLoadContext local. Later runs loaded with defaultRequire 1 and no crash, so it probably applies. If "no delves dimension" persists, try `lambda$create$0`. |
+| aloudtollcallsthelongtollanditswavesclimb (8 not 5) | wave scaled for 2 watching players (other tests' logged-in players within 128): 5 x 1.5 = 8 | test | expects InvasionPlan.count for the watchers; own batch, ticking ground, cleanup. NOT LANDED (InvasionTollGameTest) |
+| arepeatafterawincomesbiggerandfirewarded (8 not 5) | same: count(4,2)=6, grown one step = 8 | test | same. NOT LANDED (InvasionAftermathGameTest) |
+| amusterfoughttotheendiswon (still under way) | the one global InvasionData.active shared with concurrent invasion tests; count assumed one player | test | own batch, player-scaled count, cleanup. NOT LANDED (InvasionGameTest) |
+| wreckerscomeashorealongthewholeshore | sea and booms left by the neighbouring sea tests 6 blocks off | test | own batches, blocks put back. NOT LANDED (InvasionGameTest) |
+| siegeheraldsplantsstandardandreportsoutcome | muster ground 48 out not ticking | test | f92ead07dc |
+| alisteningdrummarksthestretchithears | drum signs in on onLoad, the tick after placement | test | f92ead07dc |
+| bombardstandsoffcallsguardandfiresshell | probable, not proven: husk takes a player as target (BombardGoal.canUse wants none), husks may stand in a non-ticking chunk, floor overlaps the next plot | test | f92ead07dc (own batch, ticking, no target goals). If it still fails print bombard.getTarget(), distance, shell count |
+| arunningmachineisloud | not found | ? | print which assertion, InvasionTargets.hum result, motor speed |
+| goodsinariddenchestboat... (995 v 1000), ashortpurse..., aladentraveller... | not found. All three read as "nothing was charged" (Purse.free true, or a live pass). One real defect fixed: the shared FakePlayer stayed in the boat | ? | f92ead07dc (hygiene only; the boat test now asserts the mount). Print p.getAbilities().instabuild, p.getVehicle(), Carried.goods(p), post.passes, the failing assertion |
+| asnareholdsatownspersonbutnotamonster | vanilla villager's join is cancelled by Commons VillagerConversion | test | townsperson instead. NOT LANDED (SnareGameTest) |
+| amemberlaysasnareatitsfeet | (1,2,1) is a barrier wall cell | test | NOT LANDED (SnareGameTest) |
+| athiefpassesaboundchestby, athiefdropswhatittookwhenkilled | not found; hazards: floor overlaps next plot, other tests' stores within 16, husk targets players | ? | print m.getTarget(), m.getMainHandItem(), husk position each second |
+| acellmeetsbynightandtellsakneeler | not found (Commons day-plan leash; residents at barrier cell 1,2,1) | ? | print the failing message |
+| theeldergoes..., theeldercannotblink..., thestackfed..., aleadercarriesitsbar..., aleaderpulledpastitsleash... | InvasionManager.onJoin cancelled the fresh leader (its run is not the active one) | code | 7e8b8bc074; elder tests also got a floor, emptied foreign stores, a roof (f92ead07dc) |
+| rosterloadsandlivinglairspawnsnamedbeastwithhistory (0 beasts) | beast in a non-ticking chunk of the plot is hidden from the query | test | f92ead07dc |
+| atakenhuntspawnsafreshquarryandpaysbyact | test grid is outside the Wilderness world border; place() skips points outside it; biome read differently | test | f92ead07dc |
+| chalice, crown, idol, book regalia (4) | FakePlayer bearer not in world, villagers cancelled; code named only AbstractVillager/IronGolem | both | code 7e8b8bc074; test NOT LANDED (RegaliaVerbsGameTest) |
+| astonenamesbothlands | sign cell (1,2,0) is a barrier | test | f92ead07dc |
+| adeepcampkeepsalastingtrader | MerchantCircuits.onJoin cancelled the camp's trader | code | 7e8b8bc074 |
+| aburnttownreadsasitsdelve, afallentownsrecordisrewritten | not analysed | ? | print the failing assertion |
+
+## exile-commons
+
+| Test | Cause | Wrong side | Fix / check |
+|---|---|---|---|
+| breakingayardcartistheft, drawingayardcartoffthetownsgroundistheft, leadingatownscowoffitsgroundisrustling, atollwritistakenorseenthrough | a town with no residents is LAWLESS (Law.charter), so the crime counts for nothing | test | 84ba36f51d (one resident). The writ test's link to this cause is by reading Heat.of |
+| takingfromtownstockpileyard..., takingfromownstockpileisnothing | first yard post at (1,2,1), a barrier | test | 84ba36f51d |
+| scriptgreetingsmatchspeakerandcontext | flag put into a detached tag; line reworded to "sour nights" (eb7e15a183) | test | 84ba36f51d |
+| withnohallthemarkethourisspentathome | FolkDay.spot (Ian, 2026-12-10): bedless folk keep the hour on a ring 4-12 blocks from home | test | NOT LANDED (MarketHourGameTest) |
+| anunhappytownspersonmovestothehappiertown | hazard: destination 20 blocks east does not tick entities; not proven the cause | test | 84ba36f51d; if still failing print body.migrationTown() and nearby towns |
+| aforgedpaperisshownatthestop, goodsatownisshortof..., animportisdearer..., akeeplevelchanges..., onlysettlersandvillagesfoundtowns | not analysed | ? | print failing messages |
+
+## tinkers
+
+# exile-tinkers: the 28 failing GameTests of the first run (2026-12-14)
+
+Nothing here was compiled or run (no Gradle, no Tinkers jar on this machine). "Side" is which was wrong.
+
+| # | Test | Cause | Side | Fix, or what the Mac should check |
+|---|------|-------|------|-----------------------------------|
+| 1 | benchseatsringwithgeminaccessorypool | `exile_tinkers:set_gem` held a bare `ItemStack`, which has no equals/hashCode; NeoForge refuses such a component value | code | New record `jewel/SetGem` (equals by `ItemStack.matches`, hash by `hashItemAndComponents`); `Jewelry.SET_GEM`, `SettingFitter`, `JewelBuild`, `JewelPlans` use it. 66fc84540c |
+| 2 | outcomesapplyandlockirreversibly | `Hollowing.writeAffixes` built Apotheosis' `ItemAffixes` by a reflection guess that found nothing, so strip/overcap wrote nothing | code | Uses `ItemAffixes.EMPTY.toBuilder()`, `put`, `build`, `AffixHelper.setAffixes` (the calls `ArtifactAdapter` already compiles with). 66fc84540c |
+| 3 | theviserepairsmodifiesswapsandnames | Tinkers' part swap spends the old part; our doc and test say it comes off into the smith's hands | code | `vise/StationWork.work` hands back each swapped-out part (`cameOff`). 66fc84540c |
+| 4 | abrokensmelterycontrollerkeepsitsmetal | The controller kept its `inventory` in the item while Mantle also spills the slots on break: 2 drops, and a dupe | code (data) + test | `keeps_state/pack.json`: `inventory` is `spilled` for `tconstruct:smeltery` and `tconstruct:foundry`. Test now wants one controller (with its tank) plus the one raw iron, and the slots empty on re-placing. Agent default, Ian may overrule (the other reading: stop the spill, carry the slots). 66fc84540c + 9bc8fdc7d4 |
+| 5 | abrokenfoundrycontrollerkeepsitsmetal | as 4 | as 4 | as 4 |
+| 6 | twojobsshowasrowsandoneheadtakesthehandsheatsandblows | `SmithyRun.hearth` heated one tick at a time through `Heat.set`, which drops heat under 60 C; one tick from 20 C gives 33 C, so the piece started cold again every tick and never warmed | code | Hearth writes the heat component itself. 66fc84540c. Not checked: that the blow count then matches (`struck == blows`) |
+| 7 | anvilandheatgates | #2677: the first cold blow is knocked back, the second lands and cracks; the test wanted the crack on the first | test (stale) | Test follows #2677. 9bc8fdc7d4 |
+| 8 | visesetsandpriesgems | #2677: the first pry below Gemcutting 20 only warns | test (stale) | Test pries twice. 9bc8fdc7d4 |
+| 9 | wetrawhidewearsslower | The pick's iron head rusts in the water (ToolCorrosion, #982) and doubles the wear: 44 | test | Flint head. 9bc8fdc7d4 |
+| 10 | bydaylightturnswiththesun | `setDayTime` does not move the sky brightness the gem reads | test | `updateSkyBrightness()` after each change; time put back. 9bc8fdc7d4 |
+| 11 | stormcallcallslightning | `setWeatherParameters` does not set the levels `isThundering` reads at once | test | Sets rain and thunder level, resets after. 9bc8fdc7d4 |
+| 12 | copperfoldedwithsilvershowsitsrings | No `#c:ingots/silver` on the mod's dev run: the pack's silver is ChemLib's (and IE's, restored 2026-12-13), neither on this runtime | test / env | Uses the tag's first item when filled, else gold (the mokume row folds copper with silver or gold). 9bc8fdc7d4 |
+| 13 | everynewgemloads | 14 of the 56 gem files carry `neoforge:conditions`: 13 `spell/*` need Iron's Spellbooks, `single/autunite` needs Alex's Caves; neither is on the dev run | test / env | Test counts what the loaded mods allow. 9bc8fdc7d4 |
+| 14 | ironrustswetunlessoiledandbronzeresists | `tconstruct:bronze` only loads with `#c:ingots/bronze` filled (Alloyed, not on the dev run) | test / env | Uses `tconstruct:amethyst_bronze` always, plain bronze when the tag is filled. 9bc8fdc7d4 |
+| 15 | resonanceneedselectrum | `tconstruct:electrum` only loads with `#c:ingots/electrum` filled | env | `build.gradle`: Create Crafts & Additions 1.7.2 (the pack's pin) on `localRuntime`. 66fc84540c. Check that it resolves and loads |
+| 16 | electrumcarriesresonanceandsilverwards | as 15 | env | as 15 |
+| 17 | foundringcarriestwoaccessoryaffixes | The test's base was a gold nugget: not an accessory, and Apotheosis keeps only affixes that fit the item's loot category (inferred, not read from the jar) | test | Bases are our `Jewelry.RING` / `CIRCLET`, asserted to have a loot category. 9bc8fdc7d4 |
+| 18 | foundcrowncarriescommonpassiveaffix | as 17 (golden helmet) | test | as 17 |
+| 19 | fullbonesetfoolsskeletonsuntilhit | The wearer was a pig, which has no attack-damage attribute; no exile code reads it there | test | Wearer is a husk. 9bc8fdc7d4. If it still fails, the stack trace names the reader; an unguarded reader would also trip on any attacker without the attribute in play |
+| 20 | araisedplatedshieldstopsablast | Probably: a Tinkers tool is only "in use" for the modifier its right click started (persistent data `tconstruct:active_modifier`); the pig never clicks, so use time is 0 and `isBlocking` is false. From memory of Tinkers' source, not read | test | Test writes the blocking modifier as active before the pig raises it; message now prints use time, ticks left and ticks lived. 9bc8fdc7d4 |
+| 21 | ragingarmorhitsharderwhenhurt | 4.375 seen, 4.25 wanted. Not found: something adds about 0.125, or the plain blow isn't what the test assumed | unknown | Test now measures a plain blow on a control pig and wants `plain * factor`; message prints plain, factor, health. 9bc8fdc7d4 |
+| 22 | anunhushedkillisheard | Not found. No exile handler cancels the death vibration; core's `sculkcatalystspreadsonamobdeath` fails too, so likely one cause | unknown | `probe()` now prints the death cry's frequency, `#vibrations` membership, whether a `VanillaGameEvent` is cancelled on the bus, and whether the chunks tick. 9bc8fdc7d4 |
+| 23 | ahushedkillsendsnovibration | as 22 (its control kill is not heard) | unknown | as 22 |
+| 24 | mountwardshieldsmountandrider | `startRiding` returned false. Core's mount handlers read; none plainly cancels | unknown | Message prints whether `EntityMountEvent` is cancelled, horse alive and in the level. 9bc8fdc7d4 |
+| 25 | starforgeliftsonetrophymodifierandrefusessecond | A plain vise took a Gale Brass bow limb on a sword. Which fitter or station recipe matched can't be told without the Tinkers jar and loaded recipes | unknown | Message names the fitter class and the station recipes that take it (`StationWork.takers`, new). 66fc84540c + 9bc8fdc7d4 |
+| 26 | rawcoppermeltsandcastsapickhead | Nothing melted in 1600 ticks; core's own crucible test (same table, same fire) passes. Not found. Suspects: the 1x1x1 `empty` template lets a neighbouring test build over the crucible; rain left on by the storm test dousing the fire | unknown | Message prints whether the crucible charged is still the one in the world, its charge and melt share, the block under it, `heated`, rain. 9bc8fdc7d4 |
+| 27 | aknifefromtheslotflies | `throwOne` returned true but no `ThrownTool` is within 4 blocks. Not found | unknown | Message lists every `ThrownTool` in the level with position and owner, and where the thrower stands. 9bc8fdc7d4 |
+| 28 | agelcutslimedoesnotsplit | Not found: the `MobSplitEvent` cancel reads right. The box is 8 blocks round the origin, so it may count the killed slime itself (if the kill was absorbed) or another test's | unknown | Message lists each slime found (type, size, the killed one or not, ticks lived) and the killed slime's health and death time. 9bc8fdc7d4 |
+

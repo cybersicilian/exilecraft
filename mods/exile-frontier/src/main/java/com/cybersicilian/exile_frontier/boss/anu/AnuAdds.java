@@ -22,7 +22,10 @@ import org.jetbrains.annotations.Nullable;
  *   hunts the player furthest from the group, then crumbles; one at a time. A skeleton stands in until the raptor's
  *   model is made.</li>
  * </ul>
- * Without the Weighing Hall (still to build) "the walls" are {@link #WALL_R} from the hall's centre.
+ * In the Weighing Hall the embalmed climb out at the foot of its walls ({@link AnuHall#wall}) and the raptor is
+ * raised beside the rib pillar nearest its quarry ({@link AnuHall#pillarNear}).
+ * Without a Weighing Hall (an egg, a call) "the walls" are {@link #WALL_R} from the hall's centre,
+ * which is where he was called, and the raptor rises halfway to its quarry.
  */
 final class AnuAdds {
     static final String EMBALMED = "exile_frontier.anu_embalmed", RAPTOR = "exile_frontier.anu_raptor";
@@ -60,6 +63,7 @@ final class AnuAdds {
             double a = players.isEmpty() ? anu.getRandom().nextDouble() * Math.PI * 2.0 : side(c, players.get(
                     (i + anu.getRandom().nextInt(players.size())) % players.size()));
             Vec3 at = new Vec3(c.x + Math.cos(a) * WALL_R, c.y, c.z + Math.sin(a) * WALL_R);
+            if (anu.hall() != null) at = anu.hall().wall(at);
             if (embalmed.raise(level, at, 0) == null) break;
             level.sendParticles(AnuRig.fx(AnuRig.P_ASH), at.x, at.y + 0.2, at.z, 16, 0.4, 0.2, 0.4, 0.03);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 1.5F, 0.5F);
@@ -70,11 +74,11 @@ final class AnuAdds {
         return Math.atan2(p.getZ() - c.z, p.getX() - c.x) + (anu.getRandom().nextDouble() - 0.5) * 0.8;
     }
 
-    /** Bone Revival lands: the raptor rises halfway to the player furthest from the group and hunts them. */
+    /** Bone Revival lands: the raptor rises from a rib pillar (or halfway to its quarry) and hunts the player furthest from the group. */
     void revive(ServerLevel level) {
         Player far = furthestFromGroup();
         if (far == null) return;
-        Vec3 at = anu.position().add(far.position()).scale(0.5);
+        Vec3 at = anu.hall() != null ? anu.hall().pillarNear(far.position()) : anu.position().add(far.position()).scale(0.5);
         Mob raptor = raptors.raise(level, at, 0);
         if (raptor == null) return;
         raptor.setTarget(far);

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.realm.toll;
 
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.crime.ContrabandRules;
+import com.cybersicilian.exile.rules.crime.TaxRules;
 import com.cybersicilian.exile.rules.realm.trade.TollPost;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
@@ -38,7 +39,8 @@ import net.minecraft.world.phys.Vec3;
  * what they sell for in the town the toll is kept by, the nearest town of the realm entered; the coin goes from the
  * purse to that town's treasury, as the towns' own trade pays it. A pass lasts long enough to bring a cart through and
  * come back. Short of coin, the post knocks and shows a coin; going round is the other way. Tax Evasion's Small Change
- * halves the toll for someone wearing no armour. A paid post also searches who it lets through for goods the keeping
+ * halves the toll for someone wearing no armour; its Charitable Foundation meets a toll from the traveller's account on
+ * the keeping town's books first, each copper given counting twice ({@link TaxRules#gift}). A paid post also searches who it lets through for goods the keeping
  * town bans ({@code law/contraband/Contraband}). Core Crown ranks (#3306): Friends ({@code tolls_waived}) pay nothing,
  * Road Wardens ({@code road_warden}) aren't searched, and a Hand of the Crown ({@code council_chancellor}) passes even
  * a shut boom.
@@ -47,6 +49,7 @@ final class TollGate {
     /** Ticks before a player standing at the boom short of coin is knocked again. */
     static final int REFUSE_TICKS = 60;
     static final String SMALL_CHANGE = "tax_evasion.small_change";
+    static final String CHARITABLE_FOUNDATION = "tax_evasion.charitable_foundation";
 
     private TollGate() {}
 
@@ -65,6 +68,7 @@ final class TollGate {
         UUID who = Characters.id(p);
         long now = level.getGameTime();
         boolean chancellor = CoreFactionHooks.has(p, CoreFactionHooks.COUNCIL_CHANCELLOR);
+        if (post.passes.getOrDefault(who, 0L) > now) BorderDodge.cleared(who, now);   // a pass still good (#1501)
         if (post.passes.getOrDefault(who, 0L) > now) return law != TollPostBlock.Law.SHUT || chancellor;
         ExileHints.fire(p, "look", state, pos);   // the process card, once
         if (law == TollPostBlock.Law.SHUT && !chancellor) {
@@ -77,8 +81,17 @@ final class TollGate {
         }
         if (law == TollPostBlock.Law.FREE) return true;
         Optional<SettlementData.Town> keeper = keeper(post, level, way);
-        long owed = (law == TollPostBlock.Law.SHUT || CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) ? 0L
-                : smallChange(p, TollPost.due(load(p, keeper), post.share(way)));
+        long due = (law == TollPostBlock.Law.SHUT || CoreFactionHooks.has(p, CoreFactionHooks.TOLLS_WAIVED)) ? 0L
+                : lighter(p, smallChange(p, TollPost.due(load(p, keeper), post.share(way))));
+        // A forged toll writ (Forgery's Trade Writ, #1501) is shown in place of coin, once: taken, nothing is owed;
+        // seen through, the keeper keeps it, the toll stands and it is fraud against the town that keeps the toll.
+        boolean waved = due > 0 && keeper.isPresent() && com.cybersicilian.exile_commons.law.Forgery
+                .showWrit(p, keeper.get().settlement.id, due, p.getRandom().nextDouble()).orElse(false);
+        long full = waved ? 0L : due;
+        // Charitable Foundation (Tax Evasion, #1501): coin on the keeping town's books is given to its treasury
+        // toward the toll, each copper counting twice; the purse owes only what is left.
+        TaxRules.Gift gift = gift(level, p, keeper, full);
+        long owed = gift.owed();
         if (owed > 0 && !Purse.pay(p, owed)) {
             if (clicked || post.refused.getOrDefault(who, 0L) <= now) {
                 Cue.want(p, pos, new ItemStack(CommonsRegistries.coin(Coins.Kind.GARNET)));
@@ -86,16 +99,32 @@ final class TollGate {
             }
             return false;
         }
-        if (owed > 0) {
-            keeper.ifPresent(t -> {
-                t.settlement.market.addTreasury(owed);
-                SettlementData.get(level.getServer()).setDirty();
-            });
+        if (full > 0) {
+            keeper.ifPresent(t -> settle(level, who, t, gift));
             level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.7F, 1.6F);
         }
         post.passes.put(who, now + TollPost.PASS_TICKS);
+        BorderDodge.cleared(who, now);   // let through at the post: the border itself asks nothing more (#1501)
         keeper.ifPresent(t -> search(p, t, pos));
         return true;
+    }
+
+    /**
+     * Charitable Foundation: how a toll of {@code full} kept by {@code keeper} is met by {@code p}. With the perk and
+     * coin on that town's books, part or all of it is a gift from their account ({@link TaxRules#gift}); otherwise
+     * the purse owes it all.
+     */
+    static TaxRules.Gift gift(ServerLevel level, ServerPlayer p, Optional<SettlementData.Town> keeper, long full) {
+        if (full <= 0 || keeper.isEmpty() || !ExileSkills.has(p, CHARITABLE_FOUNDATION)) return new TaxRules.Gift(0, Math.max(0, full));
+        return TaxRules.gift(full, SettlementData.get(level.getServer()).balance(keeper.get(), Characters.id(p)));
+    }
+
+    /** A toll paid: the gift leaves {@code who}'s account at the keeping town, and it and the purse's part reach its treasury. */
+    static void settle(ServerLevel level, UUID who, SettlementData.Town keeper, TaxRules.Gift gift) {
+        SettlementData towns = SettlementData.get(level.getServer());
+        if (gift.given() > 0) towns.deposit(keeper, who, -gift.given());
+        keeper.settlement.market.addTreasury(gift.owed() + gift.given());
+        towns.setDirty();
     }
 
     /**
@@ -116,6 +145,12 @@ final class TollGate {
             if (!worn.isEmpty()) return owed;
         }
         return (owed + 1) / 2;
+    }
+
+    /** Tax Evasion's own bonus: the toll falls by its share (up to three tenths at 99), never below one bead. */
+    static long lighter(ServerPlayer p, long owed) {
+        double less = Math.min(0.9, Math.max(0, ExileSkills.bonus(p, "tax_evasion.tolls_tithes_pay")));
+        return owed <= 1 || less <= 0 ? owed : Math.max(1L, Math.round(owed * (1 - less)));
     }
 
     /** Which way a player goes through: 0 ahead, 1 back, by the side of the boom they stand on. */

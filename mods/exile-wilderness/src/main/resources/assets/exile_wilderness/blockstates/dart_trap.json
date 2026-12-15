@@ -1,47 +1,47 @@
 {
   "variants": {
     "disarmed=false,facing=down": {
-      "model": "minecraft:block/dispenser_vertical",
+      "model": "exile_wilderness:block/trap/dart_trap_vertical",
       "x": 180
     },
     "disarmed=true,facing=down": {
-      "model": "minecraft:block/dispenser_vertical",
+      "model": "exile_wilderness:block/trap/dart_trap_disarmed_vertical",
       "x": 180
     },
     "disarmed=false,facing=east": {
-      "model": "minecraft:block/dispenser",
+      "model": "exile_wilderness:block/trap/dart_trap",
       "y": 90
     },
     "disarmed=true,facing=east": {
-      "model": "minecraft:block/dispenser",
+      "model": "exile_wilderness:block/trap/dart_trap_disarmed",
       "y": 90
     },
     "disarmed=false,facing=north": {
-      "model": "minecraft:block/dispenser"
+      "model": "exile_wilderness:block/trap/dart_trap"
     },
     "disarmed=true,facing=north": {
-      "model": "minecraft:block/dispenser"
+      "model": "exile_wilderness:block/trap/dart_trap_disarmed"
     },
     "disarmed=false,facing=south": {
-      "model": "minecraft:block/dispenser",
+      "model": "exile_wilderness:block/trap/dart_trap",
       "y": 180
     },
     "disarmed=true,facing=south": {
-      "model": "minecraft:block/dispenser",
+      "model": "exile_wilderness:block/trap/dart_trap_disarmed",
       "y": 180
     },
     "disarmed=false,facing=up": {
-      "model": "minecraft:block/dispenser_vertical"
+      "model": "exile_wilderness:block/trap/dart_trap_vertical"
     },
     "disarmed=true,facing=up": {
-      "model": "minecraft:block/dispenser_vertical"
+      "model": "exile_wilderness:block/trap/dart_trap_disarmed_vertical"
     },
     "disarmed=false,facing=west": {
-      "model": "minecraft:block/dispenser",
+      "model": "exile_wilderness:block/trap/dart_trap",
       "y": 270
     },
     "disarmed=true,facing=west": {
-      "model": "minecraft:block/dispenser",
+      "model": "exile_wilderness:block/trap/dart_trap_disarmed",
       "y": 270
     }
   }

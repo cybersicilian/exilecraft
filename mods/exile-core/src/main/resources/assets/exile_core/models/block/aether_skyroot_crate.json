@@ -1,8 +1,7 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "exile_core:block/pack_crate",
   "textures": {
     "side": "exile_core:block/crate/aether_skyroot_side",
-    "top": "exile_core:block/crate/aether_skyroot_top",
-    "bottom": "exile_core:block/crate/aether_skyroot_top"
+    "top": "exile_core:block/crate/aether_skyroot_top"
   }
 }

@@ -44,12 +44,12 @@ ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main",
 # boss: the models its draft holds (the boss's own first), sharing its materials and animation file.
 BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"],
           "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
-          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"], "mossback_engine": ["mossback_engine", "mossback_plate"],
-          "siege_loom": ["siege_loom"],
-          "cannon_walker": ["cannon_walker"], "drill_abbot": ["drill_abbot", "lay_brother"]}
+          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"], "mossback_engine": ["mossback_engine", "mossback_plate"]}
+# The old Act 9 trio (siege_loom, cannon_walker, drill_abbot and its lay_brother) is retired: models, sheets and
+# drafts removed (#3459; plans 13-15 keep their history).
 BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
 BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
-BOSSES["concord_engine"] = ["concord_engine"]  # the three Act 9 hangar engines coupled (plan 25)
+BOSSES["concord_engine"] = ["concord_engine"]  # the couplings of the three Act 9 hangar engines (plan 25)
 BOSSES["selenarch"] = ["selenarch"]  # Act 9's own boss on the Moon (plan 26)
 BOSSES["anu"] = ["anu"]  # Act 5's side boss, the Exhumed Pharaoh (plan 27)
 BOSSES["dread_lich"] = ["dread_lich"]  # Act 6's side boss in the Sepulchre (plan 28)
@@ -91,18 +91,6 @@ CRACKS = {
     # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
     # Each piston leg snaps off at the hip, leaving its stump; the tail's whistle stacks shear off and its shriek ends.
     "mossback_engine": {"zones": ["heart", "stacks"] + [f"leg_{s}{i}" for s in "lr" for i in range(2, 5)], "origins": ["plate3_shell", "head", "tail", "plate1_shell", "plate5_shell"]},
-    # The carriage and jacquard crack by their own hits; a shuttle box breaks away and its side's picks end.
-    "siege_loom": {"zones": ["carriage", "jacquard", "shuttle_box_l", "shuttle_box_r"],
-                   "origins": ["girder_l", "girder_r", "truck_l", "truck_r", "reed"]},
-    # The mantlet, breech and barrel crack by their own hits; a mortar well wrecks at its share, leaving its stump; a
-    # leg's shin snaps at the knee, leaving the thigh and its ram.
-    "cannon_walker": {"zones": ["mantlet", "breech", "barrel", "mortar_l", "mortar_r"]
-                      + [f"leg_{k}_shin" for k in ("fl", "fr", "bl", "br")],
-                      "origins": ["hull", "turret", "leg_fl_shin", "leg_br_shin"]},
-    # The bit, gearbox, hopper and censer crack by their own hits; the right forearm on the shaft breaks off at the
-    # elbow; the treads and hood crack with the body.
-    "drill_abbot": {"zones": ["bit", "gearbox", "hopper", "censer", "arm_r_fore"],
-                    "origins": ["hull", "torso", "tread_l", "tread_r", "hood"]},
 }
 # The nucleus (the weak point) cracks by its own hits, the crown's crystals as the body is hurt; gel never cracks.
 CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
@@ -111,9 +99,11 @@ CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
 CRACKS["vohr_ym_terat"] = {"zones": ["mask", "spike", "blade", "left_forearm", "left_shin", "right_shin"], "origins": ["bodice", "waist", "right_arm", "left_leg"]}
 # The Selenarch's eight fleece plates (a fall breaks one) and two horns crack by their own hits; its hide, wounded.
 CRACKS["selenarch"] = {"zones": ["plate_1", "plate_2", "plate_3", "plate_4", "plate_5", "plate_6", "plate_7", "plate_8", "horn_l", "horn_r"], "origins": ["body", "neck", "leg_fl", "leg_br"]}
-# The Thrummother's comb shard breaks by its own hits (ThrumRig.PARTS); her body and abdomen, weak zones of no bone of
-# their own, wound from the bones their hitboxes ride (boss_coverage.py, 2026-12-09).
-CRACKS["thrummother"] = {"zones": ["shard"], "origins": ["thorax", "abdomen_2", "head", "abdomen_3"]}
+# The Thrummother's comb shard breaks by its own hits (ThrumRig.PARTS), and each of her six legs breaks off at the knee
+# (the tibia and tarsus fall, the femur keeps a stump; ThrumRig.LIMBS, #3093); her body and abdomen, weak zones of no
+# bone of their own, wound from the bones their hitboxes ride (boss_coverage.py, 2026-12-09).
+CRACKS["thrummother"] = {"zones": ["shard"] + [f"tibia_{k}_{s}" for k in ("front", "mid", "hind") for s in "lr"],
+                         "origins": ["thorax", "abdomen_2", "head", "abdomen_3"]}
 # Anu's gold mask and tusks crack by their own hits, his arms tear at the shoulder; his wrappings with his health.
 CRACKS["anu"] = {"zones": ["mask", "tusk_l", "tusk_r", "arm_l", "arm_r"], "origins": ["body", "shroud", "neck"]}
 # The Dread Lich's iron ribs crack off in phase 2, his staff and lantern break by their own hits, his arms tear (the
@@ -130,11 +120,9 @@ CRACKS["dread_rider"] = {"zones": ["rider_knight", "rider_cloth", "rider_leg_fl"
 # plating with its health.
 CRACKS["hundredcar"] = {"zones": [f"petal_{i}" for i in range(6)] + ["lens_eye"], "origins": ["head", "crown"]}
 CRACKS["hundredcar_car"] = {"zones": ["car_lens_l", "car_lens_r", "car_drawbar"], "origins": ["car_body"]}
-# The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body. As
-# on the Walker and the Abbot, a shin snaps at the knee and a forearm at the elbow.
-CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card", "a_arm_l_fore", "a_arm_r_fore"]
-                            + [f"w_leg_{k}_shin" for k in ("fl", "fr", "bl", "br")],
-                            "origins": ["w_hull", "a_torso", "l_jacquard", "w_leg_fl_shin", "w_leg_br_shin"]}
+# The Concord's model is the coupling hardware between its three engines, which are their own models (#2074): the
+# three couplings are its zones, and the bedplate (its bolts take the blows) is where its cracks start.
+CRACKS["concord_engine"] = {"zones": ["bedplate", "reins", "perch"], "origins": ["bedplate"]}
 # The new Act 9 trio (#2079). The Sapper Leviathan's fourteen ring plates, three tooth clusters and goad-seat crack by
 # their own hits (a plate that breaks falls away and bares the flesh under it); its flesh is wounded, never cracked.
 BOSSES["sapper_leviathan"] = ["sapper_leviathan"]
@@ -229,7 +217,13 @@ UNCLIP_SKIP.setdefault("escapement", set()).update(
     f"{c}_{s}" for c in ("kneel", "hobble", "brace", "crutch") for s in ("left", "right"))
 # Its lock crosses both anchors behind the hood into the wheel by design: turning them clear undoes the lock's pose.
 UNCLIP_SKIP["escapement"].update({"lock_windup", "lock_clunk", "lock_release"})
+# Standing, both its feet are planted: the self-collision pass turns an arm or the case clear, never a leg, which
+# slid the planted feet under it (anim_audit's shin drift, #3453).
+PINS["escapement"] = {c: {"left_foot", "right_foot"} for c in (
+    "idle", "pallet_strike", "tooth_fan", "tooth_rain", "set_strike", "striking_hour", "split_second", "stop",
+    "swing_through", "stagger", "finisher_mark", "finisher_seize", "finisher_kill", "finisher_break")}
 SHOTS["escapement"] = ["escapement_tooth"]
+SHOTS["mossback_engine"] = ["mossback_cog"]  # its tossed cogwheel (mossback_cog_rig.py, #2648)
 # The Crucible Wyrm (docs/bosses/17-crucible-wyrm.md, #3104): each of its eighteen bead shells cracks and shatters by
 # its own hits (glass, the core left spent); its head and collars never break; it spits its own kiln glass.
 BOSSES["crucible_wyrm"] = ["crucible_wyrm"]

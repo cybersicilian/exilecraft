@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "exile_wilderness:block/trap/warding_eye_front_shut",
+    "north": "exile_wilderness:block/trap/warding_eye_front_shut",
+    "south": "exile_wilderness:block/trap/warding_eye_back",
+    "east": "exile_wilderness:block/trap/warding_eye_side",
+    "west": "exile_wilderness:block/trap/warding_eye_side",
+    "up": "exile_wilderness:block/trap/warding_eye_side",
+    "down": "exile_wilderness:block/trap/warding_eye_side"
+  }
+}

@@ -48,6 +48,8 @@ public final class ArchonRig {
     public static final int WAKE_TICKS = 80, ITERATION_TICKS = 140, DEATH_TICKS = 120, COUNTED_SEIZE = 20, COUNTED_KILL = 58;
     /** The Count: a lamp goes out every {@link #COUNT_STEP} ticks; the Take at {@link #TAKE_AT} lamps, the Put back at 0. */
     static final int COUNT_STEP = 20, TAKE_AT = 5;
+    /** The lamps light one every {@link #LIGHT_STEP} ticks (60 in all) before the Count runs down again. */
+    static final int LIGHT_STEP = 4;
 
     /** His clips by entity event (70 on, in the plan's order; 82 the wake, 83 the finisher, 84 his hurt flinch, 85
      * the fork's ring from his knees once a shin is gone). */
@@ -79,8 +81,10 @@ public final class ArchonRig {
                     BossParts.Hitbox.of(FORK), BossParts.Hitbox.of(LEFT_SHIN), BossParts.Hitbox.of(RIGHT_SHIN),
                     BossParts.Hitbox.of("coat_tail", BODY)), // the coat's tail takes blows for his body, never breaks
             // The body zone takes plain blows and never breaks; without it the body and coat-tail boxes named a zone
-            // the Spec refuses at load ("unknown zone").
-            List.of(BossParts.Zone.breaks(BODY, 1.0F, 0.0F, 1.0F), BossParts.Zone.breaks(SHELL, 0.8F, 0.0F, 0.0F),
+            // the Spec refuses at load ("unknown zone"). The shell's share is one no blow reaches before he dies, so
+            // only Iteration One breaks it (BossParts.shatter): at a share of 0 a zone never breaks at all, shatter
+            // left it be and the shell's hitbox stood on after he had stepped out of it (found by reading, 2026-12-15).
+            List.of(BossParts.Zone.breaks(BODY, 1.0F, 0.0F, 1.0F), BossParts.Zone.breaks(SHELL, 0.8F, 10.0F, 0.0F),
                     BossParts.Zone.breaks(LEFT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),
                     BossParts.Zone.breaks(RIGHT_WING, 1.0F, 0.08F, 0.0F).chips(Blocks.GLASS.defaultBlockState()),
                     BossParts.Zone.weak(HEAD, 1.3F),
@@ -106,7 +110,14 @@ public final class ArchonRig {
     // ---- sounds (exile_frontier:boss.archon.<name>; vanilla stand-ins until his own are recorded) ----
 
     static final String S_RELAY = "boss.archon.relay", S_TAKE = "boss.archon.take", S_PUT_BACK = "boss.archon.put_back",
-            S_WAKE = "boss.archon.wake", S_DEATH = "boss.archon.death";
+            S_WAKE = "boss.archon.wake", S_DEATH = "boss.archon.death", S_COUNT_LIGHT = "boss.archon.count_light",
+            S_FORK_HUM = "boss.archon.fork_hum", S_STROKE = "boss.archon.stroke", S_RING = "boss.archon.ring",
+            S_STAR_FALL = "boss.archon.star_fall", S_STAR_IMPACT = "boss.archon.star_impact",
+            S_LONG_STEP = "boss.archon.long_step", S_WINCH = "boss.archon.cradle_winch",
+            S_SEAL_DRAW = "boss.archon.seal_draw", S_SEAL_RISE = "boss.archon.seal_rise",
+            S_PATTERN_BREAK = "boss.archon.pattern_break", S_WINGS = "boss.archon.wings",
+            S_SPENT_STEP = "mob.spent_iteration.step", S_SPENT_HUG = "mob.spent_iteration.hug",
+            S_SPENT_CRUMBLE = "mob.spent_iteration.crumble";
 
     // ---- particles (boss_particles/archon.json) ----
 

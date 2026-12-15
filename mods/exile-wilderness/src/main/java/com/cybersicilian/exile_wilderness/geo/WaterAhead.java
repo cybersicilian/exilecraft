@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.geo;
 
 import com.cybersicilian.exile_wilderness.geo.Terrain.Ground;
 import com.cybersicilian.exile_wilderness.geo.WaterIndex.Start;
+import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +30,14 @@ final class WaterAhead {
     }
 
     private final WaterIndex water;
+    private record Lookup(Watercourses plan, Watercourses.Ref ref) {}
+    private final Map<Long, Lookup> planned = new ConcurrentHashMap<>();
+
+    WaterBody planned(PlannedWater source, int x, int z) {
+        Lookup hit = planned.get(Seeded.pack(x, z));
+        if (hit == null || hit.plan() != source.current()) return source.at(x,z);
+        return hit.ref() == null ? null : source.named(hit.plan(), hit.ref());
+    }
     private final Map<Long, Optional<Start>> starts = new ConcurrentHashMap<>();
     private final Memo<Start, Flood.Run> fills = new Memo<>();
     private final Map<Start, Flood.Run> filled = new ConcurrentHashMap<>();
@@ -43,7 +52,10 @@ final class WaterAhead {
      * indexed or a run already filled holds that point, the run. Safe on any thread; claims no name.
      */
     void warm(int x, int z) {
-        if (water.planned(x, z)) {
+        Watercourses plan = water.plan().current();
+        Lookup lookup = planned.computeIfAbsent(Seeded.pack(x,z),
+                k -> new Lookup(plan, plan == null ? null : plan.at(x,z,PlannedWater.MARGIN)));
+        if (lookup.ref() != null) {
             return; // the plan answers, and naming it is the in-order pass's
         }
         Start s = start(x, z);

@@ -163,6 +163,12 @@
       "Ornithischia",
       "Ankylosauridae"
     ],
+    "Annulovermis": [
+      "Animalia",
+      "Clitellata",
+      "Megadrili",
+      "Annulovermidae"
+    ],
     "Anobium": [
       "Animalia",
       "Insecta",
@@ -264,6 +270,12 @@
       "Golemata",
       "Armaturiformes",
       "Armaturidae"
+    ],
+    "Arundequus": [
+      "Animalia",
+      "Mammalia",
+      "Perissodactyla",
+      "Arundequidae"
     ],
     "Aspergicauda": [
       "Animalia",
@@ -397,6 +409,12 @@
       "Blattodea",
       "Blattidae"
     ],
+    "Bombicervus": [
+      "Animalia",
+      "Mammalia",
+      "Artiodactyla",
+      "Bombicervidae"
+    ],
     "Bombyx": [
       "Animalia",
       "Insecta",
@@ -432,6 +450,12 @@
       "Amphibia",
       "Anura",
       "Brevicipitidae"
+    ],
+    "Brumagigas": [
+      "Animalia",
+      "Mammalia",
+      "Primates",
+      "Gigantidae"
     ],
     "Bruta": [
       "Animalia",
@@ -506,7 +530,7 @@
       "Camelidae"
     ],
     "Campana": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Campaniformes",
       "Campanidae"
@@ -631,6 +655,12 @@
       "Cathartiformes",
       "Cathartidae"
     ],
+    "Cavastella": [
+      "Sidera",
+      "Astrozoa",
+      "Advenae",
+      "Cavastellidae"
+    ],
     "Cebus": [
       "Animalia",
       "Mammalia",
@@ -709,6 +739,12 @@
       "Carnivora",
       "Canidae"
     ],
+    "Cineraetus": [
+      "Animalia",
+      "Aves",
+      "Accipitriformes",
+      "Cineraetidae"
+    ],
     "Clausus": [
       "Vacua",
       "Enderia",
@@ -744,6 +780,12 @@
       "Reptilia",
       "Saurischia",
       "Compsognathidae"
+    ],
+    "Concordia": [
+      "Automata",
+      "Artificia",
+      "Concordiformes",
+      "Concordiidae"
     ],
     "Copiopinna": [
       "Animalia",
@@ -865,6 +907,24 @@
       "Ixodida",
       "Ixodidae"
     ],
+    "Cupriovis": [
+      "Sidera",
+      "Astrozoa",
+      "Fulguriformes",
+      "Cupriovidae"
+    ],
+    "Cuprophaga": [
+      "Animalia",
+      "Insecta",
+      "Psocodea",
+      "Cuprophagidae"
+    ],
+    "Cuprophagus": [
+      "Sidera",
+      "Astrozoa",
+      "Rodentiformes",
+      "Cuprophagidae"
+    ],
     "Curculio": [
       "Animalia",
       "Insecta",
@@ -948,6 +1008,12 @@
       "Aves",
       "Piciformes",
       "Picidae"
+    ],
+    "Dentivolans": [
+      "Animalia",
+      "Mammalia",
+      "Chiroptera",
+      "Dentivolantidae"
     ],
     "Desertor": [
       "Animalia",
@@ -1177,6 +1243,12 @@
       "Primates",
       "Vicanidae"
     ],
+    "Feldspatha": [
+      "Elementa",
+      "Lithozoa",
+      "Schilleriformes",
+      "Feldspathidae"
+    ],
     "Felis": [
       "Animalia",
       "Mammalia",
@@ -1190,7 +1262,7 @@
       "Ferripiscidae"
     ],
     "Ferrobotus": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Magnetiformes",
       "Ferrobotidae"
@@ -1206,6 +1278,18 @@
       "Astrozoa",
       "Advenae",
       "Flammigenidae"
+    ],
+    "Flammivora": [
+      "Animalia",
+      "Insecta",
+      "Lepidoptera",
+      "Flammivoridae"
+    ],
+    "Focus": [
+      "Automata",
+      "Artificia",
+      "Fusoriformes",
+      "Focidae"
     ],
     "Foliophagus": [
       "Plantae",
@@ -1249,11 +1333,47 @@
       "Passeriformes",
       "Fringillidae"
     ],
+    "Fulgurapax": [
+      "Sidera",
+      "Astrozoa",
+      "Fulguriformes",
+      "Fulgurapacidae"
+    ],
+    "Fulgurisaltor": [
+      "Sidera",
+      "Astrozoa",
+      "Fulguriformes",
+      "Fulgurisaltoridae"
+    ],
     "Fulgurisuga": [
       "Sidera",
       "Astrozoa",
       "Hirudiniformes",
       "Fulgurisugidae"
+    ],
+    "Fulgurocanis": [
+      "Sidera",
+      "Astrozoa",
+      "Fulguriformes",
+      "Fulgurocanidae"
+    ],
+    "Fulgurotyrannus": [
+      "Sidera",
+      "Astrozoa",
+      "Fulguriformes",
+      "Fulgurotyrannidae"
+    ],
+    "Fumichelys": [
+      "Animalia",
+      "Amphibia",
+      "Urodela",
+      "Fumichelyidae"
+    ],
+    "Funambulus": [
+      "Automata",
+      "Artificia",
+      "Ancilliformes",
+      "Funambulidae"
     ],
     "Fungilepus": [
       "Animalia",
@@ -1273,8 +1393,14 @@
       "Goblinoformes",
       "Furunculidae"
     ],
+    "Fusilis": [
+      "Automata",
+      "Artificia",
+      "Fusoriformes",
+      "Fusilidae"
+    ],
     "Fusor": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Fusoriformes",
       "Fusoridae"
@@ -1339,6 +1465,12 @@
       "Coleoptera",
       "Geotrupidae"
     ],
+    "Geranos": [
+      "Automata",
+      "Artificia",
+      "Geraniformes",
+      "Geranidae"
+    ],
     "Ghula": [
       "Necrota",
       "Revenantia",
@@ -1363,11 +1495,23 @@
       "Glaciformes",
       "Glaciidae"
     ],
+    "Glacifragus": [
+      "Animae",
+      "Umbrae",
+      "Glaciales",
+      "Glacifragidae"
+    ],
     "Glacina": [
       "Fae",
       "Sylvestria",
       "Luciformes",
       "Glacinidae"
+    ],
+    "Gnomus": [
+      "Fae",
+      "Sylvestria",
+      "Goblinoformes",
+      "Gnomidae"
     ],
     "Gobelinus": [
       "Fae",
@@ -1477,11 +1621,29 @@
       "Accipitriformes",
       "Accipitridae"
     ],
+    "Harpagocancer": [
+      "Animalia",
+      "Malacostraca",
+      "Decapoda",
+      "Harpagocancridae"
+    ],
+    "Harpagocarpus": [
+      "Plantae",
+      "Magnoliopsida",
+      "Asterales",
+      "Harpagocarpaceae"
+    ],
     "Heliconius": [
       "Animalia",
       "Insecta",
       "Lepidoptera",
       "Nymphalidae"
+    ],
+    "Heliovenator": [
+      "Sidera",
+      "Astrozoa",
+      "Prismatiformes",
+      "Heliovenatoridae"
     ],
     "Hemaris": [
       "Animalia",
@@ -1536,6 +1698,18 @@
       "Mammalia",
       "Primates",
       "Hominidae"
+    ],
+    "Horologapis": [
+      "Automata",
+      "Artificia",
+      "Horologiformes",
+      "Horologapidae"
+    ],
+    "Horologium": [
+      "Automata",
+      "Artificia",
+      "Horologiformes",
+      "Horologiidae"
     ],
     "Hyas": [
       "Animalia",
@@ -1663,6 +1837,12 @@
       "Saxiformes",
       "Lapillidae"
     ],
+    "Laqueovitis": [
+      "Plantae",
+      "Magnoliopsida",
+      "Vitales",
+      "Laqueovitaceae"
+    ],
     "Larus": [
       "Animalia",
       "Aves",
@@ -1710,6 +1890,12 @@
       "Gastropoda",
       "Stylommatophora",
       "Limacidae"
+    ],
+    "Limivorax": [
+      "Animalia",
+      "Amphibia",
+      "Anura",
+      "Limivoracidae"
     ],
     "Lipophrys": [
       "Animalia",
@@ -1825,8 +2011,14 @@
       "Lepidoptera",
       "Lycaenidae"
     ],
+    "Machinaquila": [
+      "Automata",
+      "Artificia",
+      "Ornithopteriformes",
+      "Machinaquilidae"
+    ],
     "Machinula": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Volatiliformes",
       "Machinulidae"
@@ -1879,6 +2071,18 @@
       "Testudines",
       "Emydidae"
     ],
+    "Malleator": [
+      "Automata",
+      "Artificia",
+      "Fusoriformes",
+      "Malleatoridae"
+    ],
+    "Malleolus": [
+      "Animalia",
+      "Mammalia",
+      "Primates",
+      "Malleolidae"
+    ],
     "Mammuthus": [
       "Animalia",
       "Mammalia",
@@ -1910,7 +2114,7 @@
       "Phasianidae"
     ],
     "Mensor": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Volatiliformes",
       "Mensoridae"
@@ -1940,7 +2144,7 @@
       "Centrarchidae"
     ],
     "Minaguardia": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Fusoriformes",
       "Minaguardiidae"
@@ -2125,6 +2329,12 @@
       "Mordaciformes",
       "Mordacidae"
     ],
+    "Nivilatens": [
+      "Animae",
+      "Umbrae",
+      "Glaciales",
+      "Nivilatentidae"
+    ],
     "Noctipenna": [
       "Necrota",
       "Revenantia",
@@ -2144,7 +2354,7 @@
       "Nosferatidae"
     ],
     "Notor": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Volatiliformes",
       "Notoridae"
@@ -2246,7 +2456,7 @@
       "Ornithorhynchidae"
     ],
     "Orrerium": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Astrariformes",
       "Orreriidae"
@@ -2256,6 +2466,12 @@
       "Mammalia",
       "Lagomorpha",
       "Leporidae"
+    ],
+    "Oscillator": [
+      "Automata",
+      "Artificia",
+      "Horologiformes",
+      "Oscillatoridae"
     ],
     "Osphranter": [
       "Animalia",
@@ -2347,6 +2563,12 @@
       "Galliformes",
       "Phasianidae"
     ],
+    "Pediculus": [
+      "Animalia",
+      "Insecta",
+      "Psocodea",
+      "Pediculidae"
+    ],
     "Pelecanus": [
       "Animalia",
       "Aves",
@@ -2412,6 +2634,12 @@
       "Draconia",
       "Draconiformes",
       "Basiliscidae"
+    ],
+    "Petrovespa": [
+      "Animalia",
+      "Insecta",
+      "Hymenoptera",
+      "Petrovespidae"
     ],
     "Phagovacuus": [
       "Vacua",
@@ -2480,7 +2708,7 @@
       "Pixiidae"
     ],
     "Planetula": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Astrariformes",
       "Orreriidae"
@@ -2551,6 +2779,12 @@
       "Artiodactyla",
       "Suidae"
     ],
+    "Prismoceros": [
+      "Sidera",
+      "Astrozoa",
+      "Prismatiformes",
+      "Prismocerotidae"
+    ],
     "Procellavis": [
       "Animalia",
       "Aves",
@@ -2580,6 +2814,12 @@
       "Actinopterygii",
       "Osteoglossiformes",
       "Protopiscidae"
+    ],
+    "Pruinula": [
+      "Animae",
+      "Umbrae",
+      "Glaciales",
+      "Pruinulidae"
     ],
     "Psammonectes": [
       "Animalia",
@@ -2647,6 +2887,18 @@
       "Pyrornithiformes",
       "Pyrornithidae"
     ],
+    "Pyrosaura": [
+      "Animalia",
+      "Amphibia",
+      "Urodela",
+      "Pyrosauridae"
+    ],
+    "Radicipes": [
+      "Animalia",
+      "Mammalia",
+      "Eulipotyphla",
+      "Radicipedidae"
+    ],
     "Radiobranchus": [
       "Animalia",
       "Actinopterygii",
@@ -2707,6 +2959,12 @@
       "Rodentia",
       "Muridae"
     ],
+    "Rotarius": [
+      "Automata",
+      "Artificia",
+      "Horologiformes",
+      "Rotariidae"
+    ],
     "Rothschildia": [
       "Animalia",
       "Insecta",
@@ -2761,6 +3019,12 @@
       "Dasyuromorphia",
       "Dasyuridae"
     ],
+    "Scansordracus": [
+      "Animalia",
+      "Reptilia",
+      "Squamata",
+      "Scansordraconidae"
+    ],
     "Scarabaeus": [
       "Animalia",
       "Insecta",
@@ -2784,6 +3048,30 @@
       "Actinopterygii",
       "Scombriformes",
       "Scombridae"
+    ],
+    "Scoriachelys": [
+      "Sidera",
+      "Astrozoa",
+      "Scoriiformes",
+      "Scoriachelyidae"
+    ],
+    "Scoriapraedo": [
+      "Sidera",
+      "Astrozoa",
+      "Scoriiformes",
+      "Scoriapraedonidae"
+    ],
+    "Scoriasaltor": [
+      "Sidera",
+      "Astrozoa",
+      "Scoriiformes",
+      "Scoriasaltoridae"
+    ],
+    "Scoriola": [
+      "Automata",
+      "Artificia",
+      "Fusoriformes",
+      "Scoriolidae"
     ],
     "Scotoplanes": [
       "Animalia",
@@ -2887,6 +3175,12 @@
       "Advenae",
       "Speculatoridae"
     ],
+    "Speculipraedo": [
+      "Sidera",
+      "Astrozoa",
+      "Prismatiformes",
+      "Speculipraedonidae"
+    ],
     "Speluncambulus": [
       "Animalia",
       "Actinopterygii",
@@ -2916,6 +3210,18 @@
       "Chondrichthyes",
       "Carcharhiniformes",
       "Sphyrnidae"
+    ],
+    "Spicilegus": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Spicilegidae"
+    ],
+    "Spinodorsum": [
+      "Animalia",
+      "Mammalia",
+      "Eulipotyphla",
+      "Spinodorsidae"
     ],
     "Spinosaurus": [
       "Animalia",
@@ -2965,11 +3271,23 @@
       "Ornithischia",
       "Hadrosauridae"
     ],
+    "Stimulator": [
+      "Automata",
+      "Artificia",
+      "Ancilliformes",
+      "Stimulatoridae"
+    ],
     "Stridulator": [
       "Sculcata",
       "Auditoria",
       "Custodiformes",
       "Stridulatoridae"
+    ],
+    "Strix": [
+      "Animalia",
+      "Aves",
+      "Strigiformes",
+      "Strigidae"
     ],
     "Struthio": [
       "Animalia",
@@ -3020,7 +3338,7 @@
       "Bovidae"
     ],
     "Teletor": [
-      "Machinae",
+      "Automata",
       "Artificia",
       "Magnetiformes",
       "Teletoridae"
@@ -3169,6 +3487,12 @@
       "Goblinoformes",
       "Trollidae"
     ],
+    "Tumulicola": [
+      "Animalia",
+      "Mammalia",
+      "Primates",
+      "Tumulicolidae"
+    ],
     "Turbispriggus": [
       "Fae",
       "Sylvestria",
@@ -3295,11 +3619,23 @@
       "Primates",
       "Vicanidae"
     ],
+    "Vigilator": [
+      "Automata",
+      "Elaterata",
+      "Vigilatoriformes",
+      "Vigilatoridae"
+    ],
     "Vitraranea": [
       "Animalia",
       "Arachnida",
       "Araneae",
       "Vitraraneidae"
+    ],
+    "Vitrodraco": [
+      "Sidera",
+      "Astrozoa",
+      "Scoriiformes",
+      "Vitrodraconidae"
     ],
     "Volucer": [
       "Animalia",
@@ -3342,12 +3678,6 @@
       "Saccharozoa",
       "Confectiformes",
       "Zingiberanthropidae"
-    ],
-    "Brumagigas": [
-      "Animalia",
-      "Mammalia",
-      "Primates",
-      "Gigantidae"
     ]
   },
   "entities": {
@@ -3920,6 +4250,8 @@
     "deeperdarker:sludge": "Gelatinosus limosus",
     "deeperdarker:sorrow_pot": "Simulacrum nubilum",
     "deeperdarker:stalker": "Custos sectator",
+    "draconicevolution:draconic_guardian": "Drakon chaoticus",
+    "draconicevolution:guardian_wither": "Tricephalus servilis",
     "duckling:duck": "Anas platyrhynchos",
     "duckling:quackling": "Anas piscatrix",
     "dustydecorations:nautilus_golem": "Golemus conchiferus",
@@ -3967,42 +4299,135 @@
     "exile_frontier:acolyte": "Necrosus expectans",
     "exile_frontier:airleech": "Hirudovacuus spiritivorus",
     "exile_frontier:amp_eel": "Electrophorus aestuans",
+    "exile_frontier:anu": "Necrosus exhumatus",
+    "exile_frontier:arc_stalker": "Fulgurisaltor aerius",
+    "exile_frontier:arc_tyrant": "Fulgurotyrannus coronatus",
+    "exile_frontier:archon": "Homo perpetuus",
+    "exile_frontier:ashpicker": "Cineraetus minor",
+    "exile_frontier:bailey_clamp": "Focus carbonarius",
+    "exile_frontier:barrow_thrall": "Tumulicola servus",
+    "exile_frontier:bonebreaker": "Cineraetus ossifragus",
+    "exile_frontier:brass_drone": "Horologapis aenea",
+    "exile_frontier:cairn_warden": "Tumulicola custos",
+    "exile_frontier:canyon_leaper": "Scansordracus saltator",
     "exile_frontier:caretaker": "Golemus aedituus",
+    "exile_frontier:cast_husk": "Fusilis vacuus",
+    "exile_frontier:cindermoth": "Flammivora extinguens",
+    "exile_frontier:clinker": "Scoriola saliens",
+    "exile_frontier:coil_grazer": "Cupriovis placida",
+    "exile_frontier:coilgnaw": "Cuprophagus exarmans",
+    "exile_frontier:collier": "Homo fuligineus",
+    "exile_frontier:concord_engine": "Concordia trimachina",
+    "exile_frontier:coppermite": "Cuprophaga filaria",
+    "exile_frontier:crane_foreman": "Geranos pentabrachius",
+    "exile_frontier:crucible_wyrm": "Vitrodraco incandescens",
+    "exile_frontier:doorward": "Vigilator portarius",
+    "exile_frontier:dread_lich": "Mortimagus ordinatus",
+    "exile_frontier:dread_queen": "Necrosus sigillatrix",
+    "exile_frontier:dronehorn": "Bombicervus dissonus",
+    "exile_frontier:drop_hammer": "Malleator cadens",
+    "exile_frontier:duskwing": "Flammivora umbratilis",
     "exile_frontier:dustskipper": "Saltiregolus pulverulentus",
+    "exile_frontier:emberling": "Pyrosaura scintilla",
+    "exile_frontier:escapement": "Horologium tenax",
+    "exile_frontier:fire_eater": "Pyrosaura vorax",
+    "exile_frontier:flitterfang": "Dentivolans gregalis",
     "exile_frontier:foundry_keeper": "Fusor custos",
     "exile_frontier:gale_orrery": "Orrerium procellarum",
     "exile_frontier:gale_rider": "Procellavis praeceps",
+    "exile_frontier:gallows_bird": "Spicilegus patibuli",
+    "exile_frontier:gear_raider": "Rotarius sagittans",
     "exile_frontier:gel_cork": "Gelatinosus obturans",
+    "exile_frontier:gleam_consort": "Gelatinosus stellifer",
+    "exile_frontier:gleamlet": "Gelatinosus stellulus",
+    "exile_frontier:gleaner": "Spicilegus gregarius",
+    "exile_frontier:glint_hunter": "Heliovenator crystallinus",
+    "exile_frontier:gloamhound": "Canis vespertinus",
+    "exile_frontier:gloom_skink": "Scansordracus tenax",
+    "exile_frontier:goad_hand": "Stimulator ancillaris",
     "exile_frontier:guard_drone": "Apis horrisona",
+    "exile_frontier:gulpjaw": "Limivorax lingua",
+    "exile_frontier:hollow_star": "Cavastella esuriens",
+    "exile_frontier:hookburr": "Harpagocarpus saliens",
+    "exile_frontier:icebreaker": "Glacifragus cornutus",
+    "exile_frontier:iron_harrier": "Machinaquila stridens",
     "exile_frontier:kaplan": "Homo carbonarius",
+    "exile_frontier:kiln_stalker": "Scoriasaltor ardens",
+    "exile_frontier:knocker": "Malleolus cavernarum",
     "exile_frontier:mare_lurker": "Fossorimare insidians",
+    "exile_frontier:merlin": "Machinaquila pusilla",
+    "exile_frontier:mirror_raider": "Speculipraedo radians",
     "exile_frontier:moonram": "Selenaries vulgaris",
     "exile_frontier:mossback_engine": "Armadillidium machinatum",
+    "exile_frontier:mouldmaker": "Fusilis formator",
+    "exile_frontier:mudback": "Harpagocancer latens",
     "exile_frontier:ooze_regent": "Gelatinosus regnans",
     "exile_frontier:orrery_planet": "Planetula errans",
+    "exile_frontier:pendulum_stalker": "Oscillator vigil",
+    "exile_frontier:pitfiller": "Malleolus obstruens",
+    "exile_frontier:plate_louse": "Pediculus laminarum",
+    "exile_frontier:pourer": "Fusilis fundens",
+    "exile_frontier:prism_choir": "Campana prismatica",
+    "exile_frontier:prism_grazer": "Prismoceros salinus",
+    "exile_frontier:pyre_kite": "Cineraetus flabellans",
+    "exile_frontier:quillcaster": "Spinodorsum jaculator",
+    "exile_frontier:reedmare": "Arundequus fluvialis",
     "exile_frontier:resident": "Homo sapiens",
     "exile_frontier:revenant": "Necrosus custos",
+    "exile_frontier:rigger": "Funambulus nodator",
+    "exile_frontier:rime_mother": "Pruinula mater",
+    "exile_frontier:rimeling": "Pruinula minor",
     "exile_frontier:ringhorn": "Selenaries anulicornis",
+    "exile_frontier:rootling": "Radicipes vulgaris",
+    "exile_frontier:rootling_mender": "Radicipes medicus",
     "exile_frontier:sand_swimmer": "Psammonectes insidians",
+    "exile_frontier:sapper_leviathan": "Annulovermis cunicularius",
+    "exile_frontier:scoria_back": "Fumichelys spirans",
     "exile_frontier:selenarch": "Selenaries colossus",
     "exile_frontier:shardling": "Vitraranea dissona",
     "exile_frontier:shardskipper": "Saltiregolus caecans",
+    "exile_frontier:shellpicker": "Harpagocancer furax",
+    "exile_frontier:slag_raider": "Scoriapraedo cinereus",
     "exile_frontier:slag_regent": "Fusor regens",
+    "exile_frontier:slagshell": "Scoriachelys vadosa",
+    "exile_frontier:soot_chanter": "Pyrosaura cantrix",
+    "exile_frontier:sparkcur": "Fulgurocanis catenans",
+    "exile_frontier:spent_iteration": "Homo exhaustus",
+    "exile_frontier:spire_raider": "Fulgurapax turricola",
     "exile_frontier:splinter_matriarch": "Vitraranea dissona",
     "exile_frontier:splinterling": "Vitraranea minuta",
+    "exile_frontier:stonewasp_grub": "Petrovespa larva",
+    "exile_frontier:stonewasp_spitter": "Petrovespa sputator",
+    "exile_frontier:stonewasp_warder": "Petrovespa custos",
+    "exile_frontier:stormhound": "Fulgurocanis vector",
+    "exile_frontier:strangler": "Laqueovitis suspensa",
+    "exile_frontier:strix": "Strix vocatrix",
+    "exile_frontier:stump_brute": "Radicipes robustus",
+    "exile_frontier:sump_matron": "Limivorax matrona",
     "exile_frontier:surveyor": "Mensor sidereus",
+    "exile_frontier:tadshoal": "Limivorax minimus",
+    "exile_frontier:thorn_piper": "Laqueovitis fistulans",
+    "exile_frontier:thornback": "Spinodorsum commune",
     "exile_frontier:thrummother": "Apis horrisona",
     "exile_frontier:tidewraith": "Hirudovacuus aestuans",
     "exile_frontier:tolling_bell": "Campana fugitiva",
     "exile_frontier:tolling_ring": "Campana coronata",
+    "exile_frontier:usher": "Vigilator ostiarius",
     "exile_frontier:vohr_ym_terat": "Phantasma larvatum",
+    "exile_frontier:wall_skink": "Scansordracus viridis",
+    "exile_frontier:watchlamp": "Vigilator lucernarius",
+    "exile_frontier:whiteout": "Nivilatens caecus",
+    "exile_frontier:winder": "Vigilator clavicularius",
     "exile_legends:bounty_hunter": "Homo sapiens",
+    "exile_legends:former_self": "Homo iteratus",
+    "exile_legends:magpie": "Exsulus sepulcralis",
     "exile_legends:peddler": "Homo sapiens",
     "exile_legends:rat": "Rattus rattus",
     "exile_legends:rhev_boul": "Gobelinus nundinarius",
     "exile_legends:shade": "Phantasma civis",
     "exile_legends:wanderer": "Errator profundus",
     "exile_legends:wayfarer": "Homo sapiens",
+    "exile_legends:winter_giant": "Brumagigas glacialis",
     "exile_scp:carbuncle": "Carbunculus pendens",
     "exile_scp:composer": "Cantor susurrans",
     "exile_scp:gem_crab": "Gemmicancer insidians",
@@ -4016,9 +4441,13 @@
     "exile_wilderness:finch": "Fringilla coelebs",
     "exile_wilderness:fire_salamander": "Salamandra salamandra",
     "exile_wilderness:glowworm": "Arachnocampa luminosa",
+    "exile_wilderness:gorgon": "Gorgo anguicoma",
     "exile_wilderness:grasshopper": "Chorthippus brunneus",
     "exile_wilderness:heron": "Ardea cinerea",
+    "exile_wilderness:hoplite": "Ossarius hoplites",
     "exile_wilderness:kingfisher": "Alcedo atthis",
+    "exile_wilderness:larvikite_elemental": "Feldspatha orbitans",
+    "exile_wilderness:larvikite_golem": "Golemus larvikiticus",
     "exile_wilderness:mantis": "Mantis religiosa",
     "exile_wilderness:newt": "Triturus cristatus",
     "exile_wilderness:quail": "Coturnix coturnix",
@@ -4678,8 +5107,15 @@
     "tconstruct:sky_slime": "Gelatinosus caelestis",
     "tconstruct:terracube": "Gelatinosus terrosus",
     "terramity:blue_fairy": "Pixia versicolor",
+    "terramity:cave_gnome": "Gnomus cavernarum",
+    "terramity:dungeon_effigy": "Simulacrum carceris",
+    "terramity:dungeon_sentry": "Simulacrum vigil",
+    "terramity:gob": "Gnomus tyrannus",
     "terramity:green_fairy": "Pixia versicolor",
     "terramity:pink_fairy": "Pixia versicolor",
+    "terramity:royal_gnome": "Gnomus regalis",
+    "terramity:stygian_soul": "Phantasma stygium",
+    "terramity:trial_guardian": "Golemus custos",
     "the_sift:blub": "Bulla turrita",
     "the_sift:dark_sniffer": "Olfactorius antiquus",
     "the_sift:echo_golem": "Simulacrum resonans",
@@ -4910,8 +5346,7 @@
     "wildernature:squirrel": "Sciurus vulgaris",
     "wildernature:swift_fox": "Vulpes velox",
     "wildernature:termite": "Macrotermes bellicosus",
-    "wildernature:turkey": "Meleagris gallopavo",
-    "exile_legends:winter_giant": "Brumagigas glacialis"
+    "wildernature:turkey": "Meleagris gallopavo"
   },
   "items": {
     "aether:aechor_petal": "Aechoria venenata",

@@ -30,7 +30,9 @@ name = "annal-exile"
 version = "0.0.1"
 dependencies = [
  "annal-det",
+ "annal-model",
  "annal-sim",
+ "annal-std-building",
  "annal-store",
  "annald",
  "exile-sim-rules",
@@ -259,6 +261,15 @@ name = "annal-store"
 version = "0.0.1"
 dependencies = [
  "annal-det",
+]
+
+[[package]]
+name = "annal-view"
+version = "0.0.1"
+dependencies = [
+ "annal-det",
+ "annal-model",
+ "annal-store",
 ]
 
 [[package]]

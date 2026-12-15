@@ -550,6 +550,37 @@ def saw_line(p: Pattern, bed_keys: str, power_keys: str, stock_tile: str) -> Loo
     return k
 
 
+def machine_shop(p: Pattern) -> Look:
+    """The machine shop (#2337): a bar rack, a lathe and two parts bins in a row on a frame, the chuck turning."""
+    k = Look(p, "mill")
+    cubes(k, "FP", "iron_hatch", up="iron_strap_grid")
+    cubes(k, "E", "riveted_copper_panel", up="copper_corner")
+    for c in p.cells("B"):   # the rack: a bench with two cradles for bar
+        k.body.px(c, 0, 0, 0, 16, 9, 16, {"side": "oak_frame_with_iron_strap", "up": "iron_strap_grid"})
+        k.body.px(c, 2, 9, 3, 4, 13, 13, "banded_hoop")
+        k.body.px(c, 12, 9, 3, 14, 13, 13, "banded_hoop")
+    for c in p.cells("T"):   # the bins: open boxes
+        k.body.px(c, 0, 0, 0, 16, 2, 16, "oak_floor")
+        k.body.px(c, 0, 2, 0, 16, 11, 2, "painted_plank")
+        k.body.px(c, 0, 2, 14, 16, 11, 16, "painted_plank")
+        k.body.px(c, 0, 2, 2, 2, 11, 14, "painted_plank")
+        k.body.px(c, 14, 2, 2, 16, 11, 14, "painted_plank")
+    sx, sy, sz = p.ctrl
+    k.body.px(p.ctrl, 0, 0, 0, 16, 8, 16, {"side": "iron_hatch", "up": "iron_strap_grid"})   # the lathe bed
+    k.body.px(p.ctrl, 0, 8, 4, 5, 16, 12, "riveted_copper_panel")   # the headstock
+    k.body.px(p.ctrl, 13, 8, 6, 16, 13, 10, "iron_hatch")   # the tailstock
+    k.body.px(p.ctrl, 8, 8, 2, 11, 10, 14, "brass_fitting")   # the tool carriage
+    chuck = k.signature("chuck", (sx + 0.375, sy + 0.75, sz + 0.5), "x", "spin")
+    chuck.px(p.ctrl, 5, 9, 5, 7, 15, 11, "gear_window")
+    chuck.px(p.ctrl, 5.5, 11, 3.5, 6.5, 13, 12.5, "brass_fitting")
+    bar = k.dressing("stock", when=["working"])   # the bar in the chuck, under the tool
+    bar.px(p.ctrl, 7, 11, 7, 13, 13, 9, "iron_strap_grid")
+    rack = p.cells("B")[-1]
+    bar.px(rack, 1, 13, 5, 15, 15, 8, "iron_strap_grid")   # and bars waiting on the rack
+    bar.px(rack, 1, 13, 9, 15, 15, 12, "iron_strap_grid")
+    return k
+
+
 def biogas_digester(p: Pattern) -> Look:
     k = Look(p, "mill")
     for c in p.cells("CV"):
@@ -1009,6 +1040,7 @@ MACHINES = {
     "grain_silo_": (grain_silo, None), "fish_weir": (fish_weir, None), "milking_parlour": (milking_parlour, None),
     "abattoir": (abattoir, None), "stoneworks_yard": (lambda p: saw_line(p, "B", "", "iron_hatch"), None),
     "lumber_factory": (lambda p: saw_line(p, "D", "E", "oak_frame_with_iron_strap"), None),
+    "machine_shop": (machine_shop, None),
     "biogas_digester": (biogas_digester, None), "field_gantry_": (field_gantry, None), "reclaimer": (reclaimer, None),
     "evaporation_tower_": (evaporation_tower, None), "latex_works": (latex_works, None), "teleporter_pad": (teleporter_pad, None),
     "power_loom": (power_loom, None), "great_cauldron": (great_cauldron, None), "observatory": (observatory, None),

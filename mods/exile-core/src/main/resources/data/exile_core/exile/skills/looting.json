@@ -47,10 +47,26 @@
       "name": "Scavenger",
       "nodes": [
         {
+          "id": "turn_out_pockets",
+          "name": "Turn Out Pockets",
+          "text": "a body shows what it carries before you search it",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a body."
+        },
+        {
+          "id": "boot_check",
+          "name": "Boot Check",
+          "text": "look in a body's boots for what a search would miss",
+          "level": 10,
+          "needs": "",
+          "how": "Crouch and search a body."
+        },
+        {
           "id": "quick_hands",
           "name": "Quick Hands",
           "text": "a search takes half the time",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Crouch and hold right-click with an empty hand on a fallen body; the search takes half the time."
         },

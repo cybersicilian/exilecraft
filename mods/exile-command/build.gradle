@@ -73,6 +73,16 @@ neoForge {
     }
 }
 
+// The GameTest server keeps its world between runs, and Command saves towns, their builds, the plan book and the damage
+// ledger with it. The plan book takes no plan past its cap and drops none, and every raise test that failed left its
+// plans in it (1524 of 2048 by rerun pass 5 of 2026-12-14): a few runs on, no test could plan a block. As Frontier's
+// (#1022) and Legends': a world of its own, wiped before each run; the wipe waits for the GameTest slot
+// (game-slot.init.gradle takes it in an onlyIf, ahead of this doFirst, #1750).
+neoForge.runs.gameTestServer.programArguments.addAll '--world', 'gametestworld'
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete file('run/gametestworld') }
+}
+
 // The runs read packData's processed resources, so they are copied before any run starts.
 tasks.matching { it.name.startsWith('run') || it.name.startsWith('prepare') }.configureEach {
     dependsOn tasks.named('processPackDataResources')

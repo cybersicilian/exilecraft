@@ -8,11 +8,9 @@
   "feature": "exile_ores:deposit_redstone",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
+      "type": "exile_wilderness:ore_plan",
+      "ore": "redstone",
       "chance": 12
-    },
-    {
-      "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:heightmap",

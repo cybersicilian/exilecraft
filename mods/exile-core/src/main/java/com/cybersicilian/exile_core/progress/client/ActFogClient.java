@@ -13,11 +13,11 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Act staging's fog (#774, {@link ActStaging}): in the overworld, in open air, the terrain and sky fog close in at
- * the act's share of the full view, so the view widens act by act. The full view is the render distance, or Distant
- * Horizons' LOD distance when DH draws farther (Ian, 2026-12-10, #3153): then the act fog is DH's own far fog drawn
- * nearer ({@link ActFogDh}), and vanilla terrain is fogged only if the act's edge falls inside it. Only ever nearer
- * than vanilla's, so water, lava, blindness and other mods' thicker fog win.
+ * Act staging's fog (#774, {@link ActStaging}): in the overworld, in open air, the far fog closes in at the act's
+ * share of Distant Horizons' LOD distance, so the far view widens act by act: it is DH's own far fog drawn nearer
+ * ({@link ActFogDh}, Ian, 2026-12-10, #3153). It never closes in on loaded terrain (Ian, 2026-12-14): the edge is
+ * held at the render distance or beyond, so without DH, or with DH no farther than the render distance, there is no
+ * act fog at all. Only ever nearer than vanilla's, so water, lava, blindness and other mods' thicker fog win.
  *
  * <p>Any fog nearer than the render distance, ours or another mod's (the cloud deck's 18 blocks, dense fog), is read
  * after every other listener has set it ({@link #seen}), and DH follows it: its far fog is drawn in to the same edge,
@@ -33,6 +33,8 @@ public final class ActFogClient {
     /** Same for Minecraft's own fog under DH. */
     private static Boolean vanillaFogForced;
     /** The terrain fog's far edge as every listener left it last frame, in blocks; infinite when none was set. */
+    private static float start;
+    private static boolean cylinder;
     private static float seen = Float.POSITIVE_INFINITY;
 
     public static void init() {
@@ -51,11 +53,16 @@ public final class ActFogClient {
     /** DH's LOD distance in blocks while it draws, else 0. */
     private static int lodBlocks() { return dh ? ActFogDh.lodBlocks() : 0; }
 
-    /** The act fog's far edge in blocks, or a negative number while it isn't in. */
+    /**
+     * The act fog's far edge in blocks, or a negative number while it isn't in. Never nearer than the render
+     * distance (Ian, 2026-12-14: "the fog is way too intense"): loaded terrain always shows to vanilla's own fog, and
+     * the act only trims how far Distant Horizons' far terrain reaches.
+     */
     private static double edge(Minecraft mc) {
         double fraction = fraction(mc);
         if (fraction >= 1.0) return -1.0;
-        return fraction * Math.max(mc.gameRenderer.getRenderDistance(), lodBlocks());
+        float view = mc.gameRenderer.getRenderDistance();
+        return Math.max(view, fraction * Math.max(view, lodBlocks()));
     }
 
     /** A fog nearer than the render distance, in blocks, or a negative number while there is none. */
@@ -73,6 +80,8 @@ public final class ActFogClient {
         if (lod <= 0) return 1.0F;
         double edge = edge(mc), near = near(mc);
         if (near >= 0 && (edge < 0 || near < edge)) edge = near;
+        float cover = DhCoverage.edge();
+        if (cover < lod && (edge < 0 || cover < edge)) edge = Math.max(mc.gameRenderer.getRenderDistance(),cover);
         if (edge < 0) return 1.0F;
         return (float) Math.min(1.0, edge / lod);
     }
@@ -84,7 +93,9 @@ public final class ActFogClient {
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         boolean near = mc.level != null && near(mc) >= 0;
-        boolean force = near || fraction(mc) < 1.0;
+        int lod = lodBlocks();
+        DhCoverage.tick(mc,lod);
+        boolean force = near || fraction(mc) < 1.0 || DhCoverage.edge()<lod;
         if ((dhFogForced == null || dhFogForced != force) && ActFogDh.forceFog(force)) dhFogForced = force;
         if ((vanillaFogForced == null || vanillaFogForced != near) && ActFogDh.forceVanillaFog(near)) vanillaFogForced = near;
     }
@@ -92,8 +103,14 @@ public final class ActFogClient {
     /** Reads the terrain fog after every listener, cancelled or not, has had its say. */
     private static void onFogSet(ViewportEvent.RenderFog e) {
         if (e.getMode() != FogRenderer.FogMode.FOG_TERRAIN) return;
+        start = e.getNearPlaneDistance();
+        cylinder = e.getFogShape()==com.mojang.blaze3d.shaders.FogShape.CYLINDER;
         seen = e.getType() == FogType.NONE ? e.getFarPlaneDistance() : Float.POSITIVE_INFINITY;
     }
+
+    static boolean hasNearFog() { return near(Minecraft.getInstance()) >= 0; }
+    static float nearStart() { return start; }
+    static boolean cylindrical() { return cylinder; }
 
     private static void onFog(ViewportEvent.RenderFog e) {
         Minecraft mc = Minecraft.getInstance();

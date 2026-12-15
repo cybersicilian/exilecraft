@@ -26,7 +26,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The locks this client knows (#1449, item 2): what each door or container it has looked at is to this player, as the
  * server told it ({@link LockNet}). The door or container under the crosshair is asked about, and asked again every
- * ten seconds while looked at. A use on a lock known to keep this player out is refused here, so the door doesn't
+ * ten seconds while looked at; so is every door, gate and container within {@value #NEAR} blocks, at most one per tick
+ * (Ian, 2026-12-13: a locked building showed nothing until its door was under the crosshair), so a street's padlocks
+ * show as the player walks up it. A use on a lock known to keep this player out is refused here, so the door doesn't
  * swing open for a tick before the server shuts it; the server is still asked and still decides. Kept per level,
  * forgotten past {@value #FORGET} blocks; {@link PadlockRenderer} draws them.
  */
@@ -37,6 +39,9 @@ public final class LockSightClient {
     static final double FORGET = 48;
     /** The most locks kept at once. */
     static final int MAX = 128;
+    /** How far round the player lockable blocks are asked about without being looked at, and how far up and down. */
+    static final int NEAR = 14, NEAR_UP = 5;
+    private static final java.util.ArrayDeque<BlockPos> NEARBY = new java.util.ArrayDeque<>();
 
     /** A lock as last told ({@code sight} null: none there), and when it was told and last asked (-1: never). */
     record Entry(@Nullable LockSight sight, long told, long asked) {}
@@ -44,6 +49,7 @@ public final class LockSightClient {
     static final Map<Long, Entry> KNOWN = new HashMap<>();
     @Nullable
     private static Level seenIn;
+    private static long lastTick = Long.MIN_VALUE;
 
     private LockSightClient() {}
 
@@ -72,26 +78,59 @@ public final class LockSightClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) {
             KNOWN.clear();
+            NEARBY.clear();
             seenIn = null;
             return;
         }
         sameLevel(mc.level);
         long now = mc.level.getGameTime();
-        if (now % 2 == 0 && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
-            look(mc.level, hit.getBlockPos(), now);
-        }
+        if (now==lastTick) return;
+        lastTick=now;
+        if (now % 20 == 1) scan(mc.level, mc.player.blockPosition());
+        boolean asked = mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
+                && look(mc.level, hit.getBlockPos(), now);
+        while (!asked && !NEARBY.isEmpty()) asked=look(mc.level, NEARBY.poll(), now);
         if (now % 100 == 0 || KNOWN.size() > MAX) prune(mc.level, mc.player.position());
     }
 
     /** Asks about the lockable block under the crosshair unless what is known of it is fresh, or an ask is waiting. */
-    private static void look(Level level, BlockPos at, long now) {
-        if (!Locks.lockable(level, at)) return;
+    private static boolean look(Level level, BlockPos at, long now) {
+        if (!Locks.lockable(level, at)) return false;
         BlockPos k = Locks.key(level, at);
         Entry e = KNOWN.get(k.asLong());
-        if (e != null && e.told() >= 0 && now - e.told() < REFRESH) return;
-        if (e != null && e.asked() >= 0 && now - e.asked() < RETRY) return;
+        if (e != null && e.told() >= 0 && now - e.told() < REFRESH) return false;
+        if (e != null && e.asked() >= 0 && now - e.asked() < RETRY) return false;
         KNOWN.put(k.asLong(), new Entry(e == null ? null : e.sight(), e == null ? -1 : e.told(), now));
         PacketDistributor.sendToServer(new LockNet.Ask(k));
+        return true;
+    }
+
+    /** Queues the lockable blocks near the player whose lock is unknown or stale, each door once (its key block). */
+    private static void scan(Level level, BlockPos centre) {
+        long now = level.getGameTime();
+        NEARBY.clear();
+        var candidates = new java.util.ArrayList<BlockPos>();
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int dx = -NEAR; dx <= NEAR; dx++) {
+            for (int dz = -NEAR; dz <= NEAR; dz++) {
+                if (dx * dx + dz * dz > NEAR * NEAR) continue;
+                for (int dy = -NEAR_UP; dy <= NEAR_UP; dy++) {
+                    at.set(centre.getX() + dx, centre.getY() + dy, centre.getZ() + dz);
+                    if (!Locks.lockable(level, at)) continue;
+                    BlockPos k = Locks.key(level, at);
+                    if (!k.equals(at)) continue;
+                    Entry e = KNOWN.get(k.asLong());
+                    if (e == null || e.told() < 0 || now - e.told() >= REFRESH) candidates.add(k.immutable());
+                }
+            }
+        }
+        candidates.sort(Comparator.<BlockPos>comparingInt(p -> {
+            var block=level.getBlockState(p).getBlock();
+            if (block instanceof net.minecraft.world.level.block.DoorBlock) return 0;
+            if (block instanceof net.minecraft.world.level.block.FenceGateBlock) return 1;
+            return 2;
+        }).thenComparingDouble(centre::distSqr));
+        NEARBY.addAll(candidates);
     }
 
     /** Refuses a use on a lock known to keep this player out: with a pick in hand it still swings, to start the pick. */
@@ -126,6 +165,7 @@ public final class LockSightClient {
     private static void sameLevel(Level level) {
         if (seenIn != level) {
             KNOWN.clear();
+            NEARBY.clear();
             seenIn = level;
         }
     }

@@ -5,16 +5,18 @@ Dungeons and Taverns' Ancient City overhaul and the Sift both ship
 `data/minecraft/structure/ancient_city/city_center/city_center_{1,2,3}.nbt`. Load order picks one, so a world can have
 centres with no `the_sift:sonorous_deepslate` console and no way into the Sift. This writes the pack's own three
 centres into the top datapack: Dungeons and Taverns' centre, with the Sift's console blocks set where the Sift's own
-centre has them, measured from the reinforced deepslate frame both centres are built round.
+centre has them, measured from the reinforced deepslate frame both centres are built round. Where the overhaul's
+cell under a console is open or not a whole block (a candle, a stair), the Sift's own block under it comes too, so no
+console stands on a candle or in the air.
 
     python3 tools/worldgen/sift_city_centres.py            # write the three centres from the pack's jars
-    python3 tools/worldgen/sift_city_centres.py --check    # the shipped centres: whole frame, nine consoles each;
+    python3 tools/worldgen/sift_city_centres.py --check    # the shipped centres: whole frame, eight consoles each;
                                                            # and, when the jars are at hand, byte for byte what
                                                            # this would write
 
 The jars are looked for in `pack-run/client/mods` (what `pack/tools/boot-test.sh` installs); `--sift` and `--dnt`
 name them otherwise. It refuses to write a centre when the two frames differ in shape, when a console would land
-outside the centre, or when a centre does not end with exactly nine consoles. No third-party packages.
+outside the centre, or when a centre does not end with exactly eight consoles. No third-party packages.
 """
 import argparse
 import glob
@@ -32,7 +34,12 @@ CENTRES = ("city_center_1", "city_center_2", "city_center_3")
 INNER = "data/minecraft/structure/ancient_city/city_center/{}.nbt"
 FRAME = "minecraft:reinforced_deepslate"
 CONSOLE = "the_sift:sonorous_deepslate"
-CONSOLES = 9
+# The Sift's songs are eight notes (the int[8] sequences in mielon.thesift.portal.SonorousConsoles, 2.0.6), and each of
+# its own three centres has eight consoles, one a note. (#3202 first said nine; the jars say eight.)
+CONSOLES = 8
+# A block that does not seat a console: open, or less than a whole block. The Sift's block under the console goes there.
+UNSEATED = ("minecraft:air", "minecraft:cave_air")
+UNSEATED_SUFFIXES = ("candle", "_stairs", "_slab", "_wall", "_carpet")
 
 END, BYTE, SHORT, INT, LONG, FLOAT, DOUBLE, BYTES, STRING, LIST, COMPOUND, INTS, LONGS = range(13)
 _NUMBER = {BYTE: ">b", SHORT: ">h", INT: ">i", LONG: ">q", FLOAT: ">f", DOUBLE: ">d"}
@@ -176,9 +183,29 @@ def _state_index(root, state):
     return len(palettes[0]) - 1
 
 
+def _set(base, at, cell, block, sift_palette):
+    """Sets the cell of the base to the Sift's block (its state and block entity), in place."""
+    new = {"pos": (LIST, (INT, list(cell))), "state": (INT, _state_index(base, sift_palette[block["state"][1]]))}
+    if "nbt" in block:
+        new["nbt"] = block["nbt"]
+    if cell in at:
+        at[cell].clear()
+        at[cell].update(new)
+    else:
+        base["blocks"][1][1].append(new)
+        at[cell] = new
+
+
+def _unseated(base, at, cell):
+    if cell not in at:
+        return True
+    name = _name(_palettes(base)[0][at[cell]["state"][1]])
+    return name in UNSEATED or name.endswith(UNSEATED_SUFFIXES)
+
+
 def merge(base, sift, what="the centre"):
-    """Sets the Sift centre's consoles into the base centre (in place), by their place against the frame. Returns the
-    cells set."""
+    """Sets the Sift centre's consoles into the base centre (in place), by their place against the frame, each seated
+    on the Sift's block under it where the base has nothing whole there. Returns the console cells set."""
     base_low, base_shape = _frame(base, what + " (Dungeons and Taverns)")
     sift_low, sift_shape = _frame(sift, what + " (the Sift)")
     if base_shape != sift_shape:
@@ -190,27 +217,22 @@ def merge(base, sift, what="the centre"):
     # the base's own consoles (a rerun on a merged centre, or an overhaul that learns of the Sift) are counted, not doubled
     size = base["size"][1][1]
     sift_palette = _palettes(sift)[0]
-    blocks = base["blocks"][1][1]
-    at = {_pos(b): b for b in blocks}
+    sift_at = {_pos(b): b for b in sift["blocks"][1][1]}
+    at = {_pos(b): b for b in base["blocks"][1][1]}
+    framed = base_shape_at(base_low, base_shape)
     placed = []
     for pos, block in consoles:
         cell = tuple(pos[i] - sift_low[i] + base_low[i] for i in range(3))
         if any(cell[i] < 0 or cell[i] >= size[i] for i in range(3)):
             raise Refused("%s: a console would land at %s, outside the centre (size %s)" % (what, cell, tuple(size)))
-        if cell in base_shape_at(base_low, base_shape):
+        if cell in framed:
             raise Refused("%s: a console would replace a frame block at %s" % (what, cell))
-        state = _state_index(base, sift_palette[block["state"][1]])
-        new = {"pos": (LIST, (INT, list(cell))), "state": (INT, state)}
-        if "nbt" in block:
-            new["nbt"] = block["nbt"]
-        if cell in at:
-            old = at[cell]
-            old.clear()
-            old.update(new)
-        else:
-            blocks.append(new)
-            at[cell] = new
+        _set(base, at, cell, block, sift_palette)
         placed.append(cell)
+        under, seat = (cell[0], cell[1] - 1, cell[2]), sift_at.get((pos[0], pos[1] - 1, pos[2]))
+        if (seat is not None and under[1] >= 0 and under not in framed and _unseated(base, at, under)
+                and _name(sift_palette[seat["state"][1]]) not in (CONSOLE, FRAME) + UNSEATED):
+            _set(base, at, under, seat, sift_palette)
     have = len(_named(base, CONSOLE))
     if have != CONSOLES:
         raise Refused("%s: the merged centre has %d consoles, not %d" % (what, have, CONSOLES))
@@ -224,7 +246,7 @@ def base_shape_at(low, shape):
 
 
 def problems(root, what):
-    """What is wrong with a shipped centre: [] when it has a frame and nine consoles."""
+    """What is wrong with a shipped centre: [] when it has a frame and eight consoles."""
     out = []
     try:
         _frame(root, what)

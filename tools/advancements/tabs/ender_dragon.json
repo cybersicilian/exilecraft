@@ -394,24 +394,6 @@
         }
       ]
     },
-    "deep_drill": {
-      "pillar": "make",
-      "after": [
-        "nether_star"
-      ],
-      "required": false,
-      "icon": "oritech:deep_drill_block",
-      "title": "Ore from the bedrock",
-      "description": "Place a Deep Drill on a spot where the bedrock bleeds ore. It never comes up empty.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "oritech:deep_drill_block",
-          "say": "Place a deep drill"
-        }
-      ]
-    },
     "battery": {
       "pillar": "power",
       "after": [
@@ -486,7 +468,7 @@
       "parent": "dragon_falls",
       "frame": "challenge",
       "required": false,
-      "icon": "minecraft:crossbow",
+      "icon": "minecraft:white_banner",
       "title": "The Starfall Muster",
       "description": "With the Seal broken, the Hollowed return under the Starborn banner with siege casters and heavy beasts. Hold the town until the night breaks.",
       "criteria": [
@@ -701,7 +683,7 @@
       "icon": "minecraft:nether_star",
       "title": "The Nether Star",
       "frame": "task",
-      "description": "Core step 1 of 24. Any one way does it: The Star (The Ender Dragon).",
+      "description": "Core step 1 of 23. Any one way does it: The Star (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -719,7 +701,7 @@
       "icon": "minecraft:beacon",
       "title": "A beacon",
       "frame": "task",
-      "description": "Core step 2 of 24. Any one way does it: A Light Upward (The Ender Dragon).",
+      "description": "Core step 2 of 23. Any one way does it: A Light Upward (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -735,7 +717,7 @@
       "icon": "exile_tinkers:starsteel_ingot",
       "title": "Starsteel",
       "frame": "task",
-      "description": "Core step 3 of 24. Any one way does it: Starsteel (Smithing).",
+      "description": "Core step 3 of 23. Any one way does it: Starsteel (Smithing).",
       "criteria": [
         {
           "kind": "advancement",
@@ -751,7 +733,7 @@
       "icon": "mysticalagriculture:infusion_altar",
       "title": "Ore from a seed",
       "frame": "task",
-      "description": "Core step 4 of 24. Any one way does it: Ore from a seed (The Ender Dragon).",
+      "description": "Core step 4 of 23. Any one way does it: Ore from a seed (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -767,7 +749,7 @@
       "icon": "exile_core:geiger_counter",
       "title": "Clicks: a Geiger counter",
       "frame": "task",
-      "description": "Core step 5 of 24. Any one way does it: Clicks (The Ender Dragon).",
+      "description": "Core step 5 of 23. Any one way does it: Clicks (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -785,7 +767,7 @@
       "icon": "chemlib:lead_ingot",
       "title": "Lined with lead",
       "frame": "task",
-      "description": "Core step 6 of 24. Any one way does it: Lined with lead (The Ender Dragon).",
+      "description": "Core step 6 of 23. Any one way does it: Lined with lead (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -801,7 +783,7 @@
       "icon": "ae2:certus_quartz_crystal",
       "title": "The ME network",
       "frame": "task",
-      "description": "Core step 7 of 24. Any one way does it: The Network (The Ender Dragon).",
+      "description": "Core step 7 of 23. Any one way does it: The Network (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -820,7 +802,7 @@
       "icon": "ae2:storage_bus",
       "title": "Every store, one index",
       "frame": "task",
-      "description": "Core step 8 of 24. Any one way does it: Every store, one index (The Ender Dragon).",
+      "description": "Core step 8 of 23. Any one way does it: Every store, one index (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -836,7 +818,7 @@
       "icon": "megacells:bulk_item_cell",
       "title": "A bulk cell",
       "frame": "task",
-      "description": "Core step 9 of 24. Any one way does it: One thing, without end (The Ender Dragon).",
+      "description": "Core step 9 of 23. Any one way does it: One thing, without end (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -852,7 +834,7 @@
       "icon": "ae2:molecular_assembler",
       "title": "Made to order",
       "frame": "challenge",
-      "description": "Core step 10 of 24. Any one way does it: Made to order (The Ender Dragon).",
+      "description": "Core step 10 of 23. Any one way does it: Made to order (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -868,7 +850,7 @@
       "icon": "merequester:requester",
       "title": "Kept in stock",
       "frame": "task",
-      "description": "Core step 11 of 24. Any one way does it: Kept in stock (The Ender Dragon).",
+      "description": "Core step 11 of 23. Any one way does it: Kept in stock (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -884,7 +866,7 @@
       "icon": "schematicenergistics:cannon_interface",
       "title": "Printed from the network",
       "frame": "task",
-      "description": "Core step 12 of 24. Any one way does it: Printed from the network (The Ender Dragon).",
+      "description": "Core step 12 of 23. Any one way does it: Printed from the network (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -900,7 +882,7 @@
       "icon": "oritech:raw_uranium",
       "title": "Uranium",
       "frame": "task",
-      "description": "Core step 13 of 24. Any one way does it: Hot rock (Mining).",
+      "description": "Core step 13 of 23. Any one way does it: Hot rock (Mining).",
       "criteria": [
         {
           "kind": "advancement",
@@ -916,7 +898,7 @@
       "icon": "oritech:reactor_controller",
       "title": "Fission",
       "frame": "task",
-      "description": "Core step 14 of 24. Any one way does it: Fission (The Ender Dragon).",
+      "description": "Core step 14 of 23. Any one way does it: Fission (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -926,29 +908,13 @@
       ],
       "parent": "route_uranium"
     },
-    "route_drill": {
-      "pillar": "make",
-      "required": true,
-      "icon": "oritech:deep_drill_block",
-      "title": "Ore from the bedrock",
-      "frame": "task",
-      "description": "Core step 15 of 24. Any one way does it: Ore from the bedrock (The Ender Dragon).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/deep_drill",
-          "say": "Any way: Ore from the bedrock"
-        }
-      ],
-      "parent": "route_reactor"
-    },
     "route_cell": {
       "pillar": "power",
       "required": true,
       "icon": "oritech:advanced_battery",
       "title": "Power to carry",
       "frame": "task",
-      "description": "Core step 16 of 24. Any one way does it: Power to carry (The Ender Dragon).",
+      "description": "Core step 15 of 23. Any one way does it: Power to carry (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -964,7 +930,7 @@
       "icon": "aeronautics:levitite",
       "title": "An airship",
       "frame": "task",
-      "description": "Core step 17 of 24. Any one way does it: Airship (The Ender Dragon).",
+      "description": "Core step 16 of 23. Any one way does it: Airship (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -980,7 +946,7 @@
       "icon": "ars_nouveau:archmage_spell_book",
       "title": "Archmage's book",
       "frame": "task",
-      "description": "Core step 18 of 24. Any one way does it: The archmage book (Glyphcraft), The netherite tome (Spellcraft).",
+      "description": "Core step 17 of 23. Any one way does it: The archmage book (Glyphcraft), The netherite tome (Spellcraft).",
       "criteria": [
         {
           "kind": "advancement",
@@ -999,7 +965,7 @@
       "icon": "minecraft:ender_eye",
       "title": "Eyes in the frame",
       "frame": "task",
-      "description": "Core step 19 of 24. Any one way does it: Eyes in the Frame (The Ender Dragon).",
+      "description": "Core step 18 of 23. Any one way does it: Eyes in the Frame (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1015,7 +981,7 @@
       "icon": "minecraft:mossy_stone_bricks",
       "title": "The stronghold",
       "frame": "task",
-      "description": "Core step 20 of 24. Any one way does it: The stronghold (The Ender Dragon).",
+      "description": "Core step 19 of 23. Any one way does it: The stronghold (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1031,7 +997,7 @@
       "icon": "minecraft:end_portal_frame",
       "title": "Pass the Sealed Gate",
       "frame": "task",
-      "description": "Core step 21 of 24. Any one way does it: The Gate Unsealed (The Ender Dragon).",
+      "description": "Core step 20 of 23. Any one way does it: The Gate Unsealed (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1047,7 +1013,7 @@
       "icon": "minecraft:end_stone",
       "title": "The End",
       "frame": "task",
-      "description": "Core step 22 of 24. Any one way does it: The End (The Ender Dragon).",
+      "description": "Core step 21 of 23. Any one way does it: The End (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1063,7 +1029,7 @@
       "icon": "minecraft:dragon_egg",
       "title": "The Ender Dragon falls",
       "frame": "challenge",
-      "description": "Core step 23 of 24. Any one way does it: The Ender Dragon (The Ender Dragon).",
+      "description": "Core step 22 of 23. Any one way does it: The Ender Dragon (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1079,7 +1045,7 @@
       "icon": "minecraft:end_crystal",
       "title": "Repel the Eclipse",
       "frame": "challenge",
-      "description": "Core step 24 of 24. Any one way does it: The Eclipse (The Ender Dragon).",
+      "description": "Core step 23 of 23. Any one way does it: The Eclipse (The Ender Dragon).",
       "criteria": [
         {
           "kind": "advancement",

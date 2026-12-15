@@ -42,10 +42,26 @@
       "name": "Night Sky",
       "nodes": [
         {
+          "id": "name_a_star",
+          "name": "Name a Star",
+          "text": "name a star and find it again on any clear night",
+          "level": 5,
+          "needs": "",
+          "how": "Look at a star and use the name key."
+        },
+        {
+          "id": "constellation",
+          "name": "Constellation",
+          "text": "join stars in a line and your friends see it too",
+          "level": 10,
+          "needs": "",
+          "how": "Look from star to star while holding use."
+        },
+        {
           "id": "north_star",
           "name": "North Star",
           "text": "one star always points north",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: one star always points north."
         },

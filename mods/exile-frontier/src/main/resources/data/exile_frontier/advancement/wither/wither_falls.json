@@ -41,6 +41,15 @@
         "any": false
       }
     },
+    "after:exile_frontier:wither/tithe_court": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/tithe_court"
+        ],
+        "any": false
+      }
+    },
     "after:exile_frontier:wither/three_skulls": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -159,6 +168,9 @@
     ],
     [
       "after:exile_frontier:wither/otherside"
+    ],
+    [
+      "after:exile_frontier:wither/tithe_court"
     ],
     [
       "after:exile_frontier:wither/three_skulls"

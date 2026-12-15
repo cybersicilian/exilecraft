@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GPG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:tinted_glass"
+    },
+    "P": {
+      "item": "exile_frontier:prismium_ingot"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:tinted_lens",
+    "count": 1
+  }
+}

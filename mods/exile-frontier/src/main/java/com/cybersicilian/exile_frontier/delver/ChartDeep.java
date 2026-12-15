@@ -22,9 +22,9 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 /**
  * The Delver's verb ({@code exile_frontier:chart}, #1074): Chart, with the fee's coins after it. For the fee he draws
- * a map to the nearest Ancient City nobody has been charted to yet ({@code #exile_frontier:delver_maps}), as a
- * cartographer's explorer map is drawn, so each one leads somewhere new: more cities, more echo shards (the listening
- * shelf's, #1589). Once a day for each player ({@code per_day}).
+ * a map to the nearest deep city nobody has been charted to yet ({@code #exile_frontier:delver_maps}: the Hushed
+ * City, which rebuilds the Ancient City, #157, and vanilla's where it still generates), as a cartographer's explorer
+ * map is drawn, so each one leads somewhere new: more cities, more echo shards (the listening shelf's, #1589). Once a day for each player ({@code per_day}).
  */
 public final class ChartDeep implements Verb {
     public static final TagKey<Structure> CITIES =

@@ -48,6 +48,12 @@ public final class PlanGameTest {
             if (Roles.task(builder) == Task.BUILDING) building.set(true);
         });
         h.succeedWhen(() -> {
+            for (BlockPos p : wall) {
+                if (!h.getBlockState(p).is(Blocks.POLISHED_DIORITE)) {   // says why before the plain check below fails
+                    h.fail("Expected Polished Diorite at " + p.toShortString() + ", got " + h.getBlockState(p).getBlock() + ":"
+                            + RoleGameTest.doing(h, builder) + " the stores hold " + count(stores, Items.POLISHED_DIORITE) + " of 3");
+                }
+            }
             for (BlockPos p : wall) h.assertBlockPresent(Blocks.POLISHED_DIORITE, p);
             if (count(stores, Items.POLISHED_DIORITE) != 0) h.fail("every block should have come from the barrel");
             for (BlockPos p : wall) if (plans.at(h.absolutePos(p)).isPresent()) h.fail("a raised block should be struck off the plan");

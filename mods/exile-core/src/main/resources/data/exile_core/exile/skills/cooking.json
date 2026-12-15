@@ -59,10 +59,26 @@
       "name": "Hearth",
       "nodes": [
         {
+          "id": "laid_ready",
+          "name": "Laid Ready",
+          "text": "lay a recipe's ingredients out beside the pot and each goes in by itself, in order, as you stir",
+          "level": 5,
+          "needs": "a pot, and the ingredients set on the blocks beside it",
+          "how": "Set the ingredients down next to the pot, then stir."
+        },
+        {
+          "id": "render",
+          "name": "Render",
+          "text": "melt fat trimmings in a pan into dripping, which fries a dish with no oil",
+          "level": 10,
+          "needs": "fat trimmings and a pan",
+          "how": "Cook trimmings in a pan over a fire."
+        },
+        {
           "id": "butchery",
           "name": "Butchery",
           "text": "break a carcass into cuts, each its own ingredient",
-          "level": 5,
+          "level": 15,
           "needs": "a knife and a carcass",
           "how": "Break a carcass into cuts at a butcher's block."
         },
@@ -105,10 +121,26 @@
       "name": "Cellar",
       "nodes": [
         {
+          "id": "wax_seal",
+          "name": "Wax Seal",
+          "text": "seal a crock or jar with wax and what is in it stops ageing until someone breaks the seal",
+          "level": 5,
+          "needs": "wax and a filled crock or jar",
+          "how": "Use wax on a filled crock or jar."
+        },
+        {
+          "id": "salt_down",
+          "name": "Salt Down",
+          "text": "rub salt into raw meat by hand, with no rack, and it keeps for a few days more",
+          "level": 10,
+          "needs": "salt and raw meat",
+          "how": "Hold salt in one hand and raw meat in the other, crouch and use."
+        },
+        {
           "id": "curing_chamber",
           "name": "Curing Chamber",
           "text": "cured cuts and cheese wheels left on a larder age: a grade for each further 7 cool days, up to 2",
-          "level": 5,
+          "level": 15,
           "needs": "a larder",
           "how": "Hang cured cuts or cheese wheels on a larder in a cool room; each further 7 cool days adds a grade, up to 2 (a wheel counts from its first cool day)."
         },
@@ -151,10 +183,26 @@
       "name": "Feast",
       "nodes": [
         {
+          "id": "dinner_bell",
+          "name": "Dinner Bell",
+          "text": "ring a bell by a laid table and everyone in your group sees where the meal is",
+          "level": 5,
+          "needs": "a bell near a table with food on it",
+          "how": "Ring a bell within a few blocks of a table that has a dish on it."
+        },
+        {
+          "id": "stock_pot",
+          "name": "Stock Pot",
+          "text": "boil bones and scraps into stock, and a soup begun on stock starts with one ingredient already in",
+          "level": 10,
+          "needs": "bones or scraps and a pot of water",
+          "how": "Cook bones or scraps alone in a pot of water."
+        },
+        {
           "id": "trail_rations",
           "name": "Trail Rations",
           "text": "pack meals into rations that keep in any bag",
-          "level": 5,
+          "level": 15,
           "needs": "a kitchen and meals",
           "how": "Pack meals into rations at the kitchen so they keep in any bag."
         },

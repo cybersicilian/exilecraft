@@ -1,0 +1,10 @@
+{
+  "species": "monsterexpansion:ignathos",
+  "act": 3,
+  "biomes": "#monsterexpansion:ignathos_biomes",
+  "rings": [
+    "frontier",
+    "hardlands",
+    "outlands"
+  ]
+}

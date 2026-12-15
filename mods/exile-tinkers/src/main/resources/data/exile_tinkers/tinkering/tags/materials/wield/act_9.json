@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_tinkers:chiavellite",
+      "required": false
+    },
+    {
       "id": "exile_tinkers:sappers_jaw",
       "required": false
     },
@@ -17,7 +21,11 @@
       "required": false
     },
     {
-      "id": "exile_tinkers:chiavellite",
+      "id": "exile_tinkers:prometheum",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:iridium",
       "required": false
     }
   ]

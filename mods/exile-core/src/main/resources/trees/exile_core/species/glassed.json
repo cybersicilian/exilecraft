@@ -1,0 +1,17 @@
+{
+  "only_if_loaded": "exile_frontier",
+  "family": "exile_core:glassed",
+  "leaves_properties": "dynamictrees:bare",
+  "generate_seed": false,
+  "generate_sapling": false,
+  "lang_overrides": {
+    "species": "Glassed Tree",
+    "seed": "Glassed Tree Seed"
+  },
+  "tapering": 0.25,
+  "signal_energy": 14.0,
+  "up_probability": 2,
+  "lowest_branch_height": 3,
+  "does_rot": false,
+  "climate_tolerance": 1.0
+}

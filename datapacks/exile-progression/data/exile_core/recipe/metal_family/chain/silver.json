@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "n",
+    "#",
+    "n"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/silver"
+    },
+    "n": {
+      "tag": "c:nuggets/silver"
+    }
+  },
+  "result": {
+    "id": "exile_core:silver_chain",
+    "count": 1
+  }
+}

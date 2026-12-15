@@ -126,6 +126,10 @@ public final class CommonsRegistries {
     public static final DeferredItem<OutpostDeedItem> OUTPOST_DEED = ITEMS.register("outpost_deed",
             () -> new OutpostDeedItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    /** A forged paper, made out to one town and shown to its guard (#1501, law/Forgery). */
+    public static final DeferredItem<com.cybersicilian.exile_commons.law.Forgery.PaperItem> FORGED_PAPER = ITEMS.register("forged_paper",
+            () -> new com.cybersicilian.exile_commons.law.Forgery.PaperItem(new Item.Properties().stacksTo(1)));
+
     /** The road tamper: turns the ground it is used on into road of the material you carry, one tile a use (#1465). */
     public static final DeferredItem<com.cybersicilian.exile_commons.world.RoadTamperItem> ROAD_TAMPER = ITEMS.register("road_tamper",
             () -> new com.cybersicilian.exile_commons.world.RoadTamperItem(new Item.Properties().stacksTo(1).durability(250)));
@@ -181,7 +185,10 @@ public final class CommonsRegistries {
             event.accept(MARKET_BOARD_ITEM.get());
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(ROAD_TAMPER.get());
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ROAD_TAMPER.get());
+            event.accept(FORGED_PAPER.get());
+        }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(GARNET_BEAD.get());
             event.accept(TOPAZ_BEAD.get());

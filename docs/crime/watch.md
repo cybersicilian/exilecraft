@@ -132,6 +132,19 @@ to the court's dungeon under its seat town instead, when the realms give the tow
    Doing Time trains (`exile_commons:serve_time`, 4 XP + 3 an in-game hour served). If someone else is still serving
    in that cell, the door stays locked and you're set down outside it.
 10. If your heat is cleared some other way while you serve (a pardon), you go free the same way, without the XP.
+11. **The other prisoner** (`law/watch/Inmates`, rules in `InmateRules`; Ian, 2026-12-14: "spawn an NPC prisoner in
+    occupied cells"). While a player serves in a cell, online and inside it, the cell holds one more prisoner: a
+    townsperson of the keeping town's kind, on no town's books (the town's head count, beds, shops and day never see
+    them), keeping within two blocks of the cell's floor spot. Two players held together share the one.
+    - **Talk**: use them and they say one of four lines, the next each time. A cellmate with **Cellmate** who hasn't
+      had this sentence's rumour gets it then, in the prisoner's voice; unasked, it comes half a minute in.
+    - **Yard Rules** (Doing Time's Old Lag branch): when a player with the perk is struck while serving in the cell,
+      the prisoner goes for whoever struck them, with fists (2 damage). They let go once the foe is dead or more than
+      8 blocks from the cell, never open a door, and stay out of it when the striker is another player serving in
+      the same cell who has the perk too.
+    - **They go** when the cell empties: the sentence is served, cleared or broken, or the player logs out. They take
+      no harm (the town's, like a coach stop's carter). They are never kept: a prisoner that loads from disk (a
+      restart, a crash) is dropped as it loads, and one stands up again only while its cell is occupied.
 
 ## 5. Breaking out
 
@@ -178,8 +191,13 @@ Wired: Doing Time's `sentence_length` bonus, Model Prisoner (20), Tunnel (70), C
 the Payroll (70); No Hard Feelings, `coin_bribe_needs`, `chance_bribe_taken`; Intimidation's `chance_threat_works`,
 `standing_lost_threats`; Lying's `chance_lie_believed`, `mark_lie_fails`.
 
-Not yet: Shiv (45), Escape Artist (99), Cellmate, Yard Rules, File in a Cake, Connections, `dig_speed_improvised`;
-Bribery's IOU, Wave Through, Bought, Friends in High Places. Read the Room is moot: every chance is on its button.
+Also wired (#1501): Cellmate, Yard Rules, File in a Cake and Connections (`Jail`, `Inmates`); Bribery's IOU, Wave
+Through and Bought (`law/CrimePerks`).
+
+Also wired (#1501, 2026-12-15): Shiv (45: crouch-use the cell's bed, one blade a sentence) and Escape Artist (99: the
+lock gives at each dawn after the first night; walking out is still a breakout), both in `Jail`.
+
+Not yet: `dig_speed_improvised`; Bribery's Friends in High Places (no pardon petitions or court days). Read the Room is moot: every chance is on its button.
 
 ## Tests
 
@@ -187,6 +205,8 @@ Bribery's IOU, Wave Through, Bought, Friends in High Places. Read the Room is mo
   severity, the payroll, the countdown.
 - `CellRoomTest` (JUnit): a barred room with a bed is a cell; without bars, or too big, it's a bedroom; no bed, no cell.
 - `WatchGameTest` (GameTest): a guard stops a wanted player; paying the fine at the stop clears the heat; coming along
-  and serving the sentence clears it and opens the door.
+  and serving the sentence clears it and opens the door; a forged paper at the stop; an occupied cell holds one other
+  prisoner, who sides with a struck cellmate only with Yard Rules and is gone when the sentence is served.
+- `InmateRulesTest` (JUnit): when a cell has its prisoner, whom Yard Rules turns them on, how far they follow, their lines.
 - `DungeonGameTest` (GameTest, written, not run yet): a court's warrant, its dungeon served and broken out of
   ([realm.md](realm.md)).

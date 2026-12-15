@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/lead"
+    }
+  },
+  "result": {
+    "id": "exile_core:lead_trapdoor",
+    "count": 2
+  }
+}

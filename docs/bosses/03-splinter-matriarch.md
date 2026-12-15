@@ -193,12 +193,14 @@ Refined by Ian's cards (2026-12-03):
 - **Drops and reveal (#2050):** Splinter Core, Shardglass 5 to 7 (it fills `c:gems/shardglass`, so the Tinkers
   material works) and the Fang at 20%; the reveal scene `splinter_matriarch_reveal` on her arrive clip's 120 ticks.
   First-kill and repeat tables (2026-12-09, #2050): Shardglass 9 / 5 to 7, the Fang 1 / 20%, a chipped Apotheosis gem
-  (`splinter_matriarch_gems`) 1 / 50%, coins 12 silver / 8 to 10 silver, all keyed on `boss/splinter_matriarch`
+  (`splinter_matriarch_gems`) 1 / 50%, 12 topaz beads / 8 to 10 topaz beads, all keyed on `boss/splinter_matriarch`
   (`exile_frontier:first_kill`). Shardglass is now a Tinkers binding and plating material too (Act 2 plating: armour
   2 / 5 / 4 / 1.5, no toughness), its trait **Unbinding** (`exile_tinkers:unbinding`, data): double damage to
   `#exile_tinkers:tethers` (the Tolling Ring's bells, the Orrery's planets) and cobweb (`#exile_tinkers:silk`) cut at
   once. Her pegs and leashed mobs take the double too (2026-12-13, uncompiled: Frontier's `Tethers` asks Tinkers'
-  `Unbinding.on`; a hand-to-hand hit only). Still to do: the armour half (halving holds on the wearer), code.
+  `Unbinding.on`; a hand-to-hand hit only). The armour half (2026-12-13, uncompiled): an effect in
+  `#exile_tinkers:holds` (Slowness, Iron's Spells' Rooted and Slowed) laid on a wearer of an Unbinding piece lasts half
+  as long. Standing in cobweb is a block, not an effect, and is not halved.
 - **Pluck, restring and ridges (#2048, 2026-12-09, uncompiled):** `MatriarchStrands`. *Pluck* (on her web, both
   phases; tried before a volley 40% of the time): she hooks the standing strand whose shadow passes within 8 blocks of
   her target; for 30 ticks it glows from her end outward, glitter falls under it and lies along its shadow, and its
@@ -224,9 +226,22 @@ Refined by Ian's cards (2026-12-03):
   after her first Dropped, a strand snapped under her is caught by her second line (the standing strand nearest her)
   and she crawls onto it; a second snap within 40 ticks drops her. GameTests: `farDamageClinksOff`,
   `placedBlockSours`, `resetsWhenAlone`.
-- **Not yet:** phase three (Dissonant: the 60-tick scene and two new strands, harp run, reform burst, brood trail),
-  the straddle's split-leg pose on the model, and her spinning at rest; the peg's own model and the rest of Unbinding
-  (#2050). Until the hollows land (#3003) she is called by her egg or `/summon` and strings her web where she stands.
+- **Phase three (#2049, #3130, 2026-12-13, uncompiled):** `MatriarchDiscord`. In Dissonant and Hollow, at 25% of her
+  health and whole, she screams, the four anchor points of two new strands sparkle 40 ticks, the lines fire across the
+  widest gaps left in her web (`MatriarchWeb.gap`), and she holds still to the end of the 60-tick scene. She plays it
+  where she stands (on her web, a wall or the floor), not only at the knot. Then phase two goes on with: the *harp
+  run* (`MatriarchStrands.harp`, from her web, 400 ticks apart: every standing strand from hers round the web lights
+  40 ticks ahead with a note a step higher than the last and falls 12 ticks after the one before; the web plays
+  itself, so she fights on through it, and a strand snapped before its turn never falls); the *reform burst*
+  (`MatriarchSwarm.reformBurst`: a low ring of light under her through the 30-tick reform, then 16 shards flat at knee
+  height for 12 blocks, 4.3 each; a ridge stops them and a jump clears them); and the *brood trail* (two splinterlings
+  dropped a third and two thirds along each shatter-run, up to the brood's cap of six). GameTests
+  `phaseThreeInDissonant`, `noPhaseThreeInStandard`, `hollowStraddleCatchesHer`.
+- **Omen and stagger (#3130, 2026-12-13):** `playSummon` plays her arrival, so her omen shows her coming down her line.
+  A leg, fang, spinneret or spire snapped off, and her finisher broken, play `stagger` (0.9 s, event 85) unless a blow
+  of hers is winding. Her idle's loop closes with no seam.
+- **Not yet:** the straddle's split-leg pose on the model, and her spinning at rest; a redrawn body with more mass
+  (#3130's model note); her own finisher clips; the peg's own model and the rest of Unbinding (#2050). Until the hollows land (#3003) she is called by her egg or `/summon` and strings her web where she stands.
 
 ## Animations
 
@@ -236,7 +251,7 @@ tick.
 | Animation | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
 | idle | always | loop 80 | palps twitch, spires sway 2°, abdomen breathes |
-| crawl | limb swing | — | legs in two alternating sets of four |
+| walk | limb swing | loop 16 | her crawl: legs in two alternating sets of four |
 | arrive | event 70 | 120 | drops on silk, legs unfold, spinnerets fire six lines |
 | volley | event 71 | 20 + 10 | abdomen rears 30°, spires light, then a jolt per shot |
 | pluck | event 72 | 30 | a front leg hooks the strand and draws back, releases at 30 |
@@ -244,7 +259,8 @@ tick.
 | bite | vanilla 4 | 12 | fangs close |
 | dropped | event 74 | 80 | on her back, legs kicking, then rolls upright |
 | lay | event 75 | 20 | abdomen dips, a sac on a silk drop |
-| crack | synced `CRACKING` | 20 | crack glow fades in over the body |
+| burst | event 82 | 20 | her cracks crackle and glow, and she bursts on the last frame (a shatter-run's and the converge's tell) |
+| stagger | event 85 | 18 | struck hard (a limb snapped off, her finisher broken): she jolts back, legs splayed, and gathers herself |
 | shatter | event 76 | 120 | at the knot: legs splay, cracks spread, burst at 120 |
 | reform | event 77 | 30 | the shatter run backwards: thorax, head and abdomen fly in tumbling along the burst's lines and lock low on the ground (by tick 9); the legs grow out folded, unfold front pair first and push her up, feet kept on the ground (ticks 9 to 21); the spires grow from their roots, she settles once and flicks her fangs; at rest by tick 29 |
 | restring | event 78 | 40 | spinnerets aim at a wall point, line fires at 40 |
@@ -399,7 +415,7 @@ healer's limb wards have a job.
 | Shardglass, Tinkers binding and armor material. Trait **Unbinding**: a Shardglass binding deals double damage to anything that tethers or shields another creature (her pegs, the Tolling Ring's bells, the Orrery's planets, leashed mobs) and cuts cobweb and silk at once; Shardglass armor halves holds on you (webs, roots, pulls, slows) | 9 | 5 to 7 |
 | Trophy: the Splinter Fang, a Shardglass small-blade part with its own model | 1 | 20% |
 | A Dissonant gem (Apotheosis) | 1 | 50% |
-| Coins | 12 silver | 8 to 10 silver |
+| Beads | 12 topaz beads | 8 to 10 topaz beads |
 
 Her death sets `boss/splinter_matriarch`. On the first kill the cocoon hanging under the knot cracks and the
 Gemcutter climbs out (the roster's "found bound in the Dissonance"); the web falls and its ridges fade after 60 s.

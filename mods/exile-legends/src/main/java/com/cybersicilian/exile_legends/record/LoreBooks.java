@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_legends.record;
 
 import com.cybersicilian.exile.rules.story.facts.SiteAccount;
+import com.cybersicilian.exile.rules.urun.GroveTally;
+import com.cybersicilian.exile.rules.urun.Urun;
 import com.cybersicilian.exile_legends.chronicle.ChronicleText;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -37,11 +39,22 @@ public final class LoreBooks {
 
     private LoreBooks() {}
 
-    public record Book(String id, String kind, String title, String author, int act, String text, String home) {
+    /**
+     * @param tongue the tongue its pages are written in ("urun"), each page in the form lore pages hold
+     *               ({@code rukut|oak}); "" for our own words
+     */
+    public record Book(String id, String kind, String title, String author, int act, String text, String home,
+                       String tongue) {
+        /** A book in our own words. */
+        public Book(String id, String kind, String title, String author, int act, String text, String home) {
+            this(id, kind, title, author, act, text, home, "");
+        }
+
         /** The book as one JSON object, the format Exile Core's book item (#45) reads. */
         public String toJson() {
             return "{\"id\":" + q(id) + ",\"kind\":" + q(kind) + ",\"title\":" + q(title) + ",\"author\":" + q(author)
-                    + ",\"act\":" + act + ",\"text\":" + q(text) + (home == null ? "" : ",\"home\":" + q(home)) + "}";
+                    + ",\"act\":" + act + ",\"text\":" + q(text) + (home == null ? "" : ",\"home\":" + q(home))
+                    + (tongue.isEmpty() ? "" : ",\"tongue\":" + q(tongue)) + "}";
         }
     }
 
@@ -72,6 +85,61 @@ public final class LoreBooks {
             out.add(siteBook(n++, s, a));
         }
         return out;
+    }
+
+    /** The Grove's own Record book: its id is fixed, since the Grove is built holding it before the Record is written. */
+    public static final String GROVE_RECORD = "exile_legends:record/0_grove_record";
+    /** How many places the Grove's book tells of. */
+    static final int GROVE_SITES = 6;
+
+    /**
+     * The Grove of Einhar's per-world book (#2138): what those who passed on the road told the last woodward, each
+     * place in the ledger's own words (who raised it and when, how it fell, the Chronicle's last line there). Empty
+     * when the ledger holds no place with a fall or a Chronicle line, so a world with nothing to tell has no book.
+     * The Grove's canon stays as authored: Einhar keeps the round and cuts the cant.
+     */
+    public static java.util.Optional<Book> grove(FoundingRecord.Result record) {
+        List<SiteAccount> told = new ArrayList<>();
+        for (SiteAccount a : record.accounts().values()) {
+            if (a.fell().isPresent() || !a.lines().isEmpty()) told.add(a);
+        }
+        if (told.isEmpty()) return java.util.Optional.empty();
+        // Places that fell first, then by ledger id, so the same world always tells the same six.
+        told.sort(Comparator.<SiteAccount>comparingInt(a -> a.fell().isPresent() ? 0 : 1).thenComparingInt(SiteAccount::site));
+        List<String> paragraphs = new ArrayList<>();
+        paragraphs.add("I keep the round. Those who pass on the road tell me what they have seen, and I set it down here "
+                + "as it was told.");
+        for (SiteAccount a : told.subList(0, Math.min(GROVE_SITES, told.size()))) {
+            paragraphs.add(a.name() + ", " + raised(a, "the Order") + "." + fell(a));
+            if (!a.lines().isEmpty()) paragraphs.add(a.lines().get(a.lines().size() - 1));
+        }
+        paragraphs.add("No one has come down the road this year. I cut the cant anyway.");
+        return java.util.Optional.of(new Book(GROVE_RECORD, "journal", "The Grove Record", "Einhar", 0,
+                String.join("\n\n", paragraphs), null));
+    }
+
+    /** The Grove's tally in Urun: a fixed id, as {@link #GROVE_RECORD}'s, for the copy the Grove is built holding. */
+    public static final String GROVE_TALLY = "exile_legends:record/0_grove_tally";
+
+    /**
+     * The Grove of Einhar's per-world text in Urun (#3462): the names of the places told of on the road and what became
+     * of each, written from the ledger by {@link GroveTally} with the tongue file the game ships
+     * ({@code exile_core:exile/tongues/urun.json}, as text). A page a line, each in the form lore pages hold, so a
+     * reader sees the words they know. Empty when the ledger has nothing to tell or the tongue file cannot be read.
+     */
+    public static java.util.Optional<Book> groveTally(FoundingRecord.Result record, String tongueJson) {
+        if (tongueJson == null || tongueJson.isBlank()) return java.util.Optional.empty();
+        List<GroveTally.Line> lines;
+        try {
+            lines = GroveTally.lines(new ArrayList<>(record.accounts().values()), Urun.parse(tongueJson));
+        } catch (RuntimeException e) {   // a damaged tongue file: the Grove keeps its book in our words
+            return java.util.Optional.empty();
+        }
+        if (lines.isEmpty()) return java.util.Optional.empty();
+        List<String> pages = new ArrayList<>();
+        for (GroveTally.Line l : lines) pages.add(l.page());
+        return java.util.Optional.of(new Book(GROVE_TALLY, "journal", GroveTally.TITLE, "Einhar", 0,
+                String.join("\n\n", pages), null, "urun"));
     }
 
     /** Convenience overload kept for callers passing templates; templates are no longer needed for ledger-backed books. */

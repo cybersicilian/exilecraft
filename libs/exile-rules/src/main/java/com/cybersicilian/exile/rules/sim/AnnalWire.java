@@ -67,6 +67,12 @@ public final class AnnalWire implements SimWire {
         return read(send("towns", List.of(checkpoint, snapshot))).getFirst();
     }
 
+    /** One dimension's building round (#3353): its towns' report in; the book's checkpoint and, per town out of sight,
+     *  the steps laid for each work since it was last seen, out. */
+    public Map<String, Object> building(long checkpoint, String level, String report) {
+        return read(send("building", List.of(checkpoint, level, report))).getFirst();
+    }
+
     private final java.util.concurrent.atomic.AtomicBoolean closed = new java.util.concurrent.atomic.AtomicBoolean();
 
     public void close() {

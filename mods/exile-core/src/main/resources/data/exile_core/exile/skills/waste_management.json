@@ -42,10 +42,26 @@
       "name": "Sanitation",
       "nodes": [
         {
+          "id": "sort_the_bins",
+          "name": "Sort the Bins",
+          "text": "split a pile of garbage into what burns, what rots and what is metal",
+          "level": 5,
+          "needs": "a pile of garbage",
+          "how": "Use a pile of garbage on a table."
+        },
+        {
+          "id": "compost",
+          "name": "Compost",
+          "text": "bury scraps and they turn to soil",
+          "level": 10,
+          "needs": "scraps",
+          "how": "Use scraps on dirt."
+        },
+        {
           "id": "litter_pick",
           "name": "Litter Pick",
           "text": "walk over dropped garbage and it goes straight into your bag",
-          "level": 5,
+          "level": 15,
           "needs": "",
           "how": "Works by itself: walk over dropped garbage and it goes straight into your bag."
         },

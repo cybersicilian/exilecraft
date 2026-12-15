@@ -1,0 +1,11 @@
+{
+  "__comment": "The formed machine shop's stock: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/mill/iron_strap_grid", "t0": "exile_core:formed/mill/iron_strap_grid"},
+  "elements": [
+    {"from": [7.4, 9.8, 7.4], "to": [10.9999, 10.9999, 8.6], "faces": {"north": {"uv": [7.0, 3.0, 13.0, 5.0], "texture": "#t0"}, "south": {"uv": [7.0, 3.0, 13.0, 5.0], "texture": "#t0"}, "west": {"uv": [7.0, 3.0, 9.0, 5.0], "texture": "#t0"}, "east": {"uv": [7.0, 3.0, 9.0, 5.0], "texture": "#t0"}, "down": {"uv": [7.0, 7.0, 13.0, 9.0], "texture": "#t0"}, "up": {"uv": [7.0, 7.0, 13.0, 9.0], "texture": "#t0"}}},
+    {"from": [-5.7997, 10.9999, 6.2], "to": [2.6001, 12.1999, 8.0], "faces": {"north": {"uv": [1.0, 1.0, 15.0, 3.0], "texture": "#t0"}, "south": {"uv": [1.0, 1.0, 15.0, 3.0], "texture": "#t0"}, "west": {"uv": [5.0, 1.0, 8.0, 3.0], "texture": "#t0"}, "east": {"uv": [5.0, 1.0, 8.0, 3.0], "texture": "#t0"}, "down": {"uv": [1.0, 5.0, 15.0, 8.0], "texture": "#t0"}, "up": {"uv": [1.0, 5.0, 15.0, 8.0], "texture": "#t0"}}},
+    {"from": [-5.7997, 10.9999, 8.6], "to": [2.6001, 12.1999, 10.4], "faces": {"north": {"uv": [1.0, 1.0, 15.0, 3.0], "texture": "#t0"}, "south": {"uv": [1.0, 1.0, 15.0, 3.0], "texture": "#t0"}, "west": {"uv": [9.0, 1.0, 12.0, 3.0], "texture": "#t0"}, "east": {"uv": [9.0, 1.0, 12.0, 3.0], "texture": "#t0"}, "down": {"uv": [1.0, 9.0, 15.0, 12.0], "texture": "#t0"}, "up": {"uv": [1.0, 9.0, 15.0, 12.0], "texture": "#t0"}}}
+  ]
+}

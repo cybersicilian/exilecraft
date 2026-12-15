@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_sift"
+    }
+  ],
   "feature": "exile_wilderness:sift/overgrown_forest_diamond_vein",
   "placement": [
     {

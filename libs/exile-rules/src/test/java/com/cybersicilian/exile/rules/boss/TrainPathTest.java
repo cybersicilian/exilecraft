@@ -112,4 +112,19 @@ class TrainPathTest {
         assertEquals(2.0 - 1.5 * 11, path.car(11).z(), 1.0E-4, "the last stretch is carried on straight");
         assertEquals(0.0, path.bend(10), 1.0E-3);
     }
+
+    @Test
+    void joinedCarsLieAlongTheTailAndKeepThePath() {
+        TrainPath path = straight(20);
+        Point head = path.head(), last = path.car(19);
+        path.join(11);
+        assertEquals(31, path.cars());
+        assertEquals(30, path.couplings());
+        assertEquals(0.0, head.distance(path.head()), EPS, "the head stays where it was");
+        assertEquals(0.0, last.distance(path.car(19)), 1.0E-4, "the cars it had stay where they were");
+        assertEquals(1.5 * 11, path.car(30).distance(path.car(19)), 1.0E-3, "the new cars trail the old tail");
+        assertEquals(0.0, path.bend(25), 1.0E-3, "and lie straight behind it");
+        TrainPath rear = path.splitAfter(19);
+        assertEquals(11, rear.cars(), "a joined tail can be cut off again");
+    }
 }

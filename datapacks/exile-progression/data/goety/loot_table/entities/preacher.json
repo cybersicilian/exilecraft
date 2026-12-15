@@ -8,23 +8,7 @@
       ],
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 0,
-            "max": 100
-          },
-          "functions": [
-            {
-              "count": {
-                "max": 1.0,
-                "min": 0.0,
-                "type": "minecraft:uniform"
-              },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
-            }
-          ]
+          "type": "minecraft:empty"
         },
         {
           "functions": [

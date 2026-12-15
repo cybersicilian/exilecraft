@@ -3,6 +3,7 @@ package com.cybersicilian.exile_legends.heirloom;
 import com.cybersicilian.exile.rules.artifact.ArtifactForm;
 import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.world.LandSurvey;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.delve.DelveGoods;
 import com.cybersicilian.exile_legends.realm.RealmData;
@@ -108,12 +109,22 @@ public final class RegaliaVerbs {
         return ok;
     }
 
+    /**
+     * Who answers a regalia's bearer: the bearer, other players, the pack's townspeople, and tamed beasts. Commons
+     * turns every villager and village golem into a {@link TownspersonEntity} as it joins the world
+     * ({@code VillagerConversion}), so a rule that named only vanilla's villagers and golems reached nobody in a town
+     * (2026-12-14); those two stay named for a pack that keeps them.
+     */
+    private static boolean follows(LivingEntity e, ServerPlayer bearer) {
+        return e == bearer || e instanceof Player || e instanceof TownspersonEntity || e instanceof AbstractVillager
+                || e instanceof IronGolem || (e instanceof TamableAnimal t && t.isTame());
+    }
+
     /** Crown ({@code command}): nearby vassals/allies gain Resistance + Speed and rally; foes briefly stagger. */
     private static boolean command(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(16.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
-            if (e == player || e instanceof Player || e instanceof AbstractVillager || e instanceof IronGolem
-                    || (e instanceof TamableAnimal t && t.isTame())) {
+            if (follows(e, player)) {
                 e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0));
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0));
                 if (e instanceof Mob mob && e != player) {
@@ -133,8 +144,7 @@ public final class RegaliaVerbs {
         AABB area = player.getBoundingBox().inflate(6.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
             if (e instanceof Enemy) continue;
-            if (e == player || e instanceof Player || e instanceof AbstractVillager || e instanceof IronGolem
-                    || (e instanceof TamableAnimal t && t.isTame())) {
+            if (follows(e, player)) {
                 List<MobEffectInstance> harmful = new ArrayList<>();
                 for (MobEffectInstance inst : e.getActiveEffects()) {
                     if (!inst.getEffect().value().isBeneficial()) harmful.add(inst);
@@ -174,8 +184,7 @@ public final class RegaliaVerbs {
         AABB area = player.getBoundingBox().inflate(16.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
             if (e instanceof Enemy) continue;
-            if (e == player || e instanceof Player || e instanceof AbstractVillager || e instanceof IronGolem
-                    || (e instanceof TamableAnimal t && t.isTame())) {
+            if (follows(e, player)) {
                 e.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
                 e.removeEffect(MobEffects.WEAKNESS);
                 e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 300, 0));
@@ -226,8 +235,7 @@ public final class RegaliaVerbs {
         AABB area = player.getBoundingBox().inflate(32.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
             if (e instanceof Enemy) continue;
-            if (e == player || e instanceof Player || e instanceof AbstractVillager || e instanceof IronGolem
-                    || (e instanceof TamableAnimal t && t.isTame())) {
+            if (follows(e, player)) {
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 240, 1));
                 e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0));
                 if (e instanceof Mob mob && e != player) {

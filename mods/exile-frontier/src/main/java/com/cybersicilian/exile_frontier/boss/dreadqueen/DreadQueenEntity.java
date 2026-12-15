@@ -3,17 +3,19 @@ package com.cybersicilian.exile_frontier.boss.dreadqueen;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossArena;
 import com.cybersicilian.exile_frontier.boss.BossImpact;
+import com.cybersicilian.exile_frontier.boss.FightBlocks;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.dreadqueen.DreadQueenRig.Act;
+import com.cybersicilian.exile_frontier.boss.fx.BossSound;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -30,11 +32,13 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -56,19 +60,32 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * {@link #DISSONANT}. Her attacks are {@link DreadQueenAttacks}; her rig {@link DreadQueenRig}; her finisher, Knighted
  * ({@link DreadQueenFinisher}), lets go when any rider is unseated.
  *
- * <p>Slice 1 (#2537): the boss call or a spawn egg seats her where it is used, and her four riders come out at a walk.
- * Command's thralls, paired riders and the Call the Banners pickup, the Review, Dissonant's four colours, the Hall of
- * Standards and the Seal of the Seneschal are the next slice (#3113).
+ * <p>Her standards are her {@link DreadCourts} (who rides under which colour, a struck standard's cloth, taking the
+ * colours, Call the Banners, the Levy's pairs, Dissonant's called colour, Hollow's fifth rider); her set piece is the
+ * {@link DreadReview}. She is called by the Seal of the Seneschal pressed into the seat of the empty throne in the
+ * Hall of Standards ({@link SealOfTheSeneschalItem}, {@link HallOfStandards}); the boss call or a spawn egg seats her
+ * where it is used. She never leaves the hall: carried off the dais, or past her leash once she walks, she is back on
+ * it at once and heals 1% a second for {@link #LEASH_HEAL} ticks. A block a player sets in the hall while she fights
+ * ({@link DreadPlaced}) crumbles after {@link #CRUMBLE} ticks, or {@link #CRUMBLE_TRACK} in the riders' track, where it
+ * is the lever that throws a horse; a player on a tower of them draws the Crown Bolt until it falls. A hall left empty
+ * {@link #RESET} ticks resets: riders stabled, blocks crumbled, the empty throne and the seal back on the dais.
  */
 public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/dread_queen";
     static final float LEVY = 0.65F, LAST_STAND = 0.30F, DISSONANT = 0.10F;
     static final float COMMANDING = 0.2F, STAGGER_HIT = 1.5F;
-    static final int STAGGER = 40, RIDERS = 4;
+    static final int STAGGER = 40;
     /** The track the riders walk round her dais: its radius about the hall's centre. */
     static final double TRACK = 14.0;
     static final double LEASH = 24.0, SEAL = 28.0, PRESENT = 34.0;
     static final int RESET = 300;
+    /** Ticks a block set in the hall lasts, and one set in the riders' track; how far the track reaches either side. */
+    static final int CRUMBLE = 400, CRUMBLE_TRACK = 600;
+    static final double TRACK_HALF = 3.0;
+    /** A tower is a set block this far over the floor; ticks she heals at 1% a second once she is set back on the dais. */
+    static final int TOWER = 3, LEASH_HEAL = 100;
+    /** Eight players: pairs and a second lane from the first phase. */
+    static final int FULL_COURT = 8;
     private static final float TURN = 4.0F;
     private static final double APPROACH = 5.0;
     private static final EntityDataAccessor<Boolean> STANDING = SynchedEntityData.defineId(DreadQueenEntity.class,
@@ -85,8 +102,17 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     private final BossArena arena = new BossArena(LEASH);
     private final DreadQueenAttacks attacks = new DreadQueenAttacks(this);
     private final DreadThralls thralls = new DreadThralls(this);
-    /** Her riders, this load's (they are not saved: she calls them out again when she loads). */
-    private final List<DreadRiderEntity> riders = new ArrayList<>();
+    /** Her courts and their riders, this load's (riders are not saved: she calls them out again when she loads). */
+    private final DreadCourts courts = new DreadCourts(this);
+    private final DreadReview review = new DreadReview(this);
+    /** The blocks players set in her hall while she fights, each with the time it crumbles. */
+    private final FightBlocks.Laid placed = new FightBlocks.Laid(this::crumble);
+    /** The seat her seal was pressed into and the empty throne's blocks she took the place of; null from a call or an egg. */
+    private @Nullable BlockPos seat;
+    private @Nullable FightBlocks throne;
+    /** Where she sits: the dais, the place she is set back on. */
+    private @Nullable Vec3 home;
+    private int leashHeal;
     private int empty;
     private int staggered;
 
@@ -141,18 +167,73 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
 
     /** True while any of her standards flies: a rider is in the saddle. */
     boolean commanding() {
-        for (DreadRiderEntity r : riders) {
-            if (r.isAlive() && r.mounted()) return true;
-        }
-        return false;
+        return courts.commanding();
     }
 
-    List<DreadRiderEntity> mounted() {
-        List<DreadRiderEntity> out = new ArrayList<>();
-        for (DreadRiderEntity r : riders) {
-            if (r.isAlive() && r.mounted() && !r.charging()) out.add(r);
+    DreadCourts courts() {
+        return courts;
+    }
+
+    DreadReview review() {
+        return review;
+    }
+
+    /** Two riders to a standard: from the Levy on unless one player fights alone, and from the start for eight. */
+    boolean pairs() {
+        int players = players(PRESENT).size();
+        return players >= FULL_COURT || (phase() >= 2 && players > 1);
+    }
+
+    /** The Charge's lanes: two from the Levy on, and from the start for eight. */
+    int lanes() {
+        return phase() >= 2 || players(PRESENT).size() >= FULL_COURT ? 2 : 1;
+    }
+
+    // ---- the blocks players set in her hall ----
+
+    /** Whether {@code pos} is in her hall: within sight of its centre, seen from above. */
+    boolean holds(BlockPos pos) {
+        Vec3 c = centre();
+        return Mth.square(pos.getX() + 0.5 - c.x) + Mth.square(pos.getZ() + 0.5 - c.z) <= PRESENT * PRESENT;
+    }
+
+    /** A player set a block at {@code pos}: it crumbles on its time, later in the track, where it stops a horse. */
+    void placed(BlockPos pos) {
+        Vec3 c = centre();
+        double r = Math.sqrt(Mth.square(pos.getX() + 0.5 - c.x) + Mth.square(pos.getZ() + 0.5 - c.z));
+        boolean track = Math.abs(r - TRACK) <= TRACK_HALF;
+        placed.lay(pos, level().getGameTime() + (track ? CRUMBLE_TRACK : CRUMBLE));
+    }
+
+    /** A player broke a block again: it is no longer the fight's to crumble. */
+    void unplaced(BlockPos pos) {
+        placed.forget(pos);
+    }
+
+    /** Whether the block at {@code pos} was set by a player during the fight: the lever in a horse's way. */
+    boolean laid(BlockPos pos) {
+        return placed.has(pos);
+    }
+
+    private void crumble(ServerLevel level, BlockPos pos, boolean early) {
+        if (level.getBlockState(pos).isAir()) return;
+        level.destroyBlock(pos, false);
+        level.sendParticles(DreadQueenRig.fx(DreadQueenRig.P_DUST), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                8, 0.3, 0.3, 0.3, 0.02);
+    }
+
+    /** A player standing on a tower: a block set during the fight, {@link #TOWER} or more over the floor. Null for none. */
+    @Nullable Player towered() {
+        double floor = centre().y;
+        for (Player p : players(PRESENT)) {
+            if (p.getY() >= floor + TOWER && placed.has(p.getOnPos())) return p;
         }
-        return out;
+        return null;
+    }
+
+    /** The Crown Bolt's answer to a tower: the block under {@code p} crumbles now. */
+    void topple(Player p) {
+        if (level() instanceof ServerLevel level && p.isAlive()) placed.undo(level, p.getOnPos());
     }
 
     void face(Vec3 at) {
@@ -206,16 +287,44 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
         arena.setCentre(centre);
     }
 
-    /**
-     * A rider is down ({@link DreadRiderEntity#unseat}): she staggers, takes ×{@link #STAGGER_HIT} for it, and whoever
-     * she holds on her sword is dropped.
-     */
+    /** The seal that called her and the empty throne she sits in the place of ({@link SealOfTheSeneschalItem#call}). */
+    void sealedAt(BlockPos seat, FightBlocks throne) {
+        this.seat = seat;
+        this.throne = throne;
+    }
+
+    /** A rider is out of the saddle ({@link DreadRiderEntity#unseat}): whoever she holds on her sword is dropped. */
     void unseated(DreadRiderEntity rider) {
         finisher().free();
+    }
+
+    /**
+     * A standard is struck ({@link DreadCourts#unseated}: its last seat is empty and its cloth is on the ground): she
+     * staggers and takes ×{@link #STAGGER_HIT} for it.
+     */
+    void standardStruck() {
         if (!(level() instanceof ServerLevel level)) return;
         stagger();
         level.sendParticles(DreadQueenRig.fx(DreadQueenRig.P_ASH), getX(), getY() + 4.0, getZ(), 16, 0.5, 0.4, 0.5, 0.03);
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.WITCH_HURT, SoundSource.HOSTILE, 2.5F, 0.5F);
+    }
+
+    /** The Review's reckoning: helpless on the dais {@code ticks}, at ×{@link #STAGGER_HIT}, Commanding or not. */
+    void helpless(int ticks) {
+        dropBlows();
+        staggered = ticks;
+        act(Act.STAGGER);
+        reel(ticks);
+    }
+
+    /** True while she reels from a struck standard or the Review's reckoning. */
+    boolean staggered() {
+        return staggered > 0;
+    }
+
+    /** Ticks of that reeling left. */
+    int staggerTicks() {
+        return staggered;
     }
 
     /** She reels back {@link #STAGGER} ticks (the stagger clip) and takes ×{@link #STAGGER_HIT} through it. */
@@ -231,7 +340,8 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (level().isClientSide) return super.hurt(source, amount);
-        if (DreadThralls.ours(source.getEntity())) return false; // her thralls' blows count for nothing
+        // her thralls' blows, and her knights' on foot, count for nothing
+        if (DreadThralls.ours(source.getEntity()) || DreadCourts.ours(source.getEntity())) return false;
         if (commanding() && staggered <= 0) amount *= COMMANDING;
         if (staggered > 0) amount *= STAGGER_HIT;
         return super.hurt(source, amount);
@@ -243,11 +353,15 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level) || revealing()) return;
-        if (riders.isEmpty()) callRiders(level);
-        riders.removeIf(r -> r.isRemoved());
+        if (home == null) home = position();
+        if (!courts.called()) courts.levy(level, pairs()); // the four stable doors open
+        courts.tick(level);
+        review.tick(level);
+        placed.tick(level);
         if (staggered > 0) staggered--;
         attacks.tickHazards(level);
         if (resetIfEmpty(level)) return;
+        leash();
         if (!standing()) {
             getNavigation().stop();
             setDeltaMovement(0.0, getDeltaMovement().y, 0.0);
@@ -255,23 +369,32 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
         if (busy()) return;
         phases(level);
         if (busy()) return;
-        if (standing() && arena.pullHome(this)) return;
+        if (review.due()) {
+            review.begin(level);
+            return;
+        }
         LivingEntity target = getTarget();
         if (target != null && target.isAlive()) approach(target);
         attacks.tick(level);
     }
 
-    /** The four stable doors open: her riders come out at a walk, a quarter of the track apart. */
-    private void callRiders(ServerLevel level) {
+    /**
+     * She never leaves the hall: seated, she is set back on the dais the moment she is moved off it; walking, the moment
+     * she is past her leash. Either way she heals 1% a second for {@link #LEASH_HEAL} ticks after.
+     */
+    private void leash() {
+        if (home == null) return;
         Vec3 c = centre();
-        for (int i = 0; i < RIDERS; i++) {
-            double a = Math.PI * 2.0 * i / RIDERS;
-            DreadRiderEntity rider = new DreadRiderEntity(FrontierRegistries.DREAD_RIDER.get(), level);
-            rider.serve(this, c, a);
-            rider.moveTo(c.x + Math.cos(a) * TRACK, c.y, c.z + Math.sin(a) * TRACK, 0.0F, 0.0F);
-            level.addFreshEntity(rider);
-            riders.add(rider);
+        boolean out = standing()
+                ? Mth.square(getX() - c.x) + Mth.square(getZ() - c.z) > LEASH * LEASH
+                : distanceToSqr(home) > 2.25;
+        if (out) {
+            teleportTo(home.x, home.y, home.z);
+            getNavigation().stop();
+            setDeltaMovement(Vec3.ZERO);
+            leashHeal = LEASH_HEAL;
         }
+        if (leashHeal > 0 && leashHeal-- % 20 == 0) heal(getMaxHealth() * 0.01F);
     }
 
     private void approach(LivingEntity target) {
@@ -301,12 +424,18 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level)) return;
         BossImpact.shake(level, position(), 24.0, 0.4F, 16);
         switch (to) {
-            case 2 -> {
+            case 2 -> { // the Levy: the crown cracks off and every court is called out afresh, two to a standard
                 parts().shatter(DreadQueenRig.CROWN, false);
                 level.sendParticles(DreadQueenRig.fx(DreadQueenRig.P_ASH), getX(), getY() + 4.0, getZ(), 30, 0.4, 0.3, 0.4, 0.05);
+                BossSound.play(this, "entity.dread_queen.command", 4.0F, 0.8F);
+                courts.levy(level, pairs());
             }
             case 3 -> descend(level);
-            default -> reel(30);
+            default -> { // Dissonant's Four Courts: four colours fly again for the horn to call
+                reel(30);
+                BossSound.play(this, "entity.dread_queen.horn", 4.0F, 0.6F);
+                courts.levy(level, pairs());
+            }
         }
     }
 
@@ -325,10 +454,16 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     private boolean resetIfEmpty(ServerLevel level) {
         empty = players(PRESENT).isEmpty() ? empty + 1 : 0;
         if (empty < RESET) return false;
-        riders.forEach(DreadRiderEntity::discard);
-        riders.clear();
+        courts.clear(level); // the riders stable and the standards re-hang
+        review.stop();
+        placed.undoAll(level);
         attacks.reset();
         thralls.clear(level);
+        if (seat != null) { // the empty throne stands again and the seal is back on its seat
+            if (throne != null) throne.restore(level);
+            level.addFreshEntity(new ItemEntity(level, seat.getX() + 0.5, seat.getY() + 1.2, seat.getZ() + 0.5,
+                    new ItemStack(FrontierRegistries.SEAL_OF_THE_SENESCHAL.get()), 0.0, 0.0, 0.0));
+        }
         discard();
         return true;
     }
@@ -350,9 +485,7 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void onReveal(int ticks) {
         act(Act.RISE);
-        if (level() instanceof ServerLevel level) {
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.DEEPSLATE_BREAK, SoundSource.HOSTILE, 3.0F, 0.4F);
-        }
+        BossSound.play(this, "entity.dread_queen.rise", 3.0F, 1.0F);
         if (ticks < DreadQueenRig.RISE_TICKS) windup(DreadQueenRig.RISE_TICKS, null, () -> {});
     }
 
@@ -365,8 +498,11 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        riders.forEach(DreadRiderEntity::fall);
+        review.stop();
+        BossSound.play(this, "entity.dread_queen.death", 3.0F, 1.0F);
         if (level() instanceof ServerLevel server) {
+            courts.fall(server);
+            placed.undoAll(server);
             thralls.clear(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
@@ -395,6 +531,18 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
         super.addAdditionalSaveData(tag);
         arena.save(tag);
         tag.putBoolean("QueenStanding", standing());
+        tag.putBoolean("QueenReviewed", review.done());
+        tag.putBoolean("QueenHollowUsed", courts.hollowUsed());
+        placed.save(tag, "QueenPlaced");
+        if (home != null) {
+            tag.putDouble("QueenHomeX", home.x);
+            tag.putDouble("QueenHomeY", home.y);
+            tag.putDouble("QueenHomeZ", home.z);
+        }
+        if (seat != null) {
+            tag.putLong("QueenSeat", seat.asLong());
+            if (throne != null) tag.put("QueenThrone", throne.save());
+        }
     }
 
     @Override
@@ -402,6 +550,23 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         entityData.set(STANDING, tag.getBoolean("QueenStanding"));
+        review.setDone(tag.getBoolean("QueenReviewed"));
+        courts.setHollowUsed(tag.getBoolean("QueenHollowUsed"));
+        placed.load(tag, "QueenPlaced");
+        if (tag.contains("QueenHomeX")) {
+            home = new Vec3(tag.getDouble("QueenHomeX"), tag.getDouble("QueenHomeY"), tag.getDouble("QueenHomeZ"));
+        }
+        if (tag.contains("QueenSeat")) {
+            seat = BlockPos.of(tag.getLong("QueenSeat"));
+            throne = new FightBlocks(HallOfStandards.throne(seat));
+            throne.load(tag.getCompound("QueenThrone"), BuiltInRegistries.BLOCK.asLookup());
+        }
+    }
+
+    /** Knighted's clips have standing twins ({@code finisher_*_standing}, cut from {@code knight_standing}). */
+    @Override
+    protected @Nullable String finisherClip(@Nullable String clip) {
+        return clip != null && standing() ? clip + "_standing" : clip;
     }
 
     @Override

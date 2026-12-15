@@ -46,6 +46,10 @@
       "required": false
     },
     {
+      "id": "exile_core:rooty_dry_healthy_sculk",
+      "required": false
+    },
+    {
       "id": "exile_core:rooty_earth_earth_slime_grass",
       "required": false
     },
@@ -106,6 +110,10 @@
       "required": false
     },
     {
+      "id": "exile_core:rooty_healthy_sculk",
+      "required": false
+    },
+    {
       "id": "exile_core:rooty_ichor_earth_slime_grass",
       "required": false
     },
@@ -130,6 +138,22 @@
       "required": false
     },
     {
+      "id": "exile_core:rooty_sift_bright_coral_growth",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_sift_coral_growth",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_sift_coral_soil",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_siftslate_growth",
+      "required": false
+    },
+    {
       "id": "exile_core:rooty_sky_earth_slime_grass",
       "required": false
     },
@@ -151,6 +175,14 @@
     },
     {
       "id": "exile_core:rooty_sky_vanilla_slime_grass",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_sour_soil",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_sour_turf",
       "required": false
     }
   ]

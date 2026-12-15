@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in until the store has a sprite of its own (#2375): the resonance cell's.",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/resonance_cell"
+  }
+}

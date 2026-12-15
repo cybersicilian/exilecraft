@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.landform;
 
 import com.cybersicilian.exile_wilderness.world.drainage.Drainage;
+import com.cybersicilian.exile_wilderness.world.site.StructureCover;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,6 +18,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
  * A microbiome's landform (#503): a cone, bowl, shaft, boulder stack, fallen log or vent field, or one of bare rock
@@ -27,6 +29,9 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 public class LandformFeature extends Feature<LandformConfig> {
     /** Farthest a write may reach from the chunk centre (the 3x3 chunk limit, one block spare). */
     private static final int REACH = 23;
+    /** How far under and over its ground a landform looks for a structure in its way (mines and vaults deeper are not). */
+    private static final int STRUCTURE_BELOW = 8;
+    private static final int STRUCTURE_ABOVE = 32;
 
     public LandformFeature() {
         super(LandformConfig.CODEC);
@@ -44,6 +49,9 @@ public class LandformFeature extends Feature<LandformConfig> {
             return took;
         }
         Site s = new Site(ctx.level(), ctx.random(), ctx.config(), o);
+        if (inStructure(s)) {
+            return false; // a pillar or a cone in a market's square or across its approach (#3446)
+        }
         if (standsOnLand(s.c) && (Drainage.nearWater(s.level.getLevel(), s.x, s.z, foot(s))
                 || s.c.shape() == LandformConfig.Shape.BOULDERS && !footed(s))) {
             return false;
@@ -81,6 +89,16 @@ public class LandformFeature extends Feature<LandformConfig> {
         }
         s.c.site().ifPresent(kind -> LandformSite.record(s.level, kind, s.x, s.y0, s.z, s.r));
         return true;
+    }
+
+    /**
+     * Whether a structure stands where the landform would draw, from a little under its ground to well over it: the
+     * landforms come after the structures, so one drawn there would stand in a street or cut through a wall.
+     */
+    private static boolean inStructure(Site s) {
+        int reach = s.span + 1;
+        return StructureCover.covers(s.level, new BoundingBox(s.x - reach, s.y0 - STRUCTURE_BELOW, s.z - reach,
+                s.x + reach, s.y0 + STRUCTURE_ABOVE, s.z + reach));
     }
 
     /**

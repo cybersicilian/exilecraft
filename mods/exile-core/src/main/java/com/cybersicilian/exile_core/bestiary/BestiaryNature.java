@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_core.bestiary;
 
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
+import com.cybersicilian.exile.rules.bestiary.DietScan;
 import com.cybersicilian.exile.rules.bestiary.Ecology;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.fossils.LegacyFoods;
 import com.cybersicilian.exile_core.mixin.nature.AvoidGoalAccess;
 import com.cybersicilian.exile_core.mixin.nature.TargetGoalAccess;
 import com.cybersicilian.exile_core.mixin.nature.TargetingAccess;
@@ -37,7 +39,9 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /**
  * The traits ({@link BodyTrait}) and the {@link Ecology} of every creature with a Bestiary page, read off one body of
- * each once the server has started: a few bodies a tick, never put in the world and dropped when all are read. What a
+ * each once the server has started: a few bodies a tick, never put in the world and dropped when all are read. A
+ * creature's diet is read in pieces that stop when the tick's share of time is spent ({@link DietScan}), so no one
+ * creature can hold a tick, whatever its mod's {@code isFood} costs (#3489). What a
  * creature hunts and flees is what its goals choose among those bodies, plus its page's {@code prey} and {@code flees}
  * for creatures that choose some other way; how many keep together is how many spawn together. Read again when data reloads.
  */
@@ -45,7 +49,9 @@ public final class BestiaryNature {
     private static final int EACH_TICK = 6;
     /**
      * How long a tick's share of the reading may run. A creature's diet tests every item (about 56,000), so six a tick
-     * cost the server whole ticks after every start (14% of its samples in the 4 Dec profile, "can't keep up").
+     * cost the server whole ticks after every start (14% of its samples in the 4 Dec profile, "can't keep up"). The
+     * time is looked at between creatures and every {@link DietScan#BATCH} items within one: a single Fossils Legacy
+     * animal took seconds, and together they held one tick for 37.7 s on 13 Dec (#3489).
      */
     private static final long TICK_BUDGET_NS = 4_000_000L;
     private static Map<String, List<String>> traits = Map.of();
@@ -96,14 +102,29 @@ public final class BestiaryNature {
         private final Map<String, List<String>> traitsOf = new HashMap<>(), foodsOf = new HashMap<>();
         private final Map<String, Set<String>> hunts = new HashMap<>(), flees = new HashMap<>();
         private List<ItemStack> items;
+        /** Which items a Fossils Legacy animal is asked about; made with the reading, so made again when data reloads. */
+        private final LegacyFoods legacy;
+        /** The diet being read, and whose it is; null between creatures. */
+        private DietScan<ItemStack> diet;
+        private String dietOf;
 
-        Reading(MinecraftServer server) { level = server.overworld(); }
+        Reading(MinecraftServer server) {
+            level = server.overworld();
+            legacy = new LegacyFoods(server.registryAccess());
+        }
 
         /** Takes the next few creatures; false once everything is read. */
         boolean step() {
             long until = System.nanoTime() + TICK_BUDGET_NS;
-            for (int i = 0; i < EACH_TICK && toMake.hasNext() && (i == 0 || System.nanoTime() < until); i++) make(toMake.next());
-            if (toMake.hasNext()) return true;
+            // A diet left over from the last tick is taken up first; a tick that makes nothing new still reads on.
+            boolean worked = diet != null;
+            for (int made = 0; ; made++) {
+                if (diet != null && !eat(until)) return true;
+                if (!toMake.hasNext()) break;
+                if (made == EACH_TICK || worked && System.nanoTime() >= until) return true;
+                make(toMake.next());
+                worked = true;
+            }
             if (toRead == null) toRead = bodies.entrySet().iterator();
             for (int i = 0; i < EACH_TICK && toRead.hasNext(); i++) {
                 Map.Entry<String, LivingEntity> e = toRead.next();
@@ -119,7 +140,24 @@ public final class BestiaryNature {
             ecology = Ecology.web(hunts, flees, WorldRange.groups());
             ExileCore.LOGGER.info("Bestiary: read {} creatures; {} have traits, {} hunt or flee another", bodies.size(), traits.size(),
                     ecology.values().stream().filter(e -> !e.hunts().isEmpty() || !e.flees().isEmpty()).count());
+            if (legacy.narrowed() > 0) {
+                ExileCore.LOGGER.info("Bestiary: {} Fossils Legacy animals were asked about its {} feeder foods only", legacy.narrowed(), legacy.size());
+            }
             return false;
+        }
+
+        /** Reads on in the diet at hand until {@code until}; true once it is all read (or can't be), false when time ran out. */
+        private boolean eat(long until) {
+            try {
+                if (!diet.run(System::nanoTime, until)) return false;
+                List<String> eats = Diet.names(diet.liked());
+                if (!eats.isEmpty()) foodsOf.put(dietOf, eats);
+            } catch (RuntimeException | LinkageError x) {
+                ExileCore.LOGGER.warn("Bestiary: {} can't be read: {}", dietOf, x.toString());
+            }
+            diet = null;
+            dietOf = null;
+            return true;
         }
 
         private void make(ResourceLocation id) {
@@ -129,8 +167,11 @@ public final class BestiaryNature {
                     List<String> found = BodyTrait.of(body);
                     if (!found.isEmpty()) traitsOf.put(id.toString(), found);
                     if (items == null) items = Diet.everyItem();
-                    List<String> eats = Diet.of(body, items);
-                    if (!eats.isEmpty()) foodsOf.put(id.toString(), eats);
+                    DietScan<ItemStack> scan = Diet.scan(body, items, legacy.mayEat(body));
+                    if (!scan.idle()) {
+                        diet = scan;
+                        dietOf = id.toString();
+                    }
                 }
             } catch (RuntimeException | LinkageError x) {
                 ExileCore.LOGGER.warn("Bestiary: {} can't be read: {}", id, x.toString());

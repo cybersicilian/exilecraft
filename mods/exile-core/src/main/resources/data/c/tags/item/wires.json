@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:wires/tin",
+      "required": false
+    },
+    {
+      "id": "#c:wires/zinc",
+      "required": false
+    },
+    {
+      "id": "#c:wires/lead",
+      "required": false
+    },
+    {
+      "id": "#c:wires/silver",
+      "required": false
+    },
+    {
+      "id": "#c:wires/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:wires/brass",
+      "required": false
+    },
+    {
+      "id": "#c:wires/cast_iron",
+      "required": false
+    }
+  ]
+}

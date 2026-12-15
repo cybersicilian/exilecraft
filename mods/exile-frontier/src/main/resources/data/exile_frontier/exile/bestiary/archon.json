@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:archon",
+  "kind": "boss",
+  "act": 10,
+  "level": 1000,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.exile_frontier.archon",
+  "behaviour": "exile_core.bestiary.exile_frontier.archon.behaviour"
+}

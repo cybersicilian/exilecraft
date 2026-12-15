@@ -2,6 +2,7 @@
   "parent": "exile_core:block/pack_chest_item",
   "textures": {
     "side": "exile_core:block/crate/sorting_side",
-    "top": "exile_core:block/crate/sorting_top"
+    "top": "exile_core:block/crate/sorting_top",
+    "boards": "exile_core:block/store/sorting_boards"
   }
 }

@@ -8,6 +8,8 @@
     "StriderWaterMixin",
     "FallowAcidRainMixin",
     "CopperAcidRainMixin",
+    "BrushFindMixin",
+    "PieceChestFindMixin",
     "ShoringFallMixin",
     "SoftFeetMixin", "HotSwapMixin",
     "ChickenLayMixin",
@@ -80,6 +82,7 @@
     "character.LightStepMixin",
     "character.ThickSkinMixin",
     "GrappleReachMixin",
+    "MotherRemainsHurtMixin",
     "MerchantPurseMixin",
     "QuickMovePurseMixin",
     "MerchantCounterMixin",
@@ -151,6 +154,7 @@
     "world.BaseHeightCacheMixin",
     "world.ParallelStepsMixin",
     "world.StructureRewriteMixin",
+    "world.TemplateAccess", "world.PaletteAccess",
     "world.TemplateIdMixin",
     "world.StructureVetoMixin",
     "world.StructureVetoCheckMixin",
@@ -183,7 +187,10 @@
     "RespawnHoldMixin",
     "measure.BucketPartMixin",
     "measure.IngredientPartMixin",
-    "gametest.GameTestWatchdogMixin"
+    "gametest.GameTestWatchdogMixin",
+    "gametest.GameTestScheduleMixin",
+    "gametest.GameTestDimensionsMixin",
+    "gametest.GameTestMockPlayerMixin"
   ],
   "client": [
     "CoversWorldMixin",

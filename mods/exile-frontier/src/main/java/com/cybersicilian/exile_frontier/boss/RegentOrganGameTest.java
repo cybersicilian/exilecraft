@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.gametest.ChunkHold;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -9,6 +10,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -19,7 +21,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * player stands comes down on them, not before its ring fills; a choked stack throws nothing.
  *
  * <p>Each test is a batch of its own, as the Regent's other move tests are: its rings fall far past the small "empty"
- * structure a passing test clears.
+ * structure a passing test clears. The timeouts leave 100 ticks for the held chunks to start ticking; every count the
+ * tests assert runs from the Regent's landing, not from the test's start.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -37,6 +40,10 @@ public final class RegentOrganGameTest {
         for (int x = -6; x <= 8; x++) {
             for (int z = -4; z <= 17; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
         }
+        // The runner keeps only the template's own chunk ticking, and the Regent stands a block east and south of it:
+        // on a plot at a chunk's last column or row he is in the next chunk and never ticks, so he "has not landed",
+        // and his jets fly ten blocks south either way (2026-12-15). The chunks round him are held for the test.
+        ChunkHold.around(helper.getLevel(), new ChunkPos(helper.absolutePos(new BlockPos(1, 2, 1))), 1).untilEnd(helper);
         SlagRegentEntity regent = helper.spawn(FrontierRegistries.SLAG_REGENT.get(), new BlockPos(1, 2, 1));
         TestEnd.then(helper, regent::discard);
         TestEnd.then(helper, () -> jets(helper, regent).forEach(FlueJetProjectile::discard));
@@ -48,10 +55,13 @@ public final class RegentOrganGameTest {
     }
 
     private static void ready(GameTestHelper helper, SlagRegentEntity regent) {
-        helper.assertTrue(regent.tickCount > 2 && regent.onGround(), "the Regent has not landed");
+        helper.assertTrue(regent.tickCount > 2 && regent.onGround(), "the Regent has not landed: ticked "
+                + regent.tickCount + ", on the ground " + regent.onGround() + ", at " + regent.position()
+                + ", his chunk ticks entities " + helper.getLevel().isPositionEntityTicking(regent.blockPosition())
+                + ", the test stands at " + helper.absolutePos(BlockPos.ZERO));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "regent_organ_lands")
+    @GameTest(template = "empty", timeoutTicks = 220, batch = "regent_organ_lands")
     public static void jetLandsWhereThePlayerStood(GameTestHelper helper) {
         SlagRegentEntity regent = regent(helper);
         TestPlayer[] player = new TestPlayer[1];
@@ -70,7 +80,7 @@ public final class RegentOrganGameTest {
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "regent_organ_choked")
+    @GameTest(template = "empty", timeoutTicks = 220, batch = "regent_organ_choked")
     public static void chokedStackThrowsNoJet(GameTestHelper helper) {
         SlagRegentEntity regent = regent(helper);
         // Two stacks: one open to the sky, one capped. One outer stack draws, and the centre with it.

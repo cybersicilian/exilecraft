@@ -6,14 +6,18 @@
     python3 tools/skins/build.py --species out.png  # also every species in its own body
     python3 tools/skins/build.py --check          # exit 1 if any output is stale
 
-Deterministic: every layer has a fixed seed. Female townsfolk use the slim (Alex) build, so each outfit is drawn
+Deterministic: every layer has a fixed seed. A PNG is stale when its pixels differ, not its bytes: zlib packs the
+same picture differently from one machine to the next (#3457). Female townsfolk use the slim (Alex) build, so each outfit is drawn
 twice: `<name>.png` for wide arms and `<name>_slim.png` for slim.
 """
 from __future__ import annotations
 
 import argparse
+import io
 import sys
 from pathlib import Path
+
+from PIL import Image
 
 from bake import COMMONS, CORE, FRONTIER, LEGENDS, ROOT, SEXES, body_image, png
 from clothes import clothes
@@ -34,6 +38,22 @@ def outputs() -> dict[Path, bytes]:
     return {**files, **faces(files)}
 
 
+def same(path: Path, data: bytes) -> bool:
+    """Whether the file on disk already holds this output: the same bytes, or for a PNG the same picture."""
+    if not path.exists():
+        return False
+    old = path.read_bytes()
+    if old == data:
+        return True
+    if path.suffix != ".png":
+        return False
+    try:
+        a, b = Image.open(io.BytesIO(old)), Image.open(io.BytesIO(data))
+        return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
+    except OSError:
+        return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -41,7 +61,7 @@ def main() -> int:
     ap.add_argument("--species", type=Path)
     a = ap.parse_args()
     files = outputs()
-    stale = [p for p, b in files.items() if not p.exists() or p.read_bytes() != b]
+    stale = [p for p, b in files.items() if not same(p, b)]
     stray = [p for d in OWNED for p in d.rglob("*.*") if p not in files]
     if a.check:
         for word, paths in (("stale", stale), ("stray", stray)):

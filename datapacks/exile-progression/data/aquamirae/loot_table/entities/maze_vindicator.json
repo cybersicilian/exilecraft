@@ -4,12 +4,7 @@
       "bonus_rolls": 1,
       "entries": [
         {
-          "type": "exile_commons:coins",
-          "value": {
-            "type": "minecraft:uniform",
-            "min": 100,
-            "max": 300
-          },
+          "type": "minecraft:empty",
           "weight": 20
         },
         {

@@ -1,0 +1,26 @@
+{
+  "_comment": "#2231: replaces displaydelight:food_plate, which took the same items as another mod's recipe. Now a slab on a stick stand: the slab V stays Handcrafted's wood cup, the row its wood plate, the trough shape the feeding trough.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "displaydelight"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "/"
+  ],
+  "key": {
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "/": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "displaydelight:food_plate"
+  }
+}

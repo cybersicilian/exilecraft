@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/fired_clay", "soil": "exile_core:block/works/loam"},
+  "elements": [
+    {"from": [5, 9, 4], "to": [11, 9.9, 11], "faces": {"south": {"uv": [5, 6.1, 11, 7.0], "texture": "#soil"}, "north": {"uv": [5, 6.1, 11, 7.0], "texture": "#soil"}, "east": {"uv": [5, 6.1, 12, 7.0], "texture": "#soil"}, "west": {"uv": [4, 6.1, 11, 7.0], "texture": "#soil"}, "up": {"uv": [5, 5, 11, 12], "texture": "#soil"}}}
+  ]
+}

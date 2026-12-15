@@ -24,6 +24,13 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
  *   <li>{@code thorn_walk} (wood and orchard kitchens): berry bushes, cacti and thorns don't hurt you.</li>
  *   <li>{@code strong_gut} (fermenting kitchens): spoiled and raw food don't make you sick ({@link FoodPoisoningEvent}).</li>
  * </ul>
+ * The late tables' verbs (docs/late-tables.md) act here too:
+ * <ul>
+ *   <li>{@code jaw_walk} (the Deep Table, Act 6): the Otherside's sculk jaws don't close on you. Geysers and tendrils
+ *       still act, so the floor is still read.</li>
+ *   <li>{@code light_bones} (the Void Table, Act 8): when Levitation leaves you (a shulker's lift running out, or milk),
+ *       you drift down for {@link #DRIFT_TICKS} instead of falling: a shulker's bullet becomes a way up an End city.</li>
+ * </ul>
  */
 public final class TableVerbs {
     @SubscribeEvent
@@ -33,6 +40,13 @@ public final class TableVerbs {
         if ((s.is(DamageTypes.FALLING_BLOCK) || s.is(DamageTypes.FALLING_STALACTITE) || s.is(DamageTypes.STALAGMITE))
                 && TableEffects.has(p, TableEffects.STONE_BROW)) e.setCanceled(true);
         else if (thorny(s) && TableEffects.has(p, TableEffects.THORN_WALK)) e.setCanceled(true);
+        else if (jaws(s) && TableEffects.has(p, TableEffects.JAW_WALK)) e.setCanceled(true);
+    }
+
+    /** A sculk jaw's bite: Deeper and Darker's own damage type for it (its id names the jaw). */
+    private static boolean jaws(DamageSource s) {
+        return s.typeHolder().unwrapKey().map(k -> k.location().getNamespace().equals("deeperdarker")
+                && k.location().getPath().contains("jaw")).orElse(false);
     }
 
     /** A thorn's prick: a berry bush, a cactus, or a modded thorn (the Twilight Forest's). Not the Thorns enchantment. */
@@ -49,6 +63,27 @@ public final class TableVerbs {
         if (fx.is(MobEffects.CONFUSION) && TableEffects.has(p, TableEffects.SEA_LEGS)
                 || fx.is(MobEffects.WITHER) && TableEffects.has(p, TableEffects.GRAVE_BLOOD)) {
             e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+        }
+    }
+
+    /** How long light bones drift after a lift lets go: ten seconds, enough to come down an End city's tower. */
+    static final int DRIFT_TICKS = 200;
+
+    /** Levitation running out sets a diner with light bones drifting. */
+    @SubscribeEvent
+    public void onLiftEnds(MobEffectEvent.Expired e) {
+        if (e.getEffectInstance() != null && e.getEffectInstance().getEffect().is(MobEffects.LEVITATION)) drift(e.getEntity());
+    }
+
+    /** Levitation taken off early (milk) does the same. */
+    @SubscribeEvent
+    public void onLiftRemoved(MobEffectEvent.Remove e) {
+        if (e.getEffect().is(MobEffects.LEVITATION)) drift(e.getEntity());
+    }
+
+    private static void drift(net.minecraft.world.entity.LivingEntity entity) {
+        if (entity instanceof ServerPlayer p && TableEffects.has(p, TableEffects.LIGHT_BONES)) {
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.SLOW_FALLING, DRIFT_TICKS, 0, false, false, true));
         }
     }
 

@@ -91,7 +91,7 @@ impl Tenor {
 
 names!(
     /// The beats every arc runs through.
-    Beat { Service, Setup, Complication, Reversal, Choice, Consequence }
+    Beat { Service, Setup, Complication, Reversal, Choice, Consequence, Order }
 );
 
 names!(
@@ -256,20 +256,25 @@ pub struct Stage {
     pub objectives: Vec<Objective>,
 }
 
-/// One step of a questline: its beat, text key and stages in order.
+/// One step of a questline: its beat, text key and stages in order. `choice` is a choice made inside a storyline,
+/// before its last (an order line's authored beat, its crisis's endings when beats follow it, #2111): two or more
+/// endings by different verbs, one taken once the stages are done. Empty for a plain step, as every step the director
+/// plans is: the authored lines (the Java's `Orders.line`) are not ported.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct Undertaking {
     pub beat: Beat,
     pub key: String,
     pub stages: Vec<Stage>,
     pub rewards: Vec<Reward>,
+    #[serde(default)]
+    pub choice: Vec<Ending>,
 }
 
 impl Undertaking {
     /// One stage per objective, in order.
     pub fn of(beat: Beat, key: String, steps: Vec<Objective>, rewards: Vec<Reward>) -> Undertaking {
         let stages = steps.into_iter().map(|o| Stage { objectives: vec![o] }).collect();
-        Undertaking { beat, key, stages, rewards }
+        Undertaking { beat, key, stages, rewards, choice: vec![] }
     }
 }
 
@@ -335,13 +340,18 @@ impl Questline {
         role(&self.cast, r)
     }
 
-    /// Every objective, the undertakings' then the endings'.
-    pub fn objectives(&self) -> impl Iterator<Item = &Objective> {
-        let steps = self.undertakings.iter().flat_map(|u| u.stages.iter()).flat_map(|s| s.objectives.iter());
-        steps.chain(self.endings.iter().flat_map(|e| e.objectives.iter()))
+    /// Every ending, the steps' choices first in order, then the questline's own.
+    pub fn all_endings(&self) -> impl Iterator<Item = &Ending> {
+        self.undertakings.iter().flat_map(|u| u.choice.iter()).chain(self.endings.iter())
     }
 
-    /// Every ledger reference the questline makes, sorted.
+    /// Every objective, the undertakings' then the endings' (the steps' choices first).
+    pub fn objectives(&self) -> impl Iterator<Item = &Objective> {
+        let steps = self.undertakings.iter().flat_map(|u| u.stages.iter()).flat_map(|s| s.objectives.iter());
+        steps.chain(self.all_endings().flat_map(|e| e.objectives.iter()))
+    }
+
+    /// Every ledger reference the questline makes, its steps' choices too, sorted.
     pub fn refs(&self) -> Vec<Ref> {
         let mut all = std::collections::BTreeSet::new();
         all.extend(self.cast.iter().map(|c| c.reference));
@@ -354,7 +364,7 @@ impl Questline {
             u.stages.iter().flat_map(|s| &s.objectives).for_each(|o| objective(&mut all, o));
             all.extend(u.rewards.iter().map(|r| *r.reference()));
         }
-        for e in &self.endings {
+        for e in self.all_endings() {
             e.objectives.iter().for_each(|o| objective(&mut all, o));
             for d in &e.deeds {
                 all.insert(d.subject);
