@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/tie",
+  "textures": {
+    "0": "exile_compat:block/track/spawn_rotten/standard_track_spawn_rotten",
+    "1": "exile_compat:block/track/spawn_rotten/standard_track_mip_spawn_rotten",
+    "particle": "exile_compat:block/track/spawn_rotten/standard_track_crossing_spawn_rotten"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

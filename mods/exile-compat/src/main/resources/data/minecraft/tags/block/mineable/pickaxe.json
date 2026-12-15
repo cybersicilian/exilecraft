@@ -167,6 +167,334 @@
     {
       "id": "exile_compat:snuffed/minecraft/soul_lantern",
       "required": false
+    },
+    {
+      "id": "exile_compat:bronze_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:bronze_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:bronze_pilot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:cast_iron_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:cast_iron_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:cast_iron_pilot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:gold_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:gold_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:gold_pilot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:iron_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:iron_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:iron_pilot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:lead_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:lead_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:lead_pilot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:silver_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:silver_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:silver_pilot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:steel_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:steel_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:steel_pilot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:tin_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:tin_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:tin_pilot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_aether_skyroot",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_arolla_pine",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_aspen",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_baobab",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_bayberry",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_cactus",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_charred",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_chestnut",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_chorus",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_cinnamon",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_coconut",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_corrupt_chorus",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_cottonwood",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_crystal_wood",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_cypress",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_date_palm",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_dreamwood",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_durian",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_ebony",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_echo",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_fan_palm",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_fig",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_fir",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_goety_rotten",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_grongle",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_guava",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_haunted",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_hawthorn",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_larch",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_livingwood",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_lychee",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_mango",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_mangosteen",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_maple",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_marsh",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_meadow_pine",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_nut",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_olive",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_palm",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_pawpaw",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_peach",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_pear",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_pewen",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_redwood",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_sepia",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_smogstem",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_spawn_rotten",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_starfruit",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_swamp_cypress",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_swamp_oak",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_thornwood",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_wigglewood",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_willow",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_windspar",
+      "required": false
+    },
+    {
+      "id": "exile_compat:track_windswept",
+      "required": false
+    },
+    {
+      "id": "exile_compat:zinc_bogie_steps",
+      "required": false
+    },
+    {
+      "id": "exile_compat:zinc_grab_rails",
+      "required": false
+    },
+    {
+      "id": "exile_compat:zinc_pilot",
+      "required": false
     }
   ]
 }

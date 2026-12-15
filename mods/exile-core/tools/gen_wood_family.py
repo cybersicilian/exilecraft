@@ -55,7 +55,15 @@ def index_items(index: str) -> set[str]:
     return items - {v if isinstance(v, str) else v["id"] for v in hidden}
 
 
-def variant(c: dict, items: set[str], stumps: set[str], order: list[str]) -> dict:
+# Exile Compat's train track in each pack wood Steam 'n' Rails lacks (#958; mods/exile-compat/tools/gen_train_parts.py).
+TRAIN_PARTS = os.path.join(os.path.dirname(os.path.dirname(HERE)), "exile-compat/src/main/resources/exile_compat/train_parts.json")
+
+
+def pack_tracks() -> set[str]:
+    return {t["wood"] for t in json.load(open(TRAIN_PARTS))["tracks"]} if os.path.exists(TRAIN_PARTS) else set()
+
+
+def variant(c: dict, items: set[str], stumps: set[str], order: list[str], tracks: set[str] = frozenset()) -> dict:
     members = {}
     for member, forms in FORMS.items():
         found = next((f"{c['ns']}:{f.format(w=c['wood'])}" for f in forms if f"{c['ns']}:{f.format(w=c['wood'])}" in items), None)
@@ -70,6 +78,8 @@ def variant(c: dict, items: set[str], stumps: set[str], order: list[str]) -> dic
     if c["id"] in stumps:  # a log block: a stump, and a wood type to Every Compat (Moonlight), so its rack
         members["crafting_stump"] = {"item": stump, "tags": ["exile_core:crafting_stumps"]} if stump in items else {"open": "#1468"}
         members["drying_rack"] = {"item": f"everycomp:tf/{c['ns']}/{c['wood']}_drying_rack"}
+    if ALIAS.get(c["id"], c["id"]) in tracks:
+        members["train_track"] = {"item": f"exile_compat:track_{ALIAS.get(c['id'], c['id'])}"}
     members = {m: members[m] for m in order if m in members}
     return {"required": list(members), "members": members}
 
@@ -88,8 +98,9 @@ def main() -> int:
     items = index_items(args.index)
     data = json.load(open(MANIFEST))
     wood = data["families"]["wood"]
+    tracks = pack_tracks()
     for c in cs:
-        wood["variants"][ALIAS.get(c["id"], c["id"])] = variant(c, items, stumps, wood["required"])
+        wood["variants"][ALIAS.get(c["id"], c["id"])] = variant(c, items, stumps, wood["required"], tracks)
     write_json(MANIFEST, data)
     print(f"{len(cs)} pack woods in the wood family")
     return 0

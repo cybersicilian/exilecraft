@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "exile_compat:block/train_parts/gold/hand_rails_gold"
+  }
+}

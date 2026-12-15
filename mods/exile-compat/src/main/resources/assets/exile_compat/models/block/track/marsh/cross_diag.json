@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/track/cross_diag",
+  "textures": {
+    "0": "exile_compat:block/track/marsh/standard_track_marsh",
+    "1": "exile_compat:block/track/marsh/standard_track_mip_marsh",
+    "2": "exile_compat:block/track/marsh/standard_track_crossing_marsh",
+    "particle": "exile_compat:block/track/marsh/standard_track_crossing_marsh"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

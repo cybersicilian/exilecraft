@@ -63,6 +63,25 @@ twins plus 75 lit-state blocks and 23 jack o'lantern swaps; Ian, 2026-11-29: "ex
   lit-like property or a block entity gets no twin.
 - GameTests (`ExtinguishGameTest`): `./gradlew :exile-compat:runGameTestServer`.
 
+## Vehicle parts in every pack wood and metal (#958)
+
+Logical completion of two vehicle mods' material sets (`trains/`):
+
+- **Tracks** (`PackTracks`): Steam 'n' Rails lays track only in vanilla's and Quark's woods. Every other wood family
+  variant with planks and a slab gets `exile_compat:track_<wood>`, a Create track material registered as Steam 'n'
+  Rails registers its own compat woods, and only when the wood's mod is loaded. The slab is the sleeper (sequenced
+  assembly through `create:incomplete_track`); `PackTracksClient` wraps the models in Create's `TrackModel`.
+- **Metal parts** (`MetalTrainParts`): Bells & Whistles' pilot, bogie steps and grab bars, its own block classes, in
+  every metal family variant it lacks (`exile_compat:<metal>_pilot`, `_bogie_steps`, `_grab_rails`). Its door steps
+  are cut in the ledger, so none are made.
+- **Generated:** `python3.13 tools/gen_train_parts.py` (Pillow, numpy and the pack's jars in pack-run) writes the
+  table `exile_compat/train_parts.json` that registration reads, from the family manifest, plus blockstates, models,
+  textures (Steam 'n' Rails' oak track and B&W's copper parts recoloured to the wood's planks ramp and the metal's
+  `tools/textures/palette.json` ramp), loot, tags, recipes, names and the manifest's `train_track`, `train_pilot`,
+  `bogie_steps` and `grab_rails` members. `--check` exits 1 when an output is stale. Rerun it when a wood or metal joins.
+- GameTests (`TrainPartsGameTest`): each loaded wood's track is registered, tagged, valid for Create's track block
+  entity and has its recipe; each metal has its three parts.
+
 ## Build
 
 `./gradlew :exile-compat:build` from the repository root; the jar lands in `mods/exile-compat/dist/exile_compat.jar`.

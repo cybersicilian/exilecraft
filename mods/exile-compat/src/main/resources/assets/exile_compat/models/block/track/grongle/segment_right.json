@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/track/segment_right",
+  "textures": {
+    "0": "exile_compat:block/track/grongle/standard_track_grongle",
+    "1": "exile_compat:block/track/grongle/standard_track_mip_grongle",
+    "particle": "exile_compat:block/track/grongle/standard_track_crossing_grongle"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}
