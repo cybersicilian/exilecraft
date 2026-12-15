@@ -81,7 +81,7 @@ class StoryDelvesTest {
         Director.Config cfg = Director.Config.defaults();
         int anchored = 0;
         Set<Verb> verbs = new HashSet<>();
-        for (long seed : SEEDS) {
+        for (long seed : StorySitesTest.SITE_SEEDS) { // a beast to slay inside needs a seed where one lives
             StoryWorld w = StorySitesTest.world(seed);
             Choices choices = Choices.seeded(seed);
             List<Questline> all = new ArrayList<>(Director.plan(w, cfg, choices).questlines());
@@ -100,7 +100,7 @@ class StoryDelvesTest {
                 anchored += a.size();
             }
         }
-        System.out.println("Objectives anchored to rooms over seeds 1-3: " + anchored + ", verbs " + verbs);
+        System.out.println("Objectives anchored to rooms over seeds 1-3 and " + StorySitesTest.BEAST_SEED + ": " + anchored + ", verbs " + verbs);
         assertTrue(verbs.contains(Verb.REACH) && verbs.contains(Verb.SLAY), "reach and slay inside: " + verbs);
     }
 

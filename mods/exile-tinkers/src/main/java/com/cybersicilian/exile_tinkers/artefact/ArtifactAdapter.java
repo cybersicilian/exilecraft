@@ -64,6 +64,7 @@ public final class ArtifactAdapter {
             Map.entry("copper", List.of("tconstruct:copper")),
             Map.entry("bellbronze", List.of("exile_tinkers:bellbronze", "tconstruct:bronze", "tconstruct:copper")),
             Map.entry("cast_iron", List.of("tconstruct:iron")),
+            Map.entry("iron", List.of("tconstruct:iron")),
             Map.entry("brass", List.of("exile_tinkers:gale_brass", "tconstruct:copper")),
             Map.entry("starglass", List.of("exile_tinkers:starglass", "tconstruct:amethyst_bronze")),
             Map.entry("lead", List.of("tconstruct:lead", "tconstruct:iron")),

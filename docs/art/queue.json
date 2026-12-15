@@ -317,6 +317,18 @@
    "status": "queued: draw on the next item sheet with six free cells, or in modifier_icons_art.py"
   },
   {
+   "id": "heirloom-iron-quartz-amber",
+   "wave": 1,
+   "issues": [
+    1562
+   ],
+   "title": "Iron, quartz and amber joined the artifact material table: three heirloom trait icons (exile_tinkers:gui/modifiers/artifact_anvil_mended, artifact_timekeeping, artifact_sealing: a hammer over an anvil's horn, a cut crystal with a clock hand, a drop of amber closing a jar) and 24 library parts (iron head, plate and setting, quartz and amber gems; tools/artifacts/library.txt). Tinkers shows the trait names meanwhile; a missing part is left off the sprite",
+   "pipeline": "item-sheet",
+   "draws": 1,
+   "owner": "art lane",
+   "status": "queued: the icons on the next item sheet with three free cells; the parts with the artifact library (#3285)"
+  },
+  {
    "id": "block-era-sheets",
    "wave": 2,
    "issues": [

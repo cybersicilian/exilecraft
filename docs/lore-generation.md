@@ -217,7 +217,8 @@ Their kinds are a roster in the config, as the peoples are (`people/BeastKind`: 
 it takes a ruin, its might, how far it raids, how often it wakes and raids, its slayer's epithet). Step `BEASTS`
 runs after the wars each season:
 
-- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site holds and no lair ever did,
+- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site but a crypt holds (a house's
+  crypt does not keep a beast out of its cave; Ian, 2026-12-14, #1562) and no lair ever did,
   or a ruin on a land no town stands on; a Starfall that strikes a crater wakes a beast that dens there at once. At
   most one beast is awake per 12 lands. The people whose land it wakes on name it (`calc.BeastNames` spells a given
   name from the Peoples data); a beast in empty country is named by the first people it raids.
