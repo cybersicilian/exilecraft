@@ -117,7 +117,7 @@ public final class DailyTick {
                 if (town.settlement.features.contains("train_station") && !town.lastDay.containsKey("cried:station")) {
                     TownCrier.station(l, town);
                 }
-                if (data.hasFlag("starfall/second") || data.hasFlag("killed/minecraft:ender_dragon")) {
+                if (data.hasFlag("starfall/second")) {   // set when the crater falls, not at the Dragon's death
                     TownCrier.secondStarfall(l, town);
                 }
             });
