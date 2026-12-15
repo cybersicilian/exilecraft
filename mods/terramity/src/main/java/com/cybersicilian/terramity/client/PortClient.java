@@ -45,6 +45,7 @@ public final class PortClient {
         event.registerEntityRenderer(PortEntities.STYGIAN_SOUL.get(), ctx -> translucent(ctx, "stygian_soul",
                 (StygianSoulEntity e) -> "stygian_soul", 1F, 0F));
         event.registerEntityRenderer(PortEntities.SOUL_LASER.get(), NoopRenderer::new);
+        SnifferRenderers.register(event);
     }
 
     static <T extends net.minecraft.world.entity.LivingEntity & GeoAnimatable> GeoEntityRenderer<T> glowing(

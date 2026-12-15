@@ -13863,6 +13863,20 @@ Every built boss gets a relic gun part (docs/bosses/README.md, docs/gun-forms.md
 - To overrule: the hats and drops are in `mods/terramity/FORK.md` § Gnomes and Gob and § The Trial Spire; the coins
   are the bosses' rows in the progression datapack.
 
+## Terramity port S6: the sniffers' calls (#3261, 2026-12-15; agent defaults, Ian may overrule)
+
+- **Act bands:** the Super Sniffer at Act 5 (beside the Trial Guardian: 550 health a phase, 30-36 a hit), the Ultra
+  Sniffer at Act 7 (900 a phase, 85-130 a hit). Optional side bosses, no tier core, never a gate (Ian, 2026-11-29).
+- **Beads, untuned:** the Super 10-16 topaz beads, the Ultra 6-10 sapphire beads, named in their tables in the
+  progression datapack; both join `#exile_commons:pays_own_beads` so the hook doesn't pay them twice.
+- **The Super's gem roll stays, as gold:** upstream rolled 3-4 times over six gems; five are cut, so their share rolls
+  nothing, and the pack's table gives gold for the diamond (Act 5 is before diamonds). The Ultra drops only beads.
+- **The Spirit Bomb carves one crater of 8 blocks where it lands** (if mobGriefing), not upstream's 15-block ball
+  every burst along its fall, and each burst hits a victim once for 30 (upstream: 4 to 12 times).
+- **The sniffer egg recipe is cut** (cut gems and daemonium); sniffers come from archaeology's eggs as in vanilla.
+- To overrule: the numbers are in `mods/terramity/FORK.md` § The sniffers (S6) and the two tables in
+  `datapacks/exile-progression/data/terramity/loot_table/entities/`.
+
 ## Chemistry weave: the last eight gaps (#3120, 2026-12-13; agent defaults, Ian may overrule)
 
 The Chart's rule is a source and consumers in two systems (`tools/progression/check_chemistry_weave.py`). Eight
@@ -16627,7 +16641,7 @@ unbuilt for want of a registered item and a use. Not compiled, not booted.
 - **Still open on #984**: flask bodies cast from the glass chain, and manganese purple (the pack has no manganese
   source, so purple keeps its dye).
 
-## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the pipeline and the trip-hammer proof built 2026-12-15)
+## The formed machines are redone in Blender (#2550, #3485; Ian, 2026-12-13; the pipeline, the trip-hammer proof, the kiln, bloomery, greenhouse and curing chamber built 2026-12-15)
 
 Ian, on the dashboard's Your calls: redo the formed machines now in Blender. This overrules "Cuboid models, generated"
 in § "Formed machines get cuboid models from their own patterns": the generated cuboids were a stopgap, and the look
@@ -16664,6 +16678,38 @@ trip-hammer forge, sculpted on the Foundry sheet. Agent calls, Ian may overrule:
   part is enough. GeckoLib stays for a part that bends or has more than one joint.
 - **Order for the rest:** by act, Hearth first (kiln, bloomery, curing chamber, grain silo, fish weir, spring house),
   one machine (all its sizes) a commit, each with its loop and particles where it has none.
+
+**Also built, 2026-12-15 (card c-4f38ff): the kiln, bloomery, greenhouse and curing chamber** (17 definitions). Agent
+defaults, Ian may overrule:
+
+- **Families of sizes on the same pipeline.** `sculpts/kiln.py`, `bloomery.py`, `greenhouse.py` and
+  `curing_chamber.py` (sharing `_family.py`) read each definition's pattern, so a sized machine is one design with a
+  body per size. They are authored in blocks and drawn at scale (`sculpt.Part`, `octagon`, `Frame`, `export_scaled`).
+  Built in parallel with the trip-hammer proof and merged into its pipeline (`run.py`).
+- **No ChatGPT concept step** here either. The designs come from the era table (Hearth: brick, timber, daub, rope; Mill: oak,
+  iron strap, copper, brass) and were judged from Blender renders from the south-east and north-west. A concept can
+  still redirect any one of them.
+- **The designs.** Kiln: an octagonal bottle kiln with a stone footing, timber bonts, a corbelled crown closing to
+  its stack and a rocking damper. Spy holes, firemouths and the stack's mouth glow while it fires. Bloomery: a battered
+  octagonal clay shaft with rope hoops, a flared throat, a charging ladder and ledge, and two wedge bellows whose
+  boards pump. Greenhouse: an oak glasshouse with a 22.5-degree pitched roof, gutters, barge boards, finials and a ridge
+  lantern whose louvres rock, and a copper stove with its flue through the roof. Curing chamber: a half-timbered daub
+  smokehouse under a steep 45-degree thatch gable, with the smoke cowl turning on its lashed ridge.
+- **The bloomery's bellows reach a block past its frame** so they read from a distance (they were hidden under the
+  stack inside their cells). A block set right beside a flank overlaps them.
+- **The bloomery's throat glows** while it works or is hot (a new `dress`; the sinking charge stays
+  `BloomeryShaftDressing`).
+- **Still no glass.** The greenhouse is bars only until the Mill sheet gets a glass tile (owed art, as before).
+- **Drawn above the frame.** The kiln's crown and stack, the greenhouse's roof and the smokehouse's thatch stand
+  above the top layer, so they have no collision.
+- **Heavier models.** The largest bodies draw about 2,000 (kiln 5) to 3,000 (greenhouse 9) faces each frame, against
+  400 to 2,100 for the cuboids. To check in a client with several machines near.
+- **formed_models.py no longer writes them.** Their look keys live in `tools/multiblocks/sculpts/forms.json`, which
+  formed_models.py re-applies when a generator rewrites a definition (checked: `gen_kiln_bloomery.py` and
+  `greenhouse.py` leave the definitions unchanged). `look_check.py` prints how many bodies are sculpted (18, with the
+  trip-hammer) and how many are not yet (32).
+
+Not compiled and not seen in a client.
 
 ## Spatial IO is replaced by moving a build into Cyberspace (#2375, #3485; Ian, 2026-12-13; built 2026-12-15, not booted)
 

@@ -2,6 +2,10 @@ package com.cybersicilian.terramity.entity;
 
 import com.cybersicilian.terramity.Terramity;
 import com.cybersicilian.terramity.entity.boss.GobEntity;
+import com.cybersicilian.terramity.entity.sniffer.SnifferBeamEntity;
+import com.cybersicilian.terramity.entity.sniffer.SpiritBombEntity;
+import com.cybersicilian.terramity.entity.sniffer.SuperSnifferEntity;
+import com.cybersicilian.terramity.entity.sniffer.UltraSnifferEntity;
 import com.cybersicilian.terramity.entity.spire.DungeonEffigyEntity;
 import com.cybersicilian.terramity.entity.spire.DungeonSentryEntity;
 import com.cybersicilian.terramity.entity.spire.SoulLaserEntity;
@@ -71,6 +75,30 @@ public final class PortEntities {
             EntityType.Builder.<SoulLaserEntity>of(SoulLaserEntity::new, MobCategory.MISC).sized(0.5F, 0.5F)
                     .clientTrackingRange(4).updateInterval(1).build("soul_laser_projectile"));
 
+    // S6: the Super and Ultra Sniffer, their beams and the spirit bomb (specs/sniffers.md).
+    public static final DeferredHolder<EntityType<?>, EntityType<SuperSnifferEntity>> SUPER_SNIFFER = TYPES.register("super_sniffer", () ->
+            EntityType.Builder.of(SuperSnifferEntity::new, MobCategory.MONSTER).fireImmune()
+                    .sized(1.8F * SuperSnifferEntity.SCALE, 5.0F * SuperSnifferEntity.SCALE).eyeHeight(4.7F)
+                    .clientTrackingRange(6).updateInterval(3).build("super_sniffer"));
+    public static final DeferredHolder<EntityType<?>, EntityType<UltraSnifferEntity>> ULTRA_SNIFFER = TYPES.register("ultra_sniffer", () ->
+            EntityType.Builder.of(UltraSnifferEntity::new, MobCategory.MONSTER).fireImmune()
+                    .sized(1.8F * UltraSnifferEntity.SCALE, 5.0F * UltraSnifferEntity.SCALE).eyeHeight(4.5F)
+                    .clientTrackingRange(6).updateInterval(3).build("ultra_sniffer"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SnifferBeamEntity>> SNIFFER_KAMEHAMEHA = beam(SnifferBeamEntity.Kind.kamehameha, "sniffer_kamehameha");
+    public static final DeferredHolder<EntityType<?>, EntityType<SnifferBeamEntity>> GALICK_GUN = beam(SnifferBeamEntity.Kind.galick_gun, "galick_gun");
+    public static final DeferredHolder<EntityType<?>, EntityType<SnifferBeamEntity>> FINAL_KAMEHAMEHA = beam(SnifferBeamEntity.Kind.final_kamehameha, "final_kamehameha");
+    public static final List<DeferredHolder<EntityType<?>, EntityType<SnifferBeamEntity>>> BEAMS =
+            List.of(SNIFFER_KAMEHAMEHA, GALICK_GUN, FINAL_KAMEHAMEHA);
+    public static final DeferredHolder<EntityType<?>, EntityType<SpiritBombEntity>> SPIRIT_BOMB = TYPES.register("spirit_bomb", () ->
+            EntityType.Builder.<SpiritBombEntity>of(SpiritBombEntity::new, MobCategory.MISC).sized(0.2F, 0.2F)
+                    .clientTrackingRange(8).updateInterval(2).build("spirit_bomb"));
+
+    private static DeferredHolder<EntityType<?>, EntityType<SnifferBeamEntity>> beam(SnifferBeamEntity.Kind kind, String id) {
+        return TYPES.register(id, () -> EntityType.Builder.<SnifferBeamEntity>of((t, level) -> new SnifferBeamEntity(t, level, kind),
+                        MobCategory.MISC)
+                .sized(0.2F, 0.2F).clientTrackingRange(4).updateInterval(1).build(id));
+    }
+
     private static DeferredHolder<EntityType<?>, EntityType<GnomeEntity>> gnome(String id, GnomeEntity.Kind kind) {
         return TYPES.register(id, () -> EntityType.Builder.<GnomeEntity>of((t, level) -> new GnomeEntity(t, level, kind),
                         MobCategory.AMBIENT)
@@ -92,6 +120,8 @@ public final class PortEntities {
         event.put(DUNGEON_EFFIGY.get(), DungeonEffigyEntity.attributes().build());
         event.put(DUNGEON_SENTRY.get(), DungeonSentryEntity.attributes().build());
         event.put(STYGIAN_SOUL.get(), StygianSoulEntity.attributes().build());
+        event.put(SUPER_SNIFFER.get(), SuperSnifferEntity.attributes().build());
+        event.put(ULTRA_SNIFFER.get(), UltraSnifferEntity.attributes().build());
     }
 
     private static void spawnPlacements(RegisterSpawnPlacementsEvent event) {

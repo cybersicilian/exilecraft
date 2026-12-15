@@ -10,7 +10,7 @@ import software.bernie.geckolib.model.GeoModel;
  * A GeckoLib model named by Terramity's file stems: {@code geo/<geo>.geo.json}, {@code animations/<anim>.animation.json}
  * and {@code textures/entities/<texture>.png}, with the texture chosen per entity (fairy colours, boss phases).
  */
-public final class PortGeoModel<T extends GeoAnimatable> extends GeoModel<T> {
+public class PortGeoModel<T extends GeoAnimatable> extends GeoModel<T> {
     private final ResourceLocation geo;
     private final ResourceLocation animation;
     private final Function<T, String> texture;

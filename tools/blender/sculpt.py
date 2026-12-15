@@ -180,3 +180,130 @@ def bounds(elements: list[Element]) -> tuple[Vec, Vec]:
     lo = tuple(min(min(el["from"][i], el["to"][i]) for el in elements) for i in range(3))
     hi = tuple(max(max(el["from"][i], el["to"][i]) for el in elements) for i in range(3))
     return lo, hi
+
+
+# ---- Large sculpts: parts in blocks, drawn at scale ------------------------------------------------------------------
+# A machine wider than three blocks cannot lie within a model's -16..32 texels. Such a sculpt is authored in blocks at
+# true size (a `Part`), its elements cut and textured by `box` as above, then shrunk about a centre by a `Frame` whose
+# scale the game undoes when it draws the model (Exile's FormLook.Body). UVs keep their true size, so the sheet's grain
+# is kept; a scaled model's faces are smaller than their texels by the scale (block_export's check takes `scale`).
+
+BlockTurn = tuple[str, float, Vec]  # axis, angle, origin in blocks
+
+
+@dataclass
+class Placed:
+    lo: Vec
+    hi: Vec
+    tiles: Tiles
+    turn: BlockTurn | None = None
+
+
+class Part:
+    """Boxes in blocks (the pattern's frame of a multiblock), each with its tiles and at most one game turn."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+        self.boxes: list[Placed] = []
+
+    def box(self, lo: Vec, hi: Vec, tiles: Tiles, turn: BlockTurn | None = None, skip: tuple[str, ...] = ()) -> Part:
+        """A box from corner to corner; `skip` leaves those faces out (against a wall, on the ground)."""
+        if skip:
+            tiles = {f: None if f in skip else tile(tiles, f) for f in FACES}
+        lo, hi = tuple(min(a, b) for a, b in zip(lo, hi)), tuple(max(a, b) for a, b in zip(lo, hi))
+        if min(hi[i] - lo[i] for i in range(3)) < 1e-6:
+            raise ValueError(f"{self.name}: box {lo}..{hi} is flat")
+        if turn:
+            Turn(turn[0], turn[1], turn[2])  # refuses a turn the game cannot draw
+        self.boxes.append(Placed(lo, hi, tiles, turn))
+        return self
+
+    def corners(self) -> list[Vec]:
+        """Every corner of every box where it stands (turned boxes turned), in blocks."""
+        import block_model as bm
+        out = []
+        for b in self.boxes:
+            for x in (b.lo[0], b.hi[0]):
+                for y in (b.lo[1], b.hi[1]):
+                    for z in (b.lo[2], b.hi[2]):
+                        p = (x, y, z)
+                        out.append(bm.rotated(p, {"axis": b.turn[0], "angle": b.turn[1], "origin": b.turn[2]}) if b.turn else p)
+        return out
+
+    def elements(self) -> list[Element]:
+        """The elements at true size, in texels."""
+        out: list[Element] = []
+        for b in self.boxes:
+            turn = Turn(b.turn[0], b.turn[1], tuple(c * BLOCK for c in b.turn[2])) if b.turn else None
+            out += box(tuple(c * BLOCK for c in b.lo), tuple(c * BLOCK for c in b.hi), b.tiles, turn)
+        return out
+
+
+def octagon(part: Part, cx: float, cz: float, ax: float, az: float, c: float, y0: float, y1: float, tiles: Tiles,
+            hole: tuple[float, float] | None = None, inside: bool = True) -> Part:
+    """An upright octagonal prism about (cx, cz) in blocks: half-widths ax, az, corners cut by c (a cell's diagonal is
+    c = 1), solid or round a rectangular `hole` of half-widths (hx, hz). The cut corners are slabs turned 45 degrees, as
+    deep as the corner allows, so the ring is closed seen from outside. `inside=False` leaves out the faces into the
+    hole (a band round a wall, a course whose hole the next one covers)."""
+    def faces(drop: str) -> Tiles:
+        if inside:
+            return tiles
+        base = {f: tile(tiles, f) for f in FACES}
+        return {**base, drop: None}
+    if hole is None:
+        part.box((cx - ax, y0, cz - az + c), (cx + ax, y1, cz + az - c), tiles)
+        for s in (-1, 1):
+            part.box((cx - ax + c, y0, cz + s * az), (cx + ax - c, y1, cz + s * (az - c)), tiles)
+        deep = c / math.sqrt(2)
+    else:
+        hx, hz = hole
+        for s in (-1, 1):
+            part.box((cx - ax + c, y0, cz + s * az), (cx + ax - c, y1, cz + s * hz), faces("south" if s < 0 else "north"))
+            part.box((cx + s * ax, y0, cz - az + c), (cx + s * hx, y1, cz + az - c), faces("east" if s < 0 else "west"))
+        deep = min(c / math.sqrt(2), (ax - hx - c + az - hz) / math.sqrt(2))
+    if c <= 1e-6 or deep <= 1e-6:
+        return part
+    half = c / math.sqrt(2)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            mx, mz = cx + sx * (ax - c / 2), cz + sz * (az - c / 2)   # the cut's middle
+            qx, qz = mx - sx * deep / 2 / math.sqrt(2), mz - sz * deep / 2 / math.sqrt(2)
+            part.box((qx - half, y0, qz - deep / 2), (qx + half, y1, qz + deep / 2), tiles,
+                     turn=("y", 45.0 if sx * sz > 0 else -45.0, (qx, y0, qz)))
+    return part
+
+
+@dataclass(frozen=True)
+class Frame:
+    """Where a model's (8, 8, 8) stands, in blocks, and the scale it is drawn at."""
+    centre: Vec
+    scale: float
+
+    @staticmethod
+    def fit(parts: list[Part], about: Vec | None = None, reach: float = 1.5) -> Frame:
+        """The frame that holds these parts within -16..32 texels: about their middle (or a pin), scale >= 1."""
+        pts = [p for part in parts for p in part.corners()]
+        lo = tuple(min(p[i] for p in pts) for i in range(3))
+        hi = tuple(max(p[i] for p in pts) for i in range(3))
+        centre = about or tuple((lo[i] + hi[i]) / 2 for i in range(3))
+        far = max(max(centre[i] - lo[i], hi[i] - centre[i]) for i in range(3))
+        return Frame(centre, max(1.0, math.ceil(far / reach * 10000) / 10000))
+
+    def texel(self, p: Vec) -> Vec:
+        """A true-size point in texels as the scaled model holds it."""
+        return tuple(8 + (p[i] - self.centre[i] * BLOCK) / self.scale for i in range(3))
+
+
+def export_scaled(obj, roots, frame: Frame) -> dict:
+    """A Blender object built from a Part (block_model.build, about the world origin) read back out of its mesh
+    (block_export.read) and shrunk into its frame: {"textures": {"particle": ..., key: ref}, "elements": [...]}."""
+    import block_export as be
+    boxes = be.read(obj, roots)
+    scaled = [[([frame.texel(c) for c in corners], uvs, ref) for corners, uvs, ref in b] for b in boxes]
+    data = be.model(scaled, particle="")
+    textures = {k: v for k, v in data["textures"].items() if k != "particle"}
+    for el in data["elements"]:
+        for c in el["from"] + el["to"]:
+            if c < -16 - 1e-3 or c > 32 + 1e-3:
+                raise ValueError(f"{obj.name}: element outside a model's bounds -16..32: {el['from']} {el['to']}")
+    return {"textures": {"particle": next(iter(textures.values()), ""), **textures}, "elements": data["elements"]}

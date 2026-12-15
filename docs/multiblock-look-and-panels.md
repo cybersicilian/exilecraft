@@ -63,8 +63,9 @@ type. Machine-specific looks beyond these (sight-glasses, contents, steam) stay 
 Every definition that forms names a model ([#2550](https://github.com/cybersicilian/exilecraft/issues/2550) and the
 per-machine issues after it). `tools/multiblocks/formed_models.py` writes them from each definition's own pattern, so a
 model always fits its frame, and writes the look keys into the form block (the generators that write definitions call
-it, so a regenerated definition keeps its look). They are cuboid models in the era's sheet, not sculpts: the Blender
-pipeline below can replace any one of them by taking its machine out of the tool.
+it, so a regenerated definition keeps its look). Most are cuboid models in the era's sheet. A sculpted machine
+leaves that tool (below, § "The pipeline as built"): the trip-hammer forge, kiln, bloomery, greenhouse and curing
+chamber so far.
 
 - **Body** (`formed/<id>`): each replaced cell in its part's shape (walls, posts, fences, rails, tables), the control
   part's face in the era's plate tile (a clay hatch, a brass gauge, a pressure dial, a star port), kept cells left to
@@ -161,6 +162,21 @@ with a pin boss, tappet plate, head and die (9). Not yet done for it: a ChatGPT 
 the sculpt's docstring instead), and GeckoLib, which the hammer does not need (`FormLook`'s `lift` moves it).
 
 ![The trip-hammer forge, sculpted](media/formed/trip_hammer_forge.png)
+
+The kiln, bloomery, greenhouse and curing chamber followed (2026-12-15) as **families of sizes**: one module per
+machine (`sculpts/kiln.py` and the rest, sharing `sculpts/_family.py`) reads each definition's pattern, so every size
+fits its frame. They are authored in blocks at true size (`sculpt.Part`, `sculpt.octagon`) and shrunk into the model's
+bounds by `sculpt.Frame`, and the definition draws them at that scale (`FormLook.Body`). UVs keep their true size, so
+`block_export.check` judges them at their drawn scale. `run.py` writes the models, the form block's look keys and
+`sculpts/forms.json`, which `formed_models.py` re-applies when a generator rewrites a definition. Kiln: an octagonal
+bottle kiln, its damper rocking. Bloomery: a battered lashed shaft, its bellows pumping. Greenhouse: a pitched oak
+glasshouse, its lantern louvres rocking. Curing chamber: a half-timbered smokehouse under thatch, its cowl turning.
+`look_check.py` counts the bodies still to sculpt.
+
+![The kiln, sculpted (size 5)](media/formed/kiln.png)
+![The bloomery, sculpted (size 8)](media/formed/bloomery.png)
+![The greenhouse, sculpted (9x9)](media/formed/greenhouse.png)
+![The curing chamber, sculpted](media/formed/curing_chamber.png)
 
 ## Part 2: screens that work
 
