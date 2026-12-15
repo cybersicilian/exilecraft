@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md) and [Dec 13](docs/handoff/current-state-2026-12-13-merge.md) first.
 
+**Formed machines in Blender 12/15** ([#2550](https://github.com/cybersicilian/exilecraft/issues/2550), open): the kiln, bloomery, greenhouse and curing chamber (17 definitions) are sculpted, not cuboids. `blender -b --factory-startup --python tools/multiblocks/formed_sculpt_run.py` (designs in `formed_sculpts.py`, general kit `tools/blender/sculpt.py`); renders `docs/media/formed/sculpts-hearth-mill.jpg`; `look_check.py --check` passes (17 sculpted, 33 not yet). Not compiled or seen in a client.
+
 **Gem finds 12/15** (#3260 done): Core/Commons/Frontier compile; `EXILE_GAMETEST_BATCHES=rockhound` GameTests pass 6/6; citrine fires in a kiln (vanilla furnace retired, #2409). In-pack Gemcutter check: #3542.
 **Welkin first wave 12/15 (#3426):** compiled (`:exile-rules:test` WaterCapture, `:exile-core`/`:exile-wilderness` compileJava). `WelkinLifeGameTest` (6 tests) passes: starheath opens at night above 320 and gives a flower, bolts fuse summit sand to fulgurite, dew cairns stand in cloud, the star chart's rule holds only in the Welkin, the Starwatch dome keeps its log, the windspar family and Core's crate/stump/specimen case register. Windspar's own art in `tools/textures/designs_windspar.py` (placeholder script gone); crates and stores redrawn. Left in #3426: the client look (motes, fog, art in game, windspar on summits and Gale Isles), Every Compat's pick-up, windspar track textures (`gen_train_parts.py` reads the installed jar: rerun after the next pack install). Wind-flagged crown: #3540. Wilderness GameTests 55/56: #3541 (Core floor, not Welkin).
 
@@ -103,6 +105,7 @@ Dec 14 · Installer keeps two verified backups per day for seven install days. L
 ## Triage
 
 - Agents (Ian's build): [#958](https://github.com/cybersicilian/exilecraft/issues/958) (S) · compile `:exile-compat` and run `TrainPartsGameTest` (55 wood tracks, 27 metal parts), then place a curved pack-wood track in a client; done when the tests pass and the curve draws in the wood's colours.
+- Agents (Blender on this Mac): [#2550](https://github.com/cybersicilian/exilecraft/issues/2550) (L) · sculpt the other 33 formed definitions in `tools/multiblocks/formed_sculpts.py` (grain silo, fish weir, Spring House next); done when `look_check.py` reports none left to sculpt. Also a client look at the four sculpted (fit, motion, frame cost).
 - Agents: [#3500](https://github.com/cybersicilian/exilecraft/issues/3500) (M) · build the Moon Table (meat on two Moon fauna, two dishes, a pressure verb of its own), a GameTest for Jaw Walk and Light Bones, and check the sculk jaw's damage type id in the jar; done when docs/late-tables.md § To build has only the Reach row.
 
 - Agents · [#3445](https://github.com/cybersicilian/exilecraft/issues/3445) (L) · Recheck seed 27 with history and verify the town against vanilla, including approaches and distant views.
@@ -150,6 +153,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#2550](https://github.com/cybersicilian/exilecraft/issues/2550) — Formed machines redone in Blender: 4 of about 30 machines sculpted (kiln, bloomery, greenhouse, curing chamber); 33 definitions left, plus a client check and each machine's loop and particles.
 - [#3542](https://github.com/cybersicilian/exilecraft/issues/3542) — Gemcutter in a pack client: Sell gem pays by purity, the ring wares show their Apotheosis gem and purity (Apotheosis is absent from the dev runs; #3260 verified the rest).
 - [#3515](https://github.com/cybersicilian/exilecraft/issues/3515), [#3516](https://github.com/cybersicilian/exilecraft/issues/3516), [#3517](https://github.com/cybersicilian/exilecraft/issues/3517) · The weapon curve and mobs (Ian, 2026-12-15; docs/progression/balance.md § "The weapon curve and the mobs"): build and play-check what landed; bows still at a quarter to half of the road; bosses of Acts 5 to 10 under their road windows.
 
