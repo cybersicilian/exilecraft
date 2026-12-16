@@ -61,6 +61,9 @@ public final class WitherTithe extends LayerFight {
     public static final String KIND = "wither";
     public static final String FLAG = "boss/wither";
     static final double REFUSE = 20.0, LEASH = 24.0;
+    /** The fight's max health, read by tools/progression/yardstick.py. Vanilla's 300, not yet set on the mob: the
+     *  raise waits on Ian's call on late-boss length (audit 2026-12-16). */
+    static final double MAX_HEALTH = 300.0;
     static final int LEASH_UP = 20, PLACED_FOR = 100, DEBT = 480, BETWEEN = 80, COLLECT_AT = 90;
     static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.86F, 0.45F), 1.3F);
     static final DustParticleOptions ASH = new DustParticleOptions(new Vector3f(0.25F, 0.22F, 0.2F), 1.4F);

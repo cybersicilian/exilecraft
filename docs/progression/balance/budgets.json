@@ -22,7 +22,8 @@
   "_bosses": "Frontier bosses by entity class and act; their solo max health is read from the class's MAX_HEALTH line",
   "bosses": {
     "TollingRingEntity": 1, "SplinterMatriarchEntity": 2, "MossbackEngineEntity": 3, "FoundryKeeperEntity": 4, "SlagRegentEntity": 5,
-    "GaleOrreryEntity": 5, "SelenarchEntity": 9, "VohrYmTeratEntity": 9, "KaplanEntity": 10
+    "GaleOrreryEntity": 5, "SelenarchEntity": 9, "VohrYmTeratEntity": 9, "KaplanEntity": 10,
+    "WardenFight": 6, "WitherTithe": 7
   },
   "_aliases": "role-table names that are not Tinkers ids, mapped to the Tinkers material the pack uses for them",
   "aliases": {

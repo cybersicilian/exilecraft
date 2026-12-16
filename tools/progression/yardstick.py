@@ -210,7 +210,7 @@ def target(rows, cfg):
 
 def boss_health(cls):
     for path in glob.glob(os.path.join(FRONTIER, "**", f"{cls}.java"), recursive=True):
-        m = re.search(r"MAX_HEALTH,\s*([0-9.]+)", open(path, encoding="utf-8").read())
+        m = re.search(r"MAX_HEALTH\s*[,=]\s*([0-9.]+)", open(path, encoding="utf-8").read())
         if m:
             return float(m.group(1))
     return None

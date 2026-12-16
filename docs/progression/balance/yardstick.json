@@ -2929,6 +2929,28 @@
       ],
       "share_of_low": 0.12,
       "verdict": "low"
+    },
+    {
+      "boss": "WardenFight",
+      "act": 6,
+      "health": 500.0,
+      "window": [
+        7779,
+        15558
+      ],
+      "share_of_low": 0.06,
+      "verdict": "low"
+    },
+    {
+      "boss": "WitherTithe",
+      "act": 7,
+      "health": 300.0,
+      "window": [
+        11741,
+        23482
+      ],
+      "share_of_low": 0.03,
+      "verdict": "low"
     }
   ]
 }

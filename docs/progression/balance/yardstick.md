@@ -77,6 +77,8 @@ the boss's trial, not a verdict: weak spots, part breaks and modifiers raise rea
 | Selenarch | 9 | 4500 | 26746-53492 | 0.17 | low | 26746-53492 |
 | VohrYmTerat | 9 | 4100 | 26746-53492 | 0.15 | low | 26746-53492 |
 | Kaplan | 10 | 4850 | 40368-80735 | 0.12 | low | 40368-80735 |
+| WardenFight | 6 | 500 | 7779-15558 | 0.06 | low | 7779-15558 |
+| WitherTithe | 7 | 300 | 11741-23482 | 0.03 | low | 11741-23482 |
 
 Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21.
 
