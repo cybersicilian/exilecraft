@@ -974,10 +974,13 @@
    },
    {
     "id": "monument",
-    "title": "The Monument",
+    "title": "An ocean feat",
     "ways": [
      {
       "ref": "first_spark/monument"
+     },
+     {
+      "ref": "first_spark/frozen_sea"
      }
     ]
    },

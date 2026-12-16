@@ -469,13 +469,13 @@
       "frame": "challenge",
       "icon": "minecraft:prismarine_shard",
       "title": "The Monument",
-      "description": "Find an ocean monument and kill its three Elder Guardians. Kills by friends within 48 blocks count.",
+      "description": "Find an ocean monument and kill one of its Elder Guardians. Kills by friends within 48 blocks count.",
       "criteria": [
         {
           "kind": "kill",
           "match": "minecraft:elder_guardian",
-          "count": 3,
-          "say": "Kill 3 Elder Guardians"
+          "count": 1,
+          "say": "Kill an Elder Guardian"
         }
       ],
       "required": false
@@ -1114,14 +1114,14 @@
       "pillar": "fight",
       "required": true,
       "icon": "minecraft:prismarine_shard",
-      "title": "The Monument",
+      "title": "An ocean feat",
       "frame": "challenge",
-      "description": "Core step 22 of 24. Any one way does it: The Monument (First Spark).",
+      "description": "Core step 22 of 24. Any one way does it: The Monument (First Spark), The Ice Maze (First Spark).",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_frontier:first_spark/monument",
-          "say": "Any way: The Monument"
+          "match": "exile_frontier:first_spark/monument|exile_frontier:first_spark/frozen_sea",
+          "say": "Any way: The Monument / The Ice Maze"
         }
       ],
       "parent": "route_cannon",

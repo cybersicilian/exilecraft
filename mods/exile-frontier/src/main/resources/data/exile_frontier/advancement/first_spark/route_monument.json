@@ -20,9 +20,10 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:first_spark/monument"
+          "exile_frontier:first_spark/monument",
+          "exile_frontier:first_spark/frozen_sea"
         ],
-        "any": false
+        "any": true
       }
     },
     "after": {

@@ -20,7 +20,7 @@
       "trigger": "exile_core:slain",
       "conditions": {
         "match": "minecraft:elder_guardian",
-        "count": 3
+        "count": 1
       }
     },
     "after": {

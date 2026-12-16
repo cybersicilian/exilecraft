@@ -118,7 +118,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 2300.0)
-                .add(Attributes.ARMOR, 8.0)
+                .add(Attributes.ARMOR, 6.0) // 8 until 2026-12-16 (Ian's Q5: fight time on plain gear climbed act on act)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.MOVEMENT_SPEED, WALK)

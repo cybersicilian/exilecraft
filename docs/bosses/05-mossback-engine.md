@@ -468,7 +468,7 @@ the whistles. Its particles are already its own (see Model).
   rolling plate's entity is written: `MossbackPlate`, #3100.)
 
 **Attributes (before Exile Core's level multiplier):** health solo base 222 (720 for four, 1385 for eight, from
-×(1 + 0.75 × (players − 1)) counted at the wake), armor 8, knockback resistance 1.0, walk speed 0.24 (0.3 in phase 2),
+×(1 + 0.75 × (players − 1)) counted at the wake), armor 6 (8 until 2026-12-16, Ian's Q5), knockback resistance 1.0, walk speed 0.24 (0.3 in phase 2),
 follow range 48. Damage is given as health shares above; it is turned into points from the on-band player health at
 level 24.
 
