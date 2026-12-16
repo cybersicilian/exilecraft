@@ -32,6 +32,7 @@ import works_defence  # noqa: E402
 import works_faces  # noqa: E402
 import works_foundry  # noqa: E402
 import works_hand  # noqa: E402
+import works_pit  # noqa: E402
 import works_room  # noqa: E402
 import works_models  # noqa: E402
 import works_models_arms  # noqa: E402
@@ -42,7 +43,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 TEXTURE = "exile_core:block/works/{}"
 COMMONS = ("charter", "town_ledger", "market_stall", "trade_post")
 FRONTIER = ("bell_mould", "casting_ladle", "bell_spout", "bell_jack")
-STILL = ("work_crate", "electric_heater", "vent_cap", "bell_mould", "listening_drum", "scrubber", "storehouse_rack", *works_pottery.SHAPES)  # no facing
+STILL = ("work_crate", "electric_heater", "vent_cap", "bell_mould", "listening_drum", "scrubber", "storehouse_rack", "charcoal_pit",
+         "landfill", "lined_landfill", "nullium_bin", *works_pottery.SHAPES)  # no facing
 TURNS = {"north": 0, "east": 90, "south": 180, "west": 270}
 # an item's face where the block's own is tinted by its renderer
 ITEM_FACE = {"electric_heater": {"coil": "coil_cold"}}
@@ -50,7 +52,8 @@ ITEM_FACE = {"electric_heater": {"coil": "coil_cold"}}
 
 def works() -> dict[str, Works]:
     return {**works_models.models(), **works_models_arms.models(), **works_foundry.models(), **works_defence.models(),
-            **works_pottery.models(), **works_hand.models(), **works_room.models()}
+            **works_pottery.models(), **works_hand.models(), **works_room.models(),
+            **works_pit.models()}
 
 
 def assets(namespace: str) -> Path:
@@ -62,8 +65,8 @@ def space(block: str) -> str:
 
 
 # blocks whose blockstate is kept by hand: it adds more than facing (the bound chest's fittings by grade)
-# the crock (open, sealed) and the rod holder (has_rod)
-OWN_STATES = {"bound_chest", "pickling_crock", "rod_holder"}
+# the crock (open, sealed), the rod holder (has_rod) and the pit kiln (stage)
+OWN_STATES = {"bound_chest", "pickling_crock", "rod_holder", "pit_kiln"}
 
 
 def states(block: str, w: Works) -> dict[str, object]:

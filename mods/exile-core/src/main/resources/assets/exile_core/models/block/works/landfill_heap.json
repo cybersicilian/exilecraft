@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/earth_wall", "board": "exile_core:block/works/board", "ceramic": "exile_core:block/works/ceramic", "linen": "exile_core:block/works/linen", "refuse": "exile_core:block/works/refuse"},
+  "elements": [
+    {"from": [1.5, 2, 1.5], "to": [14.5, 13, 14.5], "faces": {"north": {"uv": [1.5, 3, 14.5, 14], "texture": "#refuse"}, "south": {"uv": [1.5, 3, 14.5, 14], "texture": "#refuse"}, "west": {"uv": [1.5, 3, 14.5, 14], "texture": "#refuse"}, "east": {"uv": [1.5, 3, 14.5, 14], "texture": "#refuse"}, "up": {"uv": [1.5, 1.5, 14.5, 14.5], "texture": "#refuse"}}},
+    {"from": [3, 13, 3], "to": [9, 14, 8], "faces": {"north": {"uv": [7, 2, 13, 3], "texture": "#refuse"}, "south": {"uv": [3, 2, 9, 3], "texture": "#refuse"}, "west": {"uv": [3, 2, 8, 3], "texture": "#refuse"}, "east": {"uv": [8, 2, 13, 3], "texture": "#refuse"}, "up": {"uv": [3, 3, 9, 8], "texture": "#refuse"}}},
+    {"from": [8, 13, 9], "to": [13, 14, 13], "faces": {"north": {"uv": [3, 2, 8, 3], "texture": "#refuse"}, "south": {"uv": [8, 2, 13, 3], "texture": "#refuse"}, "west": {"uv": [9, 2, 13, 3], "texture": "#refuse"}, "east": {"uv": [3, 2, 7, 3], "texture": "#refuse"}, "up": {"uv": [8, 9, 13, 13], "texture": "#refuse"}}},
+    {"from": [10.5, 13, 3], "to": [13, 14.5, 5.5], "faces": {"north": {"uv": [3, 1.5, 5.5, 3.0], "texture": "#board"}, "south": {"uv": [10.5, 1.5, 13.0, 3.0], "texture": "#board"}, "west": {"uv": [3, 1.5, 5.5, 3.0], "texture": "#board"}, "east": {"uv": [10.5, 1.5, 13.0, 3.0], "texture": "#board"}, "up": {"uv": [10.5, 3, 13.0, 5.5], "texture": "#board"}, "down": {"uv": [10.5, 10.5, 13.0, 13.0], "texture": "#board"}}},
+    {"from": [3, 13, 10], "to": [6, 13.5, 13], "faces": {"north": {"uv": [10, 2.5, 13, 3.0], "texture": "#linen"}, "south": {"uv": [3, 2.5, 6, 3.0], "texture": "#linen"}, "west": {"uv": [10, 2.5, 13, 3.0], "texture": "#linen"}, "east": {"uv": [3, 2.5, 6, 3.0], "texture": "#linen"}, "up": {"uv": [3, 10, 6, 13], "texture": "#linen"}, "down": {"uv": [3, 3, 6, 6], "texture": "#linen"}}},
+    {"from": [6.5, 14, 4], "to": [8.5, 14.75, 6], "faces": {"north": {"uv": [7.5, 1.25, 9.5, 2.0], "texture": "#ceramic"}, "south": {"uv": [6.5, 1.25, 8.5, 2.0], "texture": "#ceramic"}, "west": {"uv": [4, 1.25, 6, 2.0], "texture": "#ceramic"}, "east": {"uv": [10, 1.25, 12, 2.0], "texture": "#ceramic"}, "up": {"uv": [6.5, 4, 8.5, 6], "texture": "#ceramic"}, "down": {"uv": [6.5, 10, 8.5, 12], "texture": "#ceramic"}}}
+  ]
+}

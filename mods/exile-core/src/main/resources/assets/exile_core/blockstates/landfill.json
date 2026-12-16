@@ -1,7 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/landfill"
-    }
+    "": {"model": "exile_core:block/landfill"}
   }
 }

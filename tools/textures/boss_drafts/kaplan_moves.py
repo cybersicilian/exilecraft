@@ -30,46 +30,30 @@ import numpy as np
 
 from kaplan_clips import (AFTER_BODY, COIL, DIP, DOWN_ARMS, GRIPPED, HIGH, LIFT, LOW, PLANTED, READY, READY_BODY, STAND,
                           STRIKE_BODY, TOP, UP_ARMS, Clip, Params, Rig, arm, direction, fist, hips, hold, key, neck,
-                          posed, ready_arms, struck, swung)
+                          posed, ready_arms, struck, swung, within)
+from kaplan_limbs import closed, toes
 
 ONE = 52.0  # where his right fist holds the haft one-handed: near its foot, the axe swinging from it
-RIGHT_ONLY = {**fist("right", 14, 38)}
+RIGHT_ONLY = closed("right", 1.0)
 
 
 # -- the Axe -------------------------------------------------------------------------------------------------------
-
-REACH = 112.0  # how far from its shoulder a fitted hold puts a fist's grip on the haft (his arm reaches 134)
-
 
 def fit(rig: Rig, body: dict, pitch: float, yaw: float, roll: float, hands: dict[str, float],
         prefer: tuple[float, float, float]) -> Params:
     """Swung parameters for a haft along (pitch, yaw), rolled ``roll``, held by ``hands`` (each hand's place up the
     haft), its first hand's grip as near ``prefer`` (from between his shoulders, his body posed ``body``) as keeps
-    every gripping fist within ``REACH`` of its shoulder: alternating projections onto each arm's reach."""
+    every gripping fist within its arm's reach (``kaplan_clips.within``)."""
     pose = posed(body)
     root = neck(rig, pose)
-    shoulders = {side: rig.point(pose, f"{side}_upper_arm", rig.bones[f"{side}_upper_arm"]["pivot"]) - root
-                 for side in hands}
-    d = direction(pitch, yaw)
     lead = next(iter(hands.values()))
-    o = np.array(prefer, dtype=float)
-    for _ in range(200):
-        moved = False
-        for side, s in hands.items():
-            p = o + d * (s - lead)
-            v = p - shoulders[side]
-            far = float(np.linalg.norm(v)) - REACH
-            if far > 1e-3:
-                o -= v / np.linalg.norm(v) * far
-                moved = True
-        if not moved:
-            break
+    o = within(rig, pose, root + np.array(prefer, dtype=float), direction(pitch, yaw), lead, hands) - root
     return swung(tuple(o), pitch, yaw, roll, s=lead)
 
 
 ONE_HAND = {"right": ONE}
 CHOKE = 100.0  # a sweep's grip: choked up the haft so the head runs along the deck 9 to 28 blocks out, not 37
-BOTH = {"left": CHOKE, "right": CHOKE + 14.0}  # the fists together, like a bat
+BOTH = {"left": CHOKE - 24.0, "right": CHOKE + 24.0}  # one fist above the other, like a bat
 SWEEP_ONE = {"right": CHOKE}
 
 SWEEP_BODY = {"torso": [30, -10, 0], **hips(30, 0, 14), "hood": [-16, 0, 0]}  # crouched into the sweep, turned to it
@@ -176,9 +160,10 @@ def stamp() -> Clip:
     dropped onto it."""
     rest = {**GRIPPED, **arm("left", -4, -10), **fist("left", 6)}
     lift = {**rest, "torso": [-6, 0, -3], **hips(-4, -3), "hood": [-6, 0, 0], **arm("left", -30, -20, out=40),
-            **fist("left", 40, 30)}
-    top = {**lift, "torso": [-8, 0, -4], **hips(-6, -4)}
-    down = {**rest, "torso": [16, 0, 0], **hips(18, 0, 4), "hood": [-20, 0, 0], **arm("left", -20, -30, out=20)}
+            **fist("left", 40, 30), **toes("left", -22, -6, 10), **toes("right", 0, 18)}
+    top = {**lift, "torso": [-8, 0, -4], **hips(-6, -4), **toes("left", -30, -10, 14)}
+    down = {**rest, "torso": [16, 0, 0], **hips(18, 0, 4), "hood": [-20, 0, 0], **arm("left", -20, -30, out=20),
+            **toes("left", 0, 20, 6), **toes("right", 0, 14)}
     return {"length": 1.6, "loop": False, "keys": [
         key(0.0, None, rest), key(0.8, "in_out", lift), key(1.1, "out", top), key(1.25, "in_cubic", down),
         key(1.6, "out_back", {**down, "torso": [10, 0, 0], **hips(10)})],

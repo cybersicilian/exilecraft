@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.garbage;
 
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.part.Moves;
+import com.cybersicilian.exile_core.part.PartState;
 
 import com.cybersicilian.exile.rules.world.Landfill;
 import net.minecraft.core.BlockPos;
@@ -16,7 +18,10 @@ import net.neoforged.neoforge.items.IItemHandler;
  * is buried travels on the item when it is broken (KeepsState), so breaking a full landfill never empties it. A sink
  * row that unmakes (the Nullium bin, #1077) buries nothing: it only counts what it has unmade, and never fills.
  */
-public final class LandfillBlockEntity extends BlockEntity implements KeepsState {
+public final class LandfillBlockEntity extends BlockEntity implements KeepsState, Moves {
+    /** The heap in the pit, as high as the pit is full. */
+    public static final int FILL = 0;
+    private final PartState parts = new PartState(1);
     private int garbage;
     private int tailings;
     /** Items an unmaking sink has destroyed, for the record (they take no room). */
@@ -24,6 +29,22 @@ public final class LandfillBlockEntity extends BlockEntity implements KeepsState
     private final IItemHandler handler = new Hopper();
 
     public LandfillBlockEntity(BlockPos pos, BlockState state) { super(GarbageRegistry.LANDFILL_BE.get(), pos, state); }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        heaped();   // the sink table may have loaded after the block did
+        parts.write(tag);
+        return tag;
+    }
+
+    private void heaped() { parts.set(this, FILL, fill() == 0 ? 0 : (float) Math.max(0.05, fraction())); }
 
     public int garbage() { return garbage; }
 
@@ -68,6 +89,7 @@ public final class LandfillBlockEntity extends BlockEntity implements KeepsState
             else if (isTailings) tailings += n;
             else garbage += n;
             setChanged();
+            heaped();
         }
         ItemStack rest = stack.copy();
         rest.shrink(n);
@@ -88,6 +110,7 @@ public final class LandfillBlockEntity extends BlockEntity implements KeepsState
         garbage = tag.getInt("garbage");
         tailings = tag.getInt("tailings");
         unmade = tag.getLong("unmade");
+        if (tag.contains("parts")) parts.read(tag);   // a client's copy
     }
 
     /** Hoppers and pipes may put garbage in; nothing comes out (it is buried). */

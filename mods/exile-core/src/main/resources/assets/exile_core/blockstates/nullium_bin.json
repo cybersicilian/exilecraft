@@ -1,7 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/nullium_bin"
-    }
+    "": {"model": "exile_core:block/nullium_bin"}
   }
 }

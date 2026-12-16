@@ -1,7 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/charcoal_pit"
-    }
+    "": {"model": "exile_core:block/charcoal_pit"}
   }
 }

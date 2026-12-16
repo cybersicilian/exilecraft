@@ -1,11 +1,7 @@
 {
-  "textures": {
-    "grass": "minecraft:block/hay_block_top",
-    "stick": "minecraft:block/oak_planks",
-    "log": "minecraft:block/oak_log",
-    "ash": "exile_core:block/kiln_ash",
-    "particle": "minecraft:block/hay_block_top",
-    "ember": "minecraft:block/campfire_log_lit"
-  },
-  "elements": []
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/straw", "earth_wall": "exile_core:block/works/earth_wall", "straw": "exile_core:block/works/straw"},
+  "elements": [
+    {"from": [0, 0, 0], "to": [16, 0.5, 16], "faces": {"north": {"uv": [0, 15.5, 16, 16.0], "texture": "#earth_wall"}, "south": {"uv": [0, 15.5, 16, 16.0], "texture": "#earth_wall"}, "west": {"uv": [0, 15.5, 16, 16.0], "texture": "#earth_wall"}, "east": {"uv": [0, 15.5, 16, 16.0], "texture": "#earth_wall"}, "up": {"uv": [0, 0, 16, 16], "texture": "#straw"}, "down": {"uv": [0, 0, 16, 16], "texture": "#earth_wall"}}}
+  ]
 }

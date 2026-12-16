@@ -171,7 +171,8 @@ def bodiless(model: str) -> list[str]:
 UNCLIP_SKIP: dict[str, set[str]] = {}
 # Kaplan's fists are solved onto his axe each frame (geo_grip): turning an arm clear would pull a fist off the haft.
 UNCLIP_SKIP["kaplan"] = {"idle", "walk", "plant", "fell", "axe_stuck", "axe_wrench", "kneel", "rise", "low_left",
-                         "low_right", "haul_left", "haul_right", "fall", "climb", "death"}
+                         "low_right", "haul_left", "haul_right", "fall", "climb", "death", "swath", "swath_one",
+                         "fell_one", "hook", "stamp", "felling_run", "cleave"}
 # The wounded gaits (kneel.py, gait.py, #2735) solve every planted hand and foot onto the floor: a limb turned clear
 # would lift a crutch hand or slide a hauling one, so their clips stay as solved.
 for _model in ("slag_regent", "foundry_keeper", "vohr_ym_terat"):

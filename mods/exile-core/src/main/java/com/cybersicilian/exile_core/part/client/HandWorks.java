@@ -5,6 +5,8 @@ import com.cybersicilian.exile_core.dressing.RockerBoxBlock;
 import com.cybersicilian.exile_core.dressing.SpallingStoneBlock;
 import com.cybersicilian.exile_core.fishing.RodHolderBlockEntity;
 import com.cybersicilian.exile_core.fishing.Tackle;
+import com.cybersicilian.exile_core.garbage.GarbageRegistry;
+import com.cybersicilian.exile_core.garbage.LandfillBlockEntity;
 import com.cybersicilian.exile_core.lumber.LumberRegistry;
 import com.cybersicilian.exile_core.lumber.SawhorseBlock;
 import com.cybersicilian.exile_core.part.client.Moving.Drive;
@@ -125,6 +127,17 @@ final class HandWorks {
             part("scrubber", "fan", ScrubberBlockEntity.TUBE, (be, p, now) -> (float) (now % FAN_TURN / FAN_TURN), Motion.turn(0, 1, 0, 8, 13.5f, 8, 0, 360)),
             part("scrubber", "acid", ScrubberBlockEntity.TUBE, GATHER, Motion.unroll(4.25f).unlessNone()));
 
+    /** A landfill's heap rises as it fills; the Nullium bin keeps nothing, and the slab that unmakes turns in it. */
+    private static final float VOID_TURN = 160;
+
+    private static List<Moving> heap(String block) {
+        return List.of(part(block, "heap", LandfillBlockEntity.FILL, GATHER, Motion.unroll(2).unlessNone()));
+    }
+
+    static final List<Moving> LANDFILL = heap("landfill"), LINED_LANDFILL = heap("lined_landfill"),
+            NULLIUM_BIN = List.of(part("nullium_bin", "void", LandfillBlockEntity.FILL, (be, p, now) -> (float) (now % VOID_TURN / VOID_TURN),
+                    Motion.turn(0, 1, 0, 8, 7.5f, 8, 0, 360)));
+
     private static List<Moving> with(List<Moving> parts, Moving... more) {
         List<Moving> out = new ArrayList<>(parts);
         out.addAll(List.of(more));
@@ -144,5 +157,8 @@ final class HandWorks {
         PartRenderer.register(modBus, Workshops.SPINNING_WHEEL_BE, SPINNING_WHEEL);
         PartRenderer.register(modBus, Tackle.ROD_HOLDER_BE, ROD_HOLDER);
         PartRenderer.register(modBus, PollutionRegistry.SCRUBBER_BE, SCRUBBER);
+        PartRenderer.register(modBus, GarbageRegistry.LANDFILL_BE, s -> s.is(GarbageRegistry.NULLIUM_BIN.get()) ? NULLIUM_BIN
+                : s.is(GarbageRegistry.LINED_LANDFILL.get()) ? LINED_LANDFILL : LANDFILL,
+                with(LANDFILL, LINED_LANDFILL.getFirst(), NULLIUM_BIN.getFirst()));
     }
 }

@@ -369,7 +369,7 @@ station that holds its piece as a worktop item extends `work/HandStationBlock`. 
 `tools/textures/works_hand.py`.
 
 The workshops' furniture (Ian, 2026-12-16: "lets continue to make sure that everything is appropriately and properly
-modeled") stands in its own art too, from `tools/textures/works_room.py`. Each bench of the ladder is its age's: a joiner's
+modeled") stands in its own art too, from `tools/textures/works_room.py`; the open fires and refuse pits are in `works_pit.py`. Each bench of the ladder is its age's: a joiner's
 planks with a wooden vise and a mallet, an engineer's steel plate on copper with a gauge, the master's brass-inlaid slab on
 cast iron, the study's silver-inlaid night wood with a candle, the tailor's cloth top with spools and a measure. The slate
 hangs on a board on the right flank, and the grid and shelf keep their places.
@@ -382,6 +382,9 @@ hangs on a board on the right flank, and the grid and shelf keep their places.
 | Weapon rack, armour rack | | Your pieces on felted pegs, and on a stuffed form |
 | Specimen case | | The insects on ruled paper under glass; every wood's case is this model with its own frame |
 | Storehouse rack | | Sacks and crates on two shelves |
+| Pit kiln, charcoal pit | | Straw, kindling and logs as they are laid; charred over glowing embers; ash |
+| Landfill, lined landfill | The heap rises as the pit fills | The refuse, under bars you stand on |
+| Nullium bin | The slab that unmakes turns in it | |
 
 The other processes' blocks: [#3558](https://github.com/cybersicilian/exilecraft/issues/3558).
 

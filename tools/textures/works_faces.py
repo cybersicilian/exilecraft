@@ -16,6 +16,7 @@ from block_fit import WHOLE, Rect, face, sheet
 from sprite_fit import cells, keyed, ramp
 from works_foundry import faces as foundry_faces
 from works_hand import faces as hand_faces
+from works_pit import faces as pit_faces
 from works_pottery import faces as pottery_faces
 from works_room import faces as room_faces
 from works_stamps import KEY, STAMPS
@@ -71,6 +72,7 @@ def faces() -> dict[str, Image.Image]:
     out.update(pottery_faces())
     out.update(hand_faces())
     out.update(room_faces())
+    out.update(pit_faces())
     return out
 
 

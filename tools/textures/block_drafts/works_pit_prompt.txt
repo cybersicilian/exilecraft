@@ -1,0 +1,13 @@
+Faces for the open-air fire and refuse works of a pack: a pit kiln packed with straw, sticks and logs, a smouldering charcoal pit, and landfills.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile. One square 1024x1024 image. 3 columns by 3 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile). No text, labels, numbers or grid lines. No magenta, pink or purple anywhere in a tile.
+Tiles, left to right, top to bottom, exactly one per cell:
+1 packed straw: golden dry straw stalks lying mostly left to right, a few crossing
+2 rough firewood bark: brown bark with ridges running left to right
+3 firewood cut end: pale wood rings with a dark bark rim filling the whole tile
+4 charred log: black burnt bark with ridges running left to right, cracks glowing orange and yellow
+5 bed of embers from above: dark coals with glowing orange gaps
+6 ash from above: pale grey ash with a few black charcoal bits
+7 refuse heap from above: muddy brown soil packed with broken crockery, rags, a bone, rusty scraps
+8 dug earth wall from the side: layered brown earth with small stones and roots
+9 tarred lining sheet: black pitch-coated canvas with two seams and a row of small iron tacks along the top edge

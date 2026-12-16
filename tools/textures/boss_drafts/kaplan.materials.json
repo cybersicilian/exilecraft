@@ -182,20 +182,6 @@
   ],
   "cells": 8
  },
- "left_foot": {
-  "material": "char_hide",
-  "finish": [
-   "soot"
-  ],
-  "cracks": "wound",
-  "blood": "ember",
-  "cells": 8
- },
- "left_talons": {
-  "material": "horn",
-  "finish": [],
-  "cells": 8
- },
  "left_upper_arm": {
   "material": "soot_cloth",
   "finish": [
@@ -251,85 +237,6 @@
   ],
   "cells": 8
  },
- "left_hand": {
-  "material": "char_hide",
-  "finish": [
-   "soot"
-  ],
-  "cracks": "wound",
-  "blood": "ember",
-  "cells": 8
- },
- "left_finger_0": {
-  "material": "char_hide",
-  "finish": [
-   "soot"
-  ],
-  "cracks": "wound",
-  "blood": "ember",
-  "cells": 8
- },
- "left_claw_0": {
-  "material": "horn",
-  "finish": [],
-  "cells": 8
- },
- "left_finger_1": {
-  "material": "char_hide",
-  "finish": [
-   "soot"
-  ],
-  "cracks": "wound",
-  "blood": "ember",
-  "cells": 8
- },
- "left_claw_1": {
-  "material": "horn",
-  "finish": [],
-  "cells": 8
- },
- "left_finger_2": {
-  "material": "char_hide",
-  "finish": [
-   "soot"
-  ],
-  "cracks": "wound",
-  "blood": "ember",
-  "cells": 8
- },
- "left_claw_2": {
-  "material": "horn",
-  "finish": [],
-  "cells": 8
- },
- "left_finger_3": {
-  "material": "char_hide",
-  "finish": [
-   "soot"
-  ],
-  "cracks": "wound",
-  "blood": "ember",
-  "cells": 8
- },
- "left_claw_3": {
-  "material": "horn",
-  "finish": [],
-  "cells": 8
- },
- "left_thumb": {
-  "material": "char_hide",
-  "finish": [
-   "soot"
-  ],
-  "cracks": "wound",
-  "blood": "ember",
-  "cells": 8
- },
- "left_thumb_claw": {
-  "material": "horn",
-  "finish": [],
-  "cells": 8
- },
  "right_thigh": {
   "material": "soot_cloth",
   "finish": [
@@ -377,22 +284,6 @@
    "soot"
   ],
   "same": "left_ankle_wraps",
-  "cells": 8
- },
- "right_foot": {
-  "material": "char_hide",
-  "finish": [
-   "soot"
-  ],
-  "cracks": "wound",
-  "blood": "ember",
-  "same": "left_foot",
-  "cells": 8
- },
- "right_talons": {
-  "material": "horn",
-  "finish": [],
-  "same": "left_talons",
   "cells": 8
  },
  "right_upper_arm": {
@@ -457,6 +348,15 @@
   "same": "left_pauldron_cape",
   "cells": 8
  },
+ "left_hand": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
  "right_hand": {
   "material": "char_hide",
   "finish": [
@@ -465,6 +365,15 @@
   "cracks": "wound",
   "blood": "ember",
   "same": "left_hand",
+  "cells": 8
+ },
+ "left_finger_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
   "cells": 8
  },
  "right_finger_0": {
@@ -477,10 +386,81 @@
   "same": "left_finger_0",
   "cells": 8
  },
+ "left_finger_0_mid": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_finger_0_mid": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_0_mid",
+  "cells": 8
+ },
+ "left_claw_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
  "right_claw_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_claw_0",
+  "cells": 8
+ },
+ "left_finger_0_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_finger_0_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_0_tip",
+  "cells": 8
+ },
+ "left_claw_0_horn": {
   "material": "horn",
   "finish": [],
-  "same": "left_claw_0",
+  "cells": 8
+ },
+ "right_claw_0_horn": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_claw_0_horn",
+  "cells": 8
+ },
+ "left_finger_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
   "cells": 8
  },
  "right_finger_1": {
@@ -493,10 +473,81 @@
   "same": "left_finger_1",
   "cells": 8
  },
+ "left_finger_1_mid": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_finger_1_mid": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_1_mid",
+  "cells": 8
+ },
+ "left_claw_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
  "right_claw_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_claw_1",
+  "cells": 8
+ },
+ "left_finger_1_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_finger_1_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_1_tip",
+  "cells": 8
+ },
+ "left_claw_1_horn": {
   "material": "horn",
   "finish": [],
-  "same": "left_claw_1",
+  "cells": 8
+ },
+ "right_claw_1_horn": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_claw_1_horn",
+  "cells": 8
+ },
+ "left_finger_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
   "cells": 8
  },
  "right_finger_2": {
@@ -509,10 +560,81 @@
   "same": "left_finger_2",
   "cells": 8
  },
+ "left_finger_2_mid": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_finger_2_mid": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_2_mid",
+  "cells": 8
+ },
+ "left_claw_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
  "right_claw_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_claw_2",
+  "cells": 8
+ },
+ "left_finger_2_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_finger_2_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_2_tip",
+  "cells": 8
+ },
+ "left_claw_2_horn": {
   "material": "horn",
   "finish": [],
-  "same": "left_claw_2",
+  "cells": 8
+ },
+ "right_claw_2_horn": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_claw_2_horn",
+  "cells": 8
+ },
+ "left_finger_3": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
   "cells": 8
  },
  "right_finger_3": {
@@ -525,10 +647,81 @@
   "same": "left_finger_3",
   "cells": 8
  },
+ "left_finger_3_mid": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_finger_3_mid": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_3_mid",
+  "cells": 8
+ },
+ "left_claw_3": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
  "right_claw_3": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_claw_3",
+  "cells": 8
+ },
+ "left_finger_3_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_finger_3_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_finger_3_tip",
+  "cells": 8
+ },
+ "left_claw_3_horn": {
   "material": "horn",
   "finish": [],
-  "same": "left_claw_3",
+  "cells": 8
+ },
+ "right_claw_3_horn": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_claw_3_horn",
+  "cells": 8
+ },
+ "left_thumb": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
   "cells": 8
  },
  "right_thumb": {
@@ -541,10 +734,276 @@
   "same": "left_thumb",
   "cells": 8
  },
+ "left_thumb_claw": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
  "right_thumb_claw": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_thumb_claw",
+  "cells": 8
+ },
+ "left_thumb_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_thumb_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_thumb_tip",
+  "cells": 8
+ },
+ "left_thumb_horn": {
   "material": "horn",
   "finish": [],
-  "same": "left_thumb_claw",
+  "cells": 8
+ },
+ "right_thumb_horn": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_thumb_horn",
+  "cells": 8
+ },
+ "left_foot": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_foot": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_foot",
+  "cells": 8
+ },
+ "left_toe_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_toe_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_toe_0",
+  "cells": 8
+ },
+ "left_talon_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_talon_0": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_talon_0",
+  "cells": 8
+ },
+ "left_toe_0_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_toe_0_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_toe_0_tip",
+  "cells": 8
+ },
+ "left_talon_0_horn": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "right_talon_0_horn": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_talon_0_horn",
+  "cells": 8
+ },
+ "left_toe_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_toe_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_toe_1",
+  "cells": 8
+ },
+ "left_talon_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_talon_1": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_talon_1",
+  "cells": 8
+ },
+ "left_toe_1_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_toe_1_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_toe_1_tip",
+  "cells": 8
+ },
+ "left_talon_1_horn": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "right_talon_1_horn": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_talon_1_horn",
+  "cells": 8
+ },
+ "left_toe_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_toe_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_toe_2",
+  "cells": 8
+ },
+ "left_talon_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_talon_2": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_talon_2",
+  "cells": 8
+ },
+ "left_toe_2_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "cells": 8
+ },
+ "right_toe_2_tip": {
+  "material": "char_hide",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_toe_2_tip",
+  "cells": 8
+ },
+ "left_talon_2_horn": {
+  "material": "horn",
+  "finish": [],
+  "cells": 8
+ },
+ "right_talon_2_horn": {
+  "material": "horn",
+  "finish": [],
+  "same": "left_talon_2_horn",
   "cells": 8
  },
  "axe": {
