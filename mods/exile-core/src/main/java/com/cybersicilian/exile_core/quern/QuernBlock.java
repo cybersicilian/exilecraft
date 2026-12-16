@@ -47,12 +47,12 @@ public class QuernBlock extends BaseEntityBlock implements Part.Parted {
     static final String CRANK = "crank";
     static final String TRAY = "tray";
     /** As it faces north: the handle standing on the upper stone's east rim, the tray at the front (north). */
-    private static final List<Part> PARTS = List.of(Part.of(CRANK, 10, 12, 6, 14, 16, 10), Part.of(TRAY, 4, 0, 0, 12, 4, 3),
+    private static final List<Part> PARTS = List.of(Part.of(CRANK, 10, 12, 6, 14, 16, 10), Part.of(TRAY, 2, 0, 0, 14, 4, 3),
             Part.of("stones", 0, 0, 0, 16, 16, 16));
     private static final VoxelShape[] SHAPES = Turned.shapes(Shapes.or(
             Block.box(2, 0, 3, 14, 6, 15),      // stand
             Block.box(3, 6, 4, 13, 12, 14),     // the two stones
-            Block.box(4, 0, 0, 12, 4, 3),       // tray
+            Block.box(2, 0, 0, 14, 3, 3),       // tray
             Block.box(11, 12, 7, 13, 16, 9)));  // handle
 
     public QuernBlock(Properties props) {

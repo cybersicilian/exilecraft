@@ -1,16 +1,18 @@
 package com.cybersicilian.exile_core.lumber;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.part.Turned;
+import com.cybersicilian.exile_core.work.HandStationBlock;
+import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.mojang.serialization.MapCodec;
@@ -30,20 +32,15 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Quaternionf;
-import org.joml.Vector3f;
 
 /**
  * The wood ladder's hand rung (docs/progression/processing-ladders.md): a sawhorse. Use a log on it to lay the log
@@ -52,38 +49,26 @@ import org.joml.Vector3f;
  * one and the work trains Logging. An empty hand lifts the log back off. No block entity: the log is a
  * {@link Worktop} item and its stroke count is the worktop's work counter. A townsperson saws through {@link #WORK}.
  */
-public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.Source {
+public class SawhorseBlock extends HandStationBlock implements Tell.Source {
     public static final MapCodec<SawhorseBlock> CODEC = simpleCodec(SawhorseBlock::new);
     static final String LOG = "log";
+    /** How deep the saw has cut; the sawdust under the horse. */
+    public static final int KERF = 0, DUST = 1;
+    /** Of a full heap, what a stroke adds. */
+    private static final float SAWDUST = 0.03f;
     /** Calories a sawn log costs a player: real work, a little more than a crank (the mill's). */
     static final double CALORIES = 3;
     static final double XP = 2;
-    /** The log lies across the beam, half size, its grain running front to back. */
-    private static final Vector3f ON_BEAM = new Vector3f(0, 0.25f, 0);
-    private static final VoxelShape[] SHAPES = Turned.shapes(Shapes.or(
+    private static final VoxelShape SHAPE = Shapes.or(
             Block.box(0, 13, 6, 16, 16, 10),     // beam
             Block.box(2, 0, 3, 4, 13, 13),       // the west legs and their brace
-            Block.box(12, 0, 3, 14, 13, 13)));   // the east legs
+            Block.box(12, 0, 3, 14, 13, 13));   // the east legs
 
     public SawhorseBlock(Properties props) {
-        super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        super(SHAPE, 2, () -> LumberRegistry.SAWHORSE_BE.get(), props);
     }
 
-    @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPES[state.getValue(FACING).get2DDataValue()];
-    }
+    @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
@@ -105,6 +90,7 @@ public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.So
         if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
         ItemStack log = Worktop.take(sl, pos, LOG);
         if (log.isEmpty()) return InteractionResult.PASS;
+        HandStationBlockEntity.set(sl, pos, KERF, 0);
         if (!player.getInventory().add(log)) player.drop(log, false);
         Cue.took(sl, pos);
         return InteractionResult.SUCCESS;
@@ -115,7 +101,7 @@ public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.So
         if (!Worktop.get(level, pos, LOG).isEmpty() || !Sawing.saws(level, held)) return false;
         ItemStack one = held.copyWithCount(1);
         if (who.spends()) held.shrink(1);
-        Worktop.place(level, pos, LOG, one, ON_BEAM, lying(level.getBlockState(pos)), 0.5f);
+        Worktop.place(level, pos, LOG, one, at(level.getBlockState(pos), 8, 20, 8), lying(level.getBlockState(pos)), 1);   // half a block, on the beam
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);
         return true;
     }
@@ -133,12 +119,15 @@ public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.So
         if (log.isEmpty()) return false;
         int done = Math.min(Lumber.SAWHORSE.strokes(), Worktop.work(level, pos, LOG,
                 Swing.stroke(who, pos, WORK.strokeTicks(), Skill.LOGGING, WorkBeat.SAW, "lumber")));
+        double cut = Lumber.SAWHORSE.progress(done);
+        HandStationBlockEntity.set(level, pos, KERF, (float) cut);
+        HandStationBlockEntity.heap(level, pos, DUST, SAWDUST);
         Optional<ServerPlayer> player = who.asPlayer();
         ItemStack planks = Sawing.planks(level, log, Lumber.SAWHORSE);
         level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.7f, 0.8f + 0.4f * done / Lumber.SAWHORSE.strokes());
         if (log.getItem() instanceof BlockItem block) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()),
-                    pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.2, 0.05, 0.2, 0.05);
+                    pos.getX() + 0.5, pos.getY() + 1.5 - 0.5 * cut, pos.getZ() + 0.5, 6, 0.15, 0.03, 0.15, 0.04);   // out of the cut
         }
         if (done < Lumber.SAWHORSE.strokes()) {
             who.cue(p -> Cue.glance(p, pos, Cue.Gauge.PROGRESS, Lumber.SAWHORSE.progress(done), planks));
@@ -149,6 +138,7 @@ public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.So
             return true;   // the last stroke waits for a meal; the count stays where it is
         }
         Worktop.take(level, pos, LOG);
+        HandStationBlockEntity.set(level, pos, KERF, 0);
         who.use(saw);
         Cue.made(level, pos, List.of(planks));
         Cue.done(level, pos);

@@ -118,17 +118,6 @@ public final class CoreWorks {
     static final List<Moving> COOKS_TABLE = List.of(
             part("cooks_table", "knife", CooksTableBlockEntity.KNIFE, Drive.work(10), Motion.turn(1, 0, 0, 1.25f, 15.5f, 12, 0, 30)));
 
-    /**
-     * A hand-cranked saw (#2339): each turn the crank goes once round its axle on the east side and the blade makes one
-     * stroke through the cut. The crank's frame is square about the axle, so a whole turn ends where it began.
-     */
-    private static List<Moving> crankSaw(String block) {
-        return List.of(part(block, "crank", 0, Drive.pulse(11, 0, 0.01f), Motion.turn(1, 0, 0, 16, 10, 8, 0, 360)),
-                part(block, "blade", 0, Drive.pulse(4, 0, 7), Motion.slide(0, 0, 2)));
-    }
-
-    static final List<Moving> CRANK_SAWMILL = crankSaw("crank_sawmill"), CRANK_STONE_SAW = crankSaw("crank_stone_saw");
-
     // --- the diegetic sweep (#1842; models by tools/textures/works_sweep.py) -----------------------------------------
 
     /** How a cauldron tips out: over in 8 ticks, held 6 while it drains, back in 12. */
@@ -161,6 +150,7 @@ public final class CoreWorks {
 
     /** The electric heater's coil glows from cold copper through red to white; only with Create, which it needs. */
     public static void heater(IEventBus modBus) {
+        HandWorks.register(modBus);
         PartRenderer.register(modBus, com.cybersicilian.exile_core.power.ElectricHeater.BE, List.of(
                 part("electric_heater", "coil", 0, Drive.ease(60), Motion.still()).look(Look.heat(0xc8764a, 0xff5a22, 0xfff1c4))));
     }
@@ -171,8 +161,6 @@ public final class CoreWorks {
         PartRenderer.register(modBus, WorkRegistry.WORK_CRATE_BE, WORK_CRATE);
         PartRenderer.register(modBus, StorehouseRegistry.CONTROLLER_BE, STOREHOUSE);
         PartRenderer.register(modBus, ExileFood.COOKS_TABLE_BE, COOKS_TABLE);
-        PartRenderer.register(modBus, com.cybersicilian.exile_core.lumber.LumberRegistry.CRANK_SAWMILL_BE, CRANK_SAWMILL);
-        PartRenderer.register(modBus, com.cybersicilian.exile_core.stoneworks.StoneRegistry.CRANK_STONE_SAW_BE, CRANK_STONE_SAW);
         // the tables that keep a shelf under the top and have no moving parts (#1863): what stands there
         PartRenderer.register(modBus, com.cybersicilian.exile_core.workshop.Workshops.TABLE_BE,
                 state -> state.is(com.cybersicilian.exile_core.workshop.Workshops.CHEMISTS_BENCH.get()) ? CHEMISTS_BENCH : List.<Moving>of(),

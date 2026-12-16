@@ -1,34 +1,8 @@
 {
   "variants": {
-    "facing=north,loaded=false": {
-      "model": "exile_core:block/quern"
-    },
-    "facing=north,loaded=true": {
-      "model": "exile_core:block/quern_loaded"
-    },
-    "facing=east,loaded=false": {
-      "model": "exile_core:block/quern",
-      "y": 90
-    },
-    "facing=east,loaded=true": {
-      "model": "exile_core:block/quern_loaded",
-      "y": 90
-    },
-    "facing=south,loaded=false": {
-      "model": "exile_core:block/quern",
-      "y": 180
-    },
-    "facing=south,loaded=true": {
-      "model": "exile_core:block/quern_loaded",
-      "y": 180
-    },
-    "facing=west,loaded=false": {
-      "model": "exile_core:block/quern",
-      "y": 270
-    },
-    "facing=west,loaded=true": {
-      "model": "exile_core:block/quern_loaded",
-      "y": 270
-    }
+    "facing=north": {"model": "exile_core:block/quern"},
+    "facing=east": {"model": "exile_core:block/quern", "y": 90},
+    "facing=south": {"model": "exile_core:block/quern", "y": 180},
+    "facing=west": {"model": "exile_core:block/quern", "y": 270}
   }
 }

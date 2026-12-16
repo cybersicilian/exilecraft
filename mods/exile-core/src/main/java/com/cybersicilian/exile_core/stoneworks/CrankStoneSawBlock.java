@@ -57,11 +57,11 @@ public class CrankStoneSawBlock extends BaseEntityBlock implements Part.Parted {
     static final String CRANK = "crank", TRAY = "tray", GUIDE = "guide";
     /** As it faces north: the crank on the east side, the tray at the front (north), the rip fence on the west. */
     private static final List<Part> PARTS = List.of(Part.of(CRANK, 14, 4, 3, 16, 15, 13), Part.of(TRAY, 2, 2, 0, 14, 7, 3),
-            Part.of(GUIDE, 0, 5, 3, 2, 10, 13), Part.of("bed", 0, 0, 0, 16, 16, 16));
+            Part.of(GUIDE, 0, 4, 4, 3.8, 9, 14), Part.of("bed", 0, 0, 0, 16, 16, 16));
     private static final VoxelShape[] SHAPES = Turned.shapes(Shapes.or(
             Block.box(1, 0, 0, 15, 6, 16),     // stone bed and its sill
             Block.box(1, 6, 7, 15, 16, 9),     // posts and the frame's crosshead
-            Block.box(0, 5, 3, 2, 10, 13),     // rip fence
+            Block.box(1, 4, 4, 3.75, 8, 13.5), // rip fence
             Block.box(14, 4, 3, 16, 15, 13))); // crank
 
     public CrankStoneSawBlock(Properties props) {

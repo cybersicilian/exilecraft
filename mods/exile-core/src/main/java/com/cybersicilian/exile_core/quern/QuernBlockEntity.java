@@ -1,17 +1,18 @@
 package com.cybersicilian.exile_core.quern;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Grain;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.CrankInventory;
+import com.cybersicilian.exile_core.work.CrankedBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.List;
 import java.util.Optional;
@@ -29,8 +30,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -42,7 +43,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * for ore.
  */
 @KeepsState.Exempt("Its grain and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
-public final class QuernBlockEntity extends BlockEntity implements Workable.Station, Tell {
+public final class QuernBlockEntity extends CrankedBlockEntity implements Workable.Station, Tell {
     /** Calories a grain costs a player at the handle: less than the pestle's, the stone does the work. */
     static final double CALORIES = 1;
     static final double XP = 0.5;
@@ -50,11 +51,12 @@ public final class QuernBlockEntity extends BlockEntity implements Workable.Stat
     private final CrankInventory inventory = new CrankInventory(Grain.QUERN.batch(),
             stack -> level instanceof ServerLevel sl && Grinding.grinds(sl, stack), slot -> {
                 setChanged();
+                contents();
                 if (slot == 0) showLoad();
             });
 
     public QuernBlockEntity(BlockPos pos, BlockState state) {
-        super(QuernRegistry.QUERN_BE.get(), pos, state);
+        super(QuernRegistry.QUERN_BE.get(), pos, state, 0);
     }
 
     public IItemHandler access() { return inventory.access(); }
@@ -90,11 +92,12 @@ public final class QuernBlockEntity extends BlockEntity implements Workable.Stat
             return false;
         }
         turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.COOKING, WorkBeat.CRANK, "quern");
+        turned();
         setChanged();
         ItemStack meal = Grinding.ground(sl, grain, Grain.QUERN);
         sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f, 0.6f + 0.2f * Math.min(1f, turns / (float) Grain.QUERN.strokes()));
-        sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, meal.copyWithCount(1)),
-                worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 5, 0.2, 0.05, 0.2, 0.05);
+        motes(sl, new ItemParticleOption(ParticleTypes.ITEM, meal.copyWithCount(1)), 4, 8, 5.5, 2, 0.04, 0.01);   // down the spout
+        motes(sl, new ItemParticleOption(ParticleTypes.ITEM, meal.copyWithCount(1)), 3, 8, 9, 9, 0.3, 0.02);
         if (turns < Grain.QUERN.strokes()) {
             int done = turns;
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, Grain.QUERN.progress(done), meal));
@@ -114,6 +117,7 @@ public final class QuernBlockEntity extends BlockEntity implements Workable.Stat
             player.ifPresent(p -> ExileXp.award(p, Skill.COOKING, XP));
         }
         turns = hasGrain() ? Math.min(turns, Grain.QUERN.strokes() - 1) : 0;
+        worked();
         return true;
     }
 
@@ -156,6 +160,23 @@ public final class QuernBlockEntity extends BlockEntity implements Workable.Stat
             level.setBlock(worldPosition, state.setValue(QuernBlock.LOADED, loaded), 3);
         }
     }
+
+    // --- how it looks ({@link CrankedBlockEntity}) ---
+
+    @Override protected double done() { return Math.min(1, turns / (double) Grain.QUERN.strokes()); }
+
+    /** The grain stands in the eye, heaped higher the more of it there is. */
+    @Override
+    protected void feed(List<Shown> out) {
+        ItemStack grain = inventory.input();
+        for (int i = 0; i < 3 && grain.getCount() > i * 8; i++) {
+            out.add(new Shown(grain.copyWithCount(1), 8, 12.4f + 0.5f * i, 9, 90, 40 * i, 0, 0.22f));
+        }
+    }
+
+    @Override protected List<ItemStack> tray() { return inventory.outputs(); }
+
+    @Override protected Vec3 trayFloor() { return new Vec3(8, 1.25, 2); }
 
     /** Drops everything when the quern is broken. */
     void spill() {

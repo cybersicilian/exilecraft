@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.dressing;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import com.cybersicilian.exile_core.work.Workables;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -44,6 +45,8 @@ public final class DressingRegistry {
             BLOCKS.registerBlock("crank_stamp_mill", CrankStampMillBlock::new, wood().strength(3.0f));
     public static final DeferredItem<BlockItem> CRANK_STAMP_MILL_ITEM = ITEMS.registerSimpleBlockItem(CRANK_STAMP_MILL);
 
+    public static final Supplier<BlockEntityType<HandStationBlockEntity>> SPALLING_STONE_BE = HandStationBlockEntity.type(BLOCK_ENTITIES, SPALLING_STONE);
+    public static final Supplier<BlockEntityType<HandStationBlockEntity>> ROCKER_BOX_BE = HandStationBlockEntity.type(BLOCK_ENTITIES, ROCKER_BOX);
     public static final Supplier<BlockEntityType<CrankStampMillBlockEntity>> CRANK_STAMP_MILL_BE = BLOCK_ENTITIES.register("crank_stamp_mill",
             () -> BlockEntityType.Builder.of(CrankStampMillBlockEntity::new, CRANK_STAMP_MILL.get()).build(null));
 

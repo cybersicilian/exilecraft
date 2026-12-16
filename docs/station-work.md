@@ -344,6 +344,30 @@ plates), rocker box, mason table, bench vise, lab appliances, the blast furnace'
 already reward aim (knapping, carving, forge, assembly, cauldron, gunsmith's vise) don't. To add one, count strokes
 with `Swing.stroke(...)` in place of 1 and send no `Beats.beat` of your own.
 
+## What a station shows
+
+Ian, 2026-12-16: "Let's improve all of them further, add animations, better realistic graphics, diegetic graphics, etc."
+
+The ten hand stations are drawn as machines: each part that moves is moved by the hand that works it, and what lies in a
+station is the real thing.
+
+| Station | Moves | Shows |
+|---|---|---|
+| Quern | The upper stone and its handle go round with the crank | Grain in the eye, meal round the stones and in the tray |
+| Crank sawmill, crank stone saw | Crank, and a sash blade to and fro that sinks through the piece | Your own log or block, the cut as deep as it is done, sawdust; the stone saw's water, grit and fence |
+| Crank stamp mill | Crank, shaft and cams; three stamps lift in turn and drop | The ore under the stamps |
+| Drawing bench | Crank and two rolls turning against each other | The piece going through the rolls |
+| Bench vise | The screw turns and the jaw closes; tongs pull at the draw plate | The piece clamped |
+| Rocker box | The cradle rocks and settles, water runs over the riffles | The ore on the screen |
+| Sawhorse | | The log, the cut deepening, sawdust heaping under it |
+| Spalling stone | The piece jolts and flattens under each blow | Chips gathering |
+| Spinning wheel | Wheel, bobbin and treadle | |
+
+A crank has weight (`PartState.spin`): a stroke sends it round, it coasts to rest, and strokes kept in time run into one
+another. Motion is in `part/client/HandWorks`; a crank station extends `work/CrankedBlockEntity` (feed, tray, progress), a
+station that holds its piece as a worktop item extends `work/HandStationBlock`. Models and faces are in
+`tools/textures/works_hand.py`. The other processes' blocks: [#3558](https://github.com/cybersicilian/exilecraft/issues/3558).
+
 ## Watching teaches
 
 Ian, 2026-12-03: "When you have an NPC using an artisanal process, I actually want to see them act out the steps if

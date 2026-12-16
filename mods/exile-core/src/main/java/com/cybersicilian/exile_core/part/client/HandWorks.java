@@ -1,0 +1,132 @@
+package com.cybersicilian.exile_core.part.client;
+
+import com.cybersicilian.exile_core.dressing.DressingRegistry;
+import com.cybersicilian.exile_core.dressing.RockerBoxBlock;
+import com.cybersicilian.exile_core.dressing.SpallingStoneBlock;
+import com.cybersicilian.exile_core.lumber.LumberRegistry;
+import com.cybersicilian.exile_core.lumber.SawhorseBlock;
+import com.cybersicilian.exile_core.part.client.Moving.Drive;
+import com.cybersicilian.exile_core.part.client.Moving.Linkage;
+import com.cybersicilian.exile_core.part.client.Moving.Motion;
+import com.cybersicilian.exile_core.quern.QuernRegistry;
+import com.cybersicilian.exile_core.stock.BenchViseBlock;
+import com.cybersicilian.exile_core.stock.StockRegistry;
+import com.cybersicilian.exile_core.stoneworks.CrankStoneSawBlockEntity;
+import com.cybersicilian.exile_core.stoneworks.StoneRegistry;
+import com.cybersicilian.exile_core.workshop.SpinningWheelBlock;
+import com.cybersicilian.exile_core.workshop.Workshops;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.util.Mth;
+import net.neoforged.bus.api.IEventBus;
+
+import static com.cybersicilian.exile_core.work.CrankedBlockEntity.CRANK;
+import static com.cybersicilian.exile_core.work.CrankedBlockEntity.CUT;
+import static com.cybersicilian.exile_core.work.CrankedBlockEntity.TRAY;
+
+/**
+ * The hand stations' moving parts (models by tools/textures/works_hand.py, hinges in texels facing north). On a crank
+ * station each part is geared to the one crank ({@link #TURN}), so nothing moves that the crank doesn't drive.
+ */
+final class HandWorks {
+    /** The crank: it has weight, coasts, and runs on without a stop while it is kept in swing. */
+    private static final Drive TURN = Drive.spin(0.4f);
+    /** The work going down under the tool, and what gathers in a tray or under a bench. */
+    private static final Drive WORK = Drive.forward(12), GATHER = Drive.ease(40);
+
+    private HandWorks() {}
+
+    private static Moving part(String block, String name, int part, Drive drive, Motion motion) {
+        return Moving.of("exile_core", block, name, part, drive, motion);
+    }
+
+    /** Round an axle along x, at (y, z); {@code turns} to one of the crank's, backwards when negative. */
+    private static Motion axle(float y, float z, float turns) { return Motion.turn(1, 0, 0, 8, y, z, 0, 360 * turns); }
+
+    static final List<Moving> QUERN = List.of(
+            part("quern", "runner", CRANK, TURN, Motion.turn(0, 1, 0, 8, 9, 9, 0, 360)),
+            part("quern", "meal", TRAY, GATHER, Motion.grow(8, 1, 2).unlessNone()),
+            part("quern", "ring", CUT, WORK, Motion.still().unlessNone()));
+
+    /** A frame saw: the sash goes to and fro by the crank as it sinks through the piece, the cut open behind it. */
+    private static List<Moving> saw(String block) {
+        Moving sunk = part(block, "blade", CUT, WORK, Motion.raise(1.2f, -6.9f));
+        return List.of(part(block, "crank", CRANK, TURN, axle(10, 9.5f, 1)),
+                part(block, "blade", CRANK, TURN.through(Linkage.PITMAN), Motion.slide(0, 0, 2)).on(sunk),
+                part(block, "kerf", CUT, WORK, Motion.unroll(12.1f).unlessNone()));
+    }
+
+    static final List<Moving> SAWMILL = with(saw("crank_sawmill"), part("crank_sawmill", "dust", TRAY, GATHER, Motion.grow(8, 0, 9).unlessNone()));
+
+    static final List<Moving> STONE_SAW = with(saw("crank_stone_saw"),
+            part("crank_stone_saw", "water", CrankStoneSawBlockEntity.WATER, Drive.ease(20), Motion.raise(-1.75f, 0).unlessNone()),
+            part("crank_stone_saw", "grit", CrankStoneSawBlockEntity.GRIT, Drive.ease(20), Motion.raise(-1.75f, 0).unlessNone()),
+            part("crank_stone_saw", "fence", CrankStoneSawBlockEntity.FENCE, Drive.ease(8).through(Linkage.BACK), Motion.slide(-1, 0, 0)));
+
+    static final List<Moving> STAMP_MILL = stampMill();
+
+    /** Three stamps on one shaft, a third of a turn apart: each cam lifts its stamp, and lets it drop. */
+    private static List<Moving> stampMill() {
+        List<Moving> out = new ArrayList<>(List.of(part("crank_stamp_mill", "crank", CRANK, TURN, axle(12, 10.5f, 1)),
+                part("crank_stamp_mill", "shaft", CRANK, TURN, axle(12, 10.5f, 1))));
+        for (int i = 0; i < 3; i++) {
+            float lead = i / 3f;
+            out.add(part("crank_stamp_mill", "cam_" + i, CRANK, TURN.through(s -> Mth.frac(s + lead)), axle(12, 10.5f, 1)));
+            out.add(part("crank_stamp_mill", "stamp_" + i, CRANK, TURN.through(Linkage.cam(lead)), Motion.raise(0, 2.5f)));
+        }
+        return List.copyOf(out);
+    }
+
+    /** The rolls turn against each other and draw the piece through toward the tray. */
+    static final List<Moving> DRAWING_BENCH = List.of(part("drawing_bench", "crank", CRANK, TURN, axle(10.5f, 8, -1)),
+            part("drawing_bench", "axle", CRANK, TURN, axle(10.5f, 8, -1)), part("drawing_bench", "roll_low", CRANK, TURN, axle(10.5f, 8, -1)),
+            part("drawing_bench", "roll_high", CRANK, TURN, axle(12.75f, 8, 1)));
+
+    static final List<Moving> BENCH_VISE = benchVise();
+
+    /** The screw's handle turns and the jaw comes up to the piece; the tongs pull out from the draw plate. */
+    private static List<Moving> benchVise() {
+        Moving jaw = part("bench_vise", "jaw", BenchViseBlock.JAW, Drive.ease(10).through(Linkage.BACK), Motion.slide(0, 0, -1.5f));
+        return List.of(jaw, part("bench_vise", "handle", BenchViseBlock.JAW, Drive.ease(10), Motion.turn(0, 0, 1, 8, 13, 2, 0, -540)).on(jaw),
+                part("bench_vise", "tongs", BenchViseBlock.TONGS, Drive.pulse(7, 2, 3), Motion.slide(4, 0, 0).unlessNone()));
+    }
+
+    static final List<Moving> ROCKER_BOX = rockerBox();
+
+    private static List<Moving> rockerBox() {
+        Moving cradle = part("rocker_box", "cradle", RockerBoxBlock.CRADLE, Drive.sway(14, 12), Motion.turn(0, 0, 1, 8, 12, 8, -10, 10));
+        return List.of(cradle, part("rocker_box", "water", RockerBoxBlock.WASH, Drive.pulse(4, 10, 14), Motion.raise(-0.7f, 0).unlessNone()).on(cradle));
+    }
+
+    static final List<Moving> SAWHORSE = List.of(part("sawhorse", "kerf", SawhorseBlock.KERF, WORK, Motion.unroll(24.1f).unlessNone()),
+            part("sawhorse", "dust", SawhorseBlock.DUST, GATHER, Motion.grow(8, 0, 8).unlessNone()));
+
+    static final List<Moving> SPALLING_STONE = List.of(
+            part("spalling_stone", "chips", SpallingStoneBlock.CHIPS, GATHER, Motion.grow(8, 10, 8).unlessNone()));
+
+    /** One handful of wool is three turns of the wheel and nine of the bobbin, the treadle going under it. */
+    private static final Drive SPUN = Drive.spin(0.12f);
+    static final List<Moving> SPINNING_WHEEL = List.of(part("spinning_wheel", "wheel", SpinningWheelBlock.WHEEL, SPUN, axle(10, 8, 3)),
+            part("spinning_wheel", "bobbin", SpinningWheelBlock.WHEEL, SPUN, axle(9.5f, 8, 9)),
+            part("spinning_wheel", "treadle", SpinningWheelBlock.WHEEL, SPUN.through(s -> 0.5f - 0.5f * Mth.cos(s * 3 * Mth.TWO_PI)),
+                    Motion.turn(1, 0, 0, 8, 1, 1.5f, 0, 12)));
+
+    private static List<Moving> with(List<Moving> parts, Moving... more) {
+        List<Moving> out = new ArrayList<>(parts);
+        out.addAll(List.of(more));
+        return List.copyOf(out);
+    }
+
+    static void register(IEventBus modBus) {
+        PartRenderer.register(modBus, QuernRegistry.QUERN_BE, QUERN);
+        PartRenderer.register(modBus, LumberRegistry.CRANK_SAWMILL_BE, SAWMILL);
+        PartRenderer.register(modBus, StoneRegistry.CRANK_STONE_SAW_BE, STONE_SAW);
+        PartRenderer.register(modBus, DressingRegistry.CRANK_STAMP_MILL_BE, STAMP_MILL);
+        PartRenderer.register(modBus, StockRegistry.DRAWING_BENCH_BE, DRAWING_BENCH);
+        PartRenderer.register(modBus, StockRegistry.BENCH_VISE_BE, BENCH_VISE);
+        PartRenderer.register(modBus, DressingRegistry.ROCKER_BOX_BE, ROCKER_BOX);
+        PartRenderer.register(modBus, LumberRegistry.SAWHORSE_BE, SAWHORSE);
+        PartRenderer.register(modBus, DressingRegistry.SPALLING_STONE_BE, SPALLING_STONE);
+        PartRenderer.register(modBus, Workshops.SPINNING_WHEEL_BE, SPINNING_WHEEL);
+    }
+}

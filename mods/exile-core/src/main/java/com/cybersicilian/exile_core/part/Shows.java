@@ -9,4 +9,7 @@ public interface Shows {
     record Shown(ItemStack stack, float x, float y, float z, float xRot, float yRot, float zRot, float scale) {}
 
     List<Shown> shown();
+
+    /** What stands there at {@code now} (game time with the partial tick), for contents that move as they are worked. */
+    default List<Shown> shown(double now) { return shown(); }
 }

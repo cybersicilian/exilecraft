@@ -1,0 +1,20 @@
+Faces for a pack's hand-worked stations: a hand quern, crank-driven frame saws, a stamp mill, a wire-drawing bench, a bench vise, a gold rocker box and a stone-breaking slab. Worn, honest, pre-industrial workshop materials.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile. One square 1024x1024 image. 4 columns by 4 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile). No text, labels, numbers or grid lines. No magenta, pink or purple anywhere in a tile.
+Tiles, left to right, top to bottom, exactly one per cell:
+1 millstone seen from above: pale warm grey grit stone filling the whole tile, dressed with straight furrows running out from a dark round eye in the exact centre, a lighter worn rim
+2 millstone side: pale warm grey grit stone drum, pecked with short upright chisel marks, one darker iron band across the middle
+3 saw blade, flat side: cold grey steel sheet with a bright polished stripe along the cutting side and rust flecks at the other, large plain triangular teeth along the bottom edge in dark steel
+4 stamp shoe: heavy dark cast iron block, battered bright and chipped along its bottom edge, a collar band near the top
+5 iron roll: smooth turned steel cylinder seen from the side, horizontal bands of light with one bright highlight line and dark ends
+6 draw plate: dark steel plate with three rows of three round holes getting smaller from top to bottom, each hole rimmed bright
+7 vise jaw: dark iron face cut with a crosshatch of square serrations, worn bright in the middle
+8 mortar rock: dark blue-grey hard boulder stone, battered pale in the middle with a few short cracks and chips
+9 breaking slab seen from above: smooth dark grey stone with a pale bruised star of hammer marks in the middle and fine cracks running out from it
+10 breaking slab side: the same dark grey stone, rough split layers with a smooth top edge
+11 wire screen: woven iron wire mesh, square holes showing dark behind, a thin wooden frame round the edge
+12 wet riffle board: water-darkened brown planks with two raised cross bars and a little black sand and a few tiny gold specks caught behind each bar
+13 sawdust heap seen from above: pale yellow-tan loose sawdust in soft clumps
+14 ground meal seen from above: creamy off-white coarse flour in soft clumps with a few bran flecks
+15 stone slurry: wet mid-grey ground stone mud with darker wet streaks
+16 hard-worn wooden crank grip: turned pale ash wood seen from the side, darkened by hands in the middle, a thin iron ferrule at each end

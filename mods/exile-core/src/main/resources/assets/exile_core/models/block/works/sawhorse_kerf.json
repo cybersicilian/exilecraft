@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/timber", "kerf": "exile_core:block/works/kerf"},
+  "elements": [
+    {"from": [3.9, 15.95, 7.75], "to": [12.1, 24.1, 8.25], "faces": {"north": {"uv": [3.9000000000000004, 7.899999999999999, 12.1, 16.0], "texture": "#kerf"}, "south": {"uv": [3.9, 7.899999999999999, 12.1, 16.0], "texture": "#kerf"}, "west": {"uv": [7.75, 7.899999999999999, 8.25, 16.0], "texture": "#kerf"}, "east": {"uv": [7.75, 7.899999999999999, 8.25, 16.0], "texture": "#kerf"}, "up": {"uv": [3.9, 7.75, 12.1, 8.25], "texture": "#kerf"}, "down": {"uv": [3.9, 7.75, 12.1, 8.25], "texture": "#kerf"}}}
+  ]
+}

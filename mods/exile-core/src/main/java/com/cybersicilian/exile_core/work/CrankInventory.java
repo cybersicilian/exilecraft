@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.work;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -63,6 +64,15 @@ public final class CrankInventory {
             if (!stack.isEmpty()) return Optional.of(stack.copy());
         }
         return Optional.empty();
+    }
+
+    /** What lies in the tray, slot by slot (the stacks themselves: look, don't touch). */
+    public List<ItemStack> outputs() {
+        List<ItemStack> out = new ArrayList<>();
+        for (int slot = FIRST_OUTPUT; slot < SLOT_COUNT; slot++) {
+            if (!items.getStackInSlot(slot).isEmpty()) out.add(items.getStackInSlot(slot));
+        }
+        return out;
     }
 
     public ItemStack take() {

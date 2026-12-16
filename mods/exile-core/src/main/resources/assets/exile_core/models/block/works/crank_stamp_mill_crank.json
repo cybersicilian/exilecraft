@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/mortar", "bar": "exile_core:block/works/bar", "grip": "exile_core:block/works/grip", "plate": "exile_core:block/works/plate"},
+  "elements": [
+    {"from": [14.75, 11, 9.5], "to": [16, 13, 11.5], "faces": {"north": {"uv": [0, 3, 1.25, 5], "texture": "#plate"}, "south": {"uv": [14.75, 3, 16.0, 5], "texture": "#plate"}, "west": {"uv": [9.5, 3, 11.5, 5], "texture": "#plate"}, "east": {"uv": [4.5, 3, 6.5, 5], "texture": "#plate"}, "up": {"uv": [14.75, 9.5, 16.0, 11.5], "texture": "#plate"}, "down": {"uv": [14.75, 4.5, 16.0, 6.5], "texture": "#plate"}}},
+    {"from": [15, 8, 10.0], "to": [15.75, 14, 11.0], "faces": {"north": {"uv": [0.25, 2, 1.0, 8], "texture": "#bar"}, "south": {"uv": [15, 2, 15.75, 8], "texture": "#bar"}, "west": {"uv": [10.0, 2, 11.0, 8], "texture": "#bar"}, "east": {"uv": [5.0, 2, 6.0, 8], "texture": "#bar"}, "up": {"uv": [15, 10.0, 15.75, 11.0], "texture": "#bar"}, "down": {"uv": [15, 5.0, 15.75, 6.0], "texture": "#bar"}}},
+    {"from": [14.9, 14, 9.25], "to": [15.9, 15.5, 11.75], "faces": {"north": {"uv": [0.09999999999999964, 0.5, 1.0999999999999996, 2.0], "texture": "#plate"}, "south": {"uv": [14.9, 0.5, 15.9, 2.0], "texture": "#plate"}, "west": {"uv": [9.25, 0.5, 11.75, 2.0], "texture": "#plate"}, "east": {"uv": [4.25, 0.5, 6.75, 2.0], "texture": "#plate"}, "up": {"uv": [14.9, 9.25, 15.9, 11.75], "texture": "#plate"}, "down": {"uv": [14.9, 4.25, 15.9, 6.75], "texture": "#plate"}}},
+    {"from": [15.5, 7.25, 9.75], "to": [18.5, 8.75, 11.25], "faces": {"north": {"uv": [13.0, 7.25, 16.0, 8.75], "texture": "#grip"}, "south": {"uv": [13.0, 7.25, 16.0, 8.75], "texture": "#grip"}, "west": {"uv": [9.75, 7.25, 11.25, 8.75], "texture": "#grip"}, "east": {"uv": [4.75, 7.25, 6.25, 8.75], "texture": "#grip"}, "up": {"uv": [13.0, 9.75, 16.0, 11.25], "texture": "#grip"}, "down": {"uv": [13.0, 4.75, 16.0, 6.25], "texture": "#grip"}}}
+  ]
+}

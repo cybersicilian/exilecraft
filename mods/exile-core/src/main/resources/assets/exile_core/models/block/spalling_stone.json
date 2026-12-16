@@ -1,110 +1,11 @@
 {
   "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "minecraft:block/smooth_stone",
-    "rock": "minecraft:block/smooth_stone",
-    "face": "minecraft:block/smooth_stone_slab_side",
-    "base": "minecraft:block/cobblestone"
-  },
+  "textures": {"particle": "exile_core:block/works/split", "bruised": "exile_core:block/works/bruised", "mortar": "exile_core:block/works/mortar", "split": "exile_core:block/works/split"},
   "elements": [
-    {
-      "name": "base",
-      "from": [
-        2,
-        0,
-        3
-      ],
-      "to": [
-        14,
-        4,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#base"
-        },
-        "south": {
-          "texture": "#base"
-        },
-        "east": {
-          "texture": "#base"
-        },
-        "west": {
-          "texture": "#base"
-        },
-        "up": {
-          "texture": "#base"
-        },
-        "down": {
-          "texture": "#base"
-        }
-      }
-    },
-    {
-      "name": "slab",
-      "from": [
-        1,
-        4,
-        2
-      ],
-      "to": [
-        15,
-        10,
-        14
-      ],
-      "faces": {
-        "north": {
-          "texture": "#rock"
-        },
-        "south": {
-          "texture": "#rock"
-        },
-        "east": {
-          "texture": "#rock"
-        },
-        "west": {
-          "texture": "#rock"
-        },
-        "up": {
-          "texture": "#rock"
-        },
-        "down": {
-          "texture": "#rock"
-        }
-      }
-    },
-    {
-      "name": "face",
-      "from": [
-        3,
-        10,
-        4
-      ],
-      "to": [
-        13,
-        10.01,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#face"
-        },
-        "south": {
-          "texture": "#face"
-        },
-        "east": {
-          "texture": "#face"
-        },
-        "west": {
-          "texture": "#face"
-        },
-        "up": {
-          "texture": "#face"
-        },
-        "down": {
-          "texture": "#face"
-        }
-      }
-    }
+    {"from": [2, 0, 3], "to": [14, 3, 13], "faces": {"north": {"uv": [2, 13, 14, 16], "texture": "#mortar"}, "south": {"uv": [2, 13, 14, 16], "texture": "#mortar"}, "west": {"uv": [3, 13, 13, 16], "texture": "#mortar"}, "east": {"uv": [3, 13, 13, 16], "texture": "#mortar"}, "up": {"uv": [2, 3, 14, 13], "texture": "#mortar"}, "down": {"uv": [2, 3, 14, 13], "texture": "#mortar", "cullface": "down"}}},
+    {"from": [1, 3, 2], "to": [15, 9, 14], "faces": {"north": {"uv": [1, 7, 15, 13], "texture": "#split"}, "south": {"uv": [1, 7, 15, 13], "texture": "#split"}, "west": {"uv": [2, 7, 14, 13], "texture": "#split"}, "east": {"uv": [2, 7, 14, 13], "texture": "#split"}, "up": {"uv": [1, 2, 15, 14], "texture": "#split"}, "down": {"uv": [1, 2, 15, 14], "texture": "#split"}}},
+    {"from": [2, 9, 3], "to": [14, 10, 13], "faces": {"north": {"uv": [2, 6, 14, 7], "texture": "#split"}, "south": {"uv": [2, 6, 14, 7], "texture": "#split"}, "west": {"uv": [3, 6, 13, 7], "texture": "#split"}, "east": {"uv": [3, 6, 13, 7], "texture": "#split"}, "up": {"uv": [2, 3, 14, 13], "texture": "#bruised"}, "down": {"uv": [2, 3, 14, 13], "texture": "#split"}}},
+    {"from": [0.5, 0, 9], "to": [2, 1.25, 11], "faces": {"north": {"uv": [14, 14.75, 15.5, 16.0], "texture": "#split"}, "south": {"uv": [0.5, 14.75, 2.0, 16.0], "texture": "#split"}, "west": {"uv": [9, 14.75, 11, 16.0], "texture": "#split"}, "east": {"uv": [5, 14.75, 7, 16.0], "texture": "#split"}, "up": {"uv": [0.5, 9, 2.0, 11], "texture": "#split"}, "down": {"uv": [0.5, 5, 2.0, 7], "texture": "#split", "cullface": "down"}}},
+    {"from": [13, 0, 1.5], "to": [14.5, 1, 3], "faces": {"north": {"uv": [1.5, 15, 3.0, 16], "texture": "#split"}, "south": {"uv": [13, 15, 14.5, 16], "texture": "#split"}, "west": {"uv": [1.5, 15, 3.0, 16], "texture": "#split"}, "east": {"uv": [13, 15, 14.5, 16], "texture": "#split"}, "up": {"uv": [13, 1.5, 14.5, 3.0], "texture": "#split"}, "down": {"uv": [13, 13, 14.5, 14.5], "texture": "#split", "cullface": "down"}}}
   ]
 }

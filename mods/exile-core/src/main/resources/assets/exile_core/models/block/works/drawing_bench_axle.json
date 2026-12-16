@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/board", "bar": "exile_core:block/works/bar"},
+  "elements": [
+    {"from": [13, 10, 7.5], "to": [14.75, 11, 8.5], "faces": {"north": {"uv": [1.25, 5, 3.0, 6], "texture": "#bar"}, "south": {"uv": [13, 5, 14.75, 6], "texture": "#bar"}, "west": {"uv": [7.5, 5, 8.5, 6], "texture": "#bar"}, "east": {"uv": [7.5, 5, 8.5, 6], "texture": "#bar"}, "up": {"uv": [13, 7.5, 14.75, 8.5], "texture": "#bar"}, "down": {"uv": [13, 7.5, 14.75, 8.5], "texture": "#bar"}}}
+  ]
+}

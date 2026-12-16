@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/split", "bruised": "exile_core:block/works/bruised", "split": "exile_core:block/works/split"},
+  "elements": [
+    {"from": [1.25, 9, 2.25], "to": [2, 9.75, 3.5], "faces": {"north": {"uv": [14, 6.25, 14.75, 7.0], "texture": "#bruised"}, "south": {"uv": [1.25, 6.25, 2.0, 7.0], "texture": "#bruised"}, "west": {"uv": [2.25, 6.25, 3.5, 7.0], "texture": "#bruised"}, "east": {"uv": [12.5, 6.25, 13.75, 7.0], "texture": "#bruised"}, "up": {"uv": [1.25, 2.25, 2.0, 3.5], "texture": "#bruised"}, "down": {"uv": [1.25, 12.5, 2.0, 13.75], "texture": "#bruised"}}},
+    {"from": [12, 10, 4], "to": [13.5, 10.5, 5], "faces": {"north": {"uv": [2.5, 5.5, 4.0, 6.0], "texture": "#bruised"}, "south": {"uv": [12, 5.5, 13.5, 6.0], "texture": "#bruised"}, "west": {"uv": [4, 5.5, 5, 6.0], "texture": "#bruised"}, "east": {"uv": [11, 5.5, 12, 6.0], "texture": "#bruised"}, "up": {"uv": [12, 4, 13.5, 5], "texture": "#bruised"}, "down": {"uv": [12, 11, 13.5, 12], "texture": "#bruised"}}},
+    {"from": [3, 10, 11], "to": [4, 10.75, 12.25], "faces": {"north": {"uv": [12, 5.25, 13, 6.0], "texture": "#split"}, "south": {"uv": [3, 5.25, 4, 6.0], "texture": "#split"}, "west": {"uv": [11, 5.25, 12.25, 6.0], "texture": "#split"}, "east": {"uv": [3.75, 5.25, 5.0, 6.0], "texture": "#split"}, "up": {"uv": [3, 11, 4, 12.25], "texture": "#split"}, "down": {"uv": [3, 3.75, 4, 5.0], "texture": "#split"}}},
+    {"from": [13, 10, 10], "to": [13.75, 10.5, 11], "faces": {"north": {"uv": [2.25, 5.5, 3.0, 6.0], "texture": "#split"}, "south": {"uv": [13, 5.5, 13.75, 6.0], "texture": "#split"}, "west": {"uv": [10, 5.5, 11, 6.0], "texture": "#split"}, "east": {"uv": [5, 5.5, 6, 6.0], "texture": "#split"}, "up": {"uv": [13, 10, 13.75, 11], "texture": "#split"}, "down": {"uv": [13, 5, 13.75, 6], "texture": "#split"}}}
+  ]
+}

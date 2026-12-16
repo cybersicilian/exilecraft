@@ -1,17 +1,18 @@
 package com.cybersicilian.exile_core.dressing;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Dressing;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.CrankInventory;
+import com.cybersicilian.exile_core.work.CrankedBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,8 +31,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -43,7 +44,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * sawmill's ({@code lumber.CrankSawmillBlockEntity}), with ore for logs.
  */
 @KeepsState.Exempt("Its ore and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
-public final class CrankStampMillBlockEntity extends BlockEntity implements Workable.Station, Tell {
+public final class CrankStampMillBlockEntity extends CrankedBlockEntity implements Workable.Station, Tell {
     /** Calories an ore costs a player at the crank: less than at the anvil, the cam does the lifting. */
     static final double CALORIES = 2;
     static final double XP = 1;
@@ -51,11 +52,12 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
     private final CrankInventory inventory = new CrankInventory(Dressing.CRANK_STAMP_MILL.batch(),
             stack -> level instanceof ServerLevel sl && OreDressing.breaks(sl, stack), slot -> {
                 setChanged();
+                contents();
                 if (slot == 0) showLoad();
             });
 
     public CrankStampMillBlockEntity(BlockPos pos, BlockState state) {
-        super(DressingRegistry.CRANK_STAMP_MILL_BE.get(), pos, state);
+        super(DressingRegistry.CRANK_STAMP_MILL_BE.get(), pos, state, 0);
     }
 
     public IItemHandler access() { return inventory.access(); }
@@ -91,12 +93,13 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
             return false;
         }
         turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.MINING, WorkBeat.CRANK, "dressing");
+        turned();
         setChanged();
         ItemStack crushed = OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL);
         sl.playSound(null, worldPosition, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9f, 0.6f + 0.3f * Math.min(1f, turns / (float) Dressing.CRANK_STAMP_MILL.strokes()));
         sl.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.3f, 0.7f);
-        sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ore.copyWithCount(1)),
-                worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 5, 0.2, 0.05, 0.2, 0.05);
+        motes(sl, new ItemParticleOption(ParticleTypes.ITEM, ore.copyWithCount(1)), 6, 8, 5.5, 8, 0.2, 0.06);
+        motes(sl, ParticleTypes.WHITE_ASH, 4, 8, 6, 6, 0.25, 0.01);   // rock dust
         if (turns < Dressing.CRANK_STAMP_MILL.strokes()) {
             int done = turns;
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, Dressing.CRANK_STAMP_MILL.progress(done), crushed));
@@ -116,6 +119,7 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
             player.ifPresent(p -> ExileXp.award(p, Skill.MINING, XP));
         }
         turns = hasOre() ? Math.min(turns, Dressing.CRANK_STAMP_MILL.strokes() - 1) : 0;
+        worked();
         return true;
     }
 
@@ -165,6 +169,23 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
             level.setBlock(worldPosition, state.setValue(CrankStampMillBlock.LOADED, loaded), 3);
         }
     }
+
+    // --- how it looks ({@link CrankedBlockEntity}) ---
+
+    @Override protected double done() { return Math.min(1, turns / (double) Dressing.CRANK_STAMP_MILL.strokes()); }
+
+    /** A piece of the ore under each stamp, as far as it goes round. */
+    @Override
+    protected void feed(List<Shown> out) {
+        ItemStack ore = inventory.input();
+        for (int i = 0; i < Math.min(3, ore.getCount()); i++) {
+            out.add(new Shown(ore.copyWithCount(1), 5 + 3 * i, 4.3f, 8, 90, 70 * i, 0, 0.25f));
+        }
+    }
+
+    @Override protected List<ItemStack> tray() { return inventory.outputs(); }
+
+    @Override protected Vec3 trayFloor() { return new Vec3(8, 1, 1.75); }
 
     /** Drops everything when the mill is broken. */
     void spill() {

@@ -1,18 +1,20 @@
 package com.cybersicilian.exile_core.stock;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Stock;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.CrankInventory;
+import com.cybersicilian.exile_core.work.CrankedBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -25,10 +27,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -41,19 +44,22 @@ import net.neoforged.neoforge.items.IItemHandler;
  * is lost. Turns in progress are saved.
  */
 @KeepsState.Exempt("Its stock and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
-public final class DrawingBenchBlockEntity extends BlockEntity implements Workable.Station, Tell {
+public final class DrawingBenchBlockEntity extends CrankedBlockEntity implements Workable.Station, Tell {
     /** Calories a piece costs a player at the crank: less than by hand, the crank does the pulling. */
     static final double CALORIES = 1.5;
     static final double XP = 1.0;
+    /** Where a piece goes in and comes out, and the height the rolls meet at, in texels. */
+    private static final float FEED_Z = 12, OUT_Z = 4, NIP = 11.5f;
     private int turns;
     private final CrankInventory inventory = new CrankInventory(Stock.CRANK_BENCH.batch(),
             stack -> level instanceof ServerLevel sl && !made(sl, stack).isEmpty(), slot -> {
                 setChanged();
+                contents();
                 if (slot == 0) showLoad();
             });
 
     public DrawingBenchBlockEntity(BlockPos pos, BlockState state) {
-        super(StockRegistry.DRAWING_BENCH_BE.get(), pos, state);
+        super(StockRegistry.DRAWING_BENCH_BE.get(), pos, state, 0);
     }
 
     public IItemHandler access() { return inventory.access(); }
@@ -99,11 +105,12 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
             return false;
         }
         turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.SMITHING, WorkBeat.CRANK, "smithy");
+        turned();
         setChanged();
         ItemStack out = made(sl, piece);
         sl.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.7f, 0.6f + 0.3f * Math.min(1f, turns / (float) Stock.CRANK_BENCH.strokes()));
         sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.2f, 0.8f);
-        sl.sendParticles(ParticleTypes.CRIT, worldPosition.getX() + 0.5, worldPosition.getY() + 0.7, worldPosition.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.03);
+        motes(sl, ParticleTypes.CRIT, 2, 8, 11.5, 6.5, 0.12, 0.03);   // scale off the rolls
         if (turns < Stock.CRANK_BENCH.strokes()) {
             int done = turns;
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, Stock.CRANK_BENCH.progress(done), out));
@@ -123,6 +130,7 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
             player.ifPresent(p -> ExileXp.award(p, Skill.SMITHING, XP));
         }
         turns = hasStock() ? Math.min(turns, Stock.CRANK_BENCH.strokes() - 1) : 0;
+        worked();
         return true;
     }
 
@@ -167,6 +175,37 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
             level.setBlock(worldPosition, state.setValue(DrawingBenchBlock.LOADED, loaded), 3);
         }
     }
+
+    // --- how it looks ({@link CrankedBlockEntity}) ---
+
+    @Override protected double done() { return Math.min(1, turns / (double) Stock.CRANK_BENCH.strokes()); }
+
+    /** The piece lying at the rolls, and the rest of the stack behind it. */
+    @Override
+    protected void feed(List<Shown> out) {
+        ItemStack stock = inventory.input();
+        if (stock.isEmpty()) return;
+        out.add(new Shown(stock.copyWithCount(1), 8, NIP, FEED_Z, 90, 0, 0, 0.3f));
+        for (int i = 0; i < 3 && stock.getCount() > 1 + i * 8; i++) {
+            out.add(new Shown(stock.copyWithCount(1), 4, 9.3f + 0.5f * i, 13.5f, 90, 0, 30 * i, 0.3f));
+        }
+    }
+
+    /** The piece goes through between the rolls as the crank turns, and comes out over the tray. */
+    @Override
+    public List<Shown> shown(double now) {
+        List<Shown> still = shown();
+        if (!hasStock()) return still;
+        List<Shown> out = new ArrayList<>(still);
+        Shown in = still.getFirst();
+        float z = Mth.lerp(parts.forward(CUT, 24, now), FEED_Z, OUT_Z);
+        out.set(0, new Shown(in.stack(), in.x(), in.y(), z, in.xRot(), in.yRot(), in.zRot(), in.scale()));
+        return out;
+    }
+
+    @Override protected List<ItemStack> tray() { return inventory.outputs(); }
+
+    @Override protected Vec3 trayFloor() { return new Vec3(8, 3, 1.75); }
 
     /** Drops everything when the bench is broken. */
     void spill() {

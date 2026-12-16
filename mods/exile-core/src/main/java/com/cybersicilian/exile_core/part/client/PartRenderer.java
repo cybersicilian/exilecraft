@@ -67,7 +67,7 @@ public class PartRenderer<T extends BlockEntity> implements BlockEntityRenderer<
         pose.pushPose();
         face(be, pose);
         if (be instanceof Moves moves) for (Moving m : moving.apply(be.getBlockState())) part(moves, m, now, pose, buffers, light);
-        if (be instanceof Shows shows && near(be)) for (Shows.Shown s : shows.shown()) item(be, s, pose, buffers, light);
+        if (be instanceof Shows shows && near(be)) for (Shows.Shown s : shows.shown(now)) item(be, s, pose, buffers, light);
         pose.popPose();
     }
 

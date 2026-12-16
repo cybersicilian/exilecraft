@@ -28,9 +28,43 @@ public record Moving(ModelResourceLocation model, int part, Drive drive, Motion 
         /** Out and back when told to. */
         static Drive pulse(float out, float hold, float back) { return (be, p, now) -> be.parts().pulse(p, out, hold, back, now); }
 
+        /** Once round for each pulse, with weight ({@code PartState.spin}). */
+        static Drive spin(float stiff) { return (be, p, now) -> be.parts().spin(p, stiff, now); }
+
+        /** Work on a piece: eases forward, and starts again at once with a new one. */
+        static Drive forward(float ticks) { return (be, p, now) -> be.parts().forward(p, ticks, now); }
+
+        /** Rocking after each pulse, about the middle of its travel. */
+        static Drive sway(float period, float fade) { return (be, p, now) -> be.parts().sway(p, period, fade, now); }
+
+        /** This drive through a linkage: a cam, a pitman, a gear ({@code shape} takes its share and gives the part's). */
+        default Drive through(Linkage shape) { return (be, p, now) -> shape.at(at(be, p, now)); }
+
         /** To and fro, once in {@code period} ticks, while it works. */
         static Drive work(float period) {
             return (be, p, now) -> be.parts().ease(p, be.want(p), 6, false, now) * (0.5f - 0.5f * Mth.cos((float) (now % period / period * Math.PI * 2)));
+        }
+    }
+
+    /** What a linkage makes of a share. */
+    @FunctionalInterface
+    public interface Linkage {
+        float at(float share);
+
+        /** The other way about. */
+        Linkage BACK = s -> 1 - s;
+
+        /** A pitman on a crank: out and back once a turn. */
+        Linkage PITMAN = s -> 0.5f - 0.5f * Mth.cos(s * Mth.TWO_PI);
+
+        /** A cam under a stamp, {@code lead} of a turn ahead: lifts it over half a turn, then lets it drop. */
+        static Linkage cam(float lead) {
+            return s -> {
+                float at = Mth.frac(s + lead);
+                if (at < 0.5f) return Mth.sin(at * Mth.PI);
+                float fall = (at - 0.5f) / 0.12f;
+                return fall < 1 ? 1 - fall * fall : 0;
+            };
         }
     }
 
@@ -45,6 +79,14 @@ public record Moving(ModelResourceLocation model, int part, Drive drive, Motion 
                 pose.translate(px / 16, py / 16, pz / 16);
                 pose.mulPose(new Quaternionf().rotationAxis(Mth.lerp(s, from, to) * Mth.DEG_TO_RAD, ax, ay, az));
                 pose.translate(-px / 16, -py / 16, -pz / 16);
+            };
+        }
+
+        /** This motion, the part gone from sight while its share is 0 (a cut not begun, an empty trough). */
+        default Motion unlessNone() {
+            return (pose, s) -> {
+                if (s > 0.004f) apply(pose, s);
+                else pose.scale(0, 0, 0);
             };
         }
 

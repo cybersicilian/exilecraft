@@ -1,16 +1,18 @@
 package com.cybersicilian.exile_core.dressing;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Dressing;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.part.FixtureBlockEntity;
 import com.cybersicilian.exile_core.part.Turned;
+import com.cybersicilian.exile_core.work.HandStationBlock;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.mojang.serialization.MapCodec;
@@ -18,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,18 +33,14 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.joml.Vector3f;
 
 /**
  * The ore ladder's hand rung for washing (docs/progression/processing-ladders.md, ore; #2336): a rocker box, a wooden
@@ -51,37 +50,23 @@ import org.joml.Vector3f;
  * ore ({@link OreDressing#washed}, nuggets). No tool wears; the work trains Mining. No block entity: the ore is a
  * {@link Worktop} item. A townsperson rocks it through {@link #WORK}.
  */
-public class RockerBoxBlock extends HorizontalDirectionalBlock implements Tell.Source {
+public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
     public static final MapCodec<RockerBoxBlock> CODEC = simpleCodec(RockerBoxBlock::new);
     static final String ORE = "ore";
+    /** The cradle, rocking after a stroke; the water over the riffles, in and out with it. */
+    public static final int CRADLE = 0, WASH = 1;
     static final double CALORIES = 2;
     static final double XP = 1;
-    /** The ore sits in the hopper at the head of the box. */
-    private static final Vector3f IN_HOPPER = new Vector3f(0, -0.2f, -0.2f);
-    private static final VoxelShape[] SHAPES = Turned.shapes(Shapes.or(
+    private static final VoxelShape SHAPE = Shapes.or(
             Block.box(2, 0, 1, 14, 3, 15),      // rockers
             Block.box(3, 3, 1, 13, 9, 15),      // the box and its riffles
-            Block.box(2, 9, 1, 14, 13, 7)));    // the hopper at the head
+            Block.box(2, 9, 1, 14, 13, 7));    // the hopper at the head
 
     public RockerBoxBlock(Properties props) {
-        super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        super(SHAPE, 2, () -> DressingRegistry.ROCKER_BOX_BE.get(), props);
     }
 
-    @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPES[state.getValue(FACING).get2DDataValue()];
-    }
+    @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
@@ -120,7 +105,7 @@ public class RockerBoxBlock extends HorizontalDirectionalBlock implements Tell.S
         if (!Worktop.get(level, pos, ORE).isEmpty() || !OreDressing.washes(level, held)) return false;
         ItemStack one = held.copyWithCount(1);
         if (who.spends()) held.shrink(1);
-        Worktop.place(level, pos, ORE, one, IN_HOPPER);
+        Worktop.place(level, pos, ORE, one, at(level.getBlockState(pos), 8, 10, 4));   // on the hopper's screen
         level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
         return true;
     }
@@ -134,7 +119,11 @@ public class RockerBoxBlock extends HorizontalDirectionalBlock implements Tell.S
         Optional<ServerPlayer> player = who.asPlayer();
         ItemStack heavy = OreDressing.washed(level, ore, Dressing.ROCKER_BOX);
         level.playSound(null, pos, SoundEvents.BOAT_PADDLE_WATER, SoundSource.BLOCKS, 0.7f, 0.8f + 0.3f * done / Dressing.ROCKER_BOX.strokes());
-        level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 8, 0.25, 0.05, 0.25, 0.05);
+        FixtureBlockEntity.pulse(level, pos, CRADLE);
+        FixtureBlockEntity.pulse(level, pos, WASH);
+        Vec3 tail = Turned.spot(pos, level.getBlockState(pos), 8, 5, 12), screen = Turned.spot(pos, level.getBlockState(pos), 8, 9, 4);
+        level.sendParticles(ParticleTypes.SPLASH, tail.x, tail.y, tail.z, 8, 0.2, 0.03, 0.2, 0.05);
+        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ore), screen.x, screen.y, screen.z, 3, 0.15, 0.02, 0.1, 0.02);
         if (done < Dressing.ROCKER_BOX.strokes()) {
             who.cue(p -> Cue.glance(p, pos, Cue.Gauge.PROGRESS, Dressing.ROCKER_BOX.progress(done), heavy));
             return true;

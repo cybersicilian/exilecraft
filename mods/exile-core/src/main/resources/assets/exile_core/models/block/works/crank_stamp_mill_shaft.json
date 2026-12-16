@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/mortar", "post": "exile_core:block/works/post"},
+  "elements": [
+    {"from": [3, 11.25, 9.75], "to": [14.75, 12.75, 11.25], "faces": {"north": {"uv": [1.25, 3.25, 13.0, 4.75], "texture": "#post"}, "south": {"uv": [3, 3.25, 14.75, 4.75], "texture": "#post"}, "west": {"uv": [9.75, 3.25, 11.25, 4.75], "texture": "#post"}, "east": {"uv": [4.75, 3.25, 6.25, 4.75], "texture": "#post"}, "up": {"uv": [3, 9.75, 14.75, 11.25], "texture": "#post"}, "down": {"uv": [3, 4.75, 14.75, 6.25], "texture": "#post"}}}
+  ]
+}

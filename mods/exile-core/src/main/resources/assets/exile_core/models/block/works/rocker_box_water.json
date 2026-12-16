@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/timber", "water": "exile_core:block/works/water"},
+  "elements": [
+    {"from": [4, 4, 7], "to": [12, 4.75, 15], "faces": {"north": {"uv": [4, 11.25, 12, 12.0], "texture": "#water"}, "south": {"uv": [4, 11.25, 12, 12.0], "texture": "#water"}, "west": {"uv": [7, 11.25, 15, 12.0], "texture": "#water"}, "east": {"uv": [1, 11.25, 9, 12.0], "texture": "#water"}, "up": {"uv": [4, 7, 12, 15], "texture": "#water"}, "down": {"uv": [4, 1, 12, 9], "texture": "#water"}}}
+  ]
+}

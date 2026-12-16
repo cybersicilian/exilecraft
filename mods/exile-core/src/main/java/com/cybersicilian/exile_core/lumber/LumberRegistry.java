@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.lumber;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import com.cybersicilian.exile_core.work.Workables;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -41,6 +42,7 @@ public final class LumberRegistry {
             BLOCKS.registerBlock("crank_sawmill", CrankSawmillBlock::new, wood().strength(2.5f));
     public static final DeferredItem<BlockItem> CRANK_SAWMILL_ITEM = ITEMS.registerSimpleBlockItem(CRANK_SAWMILL);
 
+    public static final Supplier<BlockEntityType<HandStationBlockEntity>> SAWHORSE_BE = HandStationBlockEntity.type(BLOCK_ENTITIES, SAWHORSE);
     public static final Supplier<BlockEntityType<CrankSawmillBlockEntity>> CRANK_SAWMILL_BE = BLOCK_ENTITIES.register("crank_sawmill",
             () -> BlockEntityType.Builder.of(CrankSawmillBlockEntity::new, CRANK_SAWMILL.get()).build(null));
 

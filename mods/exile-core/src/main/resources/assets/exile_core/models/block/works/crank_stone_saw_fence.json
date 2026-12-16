@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/slurry", "brass": "exile_core:block/works/brass", "plate": "exile_core:block/works/plate"},
+  "elements": [
+    {"from": [3, 4, 4.5], "to": [3.75, 8, 13.5], "faces": {"north": {"uv": [12.25, 8, 13.0, 12], "texture": "#plate"}, "south": {"uv": [3, 8, 3.75, 12], "texture": "#plate"}, "west": {"uv": [4.5, 8, 13.5, 12], "texture": "#plate"}, "east": {"uv": [2.5, 8, 11.5, 12], "texture": "#plate"}, "up": {"uv": [3, 4.5, 3.75, 13.5], "texture": "#plate"}, "down": {"uv": [3, 2.5, 3.75, 11.5], "texture": "#plate"}}},
+    {"from": [1.5, 5, 4.75], "to": [3, 6, 5.75], "faces": {"north": {"uv": [13, 10, 14.5, 11], "texture": "#brass"}, "south": {"uv": [1.5, 10, 3.0, 11], "texture": "#brass"}, "west": {"uv": [4.75, 10, 5.75, 11], "texture": "#brass"}, "east": {"uv": [10.25, 10, 11.25, 11], "texture": "#brass"}, "up": {"uv": [1.5, 4.75, 3.0, 5.75], "texture": "#brass"}, "down": {"uv": [1.5, 10.25, 3.0, 11.25], "texture": "#brass"}}}
+  ]
+}

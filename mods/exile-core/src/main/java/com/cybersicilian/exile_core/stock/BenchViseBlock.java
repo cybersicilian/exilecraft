@@ -1,18 +1,21 @@
 package com.cybersicilian.exile_core.stock;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Rung;
 import com.cybersicilian.exile.rules.work.Stock;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.part.FixtureBlockEntity;
 import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.part.Turned;
+import com.cybersicilian.exile_core.work.HandStationBlock;
+import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.mojang.serialization.MapCodec;
@@ -20,7 +23,6 @@ import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -32,15 +34,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Vector3f;
@@ -59,9 +58,11 @@ import org.joml.Vector3f;
  * count the worktop's work counter. The work trains Smithing; a townsperson works it through {@link #WORK}. Parts,
  * not sneak modes: {@link #PLATE}, {@link #JAWS}.
  */
-public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.Parted, Tell.Source {
+public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tell.Source {
     public static final MapCodec<BenchViseBlock> CODEC = simpleCodec(BenchViseBlock::new);
     static final String PIECE = "piece";
+    /** The moving jaw and its screw, 1 closed on a piece; the tongs that pull at the draw plate. */
+    public static final int JAW = 0, TONGS = 1;
     static final String PLATE = "plate";
     static final String JAWS = "jaws";
     /** Calories a finished piece costs a player: pulling wire is hard work, filing a little less. */
@@ -69,34 +70,17 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
     static final double XP = 1.0;
     /** As it faces north: the draw plate on the east side, the jaws on top. */
     private static final List<Part> PARTS = List.of(Part.of(PLATE, 13, 3, 3, 16, 14, 13), Part.of(JAWS, 0, 0, 0, 16, 16, 16));
-    private static final VoxelShape[] SHAPES = Turned.shapes(Shapes.or(
-            Block.box(2, 0, 3, 14, 3, 13),      // stone foot
-            Block.box(5, 3, 5, 11, 11, 11),     // body
-            Block.box(3, 11, 6, 13, 15, 10),    // jaws
-            Block.box(13, 3, 3, 15, 14, 13)));  // draw plate
-    /** A rod lies across the jaws; an ingot or plate stands at the draw plate. */
-    private static final Vector3f IN_JAWS = new Vector3f(0, -0.06f, 0);
-    private static final Vector3f AT_PLATE = new Vector3f(0.3f, -0.45f, 0);
+    private static final VoxelShape SHAPE = Shapes.or(
+            Block.box(2, 0, 3, 14, 3, 14),      // stone foot
+            Block.box(5, 3, 7, 11, 11, 12),     // body
+            Block.box(3, 11, 5, 13, 15, 12),    // jaws
+            Block.box(13, 3, 4, 14.5, 14, 13));  // draw plate
 
     public BenchViseBlock(Properties props) {
-        super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        super(SHAPE, 2, () -> StockRegistry.BENCH_VISE_BE.get(), props);
     }
 
-    @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPES[state.getValue(FACING).get2DDataValue()];
-    }
+    @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override public List<Part> parts(BlockState state) { return PARTS; }
 
@@ -127,10 +111,14 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
             return InteractionResult.SUCCESS;
         }
         ItemStack back = Worktop.take(sl, pos, PIECE);
+        HandStationBlockEntity.set(sl, pos, JAW, 0);
         if (!player.getInventory().add(back)) player.drop(back, false);
         Cue.took(sl, pos);
         return InteractionResult.SUCCESS;
     }
+
+    /** A rod lies across the jaws; an ingot or plate at the draw plate. */
+    private static Vector3f where(BlockState state, boolean rod) { return rod ? at(state, 8, 15, 8.75) : at(state, 12, 8.5, 8.5); }
 
     /** Clamps one piece of stock from {@code held}; false when one is clamped already or it neither draws nor files. */
     static boolean clamp(ServerLevel level, BlockPos pos, ItemStack held, Worker who) {
@@ -139,7 +127,8 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
         if (!rod && !MetalStock.draws(level, held)) return false;
         ItemStack one = held.copyWithCount(1);
         if (who.spends()) held.shrink(1);
-        Worktop.place(level, pos, PIECE, one, rod ? IN_JAWS : AT_PLATE, Worktop.flat(), 0.5f);
+        Worktop.place(level, pos, PIECE, one, where(level.getBlockState(pos), rod), Worktop.flat(), 0.5f);
+        HandStationBlockEntity.set(level, pos, JAW, 1);
         level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);
         return true;
     }
@@ -150,6 +139,8 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
         if (piece.isEmpty() || MetalStock.files(piece)) return false;
         ItemStack made = MetalStock.at(MetalStock.rolled(level, piece), Stock.DRAWING);
         level.playSound(null, pos, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.8f, 0.6f);
+        FixtureBlockEntity.pulse(level, pos, TONGS);
+        sparks(level, pos, 14.75, 8.5, 8.5);
         return work(level, pos, piece, made, Stock.DRAWING, ItemStack.EMPTY, who, WorkBeat.PULL);
     }
 
@@ -158,8 +149,14 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
         ItemStack piece = Worktop.get(level, pos, PIECE);
         if (!MetalStock.files(piece)) return false;
         level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4f, 1.6f);
-        level.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 3, 0.1, 0.02, 0.1, 0.05);
+        sparks(level, pos, 8, 15.5, 8.75);
         return work(level, pos, piece, MetalStock.at(MetalStock.filed(piece), Stock.FILING), Stock.FILING, file, who, WorkBeat.FILE);
+    }
+
+    /** Filings and scale off the work, at a point in texels facing north. */
+    private static void sparks(ServerLevel level, BlockPos pos, double x, double y, double z) {
+        Vec3 at = Turned.spot(pos, level.getBlockState(pos), x, y, z);
+        level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 3, 0.06, 0.02, 0.06, 0.05);
     }
 
     /** Counts one stroke of {@code rung} on {@code piece}; on the last, hands {@code made} over and wears {@code tool}. */
@@ -178,6 +175,7 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
             return true;
         }
         Worktop.take(level, pos, PIECE);
+        HandStationBlockEntity.set(level, pos, JAW, 0);
         if (!tool.isEmpty()) who.use(tool);
         ItemStack out = made.isEmpty() ? piece : made;   // its recipe went with a reload: the piece comes back
         Cue.made(level, pos, List.of(out));

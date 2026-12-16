@@ -1,8 +1,8 @@
 package com.cybersicilian.exile_core.stoneworks;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Stone;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -10,9 +10,10 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.work.CrankedBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,9 +38,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -57,7 +58,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * all it gives. Turns in progress, the grit, the water and the cut are saved.
  */
 @KeepsState.Exempt("Its stone, sand and tray spill when broken; its grit and water are a moment's refill, its cut a click.")
-public final class CrankStoneSawBlockEntity extends BlockEntity implements Workable.Station, Tell, com.cybersicilian.exile_core.part.Moves {
+public final class CrankStoneSawBlockEntity extends CrankedBlockEntity implements Workable.Station, Tell {
+    /** The water in the trough, the sand in the grit box, and the fence (0 slabs, 1 tiles). */
+    public static final int WATER = OWN, GRIT = OWN + 1, FENCE = OWN + 2;
     static final int BED = 0, SAND = 1, TRAY_FROM = 2, TRAY_SLOTS = 4;
     /** Calories a block costs a player at the crank, as a log at the crank sawmill. */
     static final double CALORIES = 2;
@@ -67,7 +70,9 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
+            contents();
             if (slot == BED) showLoad();
+            if (slot == SAND) gauges();
         }
 
         @Override
@@ -101,17 +106,8 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         }
     };
 
-    /** The crank and the blade (#2339): each turn of the crank swings them once, for every client that sees the block. */
-    public static final int WORK = 0;
-    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
-
-    @Override public com.cybersicilian.exile_core.part.PartState parts() { return parts; }
-
-    @Override
-    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
-
     public CrankStoneSawBlockEntity(BlockPos pos, BlockState state) {
-        super(StoneRegistry.CRANK_STONE_SAW_BE.get(), pos, state);
+        super(StoneRegistry.CRANK_STONE_SAW_BE.get(), pos, state, 3);
     }
 
     public IItemHandler access() { return access; }
@@ -175,6 +171,8 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
     void toggle(Worker who) {
         tiles = !tiles;
         turns = 0;
+        gauges();
+        worked();
         setChanged();
         level.playSound(null, worldPosition, SoundEvents.WOODEN_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.6f, tiles ? 1.2f : 0.9f);
         ItemStack shows = product();
@@ -246,13 +244,13 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             return false;
         }
         turns += Swing.stroke(who, worldPosition, strokeTicks(), null, WorkBeat.CRANK, "masonry");
-        parts.pulse(this, WORK);
+        turned();
         setChanged();
         ItemStack made = product();
         sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f, 0.6f + 0.3f * Math.min(1f, turns / (float) Stone.CRANK_STONE_SAW.strokes()));
         if (stone.getItem() instanceof BlockItem block) {
-            sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()),
-                    worldPosition.getX() + 0.5, worldPosition.getY() + 0.7, worldPosition.getZ() + 0.5, 5, 0.15, 0.1, 0.15, 0.05);
+            motes(sl, new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()), 4, 8, 12 - 8 * done(), 5, 0.06, 0.05);
+            motes(sl, ParticleTypes.SPLASH, 3, 8, 5, 9.5, 0.2, 0);   // the wet grit runs off
         }
         if (turns < Stone.CRANK_STONE_SAW.strokes()) {
             int done = turns;
@@ -281,6 +279,7 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
         }
         showLoad();
         turns = loaded() ? Math.min(turns, Stone.CRANK_STONE_SAW.strokes() - 1) : 0;
+        worked();
         return true;
     }
 
@@ -349,11 +348,47 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
     /** The block state shows the bed's stone (loaded) and the trough's water (wet). */
     private void showLoad() {
         if (level == null || level.isClientSide()) return;
+        gauges();
         BlockState state = level.getBlockState(worldPosition);   // the level's: air while the saw is being broken
         if (!state.hasProperty(CrankStoneSawBlock.LOADED)) return;
         BlockState shown = state.setValue(CrankStoneSawBlock.LOADED, loaded()).setValue(CrankStoneSawBlock.WET, water > 0);
         if (shown != state) level.setBlock(worldPosition, shown, 3);
     }
+
+    // --- how it looks ({@link CrankedBlockEntity}) ---
+
+    @Override protected double done() { return Math.min(1, turns / (double) Stone.CRANK_STONE_SAW.strokes()); }
+
+    /** The block in the saw. */
+    @Override
+    protected void feed(List<Shown> out) {
+        if (loaded()) out.add(new Shown(items.getStackInSlot(BED).copyWithCount(1), 8, 8, 9.5f, 0, 0, 0, 1));
+    }
+
+    @Override
+    protected List<ItemStack> tray() {
+        List<ItemStack> out = new ArrayList<>();
+        for (int i = TRAY_FROM; i < TRAY_FROM + TRAY_SLOTS; i++) {
+            if (!items.getStackInSlot(i).isEmpty()) out.add(items.getStackInSlot(i));
+        }
+        return out;
+    }
+
+    /** The trough, the grit box and the fence stand where they are. */
+    private void gauges() {
+        parts.set(this, WATER, water / (float) Stone.TROUGH_PARTS);
+        int sand = items.getStackInSlot(SAND).getCount();
+        parts.set(this, GRIT, grit == 0 && sand == 0 ? 0 : (sand + 1) / (items.getSlotLimit(SAND) + 1f));
+        parts.set(this, FENCE, tiles ? 1 : 0);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide()) gauges();
+    }
+
+    @Override protected Vec3 trayFloor() { return new Vec3(8, 3, 1.75); }
 
     /** Drops everything when the saw is broken. */
     void spill() {

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/board", "kerf": "exile_core:block/works/kerf", "roll": "exile_core:block/works/roll"},
+  "elements": [
+    {"from": [5, 11.75, 7], "to": [11, 13.75, 9], "faces": {"north": {"uv": [5, 2.25, 11, 4.25], "texture": "#roll"}, "south": {"uv": [5, 2.25, 11, 4.25], "texture": "#roll"}, "west": {"uv": [7, 2.25, 9, 4.25], "texture": "#roll"}, "east": {"uv": [7, 2.25, 9, 4.25], "texture": "#roll"}, "up": {"uv": [5, 7, 11, 9], "texture": "#roll"}, "down": {"uv": [5, 7, 11, 9], "texture": "#roll"}}},
+    {"from": [5, 11.76, 7.01], "to": [11, 13.74, 8.99], "faces": {"north": {"uv": [5, 2.26, 11, 4.24], "texture": "#roll"}, "south": {"uv": [5, 2.26, 11, 4.24], "texture": "#roll"}, "west": {"uv": [7.01, 2.26, 8.99, 4.24], "texture": "#roll"}, "east": {"uv": [7.01, 2.26, 8.99, 4.24], "texture": "#roll"}, "up": {"uv": [5, 7.01, 11, 8.99], "texture": "#roll"}, "down": {"uv": [5, 7.01, 11, 8.99], "texture": "#roll"}}, "rotation": {"angle": 45, "axis": "x", "origin": [8, 12.75, 8]}},
+    {"from": [4.9, 13.25, 7.75], "to": [5, 13.75, 8.25], "faces": {"north": {"uv": [11, 2.25, 11.1, 2.75], "texture": "#kerf"}, "south": {"uv": [4.9, 2.25, 5.0, 2.75], "texture": "#kerf"}, "west": {"uv": [7.75, 2.25, 8.25, 2.75], "texture": "#kerf"}, "east": {"uv": [7.75, 2.25, 8.25, 2.75], "texture": "#kerf"}, "up": {"uv": [4.9, 7.75, 5.0, 8.25], "texture": "#kerf"}, "down": {"uv": [4.9, 7.75, 5.0, 8.25], "texture": "#kerf"}}}
+  ]
+}

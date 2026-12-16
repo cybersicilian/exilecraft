@@ -13,7 +13,7 @@ every box. Every model shares the textures in exile_core's textures/block/works/
 Blocks drawn here: charter, town_ledger, market_stall, trade_post (Exile Commons); cooks_table, work_crate,
 storehouse_controller, arrow_turret, coin_turret, fire_control, arrow_rack, ammo_crate, munitions_rack, breaker,
 electric_heater, vent_cap, barbed_coping, listening_drum, bound_chest, and the clay moulds (pick_head_mould,
-axe_head_mould, blade_mould, ingot_mould; their items keep their sprites) (Exile Core); bell_mould, casting_ladle, bell_spout, bell_jack (Exile Frontier, the Sunken Foundry).
+axe_head_mould, blade_mould, ingot_mould; their items keep their sprites), the hand stations (works_hand.py) (Exile Core); bell_mould, casting_ladle, bell_spout, bell_jack (Exile Frontier, the Sunken Foundry).
 """
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import works_defence  # noqa: E402
 import works_faces  # noqa: E402
 import works_foundry  # noqa: E402
+import works_hand  # noqa: E402
 import works_models  # noqa: E402
 import works_models_arms  # noqa: E402
 import works_pottery  # noqa: E402
@@ -48,7 +49,7 @@ ITEM_FACE = {"electric_heater": {"coil": "coil_cold"}}
 
 def works() -> dict[str, Works]:
     return {**works_models.models(), **works_models_arms.models(), **works_foundry.models(), **works_defence.models(),
-            **works_pottery.models()}
+            **works_pottery.models(), **works_hand.models()}
 
 
 def assets(namespace: str) -> Path:
@@ -57,6 +58,10 @@ def assets(namespace: str) -> Path:
 
 def space(block: str) -> str:
     return "exile_commons" if block in COMMONS else "exile_frontier" if block in FRONTIER else "exile_core"
+
+
+# blocks whose blockstate is kept by hand: it adds more than facing (the bound chest's fittings by grade)
+OWN_STATES = {"bound_chest"}
 
 
 def states(block: str, w: Works) -> dict[str, object]:
@@ -131,7 +136,8 @@ def files() -> dict[Path, bytes]:
         shown = item(block, w)
         if not w.sprite:
             put(base / f"models/item/{block}.json", shown)
-        put(base / f"blockstates/{block}.json", states(block, w))
+        if block not in OWN_STATES:
+            put(base / f"blockstates/{block}.json", states(block, w))
         wanted |= used(shown["elements"]) | {w.particle} | {t for part in w.parts.values() for t in used(part)}
     for name in sorted(wanted):
         buf = io.BytesIO()

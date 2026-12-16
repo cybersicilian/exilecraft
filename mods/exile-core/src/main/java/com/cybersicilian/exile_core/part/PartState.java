@@ -14,12 +14,18 @@ public final class PartState {
 
     private final float[] target, shown;
     private final double[] seen, pulsed;
+    /** A crank: whole turns it was given, how far it has come and how fast it goes (turns, turns a tick). */
+    private final int[] turns;
+    private final double[] come, speed;
 
     public PartState(int parts) {
         target = new float[parts];
         shown = new float[parts];
         seen = new double[parts];
         pulsed = new double[parts];
+        turns = new int[parts];
+        come = new double[parts];
+        speed = new double[parts];
         java.util.Arrays.fill(seen, Double.NaN);
         java.util.Arrays.fill(pulsed, Double.NEGATIVE_INFINITY);
     }
@@ -54,8 +60,10 @@ public final class PartState {
     public boolean event(BlockEntity be, int part, int value) {
         if (part < 0 || part >= target.length || be.getLevel() == null) return false;
         if (be.getLevel().isClientSide()) {
-            if (value == PULSE) pulsed[part] = be.getLevel().getGameTime();
-            else target[part] = value / (float) FULL;
+            if (value == PULSE) {
+                pulsed[part] = be.getLevel().getGameTime();
+                turns[part]++;
+            } else target[part] = value / (float) FULL;
         }
         return true;
     }
@@ -92,6 +100,38 @@ public final class PartState {
         shown[part] += Math.clamp(away, -step, step);
         if (round) shown[part] -= (float) Math.floor(shown[part]);
         return shown[part];
+    }
+
+    /** As {@link #ease}, for work that only goes forward: told to go back (a new piece), it is there at once. */
+    public float forward(int part, float ticks, double now) {
+        float at = ease(part, target[part], ticks, false, now);
+        return at > target[part] + 0.02f ? shown[part] = target[part] : at;
+    }
+
+    /**
+     * A part with weight that each pulse turns once round: it gathers speed, coasts and comes to rest where it began, and
+     * strokes in time run into each other, so a crank kept in swing never stops. {@code stiff}: how hard it is pulled
+     * along (0.45 settles in about twelve ticks). Returns how far round it is, 0 to 1.
+     */
+    public float spin(int part, float stiff, double now) {
+        double since = now - seen[part];
+        seen[part] = now;
+        if (Double.isNaN(since) || since > 200) {
+            come[part] = turns[part];
+            speed[part] = 0;
+        } else if (since > 0) {   // a critically damped spring, solved exactly, so a slow frame can't overshoot
+            double off = come[part] - turns[part], pull = speed[part] + stiff * off, fade = Math.exp(-stiff * since);
+            come[part] = turns[part] + (off + pull * since) * fade;
+            speed[part] = (speed[part] - stiff * pull * since) * fade;
+        }
+        return (float) (come[part] - Math.floor(come[part]));
+    }
+
+    /** A part set rocking by a pulse: to and fro about the middle (0.5), each swing smaller, still again in time. */
+    public float sway(int part, float period, float fade, double now) {
+        double age = now - pulsed[part];
+        if (age < 0 || age > fade * 5) return 0.5f;
+        return (float) (0.5 + 0.5 * Math.sin(age / period * Math.PI * 2) * Math.exp(-age / fade));
     }
 
     /** A pulsed part's share at {@code now}: out over {@code out} ticks, held, and back. */

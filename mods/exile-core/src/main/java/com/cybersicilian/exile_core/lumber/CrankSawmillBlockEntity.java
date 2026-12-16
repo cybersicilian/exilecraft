@@ -1,21 +1,22 @@
 package com.cybersicilian.exile_core.lumber;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
-import javax.annotation.Nullable;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.CrankInventory;
+import com.cybersicilian.exile_core.work.CrankedBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.List;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -29,8 +30,8 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -41,7 +42,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * has room for all it gives, so nothing is lost. Turns in progress are saved.
  */
 @KeepsState.Exempt("Its logs and tray spill when broken; turns in progress are a moment's work, and it has no settings.")
-public final class CrankSawmillBlockEntity extends BlockEntity implements Workable.Station, Tell, com.cybersicilian.exile_core.part.Moves {
+public final class CrankSawmillBlockEntity extends CrankedBlockEntity implements Workable.Station, Tell {
     /** Calories a log costs a player at the crank: less than at the sawhorse, the crank does the pulling. */
     static final double CALORIES = 2;
     static final double XP = 1.5;
@@ -49,20 +50,12 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
     private final CrankInventory inventory = new CrankInventory(Lumber.CRANK_SAWMILL.batch(),
             stack -> level instanceof ServerLevel sl && Sawing.saws(sl, stack), slot -> {
                 setChanged();
+                contents();
                 if (slot == 0) showLoad();
             });
 
-    /** The crank and the blade (#2339): each turn of the crank swings them once, for every client that sees the block. */
-    public static final int WORK = 0;
-    private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
-
-    @Override public com.cybersicilian.exile_core.part.PartState parts() { return parts; }
-
-    @Override
-    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
-
     public CrankSawmillBlockEntity(BlockPos pos, BlockState state) {
-        super(LumberRegistry.CRANK_SAWMILL_BE.get(), pos, state);
+        super(LumberRegistry.CRANK_SAWMILL_BE.get(), pos, state, 0);
     }
 
     public IItemHandler access() { return inventory.access(); }
@@ -98,14 +91,15 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
             return false;
         }
         turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.LOGGING, WorkBeat.CRANK, "lumber");
-        parts.pulse(this, WORK);
+        turned();
         setChanged();
         ItemStack planks = Sawing.planks(sl, log, Lumber.CRANK_SAWMILL);
         sl.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.6f, 0.7f + 0.3f * Math.min(1f, turns / (float) Lumber.CRANK_SAWMILL.strokes()));
         sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.25f, 0.6f);
         if (log.getItem() instanceof BlockItem block) {
-            sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()),
-                    worldPosition.getX() + 0.5, worldPosition.getY() + 0.6, worldPosition.getZ() + 0.5, 5, 0.15, 0.1, 0.15, 0.05);
+            double cut = 12 - 8 * done();   // out of the cut, both ends of it
+            motes(sl, new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()), 4, 8, cut, 5, 0.06, 0.05);
+            motes(sl, new BlockParticleOption(ParticleTypes.FALLING_DUST, block.getBlock().defaultBlockState()), 3, 8, 4, 13.5, 0.1, 0);
         }
         if (turns < Lumber.CRANK_SAWMILL.strokes()) {
             int done = turns;
@@ -126,6 +120,7 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
             player.ifPresent(p -> ExileXp.award(p, Skill.LOGGING, XP));
         }
         turns = hasLogs() ? Math.min(turns, Lumber.CRANK_SAWMILL.strokes() - 1) : 0;
+        worked();
         return true;
     }
 
@@ -173,6 +168,20 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
             level.setBlock(worldPosition, state.setValue(CrankSawmillBlock.LOADED, loaded), 3);
         }
     }
+
+    // --- how it looks ({@link CrankedBlockEntity}) ---
+
+    @Override protected double done() { return Math.min(1, turns / (double) Lumber.CRANK_SAWMILL.strokes()); }
+
+    /** The log in the saw, its grain along the carriage. */
+    @Override
+    protected void feed(List<Shown> out) {
+        if (hasLogs()) out.add(new Shown(inventory.input().copyWithCount(1), 8, 8, 9.5f, 90, 0, 0, 1));
+    }
+
+    @Override protected List<ItemStack> tray() { return inventory.outputs(); }
+
+    @Override protected Vec3 trayFloor() { return new Vec3(8, 3, 1.75); }
 
     /** Drops everything when the mill is broken. */
     void spill() {

@@ -1,17 +1,15 @@
 package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile_core.ExileCore;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.core.particles.ParticleTypes;
-import java.util.List;
+import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -21,14 +19,17 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.minecraft.core.registries.Registries;
 
 /**
  * Workshops (docs/workshops.md): every craft's Cooking-for-Blockheads room. This registers the one table block entity,
@@ -87,6 +88,7 @@ public final class Workshops {
                     .sound(SoundType.WOOD).noOcclusion()));
     public static final DeferredItem<BlockItem> SPINNING_WHEEL_ITEM = ITEMS.registerSimpleBlockItem(SPINNING_WHEEL);
 
+    public static final Supplier<BlockEntityType<HandStationBlockEntity>> SPINNING_WHEEL_BE = HandStationBlockEntity.type(BLOCK_ENTITIES, SPINNING_WHEEL);
     public static final Supplier<BlockEntityType<WorkshopTableBlockEntity>> TABLE_BE = BLOCK_ENTITIES.register("workshop_table",
             () -> BlockEntityType.Builder.of(WorkshopTableBlockEntity::new,
                     TABLES.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));

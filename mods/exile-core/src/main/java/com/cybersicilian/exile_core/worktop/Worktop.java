@@ -86,6 +86,22 @@ public final class Worktop {
         return previous;
     }
 
+    /**
+     * Shows a blow on {@code slot}'s item, lying flat at {@link #SCALE}: it jolts round a little and stands lower and
+     * wider the further {@code done} it is (0 to 1), by {@code give} at the end.
+     */
+    public static void beaten(ServerLevel level, BlockPos pos, String slot, float done, float give) {
+        float flat = give * Math.clamp(done, 0, 1), wide = SCALE * (1 + flat / 2);
+        float jolt = (level.random.nextFloat() - 0.5f) * 0.5f;
+        find(level, pos, slot).ifPresent(d -> {
+            CompoundTag nbt = d.saveWithoutId(new CompoundTag());
+            pose(nbt, flat().rotateZ(jolt), new Vector3f(wide, wide, SCALE * (1 - flat)));
+            nbt.putInt("start_interpolation", 0);
+            nbt.putInt("interpolation_duration", 3);
+            d.load(nbt);
+        });
+    }
+
     /** Where an item set at {@code offset} from the top centre of the block lies, in world coordinates. */
     public static Vec3 spot(BlockPos pos, Vector3f offset) {
         return new Vec3(pos.getX() + 0.5 + offset.x(), pos.getY() + 1 + LIFT + offset.y(), pos.getZ() + 0.5 + offset.z());
@@ -131,15 +147,18 @@ public final class Worktop {
         CompoundTag nbt = display.saveWithoutId(new CompoundTag());
         nbt.putString("item_display", "fixed");
         nbt.putString("billboard", billboard);
-        Transformation.EXTENDED_CODEC.encodeStart(NbtOps.INSTANCE,
-                        new Transformation(null, rotation, new Vector3f(scale), null))
-                .ifSuccess(t -> nbt.put("transformation", t));
+        pose(nbt, rotation, new Vector3f(scale));
         display.load(nbt);
         display.getSlot(0).set(stack.copy());
         mark.putLong(POS, pos.asLong());
         display.getPersistentData().put(TAG, mark);
         display.addTag(TAG);
         level.addFreshEntity(display);
+    }
+
+    private static void pose(CompoundTag nbt, Quaternionf rotation, Vector3f scale) {
+        Transformation.EXTENDED_CODEC.encodeStart(NbtOps.INSTANCE, new Transformation(null, rotation, scale, null))
+                .ifSuccess(t -> nbt.put("transformation", t));
     }
 
     /** A copy of what is in {@code slot}, or {@link ItemStack#EMPTY}. */

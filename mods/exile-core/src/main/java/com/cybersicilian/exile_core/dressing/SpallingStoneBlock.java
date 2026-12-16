@@ -1,17 +1,19 @@
 package com.cybersicilian.exile_core.dressing;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Dressing;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.stock.Beating;
+import com.cybersicilian.exile_core.work.HandStationBlock;
+import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.mojang.serialization.MapCodec;
@@ -19,7 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -32,15 +33,11 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.Tags;
 import org.joml.Vector3f;
@@ -54,9 +51,15 @@ import org.joml.Vector3f;
  * worktop's work counter. A townsperson spalls through {@link #WORK}. The same face beats a cold ingot flat into a
  * plate under the hammer ({@link Beating}, the metal stock ladder's hand rung, #2337); one piece lies on it at a time.
  */
-public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Tell.Source {
+public class SpallingStoneBlock extends HandStationBlock implements Tell.Source {
     public static final MapCodec<SpallingStoneBlock> CODEC = simpleCodec(SpallingStoneBlock::new);
     static final String ORE = "ore";
+    /** The chips lying about the stone. */
+    public static final int CHIPS = 0;
+    /** Of a full scatter, what a blow adds. */
+    private static final float CHIP = 0.04f;
+    /** How far an ore gives under the hammer before it spalls. */
+    private static final float GIVE = 0.35f;
     /** Calories a spalled ore costs a player: hammer work, a little more than the stamp mill's crank. */
     static final double CALORIES = 3;
     static final double XP = 1.5;
@@ -65,24 +68,10 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
     private static final VoxelShape SHAPE = Block.box(1, 0, 2, 15, 10, 14);
 
     public SpallingStoneBlock(Properties props) {
-        super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        super(SHAPE, 1, () -> DressingRegistry.SPALLING_STONE_BE.get(), props);
     }
 
-    @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPE;
-    }
+    @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
@@ -131,6 +120,8 @@ public class SpallingStoneBlock extends HorizontalDirectionalBlock implements Te
         if (ore.isEmpty()) return false;
         int done = Math.min(Dressing.SPALLING.strokes(), Worktop.work(level, pos, ORE,
                 Swing.stroke(who, pos, WORK.strokeTicks(), Skill.MINING, WorkBeat.STRIKE, "dressing")));
+        Worktop.beaten(level, pos, ORE, (float) Dressing.SPALLING.progress(done), GIVE);
+        HandStationBlockEntity.heap(level, pos, CHIPS, CHIP);
         Optional<ServerPlayer> player = who.asPlayer();
         ItemStack crushed = OreDressing.broken(level, ore, Dressing.SPALLING);
         level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9f, 0.7f + 0.4f * done / Dressing.SPALLING.strokes());

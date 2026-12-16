@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.stock;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import com.cybersicilian.exile_core.work.Workables;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -40,6 +41,7 @@ public final class StockRegistry {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.0f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> DRAWING_BENCH_ITEM = ITEMS.registerSimpleBlockItem(DRAWING_BENCH);
 
+    public static final Supplier<BlockEntityType<HandStationBlockEntity>> BENCH_VISE_BE = HandStationBlockEntity.type(BLOCK_ENTITIES, BENCH_VISE);
     public static final Supplier<BlockEntityType<DrawingBenchBlockEntity>> DRAWING_BENCH_BE = BLOCK_ENTITIES.register("drawing_bench",
             () -> BlockEntityType.Builder.of(DrawingBenchBlockEntity::new, DRAWING_BENCH.get()).build(null));
 

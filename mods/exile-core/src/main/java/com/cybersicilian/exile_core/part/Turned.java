@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.part;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,6 +26,14 @@ public final class Turned {
             case WEST -> new Vec3(1 - p.z, p.y, p.x);
             default -> p;
         };
+    }
+
+    /** A point of the block as it faces north, in texels, where it is in the world for the block at {@code pos}. */
+    public static Vec3 spot(BlockPos pos, BlockState state, double x, double y, double z) {
+        Direction facing = facing(state);
+        // turning back from a side is turning on from the one across from it
+        Vec3 at = toNorth(new Vec3(x / 16, y / 16, z / 16), facing.getAxis() == Direction.Axis.X ? facing.getOpposite() : facing);
+        return at.add(pos.getX(), pos.getY(), pos.getZ());
     }
 
     /** A side of the block as it faces north ({@code EAST} for its right flank), turned to the side it faces now. */
