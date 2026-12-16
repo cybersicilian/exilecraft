@@ -1,14 +1,19 @@
 {
   "criteria": {
     "kill": {
-      "trigger": "minecraft:player_killed_entity",
+      "trigger": "minecraft:tick",
       "conditions": {
-        "entity": [
+        "player": [
           {
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "exile_frontier:foundry_keeper"
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "exile_frontier:foundry_keeper/keeper": true
+                }
+              }
             }
           }
         ]

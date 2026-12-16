@@ -12,10 +12,12 @@ def has(i): return {"trigger": "minecraft:inventory_changed", "conditions": {"it
 def tick(*advs): return {"trigger": "minecraft:tick", "conditions": {"player": [{"condition": "minecraft:entity_properties", "entity": "this",
                          "predicate": {"type_specific": {"type": "minecraft:player", "advancements": {a: True for a in advs}}}}]}}
 # act markers (no display: hidden, no toast)
-w("advancement/exile/keeper_slain.json", {"criteria": {"kill": kill("exile_frontier:foundry_keeper"), "crucible": has("exile_frontier:keepers_crucible")},
+# The kills read the act tabs' boss nodes, whose exile_core:slain credits every fighter near the kill (vanilla's
+# player_killed_entity credited only the killer, so a partymate was held out of the Act 6-7 zones; 2026-12-16).
+w("advancement/exile/keeper_slain.json", {"criteria": {"kill": tick("exile_frontier:foundry_keeper/keeper"), "crucible": has("exile_frontier:keepers_crucible")},
   "requirements": [["kill", "crucible"]]})
-w("advancement/exile/warden_slain.json", {"criteria": {"kill": kill("minecraft:warden")}, "requirements": [["kill"]]})
-w("advancement/exile/wither_slain.json", {"criteria": {"kill": kill("minecraft:wither"), "star": has("minecraft:nether_star")}, "requirements": [["kill", "star"]]})
+w("advancement/exile/warden_slain.json", {"criteria": {"kill": tick("exile_frontier:warden/warden_falls")}, "requirements": [["kill"]]})
+w("advancement/exile/wither_slain.json", {"criteria": {"kill": tick("exile_frontier:wither/wither_falls"), "star": has("minecraft:nether_star")}, "requirements": [["kill", "star"]]})
 # composite gates for TF biome restrictions (TF reads only the first advancement in a restriction's list)
 G = {"gate_act6_lich": ("twilightforest:progress_lich", "twilightforest:exile/warden_slain"),
      "gate_act6_knights": ("twilightforest:progress_knights", "twilightforest:exile/warden_slain"),
