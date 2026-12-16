@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-15 12:37 MST, by claude-code: #3546 closed: :exile-core compiles with the first #3461 run's 57 perks and 16 feats, and PerkVerbsGameTest plays one verb per new class (all pass). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-16 10:50 MST, by local-agent-mode-eng-journal: Diegetic systems audited and overhauled: hand stations reward working in time (a swing), ten hand stations joined the process registry with stepped cards, and more blocks light the current step. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](docs/handoff/current-state-2026-12-13-merge.md), [Dec 14](docs/handoff/current-state-2026-12-14.md) and [Dec 15, closed work](docs/handoff/current-state-2026-12-15.md) first.
 
+**Hands-on stations 12/16** ([#3555](https://github.com/cybersicilian/exilecraft/issues/3555)): hand work has a swing (`work/Swing`, rules `exile-rules` `work/Cadence`, ring `work/client/SwingRing`), and ten hand stations joined the process registry, whose `cards` field gives a block's own card its steps. Type-checked with javac and `CadenceTest` passes; no Gradle build, GameTest or client yet. Audit and scores: [docs/diegetic-audit-2026-12-16.md](docs/diegetic-audit-2026-12-16.md). Left: #3556 (lit steps), #3557 (Ian: should long waits branch).
+
 **Welkin first wave 12/15 (#3426):** compiled (`:exile-rules:test` WaterCapture, `:exile-core`/`:exile-wilderness` compileJava). `WelkinLifeGameTest` (6 tests) passes: starheath opens at night above 320 and gives a flower, bolts fuse summit sand to fulgurite, dew cairns stand in cloud, the star chart's rule holds only in the Welkin, the Starwatch dome keeps its log, the windspar family and Core's crate/stump/specimen case register. Windspar's own art in `tools/textures/designs_windspar.py` (placeholder script gone); crates and stores redrawn. Left in #3426: the client look (motes, fog, art in game, windspar on summits and Gale Isles), Every Compat's pick-up, windspar track textures (`gen_train_parts.py` reads the installed jar: rerun after the next pack install). Wind-flagged crown: #3540. Wilderness GameTests 55/56: #3541 (Core floor, not Welkin).
 
 **2026-12-15 implants #3389:** The implant frame opens one more socket in every CelesTech zone, up to CelesTech's three (`ImplantConfig.sockets`, `celestech.ImplantFrameSocketsMixin` + `ImplantSurgeryPatientMixin`, and two chair-screen client mixins); the frame flag syncs to its owner's client (`ImplantData.Sync`). The mirror reads CelesTech implants (`CelestechImplants.installedIn`). `ImplantGameTest` checks the frame's socket. Written unbuilt: not compiled, GameTest not run, not tried with CelesTech in a client; #3389 stays open for that check. Decision in DESIGN-CALLS.
@@ -110,6 +112,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 - Agents: [#3469](https://github.com/cybersicilian/exilecraft/issues/3469) (L) · build the 14 planned Acts 0-8 forms (Moon fauna pattern); done when the census counts them as met.
 - Ian (build and keys): [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) small: build `:exile-core` and `:exile-writer` (the host-only jar that installs the writer, [#3465](https://github.com/cybersicilian/exilecraft/issues/3465); the writer calls Claude over `java.net.http` and the SDK is gone, Ian 2026-12-14), boot keyless (one "Writer off" line), then with both keys and `exile_writer.jar` in the host's mods see "Writer on" and written story facts kept. Same boot covers [#3466](https://github.com/cybersicilian/exilecraft/issues/3466): build `:exile-legends` too; done when a questline's hook reads in written text ("The writer wrote N of M questline hooks" in the log) and still does after a restart. It also closes [#3464](https://github.com/cybersicilian/exilecraft/issues/3464): in a new world look for "world bible is kept", then a second `Writer call: … N read from the cache` line with N > 0.
 - Agents (Ian's build, one client): [#3059](https://github.com/cybersicilian/exilecraft/issues/3059) small: compile Core and Commons, look at werewolf forms on several species and a Vampirism vampire and hunter; done when they look right.
+- Agents (Ian's build): [#3555](https://github.com/cybersicilian/exilecraft/issues/3555) (S) · hand-work swing: build, run its tests.
 - Agents (pure Java, no game): [#3475](https://github.com/cybersicilian/exilecraft/issues/3475) medium: five story/realm tests that #3471's crash hid (beasts awake, investigations, heirloom wording, two bonds); done when each passes or is changed for a stated reason.
 - Agents (pure Java + Rust): [#3474](https://github.com/cybersicilian/exilecraft/issues/3474) medium: the realm goldens (history, plans, adaptations; 21 cases) drift from turn 1-2, probably since the diplomacy change; done when the goldens are rewritten, the Rust port matches and all pass.
 - Agents (pure Java): [#3476](https://github.com/cybersicilian/exilecraft/issues/3476) small: `SetPiecesTest` throws `NumberFormatException: "x"` in two tests; done when both pass.
@@ -227,6 +230,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-16 · [#3555](https://github.com/cybersicilian/exilecraft/issues/3555) · A swing only adds: holding the button keeps its old rate, townsfolk and machines work at 1, and there is no XP bonus. Stations that already reward aim (knapping, carving, forge, assembly, cauldron) have no swing.
 - 2026-12-15 · [#2375](https://github.com/cybersicilian/exilecraft/issues/2375) · Spatial IO sets a room in a bay in its plot owner's Cyberspace (rows south of the anchor, one bay per plot). An owner with no Cyberspace floor is refused. Players are never carried between their world and Cyberspace by the swap. Old captures stay in AE2's dimension. Details: DESIGN-CALLS § "Spatial IO is replaced by moving a build into Cyberspace".
 - 2026-12-15 · [#2550](https://github.com/cybersicilian/exilecraft/issues/2550) · A sculpt is a script of game boxes (cut at block edges, no mixels) built and exported through Blender, not a free mesh. No GeckoLib where `FormLook`'s motions already move the part. Details: DESIGN-CALLS § "The formed machines are redone in Blender".
 - 2026-12-15 · [#958](https://github.com/cybersicilian/exilecraft/issues/958) · Vehicle parts follow the family manifest: every wood variant with planks and a slab, and every metal variant. No rubber track (jungle planks) and no door steps (cut). Textures are recolours.
@@ -243,13 +247,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-16 10:50 MST** · local-agent-mode-eng-journal · `h-95d840` — Diegetic systems audited and overhauled: hand stations reward working in time (a swing), ten hand stations joined the process registry with stepped cards, and more blocks light the current step. **Next:** #3555: build :exile-core, run SwingGameTest and the station GameTests, try the swing in a client. **Issues:** opened #3555, #3556, #3557.
 - **2026-12-15 12:37 MST** · claude-code · `h-f2d479` — #3546 closed: :exile-core compiles with the first #3461 run's 57 perks and 16 feats, and PerkVerbsGameTest plays one verb per new class (all pass). **Next:** #3461: next batch of deferred perks/feats that have a host system in code; add a perk_verbs GameTest per class. **Issues:** opened #3554; closed #3546.
 - **2026-12-15 12:14 MST** · claude-code (after codex-mcp-client) · `h-6d141e` — #3445 live Wayworks survey on a dedicated server, fresh normal worlds on seeds 27 and 314, built through the rolling build. **Next:** #3552: old-generator replay, seed 314 reload and client boot with screenshots. **Issues:** opened #3543, #3552; closed #3446.
 - **2026-12-15 11:59 MST** · claude-code · `h-b6d085` — #3449 verified live and closed. **Next:** #3550: give capitals built on fill in open sea a landing at their gates (seed 314 Starwatch). **Issues:** opened #3550, #3551; closed #3449.
 - **2026-12-15 11:46 MST** · claude-code · `h-e198f6` — #2550 (card c-4f38ff) closed. **Next:** Sculpt the grain silo next (#3548). **Issues:** opened #3548, #3549; closed #2550.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-15 11:37 MST** · claude-code · `h-86633d` — #3459 finished: Escapement tooth_rain and summon reposed (wheel rides up its arbor and lies flat over the hood; the climb's arms spread wide), 303 to 247 self-collision pairs, none in those clips. **Next:** #3547: the Escapement's remaining 247 pairs (13 clips to repose, the UNCLIP_SKIP clips to accept or repose). **Issues:** opened #3547; closed #3459.
-- **2026-12-15 11:32 MST** · claude-code (after codex-mcp-client) · `h-cd5140` — #3439: compiled (Command, Compat, Legends, then buildMods and Tide); Command GameTests 150/162 after pass 7, none failing on sites, the shore ring or the board; the pack server boots clean. **Next:** With the screen unlocked: caffeinate -d ./gradlew :exile-lens:runClient -PlensPack=<staged instance> -PlensPreset=minecraft:normal -PlensTour=town-looks -PlensXmx=8G, then judge lens-town-looks-* (fi…
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
