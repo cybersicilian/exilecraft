@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_crush",
+  "parent": "exile_frontier:tolling_ring/route_zinc",
   "display": {
     "icon": {
       "id": "create:brass_ingot"
@@ -35,7 +35,6 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/route_zinc",
           "exile_frontier:tolling_ring/route_press"
         ],
         "any": false

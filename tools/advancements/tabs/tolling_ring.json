@@ -235,7 +235,7 @@
       "required": false,
       "icon": "create:crushed_raw_iron",
       "title": "Crushed Ore",
-      "description": "Crushing wheels break raw ore into crushed ore that yields more metal. They are built at a mechanical crafter, which needs electron tubes of polished rose quartz.",
+      "description": "Crushing wheels break raw ore into crushed ore that yields more metal. They are built at a mechanical crafter (brass casing, an electron tube of glass pane, copper wire and iron sheet), so they come after brass.",
       "criteria": [
         {
           "kind": "have",
@@ -1115,7 +1115,10 @@
           "say": "Any way: Crushed Ore"
         }
       ],
-      "parent": "route_press"
+      "parent": "route_brass",
+      "after": [
+        "route_wire"
+      ]
     },
     "route_brass": {
       "pillar": "make",
@@ -1131,9 +1134,8 @@
           "say": "Any way: Brass"
         }
       ],
-      "parent": "route_crush",
+      "parent": "route_zinc",
       "after": [
-        "route_zinc",
         "route_press"
       ]
     },

@@ -137,9 +137,6 @@
    "step": "Act 1, core step 12: Brass (signature)",
    "needs": [
     [
-     "exile_frontier:tolling_ring/crushing"
-    ],
-    [
      "exile_core:mining/zinc",
      "exile_core:mining/iron"
     ],

@@ -37,8 +37,10 @@ iron_tool: smeltery anvil
 zinc: iron_tool
 press: anvil 0:wheel
 pack_goods: press
-crush: press
-brass: crush zinc press
+# Crushing wheels are built at mechanical crafters (brass casing, electron tube of copper wire), so crushing follows
+# brass and wire; it held brass's blaze burner and mixer in a loop until 2026-12-16 (Ian: "Fix the brass lock").
+crush: brass wire
+brass: zinc press
 wire: brass
 fluids: cast_iron press
 fan: press
