@@ -12,7 +12,7 @@ clips are cleared once more after the hands are posed, with the fingers and what
 from __future__ import annotations
 
 from geo_grip import Prop
-from geo_hands import Follow, Hand, Hold, Spec, posed as hands_posed
+from geo_hands import Follow, Hand, Hold, Link, Spec, posed as hands_posed
 from geo_unclip import unclip
 
 
@@ -79,6 +79,12 @@ VOHR = Spec(
                                  (3.1, "fist"), (3.4, "rest")]},
     })
 
+# Kaplan (#1942): his clips key the fingers and claws already (kaplan_clips.fist); the thumb's claw was never keyed,
+# so it stood straight out of every fist. It now hooks over the curled fingers and bends further as the thumb closes.
+KAPLAN = Spec(hands=[], default={}, links={
+    "right_thumb_claw": Link("right_thumb", 1.0, (45.0, 0.0, 20.0)),
+    "left_thumb_claw": Link("left_thumb", 1.0, (45.0, 0.0, -20.0))})
+
 # Anu (plan 27): no prop in either hand; his wrapped hands shape each move: cupped to weigh and to scoop the heart back,
 # splayed as the sun bolt gathers and as the ash rings go out, clawed as the pan buckles him, gripping the beam's arms
 # when he lifts it over his head to swap the pans.
@@ -116,8 +122,7 @@ ANU = Spec(
                   "hand_r": [(0.0, "rest"), (2.0, "claw"), (4.0, "splay"), (6.0, "rest")]},
     })
 
-# Kaplan is not here: his clips key every joint of his hands themselves (boss_drafts/kaplan_limbs.py).
-SPECS: dict[str, Spec] = {"dread_lich": LICH, "vohr_ym_terat": VOHR, "anu": ANU}
+SPECS: dict[str, Spec] = {"dread_lich": LICH, "vohr_ym_terat": VOHR, "kaplan": KAPLAN, "anu": ANU}
 
 
 def carried(model: str, geo: dict) -> set[str]:

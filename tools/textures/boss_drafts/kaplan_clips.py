@@ -33,18 +33,17 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from anim import EASE  # noqa: E402
-from geo_grip import Grip, Joint, Prop, Rig, held, place, track  # noqa: E402
+from geo_grip import Grip, Joint, Prop, Rig, held, place  # noqa: E402
 from geo_rig import two_bone  # noqa: E402
-from kaplan_limbs import HOLLOW, closed, toes  # noqa: E402
 
 THIGH, SHIN = 64.0, 60.0  # rig pixels, hip to knee and knee to ankle
 ANKLE = 12.0  # the ankle's height over the sole
 AXE_X = -120.0  # the haft's line in the file (kaplan_rig.axe)
-# The axe: its haft's foot and axis, its blade facing -z. Each fist's hollow, the middle of the bar its fingers wrap
-# (``kaplan_limbs``), and its tube, thumb side toward the axe's head.
+# The axe: its haft's foot and axis, its blade facing -z. Each fist's hollow, where its curled fingers close (measured
+# on the curled fist), and its tube, thumb side toward the axe's head.
 AXE = Prop("axe", (AXE_X, 0.0, 0.0))
-GRIPS = {"right": Grip("right_hand", (-HOLLOW[0], *HOLLOW[1:]), (1.0, 0.0, 0.0)),
-         "left": Grip("left_hand", HOLLOW, (-1.0, 0.0, 0.0))}
+GRIPS = {"right": Grip("right_hand", (-80.0, 88.0, -6.0), (1.0, 0.0, 0.0)),
+         "left": Grip("left_hand", (80.0, 88.0, -6.0), (-1.0, 0.0, 0.0))}
 
 
 def joints(side: str) -> list[Joint]:
@@ -55,7 +54,7 @@ def joints(side: str) -> list[Joint]:
 
 ARMS = {side: joints(side) for side in GRIPS}
 LOW, HIGH = 40.0, 92.0  # where his hands hold the haft for a blow: the right near its foot, the left above it
-STAND = 122.0  # where his right hand holds it standing: at his hip, its foot on the deck
+STAND = 116.0  # where his right hand holds it standing: at his hip, its foot on the deck
 EDGE = [np.array([x, y, z]) for x in (-122.75, -117.25) for y in (210.0, 270.0) for z in (-77.0, -74.0)]
 
 
@@ -69,16 +68,17 @@ def arm(side: str, up: float, elbow: float = 0.0, wrist: float = 0.0, inward: fl
             f"{side}_hand": [wrist, 0, 0]}
 
 
-SHUT = 62.0  # degrees of ``curl`` from a hand at rest to a fist shut round the haft
-
-
 def fist(side: str, curl: float, claw: float = 0.0) -> dict:
-    """A hand closed ``curl`` degrees: 0 at rest, ``SHUT`` round the haft, more clenched, negative spread open; its
-    claws hooked ``claw`` more. Every joint of every finger follows (``kaplan_limbs.closed``)."""
-    return closed(side, curl / SHUT, claw * 0.5)
+    """A hand's four fingers and thumb curled ``curl`` degrees past their rest (negative opens them), its claws ``claw``
+    more. The right fingers rest curled into a fist, the left half-curled."""
+    out = {f"{side}_finger_{i}": [curl, 0, 0] for i in range(4)}
+    out[f"{side}_thumb"] = [curl * 0.5, 0, 0]
+    if claw:
+        out.update({f"{side}_claw_{i}": [claw, 0, 0] for i in range(4)})
+    return out
 
 
-GRIPPED = {**closed("right", 1.0), **closed("left", 1.0)}  # both fists shut round the haft
+GRIPPED = {**fist("right", 14, 38), **fist("left", 62, 38)}  # both fists shut round the haft, claws hooked over it
 
 
 def hips(drop: float = 0.0, roll: float = 0.0, lunge: float = 0.0) -> dict:
@@ -162,56 +162,23 @@ def stood(rig: Rig, pose: dict, p: Params) -> Params:
     return {**keep, "x": float(at[0]), "y": float(at[1]), "z": float(at[2])}
 
 
-Holds = dict[str, list[tuple[float, float | None]]]
-REACH = 108.0  # how far from its shoulder a fist is put on the haft at most: his arm reaches 122, and needs a bend to turn
-
-
-def within(rig: Rig, pose: dict, at: np.ndarray, d: np.ndarray, s: float, fists: dict[str, float]) -> np.ndarray:
-    """``at`` (the point ``s`` up a haft along ``d``) moved as little as keeps every fist (its place up the haft) within
-    ``REACH`` of its shoulder: alternating projections onto each arm's reach."""
-    shoulders = {side: rig.point(pose, f"{side}_upper_arm", rig.bones[f"{side}_upper_arm"]["pivot"]) for side in fists}
-    at = np.array(at, dtype=float)
-    for _ in range(200):
-        moved = False
-        for side, up in fists.items():
-            v = at + d * (up - s) - shoulders[side]
-            far = float(np.linalg.norm(v)) - REACH
-            if far > 1e-3:
-                at -= v / np.linalg.norm(v) * far
-                moved = True
-        if not moved:
-            break
-    return at
-
-
-def swing(keys: list[tuple[float, str | None, Params]], hands: Holds | None = None
-          ) -> Callable[[Rig, dict, float], dict]:
+def swing(keys: list[tuple[float, str | None, Params]]) -> Callable[[Rig, dict, float], dict]:
     """The axe's path from keyed parameters (``where``), each span eased by its end key's easing, so the head sweeps
     true arcs about his shoulder (swung keys) or holds its ground (standing ones). Two keys of either kind blend in
-    their own terms; a span from a swung key to a standing one blends standing, so a blow lands where it was aimed. A
-    swung axe is kept where the fists of ``hands`` can reach it (``within``)."""
+    their own terms; a span from a swung key to a standing one blends standing, so a blow lands where it was aimed."""
     keys = sorted(keys, key=lambda k: k[0])
-
-    def put(rig: Rig, pose: dict, p: Params, t: float) -> dict:
-        fists = {side: up for side, (up, firm) in ((h, track(k, t)) for h, k in (hands or {}).items()) if firm > 0.5}
-        if "phi" not in p or not fists:
-            return where(rig, pose, p)
-        d, s = direction(p["pitch"], p.get("yaw", 0.0)), p.get("s", LOW)
-        spot = within(rig, pose, neck(rig, pose) + direction(p["phi"], p.get("psi", 0.0)) * p["r"], d, s, fists)
-        keep = {k: v for k, v in p.items() if k not in ("phi", "psi", "r")}
-        return where(rig, pose, {**keep, "s": s, "x": float(spot[0]), "y": float(spot[1]), "z": float(spot[2])})
 
     def at(rig: Rig, pose: dict, t: float) -> dict:
         if t <= keys[0][0]:
-            return put(rig, pose, keys[0][2], t)
+            return where(rig, pose, keys[0][2])
         for (t0, _, a), (t1, ease, b) in zip(keys, keys[1:]):
             if t <= t1:
                 x = float(EASE[ease or "in_out"](np.array([(t - t0) / max(t1 - t0, 1e-6)]))[0])
                 if ("phi" in a) != ("phi" in b):
                     a, b = stood(rig, pose, a), stood(rig, pose, b)
                 at0 = lambda q, k: q.get(k, LOW if k == "s" else 0.0)
-                return put(rig, pose, {k: at0(a, k) + (at0(b, k) - at0(a, k)) * x for k in a.keys() | b.keys()}, t)
-        return put(rig, pose, keys[-1][2], t)
+                return where(rig, pose, {k: at0(a, k) + (at0(b, k) - at0(a, k)) * x for k in a.keys() | b.keys()})
+        return where(rig, pose, keys[-1][2])
 
     return at
 
@@ -260,7 +227,7 @@ PLANTED = stand_at((-104.0, 0.0, -40.0), STAND, -12.0, 90.0, -90.0)
 
 def kneeling_legs() -> dict:
     return {"left_thigh": [-74, 0, -14], "left_shin": [76, 0, 0], "left_foot": [0, 0, 14], "right_thigh": [8, 0, 0],
-            "right_shin": [82, 0, 0], "right_foot": [-30, 0, 0], **toes("right", -56, 6), **toes("left", 0, 4)}
+            "right_shin": [82, 0, 0], "right_foot": [-30, 0, 0]}
 
 
 def low_body(plunged: str) -> dict:
@@ -289,7 +256,7 @@ def on_knees(rig: Rig, legs: dict, *parts: dict) -> dict:
     for p in parts:
         body.update(p)
     body.pop("root", None)
-    drop = grounded(rig, posed(body), ["left_foot", "right_shin", "right_foot", *(f"right_toe_{i}_tip" for i in range(3))])
+    drop = grounded(rig, posed(body), ["left_foot", "right_shin", "right_foot"])
     return {**body, "root": {"rotation": [0, 0, 0], "position": [0, -drop, 0]}}
 
 
@@ -297,7 +264,7 @@ Clip = dict
 
 
 def hold(path: list[tuple[float, str | None, Params]], **hands: list[tuple[float, float | None]]) -> dict:
-    return {"prop": "axe", "lead": "prop", "path": swing(path, hands), "hands": hands}
+    return {"prop": "axe", "lead": "prop", "path": swing(path), "hands": hands}
 
 
 def carried(**hands: list[tuple[float, float | None]]) -> dict:
@@ -312,9 +279,8 @@ def idle() -> Clip:
     seconds, his weight shifting, his hood turning to look, his free claws flexing. The vents puff (effects)."""
     rest = {**GRIPPED, **arm("left", -4, -10), **fist("left", 6)}
     breathe = {**rest, "torso": [-2.5, 0, 0], "hood": [-3, 9, 0], **hips(1.5, 1.5), **arm("left", -2, -14),
-               **fist("left", 34, 26), **toes("right", -3, 12), **toes("left", 0, 0)}
-    look = {**rest, "torso": [1, 0, -1.5], "hood": [2, -7, 0], **hips(0, -1), **toes("left", -3, 12),
-            **toes("right", 0, 0)}
+               **fist("left", 34, 26)}
+    look = {**rest, "torso": [1, 0, -1.5], "hood": [2, -7, 0], **hips(0, -1)}
     return {"length": 4.0, "loop": True, "keys": [
         key(0.0, None, rest), key(1.8, "in_out", breathe), key(3.0, "in_out", look), key(4.0, "in_out", rest)],
         "hold": hold([(0.0, None, PLANTED)], right=[(0.0, STAND)])}
@@ -326,8 +292,7 @@ def walk() -> Clip:
     nodding forward with each step."""
     carry = swung((-92.0, -106.0, -62.0), 28.0, -8.0, 0.0, s=70.0)  # in his right fist at his side, foot off the deck
     side = lambda s: {"torso": [3, 0, 4 * s], **hips(4 if s > 0 else 2, -2 * s), **arm("left", 9 * s, -6),
-                      **GRIPPED, **fist("left", 4 + 8 * s), "hood": [-1, -3 * s, 0],
-                      **toes("left", -4 + 4 * s, 8 + 8 * s, 2 - 2 * s), **toes("right", -4 - 4 * s, 8 - 8 * s, 2 + 2 * s)}
+                      **GRIPPED, **fist("left", 4), "hood": [-1, -3 * s, 0]}
     nod = lambda s: {**carry, "pitch": carry["pitch"] + 5 * s, "phi": carry["phi"] - 4 * s}
     return {"length": 2.0, "loop": True, "keys": [
         key(0.0, None, side(1)), key(1.0, "in_out", side(-1)), key(2.0, "in_out", side(1))],
@@ -335,9 +300,7 @@ def walk() -> Clip:
                      right=[(0.0, 70.0)])}
 
 
-DUG = {**toes("left", 0, 16, 4), **toes("right", 0, 16, 4)}  # his toes dug into the planks under a blow
-LOOSE = {**toes("left", -10, 0, 7), **toes("right", -10, 0, 7)}  # lifted and spread as his weight goes back
-READY_BODY = {"torso": [8, 0, -3], **hips(4), "hood": [-4, 0, 0], **toes("left", 0, 6), **toes("right", 0, 6)}
+READY_BODY = {"torso": [8, 0, -3], **hips(4), "hood": [-4, 0, 0]}
 
 
 def plant() -> Clip:
@@ -352,8 +315,8 @@ def plant() -> Clip:
         "marks": [{"t": 0.45, "label": "The back foot comes down (KaplanStride.PLANT 15)"}]}
 
 
-STRIKE_BODY = {"torso": [32, 0, 0], **hips(24, 0, 28), "hood": [-20, 0, 0], **DUG}  # lunged in after it
-AFTER_BODY = {"torso": [36, 0, 1], **hips(28, 1, 32), "hood": [-24, 0, 0], **DUG}
+STRIKE_BODY = {"torso": [32, 0, 0], **hips(24, 0, 28), "hood": [-20, 0, 0]}  # lunged in after it
+AFTER_BODY = {"torso": [36, 0, 1], **hips(28, 1, 32), "hood": [-24, 0, 0]}
 # Where his fists bring the haft down: the left at its foot before his chest, a block and a half right of his middle,
 # the haft 26 degrees below level, so the edge's heel bites 6 px into the deck 33 blocks ahead, at the far end of
 # KaplanAxe's lane (REACH 34). Both arms are within reach there (left 94, right 98 of 134 px) and the fists clear of
@@ -378,8 +341,8 @@ def fell(rig: Rig) -> Clip:
     return {"length": 2.05, "loop": "hold", "keys": [
         key(0.0, None, READY_BODY, ready_arms(), GRIPPED),
         key(0.35, "in_out", {"torso": [16, 0, -4], **hips(10, -1), "hood": [-2, 0, 0]}, ready_arms(), GRIPPED),
-        key(1.3, "in_out_cubic", {"torso": [-7, 0, 1], **hips(0), "hood": [-10, 0, 0]}, UP_ARMS, GRIPPED, LOOSE),
-        key(1.47, "out", {"torso": [-10, 0, 1], **hips(-1), "hood": [-12, 0, 0]}, UP_ARMS, GRIPPED, LOOSE),
+        key(1.3, "in_out_cubic", {"torso": [-7, 0, 1], **hips(0), "hood": [-10, 0, 0]}, UP_ARMS, GRIPPED),
+        key(1.47, "out", {"torso": [-10, 0, 1], **hips(-1), "hood": [-12, 0, 0]}, UP_ARMS, GRIPPED),
         key(1.75, "in_cubic", STRIKE_BODY, DOWN_ARMS, GRIPPED),
         key(2.05, "out_back", AFTER_BODY, DOWN_ARMS, GRIPPED)],
         "hold": hold([(0.0, None, READY), (0.35, "in_out", DIP), (0.85, "in_out", LIFT), (1.3, "in_out", TOP),
@@ -391,12 +354,11 @@ def fell(rig: Rig) -> Clip:
 def axe_stuck(rig: Rig) -> Clip:
     """The axe fast in the deck: he hauls at the haft, leaning back on it, once hard and once again."""
     _, bit = struck(rig)
-    haul = lambda lean, drop: {"torso": [lean + 8, 0, 0], **hips(drop + 10, 0, 18), "hood": [-26, 0, 0],
-                                **toes("left", -14, 22, 6), **toes("right", -14, 22, 6)}  # sat back on it
+    haul = lambda lean, drop: {"torso": [lean + 8, 0, 0], **hips(drop + 10, 0, 18), "hood": [-26, 0, 0]}  # sat back on it
     return {"length": 1.5, "loop": True, "keys": [
-        key(0.0, None, AFTER_BODY, DOWN_ARMS, GRIPPED), key(0.4, "in_out", haul(17, 4), DOWN_ARMS, GRIPPED),
-        key(0.75, "in_out", AFTER_BODY, DOWN_ARMS, GRIPPED), key(1.1, "in_out", haul(21, 6), DOWN_ARMS, GRIPPED),
-        key(1.5, "in_out", AFTER_BODY, DOWN_ARMS, GRIPPED)],
+        key(0.0, None, AFTER_BODY, DOWN_ARMS, GRIPPED), key(0.4, "in_cubic", haul(17, 4), DOWN_ARMS, GRIPPED),
+        key(0.75, "out", AFTER_BODY, DOWN_ARMS, GRIPPED), key(1.1, "in_cubic", haul(21, 6), DOWN_ARMS, GRIPPED),
+        key(1.5, "out", AFTER_BODY, DOWN_ARMS, GRIPPED)],
         "hold": hold([(0.0, None, bit)], left=[(0.0, LOW)], right=[(0.0, HIGH)])}
 
 
@@ -461,8 +423,7 @@ def rise(rig: Rig) -> Clip:
     k = kneeling(rig, 6, [10, 0, 0], KNEE_OUT)  # the kneel loop's first key, exactly
     push = {**kneeling(rig, 26, [4, 0, 0], KNEE_PUSH), **fist("left", 4, 24)}  # leaning onto the hand, claws in
     half = on_knees(rig, {"left_thigh": [-40, 0, 0], "left_shin": [40, 0, 0], "left_foot": [0, 0, 0],
-                          "right_thigh": [-20, 0, 0], "right_shin": [40, 0, 0], "right_foot": [-20, 0, 0],
-                          **toes("right", 0, 0), **toes("left", 0, 10)},
+                          "right_thigh": [-20, 0, 0], "right_shin": [40, 0, 0], "right_foot": [-20, 0, 0]},
                     {"torso": [18, 0, 0], "hood": [-4, 0, 0]}, GRIPPED, arm("left", -10, -10))
     tall = {"torso": [-8, 0, 0], "hood": [-14, 0, 0], **GRIPPED, **arm("left", -10, -20, out=20),
             "root": {"rotation": [0, 0, 0], "position": [0, 0, 0]}}
@@ -512,8 +473,7 @@ def fall() -> Clip:
     up = lambda lift, out, bend: {**arm("left", lift, bend, out=out), **arm("right", lift, bend, out=out),
                                   "right_hand": [0, 0, 70]}
     flail = {"torso": [-22, 0, 0], "hood": [-26, 0, 0], **up(-150, 40, -20), **GRIPPED, **fist("left", -20),
-             "left_thigh": [-35, 0, 0], "left_shin": [40, 0, 0], "right_thigh": [-10, 0, 0], "right_shin": [20, 0, 0],
-             **toes("left", -24, -6, 12), **toes("right", 18, 20, 4)}
+             "left_thigh": [-35, 0, 0], "left_shin": [40, 0, 0], "right_thigh": [-10, 0, 0], "right_shin": [20, 0, 0]}
     sunk = {**flail, "torso": [12, 0, 0], "hood": [-30, 0, 0], **up(-110, 30, -40)}
     return {"length": 2.0, "loop": "hold", "keys": [
         key(0.0, None, GRIPPED, {"right_hand": [0, 0, 70]}), key(0.35, "out_cubic", flail),
@@ -527,8 +487,7 @@ def climb() -> Clip:
     hook = lambda r, l, knee: {"torso": [24, 0, 0], "hood": [-30, 0, 0], **arm("right", r, -20, 0, 8),
                                "right_hand": [-40, 0, 80], **GRIPPED, **arm("left", l, -15, 0, 8),
                                **fist("left", 30, 20), "left_thigh": [-knee, 0, 0], "left_shin": [knee, 0, 0],
-                               "right_thigh": [-(60 - knee), 0, 0], "right_shin": [60 - knee, 0, 0],
-                               **toes("left", 24 - knee * 0.5, 30), **toes("right", knee * 0.5 - 6, 30)}
+                               "right_thigh": [-(60 - knee), 0, 0], "right_shin": [60 - knee, 0, 0]}
     return {"length": 5.0, "loop": "hold", "keys": [
         key(0.0, None, hook(-160, -120, 20)), key(1.2, "in_out_cubic", hook(-120, -170, 50)),
         key(2.4, "in_out_cubic", hook(-165, -125, 15)), key(3.6, "in_out_cubic", hook(-115, -168, 55)),
@@ -542,9 +501,8 @@ def death() -> Clip:
             **arm("left", -170, -10, out=30), **arm("right", -170, -10, out=30), "right_hand": [0, 0, 70], **GRIPPED}
     return {"length": 4.0, "loop": "hold", "keys": [
         key(0.0, None, GRIPPED, {"right_hand": [0, 0, 70]}),
-        key(1.2, "in_out", {**sink, "root": {"rotation": [0, 0, 0], "position": [0, -60, 0]}, **fist("left", -50, 20)}),
-        key(2.6, "in_out", {**sink, "root": {"rotation": [0, 0, 0], "position": [0, -135, 0]}, **fist("left", 20, 40)}),
-        key(4.0, "in_out", {**sink, **fist("left", -12)})],
+        key(1.2, "in_out", {**sink, "root": {"rotation": [0, 0, 0], "position": [0, -60, 0]}}),
+        key(4.0, "in_quad", sink)],
         "hold": carried()}
 
 
