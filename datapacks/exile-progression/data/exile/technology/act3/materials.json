@@ -1,0 +1,26 @@
+{
+  "_comment": "Act 3 materials (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/materials"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 32,
+  "time": 15,
+  "unlocks": [
+    "exile_core:bronze_bars",
+    "exile_core:bronze_chain",
+    "exile_core:bronze_door",
+    "exile_core:bronze_gear",
+    "exile_core:bronze_lantern",
+    "exile_core:bronze_trapdoor",
+    "tfmg:magnet"
+  ],
+  "order": 319
+}

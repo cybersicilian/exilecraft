@@ -1,0 +1,18 @@
+{
+  "_comment": "Act 1 nature (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [],
+  "ingredients": [
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 11,
+  "time": 5,
+  "unlocks": [
+    "exile_wilderness:kelp_line",
+    "exile_wilderness:oyster_rope",
+    "exile_wilderness:pen_float",
+    "sereneseasons:season_sensor"
+  ],
+  "order": 120
+}
