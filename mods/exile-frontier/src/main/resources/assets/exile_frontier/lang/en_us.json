@@ -1,6 +1,10 @@
 {
   "block.exile_frontier.rift_matter": "Rift Matter",
   "block.exile_frontier.rift_scar": "Rift Scar",
+  "block.exile_frontier.stillwork_rift": "Stillwork Rift",
+  "block.exile_frontier.glassmelt_rift": "Glassmelt Rift",
+  "block.exile_frontier.strikefields_rift": "Strikefields Rift",
+  "block.exile_frontier.long_noon_rift": "Long Noon Rift",
   "death.exile_frontier.finisher.gleam_consort": "%1$s was digested by %2$s",
   "death.exile_frontier.finisher.escapement": "%1$s was stopped by %2$s",
   "death.exile_frontier.finisher.crucible_wyrm": "%1$s was fired by %2$s",
@@ -127,6 +131,7 @@
   "subtitles.exile_frontier.mob.spent_iteration.crumble": "A Spent Iteration crumbles",
   "entity.exile_frontier.archon": "The Archon",
   "entity.exile_frontier.archon.epithet": "Eternal",
+  "entity.exile_frontier.archon_pattern": "Archon's Pattern",
   "exile_frontier.boss.archon.defeated": "The Archon sets the Long Fork down. It rings on its own as the last lamp goes out.",
   "subtitles.exile_frontier.boss.archon.relay": "A lamp of the Count goes out",
   "subtitles.exile_frontier.boss.archon.take": "The pods hiss: the Take",
