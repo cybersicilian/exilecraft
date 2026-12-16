@@ -878,7 +878,7 @@
               }
             ]
           },
-          "say": "An iron Tinkers tool"
+          "say": "An iron tool from the tool station"
         }
       ]
     },
@@ -916,7 +916,7 @@
               }
             ]
           },
-          "say": "An iron Tinkers weapon"
+          "say": "An iron weapon from the tool station"
         }
       ]
     },
@@ -996,7 +996,7 @@
       "pillar": "make",
       "required": true,
       "icon": "tconstruct:smeltery_controller",
-      "title": "The Tinkers smeltery",
+      "title": "The smeltery",
       "frame": "task",
       "description": "Core step 5 of 24. Any one way does it: Smeltery (The Tolling Ring).",
       "criteria": [
@@ -1035,7 +1035,7 @@
       "pillar": "make",
       "required": true,
       "icon": "tconstruct:pickaxe",
-      "title": "An iron Tinkers tool from the tool station",
+      "title": "An iron tool from the tool station",
       "frame": "task",
       "description": "Core step 7 of 24. Any one way does it: Iron at the Anvil (The Tolling Ring).",
       "criteria": [

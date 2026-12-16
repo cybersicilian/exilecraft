@@ -171,7 +171,7 @@
       ],
       "icon": "numismatics:bank_terminal",
       "title": "A bank terminal",
-      "description": "Place a Bank Terminal. Coins in an account can't be stolen, and the terminal shows how many you have.",
+      "description": "Place a Bank Terminal. Beads in an account can't be stolen, and the terminal shows how many you have.",
       "criteria": [
         {
           "kind": "hint",
@@ -188,7 +188,7 @@
       ],
       "icon": "numismatics:brass_depositor",
       "title": "The depositor",
-      "description": "Place a Brass Depositor in a wall. Coins paid into it are counted into an account.",
+      "description": "Place a Brass Depositor in a wall. Beads paid into it are counted into an account.",
       "criteria": [
         {
           "kind": "hint",

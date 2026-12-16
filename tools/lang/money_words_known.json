@@ -1,0 +1,16 @@
+{
+  "exile_commons:exile_commons.hint.trade_custom.barter_only": "barter hint (\"Coin alone buys nothing off\"): exile_commons lang, hand-written",
+  "exile_core:attribute.exile_core.skill_stat.bounty_hunting.bounty_coin": "skill stat name: data/exile_core/exile/skills/*.json and the generator that writes the attribute lang (all in exile_core's lang, which another session had in flight on 2026-12-16)",
+  "exile_core:attribute.exile_core.skill_stat.bribery.coin_bribe_needs": "skill stat name: data/exile_core/exile/skills/*.json and the generator that writes the attribute lang (all in exile_core's lang, which another session had in flight on 2026-12-16)",
+  "exile_core:attribute.exile_core.skill_stat.hoarding.coin_sell_hoard": "skill stat name: data/exile_core/exile/skills/*.json and the generator that writes the attribute lang (all in exile_core's lang, which another session had in flight on 2026-12-16)",
+  "exile_core:attribute.exile_core.skill_stat.musicianship.coin_busking": "skill stat name: data/exile_core/exile/skills/*.json and the generator that writes the attribute lang (all in exile_core's lang, which another session had in flight on 2026-12-16)",
+  "exile_core:attribute.exile_core.skill_stat.waste_management.coin_garbage_requests": "skill stat name: data/exile_core/exile/skills/*.json and the generator that writes the attribute lang (all in exile_core's lang, which another session had in flight on 2026-12-16)",
+  "exile_core:exile_core.alchemy.effect.gilt_oil.desc": "mods/exile-core/tools/gen_alchemy.py",
+  "exile_core:exile_core.ledger.marks.empty": "Ledger mark: exile_core lang, hand-written",
+  "exile_core:exile_core.ponder.coin_turret.header": "the Coin Turret's own name: renaming the block is a design call",
+  "exile_core:exile_core.ponder.skill_engineering.text_6": "names the Coin Turret: follows its name",
+  "exile_core:exile_core.ponder.skill_plundering.text_2": "data/exile_core/exile/skills/plundering.json -> ponder/skills.json",
+  "exile_core:exile_core.ponder.skill_vandalism.text_2": "data/exile_core/exile/skills/vandalism.json -> ponder/skills.json",
+  "exile_core:exile_core.shop.give_hint": "shop counter hint: exile_core lang, hand-written",
+  "exile_core:item.exile_core.clothes.coin_purse": "a clothing item's name: renaming it is a design call"
+}

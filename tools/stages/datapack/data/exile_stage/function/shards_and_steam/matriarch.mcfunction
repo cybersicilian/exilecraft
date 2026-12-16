@@ -39,6 +39,6 @@ give @s chemlib:mercury 1
 give @s irons_spellbooks:iron_spell_book 1
 give @s irons_spellbooks:frostward_ring 1
 give @s tconstruct:crossbow 1
-give @s exile_frontier:discord_heart 3
+give @s exile_frontier:discord_heart 1
 exile boss splinter_matriarch trial
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"The Splinter Matriarch"}]

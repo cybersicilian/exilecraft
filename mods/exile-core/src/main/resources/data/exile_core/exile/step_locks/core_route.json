@@ -103,7 +103,7 @@
   },
   {
    "key": "1/smeltery",
-   "step": "Act 1, core step 5: The Tinkers smeltery",
+   "step": "Act 1, core step 5: The smeltery",
    "needs": [
     [
      "exile_frontier:tolling_ring/fireclay"

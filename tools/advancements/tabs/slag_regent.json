@@ -65,7 +65,7 @@
       "frame": "goal",
       "icon": "tconstruct:foundry_controller",
       "title": "A hotter foundry",
-      "description": "Build a Tinkers' foundry: a Foundry Controller in a ring of scorched brick. It melts what the smeltery can't and alloys the Nether's metals.",
+      "description": "Build a foundry: a Foundry Controller in a ring of scorched brick. It melts what the smeltery can't and alloys the Nether's metals.",
       "criteria": [
         {
           "kind": "hint",
@@ -561,7 +561,7 @@
       "parent": "twilight",
       "icon": "twilightforest:ironwood_ingot",
       "title": "Ironwood and steeleaf",
-      "description": "Twilight's first metals: ironwood is smelted from liveroot and iron, steeleaf picked in its woods. Both become Tinkers materials.",
+      "description": "Twilight's first metals: ironwood is smelted from liveroot and iron, steeleaf picked in its woods. Both become tool materials.",
       "criteria": [
         {
           "kind": "have",
@@ -593,7 +593,7 @@
       "parent": "tf_lich",
       "icon": "twilightforest:knightmetal_ingot",
       "title": "Knightmetal",
-      "description": "Armour shards from the Knight Phantoms' stronghold cast into knightmetal: a Tinkers head that hits harder against armour.",
+      "description": "Armour shards from the Knight Phantoms' stronghold cast into knightmetal: a tool head that hits harder against armour.",
       "criteria": [
         {
           "kind": "have",
@@ -641,7 +641,7 @@
       "parent": "hydra",
       "icon": "twilightforest:fiery_ingot",
       "title": "Fiery metal",
-      "description": "Fiery blood or tears and iron make a fiery ingot: a Tinkers material that sets what it hits alight.",
+      "description": "Fiery blood or tears and iron make a fiery ingot: a tool material that sets what it hits alight.",
       "criteria": [
         {
           "kind": "have",
@@ -668,6 +668,23 @@
       "any": true,
       "frame": "goal",
       "required": false
+    },
+    "cinder_host": {
+      "pillar": "fight",
+      "parent": "regent",
+      "frame": "challenge",
+      "required": false,
+      "icon": "minecraft:blaze_rod",
+      "title": "The Cinder Host",
+      "description": "The Nether answers the Regent's fall: blazes set roofs alight, piglin brutes break the gates, and the Wildfire leads the last wave. Stone roofs, water and menders hold the town.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:cinder_host",
+          "say": "Repel the Cinder Host"
+        }
+      ]
     },
     "route_scorch": {
       "pillar": "fight",
@@ -854,7 +871,7 @@
       "pillar": "make",
       "required": true,
       "icon": "tconstruct:foundry_controller",
-      "title": "Tinkers foundry",
+      "title": "The foundry",
       "frame": "task",
       "description": "Core step 12 of 30. Any one way does it: A hotter foundry (Heat and Storm).",
       "criteria": [
@@ -1168,23 +1185,6 @@
         }
       ],
       "parent": "route_lens"
-    },
-    "cinder_host": {
-      "pillar": "fight",
-      "parent": "regent",
-      "frame": "challenge",
-      "required": false,
-      "icon": "minecraft:blaze_rod",
-      "title": "The Cinder Host",
-      "description": "The Nether answers the Regent's fall: blazes set roofs alight, piglin brutes break the gates, and the Wildfire leads the last wave. Stone roofs, water and menders hold the town.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_core:event_survived",
-          "match": "exile_legends:cinder_host",
-          "say": "Repel the Cinder Host"
-        }
-      ]
     }
   }
 }

@@ -315,7 +315,7 @@
    },
    {
     "id": "smeltery",
-    "title": "The Tinkers smeltery",
+    "title": "The smeltery",
     "ways": [
      {
       "ref": "tolling_ring/smeltery"
@@ -333,7 +333,7 @@
    },
    {
     "id": "iron_tool",
-    "title": "An iron Tinkers tool from the tool station",
+    "title": "An iron tool from the tool station",
     "ways": [
      {
       "ref": "tolling_ring/iron_tool"
@@ -1024,7 +1024,7 @@
    },
    {
     "id": "forge",
-    "title": "A hotter Tinkers forge",
+    "title": "A hotter forge",
     "ways": [
      {
       "ref": "smithing/foundry"
@@ -1317,7 +1317,7 @@
    },
    {
     "id": "foundry",
-    "title": "Tinkers foundry",
+    "title": "The foundry",
     "ways": [
      {
       "ref": "slag_regent/foundry"

@@ -37,6 +37,7 @@
     "exile_frontier:slag_regent/hydra",
     "exile_frontier:slag_regent/fiery",
     "exile_frontier:slag_regent/forgotten_ingot",
+    "exile_frontier:slag_regent/cinder_host",
     "exile_frontier:slag_regent/route_scorch",
     "exile_frontier:slag_regent/route_under",
     "exile_frontier:slag_regent/route_under_food",
@@ -66,8 +67,7 @@
     "exile_frontier:slag_regent/route_kindled",
     "exile_frontier:slag_regent/route_regent",
     "exile_frontier:slag_regent/route_lens",
-    "exile_frontier:slag_regent/route_orrery",
-    "exile_frontier:slag_regent/cinder_host"
+    "exile_frontier:slag_regent/route_orrery"
   ],
   "required": [
     "exile_frontier:slag_regent/timetable",

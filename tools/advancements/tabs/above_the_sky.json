@@ -190,7 +190,7 @@
       ],
       "icon": "rocketnautics:rocket_thruster",
       "title": "Orbit",
-      "description": "Fly a rocket up to deep space, carrying air: a hermetic seal implant, an oxygen tank on Tinkers armour, or a clearbreath draught.",
+      "description": "Fly a rocket up to deep space, carrying air: a hermetic seal implant, an oxygen tank on forged armour, or a clearbreath draught.",
       "criteria": [
         {
           "kind": "raw",
