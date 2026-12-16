@@ -405,12 +405,17 @@
       "frame": "challenge",
       "icon": "minecraft:sculk_shrieker",
       "title": "The Warden",
-      "description": "Set the Sculk Tuning Bell at the heart of an ancient city and ring it. The Warden comes up blind and hunts by sound, so go quiet or throw it a louder noise. Kill it.",
+      "description": "Set the Sculk Tuning Bell at the heart of an ancient city and ring it. The Warden comes up blind and hunts by sound, so go quiet or throw it a louder noise. Kill it and take its Heart of the Deep.",
       "criteria": [
         {
           "kind": "kill",
           "match": "minecraft:warden",
           "say": "Kill the Warden"
+        },
+        {
+          "kind": "have",
+          "match": "deeperdarker:heart_of_the_deep",
+          "say": "Its Heart of the Deep"
         }
       ],
       "after": [

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "deeperdarker"
+    }
+  ],
   "parent": "exile_frontier:warden/deep_dark",
   "display": {
     "icon": {
@@ -20,6 +26,13 @@
       "trigger": "exile_core:slain",
       "conditions": {
         "match": "minecraft:warden",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "deeperdarker:heart_of_the_deep",
         "count": 1
       }
     },
@@ -162,6 +175,9 @@
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "c1"
     ],
     [
       "after:exile_frontier:warden/cinderite"
