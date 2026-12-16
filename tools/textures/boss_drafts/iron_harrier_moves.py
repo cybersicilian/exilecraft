@@ -80,7 +80,11 @@ def talons(reach: float = 0.0, grip: float = 0.0, kick: float = 0.0, t: float = 
     out = {}
     for k, s in enumerate(SIDES):
         out[f"talon_{s}"] = turn(-reach + kick * wave(t, 0.5, math.pi * k))
-        out[f"talon_{s}_claws"] = turn(grip)
+        # The ankle takes some of it, and the toes the rest: the two in front and the one behind shut on each other.
+        out[f"talon_{s}_claws"] = turn(0.4 * grip)
+        for i, way in enumerate((1, 1, -1)):
+            out[f"talon_{s}_toe_{i}"] = turn(0.9 * grip * way)
+            out[f"talon_{s}_toe_{i}_tip"] = turn((1.1 if grip > 0 else 0.5) * grip * way)
     return out
 
 

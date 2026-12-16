@@ -137,12 +137,14 @@ def talons() -> list[dict]:
         out.append(bone(f"talon_{side}", "hull", hip, leg, rotation=(58, 0, 0)))
         foot = (sx * 14, KEEL - 66, -36)
         claws = [cube((sx * 14, KEEL - 69, -36), (16, 6, 16))]
-        for dx, dz in ((-6, -1), (6, -1), (0, 1)):  # two forward, one back
+        toes = []
+        for i, (dx, dz) in enumerate(((-6, -1), (6, -1), (0, 1))):  # two forward, one back, each of two joints
             a = (sx * 14 + dx, KEEL - 71, -36 + 4 * dz)
             b = (sx * 14 + dx, KEEL - 76, -36 + 13 * dz)
             c = (sx * 14 + dx, KEEL - 81, -36 + 9 * dz)
-            claws += [rod(a, b, 5), rod(b, c, 4)]
-        out.append(bone(f"talon_{side}_claws", f"talon_{side}", foot, claws))
+            toe = f"talon_{side}_toe_{i}"
+            toes += [bone(toe, f"talon_{side}_claws", a, [rod(a, b, 5)]), bone(f"{toe}_tip", toe, b, [rod(b, c, 4)])]
+        out += [bone(f"talon_{side}_claws", f"talon_{side}", foot, claws), *toes]
     return out
 
 
@@ -182,6 +184,8 @@ def materials() -> dict:
         out[f"bay_{side}"] = iron
         out[f"talon_{side}"] = {"material": "steel", "finish": ["worn"]}
         out[f"talon_{side}_claws"] = {"material": "blackened_iron", "finish": ["worn"]}
+        for i in range(3):
+            out[f"talon_{side}_toe_{i}"] = out[f"talon_{side}_toe_{i}_tip"] = out[f"talon_{side}_claws"]
     for k in range(VANES):
         out[f"tail_vane_{k}"] = sail if k == 0 else {**sail, "same": "tail_vane_0"}
     for name in WINGS:

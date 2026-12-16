@@ -117,7 +117,7 @@ pixel is 1/16 block everywhere.
 
 | Part (parent) | Boxes | Pivot |
 | --- | --- | --- |
-| `left_leg`, `right_leg` (root) | leg 12×16×12 at h 4–20; clinker foot 14×4×16, 2 px forward | hip, x ±9, h 20 |
+| `left_leg`, `right_leg` (root) | leg 12×16×12 at h 4–20; clinker foot 14×4×16, 2 px forward, three toes of two joints that bend with the step (`geo_toes.py`, 2026-12-16) | hip, x ±9, h 20 |
 | `body` (root) | pelvis 28×8×18 at h 18–26; four tuyere pipes 4×4×6 out the sides at h 22 | waist, h 26 |
 | `torso` (body) | furnace 36×30×24 at h 26–56; iron band 38×3×26 at h 40 | waist, h 26 |
 | `door` (torso) | furnace door 14×12×2 on the front, h 28–40 (glow) | left hinge, x −7, h 34, front face |

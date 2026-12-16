@@ -21,7 +21,7 @@ Rotations are Bedrock degrees on the bone's axes as ``geo_preview.rot`` draws th
 from __future__ import annotations
 
 import copy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -176,6 +176,7 @@ class Hold:
     tube: Vec | None = None
     reach: float = 80.0
     only: tuple[str, ...] = ()  # the clips it is held in (a prop shown only in them); all when empty
+    way: float | None = None  # which end of the haft the fist takes (+1 up the prop's axis); the nearer when left out
 
 
 @dataclass(frozen=True)
@@ -341,8 +342,9 @@ def posed(geo: dict, clips: dict, spec: Spec) -> dict:
                 hold = None
             if hold is not None and (hold.hollow is None or hold.tube is None):
                 hollow, tube = fist(rig, hand)
-                hold = Hold(hold.prop, hold.hollow or hollow, hold.tube or tube, hold.reach)
-            wrist_ref = prop_ref = way = held = lag = None
+                hold = replace(hold, hollow=hold.hollow or hollow, tube=hold.tube or tube)
+            wrist_ref = prop_ref = held = lag = None
+            way = hold.way if hold is not None else None
             for t in ts:
                 key = f"{t:g}"
                 shape = (follow.shape((channel_at(bones[follow.bone]["rotation"], t) or [0.0] * 3)[follow.axis])

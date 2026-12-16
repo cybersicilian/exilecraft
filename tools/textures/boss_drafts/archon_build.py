@@ -33,8 +33,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from geo_rig import bone, geometry  # noqa: E402
 from geo_preview import extent, keyframe, transforms  # noqa: E402
+from glove import Glove, fit  # noqa: E402
 import numpy as np  # noqa: E402
 
+GLOVE = Glove(thick=3.0, length=3.0, breadth=4.0, finger=1.0, gap=0.0, joints=(2.5, 2.5))
 HOOKS = {
     'root': (None, [0, 0, 0]), 'body': ('root', [0, 20, 0]),
     'coat_tail': ('body', [0, 20, 3]), 'panel': ('body', [0, 30, -3.5]),
@@ -233,12 +235,11 @@ def build():
               'brass', ('rivets',), f'lamp_{i}', [x, y, z], cracks='glass',
               same='lamp_mount_0' if i else None)
 
-    r.add('fork', [box(-9, 4, -1, 2, 34, 2)], 'chrome', ('chipped',))
+    r.add('fork', [box(-9, 13, -1, 2, 25, 2)], 'chrome', ('chipped',))
     r.add('fork_pommel', [box(-10, 0, -2, 4, 4, 4), box(-9.5, 4, -1.5, 3, 1, 3)],
           'brass', ('rivets',), 'fork', [-8, 2, 0])
-    r.add('fork_grip', [box(-9.5, 5, -1.5, 3, 8, 3)]
-          + [box(-9.5, y, -2, 3, .5, .5) for y in (5, 6, 7, 8, 9, 10, 11, 12)],
-          'collier_leather', ('seams', 'stitching'), 'fork', [-8, 9, 0])
+    # The grip is the shaft's own thickness, bound in the coat's lining, so his fingers close round it.
+    r.add('fork_grip', [box(-9, 5, -1, 2, 8, 2)], 'coat_lining', ('stitching',), 'fork', [-8, 9, 0])
     r.add('fork_grip_caps', [box(-10, y, -2, 4, 1, 4) for y in (4, 13)],
           'brass', (), 'fork', [-8, 9, 0])
     r.add('fork_yoke', [box(-13, 38, -1.5, 10, 3, 3), box(-11, 36, -1.5, 6, 2, 3),
@@ -263,6 +264,11 @@ def build():
             if b['name'] == 'fork_yoke':
                 for cb in b['cubes'][2:]:
                     cb['origin'][2] -= 2
+    # Jointed gloves in place of the block hands (Ian, 2026-12-16): the right closed on the Long Fork, the left the
+    # hand that counts (boss_hands.py). In the fork grip's leather, so the fingers read against the black coat.
+    for palm, side in (('left_hand', 1), ('right_hand', -1)):
+        r.materials[palm] = {**r.materials[palm], 'material': 'collier_leather'}
+        fit(r.bones, r.materials, palm, side, GLOVE)
     return geometry('archon', r.bones, 7, 6, 2.5), r.materials
 
 

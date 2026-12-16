@@ -23,7 +23,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 
 from anim_thin import thin_clips  # noqa: E402
-from boss_hands import posed as hands_posed  # noqa: E402
+from geo_toes import flexed, hinge  # noqa: E402
+from boss_hands import POSED_FIRST, posed as hands_posed  # noqa: E402
 from bosses import (ASSETS, CRACKS, DRAFTS, LIMB, PINS, UNCLIP_SKIP, bake, bake_effects, bodiless, paint,  # noqa: E402
                     separate, still, stumps, text, unclip)
 
@@ -57,6 +58,7 @@ def main(argv: list[str]) -> int:
     if not wanted:
         print("no clip differs from HEAD; name the clips to re-bake")
         return 0
+    hinge(geo, materials, model)
     if model in CRACKS:
         stumps(geo, materials, [z for z in CRACKS[model]["zones"] if LIMB.search(z)])
     paint(geo, materials, 2, 256, {})  # lays out the UVs the unclip pass reads; the sheets are not written
@@ -71,12 +73,14 @@ def main(argv: list[str]) -> int:
         effects["clips"] = {n: e for n, e in effects.get("clips", {}).items() if n in wanted}
         clips = bake_effects(clips, effects, model, {b["name"] for b in geo["bones"]},
                              {n: c["bpm"] for n, c in sub["clips"].items() if "bpm" in c})
-    clips, turned = unclip(geo, clips, still(geo, materials, bodiless(model)), UNCLIP_SKIP.get(model, set()),
-                           pins=PINS.get(model))
-    for clip, frames in turned.items():
-        print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
+    if model not in POSED_FIRST:
+        clips, turned = unclip(geo, clips, still(geo, materials, bodiless(model)), UNCLIP_SKIP.get(model, set()),
+                               pins=PINS.get(model))
+        for clip, frames in turned.items():
+            print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
     clips = hands_posed(model, geo, clips, still(geo, materials, bodiless(model)), UNCLIP_SKIP.get(model, set()),
                         PINS.get(model))
+    clips = flexed(geo, clips, model)
     clips = thin_clips(clips)  # as bosses.py ships them (#2725)
     shipped_path = os.path.join(ASSETS, "animations", "entity", model + ".animation.json")
     with open(shipped_path) as f:

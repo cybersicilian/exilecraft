@@ -28,11 +28,12 @@ import numpy as np
 from anim import bake
 from anim_fx import bake_effects
 from anim_thin import thin_clips
-from boss_hands import posed as hands_posed
+from boss_hands import POSED_FIRST, posed as hands_posed
 from entity_sheet import main
 from geo_cracks import cracks
 from geo_paint import paint
 from geo_stumps import LIMB, stumps
+from geo_toes import flexed, hinge
 from geo_unclip import still, unclip
 from geo_zfight import separate
 from sheet_cap import cap, is_damage
@@ -160,6 +161,10 @@ HIDDEN["slag_regent"] = ["tongs"]
 # foot (#3151). A whole material that is cloth goes in ``geo_unclip.SOFT`` instead; this is for cloth cut from a
 # material the body wears too.
 CLOTH: dict[str, list[str]] = {}
+# Kaplan's sleeve, sling, tunic and hood rags fold where his arm crosses them, the cage on its chain is knocked aside,
+# and a fist's talon tips close into the palm: none of it is worth turning an arm for (2026-12-16).
+CLOTH["kaplan"] = ["left_elbow_cuff", "right_elbow_cuff", "sling_strap", "tunic_chest", "cage"] + [
+    f"{s}_claw_{i}_horn" for s in ("left", "right") for i in range(4)]
 
 
 def bodiless(model: str) -> list[str]:
@@ -171,7 +176,9 @@ def bodiless(model: str) -> list[str]:
 UNCLIP_SKIP: dict[str, set[str]] = {}
 # Kaplan's fists are solved onto his axe each frame (geo_grip): turning an arm clear would pull a fist off the haft.
 UNCLIP_SKIP["kaplan"] = {"idle", "walk", "plant", "fell", "axe_stuck", "axe_wrench", "kneel", "rise", "low_left",
-                         "low_right", "haul_left", "haul_right", "fall", "climb", "death"}
+                         "low_right", "haul_left", "haul_right", "fall", "climb", "death", "swath", "swath_one",
+                         "fell_one", "hook", "stamp", "felling_run", "cleave",
+                         "charcoal_rain"}  # the rain: his fire's billets leap up through the open clamp
 # The wounded gaits (kneel.py, gait.py, #2735) solve every planted hand and foot onto the floor: a limb turned clear
 # would lift a crutch hand or slide a hauling one, so their clips stay as solved.
 for _model in ("slag_regent", "foundry_keeper", "vohr_ym_terat"):
@@ -259,6 +266,10 @@ def retimed(clip: dict, factor: float) -> dict:
     return out
 
 
+# ``--skins``: geometry, skins and toes only, keeping each model's shipped clips (a full bake can take an hour).
+SKINS = "--skins" in sys.argv
+
+
 def text(data: dict) -> str:
     return json.dumps(data, indent=1) + "\n"
 
@@ -283,6 +294,7 @@ def outputs() -> dict[str, np.ndarray | str]:
             with open(os.path.join(DRAFTS, model + ".geo.json")) as f:
                 source = json.load(f)
             shot = model in SHOTS.get(boss, [])
+            hinge(source["minecraft:geometry"][0], materials, model)  # toes on a joint of their own (geo_toes.py)
             if model in CRACKS:  # every limb that can break off leaves a stump in its place (geo_stumps.py)
                 stumps(source["minecraft:geometry"][0], materials, [z for z in CRACKS[model]["zones"] if LIMB.search(z)])
             sheets: dict[str, np.ndarray] = {}
@@ -302,6 +314,13 @@ def outputs() -> dict[str, np.ndarray | str]:
             if model in CRACKS:
                 out[os.path.join(ASSETS, "textures", "entity", model + "_cracks.png")] = cracks(
                     source["minecraft:geometry"][0], materials, 2, **CRACKS[model])
+            if SKINS:  # the shipped clips stay, but for the toes, which are read off them
+                path = os.path.join(ASSETS, "animations", "entity", model + ".animation.json")
+                with open(path) as f:
+                    shipped = json.load(f)
+                toed = flexed(source["minecraft:geometry"][0], shipped["animations"], model)
+                out[path] = text({**shipped, "animations": toed})
+                continue
             prefix = f"animation.{model}."
             clips = {}
             for name, clip in anims["animations"].items():
@@ -321,13 +340,15 @@ def outputs() -> dict[str, np.ndarray | str]:
                     clips = bake_effects(clips, json.load(f), model, {b["name"] for b in geo["bones"]},
                                          {n: c["bpm"] for n, c in choreo.get("clips", {}).items() if "bpm" in c})
             # No part passes through another (Ian, 2026-12-03): the lighter limb turns clear at its joint (geo_unclip.py).
-            clips, turned = unclip(geo, clips, still(geo, materials, bodiless(model)), UNCLIP_SKIP.get(model, set()),
-                                   pins=PINS.get(model))
-            for clip, frames in turned.items():
-                print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
+            if model not in POSED_FIRST:
+                clips, turned = unclip(geo, clips, still(geo, materials, bodiless(model)), UNCLIP_SKIP.get(model, set()),
+                                       pins=PINS.get(model))
+                for clip, frames in turned.items():
+                    print(f"{model} {clip}: {frames} frames turned clear of itself", file=sys.stderr)
             # Fingers posed, fists closed on what they hold, then cleared again with the fists kept (boss_hands.py).
             clips = hands_posed(model, geo, clips, still(geo, materials, bodiless(model)),
                                 UNCLIP_SKIP.get(model, set()), PINS.get(model))
+            clips = flexed(geo, clips, model)
             # Baked keyframes a straight line already gives are dropped (#2725: the files load faster and weigh less).
             out[os.path.join(ASSETS, "animations", "entity", model + ".animation.json")] = text(
                 {"format_version": anims.get("format_version", "1.8.0"), "animations": thin_clips(clips)})
@@ -347,6 +368,8 @@ if __name__ == "__main__":
         at = sys.argv.index("--model")
         MODELS.append(sys.argv[at + 1])
         del sys.argv[at:at + 2]
+    if SKINS:
+        sys.argv.remove("--skins")
     for sub in ("geo", "animations", "textures"):
         os.makedirs(os.path.join(ASSETS, sub, "entity"), exist_ok=True)
     sys.exit(main(__doc__, outputs))

@@ -251,6 +251,16 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    Tolling Ring, the Slag Regent, the Splinter Matriarch, the Foundry Keeper, the Mossback Engine, the Ooze Regent and
    the Act 9 trio (the Sapper Leviathan, the Crane Foreman, the Iron Harrier) have theirs, and since 2026-12-10 every model with an effects file does (#2061): the Siege Loom, the Cannon Walker and the Drill Abbot (with its Lay-brothers) took theirs last, and the Concord Engine keeps only what the coupling adds (arc, pulse, vent, pall), its three engines' parts throwing their own engine's set. The loose storm's rain is the Orrery's own (splash, drip). `check` also reads the baked clips, since a bake from an older effects file brings vanilla's
    back.
+   **Hands and feet** (Ian, 2026-12-16: "refine and improve all the boss models, especially those with hand and toe
+   joints"): a hand is jointed fingers and a thumb, never a block. `glove.py` gives a boss of man's height a whole one
+   in place of its hand bone's cubes (the Dread Queen, the Archon); `geo_hands.split` adds a joint to a finger already
+   drawn (the Dread Lich, Anu, the Arc Tyrant's prongs); Kaplan's are his own (`kaplan_limbs.py`). What each hand does
+   in each clip (rest, grip, fist, claw, splay, cup, point) and what it holds is a `Spec` in `boss_hands.py`, and a
+   fist is turned onto its haft every frame. A foot's toes, or a boot's toe cap, take a line in `geo_toes.TOES`: they
+   are hinged when the model is painted and turned from what the foot does in the baked clip (flat on the floor as the
+   heel lifts, hanging when the foot is in the air), so no clip keys them. `bosses.py --only <boss> --skins` writes
+   the model, skins and toes again and keeps the shipped clips. The self-collision pass clears five clips at once
+   (`EXILE_UNCLIP_JOBS`).
    **Own projectiles** (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): whatever a
    boss throws flies as its own body, a model painted from the boss's palette, never a vanilla projectile (arrow,
    fireball, wither skull, shulker bullet, wind charge, snowball), a vanilla item drawn flying (magma cream, slime

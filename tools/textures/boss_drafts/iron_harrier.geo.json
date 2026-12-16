@@ -3315,7 +3315,18 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_l_toe_0",
+     "pivot": [
+      8.0,
+      -17.0,
+      -40.0
+     ],
+     "parent": "talon_l_claws",
+     "cubes": [
       {
        "origin": [
         5.5,
@@ -3341,7 +3352,18 @@
         180.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_l_toe_0_tip",
+     "pivot": [
+      8.0,
+      -22.0,
+      -49.0
+     ],
+     "parent": "talon_l_toe_0",
+     "cubes": [
       {
        "origin": [
         6.0,
@@ -3367,7 +3389,18 @@
         0.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_l_toe_1",
+     "pivot": [
+      20.0,
+      -17.0,
+      -40.0
+     ],
+     "parent": "talon_l_claws",
+     "cubes": [
       {
        "origin": [
         17.5,
@@ -3393,7 +3426,18 @@
         180.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_l_toe_1_tip",
+     "pivot": [
+      20.0,
+      -22.0,
+      -49.0
+     ],
+     "parent": "talon_l_toe_1",
+     "cubes": [
       {
        "origin": [
         18.0,
@@ -3419,7 +3463,18 @@
         0.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_l_toe_2",
+     "pivot": [
+      14.0,
+      -17.0,
+      -32.0
+     ],
+     "parent": "talon_l_claws",
+     "cubes": [
       {
        "origin": [
         11.5,
@@ -3445,7 +3500,18 @@
         0.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_l_toe_2_tip",
+     "pivot": [
+      14.0,
+      -22.0,
+      -23.0
+     ],
+     "parent": "talon_l_toe_2",
+     "cubes": [
       {
        "origin": [
         12.0,
@@ -3546,7 +3612,18 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_r_toe_0",
+     "pivot": [
+      -20.0,
+      -17.0,
+      -40.0
+     ],
+     "parent": "talon_r_claws",
+     "cubes": [
       {
        "origin": [
         -22.5,
@@ -3572,7 +3649,18 @@
         180.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_r_toe_0_tip",
+     "pivot": [
+      -20.0,
+      -22.0,
+      -49.0
+     ],
+     "parent": "talon_r_toe_0",
+     "cubes": [
       {
        "origin": [
         -22.0,
@@ -3598,7 +3686,18 @@
         0.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_r_toe_1",
+     "pivot": [
+      -8.0,
+      -17.0,
+      -40.0
+     ],
+     "parent": "talon_r_claws",
+     "cubes": [
       {
        "origin": [
         -10.5,
@@ -3624,7 +3723,18 @@
         180.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_r_toe_1_tip",
+     "pivot": [
+      -8.0,
+      -22.0,
+      -49.0
+     ],
+     "parent": "talon_r_toe_1",
+     "cubes": [
       {
        "origin": [
         -10.0,
@@ -3650,7 +3760,18 @@
         0.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_r_toe_2",
+     "pivot": [
+      -14.0,
+      -17.0,
+      -32.0
+     ],
+     "parent": "talon_r_claws",
+     "cubes": [
       {
        "origin": [
         -16.5,
@@ -3676,7 +3797,18 @@
         0.0,
         0.0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "talon_r_toe_2_tip",
+     "pivot": [
+      -14.0,
+      -22.0,
+      -23.0
+     ],
+     "parent": "talon_r_toe_2",
+     "cubes": [
       {
        "origin": [
         -16.0,

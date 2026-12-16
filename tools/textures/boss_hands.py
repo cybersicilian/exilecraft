@@ -12,8 +12,9 @@ clips are cleared once more after the hands are posed, with the fingers and what
 from __future__ import annotations
 
 from geo_grip import Prop
-from geo_hands import Follow, Hand, Hold, Link, Spec, posed as hands_posed
+from geo_hands import Follow, Hand, Hold, Spec, posed as hands_posed
 from geo_unclip import unclip
+from glove import hand as glove_hand
 
 
 def bone_hand(side: str) -> Hand:
@@ -79,12 +80,6 @@ VOHR = Spec(
                                  (3.1, "fist"), (3.4, "rest")]},
     })
 
-# Kaplan (#1942): his clips key the fingers and claws already (kaplan_clips.fist); the thumb's claw was never keyed,
-# so it stood straight out of every fist. It now hooks over the curled fingers and bends further as the thumb closes.
-KAPLAN = Spec(hands=[], default={}, links={
-    "right_thumb_claw": Link("right_thumb", 1.0, (45.0, 0.0, 20.0)),
-    "left_thumb_claw": Link("left_thumb", 1.0, (45.0, 0.0, -20.0))})
-
 # Anu (plan 27): no prop in either hand; his wrapped hands shape each move: cupped to weigh and to scoop the heart back,
 # splayed as the sun bolt gathers and as the ash rings go out, clawed as the pan buckles him, gripping the beam's arms
 # when he lifts it over his head to swap the pans.
@@ -122,7 +117,50 @@ ANU = Spec(
                   "hand_r": [(0.0, "rest"), (2.0, "claw"), (4.0, "splay"), (6.0, "rest")]},
     })
 
-SPECS: dict[str, Spec] = {"dread_lich": LICH, "vohr_ym_terat": VOHR, "kaplan": KAPLAN, "anu": ANU}
+# The Dread Queen (plan 29): the staff in her left fist and the sword in her right, through every clip.
+QUEEN = Spec(
+    hands=[glove_hand("hand_l", 1), glove_hand("hand_r", -1)],
+    default={"hand_l": "grip", "hand_r": "grip"},
+    holds={"hand_l": Hold(Prop("staff", (11.25, 0.0, -8.75), (0.0, 1.0, 0.0), (0.0, 0.0, -1.0))),
+           "hand_r": Hold(Prop("sword", (-7.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, -1.0)))},
+    tracks={
+        "death": {"hand_l": [(0.0, "grip"), (1.0, "clench"), (2.2, "grip")],
+                  "hand_r": [(0.0, "grip"), (1.0, "clench"), (2.2, "grip")]},
+    })
+
+# The Archon (plan 22): the Long Fork in his right fist; his left hand counts: it points at the pods, closes on the
+# Take, opens on the Put back, draws the seal with one finger and bears him up on spread
+# fingertips when he kneels (gait.py plants the hand with its fingers straight).
+_LEAN = {"left_hand": [(0.0, "splay")]}
+ARCHON = Spec(
+    hands=[glove_hand("left_hand", 1), glove_hand("right_hand", -1)],
+    default={"left_hand": "rest", "right_hand": "grip"},
+    # Hanging at his side the fork stands square to his fist's tube, so the wrist is cocked forward a full right angle.
+    holds={"right_hand": Hold(Prop("fork", (-8.0, 0.0, -3.0), (0.0, 1.0, 0.0), (0.0, 0.0, -1.0)), reach=100.0, way=-1.0)},
+    tracks={
+        "idle": {"left_hand": [(0.0, "rest"), (1.5, "cup"), (3.0, "rest")]},
+        "vent_call": {"left_hand": [(0.0, "rest"), (0.35, "point"), (0.7, "point"), (1.0, "rest")]},
+        "take": {"left_hand": [(0.0, "rest"), (0.3, "splay"), (0.4, "fist"), (0.65, "fist"), (0.9, "rest")]},
+        "put_back": {"left_hand": [(0.0, "fist"), (0.33, "fist"), (0.45, "splay"), (0.65, "splay"), (0.9, "rest")]},
+        "seal_draw": {"left_hand": [(0.0, "rest"), (0.2, "point"), (1.3, "point"), (1.7, "rest")]},
+        "long_step": {"left_hand": [(0.0, "rest"), (0.7, "claw"), (1.2, "splay"), (1.5, "fist"), (2.0, "rest")]},
+        "flinch": {"left_hand": [(0.0, "rest"), (0.12, "splay"), (0.5, "claw"), (0.9, "rest")]},
+        "counted_out": {"left_hand": [(0.0, "rest"), (0.4, "splay"), (2.6, "claw"), (2.8, "clench"), (3.2, "fist")]},
+        "finisher_mark": {"left_hand": [(0.0, "rest"), (0.4, "splay")]},
+        "finisher_seize": {"left_hand": [(0.0, "splay"), (0.6, "claw")]},
+        "finisher_kill": {"left_hand": [(0.0, "claw"), (1.6, "claw"), (1.8, "clench"), (2.2, "fist")]},
+        "finisher_break": {"left_hand": [(0.0, "fist"), (0.15, "splay"), (0.6, "splay"), (0.9, "rest")]},
+        "death": {"left_hand": [(0.0, "rest"), (1.2, "claw"), (3.0, "rest")]},
+        **{clip: _LEAN for clip in ("brace_left", "brace_right", "crutch_left", "crutch_right")},
+    })
+
+# Kaplan is not here: his clips key every joint of his hands themselves (boss_drafts/kaplan_limbs.py).
+SPECS: dict[str, Spec] = {"dread_lich": LICH, "vohr_ym_terat": VOHR, "anu": ANU, "dread_queen": QUEEN,
+                          "archon": ARCHON}
+
+# Models whose hands are drawn round what they hold (``glove.py``): the fingers cross the haft until they are posed, so
+# their clips are cleared of self-collision once, after the hands, and not before as well.
+POSED_FIRST = {"dread_queen", "archon"}
 
 
 def carried(model: str, geo: dict) -> set[str]:

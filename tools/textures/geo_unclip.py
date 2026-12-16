@@ -25,7 +25,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
@@ -631,16 +634,37 @@ def consensus(body: Body, poses: list[dict], start: dict[str, np.ndarray], fixed
     return {b: s for b, s in best.items() if np.abs(s).max() > 1e-6}
 
 
+# Clips are cleared one by one and none needs another's result, so they go out to this many processes at once
+# (2026-12-16: Kaplan's took the best part of an hour in one). ``EXILE_UNCLIP_JOBS=1`` keeps it to one.
+JOBS = int(os.environ.get("EXILE_UNCLIP_JOBS", "5"))
+
+
+def _alone(job: tuple) -> tuple[dict, dict[str, int]]:
+    geo, clip, hide, skip, args = job
+    return unclip(geo, clip, hide, skip, jobs=1, **args)
+
+
 def unclip(geo: dict, clips: dict, hide: set[str], skip: set[str] = frozenset(), tol: float = 1.0,
            joint: float = 0.5, keep: set[str] = frozenset(),
-           pins: dict[str, set[str]] | None = None, whole: bool = False) -> tuple[dict, dict[str, int]]:
+           pins: dict[str, set[str]] | None = None, whole: bool = False,
+           jobs: int = JOBS) -> tuple[dict, dict[str, int]]:
     """The clips with their parts turned clear of each other, and how many frames of each clip were turned. Bones in
     ``keep`` are never turned (a hand closed on its prop by ``geo_hands``: the joints above it turn instead, carrying
     hand and prop together). ``pins`` (clip: bones it plants on the floor) pins a clip's planted hands and feet (#2961):
     nothing above or under a planted bone turns, so only a limb carrying none of them is turned clear (a plate, a cuff,
     a coat's tail) and a crutch hand or a pushing foot stays where its gait solved it. ``whole`` solves each clip's
     turns as one after the frame-by-frame pass (``consensus``, #2962) in place of the easing passes; off by default
-    until it clears as well as they do (see ``consensus``)."""
+    until it clears as well as they do (see ``consensus``). ``jobs`` clips are solved at once, a process each."""
+    todo = [n for n in clips if n.split(".")[-1] not in skip]
+    if jobs > 1 and len(todo) > 1 and getattr(sys.modules["__main__"], "__file__", None):
+        args = {"tol": tol, "joint": joint, "keep": keep, "pins": pins, "whole": whole}
+        with ProcessPoolExecutor(min(jobs, len(todo)), mp_context=multiprocessing.get_context("spawn")) as pool:
+            done = list(pool.map(_alone, [(geo, {n: clips[n]}, hide, skip, args) for n in todo]))
+        out, report = dict(clips), {}
+        for part, turned in done:
+            out.update(part)
+            report.update(turned)
+        return out, report
     body = Body(geo, hide, tol, joint)
     if not body.ok:
         return clips, {}

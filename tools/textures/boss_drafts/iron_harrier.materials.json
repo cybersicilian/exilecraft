@@ -111,6 +111,42 @@
    "worn"
   ]
  },
+ "talon_l_toe_0": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_l_toe_0_tip": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_l_toe_1": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_l_toe_1_tip": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_l_toe_2": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_l_toe_2_tip": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
  "bay_r": {
   "material": "cast_iron",
   "finish": [
@@ -125,6 +161,42 @@
   ]
  },
  "talon_r_claws": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_r_toe_0": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_r_toe_0_tip": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_r_toe_1": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_r_toe_1_tip": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_r_toe_2": {
+  "material": "blackened_iron",
+  "finish": [
+   "worn"
+  ]
+ },
+ "talon_r_toe_2_tip": {
   "material": "blackened_iron",
   "finish": [
    "worn"

@@ -76,8 +76,8 @@ across the lamp posts or 42 px (2.6 blocks) with the wings open.
 | `head` | body | 7×8×7 hood; 8×6×3 hood back; 5×3×2 breather; 5×2×1 visor (glow) | (0, 36, 0) neck |
 | `left_arm` / `right_arm` | body | 4×13×4 upper; 5×3×5 shoulder cap | (±8, 35, 0) |
 | `*_forearm` | upper arm | 4×11×4; 5×3×5 cuff | (0, −13, 0) elbow |
-| `*_hand` | forearm | 4×4×4 (hangs 7 px above the floor) | (0, −11, 0) wrist |
-| `fork` | right hand | 4×4×4 pommel; 2×34×2 haft with 3×8×3 grip; 10×3×3 yoke; 2×22×2 tines at x ±4 (glow when ringing). 63 px | grip, 18 px up the haft |
+| `*_hand` | forearm | 3×3×4 palm in collier leather, four 1 px fingers and a thumb of two 2.5 px joints (`glove.py`, 2026-12-16) | (0, −11, 0) wrist |
+| `fork` | right hand | 4×4×4 pommel; 2×25×2 haft over a 2×8×2 grip bound in the coat's lining; 10×3×3 yoke; 2×22×2 tines at x ±4 (glow when ringing). 63 px | grip, 18 px up the haft |
 | `shell` | body | 14×34×3 back plate (28-62); 2×34×4 rails ×2 at x ±8; 16×3×6 cradle at 26-29; 18×3×7 cap at 62-65 | (0, 28, 4) upper back |
 | `left_wing` / `right_wing` | shell | 12×32×1 pod glass with the frame drawn on it; closed, they fold one over the other behind the plate (z +6, +7) | (±9, 30-62, 6) hinge, vertical axis |
 | `count_frame` | shell | 2×22×2 posts at x ±13 (40-62); 28×2×2 top bar at 62-64; 4×2×2 struts to the rails | (0, 40, 2) |

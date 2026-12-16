@@ -184,17 +184,17 @@ def vent_call(t: float) -> dict:
 
 
 def take(t: float) -> dict:
-    """The lamp flares and his raised fist closes (0.4 s up, the close, held, then lowered by the settle)."""
+    """The lamp flares and his raised fist closes (boss_hands.py folds the fingers; 0.4 s up, the close, held, then lowered by the settle)."""
     up = ramp(t, 0.0, 0.35)
     close = ramp(t, 0.32, 0.5)
-    return {**hold(0, ARM_OUT, 0, 100 * up, 15 * up, 10 * up + 40 * close), "left_hand": turn(scale=1.0 - 0.2 * close)}
+    return {**hold(0, ARM_OUT, 0, 100 * up, 15 * up, 10 * up + 40 * close)}
 
 
 def put_back(t: float) -> dict:
     """The raised fist opens: the Put back."""
     up = ramp(t, 0.0, 0.35)
     opened = ramp(t, 0.35, 0.55)
-    return {**hold(0, ARM_OUT, 0, 100 * up, 15 * up, 50 * up - 40 * opened), "left_hand": turn(scale=0.8 + 0.2 * opened)}
+    return {**hold(0, ARM_OUT, 0, 100 * up, 15 * up, 50 * up - 40 * opened)}
 
 
 def seal_draw(t: float) -> dict:

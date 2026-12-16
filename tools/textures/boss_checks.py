@@ -76,7 +76,7 @@ NOT_LIMBS: dict[str, dict[str, str]] = {
     # Plan 23 § Model: "He is flesh under the soot, so his legs and hands wound rather than crack, and his wounds weep
     # embers." His fight takes his ground away (the Span's bays), not his limbs: a leg through the floor brings him low.
     "kaplan": {**{f"{s}_{limb}": "flesh under the soot: it wounds and weeps embers, and never breaks off (plan 23)"
-                  for s in ("left", "right") for limb in ("thigh", "upper_arm", "thumb_claw")},
+                  for s in ("left", "right") for limb in ("thigh", "upper_arm", "thumb_claw", "thumb_tip")},
                **{f"{s}_claw_{i}": "flesh under the soot: it wounds and weeps embers, and never breaks off (plan 23)"
                   for s in ("left", "right") for i in range(4)}},
 }

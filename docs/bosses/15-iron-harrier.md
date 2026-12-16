@@ -89,7 +89,7 @@ under every move, parts on the sails.
 | `wing_fl` / `fr` (fore), `wing_bl` / `br` (hind) | spar 6.5 long (fore), 5.25 (hind), tapering to a hooked wrist; five ribs 0.25 thick with points past the cloth | the shoulders | Fore and hind pairs beat out of phase like a dragonfly's; +z lowers the l tip, -z the r |
 | `sail_<wing>_0..3` | the sailcloth between ribs, 0.2 thick, the trailing edge scalloped like a bat's | each panel's inner rib | Breakable parts; +x lifts the trailing edge as the cloth fills |
 | `tail` / `tail_vane_0..4` | five rudder vanes fanned, 4 long | `hull` rear | y spreads them to brake, closes them to dive |
-| `talon_l` / `talon_r` / `_claws` | 0.8 × 0.8 × 3 legs, three hooked claws each | under the hull | Folded back in flight (rest x 58°); -x throws them forward, +x on the claws clenches |
+| `talon_l` / `talon_r` / `_claws` | 0.8 × 0.8 × 3 legs, three hooked claws each, every claw on two joints of its own (`_toe_0..2`, `_tip`, 2026-12-16): front and back shut on each other | under the hull | Folded back in flight (rest x 58°); -x throws them forward, +x on the claws clenches |
 | `bay_l` / `bay_r` | 1 × 0.1 × 2.5 doors | the belly | Swing open over a bomb run |
 | `afterburner` | the blue nozzle under the tail | `hull` stern | Dissonant only: the renderer hides it until it lights |
 | `grapnel` > `grapnel_line`, `grapnel_hook` | housing, a 4-block line, a four-fluked hook | the belly, fore | Phase two only (hidden until then); the line's y scale pays it out and the hook comes down with it, full-size |
