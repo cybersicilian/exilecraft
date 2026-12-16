@@ -21,3 +21,5 @@ Moved from HANDOFF.md's Current state on 2026-12-15 to keep it under its size li
 2026-12-15: landforms skip structures (#3446, `StructureCover`; javac only).
 
 **Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), closed): verified live on seeds 27 and 314, results on the issue; follow-ups #3550 and #3551.
+
+**Capitals 12/15** ([#3449](https://github.com/cybersicilian/exilecraft/issues/3449), closed): verified live on seeds 27 and 314, results on the issue; follow-ups #3550 and #3551.
