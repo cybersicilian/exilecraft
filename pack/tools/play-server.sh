@@ -2,7 +2,7 @@
 # The playtest server: the checkout's pack on this Mac, left running for people to join (not a boot test).
 #
 #   pack/tools/play-server.sh            sync pack, our built jars and data packs into pack-run/playtest/server; start it
-#   pack/tools/play-server.sh stop       stop it (saves the world)
+#   pack/tools/play-server.sh stop       stop it (saves the world; killed after PLAY_STOP_WAIT s if the stop hangs, #3553)
 #   pack/tools/play-server.sh cmd TEXT   run a console command, e.g. cmd op SomeName
 #
 #   PLAY_PORT   port (default 25565)     PLAY_WORLD  world folder (default playtest)
@@ -21,7 +21,20 @@ pid() { pgrep -f "unix_args.txt nogui" | while read -r p; do
 
 case "${1:-start}" in
   stop) [ -n "$(pid)" ] || { echo "not running"; exit 0; }
-        echo stop > "$SERVER/console.fifo"; while [ -n "$(pid)" ]; do sleep 1; done; echo "stopped"; exit 0 ;;
+        # Watchdog (#3553): a stop can livelock in ChunkMap.processUnloads after saving, and the orphaned JVM then holds
+        # the machine's game slot. After PLAY_STOP_WAIT seconds (default 120) dump its threads into logs/, then
+        # SIGTERM and, 15 s later, SIGKILL the server's own JVM (pid() matches this server's folder only).
+        echo stop > "$SERVER/console.fifo"; waited=0
+        while [ -n "$(pid)" ] && [ "$waited" -lt "${PLAY_STOP_WAIT:-120}" ]; do sleep 1; waited=$((waited + 1)); done
+        if [ -n "$(pid)" ]; then
+          p="$(pid | head -1)"; dump="$SERVER/logs/stop-hang-$(date +%Y%m%d-%H%M%S).jstack"
+          echo "stop hung for ${waited}s (#3553): thread dump to $dump, then SIGTERM/SIGKILL $p" >&2
+          jstack "$p" > "$dump" 2>&1 || true
+          kill -TERM "$p" 2>/dev/null || true; sleep 15
+          [ -z "$(pid)" ] || kill -KILL "$p" 2>/dev/null || true
+          sleep 1
+        fi
+        [ -z "$(pid)" ] && echo "stopped" || { echo "still running" >&2; exit 1; }; exit 0 ;;
   cmd)  shift; [ -n "$(pid)" ] || { echo "not running" >&2; exit 1; }
         echo "$*" > "$SERVER/console.fifo"; sleep 2; tail -5 "$SERVER/server.log"; exit 0 ;;
   start) ;;

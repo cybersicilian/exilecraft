@@ -90,6 +90,22 @@ def observe(process: subprocess.Popen, directory: Path, log: Path, side: str,
         time.sleep(0.1)
 
 
+def dump_threads(process: subprocess.Popen, directory: Path) -> None:
+    """A stop that never ends (#3553, ChunkMap.processUnloads): keep each JVM's thread dump in logs/ before
+    stop_group kills the session, so the hang leaves evidence and no orphan holds the game slot."""
+    found = subprocess.run(["pgrep", "-g", str(process.pid), "java"], capture_output=True, text=True)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    for pid in found.stdout.split():
+        target = directory / "logs" / f"stop-hang-{stamp}-{pid}.jstack"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("w") as out:
+            try:
+                subprocess.run(["jstack", pid], stdout=out, stderr=subprocess.STDOUT, timeout=60, check=False)
+            except (OSError, subprocess.TimeoutExpired) as error:
+                out.write(f"jstack failed: {error}\n")
+        print(f"Stop hung (#3553): thread dump {target}")
+
+
 def boot(side: str, directory: Path, timeout: float, hold: float, client_command: str | None) -> str:
     server = side == "server"
     launch_log = directory / ("boot.log" if server else "launch.log")
@@ -104,6 +120,8 @@ def boot(side: str, directory: Path, timeout: float, hold: float, client_command
                                    start_new_session=True)
         try:
             status = observe(process, directory, log, side, timeout, hold, old_crashes)
+            if status == "timeout waiting for shutdown":
+                dump_threads(process, directory)
         finally:
             stop_group(process)
             if process.stdin:
