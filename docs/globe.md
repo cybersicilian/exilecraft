@@ -232,7 +232,9 @@ The ways between the overworld and the underground are the two poles and the Out
   through. Going down at (x, z) comes out at (x/2, z/2) in the layer below. Going up
   through a roof at (x, z) comes out at (2x, 2z) in the layer above.
 - **Soft gates, no flags.** The bottom of each floor is a seam rock that takes that layer's pick: Act 4 for the
-  hive's and the Undergarden's floors and endgame for the Nether's floor.
+  hive's and the Undergarden's floors and endgame for the Nether's floor. The wrong pick (or a hand) doesn't wear
+  through at all (Ian's Q4, 2026-12-16): no break speed, a break cancelled with the wrong-tool mark (`SeamRefusal`).
+  Before, it only dropped nothing and was slow. The gate is still the tool and its tags, never a flag.
 
 **On plain teleports (built, #1574, #1575).** Exile Wilderness's `world/globe` package:
 
