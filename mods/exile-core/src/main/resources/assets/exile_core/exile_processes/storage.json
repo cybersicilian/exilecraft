@@ -30,7 +30,10 @@
         "StockpileGameTest"
       ],
       "hub": "none",
-      "standalone": "Storage that hubs draw from, not a process with stages."
+      "standalone": "Storage that hubs draw from, not a process with stages.",
+      "cards": [
+        "exile_core.hint.first_stick_post"
+      ]
     },
     "recipe_rack": {
       "act": 0,

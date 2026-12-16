@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.food.campfire.CampWeather;
 import java.util.Collections;
 import java.util.List;
@@ -139,7 +140,8 @@ public final class DryingRacks {
         Rack r = read(level, pos);
         if (r == null || r.empty()) return null;
         boolean dry = done(level, r);
-        Tell.Reading reading = Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, dry ? 1 : r.share(), r.hung()));
+        Step next = dry ? new Step.Take(r.hung()) : new Step.Wait(r.ticksLeft());   // lights the card's step
+        Tell.Reading reading = Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, dry ? 1 : r.share(), r.hung()), next);
         if (dry) return reading;
         return reading.with(Tell.Figure.of(Tell.Figure.TIME, Items.CLOCK, Tell.Figure.time(r.ticksLeft())),
                 Tell.Figure.of(RATE_LINE, Items.SUNFLOWER, rateFigure(r.wet() ? 0 : r.rate())));

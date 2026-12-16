@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.dressing;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Dressing;
@@ -12,6 +11,7 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.CrankInventory;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
 import java.util.List;
@@ -90,11 +90,10 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
             who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
             return false;
         }
-        turns++;
-        Beats.beat(who, WorkBeat.CRANK, "dressing");   // the body's beat (#2884)
+        turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.MINING, WorkBeat.CRANK, "dressing");
         setChanged();
         ItemStack crushed = OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL);
-        sl.playSound(null, worldPosition, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9f, 0.6f + 0.3f * turns / Dressing.CRANK_STAMP_MILL.strokes());
+        sl.playSound(null, worldPosition, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9f, 0.6f + 0.3f * Math.min(1f, turns / (float) Dressing.CRANK_STAMP_MILL.strokes()));
         sl.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.3f, 0.7f);
         sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ore.copyWithCount(1)),
                 worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 5, 0.2, 0.05, 0.2, 0.05);
@@ -103,17 +102,20 @@ public final class CrankStampMillBlockEntity extends BlockEntity implements Work
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, Dressing.CRANK_STAMP_MILL.progress(done), crushed));
             return true;
         }
+        // a stroke in a full swing ({@link Swing}) may finish more than one
         Optional<ServerPlayer> player = who.asPlayer().filter(p -> !(p instanceof FakePlayer));
-        if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
-            turns--;   // the last turn waits for a meal
-            Cue.spent(player.get());
-            return true;
+        while (turns >= Dressing.CRANK_STAMP_MILL.strokes() && hasOre() && roomFor(inventory.input())) {
+            if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
+                Cue.spent(player.get());   // the last turn waits for a meal
+                break;
+            }
+            turns -= Dressing.CRANK_STAMP_MILL.strokes();
+            inventory.consumeInput();
+            for (ItemStack made : made(crushed.copy())) intoTray(made);
+            Cue.done(sl, worldPosition);
+            player.ifPresent(p -> ExileXp.award(p, Skill.MINING, XP));
         }
-        turns = 0;
-        inventory.consumeInput();
-        for (ItemStack made : made(crushed)) intoTray(made);
-        Cue.done(sl, worldPosition);
-        player.ifPresent(p -> ExileXp.award(p, Skill.MINING, XP));
+        turns = hasOre() ? Math.min(turns, Dressing.CRANK_STAMP_MILL.strokes() - 1) : 0;
         return true;
     }
 

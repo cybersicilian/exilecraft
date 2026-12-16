@@ -1,6 +1,7 @@
 {
   "_note": "One test kit per diegetic process (a hint with \"tooltip\": true): /function diegetics:process/<key>. Format and rules in gen_processes.py; run it after an edit, then check.py.",
   "_situations": {
+    "exile_core:swing": "a moment at any hand station: six strokes there without finding the swing; use the quern or sawhorse kit",
     "exile_core:process_critter_net": "craft-triggered: the card shows the first time you craft a critter net; nothing to set up, so no kit",
     "exile_core:process_explosives": "craft-triggered: the card shows the first time you craft a charge (dynamite, a bomb, a grenade); nothing to set up, so no kit",
     "exile_core:process_genomics": "craft-triggered: the card shows the first time you craft a breeder's loupe; nothing to set up, so no kit",
@@ -559,6 +560,50 @@
     "items": ["minecraft:iron_ingot 2", "createaddition:iron_rod 2"],
     "note": "use an ingot on the vise, then the draw plate on its side bare-handed (five pulls) for rods; clamp a rod and file it (four strokes) for screws",
     "gap": "no file yet: files come with #2333, until then filing can't be tried"
+  },
+  "exile_core:quern": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:quern[facing=toward]"}
+    ],
+    "items": ["minecraft:wheat 8"],
+    "note": "load wheat, turn the handle bare-handed as the ring touches the dial, take flour from the front tray"
+  },
+  "exile_core:crank_stamp_mill": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:crank_stamp_mill[facing=toward]"}
+    ],
+    "items": ["minecraft:raw_iron 8"],
+    "note": "load raw ore, turn the crank bare-handed (three turns an ore), take crushed ore from the front tray"
+  },
+  "exile_core:crank_stone_saw": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:crank_stone_saw[facing=toward]"}
+    ],
+    "items": ["minecraft:stone 16", "minecraft:sand 4", "minecraft:water_bucket"],
+    "note": "load stone, sand and water, turn the crank bare-handed (three turns a block), take slabs from the front tray"
+  },
+  "exile_core:mason_table_chisel": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "chipped:mason_table"}
+    ],
+    "items": ["minecraft:stone 4", "exile_tinkers:chisel"],
+    "note": "lay a stone, sneak-use the chisel to switch the face, chisel it six times"
+  },
+  "exile_core:spalling_stone": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:spalling_stone"}
+    ],
+    "items": ["minecraft:raw_iron 4", "minecraft:iron_ingot 2", "tconstruct:sledge_hammer"],
+    "note": "lay a raw ore and strike it four times; lay an ingot and strike it six times for a plate"
+  },
+  "exile_core:rocker_box": {
+    "blocks": [
+      {"at": [0, 0, 0], "block": "exile_core:rocker_box[facing=toward]"},
+      {"at": [1, -1, 0], "block": "minecraft:stone"},
+      {"at": [0, -1, 0], "block": "minecraft:water"}
+    ],
+    "items": ["create:crushed_raw_iron 4"],
+    "note": "tip in a crushed ore, rock it bare-handed six times"
   },
   "exile_core:drawing_bench": {
     "blocks": [

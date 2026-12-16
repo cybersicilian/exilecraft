@@ -45,14 +45,14 @@ public final class Processes extends SimpleJsonResourceReloadListener {
     public static List<Process> all() { return all; }
 
     /**
-     * The process whose how-to card has the text key {@code text}. Several processes may share one card (the workshop
+     * The process the how-to card with the text key {@code text} teaches. Several processes may share one card (the workshop
      * table's card serves the lab and the textile room), so a card standing by a block takes the one worked at
      * {@code at}; with none, or no block, the first.
      */
     public static Optional<Process> forCard(String text, @Nullable BlockState at) {
         Process first = null;
         for (Process p : all) {
-            if (!text.equals(p.hint())) continue;
+            if (!p.taughtBy(text)) continue;
             if (at == null || p.worksAt(at)) return Optional.of(p);
             if (first == null) first = p;
         }
@@ -92,7 +92,7 @@ public final class Processes extends SimpleJsonResourceReloadListener {
                 for (Map.Entry<String, JsonElement> e : doc.getAsJsonObject("processes").entrySet()) {
                     JsonObject o = e.getValue().getAsJsonObject();
                     out.add(new Process(e.getKey(), family, o.get("act").getAsInt(), str(o, "skill"), list(o, "blocks"),
-                            str(o, "hint"), str(o, "kit"), list(o, "in"), list(o, "out"), list(o, "feeds"), o.get("steps").getAsInt(), lit(o),
+                            str(o, "hint"), list(o, "cards"), str(o, "kit"), list(o, "in"), list(o, "out"), list(o, "feeds"), o.get("steps").getAsInt(), lit(o),
                             list(o, "icons")));
                 }
             } catch (RuntimeException ex) {

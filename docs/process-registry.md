@@ -30,6 +30,9 @@ metal, food, science, storage, land, power, town, looks). Any mod may add its ow
   block of its own leaves `blocks` out: one worked with a tool in the hands (the mortar), on an item (the quench) or
   with a card fired by a craft or a strike (gem setting, which shares the vise with `vise`). It is listed and met like the
   rest, and its card stands where it fires; no block tooltip names it.
+- `cards` (optional): the text keys of other cards that teach it, such as the one its own block stands on first look when
+  `hint` fires on a pickup. They show the same steps, and meeting any of them counts. The audit faults a block's card
+  that no process lists.
 - `in`, `out`: item ids or `#tags`, drawn as icons. `feeds`: other process ids.
 - Words are lang keys, so every surface says the same thing: `exile_core.process.<id>` (name), `.goal` (one plain
   sentence: what it is for), `.step.<n>` (one imperative line each).

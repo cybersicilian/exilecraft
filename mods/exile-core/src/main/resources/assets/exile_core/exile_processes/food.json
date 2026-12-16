@@ -70,7 +70,14 @@
       "tests": [
         "HandFedGameTest"
       ],
-      "hub": "cellar"
+      "hub": "cellar",
+      "lit": {
+        "blocked": 2,
+        "load:brew": 2,
+        "wait": 3,
+        "stroke:pour": 4,
+        "take": 4
+      }
     },
     "fermentation_barrel": {
       "act": 1,
@@ -182,7 +189,13 @@
       "tests": [
         "PicklingGameTest"
       ],
-      "hub": "cellar"
+      "hub": "cellar",
+      "lit": {
+        "load:vinegar": 1,
+        "load:produce": 2,
+        "wait": 4,
+        "take": 4
+      }
     },
     "larder": {
       "act": 1,
@@ -203,6 +216,41 @@
         "CuringChamberGameTest"
       ],
       "hub": "cellar"
+    },
+    "quern": {
+      "act": 1,
+      "skill": "cooking",
+      "blocks": [
+        "exile_core:quern"
+      ],
+      "hint": "exile_core.hint.process.quern",
+      "kit": "process/quern",
+      "in": [
+        "minecraft:wheat"
+      ],
+      "out": [
+        "create:wheat_flour"
+      ],
+      "feeds": [
+        "prep_table",
+        "stove"
+      ],
+      "steps": 3,
+      "lit": {
+        "load:grain": 1,
+        "stroke": 2,
+        "take": 3
+      },
+      "icons": [
+        "minecraft:wheat",
+        "exile_core:quern",
+        "create:wheat_flour"
+      ],
+      "tests": [
+        "QuernGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
     }
   }
 }

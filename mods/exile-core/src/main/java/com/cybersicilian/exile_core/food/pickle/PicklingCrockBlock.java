@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.food.pickle;
 import com.cybersicilian.exile.rules.Pickling;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.pottery.PotteryStorageBlockEntity;
@@ -196,6 +197,15 @@ public final class PicklingCrockBlock extends BaseEntityBlock implements Tell.So
         if (!(level.getBlockEntity(pos) instanceof PicklingCrockBlockEntity be)) return null;
         Pickling.Crock c = be.crock();
         return Tell.Reading.of(c.sealed() ? Tell.Dial.of(Cue.Gauge.TIME, c.progress(be.today()), be.food())
-                : Tell.Dial.of(Cue.Gauge.FILL, (c.pieces() + c.brine()) / (double) Pickling.CAPACITY, be.food()));
+                : Tell.Dial.of(Cue.Gauge.FILL, (c.pieces() + c.brine()) / (double) Pickling.CAPACITY, be.food()), next(be));
+    }
+
+    /** What to do next: vinegar, then produce while the brine covers more; under the lid, wait, then take the batch. */
+    private static Step next(PicklingCrockBlockEntity be) {
+        Pickling.Crock c = be.crock();
+        if (be.ready()) return new Step.Take(be.food());
+        if (c.sealed()) return new Step.Wait(0);
+        if (c.brine() <= 0) return Step.Load.of("vinegar", s -> s.is(PickleRegistry.VINEGAR), vinegars());
+        return Step.Load.of("produce", s -> be.food().isEmpty() || s.is(be.food().getItem()), be.food());
     }
 }

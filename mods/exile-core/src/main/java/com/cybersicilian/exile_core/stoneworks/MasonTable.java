@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.stoneworks;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.work.Stone;
 import com.cybersicilian.exile_core.ExileCore;
@@ -15,6 +14,7 @@ import com.cybersicilian.exile_core.stoneworks.StoneDressing.Face;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Workables;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.world.TableSides;
 import com.cybersicilian.exile_core.worktop.Worktop;
@@ -164,9 +164,9 @@ public final class MasonTable {
         ItemStack laid = Worktop.get(level, pos, STONE);
         ItemStack made = product(level, pos);
         if (made.isEmpty()) return false;
-        int done = Worktop.work(level, pos, STONE, 1);
+        int done = Math.min(Stone.MASON_TABLE.strokes(), Worktop.work(level, pos, STONE,
+                Swing.stroke(who, pos, WORK.strokeTicks(), null, WorkBeat.TAP, "masonry")));
         level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.8f, 0.8f + 0.4f * done / Stone.MASON_TABLE.strokes());
-        Beats.beat(who, WorkBeat.TAP, "masonry");   // the body's beat (#2884)
         if (laid.getItem() instanceof BlockItem block) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()),
                     pos.getX() + 0.5, pos.getY() + 1.15, pos.getZ() + 0.5, 6, 0.15, 0.05, 0.15, 0.05);

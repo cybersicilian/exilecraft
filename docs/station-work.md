@@ -319,6 +319,31 @@ the goal's `icon` and its name (`work_goal.exile_command.<id>` in Command's lang
 (`compat/jade/DoingJade`). Only the looker sees it; nothing goes to chat or the action bar. On the post's roster a
 worker on a leisure visit shows the task `VISITING` and counts with the idle, since work takes it off the visit.
 
+## Working in time
+
+Ian, 2026-12-16: "Overhaul them, make them nicer systems, easier to understand, and generally more immersive." Holding the
+button down did all hand work at one rate, so there was nothing to be good at.
+
+Now a stroke at a hand station that lands about one tempo after the last builds a **swing** (`work/Swing`, rules in
+`exile-rules` `work/Cadence`). The player sees a ring close on the station's dial; a stroke as it touches is in time.
+
+| Stroke | What it does to the swing |
+|---|---|
+| In time (3 ticks either side; up to 5 with the station's skill) | One deeper: found at 2, full at 6 |
+| Rushed | Halves it |
+| Late, up to four tempos | Keeps it, so there is time to load the next piece |
+| Later, or at another block | Starts over |
+
+A stroke is worth 1 with no swing, and at a 12-tick tempo 2 when it is found and 4 when it is full. Holding the button
+stays worth 1 a stroke, as before; a full swing is about a third faster with a third of the clicks. Each piece still costs its calories, and under
+10 calories there is no swing. Townsfolk, automatons and fake players always work at 1. A chime and gold motes mark the swing
+found and full, for everyone near. After six strokes with no swing, a card explains it once (`exile_core:swing`).
+
+Who uses it: quern, sawhorse, crank sawmill, crank stamp mill, crank stone saw, drawing bench, spalling stone (ore and
+plates), rocker box, mason table, bench vise, lab appliances, the blast furnace's pump and kitchen handwork. Stations that
+already reward aim (knapping, carving, forge, assembly, cauldron, gunsmith's vise) don't. To add one, count strokes
+with `Swing.stroke(...)` in place of 1 and send no `Beats.beat` of your own.
+
 ## Watching teaches
 
 Ian, 2026-12-03: "When you have an NPC using an artisanal process, I actually want to see them act out the steps if

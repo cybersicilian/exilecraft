@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.smelting;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.FACING;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
@@ -23,6 +22,7 @@ import com.cybersicilian.exile_core.pottery.KilnRecipes;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,6 +69,8 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     /** Most fuel energy it banks (about sixteen coke). */
     private static final int MAX_FUEL = 16 * 3200;
     private static final double XP_PER_INGOT = 2.0;
+    /** Ticks between pumps at the body's own pace ({@link Swing}): the bellows drawn and closed. */
+    private static final int TEMPO = 14;
 
     private final List<ItemStack> charge = new ArrayList<>();
     private final List<ItemStack> metal = new ArrayList<>();
@@ -239,8 +241,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
             return false;
         }
-        blast = BlastRules.pump(blast);
-        Beats.beat(who, WorkBeat.PUMP, "smithy");   // the body's beat (#2884)
+        for (int n = Swing.stroke(who, worldPosition, TEMPO, Skill.SMITHING, WorkBeat.PUMP, "smithy"); n > 0; n--) blast = BlastRules.pump(blast);
         if (level instanceof ServerLevel sl) {
             Direction f = getBlockState().getValue(FACING);
             sl.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 0.6f);

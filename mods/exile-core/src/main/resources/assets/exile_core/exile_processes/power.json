@@ -117,7 +117,14 @@
         "ListeningDrumGameTest"
       ],
       "hub": "none",
-      "standalone": "Placed and works alone: no stages."
+      "standalone": "Placed and works alone: no stages.",
+      "cards": [
+        "exile_command.hint.process.alarm_bell",
+        "exile_core.hint.process.arrow_turret",
+        "exile_core.hint.process.musket_turret",
+        "exile_core.hint.process.coin_turret",
+        "exile_core.hint.process.barbed_coping"
+      ]
     },
     "celestech_structures": {
       "act": 8,

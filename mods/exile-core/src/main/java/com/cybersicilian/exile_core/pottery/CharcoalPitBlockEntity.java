@@ -121,6 +121,10 @@ public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
         return logs.isEmpty() ? null : Tell.Dial.of(Cue.Gauge.PROGRESS, (TICKS - left) / (double) TICKS, new ItemStack(Items.CHARCOAL));
     }
 
+    /** It smoulders on its own: the clock beside the dial, and the card's waiting step lit. */
+    @Override
+    public @Nullable com.cybersicilian.exile_core.work.Step next() { return logs.isEmpty() ? null : new com.cybersicilian.exile_core.work.Step.Wait(left); }
+
     public void status(ServerPlayer player) {
         Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, (TICKS - left) / (double) TICKS, new ItemStack(Items.CHARCOAL));
     }

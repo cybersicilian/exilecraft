@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.workshop;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -8,6 +7,7 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.process.hub.Courier;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.WorkCrates;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile.rules.units.Electrolysis;
 import java.util.ArrayList;
@@ -56,6 +56,8 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
 
     /** Why a batch stops at an electric appliance with no current: {@code exile_core.hub.why.power}. */
     static final String POWER = "power";
+    /** Ticks between strokes at the body's own pace ({@link Swing}): a turn of the paddle. */
+    private static final int TEMPO = 14;
 
     @Nullable private Batch batch;
     private ItemStack working = ItemStack.EMPTY;
@@ -136,8 +138,10 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
     boolean stroke(Worker who, ItemStack tool) {
         if (batch == null || batch.carrying() || !(level instanceof ServerLevel sl)) return false;   // nothing to work yet
         WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(batch.domain());
-        if (!batch.stroke(d.stroke() * (!tool.isEmpty() && tool.is(tools(d.id())) ? 2 : 1))) return false;
-        Beats.beat(who, WorkBeat.forWorkshop(batch.domain()), batch.domain());   // the body's beat (#2884)
+        double share = d.stroke() * (!tool.isEmpty() && tool.is(tools(d.id())) ? 2 : 1);
+        if (!batch.stroke(share)) return false;
+        int worth = Swing.stroke(who, worldPosition, TEMPO, null, WorkBeat.forWorkshop(batch.domain()), batch.domain());
+        if (worth > 1) batch.stroke(share * (worth - 1));   // in time, a stroke does more (Swing)
         sl.playSound(null, worldPosition, look().strokeSound(), SoundSource.BLOCKS, 0.6f, 0.9f + sl.random.nextFloat() * 0.2f);
         sl.sendParticles(look().working(), worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5,
                 3, 0.2, 0.05, 0.2, 0.01);

@@ -1,7 +1,8 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
+import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
@@ -55,6 +56,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class Handwork extends SimpleJsonResourceReloadListener {
     public static final Handwork INSTANCE = new Handwork();
+    /** Ticks between strokes at the body's own pace ({@link Swing}): a press of the dough, a pass of the knife. */
+    private static final int TEMPO = 12;
 
     public record Recipe(ResourceLocation id, TagKey<Item> tool, @Nullable Item inputItem, @Nullable TagKey<Item> inputTag,
                          Item output, int count, int strokes, double calories, double xp) {
@@ -132,9 +135,9 @@ public final class Handwork extends SimpleJsonResourceReloadListener {
         long key = pos.asLong() * 64 + (long) row * station.size() + col;   // a tray place (#2129) as a cell
         Map<Long, Progress> mine = INSTANCE.working.computeIfAbsent(player.getUUID(), k -> new HashMap<>());
         Progress p = mine.get(key);
-        int done = (p != null && p.recipe().equals(r.id()) ? p.strokes() : 0) + 1;
+        int done = (p != null && p.recipe().equals(r.id()) ? p.strokes() : 0)
+                + Swing.stroke(Worker.of(player), pos, TEMPO, Skill.COOKING, beat(r), "kitchen");
         stroke(level, pos, on, r);
-        Beats.beat(player, beat(r), "kitchen");   // the body's beat (#2884)
         if (done < r.strokes()) {
             mine.put(key, new Progress(r.id(), done));
             Cue.glance(player, pos, Cue.Gauge.PROGRESS, done / (double) r.strokes(), new ItemStack(r.output(), r.count()));

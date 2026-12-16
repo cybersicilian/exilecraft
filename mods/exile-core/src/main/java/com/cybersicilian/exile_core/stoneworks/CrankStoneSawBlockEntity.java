@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.stoneworks;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Stone;
@@ -13,6 +12,7 @@ import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
 import java.util.List;
@@ -245,12 +245,11 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             });
             return false;
         }
-        turns++;
+        turns += Swing.stroke(who, worldPosition, strokeTicks(), null, WorkBeat.CRANK, "masonry");
         parts.pulse(this, WORK);
-        Beats.beat(who, WorkBeat.CRANK, "masonry");   // the body's beat (#2884)
         setChanged();
         ItemStack made = product();
-        sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f, 0.6f + 0.3f * turns / Stone.CRANK_STONE_SAW.strokes());
+        sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f, 0.6f + 0.3f * Math.min(1f, turns / (float) Stone.CRANK_STONE_SAW.strokes()));
         if (stone.getItem() instanceof BlockItem block) {
             sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()),
                     worldPosition.getX() + 0.5, worldPosition.getY() + 0.7, worldPosition.getZ() + 0.5, 5, 0.15, 0.1, 0.15, 0.05);
@@ -260,25 +259,28 @@ public final class CrankStoneSawBlockEntity extends BlockEntity implements Worka
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, Stone.CRANK_STONE_SAW.progress(done), made));
             return true;
         }
+        // a stroke in a full swing ({@link Swing}) may finish more than one
         Optional<ServerPlayer> player = who.asPlayer().filter(p -> !(p instanceof FakePlayer));
-        if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
-            turns--;   // the last turn waits for a meal
-            Cue.spent(player.get());
-            return true;
+        while (turns >= Stone.CRANK_STONE_SAW.strokes() && loaded() && hasGrit() && water >= Stone.CUT_PARTS && roomFor()) {
+            if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
+                Cue.spent(player.get());   // the last turn waits for a meal
+                break;
+            }
+            turns -= Stone.CRANK_STONE_SAW.strokes();
+            if (grit == 0) {
+                items.extractItem(SAND, 1, false);
+                grit = Stone.GRIT_CUTS;
+            }
+            grit--;
+            water -= Stone.CUT_PARTS;
+            cuts++;
+            items.extractItem(BED, 1, false);
+            for (ItemStack s : made(made.copy(), cuts)) intoTray(s);
+            Cue.done(sl, worldPosition);
+            player.ifPresent(p -> NicheActs.credit(p, NicheMakes.MASONRY, BuiltInRegistries.ITEM.getKey(made.getItem()), made.getCount()));
         }
-        turns = 0;
-        if (grit == 0) {
-            items.extractItem(SAND, 1, false);
-            grit = Stone.GRIT_CUTS;
-        }
-        grit--;
-        water -= Stone.CUT_PARTS;
         showLoad();
-        cuts++;
-        items.extractItem(BED, 1, false);
-        for (ItemStack s : made(made, cuts)) intoTray(s);
-        Cue.done(sl, worldPosition);
-        player.ifPresent(p -> NicheActs.credit(p, NicheMakes.MASONRY, BuiltInRegistries.ITEM.getKey(made.getItem()), made.getCount()));
+        turns = loaded() ? Math.min(turns, Stone.CRANK_STONE_SAW.strokes() - 1) : 0;
         return true;
     }
 

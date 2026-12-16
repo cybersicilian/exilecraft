@@ -14,18 +14,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * One diegetic process from the registry ({@code assets/<ns>/exile_processes/*.json}, docs/process-registry.md): where it is
  * worked, what it is for, and its steps. The words are translation keys ({@code exile_core.process.<id>}, {@code .goal},
  * {@code .step.<n>}), so every surface (the how-to card, the Ledger's Processes page, the block's tooltip) says the same
- * thing. {@code hint} is the text key of its how-to card; {@code in} and {@code out} are item ids or {@code #tags}.
+ * thing. {@code hint} is the text key of its how-to card, and {@code cards} those of any other card that teaches it (the one
+ * its own block stands on first look, where {@code hint} fires on a pickup); {@code in} and {@code out} are item ids or {@code #tags}.
  * {@code lit} maps the key of the step a block says is next ({@code Tells.key}: {@code load:fuel}, {@code stroke},
  * {@code take}, {@code wait}, {@code blocked}) to the number of the step its card lights (docs/diegetic-tells.md, layer 3).
  * {@code icons} is one item id or {@code #tag} per step, the thing that step is done with or to: the card draws them as
  * its strip and beside each step in place of its number (icons before words); a step with none, or a process with no
  * list, keeps its number.
  */
-public record Process(String id, String family, int act, String skill, List<String> blocks, String hint, String kit,
+public record Process(String id, String family, int act, String skill, List<String> blocks, String hint, List<String> cards, String kit,
                       List<String> in, List<String> out, List<String> feeds, int steps, Map<String, Integer> lit,
                       List<String> icons) {
     public Process {
         blocks = List.copyOf(blocks);
+        cards = List.copyOf(cards);
         in = List.copyOf(in);
         out = List.copyOf(out);
         feeds = List.copyOf(feeds);
@@ -44,6 +46,12 @@ public record Process(String id, String family, int act, String skill, List<Stri
         int n = lit.getOrDefault(key, key.startsWith("stroke:") ? lit.getOrDefault("stroke", 0) : 0);
         return n >= 1 && n <= steps ? n : 0;
     }
+
+    /** Whether the card with the text key {@code text} teaches this process. */
+    public boolean taughtBy(String text) { return text.equals(hint) || cards.contains(text); }
+
+    /** Whether any card that teaches it is among {@code seen}, the Diary's text keys. */
+    public boolean met(java.util.Set<String> seen) { return seen.contains(hint) || cards.stream().anyMatch(seen::contains); }
 
     public String key() { return "exile_core.process." + id; }
 

@@ -342,5 +342,11 @@
     "match": "exile_core:dump_bed",
     "text": "exile_core.hint.process.dump_bed",
     "tooltip": true
+  },
+  "swing": {
+    "trigger": "exile_core:swing",
+    "match": "*",
+    "text": "exile_core.hint.process.swing",
+    "tooltip": true
   }
 }

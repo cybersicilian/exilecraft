@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.stock;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Stock;
@@ -12,6 +11,7 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.CrankInventory;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.List;
 import java.util.Optional;
@@ -98,11 +98,10 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
             who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
             return false;
         }
-        turns++;
-        Beats.beat(who, WorkBeat.CRANK, "smithy");   // the body's beat (#2884)
+        turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.SMITHING, WorkBeat.CRANK, "smithy");
         setChanged();
         ItemStack out = made(sl, piece);
-        sl.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.7f, 0.6f + 0.3f * turns / Stock.CRANK_BENCH.strokes());
+        sl.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.7f, 0.6f + 0.3f * Math.min(1f, turns / (float) Stock.CRANK_BENCH.strokes()));
         sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.2f, 0.8f);
         sl.sendParticles(ParticleTypes.CRIT, worldPosition.getX() + 0.5, worldPosition.getY() + 0.7, worldPosition.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.03);
         if (turns < Stock.CRANK_BENCH.strokes()) {
@@ -110,17 +109,20 @@ public final class DrawingBenchBlockEntity extends BlockEntity implements Workab
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, Stock.CRANK_BENCH.progress(done), out));
             return true;
         }
+        // a stroke in a full swing ({@link Swing}) may finish more than one
         Optional<ServerPlayer> player = who.asPlayer().filter(p -> !(p instanceof FakePlayer));
-        if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
-            turns--;   // the last turn waits for a meal
-            Cue.spent(player.get());
-            return true;
+        while (turns >= Stock.CRANK_BENCH.strokes() && hasStock() && roomFor(inventory.input())) {
+            if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
+                Cue.spent(player.get());   // the last turn waits for a meal
+                break;
+            }
+            turns -= Stock.CRANK_BENCH.strokes();
+            inventory.consumeInput();
+            intoTray(out.copy());
+            Cue.done(sl, worldPosition);
+            player.ifPresent(p -> ExileXp.award(p, Skill.SMITHING, XP));
         }
-        turns = 0;
-        inventory.consumeInput();
-        intoTray(out);
-        Cue.done(sl, worldPosition);
-        player.ifPresent(p -> ExileXp.award(p, Skill.SMITHING, XP));
+        turns = hasStock() ? Math.min(turns, Stock.CRANK_BENCH.strokes() - 1) : 0;
         return true;
     }
 

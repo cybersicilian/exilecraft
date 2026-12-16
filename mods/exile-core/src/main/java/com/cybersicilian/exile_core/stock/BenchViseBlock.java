@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.stock;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Rung;
@@ -13,6 +12,7 @@ import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.mojang.serialization.MapCodec;
@@ -150,8 +150,7 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
         if (piece.isEmpty() || MetalStock.files(piece)) return false;
         ItemStack made = MetalStock.at(MetalStock.rolled(level, piece), Stock.DRAWING);
         level.playSound(null, pos, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.8f, 0.6f);
-        Beats.beat(who, WorkBeat.PULL, "smithy");   // the body's beat (#2884)
-        return work(level, pos, piece, made, Stock.DRAWING, ItemStack.EMPTY, who);
+        return work(level, pos, piece, made, Stock.DRAWING, ItemStack.EMPTY, who, WorkBeat.PULL);
     }
 
     /** One stroke of the file on a clamped rod; false when no rod is clamped. */
@@ -159,21 +158,22 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
         ItemStack piece = Worktop.get(level, pos, PIECE);
         if (!MetalStock.files(piece)) return false;
         level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4f, 1.6f);
-        Beats.beat(who, WorkBeat.FILE, "smithy");   // the body's beat (#2884)
         level.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 3, 0.1, 0.02, 0.1, 0.05);
-        return work(level, pos, piece, MetalStock.at(MetalStock.filed(piece), Stock.FILING), Stock.FILING, file, who);
+        return work(level, pos, piece, MetalStock.at(MetalStock.filed(piece), Stock.FILING), Stock.FILING, file, who, WorkBeat.FILE);
     }
 
     /** Counts one stroke of {@code rung} on {@code piece}; on the last, hands {@code made} over and wears {@code tool}. */
-    private static boolean work(ServerLevel level, BlockPos pos, ItemStack piece, ItemStack made, Rung rung, ItemStack tool, Worker who) {
-        int done = Worktop.work(level, pos, PIECE, 1);
+    private static boolean work(ServerLevel level, BlockPos pos, ItemStack piece, ItemStack made, Rung rung, ItemStack tool, Worker who,
+                                WorkBeat verb) {
+        int worth = Swing.stroke(who, pos, WORK.strokeTicks(), Skill.SMITHING, verb, "smithy");
+        int done = Worktop.work(level, pos, PIECE, worth);
         if (done < rung.strokes()) {
             who.cue(p -> Cue.glance(p, pos, Cue.Gauge.PROGRESS, rung.progress(done), made));
             return true;
         }
         Optional<ServerPlayer> player = who.asPlayer();
         if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
-            Worktop.work(level, pos, PIECE, -1);   // the last stroke waits for a meal
+            Worktop.work(level, pos, PIECE, -worth);   // the last stroke waits for a meal
             Cue.spent(player.get());
             return true;
         }
@@ -199,7 +199,7 @@ public class BenchViseBlock extends HorizontalDirectionalBlock implements Part.P
             ItemStack piece = Worktop.get(level, pos, PIECE);
             if (piece.isEmpty())
                 return Step.Load.batchOf("metal stock", s -> MetalStock.files(s) || MetalStock.draws(level, s), Step.Load.ARMLOAD, MetalStock.ingotSample());
-            if (MetalStock.files(piece)) return new Step.Stroke(s -> s.is(MetalStock.FILES), List.of());
+            if (MetalStock.files(piece)) return new Step.Stroke("file", s -> s.is(MetalStock.FILES), List.of());
             return Step.Stroke.bareHanded();
         }
 

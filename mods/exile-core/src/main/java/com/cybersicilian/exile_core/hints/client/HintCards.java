@@ -248,7 +248,10 @@ public final class HintCards {
         Deque<Card> queue = CARDS.computeIfAbsent(tip.where().at().thing(), k -> new ArrayDeque<>());
         // called back (H) while it still stands or waits there: it stays one card
         for (Card c : queue) if (c.text.equals(tip.text()) && c.doneAt < 0) return;
-        queue.add(new Card(tip, mc.font, System.currentTimeMillis()));
+        Card card = new Card(tip, mc.font, System.currentTimeMillis());
+        // two cards that teach one process show the same steps: one is enough
+        if (card.process != null) for (Card c : queue) if (c.process == card.process && c.doneAt < 0) return;
+        queue.add(card);
     }
 
     static void render(RenderLevelStageEvent e) {

@@ -57,7 +57,7 @@ final class ProcessesPage {
         Set<String> met = met(c.view());
         int x = c.lx();
         c.header(tr("tab.processes"), x);
-        long seen = all.stream().filter(p -> met.contains(p.hint())).count();
+        long seen = all.stream().filter(p -> p.met(met)).count();
         c.right(tr("processes.met", seen, all.size()).getString(), x + w(), c.top() + 3, FADED);
         if (all.isEmpty()) {
             c.wrap(tr("processes.empty"), x, c.top() + 20, FADED);
@@ -65,8 +65,8 @@ final class ProcessesPage {
         }
         List<Filter<Process>> filters = new ArrayList<>();
         FAMILIES.forEach((id, icon) -> filters.add(new Filter<>("family", id, icon, tr("processes.family." + id), p -> p.family().equals(id))));
-        filters.add(new Filter<>("met", "met", Items.WRITABLE_BOOK, tr("processes.met_only"), p -> met.contains(p.hint())));
-        filters.add(new Filter<>("met", "unmet", Items.BOOK, tr("processes.unmet_only"), p -> !met.contains(p.hint())));
+        filters.add(new Filter<>("met", "met", Items.WRITABLE_BOOK, tr("processes.met_only"), p -> p.met(met)));
+        filters.add(new Filter<>("met", "unmet", Items.BOOK, tr("processes.unmet_only"), p -> !p.met(met)));
         filters.add(new Filter<>("scene", "scene", Items.SPYGLASS, tr("processes.with_scene"), p -> HowToKey.hasScene(p.id())));
         int y = search.draw(c.g(), c.font(), x, c.top() + 16, w(), all, filters, c.hot());
         List<Process> kept = search.kept();
@@ -74,7 +74,7 @@ final class ProcessesPage {
         int rows = Math.max(1, (c.bottom() - 11 - y) / ROW), from = search.scroll().from(kept.size(), rows, x, y, w(), c.bottom() - y);
         for (int i = from; i < Math.min(kept.size(), from + rows); i++) {
             Process p = kept.get(i);
-            boolean ticked = met.contains(p.hint());
+            boolean ticked = p.met(met);
             c.g().drawString(c.font(), ticked ? "✔" : "·", x, y, ticked ? TICK : FADED, false);
             String name = c.font().plainSubstrByWidth(p.name().getString(), w() - 40);
             c.g().drawString(c.font(), name, x + 9, y, p == open ? GOLD : ticked ? INK : FADED, false);
@@ -84,7 +84,7 @@ final class ProcessesPage {
             y += ROW;
         }
         search.scroll().arrows(c.g(), c.font(), x, c.bottom() - 9, rows, c.hot());
-        detail(c, open, met.contains(open.hint()), all);
+        detail(c, open, open.met(met), all);
     }
 
     private void detail(LedgerCtx c, Process p, boolean seen, List<Process> all) {

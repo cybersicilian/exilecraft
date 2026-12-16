@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.dressing;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Dressing;
@@ -11,6 +10,7 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.mojang.serialization.MapCodec;
@@ -129,11 +129,11 @@ public class RockerBoxBlock extends HorizontalDirectionalBlock implements Tell.S
     static boolean rock(ServerLevel level, BlockPos pos, Worker who) {
         ItemStack ore = Worktop.get(level, pos, ORE);
         if (ore.isEmpty() || !watered(level, pos)) return false;
-        int done = Worktop.work(level, pos, ORE, 1);
+        int done = Math.min(Dressing.ROCKER_BOX.strokes(), Worktop.work(level, pos, ORE,
+                Swing.stroke(who, pos, WORK.strokeTicks(), Skill.MINING, WorkBeat.ROCK, "dressing")));
         Optional<ServerPlayer> player = who.asPlayer();
         ItemStack heavy = OreDressing.washed(level, ore, Dressing.ROCKER_BOX);
         level.playSound(null, pos, SoundEvents.BOAT_PADDLE_WATER, SoundSource.BLOCKS, 0.7f, 0.8f + 0.3f * done / Dressing.ROCKER_BOX.strokes());
-        Beats.beat(who, WorkBeat.ROCK, "dressing");   // the body's beat (#2884)
         level.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 8, 0.25, 0.05, 0.25, 0.05);
         if (done < Dressing.ROCKER_BOX.strokes()) {
             who.cue(p -> Cue.glance(p, pos, Cue.Gauge.PROGRESS, Dressing.ROCKER_BOX.progress(done), heavy));

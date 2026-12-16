@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.lumber;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
@@ -13,6 +12,7 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.CrankInventory;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.List;
 import java.util.Optional;
@@ -97,12 +97,11 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
             who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
             return false;
         }
-        turns++;
+        turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.LOGGING, WorkBeat.CRANK, "lumber");
         parts.pulse(this, WORK);
-        Beats.beat(who, WorkBeat.CRANK, "lumber");   // the body's beat (#2884)
         setChanged();
         ItemStack planks = Sawing.planks(sl, log, Lumber.CRANK_SAWMILL);
-        sl.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.6f, 0.7f + 0.3f * turns / Lumber.CRANK_SAWMILL.strokes());
+        sl.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.6f, 0.7f + 0.3f * Math.min(1f, turns / (float) Lumber.CRANK_SAWMILL.strokes()));
         sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.25f, 0.6f);
         if (log.getItem() instanceof BlockItem block) {
             sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()),
@@ -113,17 +112,20 @@ public final class CrankSawmillBlockEntity extends BlockEntity implements Workab
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, Lumber.CRANK_SAWMILL.progress(done), planks));
             return true;
         }
+        // a stroke in a full swing ({@link Swing}) may finish more than one
         Optional<ServerPlayer> player = who.asPlayer().filter(p -> !(p instanceof FakePlayer));
-        if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
-            turns--;   // the last turn waits for a meal
-            Cue.spent(player.get());
-            return true;
+        while (turns >= Lumber.CRANK_SAWMILL.strokes() && hasLogs() && roomFor(inventory.input())) {
+            if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
+                Cue.spent(player.get());   // the last turn waits for a meal
+                break;
+            }
+            turns -= Lumber.CRANK_SAWMILL.strokes();
+            inventory.consumeInput();
+            for (ItemStack made : made(planks.copy())) intoTray(made);
+            Cue.done(sl, worldPosition);
+            player.ifPresent(p -> ExileXp.award(p, Skill.LOGGING, XP));
         }
-        turns = 0;
-        inventory.consumeInput();
-        for (ItemStack made : made(planks)) intoTray(made);
-        Cue.done(sl, worldPosition);
-        player.ifPresent(p -> ExileXp.award(p, Skill.LOGGING, XP));
+        turns = hasLogs() ? Math.min(turns, Lumber.CRANK_SAWMILL.strokes() - 1) : 0;
         return true;
     }
 

@@ -12,6 +12,9 @@ each process against the code and data:
   kit      the diegetics kit it names exists (tools/diegetics/pack)
   tests    every GameTest it names exists in some mod
   feeds    every process it feeds is in the registry
+  block    the card its own block stands on first look shows its steps: every look or place card whose match names
+           one of its blocks by id is its hint or in its "cards" (another process may own it)
+  lit      each step its block can say is next lights one of its steps (a gap when the map is missing)
   hub      it names its command centre (tools/diegetics/hubs.json, docs/process-command-centers.md), or says
            why it stands alone; each hub's Cooking for Blockheads checks are tabled
 
@@ -55,6 +58,8 @@ class Process:
     hub: str | None = None
     standalone: str | None = None
     icons: list[str] | None = None
+    cards: list[str] = field(default_factory=list)
+    lit: dict[str, int] | None = None
     faults: list[str] = field(default_factory=list)
     gaps: list[str] = field(default_factory=list)
     marks: dict[str, str] = field(default_factory=dict)
@@ -67,7 +72,7 @@ def load_registry() -> list[Process]:
         for pid, e in doc["processes"].items():
             out.append(Process(pid, doc["family"], e["act"], e.get("skill", ""), e.get("blocks", []), e.get("hint"),
                                e.get("kit"), e.get("feeds", []), e["steps"], e.get("tests", []), e.get("hub"),
-                               e.get("standalone"), e.get("icons")))
+                               e.get("standalone"), e.get("icons"), e.get("cards", []), e.get("lit")))
     return out
 
 
@@ -105,6 +110,29 @@ def load_hint_texts() -> set[str]:
     return texts
 
 
+def load_block_cards() -> list[tuple[str, list[str]]]:
+    """Every card a block stands on first look or when placed: its text key and the block ids or globs it matches."""
+    out = []
+    for f in ROOT.glob("mods/*/src/main/resources/data/*/exile/hints/*.json"):
+        for v in json.loads(f.read_text()).values():
+            if isinstance(v, dict) and v.get("trigger") in ("look", "place") and v.get("tooltip"):
+                out.append((v["text"], [m for m in v["match"].split("|") if m != "*" and not m.startswith(("#", "formed:", "place:"))]))
+    return out
+
+
+def plain_cards(procs: list[Process]) -> dict[str, list[str]]:
+    """Process id to the cards its own blocks stand that no process owns, so they show a paragraph and light no step."""
+    owned = {t for p in procs for t in [p.hint, *p.cards]}
+    out: dict[str, list[str]] = {}
+    for text, matches in load_block_cards():
+        if text in owned:
+            continue
+        for p in procs:
+            if any(fnmatch.fnmatch(m, b) or fnmatch.fnmatch(b, m) for b in p.blocks for m in matches):
+                out.setdefault(p.id, []).append(text)
+    return out
+
+
 def load_tests() -> set[str]:
     return {p.stem for p in ROOT.glob("mods/*/src/**/*GameTest*.java")}
 
@@ -125,7 +153,8 @@ def block_ok(pattern: str, blocks: set[str]) -> bool:
 def audit(procs: list[Process]) -> None:
     lang, blocks, hints, tests, skills = load_lang(), load_blocks(), load_hint_texts(), load_tests(), load_skills()
     hubs = load_hubs()
-    kits = {p.stem for p in KITS.glob("*.mcfunction")}
+    kits = {p.stem for p in KITS.glob("*.mcfunction")} | {"process/" + p.stem for p in (KITS / "process").glob("*.mcfunction")}
+    plain = plain_cards(procs)
     ids = {p.id for p in procs}
     for p in procs:
         if p.skill and p.skill not in skills: p.faults.append(f"unknown skill {p.skill}")
@@ -140,6 +169,12 @@ def audit(procs: list[Process]) -> None:
             p.marks["card"] = "no"
         else:
             p.marks["card"] = "yes"
+        if p.id in plain: p.faults.append("its block's card lists no steps: " + ", ".join(plain[p.id]) + ' (add it to "cards")')
+        lost = [k for k in p.cards if k not in hints or k not in lang]
+        if lost: p.faults.append("unknown card " + ", ".join(lost))
+        beyond = [k for k, n in (p.lit or {}).items() if not 1 <= n <= p.steps]
+        if beyond: p.faults.append("lit past its steps: " + ", ".join(beyond))
+        if p.blocks and not p.lit: p.gaps.append("lights no step")
         key = "exile_core.process." + p.id
         missing = [k for k in [key, key + ".goal"] + [f"{key}.step.{i}" for i in range(1, p.steps + 1)] if k not in lang]
         if missing: p.faults.append("no English for " + ", ".join(missing))
@@ -232,7 +267,7 @@ def main() -> int:
     for p in procs:
         if p.faults: print(f"FAULT {p.id}: " + "; ".join(p.faults))
     gaps = {g: sum(1 for p in procs if g in p.gaps) for g in ("no how-to card", "no GameTest", "no test kit",
-                                                             "no command centre named", "no step icons")}
+                                                             "no command centre named", "no step icons", "lights no step")}
     gaps["hub short of the bar"] = sum(1 for p in procs if any(g.startswith("hub short") for g in p.gaps))
     print(f"{len(procs)} processes; faults in {sum(1 for p in procs if p.faults)}; " +
           ", ".join(f"{n} {g}" for g, n in gaps.items()))

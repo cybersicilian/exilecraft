@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food.campfire;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.measure.Measure;
@@ -173,8 +174,9 @@ public final class SaltPanBlock extends Block implements Tell.Source {
     /** Read at rest while a player looks (cue/Tell, #2624): the pan shows its water, or asks for a bucket when dry, as a click shows. */
     @Override
     public Tell tellAt(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
-        int water = level.getBlockState(pos).getValue(WATER);
-        if (water == 0) return Tell.Reading.of(null, com.cybersicilian.exile_core.work.Step.Load.of("water", s -> s.is(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET)));
-        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.WATER, water / (double) CampRules.PAN_WATER));
+        int water = level.getBlockState(pos).getValue(WATER), salt = level.getBlockState(pos).getValue(SALT);
+        if (water == 0 && salt > 0) return Tell.Reading.of(null, new Step.Take(new ItemStack(saltItem(), salt)));   // dry: scrape it
+        if (water == 0) return Tell.Reading.of(null, Step.Load.of("water", s -> s.is(Items.WATER_BUCKET), new ItemStack(Items.WATER_BUCKET)));
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.WATER, water / (double) CampRules.PAN_WATER), new Step.Wait(0));
     }
 }

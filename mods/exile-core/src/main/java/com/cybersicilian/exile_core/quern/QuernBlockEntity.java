@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.quern;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Grain;
@@ -12,6 +11,7 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.CrankInventory;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.List;
 import java.util.Optional;
@@ -89,11 +89,10 @@ public final class QuernBlockEntity extends BlockEntity implements Workable.Stat
             who.cue(p -> Cue.no(p, worldPosition, Why.FULL));
             return false;
         }
-        turns++;
-        Beats.beat(who, WorkBeat.CRANK, "quern");   // the body's beat (#2884)
+        turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.COOKING, WorkBeat.CRANK, "quern");
         setChanged();
         ItemStack meal = Grinding.ground(sl, grain, Grain.QUERN);
-        sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f, 0.6f + 0.2f * turns / Grain.QUERN.strokes());
+        sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.5f, 0.6f + 0.2f * Math.min(1f, turns / (float) Grain.QUERN.strokes()));
         sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, meal.copyWithCount(1)),
                 worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 5, 0.2, 0.05, 0.2, 0.05);
         if (turns < Grain.QUERN.strokes()) {
@@ -101,17 +100,20 @@ public final class QuernBlockEntity extends BlockEntity implements Workable.Stat
             who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, Grain.QUERN.progress(done), meal));
             return true;
         }
+        // a stroke in a full swing ({@link Swing}) may finish more than one
         Optional<ServerPlayer> player = who.asPlayer().filter(p -> !(p instanceof FakePlayer));
-        if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
-            turns--;   // the last turn waits for a meal
-            Cue.spent(player.get());
-            return true;
+        while (turns >= Grain.QUERN.strokes() && hasGrain() && roomFor(inventory.input())) {
+            if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
+                Cue.spent(player.get());   // the last turn waits for a meal
+                break;
+            }
+            turns -= Grain.QUERN.strokes();
+            inventory.consumeInput();
+            intoTray(meal.copy());
+            Cue.done(sl, worldPosition);
+            player.ifPresent(p -> ExileXp.award(p, Skill.COOKING, XP));
         }
-        turns = 0;
-        inventory.consumeInput();
-        intoTray(meal);
-        Cue.done(sl, worldPosition);
-        player.ifPresent(p -> ExileXp.award(p, Skill.COOKING, XP));
+        turns = hasGrain() ? Math.min(turns, Grain.QUERN.strokes() - 1) : 0;
         return true;
     }
 

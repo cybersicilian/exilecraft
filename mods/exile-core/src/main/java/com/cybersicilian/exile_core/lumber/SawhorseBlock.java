@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.lumber;
 
-import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Lumber;
@@ -11,6 +10,7 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.mojang.serialization.MapCodec;
@@ -131,11 +131,11 @@ public class SawhorseBlock extends HorizontalDirectionalBlock implements Tell.So
     static boolean saw(ServerLevel level, BlockPos pos, ItemStack saw, Worker who) {
         ItemStack log = Worktop.get(level, pos, LOG);
         if (log.isEmpty()) return false;
-        int done = Worktop.work(level, pos, LOG, 1);
+        int done = Math.min(Lumber.SAWHORSE.strokes(), Worktop.work(level, pos, LOG,
+                Swing.stroke(who, pos, WORK.strokeTicks(), Skill.LOGGING, WorkBeat.SAW, "lumber")));
         Optional<ServerPlayer> player = who.asPlayer();
         ItemStack planks = Sawing.planks(level, log, Lumber.SAWHORSE);
         level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.7f, 0.8f + 0.4f * done / Lumber.SAWHORSE.strokes());
-        Beats.beat(who, WorkBeat.SAW, "lumber");   // the body's beat (#2884)
         if (log.getItem() instanceof BlockItem block) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.getBlock().defaultBlockState()),
                     pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.2, 0.05, 0.2, 0.05);

@@ -39,7 +39,10 @@
         "LabGameTest",
         "ChemistryReagentsGameTest"
       ],
-      "hub": "lab"
+      "hub": "lab",
+      "cards": [
+        "exile_core.hint.process.appliance"
+      ]
     },
     "flame_test": {
       "act": 0,
@@ -95,7 +98,10 @@
         "AlchemyDepthGameTest",
         "AlchemyBaseFillGameTest"
       ],
-      "hub": "apothecary"
+      "hub": "apothecary",
+      "cards": [
+        "exile_core.hint.first_clay_cauldron"
+      ]
     },
     "apothecary": {
       "act": 0,

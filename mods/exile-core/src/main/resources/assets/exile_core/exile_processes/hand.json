@@ -29,7 +29,10 @@
         "KnapTagsGameTest"
       ],
       "hub": "none",
-      "standalone": "Hand-only by design: the hand on the piece is the work (docs/multiblocks.md). Its parts come in bulk from later stations."
+      "standalone": "Hand-only by design: the hand on the piece is the work (docs/multiblocks.md). Its parts come in bulk from later stations.",
+      "cards": [
+        "exile_tinkers.hint.process.knapping_surface"
+      ]
     },
     "carving": {
       "act": 0,
@@ -61,7 +64,10 @@
         "PartBuilderByHandGameTest"
       ],
       "hub": "none",
-      "standalone": "Hand-only by design: the hand on the piece is the work (docs/multiblocks.md). Its parts come in bulk from later stations."
+      "standalone": "Hand-only by design: the hand on the piece is the work (docs/multiblocks.md). Its parts come in bulk from later stations.",
+      "cards": [
+        "exile_tinkers.hint.process.carving"
+      ]
     },
     "stump": {
       "act": 0,
@@ -158,7 +164,10 @@
         "BowDrillGameTest"
       ],
       "hub": "none",
-      "standalone": "One verb, lighting a fire; hubs that need heat light their own."
+      "standalone": "One verb, lighting a fire; hubs that need heat light their own.",
+      "lit": {
+        "stroke:draw": 2
+      }
     },
     "tanning": {
       "act": 0,
@@ -189,7 +198,11 @@
         "PeltGameTest",
         "TextileRoomGameTest"
       ],
-      "hub": "textile"
+      "hub": "textile",
+      "lit": {
+        "wait": 3,
+        "take": 4
+      }
     },
     "clay_forming": {
       "act": 0,
@@ -220,7 +233,10 @@
       "tests": [
         "ClayFormingGameTest"
       ],
-      "hub": "kiln_yard"
+      "hub": "kiln_yard",
+      "cards": [
+        "exile_core.hint.process.clay_forming"
+      ]
     },
     "pit_kiln": {
       "act": 0,
@@ -258,7 +274,10 @@
       "tests": [
         "KilnGameTest"
       ],
-      "hub": "kiln_yard"
+      "hub": "kiln_yard",
+      "cards": [
+        "exile_core.hint.process.pit_kiln"
+      ]
     },
     "charcoal_pit": {
       "act": 0,
@@ -289,7 +308,10 @@
       "tests": [
         "CharcoalPitGameTest"
       ],
-      "hub": "kiln_yard"
+      "hub": "kiln_yard",
+      "lit": {
+        "wait": 3
+      }
     },
     "crucible": {
       "act": 0,
@@ -329,7 +351,10 @@
         "CrucibleGameTest",
         "CopperCastingGameTest"
       ],
-      "hub": "smithy"
+      "hub": "smithy",
+      "cards": [
+        "exile_core.hint.process.mould"
+      ]
     },
     "salt_pan": {
       "act": 0,
@@ -352,7 +377,9 @@
       ],
       "steps": 3,
       "lit": {
-        "load:water": 1
+        "load:water": 1,
+        "wait": 2,
+        "take": 3
       },
       "icons": [
         "minecraft:water_bucket",
@@ -387,6 +414,143 @@
       ],
       "hub": "none",
       "standalone": "Placed, not worked: no stages."
+    },
+    "sawhorse": {
+      "act": 0,
+      "skill": "logging",
+      "blocks": [
+        "exile_core:sawhorse"
+      ],
+      "hint": "exile_core.hint.process.sawhorse",
+      "kit": "process/sawhorse",
+      "in": [
+        "#minecraft:logs"
+      ],
+      "out": [
+        "minecraft:oak_planks"
+      ],
+      "feeds": [
+        "stump",
+        "joinery"
+      ],
+      "steps": 3,
+      "lit": {
+        "load:log": 1,
+        "stroke": 2
+      },
+      "icons": [
+        "minecraft:oak_log",
+        "exile_tinkers:saw",
+        "minecraft:oak_planks"
+      ],
+      "tests": [
+        "LumberGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
+    },
+    "crank_sawmill": {
+      "act": 0,
+      "skill": "logging",
+      "blocks": [
+        "exile_core:crank_sawmill"
+      ],
+      "hint": "exile_core.hint.process.crank_sawmill",
+      "kit": "process/crank_sawmill",
+      "in": [
+        "#minecraft:logs"
+      ],
+      "out": [
+        "minecraft:oak_planks"
+      ],
+      "feeds": [
+        "joinery"
+      ],
+      "steps": 3,
+      "lit": {
+        "load:logs": 1,
+        "stroke": 2,
+        "take": 3
+      },
+      "icons": [
+        "minecraft:oak_log",
+        "exile_core:crank_sawmill",
+        "minecraft:oak_planks"
+      ],
+      "tests": [
+        "LumberGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
+    },
+    "mason_table_chisel": {
+      "act": 0,
+      "skill": "masonry",
+      "blocks": [
+        "chipped:mason_table"
+      ],
+      "hint": "exile_core.hint.process.mason_table_chisel",
+      "kit": "process/mason_table_chisel",
+      "in": [
+        "minecraft:stone"
+      ],
+      "out": [
+        "minecraft:stone_bricks"
+      ],
+      "feeds": [],
+      "steps": 4,
+      "lit": {
+        "load:stone": 1,
+        "stroke": 3
+      },
+      "icons": [
+        "minecraft:stone",
+        "exile_tinkers:chisel",
+        "exile_tinkers:chisel",
+        "minecraft:stone_bricks"
+      ],
+      "tests": [
+        "StoneLadderGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
+    },
+    "crank_stone_saw": {
+      "act": 1,
+      "skill": "masonry",
+      "blocks": [
+        "exile_core:crank_stone_saw"
+      ],
+      "hint": "exile_core.hint.process.crank_stone_saw",
+      "kit": "process/crank_stone_saw",
+      "in": [
+        "minecraft:stone",
+        "minecraft:sand",
+        "minecraft:water_bucket"
+      ],
+      "out": [
+        "minecraft:stone_slab"
+      ],
+      "feeds": [],
+      "steps": 4,
+      "lit": {
+        "load:stone": 1,
+        "load:sand": 2,
+        "load:water": 2,
+        "stroke": 3,
+        "take": 4
+      },
+      "icons": [
+        "minecraft:stone",
+        "minecraft:sand",
+        "exile_core:crank_stone_saw",
+        "minecraft:stone_slab"
+      ],
+      "tests": [
+        "StoneLadderGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
     }
   }
 }

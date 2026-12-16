@@ -2,9 +2,11 @@ package com.cybersicilian.exile_core.stock;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Stock;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import java.util.List;
@@ -33,6 +35,8 @@ public final class Beating {
     /** Calories a beaten plate costs a player: hammer work, as a spalled ore. */
     static final double CALORIES = 3;
     static final double XP = 1.5;
+    /** Ticks between blows at the hammer's own pace ({@link Swing}), as the spalling stone's. */
+    static final int TEMPO = 15;
     private static final Vector3f ON_FACE = new Vector3f(0, -0.36f, 0);
 
     private Beating() {}
@@ -56,7 +60,8 @@ public final class Beating {
     public static boolean strike(ServerLevel level, BlockPos pos, ItemStack hammer, Worker who) {
         ItemStack ingot = Worktop.get(level, pos, SLOT);
         if (ingot.isEmpty()) return false;
-        int done = Worktop.work(level, pos, SLOT, 1);
+        int done = Math.min(Stock.BEATING.strokes(), Worktop.work(level, pos, SLOT,
+                Swing.stroke(who, pos, TEMPO, Skill.SMITHING, WorkBeat.STRIKE, "smithy")));
         ItemStack plate = MetalStock.at(MetalStock.pressed(level, ingot), Stock.BEATING);
         level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.35f, 1.2f + 0.4f * done / Stock.BEATING.strokes());
         level.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 0.75, pos.getZ() + 0.5, 4, 0.12, 0.04, 0.12, 0.1);

@@ -112,6 +112,10 @@ bellows (`stroke:bellows`, step 4), the crucible's lift (`stroke:lift`, step 3, 
 and `load:charge`), and the forge's heating (`stroke:heat`, step 2, the workpiece too cold to hammer). Still open: a
 look in game, and the forge's quench step, which happens away from the anvil.
 
+2026-12-16: also lit are the ten hand stations, drying rack, charcoal pit, salt pan, pickling crock, keg and bow drill, and
+each block's own card shows its process's steps (`cards`, docs/process-registry.md). `audit.py` counts the processes that
+light no step; they are [#3556](https://github.com/cybersicilian/exilecraft/issues/3556).
+
 ## Layer 4, landed (2026-12-07, not compiled)
 
 Sneaking while a tell stands adds the slip: a strip of Ledger paper under the dial, one icon and figure per line

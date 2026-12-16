@@ -135,7 +135,10 @@
         "AssemblyGameTest",
         "GunAssemblyGameTest"
       ],
-      "hub": "smithy"
+      "hub": "smithy",
+      "cards": [
+        "exile_core.hint.process.tinker_station"
+      ]
     },
     "salvage": {
       "act": 1,
@@ -218,6 +221,177 @@
         "GemSettingGameTest"
       ],
       "hub": "smithy"
+    },
+    "spalling_stone": {
+      "act": 0,
+      "skill": "mining",
+      "blocks": [
+        "exile_core:spalling_stone"
+      ],
+      "hint": "exile_core.hint.process.spalling_stone",
+      "kit": "process/spalling_stone",
+      "in": [
+        "#c:raw_materials"
+      ],
+      "out": [
+        "create:crushed_raw_iron",
+        "minecraft:gravel"
+      ],
+      "feeds": [
+        "rocker_box",
+        "crucible"
+      ],
+      "steps": 3,
+      "lit": {
+        "load:raw ore": 1,
+        "stroke": 2
+      },
+      "icons": [
+        "minecraft:raw_iron",
+        "#exile_core:forming_hammers",
+        "minecraft:iron_ingot"
+      ],
+      "tests": [
+        "DressingGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
+    },
+    "rocker_box": {
+      "act": 0,
+      "skill": "mining",
+      "blocks": [
+        "exile_core:rocker_box"
+      ],
+      "hint": "exile_core.hint.process.rocker_box",
+      "kit": "process/rocker_box",
+      "in": [
+        "create:crushed_raw_iron"
+      ],
+      "out": [
+        "minecraft:iron_nugget"
+      ],
+      "feeds": [
+        "crucible"
+      ],
+      "steps": 3,
+      "lit": {
+        "load:crushed ore": 2,
+        "stroke": 3
+      },
+      "icons": [
+        "minecraft:water_bucket",
+        "create:crushed_raw_iron",
+        "exile_core:rocker_box"
+      ],
+      "tests": [
+        "DressingGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
+    },
+    "crank_stamp_mill": {
+      "act": 1,
+      "skill": "mining",
+      "blocks": [
+        "exile_core:crank_stamp_mill"
+      ],
+      "hint": "exile_core.hint.process.crank_stamp_mill",
+      "kit": "process/crank_stamp_mill",
+      "in": [
+        "#c:raw_materials"
+      ],
+      "out": [
+        "create:crushed_raw_iron",
+        "minecraft:gravel"
+      ],
+      "feeds": [
+        "rocker_box",
+        "crucible"
+      ],
+      "steps": 3,
+      "lit": {
+        "load:raw ore": 1,
+        "stroke": 2,
+        "take": 3
+      },
+      "icons": [
+        "minecraft:raw_iron",
+        "exile_core:crank_stamp_mill",
+        "create:crushed_raw_iron"
+      ],
+      "tests": [
+        "DressingGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
+    },
+    "bench_vise": {
+      "act": 0,
+      "skill": "smithing",
+      "blocks": [
+        "exile_core:bench_vise"
+      ],
+      "hint": "exile_core.hint.process.bench_vise",
+      "kit": "process/bench_vise",
+      "in": [
+        "#c:ingots",
+        "#c:plates",
+        "#c:rods"
+      ],
+      "out": [],
+      "feeds": [
+        "assembly"
+      ],
+      "steps": 3,
+      "lit": {
+        "load:metal stock": 1,
+        "stroke": 2,
+        "stroke:file": 3
+      },
+      "icons": [
+        "minecraft:iron_ingot",
+        "exile_core:bench_vise",
+        "exile_tinkers:file"
+      ],
+      "tests": [
+        "StockGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
+    },
+    "drawing_bench": {
+      "act": 1,
+      "skill": "smithing",
+      "blocks": [
+        "exile_core:drawing_bench"
+      ],
+      "hint": "exile_core.hint.process.drawing_bench",
+      "kit": "process/drawing_bench",
+      "in": [
+        "#c:ingots",
+        "#c:plates"
+      ],
+      "out": [],
+      "feeds": [
+        "assembly"
+      ],
+      "steps": 3,
+      "lit": {
+        "load:ingots or plates": 1,
+        "stroke": 2,
+        "take": 3
+      },
+      "icons": [
+        "minecraft:iron_ingot",
+        "exile_core:drawing_bench",
+        "#c:plates"
+      ],
+      "tests": [
+        "StockGameTest"
+      ],
+      "hub": "none",
+      "standalone": "A hand rung of its ladder (docs/progression/processing-ladders.md): the hands on it are the work, and the yard or mill after it does the same in bulk."
     }
   }
 }
