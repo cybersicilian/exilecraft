@@ -374,15 +374,6 @@
     ]
    },
    {
-    "id": "crush",
-    "title": "Crush ore for more metal",
-    "ways": [
-     {
-      "ref": "tolling_ring/crushing"
-     }
-    ]
-   },
-   {
     "id": "brass",
     "title": "Brass (signature)",
     "ways": [
@@ -628,6 +619,15 @@
     "ways": [
      {
       "ref": "engineering/crafter"
+     }
+    ]
+   },
+   {
+    "id": "crush",
+    "title": "Crush ore for more metal",
+    "ways": [
+     {
+      "ref": "tolling_ring/crushing"
      }
     ]
    },

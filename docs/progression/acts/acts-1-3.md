@@ -107,10 +107,11 @@ wire and the item vault became required. The resonance cell's node moved from Ac
 - **Mineshafts and LTAB ruins** need no new node (2026-12-08): Act 1's required `delve` keys on
   `#bettermineshafts:better_mineshafts` and Landfall's hidden `ruins` on the fifteen `create_ltab` ruins, every id
   checked against the jars (YUNG's Better Mineshafts 5.1.1 ships the tag; create_ltab 4.1.1 the fifteen structures).
-- **Act 1's crushing and concrete** are optional guide nodes; the core route's `crush` step is required. Crushing wheels
-  take a mechanical crafter (brass casing, an electron tube of glass pane, copper wire and iron sheet, #1896), so
-  `crush` follows `brass` and `wire` (`tools/stages/needs.txt`). Until 2026-12-16 it came before them and its step
-  lock held brass's blaze burner and mixer, a loop the guided path could not leave (Ian: "Fix the brass lock").
+- **Act 1's crushing and concrete** are optional guide nodes. The core route's required `crush` step is Act 2's
+  (Ian, 2026-12-16, by card), after `crafter`: crushing wheels take a mechanical crafter (brass casing, an electron
+  tube of glass pane, copper wire and iron sheet, #1896; Engineering 10, Act 2's band). Until that day `crush` was an
+  Act 1 step ahead of brass, and its step lock held brass's blaze burner and mixer, a loop the guided path could not
+  leave ("Fix the brass lock"). Act 1 now has 24 core steps, Act 2 26.
 
 ## Made guiding (2026-12-02)
 

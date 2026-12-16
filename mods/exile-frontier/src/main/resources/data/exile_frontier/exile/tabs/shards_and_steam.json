@@ -40,6 +40,8 @@
     "exile_frontier:shards_and_steam/silky",
     "exile_frontier:shards_and_steam/boiler",
     "exile_frontier:shards_and_steam/harmonizer",
+    "exile_frontier:shards_and_steam/shard_brood",
+    "exile_frontier:shards_and_steam/backlash",
     "exile_frontier:shards_and_steam/route_bellbronze",
     "exile_frontier:shards_and_steam/route_precision",
     "exile_frontier:shards_and_steam/route_grey",
@@ -51,6 +53,7 @@
     "exile_frontier:shards_and_steam/route_arm",
     "exile_frontier:shards_and_steam/route_ejector",
     "exile_frontier:shards_and_steam/route_crafter",
+    "exile_frontier:shards_and_steam/route_crush",
     "exile_frontier:shards_and_steam/route_backpack",
     "exile_frontier:shards_and_steam/route_mercury",
     "exile_frontier:shards_and_steam/route_tome",
@@ -64,9 +67,7 @@
     "exile_frontier:shards_and_steam/route_raid",
     "exile_frontier:shards_and_steam/route_dissonance",
     "exile_frontier:shards_and_steam/route_hearts",
-    "exile_frontier:shards_and_steam/route_matriarch",
-    "exile_frontier:shards_and_steam/shard_brood",
-    "exile_frontier:shards_and_steam/backlash"
+    "exile_frontier:shards_and_steam/route_matriarch"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",
@@ -81,6 +82,7 @@
     "exile_frontier:shards_and_steam/route_arm",
     "exile_frontier:shards_and_steam/route_ejector",
     "exile_frontier:shards_and_steam/route_crafter",
+    "exile_frontier:shards_and_steam/route_crush",
     "exile_frontier:shards_and_steam/route_backpack",
     "exile_frontier:shards_and_steam/route_mercury",
     "exile_frontier:shards_and_steam/route_tome",

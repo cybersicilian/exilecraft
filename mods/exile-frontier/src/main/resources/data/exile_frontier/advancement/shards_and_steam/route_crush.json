@@ -5,16 +5,16 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/route_brass",
+  "parent": "exile_frontier:shards_and_steam/route_crafter",
   "display": {
     "icon": {
       "id": "create:crushed_raw_iron"
     },
     "title": {
-      "translate": "exile_frontier.adv.tolling_ring.route_crush"
+      "translate": "exile_frontier.adv.shards_and_steam.route_crush"
     },
     "description": {
-      "translate": "exile_frontier.adv.tolling_ring.route_crush.desc"
+      "translate": "exile_frontier.adv.shards_and_steam.route_crush.desc"
     },
     "frame": "task",
     "show_toast": true,

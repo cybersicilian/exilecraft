@@ -134,7 +134,7 @@
   },
   {
    "key": "1/brass",
-   "step": "Act 1, core step 12: Brass (signature)",
+   "step": "Act 1, core step 11: Brass (signature)",
    "needs": [
     [
      "exile_core:mining/zinc",
@@ -151,7 +151,7 @@
   },
   {
    "key": "1/wire",
-   "step": "Act 1, core step 13: Copper wire",
+   "step": "Act 1, core step 12: Copper wire",
    "needs": [
     [
      "exile_frontier:tolling_ring/brass"
@@ -163,7 +163,7 @@
   },
   {
    "key": "1/fan",
-   "step": "Act 1, core step 15: Encased fan: wash and bulk-smelt",
+   "step": "Act 1, core step 14: Encased fan: wash and bulk-smelt",
    "needs": [
     [
      "exile_frontier:tolling_ring/press"

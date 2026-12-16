@@ -926,7 +926,7 @@
       "icon": "tfmg:coal_coke",
       "title": "Coal coke",
       "frame": "task",
-      "description": "Core step 1 of 25. Any one way does it: Coal Coke (The Tolling Ring), Coke Oven (The Tolling Ring).",
+      "description": "Core step 1 of 24. Any one way does it: Coal Coke (The Tolling Ring), Coke Oven (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -944,7 +944,7 @@
       "icon": "tfmg:fireclay_ball",
       "title": "Fireclay bricks",
       "frame": "task",
-      "description": "Core step 2 of 25. Any one way does it: Fireclay (The Tolling Ring).",
+      "description": "Core step 2 of 24. Any one way does it: Fireclay (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -962,7 +962,7 @@
       "icon": "exile_core:blast_furnace",
       "title": "First iron: a bloom or a blast furnace",
       "frame": "task",
-      "description": "Core step 3 of 25. Any one way does it: The bloomery (Smithing), Blast Furnace (The Tolling Ring).",
+      "description": "Core step 3 of 24. Any one way does it: The bloomery (Smithing), Blast Furnace (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -982,7 +982,7 @@
       "icon": "tconstruct:tinkers_anvil",
       "title": "Work iron on an anvil",
       "frame": "task",
-      "description": "Core step 4 of 25. Any one way does it: The anvil (Smithing), Heat, shape, quench (Smithing).",
+      "description": "Core step 4 of 24. Any one way does it: The anvil (Smithing), Heat, shape, quench (Smithing).",
       "criteria": [
         {
           "kind": "advancement",
@@ -998,7 +998,7 @@
       "icon": "tconstruct:smeltery_controller",
       "title": "The Tinkers smeltery",
       "frame": "task",
-      "description": "Core step 5 of 25. Any one way does it: Smeltery (The Tolling Ring).",
+      "description": "Core step 5 of 24. Any one way does it: Smeltery (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1017,7 +1017,7 @@
       "icon": "tfmg:cast_iron_ingot",
       "title": "Cast iron",
       "frame": "task",
-      "description": "Core step 6 of 25. Any one way does it: Cast Iron (The Tolling Ring).",
+      "description": "Core step 6 of 24. Any one way does it: Cast Iron (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1037,7 +1037,7 @@
       "icon": "tconstruct:pickaxe",
       "title": "An iron Tinkers tool from the tool station",
       "frame": "task",
-      "description": "Core step 7 of 25. Any one way does it: Iron at the Anvil (The Tolling Ring).",
+      "description": "Core step 7 of 24. Any one way does it: Iron at the Anvil (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1056,7 +1056,7 @@
       "icon": "create:raw_zinc",
       "title": "Mine zinc and tin",
       "frame": "task",
-      "description": "Core step 8 of 25. Any one way does it: Zinc (Mining), Iron (Mining).",
+      "description": "Core step 8 of 24. Any one way does it: Zinc (Mining), Iron (Mining).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1072,7 +1072,7 @@
       "icon": "create:mechanical_press",
       "title": "Mechanical press",
       "frame": "task",
-      "description": "Core step 9 of 25. Any one way does it: Mechanical Press (The Tolling Ring).",
+      "description": "Core step 9 of 24. Any one way does it: Mechanical Press (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1091,7 +1091,7 @@
       "icon": "minecraft:hay_block",
       "title": "Press goods into blocks (cold, wet, hot)",
       "frame": "task",
-      "description": "Core step 10 of 25. Any one way does it: Pressed Goods (The Tolling Ring).",
+      "description": "Core step 10 of 24. Any one way does it: Pressed Goods (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1101,32 +1101,13 @@
       ],
       "parent": "route_press"
     },
-    "route_crush": {
-      "pillar": "make",
-      "required": true,
-      "icon": "create:crushed_raw_iron",
-      "title": "Crush ore for more metal",
-      "frame": "task",
-      "description": "Core step 11 of 25. Any one way does it: Crushed Ore (The Tolling Ring).",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:tolling_ring/crushing",
-          "say": "Any way: Crushed Ore"
-        }
-      ],
-      "parent": "route_brass",
-      "after": [
-        "route_wire"
-      ]
-    },
     "route_brass": {
       "pillar": "make",
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Brass",
       "frame": "challenge",
-      "description": "Core step 12 of 25. Any one way does it: Brass (The Tolling Ring).",
+      "description": "Core step 11 of 24. Any one way does it: Brass (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1145,7 +1126,7 @@
       "icon": "createaddition:copper_wire",
       "title": "Copper wire",
       "frame": "task",
-      "description": "Core step 13 of 25. Any one way does it: Copper Wire (The Tolling Ring).",
+      "description": "Core step 12 of 24. Any one way does it: Copper Wire (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1161,7 +1142,7 @@
       "icon": "create:mechanical_pump",
       "title": "Pipes and tanks",
       "frame": "task",
-      "description": "Core step 14 of 25. Any one way does it: Pipes and Tanks (The Tolling Ring).",
+      "description": "Core step 13 of 24. Any one way does it: Pipes and Tanks (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1180,7 +1161,7 @@
       "icon": "create:encased_fan",
       "title": "Encased fan: wash and bulk-smelt",
       "frame": "task",
-      "description": "Core step 15 of 25. Any one way does it: Encased Fan (The Tolling Ring).",
+      "description": "Core step 14 of 24. Any one way does it: Encased Fan (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1196,7 +1177,7 @@
       "icon": "astikorcartsredux:oak_supply_cart",
       "title": "Take to the road with a cart",
       "frame": "task",
-      "description": "Core step 16 of 25. Any one way does it: Supply Cart (The Tolling Ring), Horsepower (The Tolling Ring).",
+      "description": "Core step 15 of 24. Any one way does it: Supply Cart (The Tolling Ring), Horsepower (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1212,7 +1193,7 @@
       "icon": "exile_commons:garnet_bead",
       "title": "Trade in town",
       "frame": "task",
-      "description": "Core step 17 of 25. Any one way does it: Market Day (The Tolling Ring), Beads (The Commons).",
+      "description": "Core step 16 of 24. Any one way does it: Market Day (The Tolling Ring), Beads (The Commons).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1228,7 +1209,7 @@
       "icon": "minecraft:rail",
       "title": "Go underground",
       "frame": "task",
-      "description": "Core step 18 of 25. Any one way does it: Underground (The Tolling Ring), Brushed Clean (The Tolling Ring).",
+      "description": "Core step 17 of 24. Any one way does it: Underground (The Tolling Ring), Brushed Clean (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1244,7 +1225,7 @@
       "icon": "tconstruct:sword",
       "title": "Arm yourself: a gun or an iron blade",
       "frame": "task",
-      "description": "Core step 19 of 25. Any one way does it: An Iron Edge (The Tolling Ring), Powder and Shot (The Tolling Ring), A flintlock (Gunsmithing).",
+      "description": "Core step 18 of 24. Any one way does it: An Iron Edge (The Tolling Ring), Powder and Shot (The Tolling Ring), A flintlock (Gunsmithing).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1263,7 +1244,7 @@
       "icon": "apotheosis:gem",
       "title": "Set a gem in a socket",
       "frame": "task",
-      "description": "Core step 20 of 25. Any one way does it: A Gem in a Socket (The Tolling Ring), Set in a socket (Gemcutting).",
+      "description": "Core step 19 of 24. Any one way does it: A Gem in a Socket (The Tolling Ring), Set in a socket (Gemcutting).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1282,7 +1263,7 @@
       "icon": "exile_core:draught",
       "title": "Brew a draught",
       "frame": "task",
-      "description": "Core step 21 of 25. Any one way does it: Something in the Pot (The Tolling Ring), The flask (Alchemy).",
+      "description": "Core step 20 of 24. Any one way does it: Something in the Pot (The Tolling Ring), The flask (Alchemy).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1298,7 +1279,7 @@
       "icon": "exile_core:survey_chain",
       "title": "Survey the ground",
       "frame": "task",
-      "description": "Core step 22 of 25. Any one way does it: Surveying (The Tolling Ring).",
+      "description": "Core step 21 of 24. Any one way does it: Surveying (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1314,7 +1295,7 @@
       "icon": "minecraft:amethyst_shard",
       "title": "Find an amethyst shard",
       "frame": "task",
-      "description": "Core step 23 of 25. Any one way does it: A Shard That Hums (Landfall).",
+      "description": "Core step 22 of 24. Any one way does it: A Shard That Hums (Landfall).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1330,7 +1311,7 @@
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "Make the Cracked Tuning Fork",
       "frame": "task",
-      "description": "Core step 24 of 25. Any one way does it: The Tuning Fork (The Tolling Ring).",
+      "description": "Core step 23 of 24. Any one way does it: The Tuning Fork (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",
@@ -1349,7 +1330,7 @@
       "icon": "exile_frontier:bell_shard",
       "title": "The Tolling Ring falls",
       "frame": "challenge",
-      "description": "Core step 25 of 25. Any one way does it: The Ring Falls (The Tolling Ring).",
+      "description": "Core step 24 of 24. Any one way does it: The Ring Falls (The Tolling Ring).",
       "criteria": [
         {
           "kind": "advancement",

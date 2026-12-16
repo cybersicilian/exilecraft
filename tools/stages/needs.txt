@@ -37,9 +37,6 @@ iron_tool: smeltery anvil
 zinc: iron_tool
 press: anvil 0:wheel
 pack_goods: press
-# Crushing wheels are built at mechanical crafters (brass casing, electron tube of copper wire), so crushing follows
-# brass and wire; it held brass's blaze burner and mixer in a loop until 2026-12-16 (Ian: "Fix the brass lock").
-crush: brass wire
 brass: zinc press
 wire: brass
 fluids: cast_iron press
@@ -66,6 +63,10 @@ battery: steam
 arm: precision
 ejector: arm
 crafter: precision
+# Crushing wheels are built at mechanical crafters (brass casing, electron tube of copper wire), so crushing follows
+# the crafter, in Act 2 (Ian, 2026-12-16, by card). Before, it came ahead of brass and its lock held brass's blaze
+# burner and mixer in a loop ("Fix the brass lock").
+crush: crafter 1:wire
 backpack: 1:anvil 0:leather
 mercury: grey
 tome: mercury
