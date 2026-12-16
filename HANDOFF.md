@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-16 15:14 MST, by local-agent-mode-eng-journal: World audit (Wayworks, structures, ambience) and its first two fixes: Wayworks towers and keeps can compile live (seeds folded under 2^53, helper errors logged), and our own weather checks, forecasts, the rainmaker brew… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-16 15:26 MST, by local-agent-mode-eng-journal: Seventeen process blocks left vanilla textures for their own models and art: twelve workshop blocks (96d174eef, tools/textures/works_room.py) and the pit kiln, charcoal pit, landfills and Nullium bin (tools/textures/wor… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -249,7 +249,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-16 15:14 MST** · local-agent-mode-eng-journal · `h-29d338` — World audit (Wayworks, structures, ambience) and its first two fixes: Wayworks towers and keeps can compile live (seeds folded under 2^53, helper errors logged), and our own weather checks, forecasts, the rainmaker brew and Rain Dance use Core's Sky. **Next:** #3559: build and play-check. **Issues:** opened #3559, #3560, #3561, #3562, #3563, #3564.
+- **2026-12-16 15:26 MST** · local-agent-mode-eng-journal · `h-d40034` — Seventeen process blocks left vanilla textures for their own models and art: twelve workshop blocks (96d174eef, tools/textures/works_room.py) and the pit kiln, charcoal pit, landfills and Nullium bin (tools/textures/works_pit.py). **Next:** #3558: the blocks with own art where nothing moves (list on the issue).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
