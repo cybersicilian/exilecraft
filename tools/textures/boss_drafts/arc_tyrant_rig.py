@@ -12,6 +12,7 @@ every bone's own material.
 from __future__ import annotations
 
 from gleam_consort_rig import fit_materials, load, save
+from geo_hands import split  # noqa: E402  (gleam_consort_rig puts tools/textures on the path)
 
 MODEL = "arc_tyrant"
 
@@ -47,11 +48,36 @@ def fit_geometry(geo: dict) -> int:
     return len(TAIL_TOPS) + 1
 
 
+HOOK = 16.0  # degrees each prong's outer half leans in at rest, so the pair reads as a claw and not a fork
+
+
+def hook_prongs(geo: dict, materials: dict) -> int:
+    """Give every prong a knuckle half way down, its outer half and glowing tip on a joint of their own
+    (``*_hook_*``) that the clips flex against the spread (Ian, 2026-12-16: hand joints on every boss)."""
+    bones = geo["minecraft:geometry"][0]["bones"]
+    made = 0
+    for side, sign in (("left", 1), ("right", -1)):
+        for label, inward in (("a", -1), ("b", 1)):
+            prong, hook, tip = (f"{side}_{part}_{label}" for part in ("prong", "hook", "tip"))
+            if any(b["name"] == hook for b in bones):
+                continue
+            split(bones, materials, prong, 0.5, hook)
+            by = {b["name"]: b for b in bones}
+            by[hook]["rotation"] = [0, 0, HOOK * inward * sign]
+            by[tip]["parent"] = hook
+            look = materials.get(hook)
+            if look and "same" in look:
+                look["same"] = look["same"].replace("_prong_", "_hook_")
+            made += 1
+    return made
+
+
 def main() -> None:
     materials = fit_materials(load(MODEL + ".materials.json"))
-    save(MODEL + ".materials.json", materials)
     geo = load(MODEL + ".geo.json")
     moved = fit_geometry(geo)
+    hook_prongs(geo, materials)
+    save(MODEL + ".materials.json", materials)
     save(MODEL + ".geo.json", geo)
     print(f"{MODEL}: {sum('same' in s for s in materials.values())} twins carry their looks; {moved} joints re-hung "
           "from the body")

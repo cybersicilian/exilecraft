@@ -48,7 +48,7 @@ SEATED = dict(body=at([-6, 0, 0], [0, -12, 8]), staff=[66, 0, 0], gown_mid=[-70,
               arm_l=[-30, 0, -6], forearm_l=[-30, 0, 0], arm_r=[-20, 0, 6], forearm_r=[-40, 0, 0])
 STANDING = dict(body=at([0, 0, 0], [0, 0, 0]))
 # Walking, she carries the sword point up and the staff off the floor, so neither drags.
-CARRY = dict(arm_l=[-16, 0, 0], forearm_l=[-12, 0, 0], staff=[-18, 0, 0], arm_r=[-16, 0, 6], forearm_r=[-30, 0, 0])
+CARRY = dict(arm_l=[-16, 0, 0], forearm_l=[-22, 0, 0], staff=at([32, 0, 0], [0, 5, 0]), arm_r=[-16, 0, 6], forearm_r=[-30, 0, 0])
 
 QUEEN: dict[str, dict] = {
     "idle": {"length": 3.0, "loop": True, "keys": [

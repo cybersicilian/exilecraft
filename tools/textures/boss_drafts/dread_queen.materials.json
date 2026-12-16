@@ -511,5 +511,85 @@
  "rider_crown_sigil_back": {
   "material": "gold",
   "finish": []
+ },
+ "hand_l_finger_0": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_finger_0_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_finger_1": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_finger_1_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_finger_2": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_finger_2_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_finger_3": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_finger_3_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_thumb": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_l_thumb_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_finger_0": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_finger_0_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_finger_1": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_finger_1_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_finger_2": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_finger_2_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_finger_3": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_finger_3_tip": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_thumb": {
+  "material": "pallor",
+  "finish": []
+ },
+ "hand_r_thumb_tip": {
+  "material": "pallor",
+  "finish": []
  }
 }

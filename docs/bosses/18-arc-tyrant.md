@@ -80,6 +80,7 @@ grounded.
 **Silhouette:** a gaunt crowned conductor: a toroid crown over a stacked porcelain-insulator neck, a copper coil for a
 chest, long flat busbar arms ending in spark-gap claws, and no legs. Below the waist an arc tail tapers down and clasps
 the spire cap. About 7.5 blocks tall perched (120 px), rendered at scale 1.
+Each claw's prong has a knuckle half way down (`*_hook_*`, 2026-12-16): the outer halves hook in as the prongs open.
 
 **Part tree** (w×h×d in pixels; pivots y down from the root at the tail tip, as vanilla does):
 

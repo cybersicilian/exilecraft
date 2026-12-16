@@ -57,6 +57,8 @@ with a banner pole taller than the knight.
   boss's look), rigged with `geo_rig.py`: many bones for the gown and four riders.
 - **Part tree:** `root` > `throne`; `body` > `gown` (three tiers) > `train`; `neck` > `head` > `crown`; `arm_l`
   (staff), `arm_r` (sword). Each rider: `horse` (body, neck, head, four legs, barding), `knight`, `pole` > `cloth`.
+- **Hands** (2026-12-16): long pale hands of four jointed fingers and a thumb (`glove.py`), the left shut on the staff
+  and the right on the sword in every clip (`boss_hands.py`). The staff used to hang from the left one by a bracket.
 - **Texture:** one 1024² sheet for her and one for the riders. Ramps: `dread_stone`, `pallor` (cold blue-white skin),
   `iron_crown`, `court_cloth` (four dyes: one per court, so each standard is known on sight), `black_horse`.
 - **Glow layer:** her eyes, the crown's points, the skull at the staff, each standard's cloth while it flies.

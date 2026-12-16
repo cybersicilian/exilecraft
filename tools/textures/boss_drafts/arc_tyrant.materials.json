@@ -566,5 +566,39 @@
   ],
   "cracks": "none",
   "same": "left_spark"
+ },
+ "left_hook_a": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "left_hook_b": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ]
+ },
+ "right_hook_a": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "same": "left_hook_a"
+ },
+ "right_hook_b": {
+  "material": "copper",
+  "finish": [
+   "verdigris",
+   "rivets",
+   "seams"
+  ],
+  "same": "left_hook_b"
  }
 }

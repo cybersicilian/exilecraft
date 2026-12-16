@@ -13,6 +13,9 @@ Kept as drawn: the throne's shape, the queen's body, crown, staff and skull, and
   gown, bodice and sleeves are court violet now and she stands out of her throne.
 - **Her sword**: the draft's was a stub seven pixels long turned flat. Now a long blade she rests point-down on the
   dais, a crossguard, a wrapped grip in her right hand and a pommel above it, as in the concept.
+- **Her hands**: the draft's were blocks with three strips for fingers, and her staff hung off the left one by an iron
+  bracket. Now each is a long pale hand of four jointed fingers and a thumb (``glove.py``), closed on the staff and on
+  the sword in every clip (``boss_hands.py``), and the bracket is gone (Ian, 2026-12-16).
 
 Writes ``dread_queen.geo.json``, ``dread_rider.geo.json`` and ``dread_queen.materials.json`` (both models paint from
 it), then ``dread_queen_clips.py``'s choreography.
@@ -27,6 +30,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 
 from geo_rig import bone, write  # noqa: E402
+from glove import Glove, fit  # noqa: E402
+
+HAND = Glove(thick=1.5, length=3.0, breadth=3.0, finger=0.5, gap=0.25, joints=(2.0, 2.0))
+BRACKET = [7.5, 24, -9]  # the corner of the draft's iron strut from her left hand to the staff
 
 
 def box(x0: float, y0: float, z0: float, x1: float, y1: float, z1: float) -> dict:
@@ -41,7 +48,7 @@ def sword() -> list[dict]:
     blade = [box(x - 1, 2, z - 0.5, x + 1, 20, z + 0.5), box(x - 0.5, 0, z - 0.5, x + 0.5, 2, z + 0.5),  # blade, point
              box(x - 0.25, 4, z - 0.75, x + 0.25, 19, z - 0.5)]                                        # its fuller
     hilt = [box(x - 3.5, 20, z - 1, x + 3.5, 21.5, z + 1),          # the crossguard
-            box(x - 0.75, 21.5, z - 0.75, x + 0.75, 28, z + 0.75),  # the grip, in her fist
+            box(x - 0.5, 21.5, z - 0.5, x + 0.5, 28, z + 0.5),      # the grip, in her fist
             box(x - 1.25, 28, z - 1.25, x + 1.25, 30, z + 1.25)]    # the pommel
     return [bone("sword", "hand_r", [x, 24, z], hilt), bone("sword_blade", "sword", [x, 24, z], blade)]
 
@@ -68,12 +75,18 @@ def build() -> tuple[dict, dict, dict]:
         materials = json.load(f)
     geo = queen["minecraft:geometry"][0]
     bones = [b for b in geo["bones"] if b["name"] not in ("sword", "sword_blade", "sword_fittings")] + sword()
+    staff = next(b for b in bones if b["name"] == "staff")
+    kept = [c for c in staff["cubes"] if [float(v) for v in c["origin"]] != [float(v) for v in BRACKET]]
+    assert len(kept) == len(staff["cubes"]) - 1, "the staff's bracket is not where the draft had it"
+    staff["cubes"] = kept
+    materials.update(MATERIALS)
+    for palm, side in (("hand_l", 1), ("hand_r", -1)):
+        fit(bones, materials, palm, side, HAND)
     names = [b["name"] for b in bones]
     assert len(names) == len(set(names)), "a bone twice"
     for b in bones:
         assert b.get("parent") in (None, *names), (b["name"], b.get("parent"))
     geo["bones"] = bones
-    materials.update(MATERIALS)
     return queen, rider, materials
 
 

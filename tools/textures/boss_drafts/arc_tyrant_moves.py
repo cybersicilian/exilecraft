@@ -52,7 +52,9 @@ def key(t: float, pose: dict, ease: str = "in_out") -> dict:
 def arm(side: str, lift: float = 0.0, out: float = 0.0, elbow: float = 0.0, spread: float = 0.0) -> dict:
     sign = 1 if side == "left" else -1
     return {f"{side}_arm": r(-lift, 0, -out * sign), f"{side}_forearm": r(-elbow),
-            f"{side}_prong_a": r(0, 0, spread * sign), f"{side}_prong_b": r(0, 0, -spread * sign)}
+            f"{side}_prong_a": r(0, 0, spread * sign), f"{side}_prong_b": r(0, 0, -spread * sign),
+            # The outer halves hook in as the prongs open, as a claw does before it shuts.
+            f"{side}_hook_a": r(0, 0, -0.9 * spread * sign), f"{side}_hook_b": r(0, 0, 0.9 * spread * sign)}
 
 
 def arms(**kw) -> dict:
