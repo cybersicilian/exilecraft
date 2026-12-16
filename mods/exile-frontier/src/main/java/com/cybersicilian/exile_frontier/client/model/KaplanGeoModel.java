@@ -18,9 +18,14 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  * <p>On his feet his clips key no legs: each foot stands where the server's stride has it ({@link KaplanEntity#feet()},
  * along the Span whichever way he faces). A leg is solved in two bones to its foot, splayed out to it sideways, and a
  * foot moving between bays is lifted. A straddle wider than his legs reach lowers his hips until they do. The legs reach
- * from wherever the clip has put his hips (a gathering dip, the lunge after a blow), so his feet stay on the deck.
+ * from wherever the clip has put his hips (a gathering dip, the lunge after a blow), so his feet stay on the deck. A
+ * lifted foot's toes hang, on top of what the clip does with them (idle and walk key every toe each frame).
  */
 public class KaplanGeoModel extends DefaultedEntityGeoModel<KaplanEntity> {
+    /** Toes a foot, and how far they hang from a foot lifted all the way (radians, at the ball and at the claw). */
+    private static final int TOES = 3;
+    private static final float TOE_HANG = 0.5F, TALON_HANG = 0.35F;
+
     public KaplanGeoModel() {
         super(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "kaplan"), false);
     }
@@ -58,7 +63,16 @@ public class KaplanGeoModel extends DefaultedEntityGeoModel<KaplanEntity> {
             set(name + "_thigh", leg.thigh(), -leg.roll());
             set(name + "_shin", leg.shin() - leg.thigh(), 0.0F);
             set(name + "_foot", -leg.shin(), leg.roll());
+            for (int toe = 0; toe < TOES; toe++) {
+                hang(name + "_toe_" + toe, TOE_HANG * leg.lift());
+                hang(name + "_talon_" + toe, TALON_HANG * leg.lift());
+            }
         }
+    }
+
+    /** Bends a toe's joint {@code by} radians down from where the clip has it (GeckoLib's x is the file's, turned back). */
+    private void hang(String name, float by) {
+        if (by > 0.0F) getBone(name).ifPresent(b -> b.setRotX(b.getRotX() - by));
     }
 
     private void set(String name, float pitch, float roll) {

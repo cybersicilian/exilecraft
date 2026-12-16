@@ -32,9 +32,9 @@ public final class KaplanLegs {
     /**
      * One leg (0 the model's left, 1 its right): its bones' pitches and its splay as GeckoLib takes them (thigh pitch
      * {@code thigh} and roll {@code -roll}, shin pitch {@code shin - thigh}, foot pitch {@code -shin} and roll
-     * {@code roll}), and where its hip, knee and ankle stand.
+     * {@code roll}), where its hip, knee and ankle stand, and how far its foot is lifted between bays (0 to 1).
      */
-    public record Leg(float thigh, float shin, float roll, Vec3 hip, Vec3 knee, Vec3 ankle) {
+    public record Leg(float thigh, float shin, float roll, Vec3 hip, Vec3 knee, Vec3 ankle, float lift) {
     }
 
     /** Both legs, and how far his root is lowered so they reach (rig pixels). */
@@ -102,7 +102,7 @@ public final class KaplanLegs {
             int f = leg == 0 ? leftFoot : 1 - leftFoot;
             float side = left[f] - hipX(leg);
             float down = hipY - ANKLE - lift[f] * LIFT;
-            legs[leg] = reach(new Vec3(hipX(leg), hipY, 0.0), ahead[f], side, down);
+            legs[leg] = reach(new Vec3(hipX(leg), hipY, 0.0), ahead[f], side, down, lift[f]);
         }
         return new Solve(lower, legs[0], legs[1]);
     }
@@ -115,7 +115,7 @@ public final class KaplanLegs {
      * One leg from {@code hip} to a foot {@code ahead} pixels ahead of it, {@code side} to its left and {@code down}
      * below, splayed toward the foot: the knee bends forward, the foot is set level.
      */
-    private static Leg reach(Vec3 hip, float ahead, float side, float down) {
+    private static Leg reach(Vec3 hip, float ahead, float side, float down, float lift) {
         float roll = (float) Math.atan2(side, down);
         float length = Mth.sqrt(down * down + side * side);
         float rise = -length;
@@ -131,7 +131,7 @@ public final class KaplanLegs {
         Vec3 knee = hip.add(ux * ky, uy * ky, kx);
         Vec3 ankle = hip.add(ux * ay, uy * ay, ax);
         // The file's pitch of a bone hanging at angle a above level is -(a + 90 degrees); GeckoLib's is its negative.
-        return new Leg(a1 + Mth.HALF_PI, a2 + Mth.HALF_PI, roll, hip, knee, ankle);
+        return new Leg(a1 + Mth.HALF_PI, a2 + Mth.HALF_PI, roll, hip, knee, ankle, lift);
     }
 
     /**

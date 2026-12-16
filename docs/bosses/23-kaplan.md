@@ -176,13 +176,13 @@ layered boxes on the bone names, joints and rest turns the game code and the cli
 | Bone | Box (rig px) | Pivot | Notes |
 | --- | --- | --- | --- |
 | root / hips | 100 x 17 x 50, belt 108 x 14 | 0, 136, 0 | Riveted leather belt, a gilded buckle; a tunic skirt of 14 ragged panels and hem rags (a spring) |
-| thigh L/R, shin L/R, foot L/R | 50 x 60 x 46, 46 x 59 x 46, 48 x 13 x 52 | hips ±38 | Iron bands at the knee and shin, leather wraps at the ankle. Bare charred feet, three toes each with a talon tapering in four steps to the floor |
+| thigh L/R, shin L/R, foot L/R | 50 x 60 x 46, 46 x 59 x 46, 48 x 13 x 52 | hips ±38 | Iron bands at the knee and shin, leather wraps at the ankle. Bare charred feet on an arched instep, each toe jointed at its root and at its talon (`kaplan_limbs.py`, 2026-12-16): they bear down when he strikes, push off as he walks, hang from a lifted foot and tuck under the foot he kneels on |
 | torso | 104 x 33 x 52 under 120 x 41 x 72 | 0, 150, 0 | Stooped 15° forward. A sling strap from his left shoulder to his right hip, a grey rag mantle and cowl over it |
 | clamp_base, clamp_mid, clamp_cap | the back of a ball 212 across, 152 high, 72 deep, in 12 stepped slabs | torso pivot, set level, its face at z 14 | Packed earth over the burning stack, turf on its ledges, glowing seams, soot clods; each slab's right half wears the left's skin. **Phase 3 sheds the cap and middle** (the fire shows), **phase 4 the base** |
 | hoop_0 to hoop_2 | 8 high, 4 proud, round every face of a slab, rivets every 14 | their layer | Iron bands, each a breakable part, going with their layer |
 | vent ×3 | 14 x 18 x 14 | clamp_cap | Smoke and cinders come from here, the smoke his phase's colour |
 | fire (shown from phase 3) | 84 x 40 x 54, three tongues, six billets | clamp | Open flame: the glow layer's main part, and phase 4's weak spot |
-| upper arm L/R, forearm L/R, hand L/R | 40 x 50 x 40, 44 x 52 x 44, 46 x 24 x 40 | shoulders ±80, 222 | Pauldrons and rag capes (springs), leather wrist wraps. Bare charred hands, four fingers and a thumb, each with a claw tapering in four steps and hooking back to the palm; the right fist curled on the haft |
+| upper arm L/R, forearm L/R, hand L/R | 40 x 50 x 40, 44 x 52 x 44, 46 x 24 x 40 | shoulders ±80, 222 | Pauldrons and rag capes (springs), leather wrist wraps. Bare charred hands, four fingers of two joints and a claw that flexes, and a two-joint thumb (`kaplan_limbs.py`): they wrap the haft when shut on it, and splay, claw or clench when free |
 | hood | 64 x 60 x 60 with brim and peak | 0, 204, -16 | Sunk between his shoulders; the cowl's rags round it, the fire cage on its chain at the brim's left corner |
 | mask | 44 x 34 x 2 | hood | Two ember eye slits and a three-bar vent; breakable, showing his face; a ragged veil hangs under it |
 | face (hidden until the mask breaks) | 44 x 34 x 2 | hood | Ash, with ember eyes |

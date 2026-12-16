@@ -17,8 +17,8 @@ grey rags of his hood, cowl and capes hanging in tatters over it, a red-brown le
 with a gilded buckle and leather cuffs; iron bands at the knees and shins; a clay mask with ember eye slits and a
 three-bar breath vent, set back in the hood's brim, a ragged veil hanging from it to his chest and a fire cage swinging
 on a chain beside it; on his back the charcoal clamp (``kaplan_clamp.py``), a beehive dome of packed earth wider than
-his arms, rising over his hood; charred hands with four clawed fingers and a clawed thumb, bare feet with three clawed
-toes; and a bearded felling axe, its haft as long as he is tall, its edge hot.
+his arms, rising over his hood; charred hands with four clawed fingers of three joints and a clawed thumb, bare feet
+with three clawed toes that bend (``kaplan_limbs.py``); and a bearded felling axe, its haft as long as he is tall, its edge hot.
 
 Bones the fight shows or hides (``KaplanGeoModel``): ``fire`` (the burning stack, shown as the earth sheds from
 phase 3) is hidden at rest, as is ``face`` (under the mask, when it breaks). Crack zones (``bosses.CRACKS``) are the
@@ -40,6 +40,7 @@ sys.path.insert(0, HERE)
 from geo_build import cube  # noqa: E402
 from geo_rig import bone  # noqa: E402
 import kaplan_clamp  # noqa: E402
+import kaplan_limbs  # noqa: E402
 from geo_grip import Rig  # noqa: E402
 from kaplan_clips import AXE_X, LOW, clips  # noqa: E402
 from kaplan_moves import CLAMP_CLIPS, HAND_CLIPS, effects as move_effects  # noqa: E402
@@ -52,11 +53,12 @@ DRAFT = "kaplan_chatgpt"  # ChatGPT's body (kaplan_chatgpt_build.py, briefed by 
 def drafted() -> tuple[list[dict], dict]:
     """ChatGPT's draft of his body from the concept sheet (``kaplan_chatgpt_build.py`` writes it; its checks hold the
     bone names, joints and rest turns the game code and the clips key, the exact left/right mirrors and the clearances
-    for the axe and the clamp): 335 cubes in layered cloth, rags, leather wraps, iron bands, clawed hands and feet."""
+    for the axe and the clamp): layered cloth, rags, leather wraps and iron bands, with his hands, shins and feet drawn
+    over by ``kaplan_limbs``, jointed at every knuckle and toe."""
     with open(os.path.join(HERE, f"{DRAFT}.geo.json")) as f:
         bones = json.load(f)["minecraft:geometry"][0]["bones"]
     with open(os.path.join(HERE, f"{DRAFT}.materials.json")) as f:
-        return bones, json.load(f)
+        return kaplan_limbs.limbs(bones, json.load(f))
 
 
 def axe() -> list[dict]:
@@ -186,7 +188,7 @@ def main() -> None:
              f"{MODEL}.choreo.json": choreo(), f"{MODEL}.effects.json": effects()}
     for name, data in files.items():
         with open(os.path.join(HERE, name), "w") as f:
-            f.write(json.dumps(data, indent=1) + "\n")
+            f.write(json.dumps(data, indent=None if name.endswith("choreo.json") else 1) + "\n")  # 37 clips a frame a key
         print("wrote", name)
 
 

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import math
 import numpy as np
 
 from anim import EASE, curve, euler_near, keyed
@@ -248,6 +249,62 @@ def sample(clip: dict, bones: list[str], t: float) -> Pose:
     return out
 
 
+SNAP = 45.0  # degrees an arm's bone may turn in one frame before its hold is solved again as a whole (``steadied``)
+LINE = 40.0  # what a fist's tube a radian off the haft costs, in pixels of miss
+
+
+def turned(a: np.ndarray, b: np.ndarray) -> float:
+    """The angle between two bones' turns in the world, degrees."""
+    return math.degrees(math.acos(min(1.0, max(-1.0, (float(np.trace(a[:3, :3].T @ b[:3, :3])) - 1.0) / 2.0))))
+
+
+def snap(rig: Rig, frames: list[tuple[float, Pose]], joints: list[Joint]) -> float:
+    """The most any of ``joints``' bones turns between two frames, degrees."""
+    posed = [[rig.matrix(p, j.bone) for j in joints] for _, p in frames]
+    return max((turned(a, b) for x, y in zip(posed, posed[1:]) for a, b in zip(x, y)), default=0.0)
+
+
+def steadied(rig: Rig, joints: list[Joint], grip: Grip, asks: list[tuple[Pose, np.ndarray, np.ndarray, float]]
+             ) -> list[tuple[Pose, float]]:
+    """One hand's hold over a whole clip (2026-12-16). Solved frame after frame, an arm carried into a corner can only
+    leave it by flipping over at once. Here every frame keeps each way of holding found from its neighbours on both
+    sides and from afresh, and the run through them that misses least and turns least is the one taken. ``asks`` is
+    (the pose with the arm as keyed, where the haft is, its line, how much of the hold counts) a frame."""
+    owns = [angles(pose, joints) for pose, *_ in asks]
+    ways: list[list[np.ndarray]] = [[] for _ in asks]
+
+    def tries(i: int, seeds: list[np.ndarray]) -> None:
+        pose, target, line, w = asks[i]
+        for seed in seeds if w > 0 else []:
+            q = angles(reach(rig, pose, joints, grip, target, line, owns[i], seed)[0], joints)
+            if all(np.abs(q - other).max() > 8.0 for other in ways[i]):
+                ways[i].append(q)
+
+    for i in range(len(asks)):
+        tries(i, [owns[i], np.zeros_like(owns[i])] + (ways[i - 1] if i else []))
+    for i in range(len(asks) - 2, -1, -1):
+        tries(i, list(ways[i + 1]))
+    runs: list[list[tuple[float, int, Pose, float, list[np.ndarray]]]] = []
+    for (pose, target, line, w), own, found in zip(asks, owns, ways):
+        here = []
+        for q in found or [own]:
+            put = with_angles(pose, joints, own + (q - own) * w)
+            at, along, _ = fist(rig, put, grip)
+            miss = float(np.linalg.norm(at - target)) * (w >= 1.0)
+            cost = miss ** 2 + (LINE * float(np.linalg.norm(along - line)) * (w >= 1.0)) ** 2
+            bones = [rig.matrix(put, j.bone) for j in joints]
+            back = min(((r[0] + sum((turned(a, b) / 8.0) ** 2 for a, b in zip(r[4], bones)), k)
+                        for k, r in enumerate(runs[-1])), default=(0.0, -1)) if runs else (0.0, -1)
+            here.append((cost + back[0], back[1], put, miss, bones))
+        runs.append(here)
+    k = min(range(len(runs[-1])), key=lambda n: runs[-1][n][0])
+    out = []
+    for here in reversed(runs):
+        out.append((here[k][2], here[k][3]))
+        k = here[k][1]
+    return out[::-1]
+
+
 def held(clip: dict, rig: Rig, props: dict[str, Prop], grips: dict[str, Grip], arms: dict[str, list[Joint]],
          fps: int = 20) -> dict:
     """``clip`` with its ``"hold"`` worked out frame by frame, as dense keys (linear between, one a frame).
@@ -268,6 +325,7 @@ def held(clip: dict, rig: Rig, props: dict[str, Prop], grips: dict[str, Grip], a
     frames: list[tuple[float, Pose]] = []
     worst = 0.0
     misses: list[tuple[float, str, float]] = []
+    asks: dict[str, list[tuple[Pose, np.ndarray, np.ndarray, float]]] = {}
     for i in range(n + 1):
         t = min(length, i / fps)
         pose = sample(clip, bones, t)
@@ -284,6 +342,7 @@ def held(clip: dict, rig: Rig, props: dict[str, Prop], grips: dict[str, Grip], a
             if hand == lead:
                 continue
             s, w = track(keys, t)
+            asks.setdefault(hand, []).append((pose, *haft(rig, pose, prop, s), w))
             if w <= 0.0:
                 seeds.pop(hand, None)
                 continue
@@ -302,6 +361,17 @@ def held(clip: dict, rig: Rig, props: dict[str, Prop], grips: dict[str, Grip], a
             worst = max(worst, miss * w)
             pose = with_angles(pose, joints, own + (q - own) * w)
         frames.append((t, pose))
+    for hand, asked in asks.items():
+        if (was := snap(rig, frames, arms[hand])) <= SNAP:
+            continue
+        better = steadied(rig, arms[hand], grips[hand], asked)
+        tried = [(t, {**pose, **{j.bone: new[j.bone] for j in arms[hand]}})
+                 for (t, pose), (new, _) in zip(frames, better)]
+        if snap(rig, tried, arms[hand]) < was - 5.0:
+            frames = tried
+            misses = [m for m in misses if m[1] != hand] + [
+                (round(t, 2), hand, round(miss, 1)) for (t, _), (_, miss) in zip(frames, better)]
+            worst = max((m[2] for m in misses), default=0.0)
     out = {k: v for k, v in clip.items() if k not in ("keys", "hold")}
     out["keys"] = [{"t": round(t, 4), "ease": "linear", "pose": pose} for t, pose in frames]
     out["_grip_miss"] = round(worst, 2)
