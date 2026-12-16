@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** #931: a player's Apotheosis world tier changes as their act changes, by the ledger's bands. */
+/** #931: a player's Apotheosis world tier changes as their act changes, by the ledger's bands, held to the place's act. */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
 public final class WorldTiersGameTest {
@@ -22,11 +22,14 @@ public final class WorldTiersGameTest {
         ServerPlayer p = MockPlayers.join(helper, "world_tier");
         try {
             helper.assertTrue(WorldTier.getTier(p) == WorldTier.HAVEN, "a new player is in Haven, is " + WorldTier.getTier(p));
+            // The test world may stand in a ring: the tier is the act's band held down to the place's act (Q2, 2026-12-16).
+            int place = WorldTiers.placeAct(p).orElse(Integer.MAX_VALUE);
             int[] acts = {2, 4, 6, 9};
-            WorldTier[] tiers = {WorldTier.FRONTIER, WorldTier.ASCENT, WorldTier.SUMMIT, WorldTier.PINNACLE};
-            for (int i = 0; i < acts.length; i++) {
-                ActCard.reached(p, acts[i]);
-                helper.assertTrue(WorldTier.getTier(p) == tiers[i], "act " + acts[i] + " should be " + tiers[i] + ", is " + WorldTier.getTier(p));
+            for (int act : acts) {
+                ActCard.reached(p, act);
+                WorldTier want = WorldTiers.forAct(Math.min(act, place));
+                helper.assertTrue(WorldTier.getTier(p) == want, "act " + act + " here (place act " + place + ") should be " + want
+                        + ", is " + WorldTier.getTier(p));
             }
             helper.assertTrue(WorldTiers.forAct(1) == WorldTier.HAVEN && WorldTiers.forAct(3) == WorldTier.FRONTIER
                     && WorldTiers.forAct(5) == WorldTier.ASCENT && WorldTiers.forAct(8) == WorldTier.SUMMIT

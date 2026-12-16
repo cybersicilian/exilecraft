@@ -33,7 +33,8 @@ vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (598 rows). Audite
 | 9-11 | Mythic rarity (Pinnacle band); new materials by hook. |
 
 Apotheosis bands: Haven acts 0-1, Frontier 2-3, Ascent 4-5, Summit 6-8, Pinnacle 9-11 (world tier, set by act through a
-hook). Rarity materials: scrap metal 0, timeworn fabric 2, luminous shard 4, arcane sands 6, godforged pearl 9.
+hook, held down to the first act of the ring the player stands in: the lower of the two, Ian's Q2, 2026-12-16;
+`WorldTiers`, checked every five seconds). Rarity materials: scrap metal 0, timeworn fabric 2, luminous shard 4, arcane sands 6, godforged pearl 9.
 
 ## What the data pack, configs and Core data change
 
