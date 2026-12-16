@@ -101,8 +101,10 @@ wire and the item vault became required. The resonance cell's node moved from Ac
 - **Fight 3's amethyst broadhead** and **Magic 1-2's Starglass and Shardglass foci** (ladder ○/◐) are owed code or
   art; they get nodes once they exist.
 - **Act 2's Dissonance** biome and its heart hollows are unbuilt (#3003). The Discord Heart is registered (#3004), so
-  the required `discord_hearts` node (hold three hearts: the third broken calls her) stands before `matriarch`; until
-  the hollows grow hearts it can't be earned in survival, as `matriarch` couldn't be without her egg.
+  the required `discord_hearts` node (hold one heart; the third broken in the world still calls her) stands before
+  `matriarch`; until the hollows grow hearts it can't be earned in survival, as `matriarch` couldn't be without her
+  egg. It asked for three until 2026-12-16: hearts are finite, so a party's later players could run short (one each
+  now, the smaller change than letting her kill count, which would need a node of its own).
 - Everything here is compile-checked only; #1372 confirms the new criteria fire at #1251's boot.
 - **Mineshafts and LTAB ruins** need no new node (2026-12-08): Act 1's required `delve` keys on
   `#bettermineshafts:better_mineshafts` and Landfall's hidden `ruins` on the fifteen `create_ltab` ruins, every id

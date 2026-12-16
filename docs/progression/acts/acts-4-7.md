@@ -16,6 +16,15 @@ Sources: `tools/advancements/tabs/{foundry_keeper,slag_regent,warden,wither}.jso
 Every required node but the Gearwork Heart is live today: its item, block, mob or place is in the jars and has a live
 ledger row at or before the tab's act (`check_ids.py`: 0 problems, 0 act warnings).
 
+**Parties (2026-12-16).** Every boss key a later step asks each player to hold drops once per fighter
+(`exile_frontier:fighters` rolls): the Gearwork Heart, the Tuned Core, the Splinter Core, the Regent's Ember, the
+Orrery Gimbal, the Keeper's cast keys and the Heart of the Deep. `warden_falls` asks for the Heart of the Deep as well
+as the kill, so a shrieker's Warden (no Heart) doesn't close Act 6. The Twilight Forest's gate markers
+(`twilightforest:exile/keeper_slain`, `warden_slain`, `wither_slain`, written by
+`tools/progression/generators/twilight/gen_data.py`) read the boss nodes, whose `exile_core:slain` credits everyone
+near the kill, not vanilla's killer-only `player_killed_entity`. The Warden and the Wither keep vanilla's 500 and 300
+health; `yardstick.md` now lists them, far under Act 6 and 7's windows, until the call on late-boss length.
+
 ## Which tab a step sits in
 
 An act tab runs from the last boss's drop to its own boss, so a node sits in the tab where the step can first be
