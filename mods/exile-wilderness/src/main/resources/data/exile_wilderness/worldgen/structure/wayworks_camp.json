@@ -1,5 +1,5 @@
 {
-  "_comment": "A travellers' camp: a fire, tents with bedrolls, stores. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
+  "_comment": "A travellers' camp: a fire ring with log seats, and tents, a yurt, a pavilion, lean-tos or stores facing it. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
   "type": "exile_wilderness:wayworks_site",
   "kinds": [
     "camp"

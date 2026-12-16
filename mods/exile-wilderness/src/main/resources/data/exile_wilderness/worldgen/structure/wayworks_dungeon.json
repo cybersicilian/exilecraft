@@ -1,5 +1,5 @@
 {
-  "_comment": "A maze of vaulted cells under the ground, a ladder shaft up to a ruined cap, a hoard in the far cell. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
+  "_comment": "Furnished rooms of several uses under the ground joined by arched passages, a winding stair up to a ruined cap, the hoard in the farthest room. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
   "type": "exile_wilderness:wayworks_site",
   "kinds": [
     "dungeon"

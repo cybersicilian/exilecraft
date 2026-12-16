@@ -1,5 +1,5 @@
 {
-  "_comment": "A small walled keep with corner towers. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
+  "_comment": "A walled keep: corner towers, a furnished donjon, working buildings along the walls, a well. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
   "type": "exile_wilderness:wayworks_site",
   "kinds": [
     "keep"

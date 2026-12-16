@@ -1,5 +1,5 @@
 {
-  "_comment": "A watchtower in one of Wayworks' fortification styles. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
+  "_comment": "A roofed or battlemented tower with a stair turret and a furnished room on every storey, in one of Wayworks' 24 styles. Built by Wayworks (sites.py) for each start from its seed on the host, or taken from the compiled library (#3488).",
   "type": "exile_wilderness:wayworks_site",
   "kinds": [
     "tower"
