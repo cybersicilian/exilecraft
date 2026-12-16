@@ -26,7 +26,7 @@ public final class MarketBuyer implements ShopValues.Buyer {
     public Optional<ShopValues.Quote> quote(ServerPlayer player, ItemStack stack) {
         return EconomyData.commodityFor(stack).map(c -> {
             TownTake t = townTake(player, c, stack);
-            return new ShopValues.Quote(t.copper + (stack.getCount() - t.units) * travellerPrice(c), true);
+            return new ShopValues.Quote(t.copper + (stack.getCount() - t.units) * travellerPrice(player, c), true);
         });
     }
 
@@ -46,7 +46,7 @@ public final class MarketBuyer implements ShopValues.Buyer {
             paid += t.coins();
             SettlementData.get(player.getServer()).setDirty();
         }
-        paid += stack.getCount() * travellerPrice(c);
+        paid += stack.getCount() * travellerPrice(player, c);
         stack.setCount(0);
         return paid;
     }
@@ -60,10 +60,10 @@ public final class MarketBuyer implements ShopValues.Buyer {
         Market market = town.get().settlement.market;
         double target = town.get().settlement.target(c);
         double stock = market.stock(c.id());
-        long treasury = market.treasury(), paid = 0, floor = travellerPrice(c);
+        long treasury = market.treasury(), paid = 0, floor = travellerPrice(player, c);
         int n = 0;
         for (; n < units; n++, stock++) {
-            long unit = PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), Market.priceLevel());
+            long unit = PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), market.level());
             if (unit < floor || unit > treasury) break;
             treasury -= unit;
             paid += unit;
@@ -71,9 +71,9 @@ public final class MarketBuyer implements ShopValues.Buyer {
         return new TownTake(n, paid);
     }
 
-    /** The traveller's cut, at the server's price level like every town price. */
-    static long travellerPrice(Commodity c) {
-        return Math.max(1, Math.round(c.baseValue() * TRAVELLER_CUT * Market.priceLevel()));
+    /** The traveller's cut, at the server's price level times the ring the player stands in, like every town price. */
+    static long travellerPrice(ServerPlayer player, Commodity c) {
+        return Math.max(1, Math.round(c.baseValue() * TRAVELLER_CUT * RingPrices.levelAt(player.serverLevel(), player.blockPosition())));
     }
 
     /** The town the player is standing in, when it is big enough to want this commodity. */

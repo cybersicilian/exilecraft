@@ -63,6 +63,9 @@ public final class DailyTick {
         SettlementData data = SettlementData.get(server);
         for (SettlementData.Town town : data.towns()) {
             level(server, town.dimension).ifPresent(l -> {
+                // the town's prices follow its ring (Q6, 2026-12-16); not saved, so it is set again each second
+                town.settlement.market.setRingFactor(com.cybersicilian.exile_commons.economy.RingPrices.factor(
+                        com.cybersicilian.exile_core.api.ExileServices.ring(l, town.center)));
                 spawnPending(l, data, town);
                 if (server.getTickCount() % TownRooms.EVERY_TICKS == 0) {
                     TownRooms.refresh(l, town);

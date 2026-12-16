@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
-import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.RingPrices;
 import com.cybersicilian.exile_commons.economy.ShopLots;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.room.RoomTypeRules;
@@ -117,7 +117,7 @@ final class Lettings {
         if (tavern < 0 && !bunk) return Optional.empty();
         long base = Math.round((bunk ? BUNK_FEE : Math.max(LEAST, PER_POINT * tavern))
                 * (1 - ExileSkills.bonus(player, "freeloading.inn_tavern_prices")));
-        long fee = ShopLots.warePrice(base, Market.priceLevel(), Mood.priceFactor(person.needs.mood()));
+        long fee = ShopLots.warePrice(base, RingPrices.levelAt(level, player.blockPosition()), Mood.priceFactor(person.needs.mood()));
         boolean renewal = mine.isPresent();
         return (renewal ? mine : free).map(b -> new Offer(b, fee, renewal, bunk));
     }

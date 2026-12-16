@@ -2,7 +2,6 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile.rules.work.DayHire;
 import com.cybersicilian.exile.rules.work.Wages;
-import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Employment;
@@ -254,7 +253,7 @@ public final class Payroll {
         return booked(player.serverLevel(), hand).filter(b -> hireable(b, hand)).map(b -> {
             boolean guard = hand.isGuard();
             long wage = DayHire.wage(b.town.settlement.wage(b.person, DailyTick.professions, DailyTick.goods),
-                    Market.priceLevel(), guard);
+                    b.town.settlement.market.level(), guard);
             boolean member = b.town.member(player);
             return new DayWage(wage, DayHire.playerShare(wage, member), guard);
         });

@@ -8,7 +8,6 @@ import com.cybersicilian.exile_commons.commission.CommissionData;
 import com.cybersicilian.exile_commons.commission.Commissions;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
-import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
@@ -385,7 +384,7 @@ public final class TownShop {
      */
     private static void buyWare(Stall stall, SettlementData.Town town, ProfessionWares.Wanted w, boolean exact) {
         int left = w.perDay() - town.waresSold.getOrDefault(w.key(), 0);
-        long copper = ShopLots.warePrice(w.copper(), Market.priceLevel(), 1.0);
+        long copper = ShopLots.warePrice(w.copper(), town.settlement.market.level(), 1.0);
         if (left <= 0 || copper > town.settlement.market.treasury()) return;
         ShopLots.Coin pay = ShopLots.payout(copper, exact);
         MerchantOffer o = new MerchantOffer(new ItemCost(w.goods().getItem(), w.goods().getCount()), Optional.empty(),
@@ -419,7 +418,7 @@ public final class TownShop {
                                  double price, boolean exact) {
         int left = perDay - town.waresSold.getOrDefault(key, 0);
         if (goods.isEmpty() || left <= 0) return;
-        long copper = ShopLots.warePrice(base, Market.priceLevel(), price);
+        long copper = ShopLots.warePrice(base, town.settlement.market.level(), price);
         List<ShopLots.Coin> coins = ShopLots.cost(copper, exact);
         Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
         MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second, goods, 0, left, 0, 0F);

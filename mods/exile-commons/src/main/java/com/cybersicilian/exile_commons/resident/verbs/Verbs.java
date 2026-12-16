@@ -56,9 +56,9 @@ public final class Verbs {
                 new Verb.Context(player, player.serverLevel(), town, person, entity, definition, spec))));
     }
 
-    /** A price in copper after the market's price level and the speaker's mood, at least 1. */
+    /** A price in copper after the town's price level (its ring's, Q6) and the speaker's mood, at least 1. */
     public static long price(Verb.Context c, long copper) {
-        return ShopLots.warePrice(copper, Market.priceLevel(), Mood.priceFactor(c.person().needs.mood()));
+        return ShopLots.warePrice(copper, c.town().settlement.market.level(), Mood.priceFactor(c.person().needs.mood()));
     }
 
     /** Pays the player from the town treasury; false when it can't cover it. The coins move, none are made. */

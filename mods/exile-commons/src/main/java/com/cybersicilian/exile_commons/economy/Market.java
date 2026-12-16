@@ -13,6 +13,8 @@ public final class Market implements Treasury {
     private static volatile double priceLevel = 1.0;
     private final Map<String, Double> stock = new HashMap<>();
     private long treasury;
+    /** The town's ring factor ({@link RingPrices}); not saved, the daily tick sets it from the town's place each second. */
+    private double ringFactor = 1.0;
 
     public static double priceLevel() {
         return priceLevel;
@@ -20,6 +22,19 @@ public final class Market implements Treasury {
 
     public static void setPriceLevel(double level) {
         priceLevel = level > 0 && Double.isFinite(level) ? level : 1.0;
+    }
+
+    /** This town's price level: the server's, times its ring's factor ({@link RingPrices}, Q6 2026-12-16). */
+    public double level() {
+        return priceLevel * ringFactor;
+    }
+
+    public double ringFactor() {
+        return ringFactor;
+    }
+
+    public void setRingFactor(double factor) {
+        ringFactor = factor > 0 && Double.isFinite(factor) ? factor : 1.0;
     }
 
     public Market(long treasury) {
@@ -55,9 +70,9 @@ public final class Market implements Treasury {
         return (c.dailyUse() * population + extraDailyUse) * PriceRule.TARGET_DAYS;
     }
 
-    /** Current unit price before mood and relationship: stock moves it, the server's price level scales it. */
+    /** Current unit price before mood and relationship: stock moves it, the town's price level ({@link #level}) scales it. */
     public long price(Commodity c, double target) {
-        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock(c.id()), target), priceLevel);
+        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock(c.id()), target), level());
     }
 
     /**

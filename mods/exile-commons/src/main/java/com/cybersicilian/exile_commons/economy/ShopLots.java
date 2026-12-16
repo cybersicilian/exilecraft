@@ -73,10 +73,10 @@ public final class ShopLots {
                                       double reserve, boolean exact) {
         double stock = market.stock(c.id());
         double spare = Math.max(0, stock - Math.max(0, reserve));
-        int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(spare));
+        int units = Math.min(units(unit(market, c, stock, target), maxStack), (int) Math.floor(spare));
         if (units < 1) return Optional.empty();
         long total = 0;
-        for (int i = 0; i < units; i++) total += unit(c, stock - i, target);
+        for (int i = 0; i < units; i++) total += unit(market, c, stock - i, target);
         long copper = value(cost(Market.charged(total * markup, exact), exact));
         int uses = (int) Math.min(MAX_LOTS, Math.floor(spare / units));
         return Optional.of(new Lot(Side.SELLS, c.id(), units, copper, uses));
@@ -91,10 +91,10 @@ public final class ShopLots {
     public static Optional<Lot> buys(Market market, Commodity c, double target, int maxStack, boolean exact) {
         double stock = market.stock(c.id());
         double wanted = WANT * target - stock;
-        int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(wanted));
+        int units = Math.min(units(unit(market, c, stock, target), maxStack), (int) Math.floor(wanted));
         if (units < 1) return Optional.empty();
         long total = 0;
-        for (int i = 0; i < units; i++) total += unit(c, stock + i, target);
+        for (int i = 0; i < units; i++) total += unit(market, c, stock + i, target);
         long copper = payout(total, exact).value();
         long uses = Math.min(MAX_LOTS, Math.min((long) Math.floor(wanted / units), market.treasury() / copper));
         return uses < 1 ? Optional.empty() : Optional.of(new Lot(Side.BUYS, c.id(), units, copper, (int) uses));
@@ -181,9 +181,9 @@ public final class ShopLots {
         return v;
     }
 
-    /** A unit's price at a stock level, at the server's price level, as {@link Market#price} has it. */
-    static long unit(Commodity c, double stock, double target) {
-        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), Market.priceLevel());
+    /** A unit's price at a stock level, at the town's price level, as {@link Market#price} has it. */
+    static long unit(Market market, Commodity c, double stock, double target) {
+        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), market.level());
     }
 
     /**

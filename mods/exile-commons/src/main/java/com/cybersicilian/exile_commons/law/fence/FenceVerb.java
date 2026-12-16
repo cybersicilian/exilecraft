@@ -86,7 +86,7 @@ final class FenceVerb implements Verb {
     }
 
     private static long fee(Context c, ItemStack held) {
-        return ShopLots.warePrice(FenceRules.washFee(FenceSale.honest(c.player(), held)), Market.priceLevel(),
+        return ShopLots.warePrice(FenceRules.washFee(FenceSale.honest(c.player(), held)), c.town().settlement.market.level(),
                 Mood.priceFactor(c.person().needs.mood()));
     }
 
