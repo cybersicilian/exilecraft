@@ -502,8 +502,8 @@ Exile Core's per-limb health and Adrenaline.
 - The Dissonant twin waves become the Overpour; the Hollow pillar eruption becomes the rule in every mode, and Hollow
   gets the damper counter.
 - The leash is 22 blocks from the court centre, not 32 from the summon spot.
-- Health is 2400 as the solo base (7800 for four, 15000 for eight; raised from 1400 on 2026-12-06 to sit in the
-  yardstick's Act 5 window, [yardstick.md](../progression/balance/yardstick.md)) until a playtest; attack damage moves to
+- Health is 5400 as the solo base (17550 for four, 33750 for eight; 1400, then 2400 on 2026-12-06, then 5400 on
+  2026-12-16 by Ian's Q1 so it sits inside the yardstick's Act 5 window, [yardstick.md](../progression/balance/yardstick.md)) until a playtest; attack damage moves to
   `BossDamage.share`.
 
 **One and eight players.** Health ×(1 + 0.75 × (players − 1)). Solo: a damper takes 60 crank-ticks, Stoke comes

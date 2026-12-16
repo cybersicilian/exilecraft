@@ -72,13 +72,13 @@ the boss's trial, not a verdict: weak spots, part breaks and modifiers raise rea
 | SplinterMatriarch | 2 | 1500 | 1499-2998 | 1.00 | ok | 1499-2998 |
 | MossbackEngine | 3 | 2300 | 2263-4525 | 1.02 | ok | 2263-4525 |
 | FoundryKeeper | 4 | 3450 | 3415-6830 | 1.01 | ok | 3415-6830 |
-| SlagRegent | 5 | 2400 | 5154-10308 | 0.47 | low | 5154-10308 |
-| GaleOrrery | 5 | 2100 | 5154-10308 | 0.41 | low | 5154-10308 |
+| SlagRegent | 5 | 5400 | 5154-10308 | 1.05 | ok | 5154-10308 |
+| GaleOrrery | 5 | 5200 | 5154-10308 | 1.01 | ok | 5154-10308 |
 | Selenarch | 9 | 4500 | 26746-53492 | 0.17 | low | 26746-53492 |
 | VohrYmTerat | 9 | 4100 | 26746-53492 | 0.15 | low | 26746-53492 |
 | Kaplan | 10 | 4850 | 40368-80735 | 0.12 | low | 40368-80735 |
-| WardenFight | 6 | 500 | 7779-15558 | 0.06 | low | 7779-15558 |
-| WitherTithe | 7 | 300 | 11741-23482 | 0.03 | low | 11741-23482 |
+| WardenFight | 6 | 8000 | 7779-15558 | 1.03 | ok | 7779-15558 |
+| WitherTithe | 7 | 12000 | 11741-23482 | 1.02 | ok | 11741-23482 |
 
 Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21.
 

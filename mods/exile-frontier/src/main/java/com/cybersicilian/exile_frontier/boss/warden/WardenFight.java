@@ -72,9 +72,10 @@ public final class WardenFight extends LayerFight {
     static final double ARENA = 22.0, PRESENT = 30.0, BUD_REACH = 5.0;
     static final int HEIGHT = 18, FLOOD = 14, BELL_AGAIN = 1200, PLACED_FOR = 200;
     static final float SCALE = 1.25F;
-    /** The fight's max health, read by tools/progression/yardstick.py. Vanilla's 500, not yet set on the mob: the
-     *  raise waits on Ian's call on late-boss length (audit 2026-12-16). */
-    static final double MAX_HEALTH = 500.0;
+    /** The bell's Warden's solo max health, set on it at {@link #summon} and read by tools/progression/yardstick.py:
+     *  inside Act 6's boss window (7779-15558; Ian's Q1, 2026-12-16; vanilla's 500 before). Party scaling (the
+     *  party_scaled tag) multiplies it. A Warden a shrieker calls keeps vanilla's 500. */
+    static final double MAX_HEALTH = 8000.0;
     static final DustParticleOptions TEAL = new DustParticleOptions(new Vector3f(0.32F, 0.9F, 0.91F), 1.2F);
     static final DustParticleOptions BONE = new DustParticleOptions(new Vector3f(0.91F, 0.88F, 0.8F), 1.2F);
     static final TagKey<Block> MUFFLES = TagKey.create(Registries.BLOCK, ExileFrontier.id("muffles_noise"));
@@ -172,6 +173,8 @@ public final class WardenFight extends LayerFight {
         base(warden, Attributes.SCALE, SCALE);
         base(warden, Attributes.ARMOR, 10.0);
         base(warden, Attributes.ARMOR_TOUGHNESS, 4.0);
+        base(warden, Attributes.MAX_HEALTH, MAX_HEALTH);
+        warden.setHealth(warden.getMaxHealth());
         level.addFreshEntity(warden);
         WardenFight fight = new WardenFight(warden.getUUID());
         fight.centre = bell.immutable();

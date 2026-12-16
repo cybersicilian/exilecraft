@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "minecraft:warden",
+      "required": false
+    },
+    {
       "id": "legendary_monsters:ancient_guardian",
       "required": false
     },

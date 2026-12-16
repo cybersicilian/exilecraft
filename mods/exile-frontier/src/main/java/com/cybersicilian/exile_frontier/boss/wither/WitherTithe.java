@@ -35,6 +35,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -61,9 +63,12 @@ public final class WitherTithe extends LayerFight {
     public static final String KIND = "wither";
     public static final String FLAG = "boss/wither";
     static final double REFUSE = 20.0, LEASH = 24.0;
-    /** The fight's max health, read by tools/progression/yardstick.py. Vanilla's 300, not yet set on the mob: the
-     *  raise waits on Ian's call on late-boss length (audit 2026-12-16). */
-    static final double MAX_HEALTH = 300.0;
+    /** The court's Wither's solo max health, set on it at {@link #begin} and read by tools/progression/yardstick.py:
+     *  inside Act 7's boss window (11741-23482; Ian's Q1, 2026-12-16; vanilla's 300 before). Party scaling (c:bosses)
+     *  multiplies it. Vanilla's charge-up starts it at a third and heals 10 a half second, which would leave it near
+     *  4,200 of 12,000 when it wakes, so {@link #chargeUp} carries it from a third to whole over the 220 ticks. */
+    static final double MAX_HEALTH = 12000.0;
+    static final int CHARGE_TICKS = 220;
     static final int LEASH_UP = 20, PLACED_FOR = 100, DEBT = 480, BETWEEN = 80, COLLECT_AT = 90;
     static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.86F, 0.45F), 1.3F);
     static final DustParticleOptions ASH = new DustParticleOptions(new Vector3f(0.25F, 0.22F, 0.2F), 1.4F);
@@ -105,11 +110,20 @@ public final class WitherTithe extends LayerFight {
     /** Lays the fight over a Wither that woke on the dais at {@code dais}. */
     public static WitherTithe begin(ServerLevel level, WitherBoss wither, BlockPos dais) {
         WitherTithe fight = new WitherTithe(wither.getUUID());
+        AttributeInstance health = wither.getAttribute(Attributes.MAX_HEALTH);
+        if (health != null) health.setBaseValue(MAX_HEALTH);
+        chargeUp(wither);
         fight.centre = dais.immutable();
         fight.shut(level);
         LayerFights.of(level).begin(fight);
         BossSound.play(level, Vec3.atCenterOf(dais), "boss.wither.waking", 3.0F, 1.0F);
         return fight;
+    }
+
+    /** Through vanilla's charge-up, health climbs from a third of max to whole, whatever the max (see MAX_HEALTH). */
+    static void chargeUp(WitherBoss wither) {
+        int left = Math.max(0, Math.min(CHARGE_TICKS, wither.getInvulnerableTicks()));
+        wither.setHealth(wither.getMaxHealth() * (1.0F / 3.0F + (2.0F / 3.0F) * (1.0F - left / (float) CHARGE_TICKS)));
     }
 
     /** The gates' grates go up: the court is shut for the fight. */
@@ -222,6 +236,7 @@ public final class WitherTithe extends LayerFight {
         switch (state) {
             case WAKING -> {
                 if (wither.getInvulnerableTicks() > 0) {
+                    chargeUp(wither);
                     new GroundMark(centreVec().add(0, 1.0, 0), 7.0, ASH).draw(level, 1.0 - wither.getInvulnerableTicks() / 220.0);
                 } else {
                     wokeAt = now;

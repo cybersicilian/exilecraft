@@ -2878,24 +2878,24 @@
     {
       "boss": "SlagRegent",
       "act": 5,
-      "health": 2400.0,
+      "health": 5400.0,
       "window": [
         5154,
         10308
       ],
-      "share_of_low": 0.47,
-      "verdict": "low"
+      "share_of_low": 1.05,
+      "verdict": "ok"
     },
     {
       "boss": "GaleOrrery",
       "act": 5,
-      "health": 2100.0,
+      "health": 5200.0,
       "window": [
         5154,
         10308
       ],
-      "share_of_low": 0.41,
-      "verdict": "low"
+      "share_of_low": 1.01,
+      "verdict": "ok"
     },
     {
       "boss": "Selenarch",
@@ -2933,24 +2933,24 @@
     {
       "boss": "WardenFight",
       "act": 6,
-      "health": 500.0,
+      "health": 8000.0,
       "window": [
         7779,
         15558
       ],
-      "share_of_low": 0.06,
-      "verdict": "low"
+      "share_of_low": 1.03,
+      "verdict": "ok"
     },
     {
       "boss": "WitherTithe",
       "act": 7,
-      "health": 300.0,
+      "health": 12000.0,
       "window": [
         11741,
         23482
       ],
-      "share_of_low": 0.03,
-      "verdict": "low"
+      "share_of_low": 1.02,
+      "verdict": "ok"
     }
   ]
 }
