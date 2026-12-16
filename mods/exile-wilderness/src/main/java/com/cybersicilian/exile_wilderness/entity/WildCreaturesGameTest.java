@@ -31,6 +31,7 @@ public final class WildCreaturesGameTest {
         @Override public Vec3 wind(Level level, BlockPos pos) { return Vec3.ZERO; }
         @Override public List<Storm> storms(Level level, BlockPos pos, double radius) { return storms; }
         @Override public void summonThunder(ServerLevel level, BlockPos pos) {}
+        @Override public void summonRain(ServerLevel level, BlockPos pos, int ticks) {}
         @Override public void clearStorms(ServerLevel level, BlockPos pos) {}
     }
 

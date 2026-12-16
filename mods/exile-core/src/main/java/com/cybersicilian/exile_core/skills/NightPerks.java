@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -56,7 +57,7 @@ public final class NightPerks {
     }
 
     static boolean snowedOn(ServerPlayer p) {
-        return p.level().isRaining() && cold(p) && p.level().canSeeSky(p.blockPosition());
+        return Sky.rainingNear(p.level(), p.blockPosition()) && cold(p) && p.level().canSeeSky(p.blockPosition());
     }
 
     static boolean pitchDark(ServerPlayer p) {

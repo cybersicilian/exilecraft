@@ -88,6 +88,10 @@ public final class WelkinSky implements Sky.Source {
         cells = List.copyOf(next);
     }
 
+    /** It never rains above the clouds, so a call for rain does nothing here. */
+    @Override
+    public void summonRain(ServerLevel level, BlockPos pos, int ticks) {}
+
     @Override
     public void clearStorms(ServerLevel level, BlockPos pos) {
         cells = cells.stream().filter(c -> !c.covers(pos.getX() + 0.5, pos.getZ() + 0.5)).toList();

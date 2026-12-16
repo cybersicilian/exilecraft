@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.wilds;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -79,7 +80,7 @@ public final class RimekinFauna {
 
     /** Whether snow is falling on {@code at}: bad weather, open sky, and a biome cold enough there for snow. */
     static boolean snowing(Level level, BlockPos at) {
-        return level.isRaining() && level.canSeeSky(at)
+        return Sky.rainingNear(level, at) && level.canSeeSky(at)
                 && level.getBiome(at).value().getPrecipitationAt(at) == Biome.Precipitation.SNOW;
     }
 

@@ -13,6 +13,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -97,7 +98,7 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
     /** How hard the wind blows on sails under open sky: 1 calm, {@link #RAIN} in rain, {@link #STORM} in a storm. */
     static float wind(Level level, BlockPos hub) {
         if (!level.canSeeSky(hub)) return 0f;
-        return level.isThundering() ? STORM : level.isRaining() ? RAIN : 1f;
+        return Sky.thunderingNear(level, hub) ? STORM : Sky.rainingNear(level, hub) ? RAIN : 1f;
     }
 
     /** The first block standing in the sails' disc in front of the windshaft, or null when it is clear. */
@@ -144,7 +145,7 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         if (Math.floorMod(level.getGameTime() + m.controllerPos().asLong(), CHECK_TICKS) != 0) return;
-        if (level.isThundering() && MachineSettings.get(m, CLOTH) == FULL && read(m).halt() == null) {
+        if (Sky.thunderingNear(level, m.controllerPos()) && MachineSettings.get(m, CLOTH) == FULL && read(m).halt() == null) {
             MachineSettings.set(m, CLOTH, REEFED);   // a storm in full cloth tears it back to reefed
             level.playSound(null, shaft(m).orElse(m.controllerPos()), SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.2f, 0.6f);
         }

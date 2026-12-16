@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.body.BodyBackend;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.compat.TreeTonics;
 import com.cybersicilian.exile_core.spellcraft.Stains;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -108,7 +109,7 @@ final class AlchemyInstants {
                     if (level.getBlockState(p).getBlock() instanceof BaseFireBlock) level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
                 }
             }
-            case "rainmaker" -> level.setWeatherParameters(0, RAINMAKER_TICKS, true, false);
+            case "rainmaker" -> Sky.summonRain(level, player.blockPosition(), RAINMAKER_TICKS);
             case "grow_up" -> {
                 for (Animal a : level.getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r))) if (a.isBaby()) a.setAge(0);
             }

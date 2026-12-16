@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.event.EntityTicks;
 import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -94,7 +95,7 @@ public final class FallenStars {
     }
 
     private static void maybeDrop(ServerLevel level, ServerPlayer p) {
-        boolean clear = !level.isRaining() && !level.isThundering();
+        boolean clear = !Sky.rainingNear(level, p.blockPosition()) && !Sky.thunderingNear(level, p.blockPosition());
         boolean night = level.isNight() && level.dimensionType().hasSkyLight();
         boolean open = level.canSeeSky(p.blockPosition());
         RandomSource r = p.getRandom();

@@ -28,6 +28,25 @@ public final class Forecast {
         }
     }
 
+    /** What the sky over a spot does next. */
+    public enum Change { NONE, RAIN, STORM, CLEARING }
+
+    /**
+     * The sky over one spot: what falls now, what comes next and in how many ticks. {@code next} is {@link Change#NONE}
+     * when nothing is on its way.
+     */
+    public record Outlook(boolean raining, boolean thundering, Change next, long inTicks) {
+        public static final Outlook SETTLED = new Outlook(false, false, Change.NONE, 0);
+
+        private boolean changedBy(long ahead) { return next != Change.NONE && inTicks <= ahead; }
+
+        /** Whether rain or snow falls {@code ahead} ticks from now. */
+        public boolean rainingIn(long ahead) { return changedBy(ahead) ? next != Change.CLEARING : raining; }
+
+        /** Whether a thunderstorm is overhead {@code ahead} ticks from now. */
+        public boolean thunderingIn(long ahead) { return changedBy(ahead) ? next == Change.STORM : thundering; }
+    }
+
     private Forecast() {}
 
     /**
@@ -62,6 +81,47 @@ public final class Forecast {
         if (disc < 0) return -1;
         double t = (-b - Math.sqrt(disc)) / (2 * a);
         return t < 0 ? -1 : (long) Math.ceil(t);
+    }
+
+    /** Ticks until the storm's far edge leaves (px, pz) on its present course, or -1 when it isn't over it or stands still. */
+    public static long departure(Storm s, double px, double pz) {
+        double dx = s.x() - px, dz = s.z() - pz, r = s.radius();
+        double c = dx * dx + dz * dz - r * r;
+        double a = s.vx() * s.vx() + s.vz() * s.vz();
+        if (c > 0 || a == 0) return -1;
+        double b = 2 * (dx * s.vx() + dz * s.vz());
+        return (long) Math.ceil((-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a));
+    }
+
+    /**
+     * The sky over (px, pz) read from the storms that carry rain: under one, when the last of them has gone (or a
+     * thunderstorm comes first); under clear sky, the first to arrive. Whiteouts are not rain.
+     */
+    public static Outlook outlook(Collection<Storm> storms, double px, double pz) {
+        boolean raining = false, thundering = false, stays = false;
+        long clears = 0, comes = Long.MAX_VALUE, storm = Long.MAX_VALUE;
+        Change arriving = Change.NONE;
+        for (Storm s : storms) {
+            if (!s.precipitating() || s.kind().whiteout()) continue;
+            if (s.covers(px, pz)) {
+                raining = true;
+                thundering |= s.kind().soaks();
+                long gone = departure(s, px, pz);
+                if (gone < 0) stays = true;
+                else clears = Math.max(clears, gone);
+                continue;
+            }
+            long eta = arrival(s, px, pz);
+            if (eta < 0) continue;
+            if (s.kind().soaks()) storm = Math.min(storm, eta);
+            if (eta < comes) {
+                comes = eta;
+                arriving = s.kind().soaks() ? Change.STORM : Change.RAIN;
+            }
+        }
+        if (!raining) return arriving == Change.NONE ? Outlook.SETTLED : new Outlook(false, false, arriving, comes);
+        if (!thundering && storm != Long.MAX_VALUE && (stays || storm <= clears)) return new Outlook(true, false, Change.STORM, storm);
+        return stays ? new Outlook(true, thundering, Change.NONE, 0) : new Outlook(true, thundering, Change.CLEARING, clears);
     }
 
     /** The compass point of (tx, tz) seen from (px, pz). */

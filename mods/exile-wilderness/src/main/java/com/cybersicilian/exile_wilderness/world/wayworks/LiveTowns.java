@@ -44,11 +44,13 @@ public final class LiveTowns implements WayworksTowns.Source {
     private static final int PREFETCH_RADIUS = Integer.getInteger("exile.wayworks.prefetch", 640);
     private static final long TIMEOUT_SECONDS = 90;
     private static final String DIR = "wayworks_live";
+    /** Wayworks' fortification builder takes seeds its JavaScript studio can hold exactly, so under 2^53. */
+    private static final long FORT_SEEDS = 1L << 53;
 
     @Nullable
     private static volatile LiveTowns active;
 
-    private final Path root, python, generated;
+    private final Path root, python, generated, log;
     private final PlanChoices choices;
     private volatile boolean ready;
     private final ExecutorService pool;
@@ -56,10 +58,11 @@ public final class LiveTowns implements WayworksTowns.Source {
     private final ThreadLocal<Map<String, Helper>> helpers = ThreadLocal.withInitial(java.util.HashMap::new);
     private int tick;
 
-    private LiveTowns(Path root, Path python, Path generated) {
+    private LiveTowns(Path root, Path python, Path generated, Path log) {
         this.root = root;
         this.python = python;
         this.generated = generated;
+        this.log = log;
         choices = new PlanChoices(generated, ex -> ExileWilderness.LOGGER.warn("Cannot persist Wayworks fallback",ex));
         this.pool = new ThreadPoolExecutor(WORKERS,WORKERS,0,TimeUnit.MILLISECONDS,new ArrayBlockingQueue<>(32),r -> {
             Thread t = new Thread(r, "Wayworks-Towns");
@@ -75,7 +78,7 @@ public final class LiveTowns implements WayworksTowns.Source {
         MinecraftServer server=event.getServer();
         Path root=find(server).orElse(null);
         Path generated=server.getWorldPath(LevelResource.GENERATED_DIR).resolve("exile_command/structures/"+DIR);
-        active=new LiveTowns(root,root==null ? null : python(root),generated);
+        active=new LiveTowns(root,root==null ? null : python(root),generated,freshLog(server));
         WayworksTowns.install(active);
     }
 
@@ -147,7 +150,7 @@ public final class LiveTowns implements WayworksTowns.Source {
     @Override
     public Optional<WayworksTowns.Site> site(String kind, String variant, long seed, long waitMillis) {
         String name = "site_" + kind + "_" + (variant.equals("-") ? "any" : variant) + "_" + Long.toHexString(seed);
-        if (!choices.compiled(name,waitMillis,()->want(name,kind+" "+variant+" "+seed,SITES))) return Optional.empty();
+        if (!choices.compiled(name,waitMillis,()->want(name,kind+" "+variant+" "+planSeed(kind,seed),SITES))) return Optional.empty();
         try {
             int depth=Integer.parseInt(Files.readString(depthFile(name)).trim());
             return Optional.of(new WayworksTowns.Site(id(name),depth));
@@ -155,6 +158,23 @@ public final class LiveTowns implements WayworksTowns.Source {
             ExileWilderness.LOGGER.warn("Unreadable Wayworks depth for {}",name,badDepth);
             return Optional.empty();
         }
+    }
+
+    /** The seed Wayworks plans a site from: a tower's or keep's is folded into the range its builder takes. */
+    static long planSeed(String kind, long seed) {
+        return kind.equals("tower") || kind.equals("keep") ? Math.floorMod(seed, FORT_SEEDS) : seed;
+    }
+
+    /** Where the helpers' own errors go: {@code logs/wayworks-helper.log}, started afresh with each server. */
+    private static Path freshLog(MinecraftServer server) {
+        Path log = server.getServerDirectory().resolve("logs/wayworks-helper.log").toAbsolutePath();
+        try {
+            Files.createDirectories(log.getParent());
+            Files.deleteIfExists(log);
+        } catch (IOException ex) {
+            ExileWilderness.LOGGER.warn("Cannot start a fresh Wayworks helper log", ex);
+        }
+        return log;
     }
 
     /** One town or site from this thread's helper, written to the generated folder; false when it couldn't be made. */
@@ -166,7 +186,11 @@ public final class LiveTowns implements WayworksTowns.Source {
             if (h == null || !h.process.isAlive()) mine.put(module, h = new Helper(start(module)));
             int[] depth = module.equals(SITES) ? new int[1] : null;
             byte[] raw = h.ask(request, depth);
-            if (!ready || raw.length==0 || choices.library(name)) return false;
+            if (raw.length==0) {
+                ExileWilderness.LOGGER.warn("Wayworks made nothing for {}, so the library plan stands in; see {}", request, log);
+                return false;
+            }
+            if (!ready || choices.library(name)) return false;
             Path out = file(name), tmp = out.resolveSibling(name + ".tmp");
             Files.createDirectories(out.getParent());
             if (depth != null) Files.writeString(depthFile(name), Integer.toString(depth[0]));
@@ -183,7 +207,7 @@ public final class LiveTowns implements WayworksTowns.Source {
 
     private Process start(String module) throws IOException {
         var builder = new ProcessBuilder(python.toString(), "-B", "-m", module)
-                .directory(root.toFile()).redirectError(ProcessBuilder.Redirect.DISCARD);
+                .directory(root.toFile()).redirectError(ProcessBuilder.Redirect.appendTo(log.toFile()));
         for (String env : new String[]{"OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"}) {
             builder.environment().put(env, "1");
         }

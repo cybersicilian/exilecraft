@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.world.AirMix.Compound;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.pollution.PollutionConfig;
 import com.cybersicilian.exile_core.pollution.PollutionService;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -47,7 +48,7 @@ public final class SoilAcidRain {
      * the weather and the biome.
      */
     public static void rained(ServerLevel level, BlockPos soil, boolean canopy) {
-        if (!PollutionConfig.enabled() || !level.isRaining()) return;
+        if (!PollutionConfig.enabled() || !Sky.rainingNear(level, soil)) return;
         boolean wet = canopy
                 ? level.getBiome(soil).value().getPrecipitationAt(soil) == Biome.Precipitation.RAIN
                 : level.isRainingAt(soil.above());

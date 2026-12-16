@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -284,7 +285,7 @@ public final class SuperAndFightWaveOnePerks {
 
         // Gunnery Windage & Spin-Up
         if (!e.getSource().isDirect()) {
-            if (ExileSkills.has(attacker, WINDAGE) && (attacker.level().isRaining() || attacker.getY() > 90)) {
+            if (ExileSkills.has(attacker, WINDAGE) && (Sky.rainingNear(attacker.level(), attacker.blockPosition()) || attacker.getY() > 90)) {
                 dmg *= 1.15F;
             }
             if (ExileSkills.has(attacker, SPIN_UP)) {

@@ -83,6 +83,16 @@ WS&T keeps vanilla's world-wide rain off. With WS&T loaded, Core answers vanilla
 
 Both are [#510](https://github.com/cybersicilian/exilecraft/issues/510). `level.isRaining()` and `isThundering()` themselves are left alone, because `ServerLevel.advanceWeatherCycle` broadcasts rain to every client from them. So vanilla's own lightning and skeleton-horse traps stay off (WS&T strikes its own lightning), and any other mod that asks "is it raining at all" still hears no.
 
+**Our own code asks `Sky`, never the world-wide flags** (2026-12-16). `python3 tools/weather/check_rain.py` lists any line in `mods/exile-*` that calls `isRaining()`, `isThundering()` or `setWeatherParameters()`.
+
+| To ask | Call |
+|---|---|
+| Is a storm raining here, whatever the biome? | `Sky.rainingNear(level, pos)` |
+| Does rain or snow fall here, in a biome that has any? | `Sky.precipitating(level, pos)` |
+| Is a thunderstorm overhead? | `Sky.thunderingNear(level, pos)` |
+| What falls now, what comes next and when? | `Sky.outlook(level, pos)`: the weather radio, the weatherglass, Smell Rain, Read the Smoke and Weather Sign all read it (rules `Forecast.outlook`) |
+| Bring rain, or keep it raining | `Sky.summonRain(level, pos, ticks)`: the rainmaker brew and Rain Dance. Rain already overhead is given more water; under a dry sky a new front comes. Nothing in the Welkin, above the clouds |
+
 Without WS&T nothing changes, because `Sky.local()` is false. A re-entrant call (an engine asking vanilla back) gets vanilla's answer.
 
 ## Disasters in a town, and relief

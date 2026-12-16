@@ -34,7 +34,6 @@ import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -200,17 +199,21 @@ public final class SenseVerbs {
     record Reading(Sky sky, int minutes) {}
 
     /** The weather to come: what the sky does next and in how many minutes. */
-    static Reading forecast(ServerLevel level) {
-        if (!(level.getLevelData() instanceof ServerLevelData d) || d.getClearWeatherTime() > 0) return new Reading(Sky.SETTLED, 0);
-        int in = minutes(d.getRainTime());
+    static Reading forecast(ServerLevel level, BlockPos at) {
+        var outlook = com.cybersicilian.exile_core.world.weather.Sky.outlook(level, at);
+        int in = minutes((int) outlook.inTicks());
         if (in > FORECAST_MINUTES) return new Reading(Sky.SETTLED, in);
-        if (level.isRaining()) return new Reading(Sky.CLEARING, in);
-        return new Reading(d.isThundering() ? Sky.STORM : Sky.RAIN, in);
+        return switch (outlook.next()) {
+            case NONE -> new Reading(Sky.SETTLED, 0);
+            case RAIN -> new Reading(Sky.RAIN, in);
+            case STORM -> new Reading(Sky.STORM, in);
+            case CLEARING -> new Reading(Sky.CLEARING, in);
+        };
     }
 
     /** The glass's sign around the drinker, only they see and hear it; the nearer the change, the more of it. */
     private static void weatherglass(ServerPlayer p) {
-        Reading r = forecast(p.serverLevel());
+        Reading r = forecast(p.serverLevel(), p.blockPosition());
         if (r.sky() == Sky.SETTLED) return;
         int n = FORECAST_MINUTES + 1 - r.minutes();
         Vec3 at = p.getEyePosition().add(0, 1.5, 0);

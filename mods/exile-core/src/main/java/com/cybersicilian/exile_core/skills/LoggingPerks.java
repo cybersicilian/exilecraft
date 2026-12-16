@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.lumber.Sawing;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -415,7 +416,7 @@ public final class LoggingPerks {
                 }
             }
         }
-        if (!level.isRaining() || !ExileSkills.has(p, WINDBREAK)) return;
+        if (!ExileSkills.has(p, WINDBREAK) || !Sky.rainingNear(level, center)) return;
         int quickened = 0;
         for (int i = 0; i < 10 && quickened < 4; i++) {
             BlockPos at = center.offset(level.random.nextInt(17) - 8, level.random.nextInt(5) - 2, level.random.nextInt(17) - 8);

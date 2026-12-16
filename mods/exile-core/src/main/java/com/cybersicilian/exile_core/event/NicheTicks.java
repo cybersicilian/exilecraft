@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.Footing;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -129,7 +130,7 @@ public final class NicheTicks {
         if (!sky && at.getY() < level.getSeaLevel() && moved > MOVED && level.getMaxLocalRawBrightness(at.above()) == 0) {
             t.add(p, SPELUNK, 1, SECONDS);
         }
-        if (sky && level.isThundering() && level.isRainingAt(at.above())) t.add(p, STORM, 1, SECONDS);
+        if (sky && Sky.thunderingNear(level, at) && level.isRainingAt(at.above())) t.add(p, STORM, 1, SECONDS);
 
         boolean idle = vehicle == null && moved < MOVED && !turned && !p.isUsingItem() && !p.swinging && !p.isSleeping();
         t.stillFor = idle ? t.stillFor + 1 : 0;

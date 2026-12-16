@@ -139,7 +139,7 @@ public final class KeystoneHerbBlock extends BushBlock implements BonemealableBl
         boolean thundering = storm && com.cybersicilian.exile_core.world.weather.Sky.thunderingAt(level, pos);
         boolean aloft = thundering && com.cybersicilian.exile_core.world.SkyGround.skywardHere(level, pos, level.getBlockState(pos));
         return KeystoneBloom.blooms(m, new KeystoneBloom.Sky(level.getDayTime(), level.getGameTime(),
-                Math.floorMod(Mth.getSeed(pos), 2 * KeystoneBloom.BLINK_TICKS), level.getMoonPhase(), level.isRaining(),
+                Math.floorMod(Mth.getSeed(pos), 2 * KeystoneBloom.BLINK_TICKS), level.getMoonPhase(), com.cybersicilian.exile_core.world.weather.Sky.rainingNear(level, pos),
                 level.canSeeSky(pos), celsius, m.needsLava() && lavaNear(level, pos), thundering, aloft));
     }
 

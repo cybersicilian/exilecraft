@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.explosive.ThrownCharge;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -32,7 +34,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -113,17 +114,12 @@ public final class WeatherAndSensePerks {
         if (t % 100 == 0 && ExileSkills.has(p, SMELL_RAIN)) smellRain(p, level);
     }
 
-    /** The level's weather clocks, when it keeps them (every server level does). */
-    static ServerLevelData weather(ServerLevel level) {
-        return level.getLevelData() instanceof ServerLevelData d ? d : null;
-    }
-
     /** Smell Rain: once for each coming rain, a hush of it and a few drops around the player alone. */
     private static void smellRain(ServerPlayer p, ServerLevel level) {
-        ServerLevelData d = weather(level);
-        if (d == null || d.isRaining() || d.getClearWeatherTime() > 0 || d.getRainTime() > RAIN_AHEAD
-                || !level.canSeeSky(p.blockPosition().above())) return;
-        long comes = level.getGameTime() + d.getRainTime();
+        if (!level.canSeeSky(p.blockPosition().above())) return;
+        Forecast.Outlook sky = Sky.outlook(level, p.blockPosition());
+        if (sky.raining() || sky.next() == Forecast.Change.NONE || sky.inTicks() > RAIN_AHEAD) return;
+        long comes = level.getGameTime() + sky.inTicks();
         if (Math.abs(p.getPersistentData().getLong(RAIN_SMELLED) - comes) < RAIN_AHEAD) return;
         p.getPersistentData().putLong(RAIN_SMELLED, comes);
         p.playNotifySound(SoundEvents.WEATHER_RAIN, SoundSource.WEATHER, 0.12f, 1.4f);
@@ -266,17 +262,14 @@ public final class WeatherAndSensePerks {
     }
 
     /**
-     * The weather {@code ahead} ticks from now by the level's clocks, as the thing that shows it: a lightning rod for a
+     * The weather {@code ahead} ticks from now over {@code at}, as the thing that shows it: a lightning rod for a
      * storm, a snowball or a water bucket for snow or rain, a sunflower for a fair spell. Shared by Read the Smoke and
      * Naturalist's Weather Sign.
      */
     public static net.minecraft.world.item.Item forecast(ServerLevel level, BlockPos at, long ahead) {
-        ServerLevelData d = weather(level);
-        if (d == null) return Items.SUNFLOWER;
-        boolean rain = d.isRaining() ? d.getRainTime() > ahead : d.getClearWeatherTime() <= 0 && d.getRainTime() < ahead;
-        boolean storm = rain && (d.isThundering() ? d.getThunderTime() > ahead : d.getThunderTime() < ahead);
-        if (storm) return Items.LIGHTNING_ROD;
-        if (!rain) return Items.SUNFLOWER;
+        Forecast.Outlook sky = Sky.outlook(level, at);
+        if (sky.thunderingIn(ahead)) return Items.LIGHTNING_ROD;
+        if (!sky.rainingIn(ahead)) return Items.SUNFLOWER;
         Biome biome = level.getBiome(at).value();
         return biome.coldEnoughToSnow(at) ? Items.SNOWBALL : Items.WATER_BUCKET;
     }

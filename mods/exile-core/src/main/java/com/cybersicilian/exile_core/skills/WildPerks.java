@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -78,7 +79,7 @@ public final class WildPerks {
         if (!(e.getSource().getDirectEntity() instanceof ServerPlayer p) || e.getEntity() == p || !NicheActs.real(p)) return;
         LivingEntity foe = e.getEntity();
         if (foe.getType().is(Tags.EntityTypes.BOSSES)) return;
-        if (p.level().isThundering() && p.level().canSeeSky(p.blockPosition()) && ExileSkills.has(p, STATIC)) {
+        if (ExileSkills.has(p, STATIC) && p.level().canSeeSky(p.blockPosition()) && Sky.thunderingNear(p.level(), p.blockPosition())) {
             foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2));
             foe.knockback(0.6, p.getX() - foe.getX(), p.getZ() - foe.getZ());
             p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, foe.getX(), foe.getY(0.6), foe.getZ(), 8, 0.3, 0.3, 0.3, 0.1);

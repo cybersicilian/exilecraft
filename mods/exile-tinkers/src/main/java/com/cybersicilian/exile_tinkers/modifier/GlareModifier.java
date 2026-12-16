@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.modifier;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -37,7 +38,7 @@ public final class GlareModifier extends NoLevelsModifier {
 
     /** Daylight on the bearer: day, no rain, and open sky over their head. */
     static boolean sunlit(LivingEntity bearer) {
-        return bearer.level().isDay() && !bearer.level().isRaining()
+        return bearer.level().isDay() && !Sky.rainingNear(bearer.level(), bearer.blockPosition())
                 && bearer.level().canSeeSky(BlockPos.containing(bearer.getX(), bearer.getEyeY(), bearer.getZ()));
     }
 

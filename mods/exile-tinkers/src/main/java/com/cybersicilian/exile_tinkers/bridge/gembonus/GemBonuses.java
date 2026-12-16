@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.bridge.gembonus;
 
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -167,7 +168,7 @@ public final class GemBonuses {
     @SubscribeEvent
     public static void onCrit(CriticalHitEvent event) {
         Player player = event.getEntity();
-        if (!event.isVanillaCritical() || !(player.level() instanceof ServerLevel level) || !level.isThundering()) {
+        if (!event.isVanillaCritical() || !(player.level() instanceof ServerLevel level) || !Sky.thunderingNear(level, player.blockPosition())) {
             return;
         }
         for (var w : WornGems.of(player, StormCallBonus.class)) {

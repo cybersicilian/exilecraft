@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_core.survey;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.BlockSense;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
@@ -33,7 +35,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
@@ -291,34 +292,16 @@ public final class InstrumentReadings {
     }
 
     private static Reading weatherRadio(ServerPlayer player) {
-        ServerLevel level = player.serverLevel();
-        if (!(level.getLevelData() instanceof ServerLevelData data)) {
-            return new Reading(0.2f, false, "Clear");
-        }
-        int clearTime = data.getClearWeatherTime();
-        int rainTime = data.getRainTime();
-        int thunderTime = data.getThunderTime();
-        boolean raining = data.isRaining();
-        boolean thundering = data.isThundering();
-
-        String nextName;
-        int nextTicks;
-        boolean stormNext = false;
-        if (clearTime > 0) {
-            nextName = "Storm";
-            nextTicks = clearTime;
-            stormNext = true;
-        } else if ((thunderTime < rainTime && raining) || (thunderTime == rainTime && !raining)) {
-            nextName = thundering ? "Rain" : "Storm";
-            nextTicks = thunderTime;
-            stormNext = !thundering;
-        } else {
-            nextName = raining ? "Clear" : "Rain";
-            nextTicks = rainTime;
-        }
-        float frac = thundering ? 1.0f : raining ? 0.65f : 0.22f;
-        boolean alert = thundering || (stormNext && nextTicks <= 2400);
-        return new Reading(frac, alert, nextName + " " + shortDuration(nextTicks));
+        Forecast.Outlook sky = Sky.outlook(player.serverLevel(), player.blockPosition());
+        float frac = sky.thundering() ? 1.0f : sky.raining() ? 0.65f : 0.22f;
+        boolean alert = sky.thundering() || (sky.next() == Forecast.Change.STORM && sky.inTicks() <= 2400);
+        String detail = switch (sky.next()) {
+            case NONE -> sky.thundering() ? "Storm" : sky.raining() ? "Rain" : "Clear";
+            case RAIN -> "Rain " + shortDuration((int) sky.inTicks());
+            case STORM -> "Storm " + shortDuration((int) sky.inTicks());
+            case CLEARING -> "Clear " + shortDuration((int) sky.inTicks());
+        };
+        return new Reading(frac, alert, detail);
     }
 
     private static String shortDuration(int ticks) {

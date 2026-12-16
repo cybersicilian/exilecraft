@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_core.world.weather;
 
+import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile.rules.weather.Storm;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -45,6 +47,28 @@ final class VanillaSky implements Sky.Source {
 
     @Override
     public void summonThunder(ServerLevel level, BlockPos pos) { level.setWeatherParameters(0, SUMMONED_TICKS, true, true); }
+
+    @Override
+    public void summonRain(ServerLevel level, BlockPos pos, int ticks) {
+        int left = level.isRaining() && level.getLevelData() instanceof ServerLevelData d ? d.getRainTime() : 0;
+        level.setWeatherParameters(0, left + ticks, true, level.isThundering());
+    }
+
+    /** Vanilla keeps its weather on clocks, not in fronts: the same sky for everyone, read off them. */
+    @Override
+    public Forecast.Outlook outlook(Level level, BlockPos pos) {
+        if (!(level.getLevelData() instanceof ServerLevelData d)) return Forecast.Outlook.SETTLED;
+        int rain = d.getRainTime(), thunder = d.getThunderTime();
+        // Both clocks stand at their end while the sky is held clear, so a storm breaks when that runs out.
+        if (d.getClearWeatherTime() > 0) return new Forecast.Outlook(false, false, Forecast.Change.STORM, d.getClearWeatherTime());
+        if (d.isRaining()) {
+            boolean thundering = d.isThundering();
+            return !thundering && thunder < rain ? new Forecast.Outlook(true, false, Forecast.Change.STORM, thunder)
+                    : new Forecast.Outlook(true, thundering, Forecast.Change.CLEARING, rain);
+        }
+        boolean storm = d.isThundering() ? thunder > rain : thunder <= rain;
+        return new Forecast.Outlook(false, false, storm ? Forecast.Change.STORM : Forecast.Change.RAIN, rain);
+    }
 
     @Override
     public void clearStorms(ServerLevel level, BlockPos pos) { level.setWeatherParameters(SUMMONED_TICKS, 0, false, false); }

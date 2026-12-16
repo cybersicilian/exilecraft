@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.CombatEvents;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.Comparator;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -84,7 +85,7 @@ public final class ThrowPerks {
             foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, HOBBLED, 1), p);
         }
         if (spear && ExileSkills.has(p, RICOCHET)) bounce(p, shot, foe, e.getNewDamage() * BOUNCE_SHARE);
-        if (spear && foe.level() instanceof ServerLevel level && level.isThundering() && level.canSeeSky(foe.blockPosition())
+        if (spear && foe.level() instanceof ServerLevel level && Sky.thunderingNear(level, foe.blockPosition()) && level.canSeeSky(foe.blockPosition())
                 && !shot.getPersistentData().getBoolean(CALLED) && ExileSkills.has(p, THUNDERSPEAR)) {
             shot.getPersistentData().putBoolean(CALLED, true);
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);

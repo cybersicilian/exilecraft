@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.forms;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,7 +61,7 @@ public final class Vampire {
     /** Whether open daytime sky reaches this player's eyes, regardless of headgear. */
     public static boolean underSun(ServerPlayer p) {
         Level level = p.level();
-        if (!LocalSky.dayAt(level, p.blockPosition()) || level.isRaining() || p.isInWaterRainOrBubble()) return false;
+        if (!LocalSky.dayAt(level, p.blockPosition()) || Sky.rainingNear(level, p.blockPosition()) || p.isInWaterRainOrBubble()) return false;
         return level.canSeeSky(BlockPos.containing(p.getX(), p.getEyeY(), p.getZ()));
     }
 

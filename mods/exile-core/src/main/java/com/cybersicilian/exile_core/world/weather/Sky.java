@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.weather;
 
+import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile.rules.weather.Storm;
 import java.util.List;
 import java.util.Map;
@@ -38,6 +39,12 @@ public final class Sky {
         /** Brings a thunderstorm over {@code pos} (a boss's summons); it lasts about five minutes unless renewed. */
         void summonThunder(ServerLevel level, BlockPos pos);
 
+        /**
+         * Brings plain rain over {@code pos}, or keeps it raining there (the Rainmaker brew, Rain Dance). {@code ticks}
+         * is how long vanilla's world-wide rain goes on; a local front drifts and rains itself out instead.
+         */
+        void summonRain(ServerLevel level, BlockPos pos, int ticks);
+
         /** Clears the storms over {@code pos} (a boss fight's end). */
         void clearStorms(ServerLevel level, BlockPos pos);
 
@@ -46,7 +53,15 @@ public final class Sky {
          * is not: one storm covers the whole world, and clearing it clears the rain everywhere (#2167).
          */
         default boolean local() { return true; }
+
+        /** What falls on {@code pos} now and what comes next, from the storms within {@link Sky#OUTLOOK_REACH}. */
+        default Forecast.Outlook outlook(Level level, BlockPos pos) {
+            return Forecast.outlook(storms(level, pos, OUTLOOK_REACH), pos.getX() + 0.5, pos.getZ() + 0.5);
+        }
     }
+
+    /** How far off a storm may be and still be read on its way. */
+    public static final double OUTLOOK_REACH = 2048;
 
     private static Source source = VanillaSky.INSTANCE;
     private static final Map<ResourceKey<Level>, Source> LEVELS = new ConcurrentHashMap<>();
@@ -175,6 +190,12 @@ public final class Sky {
 
     /** Brings a thunderstorm over {@code pos}. */
     public static void summonThunder(ServerLevel level, BlockPos pos) { source(level).summonThunder(level, pos); }
+
+    /** Brings plain rain over {@code pos}, or keeps it raining there ({@link Source#summonRain}). */
+    public static void summonRain(ServerLevel level, BlockPos pos, int ticks) { source(level).summonRain(level, pos, ticks); }
+
+    /** The sky over {@code pos}: what falls now, what comes next and when. Every forecast in the pack reads this. */
+    public static Forecast.Outlook outlook(Level level, BlockPos pos) { return source(level).outlook(level, pos); }
 
     /** Clears the storms over {@code pos}. */
     public static void clearStorms(ServerLevel level, BlockPos pos) { source(level).clearStorms(level, pos); }

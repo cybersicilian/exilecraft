@@ -10,6 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import weather2.ServerTickHandler;
+import weather2.config.ConfigStorm;
 import weather2.weathersystem.WeatherManagerServer;
 import weather2.weathersystem.storm.StormObject;
 import weather2.weathersystem.storm.WeatherObject;
@@ -34,11 +35,15 @@ final class Weather2Sky implements Sky.Source {
         WeatherManagerServer wm = manager(level);
         if (wm == null) return false;
         for (WeatherObject wo : wm.getStormObjects()) {
-            if (!(wo instanceof StormObject so) || so.isDead || so.pos == null || !so.isPrecipitating()) continue;
-            double dx = so.pos.x - (pos.getX() + 0.5), dz = so.pos.z - (pos.getZ() + 0.5);
-            if (dx * dx + dz * dz < (double) so.size * so.size) return true;
+            if (wo instanceof StormObject so && rainsOn(so, pos)) return true;
         }
         return false;
+    }
+
+    private static boolean rainsOn(StormObject so, BlockPos pos) {
+        if (so.isDead || so.pos == null || !so.isPrecipitating()) return false;
+        double dx = so.pos.x - (pos.getX() + 0.5), dz = so.pos.z - (pos.getZ() + 0.5);
+        return dx * dx + dz * dz < (double) so.size * so.size;
     }
 
     @Override
@@ -100,6 +105,32 @@ final class Weather2Sky implements Sky.Source {
         so.initRealStorm(null, null);
         so.levelCurIntensityStage = StormObject.STATE_THUNDER;
         so.levelStormIntensityMax = StormObject.STATE_THUNDER;
+        so.setPrecipitating(true);
+        wm.addStormObject(so);
+        wm.syncStormNew(so);
+    }
+
+    /**
+     * A front rains while it holds water: WS&amp;T spends a little every rate step and stops the rain at none. So the rain
+     * already overhead is given {@code ticks} more water, and under a dry sky a new plain rain front comes with that much.
+     */
+    @Override
+    public void summonRain(ServerLevel level, BlockPos pos, int ticks) {
+        WeatherManagerServer wm = manager(level);
+        if (wm == null) return;
+        int water = Math.max(1, ticks / Math.max(1, ConfigStorm.Storm_AllTypes_TickRateDelay) * ConfigStorm.Storm_Rain_WaterSpendRate);
+        for (WeatherObject wo : wm.getStormObjects()) {
+            if (wo instanceof StormObject so && rainsOn(so, pos)) {
+                so.levelWater += water;
+                return;
+            }
+        }
+        StormObject so = new StormObject(wm);
+        so.setupStorm(level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 256, false));
+        so.initPositions(new Vec3(pos.getX() + 0.5, StormObject.layers.get(so.layer), pos.getZ() + 0.5));
+        so.levelCurIntensityStage = StormObject.STATE_NORMAL;
+        so.levelStormIntensityMax = StormObject.STATE_NORMAL;
+        so.levelWater = water;
         so.setPrecipitating(true);
         wm.addStormObject(so);
         wm.syncStormNew(so);

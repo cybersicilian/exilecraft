@@ -22,6 +22,21 @@ class WeatherRulesTest {
     }
 
     @Test
+    void theOutlookReadsTheStormsOverheadAndOnTheirWay() {
+        Storm thunder = storm(1, Kind.THUNDER, -1, -550, 0, 0.5, 0), rain = storm(2, Kind.RAIN, -1, 0, 0, 0.5, 0);
+        assertEquals(Forecast.Outlook.SETTLED, Forecast.outlook(List.of(), 0, 0));
+        assertEquals(new Forecast.Outlook(false, false, Forecast.Change.STORM, 1000), Forecast.outlook(List.of(thunder), 0, 0));
+        // Overhead at its centre, radius 50 at 0.5 b/t: gone in 100 ticks, before the thunder comes.
+        Forecast.Outlook now = Forecast.outlook(List.of(thunder, rain), 0, 0);
+        assertEquals(new Forecast.Outlook(true, false, Forecast.Change.CLEARING, 100), now);
+        assertTrue(now.rainingIn(99));
+        assertFalse(now.rainingIn(100));
+        // Rain that stands still lasts until the thunderstorm arrives.
+        assertEquals(new Forecast.Outlook(true, false, Forecast.Change.STORM, 1000),
+                Forecast.outlook(List.of(thunder, storm(3, Kind.RAIN, -1, 0, 0, 0, 0)), 0, 0));
+    }
+
+    @Test
     void aStormMovingAwayOrStillNeverArrives() {
         assertEquals(-1, Forecast.arrival(storm(1, Kind.THUNDER, -1, -550, 0, -0.5, 0), 0, 0));
         assertEquals(-1, Forecast.arrival(storm(1, Kind.THUNDER, -1, -550, 0, 0, 0), 0, 0));

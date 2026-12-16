@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -39,7 +40,7 @@ public final class StormPerks {
     }
 
     private static boolean storm(ServerPlayer p) {
-        return p.level().isThundering() && p.level().canSeeSky(p.blockPosition());
+        return Sky.thunderingNear(p.level(), p.blockPosition()) && p.level().canSeeSky(p.blockPosition());
     }
 
     /** A Thunderclap: StrikeVerbs relays a crouched, empty-handed use at nothing in a thunderstorm here. */
@@ -65,7 +66,7 @@ public final class StormPerks {
     /** Lightning Rod: a natural bolt (no cause) about to land turns toward a rod-holder. */
     private static void onBolt(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || !(e.getEntity() instanceof LightningBolt bolt) || bolt.getCause() != null
-                || !(e.getLevel() instanceof ServerLevel level) || !level.isThundering()) return;
+                || !(e.getLevel() instanceof ServerLevel level) || !Sky.thunderingNear(level, bolt.blockPosition())) return;
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(bolt) > ROD_REACH * ROD_REACH || !storm(p) || CombatEvents.classOf(p.getMainHandItem()) != Skill.WARRIOR
                     || !NicheActs.real(p) || !ExileSkills.has(p, LIGHTNING_ROD) || !NicheActs.rationed(p, "lightning_rod", ROD_EVERY)) continue;

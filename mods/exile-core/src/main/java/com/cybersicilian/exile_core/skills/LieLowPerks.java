@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -13,7 +14,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.storage.ServerLevelData;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -94,11 +94,9 @@ public final class LieLowPerks {
 
     /** Rain Dance: a crouch-jump in the rain. */
     private static void onJump(LivingEvent.LivingJumpEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !p.level().isRaining()
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !Sky.rainingNear(p.level(), p.blockPosition())
                 || !p.level().canSeeSky(p.blockPosition()) || !NicheActs.real(p) || !ExileSkills.has(p, RAIN_DANCE)
                 || !NicheActs.rationed(p, "rain_dance", RAIN_MORE)) return;
-        ServerLevel level = p.serverLevel();
-        if (!(level.getLevelData() instanceof ServerLevelData data)) return;
-        level.setWeatherParameters(0, data.getRainTime() + RAIN_MORE, true, level.isThundering());
+        Sky.summonRain(p.serverLevel(), p.blockPosition(), RAIN_MORE);
     }
 }

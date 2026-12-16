@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.WaterCapture;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.world.RoomClimates;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
@@ -85,7 +86,7 @@ public final class CaptureBlockEntity extends BlockEntity {
     }
 
     private void rain(ServerLevel level) {
-        if (!level.isRaining() || !level.getBiome(worldPosition).value().hasPrecipitation()) return;
+        if (!Sky.precipitating(level, worldPosition)) return;
         double mb = WaterCapture.rainMb(Catch.catchBlocks(level, worldPosition), Catch.downfall(level, worldPosition), PASS) + rainRemainder;
         int whole = (int) mb;
         rainRemainder = mb - whole;

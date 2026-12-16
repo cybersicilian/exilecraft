@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.artefact.verb;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -292,7 +293,7 @@ final class Act0Verbs {
         }
         Vec3 was = LAST_AT.put(p, p.position());
         Level level = p.level();
-        boolean sunlit = level.isDay() && !level.isRaining() && level.canSeeSky(BlockPos.containing(p.getEyePosition()));
+        boolean sunlit = level.isDay() && !Sky.rainingNear(level, p.blockPosition()) && level.canSeeSky(BlockPos.containing(p.getEyePosition()));
         boolean still = was != null && was.distanceToSqr(p.position()) < 1.0E-4;
         int n = sunlit && still ? STILL.getOrDefault(p, 0) + 1 : 0;
         STILL.put(p, n);

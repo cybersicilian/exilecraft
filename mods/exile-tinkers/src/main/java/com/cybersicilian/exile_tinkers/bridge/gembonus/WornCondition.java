@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.bridge.gembonus;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,9 +25,9 @@ public enum WornCondition implements StringRepresentable {
         var level = who.level();
         return switch (this) {
             case ALWAYS -> true;
-            case SUNLIT -> level.isDay() && !level.isRaining() && level.canSeeSky(who.blockPosition());
+            case SUNLIT -> level.isDay() && !Sky.rainingNear(level, who.blockPosition()) && level.canSeeSky(who.blockPosition());
             case NIGHT -> level.isNight();
-            case STORM -> level.isThundering();
+            case STORM -> Sky.thunderingNear(level, who.blockPosition());
         };
     }
 }
