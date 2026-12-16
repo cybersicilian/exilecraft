@@ -124,11 +124,34 @@ Gap melee is the sword with its picks alone, gap bow the longbow alone: each cla
 | 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.19 | 1.14 | 0.68 |
 | 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.15 | 0.95 | 0.57 |
 
+Gates (Ian's Q3, 2026-12-16), Acts 0-7: the bow alone at least 0.8 of the road, the reference spell at least 0.7 (from the act it opens), the fully stacked kit at most 1.5. Arrow heads are counted and add no damage: every Tinkers arrow head's stats are empty, its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516).
+
+- Act 0: bow alone 0.53 (wants >= 0.8)
+- Act 1: bow alone 0.48 (wants >= 0.8)
+- Act 1: spell alone 0.58 (wants >= 0.7)
+- Act 2: bow alone 0.40 (wants >= 0.8)
+- Act 2: spell alone 0.50 (wants >= 0.7)
+- Act 2: stacked kit 1.80 (wants <= 1.5)
+- Act 3: bow alone 0.30 (wants >= 0.8)
+- Act 3: spell alone 0.43 (wants >= 0.7)
+- Act 3: stacked kit 1.85 (wants <= 1.5)
+- Act 4: bow alone 0.25 (wants >= 0.8)
+- Act 4: spell alone 0.33 (wants >= 0.7)
+- Act 4: stacked kit 1.67 (wants <= 1.5)
+- Act 5: bow alone 0.35 (wants >= 0.8)
+- Act 5: spell alone 0.28 (wants >= 0.7)
+- Act 5: stacked kit 2.21 (wants <= 1.5)
+- Act 6: bow alone 0.29 (wants >= 0.8)
+- Act 6: spell alone 0.22 (wants >= 0.7)
+- Act 6: stacked kit 2.41 (wants <= 1.5)
+- Act 7: bow alone 0.29 (wants >= 0.8)
+- Act 7: spell alone 0.17 (wants >= 0.7)
+- Act 7: stacked kit 1.97 (wants <= 1.5)
+
 Later gear: prefab plans opening by act 0: 9, 1: 27, 2: 38, 3: 37, 4: 17, 5: 31, 6: 11, 7: 10, 8: 37, 9: 4, 10: 4; starsteel (Tinkers, Act 7); platinum not a Tinkers material yet; tungsten not a Tinkers material yet.
 
 ## Not counted yet
 
-- Tinkers arrows' own heads and fletching
 - spells other than the reference bolt, and schools' damage types
 - Apotheosis gems and enchanting
 - trophy parts' and Artefacts' verbs (their damage is a verb, not a number)

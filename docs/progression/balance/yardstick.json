@@ -6,7 +6,6 @@
     "tinkers": "neotinkers-1809650-9674115.jar"
   },
   "still_owed": [
-    "Tinkers arrows' own heads and fletching",
     "spells other than the reference bolt, and schools' damage types",
     "Apotheosis gems and enchanting",
     "trophy parts' and Artefacts' verbs (their damage is a verb, not a number)",
@@ -2094,6 +2093,7 @@
       "health_gap_all_in": 1.0,
       "damage_gap_melee": 1.0,
       "damage_gap_bow": 0.53,
+      "damage_gap_magic": 0.0,
       "budgets": {
         "swarm": {
           "health": [
@@ -2162,6 +2162,7 @@
       "health_gap_all_in": 1.33,
       "damage_gap_melee": 1.21,
       "damage_gap_bow": 0.48,
+      "damage_gap_magic": 0.58,
       "budgets": {
         "swarm": {
           "health": [
@@ -2230,6 +2231,7 @@
       "health_gap_all_in": 1.19,
       "damage_gap_melee": 1.23,
       "damage_gap_bow": 0.4,
+      "damage_gap_magic": 0.5,
       "budgets": {
         "swarm": {
           "health": [
@@ -2298,6 +2300,7 @@
       "health_gap_all_in": 1.19,
       "damage_gap_melee": 1.0,
       "damage_gap_bow": 0.3,
+      "damage_gap_magic": 0.43,
       "budgets": {
         "swarm": {
           "health": [
@@ -2366,6 +2369,7 @@
       "health_gap_all_in": 1.15,
       "damage_gap_melee": 1.11,
       "damage_gap_bow": 0.25,
+      "damage_gap_magic": 0.33,
       "budgets": {
         "swarm": {
           "health": [
@@ -2434,6 +2438,7 @@
       "health_gap_all_in": 1.59,
       "damage_gap_melee": 0.93,
       "damage_gap_bow": 0.35,
+      "damage_gap_magic": 0.28,
       "budgets": {
         "swarm": {
           "health": [
@@ -2502,6 +2507,7 @@
       "health_gap_all_in": 1.66,
       "damage_gap_melee": 1.12,
       "damage_gap_bow": 0.29,
+      "damage_gap_magic": 0.22,
       "budgets": {
         "swarm": {
           "health": [
@@ -2570,6 +2576,7 @@
       "health_gap_all_in": 1.42,
       "damage_gap_melee": 0.98,
       "damage_gap_bow": 0.29,
+      "damage_gap_magic": 0.17,
       "budgets": {
         "swarm": {
           "health": [
@@ -2638,6 +2645,7 @@
       "health_gap_all_in": 1.37,
       "damage_gap_melee": 0.97,
       "damage_gap_bow": 0.23,
+      "damage_gap_magic": 0.13,
       "budgets": {
         "swarm": {
           "health": [
@@ -2706,6 +2714,7 @@
       "health_gap_all_in": 1.14,
       "damage_gap_melee": 1.04,
       "damage_gap_bow": 0.19,
+      "damage_gap_magic": 0.1,
       "budgets": {
         "swarm": {
           "health": [
@@ -2774,6 +2783,7 @@
       "health_gap_all_in": 0.95,
       "damage_gap_melee": 0.81,
       "damage_gap_bow": 0.15,
+      "damage_gap_magic": 0.08,
       "budgets": {
         "swarm": {
           "health": [
@@ -2830,6 +2840,143 @@
       }
     }
   ],
+  "gates": {
+    "acts": [
+      0,
+      7
+    ],
+    "bow_min": 0.8,
+    "magic_min": 0.7,
+    "all_in_max": 1.5,
+    "misses": [
+      {
+        "act": 0,
+        "gate": "bow alone",
+        "value": 0.53,
+        "want": ">= 0.8"
+      },
+      {
+        "act": 1,
+        "gate": "bow alone",
+        "value": 0.48,
+        "want": ">= 0.8"
+      },
+      {
+        "act": 1,
+        "gate": "spell alone",
+        "value": 0.58,
+        "want": ">= 0.7"
+      },
+      {
+        "act": 2,
+        "gate": "bow alone",
+        "value": 0.4,
+        "want": ">= 0.8"
+      },
+      {
+        "act": 2,
+        "gate": "spell alone",
+        "value": 0.5,
+        "want": ">= 0.7"
+      },
+      {
+        "act": 2,
+        "gate": "stacked kit",
+        "value": 1.8,
+        "want": "<= 1.5"
+      },
+      {
+        "act": 3,
+        "gate": "bow alone",
+        "value": 0.3,
+        "want": ">= 0.8"
+      },
+      {
+        "act": 3,
+        "gate": "spell alone",
+        "value": 0.43,
+        "want": ">= 0.7"
+      },
+      {
+        "act": 3,
+        "gate": "stacked kit",
+        "value": 1.85,
+        "want": "<= 1.5"
+      },
+      {
+        "act": 4,
+        "gate": "bow alone",
+        "value": 0.25,
+        "want": ">= 0.8"
+      },
+      {
+        "act": 4,
+        "gate": "spell alone",
+        "value": 0.33,
+        "want": ">= 0.7"
+      },
+      {
+        "act": 4,
+        "gate": "stacked kit",
+        "value": 1.67,
+        "want": "<= 1.5"
+      },
+      {
+        "act": 5,
+        "gate": "bow alone",
+        "value": 0.35,
+        "want": ">= 0.8"
+      },
+      {
+        "act": 5,
+        "gate": "spell alone",
+        "value": 0.28,
+        "want": ">= 0.7"
+      },
+      {
+        "act": 5,
+        "gate": "stacked kit",
+        "value": 2.21,
+        "want": "<= 1.5"
+      },
+      {
+        "act": 6,
+        "gate": "bow alone",
+        "value": 0.29,
+        "want": ">= 0.8"
+      },
+      {
+        "act": 6,
+        "gate": "spell alone",
+        "value": 0.22,
+        "want": ">= 0.7"
+      },
+      {
+        "act": 6,
+        "gate": "stacked kit",
+        "value": 2.41,
+        "want": "<= 1.5"
+      },
+      {
+        "act": 7,
+        "gate": "bow alone",
+        "value": 0.29,
+        "want": ">= 0.8"
+      },
+      {
+        "act": 7,
+        "gate": "spell alone",
+        "value": 0.17,
+        "want": ">= 0.7"
+      },
+      {
+        "act": 7,
+        "gate": "stacked kit",
+        "value": 1.97,
+        "want": "<= 1.5"
+      }
+    ]
+  },
   "bosses": [
     {
       "boss": "TollingRing",

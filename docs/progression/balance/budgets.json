@@ -25,6 +25,8 @@
     "GaleOrreryEntity": 5, "SelenarchEntity": 9, "VohrYmTeratEntity": 9, "KaplanEntity": 10,
     "WardenFight": 6, "WitherTithe": 7
   },
+  "_gates": "Ian's Q3 (2026-12-16, by card): with the usual picks, the bow alone reaches 0.8 of the road and the reference spell 0.7 (from the act it opens), and the fully stacked kit (best source plus constructs) stays under 1.5 of it, over Acts 0-7. yardstick.py lists the misses under the owed table.",
+  "gates": {"acts": [0, 7], "bow_min": 0.8, "magic_min": 0.7, "all_in_max": 1.5},
   "_side_bosses": "Optional Frontier bosses off the core route (docs/bosses/README.md), read like bosses against their act's boss window; added 2026-12-16 so the yardstick shows them",
   "side_bosses": {
     "OozeRegentEntity": 1, "ThrummotherEntity": 2, "AnuEntity": 5, "DreadLichEntity": 6, "DreadQueenEntity": 6, "HundredcarEntity": 7
