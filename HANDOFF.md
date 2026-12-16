@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-16 10:50 MST, by local-agent-mode-eng-journal: Diegetic systems audited and overhauled: hand stations reward working in time (a swing), ten hand stations joined the process registry with stepped cards, and more blocks light the current step. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-16 11:33 MST, by local-agent-mode-eng-journal: The ten hand stations have moving parts geared to the hand, their own art (ChatGPT sheet fitted to 16 px) and show their real contents, depth of cut and waste (6b0cc6456). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -248,11 +248,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-16 11:33 MST** · local-agent-mode-eng-journal · `h-c755d4` — The ten hand stations have moving parts geared to the hand, their own art (ChatGPT sheet fitted to 16 px) and show their real contents, depth of cut and waste (6b0cc6456). **Next:** Build and play-check on #3555 (now covers swing, hint journal and the stations' look, plus the unused old models and textures to delete). **Issues:** opened #3558.
 - **2026-12-16 10:50 MST** · local-agent-mode-eng-journal · `h-95d840` — Diegetic systems audited and overhauled: hand stations reward working in time (a swing), ten hand stations joined the process registry with stepped cards, and more blocks light the current step. **Next:** #3555: build :exile-core, run SwingGameTest and the station GameTests, try the swing in a client. **Issues:** opened #3555, #3556, #3557.
 - **2026-12-15 12:37 MST** · claude-code · `h-f2d479` — #3546 closed: :exile-core compiles with the first #3461 run's 57 perks and 16 feats, and PerkVerbsGameTest plays one verb per new class (all pass). **Next:** #3461: next batch of deferred perks/feats that have a host system in code; add a perk_verbs GameTest per class. **Issues:** opened #3554; closed #3546.
 - **2026-12-15 12:14 MST** · claude-code (after codex-mcp-client) · `h-6d141e` — #3445 live Wayworks survey on a dedicated server, fresh normal worlds on seeds 27 and 314, built through the rolling build. **Next:** #3552: old-generator replay, seed 314 reload and client boot with screenshots. **Issues:** opened #3543, #3552; closed #3446.
 - **2026-12-15 11:59 MST** · claude-code · `h-b6d085` — #3449 verified live and closed. **Next:** #3550: give capitals built on fill in open sea a landing at their gates (seed 314 Starwatch). **Issues:** opened #3550, #3551; closed #3449.
-- **2026-12-15 11:46 MST** · claude-code · `h-e198f6` — #2550 (card c-4f38ff) closed. **Next:** Sculpt the grain silo next (#3548). **Issues:** opened #3548, #3549; closed #2550.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
