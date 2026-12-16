@@ -41,7 +41,7 @@ public record StationKind(ResourceLocation id, int cap, float top, float span, V
     private static final Map<ResourceLocation, StationKind> KINDS = new LinkedHashMap<>();
 
     /**
-     * The grid benches' shelf (models/block/grid_bench.json; Ian, 2026-12-02: "Things like the workbench should have
+     * The grid benches' shelf (tools/textures/works_room.py, {@code shelf}; Ian, 2026-12-02: "Things like the workbench should have
      * storage space underneath and show items on their shelves"): six places, a crate's worth, three at the front of the
      * bottom board and three on the step behind it. You use it by pointing under the top on the front, the face it is
      * reached from (#2549); the top's edge and the other three sides stay the grid's, so a use there crafts.

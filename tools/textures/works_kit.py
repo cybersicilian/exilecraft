@@ -160,3 +160,5 @@ class Works:
     unshown: tuple[str, ...] = ()
     sprite: bool = False
     cold: dict[str, str] = field(default_factory=dict)
+    layer: str = ""  # its render type when a face has clear texels ("cutout"), else the solid layer
+    given: dict[str, str] = field(default_factory=dict)  # faces drawn with a texture that is not ours to write (a wood's own planks)

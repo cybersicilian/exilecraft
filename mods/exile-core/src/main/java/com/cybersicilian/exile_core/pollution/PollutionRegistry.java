@@ -37,7 +37,7 @@ public final class PollutionRegistry {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
 
     public static final DeferredBlock<ScrubberBlock> SCRUBBER = BLOCKS.registerBlock("scrubber", ScrubberBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredItem<BlockItem> SCRUBBER_ITEM = ITEMS.registerSimpleBlockItem(SCRUBBER);
     public static final Supplier<BlockEntityType<ScrubberBlockEntity>> SCRUBBER_BE = BLOCK_ENTITIES.register("scrubber",
             () -> BlockEntityType.Builder.of(ScrubberBlockEntity::new, SCRUBBER.get()).build(null));

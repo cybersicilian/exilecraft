@@ -1,7 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "exile_core:block/scrubber"
-    }
+    "": {"model": "exile_core:block/scrubber"}
   }
 }

@@ -1,0 +1,20 @@
+Faces for the furniture of a pack's workshops, in four ages: a joiner's bench, an engineer's bench, a master's assembly table, a magician's study table, and racks, cases and crocks that stand round them.
+
+Draw a sheet of Minecraft BLOCK TEXTURES, each a 16x16 pixel-art tile enlarged with hard square pixels (every texture pixel one solid square, no detail smaller than one pixel), original designs in Mojang's vanilla block style: light from the top left, 4 to 6 flat shades per material in clumpy clusters, 1-pixel joints in the darkest shades, no gradients, no dithering, no noise, no outline round the tile. One square 1024x1024 image. 4 columns by 4 rows of SQUARE tiles, each tile filling its own equal cell except for an even gap, with flat pure magenta #FF00FF in the gaps between tiles and round the edge. Every tile is a completely filled square (no magenta inside a tile). No text, labels, numbers or grid lines. No magenta, pink or purple anywhere in a tile.
+Tiles, left to right, top to bottom, exactly one per cell:
+1 joiner's bench top from above: four thick pale beech planks running left to right, saw nicks and a few chisel scars, a dark wooden end cap strip down the left and right edges
+2 engineer's bench top from above: flat grey steel surface plate with a fine engraved square border line, a brass rivet in each corner, a few bright scratches
+3 master's table top from above: black slate slab framed by a thin brass inlay line, small brass corner ornaments
+4 magician's table top from above: very dark blue-stained walnut with one thin silver inlaid circle touching the edges and a small silver star in each corner
+5 slate writing board seen from the front: dark grey slate with a few short white chalk strokes, a plain wooden frame round it
+6 drawer front: brown oak drawer panel with a raised border and one dark iron ring pull in the centre
+7 riveted copper panel: warm copper sheet with a row of darker rivets along the top and the bottom, a touch of green tarnish in the corners
+8 cast iron panel: black-grey iron with a raised simple cross-braced frame
+9 carved dark walnut panel: deep brown wood with a raised lozenge in the centre and a raised border
+10 pinning board: cream paper over cork, a faint square ruling of slightly darker lines
+11 pickling brine from above: cloudy yellow-green brine with a few dark peppercorns and dill sprigs
+12 salt-glazed stoneware: warm grey-brown crock side with one dark blue painted band near the top and a speckled glaze
+13 ventilation louvres: five horizontal grey iron slats, dark gaps between them, a riveted iron frame
+14 filter cloth: off-white cloth pleated vertically, caked grey-yellow at the lower half
+15 storehouse racking seen from the front: a dark timber frame with two shelves holding tan sacks and small wooden crates
+16 dark green wool felt, soft clumps, one stitched line along the top edge

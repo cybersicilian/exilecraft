@@ -17,6 +17,7 @@ from sprite_fit import cells, keyed, ramp
 from works_foundry import faces as foundry_faces
 from works_hand import faces as hand_faces
 from works_pottery import faces as pottery_faces
+from works_room import faces as room_faces
 from works_stamps import KEY, STAMPS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -69,6 +70,7 @@ def faces() -> dict[str, Image.Image]:
     out.update(foundry_faces())
     out.update(pottery_faces())
     out.update(hand_faces())
+    out.update(room_faces())
     return out
 
 

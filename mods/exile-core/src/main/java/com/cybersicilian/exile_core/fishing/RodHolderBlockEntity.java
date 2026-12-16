@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.fishing;
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.part.Moves;
+import com.cybersicilian.exile_core.part.PartState;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -22,7 +24,10 @@ import net.minecraft.world.level.block.state.BlockState;
 /** A rod holder's line ({@link NightLines}): the rod set in it, who set it, the night last fished and the catch waiting. */
 @KeepsState.Exempt("A worksite: the rod and the catch spill when it is broken; who set the line and the night it last "
         + "fished belong to the spot.")
-public final class RodHolderBlockEntity extends BlockEntity {
+public final class RodHolderBlockEntity extends BlockEntity implements Moves {
+    /** The rod in the fork, there while one is set, and its tip nodding while a catch waits on the line. */
+    public static final int ROD = 0, NOD = 1;
+    private final PartState parts = new PartState(2);
     private static final int CHECK_TICKS = 100;
     private ItemStack rod = ItemStack.EMPTY;
     private Optional<UUID> setter = Optional.empty();
@@ -31,6 +36,25 @@ public final class RodHolderBlockEntity extends BlockEntity {
 
     public RodHolderBlockEntity(BlockPos pos, BlockState state) {
         super(Tackle.ROD_HOLDER_BE.get(), pos, state);
+    }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    /** The rod shows as the block's state says; the nod is what the server last sent. */
+    @Override
+    public float want(int part) {
+        return part == ROD ? getBlockState().getValue(RodHolderBlock.HAS_ROD) ? 1 : 0 : parts.target(part);
+    }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        parts.write(tag);
+        return tag;
     }
 
     public ItemStack rod() { return rod; }
@@ -86,6 +110,7 @@ public final class RodHolderBlockEntity extends BlockEntity {
 
     private void changed() {
         setChanged();
+        parts.set(this, NOD, caught.isEmpty() ? 0 : 1);
         if (level != null && !level.isClientSide) {
             BlockState s = getBlockState();
             if (s.getValue(RodHolderBlock.HAS_ROD) == rod.isEmpty()) level.setBlockAndUpdate(worldPosition, s.setValue(RodHolderBlock.HAS_ROD, !rod.isEmpty()));
@@ -111,5 +136,7 @@ public final class RodHolderBlockEntity extends BlockEntity {
         fishedDay = tag.contains("fished_day") ? tag.getLong("fished_day") : -1;
         caught.clear();
         for (Tag t : tag.getList("caught", Tag.TAG_COMPOUND)) ItemStack.parse(registries, t).ifPresent(caught::add);
+        if (tag.contains("parts")) parts.read(tag);   // a client's copy: only how the rod stands
+        else parts.set(this, NOD, caught.isEmpty() ? 0 : 1);
     }
 }

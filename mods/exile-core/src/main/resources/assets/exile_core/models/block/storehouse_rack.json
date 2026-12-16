@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "minecraft:block/barrel_top",
-    "side": "minecraft:block/barrel_side"
-  }
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/racking", "board": "exile_core:block/works/board", "racking": "exile_core:block/works/racking"},
+  "elements": [
+    {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#racking", "cullface": "north"}, "south": {"uv": [0, 0, 16, 16], "texture": "#racking", "cullface": "south"}, "west": {"uv": [0, 0, 16, 16], "texture": "#racking", "cullface": "west"}, "east": {"uv": [0, 0, 16, 16], "texture": "#racking", "cullface": "east"}, "up": {"uv": [0, 0, 16, 16], "texture": "#board", "cullface": "up"}, "down": {"uv": [0, 0, 16, 16], "texture": "#board", "cullface": "down"}}}
+  ]
 }

@@ -3,11 +3,15 @@ package com.cybersicilian.exile_core.part.client;
 import com.cybersicilian.exile_core.dressing.DressingRegistry;
 import com.cybersicilian.exile_core.dressing.RockerBoxBlock;
 import com.cybersicilian.exile_core.dressing.SpallingStoneBlock;
+import com.cybersicilian.exile_core.fishing.RodHolderBlockEntity;
+import com.cybersicilian.exile_core.fishing.Tackle;
 import com.cybersicilian.exile_core.lumber.LumberRegistry;
 import com.cybersicilian.exile_core.lumber.SawhorseBlock;
 import com.cybersicilian.exile_core.part.client.Moving.Drive;
 import com.cybersicilian.exile_core.part.client.Moving.Linkage;
 import com.cybersicilian.exile_core.part.client.Moving.Motion;
+import com.cybersicilian.exile_core.pollution.PollutionRegistry;
+import com.cybersicilian.exile_core.pollution.ScrubberBlockEntity;
 import com.cybersicilian.exile_core.quern.QuernRegistry;
 import com.cybersicilian.exile_core.stock.BenchViseBlock;
 import com.cybersicilian.exile_core.stock.StockRegistry;
@@ -111,6 +115,16 @@ final class HandWorks {
             part("spinning_wheel", "treadle", SpinningWheelBlock.WHEEL, SPUN.through(s -> 0.5f - 0.5f * Mth.cos(s * 3 * Mth.TWO_PI)),
                     Motion.turn(1, 0, 0, 8, 1, 1.5f, 0, 12)));
 
+    /** The rod set on the bank nods at the fork while a catch pulls, its bell and its line with it. */
+    static final List<Moving> ROD_HOLDER = List.of(part("rod_holder", "rod", RodHolderBlockEntity.NOD, Drive.work(16), Motion.turn(1, 0, 0, 8, 11, 8, 0, -6))
+            .on(part("rod_holder", "rod", RodHolderBlockEntity.ROD, Drive.ease(1), Motion.still().unlessNone())));
+
+    /** The scrubber's fan never stops, the air going through it; the acid it has caught stands in the tube. */
+    private static final float FAN_TURN = 24;
+    static final List<Moving> SCRUBBER = List.of(
+            part("scrubber", "fan", ScrubberBlockEntity.TUBE, (be, p, now) -> (float) (now % FAN_TURN / FAN_TURN), Motion.turn(0, 1, 0, 8, 13.5f, 8, 0, 360)),
+            part("scrubber", "acid", ScrubberBlockEntity.TUBE, GATHER, Motion.unroll(4.25f).unlessNone()));
+
     private static List<Moving> with(List<Moving> parts, Moving... more) {
         List<Moving> out = new ArrayList<>(parts);
         out.addAll(List.of(more));
@@ -128,5 +142,7 @@ final class HandWorks {
         PartRenderer.register(modBus, LumberRegistry.SAWHORSE_BE, SAWHORSE);
         PartRenderer.register(modBus, DressingRegistry.SPALLING_STONE_BE, SPALLING_STONE);
         PartRenderer.register(modBus, Workshops.SPINNING_WHEEL_BE, SPINNING_WHEEL);
+        PartRenderer.register(modBus, Tackle.ROD_HOLDER_BE, ROD_HOLDER);
+        PartRenderer.register(modBus, PollutionRegistry.SCRUBBER_BE, SCRUBBER);
     }
 }

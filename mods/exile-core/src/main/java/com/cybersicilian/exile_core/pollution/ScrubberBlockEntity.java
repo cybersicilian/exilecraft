@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.pollution;
 
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.part.Moves;
+import com.cybersicilian.exile_core.part.PartState;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -25,7 +27,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  * Sulphur dioxide piped in ({@link #intake}, {@code #c:sulfur_dioxide}: a roast's captured gas, #795) becomes acid
  * too, one per {@link #GAS_PER_ACID} mB, so a roast line feeds its own acid leach.
  */
-public final class ScrubberBlockEntity extends BlockEntity implements KeepsState {
+public final class ScrubberBlockEntity extends BlockEntity implements KeepsState, Moves {
+    /** The acid in the sight tube on its front. Its fan turns by itself. */
+    public static final int TUBE = 0;
     /** Air units of sulphur dioxide caught per acid: a scrubber in air half sulphur dioxide makes one every three or four minutes. */
     public static final double SULPHUR_PER_ACID = 10;
     static final int MAX_ACID = 64;
@@ -38,6 +42,7 @@ public final class ScrubberBlockEntity extends BlockEntity implements KeepsState
     private double sulphur;
     private int acid;
     private int gas;
+    private final PartState parts = new PartState(1);
 
     public ScrubberBlockEntity(BlockPos pos, BlockState state) { super(PollutionRegistry.SCRUBBER_BE.get(), pos, state); }
 
@@ -53,10 +58,29 @@ public final class ScrubberBlockEntity extends BlockEntity implements KeepsState
             acid = Math.min(MAX_ACID, acid + whole);
             sulphur -= whole * SULPHUR_PER_ACID;
         }
-        setChanged();
+        kept();
     }
 
     public int acid() { return acid; }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        parts.write(tag);
+        return tag;
+    }
+
+    /** The acid changed: it is saved, and the tube stands as full as it is. */
+    private void kept() {
+        setChanged();
+        parts.set(this, TUBE, acid / (float) MAX_ACID);
+    }
 
     /** One tank that only takes sulphur dioxide, turning it straight into acid; nothing is drained from it. */
     public IFluidHandler intake() {
@@ -77,7 +101,7 @@ public final class ScrubberBlockEntity extends BlockEntity implements KeepsState
                 gas += n;
                 acid += gas / GAS_PER_ACID;
                 gas %= GAS_PER_ACID;
-                setChanged();
+                kept();
                 return n;
             }
 
@@ -95,7 +119,7 @@ public final class ScrubberBlockEntity extends BlockEntity implements KeepsState
         Item item = acidItem();
         ItemStack out = item == null || acid <= 0 ? ItemStack.EMPTY : new ItemStack(item, acid);
         acid = 0;
-        setChanged();
+        kept();
         return out;
     }
 
@@ -119,7 +143,7 @@ public final class ScrubberBlockEntity extends BlockEntity implements KeepsState
                 int n = Math.min(amount, acid);
                 if (!simulate) {
                     acid -= n;
-                    setChanged();
+                    kept();
                 }
                 return new ItemStack(item, n);
             }
@@ -147,5 +171,7 @@ public final class ScrubberBlockEntity extends BlockEntity implements KeepsState
         acid = tag.getInt("acid");
         sulphur = tag.getDouble("sulphur");
         gas = tag.getInt("gas");
+        if (tag.contains("parts")) parts.read(tag);   // a client's copy
+        else parts.set(this, TUBE, acid / (float) MAX_ACID);
     }
 }

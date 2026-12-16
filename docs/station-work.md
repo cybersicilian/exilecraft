@@ -366,7 +366,24 @@ station is the real thing.
 A crank has weight (`PartState.spin`): a stroke sends it round, it coasts to rest, and strokes kept in time run into one
 another. Motion is in `part/client/HandWorks`; a crank station extends `work/CrankedBlockEntity` (feed, tray, progress), a
 station that holds its piece as a worktop item extends `work/HandStationBlock`. Models and faces are in
-`tools/textures/works_hand.py`. The other processes' blocks: [#3558](https://github.com/cybersicilian/exilecraft/issues/3558).
+`tools/textures/works_hand.py`.
+
+The workshops' furniture (Ian, 2026-12-16: "lets continue to make sure that everything is appropriately and properly
+modeled") stands in its own art too, from `tools/textures/works_room.py`. Each bench of the ladder is its age's: a joiner's
+planks with a wooden vise and a mallet, an engineer's steel plate on copper with a gauge, the master's brass-inlaid slab on
+cast iron, the study's silver-inlaid night wood with a candle, the tailor's cloth top with spools and a measure. The slate
+hangs on a board on the right flank, and the grid and shelf keep their places.
+
+| Block | Moves | Shows |
+|---|---|---|
+| Rod holder | The rod, its bell and its line nod while a catch waits | The rod, when one is set |
+| Scrubber | The fan turns under its grille | Its acid, rising in the sight tube |
+| Pickling crock | | The brine and the batch; shut, a cloth and a board under a stone |
+| Weapon rack, armour rack | | Your pieces on felted pegs, and on a stuffed form |
+| Specimen case | | The insects on ruled paper under glass; every wood's case is this model with its own frame |
+| Storehouse rack | | Sacks and crates on two shelves |
+
+The other processes' blocks: [#3558](https://github.com/cybersicilian/exilecraft/issues/3558).
 
 ## Watching teaches
 

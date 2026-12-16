@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/plate", "brine": "exile_core:block/works/brine"},
+  "elements": [
+    {"from": [3.3, 4.25, 0.1], "to": [4.7, 10.75, 0.6], "faces": {"north": {"uv": [11.3, 5.25, 12.7, 11.75], "texture": "#brine"}, "south": {"uv": [3.3, 5.25, 4.7, 11.75], "texture": "#brine"}, "west": {"uv": [0.1, 5.25, 0.6, 11.75], "texture": "#brine"}, "east": {"uv": [15.4, 5.25, 15.9, 11.75], "texture": "#brine"}, "up": {"uv": [3.3, 0.1, 4.7, 0.6], "texture": "#brine"}, "down": {"uv": [3.3, 15.4, 4.7, 15.9], "texture": "#brine"}}}
+  ]
+}

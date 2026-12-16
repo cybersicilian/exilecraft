@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/plate", "brass": "exile_core:block/works/brass", "plate": "exile_core:block/works/plate"},
+  "elements": [
+    {"from": [7, 12.25, 7], "to": [9, 14.75, 9], "faces": {"north": {"uv": [7, 1.25, 9, 3.75], "texture": "#brass"}, "south": {"uv": [7, 1.25, 9, 3.75], "texture": "#brass"}, "west": {"uv": [7, 1.25, 9, 3.75], "texture": "#brass"}, "east": {"uv": [7, 1.25, 9, 3.75], "texture": "#brass"}, "up": {"uv": [7, 7, 9, 9], "texture": "#brass"}, "down": {"uv": [7, 7, 9, 9], "texture": "#brass"}}},
+    {"from": [2.75, 13.25, 7], "to": [7, 13.75, 9], "faces": {"north": {"uv": [9, 2.25, 13.25, 2.75], "texture": "#plate"}, "south": {"uv": [2.75, 2.25, 7.0, 2.75], "texture": "#plate"}, "west": {"uv": [7, 2.25, 9, 2.75], "texture": "#plate"}, "east": {"uv": [7, 2.25, 9, 2.75], "texture": "#plate"}, "up": {"uv": [2.75, 7, 7.0, 9], "texture": "#plate"}, "down": {"uv": [2.75, 7, 7.0, 9], "texture": "#plate"}}},
+    {"from": [9, 13.25, 7], "to": [13.25, 13.75, 9], "faces": {"north": {"uv": [2.75, 2.25, 7.0, 2.75], "texture": "#plate"}, "south": {"uv": [9, 2.25, 13.25, 2.75], "texture": "#plate"}, "west": {"uv": [7, 2.25, 9, 2.75], "texture": "#plate"}, "east": {"uv": [7, 2.25, 9, 2.75], "texture": "#plate"}, "up": {"uv": [9, 7, 13.25, 9], "texture": "#plate"}, "down": {"uv": [9, 7, 13.25, 9], "texture": "#plate"}}},
+    {"from": [7, 13.25, 2.75], "to": [9, 13.75, 7], "faces": {"north": {"uv": [7, 2.25, 9, 2.75], "texture": "#plate"}, "south": {"uv": [7, 2.25, 9, 2.75], "texture": "#plate"}, "west": {"uv": [2.75, 2.25, 7.0, 2.75], "texture": "#plate"}, "east": {"uv": [9, 2.25, 13.25, 2.75], "texture": "#plate"}, "up": {"uv": [7, 2.75, 9, 7.0], "texture": "#plate"}, "down": {"uv": [7, 9, 9, 13.25], "texture": "#plate"}}},
+    {"from": [7, 13.25, 9], "to": [9, 13.75, 13.25], "faces": {"north": {"uv": [7, 2.25, 9, 2.75], "texture": "#plate"}, "south": {"uv": [7, 2.25, 9, 2.75], "texture": "#plate"}, "west": {"uv": [9, 2.25, 13.25, 2.75], "texture": "#plate"}, "east": {"uv": [2.75, 2.25, 7.0, 2.75], "texture": "#plate"}, "up": {"uv": [7, 9, 9, 13.25], "texture": "#plate"}, "down": {"uv": [7, 2.75, 9, 7.0], "texture": "#plate"}}}
+  ]
+}

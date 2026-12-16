@@ -48,7 +48,7 @@ public final class PicklingCrockBlock extends BaseEntityBlock implements Tell.So
     public static final MapCodec<PicklingCrockBlock> CODEC = simpleCodec(PicklingCrockBlock::new);
     /** The lid: on while a batch pickles (the model draws it). */
     public static final BooleanProperty SEALED = BooleanProperty.create("sealed");
-    private static final VoxelShape SHAPE = box(3, 0, 3, 13, 13, 13);
+    private static final VoxelShape SHAPE = box(3, 0, 3, 13, 12, 13), SHUT = box(3, 0, 3, 13, 15, 13);
 
     public PicklingCrockBlock(Properties props) {
         super(props);
@@ -65,7 +65,7 @@ public final class PicklingCrockBlock extends BaseEntityBlock implements Tell.So
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return state.getValue(SEALED) ? SHUT : SHAPE; }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new PicklingCrockBlockEntity(pos, state); }
