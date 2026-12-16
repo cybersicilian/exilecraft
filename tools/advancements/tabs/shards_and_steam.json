@@ -581,8 +581,8 @@
         {
           "kind": "have",
           "match": "exile_frontier:discord_heart",
-          "count": 3,
-          "say": "Three Discord Hearts"
+          "count": 1,
+          "say": "A Discord Heart"
         }
       ],
       "required": false

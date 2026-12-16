@@ -26,7 +26,7 @@
       "trigger": "exile_core:holding",
       "conditions": {
         "match": "exile_frontier:discord_heart",
-        "count": 3
+        "count": 1
       }
     }
   },
