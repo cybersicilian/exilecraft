@@ -1,5 +1,5 @@
 {
-  "_note": "The Act 0 station (design: Crafting, The grid). It takes every crafting recipe no other station file names; later stations (workbench, carpentry bench...) claim theirs by recipe, output tag or mod. Ring 3 cells cost a few copper; reach is the craft-from-nearby radius in blocks.",
+  "_note": "The Act 0 station (design: Crafting, The grid). It takes every crafting recipe no other station file names; later stations (workbench, carpentry bench...) claim theirs by recipe, output tag or mod. Ring 3 cells cost 10 garnets each to inlay (Ian's Q6, 2026-12-16; was 3, a third of an Act 0 kill for all five); reach is the craft-from-nearby radius in blocks.",
   "station": "exile_core:crafting_stump",
   "skill": "construction",
   "xp_per_ingredient": 0.5,
@@ -7,7 +7,7 @@
   "cell_costs": {
     "3": {
       "tag": "exile_core:coins/garnet",
-      "count": 3
+      "count": 10
     }
   },
   "default": true,

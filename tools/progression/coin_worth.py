@@ -336,8 +336,9 @@ def rewrite(tbl, path, left=None, owners=None):
 
 def chest_pools(act):
     """A structure chest's money by its place's act, by worth: garnets always, a purse worth a topaz bead or more from
-    Act 2, a sapphire bead's worth from 5, a diamond bead's at 8. The amounts grow with the place; the coins follow the amount."""
-    lo, hi = {0: (2, 6), 1: (4, 12), 2: (6, 20), 3: (10, 30), 4: (15, 40), 5: (20, 60), 6: (25, 70), 7: (30, 80),
+    Act 2, a sapphire bead's worth from 5, a diamond bead's at 8. The amounts grow with the place; the coins follow the amount.
+    The Wake (Act 0) and the Settling (Acts 1-2) pay about one kill a chest (Ian's Q6, 2026-12-16; they paid a third of one)."""
+    lo, hi = {0: (4, 12), 1: (8, 24), 2: (8, 24), 3: (10, 30), 4: (15, 40), 5: (20, 60), 6: (25, 70), 7: (30, 80),
               8: (40, 90)}[min(act, 8)]
 
     def pool(rate, a, b, chance=None):

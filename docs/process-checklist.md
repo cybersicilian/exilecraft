@@ -672,7 +672,7 @@ Goal: Your first crafting place: planks, sticks, cordage, bindings and patterns.
 - [ ] 1. Use a knife (a bare knapped blade, any sword or dagger) on the top of a log.
 - [ ] 2. Lay ingredients on the top's cells, or use the side and pick a recipe card.
 - [ ] 3. Use the side again to craft; sneak with an empty hand for a batch.
-- [ ] 4. The outer cells cost 3 garnet beads each to open.
+- [ ] 4. The outer cells cost 10 garnet beads each to open.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Joinery bench
