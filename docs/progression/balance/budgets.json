@@ -25,6 +25,10 @@
     "GaleOrreryEntity": 5, "SelenarchEntity": 9, "VohrYmTeratEntity": 9, "KaplanEntity": 10,
     "WardenFight": 6, "WitherTithe": 7
   },
+  "_side_bosses": "Optional Frontier bosses off the core route (docs/bosses/README.md), read like bosses against their act's boss window; added 2026-12-16 so the yardstick shows them",
+  "side_bosses": {
+    "OozeRegentEntity": 1, "ThrummotherEntity": 2, "AnuEntity": 5, "DreadLichEntity": 6, "DreadQueenEntity": 6, "HundredcarEntity": 7
+  },
   "_aliases": "role-table names that are not Tinkers ids, mapped to the Tinkers material the pack uses for them",
   "aliases": {
     "stone": "rock",

@@ -79,6 +79,12 @@ the boss's trial, not a verdict: weak spots, part breaks and modifiers raise rea
 | Kaplan | 10 | 4850 | 40368-80735 | 0.12 | low | 40368-80735 |
 | WardenFight | 6 | 8000 | 7779-15558 | 1.03 | ok | 7779-15558 |
 | WitherTithe | 7 | 12000 | 11741-23482 | 1.02 | ok | 11741-23482 |
+| OozeRegent (side) | 1 | 900 | 993-1986 | 0.91 | low | 993-1986 |
+| Thrummother (side) | 2 | 1050 | 1499-2998 | 0.70 | low | 1499-2998 |
+| Anu (side) | 5 | 2400 | 5154-10308 | 0.47 | low | 5154-10308 |
+| DreadLich (side) | 6 | 2600 | 7779-15558 | 0.33 | low | 7779-15558 |
+| DreadQueen (side) | 6 | 2800 | 7779-15558 | 0.36 | low | 7779-15558 |
+| Hundredcar (side) | 7 | 2600 | 11741-23482 | 0.22 | low | 11741-23482 |
 
 Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21.
 

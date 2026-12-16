@@ -219,10 +219,13 @@ def boss_health(cls):
 def boss_check(cfg, rows):
     """Each Frontier boss's solo health against its act's boss window: low, ok or high."""
     out = []
-    for cls, act in cfg["bosses"].items():
+    side = cfg.get("side_bosses", {})
+    for cls, act in list(cfg["bosses"].items()) + list(side.items()):
         health, window = boss_health(cls), rows[act]["budgets"]["boss"]["health_solo"]
+        if health is None:  # the table says "not found"; say it where a run shows it too (audit 2026-12-16)
+            print(f"yardstick: no MAX_HEALTH for {cls} under exile-frontier", file=sys.stderr)
         verdict = None if health is None else "low" if health < window[0] else "high" if health > window[1] else "ok"
-        out.append({"boss": cls.removesuffix("Entity"), "act": act, "health": health, "window": window,
+        out.append({"boss": cls.removesuffix("Entity") + (" (side)" if cls in side else ""), "act": act, "health": health, "window": window,
                     "share_of_low": None if health is None else round(health / window[0], 2), "verdict": verdict})
     return out
 

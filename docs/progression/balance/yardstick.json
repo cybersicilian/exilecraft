@@ -2951,6 +2951,72 @@
       ],
       "share_of_low": 1.02,
       "verdict": "ok"
+    },
+    {
+      "boss": "OozeRegent (side)",
+      "act": 1,
+      "health": 900.0,
+      "window": [
+        993,
+        1986
+      ],
+      "share_of_low": 0.91,
+      "verdict": "low"
+    },
+    {
+      "boss": "Thrummother (side)",
+      "act": 2,
+      "health": 1050.0,
+      "window": [
+        1499,
+        2998
+      ],
+      "share_of_low": 0.7,
+      "verdict": "low"
+    },
+    {
+      "boss": "Anu (side)",
+      "act": 5,
+      "health": 2400.0,
+      "window": [
+        5154,
+        10308
+      ],
+      "share_of_low": 0.47,
+      "verdict": "low"
+    },
+    {
+      "boss": "DreadLich (side)",
+      "act": 6,
+      "health": 2600.0,
+      "window": [
+        7779,
+        15558
+      ],
+      "share_of_low": 0.33,
+      "verdict": "low"
+    },
+    {
+      "boss": "DreadQueen (side)",
+      "act": 6,
+      "health": 2800.0,
+      "window": [
+        7779,
+        15558
+      ],
+      "share_of_low": 0.36,
+      "verdict": "low"
+    },
+    {
+      "boss": "Hundredcar (side)",
+      "act": 7,
+      "health": 2600.0,
+      "window": [
+        11741,
+        23482
+      ],
+      "share_of_low": 0.22,
+      "verdict": "low"
     }
   ]
 }

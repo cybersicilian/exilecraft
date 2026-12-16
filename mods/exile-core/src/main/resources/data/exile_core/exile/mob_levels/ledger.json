@@ -1395,6 +1395,20 @@
       ]
     },
     {
+      "entity": "exile_frontier:shardling",
+      "levels": [
+        120,
+        200
+      ]
+    },
+    {
+      "entity": "exile_frontier:amp_eel",
+      "levels": [
+        200,
+        280
+      ]
+    },
+    {
       "entity": "exile_frontier:wall_skink",
       "levels": [
         50,
