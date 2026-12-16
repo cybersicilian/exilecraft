@@ -42,9 +42,10 @@ from the code, the cards and the registry, not played. Scores are a judgement fr
 | Rank | Fix | Why it comes here | Issue |
 |---|---|---|---|
 | 1 | Build it and try the swing in game | The timing can only be judged by hand | [#3555](https://github.com/cybersicilian/exilecraft/issues/3555) |
-| 2 | Give the long waits a decision | Lowest replay value in the audit; needs Ian's call | [#3557](https://github.com/cybersicilian/exilecraft/issues/3557) |
-| 3 | Light the current step at the 37 processes that don't | Knapping, carving, clay forming and assembly are met first | [#3556](https://github.com/cybersicilian/exilecraft/issues/3556) |
-| 4 | Ponder scenes for the remaining cards | Watching beats reading | [#3239](https://github.com/cybersicilian/exilecraft/issues/3239) |
+| 2 | Light the current step at the 37 processes that don't | Knapping, carving, clay forming and assembly are met first | [#3556](https://github.com/cybersicilian/exilecraft/issues/3556) |
+| 3 | Ponder scenes for the remaining cards | Watching beats reading | [#3239](https://github.com/cybersicilian/exilecraft/issues/3239) |
+
+Giving the long waits a decision was proposed and Ian declined it ([#3557](https://github.com/cybersicilian/exilecraft/issues/3557)).
 
 ## Checked and not checked
 

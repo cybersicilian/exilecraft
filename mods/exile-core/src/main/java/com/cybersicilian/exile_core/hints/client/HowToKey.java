@@ -81,7 +81,10 @@ public final class HowToKey {
             if (++held == HOLD_TICKS) opened = watchLooked(mc);
             return;
         }
-        if (held > 0 && !opened) PacketDistributor.sendToServer(new HowTo());
+        if (held > 0 && !opened) {
+            if (mc.player.isShiftKeyDown()) HintJournal.turn();   // sneaking, it turns the hint journal
+            else PacketDistributor.sendToServer(new HowTo());
+        }
         held = 0;
         opened = false;
     }

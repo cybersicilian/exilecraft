@@ -38,7 +38,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * First steps: one-line hints, each written into the Ledger's Diary the first time its trigger happens to a
  * player and never again (Design: Style guide, UI; skeuomorphic, so no popups, quest book or HUD text). The
- * HUD shows only a small quill mark for a moment when a note is written. The lines are data
+ * HUD shows a small quill mark for a moment when a note is written, and the last few stand in the hint journal at the
+ * screen's left edge ({@link HintLog}; Ian, 2026-12-16). The lines are data
  * ({@link HintTable}, {@code exile/hints/*.json}); the seen-set is saved on the player ({@link HintsSeen}); the
  * {@code enabled} switch in {@code config/exile_core-hints.toml} turns them all off.
  *
@@ -96,6 +97,7 @@ public final class ExileHints {
         ATTACHMENTS.register(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(HintTip.TYPE, HintTip.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onTip.accept(msg)))
+                .playToClient(HintLog.TYPE, HintLog.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> HintLog.onLog.accept(msg)))
                 .playToServer(HowTo.TYPE, HowTo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) HowTo.recall(p);
                 })));
@@ -246,6 +248,7 @@ public final class ExileHints {
 
     /** Shows the next due hint, if any. Called every player tick. */
     static void tick(ServerPlayer player) {
+        HintLog.tick(player);
         Waiting waiting = QUEUES.get(player.getUUID());
         if (waiting == null || waiting.queue().isEmpty()) return;
         Hint next = waiting.queue().poll(player.serverLevel().getGameTime(), gapTicks());
@@ -288,5 +291,6 @@ public final class ExileHints {
     static void forget(UUID player) {
         QUEUES.remove(player);
         HowTo.forget(player);
+        HintLog.forget(player);
     }
 }

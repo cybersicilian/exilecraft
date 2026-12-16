@@ -11,6 +11,7 @@ The one way to teach a process in words is a card standing in the world the firs
   fails on it (and on title packets) outside its allow-list, in CI too (#518, #535).
 - `sendSystemMessage` (chat) for game information. Commands answer through their `CommandSourceStack` (`sendSuccess`/`sendFailure`), and Exile Lens, a dev capture tool, is the exception; `action_bar.py` fails on `.sendSystemMessage(` in our mods too (#665). An invasion's herald is a horn and a smoke signal from the quarter it will come from, its end a cheer or a knell; a struck town's plea is a letter from its reeve.
 - Words or numbers on the HUD. One exception, at Ian's request (2026-11-29: "a location tag at the top next to a compass bar"): Exile Wilderness's compass bar and the location tag under it (`client/CompassBar`, `docs/worldgen.md` "On screen"), The bar always shows, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"); the tag shows for a few seconds when you arrive somewhere new ("it should show briefly"), then fades.
+- The hint journal at the left edge is another, at Ian's request (2026-12-16; § The hint journal).
 - Levels and skill XP are the second exception (Ian, 2026-12-02: "We need banners for level ups, etc., clearer skill xp
   indicators"). A skill level, a mastered skill and a character level each show a short banner under the compass
   (`ledger/client/LevelBanner`; `BannerQueue` shows one at a time). The location tag is the same banner (Ian,
@@ -219,6 +220,21 @@ card, *use* is right-click and *hit* is left-click; a hammer blow on hammered wo
   match; one not seen yet is seen then and goes into the Diary. Looking at no block, or at one with no card, H stands
   the last card you were shown again, before you, so an item's or a craft's card comes back too (Ian, 2026-12-04: "I
   don't know how to reopen them"). H was free in every situation and reads as "how to".
+
+### The hint journal
+
+Ian, 2026-12-16: "I'd also like a journal on the side of the screen that kinda helps surface those recent hints too." An
+exception to "no words on the HUD" (§ Never). A slip of the Ledger's paper at the left edge holds the last four hints
+you met (`hints/HintLog`, `hints/client/HintJournal`), process cards and plain Diary lines alike.
+
+- **The newest is written out; the older ones are a line each**, with the process's name and icon.
+- **It opens** for a new hint, for as long as that takes to read (10 s at least), and while you look at a station one of the
+  four tells of: that hint comes forward with the step you are on ("2/4"). Otherwise it folds to a tab with the newest
+  one's name.
+- **A process** shows what it is for and its first step until its block tells the next one; where no block can, every step.
+- **Sneak and tap the How-to key (H)** to turn it: opens by itself, always open, hidden. Saved in
+  `config/exile_core-hint_journal.toml` and in the Ledger's settings.
+- The server reads the list off the hints seen, once a second, so it survives a login and follows a change of character.
 
 ## Other homes for information
 

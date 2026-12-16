@@ -122,7 +122,7 @@ public final class LedgerInk {
     }
 
     /** An item drawn half size, a margin's mark (8 px). */
-    static void smallItem(GuiGraphics g, ItemStack item, int x, int y) {
+    public static void smallItem(GuiGraphics g, ItemStack item, int x, int y) {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(0.5f, 0.5f, 1f);
