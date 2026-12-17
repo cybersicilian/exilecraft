@@ -73,7 +73,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Notice boards 12/17** ([#3580](https://github.com/cybersicilian/exilecraft/issues/3580)): the board is 3 by 3 (one block without room; old ones grow), with wanted posters, needs, notes and town news drawn on the cork; towns no longer ask for dirt paths or patterned blocks; eleven new errand forms. Compiled, unit tests pass; not seen in a client. docs/town-growth.md.
 
-**Performance pass 12/17** ([#3573](https://github.com/cybersicilian/exilecraft/issues/3573)): eight server and landmark costs cut from a JFR of a live game; table in docs/performance.md § Results. Type-checked with javac and `SiteSearchTest` passes; no Gradle build, boot or after-run.
+**Performance pass 12/17** ([#3573](https://github.com/cybersicilian/exilecraft/issues/3573)): eight server and landmark costs cut from a JFR of a live game; tables in docs/performance.md § Results. Second pass (4a3d3fecb): far animals' goals, lunar lookup, snow melt. Compiled; not booted, no after-run.
 
 **Towns 12/17**: Wayworks towns start with up to 50 people, one per bed ([#3584](https://github.com/cybersicilian/exilecraft/issues/3584)); fifty folk cost about 3.3 ms of CPU a tick, quiet or busy (docs/performance.md § Towns of fifty; `CrowdGameTest`). All 164 exile-command GameTests passed at 15:17; no pack build, no generated town that big seen. Before that ([#3576](https://github.com/cybersicilian/exilecraft/issues/3576)): every trader gets a shop that grows with their trade (`world/ShopFronts`), walled structures are named places (`WalledPlaces`), crewed guns fire ([#1913](https://github.com/cybersicilian/exilecraft/issues/1913)); not seen in play.
 
