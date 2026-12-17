@@ -11,10 +11,6 @@
       "required": false
     },
     {
-      "id": "mvs:azelea_house",
-      "required": false
-    },
-    {
       "id": "mvs:barn",
       "required": false
     },
@@ -55,19 +51,7 @@
       "required": false
     },
     {
-      "id": "mvs:deepslate_house",
-      "required": false
-    },
-    {
-      "id": "mvs:desert_house",
-      "required": false
-    },
-    {
       "id": "mvs:desert_pump",
-      "required": false
-    },
-    {
-      "id": "mvs:diorite_and_deepslate_house",
       "required": false
     },
     {
@@ -83,10 +67,6 @@
       "required": false
     },
     {
-      "id": "mvs:fox_hut",
-      "required": false
-    },
-    {
       "id": "mvs:gallows",
       "required": false
     },
@@ -96,10 +76,6 @@
     },
     {
       "id": "mvs:horse_pen",
-      "required": false
-    },
-    {
-      "id": "mvs:house",
       "required": false
     },
     {
@@ -139,10 +115,6 @@
       "required": false
     },
     {
-      "id": "mvs:mud_brick_house_1",
-      "required": false
-    },
-    {
       "id": "mvs:mushroom_pond",
       "required": false
     },
@@ -156,10 +128,6 @@
     },
     {
       "id": "mvs:ocean_tower",
-      "required": false
-    },
-    {
-      "id": "mvs:out_house",
       "required": false
     },
     {
@@ -207,10 +175,6 @@
       "required": false
     },
     {
-      "id": "mvs:small_campfire_lantern",
-      "required": false
-    },
-    {
       "id": "mvs:small_cherry_lantern",
       "required": false
     },
@@ -240,10 +204,6 @@
     },
     {
       "id": "mvs:small_spruce_lantern",
-      "required": false
-    },
-    {
-      "id": "mvs:small_swamp_house",
       "required": false
     },
     {
@@ -283,27 +243,11 @@
       "required": false
     },
     {
-      "id": "mvs:tall_house",
-      "required": false
-    },
-    {
-      "id": "mvs:villager_statue",
-      "required": false
-    },
-    {
       "id": "mvs:warped_house",
       "required": false
     },
     {
       "id": "mvs:wheat_grain_bin",
-      "required": false
-    },
-    {
-      "id": "mvs:windmill",
-      "required": false
-    },
-    {
-      "id": "mvs:wooden_wheat_farm",
       "required": false
     },
     {
