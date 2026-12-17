@@ -265,13 +265,14 @@ def kneeling_legs() -> dict:
 
 def low_body(plunged: str) -> dict:
     """Brought low: the bay under one foot gone, that leg down through the floor past the knee, the other
-    knelt on the deck and trailing behind, his chest pitched over onto his free palm."""
+    knelt on the deck and trailing behind, his chest pitched over onto his free palm and his
+    mask down in reach of a blade (no higher than 48 rig pixels)."""
     other = "right" if plunged == "left" else "left"
-    drop = 75.0
+    drop = 95.0
     return {"root": {"rotation": [0, 0, 0], "position": [0, -drop, 0]},
             f"{plunged}_thigh": [-8, 0, 0], f"{plunged}_shin": [4, 0, 0], **trailing(other, drop),
-            "torso": [36, 0, 4 if plunged == "left" else -4], "hood": [-18, 0, 0],
-            **arm("left", -10, -60, 90, out=20), **fist("left", 10, -10), **arm("right", -40, -30, 0, 10)}
+            "torso": [55, 0, 4 if plunged == "left" else -4], "hood": [-8, 0, 0],
+            **arm("left", 30, -60, 30, out=35), **fist("left", -20, -10), **arm("right", -40, -30, 0, 10)}
 
 
 def grounded(rig: Rig, pose: dict, bones: list[str]) -> float:
@@ -483,9 +484,9 @@ def brought_low(plunged: str) -> Clip:
     drops and the axe toppling onto the deck beside him, where he grabs it to brace himself; then held there
     (LOW_TICKS 100), hauling breaths, the hood up at whoever did it."""
     p = {**low_body(plunged), **GRIPPED}
-    heave = {**p, "torso": [32, 0, p["torso"][2]], "hood": [-32, 0, 0]}
+    heave = {**p, "torso": [51, 0, p["torso"][2]], "hood": [-20, 0, 0]}
     return {"length": 2.0, "loop": "hold", "keys": [
-        key(0.0, None, GRIPPED), key(0.5, "in_cubic", p), key(0.8, "out", {**p, "torso": [40, 0, p["torso"][2]]}),
+        key(0.0, None, GRIPPED), key(0.5, "in_cubic", p), key(0.8, "out", {**p, "torso": [59, 0, p["torso"][2]]}),
         key(1.4, "in_out", heave), key(2.0, "in_out", p)],
         "hold": hold([(0.0, None, PLANTED), (0.6, "in_out", BRACE)],
                      right=[(0.0, STAND), (0.15, None), (0.45, None), (0.85, 100.0)])}
