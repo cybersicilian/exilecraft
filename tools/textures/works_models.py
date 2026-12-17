@@ -63,6 +63,60 @@ def market_stall() -> Works:
                  parts={"blind": [box(1, 16, 2.25, 15, 26, 2.75, "linen")]})
 
 
+def trays(tex: str) -> list[Element]:
+    """The two steps of a stall's trays, where MarketStallBlock's parts are."""
+    out = [box(0, 9, 4, 16, 10, 5, tex), box(0, 4, 0, 16, 5, 1, tex)]
+    for x in (0, 5, 10, 15):
+        out += [box(x, 9, 5, x + 1, 10, 7, tex), box(x, 4, 1, x + 1, 5, 4, tex)]
+    return out
+
+
+def cellar_counter() -> Works:
+    """The least of a trader's shops: boards over two barrels, three trays on them, a candle."""
+    def barrel(x: float) -> list[Element]:
+        return [box(x, 0, 4, x + 6, 10, 12, "timber", up="end"),
+                box(x - 0.25, 2, 3.75, x + 6.25, 3, 12.25, "bar"), box(x - 0.25, 7, 3.75, x + 6.25, 8, 12.25, "bar")]
+    rims = [box(0.5, 11, 3, 15.5, 12, 3.75, "wicker"), box(0.5, 11, 8.25, 15.5, 12, 9, "wicker")]
+    rims += [box(x, 11, 3.75, x + 0.75, 12, 8.25, "wicker") for x in (0.5, 5.25, 10, 14.75)]
+    return Works(still=[*barrel(1.25), *barrel(8.75), box(0, 10, 1, 16, 11, 8, "board"), box(0, 10, 8.2, 16, 11, 15, "board"), *rims,
+                        box(12.5, 11, 11.5, 14.5, 11.5, 13.5, "plate"), box(13, 11.5, 12, 14, 14, 13, "linen"),
+                        box(2, 11, 11, 5, 11.5, 14, "parchment")], particle="board")
+
+
+def shop_counter() -> Works:
+    """Half of a shop: panelled walnut, brass-edged steps, a tiled roof on turned posts. Two stand side by side."""
+    still: list[Element] = [
+        box(0, 0, 8, 16, 14, 16, "walnut_panel"), box(0, 14, 7, 16, 16, 16, "board"), box(0, 15, 6.75, 16, 16, 7, "brass"),
+        box(0, 0, 4, 16, 9, 8, "walnut_panel"), box(0, 0, 0, 16, 4, 4, "walnut_panel"), *trays("brass")]
+    posts = [box(0, 16, 14, 1.5, 31, 16, "post"), box(0, 5, 2, 1, 16, 3, "post"), box(0, 16, 2, 1, 26, 3, "post")]
+    roof = ("x", SLOPE, (8.0, 28.0, 8.0))
+    tiles: list[Element] = []
+    for i in range(4):  # courses of tile, each lapping the one in front
+        tiles += [box(0, 27 + 0.4 * (i % 2), 4 * i, 16, 28.5 + 0.4 * (i % 2), 4 * i + 4, "red", roof)]
+    tiles += [box(0, 25, 0, 16, 27, 0.75, "walnut_panel", roof), box(0, 24.5, -0.25, 16, 25, 1, "brass", roof)]
+    shelf = [box(1.5, 22, 13, 14.5, 23, 16, "board"), box(3, 23, 13.5, 5, 26, 15.5, "ceramic"), box(6.5, 23, 13.5, 9, 25, 15.5, "book"),
+             box(11, 23, 13.5, 13, 26.5, 15.5, "ceramic")]
+    return Works(still=[*still, *posts, *mirror(posts), *tiles, *shelf],
+                 parts={"blind": [box(1, 16, 2.25, 15, 26, 2.75, "olive")]}, particle="walnut_panel")
+
+
+def emporium_counter() -> Works:
+    """A third of an emporium: dressed stone and bronze, a crimson canopy with a gilt fringe, a lamp. Three stand side by side."""
+    still: list[Element] = [
+        box(0, 0, 8, 16, 14, 16, "stone"), box(0, 14, 6.75, 16, 16, 16, "surface_plate"), box(0, 14.5, 6.5, 16, 15.5, 6.75, "brass"),
+        box(0, 0, 4, 16, 9, 8, "stone"), box(0, 0, 0, 16, 4, 4, "stone"), box(0, 0, -0.5, 16, 1, 0, "bronze"), *trays("brass")]
+    posts = [box(0, 16, 13.5, 2, 31, 16, "bronze"), box(-0.25, 16, 13.25, 2.25, 17.5, 16, "brass"), box(-0.25, 29, 13.25, 2.25, 30.5, 16, "brass"),
+             box(0, 5, 1.75, 1, 16, 2.75, "bronze"), box(0, 16, 1.75, 1, 27, 2.75, "bronze"), box(-0.1, 16, 1.5, 1.25, 17, 3, "brass")]
+    roof = ("x", SLOPE, (8.0, 28.0, 8.0))
+    canopy = [box(0, 27, 0, 16, 28.5, 8, "crimson", roof), box(0, 27, 8, 16, 28.5, 16, "crimson", roof),
+              box(0, 28.5, 0, 16, 29, 1, "brass", roof), box(0, 28.5, 7.5, 16, 29, 8.5, "brass", roof)]
+    canopy += [box(2 * i, 24 - 0.75 * (i % 2), 0, 2 * i + 2, 27, 0.75, "crimson" if i % 2 else "brass", roof) for i in range(8)]
+    back = [box(2, 20, 14.5, 14, 29, 15.5, "walnut_panel"), box(2, 22, 13, 14, 22.75, 14.5, "brass"), box(4, 22.75, 13.25, 6, 26, 14.5, "ceramic"),
+            box(10, 22.75, 13.25, 12, 25.5, 14.5, "copper"), box(7, 22, 8, 9, 25, 10, "pane"), box(7.5, 25, 8.5, 8.5, 29, 9.5, "bronze")]
+    return Works(still=[*still, *posts, *mirror(posts), *canopy, *back],
+                 parts={"blind": [box(1, 16, 2, 15, 26, 2.5, "crimson")]}, particle="stone")
+
+
 def trade_post() -> Works:
     strap = [box(0.75, 0, 1.75, 3, 7, 3, "bar"), box(0.75, 0, 13, 3, 7, 14.25, "bar")]
     return Works(
@@ -115,5 +169,6 @@ def storehouse_controller() -> Works:
 
 
 def models() -> dict[str, Works]:
-    return {"charter": charter(), "town_ledger": town_ledger(), "market_stall": market_stall(), "trade_post": trade_post(),
+    return {"charter": charter(), "town_ledger": town_ledger(), "market_stall": market_stall(),
+            "cellar_counter": cellar_counter(), "shop_counter": shop_counter(), "emporium_counter": emporium_counter(), "trade_post": trade_post(),
             "cooks_table": cooks_table(), "work_crate": work_crate(), "storehouse_controller": storehouse_controller()}

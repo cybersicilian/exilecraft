@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "exile_commons:block/cellar_counter"},
+    "facing=east": {"model": "exile_commons:block/cellar_counter", "y": 90},
+    "facing=south": {"model": "exile_commons:block/cellar_counter", "y": 180},
+    "facing=west": {"model": "exile_commons:block/cellar_counter", "y": 270}
+  }
+}

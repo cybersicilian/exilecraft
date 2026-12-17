@@ -51,12 +51,16 @@ public final class MarketHalls {
     }
 
     /**
-     * Where a townsperson stands now: at the market hour, for one who keeps shop, the hall, else a stall of their trade
-     * ({@link #stalls}); otherwise empty.
+     * Where a townsperson stands now: at the market hour, for one who keeps shop, behind their own stall, shop or
+     * emporium ({@link ShopFronts}); with only a table at home, the hall, else a stall of their trade ({@link #stalls}),
+     * else the table; otherwise empty.
      */
     static Optional<BlockPos> anchor(DayPlan.Phase phase, SettlementData.Town town, Townsperson person) {
         if (phase != DayPlan.Phase.MARKET || !keepsShop(person)) return Optional.empty();
-        return town.marketHall != null ? Optional.of(town.marketHall) : stalls.apply(town, person);
+        Optional<ShopFronts.Front> own = ShopFronts.of(town, person.id);
+        if (own.filter(f -> f.rank() != com.cybersicilian.exile_commons.economy.ShopRank.CELLAR).isPresent()) return own.map(ShopFronts.Front::stand);
+        return town.marketHall != null ? Optional.of(town.marketHall)
+                : stalls.apply(town, person).or(() -> own.map(ShopFronts.Front::stand));
     }
 
     /** A specialist, or a worker whose trade the town knows (the ones a stall or a post lists). */

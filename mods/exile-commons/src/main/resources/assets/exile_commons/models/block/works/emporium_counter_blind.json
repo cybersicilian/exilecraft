@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/stone", "crimson": "exile_core:block/works/crimson"},
+  "elements": [
+    {"from": [1, 15.95, 2], "to": [15, 26, 2.5], "faces": {"north": {"uv": [1, 6, 15, 16], "texture": "#crimson"}, "south": {"uv": [1, 6, 15, 16], "texture": "#crimson"}, "west": {"uv": [2, 6, 2.5, 16], "texture": "#crimson"}, "east": {"uv": [13.5, 6, 14.0, 16], "texture": "#crimson"}, "up": {"uv": [1, 2, 15, 2.5], "texture": "#crimson"}, "down": {"uv": [1, 13.5, 15, 14.0], "texture": "#crimson"}}}
+  ]
+}

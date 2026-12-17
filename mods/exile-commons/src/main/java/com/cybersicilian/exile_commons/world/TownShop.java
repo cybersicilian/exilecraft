@@ -163,6 +163,7 @@ public final class TownShop {
         }
         if (p.profession != null) professionWares(level, town.get(), p.profession, stall, markup, exact);   // the Scribe's words (#549)
         TownShops.stock(level, town.get(), p, stall, markup, exact);   // the roster shop they keep: its line, imports, odd lots (#2281)
+        TownShops.extras(level, town.get(), p, stall, ShopFronts.extras(town.get(), p.id), markup, exact);   // a bigger shop carries more
         if (stall.offers().isEmpty() && hawks(s, p)) basket(stall, s, p, markup, exact);   // no trade: a basket (#2280)
         check(level, town.get(), stall);
         return stall;
@@ -453,7 +454,9 @@ public final class TownShop {
             ShopLots.apply(s.market, lot);
         }
         long worth = ware != null ? ware.copper() : lot.copper();
+        boolean out = ware != null ? !ware.bought() : lot.side() == ShopLots.Side.SELLS;
         s.person(person).ifPresent(p -> {
+            if (out) ShopFronts.sold(s, p, worth);   // their shop grows on what it sells
             // A counter deal is credited once for its whole worth by CounterParty, not per offer within it.
             if (customer != null && !CounterTrade.counting()) credit(p, Characters.id(customer), worth, false);
             SALES.forEach(l -> l.sold(level, town.get(), p, customer));

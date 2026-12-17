@@ -69,6 +69,12 @@ public final class SitePoints {
         return TownBuilds.get(level).existing(town).map(t -> of(t, kinds)).orElse(List.of());
     }
 
+    /** A selling spot in the town's raised market building (a storehouse with stalls, {@link Blueprint#STOREHOUSES}), if it has one. */
+    public static Optional<BlockPos> market(ServerLevel level, UUID town) {
+        return of(level, town, STALL).stream().filter(p -> Blueprint.STOREHOUSES.contains(p.blueprint().id().getPath()))
+                .map(At::pos).findFirst();
+    }
+
     /** The first stall in the town's raised buildings that houses one of {@code trades} (their Commons trade ids). */
     public static Optional<BlockPos> stall(ServerLevel level, UUID town, Collection<String> trades) {
         for (At p : of(level, town, STALL)) {

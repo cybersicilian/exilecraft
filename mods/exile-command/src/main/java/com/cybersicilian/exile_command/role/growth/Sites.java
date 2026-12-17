@@ -58,6 +58,13 @@ public final class Sites {
         }
     }
 
+    /** Whether a town's buildings, standing or going up, or its fixtures take any of this ground ({@code ShopFronts.Ground}). */
+    public static boolean taken(ServerLevel level, java.util.UUID town, int x0, int z0, int x1, int z1) {
+        Rect here = new Rect(x0, z0, x1, z1);
+        return TownBuilds.get(level).existing(town).filter(t -> t.sites.values().stream().map(Sites::rect).flatMap(Optional::stream)
+                .anyMatch(r -> r.overlaps(here, 0)) || cut(t).stream().anyMatch(r -> r.overlaps(here, 0))).isPresent();
+    }
+
     /** The ground a standing site covers. */
     static Optional<Rect> rect(TownBuilds.Site s) {
         return Blueprints.INSTANCE.get(s.blueprint).flatMap(b -> b.variant(s.variant)).flatMap(v -> v.stage(0)).map(st -> {
@@ -75,6 +82,7 @@ public final class Sites {
         BlockPos hall = town.hall();
         taken.add(new Rect(hall.getX() - HALL_CLEAR, hall.getZ() - HALL_CLEAR, hall.getX() + HALL_CLEAR, hall.getZ() + HALL_CLEAR));
         TownBuilds.get(level).existing(town.id()).ifPresent(t -> taken.addAll(cut(t)));
+        for (int[] s : CommonsTowns.shops(level, town.id())) taken.add(new Rect(s[0], s[1], s[2], s[3]));   // its traders' shops
         TownPlan.Ground ground = LiveGround.of(level, town);   // a cavern town's chamber floor, else the heightmap (#2826)
         DistrictKind kind = DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL);
         Optional<Districts.District> quarter = town.districts().largest(kind);

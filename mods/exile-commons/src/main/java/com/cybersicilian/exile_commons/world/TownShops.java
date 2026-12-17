@@ -183,6 +183,25 @@ public final class TownShops {
         return ShopRoster.curios(pool, townSeed(level, town) * 31 + kind.ordinal(), s.day, ShopRoster.curios(s.tier, town.capital));
     }
 
+    /**
+     * The other goods a bigger shop has room for ({@link ShopFronts#extras}): {@code count} kinds the town has to spare
+     * and its size deals in, beyond what the shop already offers, each shop's its own and changing as odd lots do.
+     */
+    static void extras(ServerLevel level, SettlementData.Town town, Townsperson p, TownShop.Stall stall, int count,
+                       double markup, boolean exact) {
+        if (count <= 0) return;
+        Settlement s = town.settlement;
+        Set<String> offered = new HashSet<>();
+        stall.lots().values().forEach(l -> offered.add(l.commodity()));
+        List<String> pool = new ArrayList<>();
+        for (Commodity c : DailyTick.goods.all()) {
+            if (offered.contains(c.id()) || c.minTier().ordinal() > s.tier.ordinal() || TownShop.goods(c.id()).isEmpty()) continue;
+            if (s.market.stock(c.id()) - TownWants.reserve(s, c) >= 1) pool.add(c.id());
+        }
+        pool.sort(Comparator.naturalOrder());
+        for (String good : ShopRoster.curios(pool, p.id.hashCode(), s.day, count)) offer(stall, s, good, null, markup, exact);
+    }
+
     private static void offer(TownShop.Stall stall, Settlement s, String good, Import from, double markup, boolean exact) {
         Commodity c = DailyTick.goods.get(good).orElse(null);
         Item item = TownShop.goods(good).orElse(null);

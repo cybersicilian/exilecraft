@@ -69,6 +69,7 @@ public final class DailyTick {
                 spawnPending(l, data, town);
                 if (server.getTickCount() % TownRooms.EVERY_TICKS == 0) {
                     TownRooms.refresh(l, town);
+                    ShopFronts.tend(l, town);   // each trader's shop, as grand as their trade has made it
                     TownPets.tend(l, data, town); // a stray comes to a pet bed (#1181)
                     TownVehicles.stock(l, town); // carts and barrows in the town yard
                     StoreKeeping.keep(l, town); // the books' goods carried out to the stores; goods gone struck off (Ian, 2026-12-11)
@@ -108,6 +109,7 @@ public final class DailyTick {
                 spawnPending(l, data, town);
                 report.migrant().ifPresent(id -> migrate(l, data, town, id));
                 dress(l, town);
+                ShopFronts.day(l, town);
                 if (!town.lastDay.containsKey("cried:specialist")) {
                     town.settlement.people.stream().filter(Townsperson::isSpecialist).findFirst().ifPresent(p -> {
                         ResourceLocation id = ResourceLocation.tryParse(p.specialist);

@@ -115,6 +115,32 @@ shopkeeper within two blocks of the post and walks them in; after it they go bac
 changes nothing. Tested in `MarketHourGameTest` (Commons: the leash) and `TradingPostGameTest` (Compat: the walk in
 and the post listing them).
 
+## Every trader's own shop
+
+Ian, 2026-12-17: "anyone who is selling things should have a shop block (these can get more ornate and sophisticated with
+more wealth; bigger shop blocks have more goods and are attached to a more profitable trader - from trading in the basement
+of their house to having a dedicated market building". Type-checked, not built or seen in play.
+
+| Shop | Blocks | Trays | Extra kinds of goods | Opens at (turnover) | Where |
+|---|---|---|---|---|---|
+| Cellar Counter | 1 | 3 | 0 | from the start | the lowest room of the trader's own house, found by walking down from their bed |
+| Market Stall | 1 | 6 | 1 | 50 | by the market building, else round the square |
+| Shop Counter | 2 side by side | 12 | 4 | 300 | the same |
+| Emporium Counter | 3 side by side | 18 | 8 | 1,000 | only in a Market Hall or a market building the town has raised |
+
+- **Turnover** (`Townsperson.turnover`, rules in `economy/ShopRank`, `ShopRankTest`) is what a trader's day of work is
+  worth plus what they sell to players, in copper at a price level of 1, keeping nine tenths a day: about the last ten
+  days' trade. Keepers of the town's named shops and specialists get 20 a day on top. A shop steps down only once
+  turnover falls under 60% of what opened it.
+- **Placing** (`world/ShopFronts`, once a minute in a loaded town, two searches a pass, best earners first): only where a
+  person can walk all round it, never on a building's lot, a field, a pit or a road. No room for the size earned keeps
+  the shop they have. Builders keep off shops too (`Sites`, `CommonsTowns.shops`).
+- **Keeping:** it belongs to one trader. At the market hour they stand behind it; away from it the blind is down. A shop
+  the town put up drops nothing when broken and is put up again; one whose trader has gone is taken down.
+- **Goods** run on from block to block. A tray of the town's goods trades by hand as the stall always did; a tray with a
+  specialist's own ware on it opens their shop window.
+- Players can craft all four; blocks of one size side by side, facing one way, act as one shop.
+
 ## Travelling merchants
 
 Merchants are lasting people, not one-off peddlers (`roads/Merchant`, rules in `MerchantRules`, glue in

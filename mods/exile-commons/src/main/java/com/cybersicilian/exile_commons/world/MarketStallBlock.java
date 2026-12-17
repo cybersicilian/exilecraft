@@ -14,6 +14,7 @@ import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.ShopLots;
+import com.cybersicilian.exile_commons.economy.ShopRank;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.town.Relationship;
@@ -34,32 +35,47 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * A market counter (#1838): the merchant's goods stand on its six trays, three to a step, and its blind is down while no
- * merchant keeps it. Point at a tray to ask that good's price; with beads piled on the counter, the same use buys it and
+ * A trader's counter, in the size their trade has earned ({@link ShopRank}, Ian, 2026-12-17): a table in the cellar, the
+ * market stall (#1838), a shop two blocks wide, an emporium three. Blocks of one size side by side and facing one way
+ * are one shop, and its goods run on from each to the next. The merchant's goods stand on its trays, three to a step,
+ * and its blind is down while no merchant keeps it. One the town put up is its keeper's alone ({@link ShopFronts}) and
+ * gives nothing when broken; one a player sets down is kept by whoever stands at it. A tray with something of the
+ * keeper's own on it, not the town's goods, opens their shop. Point at a tray to ask that good's price; with beads piled on the counter, the same use buys it and
  * hands back the change. Hold a good to it to sell; goods that bear an owner's mark are refused with a knock and a word
  * from the merchant (docs/crime/stores.md). Use a book and quill on it to copy the town's prices onto a sheet of paper
  * from your pack, a price slip (#2125, {@code economy/PriceSlips}).
  */
 public final class MarketStallBlock extends FacingEntityBlock implements Part.Parted {
-    public static final com.mojang.serialization.MapCodec<MarketStallBlock> CODEC = simpleCodec(MarketStallBlock::new);
     /** The trays, left to right as you face it: the lower step's three, then the upper's. */
-    static final int TRAYS = 6;
     private static final List<Part> PARTS;
+    /** A cellar table's three, on its boards. */
+    private static final List<Part> TABLE;
+
+    public final ShopRank rank;
+    private final com.mojang.serialization.MapCodec<MarketStallBlock> codec;
 
     static {
         List<Part> trays = new java.util.ArrayList<>();
         for (int i = 0; i < 3; i++) trays.add(Part.of("tray_" + i, 15 - 5 * i - 4, 4, 0, 15 - 5 * i, 6, 4));
         for (int i = 0; i < 3; i++) trays.add(Part.of("tray_" + (3 + i), 15 - 5 * i - 4, 9, 4, 15 - 5 * i, 11, 7));
         PARTS = List.copyOf(trays);
+        List<Part> table = new java.util.ArrayList<>();
+        for (int i = 0; i < 3; i++) table.add(Part.of("tray_" + i, 15 - 5 * i - 4, 11, 3, 15 - 5 * i, 13, 9));
+        TABLE = List.copyOf(table);
     }
 
-    public MarketStallBlock(Properties properties) { super(net.minecraft.world.phys.shapes.Shapes.block(), properties); }
+    public MarketStallBlock(ShopRank rank, Properties properties) {
+        super(rank == ShopRank.CELLAR ? net.minecraft.world.level.block.Block.box(0, 0, 1, 16, 12, 15)
+                : net.minecraft.world.phys.shapes.Shapes.block(), properties);
+        this.rank = rank;
+        this.codec = simpleCodec(p -> new MarketStallBlock(rank, p));
+    }
 
     @Override
-    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() { return CODEC; }
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() { return codec; }
 
     @Override
-    public List<Part> parts(BlockState state) { return PARTS; }
+    public List<Part> parts(BlockState state) { return rank == ShopRank.CELLAR ? TABLE : PARTS; }
 
     @Override
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new MarketStallBlockEntity(pos, state); }
@@ -70,11 +86,37 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         return level.isClientSide ? null : createTickerHelper(type, CommonsRegistries.MARKET_STALL_ENTITY.get(), MarketStallBlockEntity::serverTick);
     }
 
-    /** The goods the merchant sells, in tray order. */
-    static List<ShopLots.Lot> goods(ServerLevel server, TownspersonEntity merchant) {
-        return TownShop.open(server, merchant.getUUID()).lots().values().stream()
-                .filter(l -> l.side() == ShopLots.Side.SELLS).sorted(java.util.Comparator.comparing(ShopLots.Lot::commodity))
-                .limit(TRAYS).toList();
+    /** A thing on a tray: what it looks like, and the town's good it is, or null for a ware of the keeper's own. */
+    record Good(ItemStack shown, @javax.annotation.Nullable String commodity) {}
+
+    /** What the merchant sells, in tray order across a whole shop: the town's goods by name, then wares of their own. */
+    static List<Good> goods(ServerLevel server, TownspersonEntity merchant) {
+        TownShop.Stall stall = TownShop.open(server, merchant.getUUID());
+        List<Good> out = new java.util.ArrayList<>();
+        stall.lots().values().stream().filter(l -> l.side() == ShopLots.Side.SELLS)
+                .sorted(java.util.Comparator.comparing(ShopLots.Lot::commodity))
+                .forEach(l -> TownShop.goods(l.commodity()).ifPresent(item -> out.add(new Good(new ItemStack(item), l.commodity()))));
+        for (var offer : stall.offers()) {
+            TownShop.WareLot ware = stall.wares().get(offer);
+            if (ware != null && !ware.bought()) out.add(new Good(offer.getResult().copyWithCount(1), null));
+        }
+        return out;
+    }
+
+    /** Which block of its shop this is, from the left as you face it. */
+    static int column(Level level, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof MarketStallBlock shop)) return 0;
+        net.minecraft.core.Direction left = state.getValue(FACING).getClockWise();
+        int n = 0;
+        while (n < shop.rank.width * 4 && level.getBlockState(pos.relative(left, n + 1)) == state) n++;
+        return n % shop.rank.width;
+    }
+
+    /** One the town put up for a trader gives nothing back: they put up another. */
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder params) {
+        return params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+                instanceof MarketStallBlockEntity b && b.keeper() != null ? List.of() : super.getDrops(state, params);
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -82,12 +124,18 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         int tray = Part.at(state, pos, hit.getLocation()).map(p -> p.name().startsWith("tray_") ? Integer.parseInt(p.name().substring(5)) : -1)
                 .orElse(-1);
         if (tray < 0) return InteractionResult.SUCCESS;
+        tray += column(level, pos, state) * rank.trays;
         TownspersonEntity merchant = merchant(server, pos);
         if (merchant == null) return no(player, pos, Why.EMPTY);   // blind down: nobody keeps the stall (#2549)
         if (merchant.checkRefusal(server, player)) return InteractionResult.SUCCESS;
-        List<ShopLots.Lot> goods = goods(server, merchant);
+        List<Good> goods = goods(server, merchant);
         if (tray >= goods.size()) return no(player, pos, Why.EMPTY);   // an empty tray
-        Commodity commodity = DailyTick.goods.get(goods.get(tray).commodity()).orElse(null);
+        String good = goods.get(tray).commodity();
+        if (good == null) {   // a ware of their own: sold over the counter, in their shop
+            if (player instanceof ServerPlayer sp) TownShop.serve(sp, merchant).ifPresent(word -> Cue.say(merchant, word));
+            return InteractionResult.SUCCESS;
+        }
+        Commodity commodity = DailyTick.goods.get(good).orElse(null);
         var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
         if (commodity == null || town == null) return InteractionResult.SUCCESS;
         double factor = factor(town, merchant, player);
@@ -109,6 +157,7 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         level.removeBlock(pos.above(), false);
         TownShop.goods(commodity.id()).ifPresent(item -> drop(level, pos, new ItemStack(item, trade.units())));
         change(level, pos, offered - trade.coins());
+        town.settlement.person(merchant.getUUID()).ifPresent(p -> ShopFronts.sold(town.settlement, p, trade.coins()));
         traded(server, town, merchant, player);
         com.cybersicilian.exile_core.event.HandActs.traded(player, trade.coins());   // Trade (#2145)
         return InteractionResult.SUCCESS;
@@ -171,7 +220,12 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
                 com.cybersicilian.exile_core.hints.HintTip.Where.of(merchant));   // the card stands by the merchant
     }
 
+    /** Who keeps it now: its own keeper while they stand at it, or whoever stands nearest one that is nobody's. */
     static TownspersonEntity merchant(ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof MarketStallBlockEntity b && b.keeper() != null) {
+            return level.getEntity(b.keeper()) instanceof TownspersonEntity p && !p.isSleeping()
+                    && p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 25 ? p : null;
+        }
         return level.getEntitiesOfClass(TownspersonEntity.class, new AABB(pos).inflate(3)).stream()
                 .filter(p -> !p.isSleeping()).min(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5))).orElse(null);
     }

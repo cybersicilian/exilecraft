@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "BSB",
+    "QQQ"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:red_wool"
+    },
+    "B": {
+      "item": "exile_commons:sapphire_bead"
+    },
+    "S": {
+      "item": "exile_commons:shop_counter"
+    },
+    "Q": {
+      "item": "minecraft:polished_diorite"
+    }
+  },
+  "result": {
+    "id": "exile_commons:emporium_counter",
+    "count": 1
+  }
+}

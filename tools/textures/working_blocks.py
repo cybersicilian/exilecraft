@@ -10,7 +10,7 @@ block_drafts/) and works_stamps.py (drawn by hand). A block's still boxes are it
 model of its own at models/block/works/<block>_<part>.json, moved by Exile Core's part/client package; the item shows
 every box. Every model shares the textures in exile_core's textures/block/works/.
 
-Blocks drawn here: charter, town_ledger, market_stall, trade_post (Exile Commons); cooks_table, work_crate,
+Blocks drawn here: charter, town_ledger, market_stall, cellar_counter, shop_counter, emporium_counter, trade_post (Exile Commons); cooks_table, work_crate,
 storehouse_controller, arrow_turret, coin_turret, fire_control, arrow_rack, ammo_crate, munitions_rack, breaker,
 electric_heater, vent_cap, barbed_coping, listening_drum, bound_chest, and the clay moulds (pick_head_mould,
 axe_head_mould, blade_mould, ingot_mould; their items keep their sprites), the hand stations (works_hand.py), the workshops' furniture (works_room.py) (Exile Core); bell_mould, casting_ladle, bell_spout, bell_jack (Exile Frontier, the Sunken Foundry).
@@ -42,7 +42,7 @@ from works_kit import Element, Works, cooled, culled, model, used  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 TEXTURE = "exile_core:block/works/{}"
-COMMONS = ("charter", "town_ledger", "market_stall", "trade_post")
+COMMONS = ("charter", "town_ledger", "market_stall", "trade_post", "cellar_counter", "shop_counter", "emporium_counter")
 FRONTIER = ("bell_mould", "casting_ladle", "bell_spout", "bell_jack")
 STILL = ("work_crate", "electric_heater", "vent_cap", "bell_mould", "listening_drum", "scrubber", "storehouse_rack", "charcoal_pit",
          "landfill", "lined_landfill", "nullium_bin", *works_pottery.SHAPES)  # no facing

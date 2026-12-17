@@ -46,6 +46,11 @@ public final class Townsperson {
      * what they want beyond their needs they buy from the town's stores out of it (docs/economy.md § Purses).
      */
     public long purse;
+    /**
+     * What their trade has brought in of late, in copper at a price level of 1: each day's work and sales, fading by a
+     * tenth a day. It sets how grand a shop they keep ({@code economy/ShopRank}).
+     */
+    public double turnover;
     /** Distinct food commodities eaten recently, for variety. */
     public int foodVariety;
     /** Settlement day they come of age; 0 for anyone who arrived grown. Until then they are a child (no work, no watch). */

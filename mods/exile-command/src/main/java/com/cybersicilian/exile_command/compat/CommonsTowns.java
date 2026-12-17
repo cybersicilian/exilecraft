@@ -81,16 +81,37 @@ public final class CommonsTowns {
      */
     public static void installStalls() {
         com.cybersicilian.exile_commons.world.MarketHalls.stalls = (town, person) -> {
-            net.minecraft.server.MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
-            net.minecraft.resources.ResourceLocation dim = net.minecraft.resources.ResourceLocation.tryParse(town.dimension);
-            if (server == null || dim == null) return java.util.Optional.empty();
-            ServerLevel level = server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dim));
+            ServerLevel level = levelOf(town);
             if (level == null) return java.util.Optional.empty();
             List<String> trades = new ArrayList<>();
             if (person.profession != null) trades.add(person.profession);
             if (person.specialist != null) trades.add(person.specialist);
             return SitePoints.stall(level, town.settlement.id, trades);
         };
+        // Traders' own shops: an emporium goes in a market building the town has raised, and none on a building's lot.
+        com.cybersicilian.exile_commons.world.ShopFronts.marketBuilding = town -> {
+            ServerLevel level = levelOf(town);
+            return level == null ? java.util.Optional.empty() : SitePoints.market(level, town.settlement.id);
+        };
+        com.cybersicilian.exile_commons.world.ShopFronts.ground = (level, town, x0, z0, x1, z1) ->
+                com.cybersicilian.exile_command.role.growth.Sites.taken(level, town.settlement.id, x0, z0, x1, z1);
+    }
+
+    /** The level a town stands in, or null with no server running or no such dimension. */
+    private static ServerLevel levelOf(SettlementData.Town town) {
+        net.minecraft.server.MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        net.minecraft.resources.ResourceLocation dim = net.minecraft.resources.ResourceLocation.tryParse(town.dimension);
+        return server == null || dim == null ? null
+                : server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dim));
+    }
+
+    /** The ground each trader's shop stands on ({@code x0, z0, x1, z1}), with the row its keeper and its buyers stand in. */
+    public static List<int[]> shops(ServerLevel level, UUID town) {
+        List<int[]> out = new ArrayList<>();
+        SettlementData.get(level.getServer()).town(town).ifPresent(t -> t.shops.values().forEach(f -> {
+            for (BlockPos c : f.cells()) out.add(new int[] {c.getX() - 1, c.getZ() - 1, c.getX() + 2, c.getZ() + 2});
+        }));
+        return out;
     }
 
     /**

@@ -72,12 +72,26 @@ public final class CommonsRegistries {
                     (pos, state) -> new com.cybersicilian.exile_core.part.FixtureBlockEntity(CommonsRegistries.TOWN_LEDGER_ENTITY.get(), pos, state, 2),
                     TOWN_LEDGER.get()).build(null));
 
-    public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketStallBlock> MARKET_STALL = BLOCKS.registerBlock("market_stall", com.cybersicilian.exile_commons.world.MarketStallBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketStallBlock> MARKET_STALL = shop("market_stall", com.cybersicilian.exile_commons.economy.ShopRank.STALL);
     public static final DeferredItem<BlockItem> MARKET_STALL_ITEM = ITEMS.registerSimpleBlockItem(MARKET_STALL);
+    /** The other sizes a trader's shop comes in ({@code economy/ShopRank}): smaller than a stall, and bigger. */
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketStallBlock> CELLAR_COUNTER = shop("cellar_counter", com.cybersicilian.exile_commons.economy.ShopRank.CELLAR);
+    public static final DeferredItem<BlockItem> CELLAR_COUNTER_ITEM = ITEMS.registerSimpleBlockItem(CELLAR_COUNTER);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketStallBlock> SHOP_COUNTER = shop("shop_counter", com.cybersicilian.exile_commons.economy.ShopRank.SHOP);
+    public static final DeferredItem<BlockItem> SHOP_COUNTER_ITEM = ITEMS.registerSimpleBlockItem(SHOP_COUNTER);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketStallBlock> EMPORIUM_COUNTER = shop("emporium_counter", com.cybersicilian.exile_commons.economy.ShopRank.EMPORIUM);
+    public static final DeferredItem<BlockItem> EMPORIUM_COUNTER_ITEM = ITEMS.registerSimpleBlockItem(EMPORIUM_COUNTER);
+
+    private static DeferredBlock<com.cybersicilian.exile_commons.world.MarketStallBlock> shop(String name, com.cybersicilian.exile_commons.economy.ShopRank rank) {
+        boolean stone = rank == com.cybersicilian.exile_commons.economy.ShopRank.EMPORIUM;
+        return BLOCKS.registerBlock(name, p -> new com.cybersicilian.exile_commons.world.MarketStallBlock(rank, p),
+                BlockBehaviour.Properties.of().mapColor(stone ? MapColor.STONE : MapColor.WOOD).strength(2.5f)
+                        .sound(stone ? SoundType.STONE : SoundType.WOOD).noOcclusion());
+    }
+
     public static final Supplier<BlockEntityType<com.cybersicilian.exile_commons.world.MarketStallBlockEntity>> MARKET_STALL_ENTITY =
             BLOCK_ENTITIES.register("market_stall", () -> BlockEntityType.Builder.of(com.cybersicilian.exile_commons.world.MarketStallBlockEntity::new,
-                    MARKET_STALL.get()).build(null));
+                    MARKET_STALL.get(), CELLAR_COUNTER.get(), SHOP_COUNTER.get(), EMPORIUM_COUNTER.get()).build(null));
 
     /** The market board at the town square: today's prices chalked on a slate (#2123). */
     public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketBoardBlock> MARKET_BOARD = BLOCKS.registerBlock("market_board",
@@ -181,7 +195,10 @@ public final class CommonsRegistries {
             event.accept(CHARTER_ITEM.get());
             event.accept(TOWN_LEDGER_ITEM.get());
             event.accept(TRADE_POST_ITEM.get());
+            event.accept(CELLAR_COUNTER_ITEM.get());
             event.accept(MARKET_STALL_ITEM.get());
+            event.accept(SHOP_COUNTER_ITEM.get());
+            event.accept(EMPORIUM_COUNTER_ITEM.get());
             event.accept(MARKET_BOARD_ITEM.get());
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());

@@ -36,6 +36,20 @@ public final class CommonsClient {
                     Motion.turn(0, 0.3827f, 0.9239f, 8, 12.39f, 5.93f, 0, 170)));
     static final List<Moving> MARKET_STALL = List.of(
             Moving.of(NS, "market_stall", "blind", MarketStallBlockEntity.BLIND, Drive.ease(20), Motion.unroll(26)));
+    /** A shop and an emporium hang their blinds as a stall does; a cellar table has none. */
+    static final List<Moving> SHOP_COUNTER = List.of(
+            Moving.of(NS, "shop_counter", "blind", MarketStallBlockEntity.BLIND, Drive.ease(20), Motion.unroll(26)));
+    static final List<Moving> EMPORIUM_COUNTER = List.of(
+            Moving.of(NS, "emporium_counter", "blind", MarketStallBlockEntity.BLIND, Drive.ease(20), Motion.unroll(26)));
+
+    private static List<Moving> shop(net.minecraft.world.level.block.state.BlockState s) {
+        return !(s.getBlock() instanceof com.cybersicilian.exile_commons.world.MarketStallBlock b) ? List.of() : switch (b.rank) {
+            case CELLAR -> List.of();
+            case STALL -> MARKET_STALL;
+            case SHOP -> SHOP_COUNTER;
+            case EMPORIUM -> EMPORIUM_COUNTER;
+        };
+    }
     static final List<Moving> TRADE_POST = List.of(
             Moving.of(NS, "trade_post", "beam", 0, Drive.ease(30), Motion.turn(0, 0, 1, 8, 15, 13, 15, -15)),
             Moving.of(NS, "trade_post", "pan_goods", 0, Drive.ease(30), Motion.raise(-1.45f, 1.45f)),
@@ -44,13 +58,13 @@ public final class CommonsClient {
     @SubscribeEvent
     public static void registerParts(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(CommonsRegistries.TOWN_LEDGER_ENTITY.get(), ctx -> new PartRenderer<>(s -> TOWN_LEDGER));
-        event.registerBlockEntityRenderer(CommonsRegistries.MARKET_STALL_ENTITY.get(), ctx -> new PartRenderer<>(s -> MARKET_STALL));
+        event.registerBlockEntityRenderer(CommonsRegistries.MARKET_STALL_ENTITY.get(), ctx -> new PartRenderer<>(CommonsClient::shop));
         event.registerBlockEntityRenderer(CommonsRegistries.TRADE_POST_ENTITY.get(), ctx -> new PartRenderer<>(s -> TRADE_POST));
     }
 
     @SubscribeEvent
     public static void registerPartModels(ModelEvent.RegisterAdditional event) {
-        for (List<Moving> parts : List.of(TOWN_LEDGER, MARKET_STALL, TRADE_POST)) for (Moving m : parts) event.register(m.model());
+        for (List<Moving> parts : List.of(TOWN_LEDGER, MARKET_STALL, SHOP_COUNTER, EMPORIUM_COUNTER, TRADE_POST)) for (Moving m : parts) event.register(m.model());
     }
 
     /** Face items draw the person's head (#2146). */

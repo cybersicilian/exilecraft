@@ -121,6 +121,24 @@
     "text": "exile_core.hint.process.market_stall",
     "tooltip": true
   },
+  "cellar_counter": {
+    "trigger": "look",
+    "match": "exile_commons:cellar_counter",
+    "text": "exile_core.hint.process.market_stall",
+    "tooltip": true
+  },
+  "shop_counter": {
+    "trigger": "look",
+    "match": "exile_commons:shop_counter",
+    "text": "exile_core.hint.process.market_stall",
+    "tooltip": true
+  },
+  "emporium_counter": {
+    "trigger": "look",
+    "match": "exile_commons:emporium_counter",
+    "text": "exile_core.hint.process.market_stall",
+    "tooltip": true
+  },
   "town_ledger": {
     "trigger": "look",
     "match": "exile_commons:town_ledger",

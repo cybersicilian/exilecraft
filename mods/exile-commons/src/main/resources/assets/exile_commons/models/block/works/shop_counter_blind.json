@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/works/walnut_panel", "olive": "exile_core:block/works/olive"},
+  "elements": [
+    {"from": [1, 15.95, 2.25], "to": [15, 26, 2.75], "faces": {"north": {"uv": [1, 6, 15, 16], "texture": "#olive"}, "south": {"uv": [1, 6, 15, 16], "texture": "#olive"}, "west": {"uv": [2.25, 6, 2.75, 16], "texture": "#olive"}, "east": {"uv": [13.25, 6, 13.75, 16], "texture": "#olive"}, "up": {"uv": [1, 2.25, 15, 2.75], "texture": "#olive"}, "down": {"uv": [1, 13.25, 15, 13.75], "texture": "#olive"}}}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "BSB",
+    "PPP"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:terracotta"
+    },
+    "B": {
+      "item": "exile_commons:topaz_bead"
+    },
+    "S": {
+      "item": "exile_commons:market_stall"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "exile_commons:shop_counter",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "BCB"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "C": {
+      "item": "exile_commons:garnet_bead"
+    }
+  },
+  "result": {
+    "id": "exile_commons:cellar_counter",
+    "count": 1
+  }
+}

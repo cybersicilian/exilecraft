@@ -76,6 +76,10 @@ public final class SettlementData extends SavedData {
         @javax.annotation.Nullable public BlockPos petBed;
         /** The town's pet, a stray that moved in ({@link TownPets}), or null. Saved. */
         @javax.annotation.Nullable public UUID pet;
+        /** Where each trader's shop stands ({@link ShopFronts}). Saved. */
+        public final Map<UUID, ShopFronts.Front> shops = new HashMap<>();
+        /** When each trader last looked for a place to put a shop, in game time. Not saved. */
+        final Map<UUID, Long> shopLooked = new HashMap<>();
         /** The districts painted from the Command Post (#2442). */
         public final com.cybersicilian.exile.rules.district.Districts districts = new com.cybersicilian.exile.rules.district.Districts();
         /**
@@ -488,6 +492,7 @@ public final class SettlementData extends SavedData {
         if (!t.village.isEmpty()) tag.putString("village", t.village);
         if (t.capital) tag.putBoolean("capital", true);
         if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
+        if (!t.shops.isEmpty()) tag.put("shops", ShopFronts.save(t.shops));
         if (t.charteredBy != null) tag.putUUID("charteredBy", t.charteredBy);
         if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
         tag.putLong("treasury", s.market.treasury());
@@ -613,6 +618,7 @@ public final class SettlementData extends SavedData {
         t.village = tag.getString("village");
         t.capital = tag.getBoolean("capital");
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
+        ShopFronts.load(ShopFronts.read(tag), t.shops);
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
         CompoundTag accounts = tag.getCompound("accounts");
@@ -668,6 +674,7 @@ public final class SettlementData extends SavedData {
         if (p.founder) pt.putBoolean("founder", true);
         pt.putDouble("homeValue", p.homeValue);
         if (p.purse > 0) pt.putLong("purse", p.purse);
+        if (p.turnover > 0) pt.putDouble("turnover", p.turnover);
         if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
         if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
         if (p.post != null) pt.putLong("post", p.post);
@@ -713,6 +720,7 @@ public final class SettlementData extends SavedData {
         p.founder = pt.getBoolean("founder");
         p.homeValue = pt.getDouble("homeValue");
         p.purse = pt.getLong("purse");
+        p.turnover = pt.getDouble("turnover");
         p.grownOn = pt.getLong("grownOn");
         p.ownsBedroom = !pt.getBoolean("sharesRoom");
         p.post = pt.contains("post") ? pt.getLong("post") : null;
