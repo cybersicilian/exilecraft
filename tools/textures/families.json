@@ -200,7 +200,6 @@
     {"glob": "mods/exile-frontier/*/textures/block/sealed_royal_comb*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-frontier/*/textures/block/smoke_pot_*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-core/*/textures/block/saw_*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
-    {"glob": "mods/exile-core/*/textures/block/stone_saw_*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
   {"glob": "mods/exile-wilderness/*/textures/block/cloudcotton_stage*.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},
   {"glob": "mods/exile-wilderness/*/textures/block/sunmelon_stage*.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},
   {"glob": "mods/exile-wilderness/*/textures/block/starmoss.png", "by": "tools/textures/sky_crops.py (sky crops, #2701)"},

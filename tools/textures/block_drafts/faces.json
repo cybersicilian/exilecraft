@@ -494,55 +494,12 @@
      ]
     }
    },
-   {
-    "exile_core:block/saw_frame": {
-     "ramps": [
-      "wood",
-      "cast_iron",
-      "lizard_brown_coat"
-     ]
-    }
-   },
-   {
-    "exile_core:block/saw_bed": {
-     "ramps": [
-      "wood",
-      "cassiterite",
-      "lizard_beardie_coat"
-     ]
-    }
-   },
-   {
-    "exile_core:block/saw_blade": {
-     "ramps": [
-      "silver"
-     ]
-    }
-   },
-   {
-    "exile_core:block/stone_saw_bed": {
-     "ramps": [
-      "ash",
-      "anorthosite"
-     ]
-    }
-   },
-   {
-    "exile_core:block/stone_saw_grit": {
-     "ramps": [
-      "funeral_linen",
-      "engine_bronze",
-      "ash"
-     ]
-    }
-   },
-   {
-    "exile_core:block/stone_saw_water": {
-     "ramps": [
-      "mineral_slurry"
-     ]
-    }
-   }
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
   ]
  },
  "blocks_05": {
@@ -2182,49 +2139,11 @@
      ]
     }
    },
-   {
-    "exile_core:block/quern_stone_side": {
-     "ramps": [
-      "ash",
-      "deepslate"
-     ]
-    }
-   },
-   {
-    "exile_core:block/quern_stone_top": {
-     "ramps": [
-      "ash",
-      "firefly_wing"
-     ]
-    }
-   },
-   {
-    "exile_core:block/quern_eye": {
-     "ramps": [
-      "ash",
-      "hedgehog_fur",
-      "cast_iron"
-     ]
-    }
-   },
-   {
-    "exile_core:block/quern_grain": {
-     "ramps": [
-      "beeswax",
-      "bellbronze",
-      "mole_claw",
-      "lizard_beardie_coat"
-     ]
-    }
-   },
-   {
-    "exile_core:block/quern_wood": {
-     "ramps": [
-      "engine_bronze",
-      "lye"
-     ]
-    }
-   },
+   {},
+   {},
+   {},
+   {},
+   {},
    {
     "exile_core:block/drip_line_top": {
      "ramps": [
