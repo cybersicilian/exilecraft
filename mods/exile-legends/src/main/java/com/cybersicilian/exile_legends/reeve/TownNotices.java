@@ -13,6 +13,7 @@ import com.cybersicilian.exile_legends.dead.Departed;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Towns;
 import com.cybersicilian.exile_legends.tale.Tale;
+import com.cybersicilian.exile_legends.tale.TaleAsks;
 import com.cybersicilian.exile_legends.tale.TaleRules;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -70,7 +71,8 @@ final class TownNotices {
             Optional<String> key = t.open() ? switch (t.kind) {
                 case FEUD -> Optional.of("feud");
                 case DEBT -> Optional.of("debt");
-                case BLAME, VOW -> Optional.<String>empty();
+                case BLAME -> Optional.of("wake");
+                case VOW -> TaleAsks.want(t, s, DailyTick.professions, today).isPresent() ? Optional.of("vow") : Optional.<String>empty();
             } : List.of("mended", "joined", "raid", "brokered").contains(t.ended) && today - t.endedOn <= MOURNED
                     ? Optional.of("peace") : Optional.empty();
             if (key.isEmpty()) continue;
@@ -78,9 +80,12 @@ final class TownNotices {
             ItemStack picture = new ItemStack(switch (key.get()) {
                 case "feud" -> Items.IRON_SWORD;
                 case "debt" -> Items.PAPER;
+                case "wake" -> Items.CANDLE;
+                case "vow" -> Items.BOOK;
                 default -> Items.WHITE_BANNER;
             });
-            out.add(Poster.notice("tale_" + key.get(), picture, ItemStack.EMPTY, t.aName, t.bName, Coins.format(t.owed)));
+            out.add(Poster.notice("tale_" + key.get(), picture, ItemStack.EMPTY, t.aName,
+                    t.kind == Tale.Kind.BLAME ? t.detail : t.bName, Coins.format(t.owed)));
         }
     }
 

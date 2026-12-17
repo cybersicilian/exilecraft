@@ -11,7 +11,7 @@ public final class TaleText {
     private static final String KEY = "exile_legends.tale.";
     /** Beats neighbours talk of; the rest end a tale quietly. */
     private static final List<String> TOLD = List.of("opened", "sides", "quarrel", "mended", "joined", "raid", "brokered",
-            "paid", "paid_for", "forgiven", "kept");
+            "paid", "paid_for", "forgiven", "kept", "helped", "wake");
 
     private TaleText() {}
 

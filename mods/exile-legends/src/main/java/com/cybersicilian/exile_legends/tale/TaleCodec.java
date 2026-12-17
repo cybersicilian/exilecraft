@@ -4,6 +4,7 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 
 /** {@link Tale}s as saved with the townsfolk ({@code FolkData}). */
@@ -29,6 +30,11 @@ public final class TaleCodec {
             t.putLong("owed", x.owed);
             put(t, "broker", x.broker);
             put(t, "agreed", x.agreed);
+            t.putString("gift", x.gift);
+            t.putLong("helped", x.helped);
+            ListTag takers = new ListTag();
+            for (UUID id : x.takers) takers.add(NbtUtils.createUUID(id));
+            t.put("takers", takers);
             t.putString("ended", x.ended);
             t.putLong("endedOn", x.endedOn);
             ListTag beats = new ListTag();
@@ -54,6 +60,9 @@ public final class TaleCodec {
         x.owed = t.getLong("owed");
         x.broker = get(t, "broker");
         x.agreed = get(t, "agreed");
+        x.gift = t.getString("gift");
+        x.helped = t.contains("helped") ? t.getLong("helped") : -1;
+        for (Tag id : t.getList("takers", Tag.TAG_INT_ARRAY)) x.takers.add(NbtUtils.loadUUID(id));
         x.ended = t.getString("ended");
         x.endedOn = t.getLong("endedOn");
         for (Tag raw : t.getList("beats", Tag.TAG_COMPOUND)) {

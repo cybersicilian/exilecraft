@@ -53,6 +53,12 @@ public final class Tale {
     public long owed;
     /** The character who has brought one side round, and the side they brought; null until someone has. */
     public UUID broker, agreed;
+    /** The good the other side of a hot feud wants brought before they let it go ("": words are enough). */
+    public String gift = "";
+    /** VOW: the day the apprentice was last brought something to practise on, or -1. */
+    public long helped = -1;
+    /** The characters who took on what this tale's asker wants ({@link TaleErrands}). */
+    public final java.util.Set<UUID> takers = new java.util.HashSet<>();
     /** How it came out ("" while it goes on), and the day. */
     public String ended = "";
     public long endedOn = -1;

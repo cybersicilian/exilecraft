@@ -154,7 +154,7 @@ public final class TalkActions {
 
     /** The button's words; a tale's say whom it is with and what it costs. */
     private static Component label(Ctx c, String option) {
-        return (option.equals("tale") ? TaleTalk.option(c.server(), c.folk()) : Optional.<Component>empty())
+        return (option.equals("tale") ? TaleTalk.option(c.player(), c.folk()) : Optional.<Component>empty())
                 .orElseGet(() -> Component.translatable("exile_legends.talk.option." + option));
     }
 
@@ -165,7 +165,7 @@ public final class TalkActions {
     private static boolean says(Ctx c, String option) {
         return switch (option) {
             case "work" -> !ReeveData.get(c.server()).open(c.town().id).isEmpty();
-            case "tale" -> TaleTalk.option(c.server(), c.folk()).isPresent();
+            case "tale" -> TaleTalk.option(c.player(), c.folk()).isPresent();
             case "family" -> {
                 FamilyTree tree = FamilyData.get(c.server()).tree;
                 UUID id = c.folk().id;

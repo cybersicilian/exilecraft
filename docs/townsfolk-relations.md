@@ -33,6 +33,21 @@ button "Who are your people?", which now opens for anyone with a tie, not only f
 | Blame | someone is slain while the town has a watch: the closest to them blames one of it | forgiven once the dead are laid to rest or have a stone, or after 8 days by a kind mourner; else a feud |
 | Vow | a master dies before their apprentice is as good | kept on the day the apprentice reaches the master's level |
 
+## Errands out of a tale
+
+`TaleAsks` (pure) says what someone in a tale wants; `TaleErrands` is its `Asks.Source` (mark over the head, stars, quest
+tracker). They are asked in talk: the same button hands the goods over, or says what is wanted and puts it on the tracker.
+
+| Tale | Asked for | Comes of it |
+| --- | --- | --- |
+| Feud, hot (heat 7 and up) when the first side agreed | 3 of what the first side makes (40 copper a unit at most), else drink; asked only of the character making the peace | the feud ends |
+| Blame | 4 drink for the wake | the watch is forgiven, so no feud comes of it |
+| Vow | what the apprentice's trade works most of (4 to 16, by their level), or a tool for work of the land | they gain a level; asked again after 4 days until the vow is kept |
+
+A wake and a vow pay from the asker's purse by the errand's stars. Takers are kept in the tale, so an errand leaves every
+tracker when the tale ends. Marks are read once a second for each person near a player: someone in no tale costs one pass
+over the open tales and nothing else.
+
 ## Where a player meets them
 
 - **Talk box:** one button on either of the two, worded for what it does. Feud: ask them to make peace; both must be

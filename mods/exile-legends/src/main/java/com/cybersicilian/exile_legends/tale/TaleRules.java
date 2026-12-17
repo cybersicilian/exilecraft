@@ -295,7 +295,7 @@ public final class TaleRules {
         }
     }
 
-    private static void vow(Tale t, View v, List<Turn> out) {
+    static void vow(Tale t, View v, List<Turn> out) {
         Townsperson p = v.town.person(t.a).orElseThrow();
         Profession job = p.profession == null ? null : v.jobs.get(p.profession);
         if (job == null || p.level(job.skill()) < t.owed) return;
@@ -426,7 +426,7 @@ public final class TaleRules {
     // --- a player's hand in it ---
 
     /** What came of speaking to one side for peace. */
-    public enum Word { REFUSED, AGREED, WAITING, MENDED }
+    public enum Word { REFUSED, AGREED, WAITING, GIFT, MENDED }
 
     /** The regard someone must have for a character before they will hear them on a feud this hot. */
     public static int trusts(Tale t) {
@@ -434,23 +434,34 @@ public final class TaleRules {
                 : com.cybersicilian.exile_commons.town.Relationship.Level.NEUTRAL.from;
     }
 
-    /** A character asks one side of a feud to let it go. Both must be asked, by the same character. */
-    public static Word plead(Tale t, View v, UUID who, UUID by, int regard) {
+    /**
+     * A character asks one side of a feud to let it go. Both must be asked, by the same character; in a hot feud the
+     * second wants more than words ({@link TaleAsks#peaceGift}, from goods that are {@code fit} to give).
+     */
+    public static Word plead(Tale t, View v, UUID who, UUID by, int regard, java.util.function.Predicate<String> fit) {
         if (regard < trusts(t)) return Word.REFUSED;
         if (t.agreed == null || !by.equals(t.broker)) {
             t.agreed = who;
             t.broker = by;
+            t.gift = TaleAsks.peaceGift(t, v, who, fit);
             return Word.AGREED;
         }
         if (t.agreed.equals(who)) return Word.WAITING;
+        if (!t.gift.isEmpty()) return Word.GIFT;
         mend(t, v, "brokered");
         return Word.MENDED;
     }
 
+    private static final Comparator<Tale> FOREMOST =
+            Comparator.comparingInt((Tale t) -> t.heat).thenComparingLong(t -> t.since).thenComparing(t -> t.id);
+
     /** The tale someone is in that matters most now: the hottest, then the newest. */
     public static Optional<Tale> of(List<Tale> tales, UUID who) {
-        return tales.stream().filter(t -> t.open() && t.of(who))
-                .max(Comparator.comparingInt((Tale t) -> t.heat).thenComparingLong(t -> t.since).thenComparing(t -> t.id));
+        Tale best = null;   // a plain loop: read for every mark over a head
+        for (Tale t : tales) {
+            if (t.of(who) && t.open() && (best == null || FOREMOST.compare(t, best) > 0)) best = t;
+        }
+        return Optional.ofNullable(best);
     }
 
     /** The town's tales still talked of, the one that last turned first. */

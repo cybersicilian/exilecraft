@@ -1,19 +1,15 @@
 package com.cybersicilian.exile_legends.tale;
 
-import com.cybersicilian.exile.rules.ask.Ask;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.ask.Asks;
-import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Towns;
-import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -21,9 +17,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 /**
  * A player's hand in a {@link Tale}: one button in the talk box of either of the two, worded for what can be done (ask
@@ -35,22 +28,17 @@ public final class TaleTalk {
     private TaleTalk() {}
 
     public static void init() {
-        Asks.register(new Asks.Source() {
-            @Override
-            public Collection<Ask> of(ServerPlayer player, Entity giver) {
-                return List.of();
-            }
-
-            @Override
-            public Collection<Asks.Held> held(ServerPlayer player) {
-                return TaleTalk.held(player);
-            }
-        });
+        Asks.register(TaleErrands.SOURCE);
     }
 
     /** The button's words for the tale {@code f} is in, or empty when they are in none. */
-    public static Optional<Component> option(MinecraftServer server, Folk f) {
-        return TaleHooks.of(server, f.id).map(t -> Component.translatable(KEY + "option." + t.kind.id() + side(t, f.id),
+    public static Optional<Component> option(ServerPlayer player, Folk f) {
+        Optional<TaleErrands.Job> job = TaleErrands.job(player, f.id);
+        if (job.isPresent() && TaleErrands.ready(player, job.get())) {
+            return job.map(j -> Component.translatable(KEY + "option.give." + j.tale().kind.id(), j.want().units(),
+                    TaleErrands.goods(j), j.tale().detail));
+        }
+        return TaleHooks.of(player.server, f.id).map(t -> Component.translatable(KEY + "option." + t.kind.id() + side(t, f.id),
                 t.otherName(f.id), Purse.format(t.owed)));
     }
 
@@ -65,6 +53,8 @@ public final class TaleTalk {
         Optional<Tale> found = TaleHooks.of(server, f.id);
         if (found.isEmpty()) return Optional.empty();
         Tale t = found.get();
+        Optional<TaleErrands.Job> job = TaleErrands.job(player, f.id);
+        if (job.isPresent()) return Optional.of(errand(player, job.get()));
         return Optional.of(switch (t.kind) {
             case FEUD -> plead(player, town, t, p, day);
             case DEBT -> pay(player, town, t, day);
@@ -72,13 +62,31 @@ public final class TaleTalk {
         });
     }
 
+    /** They want something brought: it is handed over if the player has it, else said and put on the tracker. */
+    private static Component errand(ServerPlayer player, TaleErrands.Job j) {
+        Tale t = j.tale();
+        String kind = t.kind.id();
+        Component goods = TaleErrands.goods(j);
+        Optional<Long> paid = TaleErrands.give(player, j);
+        if (paid.isPresent()) {
+            MutableComponent thanks = Component.translatable(KEY + "says.given." + kind, t.otherName(j.asker().id), t.detail);
+            return paid.get() > 0 ? thanks.append(" ").append(Component.translatable(KEY + "says.paid", Purse.format(paid.get()))) : thanks;
+        }
+        TaleErrands.takeOn(player, j);
+        return Component.translatable(KEY + "says.want." + kind, t.otherName(j.asker().id), t.detail, j.want().units(), goods);
+    }
+
     private static Component plead(ServerPlayer player, SettlementData.Town town, Tale t, Townsperson p, long day) {
         UUID me = Characters.id(player);
         FolkData data = FolkData.get(player.server);
-        TaleRules.Word w = TaleRules.plead(t, TaleHooks.view(player.server, town.settlement, data, day), p.id, me, p.relationship(me));
+        TaleRules.Word w = TaleRules.plead(t, TaleHooks.view(player.server, town.settlement, data, day), p.id, me, p.relationship(me),
+                TaleErrands::fit);
         if (w == TaleRules.Word.MENDED) TaleHooks.madePeace(player.server, town, t, me, Characters.name(player));
         data.setDirty();
         MutableComponent why = Component.translatable(KEY + "because." + t.cause, t.otherName(p.id), t.detail);
+        if (w == TaleRules.Word.GIFT) {   // they want more than words, and don't yet think enough of this player to say what
+            return Component.translatable(KEY + "says.feud.refused");
+        }
         Component said = Component.translatable(KEY + "says.feud." + w.name().toLowerCase(java.util.Locale.ROOT), t.otherName(p.id));
         return w == TaleRules.Word.WAITING || w == TaleRules.Word.MENDED ? said : why.append(" ").append(said);
     }
@@ -120,22 +128,5 @@ public final class TaleTalk {
     public static Optional<Component> gossip(FolkData data, UUID town, Folk a, Folk b, long day) {
         return TaleRules.told(data.tales, town, day).stream().filter(t -> !t.of(a.id) && !t.of(b.id))
                 .map(TaleText::news).flatMap(Optional::stream).findFirst().map(c -> c);
-    }
-
-    /** Peace the player has half made, on the quest tracker: whom to speak to, and where. */
-    static List<Asks.Held> held(ServerPlayer player) {
-        UUID me = Characters.id(player);
-        long day = Towns.day(player.server), today = WorldCalendar.today(player.server);
-        List<Asks.Held> out = new ArrayList<>();
-        for (Tale t : FolkData.get(player.server).tales) {
-            if (!t.open() || t.kind != Tale.Kind.FEUD || !me.equals(t.broker) || t.agreed == null) continue;
-            UUID next = t.other(t.agreed);
-            Ask ask = new Ask(Ask.Kind.ERRAND, "tale:" + t.id, next, t.town, "peace", 2, 1,
-                    today + Math.max(0, t.since + TaleRules.FEUD_DAYS - day));
-            out.add(new Asks.Held(ask, Component.translatable(KEY + "tracker", t.otherName(t.agreed)),
-                    Component.literal(Towns.town(player.server, t.town).map(x -> x.settlement.name).orElse("")),
-                    new ItemStack(Items.WHITE_BANNER), true));
-        }
-        return out;
     }
 }

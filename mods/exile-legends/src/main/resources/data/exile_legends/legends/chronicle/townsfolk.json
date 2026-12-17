@@ -52,6 +52,8 @@
   "tale_debt_forgiven": "{b} of {town} forgave {a} a debt.",
   "tale_blame_opened": "{a} of {town} asked why {b}, who had the watch, did not save {what}.",
   "tale_blame_forgiven": "{a} of {town} forgave {b} for the death of {what}.",
+  "tale_blame_wake": "{who} brought drink for the wake of {what} in {town}, and {a} forgave {b}.",
+  "tale_vow_helped": "{who} brought {a} of {town} something to practise on, for the promise made to {b}.",
   "tale_vow_opened": "{a} of {town} swore to be as good at the trade as {b} had been.",
   "tale_vow_kept": "{a} of {town} became as good at the trade as {b} had been, as they had sworn."
 }

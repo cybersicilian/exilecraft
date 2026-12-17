@@ -125,11 +125,11 @@ class TaleRulesTest {
         UUID me = UUID.randomUUID(), you = UUID.randomUUID();
         TaleRules.atOdds(tales, on(1), a.id, b.id, "quarrel", "", 3);
         Tale t = tales.get(0);
-        assertEquals(TaleRules.Word.REFUSED, TaleRules.plead(t, on(1), a.id, me, -50));
-        assertEquals(TaleRules.Word.AGREED, TaleRules.plead(t, on(1), a.id, me, 10));
-        assertEquals(TaleRules.Word.WAITING, TaleRules.plead(t, on(1), a.id, me, 10));
-        assertEquals(TaleRules.Word.AGREED, TaleRules.plead(t, on(1), b.id, you, 10), "another's word starts over");
-        assertEquals(TaleRules.Word.MENDED, TaleRules.plead(t, on(1), a.id, you, 10));
+        assertEquals(TaleRules.Word.REFUSED, TaleRules.plead(t, on(1), a.id, me, -50, g -> true));
+        assertEquals(TaleRules.Word.AGREED, TaleRules.plead(t, on(1), a.id, me, 10, g -> true));
+        assertEquals(TaleRules.Word.WAITING, TaleRules.plead(t, on(1), a.id, me, 10, g -> true));
+        assertEquals(TaleRules.Word.AGREED, TaleRules.plead(t, on(1), b.id, you, 10, g -> true), "another's word starts over");
+        assertEquals(TaleRules.Word.MENDED, TaleRules.plead(t, on(1), a.id, you, 10, g -> true));
         assertEquals(Tie.Kind.FRIEND, a.tie(b.id).orElseThrow().kind());
         assertEquals("mended", a.tie(b.id).orElseThrow().why());
     }
@@ -165,6 +165,57 @@ class TaleRulesTest {
         assertTrue(day(2).isEmpty());
         body(young).addXp("masonry", 1_000_000);
         assertEquals("kept", day(3).get(0).what());
+    }
+
+    @Test
+    void aHotFeudWantsAGiftAndTheGiftEndsIt() {
+        Folk a = add("Wren"), b = add("Tobin");
+        body(a).profession = "mason";
+        UUID me = UUID.randomUUID();
+        TaleRules.atOdds(tales, on(1), a.id, b.id, "blows", "", TaleRules.SIDES_AT);
+        Tale t = tales.get(0);
+        assertTrue(TaleAsks.want(t, s, JOBS, 1).isEmpty());
+        assertEquals(TaleRules.Word.AGREED, TaleRules.plead(t, on(1), a.id, me, 60, g -> true));
+        assertEquals(TaleRules.Word.GIFT, TaleRules.plead(t, on(1), b.id, me, 60, g -> true));
+        assertEquals(new TaleAsks.Want(b.id, "stone", TaleAsks.GIFT_UNITS), TaleAsks.want(t, s, JOBS, 1).orElseThrow());
+        TaleAsks.given(t, on(1), me, "Me");
+        assertEquals("brokered", t.ended);
+        assertEquals(Tie.Kind.FRIEND, a.tie(b.id).orElseThrow().kind());
+        assertTrue(TaleAsks.want(t, s, JOBS, 1).isEmpty());
+    }
+
+    @Test
+    void aWakeSettlesABlame() {
+        Folk dead = add("Mara"), friend = add("Hal"), guard = add("Aldo");
+        friends(dead, friend);
+        body(guard).profession = com.cybersicilian.exile_commons.town.Duties.GUARD;
+        s.people.remove(body(dead));
+        TaleRules.died(tales, on(1), dead.id, dead.name, List.copyOf(dead.ties.values()), true, null, 0, new Random(1));
+        Tale t = tales.get(0);
+        assertEquals(friend.id, TaleAsks.want(t, s, JOBS, 1).orElseThrow().asker());
+        TaleAsks.given(t, on(2), UUID.randomUUID(), "Me");
+        assertFalse(t.open());
+        day(1 + TaleRules.BLAME_DAYS);
+        assertTrue(tales.stream().noneMatch(Tale::open), "no feud comes of it");
+    }
+
+    @Test
+    void practiceBringsAnApprenticeToTheirWord() {
+        Folk master = add("Mara"), young = add("Hal");
+        FolkRules.tie(master, young, Tie.Kind.MENTOR, Tie.Kind.APPRENTICE, 0);
+        body(young).profession = "mason";
+        s.people.remove(body(master));
+        TaleRules.died(tales, on(1), master.id, master.name, List.copyOf(master.ties.values()), false, JOBS.get("mason"), 3, new Random(1));
+        folk.remove(master.id);
+        Tale t = tales.get(0);
+        assertEquals("tools", TaleAsks.want(t, s, JOBS, 1).orElseThrow().good());
+        TaleAsks.given(t, on(1), UUID.randomUUID(), "Me");
+        assertEquals(2, body(young).level("masonry"));
+        assertTrue(t.open());
+        assertTrue(TaleAsks.want(t, s, JOBS, 2).isEmpty(), "they work through it first");
+        assertTrue(TaleAsks.want(t, s, JOBS, 1 + TaleAsks.PRACTICE_DAYS).isPresent());
+        TaleAsks.given(t, on(1 + TaleAsks.PRACTICE_DAYS), UUID.randomUUID(), "Me");
+        assertEquals("kept", t.ended);
     }
 
     /** Fifty people for two years: tales stay few, all of them come to an end, and a day is cheap. */
