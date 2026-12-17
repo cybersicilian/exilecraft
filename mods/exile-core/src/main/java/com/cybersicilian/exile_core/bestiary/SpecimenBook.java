@@ -72,6 +72,25 @@ public final class SpecimenBook extends SimpleJsonResourceReloadListener {
         Kinship.parts(listed, every).forEach((item, id) -> items.putIfAbsent(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)), id));
     }
 
+    /**
+     * Every look the decorating benches recut a listed block or a part of one into teaches that page too, again without a
+     * place on it ({@link Kinship#looks}). Called once the tags are bound, which is after {@link #apply}.
+     */
+    static void onTags() {
+        Map<String, ResourceLocation> known = new HashMap<>();
+        byItem.forEach((item, id) -> known.put(BuiltInRegistries.ITEM.getKey(item).toString(), id));
+        List<List<String>> sets = BuiltInRegistries.ITEM.getTags().filter(tag -> isLooks(tag.getFirst().location()))
+                .map(tag -> tag.getSecond().stream().map(item -> BuiltInRegistries.ITEM.getKey(item.value()).toString()).toList()).toList();
+        Map<String, ResourceLocation> looks = Kinship.looks(known, sets);
+        Map<Item, ResourceLocation> items = new HashMap<>(byItem);
+        looks.forEach((item, id) -> items.put(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)), id));
+        byItem = Map.copyOf(items);
+        ExileCore.LOGGER.info("Specimens: {} other looks of {} sets", looks.size(), sets.size());
+    }
+
+    /** A tag of one block's looks: Chipped's own and the pack's ({@code chipped:vine}), or a mod's ({@code <mod>:chipped/chalk}). */
+    private static boolean isLooks(ResourceLocation tag) { return tag.getNamespace().equals("chipped") || tag.getPath().startsWith("chipped/"); }
+
     static Optional<Specimen> get(ResourceLocation id) { return Optional.ofNullable(specimens.get(id)); }
 
     /** What a stack is a specimen of: its item, or the gem it is cut as. */

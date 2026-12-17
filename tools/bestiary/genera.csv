@@ -932,7 +932,7 @@ Pruinula,Animae,Umbrae,Glaciales,Pruinulidae
 Nivilatens,Animae,Umbrae,Glaciales,Nivilatentidae
 Glacifragus,Animae,Umbrae,Glaciales,Glacifragidae
 Laqueovitis,Plantae,Magnoliopsida,Vitales,Laqueovitaceae
-Cuprophaga,Animalia,Insecta,Psocodea,Cuprophagidae
+Cuprophaga,Animalia,Insecta,Psocodea,Cupripsocidae
 Fusilis,Automata,Artificia,Fusoriformes,Fusilidae
 Scoriola,Automata,Artificia,Fusoriformes,Scoriolidae
 Malleator,Automata,Artificia,Fusoriformes,Malleatoridae
@@ -976,7 +976,15 @@ Ulex,Plantae,Magnoliopsida,Fabales,Fabaceae
 Viscum,Plantae,Magnoliopsida,Santalales,Santalaceae
 Galium,Plantae,Magnoliopsida,Gentianales,Rubiaceae
 Dionaea,Plantae,Magnoliopsida,Caryophyllales,Droseraceae
-Equisetum,Plantae,Polypodiopsida,Equisetales,Equisetaceae
+Equisetum,Plantae,Equisetopsida,Equisetales,Equisetaceae
 Carex,Plantae,Liliopsida,Poales,Cyperaceae
 Helichrysum,Plantae,Magnoliopsida,Asterales,Asteraceae
 Bellis,Plantae,Magnoliopsida,Asterales,Asteraceae
+Stellifilum,Sidera,Astrophyta,Stellifilales,Stellifilaceae
+Chondrocladia,Animalia,Demospongiae,Poecilosclerida,Cladorhizidae
+Bolocera,Animalia,Anthozoa,Actiniaria,Actiniidae
+Pisaster,Animalia,Asteroidea,Forcipulatida,Asteriidae
+Sargassum,Chromista,Phaeophyceae,Fucales,Sargassaceae
+Monstera,Plantae,Liliopsida,Alismatales,Araceae
+Globularia,Plantae,Magnoliopsida,Lamiales,Plantaginaceae
+Profundicaulis,Plantae,Vacuopsida,Chorales,Profundicaulaceae

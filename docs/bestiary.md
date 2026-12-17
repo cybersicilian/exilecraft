@@ -295,12 +295,19 @@ run `gen_systema.py` and `gen_cabinet.py`; to add a mineral, the same in `minera
 about it. After adding a mod with plants or ores, run `python3 tools/bestiary/cabinet_gaps.py <instance>/mods` and then
 `gen_cabinet.py --check`. On 2026-12-17 Ian met both faults in play: agave and the loose ore samples were never listed,
 and 76 plants (nearly all HarvestCraft 2's) stood in `flora.csv` but the book had not been written again since.
-The list also takes in blocks drawn as crossed planes, since some plants carry no plant tag.
+The list also takes in blocks drawn as crossed planes, since some plants carry no plant tag, and (third) every block a
+worldgen file places by name, since most rocks carry no ore tag: that is how the Sift's ores, the Moon's rock and ice
+came to have pages. Soil, masonry, cooked or cut food and crafted gems on it need none, nor does a crop's bare block,
+which is sketched as its seed.
 
 **Parts and kin** (Ian, 2026-12-17: "Make sure everything, like agave, grass, etc. has a page", and similar pages related).
 A page is named for its species, so Short Grass, Tall Grass and the grass block are all Bluegrass. List a plant's sapling,
 seed or log in `flora.csv`, and its other parts teach it by name (`exile-rules` `bestiary/Kinship.parts`): leaves, logs,
-bushes, and the block, carpet or fan of a listed item. The lineage box links up to 12 studied pages, nearest first: the
+bushes, and the block, carpet or fan of a listed item. The **other looks** of a listed block or part teach its page as
+well, in both books (`Kinship.looks`): every item tag `chipped:*` or `<mod>:chipped/*` is one block with all it can be
+recut as, and when just one page is known among its members, the rest teach that page. Nothing is listed by hand, and no
+look takes a place on the page. The tags are bound only after `SpecimenBook` has loaded, so this step waits for
+`TagsUpdatedEvent` (`SpecimenBook.onTags`). The lineage box links up to 12 studied pages, nearest first: the
 genus, then the family and the order, or the class when nothing stands nearer; hovering a link names the rank they share.
 
 ## The fish gallery

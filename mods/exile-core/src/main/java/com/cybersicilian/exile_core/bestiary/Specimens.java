@@ -30,6 +30,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
@@ -47,6 +48,11 @@ public final class Specimens {
 
     @SubscribeEvent
     static void onReload(AddReloadListenerEvent e) { e.addListener(SpecimenBook.INSTANCE); }
+
+    @SubscribeEvent
+    static void onTags(TagsUpdatedEvent e) {
+        if (e.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) SpecimenBook.onTags();
+    }
 
     @SubscribeEvent
     static void onStopped(ServerStoppedEvent e) { PICKED.clear(); }

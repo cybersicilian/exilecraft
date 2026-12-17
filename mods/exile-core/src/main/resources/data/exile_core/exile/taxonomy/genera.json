@@ -689,6 +689,12 @@
     "Polypodiales",
     "Blechnaceae"
   ],
+  "Bolocera": [
+    "Animalia",
+    "Anthozoa",
+    "Actiniaria",
+    "Actiniidae"
+  ],
   "Bombicervus": [
     "Animalia",
     "Mammalia",
@@ -1121,6 +1127,12 @@
     "Hexanchiformes",
     "Chlamydoselachidae"
   ],
+  "Chondrocladia": [
+    "Animalia",
+    "Demospongiae",
+    "Poecilosclerida",
+    "Cladorhizidae"
+  ],
   "Chorthippus": [
     "Animalia",
     "Insecta",
@@ -1473,7 +1485,7 @@
     "Animalia",
     "Insecta",
     "Psocodea",
-    "Cuprophagidae"
+    "Cupripsocidae"
   ],
   "Cuprophagus": [
     "Sidera",
@@ -1843,7 +1855,7 @@
   ],
   "Equisetum": [
     "Plantae",
-    "Polypodiopsida",
+    "Equisetopsida",
     "Equisetales",
     "Equisetaceae"
   ],
@@ -2296,6 +2308,12 @@
     "Liliopsida",
     "Asparagales",
     "Iridaceae"
+  ],
+  "Globularia": [
+    "Plantae",
+    "Magnoliopsida",
+    "Lamiales",
+    "Plantaginaceae"
   ],
   "Glycine": [
     "Plantae",
@@ -3425,6 +3443,12 @@
     "Primates",
     "Monoculidae"
   ],
+  "Monstera": [
+    "Plantae",
+    "Liliopsida",
+    "Alismatales",
+    "Araceae"
+  ],
   "Mordax": [
     "Animalia",
     "Agminata",
@@ -4223,6 +4247,12 @@
     "Piperales",
     "Piperaceae"
   ],
+  "Pisaster": [
+    "Animalia",
+    "Asteroidea",
+    "Forcipulatida",
+    "Asteriidae"
+  ],
   "Pistacia": [
     "Plantae",
     "Magnoliopsida",
@@ -4414,6 +4444,12 @@
     "Mammalia",
     "Carnivora",
     "Procyonidae"
+  ],
+  "Profundicaulis": [
+    "Plantae",
+    "Vacuopsida",
+    "Chorales",
+    "Profundicaulaceae"
   ],
   "Propugnacarpus": [
     "Plantae",
@@ -4798,6 +4834,12 @@
     "Mammalia",
     "Dasyuromorphia",
     "Dasyuridae"
+  ],
+  "Sargassum": [
+    "Chromista",
+    "Phaeophyceae",
+    "Fucales",
+    "Sargassaceae"
   ],
   "Sarracenia": [
     "Plantae",
@@ -5194,6 +5236,12 @@
     "Astrozoa",
     "Custodes",
     "Stellicustodidae"
+  ],
+  "Stellifilum": [
+    "Sidera",
+    "Astrophyta",
+    "Stellifilales",
+    "Stellifilaceae"
   ],
   "Stenocereus": [
     "Plantae",
