@@ -47,7 +47,7 @@ public final class ShipCrossing {
     /** Mirrors {@code SkyCrossing.ABOARD}. */
     public static final String ABOARD = "exile_wilderness.aboard";
     /** Mirror {@code Welkin.CROSS_UP}, {@code CROSS_DOWN}, {@code FOG_BELOW} and {@code FOG_ABOVE}. */
-    static final int CROSS_UP = 293, CROSS_DOWN = 290, NEAR_BELOW = 240, NEAR_ABOVE = 330;
+    static final int CROSS_UP = 293, CROSS_DOWN = 284, NEAR_BELOW = 240, NEAR_ABOVE = 330;
     static final ResourceKey<Level> WELKIN =
             ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("exile_wilderness", "welkin"));
     /** Ticks a player stays tagged after their ship crossed, while the far side's sub-level starts tracking them. */

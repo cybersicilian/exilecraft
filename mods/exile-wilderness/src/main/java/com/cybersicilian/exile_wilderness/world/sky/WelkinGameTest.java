@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.sky;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.island.PaintedBiomeSource;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -100,6 +102,40 @@ public final class WelkinGameTest {
             return;
         }
         down.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void buildingInTheSharedBandStandsInBothWorlds(GameTestHelper helper) {
+        ServerLevel overworld = helper.getLevel().getServer().overworld();
+        ServerLevel welkin = overworld.getServer().getLevel(Welkin.LEVEL);
+        if (welkin == null) {
+            helper.fail("The Welkin should load");
+            return;
+        }
+        BlockPos at = new BlockPos(4000, Welkin.CROSS_UP - 1, 4000);
+        BlockPos chest = at.above();
+        for (ServerLevel level : List.of(overworld, welkin)) {
+            level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(chest, Blocks.AIR.defaultBlockState());
+        }
+        SkyBand.settle(overworld, welkin, at);
+        SkyBand.settle(welkin, overworld, at);
+
+        overworld.setBlockAndUpdate(at, Blocks.OAK_PLANKS.defaultBlockState());
+        overworld.setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState());
+        SkyBand.settle(overworld, welkin, at);
+        helper.assertTrue(welkin.getBlockState(at).is(Blocks.OAK_PLANKS), "planks placed below should stand above too");
+        helper.assertTrue(welkin.getBlockState(chest).isAir(), "a chest has no copy");
+
+        welkin.setBlockAndUpdate(chest, Blocks.STONE.defaultBlockState());
+        welkin.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+        SkyBand.settle(welkin, overworld, at);
+        helper.assertTrue(overworld.getBlockState(at).isAir(), "breaking the planks above should take them below too");
+        helper.assertTrue(overworld.getBlockState(chest).is(Blocks.CHEST), "the chest should never be overwritten");
+
+        overworld.setBlockAndUpdate(chest, Blocks.AIR.defaultBlockState());
+        welkin.setBlockAndUpdate(chest, Blocks.AIR.defaultBlockState());
         helper.succeed();
     }
 

@@ -15,7 +15,7 @@ The layered globe (`docs/globe.md`) stacks dimensions under the overworld. The W
 | Layer | Dimension | Heights | How you cross |
 |---|---|---|---|
 | Aether | `aether:the_aether` | Aether's own | Up: an Aether portal, lit only in the Welkin. Down: the portal, or fall out of the Aether |
-| Cloud layer | **the Welkin** (`exile_wilderness:welkin`) | 272 to 1,295 | Down: fall below 290 |
+| Cloud layer | **the Welkin** (`exile_wilderness:welkin`) | 272 to 1,295 | Down: fall below 284 |
 | Crust | overworld | -64 to 320 | Up: rise to 293 by any means |
 
 The Welkin has the same x, z and y as the overworld (1:1, no offset), so F3 shows true altitude all the way up. The
@@ -41,10 +41,12 @@ crossing. The cloud hides only where each world stops.
   and the Welkin at its floor, 272; the fog always ends 2 blocks short of either (`DeckRules.fog`), so their edges
   are never in sight, a fast flyer's overshoot included.
 - **The crossing**: anything that rises to **293** in the overworld is moved to the Welkin at the same x, y, z, with its
-  speed, heading, fall distance and riders. Anything that falls below **290** in the Welkin is moved back the same way.
+  speed, heading, fall distance and riders. Anything that falls below **284** in the Welkin is moved back the same way.
   Both lie in the middle of the band where the two worlds hold the same terrain (272 to 320) and under the sea's top,
-  so you cross in cloud on both sides with the same slope around you. The 3 blocks between are the hysteresis, so
-  nothing flickers between the two. The terrain screen does not open in the cloud (`client/sky/DeckCrossingScreen`,
+  so you cross in cloud on both sides with the same slope around you. The 9 blocks between are the hysteresis, so
+  nothing flickers between the two and there is room to build without changing worlds (it was 3, with 290, until
+  2026-12-17). A player on foot never crosses upward in the middle of a jump: they cross when they land, or 5 blocks
+  higher regardless (`Welkin.JUMP_ROOM`). The terrain screen does not open in the cloud (`client/sky/DeckCrossingScreen`,
   240 to 320, so held keys stay held), and the far side's chunks round a player are made ready from 240 up and from
   320 down (`SkyCrossing.ready`).
 - **From above** (Welkin): the layer's top is a sea of cloud at **296**, closed to the horizon. Rising out of the
@@ -67,10 +69,21 @@ wires its noise once, and the Welkin adopts the same router and climate sampler.
 in both dimensions, so you walk up through the cloud and keep walking. Above the overworld's top (320) the same
 function simply carries on.
 
-**Built things don't carry across.** A tower built in the overworld stops at the seam, and with the cloud see-through
-you can see that within 18 blocks of the crossing. A player who crosses while
-standing or jumping off something finds its top 3x3 rebuilt in packed snow on the other side (only where that side is
-air), so a tower or stair can go on from there. Snow is the deck's own block, so the pad duplicates nothing of value.
+### The shared band
+
+Ian, 2026-12-17: "we need some way to make sure the player can place blocks / not fall down without wanting to, so
+maybe there should be a few blocks of vertical overlap". The two worlds already overlapped from 272 to 320, but only in
+terrain: what a player built stood on one side, so a tower, stair or bridge was gone the moment they crossed. Now the
+band is **one place** (`world/sky/SkyBand`, fed by `mixin/SkyBandMixin`): place or break a block there in either world
+and it is placed or broken in both.
+
+- **One rule.** When a cell changes from A to B on one side, the other side's becomes B if it was A. Where the two
+  differ (a tree on one side only, an old build) nothing is touched, so nothing is ever overwritten.
+- **A mirrored pair is one block.** Breaking either drops once and takes both; pistons and explosions too.
+- **No copy:** block entities (chests, machines), liquids, portals, fire, redstone's sources and pistons, falling
+  blocks, and `#exile_wilderness:stays_on_its_side` (scaffolding, leaves, saplings, Dynamic Trees' branches). Cross
+  standing on one of these, either way, and its top 3x3 is rebuilt in snow on the far side where that side is air.
+- **Unloaded far side:** the change waits, saved with its world (`exile_wilderness_sky_band`), until that chunk loads.
 
 ## Mountains of a certain size
 
@@ -329,7 +342,7 @@ Many roads, no keys (README rule 13): the only test is altitude.
 
 - **Climb** a piercing mountain. ParCool helps; the last stretch is steep.
 - **Fly**: a jetpack, an elytra, a paraglider on a strong updraft. Crossing keeps your speed.
-- **Build** a tower to 293 and go on from the packed-snow pad.
+- **Build** a tower to 293 and keep building: the tower stands on both sides.
 - **Airships** fly through with their crew (#1607): see Gotchas.
 
 ## Gotchas
@@ -338,7 +351,7 @@ Many roads, no keys (README rule 13): the only test is altitude.
   freeze of a few seconds (#1611). Not yet seen in a client (#1609).
 - **Ships fly through the deck (Ian's call, #1607, 2026-12-11; built uncompiled, exile-compat `sable/ShipCrossing`).**
   A Sable sub-level is not an entity, so `SkyCrossing` can't carry it. A ship whose pose rises to 293 in the overworld
-  moves whole into the Welkin, and one that sinks below 290 there comes back, at the same x, y and z, keeping its speed
+  moves whole into the Welkin, and one that sinks below 284 there comes back, at the same x, y and z, keeping its speed
   and the players aboard. The move is Sable's own `/sable clone`: plot saved, a sub-level allocated in the far level,
   the plot loaded into it, the old one removed. **The height:** a ship's blocks are stored in its plot at the height
   it was assembled, and the Welkin holds nothing under its floor (272). Sable saves a plot's sections by index, not
@@ -349,8 +362,8 @@ Many roads, no keys (README rule 13): the only test is altitude.
   the ship. GameTests: `ShipCrossingGameTest`. Not yet seen in a client.
 - The lift changes overworld terrain above 240 in **new chunks only**. An existing world shows a seam where old high
   ground meets newly generated chunks; start a new world.
-- Blocks placed in the band both worlds hold (272 to 320) are not mirrored; only the crossing pad carries anything
-  over. With the cloud see-through, a difference there shows within 18 blocks of the crossing. The ground itself is
+- Building in the band (272 to 320) from before 2026-12-17 stands on one side only; what is placed or broken since is
+  mirrored (§ The shared band). Scaffolding and machines never are. A difference shows within 18 blocks of the crossing. The ground itself is
   the same on both sides (`CloudLine`, #1888); what each world's features place on it (trees, boulders, snow layers)
   is still its own, and `steep` may read differently in the last few blocks over the Welkin's floor and under the
   overworld's top, out of sight of the crossing. Chunks generated before #1888 keep the old ground.

@@ -25,6 +25,7 @@
     "SurfaceWaterFishMixin",
     "FallEndMixin",
     "CloudLineMixin",
+    "SkyBandMixin",
     "RandomStateAccessor",
     "ServerLevelLightningInvoker",
     "TrapPistonHeadMixin"

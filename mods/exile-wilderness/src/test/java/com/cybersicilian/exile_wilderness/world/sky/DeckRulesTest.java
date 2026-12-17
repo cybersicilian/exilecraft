@@ -16,7 +16,11 @@ class DeckRulesTest {
         for (double eye = Welkin.DECK_BASE; eye <= Welkin.CROSS_UP + Welkin.EYE; eye += 0.5) {
             assertEquals(DeckRules.IN_CLOUD, DeckRules.fog(false, eye, FAR), 0.01f, "overworld eye at " + eye);
         }
+        // Near the way down the fog keeps short of the Welkin's floor, so you see a little less there.
         for (double eye = Welkin.CROSS_DOWN + Welkin.EYE; eye <= Welkin.SEA_TOP; eye += 0.5) {
+            assertTrue(DeckRules.fog(true, eye, FAR) > 2 * DeckRules.NEAREST, "Welkin eye at " + eye);
+        }
+        for (double eye = Welkin.FLOOR + DeckRules.IN_CLOUD + DeckRules.SPARE; eye <= Welkin.SEA_TOP; eye += 0.5) {
             assertEquals(DeckRules.IN_CLOUD, DeckRules.fog(true, eye, FAR), 0.5f, "Welkin eye at " + eye);
         }
         assertTrue(DeckRules.IN_CLOUD > 4 * DeckRules.NEAREST);
@@ -25,7 +29,7 @@ class DeckRulesTest {
     @Test
     void neitherWorldsEdgeIsEverInSight() {
         // Anywhere in the cloud, overshoot included, the fog ends short of where the world stops.
-        for (double eye = Welkin.DECK_BASE; eye <= Welkin.CROSS_UP + Welkin.EYE + OVERSHOOT; eye += 0.25) {
+        for (double eye = Welkin.DECK_BASE; eye <= Welkin.CROSS_UP + Welkin.JUMP_ROOM + Welkin.EYE + OVERSHOOT; eye += 0.25) {
             assertTrue(DeckRules.fog(false, eye, FAR) <= Welkin.OVERWORLD_TOP - eye, "overworld eye at " + eye);
         }
         for (double eye = Welkin.CROSS_DOWN + Welkin.EYE - OVERSHOOT; eye <= Welkin.SEA_TOP; eye += 0.25) {

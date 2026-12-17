@@ -17530,3 +17530,18 @@ family; `wild_fauna.py`, `landfall_fauna.py`, `artificer_wardens.py` and `fauna_
 here say of them. The "minecrafty" ruling stands, but its first numbers (16 boxes, flat colour) were an agent's, and
 cannot give a better skin. They now follow the remodelled critters: up to 84 whole-pixel boxes, one texel a pixel, 24
 hard-edged colours.
+
+## The cloud's shared band is one place (2026-12-17, #3575; agent default on Ian's direction)
+
+Ian: "we need some way to make sure the player can place blocks / not fall down without wanting to, so maybe there
+should be a few blocks of vertical overlap."
+
+1. **The overlap that was there (272 to 320) now holds building as well as ground.** Mirrored both ways, one block to
+   a pair, never overwriting where the two sides differ. Not taken: a special cloud footing (ladders and stairs would
+   still vanish) and rendering the far side (Exile Portals, not needed here).
+2. **On foot you cross upward when you land, not mid-jump**, and the way down moves from 290 to 284, so there are nine
+   blocks to build in without changing worlds. This replaces the 290 in the cloud layer's entry.
+3. **Machines, chests, liquids and redstone are not mirrored** (they would run or hold twice); a snow pad under the
+   feet stands in, both ways.
+4. **The layers below keep their hollows.** They meet at 1:2, so no cell matches another; you land in a walled 3x3x3
+   hollow, never in the air.

@@ -22,6 +22,8 @@ public final class SkyLayer {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, SkyLayer::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(SkyCrossing::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(SkyCrossing::onEntityTick);
+        // The shared band settles first, so whoever crosses this tick finds what was built this tick.
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, SkyBand::onServerTick);
         NeoForge.EVENT_BUS.addListener(SkyCrossing::onServerTick);
         NeoForge.EVENT_BUS.addListener(WelkinCommands::register);
         // Thunderheads over the cloud sea (#1608): the Welkin's own weather, which the overworld-only engine never makes.
@@ -34,6 +36,7 @@ public final class SkyLayer {
         modBus.addListener(SeaStorms::register);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             SkyCrossing.onServerStopped();
+            SkyBand.onServerStopped();
             SkyWiring.onServerStopped();
             WelkinSky.reset();
             CloudLine.reset();

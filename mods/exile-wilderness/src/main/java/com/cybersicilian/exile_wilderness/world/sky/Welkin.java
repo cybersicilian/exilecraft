@@ -23,10 +23,12 @@ public final class Welkin {
     public static final int FOG_BELOW = 240;
     /** The Welkin's floor, its dimension type's min_y: the Welkin holds nothing under it. */
     public static final int FLOOR = 272;
-    /** Falling below this height in the Welkin moves you into the overworld. */
-    public static final int CROSS_DOWN = 290;
+    /** Falling below this height in the Welkin moves you into the overworld. Nine under the way up, to build between. */
+    public static final int CROSS_DOWN = 284;
     /** Rising to this height in the overworld moves you into the Welkin. */
     public static final int CROSS_UP = 293;
+    /** How far over {@link #CROSS_UP} a jump may go before it crosses: a player on foot crosses when they land. */
+    public static final int JUMP_ROOM = 5;
     /** The cloud sea's top, seen from the Welkin. */
     public static final int SEA_TOP = 296;
     /** Fog thins out above the cloud sea by this height, in the Welkin. */

@@ -1,0 +1,11 @@
+{
+  "_comment": "Never copied across the cloud's shared band (docs/welkin.md, SkyBand): blocks that check for support or a trunk reaching below the Welkin's floor, and would fall or wither there and take the real one with them.",
+  "values": [
+    "minecraft:scaffolding",
+    "minecraft:bubble_column",
+    "#minecraft:leaves",
+    "#minecraft:saplings",
+    { "id": "#dynamictrees:branches", "required": false },
+    { "id": "#dynamictrees:leaves", "required": false }
+  ]
+}

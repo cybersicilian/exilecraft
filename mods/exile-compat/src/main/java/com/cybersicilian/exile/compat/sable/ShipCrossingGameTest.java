@@ -55,7 +55,7 @@ public final class ShipCrossingGameTest {
         h.assertFalse(plot.getCompound("chunks").getCompound("0").contains("block_ticks"), "ticks kept");
         h.assertTrue(ShipCrossing.goes(Level.OVERWORLD, 293) && !ShipCrossing.goes(Level.OVERWORLD, 292.9),
                 "overworld ships cross at 293");
-        h.assertTrue(ShipCrossing.goes(ShipCrossing.WELKIN, 289.9) && !ShipCrossing.goes(ShipCrossing.WELKIN, 290),
+        h.assertTrue(ShipCrossing.goes(ShipCrossing.WELKIN, 283.9) && !ShipCrossing.goes(ShipCrossing.WELKIN, 284),
                 "Welkin ships come back below 290");
         h.succeed();
     }

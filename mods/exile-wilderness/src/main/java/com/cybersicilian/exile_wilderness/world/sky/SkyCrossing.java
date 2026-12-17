@@ -33,9 +33,10 @@ import org.jetbrains.annotations.Nullable;
  * Through the cloud layer (docs/welkin.md): anything that rises to {@link Welkin#CROSS_UP} in the overworld comes out in
  * the Welkin at the same x, y and z, and anything that falls below {@link Welkin#CROSS_DOWN} in the Welkin comes out in
  * the overworld the same way, keeping its speed, heading, fall distance and riders. Both lie inside the cloud, where
- * the two worlds hold the same terrain. A player who crosses upward standing or jumping off
- * something finds its top 3x3 rebuilt in packed snow above, where that side is air, so a tower can go on. Moves wait
- * for the end of the server tick. Entity types tagged {@code exile_wilderness:below_the_clouds} never cross.
+ * the two worlds hold the same terrain and the same building ({@link SkyBand}). A player on foot never crosses upward
+ * in the middle of a jump: they cross once they land ({@link #midJump}). One who crosses standing on something the band
+ * doesn't copy (a chest, a machine) finds its top 3x3 rebuilt in snow on the far side, where that side is air. Moves
+ * wait for the end of the server tick. Entity types tagged {@code exile_wilderness:below_the_clouds} never cross.
  */
 public final class SkyCrossing {
     public static final TagKey<EntityType<?>> BELOW_THE_CLOUDS =
@@ -126,9 +127,18 @@ public final class SkyCrossing {
             return;
         }
         ResourceKey<Level> to = destination(level.dimension(), entity.getY());
-        if (to != null && !entity.getType().is(BELOW_THE_CLOUDS)) {
+        if (to != null && !entity.getType().is(BELOW_THE_CLOUDS) && !midJump(entity, to)) {
             PENDING.putIfAbsent(entity.getUUID(), () -> cross(entity, level, to));
         }
+    }
+
+    /**
+     * Whether this is a player on foot in the air just over the way up: jumping to place a block under their feet, say.
+     * They cross when they land, with that block already on both sides, or {@link Welkin#JUMP_ROOM} higher regardless.
+     */
+    private static boolean midJump(Entity entity, ResourceKey<Level> to) {
+        return to == Welkin.LEVEL && entity instanceof ServerPlayer player && player.getY() < Welkin.CROSS_UP + Welkin.JUMP_ROOM
+                && !player.onGround() && !player.onClimbable() && !player.isInWater() && !airborne(player);
     }
 
     /** Moves the entity (and its riders) through the deck; the entity on the far side, or null. */
@@ -139,8 +149,11 @@ public final class SkyCrossing {
         }
         Vec3 speed = speed(entity);
         float fall = entity.fallDistance;
-        if (toKey == Welkin.LEVEL && entity instanceof ServerPlayer player && !airborne(player)) {
-            pad(from, to, player);
+        if (entity instanceof ServerPlayer player) {
+            SkyBand.settle(from, to, player.blockPosition());
+            if (!airborne(player)) {
+                pad(from, to, player);
+            }
         }
         Entity moved = entity.changeDimension(new DimensionTransition(to, entity.position(), speed, entity.getYRot(),
                 entity.getXRot(), DimensionTransition.DO_NOTHING));
@@ -169,8 +182,9 @@ public final class SkyCrossing {
     }
 
     /**
-     * The top of what the player stands or jumps off (within two blocks under their feet), rebuilt in packed snow on
-     * the far side wherever that side is air. Natural ground is the same on both sides, so it adds nothing there.
+     * The top of what the player stands or jumps off (within two blocks under their feet), rebuilt in snow on
+     * the far side wherever that side is air. Ground and most building are the same on both sides ({@link SkyBand}), so
+     * this only stands in for what has no copy.
      */
     static void pad(ServerLevel from, ServerLevel to, Player player) {
         BlockPos feet = player.blockPosition();
