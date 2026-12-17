@@ -8,6 +8,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RESONANT;
 
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
+import com.cybersicilian.exile.rules.bestiary.Kinship;
 import com.cybersicilian.exile.rules.bestiary.Specimen;
 import com.cybersicilian.exile.rules.bestiary.Specimen.Book;
 import com.cybersicilian.exile.rules.bestiary.Specimen.Kind;
@@ -24,6 +25,7 @@ import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -65,6 +67,8 @@ public final class SpecimenPage {
     private String selected, sceneOf = "";
     private SpecimenView sorted;
     private List<Page> pages = List.of();
+    private Page kinOf;
+    private List<StudyInk.Kin> kin = List.of();
     private SpecimenScene plate;
     private List<SpecimenScene> forms = List.of();
     private final SpecimenPlates plates = new SpecimenPlates();
@@ -78,6 +82,7 @@ public final class SpecimenPage {
         int total = view.total(book);
         if (sorted != view) {
             sorted = view;
+            kinOf = null;
             pages = view.pages(book).stream().sorted(Comparator.comparing((Page p) -> name(p).getString(), String.CASE_INSENSITIVE_ORDER)).toList();
         }
         LedgerInk.text(g, font, tr("tab." + book.id()), lx, top, INK);
@@ -225,23 +230,29 @@ public final class SpecimenPage {
         }
     }
 
-    /** The other studied pages of its genus or family whose own names are learned. */
+    /**
+     * The other studied pages nearest by lineage: its genus, then its family and its order; its class only when nothing
+     * stands nearer. Found once for a page, not every frame.
+     */
     private List<StudyInk.Kin> kin(Page p) {
-        String over = over(p);
-        return pages.stream().filter(o -> o != p && over(o).equals(over)).map(this::kinOf).toList();
+        if (p.equals(kinOf)) return kin;
+        kinOf = p;
+        Map<Page, Integer> near = new HashMap<>();
+        for (Page o : pages) if (o != p) near.put(o, Kinship.shared(p.lineage(), o.lineage()));
+        int least = near.values().stream().anyMatch(n -> n >= ORDER) ? ORDER : ORDER - 1;
+        return kin = near.entrySet().stream().filter(e -> e.getValue() >= least)
+                .sorted(Map.Entry.<Page, Integer>comparingByValue().reversed().thenComparing(e -> name(e.getKey()).getString())).limit(KIN)
+                .map(e -> new StudyInk.Kin(name(e.getKey()), () -> selected = e.getKey().id(), p.lineage().get(e.getValue() - 1))).toList();
     }
 
-    private StudyInk.Kin kinOf(Page o) { return new StudyInk.Kin(name(o), () -> selected = o.id()); }
-
-    /** The rank right over a page; empty until it is learned. */
-    private static String over(Page p) { return p.lineage().size() < 2 ? "" : p.lineage().get(p.lineage().size() - 2); }
+    private StudyInk.Kin link(Page o) { return new StudyInk.Kin(name(o), () -> selected = o.id()); }
 
     /** The studied pages that share most of its grounds. */
     private List<StudyInk.Kin> beside(Page p) {
         if (!p.shows(Field.HABITAT)) return List.of();
         Set<String> here = grounds(p);
         return pages.stream().filter(o -> o != p && o.shows(Field.HABITAT) && shared(here, o) > 0)
-                .sorted(Comparator.comparingDouble((Page o) -> -shared(here, o) / (double) (here.size() + grounds(o).size()))).limit(BESIDE).map(this::kinOf).toList();
+                .sorted(Comparator.comparingDouble((Page o) -> -shared(here, o) / (double) (here.size() + grounds(o).size()))).limit(BESIDE).map(this::link).toList();
     }
 
     private static long shared(Set<String> here, Page o) { return grounds(o).stream().filter(here::contains).count(); }
@@ -261,6 +272,9 @@ public final class SpecimenPage {
     }
 
     private static ItemStack stack(String id) { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))); }
+
+    /** Ranks two plants of one order share, and the most kin a page names. */
+    private static final int ORDER = 3, KIN = 12;
 
     private static String path(Page p) { return ResourceLocation.parse(p.id()).getPath(); }
 

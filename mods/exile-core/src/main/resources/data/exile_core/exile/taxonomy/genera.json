@@ -467,6 +467,12 @@
     "Perissodactyla",
     "Arundequidae"
   ],
+  "Arundo": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Poaceae"
+  ],
   "Asimina": [
     "Plantae",
     "Magnoliopsida",
@@ -520,6 +526,12 @@
     "Reptilia",
     "Saurischia",
     "Titanosauridae"
+  ],
+  "Atriplex": [
+    "Plantae",
+    "Magnoliopsida",
+    "Caryophyllales",
+    "Amaranthaceae"
   ],
   "Atropa": [
     "Plantae",
@@ -622,6 +634,12 @@
     "Actinopterygii",
     "Perciformes",
     "Serranidae"
+  ],
+  "Bellis": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Asteraceae"
   ],
   "Beta": [
     "Plantae",
@@ -947,6 +965,12 @@
     "Passeriformes",
     "Cardinalidae"
   ],
+  "Carex": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Cyperaceae"
+  ],
   "Carica": [
     "Plantae",
     "Magnoliopsida",
@@ -1162,6 +1186,12 @@
     "Magnoliopsida",
     "Sapindales",
     "Rutaceae"
+  ],
+  "Cladonia": [
+    "Fungi",
+    "Lecanoromycetes",
+    "Lecanorales",
+    "Cladoniaceae"
   ],
   "Cladoxylon": [
     "Plantae",
@@ -1643,6 +1673,12 @@
     "Procellariiformes",
     "Diomedeidae"
   ],
+  "Dionaea": [
+    "Plantae",
+    "Magnoliopsida",
+    "Caryophyllales",
+    "Droseraceae"
+  ],
   "Dioscorea": [
     "Plantae",
     "Liliopsida",
@@ -1804,6 +1840,12 @@
     "Actinopterygii",
     "Perciformes",
     "Serranidae"
+  ],
+  "Equisetum": [
+    "Plantae",
+    "Polypodiopsida",
+    "Equisetales",
+    "Equisetaceae"
   ],
   "Equus": [
     "Animalia",
@@ -2135,6 +2177,12 @@
     "Gadiformes",
     "Gadidae"
   ],
+  "Galium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Gentianales",
+    "Rubiaceae"
+  ],
   "Gallimimus": [
     "Animalia",
     "Reptilia",
@@ -2309,6 +2357,12 @@
     "Malvales",
     "Malvaceae"
   ],
+  "Gracilaria": [
+    "Plantae",
+    "Florideophyceae",
+    "Gracilariales",
+    "Gracilariaceae"
+  ],
   "Grapsus": [
     "Animalia",
     "Malacostraca",
@@ -2418,6 +2472,12 @@
     "Araliaceae"
   ],
   "Helianthus": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Asteraceae"
+  ],
+  "Helichrysum": [
     "Plantae",
     "Magnoliopsida",
     "Asterales",
@@ -3725,6 +3785,12 @@
     "Draconiformes",
     "Draconidae"
   ],
+  "Ophiocordyceps": [
+    "Fungi",
+    "Sordariomycetes",
+    "Hypocreales",
+    "Ophiocordycipitaceae"
+  ],
   "Opuntia": [
     "Plantae",
     "Magnoliopsida",
@@ -4313,6 +4379,12 @@
     "Scleractinia",
     "Poritidae"
   ],
+  "Potamogeton": [
+    "Plantae",
+    "Liliopsida",
+    "Alismatales",
+    "Potamogetonaceae"
+  ],
   "Prismoceros": [
     "Sidera",
     "Astrozoa",
@@ -4421,6 +4493,12 @@
     "Accipitriformes",
     "Accipitridae"
   ],
+  "Pueraria": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
+  ],
   "Punica": [
     "Plantae",
     "Magnoliopsida",
@@ -4516,6 +4594,12 @@
     "Vacuopsida",
     "Radicales",
     "Radicaceae"
+  ],
+  "Rafflesia": [
+    "Plantae",
+    "Magnoliopsida",
+    "Malpighiales",
+    "Rafflesiaceae"
   ],
   "Ramphastos": [
     "Animalia",
@@ -5339,6 +5423,12 @@
     "Pottiales",
     "Pottiaceae"
   ],
+  "Toxicodendron": [
+    "Plantae",
+    "Magnoliopsida",
+    "Sapindales",
+    "Anacardiaceae"
+  ],
   "Transitor": [
     "Vacua",
     "Enderia",
@@ -5483,11 +5573,29 @@
     "Artiodactyla",
     "Delphinidae"
   ],
+  "Typha": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Typhaceae"
+  ],
   "Tyrannosaurus": [
     "Animalia",
     "Reptilia",
     "Saurischia",
     "Tyrannosauridae"
+  ],
+  "Ulex": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
+  ],
+  "Ulva": [
+    "Plantae",
+    "Ulvophyceae",
+    "Ulvales",
+    "Ulvaceae"
   ],
   "Umbra": [
     "Animae",
@@ -5663,6 +5771,12 @@
     "Malpighiales",
     "Violaceae"
   ],
+  "Viscum": [
+    "Plantae",
+    "Magnoliopsida",
+    "Santalales",
+    "Santalaceae"
+  ],
   "Vitis": [
     "Plantae",
     "Magnoliopsida",
@@ -5674,6 +5788,12 @@
     "Arachnida",
     "Araneae",
     "Vitraraneidae"
+  ],
+  "Vitrarbor": [
+    "Plantae",
+    "Magnoliopsida",
+    "Crepusculales",
+    "Crepusculaceae"
   ],
   "Vitrodraco": [
     "Sidera",

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.bestiary;
 
+import com.cybersicilian.exile.rules.bestiary.Kinship;
 import com.cybersicilian.exile.rules.bestiary.Specimen;
 import com.cybersicilian.exile.rules.bestiary.Specimen.Book;
 import com.cybersicilian.exile_core.ExileCore;
@@ -54,10 +55,21 @@ public final class SpecimenBook extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Specimen file {} does not parse: {}", file, e.getMessage());
             }
         });
+        parts(loaded, items);
         specimens = Map.copyOf(loaded);
         byItem = Map.copyOf(items);
         byGem = Map.copyOf(gems);
         ExileCore.LOGGER.info("Specimens: {} plants, {} minerals", count(Book.HERBARIUM), count(Book.LAPIDARY));
+    }
+
+    /** A plant's leaves, logs and blocks teach it too, without a place on its page ({@link Kinship#parts}). */
+    private static void parts(Map<ResourceLocation, Specimen> loaded, Map<Item, ResourceLocation> items) {
+        Map<String, ResourceLocation> listed = new HashMap<>();
+        items.forEach((item, id) -> {
+            if (loaded.get(id).book() == Book.HERBARIUM) listed.put(BuiltInRegistries.ITEM.getKey(item).toString(), id);
+        });
+        List<String> every = BuiltInRegistries.ITEM.keySet().stream().map(ResourceLocation::toString).toList();
+        Kinship.parts(listed, every).forEach((item, id) -> items.putIfAbsent(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)), id));
     }
 
     static Optional<Specimen> get(ResourceLocation id) { return Optional.ofNullable(specimens.get(id)); }

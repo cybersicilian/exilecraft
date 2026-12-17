@@ -1,5 +1,5 @@
 ids,name,kind,taxon,found
-minecraft:oak_sapling dynamictrees:oak_seed minecraft:oak_log twilightforest:giant_log,Oak,tree,Quercus robur,"Plains, forests, meadows"
+minecraft:oak_sapling dynamictrees:oak_seed minecraft:oak_log twilightforest:giant_log crittersandcompanions:acorn,Oak,tree,Quercus robur,"Plains, forests, meadows"
 dynamictrees:apple_oak_seed minecraft:apple fruitsdelight:apple_sapling vinery:apple_tree_sapling vinery:apple_log,Apple tree,tree,Malus domestica,"Plains and forest edges"
 minecraft:dark_oak_sapling dynamictrees:dark_oak_seed minecraft:dark_oak_log,Dark oak,tree,Quercus velutina,"Dark forests"
 twilightforest:hollow_oak_sapling,Hollow oak,tree,Quercus cava,"Twilight Forest"
@@ -86,29 +86,29 @@ minecraft:pitcher_plant minecraft:pitcher_pod,Pitcher plant,flower,Sarracenia an
 minecraft:spore_blossom,Spore blossom,flower,Sporiflora pendula,"Lush cave ceilings"
 minecraft:glow_berries,Glow berry vine,wild,Lucibacca pendula,"Lush caves"
 minecraft:big_dripleaf minecraft:small_dripleaf,Dripleaf,wild,Stillafolium cavernicola,"Lush caves"
-minecraft:moss_block minecraft:moss_carpet,Moss,wild,Hypnum cupressiforme,"Lush caves, swamps"
+minecraft:moss_block minecraft:moss_carpet,Plait moss,wild,Hypnum cupressiforme,"Lush caves, swamps"
 twilightforest:moss_patch,Twilight moss,wild,Hypnum cupressiforme crepusculare,"Twilight Forest floor"
 rocketnautics:lunar_moss_short rocketnautics:lunar_moss_scraggly rocketnautics:lunar_moss_stiff,Lunar moss,wild,Selenobryum lunare,"The Moon (Cosmonautics)"
-minecraft:glow_lichen,Glow lichen,wild,Lucilichen saxicola,"Caves"
+minecraft:glow_lichen quark:glow_lichen_growth,Glow lichen,wild,Lucilichen saxicola,Caves
 garnished:sorrowful_lichen,Sorrowful lichen,wild,Lucilichen lugubris,"Soul sand valleys (Garnished)"
-minecraft:short_grass minecraft:tall_grass,Grass,wild,Poa pratensis,"Everywhere green"
-minecraft:fern minecraft:large_fern,Fern,wild,Dryopteris filix-mas,"Taiga, jungles"
+minecraft:short_grass minecraft:tall_grass minecraft:grass_block,Bluegrass,wild,Poa pratensis,Everywhere green
+minecraft:fern minecraft:large_fern,Male fern,wild,Dryopteris filix-mas,"Taiga, jungles"
 twilightforest:fiddlehead,Fiddlehead,wild,Matteuccia struthiopteris,"Twilight Forest"
 twilightforest:mayapple,Mayapple,wild,Podophyllum peltatum,"Twilight Forest"
 twilightforest:clover_patch twilightforest:four_leaf_clover,Clover,wild,Trifolium repens,"Twilight Forest"
-minecraft:vine,Vine,wild,Parthenocissus quinquefolia,"Jungles, swamps"
-minecraft:lily_pad,Lily pad,water,Nymphaea alba,"Swamps"
+minecraft:vine,Woodbine,wild,Parthenocissus quinquefolia,"Jungles, swamps"
+minecraft:lily_pad bloomingnature:flowering_lily_pad,Lily pad,water,Nymphaea alba,Swamps
 twilightforest:huge_lily_pad twilightforest:huge_water_lily,Giant water lily,water,Victoria amazonica,"Twilight swamps"
 ars_nouveau:lava_lily,Lava lily,water,Nymphaea ignea,"Lava lakes (Ars Nouveau)"
-garnished:incandescent_lily,Incandescent lily,water,Nymphaea incandescens,"Warm waters (Garnished)"
-minecraft:seagrass minecraft:tall_seagrass spawn:trimmed_seagrass,Seagrass,water,Zostera marina,"Shallow seas"
+garnished:incandescent_lily garnished:incandescent_petal,Incandescent lily,water,Nymphaea incandescens,Warm waters (Garnished)
+minecraft:seagrass minecraft:tall_seagrass spawn:trimmed_seagrass,Eelgrass,water,Zostera marina,Shallow seas
 garnished:voltaic_sea_grass,Voltaic seagrass,water,Zostera fulgurans,"Warm seas (Garnished)"
-minecraft:kelp minecraft:dried_kelp,Kelp,water,Macrocystis pyrifera,"Oceans"
+minecraft:kelp minecraft:dried_kelp exile_wilderness:giant_kelp,Giant kelp,water,Macrocystis pyrifera,Oceans
 garnished:vermilion_kelp,Vermilion kelp,water,Macrocystis rubra,"Warm oceans (Garnished)"
 garnished:dulse_kelp,Dulse,water,Palmaria palmata,"Cold oceans (Garnished)"
 minecraft:sugar_cane,Sugar cane,wild,Saccharum officinarum,"Riverbanks"
 minecraft:bamboo minecraft:bamboo_sapling,Bamboo,wild,Phyllostachys edulis,"Bamboo jungles"
-minecraft:dead_bush,Dead bush,shrub,Artemisia tridentata,"Deserts, badlands"
+minecraft:dead_bush,Sagebrush,shrub,Artemisia tridentata,"Deserts, badlands"
 minecraft:wheat minecraft:wheat_seeds,Wheat,crop,Triticum aestivum,"Villages; wild grass"
 oritech:wither_crop_block,Wither wheat,crop,Triticum marcescens,"Grown from wither magic (Oritech)"
 farmersdelight:rice farmersdelight:wild_rice farmersdelight:rice_panicle wok_and_bowl:sticky_rice,Rice,crop,Oryza sativa,"Wild in river shallows"
@@ -135,7 +135,7 @@ twilightforest:skyberry,Skyberry,shrub,Vaccinium caeleste,"Twilight highlands"
 twilightforest:blightberry,Blightberry,shrub,Rubus pestifer,"Twilight swamps"
 twilightforest:stingberry,Stingberry,shrub,Rubus urens,"Twilight thornlands"
 twilightforest:torchberries,Torchberry,shrub,Lucibacca radicola,"Twilight caves, on roots"
-twilightforest:liveroot,Liveroot,wild,Vivaradix vivax,"Twilight caves"
+twilightforest:liveroot twilightforest:liveroot_block,Liveroot,wild,Vivaradix vivax,Twilight caves
 alexsmobs:banana fishofthieves:banana_leaves fishofthieves:banana_shoots fishofthieves:banana_blossom,Banana,tree,Musa acuminata,"Cut from banana plants; shaken from jungle leaves"
 ars_nouveau:bombegranate_pod,Bombegranate,shrub,Punica explosiva,"Archwood forests (Ars Nouveau)"
 ars_nouveau:mendosteen_pod,Mendosteen,shrub,Garcinia restaurans,"Archwood forests (Ars Nouveau)"
@@ -143,7 +143,7 @@ ars_nouveau:frostaya_pod,Frostaya,shrub,Selenicereus gelidus,"Archwood forests (
 ars_nouveau:bastion_pod,Bastion fruit,shrub,Propugnacarpus munitus,"Archwood forests (Ars Nouveau)"
 ars_nouveau:sourceberry_bush,Sourceberry,shrub,Fontibacca arcana,"Archwood forests (Ars Nouveau)"
 ars_nouveau:magebloom ars_nouveau:magebloom_crop,Magebloom,crop,Magiflora textilis,"Grown from seed (Ars Nouveau)"
-botania:white_mystical_flower botania:orange_mystical_flower botania:magenta_mystical_flower botania:light_blue_mystical_flower botania:yellow_mystical_flower botania:lime_mystical_flower botania:pink_mystical_flower botania:gray_mystical_flower botania:light_gray_mystical_flower botania:cyan_mystical_flower botania:purple_mystical_flower botania:blue_mystical_flower botania:brown_mystical_flower botania:green_mystical_flower botania:red_mystical_flower botania:black_mystical_flower botania:white_glimmering_flower botania:white_tall_mystical_flower botania:orange_glimmering_flower botania:orange_tall_mystical_flower botania:magenta_glimmering_flower botania:magenta_tall_mystical_flower botania:light_blue_glimmering_flower botania:light_blue_tall_mystical_flower botania:yellow_glimmering_flower botania:yellow_tall_mystical_flower botania:lime_glimmering_flower botania:lime_tall_mystical_flower botania:pink_glimmering_flower botania:pink_tall_mystical_flower botania:gray_glimmering_flower botania:gray_tall_mystical_flower botania:light_gray_glimmering_flower botania:light_gray_tall_mystical_flower botania:cyan_glimmering_flower botania:cyan_tall_mystical_flower botania:purple_glimmering_flower botania:purple_tall_mystical_flower botania:blue_glimmering_flower botania:blue_tall_mystical_flower botania:brown_glimmering_flower botania:brown_tall_mystical_flower botania:green_glimmering_flower botania:green_tall_mystical_flower botania:red_glimmering_flower botania:red_tall_mystical_flower botania:black_glimmering_flower botania:black_tall_mystical_flower,Mystical flower,flower,Mysteriflora polychroma,"Every overworld biome (Botania)"
+botania:white_mystical_flower botania:orange_mystical_flower botania:magenta_mystical_flower botania:light_blue_mystical_flower botania:yellow_mystical_flower botania:lime_mystical_flower botania:pink_mystical_flower botania:gray_mystical_flower botania:light_gray_mystical_flower botania:cyan_mystical_flower botania:purple_mystical_flower botania:blue_mystical_flower botania:brown_mystical_flower botania:green_mystical_flower botania:red_mystical_flower botania:black_mystical_flower botania:white_glimmering_flower botania:white_tall_mystical_flower botania:orange_glimmering_flower botania:orange_tall_mystical_flower botania:magenta_glimmering_flower botania:magenta_tall_mystical_flower botania:light_blue_glimmering_flower botania:light_blue_tall_mystical_flower botania:yellow_glimmering_flower botania:yellow_tall_mystical_flower botania:lime_glimmering_flower botania:lime_tall_mystical_flower botania:pink_glimmering_flower botania:pink_tall_mystical_flower botania:gray_glimmering_flower botania:gray_tall_mystical_flower botania:light_gray_glimmering_flower botania:light_gray_tall_mystical_flower botania:cyan_glimmering_flower botania:cyan_tall_mystical_flower botania:purple_glimmering_flower botania:purple_tall_mystical_flower botania:blue_glimmering_flower botania:blue_tall_mystical_flower botania:brown_glimmering_flower botania:brown_tall_mystical_flower botania:green_glimmering_flower botania:green_tall_mystical_flower botania:red_glimmering_flower botania:red_tall_mystical_flower botania:black_glimmering_flower botania:black_tall_mystical_flower botania:white_mystical_petal botania:orange_mystical_petal botania:magenta_mystical_petal botania:light_blue_mystical_petal botania:yellow_mystical_petal botania:lime_mystical_petal botania:pink_mystical_petal botania:gray_mystical_petal botania:light_gray_mystical_petal botania:cyan_mystical_petal botania:purple_mystical_petal botania:blue_mystical_petal botania:brown_mystical_petal botania:green_mystical_petal botania:red_mystical_petal botania:black_mystical_petal,Mystical flower,flower,Mysteriflora polychroma,Every overworld biome (Botania)
 mowziesmobs:foliaath_seed,Foliaath,flower,Foliophagus vorax,"Jungles (a carnivorous plant)"
 minecraft:brown_mushroom dynamictreesplus:brown_mushroom_seed farmersdelight:brown_mushroom_colony exile_core:canopy_brown_mushroom_seed exile_core:canopy_brown_mushroom_sapling,Brown mushroom,fungus,Agaricus campestris,"Dark places, mushroom fields"
 minecraft:red_mushroom dynamictreesplus:red_mushroom_seed farmersdelight:red_mushroom_colony exile_core:canopy_red_mushroom_seed exile_core:canopy_red_mushroom_sapling,Red mushroom,fungus,Amanita muscaria,"Dark places, mushroom fields"
@@ -226,19 +226,19 @@ undergarden:smogstem_sapling undergarden:smogstem_log exile_core:smogstem_saplin
 undergarden:wigglewood_sapling undergarden:wigglewood_log exile_core:wigglewood_sapling exile_core:wigglewood_seed,Wigglewood,tree,Vermixylon saltans,"Wigglewood forests (the Undergarden)"
 aether:skyroot_sapling aether:skyroot_log exile_core:skyroot_sapling exile_core:skyroot_seed ascended_quark:hollow_skyroot_log,Skyroot,tree,Caeloradix aetherea,"Skyroot woods (the Aether)"
 aether:golden_oak_sapling aether:golden_oak_log exile_core:golden_oak_sapling exile_core:golden_oak_seed,Golden oak,tree,Caeloradix aurea,"Skyroot woods (the Aether)"
-alexscaves:pewen_sapling alexscaves:pewen_log,Pewen,tree,Araucaria araucana,"Primordial caves (Alex's Caves)"
+alexscaves:pewen_sapling alexscaves:pewen_log alexscaves:pine_nuts,Pewen,tree,Araucaria araucana,Primordial caves (Alex's Caves)
 alexscaves:ancient_sapling,Primordial tree,tree,Cladoxylon antiquum,"Primordial caves (Alex's Caves)"
-alexscaves:thornwood_sapling alexscaves:thornwood_log,Thornwood,tree,Spinoxylon horridum,"Forlorn hollows (Alex's Caves)"
+alexscaves:thornwood_sapling alexscaves:thornwood_log alexscaves:thornwood_branch,Thornwood,tree,Spinoxylon horridum,Forlorn hollows (Alex's Caves)
 goety:haunted_sapling goety:haunted_log,Haunted tree,tree,Larvoxylon umbrosum,"Grown from a sapling (Goety)"
 goety:rotten_sapling goety:rotten_log exile_core:rotten_sapling exile_core:rotten_seed,Rotten tree,tree,Larvoxylon putridum,"Grown from a sapling (Goety)"
 goety:windswept_sapling goety:windswept_log exile_core:windswept_sapling exile_core:windswept_seed goety:windswept_dead_bush,Windswept tree,tree,Larvoxylon ventosum,"Grown from a sapling (Goety)"
 goety:marsh_sapling goety:marsh_log exile_core:marsh_sapling exile_core:marsh_seed,Marsh tree,tree,Larvoxylon paludosum,"Grown from a sapling (Goety)"
-goety:chorus_sapling goety:chorus_tall_grass goety:chorus_fern goety:chorus_fern_sprout goety:chorus_sprout goety:large_chorus_fern goety:chorus_vine goety:chorus_blossom_vines,Chorus tree,tree,Chorus arborescens,"The End (Goety)"
+goety:chorus_sapling goety:chorus_tall_grass goety:chorus_fern goety:chorus_fern_sprout goety:chorus_sprout goety:large_chorus_fern goety:chorus_vine goety:chorus_blossom_vines goety:chorus_stalk goety:large_chorus_stalk,Chorus tree,tree,Chorus arborescens,The End (Goety)
 tconstruct:earth_slime_sapling tconstruct:earth_slime_fern tconstruct:earth_slime_tall_grass tconstruct:earth_slime_grass_seeds tconstruct:greenheart_log exile_core:greenheart_seed exile_core:greenheart_sapling,Earth slime tree,tree,Myxodendron viride,"Slime islands"
 tconstruct:sky_slime_sapling tconstruct:sky_slime_fern tconstruct:sky_slime_tall_grass tconstruct:sky_slime_grass_seeds tconstruct:sky_slime_vine tconstruct:skyroot_log exile_core:slime_skyroot_sapling exile_core:slime_skyroot_seed,Sky slime tree,tree,Myxodendron caeruleum,"Slime islands"
 tconstruct:ender_slime_sapling tconstruct:ender_slime_fern tconstruct:ender_slime_tall_grass tconstruct:ender_slime_grass_seeds tconstruct:ender_slime_vine tconstruct:enderbark_roots tconstruct:enderbark_log exile_core:enderbark_seed exile_core:enderbark_sapling,Ender slime tree,tree,Myxodendron enderianum,"End slime islands"
 tconstruct:blood_slime_sapling tconstruct:blood_slime_fern tconstruct:blood_slime_tall_grass tconstruct:blood_slime_grass_seeds tconstruct:bloodshroom_log exile_core:bloodshroom_seed exile_core:bloodshroom_sapling,Blood slime tree,tree,Myxodendron sanguineum,"Nether slime islands"
-tconstruct:ichor_slime_sapling tconstruct:ichor_slime_fern tconstruct:ichor_slime_grass_seeds exile_core:ichorshroom_seed exile_core:ichorshroom_sapling,Ichor slime tree,tree,Myxodendron ichorosum,"Grown from a sapling"
+tconstruct:ichor_slime_sapling tconstruct:ichor_slime_fern tconstruct:ichor_slime_grass_seeds exile_core:ichorshroom_seed exile_core:ichorshroom_sapling tconstruct:ichor_slime_tall_grass,Ichor slime tree,tree,Myxodendron ichorosum,Grown from a sapling
 bloomingnature:barrel_cactus,Barrel cactus,shrub,Ferocactus cylindraceus,"Deserts (Blooming Nature)"
 bloomingnature:prickly_pear_cactus,Prickly pear,shrub,Opuntia ficus-indica,"Deserts and oases (Blooming Nature)"
 bloomingnature:small_cactus,Small cactus,shrub,Mammillaria pumila,"Deserts (Blooming Nature)"
@@ -259,7 +259,7 @@ aether:berry_bush aether:blue_berry aether:enchanted_berry,Aether berry bush,shr
 hexalia:chillberry_bush hexalia:chillberries,Chillberry,shrub,Vaccinium algidum,"Cold forests (Hexalia)"
 hexalia:nightshade_bush,Nightshade bush,shrub,Solanum dulcamara,"Dark forests (Hexalia)"
 farmers_spell:ice_egg_bush,Ice egg bush,shrub,Cryobacca ovifera,"Grown in cold ground (Farmer's Spell)"
-goety:firethorn_berries,Firethorn,shrub,Pyracantha coccinea,"Picked as berries (Goety)"
+goety:firethorn_berries goety:firethorn,Firethorn,shrub,Pyracantha coccinea,Picked as berries (Goety)
 bloomingnature:amaryllis,Amaryllis,flower,Amaryllis belladonna,"Grown in gardens (Blooming Nature)"
 bloomingnature:anemone,Anemone,flower,Anemone coronaria,"Marshland and swamps (Blooming Nature)"
 bloomingnature:begonie hexalia:begonia,Begonia,flower,Begonia grandis,"Jungles and gardens"
@@ -387,7 +387,7 @@ deeperdarker:glowing_grass deeperdarker:glowing_roots deeperdarker:glowing_roots
 deeperdarker:sculk_vines deeperdarker:sculk_vines_plant deeperdarker:sculk_tendrils deeperdarker:sculk_tendrils_plant,Sculk vine,wild,Sculcivitis surda,"Deeplands and the echoing forest (Deeper and Darker)"
 undergarden:shimmerweed undergarden:tall_shimmerweed,Shimmerweed,wild,Lucigramen micans,"Undergarden forests and fields"
 undergarden:ditchbulb_plant,Ditchbulb,wild,Lucigramen bulbosum,"Undergarden ditches and shores"
-undergarden:droopvine_plant undergarden:droopvine_item,Droopvine,wild,Lucivitis pendens,"Undergarden ceilings"
+undergarden:droopvine_plant undergarden:droopvine_item undergarden:droopvine,Droopvine,wild,Lucivitis pendens,Undergarden ceilings
 undergarden:mogmoss undergarden:blue_mogmoss,Mogmoss,wild,Hypnum moggianum,"Undergarden ground, beneath mogs"
 undergarden:ancient_root undergarden:rogdoric_ancient_root,Ancient root,wild,Radix antiqua,"The Depths and the Rogdorium grove (the Undergarden)"
 goety:sienna_fern goety:sienna_grass goety:sienna_vine goety:large_sienna_fern goety:tall_sienna_grass,Sienna grass,wild,Themeda siennensis,"Grown on sienna ground (Goety)"
@@ -442,7 +442,7 @@ exile_wilderness:sulphur_shelf,Sulphur shelf,fungus,Laetiporus conifericola,"Fal
 quark:blossom_log dtquark:blossom_branch,Blossom tree,tree,Florarbor polychroma,"Blossom forests (Quark); the wood every blossom shares"
 goety:pine_sapling goety:pine_log goety:pine_leaves exile_core:goety_pine_seed,Black pine,tree,Pinus nigra,"Haunted and dark forests (Goety)"
 garnished:nut_sapling garnished:nut_log garnished:nut_leaves exile_core:nut_seed exile_core:nut_sapling,Nut tree,tree,Juglans miscellanea,"Forests (Garnished)"
-trailandtales_delight:crystal_sapling trailandtales_delight:crystal_wood_log trailandtales_delight:crystal_leaves exile_core:crystal_crabapple_seed exile_core:crystal_crabapple_sapling,Crystal crabapple,tree,Malus crystallina,"Crystal groves (Trail and Tales Delight)"
+trailandtales_delight:crystal_sapling trailandtales_delight:crystal_wood_log trailandtales_delight:crystal_leaves exile_core:crystal_crabapple_seed exile_core:crystal_crabapple_sapling trailandtales_delight:crystal_crabapple_seeds trailandtales_delight:crystal_crabapple,Crystal crabapple,tree,Malus crystallina,Crystal groves (Trail and Tales Delight)
 aether:crystal_leaves aether:crystal_fruit_leaves,Crystal tree,tree,Caeloradix crystallina,"Aether highlands"
 aether:holiday_leaves aether:decorated_holiday_leaves,Holiday tree,tree,Abies festiva,"Aether highlands, in winter"
 vinery:dark_cherry_sapling vinery:dark_cherry_log vinery:dark_cherry_leaves vinery:cherry,Sweet cherry,tree,Prunus avium,"Orchards (Vinery)"
@@ -543,10 +543,10 @@ exile_frontier:cogvine exile_core:cogvine_sprig,Cogvine,wild,Rotavitis aerea,The
 exile_frontier:hanging_root,Hanging root,wild,Chorus radicans,Under the End's outer islands
 exile_scp:glowbulb_plant exile_scp:glowbulb,Glowbulb,wild,Lucibulbus quietus,"The Quiet, and ground beside its breaches"
 trailandtales_delight:lantern_fruit trailandtales_delight:lantern_fruit_seeds,Lantern fruit,crop,Physalis antiqua,Dug up as seed by sniffers; planted on farmland
-the_sift:blubby_berries,Blubby berry,shrub,Vaccinium siftense,The Sift
+the_sift:blubby_berries the_sift:blubby_berries_bush,Blubby berry,shrub,Vaccinium siftense,The Sift
 the_sift:sunburst_plant,Sunburst,flower,Helianthus siftensis,The Sift
 the_sift:ash_willow_sapling exile_core:ash_willow_sapling exile_core:ash_willow_seed the_sift:ash_willow_log the_sift:ash_willow_vines,Ash willow,tree,Salix cinerascens,The Sift
-the_sift:overgrown_willow_sapling exile_core:overgrown_willow_sapling exile_core:overgrown_willow_seed the_sift:overgrown_willow_log the_sift:overgrown_willow_vines,Overgrown willow,tree,Salix vetusta,The Sift
+the_sift:overgrown_willow_sapling exile_core:overgrown_willow_sapling exile_core:overgrown_willow_seed the_sift:overgrown_willow_log the_sift:overgrown_willow_vines the_sift:overgrown_hanging_roots,Overgrown willow,tree,Salix vetusta,The Sift
 exile_core:cork_oak_seed exile_core:cork_oak_sapling,Cork oak,tree,Quercus suber,Dry warm woods
 vampirism:dark_spruce_sapling vampirism:dark_spruce_log vampirism:dark_spruce_leaves,Dark spruce,tree,Picea umbrosa,Vampire forests
 vampirism:vampire_orchid,Vampire orchid,flower,Dracula vampira,Vampire forests
@@ -561,3 +561,53 @@ aquamirae:wisteria_niveis,Snow wisteria,wild,Wisteria nivea,On the maze ice
 avaritia_integration:asgard_dandelion,Asgard dandelion,flower,Mysteriflora asgardensis,"Made, never found wild"
 avaritia_integration:soarleander,Soarleander,flower,Mysteriflora volans,"Made, never found wild"
 botania:white_shimmering_mushroom botania:orange_shimmering_mushroom botania:magenta_shimmering_mushroom botania:light_blue_shimmering_mushroom botania:yellow_shimmering_mushroom botania:lime_shimmering_mushroom botania:pink_shimmering_mushroom botania:gray_shimmering_mushroom botania:light_gray_shimmering_mushroom botania:cyan_shimmering_mushroom botania:purple_shimmering_mushroom botania:blue_shimmering_mushroom botania:brown_shimmering_mushroom botania:green_shimmering_mushroom botania:red_shimmering_mushroom botania:black_shimmering_mushroom,Shimmering mushroom,fungus,Mycena polychroma,Deep caves
+bloomingnature:cattail,Cattail,water,Typha latifolia,"Riverbanks, ponds and swamps"
+bloomingnature:floating_leaves,Floating pondweed,water,Potamogeton natans,Still water
+spawn:red_algae spawn:red_algae_carpet spawn:red_algae_block,Red algae,water,Gracilaria gracilis,Warm shallow seas
+spawn:hazy_algae_block,Hazy algae,water,Ulva nebulosa,Warm shallow seas
+spawn:spring_dragon_reeds spawn:summer_dragon_reeds spawn:fall_dragon_reeds spawn:winter_dragon_reeds,Dragon reed,wild,Arundo draconis,Warm riversides
+exile_wilderness:reindeer_lichen,Reindeer lichen,fungus,Cladonia rangiferina,"Cold heaths, taiga and snowy ground"
+create_abyss:creepvine_seed,Creepvine,water,Macrocystis lucens,The deep sea
+create_abyss:submarine_liana,Submarine liana,water,Macrocystis scandens,The deep sea
+goety:red_moss_growth goety:red_moss_block,Red moss,wild,Sphagnum sanguineum,Damp dark ground
+goety:overgrown_roots,Overgrown root,wild,Radix vigens,Old and neglected ground
+goety:poison_quill_seed,Poison quill,wild,Toxicodendron spinosum,Sown by those who deal with the dead
+goety:quick_growing_seed,Quick vine,wild,Pueraria celerrima,Sown by those who deal with the dead
+iceandfire:dreadwood_log iceandfire:dreadwood_sapling iceandfire:dreadwood_leaves,Dreadwood,tree,Larvoxylon formidans,"The dread lands, about the mausoleums"
+vampirism:cursed_spruce_sapling vampirism:cursed_spruce_log vampirism:cursed_spruce_log_cured,Cursed spruce,tree,Picea maledicta,Vampire forests
+vampirism:cursed_grass vampirism:cursed_roots vampirism:cursed_hanging_roots,Cursed grass,wild,Poa maledicta,Vampire forests
+werewolves:magic_sapling werewolves:magic_log werewolves:magic_leaves,Magic tree,tree,Umbrarbor lunaris,Werewolf heaths
+werewolves:wolf_berries werewolves:wolf_berry_bush,Wolf berry,shrub,Lycium lupinum,Werewolf heaths
+farmersdelight:sandy_shrub,Saltbush,shrub,Atriplex canescens,Deserts and beaches
+species:alphacene_moss_block species:alphacene_moss_carpet,Alphacene moss,wild,Hypnum alphacenum,Raised from fossil ground
+the_sift:coral_bush the_sift:bright_coral_bush the_sift:coral_growth the_sift:bright_coral_growth,Sift coral,water,Acropora siftensis,Coral country of the Sift
+the_sift:blue_saucer_bloom the_sift:green_saucer_bloom,Saucer bloom,flower,Rafflesia patelliformis,The Sift
+the_sift:healthy_sculk_sprouts the_sift:dry_healthy_sculk_sprouts the_sift:healthy_sculk_cartilage_sprout,Sculk sprout,wild,Sculcivitis germinans,The Sift
+the_sift:sculkflower the_sift:sculkflower_seeds,Sculkflower,flower,Sculcivitis florens,The Sift; grown from seed
+the_sift:whisperbloom,Whisperbloom,flower,Anemone susurrans,The Sift
+the_sift:grim_bush,Grim bush,shrub,Artemisia torva,The Sift
+the_sift:overgrown_chard,Overgrown chard,wild,Beta siftensis,Overgrown parts of the Sift
+the_sift:overgrown_fronds,Overgrown frond,wild,Osmunda siftensis,Overgrown parts of the Sift
+the_sift:overgrown_stalks the_sift:siftslate_stalks,Sift stalk,wild,Equisetum siftense,"The Sift, on soil and slate"
+the_sift:siftslate_hanging_roots,Siftslate root,wild,Radix siftensis,Under slate ledges in the Sift
+garnished:pansophical_daisy garnished:pansophical_petal,Pansophical daisy,flower,Bellis omniscia,The End
+alexsmobs:mungal_spores,Mungal fungus,fungus,Ophiocordyceps mungi,On the back of the mungus
+twilightforest:root twilightforest:root_strand,Twilight root,wild,Vivaradix dormiens,Beneath the Twilight Forest
+exile_core:glassed_seed exile_core:glassed_sapling,Glassed tree,tree,Vitrarbor sonora,The Dissonance
+botania:pasture_seeds botania:boreal_seeds botania:dry_pasture_seeds botania:dry_grass botania:golden_pasture_seeds botania:golden_grass botania:vivid_pasture_seeds botania:vivid_grass botania:scorched_pasture_seeds botania:scorched_grass botania:infused_pasture_seeds botania:infused_grass botania:mutated_pasture_seeds botania:mutated_grass,Pasture grass,wild,Poa mutabilis,Sown from made seed
+exile_wilderness:gorse exile_wilderness:gorse_sprig,Gorse,shrub,Ulex europaeus,Heaths and commons
+exile_wilderness:glasswort,Glasswort,wild,Salicornia europaea,Salt marshes
+exile_wilderness:duskthorn,Duskthorn,shrub,Rubus tenebrosus,"Dark forests, in rare patches"
+exile_wilderness:ghostbriar,Ghostbriar,shrub,Rubus spectralis,"Stonewood barrens, savanna badlands and stony spires"
+exile_wilderness:gildleaf,Gildleaf,flower,Helichrysum auratum,"Chalk downs and white cliffs, in rare patches"
+exile_wilderness:nightsedge,Nightsedge,wild,Carex nocturna,Blackmoss fens
+exile_wilderness:soulwick,Soulwick,flower,Lucifloris animae,"Soul sand valleys, in rare patches"
+exile_wilderness:starmoss,Starmoss,wild,Selenobryum stellare,"Sky isles, on stone and hung from trees"
+mcwholidays:mistletoe decocraft:mistletoe simplehats:mistletoe,Mistletoe,shrub,Viscum album,Made for the winter holidays
+immersive_weathering:weeds,Weeds,wild,Galium aparine,Neglected soil and old walls
+alexscaves:flytrap,Flytrap,wild,Dionaea primordia,Primordial caves
+alexscaves:fiddlehead,Fiddlehead,wild,Osmunda volutata,Primordial caves
+alexscaves:underweed,Underweed,water,Zostera abyssalis,Abyssal chasms
+quark:chorus_weeds quark:chorus_twist,Chorus weed,wild,Chorus contortus,Outer islands of the End
+undergarden:deepturf undergarden:tall_deepturf undergarden:ashen_deepturf undergarden:frozen_deepturf,Deepturf,wild,Poa infera,The Undergarden
+terramity:stygian_bud,Stygian bud,flower,Atropa stygia,The underworld

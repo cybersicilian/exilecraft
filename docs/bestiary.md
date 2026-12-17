@@ -295,6 +295,13 @@ run `gen_systema.py` and `gen_cabinet.py`; to add a mineral, the same in `minera
 about it. After adding a mod with plants or ores, run `python3 tools/bestiary/cabinet_gaps.py <instance>/mods` and then
 `gen_cabinet.py --check`. On 2026-12-17 Ian met both faults in play: agave and the loose ore samples were never listed,
 and 76 plants (nearly all HarvestCraft 2's) stood in `flora.csv` but the book had not been written again since.
+The list also takes in blocks drawn as crossed planes, since some plants carry no plant tag.
+
+**Parts and kin** (Ian, 2026-12-17: "Make sure everything, like agave, grass, etc. has a page", and similar pages related).
+A page is named for its species, so Short Grass, Tall Grass and the grass block are all Bluegrass. List a plant's sapling,
+seed or log in `flora.csv`, and its other parts teach it by name (`exile-rules` `bestiary/Kinship.parts`): leaves, logs,
+bushes, and the block, carpet or fan of a listed item. The lineage box links up to 12 studied pages, nearest first: the
+genus, then the family and the order, or the class when nothing stands nearer; hovering a link names the rank they share.
 
 ## The fish gallery
 

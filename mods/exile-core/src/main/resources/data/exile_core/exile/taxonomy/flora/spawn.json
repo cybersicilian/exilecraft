@@ -8,13 +8,20 @@
   "dead_spike_coral": "Seriatopora hystrix",
   "dead_thorn_coral": "Antipathes spinosa",
   "dead_wax_coral": "Porites cerea",
+  "fall_dragon_reeds": "Arundo draconis",
+  "hazy_algae_block": "Ulva nebulosa",
   "heart_coral": "Caulastraea cordata",
   "heart_coral_block": "Caulastraea cordata",
+  "red_algae": "Gracilaria gracilis",
+  "red_algae_block": "Gracilaria gracilis",
+  "red_algae_carpet": "Gracilaria gracilis",
   "reed_coral": "Junceella arundinea",
   "reed_coral_block": "Junceella arundinea",
   "short_windswept_grass": "Pennisetum insulare",
   "spike_coral": "Seriatopora hystrix",
   "spike_coral_block": "Seriatopora hystrix",
+  "spring_dragon_reeds": "Arundo draconis",
+  "summer_dragon_reeds": "Arundo draconis",
   "sunflower": "Helianthus annuus",
   "sunflower_plant": "Helianthus annuus",
   "sunflower_seeds": "Helianthus annuus",
@@ -24,5 +31,6 @@
   "trimmed_seagrass": "Zostera marina",
   "tropical_wildflowers": "Lantana camara",
   "wax_coral": "Porites cerea",
-  "wax_coral_block": "Porites cerea"
+  "wax_coral_block": "Porites cerea",
+  "winter_dragon_reeds": "Arundo draconis"
 }

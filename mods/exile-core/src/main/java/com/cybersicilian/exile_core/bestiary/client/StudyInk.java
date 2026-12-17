@@ -29,8 +29,10 @@ import net.minecraft.network.chat.MutableComponent;
  * @param labels where the book's field names are: {@code exile_core.ledger.<labels>.field.<id>}
  */
 record StudyInk(String labels) {
-    /** Another page, one click away. */
-    record Kin(Component name, Runnable open) {}
+    /** Another page, one click away; {@code by} is the rank that joins the two, shown on hover. */
+    record Kin(Component name, Runnable open, String by) {
+        Kin(Component name, Runnable open) { this(name, open, ""); }
+    }
 
     MutableComponent field(Field f) { return Component.translatable("exile_core.ledger." + labels + ".field." + f.id()); }
 
@@ -119,7 +121,7 @@ record StudyInk(String labels) {
             }
             Kin k = kin.get(i);
             LedgerInk.text(g, font, Component.literal(font.plainSubstrByWidth(k.name().getString(), x + w - ix - 10)), ix + 6, ly, RESONANT);
-            hot.add(ix, ly - 1, x + w - ix - 4, 10, k.open(), null);
+            hot.add(ix, ly - 1, x + w - ix - 4, 10, k.open(), k.by().isEmpty() ? null : List.of(Component.literal(k.by())));
         }
     }
 

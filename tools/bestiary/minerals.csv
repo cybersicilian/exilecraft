@@ -79,14 +79,14 @@ autunite,gem,,,phosphate,,2.5,,,
 lapis_lazuli,gem,,,silicate,,5.5,,minecraft:lapis_ore minecraft:deepslate_lapis_ore minecraft:lapis_lazuli deeperdarker:gloomslate_lapis_ore deeperdarker:sculk_stone_lapis_ore meadow:alpine_lapis_ore,
 painite,gem,,,borate,,8,,,
 coal,ore,Coal,C with some S,organic,coal,2,0,minecraft:coal_ore minecraft:deepslate_coal_ore minecraft:coal bloomingnature:cragstone_coal_ore undergarden:depthrock_coal_ore undergarden:shiverstone_coal_ore deeperdarker:gloomslate_coal_ore deeperdarker:sculk_stone_coal_ore meadow:alpine_coal_ore alexscaves:coprolith_coal_ore exile_core:loose_coal,"Overworld stone, y 0 to 192"
-native_copper,ore,Native copper,Cu,native,copper,3,0,minecraft:copper_ore minecraft:raw_copper exile_core:loose_copper bloomingnature:cragstone_copper_ore meadow:alpine_copper_ore,"Overworld stone, y -16 to 112"
+native_copper,ore,Native copper,Cu,native,copper,3,0,minecraft:copper_ore minecraft:raw_copper exile_core:loose_copper bloomingnature:cragstone_copper_ore meadow:alpine_copper_ore exile_wilderness:native_copper,"Overworld stone, y -16 to 112"
 chalcopyrite,ore,Chalcopyrite,CuFeS2,sulfide,copper,3.5,0,minecraft:deepslate_copper_ore deeperdarker:gloomslate_copper_ore deeperdarker:sculk_stone_copper_ore,"Overworld deepslate, below y 8"
-hematite_ore,ore,Iron ore (hematite),Fe2O3,oxide,iron,6,1,minecraft:iron_ore minecraft:raw_iron bloomingnature:cragstone_iron_ore meadow:alpine_iron_ore undergarden:depthrock_iron_ore undergarden:shiverstone_iron_ore exile_core:loose_iron,"Overworld stone, y -24 to 72"
+hematite_ore,ore,Iron ore (hematite),Fe2O3,oxide,iron,6,1,minecraft:iron_ore minecraft:raw_iron bloomingnature:cragstone_iron_ore meadow:alpine_iron_ore undergarden:depthrock_iron_ore undergarden:shiverstone_iron_ore exile_core:loose_iron exile_wilderness:hematite_rose,"Overworld stone, y -24 to 72"
 magnetite,ore,Magnetite,Fe3O4,oxide,spinel,6,1,minecraft:deepslate_iron_ore deeperdarker:gloomslate_iron_ore alexscaves:galena_iron_ore deeperdarker:sculk_stone_iron_ore,"Overworld deepslate, below y 8"
-sphalerite,ore,Sphalerite,ZnS,sulfide,sphalerite,3.5,1,create:zinc_ore create:deepslate_zinc_ore create:raw_zinc exile_core:loose_zinc,"Overworld, y -16 to 64"
+sphalerite,ore,Sphalerite,ZnS,sulfide,sphalerite,3.5,1,create:zinc_ore create:deepslate_zinc_ore create:raw_zinc exile_core:loose_zinc exile_wilderness:sphalerite_cluster,"Overworld, y -16 to 64"
 cinnabar,ore,Cinnabar,HgS,sulfide,cinnabar,2.5,1,minecraft:redstone_ore minecraft:deepslate_redstone_ore minecraft:redstone alexscaves:guanostone_redstone_ore deeperdarker:gloomslate_redstone_ore deeperdarker:sculk_stone_redstone_ore meadow:alpine_redstone_ore,"Overworld, below y 16"
-cassiterite,ore,Cassiterite,SnO2,oxide,rutile,6.5,1,exile_wilderness:cassiterite_ore exile_wilderness:deepslate_cassiterite_ore exile_core:loose_tin exile_wilderness:andesite_cassiterite_ore exile_wilderness:diorite_cassiterite_ore exile_wilderness:granite_cassiterite_ore,"Overworld, y -16 to 80"
-native_gold,ore,Native gold,Au with Ag,native,gold,2.5,2,minecraft:gold_ore minecraft:deepslate_gold_ore minecraft:nether_gold_ore minecraft:raw_gold bloomingnature:cragstone_gold_ore undergarden:depthrock_gold_ore deeperdarker:gloomslate_gold_ore deeperdarker:sculk_stone_gold_ore meadow:alpine_gold_ore,"Overworld, below y 32; the Nether"
+cassiterite,ore,Cassiterite,SnO2,oxide,rutile,6.5,1,exile_wilderness:cassiterite_ore exile_wilderness:deepslate_cassiterite_ore exile_core:loose_tin exile_wilderness:andesite_cassiterite_ore exile_wilderness:diorite_cassiterite_ore exile_wilderness:granite_cassiterite_ore exile_wilderness:cassiterite_cluster,"Overworld, y -16 to 80"
+native_gold,ore,Native gold,Au with Ag,native,gold,2.5,2,minecraft:gold_ore minecraft:deepslate_gold_ore minecraft:nether_gold_ore minecraft:raw_gold bloomingnature:cragstone_gold_ore undergarden:depthrock_gold_ore deeperdarker:gloomslate_gold_ore deeperdarker:sculk_stone_gold_ore meadow:alpine_gold_ore exile_wilderness:wire_gold,"Overworld, below y 32; the Nether"
 galena,ore,Galena,PbS,sulfide,galena,2.5,2,tfmg:lead_ore tfmg:deepslate_lead_ore tfmg:raw_lead,"Overworld deposits, y -16 to 64"
 acanthite,ore,Silver glance,Ag2S,sulfide,acanthite,2.5,2,immersiveengineering:ore_silver immersiveengineering:deepslate_ore_silver immersiveengineering:raw_silver,"Overworld, y -48 to 40"
 nether_quartz,ore,Nether quartz,SiO2,silicate,quartz,7,4,minecraft:nether_quartz_ore minecraft:quartz minecraft:quartz_block,The Nether
@@ -108,9 +108,9 @@ froststeel,ore,Froststeel,Froststeel,otherworldly,undergarden,6,4,undergarden:sh
 utherium,ore,Utherium,Utherium,otherworldly,undergarden,6.5,4,undergarden:depthrock_utherium_ore undergarden:shiverstone_utherium_ore undergarden:dreadrock_utherium_ore undergarden:tremblecrust_utherium_ore undergarden:utherium_crystal,The Undergarden's deeper stone
 regalium,ore,Regalium,Regalium,otherworldly,undergarden,4,4,undergarden:depthrock_regalium_ore undergarden:shiverstone_regalium_ore undergarden:regalium_crystal,Depthrock and shiverstone (the Undergarden)
 rogdorium,ore,Rogdorium,Rogdorium,otherworldly,undergarden,7,4,undergarden:dreadrock_rogdorium_ore,Dreadrock (the Undergarden)
-certus_quartz,mineral,Certus quartz,"SiO2, charged",silicate,quartz,7,5,ae2:quartz_block ae2:certus_quartz_crystal ae2:charged_certus_quartz_crystal ae2:quartz_cluster,Grown on certus buds in meteorites
+certus_quartz,mineral,Certus quartz,"SiO2, charged",silicate,quartz,7,5,ae2:quartz_block ae2:certus_quartz_crystal ae2:charged_certus_quartz_crystal ae2:quartz_cluster ae2:small_quartz_bud ae2:medium_quartz_bud ae2:large_quartz_bud,Grown on certus buds in meteorites
 halite,mineral,Halite,NaCl,halide,halite,2.5,1,exile_core:rock_salt culturaldelights:salt_block expandeddelight:salt_ore meadow:alpine_salt_ore expandeddelight:deepslate_salt_ore,Salt licks and dry basins
-sulfur,mineral,Sulfur,S8,native,sulfur,2,3,alexscaves:sulfur exile_wilderness:fumarole,"Fumaroles, toxic caves"
+sulfur,mineral,Sulfur,S8,native,sulfur,2,3,alexscaves:sulfur exile_wilderness:fumarole alexscaves:sulfur_bud_small alexscaves:sulfur_bud_medium alexscaves:sulfur_bud_large alexscaves:sulfur_cluster,"Fumaroles, toxic caves"
 saltpeter,mineral,Saltpeter,KNO3,nitrate,niter,2,3,chemlib:potassium_nitrate_dust,"Leached from night soil and potash; crushed from dirt"
 calcite,mineral,Calcite,CaCO3,carbonate,calcite,3,0,minecraft:calcite minecraft:dripstone_block minecraft:pointed_dripstone exile_tinkers:loose_calcite,Around geodes; stony peaks
 flint,mineral,Flint,SiO2,silicate,quartz,7,0,minecraft:flint exile_wilderness:flinty_chalk,Chalk and gravel
@@ -143,7 +143,7 @@ gneiss,rock,Gneiss,"Quartz, feldspar, mica",metamorphic,gneiss,6.5,3,botania:gne
 marble,rock,Marble,CaCO3,metamorphic,carbonate,3.5,5,goety:marble,Hardlands (Goety)
 coprolith,rock,Coprolith,Very old droppings,sedimentary,organic,3,2,alexscaves:coprolith,Forlorn hollows (Alex's Caves)
 guanostone,rock,Guanostone,Bat guano,sedimentary,organic,2.5,2,alexscaves:guanostone,Forlorn hollows (Alex's Caves)
-galena_rock,rock,Magnetic galena,"PbS, Fe3O4",metamorphic,ore stone,4,2,alexscaves:galena,Magnetic caves (Alex's Caves)
+galena_rock,rock,Magnetic galena,"PbS, Fe3O4",metamorphic,ore stone,4,2,alexscaves:galena alexscaves:galena_spire,Magnetic caves (Alex's Caves)
 abyssmarine,rock,Abyssmarine,Prismatic basalt,igneous,volcanic,5.5,5,alexscaves:abyssmarine,Abyssal chasms (Alex's Caves)
 radrock,rock,Radrock,U-bearing stone,igneous,volcanic,5,8,alexscaves:radrock,Toxic caves (Alex's Caves)
 gloomslate,rock,Gloomslate,Sculk-darkened slate,metamorphic,slate,5.5,6,deeperdarker:gloomslate,Overcast columns (Deeper and Darker)
@@ -164,3 +164,12 @@ pyrrhium,ore,Pyrrhium,Pyrrhium,otherworldly,reach,7,10,exile_frontier:pyrrhium_o
 tensium,ore,Tensium,Tensium,otherworldly,reach,8,10,exile_frontier:tensium_ore exile_frontier:raw_tensium exile_core:tensium_dust,The Clockwork Reach
 fulgurium,ore,Fulgurium,Fulgurium,otherworldly,reach,6.5,10,exile_frontier:fulgurium_ore exile_frontier:raw_fulgurium exile_core:fulgurium_dust,"The Strikefields, about the spires"
 prismium,ore,Prismium,Prismium,otherworldly,reach,9,10,exile_frontier:prismium_ore exile_frontier:raw_prismium exile_core:prismium_dust,The calcite crust of the Long Noon
+stone,rock,Stone,Mixed silicates,igneous,plutonic,6,0,minecraft:stone minecraft:cobblestone minecraft:mossy_cobblestone exile_tinkers:loose_stone,Overworld stone
+sand,rock,Sand,"SiO2, grains",sedimentary,clastic,7,0,minecraft:sand minecraft:red_sand minecraft:suspicious_sand,"Deserts, beaches and riverbeds"
+gravel,rock,Gravel,Mixed pebbles,sedimentary,clastic,6,0,minecraft:gravel minecraft:suspicious_gravel,"Riverbeds, shores and caves"
+manganese_nodule,ore,Manganese nodule,MnO2,oxide,manganese,5,0,exile_wilderness:manganese_nodule,Floor of the sea trenches
+draconium,ore,Draconium,Draconium,otherworldly,draconic,8,8,draconicevolution:end_draconium_ore,The End
+glimmer_crystal,mineral,Glimmer crystal,"SiO2, luminous",silicate,quartz,7,3,exile_frontier:glimmer_crystal,Scintillant Sands
+shardglass,mineral,Shardglass,SiO2 glass,mineraloid,glass,5.5,2,exile_frontier:shardglass exile_frontier:shardglass_cluster,The Dissonance
+slime_crystal,mineral,Slime crystal,"Slime, crystallised",otherworldly,slime,3,4,tconstruct:earth_slime_crystal tconstruct:earth_slime_crystal_cluster tconstruct:sky_slime_crystal tconstruct:sky_slime_crystal_cluster tconstruct:ichor_slime_crystal tconstruct:ichor_slime_crystal_cluster tconstruct:ender_slime_crystal tconstruct:ender_slime_crystal_cluster tconstruct:small_earth_slime_crystal_bud tconstruct:medium_earth_slime_crystal_bud tconstruct:large_earth_slime_crystal_bud tconstruct:small_sky_slime_crystal_bud tconstruct:medium_sky_slime_crystal_bud tconstruct:large_sky_slime_crystal_bud tconstruct:small_ichor_slime_crystal_bud tconstruct:medium_ichor_slime_crystal_bud tconstruct:large_ichor_slime_crystal_bud tconstruct:small_ender_slime_crystal_bud tconstruct:medium_ender_slime_crystal_bud tconstruct:large_ender_slime_crystal_bud,Slime geodes; also made
+resonance_crystal,mineral,Resonance crystal,"SiO2, resonant",silicate,quartz,7,0,exile_frontier:depleted_resonance_crystal exile_frontier:depleted_resonance_cluster exile_frontier:lit_resonance_crystal,The open geode by the Wake Road
