@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "SFS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/electrum"
+    },
+    "F": {
+      "item": "exile_core:starglass_focus"
+    }
+  },
+  "result": {
+    "id": "exile_core:electrum_focus",
+    "count": 1
+  }
+}

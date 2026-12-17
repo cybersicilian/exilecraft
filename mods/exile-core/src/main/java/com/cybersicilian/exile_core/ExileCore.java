@@ -148,6 +148,8 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemSubtitles.init();
         // Health, stamina and mana grow from vessels and gear, never from levels (Ian, 2026-12-09).
         com.cybersicilian.exile_core.vitals.Vitals.init(modBus);
+        // Spell foci (#3565): off-hand spell power by act.
+        com.cybersicilian.exile_core.compat.irons.focus.SpellFoci.init(modBus);
         com.cybersicilian.exile_core.body.ExileBody.setLimbBonusSource(com.cybersicilian.exile_core.vitals.Vitals::limbBonus);
         ExileCompat.init(modBus);
         com.cybersicilian.exile_core.spellcraft.Spellcraft.init(modBus);

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "SFS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:echo_shard"
+    },
+    "F": {
+      "item": "exile_core:jade_focus"
+    }
+  },
+  "result": {
+    "id": "exile_core:echo_focus",
+    "count": 1
+  }
+}

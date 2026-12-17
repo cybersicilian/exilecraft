@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "SFS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "exile_core:resonium_dust"
+    },
+    "F": {
+      "item": "exile_core:electrum_focus"
+    }
+  },
+  "result": {
+    "id": "exile_core:resonium_focus",
+    "count": 1
+  }
+}
