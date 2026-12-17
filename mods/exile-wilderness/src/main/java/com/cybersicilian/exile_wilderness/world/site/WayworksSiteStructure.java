@@ -97,7 +97,7 @@ public final class WayworksSiteStructure extends Structure {
         boolean inn = kind.equals("tavern");
         String style = WayworksTowns.tradition(ctx.seed(), cx, cz);
         Optional<WayworksTowns.Site> made = inn ? Optional.of(new WayworksTowns.Site(
-                ResourceLocation.fromNamespaceAndPath("exile_command", "wayworks_town/steading/" + style), 2))
+                ResourceLocation.fromNamespaceAndPath("exile_command", "wayworks_inn/" + style), 2))
                 : WayworksTowns.site(kind, variant.orElse("-"), seed, WAIT_MILLIS)
                 .or(() -> fromLibrary(kind, variant, seed));
         if (made.isEmpty()) {

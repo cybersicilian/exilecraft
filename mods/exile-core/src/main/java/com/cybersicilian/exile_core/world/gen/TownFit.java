@@ -77,14 +77,34 @@ final class TownFit {
             floors[i] = i%nx!=0 ? floors[i-1] : i>=nx ? floors[i-nx] : 0;
         }
         if (!StreetGrades.fit(nx,low,high,floors)) return null;
-        var grade = new TerraceGrid(width,depth,floors);
-        return new Survey(floors,StreetGrades.approaches(width,depth,road,grade::shift,
+        int[] grade = grades(width,depth,floors,level(piece.template()));
+        return new Survey(floors,StreetGrades.approaches(width,depth,road,(x,z) -> grade[z*width+x],
                 (x,z) -> Math.max(sea,land.applyAsInt(x,z))));
+    }
+
+    /** The columns a plan wants kept in one piece, marked in its lowest course (wayworks town_build's LEVEL); null for
+     * the older plans, whose houses each keep inside a 16-block plot. */
+    private static boolean[] level(StructureTemplate template) {
+        int width = template.getSize().getX();
+        boolean[] level = new boolean[width*template.getSize().getZ()];
+        boolean any = false;
+        for (var b : blocks(template)) if (b.pos().getY()==0 && b.state().is(Blocks.SMOOTH_STONE))
+            any = level[b.pos().getZ()*width+b.pos().getX()] = true;
+        return any ? level : null;
+    }
+
+    private static int[] grades(int width, int depth, int[] floors, boolean[] level) {
+        var grid = new TerraceGrid(width,depth,floors);
+        int[] grades = new int[width*depth];
+        for (int i=0;i<grades.length;i++) grades[i]=grid.shift(i%width,i/width);
+        if (level!=null) HouseGrades.fit(width,level,grades);
+        return grades;
     }
 
     private final int[] grades;
     private final int width;
     private final int[] apron;
+    private final boolean marked;
 
     private int shift(int x,int z) {
         return grades[z*width+x];
@@ -92,10 +112,10 @@ final class TownFit {
 
     TownFit(ClearedTemplatePiece piece, int[] shifts, int[] streets, boolean inn) {
         var size = piece.template().getSize();
-        var grid = new TerraceGrid(size.getX(),size.getZ(),shifts);
         width = size.getX();
-        grades = new int[width*size.getZ()];
-        for (int i=0;i<grades.length;i++) grades[i]=grid.shift(i%width,i/width);
+        boolean[] level = level(piece.template());
+        marked = level!=null;
+        grades = grades(width,size.getZ(),shifts,level);
         for (int i=0;i+2<streets.length;i+=3) {
             int x=streets[i], z=streets[i+1];
             if (x>=0 && x<width && z>=0 && z<size.getZ()) grades[z*width+x]=streets[i+2];
@@ -119,7 +139,7 @@ final class TownFit {
         }
         BlockPos centre = new BlockPos(size.getX()/2, 2, size.getZ()/2);
         BlockPos nearest = null;
-        for (var b : WayworksDetails.roofs(TownRooms.prepare(blocks(piece.template()),inn))) {
+        for (var b : WayworksDetails.roofs(level!=null && !inn ? blocks(piece.template()) : TownRooms.prepare(blocks(piece.template()),inn))) {
             var local = b.pos();
             var p = local.above(shift(local.getX(),local.getZ()));
             var at = world(piece,p);
@@ -173,7 +193,7 @@ final class TownFit {
                 if (distance>0 && distance<4) blend(level,world(piece,p.above()),distance);
                 continue;
             }
-            if (y==1 && b.state().is(Blocks.GRASS_BLOCK)) continue;
+            if (y==1 && b.state().is(Blocks.GRASS_BLOCK) && (!marked || apron[p.getZ()*width+p.getX()]>0)) continue;
             building.add(b);
             if (y != 0) continue;
             var at = world(piece,p);

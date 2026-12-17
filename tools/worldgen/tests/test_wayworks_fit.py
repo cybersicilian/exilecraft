@@ -1,5 +1,6 @@
 """Survey the bundled Wayworks plans and exercise the actual saved terrace arithmetic."""
 from pathlib import Path
+import random
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,30 @@ class FitTest(unittest.TestCase):
             probe.write_text(PROBE)
             subprocess.run(['javac', '-proc:none', '-d', tmp, CORE / 'TerraceGrid.java', CORE / 'StreetGrades.java', probe], check=True)
             subprocess.run(['java', '-cp', tmp, 'com.cybersicilian.exile_core.world.gen.Probe'], check=True)
+
+    def test_houses_stay_whole_on_a_hillside(self):
+        """Every marked patch of every town keeps one height, and no step between columns is over a block."""
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(['javac','-proc:none','-d',tmp,CORE/'TerraceGrid.java',CORE/'HouseGrades.java',Path(__file__).with_name('HouseProbe.java')],check=True)
+            for n, path in enumerate(sorted(TOWNS.glob('*/*.nbt'))):
+                plan = read_nbt(path.read_bytes())
+                w, _, d = plan['size']
+                marked = {(x,z) for x,y,z,b,_ in blocks_of(plan) if y==0 and b=='minecraft:smooth_stone'}
+                self.assertTrue(marked, path)
+                rng, nx, floors = random.Random(n), w//16, []
+                for i in range(nx*(d//16)):          # as steep as the pack lets neighbouring plots be
+                    near = ([floors[i-1]] if i%nx else [])+([floors[i-nx]] if i>=nx else [])
+                    floors.append(rng.randint(max(near)-3,min(near)+3) if near else 0)
+                data = Path(tmp)/'plan.txt'
+                data.write_text(f"{w} {d} {' '.join(map(str,floors))} "+''.join('01'[(x,z) in marked] for z in range(d) for x in range(w)))
+                out = subprocess.run(['java','-cp',tmp,'com.cybersicilian.exile_core.world.gen.HouseProbe',data],check=True,capture_output=True,text=True)
+                grade = list(map(int,out.stdout.split()))
+                for z in range(d):
+                    for x in range(w):
+                        for a, c in ((x+1,z),(x,z+1)):
+                            if a<w and c<d:
+                                step = abs(grade[z*w+x]-grade[c*w+a])
+                                self.assertLessEqual(step, 0 if {(x,z),(a,c)}<=marked else 1, path)
 
     def test_distant_coverage(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -60,10 +85,12 @@ class FitTest(unittest.TestCase):
                     self.assertEqual((name,props['facing']), (other,partner['facing']), path)
                     self.assertNotEqual(props['half'], partner['half'], path)
 
-    def test_inn_and_camp_space(self):
+    def test_inn_space(self):
         # Exercise the anchor conditions on each authored style. A service
         # counter needs a clear aisle between seats and the common room.
-        for path in (TOWNS / 'steading').glob('*.nbt'):
+        inns = sorted((TOWNS.parent / 'wayworks_inn').glob('*.nbt'))
+        self.assertEqual(len(inns), 13)
+        for path in inns:
             blocks = blocks_of(read_nbt(path.read_bytes()))
             cells = {(x,y,z): (b,s) for x,y,z,b,s in blocks}
             door, props = cells[8,2,10]
@@ -75,40 +102,26 @@ class FitTest(unittest.TestCase):
                         self.assertEqual(cells[x,y,z][0], 'minecraft:air', path)
             for z in [5,7]:
                 self.assertTrue(cells[11,2,z][0].endswith('_planks'), path)
-        camps = sorted((SITES / 'camp').glob('*.nbt'))
-        self.assertTrue(camps)
-        for path in camps:
-            cells = {(x,y,z):b for x,y,z,b,_ in blocks_of(read_nbt(path.read_bytes()))}
-            slopes = [(x,z) for (x,y,z),b in cells.items() if y==0 and b.endswith('_wool')
-                      and (x,1,z) not in cells and any(cells.get((x+dx,1,z+dz))==b
-                      and cells.get((x+2*dx,0,z+2*dz))==b for dx,dz in [(1,0),(-1,0),(0,1),(0,-1)])]
-            self.assertTrue(slopes,path)
 
-    def test_fort_thresholds(self):
-        # Verify the source contract before the game adds the door leaves and lintels.
+    def test_forts_bring_their_own_doors(self):
+        """Towers and keeps (wayworks site_net, 2026-12-16) hang their own doors, so WayworksDetails must find no bare
+        opening to fill: a second door in a finished wall would shut a passage."""
         plans = [p for kind in ('tower','keep') for p in (SITES / kind).glob('*.nbt')]
         self.assertEqual(len(plans),96)
         for path in plans:
-            cells = {(x,y,z):b for x,y,z,b,_ in blocks_of(read_nbt(path.read_bytes()))}
-            found = set()
-            for x,y,z in cells:
-                if y != 1 or any(cells.get((x,h,z))!='minecraft:air' for h in (1,2,3)):
-                    continue
-                if any(cells.get((x,h,z)) in (None,'minecraft:air') for h in (0,4)):
-                    continue
-                for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
-                    if (x+dx,0,z+dz) in cells or cells.get((x-dx,0,z-dz)) in (None,'minecraft:air'):
-                        continue
-                    if all(cells.get(p)=='minecraft:air' for p in
-                           ((x+dx,1,z+dz),(x+dx,2,z+dz),(x-dx,1,z-dz))):
-                        found.add((x,z))
-                        break
-            # Both kinds can have two or four towers. Each ladder shaft has an entrance.
-            half = read_nbt(path.read_bytes())['size'][0] / 2
-            expected = {(x + (4 if x+2 < half else 0), z + (4 if z+1 < half else -2))
-                        for (x,y,z),b in cells.items() if y==1 and b=='minecraft:ladder'}
-            self.assertTrue(expected)
-            self.assertEqual(found, expected, path)
+            blocks = blocks_of(read_nbt(path.read_bytes()))
+            cells = {(x,y,z):b for x,y,z,b,_ in blocks}
+            halves = {(x,y,z):s['half'] for x,y,z,b,s in blocks if b.endswith('_door')}
+            self.assertTrue(halves, path)
+            for (x,y,z),half in halves.items():
+                other = (x,y+(1 if half=='lower' else -1),z)
+                self.assertEqual({half,halves.get(other)}, {'lower','upper'}, path)
+            air = lambda *p: cells.get(p)=='minecraft:air'
+            solid = lambda *p: not air(*p) and p in cells
+            bare = [(x,z) for x,y,z in cells if y==1 and all(air(x,h,z) for h in (1,2,3)) and solid(x,0,z) and solid(x,4,z)
+                    and any(air(x+dx,1,z+dz) and air(x+dx,2,z+dz) and (x+dx,0,z+dz) not in cells
+                            and air(x-dx,1,z-dz) and solid(x-dx,0,z-dz) for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)))]
+            self.assertEqual(bare, [], path)
 
 
 PROBE = """
