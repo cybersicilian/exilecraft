@@ -316,24 +316,24 @@
         "modulargolems:max_health": 50.0
       },
       "modulargolems:iron": {
-        "modulargolems:attack": 15.0,
+        "modulargolems:attack": 7.0,
         "modulargolems:max_health": 100.0
       },
       "modulargolems:netherite": {
-        "modulargolems:attack": 30.0,
+        "modulargolems:attack": 8.5,
         "modulargolems:knockback_resistance": 1.0,
         "modulargolems:max_health": 300.0,
         "modulargolems:sweep": 2.0,
         "modulargolems:weight": -0.4
       },
       "modulargolems:sculk": {
-        "modulargolems:attack": 30.0,
+        "modulargolems:attack": 15.0,
         "modulargolems:knockback_resistance": 1.0,
         "modulargolems:max_health": 500.0,
         "modulargolems:speed": 0.5
       },
       "twilightforest:knightmetal": {
-        "modulargolems:attack": 20.0,
+        "modulargolems:attack": 7.0,
         "modulargolems:knockback_resistance": 1.0,
         "modulargolems:max_health": 300.0,
         "modulargolems:weight": -0.4

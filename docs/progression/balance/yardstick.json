@@ -558,8 +558,8 @@
         "summoning": {
           "construct": "dog_golem (modulargolems:iron)",
           "count": 1,
-          "hit": 9.0,
-          "dps": 9.45,
+          "hit": 4.2,
+          "dps": 4.41,
           "health": 100.0
         },
         "healing": {
@@ -744,8 +744,8 @@
         "summoning": {
           "construct": "metal_golem (modulargolems:iron)",
           "count": 1,
-          "hit": 15.0,
-          "dps": 16.14,
+          "hit": 7.0,
+          "dps": 7.53,
           "health": 100.0
         },
         "healing": {
@@ -932,8 +932,8 @@
         "summoning": {
           "construct": "metal_golem (modulargolems:iron)",
           "count": 1,
-          "hit": 15.0,
-          "dps": 16.67,
+          "hit": 7.0,
+          "dps": 7.78,
           "health": 100.0
         },
         "healing": {
@@ -1121,8 +1121,8 @@
         "summoning": {
           "construct": "metal_golem (twilightforest:knightmetal)",
           "count": 2,
-          "hit": 20.0,
-          "dps": 46.06,
+          "hit": 7.0,
+          "dps": 16.12,
           "health": 300.0
         },
         "healing": {
@@ -1308,8 +1308,8 @@
         "summoning": {
           "construct": "metal_golem (modulargolems:netherite)",
           "count": 2,
-          "hit": 30.0,
-          "dps": 71.52,
+          "hit": 8.5,
+          "dps": 20.26,
           "health": 300.0
         },
         "healing": {
@@ -1495,8 +1495,8 @@
         "summoning": {
           "construct": "metal_golem (modulargolems:sculk)",
           "count": 2,
-          "hit": 30.0,
-          "dps": 73.94,
+          "hit": 15.0,
+          "dps": 36.97,
           "health": 500.0
         },
         "healing": {
@@ -2226,8 +2226,8 @@
       "effective_health_now": 33.3,
       "damage_gap": 0.73,
       "health_gap": 1.11,
-      "dps_all_in": 29.9,
-      "damage_gap_all_in": 1.8,
+      "dps_all_in": 24.9,
+      "damage_gap_all_in": 1.49,
       "health_gap_all_in": 1.19,
       "damage_gap_melee": 1.23,
       "damage_gap_bow": 0.4,
@@ -2295,8 +2295,8 @@
       "effective_health_now": 40.0,
       "damage_gap": 0.6,
       "health_gap": 1.11,
-      "dps_all_in": 41.5,
-      "damage_gap_all_in": 1.85,
+      "dps_all_in": 32.9,
+      "damage_gap_all_in": 1.46,
       "health_gap_all_in": 1.19,
       "damage_gap_melee": 1.0,
       "damage_gap_bow": 0.3,
@@ -2364,8 +2364,8 @@
       "effective_health_now": 43.5,
       "damage_gap": 0.52,
       "health_gap": 1.0,
-      "dps_all_in": 50.6,
-      "damage_gap_all_in": 1.67,
+      "dps_all_in": 41.7,
+      "damage_gap_all_in": 1.37,
       "health_gap_all_in": 1.15,
       "damage_gap_melee": 1.11,
       "damage_gap_bow": 0.25,
@@ -2433,8 +2433,8 @@
       "effective_health_now": 63.6,
       "damage_gap": 0.43,
       "health_gap": 1.22,
-      "dps_all_in": 90.7,
-      "damage_gap_all_in": 2.21,
+      "dps_all_in": 60.8,
+      "damage_gap_all_in": 1.48,
       "health_gap_all_in": 1.59,
       "damage_gap_melee": 0.93,
       "damage_gap_bow": 0.35,
@@ -2502,8 +2502,8 @@
       "effective_health_now": 71.4,
       "damage_gap": 0.34,
       "health_gap": 1.15,
-      "dps_all_in": 133.4,
-      "damage_gap_all_in": 2.41,
+      "dps_all_in": 82.1,
+      "damage_gap_all_in": 1.48,
       "health_gap_all_in": 1.66,
       "damage_gap_melee": 1.12,
       "damage_gap_bow": 0.29,
@@ -2571,8 +2571,8 @@
       "effective_health_now": 73.3,
       "damage_gap": 0.32,
       "health_gap": 0.98,
-      "dps_all_in": 146.9,
-      "damage_gap_all_in": 1.97,
+      "dps_all_in": 110.0,
+      "damage_gap_all_in": 1.47,
       "health_gap_all_in": 1.42,
       "damage_gap_melee": 0.98,
       "damage_gap_bow": 0.29,
@@ -2880,12 +2880,6 @@
         "want": ">= 0.7"
       },
       {
-        "act": 2,
-        "gate": "stacked kit",
-        "value": 1.8,
-        "want": "<= 1.5"
-      },
-      {
         "act": 3,
         "gate": "bow alone",
         "value": 0.3,
@@ -2896,12 +2890,6 @@
         "gate": "spell alone",
         "value": 0.43,
         "want": ">= 0.7"
-      },
-      {
-        "act": 3,
-        "gate": "stacked kit",
-        "value": 1.85,
-        "want": "<= 1.5"
       },
       {
         "act": 4,
@@ -2916,12 +2904,6 @@
         "want": ">= 0.7"
       },
       {
-        "act": 4,
-        "gate": "stacked kit",
-        "value": 1.67,
-        "want": "<= 1.5"
-      },
-      {
         "act": 5,
         "gate": "bow alone",
         "value": 0.35,
@@ -2932,12 +2914,6 @@
         "gate": "spell alone",
         "value": 0.28,
         "want": ">= 0.7"
-      },
-      {
-        "act": 5,
-        "gate": "stacked kit",
-        "value": 2.21,
-        "want": "<= 1.5"
       },
       {
         "act": 6,
@@ -2952,12 +2928,6 @@
         "want": ">= 0.7"
       },
       {
-        "act": 6,
-        "gate": "stacked kit",
-        "value": 2.41,
-        "want": "<= 1.5"
-      },
-      {
         "act": 7,
         "gate": "bow alone",
         "value": 0.29,
@@ -2968,12 +2938,6 @@
         "gate": "spell alone",
         "value": 0.17,
         "want": ">= 0.7"
-      },
-      {
-        "act": 7,
-        "gate": "stacked kit",
-        "value": 1.97,
-        "want": "<= 1.5"
       }
     ]
   },

@@ -332,7 +332,9 @@ def record():
         with zipfile.ZipFile(golem_jar) as z:
             for n in sorted(z.namelist()):
                 if "/modulargolems_config/materials/" in n and n.endswith(".json"):
-                    golems.update({k: v for k, v in json.loads(z.read(n)).get("stats", {}).items() if k in wanted})
+                    over = os.path.join(ROOT, "datapacks/exile-progression", n)  # our data pack replaces the jar's file
+                    d = json.load(open(over, encoding="utf-8")) if os.path.exists(over) else json.loads(z.read(n))
+                    golems.update({k: v for k, v in d.get("stats", {}).items() if k in wanted})
         out["modulargolems"] = {"jar": os.path.basename(golem_jar), "stats": dict(sorted(golems.items()))}
         said.append(f"{len(golems)} golem materials")
     else:
