@@ -57,6 +57,11 @@ public final class CoreWork {
         return Workables.is(level, pos);
     }
 
+    /** Every station within {@code radius} across and {@code height} up or down of {@code center}, in loaded chunks. */
+    public static List<BlockPos> stations(ServerLevel level, BlockPos center, int radius, int height) {
+        return loaded() ? Workables.near(level, center, radius, height) : List.of();
+    }
+
     /** The skill the station at {@code pos} trains ("smithing" at a forge), when a station stands there and trains one. */
     public static Optional<String> stationSkill(ServerLevel level, BlockPos pos) {
         return Workables.at(level, pos).flatMap(Workable::skill).map(Skill::id);

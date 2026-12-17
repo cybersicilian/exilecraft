@@ -41,6 +41,15 @@ class RoadGradeTest {
         for (RoadGrade.Cell c : cells) if (c.ramp()) assertEquals(1, c.climb());
     }
 
+    /** Why a road keeps its first plan ({@link Districts.District#plan}): planned again from itself, the climb moves. */
+    @Test
+    void aFinishedRoadPlannedAgainWouldMove() {
+        int[] ground = new int[20];
+        for (int i = 0; i < 20; i++) ground[i] = i < 9 ? 64 : 66;
+        int[] g = RoadGrade.grade(ground);
+        org.junit.jupiter.api.Assertions.assertFalse(java.util.Arrays.equals(g, RoadGrade.grade(g)));
+    }
+
     @Test
     void aCliffIsCutAndFilledToTheSlope() {
         int[] ground = new int[24];

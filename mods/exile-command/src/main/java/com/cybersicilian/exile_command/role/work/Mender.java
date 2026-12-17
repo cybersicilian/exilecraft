@@ -331,7 +331,9 @@ public final class Mender extends Work {
     public void stop() {
         super.stop();
         if (!carried.isEmpty()) {
-            ItemStack rest = CoreStores.put(mob.level(), job != null ? job.pos() : mob.blockPosition(), STORES, carried);
+            // Back to the store it came from; past that, wherever near has room.
+            ItemStack rest = source == null ? carried : CoreStores.put(mob.level(), source, 0, carried);
+            if (!rest.isEmpty()) rest = CoreStores.put(mob.level(), job != null ? job.pos() : mob.blockPosition(), STORES, rest);
             if (!rest.isEmpty()) mob.spawnAtLocation(rest);
         }
         carried = ItemStack.EMPTY;

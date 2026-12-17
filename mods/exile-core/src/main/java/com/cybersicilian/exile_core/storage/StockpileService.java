@@ -279,6 +279,23 @@ public final class StockpileService implements StockpileAccess {
     }
 
     /**
+     * As {@link #take}, from the store {@link #locateNear} names first, so goods leave the store the taker walked to; the
+     * other stores only make up the rest of the same kind.
+     */
+    @Override
+    public ItemStack takeNear(Level level, BlockPos center, int radius, Predicate<ItemStack> filter, int amount, boolean simulate) {
+        BlockPos a = center.offset(-radius, -radius, -radius), b = center.offset(radius, radius, radius);
+        Optional<BlockPos> near = locateNear(level, center, radius, filter);
+        if (near.isEmpty()) return take(level, a, b, filter, amount, simulate);   // a pack animal's load, or nothing
+        ItemStack got = take(level, near.get(), near.get(), filter, amount, simulate);
+        if (got.isEmpty()) return take(level, a, b, filter, amount, simulate);
+        int rest = Math.min(amount, got.getMaxStackSize()) - got.getCount();
+        if (rest <= 0 || simulate) return simulate && rest > 0 ? take(level, a, b, t -> ItemStack.isSameItemSameComponents(t, got), amount, true) : got;
+        got.grow(take(level, a, b, t -> ItemStack.isSameItemSameComponents(t, got), rest, false).getCount());
+        return got;
+    }
+
+    /**
      * The store nearest {@code center} that holds a matching item, so whoever walks to it does not cross town past a
      * nearer one: of each stockpile the cell taken from first (top layer first), and every container.
      */

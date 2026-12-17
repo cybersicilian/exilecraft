@@ -36,6 +36,9 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     private final List<Map.Entry<TagKey<Block>, FurnitureSpec>> byTag = new ArrayList<>();
     private final Map<String, FurnitureSpec> byNamespace = new HashMap<>();
 
+    /** Each state's row as first looked up: a room scan asks for every cell, and a miss walks every tag. */
+    private final Map<BlockState, java.util.Optional<FurnitureSpec>> found = new java.util.concurrent.ConcurrentHashMap<>();
+
     private FurnitureTable() { super(new Gson(), "exile/furniture"); }
 
     @Override
@@ -47,6 +50,7 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
         byState.clear();
         byTag.clear();
         byNamespace.clear();
+        found.clear();
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
@@ -77,6 +81,7 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad furniture file {}: {}", file, ex.getMessage());
             }
         });
+        found.clear();
         ExileCore.LOGGER.info("Exile Core: {} furniture blocks and {} tags", byBlock.size(), byTag.size());
     }
 
@@ -88,7 +93,14 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
         return byBlock.get(key);
     }
 
+    /** Block tags were bound anew (they are after this table loads): look every state up again. */
+    public void tagsChanged() { found.clear(); }
+
     public FurnitureSpec forBlock(BlockState state) {
+        return found.computeIfAbsent(state, s -> java.util.Optional.ofNullable(lookUp(s))).orElse(null);
+    }
+
+    private FurnitureSpec lookUp(BlockState state) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         List<Map.Entry<Map<String, String>, FurnitureSpec>> states = byState.get(id);
         if (states != null) for (Map.Entry<Map<String, String>, FurnitureSpec> e : states) if (matches(state, e.getKey())) return e.getValue();

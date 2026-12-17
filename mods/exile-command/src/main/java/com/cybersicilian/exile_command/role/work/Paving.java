@@ -86,9 +86,13 @@ final class Paving {
         List<Column> cols = columns(road);
         if (cols.isEmpty()) return Optional.empty();
         int roof = com.cybersicilian.exile_command.role.growth.LiveGround.roof(level, new BlockPos(cols.get(0).x(), 0, cols.get(0).z()));
-        int[] ground = new int[cols.size()];
-        for (int i = 0; i < cols.size(); i++) ground[i] = ground(level, cols.get(i).x(), cols.get(i).z(), roof);
-        RoadGrade.Cell[] cells = RoadGrade.cells(RoadGrade.grade(ground));
+        int[] plan = road.plan();
+        if (plan.length != cols.size()) {
+            plan = plan(level, cols, roof);
+            road.plan(plan);
+            CommonsDistricts.changed(level);
+        }
+        RoadGrade.Cell[] cells = RoadGrade.cells(plan);
         List<Integer> todo = new ArrayList<>();
         for (int i = 0; i < cols.size() && todo.size() < BATCH; i++) if (!laid(level, cols.get(i), road.width(), cells[i], roof)) todo.add(i);
         if (todo.isEmpty()) {
@@ -98,6 +102,18 @@ final class Paving {
             return Optional.empty();
         }
         return Optional.of(new Lay(cols, cells, todo, road.width(), stores, roof));
+    }
+
+    /** The heights to lay the road at, from the ground as it is; a road paved before plans were kept stays as it lies. */
+    private static int[] plan(ServerLevel level, List<Column> cols, int roof) {
+        int[] ground = new int[cols.size()];
+        boolean paved = true;
+        for (int i = 0; i < ground.length; i++) {
+            Column c = cols.get(i);
+            ground[i] = ground(level, c.x(), c.z(), roof);
+            paved &= level.getBlockState(new BlockPos(c.x(), ground[i], c.z())).is(CommonsDistricts.roadSurface().getBlock());
+        }
+        return paved ? ground : RoadGrade.grade(ground);
     }
 
     /** A cell whose top is a container (the gang's crate stood on the road): left as it is. */

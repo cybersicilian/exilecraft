@@ -139,8 +139,8 @@ public final class StationHand extends Work {
         if (!walk(at, REACH)) {
             task = Task.WORKING;
             if (!lost()) return true;
-            if (mine) {         // out of reach after a fresh path and a hop: let the station go
-                TradeStations.release(at, mob);
+            if (mine) {         // out of reach after a fresh path and a hop: let the station go, and try another
+                TradeStations.refuse(level, at, mob);
                 own = null;
             }
             return false;
@@ -161,6 +161,11 @@ public final class StationHand extends Work {
             return false;
         }
         CoreWork.Turn t = turn.get();
+        if (mine && t.task() == Task.IDLE) {   // it can't work as built: another of the trade's stations may
+            TradeStations.refuse(level, at, mob);
+            own = null;
+            return false;
+        }
         if (mine && t.task() == Task.WORKING && town != null) {   // real work at their own trade's station: no figure today
             CommonsRoles.profession(mob).ifPresent(p -> TradeStations.worked(level, mob, at, town, p));
         }

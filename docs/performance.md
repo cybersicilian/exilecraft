@@ -206,6 +206,25 @@ Collection was not the main cause (recent young pauses mostly 10 to 60 ms), thou
 `SiteSearchTest` passes (4 tests): 4,000 random trials pick the same spot as the plain search. Mixin targets were not
 validated. Checks to do in play, and the costs left alone: #3573. The noise-fill cull is separate work (`SkyCull`).
 
+## Towns of fifty
+
+Ian, 2026-12-17: "I would like NPC towns and villages to support seamlessly up to 50 NPCs"
+([#3584](https://github.com/cybersicilian/exilecraft/issues/3584)). `CrowdGameTest` (Exile Command, batch `crowd`) stands
+50 townsfolk with stations, crates and stores on one ground and times each one's tick in server-thread CPU; it fails
+over 8 ms a tick. Run it alone with `EXILE_GAMETEST_BATCHES=crowd ./gradlew :exile-command:runGameTestServer` and read
+the `CROWD` line.
+
+| 2026-12-17 | 50 folk, a tick | Worst tick of one person | A cook, a tick |
+|---|---|---|---|
+| Before | 5.94 ms | 33.8 ms | 482 us |
+| After, five runs | 0.72 to 3.32 ms | 2.5 to 8.9 ms | 38 to 154 us |
+
+In every run about two thirds of the folk were idle, so a town hard at work costs more than this.
+
+**What is read once for everyone:** a town's stations, every skill in one search (`TradeStations`, every 60 s); what its
+haulers look over (`HaulBoard`, every second, struck when one of them moves goods); its stock (`Hand.stock`, every 2 s);
+and each cell of a room, once a scan (`RoomScan`). New town work should ask these before it searches for itself.
+
 ## Chunk generation
 
 **7 Dec 2026, chunk generation pass (compiled: no; Ian: "improve and optimize chunk generation speed and loading").**

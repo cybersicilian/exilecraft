@@ -178,7 +178,7 @@ public final class RaiseGameTest {
      * (as {@code SettlementData.forget} is for, #2917), the gaps struck off, the units and hostiles removed, and so are
      * their stores: builders fetched from a finished test's barrels, off this test's ticking ground, and froze there.
      */
-    static void ownGround(GameTestHelper h, BlockPos a, BlockPos b) {
+    public static void ownGround(GameTestHelper h, BlockPos a, BlockPos b) {
         ServerLevel level = h.getLevel();
         BlockPos p = h.absolutePos(a), q = h.absolutePos(b);
         int x0 = Math.min(p.getX(), q.getX()) - OWN_GROUND, x1 = Math.max(p.getX(), q.getX()) + OWN_GROUND;
@@ -231,7 +231,7 @@ public final class RaiseGameTest {
      * Walls the ground between {@code a} and {@code b} in with barriers: it stands two blocks over the world round it, so
      * folk who strolled off its edge could not climb back, and froze where no chunk ticks.
      */
-    static void fence(GameTestHelper h, BlockPos a, BlockPos b) {
+    public static void fence(GameTestHelper h, BlockPos a, BlockPos b) {
         for (int x = a.getX() - 1; x <= b.getX() + 1; x++) {
             for (int z = a.getZ() - 1; z <= b.getZ() + 1; z++) {
                 if (x >= a.getX() && x <= b.getX() && z >= a.getZ() && z <= b.getZ()) continue;

@@ -55,6 +55,41 @@ public final class Workables {
         return false;
     }
 
+    /** Whether a block is a station by itself, with no block entity to ask. */
+    private static boolean registered(BlockState state) {
+        for (Entry e : REGISTERED) if (e.matches().test(state)) return true;
+        return false;
+    }
+
+    /**
+     * Every station within {@code radius} across and {@code height} up or down of {@code center}, in loaded chunks. Reads
+     * the chunks' block entities and only the sections whose palette names a station block, not every block of the box.
+     */
+    public static List<BlockPos> near(ServerLevel level, BlockPos center, int radius, int height) {
+        List<BlockPos> out = new java.util.ArrayList<>();
+        int x0 = center.getX() - radius, x1 = center.getX() + radius, z0 = center.getZ() - radius, z1 = center.getZ() + radius;
+        int y0 = Math.max(level.getMinBuildHeight(), center.getY() - height), y1 = Math.min(level.getMaxBuildHeight() - 1, center.getY() + height);
+        for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
+            net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+            if (chunk == null) continue;
+            chunk.getBlockEntities().forEach((p, be) -> {
+                if (be instanceof Workable.Station && p.getX() >= x0 && p.getX() <= x1 && p.getZ() >= z0 && p.getZ() <= z1
+                        && p.getY() >= y0 && p.getY() <= y1) out.add(p.immutable());
+            });
+            for (int sy = y0 >> 4; sy <= y1 >> 4; sy++) {
+                net.minecraft.world.level.chunk.LevelChunkSection section = chunk.getSection(level.getSectionIndexFromSectionY(sy));
+                if (section.hasOnlyAir() || !section.maybeHas(Workables::registered)) continue;
+                BlockPos lo = new BlockPos(Math.max(x0, cx << 4), Math.max(y0, sy << 4), Math.max(z0, cz << 4));
+                BlockPos hi = new BlockPos(Math.min(x1, (cx << 4) + 15), Math.min(y1, (sy << 4) + 15), Math.min(z1, (cz << 4) + 15));
+                for (BlockPos p : BlockPos.betweenClosed(lo, hi)) {
+                    if (registered(section.getBlockState(p.getX() & 15, p.getY() & 15, p.getZ() & 15))
+                            && !(chunk.getBlockEntity(p) instanceof Workable.Station)) out.add(p.immutable());
+                }
+            }
+        }
+        return out;
+    }
+
     /** A block entity station as a {@link Workable}; it re-reads the block entity at the spot on every call. */
     private static Workable of(Workable.Station station) {
         return new Workable() {

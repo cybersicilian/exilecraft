@@ -45,7 +45,17 @@ public final class RoadGameTest {
         return -1;
     }
 
-    @GameTest(template = "lane", timeoutTicks = 6000, skyAccess = true)
+    /** Each column's top block's height along the road's middle: paved bare, with "r" where a ramp stands on it, "-" unpaved. */
+    private static String profile(GameTestHelper h, Block surface) {
+        StringBuilder out = new StringBuilder(", road ");
+        for (int x = FROM; x <= TO; x++) {
+            int y = surfaceY(h, x, surface);
+            out.append(y < 0 ? "-" : y + (RampsCompat.isRamp(h.getBlockState(new BlockPos(x, y + 1, Z))) ? "r" : "")).append(' ');
+        }
+        return out.toString();
+    }
+
+    @GameTest(template = "lane", timeoutTicks = 6000, skyAccess = true, batch = "road")
     public static void aMasonPavesARoadOverARiseWithARamp(GameTestHelper h) {
         for (int x = 0; x < 24; x++) {
             for (int z = 0; z < 8; z++) {
@@ -56,6 +66,8 @@ public final class RoadGameTest {
                 }
             }
         }
+        // Off the lane a mason stands in the next test's town, or on its roof, and has no road there to pave.
+        com.cybersicilian.exile_command.role.growth.RaiseGameTest.fence(h, BlockPos.ZERO, new BlockPos(23, 0, 7));
         BlockPos c = h.absolutePos(CENTER), a = h.absolutePos(new BlockPos(FROM, 0, Z)), b = h.absolutePos(new BlockPos(TO, 0, Z));
         SettlementData.Town town = SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), c, "Paveton");
         town.districts.road(List.of(new int[] {a.getX(), a.getZ()}, new int[] {b.getX(), b.getZ()}), 3, (x, z) -> true, c.getX(), c.getZ());
@@ -72,6 +84,12 @@ public final class RoadGameTest {
         Roles.set(mason, RoleKind.DISTRICT);
         Block surface = CommonsDistricts.roadSurface().getBlock();
         h.succeedWhen(() -> {
+            if (h.getTick() % 200 == 0) {
+                net.minecraft.world.level.pathfinder.Path path = mason.getNavigation().createPath(h.absolutePos(BOX), 2);
+                com.mojang.logging.LogUtils.getLogger().info("road: tick {}{} on {} in {}, can walk to the box {}", h.getTick(),
+                        RoleGameTest.doing(h, mason), h.getLevel().getBlockState(mason.blockPosition().below()), h.getLevel().getBlockState(mason.blockPosition()),
+                        (path == null ? "no path" : path.canReach() + ", ends at " + h.relativePos(path.getEndNode().asBlockPos())) + profile(h, surface));
+            }
             int ramps = 0;
             for (int x = FROM; x <= TO; x++) {
                 int y = surfaceY(h, x, surface);

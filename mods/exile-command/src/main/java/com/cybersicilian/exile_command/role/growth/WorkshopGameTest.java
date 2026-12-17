@@ -223,7 +223,14 @@ public final class WorkshopGameTest {
 
         Fittings.Fit fit = shop.plan().fits().get(0);
         TownspersonEntity[] worker = {null};
+        int[] held = {-1};
         h.succeedWhen(() -> {
+            int now = com.cybersicilian.exile_command.compat.CoreStores.count(level, town.center, 48, goods);
+            if (now != held[0]) {   // where the trade's goods went, should they go missing
+                com.mojang.logging.LogUtils.getLogger().info("{}: {} {} in stores, was {}; in crates {}; hauler{}", trade, now, goods, held[0],
+                        CoreWork.crates(level, town.center, 64), RoleGameTest.doing(h, hauler));
+                held[0] = now;
+            }
             if (t.works.containsKey(site.id) || !site.complete) h.fail("the workshop is still going up" + RaiseGameTest.progress(h, t, site, builders));
             BlockPos station = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.station());
             BlockPos in = StageSteps.place(site.origin, site.rotation, shop.stage().size(), fit.in());
@@ -243,11 +250,21 @@ public final class WorkshopGameTest {
                 worker[0] = h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 6));
                 worker[0].setOutfit(trade);
             }
+            if (SMITH.equals(trade) && !net.neoforged.fml.ModList.get().isLoaded("createaddition")) {
+                // The vise draws what the rolling mill's recipes do (MetalStock); without them it takes no iron, so the
+                // most there is to see is the iron in its crate.
+                h.assertTrue(CoreWork.crates(level, town.center, 64).stream().anyMatch(c -> c.pos().equals(in) && c.holds()),
+                        "the hauler should bring the smith's iron to the vise's in crate" + RoleGameTest.doing(h, hauler));
+                return;
+            }
             if (!TradeStations.workedToday(level, town.center, trade)) {
                 h.fail("the " + trade + " should do real work at the station" + RoleGameTest.doing(h, worker[0]) + ", hauler"
                         + RoleGameTest.doing(h, hauler) + ", goods in stores "
                         + com.cybersicilian.exile_command.compat.CoreStores.count(level, town.center, 48, goods) + ", the station short of "
-                        + CoreWork.wants(level, in).stream().map(w -> w.count() + " " + w.ghost()).toList());
+                        + CoreWork.wants(level, in).stream().map(w -> w.count() + " " + w.ghost()).toList()
+                        + ", lying about " + level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                                new net.minecraft.world.phys.AABB(town.center).inflate(64)).stream()
+                                .map(e -> e.getItem() + " at " + h.relativePos(e.blockPosition()).toShortString()).limit(12).toList());
             }
             if (!TradeStations.holder(level, station).filter(worker[0].getUUID()::equals).isPresent()) {
                 h.fail("the " + trade + " should hold the workshop's station");

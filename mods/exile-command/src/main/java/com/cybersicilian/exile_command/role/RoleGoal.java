@@ -50,6 +50,7 @@ public final class RoleGoal extends Goal {
         this.mob = mob;
         this.shelter = new Shelter(mob);
         this.nearHome = new NearHome(mob);
+        this.look = 1 + Math.floorMod(mob.getId(), LOOK_EVERY);   // a town loaded at once does not all look on one tick
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 

@@ -105,25 +105,24 @@ public final class Hauler extends Work {
         BlockPos drop = dropOff();
         long now = level.getGameTime();
         SELF_FED.values().removeIf(t -> t <= now);
-        for (CoreTurrets.Feed f : CoreTurrets.feeds(level, mob.blockPosition(), CRATES)) {
+        HaulBoard board = HaulBoard.of(level, drop);
+        for (CoreTurrets.Feed f : board.feeds(mob.blockPosition(), CRATES)) {
             if (CLAIMED_CRATES.contains(f.crate()) || SELF_FED.containsKey(f.crate()) || !inTown(level, f.crate())) continue;
-            if (CoreStores.locate(level, drop, STORES, f.wants()).isEmpty()) continue;
+            if (!board.rounds(f)) continue;
             feedTurret = f.turret();
             return claim(Trip.FEED, f.crate(), List.of(new CoreWork.Want(f.wants(), ItemStack.EMPTY, f.missing())));
         }
         CoreWork.Crate stock = null, wantAt = null;
         List<CoreWork.Want> wants = new ArrayList<>();
-        for (CoreWork.Crate c : CoreWork.crates(level, mob.blockPosition(), CRATES)) {
+        for (CoreWork.Crate c : board.crates(mob.blockPosition(), CRATES)) {
             if (CLAIMED_CRATES.contains(c.pos()) || !inTown(level, c.pos())) continue;
             if (c.out() && c.holds()) return claim(Trip.EMPTY, c.pos(), List.of());
             if (c.out()) continue;
             if (wantAt == null) {   // what the station's next step is short of comes before its lid sample (#2809)
-                for (CoreWork.Want w : CoreWork.wants(level, c.pos())) {   // all of them in one trip (#2824)
-                    if (CoreStores.locate(level, drop, STORES, w.takes()).isPresent()) wants.add(w);
-                }
+                wants.addAll(board.wants(c.pos()));   // all of them in one trip (#2824)
                 if (!wants.isEmpty()) wantAt = c;
             }
-            if (stock == null && c.missing() > 0 && CoreStores.count(level, drop, STORES, c.sample().getItem()) > 0) stock = c;
+            if (stock == null && c.missing() > 0 && board.holds(c.sample())) stock = c;
         }
         if (wantAt != null) {
             CoreWork.showWants(level, wantAt.pos(), mob, wants);   // the whole load's ghosts over the station (#2813, #2827)
@@ -224,6 +223,7 @@ public final class Hauler extends Work {
                 if (!got.isEmpty()) carried.add(got);
             }
         }
+        HaulBoard.strike(level, dropOff());
         if (carried.isEmpty()) return false;
         hold(carried.get(0).copyWithCount(1));
         return true;
@@ -242,7 +242,7 @@ public final class Hauler extends Work {
             if (!walk(crate, 2.0)) return true;
             for (ItemStack stack : carried) {
                 ItemStack rest = CoreWork.fill(level, crate, stack);
-                if (!rest.isEmpty()) setDown(rest);
+                if (!rest.isEmpty()) mob.spawnAtLocation(rest);   // the crate is full or gone: it is hauled home again
             }
         } else if (trip == Trip.FEED && crate != null) {
             if (!walk(crate, 2.0)) return true;
@@ -265,6 +265,7 @@ public final class Hauler extends Work {
             }
         }
         carried.clear();
+        HaulBoard.strike(level, dropOff());
         hold(ItemStack.EMPTY);
         release();
         return false;
@@ -286,6 +287,7 @@ public final class Hauler extends Work {
         return mob.blockPosition();
     }
 
+    /** Sets down what no store would take, marked so no hauler picks it up again. */
     private void setDown(ItemStack stack) {
         ItemEntity e = mob.spawnAtLocation(stack);
         if (e != null) e.getPersistentData().putBoolean(UNSTORED, true);
@@ -304,7 +306,8 @@ public final class Hauler extends Work {
     public void stop() {
         super.stop();
         release();
-        carried.forEach(this::setDown);
+        // Called off on the way (an alarm, a walk given up): the stores may well take it, so it lies unmarked to be fetched.
+        carried.forEach(mob::spawnAtLocation);
         carried.clear();
     }
 

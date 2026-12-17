@@ -175,8 +175,11 @@ public final class SettlementFounding {
      * bed its buildings hold, up to its size's cap, starting at that bed. It has no Exile blueprints, so its buildings
      * are not recorded as sites; growth goes on around them.
      */
-    /** The most citizens a Wayworks town is founded with, however many beds it has. */
-    private static final int MOST_WAYWORKS_SETTLERS = 24;
+    /**
+     * The most citizens a Wayworks town is founded with, however many beds it has: what a town is held to run smoothly
+     * with (Ian, 2026-12-17; {@code CrowdGameTest}).
+     */
+    private static final int MOST_WAYWORKS_SETTLERS = 50;
 
     static void wayworks(ServerLevel level, WayworksTownPiece piece) {
         BlockPos hall = piece.middle();

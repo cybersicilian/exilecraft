@@ -139,6 +139,8 @@ public abstract class Work {
     /** Puts the unit on a free spot beside {@code to} if no player is near either end; true if it hopped. */
     private boolean hop(BlockPos to) {
         net.minecraft.world.level.Level level = mob.level();
+        // Where nothing ticks they would stand frozen until a player came.
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server) || !server.isPositionEntityTicking(to)) return false;
         if (level.getNearestPlayer(mob, 32) != null) return false;
         if (level.getNearestPlayer(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 32, false) != null) return false;
         for (BlockPos p : BlockPos.betweenClosed(to.offset(-1, -1, -1), to.offset(1, 1, 1))) {

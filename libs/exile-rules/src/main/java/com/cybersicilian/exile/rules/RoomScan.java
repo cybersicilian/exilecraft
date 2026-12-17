@@ -63,7 +63,8 @@ public final class RoomScan {
      * opening into the room, listed with its doors, and the fill goes no further. The bound is the sky for "which room
      * am I in" (an arch, a doorway with no door, an empty window), where a room needn't be sealed to be one.
      */
-    public static Room scan(BlockGrid grid, Pos start, int maxVolume, Predicate<Pos> within) {
+    public static Room scan(BlockGrid level, Pos start, int maxVolume, Predicate<Pos> within) {
+        BlockGrid grid = new Once(level);
         Set<Pos> seen = new HashSet<>();
         Set<Pos> doors = new HashSet<>();
         Set<Pos> windows = new HashSet<>();
@@ -124,6 +125,24 @@ public final class RoomScan {
                 && !seen.contains(f.pos().offset(0, 1, 0)));
         return new Room(true, seen, new ArrayList<>(doors), new ArrayList<>(windows), lights.size(), furniture,
                 floorArea(seen), scoredWalls.size(), unworked);
+    }
+
+    /** A grid that asks the level what each cell is once a scan: the fill and its floor checks ask many times over. */
+    private static final class Once implements BlockGrid {
+        private final BlockGrid level;
+        private final Map<Pos, Kind> kinds = new HashMap<>();
+
+        Once(BlockGrid level) { this.level = level; }
+
+        @Override public Kind kind(int x, int y, int z) {
+            return kinds.computeIfAbsent(new Pos(x, y, z), p -> level.kind(x, y, z));
+        }
+
+        @Override public Step step(int x, int y, int z) { return level.step(x, y, z); }
+
+        @Override public boolean unworked(int x, int y, int z) { return level.unworked(x, y, z); }
+
+        @Override public FurnitureSpec furniture(int x, int y, int z) { return level.furniture(x, y, z); }
     }
 
     /**

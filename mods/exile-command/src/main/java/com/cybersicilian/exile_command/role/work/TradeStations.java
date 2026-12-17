@@ -20,23 +20,27 @@ import net.minecraft.world.level.Level;
  * station in their town trains (a smith at a forge, a cook at a pot) works it in the work phase as a station hand would,
  * unhired and unpaid (it is their own trade), and while one did real work there today the trade makes no abstract
  * daily figure ({@link RealWork}). A town with no such station keeps the figure (never leave a hole). Stations are found
- * by a scan around the town's centre, and by the work spots of the buildings it raised (#2519), cached per town and
- * skill; each is held by one tradesperson at a time.
+ * by a scan around the town's centre, and by the work spots of the buildings it raised (#2519), cached per town
+ * for every skill at once; each is held by one tradesperson at a time.
  */
 public final class TradeStations {
     /** How far from the town's centre stations are looked for, across and up or down. */
-    static final int RADIUS = 24, HEIGHT = 8;
+    static final int RADIUS = 48, HEIGHT = 16;
     /** Ticks a scan is kept; a claim lapses when its holder hasn't worked it for this long. */
     static final int KEEP = 1200, HOLD = 400;
+    /** Ticks before a town is searched again for a trade it had no station for: one may have just been raised. */
+    static final int KEEP_NONE = 100;
     /** A trade counts as worked in the world for a day after its last real stroke. */
     static final long DAY = 24000;
 
     private record Town(ResourceKey<Level> dimension, BlockPos center) {}
-    private record Scan(long tick, List<BlockPos> stations) {}
+    private record Scan(long tick, Map<String, List<BlockPos>> stations) {}
     private record Claim(UUID holder, long tick) {}
 
-    private static final Map<Town, Map<String, Scan>> SCANS = new HashMap<>();
+    private static final Map<Town, Scan> SCANS = new HashMap<>();
     private static final Map<BlockPos, Claim> CLAIMS = new HashMap<>();
+    /** Stations that could do nothing when a tradesperson tried them, and when that was: passed over for {@link #KEEP}. */
+    private static final Map<BlockPos, Long> REFUSED = new HashMap<>();
     private static final Map<Town, Map<String, Long>> WORKED = new HashMap<>();
 
     private TradeStations() {}
@@ -45,17 +49,30 @@ public final class TradeStations {
     static Optional<BlockPos> claim(ServerLevel level, PathfinderMob mob, String skill, BlockPos center) {
         long now = level.getGameTime();
         Town town = new Town(level.dimension(), center.immutable());
-        Scan scan = SCANS.computeIfAbsent(town, t -> new HashMap<>()).get(skill);
-        if (scan == null || now - scan.tick() > KEEP || now < scan.tick()) {
-            scan = new Scan(now, scan(level, center, skill));
-            SCANS.get(town).put(skill, scan);
+        Scan scan = SCANS.get(town);
+        if (scan == null || now < scan.tick() || now - scan.tick() > (scan.stations().containsKey(skill) ? KEEP : KEEP_NONE)) {
+            scan = new Scan(now, scan(level, center));
+            SCANS.put(town, scan);
         }
         UUID me = mob.getUUID();
-        Optional<BlockPos> pick = scan.stations().stream()
-                .filter(p -> free(p, me, now))
+        Optional<BlockPos> pick = scan.stations().getOrDefault(skill, List.of()).stream()
+                .filter(p -> free(p, me, now) && !refused(p, now))
                 .min(Comparator.comparingDouble(p -> mob.distanceToSqr(p.getX() + 0.5, p.getY(), p.getZ() + 0.5)));
         pick.ifPresent(p -> CLAIMS.put(p, new Claim(me, now)));
         return pick;
+    }
+
+    private static boolean refused(BlockPos p, long now) {
+        Long at = REFUSED.get(p);
+        return at != null && now >= at && now - at < KEEP;
+    }
+
+    /** {@code mob} found that the station at {@code at} can't work as it stands: it is let go, and the next one tried. */
+    static void refuse(ServerLevel level, BlockPos at, PathfinderMob mob) {
+        long now = level.getGameTime();
+        REFUSED.values().removeIf(t -> now < t || now - t >= KEEP);
+        REFUSED.put(at.immutable(), now);
+        release(at, mob);
     }
 
     private static boolean free(BlockPos p, UUID me, long now) {
@@ -63,33 +80,28 @@ public final class TradeStations {
         return c == null || c.holder().equals(me) || now - c.tick() > HOLD || now < c.tick();
     }
 
-    private static List<BlockPos> scan(ServerLevel level, BlockPos center, String skill) {
-        List<BlockPos> out = new ArrayList<>();
-        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int x = -RADIUS; x <= RADIUS; x++) {
-            for (int z = -RADIUS; z <= RADIUS; z++) {
-                m.set(center.getX() + x, center.getY(), center.getZ() + z);
-                if (!level.hasChunkAt(m)) continue;
-                for (int y = -HEIGHT; y <= HEIGHT; y++) {
-                    m.setY(center.getY() + y);
-                    if (!CoreWork.isStation(level, m)) continue;
-                    BlockPos p = m.immutable();
-                    if (!CoreWork.stationSkill(level, p).filter(skill::equals).isPresent()) continue;
-                    if (CommonsRoles.townCenter(level, p).filter(center::equals).isPresent()) out.add(p);
-                }
-            }
+    /** Every station of the town at {@code center} by the skill it trains. */
+    private static Map<String, List<BlockPos>> scan(ServerLevel level, BlockPos center) {
+        Map<String, List<BlockPos>> out = new HashMap<>();
+        for (BlockPos p : CoreWork.stations(level, center, RADIUS, HEIGHT)) {
+            if (CommonsRoles.townCenter(level, p).filter(center::equals).isPresent()) add(level, out, p);
         }
         // Stations by the work spots of buildings the town raised from blueprints (#2519), however far out they stand.
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
             for (BlockPos w : com.cybersicilian.exile_command.compat.CommonsTowns.workSpots(level, center)) {
                 for (BlockPos p : BlockPos.betweenClosed(w.offset(-1, -1, -1), w.offset(1, 1, 1))) {
-                    if (!level.hasChunkAt(p) || !CoreWork.isStation(level, p)) continue;
-                    BlockPos q = p.immutable();
-                    if (!out.contains(q) && CoreWork.stationSkill(level, q).filter(skill::equals).isPresent()) out.add(q);
+                    if (level.hasChunkAt(p) && CoreWork.isStation(level, p)) add(level, out, p.immutable());
                 }
             }
         }
-        return List.copyOf(out);
+        return out;
+    }
+
+    private static void add(ServerLevel level, Map<String, List<BlockPos>> out, BlockPos p) {
+        CoreWork.stationSkill(level, p).ifPresent(skill -> {
+            List<BlockPos> at = out.computeIfAbsent(skill, k -> new ArrayList<>());
+            if (!at.contains(p)) at.add(p);
+        });
     }
 
     /** {@code mob} did real work at {@code station} for {@code trade}: it keeps the claim, and the trade counts as worked. */

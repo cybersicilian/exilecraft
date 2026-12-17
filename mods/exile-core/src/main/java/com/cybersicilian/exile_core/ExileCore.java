@@ -390,6 +390,7 @@ public final class ExileCore {
             e.addListener(com.cybersicilian.exile_core.heat.BlockHeat.INSTANCE);   // block ignite and melt points (#3227)
         });
         game.addListener((net.neoforged.neoforge.event.TagsUpdatedEvent e) -> com.cybersicilian.exile_core.heat.BlockHeat.tagsChanged());
+        game.addListener((net.neoforged.neoforge.event.TagsUpdatedEvent e) -> FurnitureTable.INSTANCE.tagsChanged());
         game.addListener((RegisterCommandsEvent e) -> {
             ExileCommand.register(e.getDispatcher());
             SkillCommands.register(e.getDispatcher());

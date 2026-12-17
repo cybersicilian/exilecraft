@@ -159,8 +159,26 @@ public final class Hand extends Work {
         AtomicReference<Map<ResourceLocation, Long>> stock = new AtomicReference<>();   // counted once, if a goal has a limit
         return new GoalPick.Situation(CommonsRoles.tickOfDay(level, mob), now, notBefore, key -> count(stock.updateAndGet(
                 m -> m != null ? m : CommonsRoles.townCenter(level, mob.blockPosition())
-                        .map(c -> CoreStores.contents(level, c, STOCK_RADIUS)).orElse(Map.of())), key),
+                        .map(c -> stock(level, c, town)).orElse(Map.of())), key),
                 id -> GoalClaims.inTown(mob.getUUID(), id, town, now), ThreadLocalRandom.current());
+    }
+
+    private record Stock(long tick, Map<ResourceLocation, Long> held) {
+    }
+
+    /** Ticks a town's stock is read for all its hands at once. */
+    private static final int STOCK_KEEP = 40;
+    private static final Map<String, Stock> STOCKS = new HashMap<>();
+
+    /** What the stores round a town's centre hold, counted once for all its hands. */
+    private static Map<ResourceLocation, Long> stock(ServerLevel level, net.minecraft.core.BlockPos center, String town) {
+        long now = level.getGameTime();
+        Stock s = STOCKS.get(town);
+        if (s != null && now >= s.tick() && now - s.tick() < STOCK_KEEP) return s.held();
+        STOCKS.values().removeIf(o -> now - o.tick() >= STOCK_KEEP || now < o.tick());
+        s = new Stock(now, CoreStores.contents(level, center, STOCK_RADIUS));
+        STOCKS.put(town, s);
+        return s.held();
     }
 
     /** How many of an item id or {@code #tag} a store listing holds. */

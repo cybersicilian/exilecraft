@@ -35,6 +35,8 @@ public final class Districts {
         int width;
         /** A road's drawn points, {x, z} pairs flattened in order (D4, #2446); empty for other kinds. */
         int[] line = new int[0];
+        /** A road's surface heights, one a column of its line, planned once ({@link #plan}); empty until then. */
+        int[] plan = new int[0];
         /** The kind's setting, as its row's peg sets it (#2466): a woodlot's sapling, a field's seed, a pit's depth; "" for the default. */
         String peg = "";
 
@@ -59,6 +61,15 @@ public final class Districts {
 
         /** The drawn points flattened, for the save. */
         public int[] packedLine() { return line.clone(); }
+
+        /** The heights a road is laid at, or empty before its first planning. */
+        public int[] plan() { return plan.clone(); }
+
+        /**
+         * Keeps the heights a road is laid at. They are worked out once, from the ground as it was before the road:
+         * half a road is ground too, and planning again from it creeps the climbs along until the hill is gone.
+         */
+        public void plan(int[] heights) { plan = heights.clone(); }
     }
 
     private final List<District> list = new ArrayList<>();
