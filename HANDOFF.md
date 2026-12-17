@@ -69,6 +69,8 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Flags 12/17** ([#3579](https://github.com/cybersicilian/exilecraft/issues/3579)): Supplementaries' flags flap in the pack's wind (Core `compat/supplementaries/client/FlagCloth`, exile-rules `weather/Flutter`), two or three stacked join into one large flag, and Wayworks towers and keeps fly them (Wayworks `heraldry.py`; the 96 compiled templates patched to match). Type-checked with javac, `FlutterTest` passes; not seen in a client.
 
+**Notice boards 12/17** ([#3580](https://github.com/cybersicilian/exilecraft/issues/3580)): the board is 3 by 3 (one block without room; old ones grow), with wanted posters, needs, notes and town news drawn on the cork; towns no longer ask for dirt paths or patterned blocks; eleven new errand forms. Compiled, unit tests pass; not seen in a client. docs/town-growth.md.
+
 **Performance pass 12/17** ([#3573](https://github.com/cybersicilian/exilecraft/issues/3573)): eight server and landmark costs cut from a JFR of a live game; table in docs/performance.md § Results. Type-checked with javac and `SiteSearchTest` passes; no Gradle build, boot or after-run.
 
 **Towns, guns, places 12/17** ([#3576](https://github.com/cybersicilian/exilecraft/issues/3576)): every trader gets a shop that grows with their trade (`world/ShopFronts`); walled structures are named places (`WalledPlaces`); crewed guns fire ([#1913](https://github.com/cybersicilian/exilecraft/issues/1913)); a refused history says so in chat. Not built or seen in play.
@@ -95,6 +97,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 ## Triage
 
+- Agents (one client): [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) (S) · look at the new notice board, its posters and asks; done when the issue's checklist holds.
 - Agents (Ian's build, one client): [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) (S) · boot the performance pass; done when its mixins apply and a JFR shows the costs down.
 - Agents (Ian's build, one client): [#3569](https://github.com/cybersicilian/exilecraft/issues/3569) (S) · compile `:exile-frontier` and look at eight bosses' new hands and feet in trials; done when each has been seen in a fight.
 - Agents (Ian's build): [#3559](https://github.com/cybersicilian/exilecraft/issues/3559) (S) · play-check live towers and local rain; done when a new world saves a live tower and a cistern fills.

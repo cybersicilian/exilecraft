@@ -38,7 +38,8 @@ lands on them:
 - **A stockpile yard**: 4 by 4 ground, 2 high, 8 to 28 blocks from the hall on flat, dry ground, roped by the town's
   folk with stick posts and rope like a player's (Core `Ropes.ropeYard`; the ropes cost nothing, so cutting them gives
   nothing back). An ordinary stockpile: anyone sees it fill and anyone can take from it.
-- **A notice board** (`exile_legends:notice_board`) 3 to 7 blocks from the hall, when Legends is installed.
+- **A notice board** (`exile_legends:notice_board`) 3 to 9 blocks from the hall, when Legends is installed: three wide
+  and three high on a clear 3 by 3 spot, or one block where there is no such spot.
 
 A fixture a player takes away is not put back.
 
@@ -58,8 +59,9 @@ yet a crime: #3338.
 ## Building asks on the notice board (`BuildAsks`, Commons; read by Legends' `NoticeBoard`)
 
 What the town's works under way and its next project lack from its stores (`TownGrowth.wanted`, installed by
-`CommonsTowns.installBuildAsks`) is pinned on the board, up to six cards, most wanted first ("Ashford's builders want
-40 Spruce Planks"). Picking a card hands over what you carry of it: into the stores, up to what is wanted and what
+`CommonsTowns.installBuildAsks`) is pinned on the board, up to four slips of different goods, at most 64 of each at a time.
+Blocks builders won't place (dirt paths, farmland, leaves) cost nothing and are never asked for, and patterned blocks
+are asked for as the plain block (`PlainGoods`). Using a slip hands over what you carry of it: into the stores, up to what is wanted and what
 fits, paid at the market's price out of the town's treasury (never more than it holds).
 
 ## More variety
@@ -176,5 +178,5 @@ Ian, of a Norman town: "This house is ugly", "The notice board doesn't look like
 
 - **Half-timber walls.** The converted plans' timber frames (Hearth & Timber's `timber_frame` and kin, 71 structure files) are see-through cages in that mod, so a house's far wall showed through its near one as stacked bare planks. Exile Compat ships the frame textures filled with Hearth & Timber's white plaster (`tools/textures/filled_timber.py`), the daub-and-timber wall the plans meant.
 - **No torches in the eaves.** `tools/command/eave_torches.py` takes off every wall torch outside a house, three or more blocks up, beside or under a roof's stair or slab (460 torches in 107 stages). Towers, wells, forts and gates keep their lights. Re-running `tools/millenaire/convert.py` brings them back: run `eave_torches.py` after it (`--check` fails while any are left).
-- **The Notice Board** is a cork board of pinned notes (parchment, copper and brass pins, the reeve's red seal) in an oak frame between two spruce posts under a little cap. It faces the way it was placed; a town stands its board facing its hall (`TownFixtures.facingHall`). Textures: `designs_town.py` (`notice_board_face`, `notice_board_back`).
+- **The Notice Board** is a cork board three wide and three high between two spruce posts under a little roof (`NoticeBoardBlock`, nine `BoardPart` cells, the foot keeps the block entity). Set down without room it is one block, and grows on a random tick once it has room, as boards of older worlds do. The town's sheets are drawn on the cork (`NoticeBoardRenderer`, places from `BoardLayout`): wanted posters with a portrait or a face, need posters, and slips for townsfolk's notes, the builders and the town's news (`TownNotices`). Point at one to read it, use it to take it on, use it again with the goods to hand them in; the wheel turns pages. Each player sees their own marks. Papers and cork: `tools/gui/notice_sheets.py`; the item keeps its pinned face from `designs_town.py`.
 - **Off the water.** A footprint must be dry on every column and on a ring `TownPlan.SHORE` (2) blocks out from it: generation (`TownPlan.dry`, every other column over the footprint, since each sample is a noise read) and growth and fixtures (`Sites.level`, `TownFixtures.flat`, every column). Three by three samples had let a house straddle a river whose banks they landed on. Caverns skip the ring (`Ground.shore()` 0), since their walls read as wet.
