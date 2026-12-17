@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](docs/handoff/current-state-2026-12-13-merge.md), [Dec 14](docs/handoff/current-state-2026-12-14.md) [Dec 15, closed work](docs/handoff/current-state-2026-12-15.md) and [Dec 15, implants, SCP, town growth, far terrain, vehicles, Wayworks survey, perks](docs/handoff/current-state-2026-12-15-more.md) first.
 
+**Townsfolk relations 12/17** ([#3581](https://github.com/cybersicilian/exilecraft/issues/3581)): ties remember why they began, and feuds, debts, blame and vows open from what happens (exile-legends `tale/`); the player can make peace or pay a debt. Type-checked, rule tests pass; not built with Gradle or played. docs/townsfolk-relations.md.
+
 **Flags 12/17** ([#3579](https://github.com/cybersicilian/exilecraft/issues/3579)): Supplementaries' flags flap in the pack's wind (Core `compat/supplementaries/client/FlagCloth`, exile-rules `weather/Flutter`), two or three stacked join into one large flag, and Wayworks towers and keeps fly them (Wayworks `heraldry.py`; the 96 compiled templates patched to match). Type-checked with javac, `FlutterTest` passes; not seen in a client.
 
 **Notice boards 12/17** ([#3580](https://github.com/cybersicilian/exilecraft/issues/3580)): the board is 3 by 3 (one block without room; old ones grow), with wanted posters, needs, notes and town news drawn on the cork; towns no longer ask for dirt paths or patterned blocks; eleven new errand forms. Compiled, unit tests pass; not seen in a client. docs/town-growth.md.
@@ -149,6 +151,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- Townsfolk relations: [#3581](https://github.com/cybersicilian/exilecraft/issues/3581) playtest and tune; [#3582](https://github.com/cybersicilian/exilecraft/issues/3582) townsfolk act on their ties; [#3583](https://github.com/cybersicilian/exilecraft/issues/3583) errands from a person's own story.
 - [#3389](https://github.com/cybersicilian/exilecraft/issues/3389) · implants: build and run `ImplantGameTest`; [#3533](https://github.com/cybersicilian/exilecraft/issues/3533) · the power leech on a real FE machine in the pack.
 - [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) · Performance pass of 2026-12-17: boot it, check the new Exile Compat mixins apply, and compare a JFR at the same place and distance. Includes the Wayworks sky culling (exile-wilderness `SkyCull`, docs/performance.md § Chunk generation).
 - Early-game Phase 3, Ian's Q1-Q7 cards of 2026-12-16 (landed: boss health, elite tier by place, floor refusal, Monument, Mossback armour, chest money, inlay, price by ring, yardstick gates). Left: [#3565](https://github.com/cybersicilian/exilecraft/issues/3565) the bow, spell and construct levers for the Q3 gates; [#3566](https://github.com/cybersicilian/exilecraft/issues/3566) the hive floor's Act 7 tier; [#3567](https://github.com/cybersicilian/exilecraft/issues/3567) where the Gearwork Heart goes; [#3568](https://github.com/cybersicilian/exilecraft/issues/3568) guides sell the Mossback shrine.
@@ -257,6 +260,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-17 15:05 MST** · local-agent-mode-eng-journal · `h-febeb6` — Townsfolk relations make stories: ties remember why they began, and feuds, debts, blame and vows (exile-legends `tale/`) open from quarrels, fights, lost loves, bad debts and deaths. **Next:** Build, boot and playtest (#3581); townsfolk act on their ties (#3582, agree with whoever holds exile-commons); errands from a person's own story (#3583). **Issues:** opened #3581, #3582, #3583.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-17 12:33 MST** · local-agent-mode-eng-journal · `h-c1fad3` — Wayworks towers, keeps, camps and dungeons are lived in: a hand-written network marks who holds each and where they stand, and SiteDwellers picks the creature by ring. **Next:** After a build and boot: check that no structure block is left standing in a tower, keep, camp or dungeon, that dwellers spawn, and that eight to a keep is fair (#3562).
 <!-- /composite:deltas -->
