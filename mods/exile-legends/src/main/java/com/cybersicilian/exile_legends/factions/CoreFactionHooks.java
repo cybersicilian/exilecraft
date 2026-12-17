@@ -319,15 +319,19 @@ public final class CoreFactionHooks {
     }
 
     /**
-     * Whether {@code pos} stands in the Hollow Spire's sigil hall: inside {@link #HOLLOW_SPIRE} beside its chiseled
-     * blackstone sigil when the citadel structure is registered, else beside a chiseled blackstone sigil framed in
-     * polished blackstone bricks (for flat GameTest worlds without Exile Wilderness).
+     * Whether {@code pos} stands in the Hollow Spire's sigil hall: beside its sigil ({@link #besideSigil}), and inside
+     * {@link #HOLLOW_SPIRE} where the citadel structure is registered (it is not in a world without Exile Wilderness).
      */
     static boolean atHollowSpire(ServerLevel level, BlockPos pos) {
         boolean hasCapital = level.registryAccess().registryOrThrow(Registries.STRUCTURE).containsKey(HOLLOW_SPIRE);
         if (hasCapital && !level.structureManager().getStructureWithPieceAt(pos, h -> h.is(HOLLOW_SPIRE)).isValid()) {
             return false;
         }
+        return besideSigil(level, pos);
+    }
+
+    /** Whether a chiseled blackstone sigil framed in polished blackstone bricks is within reach of {@code pos}. */
+    static boolean besideSigil(ServerLevel level, BlockPos pos) {
         boolean sigil = false, bricks = false;
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-SIGIL_REACH, -4, -SIGIL_REACH),
                 pos.offset(SIGIL_REACH, 8, SIGIL_REACH))) {

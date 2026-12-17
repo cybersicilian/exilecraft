@@ -230,8 +230,17 @@ public final class CoreFactionGameTest {
         }
         h.setBlock(new BlockPos(5, 1, 1), Blocks.POLISHED_BLACKSTONE_BRICKS);
         h.setBlock(new BlockPos(5, 2, 0), Blocks.CHISELED_POLISHED_BLACKSTONE);
+        // The hall built here stands for the Spire's; with Exile Wilderness in the game only the real citadel will do.
+        boolean citadel = h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+                .containsKey(CoreFactionHooks.HOLLOW_SPIRE);
+        if (!CoreFactionHooks.besideSigil(h.getLevel(), evoker.blockPosition())) {
+            h.fail("a chiseled blackstone sigil framed in polished blackstone bricks should read as the sigil hall's"); return;
+        }
+        if (citadel && CoreFactionHooks.way(h.getLevel(), bargainer, people, hollowed, evoker, totem, true).isPresent()) {
+            h.fail("a copy of the sigil hall outside the Hollow Spire should not take the bargain"); return;
+        }
         Optional<CoreFaction.Oath> bargainWay = CoreFactionHooks.way(
-                h.getLevel(), bargainer, people, hollowed, evoker, totem, true);
+                h.getLevel(), bargainer, people, hollowed, evoker, totem, !citadel);
         if (!Optional.of(CoreFaction.Oath.BARGAIN).equals(bargainWay)
                 || !CoreFactionHooks.swear(bargainer, hollowed, bargainWay.get())) {
             h.fail("bargain at the Hollow Spire sigil hall should swear BARGAIN oath"); return;
