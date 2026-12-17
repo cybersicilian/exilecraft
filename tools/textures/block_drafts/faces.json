@@ -2236,5 +2236,70 @@
     }
    }
   ]
+ },
+ "period_glass": {
+  "grid": [
+   2,
+   2
+  ],
+  "cells": [
+   {
+    "exile_wilderness:block/crude_glass": {
+     "ramps": [
+      [
+       "4a6140",
+       "5b744d",
+       "6c875c",
+       "7d996b",
+       "8fab7a",
+       "a5bf8d"
+      ]
+     ],
+     "alpha": 165
+    }
+   },
+   {
+    "exile_wilderness:block/crude_glass_pane_top": {
+     "ramps": [
+      [
+       "2a3d24",
+       "3b4f31",
+       "50683f",
+       "667d52",
+       "829f63",
+       "a3bd84",
+       "d6e6bd"
+      ]
+     ]
+    }
+   },
+   {
+    "exile_wilderness:block/crystal_glass": {
+     "ramps": [
+      [
+       "9cc9f5",
+       "b4d6f9",
+       "c9e2fb",
+       "deeefd",
+       "ffffff"
+      ]
+     ],
+     "cut": true
+    }
+   },
+   {
+    "exile_wilderness:block/crystal_glass_pane_top": {
+     "ramps": [
+      [
+       "9cc9f5",
+       "b4d6f9",
+       "c9e2fb",
+       "deeefd",
+       "ffffff"
+      ]
+     ]
+    }
+   }
+  ]
  }
 }

@@ -1,0 +1,42 @@
+{
+  "_comment": "Crystal glass (Ian, 2026-12-17): the glass batch with quartz in place of sand, so no iron tints it.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    [
+      {
+        "item": "chemlib:potassium_carbonate_dust"
+      },
+      {
+        "item": "chemlib:sodium_carbonate_dust"
+      }
+    ],
+    {
+      "item": "chemlib:calcium_oxide_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_wilderness:crystal_glass",
+      "count": 4
+    }
+  ]
+}

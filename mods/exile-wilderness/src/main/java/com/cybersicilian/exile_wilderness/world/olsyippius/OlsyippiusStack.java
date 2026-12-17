@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.olsyippius;
 
 import static com.cybersicilian.exile_wilderness.world.olsyippius.OlsyippiusPlan.*;
 
+import com.cybersicilian.exile_wilderness.block.PeriodGlass;
 import com.cybersicilian.exile_wilderness.world.keep.KeepCanvas;
 import com.cybersicilian.exile_wilderness.world.wonder.WonderBlocks;
 import net.minecraft.core.BlockPos;
@@ -121,7 +122,7 @@ final class OlsyippiusStack {
                 boolean window = (z == CZ0 || z == CZ1) && x == (CX0 + CX1) / 2;
                 for (int y = QUAY; y < QUAY + 4; y++) {
                     BlockState s = !wall || door && y < QUAY + 2 ? KeepCanvas.AIR
-                            : window && y == QUAY + 1 ? Blocks.GLASS.defaultBlockState() : PAVING;
+                            : window && y == QUAY + 1 ? PeriodGlass.CRUDE_GLASS.get().defaultBlockState() : PAVING;
                     c.set(x, y, z, s);
                 }
                 c.set(x, QUAY + 4, z, COPPER);

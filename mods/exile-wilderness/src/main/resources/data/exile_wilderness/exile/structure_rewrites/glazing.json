@@ -1,0 +1,7 @@
+{
+  "_comment": "No plain glass in what people built (Ian, 2026-12-17: glass panes feel anachronistic). Every plain pane or block a structure places becomes crude glass; the glazing motif (world/motif/Glazing.java) then gives each window the glass its walls call for: leaded in dressed stone, stained in tall lights, crystal in quartz and marble.",
+  "swaps": {
+    "minecraft:glass_pane": "exile_wilderness:crude_glass_pane",
+    "minecraft:glass": "exile_wilderness:crude_glass"
+  }
+}

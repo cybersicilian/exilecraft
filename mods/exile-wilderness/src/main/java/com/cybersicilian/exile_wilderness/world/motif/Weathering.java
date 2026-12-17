@@ -171,7 +171,7 @@ public final class Weathering extends SimpleJsonResourceReloadListener {
     }
 
     /** {@code to}'s default state with every property {@code from} shares by name and value. */
-    private static BlockState carry(BlockState from, Block to) {
+    static BlockState carry(BlockState from, Block to) {
         BlockState out = to.defaultBlockState();
         for (Property<?> p : out.getProperties()) {
             Property<?> mine = from.getBlock().getStateDefinition().getProperty(p.getName());

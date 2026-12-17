@@ -54,7 +54,7 @@
    "floor": "minecraft:polished_diorite",
    "roof": "minecraft:smooth_sandstone_stairs",
    "roof_block": "minecraft:smooth_sandstone",
-   "window": "minecraft:light_blue_stained_glass_pane",
+   "window": "chipped:square_light_blue_stained_glass_pane|minecraft:light_blue_stained_glass_pane",
    "door": "minecraft:birch_door",
    "foundation": "minecraft:polished_diorite",
    "parapet": "minecraft:diorite_wall"
@@ -66,7 +66,7 @@
    "floor": "minecraft:birch_planks",
    "roof": "minecraft:smooth_sandstone_stairs",
    "roof_block": "minecraft:smooth_sandstone",
-   "window": "minecraft:light_blue_stained_glass_pane",
+   "window": "chipped:square_light_blue_stained_glass_pane|minecraft:light_blue_stained_glass_pane",
    "door": "minecraft:birch_door",
    "foundation": "minecraft:polished_diorite",
    "parapet": "minecraft:diorite_wall"
@@ -78,7 +78,7 @@
    "floor": "minecraft:birch_planks",
    "roof": "minecraft:smooth_sandstone_stairs",
    "roof_block": "minecraft:smooth_sandstone",
-   "window": "minecraft:glass_pane",
+   "window": "exile_wilderness:crystal_glass_pane",
    "door": "minecraft:birch_door",
    "foundation": "minecraft:smooth_stone"
   },
@@ -89,7 +89,7 @@
    "floor": "minecraft:smooth_sandstone",
    "roof": "minecraft:smooth_quartz_stairs",
    "roof_block": "minecraft:smooth_quartz",
-   "window": "minecraft:glass_pane",
+   "window": "exile_wilderness:crystal_glass_pane",
    "door": "minecraft:birch_door",
    "foundation": "minecraft:polished_diorite",
    "parapet": "minecraft:diorite_wall"
@@ -101,7 +101,7 @@
    "floor": "minecraft:birch_planks",
    "roof": "minecraft:smooth_sandstone_stairs",
    "roof_block": "minecraft:smooth_sandstone",
-   "window": "minecraft:glass_pane",
+   "window": "exile_wilderness:crystal_glass_pane",
    "door": "minecraft:birch_door",
    "foundation": "minecraft:smooth_stone",
    "parapet": "minecraft:diorite_wall"

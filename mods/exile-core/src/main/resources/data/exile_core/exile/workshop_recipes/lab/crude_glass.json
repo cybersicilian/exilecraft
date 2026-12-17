@@ -1,0 +1,29 @@
+{
+  "_note": "Crude glass (Ian, 2026-12-17: period glass): forest glass, sand melted with wood ash on the roasting hearth. Red sand in a kiln is the other road (exile_wilderness exile/kiln_firing/crude_glass.json).",
+  "exile_core:lab/crude_glass": {
+    "result": {
+      "item": "exile_wilderness:crude_glass",
+      "count": 6
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:sand",
+        "count": 4
+      },
+      {
+        "tag": "c:dusts/ash",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "hearth",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 20,
+    "calories": 15,
+    "first_xp": 30,
+    "smoke": 1,
+    "xp": 3
+  }
+}

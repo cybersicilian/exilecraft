@@ -190,6 +190,8 @@
     {"glob": "mods/exile-frontier/*/textures/block/regent_gel*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-core/*/textures/block/electrolysis_cell_*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-core/*/textures/block/sapphire_glass*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
+    {"glob": "mods/exile-wilderness/*/textures/block/crude_glass*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
+    {"glob": "mods/exile-wilderness/*/textures/block/crystal_glass*.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-core/*/textures/block/lead_glass.png", "by": "stand-in (#984, 2026-12-13): sapphire_glass.png re-coloured to a pale grey-green; to redraw through block_faces.py"},
     {"glob": "mods/exile-core/*/textures/block/jar_wax.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},
     {"glob": "mods/exile-frontier/*/textures/block/royal_wax.png", "by": "tools/textures/block_faces.py (block_drafts/faces.json, ChatGPT drafts)"},

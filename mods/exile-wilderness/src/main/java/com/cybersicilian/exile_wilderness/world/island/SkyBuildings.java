@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.island;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.block.PeriodGlass;
 import com.cybersicilian.exile_wilderness.world.landmark.Placer;
 import java.util.ArrayList;
 import java.util.List;
@@ -115,7 +116,7 @@ final class SkyBuildings {
      */
     static void glasshouse(Placer pl, RandomSource rnd, IslandBuilding.Site site) {
         clear(pl, 4, 5, IslandBuilding.GLASSHOUSE.height);
-        BlockState glass = Blocks.GLASS.defaultBlockState();
+        BlockState glass = PeriodGlass.CRYSTAL_GLASS.get().defaultBlockState();
         BlockState frame = Blocks.WEATHERED_CUT_COPPER.defaultBlockState();
         for (int x = -3; x <= 3; x++) {
             for (int z = -4; z <= 4; z++) {

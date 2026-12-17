@@ -29,9 +29,11 @@ public final class StructureMotifs {
      * railings and shutters look at them; chairs come after tables so they find the tables made; edge railings take
      * only what railings and shutters left; shelves come before floors, which judge only the shut trapdoors no other
      * motif took.
+     * Glazing is last: it changes only glass, which the others look at but never take.
      */
     private static final List<Motif> MOTIFS = List.of(new Seats(), new Tables(), new Chairs(), new Planters(),
-            new Railings(), new Shutters(), new EdgeRailings(), new LogStraps(), new Shelves(), new Floors());
+            new Railings(), new Shutters(), new EdgeRailings(), new LogStraps(), new Shelves(), new Floors(),
+            new Glazing());
     private static final Logger LOG = LoggerFactory.getLogger("exile_wilderness/motifs");
     private static final Set<String> FAILED = ConcurrentHashMap.newKeySet();
     private static final ModConfigSpec SPEC;
@@ -40,7 +42,7 @@ public final class StructureMotifs {
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         OFF = builder.comment("Structure motifs to leave as the structure's own blocks, by id: "
-                        + "seat, table, chair, planter, railing, shutter, edge_railing, log_strap, shelf, floor.")
+                        + "seat, table, chair, planter, railing, shutter, edge_railing, log_strap, shelf, floor, glazing.")
                 .defineListAllowEmpty("off", List.of(), () -> "", o -> o instanceof String);
         SPEC = builder.build();
     }

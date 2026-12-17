@@ -53,6 +53,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.block.sea.SeaFarmBlocks.bootstrap(); // sea farming and the tide (docs/oceans.md wave 2)
         com.cybersicilian.exile_wilderness.block.PaletteStones.bootstrap(); // Create palette stones' missing looks (#2932)
         com.cybersicilian.exile_wilderness.block.CavernStones.bootstrap(); // Larvikite Caverns and Marble Galleries stones
+        com.cybersicilian.exile_wilderness.block.PeriodGlass.bootstrap(); // crude and crystal glass
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
         com.cybersicilian.exile_wilderness.block.sky.SkyBlocks.bootstrap(); // what grows on the floating islands (docs/sky-life.md)

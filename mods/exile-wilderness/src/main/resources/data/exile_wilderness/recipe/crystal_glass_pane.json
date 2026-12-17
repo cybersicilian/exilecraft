@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:crystal_glass"
+    }
+  },
+  "result": {
+    "count": 16,
+    "id": "exile_wilderness:crystal_glass_pane"
+  }
+}

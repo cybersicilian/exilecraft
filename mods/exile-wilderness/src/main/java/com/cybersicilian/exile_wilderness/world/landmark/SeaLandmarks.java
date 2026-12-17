@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.block.PeriodGlass;
 import com.cybersicilian.exile_wilderness.block.SeaBlocks;
 import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import net.minecraft.core.Direction;
@@ -231,8 +232,8 @@ final class SeaLandmarks {
         Ruin.fill(pl, -1, 7, -1, 1, 7, 1, Blocks.OXIDIZED_CUT_COPPER.defaultBlockState());
         // The air, the ports, the light that burns wet.
         Ruin.clear(pl, -1, 3, -1, 1, 5, 1);
-        pl.set(2, 4, 0, Blocks.GLASS.defaultBlockState());
-        pl.set(-2, 4, 0, Blocks.GLASS.defaultBlockState());
+        pl.set(2, 4, 0, PeriodGlass.CRUDE_GLASS.get().defaultBlockState());
+        pl.set(-2, 4, 0, PeriodGlass.CRUDE_GLASS.get().defaultBlockState());
         pl.set(0, 6, 0, Blocks.SEA_LANTERN.defaultBlockState());
         Ruin.bed(pl, DecorStyles.RUSTIC, -1, 3, -1, Direction.EAST, rnd, Blocks.RED_BED);
         pl.loot(1, 3, 1, barrelUp(), loot("sunk_bell"), RandomSource.create(piece.seed));

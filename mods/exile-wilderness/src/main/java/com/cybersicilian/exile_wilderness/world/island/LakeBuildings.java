@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.island;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.block.PeriodGlass;
 import com.cybersicilian.exile_wilderness.world.landmark.Placer;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -120,7 +121,7 @@ final class LakeBuildings {
                     }
                     BlockState s;
                     if (d >= 2.5) {
-                        s = x == 0 || z == 0 ? Blocks.WEATHERED_CUT_COPPER.defaultBlockState() : Blocks.GLASS.defaultBlockState();
+                        s = x == 0 || z == 0 ? Blocks.WEATHERED_CUT_COPPER.defaultBlockState() : PeriodGlass.CRYSTAL_GLASS.get().defaultBlockState();
                     } else if (y == 0) {
                         s = x == 0 && z == 0 ? Blocks.SEA_LANTERN.defaultBlockState() : Aerie.brick(rnd, 0.3f);
                     } else {

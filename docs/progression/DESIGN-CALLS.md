@@ -17545,3 +17545,9 @@ should be a few blocks of vertical overlap."
    feet stands in, both ways.
 4. **The layers below keep their hollows.** They meet at 1:2, so no cell matches another; you land in a walled 3x3x3
    hollow, never in the air.
+
+## Period glass (2026-12-17, #3577; Ian: plain panes feel "anachronistic"; the split is the agent's default)
+
+1. **Four glasses.** Crude (new, Act 0), leaded and stained (Chipped's, already in), crystal (new, Act 4: quartz).
+2. **Walls choose.** Wood, cobble and mud take crude; dressed stone and metal leaded; tall lights stained; quartz and marble crystal.
+3. **Clear glass stays craftable.** Sand in a kiln still makes it, since many recipes need it; only generated buildings lose it.

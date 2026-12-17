@@ -52,7 +52,7 @@
       "floor": "minecraft:dark_oak_planks",
       "roof": "minecraft:waxed_oxidized_cut_copper_stairs",
       "roof_block": "minecraft:waxed_oxidized_cut_copper",
-      "window": "minecraft:glass_pane",
+      "window": "chipped:raster_leaded_glass_pane|exile_wilderness:crude_glass_pane",
       "door": "minecraft:dark_oak_door",
       "foundation": "minecraft:stone_bricks",
       "parapet": "minecraft:diorite_wall"
@@ -64,7 +64,7 @@
       "floor": "minecraft:dark_oak_planks",
       "roof": "minecraft:waxed_weathered_cut_copper_stairs",
       "roof_block": "minecraft:waxed_weathered_cut_copper",
-      "window": "minecraft:glass_pane",
+      "window": "chipped:raster_leaded_glass_pane|exile_wilderness:crude_glass_pane",
       "door": "minecraft:dark_oak_door",
       "foundation": "minecraft:stone_bricks",
       "parapet": "minecraft:stone_brick_wall"
@@ -76,7 +76,7 @@
       "floor": "minecraft:dark_oak_planks",
       "roof": "minecraft:waxed_weathered_cut_copper_stairs",
       "roof_block": "minecraft:waxed_weathered_cut_copper",
-      "window": "minecraft:glass_pane",
+      "window": "chipped:raster_leaded_glass_pane|exile_wilderness:crude_glass_pane",
       "door": "minecraft:dark_oak_door",
       "foundation": "minecraft:stone_bricks",
       "parapet": "minecraft:diorite_wall"

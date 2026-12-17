@@ -1,0 +1,12 @@
+{
+  "_comment": "Red sand is red with iron, so it melts to green, bubbled crude glass, not clear glass (Ian, 2026-12-17: period glass). Sand and ash on the lab's hearth is the other road (workshop_recipes/lab/crude_glass.json).",
+  "entries": [
+    {
+      "input": "minecraft:red_sand",
+      "result": "exile_wilderness:crude_glass",
+      "count": 1,
+      "ticks": 8000,
+      "energy": 0
+    }
+  ]
+}
