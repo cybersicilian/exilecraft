@@ -305,11 +305,12 @@ public final class SuperPerksGameTest {
         });
     }
 
-    @GameTest(template = "empty")
+    // room7, not empty: the spyglass must see the zombie, and past a 1x1x1 test's bounds the next test's barriers stand
+    @GameTest(template = "room7")
     public static void aWeakPointSighted(GameTestHelper helper) {
         with(helper, "su_weak", "scholar.weak_point", (p, data) -> {
-            stand(helper, p, 2, 2);
-            Zombie z = mob(helper, EntityType.ZOMBIE, 2, 8);
+            stand(helper, p, 2, 1);
+            Zombie z = mob(helper, EntityType.ZOMBIE, 2, 5);
             z.getAttribute(Attributes.ARMOR).setBaseValue(20);   // diamond's, counted at once (worn armour waits a tick)
             z.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(8);
             sight(p, z);

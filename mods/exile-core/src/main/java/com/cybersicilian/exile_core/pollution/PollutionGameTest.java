@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.pollution;
 
 import com.cybersicilian.exile.rules.world.AirMix.Compound;
 import com.cybersicilian.exile.rules.world.AirMix.Mix;
+import com.cybersicilian.exile.rules.world.AirModel;
 import com.cybersicilian.exile.rules.world.LandAbsorption;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
@@ -40,21 +41,23 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class PollutionGameTest {
     private PollutionGameTest() {}
 
+    /**
+     * A lit campfire's smoke enters its chunk's air. The step is read without the land: the GameTest floor is grass,
+     * which takes up more than one campfire puts out (0.6 against 0.5 a minute), so through the whole step the air
+     * would stay clean and the test would only say something about the floor.
+     */
     @GameTest(template = "empty")
     public static void litCampfireRaisesAir(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
-        PollutionService svc = PollutionService.INSTANCE;
+        long key = ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4);
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
-        double before = svc.airAt(level, at);
-        for (int i = 0; i < 3; i++) svc.step(level);
-        double after = svc.airAt(level, at);
-        String why = " tracked " + svc.tracked(level) + " emission " + svc.emission(level) + " row " + PollutionTable.INSTANCE.rowFor(level.getBlockState(at))
-                + " be " + level.getBlockEntity(at) + " state " + level.getBlockState(at) + " key " + net.minecraft.world.level.ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4)
-                + " chunkTracked " + svc.isTracked(level, at);
+        double emitted = PollutionService.INSTANCE.emission(level).getOrDefault(key, 0.0);
+        double raised = AirModel.step(Map.of(), Map.of(key, emitted), PollutionTable.INSTANCE.model()).getOrDefault(key, 0.0);
+        String row = " row " + PollutionTable.INSTANCE.rowFor(level.getBlockState(at)) + " tracked " + PollutionService.INSTANCE.isTracked(level, at);
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.AIR.defaultBlockState());
-        if (after <= before) {
-            helper.fail("A lit campfire did not raise the air: " + before + " -> " + after + why);
+        if (emitted <= 0 || raised <= 0) {
+            helper.fail("A lit campfire did not raise the air: emitted " + emitted + ", raised " + raised + row);
             return;
         }
         helper.succeed();
