@@ -14,8 +14,8 @@ import net.minecraft.world.level.block.Blocks;
  *   <li><b>Mouldmaker</b>: the {@code mould} breaks, and it can stand no Husk up again.</li>
  *   <li><b>Drop Hammer</b>: the {@code ram} breaks, and it cannot stamp.</li>
  * </ul>
- * The Cast Husk and the Clinker have a body and nothing to break (a Husk's plate is its pose, not a part). Models are
- * stand-ins (the family's spec, {@code tools/textures/fauna_specs/castings.py}).
+ * The Cast Husk and the Clinker have a body and nothing to break (a Husk's plate is its pose, not a part). Each form has its own model
+ * ({@code geo/entity/<form>}, {@code tools/textures/mobs.py}).
  */
 public final class CastingsParts {
     private CastingsParts() {}

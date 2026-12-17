@@ -98,5 +98,5 @@ and verdigris oil strips them twice as fast (`exile_core:corrodes_double`). A ki
 Code: `mods/exile-frontier/.../wardens/` (`Wardens` registry and `stand`, `WardenEntity`, `WardenWakes`, one goal a
 verb, `WardensGameTest`). **Nothing places them in the world yet**: `Wardens.stand(level, centre, door)` stands a
 cluster for whatever builds an Act 7-8 Artificer hall, and that structure joins the tag
-`exile_frontier:artificer_halls`, which is the pages' habitat. The model and skins are stand-ins
-(`tools/textures/artificer_wardens.py`).
+`exile_frontier:artificer_halls`, which is the pages' habitat. Each of the four has its own
+model, clips and skin (`tools/textures/fauna/castings.py`, written by `tools/textures/mobs.py`; docs/creatures.md).

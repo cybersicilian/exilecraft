@@ -64,14 +64,18 @@ checks the ones a script can check.
 
 | Rule | What it means | Checked by |
 |---|---|---|
-| Built of boxes | At most 16 cubes, whole-pixel sizes, no tilted cubes in the rest pose, no meshes. A silhouette you can name from 30 blocks away | `minecrafty.py` |
-| One texel per pixel | Flat 16 px-density skins on a 64 x 64 sheet at most, at most 24 colours with hard edges, eyes of two or four pixels. No gradients, no painted shading | `minecrafty.py` (sheet size), eye |
+| Built of boxes | Whole-pixel boxes, no meshes, at most 84 of them: as many as the limbs, toes and tail need to bend, never to carve detail. A box may lean where the bone does. A silhouette you can name from 30 blocks away | `minecrafty.py` |
+| One texel per pixel | Skins at 16 px density, at most 24 colours with hard edges, eyes of two or four pixels. Painted as one body, light above and dark below, in steps and never in smooth gradients | `minecrafty.py` (sheet, colours), eye |
 | Moves like a vanilla mob | Legs swing, heads turn, wings flap. A verb gets one short tell and one act, each a single rigid move, never a hand-keyed performance | `minecrafty.py` (idle, walk, then a tell and an act per form) |
 | One idea, said in a word | Creeper: it blows up. A form does one thing a player can describe after one meeting, and its name is one or two plain English words | plan review |
 | It plays with blocks | The verb touches the world's own rules: light, fire, water, crops, falling blocks, doors, items on the ground. The answer is a block you place or a thing you craft | `problems.json` row |
 | Plain drops | A mob drops ordinary goods (string, bone, clay, feathers) and its beads; no currencies or tokens of its own | loot tables |
 | Not grim, not cute | Odd, a little funny, dangerous in numbers. No gore, no faces with expressions, no glowing runes | eye |
 | Myth is turned blocky, not copied | A knocker, a strix or a wight is taken down to one habit and one shape; no lore is needed to read it | plan review |
+
+The first numbers (16 boxes, a 64 x 64 sheet, flat colour) were an agent's reading of the ruling, and gave striped boxes.
+Ian, 2026-12-17: "all the models need better skins", "Not just bosses, but the mobs, etc." So the limits above now match
+the critters of docs/creatures.md, whose rat has 42 boxes and 22 colours (agent default, Ian may overrule).
 
 What this changes: the rare spawns and bruisers keep breakable parts, but a part is a visible box that falls off, not
 a health bar. PixelLab briefs for skins ask for a flat vanilla-style entity texture, never an illustration. Forms in

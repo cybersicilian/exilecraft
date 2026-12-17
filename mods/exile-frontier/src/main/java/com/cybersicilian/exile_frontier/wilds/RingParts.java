@@ -18,7 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *   <li><b>Cairn Warden</b>: the {@code head} is a weak spot.</li>
  *   <li><b>Dronehorn</b>: the {@code antlers} break, and it cannot hum.</li>
  * </ul>
- * The rest have a body and nothing to break. Models are stand-ins ({@code tools/textures/landfall_fauna.py}).
+ * The rest have a body and nothing to break. Each form has its own model
+ * ({@code geo/entity/<form>}, {@code tools/textures/mobs.py}).
  */
 public final class RingParts {
     private RingParts() {}
@@ -28,30 +29,30 @@ public final class RingParts {
     public static final float PITFILLER_SCALE = 1.5F, GALLOWS_BIRD_SCALE = 1.6F, STRIX_SCALE = 1.3F, TADSHOAL_SCALE = 0.35F,
             SUMP_MATRON_SCALE = 2.0F, CAIRN_WARDEN_SCALE = 1.3F;
 
-    public static final BossParts.Spec PITFILLER = spec("knocker", PITFILLER_SCALE, Blocks.GRAVEL.defaultBlockState(),
+    public static final BossParts.Spec PITFILLER = spec("pitfiller", PITFILLER_SCALE, Blocks.GRAVEL.defaultBlockState(),
             SoundEvents.STONE_HIT, SoundEvents.STONE_BREAK, BossParts.Zone.breaks(HANDS, 1.0F, 0.3F, 1.0F));
-    public static final BossParts.Spec GALLOWS_BIRD = bird(GALLOWS_BIRD_SCALE), STRIX = bird(STRIX_SCALE);
-    public static final BossParts.Spec TADSHOAL = spec("mirejaw", TADSHOAL_SCALE, Blocks.SLIME_BLOCK.defaultBlockState(),
+    public static final BossParts.Spec GALLOWS_BIRD = bird("gallows_bird", GALLOWS_BIRD_SCALE), STRIX = bird("strix", STRIX_SCALE);
+    public static final BossParts.Spec TADSHOAL = spec("tadshoal", TADSHOAL_SCALE, Blocks.SLIME_BLOCK.defaultBlockState(),
             SoundEvents.SLIME_BLOCK_HIT, SoundEvents.SLIME_BLOCK_BREAK);
-    public static final BossParts.Spec GULPJAW = spec("mirejaw", 1.0F, Blocks.SLIME_BLOCK.defaultBlockState(),
+    public static final BossParts.Spec GULPJAW = spec("gulpjaw", 1.0F, Blocks.SLIME_BLOCK.defaultBlockState(),
             SoundEvents.SLIME_BLOCK_HIT, SoundEvents.SLIME_BLOCK_BREAK, BossParts.Zone.breaks(TONGUE, 1.0F, 0.25F, 1.0F));
-    public static final BossParts.Spec SUMP_MATRON = spec("mirejaw", SUMP_MATRON_SCALE, Blocks.SLIME_BLOCK.defaultBlockState(),
+    public static final BossParts.Spec SUMP_MATRON = spec("sump_matron", SUMP_MATRON_SCALE, Blocks.SLIME_BLOCK.defaultBlockState(),
             SoundEvents.SLIME_BLOCK_HIT, SoundEvents.SLIME_BLOCK_BREAK, BossParts.Zone.weak(BELLY, 1.5F));
     public static final BossParts.Spec REEDMARE = spec("reedmare", 1.0F, Blocks.MOSS_BLOCK.defaultBlockState(),
             SoundEvents.MOSS_HIT, SoundEvents.MOSS_BREAK, BossParts.Zone.breaks(MANE, 1.0F, 0.25F, 1.0F));
     public static final BossParts.Spec HOOKBURR = spec("hookburr", 1.0F, Blocks.HAY_BLOCK.defaultBlockState(),
             SoundEvents.GRASS_HIT, SoundEvents.GRASS_BREAK);
-    public static final BossParts.Spec BARROW_THRALL = spec("wight", 1.0F, Blocks.BONE_BLOCK.defaultBlockState(),
+    public static final BossParts.Spec BARROW_THRALL = spec("barrow_thrall", 1.0F, Blocks.BONE_BLOCK.defaultBlockState(),
             SoundEvents.BONE_BLOCK_HIT, SoundEvents.BONE_BLOCK_BREAK);
-    public static final BossParts.Spec CAIRN_WARDEN = spec("wight", CAIRN_WARDEN_SCALE, Blocks.BONE_BLOCK.defaultBlockState(),
+    public static final BossParts.Spec CAIRN_WARDEN = spec("cairn_warden", CAIRN_WARDEN_SCALE, Blocks.BONE_BLOCK.defaultBlockState(),
             SoundEvents.BONE_BLOCK_HIT, SoundEvents.BONE_BLOCK_BREAK, BossParts.Zone.weak(HEAD, 1.5F));
     public static final BossParts.Spec FLITTERFANG = spec("flitterfang", 1.0F, Blocks.BROWN_WOOL.defaultBlockState(),
             SoundEvents.WOOL_HIT, SoundEvents.WOOL_BREAK);
     public static final BossParts.Spec DRONEHORN = spec("dronehorn", 1.0F, Blocks.AMETHYST_BLOCK.defaultBlockState(),
             SoundEvents.AMETHYST_BLOCK_HIT, SoundEvents.AMETHYST_BLOCK_BREAK, BossParts.Zone.breaks(ANTLERS, 1.0F, 0.3F, 1.0F));
 
-    private static BossParts.Spec bird(float scale) {
-        return spec("gleaner", scale, Blocks.BLACK_WOOL.defaultBlockState(), SoundEvents.WOOL_HIT, SoundEvents.WOOL_BREAK);
+    private static BossParts.Spec bird(String form, float scale) {
+        return spec(form, scale, Blocks.BLACK_WOOL.defaultBlockState(), SoundEvents.WOOL_HIT, SoundEvents.WOOL_BREAK);
     }
 
     /** A body, and one more zone on the bone of its own name when a form has one. */

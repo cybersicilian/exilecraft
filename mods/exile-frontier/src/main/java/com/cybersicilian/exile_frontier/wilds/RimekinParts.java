@@ -14,7 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *   <li><b>Icebreaker</b>: the {@code horns} break, and it cannot charge.</li>
  *   <li><b>Rime Mother</b>: the {@code crown} of icicles breaks, and her breath chills no one.</li>
  * </ul>
- * The Rimeling and the Whiteout have a body and nothing to break. Models are stand-ins.
+ * The Rimeling and the Whiteout have a body and nothing to break. Each form has its own model
+ * ({@code geo/entity/<form>}, {@code tools/textures/mobs.py}).
  */
 public final class RimekinParts {
     private RimekinParts() {}
@@ -22,13 +23,13 @@ public final class RimekinParts {
     public static final String BODY = "body", HORNS = "horns", CROWN = "crown";
     public static final float RIMELING_SCALE = 0.6F, RIME_MOTHER_SCALE = 2.0F;
 
-    public static final BossParts.Spec RIMELING = spec("rimekin", RIMELING_SCALE, Blocks.ICE.defaultBlockState(),
+    public static final BossParts.Spec RIMELING = spec("rimeling", RIMELING_SCALE, Blocks.ICE.defaultBlockState(),
             SoundEvents.GLASS_HIT, SoundEvents.GLASS_BREAK);
     public static final BossParts.Spec WHITEOUT = spec("whiteout", 1.0F, Blocks.SNOW_BLOCK.defaultBlockState(),
             SoundEvents.SNOW_HIT, SoundEvents.SNOW_BREAK);
     public static final BossParts.Spec ICEBREAKER = spec("icebreaker", 1.0F, Blocks.PACKED_ICE.defaultBlockState(),
             SoundEvents.GLASS_HIT, SoundEvents.GLASS_BREAK, BossParts.Zone.breaks(HORNS, 1.0F, 0.3F, 1.0F));
-    public static final BossParts.Spec RIME_MOTHER = spec("rimekin", RIME_MOTHER_SCALE, Blocks.PACKED_ICE.defaultBlockState(),
+    public static final BossParts.Spec RIME_MOTHER = spec("rime_mother", RIME_MOTHER_SCALE, Blocks.PACKED_ICE.defaultBlockState(),
             SoundEvents.GLASS_HIT, SoundEvents.GLASS_BREAK, BossParts.Zone.breaks(CROWN, 1.0F, 0.25F, 1.0F));
 
     /** A body, and one more zone on the bone of its own name when a form has one ({@code RingParts}' rule). */

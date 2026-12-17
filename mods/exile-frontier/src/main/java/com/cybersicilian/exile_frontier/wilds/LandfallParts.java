@@ -18,8 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *   <li><b>Gleaner</b>: no part breaks; it dies to one blow.</li>
  *   <li><b>Gloamhound</b>: the {@code head} is a weak spot, the answer for whoever stands and faces it.</li>
  * </ul>
- * Models are stand-ins ({@code tools/textures/landfall_fauna.py}): {@code geo/entity/tide_scuttler},
- * {@code ember_moth}, {@code knocker}, {@code gleaner} and {@code gloamhound}.
+ * Each form has its own model ({@code geo/entity/<form>}, {@code tools/textures/mobs.py}).
  */
 public final class LandfallParts {
     private LandfallParts() {}
@@ -27,8 +26,8 @@ public final class LandfallParts {
     public static final String BODY = "body", CLAWS = "claws", WINGS = "wings", HANDS = "hands", HEAD = "head";
     public static final float SHELLPICKER_SCALE = 0.45F, MUDBACK_SCALE = 1.5F, CINDERMOTH_SCALE = 0.4F;
 
-    public static final BossParts.Spec SHELLPICKER = scuttler(SHELLPICKER_SCALE), MUDBACK = scuttler(MUDBACK_SCALE);
-    public static final BossParts.Spec CINDERMOTH = moth(CINDERMOTH_SCALE), DUSKWING = moth(1.0F);
+    public static final BossParts.Spec SHELLPICKER = scuttler("shellpicker", SHELLPICKER_SCALE), MUDBACK = scuttler("mudback", MUDBACK_SCALE);
+    public static final BossParts.Spec CINDERMOTH = moth("cindermoth", CINDERMOTH_SCALE), DUSKWING = moth("duskwing", 1.0F);
     public static final BossParts.Spec KNOCKER = spec("knocker", 1.0F,
             List.of(BossParts.Hitbox.of(BODY), BossParts.Hitbox.of(HANDS)),
             List.of(body(), BossParts.Zone.breaks(HANDS, 1.0F, 0.3F, 1.0F)),
@@ -40,14 +39,14 @@ public final class LandfallParts {
             List.of(body(), BossParts.Zone.weak(HEAD, 1.5F)),
             Blocks.BLACK_WOOL.defaultBlockState(), SoundEvents.WOOL_HIT, SoundEvents.WOOL_BREAK);
 
-    private static BossParts.Spec scuttler(float scale) {
-        return spec("tide_scuttler", scale, List.of(BossParts.Hitbox.of(BODY), BossParts.Hitbox.of(CLAWS)),
+    private static BossParts.Spec scuttler(String form, float scale) {
+        return spec(form, scale, List.of(BossParts.Hitbox.of(BODY), BossParts.Hitbox.of(CLAWS)),
                 List.of(body(), BossParts.Zone.breaks(CLAWS, 1.0F, 0.3F, 1.0F)),
                 Blocks.SANDSTONE.defaultBlockState(), SoundEvents.TURTLE_EGG_CRACK, SoundEvents.TURTLE_EGG_BREAK);
     }
 
-    private static BossParts.Spec moth(float scale) {
-        return spec("ember_moth", scale, List.of(BossParts.Hitbox.of(BODY), BossParts.Hitbox.of(WINGS)),
+    private static BossParts.Spec moth(String form, float scale) {
+        return spec(form, scale, List.of(BossParts.Hitbox.of(BODY), BossParts.Hitbox.of(WINGS)),
                 List.of(body(), BossParts.Zone.breaks(WINGS, 1.0F, 0.3F, 1.0F)),
                 Blocks.GRAY_WOOL.defaultBlockState(), SoundEvents.WOOL_HIT, SoundEvents.WOOL_BREAK);
     }

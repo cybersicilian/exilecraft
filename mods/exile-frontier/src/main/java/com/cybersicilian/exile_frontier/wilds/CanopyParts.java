@@ -13,7 +13,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * <ul>
  *   <li><b>Strangler</b>: the {@code vine} breaks, and it drops whoever it holds and can hoist no one.</li>
  * </ul>
- * The Thorn Piper and the Coppermite have a body and nothing to break. Models are stand-ins.
+ * The Thorn Piper and the Coppermite have a body and nothing to break. Each form has its own model
+ * ({@code geo/entity/<form>}, {@code tools/textures/mobs.py}).
  */
 public final class CanopyParts {
     private CanopyParts() {}

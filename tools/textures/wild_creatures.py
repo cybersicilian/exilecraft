@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the wild creatures' entity sheets (Exile Wilderness, #1777, #1778, #1779), original, in vanilla's manner.
+"""Draws the wild creatures' entity sheets (Exile Wilderness, #1777, #1778, #1779, #1514), original, in vanilla's manner.
 
     python3 tools/textures/wild_creatures.py
 
@@ -245,30 +245,98 @@ def tree_frogs():
         s.save()
 
 
-ITEMS = {  # 16 by 16, a letter a shade; '.' clear
-    "salamander_milk": ({"k": "2e2a26", "g": "8fa6a0", "l": "c9d8d2", "w": "f4efe0", "y": "e3d9b4", "c": "7a5a34", "d": "5a4024"}, [
-        "......kkkk......", "......kcdk......", "......kcdk......", ".....kkkkkk.....", "......kglk......", "......kglk......",
-        ".....kglllk.....", "....kgl..lgk....", "...kgl....lgk...", "...kgwwwwwygk...", "...klwwwwwygk...", "...kgwwwwyygk...",
-        "...kgwwwyyygk...", "....kgyyyygk....", ".....kkkkkk.....", "................"]),
-    "eye_of_newt": ({"k": "2a1e14", "o": "c8702a", "y": "eab64a", "l": "f6dc8c", "b": "14100c", "w": "fdf6e0", "r": "8f4a1e"}, [
-        "................", "................", "................", ".....kkkkk......", "....kooooyk.....", "...koyyyyylk....",
-        "...koyybbylk....", "...koybbwylk....", "...koybbbyyk....", "...koyybbyok....", "....koyyyok.....", ".....kkkork.....",
-        "........krk.....", ".........kk.....", "................", "................"]),
-    "tree_frog_slime": ({"k": "2c4a1c", "g": "6fae3a", "l": "9fd060", "w": "dcf2b0", "d": "4d8428"}, [
-        "................", "................", "................", "......kkk.......", ".....kgglk......", "....kggllwk.....",
-        "....kgglllk.kk..", "...kdggllgkkglk.", "...kdgggggggglk.", "...kddgggggggdk.", "....kddggggddk..", ".....kkddddkk...",
-        ".......kkkk.....", "................", "................", "................"]),
-}
+def drawn(im, u, v, key, rows, alpha=255):
+    """Rows of letters, a colour a letter, at (u, v); '.' stays as it is."""
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ".":
+                im.putpixel((u + x, v + y), rgb(key[c])[:3] + (alpha,))
 
 
-def items():
-    for name, (key, rows) in ITEMS.items():
-        im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-        for y, row in enumerate(rows):
-            for x, c in enumerate(row):
-                if c != ".":
-                    im.putpixel((x, y), rgb(key[c]))
-        im.save(OUT.parent / f"item/{name}.png")
+def sky():
+    """The sky critters and the cave's glowworm (SkyCritterRenderer, GlowwormRenderer)."""
+    # The sky moth: furred and cream, its wings dusk-brown at the root, banded, each with a lilac eyespot.
+    s = Sheet("sky/sky_moth", 32, 32)
+    body = s.box(0, 0, 2, 2, 4, "e9dcc0", "d6c4a0", "b89f78")
+    body("top", [(0, 1), (1, 1), (0, 0), (1, 0)], "8a6c4c")
+    body("top", [(0, 3), (1, 3)], "f7efdc")
+    both(body, [(1, 0), (3, 0)], "8a6c4c", 4)
+    body("front", [(0, 0), (1, 0)], "2a1e2c")
+    drawn(s.im, 16, 0, {"a": "a98a5e", "b": "6d5238"}, ["aa", "bb"])
+    key = {"b": "6d5238", "d": "9a7a54", "c": "e0cda4", "l": "f5ecd4", "o": "3a2a4c", "v": "a98fd8"}
+    wing = ["bdclb", "dcovd", "dclcb", "bdcb."]  # root to tip; the back edge first
+    for u, rows in ((4, wing), (9, wing)):
+        drawn(s.im, u, 8, key, rows)
+        drawn(s.im, u, 12, key, [r[::-1] for r in rows])
+    s.save()
+
+    # The skyjelly: a clear bell, rose at the crown, violet at the hem, over a bright heart; threads that fade out.
+    s = Sheet("sky/skyjelly", 32, 32)
+    key = {"p": "f3c9e6", "w": "fdf0fb", "l": "c9b4ee", "m": "a695e0", "d": "7f78cc", "h": "fbe3a8"}
+    drawn(s.im, 6, 0, key, ["lppppl", "pwpplp", "ppwlpp", "pplwpp", "plppwp", "lppppl"], 190)
+    drawn(s.im, 12, 0, key, ["dmmmmd", "ml..lm", "m....m", "m....m", "ml..lm", "dmmmmd"], 150)
+    for u in (0, 6, 12, 18):
+        drawn(s.im, u, 6, key, ["pwpppl", "lpllpl", "mlmlml", "d.dd.d"], 175)
+    drawn(s.im, 4, 10, key, ["phhp", "hwhh", "hhwh", "phhp"], 230)
+    drawn(s.im, 8, 10, key, ["mppm", "phhp", "phhp", "mppm"], 230)
+    for u in range(0, 16, 4):
+        drawn(s.im, u, 14, key, ["phhp"], 230)
+    for i in range(4):
+        for k in (0, 1):
+            for y, (c, a) in enumerate((("l", 210), ("p", 190), ("m", 160), ("w", 170), ("d", 90))):
+                drawn(s.im, i * 2 + k, 16 + (y if i % 2 == 0 or y > 2 else (y + 1) % 3), key, [c], a)
+    s.save()
+
+    # The glowworm: a ringed larva with a lit tail, and beaded threads, each bead a drop of light.
+    s = Sheet("glowworm", 16, 16)
+    body = s.box(0, 0, 1, 1, 4, "4fb6a4", "3d978c", "2f7a78", fleck=0)
+    for face in ("top", "bottom"):
+        body(face, [(0, 0)], "eafff2")
+        body(face, [(0, 2)], "2f7a78")
+    both(body, [(3, 0)], "c8ffe6", 4)
+    both(body, [(1, 0)], "2f7a78", 4)
+    body("back", [(0, 0)], "eafff2")
+    body("front", [(0, 0)], "8a5a3c")
+    for i, long in enumerate((9, 7, 8)):
+        for k in (0, 1):
+            for y in range(long):
+                bead = (y + i) % 3 == 2 or y == long - 1
+                s.im.putpixel((i * 2 + k, 6 + y), rgb("d8fff0" if bead else "5fc9c0")[:3] + (255 if bead else 120,))
+    s.save()
+
+
+def crystalback():
+    """The pale cave shrew and its crystal (CrystalbackRenderer), the crystal in greys the gem's colour tints."""
+    s = Sheet("crystalback", 32, 32)
+    body = s.box(0, 0, 4, 3, 6, "b9b0ac", "cfc7c0", "ece5da", fleck=.12)
+    body("top", [(1, 2), (2, 2), (1, 3), (2, 3), (1, 4), (2, 1)], "8f8894")  # skin darkened round the crystal's root
+    body("top", [(0, 2), (3, 3), (0, 4), (3, 1)], "a49ca0")
+    both(body, [(0, 0), (2, 0), (3, 0), (5, 0)], "b0a7a4", 6)
+    both(body, [(1, 1), (4, 1)], "ddd6cd", 6)
+    s.box(20, 0, 1, 2, 1, "e2a39c", "d8918c", "c47c7c", fleck=0)
+    head = s.box(0, 9, 3, 3, 3, "b9b0ac", "cfc7c0", "ece5da", fleck=.1)
+    head("top", [(0, 0), (2, 0)], "e2a39c")  # the ears
+    both(head, [(2, 0)], "e2a39c", 3)
+    both(head, [(0, 1)], "1a1418", 3)
+    both(head, [(1, 2), (2, 2)], "e6ded4", 3)
+    head("front", [(0, 1), (2, 1)], "1a1418")
+    head("front", [(1, 0)], "a49ca0")
+    snout = s.box(12, 9, 1, 1, 2, "e8b0a6", "e2a39c", "d8918c", fleck=0)
+    snout("front", [(0, 0)], "9c4c58")
+    tail = s.box(0, 15, 1, 1, 4, "e2a39c", "d8918c", "c47c7c", fleck=0)
+    tail("top", [(0, 0), (0, 2)], "c47c7c")
+    s.save()
+    s = Sheet("crystalback_crystal", 32, 32)
+    for u, w, h, d in ((0, 2, 5, 2), (8, 2, 3, 2), (14, 2, 4, 2)):
+        for y in range(d + h):
+            for x in range(2 * (w + d)):
+                if y < d:
+                    grey = 255 if (x + y) % 2 else 226
+                else:  # one bright edge a facet, dark in its lee, and darker toward the root
+                    grey = (236, 168)[x % 2] - 14 * (y - d) * (x // 2 % 2 + 1) // 2
+                    grey = 255 if y == d + x // 2 % 2 and x % 2 == 0 else grey
+                s.im.putpixel((u + x, 20 + y), (grey, grey, min(255, grey + 6), 225 if y < d + h - 1 else 250))
+    s.save()
 
 
 if __name__ == "__main__":
@@ -276,4 +344,5 @@ if __name__ == "__main__":
     insects()
     salamanders()
     tree_frogs()
-    items()
+    sky()
+    crystalback()

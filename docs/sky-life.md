@@ -170,5 +170,5 @@ drafts and their `Remodel.ALL` rows are #2785.
 | Biomes and islands | `worldgen/biome/{gale_isle,bloom_isle,sky_fen}.json`, `worldgen/structure/{gale,bloom,fen}_sky_island.json`, `structure_set/major_sky_islands.json`, `dimension/welkin.json`, `tags/worldgen/biome/sky_isles.json` |
 | Roost | `world/island/WyvernRoost`, `IslandBuilding.WYVERN_ROOST`; Monster Expansion `tags/worldgen/biome/skrythe_biomes.json` |
 | Spawns | `neoforge/biome_modifier/sky_isle_{pegasus,sunbird,hummingbird,crow,skyjelly}.json`, `welkin_bald_eagle.json`; `minor_sky_island.json` `spawn_overrides` |
-| Sky critters | Exile Wilderness `entity/SkyCritter` (registered in `WildEntities.SKY_CRITTERS`), `entity/SkyCrittersGameTest`, `client/SkyCritterRenderer` (placeholder); bestiary `exile/bestiary/{skyjelly,sky_moth}.json`; `supplementaries/tags/entity_type/jar_catchable.json`; names in `tools/bestiary/` |
+| Sky critters | Exile Wilderness `entity/SkyCritter` (registered in `WildEntities.SKY_CRITTERS`), `entity/SkyCrittersGameTest`, `client/SkyCritterRenderer` (skins from `tools/textures/wild_creatures.py`); bestiary `exile/bestiary/{skyjelly,sky_moth}.json`; `supplementaries/tags/entity_type/jar_catchable.json`; names in `tools/bestiary/` |
 | Seed store | `loot_table/chests/sky_glasshouse.json` |

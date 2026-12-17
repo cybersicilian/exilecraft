@@ -37,11 +37,10 @@ import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 
 /**
- * The Landfall fauna's renderers (docs/plans/mob-rosters.md), as {@link WildClient} draws the wild fauna's: each
- * family shares one model and its clips ({@code tide_scuttler}, {@code ember_moth}, {@code knocker},
- * {@code gleaner}, {@code gloamhound}), each form wears its own skin ({@code textures/entity/<form>.png}) at its own
- * scale ({@link LandfallParts}), and a broken zone hides by {@link BossWear}. A buried Mudback's model sinks until
- * only its shell top shows. The models and skins are stand-ins ({@code tools/textures/landfall_fauna.py}).
+ * The Landfall fauna's renderers (docs/plans/mob-rosters.md), as {@link WildClient} draws the wild fauna's: each form
+ * has its own model, clips and skin under its entity type's name ({@code geo/entity/<form>.geo.json}, built by
+ * {@code tools/textures/mobs.py}) at its own scale ({@link LandfallParts}), and a broken zone hides by {@link BossWear}.
+ * A buried Mudback's model sinks until only its shell top shows.
  */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class LandfallClient {
@@ -55,54 +54,55 @@ public final class LandfallClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(LandfallFauna.SHELLPICKER.get(), c -> new BossGeoRenderer<>(c, new Model<ScuttlerEntity>("tide_scuttler"), 0.2F)
+        event.registerEntityRenderer(LandfallFauna.SHELLPICKER.get(), c -> new BossGeoRenderer<>(c, new Model<ScuttlerEntity>(LandfallFauna.SHELLPICKER.getId()), 0.2F)
                 .withScale(LandfallParts.SHELLPICKER_SCALE));
-        event.registerEntityRenderer(LandfallFauna.MUDBACK.get(), c -> new BossGeoRenderer<>(c, new Model<ScuttlerEntity>("tide_scuttler"), 0.7F)
+        event.registerEntityRenderer(LandfallFauna.MUDBACK.get(), c -> new BossGeoRenderer<>(c, new Model<ScuttlerEntity>(LandfallFauna.MUDBACK.getId()), 0.7F)
                 .withScale(LandfallParts.MUDBACK_SCALE));
-        event.registerEntityRenderer(LandfallFauna.CINDERMOTH.get(), c -> new BossGeoRenderer<>(c, new Model<MothEntity>("ember_moth"), 0.15F)
+        event.registerEntityRenderer(LandfallFauna.CINDERMOTH.get(), c -> new BossGeoRenderer<>(c, new Model<MothEntity>(LandfallFauna.CINDERMOTH.getId()), 0.15F)
                 .withScale(LandfallParts.CINDERMOTH_SCALE));
-        event.registerEntityRenderer(LandfallFauna.DUSKWING.get(), c -> new BossGeoRenderer<>(c, new Model<MothEntity>("ember_moth"), 0.35F));
-        event.registerEntityRenderer(LandfallFauna.KNOCKER.get(), c -> new BossGeoRenderer<>(c, new Model<KnockerEntity>("knocker"), 0.3F));
-        event.registerEntityRenderer(LandfallFauna.GLEANER.get(), c -> new BossGeoRenderer<>(c, new Model<GleanerEntity>("gleaner"), 0.2F));
-        event.registerEntityRenderer(LandfallFauna.GLOAMHOUND.get(), c -> new BossGeoRenderer<>(c, new Model<GloamhoundEntity>("gloamhound"), 0.6F));
-        // Wave 2 (RingFauna): the same models where a form is a Knocker or a Gleaner grown, and six of their own.
-        ring(event, RingFauna.PITFILLER.get(), "knocker", 0.5F, RingParts.PITFILLER_SCALE);
-        ring(event, RingFauna.GALLOWS_BIRD.get(), "gleaner", 0.3F, RingParts.GALLOWS_BIRD_SCALE);
-        ring(event, RingFauna.STRIX.get(), "gleaner", 0.3F, RingParts.STRIX_SCALE);
-        ring(event, RingFauna.TADSHOAL.get(), "mirejaw", 0.1F, RingParts.TADSHOAL_SCALE);
-        ring(event, RingFauna.GULPJAW.get(), "mirejaw", 0.4F, 1.0F);
-        ring(event, RingFauna.SUMP_MATRON.get(), "mirejaw", 0.9F, RingParts.SUMP_MATRON_SCALE);
-        ring(event, RingFauna.REEDMARE.get(), "reedmare", 0.7F, 1.0F);
-        ring(event, RingFauna.HOOKBURR.get(), "hookburr", 0.15F, 1.0F);
-        ring(event, RingFauna.BARROW_THRALL.get(), "wight", 0.4F, 1.0F);
-        ring(event, RingFauna.CAIRN_WARDEN.get(), "wight", 0.5F, RingParts.CAIRN_WARDEN_SCALE);
-        ring(event, RingFauna.FLITTERFANG.get(), "flitterfang", 0.15F, 1.0F);
-        ring(event, RingFauna.DRONEHORN.get(), "dronehorn", 0.6F, 1.0F);
+        event.registerEntityRenderer(LandfallFauna.DUSKWING.get(), c -> new BossGeoRenderer<>(c, new Model<MothEntity>(LandfallFauna.DUSKWING.getId()), 0.35F));
+        event.registerEntityRenderer(LandfallFauna.KNOCKER.get(), c -> new BossGeoRenderer<>(c, new Model<KnockerEntity>(LandfallFauna.KNOCKER.getId()), 0.3F));
+        event.registerEntityRenderer(LandfallFauna.GLEANER.get(), c -> new BossGeoRenderer<>(c, new Model<GleanerEntity>(LandfallFauna.GLEANER.getId()), 0.2F));
+        event.registerEntityRenderer(LandfallFauna.GLOAMHOUND.get(), c -> new BossGeoRenderer<>(c, new Model<GloamhoundEntity>(LandfallFauna.GLOAMHOUND.getId()), 0.6F));
+        // Wave 2 (RingFauna).
+        ring(event, RingFauna.PITFILLER.get(), 0.5F, RingParts.PITFILLER_SCALE);
+        ring(event, RingFauna.GALLOWS_BIRD.get(), 0.3F, RingParts.GALLOWS_BIRD_SCALE);
+        ring(event, RingFauna.STRIX.get(), 0.3F, RingParts.STRIX_SCALE);
+        ring(event, RingFauna.TADSHOAL.get(), 0.1F, RingParts.TADSHOAL_SCALE);
+        ring(event, RingFauna.GULPJAW.get(), 0.4F, 1.0F);
+        ring(event, RingFauna.SUMP_MATRON.get(), 0.9F, RingParts.SUMP_MATRON_SCALE);
+        ring(event, RingFauna.REEDMARE.get(), 0.7F, 1.0F);
+        ring(event, RingFauna.HOOKBURR.get(), 0.15F, 1.0F);
+        ring(event, RingFauna.BARROW_THRALL.get(), 0.4F, 1.0F);
+        ring(event, RingFauna.CAIRN_WARDEN.get(), 0.5F, RingParts.CAIRN_WARDEN_SCALE);
+        ring(event, RingFauna.FLITTERFANG.get(), 0.15F, 1.0F);
+        ring(event, RingFauna.DRONEHORN.get(), 0.6F, 1.0F);
         // Waves 3 and 4 (RimekinFauna, CanopyFauna, CastingsFauna, CinderFauna): Acts 3 to 5.
-        ring(event, RimekinFauna.RIMELING.get(), "rimekin", 0.25F, RimekinParts.RIMELING_SCALE);
-        ring(event, RimekinFauna.WHITEOUT.get(), "whiteout", 0.5F, 1.0F); // veiled, it carries vanilla's invisible flag
-        ring(event, RimekinFauna.ICEBREAKER.get(), "icebreaker", 0.9F, 1.0F);
-        ring(event, RimekinFauna.RIME_MOTHER.get(), "rimekin", 0.7F, RimekinParts.RIME_MOTHER_SCALE);
-        ring(event, CanopyFauna.STRANGLER.get(), "strangler", 0.0F, 1.0F);
-        ring(event, CanopyFauna.THORN_PIPER.get(), "thorn_piper", 0.4F, 1.0F);
-        ring(event, CanopyFauna.COPPERMITE.get(), "coppermite", 0.2F, CanopyParts.COPPERMITE_SCALE);
-        ring(event, CastingsFauna.CAST_HUSK.get(), "cast_husk", 0.4F, 1.0F);
-        ring(event, CastingsFauna.POURER.get(), "pourer", 0.4F, 1.0F);
-        ring(event, CastingsFauna.MOULDMAKER.get(), "mouldmaker", 0.7F, CastingsParts.MOULDMAKER_SCALE);
-        ring(event, CastingsFauna.CLINKER.get(), "clinker", 0.2F, 1.0F);
-        ring(event, CastingsFauna.DROP_HAMMER.get(), "drop_hammer", 0.9F, CastingsParts.DROP_HAMMER_SCALE);
-        ring(event, CinderFauna.EMBERLING.get(), "cinder_salamander", 0.2F, CinderParts.EMBERLING_SCALE);
-        ring(event, CinderFauna.SOOT_CHANTER.get(), "cinder_salamander", 0.4F, 1.0F);
-        ring(event, CinderFauna.SCORIA_BACK.get(), "scoria_back", 0.9F, CinderParts.SCORIA_BACK_SCALE);
-        ring(event, CinderFauna.FIRE_EATER.get(), "cinder_salamander", 0.9F, CinderParts.FIRE_EATER_SCALE);
+        ring(event, RimekinFauna.RIMELING.get(), 0.25F, RimekinParts.RIMELING_SCALE);
+        ring(event, RimekinFauna.WHITEOUT.get(), 0.5F, 1.0F); // veiled, it carries vanilla's invisible flag
+        ring(event, RimekinFauna.ICEBREAKER.get(), 0.9F, 1.0F);
+        ring(event, RimekinFauna.RIME_MOTHER.get(), 0.7F, RimekinParts.RIME_MOTHER_SCALE);
+        ring(event, CanopyFauna.STRANGLER.get(), 0.0F, 1.0F);
+        ring(event, CanopyFauna.THORN_PIPER.get(), 0.4F, 1.0F);
+        ring(event, CanopyFauna.COPPERMITE.get(), 0.2F, CanopyParts.COPPERMITE_SCALE);
+        ring(event, CastingsFauna.CAST_HUSK.get(), 0.4F, 1.0F);
+        ring(event, CastingsFauna.POURER.get(), 0.4F, 1.0F);
+        ring(event, CastingsFauna.MOULDMAKER.get(), 0.7F, CastingsParts.MOULDMAKER_SCALE);
+        ring(event, CastingsFauna.CLINKER.get(), 0.2F, 1.0F);
+        ring(event, CastingsFauna.DROP_HAMMER.get(), 0.9F, CastingsParts.DROP_HAMMER_SCALE);
+        ring(event, CinderFauna.EMBERLING.get(), 0.2F, CinderParts.EMBERLING_SCALE);
+        ring(event, CinderFauna.SOOT_CHANTER.get(), 0.4F, 1.0F);
+        ring(event, CinderFauna.SCORIA_BACK.get(), 0.9F, CinderParts.SCORIA_BACK_SCALE);
+        ring(event, CinderFauna.FIRE_EATER.get(), 0.9F, CinderParts.FIRE_EATER_SCALE);
     }
 
     private static <T extends RingBeast> void ring(EntityRenderersEvent.RegisterRenderers event,
-            net.minecraft.world.entity.EntityType<T> type, String family, float shadow, float scale) {
-        event.registerEntityRenderer(type, c -> new BossGeoRenderer<>(c, new Model<T>(family), shadow).withScale(scale));
+            net.minecraft.world.entity.EntityType<T> type, float shadow, float scale) {
+        ResourceLocation form = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        event.registerEntityRenderer(type, c -> new BossGeoRenderer<>(c, new Model<T>(form), shadow).withScale(scale));
     }
 
-    /** A family's model and clips, the form's own skin. */
+    /** A form's own model, skin and clips, all under its entity type's name. */
     private static final class Model<T extends WildBeast> extends DefaultedEntityGeoModel<T> {
         /** A wave 2 form's pose on the model: a fallen Thrall lies flat, a sleeping Warden sits low, a roosting Flitterfang hangs head down. */
         private void pose(RingBeast beast) {
@@ -122,14 +122,8 @@ public final class LandfallClient {
             });
         }
 
-        Model(String family) {
-            super(ExileFrontier.id(family));
-        }
-
-        @Override
-        public ResourceLocation getTextureResource(T beast) {
-            ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(beast.getType());
-            return type.withPath(p -> "textures/entity/" + p + ".png");
+        Model(ResourceLocation form) {
+            super(form);
         }
 
         @Override

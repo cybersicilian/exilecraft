@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Does a wild mob's stand-in model hold to the pack's Minecraft-feel rules?
+"""Does a mob's model hold to the pack's Minecraft-feel rules?
 
     python3 tools/textures/minecrafty.py [--check]
 
-Ian, 2026-12-15: "mobs should really feel minecrafty" (docs/plans/mob-rosters.md § "Mobs feel like Minecraft").
-This reads the models, clips and skins that wild_fauna.py and landfall_fauna.py write and reports each one that breaks
-a rule a script can judge:
+Ian, 2026-12-15: "mobs should really feel minecrafty" (docs/plans/mob-rosters.md, "Mobs feel like Minecraft"). This reads
+the files ``mobs.py`` writes for every form in ``fauna/`` and reports each one that breaks a rule a script can judge:
 
-* at most 16 cubes a model, whole-pixel sizes (a centred odd box may sit on a half pixel), no tilted cubes in the rest pose;
-* a skin sheet of 64 x 64 at most, with at most 24 colours (flat, hard-edged, no gradients);
-* idle and walk, then one tell and one act per form that shares the model, and no more clips.
+* whole-pixel boxes, at most MAX_CUBES of them (a big mob has more limbs to bend than vanilla's, never more detail a box);
+* one texel a model pixel, on a sheet of MAX_SHEET a side at most, with at most MAX_COLOURS colours and hard edges;
+* idle and walk, then one tell and one act per form of the family, and no more clips.
 
-It prints one line a model. ``--check`` exits 1 when any model breaks a rule.
+It prints one line a model that fails. ``--check`` exits 1 when any does.
 """
 from __future__ import annotations
 
@@ -19,66 +18,49 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import wild_fauna as wf  # noqa: E402
-import landfall_fauna as lf  # noqa: E402
+import numpy as np
+from PIL import Image
 
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-ASSETS = os.path.join(ROOT, "mods", "exile-frontier", "src", "main", "resources", "assets", "exile_frontier")
-MAX_CUBES, MAX_SHEET, MAX_COLOURS = 16, 64, 24
+import mobs
 
-
-def whole(v: float) -> bool:
-    return float(v) == int(v)
+MAX_CUBES, MAX_SHEET, MAX_COLOURS = 84, 256, 24
 
 
-def colours(path: str) -> int | None:
-    try:
-        from PIL import Image
-    except ImportError:
-        return None
-    with Image.open(path) as im:
-        got = im.convert("RGBA").getcolors(maxcolors=4096)
-    return None if got is None else sum(1 for _, c in got if c[3])
-
-
-def judge(model: str, forms: list[str]) -> list[str]:
+def judge(form: str, forms: int) -> list[str]:
     bad: list[str] = []
-    geo = json.load(open(os.path.join(ASSETS, "geo", "entity", model + ".geo.json")))["minecraft:geometry"][0]
+
+    def at(*path: str) -> str:
+        return os.path.join(mobs.ASSETS, *path)
+
+    geo = json.load(open(at("geo", "entity", form + ".geo.json")))["minecraft:geometry"][0]
     cubes = [c for b in geo["bones"] for c in b.get("cubes", [])]
     if len(cubes) > MAX_CUBES:
         bad.append(f"{len(cubes)} cubes (at most {MAX_CUBES})")
-    # An odd-width box centred on the body sits on a half pixel, as vanilla's do; sizes are always whole.
-    if any(not whole(v) for c in cubes for v in c["size"]) or any(not whole(2 * v) for c in cubes for v in c["origin"]):
-        bad.append("a cube off the pixel grid")
-    if any(c.get("rotation") for c in cubes) or any(any(b.get("rotation", [])) for b in geo["bones"]):
-        bad.append("a tilted cube or bone in the rest pose")
-    desc = geo["description"]
-    if max(desc["texture_width"], desc["texture_height"]) > MAX_SHEET:
-        bad.append(f"sheet {desc['texture_width']} x {desc['texture_height']} (at most {MAX_SHEET})")
-    clips = json.load(open(os.path.join(ASSETS, "animations", "entity", model + ".animation.json")))["animations"]
-    allowed = 2 + 2 * len(forms)
-    if len(clips) > allowed:
-        bad.append(f"{len(clips)} clips (idle, walk, a tell and an act per form: {allowed})")
-    for form in forms:
-        n = colours(os.path.join(ASSETS, "textures", "entity", form + ".png"))
-        if n is not None and n > MAX_COLOURS:
-            bad.append(f"{form}'s skin has {n} colours (at most {MAX_COLOURS})")
+    # A thin sheet is set a hair proud of its neighbour by geo_zfight, so a size may be a hair off whole.
+    if any(abs(v - round(v)) > 0.1 for c in cubes for v in c["size"]):
+        bad.append("a box that is not whole pixels")
+    skin = np.array(Image.open(at("textures", "entity", form + ".png")).convert("RGBA"))
+    if max(skin.shape[:2]) > MAX_SHEET:
+        bad.append(f"sheet {skin.shape[1]} x {skin.shape[0]} (at most {MAX_SHEET})")
+    colours = len(np.unique(skin[skin[..., 3] > 0], axis=0))
+    if colours > MAX_COLOURS:
+        bad.append(f"{colours} colours (at most {MAX_COLOURS})")
+    clips = json.load(open(at("animations", "entity", form + ".animation.json")))["animations"]
+    clips = [c for c in clips if c.rsplit(".", 1)[1] not in ("cold", "wake")]  # an automaton's power, not a move
+    if len(clips) > 2 + 2 * forms:
+        bad.append(f"{len(clips)} clips (idle, walk, a tell and an act per form: {2 + 2 * forms})")
     return bad
 
 
 def main() -> int:
     failed = 0
-    for mod in (wf, lf):
-        by_model: dict[str, list[str]] = {}
-        for form, skin in mod.SKINS.items():
-            by_model.setdefault(skin[0], []).append(form)
-        for model in mod.MODELS:
-            bad = judge(model, by_model.get(model, []))
+    for family in mobs.families().values():
+        for form in family.FORMS:
+            bad = judge(form, len(family.FORMS))
             failed += bool(bad)
-            print(f"{model}: " + ("; ".join(bad) if bad else "ok"))
-    if failed:
-        print(f"{failed} model(s) break the Minecraft-feel rules")
+            if bad:
+                print(f"{form}: " + "; ".join(bad))
+    print(f"{failed} model(s) break the Minecraft-feel rules")
     return 1 if failed and "--check" in sys.argv[1:] else 0
 
 

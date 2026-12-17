@@ -60,6 +60,23 @@ the mob it replaces: a tail in four segments, ears, nose and paws that move on t
 The rat's clips are Naturalist's states: `idle`, `walk`, `run`, `swim`, `standing` (rears up to beg when you hold its
 food), `sit` (tamed and told to sit), `sleep`.
 
+## Our own mobs (2026-12-16)
+
+Ian, 2026-12-17 UTC, of the boss repaint: "Not just bosses, but the mobs, etc." Every mob of Exile Frontier that stood
+on a striped-box stand-in has its own model and skin, built in code rather than drafted:
+
+- `tools/textures/fauna/`: one module a group (hounds, grazers, crawlers, diggers, flyers, shells, walkers, castings,
+  moon), each listing its `FAMILIES`. A family gives `build(m, form)`, its `FORMS` (a colour, grain and finish per role)
+  and its `CLIPS`; `kit.py` holds the shared limbs, wings and gaits.
+- `python3 tools/textures/mobs.py` writes a model, clips and skin per form, all under the entity type's name, which is
+  what the renderer and the hitboxes (the `*Parts` classes) load. `--check` finds stale files, `--only FAMILY` and
+  `--sheet OUT.png` draw without writing, `--pose CLIP:T` draws a moment of a clip.
+- `python3 tools/textures/mob_checks.py` poses every form through every clip and reports limbs that cross or sink into
+  the ground; `minecrafty.py --check` holds them to docs/plans/mob-rosters.md, "Mobs feel like Minecraft".
+
+A breakable zone is a bone of the zone's name, with `<zone>_stump` beside it for what is left. Clip names and lengths
+belong to the Java entities. The gale rider's clips are kept by hand. Not compiled or seen in game yet.
+
 ## Where it stands (2026-12-08)
 
 All ten critters are built and wired, not yet compiled or seen in game: rat, lizard and its tail, butterfly (seven

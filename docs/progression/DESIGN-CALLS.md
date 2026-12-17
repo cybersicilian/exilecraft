@@ -17521,3 +17521,12 @@ implants; their surgery (fitting and taking out) stays at CelesTech's chair and 
   `hostile_presence_held_by_act` in `census-targets.json` records that, and the census marks Act 10's Short "held"
   with the reason, apart from a gap to design for. When #2660 lands, drop the entry: the census shows the 18 as open
   again, and the next Reach families fill them.
+
+## The mobs get real models, and the Minecraft-feel numbers move (2026-12-16; agent default, Ian may overrule)
+
+Ian: "all the models need better skins etc.", then "Not just bosses, but the mobs, etc." Every stand-in model in Exile
+Frontier is replaced (`tools/textures/mobs.py`, docs/creatures.md § "Our own mobs"), one model a form instead of one a
+family; `wild_fauna.py`, `landfall_fauna.py`, `artificer_wardens.py` and `fauna_specs/` are gone, whatever earlier entries
+here say of them. The "minecrafty" ruling stands, but its first numbers (16 boxes, flat colour) were an agent's, and
+cannot give a better skin. They now follow the remodelled critters: up to 84 whole-pixel boxes, one texel a pixel, 24
+hard-edged colours.

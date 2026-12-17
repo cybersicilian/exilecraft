@@ -33,7 +33,7 @@ OUT = HERE / "index.json"
 # (namespace folder under mods/*/src/main/resources/assets, geo subfolder): where our own models live.
 ROOTS = [("exile_frontier", "geo/entity"), ("exile_core", "geo/entity/remodel")]
 # model: its skin when the texture is named for the entity, not the model (one model drawing several mobs).
-SKINS = {"moon_ram": "moonram", "regolith_skipper": "dustskipper", "vacuum_drifter": "airleech"}
+SKINS: dict[str, str] = {}
 
 
 def assets_of(ns: str) -> Path | None:

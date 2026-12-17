@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *   the break stuns it.</li>
  *   <li><b>Fire Eater</b>: the {@code jaw} breaks, and it cannot eat fire.</li>
  * </ul>
- * The Emberling and the Soot Chanter have a body and nothing to break. Models are stand-ins: the three salamanders
- * share {@code cinder_salamander} at three scales, the Scoria Back has its own.
+ * The Emberling and the Soot Chanter have a body and nothing to break. Each form has its own model
+ * ({@code geo/entity/<form>}, {@code tools/textures/mobs.py}).
  */
 public final class CinderParts {
     private CinderParts() {}
@@ -25,13 +25,13 @@ public final class CinderParts {
     public static final String BODY = "body", VENTS = "vents", JAW = "jaw";
     public static final float EMBERLING_SCALE = 0.5F, SCORIA_BACK_SCALE = 1.5F, FIRE_EATER_SCALE = 1.8F;
 
-    public static final BossParts.Spec EMBERLING = spec("cinder_salamander", EMBERLING_SCALE, Blocks.MAGMA_BLOCK.defaultBlockState(),
+    public static final BossParts.Spec EMBERLING = spec("emberling", EMBERLING_SCALE, Blocks.MAGMA_BLOCK.defaultBlockState(),
             SoundEvents.NETHERRACK_HIT, SoundEvents.NETHERRACK_BREAK);
-    public static final BossParts.Spec SOOT_CHANTER = spec("cinder_salamander", 1.0F, Blocks.COAL_BLOCK.defaultBlockState(),
+    public static final BossParts.Spec SOOT_CHANTER = spec("soot_chanter", 1.0F, Blocks.COAL_BLOCK.defaultBlockState(),
             SoundEvents.NETHERRACK_HIT, SoundEvents.NETHERRACK_BREAK);
     public static final BossParts.Spec SCORIA_BACK = spec("scoria_back", SCORIA_BACK_SCALE, Blocks.BASALT.defaultBlockState(),
             SoundEvents.BASALT_HIT, SoundEvents.BASALT_BREAK, BossParts.Zone.breaks(VENTS, 1.0F, 0.25F, 1.0F));
-    public static final BossParts.Spec FIRE_EATER = spec("cinder_salamander", FIRE_EATER_SCALE, Blocks.MAGMA_BLOCK.defaultBlockState(),
+    public static final BossParts.Spec FIRE_EATER = spec("fire_eater", FIRE_EATER_SCALE, Blocks.MAGMA_BLOCK.defaultBlockState(),
             SoundEvents.NETHERRACK_HIT, SoundEvents.NETHERRACK_BREAK, BossParts.Zone.breaks(JAW, 1.0F, 0.25F, 1.0F));
 
     /** A body, and one more zone on the bone of its own name when a form has one. */
