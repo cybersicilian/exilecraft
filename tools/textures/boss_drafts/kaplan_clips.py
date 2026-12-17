@@ -34,11 +34,12 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from anim import EASE  # noqa: E402
 from geo_grip import Grip, Joint, Prop, Rig, held, place, track  # noqa: E402
-from geo_rig import two_bone  # noqa: E402
+from geo_clear import clear_all  # noqa: E402
+from geo_unclip import still  # noqa: E402
 from kaplan_limbs import HOLLOW, closed, toes  # noqa: E402
 
-THIGH, SHIN = 64.0, 60.0  # rig pixels, hip to knee and knee to ankle
-ANKLE = 12.0  # the ankle's height over the sole
+THIGH = 64.0  # rig pixels, hip to knee
+HIP, SHIN_HALF = 136.0, 27.0  # the hip's height standing, and half a banded shin's depth
 AXE_X = -120.0  # the haft's line in the file (kaplan_rig.axe)
 # The axe: its haft's foot and axis, its blade facing -z. Each fist's hollow, the middle of the bar its fingers wrap
 # (``kaplan_limbs``), and its tube, thumb side toward the axe's head.
@@ -86,15 +87,12 @@ def hips(drop: float = 0.0, roll: float = 0.0, lunge: float = 0.0) -> dict:
     return {"hips": {"rotation": [0, 0, roll], "position": [0, -drop, -lunge]}}
 
 
-def folded(side: str, drop: float, reach: float, splay: float = 30.0) -> dict:
-    """A leg folded under a hip ``drop`` pixels lower than at rest, its sole flat on the old floor ``reach`` pixels
-    ahead of the hip: the thigh and shin solved in the leg's plane, the foot turned back to level. The knee is splayed
-    ``splay`` degrees out to his side, so his chest pitched over it clears it."""
-    rise = -(136.0 - drop - ANKLE)
-    a1, a2 = two_bone(THIGH, SHIN, reach, rise, bend=1)
-    thigh, shin = -(a1 + 90.0), -(a2 + 90.0)
-    out = -splay if side == "left" else splay  # a left limb goes out along -z
-    return {f"{side}_thigh": [thigh, 0, out], f"{side}_shin": [shin - thigh, 0, 0], f"{side}_foot": [-shin, 0, -out]}
+def trailing(side: str, drop: float) -> dict:
+    """A leg knelt on the deck under a hip ``drop`` pixels lower than at rest (28 at least), its knee behind the hip and
+    its shin laid flat back along the deck. Folded up in front, a thigh as thick as his went through his chest."""
+    back = float(np.degrees(np.arccos(np.clip((HIP - drop - SHIN_HALF) / THIGH, 0.0, 1.0))))
+    return {f"{side}_thigh": [back, 0, 0], f"{side}_shin": [90.0 - back, 0, 0], f"{side}_foot": [60, 0, 0],
+            **toes(side, 0)}
 
 
 def key(t: float, ease: str | None, *parts: dict) -> dict:
@@ -127,6 +125,8 @@ def neck(rig: Rig, pose: dict) -> np.ndarray:
     """Between his shoulders, posed: what a two-handed swing turns about."""
     return sum(rig.point(pose, f"{side}_upper_arm", rig.bones[f"{side}_upper_arm"]["pivot"]) for side in GRIPS) / 2.0
 
+
+HOOD = Joint("hood", axes=(1, 1, 1), low=(-60, -60, -30), high=(40, 60, 30))  # it draws back from a fist or the haft
 
 Params = dict[str, float]
 
@@ -264,14 +264,14 @@ def kneeling_legs() -> dict:
 
 
 def low_body(plunged: str) -> dict:
-    """Brought low: the bay under one foot gone, that leg down through the floor to the hip, the other folded up
-    under him, his chest pitched over onto his free hand."""
+    """Brought low: the bay under one foot gone, that leg down through the floor past the knee, the other
+    knelt on the deck and trailing behind, his chest pitched over onto his free palm."""
     other = "right" if plunged == "left" else "left"
-    drop = 110.0
+    drop = 75.0
     return {"root": {"rotation": [0, 0, 0], "position": [0, -drop, 0]},
-            f"{plunged}_thigh": [-8, 0, 0], f"{plunged}_shin": [4, 0, 0], **folded(other, drop, 40.0),
-            "torso": [42, 0, 4 if plunged == "left" else -4], "hood": [-18, 0, 0],
-            **arm("left", -10, -20, 25, 6), **fist("left", -20, -10), **arm("right", -40, -30, 0, 10)}
+            f"{plunged}_thigh": [-8, 0, 0], f"{plunged}_shin": [4, 0, 0], **trailing(other, drop),
+            "torso": [36, 0, 4 if plunged == "left" else -4], "hood": [-18, 0, 0],
+            **arm("left", -10, -60, 90, out=20), **fist("left", 10, -10), **arm("right", -40, -30, 0, 10)}
 
 
 def grounded(rig: Rig, pose: dict, bones: list[str]) -> float:
@@ -459,7 +459,7 @@ def rise(rig: Rig) -> Clip:
     """The reveal: a hand on his knee, up off it leaning on the axe, the hood lifted, the axe swung up and set down
     beside him."""
     k = kneeling(rig, 6, [10, 0, 0], KNEE_OUT)  # the kneel loop's first key, exactly
-    push = {**kneeling(rig, 26, [4, 0, 0], KNEE_PUSH), **fist("left", 4, 24)}  # leaning onto the hand, claws in
+    push = {**kneeling(rig, 14, [4, 0, 0], KNEE_PUSH), **fist("left", 4, 24)}  # leaning onto the hand, claws in
     half = on_knees(rig, {"left_thigh": [-40, 0, 0], "left_shin": [40, 0, 0], "left_foot": [0, 0, 0],
                           "right_thigh": [-20, 0, 0], "right_shin": [40, 0, 0], "right_foot": [-20, 0, 0],
                           **toes("right", 0, 0), **toes("left", 0, 10)},
@@ -483,9 +483,9 @@ def brought_low(plunged: str) -> Clip:
     drops and the axe toppling onto the deck beside him, where he grabs it to brace himself; then held there
     (LOW_TICKS 100), hauling breaths, the hood up at whoever did it."""
     p = {**low_body(plunged), **GRIPPED}
-    heave = {**p, "torso": [38, 0, p["torso"][2]], "hood": [-32, 0, 0]}
+    heave = {**p, "torso": [32, 0, p["torso"][2]], "hood": [-32, 0, 0]}
     return {"length": 2.0, "loop": "hold", "keys": [
-        key(0.0, None, GRIPPED), key(0.5, "in_cubic", p), key(0.8, "out", {**p, "torso": [46, 0, p["torso"][2]]}),
+        key(0.0, None, GRIPPED), key(0.5, "in_cubic", p), key(0.8, "out", {**p, "torso": [40, 0, p["torso"][2]]}),
         key(1.4, "in_out", heave), key(2.0, "in_out", p)],
         "hold": hold([(0.0, None, PLANTED), (0.6, "in_out", BRACE)],
                      right=[(0.0, STAND), (0.15, None), (0.45, None), (0.85, 100.0)])}
@@ -496,8 +496,8 @@ def haul_out(plunged: str) -> Clip:
     the edge, and he stands, the axe stood beside him and his fist shifting to hold it at his hip."""
     p = {**low_body(plunged), **GRIPPED}
     other = "right" if plunged == "left" else "left"
-    climb = {"root": {"rotation": [0, 0, 0], "position": [0, -45, 0]}, **folded(other, 45.0, 30.0),
-             f"{plunged}_thigh": [-95, 0, 0], f"{plunged}_shin": [95, 0, 0], "torso": [30, 0, 0], "hood": [-20, 0, 0],
+    climb = {"root": {"rotation": [0, 0, 0], "position": [0, -45, 0]}, **trailing(other, 45.0),
+             f"{plunged}_thigh": [-80, 0, -12 if plunged == "left" else 12], f"{plunged}_shin": [80, 0, 0], "torso": [12, 0, 0], "hood": [-20, 0, 0],
              **arm("left", -30, -10, 20), **GRIPPED}
     stand = {"root": {"rotation": [0, 0, 0], "position": [0, 0, 0]}, **GRIPPED}
     return {"length": 2.0, "loop": "hold", "keys": [
@@ -548,8 +548,9 @@ def death() -> Clip:
         "hold": carried()}
 
 
-def clips(rig: Rig, report: Callable[[str], None] = print) -> dict:
-    """Every clip, its hold worked out frame by frame (``geo_grip.held``); reports how far each fist missed its haft."""
+def clips(geo: dict, materials: dict, only: set[str] = frozenset(), report: Callable[[str], None] = print) -> dict:
+    """Every clip (or ``only`` some), its hold worked out frame by frame (``geo_grip.held``); reports how far each fist missed its haft."""
+    rig = Rig(geo)
     raw = {"idle": idle(), "walk": walk(), "plant": plant(), "fell": fell(rig), "axe_stuck": axe_stuck(rig),
            "axe_wrench": axe_wrench(rig), "kneel": kneel(rig), "rise": rise(rig),
            "low_left": brought_low("left"), "low_right": brought_low("right"),
@@ -558,11 +559,14 @@ def clips(rig: Rig, report: Callable[[str], None] = print) -> dict:
     import kaplan_moves  # the Axe's other blows, the Hand's and the Clamp's (#2202); it builds on this file
     axe, plain = kaplan_moves.raw(rig)
     raw.update(axe)
-    out = dict(plain)  # the Hand's and the Clamp's clips hold nothing: their keys are their own
+    if only:
+        raw, plain = ({n: c for n, c in some.items() if n in only} for some in (raw, plain))
+    ready: dict[str, tuple[dict, dict | None]] = {name: (clip, None) for name, clip in plain.items()}
     for name, clip in raw.items():
         done = held(clip, rig, {"axe": AXE}, GRIPS, ARMS)
         frames = done.pop("_grip_misses")
         bad = [f for f in frames if f[2] > 3.0]
         report(f"{name}: grip miss {done.pop('_grip_miss')} px" + (f", over 3 px at {bad[:6]}..." if bad else ""))
-        out[name] = done
-    return out
+        ready[name] = (done, clip["hold"]["hands"])
+    # Arms and axe carried clear of his body (Ian, 2026-12-16): the Hand's clips free his left arm alone.
+    return clear_all(geo, still(geo, materials), ready, AXE, GRIPS, ARMS, report, [HOOD])

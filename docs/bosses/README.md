@@ -208,6 +208,15 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    A bone whose entry says `"same": "<other bone>"` wears that bone's skin cube for cube (their cubes' sizes must
    match) and takes no room on the sheet: mirrored wings, a worm's repeated rings and a crane's four booms each cost
    one patch, which is how the Leviathan's 531 cubes fit one 2048² sheet.
+   **Painted as one body** (Ian, 2026-12-16: "all the models need better skins"): `skin_form.py` stands the whole model
+   at rest and gives each face what a painter would see there, so a body never reads as a stack of crates. A material's
+   swatch runs on from box to box, creases and undersides fall dark, light falls from above and ahead, wear lies in
+   patches across the body, and an edge is lit only where it is a real corner (no line where two boxes are flush, a
+   crease where parts meet). Glass and gel keep `skin.py`'s painters; the critters (`creatures.py`) still paint box by
+   box (`form=False`). Finishes of its own: `wrapped` (linen bands), `soaked` (a dark wet hem), `hem` and `gilt` (braid
+   along the cloth's outline in the `trim` metal), `harlequin`; a look's `tone` shifts it lighter or darker.
+   **Colour blocks:** `boss_drafts/looks.json` lays a second look over named bones of a model, so no boss is one
+   material from head to foot. Judge a skin whole first: at thumbnail size its parts should read by colour alone.
    When the patches no longer fit on shelves, `geo_paint.py`'s `pack_tight` nests them into each other's empty
    corners instead (only then, so other layouts stay as they are): Kaplan at 38 blocks fits one 2048² sheet this way.
    A band round a big box is four strips, not a ring: a ring as one box spends a whole top face on the sheet.
@@ -259,7 +268,9 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    fist is turned onto its haft every frame. A foot's toes, or a boot's toe cap, take a line in `geo_toes.TOES`: they
    are hinged when the model is painted and turned from what the foot does in the baked clip (flat on the floor as the
    heel lifts, hanging when the foot is in the air), so no clip keys them. `bosses.py --only <boss> --skins` writes
-   the model, skins and toes again and keeps the shipped clips. The self-collision pass clears five clips at once
+   the model, skins and toes again and keeps the shipped clips. A
+   weapon held in the fists is carried clear of the body first (`geo_clear.py`, from the rig): the haft shifts a little
+   and the arms turn round it, fists kept on it, so a swing never runs a forearm through a hood. The self-collision pass clears five clips at once
    (`EXILE_UNCLIP_JOBS`).
    **Own projectiles** (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): whatever a
    boss throws flies as its own body, a model painted from the boss's palette, never a vanilla projectile (arrow,

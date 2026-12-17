@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build Kaplan's drafts from his plan (docs/bosses/23-kaplan.md, Model and Animations).
 
-    python3 tools/textures/boss_drafts/kaplan_rig.py && python3 tools/textures/bosses.py --only kaplan
+    python3 tools/textures/boss_drafts/kaplan_rig.py [CLIP ...] && python3 tools/textures/bosses.py --only kaplan
 
 Writes ``kaplan.geo.json``, ``kaplan.materials.json``, an empty ``kaplan.animation.json`` (every clip is
 choreographed) and ``kaplan.choreo.json`` (his clips from ``kaplan_clips.py``) beside this file, which ``bosses.py``
-paints and bakes into the mod. Safe to run again.
+paints and bakes into the mod. Safe to run again. Clearing every clip takes about an
+hour; with clips named, only those are worked out again and the rest stay as they are in ``kaplan.choreo.json``.
 
 **The rig is built at 19 blocks and drawn at scale 2** (``KaplanGeoModel``), so with the 2x skin every texel on screen
 is 1/16 block, as the world's are. Rig pixels, y up from the floor, front at -z, his left at +x; 8 rig pixels make a
@@ -41,7 +42,6 @@ from geo_build import cube  # noqa: E402
 from geo_rig import bone  # noqa: E402
 import kaplan_clamp  # noqa: E402
 import kaplan_limbs  # noqa: E402
-from geo_grip import Rig  # noqa: E402
 from kaplan_clips import AXE_X, LOW, clips  # noqa: E402
 from kaplan_moves import CLAMP_CLIPS, HAND_CLIPS, effects as move_effects  # noqa: E402
 
@@ -122,6 +122,10 @@ def choreo() -> dict:
     """Springs for what trails: the hem rags on the hips, the capes on his shoulders, the vents on the clamp, the hood a
     little behind his stoop, the veil under it; the fire cage swinging on its chain. Every clip holds the axe, worked
     out frame by frame with his fists solved onto it (``kaplan_clips.clips``)."""
+    only, kept = set(sys.argv[1:]), {}
+    if only:
+        with open(os.path.join(HERE, f"{MODEL}.choreo.json")) as f:
+            kept = json.load(f)["clips"]
     springs = {"tunic_hem_rags": {"driver": "hips", "stiffness": 40, "damping": 5, "gain": 0.12, "limit": 22,
                                   "axes": [1, 0, 1]}}
     for side in ("left", "right"):
@@ -139,7 +143,7 @@ def choreo() -> dict:
             # The cage swings on the axe's and the move's clips only: a hand or clamp clip that baked it would pin it
             # over theirs (each actor keys only its own bones, KaplanBody).
             "hangs": {"cage": {"damping": 0.8, "limit": 35, "except": HAND_CLIPS + CLAMP_CLIPS}},
-            "clips": clips(Rig(model()["minecraft:geometry"][0]))}
+            "clips": {**kept, **clips(model()["minecraft:geometry"][0], materials(), only)}}
 
 
 def effects() -> dict:

@@ -109,7 +109,7 @@ ticks), both feet on one bay. His feet are 5 by 6 blocks, with a 5-block gap bet
 each, so you can run between his legs or past him along the edge. He strides once every 60 ticks in phase 1, 50 in
 phase 2, 40 in phase 3 and 30 in phase 4.
 
-- **Brought low:** a bay falls under **one foot**. That leg plunges through to the hip, he pitches forward onto his
+- **Brought low:** a bay falls under **one foot**. That leg plunges through past the knee, the other kneels trailing behind him, he pitches forward onto his
   hand, and his hooded head comes down to the deck before him for 100 ticks. He takes 8% of his health and ×1.5 from
   everything, his mask is in reach of a blade, and he attacks with nothing but his Clamp. Then he hauls the leg out
   (40 ticks) and goes on.
@@ -229,8 +229,9 @@ He chops right-handed: his left fist holds the haft's foot and his right slides 
 to his left as the axe comes over. A one-handed carry (the Fall, the Climb, his death) goes the other way: the arm is
 keyed and the axe rides in the fist. His arms are 134 px from shoulder to fist with 160 between the shoulders, so both
 fists meet the haft only near his middle: the stroke is raised high before his face (behind his head is the clamp) and
-lands with his fists at his chest, lunged in, the haft 26 degrees below level. The clipping pass leaves these clips as
-solved (`bosses.UNCLIP_SKIP`).
+lands with his fists at his chest, lunged in, the haft 26 degrees below level. Then `geo_clear.py` carries axe and arms clear of his
+body together, the fists kept on the haft (Ian, 2026-12-16: "Kaplan clips into himself": his forearms had run through
+his hood and chest in every overhead swing), so the general clipping pass skips these clips (`bosses.UNCLIP_SKIP`).
 
 | Name | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
