@@ -39,13 +39,17 @@ public final class SpecimenBook extends SimpleJsonResourceReloadListener {
         Map<ResourceLocation, Specimen> loaded = new HashMap<>();
         Map<Item, ResourceLocation> items = new HashMap<>();
         Map<String, ResourceLocation> gems = new HashMap<>();
+        List<String> absent = new ArrayList<>();   // a page with nothing to study it by stays out of the book
         boolean cut = ModList.get().isLoaded(GemStacks.APOTHEOSIS);
         files.forEach((file, json) -> {
             try {
                 for (Specimen s : Specimen.parse(json.toString())) {
                     List<String> here = s.items().stream().filter(i -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(i))).toList();
                     String gem = cut ? s.gem() : "";
-                    if (here.isEmpty() && gem.isEmpty()) continue;
+                    if (here.isEmpty() && gem.isEmpty()) {
+                        absent.add(s.id());
+                        continue;
+                    }
                     ResourceLocation id = ResourceLocation.parse(s.id());
                     loaded.put(id, new Specimen(s.id(), s.kind(), s.latin(), s.act(), s.lineage(), s.hardness(), here, gem));
                     here.forEach(i -> items.put(BuiltInRegistries.ITEM.get(ResourceLocation.parse(i)), id));
@@ -60,6 +64,7 @@ public final class SpecimenBook extends SimpleJsonResourceReloadListener {
         byItem = Map.copyOf(items);
         byGem = Map.copyOf(gems);
         ExileCore.LOGGER.info("Specimens: {} plants, {} minerals", count(Book.HERBARIUM), count(Book.LAPIDARY));
+        if (!absent.isEmpty()) ExileCore.LOGGER.info("Specimens: no item in this game for {}", absent);
     }
 
     /** A plant's leaves, logs and blocks teach it too, without a place on its page ({@link Kinship#parts}). */
