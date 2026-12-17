@@ -106,7 +106,8 @@ def column(name, layers, count):
         {"type": "minecraft:biome"}])
 
 
-def flowers(name, provider, tries, count):
+def flowers(name, provider, tries, count, heightmap="MOTION_BLOCKING"):
+    """A patch of plants; `heightmap` "WORLD_SURFACE_WG" keeps it on the ground under a closed canopy."""
     feature = {"feature": {"type": "minecraft:simple_block", "config": {"to_place": provider}},
                # Solid ground under each plant: y_spread lets a try land in the air above a slope, and modded
                # plants with a lenient canSurvive (Alpine Whispers' hoarfrost grass) were left floating there.
@@ -115,7 +116,7 @@ def flowers(name, provider, tries, count):
                    {"type": "minecraft:solid", "offset": [0, -1, 0]}]}}]}
     w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:random_patch", "config": {
         "tries": tries, "xz_spread": 7, "y_spread": 3, "feature": feature}})
-    return scatter(name, i(name), count)
+    return scatter(name, i(name), count, heightmap)
 
 
 WATER = {"Name": "minecraft:water", "Properties": {"level": "0"}}

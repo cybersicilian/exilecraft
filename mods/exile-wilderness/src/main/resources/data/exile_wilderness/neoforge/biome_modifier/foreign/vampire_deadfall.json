@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "vampirism:vampire_forest",
+  "features": "exile_wilderness:foreign/vampire_deadfall",
+  "step": "vegetal_decoration"
+}

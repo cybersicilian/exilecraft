@@ -172,6 +172,29 @@ worldgen/biome/`; each is the original plus its air, features unchanged. **Gotch
 files, so after a Terralith update re-extract and re-run the writer, or our copies hide Terralith's new features. Boot
 and re-score: #3403.
 
+### Vampire forest (2026-12-17)
+
+Ian: "wherever the cursed grass is coming from, that biome needs touched up". Cursed grass (`vampirism:cursed_grass`)
+is the surface of one biome, Vampirism's `vampirism:vampire_forest` (Hardlands ring): its TerraBlender surface rule
+lays cursed grass over cursed earth, and the grass only spreads onto cursed earth, so it never leaves the biome. The
+floor was one flat near-black (the grass top averages RGB 21, 21, 21) under two spruces of one shape, with black
+tinted short grass, a few red roots and an orchid every fourth chunk. The same table now gives it four set pieces
+under `exile_wilderness:foreign/vampire_*` (guarded by `mod_loaded: vampirism`) and its air:
+
+| Piece | Step | How often | What |
+|---|---|---|---|
+| `vampire_litter` | local modifications | 1 chunk in 3 | a patch of podzol 3 to 6 across (needle litter; not cursed earth, so the grass does not creep back) |
+| `vampire_deadfall` | vegetal | 1 in 4 | a fallen dark spruce, partly stripped, mushrooms on top |
+| `vampire_tors` | vegetal | 1 in 7 | one or two boulders of dark stone and cobbled dark stone |
+| `vampire_brush` | vegetal | every chunk | a thin patch of dead bushes and brown and red mushrooms on the ground |
+
+Air: `minecraft:crimson_spore` at 0.006, written by `--from` into
+`datapacks/exile-world/data/vampirism/worldgen/biome/vampire_forest.json` (the original from Vampirism 1.10.13 plus
+that one key; re-extract and re-run after a Vampirism update). World update: epoch 9,
+`vampire_forest_2026_12_17.json`. Left for Ian: the biome's colours (grass and leaves tinted 0x101010, sky 0x131313,
+fog 0x171717, blood-red water) are Vampirism's own and unchanged; cursed hanging roots are in the Herbarium but no
+feature places them; the hard line where cursed grass meets the neighbour's ground. Not compiled, not booted.
+
 ## Everywhere modifiers gated to fitting biomes (#3406, 2026-12-12)
 
 None of the broad `#minecraft:is_overworld` modifiers below targets the whole overworld any longer, and none reaches `exile_frontier:dissonance`:

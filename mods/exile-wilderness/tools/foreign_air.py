@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Air and set pieces for the biomes we don't own: Terralith's, and the vanilla overworld biomes Terralith rewrites
-(#3403). The full biome audit (docs/biome-audit.md, "Full audit", 2026-12-12) found 86 of Terralith's 95 biomes and 40
+"""Air and set pieces for the biomes we don't own: Terralith's, the vanilla overworld biomes Terralith rewrites
+(#3403), and Vampirism's vampire forest (the home of cursed grass; touched up 2026-12-17). The full biome audit (docs/biome-audit.md, "Full audit", 2026-12-12) found 86 of Terralith's 95 biomes and 40
 of vanilla's 45 with no particles, and Terralith's showpiece landforms (volcanic peaks, caldera, yellowstone, granite
 cliffs) with nothing on them. Two tables, kept like atmosphere.py and setpieces.py are for our own biomes:
 
@@ -17,7 +17,7 @@ Two routes, because a biome's air can only be set by replacing its whole file, a
         Writes the set pieces' configured and placed features and one NeoForge biome modifier
         (neoforge:add_features) each into the mod's resources (data/exile_wilderness/.../foreign/), so they ship with
         exile_wilderness and land at the end of their step in Terralith's own biome, with Terralith's features kept and
-        no biome file replaced. Terralith's are guarded by mod_loaded. Needs nothing but this checkout.
+        no biome file replaced. Terralith's and Vampirism's are guarded by mod_loaded. Needs nothing but this checkout.
 
     python3 foreign_air.py --from DIR [--out DATAPACK] [--dry-run]
         Writes the air: for every AIR row whose original is at DIR/data/<ns>/worldgen/biome/<path>.json, a copy of that
@@ -37,7 +37,13 @@ first and the Terralith jar over it, keeping only the biome files:
     cd - && python3 mods/exile-wilderness/tools/foreign_air.py --from build/biome-originals
 
 (The client jar can also be ~/.minecraft/versions/1.21.1/1.21.1.jar; biomegen.JARS lists where it is looked for.)
-The overrides are pinned to that Terralith version: when Terralith is updated, unpack it again and rerun, or its new
+Vampirism's one biome comes from its own jar, unpacked into a folder of its own (`--from` only writes the rows whose
+original it finds, and says "no original" for the rest):
+
+    unzip -o <pack>/mods/Vampirism-1.21-1.10.13.jar 'data/vampirism/worldgen/biome/*' -d build/vampirism-originals
+    python3 mods/exile-wilderness/tools/foreign_air.py --from build/vampirism-originals
+
+The overrides are pinned to that Terralith version (and that Vampirism version): when Terralith is updated, unpack it again and rerun, or its new
 features will be hidden behind our old copies. Then boot (through the game slot) and check the log for biome codec
 errors, and re-score with tools/worldgen/biome_content.
 """
@@ -54,7 +60,7 @@ sys.path.insert(0, str(HERE))
 
 from atmosphere import dust, plain, sound  # noqa: E402
 from biomegen import NS, ROOT, i, w  # noqa: E402
-from ringtable import GRANITE_FINDS, LOCAL, TOP, VEGETAL, WATER, landform, mix, one, placed, span  # noqa: E402
+from ringtable import GRANITE_FINDS, LOCAL, TOP, VEGETAL, WATER, flowers, landform, mix, one, placed, span  # noqa: E402
 
 REPO = HERE.parents[2]
 OUT = REPO / "datapacks" / "exile-world"
@@ -73,6 +79,9 @@ PETALS = lambda p: plain("cherry_leaves", p)  # noqa: E731
 
 T = "terralith:"
 M = "minecraft:"
+V = "vampirism:"
+#: The mod a foreign biome needs, by its namespace: its modifiers load only with that mod (vanilla needs none).
+GUARDS = {T: "terralith", V: "vampirism"}
 
 AIR: dict[str, dict] = {
     # ---- Terralith: volcanic and geothermal ground -------------------------------------------------------------
@@ -203,6 +212,9 @@ AIR: dict[str, dict] = {
     M + "stony_shore": dust(0xF4F1E6, 0.5, 0.001),                 # salt spray
     M + "dripstone_caves": dust(0xA0826A, 0.5, 0.002),             # dripstone grit
     M + "lush_caves": SPORE(0.004),
+    # ---- Vampirism -----------------------------------------------------------------------------------------------
+    V + "vampire_forest": plain("crimson_spore", 0.006),           # red motes against the black wood; it keeps its
+                                                                   # own crimson-forest sounds and music
 }
 
 
@@ -338,6 +350,22 @@ def pieces() -> dict[str, list[tuple[int, str]]]:
                                dressing_chance=0.6)),
             (LOCAL, landform(f("slopes_tors"), 10, shape="column", radius=(2, 3), height=(3, 6),
                              body=mix(stone=2, andesite=1), inner=one("snow_block"), inner_chance=0.6))],
+        # The vampire forest's floor was one flat black: cursed grass under two spruces of one shape. Needle litter in
+        # patches, fallen dark spruce, outcrops of its own dark stone, and dead brush and mushrooms under the canopy.
+        # The cursed spruce's log is left out (it is the live, bark-spreading one); nothing here is cursed earth, so
+        # the grass does not creep back over the litter.
+        V + "vampire_forest": [
+            (LOCAL, landform(f("vampire_litter"), 3, shape="vents", radius=(3, 6), height=1, body=one("podzol"),
+                             inner=one("podzol"), inner_chance=0.0)),
+            (VEGETAL, landform(f("vampire_deadfall"), 4, shape="log", radius=(3, 6), height=1,
+                               body=one(V + "dark_spruce_log"), inner=one(V + "stripped_dark_spruce_log"),
+                               inner_chance=0.2, dressing=mix(brown_mushroom=3, red_mushroom=1),
+                               dressing_chance=0.3)),
+            (VEGETAL, landform(f("vampire_tors"), 7, shape="boulders", radius=(2, 3), height=(1, 2),
+                               body=mix(vampirism__dark_stone=3, vampirism__cobbled_dark_stone=1),
+                               inner=one(V + "cobbled_dark_stone"), inner_chance=0.08)),
+            (VEGETAL, flowers(f("vampire_brush"), mix(dead_bush=4, brown_mushroom=2, red_mushroom=1), 10, 1,
+                              heightmap="WORLD_SURFACE_WG"))],
     }
 
 
@@ -348,8 +376,8 @@ def write_features() -> None:
     table = pieces()
     for biome, rows in table.items():
         for step, fid in rows:
-            cond = ({"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "terralith"}]}
-                    if biome.startswith(T) else {})
+            mod = GUARDS.get(biome.split(":", 1)[0] + ":")
+            cond = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": mod}]} if mod else {}
             w(f"data/{NS}/neoforge/biome_modifier/{fid.split(':', 1)[1]}.json",
               {**cond, "type": "neoforge:add_features", "biomes": biome, "features": fid, "step": STEPS[step]})
     print(sum(len(v) for v in table.values()), "set pieces in", len(table), "biomes")

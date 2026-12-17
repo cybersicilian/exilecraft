@@ -1,0 +1,13 @@
+{
+  "epoch": 9,
+  "note": "The vampire forest's touch-up (2026-12-17, docs/biome-audit.md § Vampire forest): needle litter, fallen dark spruce, dark stone outcrops, and dead brush and mushrooms under the canopy. Any of them could land in a base, so only where players spent at most five minutes. The red motes in its air are a biome effect and need no replay.",
+  "dimensions": [
+    "minecraft:overworld"
+  ],
+  "replay": [
+    { "feature": "exile_wilderness:foreign/vampire_litter", "max_inhabited_ticks": 6000 },
+    { "feature": "exile_wilderness:foreign/vampire_deadfall", "max_inhabited_ticks": 6000 },
+    { "feature": "exile_wilderness:foreign/vampire_tors", "max_inhabited_ticks": 6000 },
+    { "feature": "exile_wilderness:foreign/vampire_brush", "max_inhabited_ticks": 6000 }
+  ]
+}
