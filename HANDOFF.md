@@ -67,7 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](docs/handoff/current-state-2026-12-13-merge.md), [Dec 14](docs/handoff/current-state-2026-12-14.md) [Dec 15, closed work](docs/handoff/current-state-2026-12-15.md) and [Dec 15, implants, SCP, town growth, far terrain, vehicles, Wayworks survey, perks](docs/handoff/current-state-2026-12-15-more.md) first.
 
-**Townsfolk relations 12/17** ([#3581](https://github.com/cybersicilian/exilecraft/issues/3581)): ties remember why they began, and feuds, debts, blame and vows open from what happens (exile-legends `tale/`); the player can make peace or pay a debt. Type-checked, rule tests pass; not built with Gradle or played. docs/townsfolk-relations.md.
+**Townsfolk relations 12/17** ([#3581](https://github.com/cybersicilian/exilecraft/issues/3581)): ties remember why they began, and feuds, debts, blame and vows open from what happens (exile-legends `tale/`); the player can make peace or pay a debt, and people ask errands out of their own stories (#3583, closed: a peace gift, a wake, an apprentice's practice). exile-legends built, 277 tests pass; not played. docs/townsfolk-relations.md.
 
 **Flags 12/17** ([#3579](https://github.com/cybersicilian/exilecraft/issues/3579)): Supplementaries' flags flap in the pack's wind (Core `compat/supplementaries/client/FlagCloth`, exile-rules `weather/Flutter`), two or three stacked join into one large flag, and Wayworks towers and keeps fly them (Wayworks `heraldry.py`; the 96 compiled templates patched to match). Type-checked with javac, `FlutterTest` passes; not seen in a client.
 
@@ -150,7 +150,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- Townsfolk relations: [#3581](https://github.com/cybersicilian/exilecraft/issues/3581) playtest and tune; [#3582](https://github.com/cybersicilian/exilecraft/issues/3582) townsfolk act on their ties; [#3583](https://github.com/cybersicilian/exilecraft/issues/3583) errands from a person's own story.
+- Townsfolk relations: [#3581](https://github.com/cybersicilian/exilecraft/issues/3581) playtest and tune; [#3582](https://github.com/cybersicilian/exilecraft/issues/3582) townsfolk act on their ties.
 - [#2375](https://github.com/cybersicilian/exilecraft/issues/2375) · Spatial IO into Cyberspace: build and boot. [#2550](https://github.com/cybersicilian/exilecraft/issues/2550) · Sculpts for the other formed machines.
 - [#3584](https://github.com/cybersicilian/exilecraft/issues/3584) · Towns of fifty: what is left after the tick cost was cut.
 - [#3585](https://github.com/cybersicilian/exilecraft/issues/3585) · Pasture animals stray and no herder brings them back.
