@@ -60,7 +60,7 @@ public final class TownErrands {
         Asks.register(new Asks.Source() {
             @Override
             public Collection<Ask> of(ServerPlayer player, Entity giver) {
-                return errand(player, giver).map(e -> List.of(e.ask())).orElse(List.of());
+                return marked(player, giver);
             }
 
             @Override
@@ -74,12 +74,14 @@ public final class TownErrands {
 
             @Override
             public boolean handIn(ServerPlayer player, Entity giver, Ask ask) {
+                MARKED.clear();
                 return errand(player, giver).filter(e -> e.ask().id().equals(ask.id()))
                         .flatMap(e -> ErrandRewards.handIn(player, (TownspersonEntity) giver, e)).isPresent();
             }
 
             @Override
             public void take(ServerPlayer player, Entity giver, Ask ask) {
+                MARKED.clear();
                 errand(player, giver).filter(e -> e.ask().id().equals(ask.id())).ifPresent(e -> {
                     Errands.get(player.server).promise(Characters.id(player), e, giver.getName().getString());
                     if (e.to() != null && giver instanceof TownspersonEntity t) {
@@ -97,6 +99,30 @@ public final class TownErrands {
     }
 
     /** The errands {@code player} promised that still stand, as the quest tracker shows them (#2683). */
+    /** What each person asks of each player, as the marks over heads last read it. */
+    private record Asked(UUID player, UUID giver) {
+    }
+
+    private record Kept(long until, Collection<Ask> asks) {
+    }
+
+    private static final java.util.Map<Asked, Kept> MARKED = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Ticks a read stands. The marks ask about everyone near each player once a second, and working an errand out
+     * reads the town's shortages, pests and places, so a town of fifty paid for fifty of those a second a player. */
+    private static final int MARK_TICKS = 100;
+
+    /** {@link #errand} for the marks: kept {@link #MARK_TICKS}, and dropped when any errand is taken or handed in. */
+    private static Collection<Ask> marked(ServerPlayer player, Entity giver) {
+        long now = player.server.getTickCount();
+        Asked key = new Asked(Characters.id(player), giver.getUUID());
+        Kept kept = MARKED.get(key);
+        if (kept != null && now < kept.until() && now + MARK_TICKS >= kept.until()) return kept.asks();
+        Collection<Ask> asks = errand(player, giver).map(e -> List.<Ask>of(e.ask())).orElse(List.of());
+        if (MARKED.size() >= 4096) MARKED.clear();
+        MARKED.put(key, new Kept(now + MARK_TICKS + Math.floorMod(key.hashCode(), 20), asks));
+        return asks;
+    }
+
     static List<Asks.Held> held(ServerPlayer player) {
         long today = WorldCalendar.today(player.server);
         List<Asks.Held> out = new ArrayList<>();
