@@ -68,7 +68,10 @@ public final class PastureGameTest {
             h.assertBlockPresent(Blocks.OAK_FENCE, GAP);
             h.assertBlockPresent(Blocks.OAK_FENCE_GATE, GATE);
             int sheep = h.getEntities(EntityType.SHEEP).size();
-            h.assertTrue(sheep >= 6, "the flock should be bred to 6, has " + sheep);
+            h.assertTrue(sheep >= 6, "the flock should be bred to 6, has " + sheep + h.getEntities(EntityType.SHEEP).stream()
+                    .map(e -> (net.minecraft.world.entity.animal.Sheep) e).map(s -> "; at " + h.relativePos(s.blockPosition()).toShortString() + " age "
+                            + s.getAge() + (s.isInLove() ? " in love" : "") + (com.cybersicilian.exile_command.compat.CoreWork.fed(s) ? " fed" : "")).toList()
+                    + ", wheat left " + RoleGameTest.count(box, Items.WHEAT) + RoleGameTest.doing(h, shepherd));
             int wool = h.getEntities(EntityType.ITEM).stream().map(ItemEntity::getItem)
                     .filter(s -> s.is(ItemTags.WOOL)).mapToInt(ItemStack::getCount).sum();
             long shorn = h.getEntities(EntityType.SHEEP).stream().filter(Sheep::isSheared).count();

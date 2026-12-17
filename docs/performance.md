@@ -217,9 +217,19 @@ the `CROWD` line.
 | 2026-12-17 | 50 folk, a tick | Worst tick of one person | A cook, a tick |
 |---|---|---|---|
 | Before | 5.94 ms | 33.8 ms | 482 us |
-| After, five runs | 0.72 to 3.32 ms | 2.5 to 8.9 ms | 38 to 154 us |
+| After | 3.31 ms | 12.1 ms | 156 us |
 
-In every run about two thirds of the folk were idle, so a town hard at work costs more than this.
+Read two runs against each other only when their `none` figure (folk with no trade) is alike: it is the same work every
+time, so it says how fast the machine ran. It was 42 us before and 37 us in the run above. Two other runs after the cuts
+read 0.72 and 0.92 ms, with `none` at 7 and 9 us: the machine was faster, not the code.
+
+About two thirds of those fifty are idle, so a second test (batch `crowd_busy`, line `BUSY`) gives the same fifty fields,
+woodlots, pastures and roads; 28 of them are then at work or on the way to it.
+
+| 2026-12-17, the busy town | 50 folk, a tick | A farmer | A shepherd | Machine (`none`) |
+|---|---|---|---|---|
+| A fresh path every tick for whoever can't arrive | 11.79 ms | 381 us | 694 us | 35 us |
+| A wait between failed searches (`Work.walk`) | 3.18 ms | 69 us | 103 us | 25 us |
 
 **What is read once for everyone:** a town's stations, every skill in one search (`TradeStations`, every 60 s); what its
 haulers look over (`HaulBoard`, every second, struck when one of them moves goods); its stock (`Hand.stock`, every 2 s);

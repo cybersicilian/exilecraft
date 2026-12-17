@@ -23,7 +23,11 @@ public abstract class Work {
     /** What the town's alarm asks of the unit now (#1922), set by {@code RoleGoal} before each {@link #find}. */
     protected Alarm.Duty duty = Alarm.Duty.USUAL;
     private BlockPos walkingTo;
-    private int repath;
+    /** Ticks until a path may be looked for again, how many searches in a row got nowhere, and where the last began. */
+    private int repath, searches;
+    private Vec3 searchedFrom = Vec3.ZERO;
+    /** The longest wait between searches for a target no path reaches: a search is the dearest thing a walker does. */
+    private static final int LONGEST_WAIT = 40;
     /** What the unit held before the work put something in its hand, given back when the work ends. */
     private ItemStack before = ItemStack.EMPTY;
     private boolean holding;
@@ -101,6 +105,7 @@ public abstract class Work {
         if (!to.equals(walkingTo)) {
             stuck.reset();
             lost = false;
+            searchAgain();
         }
         if (mob.distanceToSqr(c) <= reach * reach) {
             mob.getNavigation().stop();
@@ -109,15 +114,15 @@ public abstract class Work {
         }
         switch (stuck.travel(mob.level().getGameTime(), Math.sqrt(mob.distanceToSqr(c)))) {
             case GOING -> { }
-            case REPATH -> repath = 0;
+            case REPATH -> searchAgain();
             case HOP -> {
-                if (!hops()) repath = 0;
+                if (!hops()) searchAgain();
                 else if (!hop(to)) lost = true;
             }
             case GIVE_UP -> {
                 if (hops()) lost = true;
                 else {      // roles without the watch keep re-pathing, as they always did
-                    repath = 0;
+                    searchAgain();
                     stuck.reset();
                 }
             }
@@ -127,13 +132,24 @@ public abstract class Work {
             walkingTo = to;
             return false;
         }
-        if (!to.equals(walkingTo) || --repath <= 0 || mob.getNavigation().isDone()) {
+        walkingTo = to;
+        if (mob.getNavigation().isDone() && --repath <= 0) {
+            // A leg that got somewhere is followed by the next at once; one that didn't waits longer each time.
+            if (mob.position().distanceToSqr(searchedFrom) > 4) searches = 0;
+            searchedFrom = mob.position();
             mob.getNavigation().moveTo(c.x, c.y, c.z, 0.9);
-            walkingTo = to;
-            repath = 20;
+            repath = searches == 0 ? 1 : Math.min(LONGEST_WAIT, 5 << Math.min(searches, 3));
+            searches++;
         }
         mob.getLookControl().setLookAt(c.x, c.y + 0.5, c.z);
         return false;
+    }
+
+    /** Drops the path in hand, so the next step of the walk looks for a fresh one. */
+    private void searchAgain() {
+        mob.getNavigation().stop();
+        repath = 0;
+        searches = 0;
     }
 
     /** Puts the unit on a free spot beside {@code to} if no player is near either end; true if it hopped. */

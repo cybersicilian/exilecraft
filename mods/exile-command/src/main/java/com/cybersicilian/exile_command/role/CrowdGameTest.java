@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role;
 
+import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CommonsTowns;
 import com.cybersicilian.exile_command.compat.CoreWork;
@@ -46,6 +47,10 @@ public final class CrowdGameTest {
     private static final String[] TRADES = {"farmer", "builder", "smith", "cook", "farmer", "cook", "tailor", "mason", "fisher",
             "woodcutter", "builder", "cleric", "brewer", "shepherd", "miner", "fletcher", "smith", "scribe", "", ""};
 
+    /** A town hard at work: trades with a district to work or a station to stand at, and a few to haul for them. */
+    private static final String[] BUSY = {"farmer", "woodcutter", "cook", "farmer", "mason", "smith", "farmer", "woodcutter", "shepherd", "cook",
+            "farmer", "mason", "", "farmer", "woodcutter", "cook", "farmer", "mason", "shepherd", "woodcutter", "", "farmer", "cook", "mason", ""};
+
     private CrowdGameTest() {
     }
 
@@ -80,6 +85,16 @@ public final class CrowdGameTest {
 
     @GameTest(template = "field", timeoutTicks = 4000, batch = "crowd")
     public static void aTownOfFiftyWorksWithinItsShareOfTheTick(GameTestHelper h) {
+        crowd(h, "CROWD", TRADES, false);
+    }
+
+    /** The same fifty with fields, woodlots, pastures and roads to work, so most of them are busy at once. */
+    @GameTest(template = "field", timeoutTicks = 4000, batch = "crowd_busy", skyAccess = true)
+    public static void aBusyTownOfFiftyWorksWithinItsShareOfTheTick(GameTestHelper h) {
+        crowd(h, "BUSY", BUSY, true);
+    }
+
+    private static void crowd(GameTestHelper h, String label, String[] trades, boolean busy) {
         BlockPos a = new BlockPos(0, -2, 0), b = new BlockPos(SIDE, 8, SIDE);
         Arena.forceLoad(h, a, b);
         RaiseGameTest.ownGround(h, a, b);
@@ -93,8 +108,9 @@ public final class CrowdGameTest {
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, hall, "Fiftyfold");
         RoleGameTest.workingHours(town);
         furnish(h, level);
+        if (busy) districts(h, town, hall);
         for (int i = 0; i < FOLK; i++) {
-            String trade = TRADES[i % TRADES.length];
+            String trade = trades[i % trades.length];
             CommonsTowns.settle(level, h.absolutePos(new BlockPos(16 + i % 10 * 4, 1, 14 + i / 10 * 9)), trade.isEmpty() ? null : trade, "plains");
         }
         listen();
@@ -118,12 +134,65 @@ public final class CrowdGameTest {
             for (TownspersonEntity t : level.getEntitiesOfClass(TownspersonEntity.class, new net.minecraft.world.phys.AABB(hall).inflate(SIDE))) {
                 doing.merge(Roles.task(t), 1, Integer::sum);
             }
-            LOG.info("CROWD {} townsfolk cost {} ms of CPU a tick; by trade, a tick each:{} doing {}", String.format("%.1f", folk),
+            LOG.info("{} {} townsfolk cost {} ms of CPU a tick; by trade, a tick each:{} doing {}", label, String.format("%.1f", folk),
                     String.format("%.2f", ms), by, doing);
             if (folk < FOLK - 2) h.fail("fifty townsfolk should be up and about, " + folk + " ticked");
             if (ms > BUDGET) h.fail(String.format("fifty townsfolk cost %.2f ms a tick, over their %.0f:%s", ms, BUDGET, by));
             h.succeed();
         });
+    }
+
+    /** Four fields, three woodlots, two pastures and three roads, each with its tools on its ground. */
+    private static void districts(GameTestHelper h, SettlementData.Town town, BlockPos hall) {
+        for (int i = 0; i < 4; i++) {
+            int x = 2 + i * 17;
+            plot(h, town, hall, DistrictKind.FIELD, x, 6, x + 12, 12, Blocks.DIRT);
+            box(h, x, 12, new ItemStack(Items.IRON_HOE), new ItemStack(Items.IRON_HOE), new ItemStack(Items.IRON_HOE), new ItemStack(Items.WHEAT_SEEDS, 64),
+                    new ItemStack(Items.WHEAT_SEEDS, 64));
+        }
+        for (int i = 0; i < 3; i++) {
+            int z = 16 + i * 16;
+            plot(h, town, hall, DistrictKind.WOODLOT, 1, z, 12, z + 13, Blocks.DIRT);
+            box(h, 1, z, new ItemStack(Items.IRON_AXE), new ItemStack(Items.IRON_AXE), new ItemStack(Items.IRON_AXE), new ItemStack(Items.OAK_SAPLING, 32));
+            for (int k = 0; k < 9; k++) {
+                BlockPos foot = new BlockPos(3 + k % 3 * 4, 1, z + 2 + k / 3 * 4);
+                for (int y = 0; y < 4; y++) h.setBlock(foot.above(y), Blocks.OAK_LOG);
+                for (var d : net.minecraft.core.Direction.values()) {
+                    if (d != net.minecraft.core.Direction.DOWN) h.setBlock(foot.above(3).relative(d), Blocks.OAK_LEAVES.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE, 1));
+                }
+            }
+        }
+        for (int i = 0; i < 2; i++) {
+            int z = 18 + i * 20;
+            plot(h, town, hall, DistrictKind.PASTURE, 62, z, 71, z + 12, Blocks.GRASS_BLOCK);
+            box(h, 64, z + 2, new ItemStack(Items.SHEARS), new ItemStack(Items.SHEARS), new ItemStack(Items.WHEAT, 64));
+            for (int k = 0; k < 8; k++) h.spawn(net.minecraft.world.entity.EntityType.SHEEP, new BlockPos(64 + k % 4 * 2, 1, z + 5 + k / 4 * 3));
+        }
+        for (int i = 0; i < 3; i++) {
+            int z = 16 + i * 5;
+            for (int x = 15; x <= 59; x++) for (int w = -1; w <= 1; w++) h.setBlock(x, 0, z + w, Blocks.DIRT);
+            BlockPos a = h.absolutePos(new BlockPos(15, 0, z)), b = h.absolutePos(new BlockPos(59, 0, z));
+            town.districts.road(List.of(new int[] {a.getX(), a.getZ()}, new int[] {b.getX(), b.getZ()}), 3, (x, y) -> true, hall.getX(), hall.getZ());
+            box(h, 15, z + 1, new ItemStack(Items.IRON_SHOVEL), new ItemStack(Items.IRON_SHOVEL), new ItemStack(Items.IRON_SHOVEL));
+        }
+        for (int i = 0; i < 4; i++) {      // the roads' stone, by the stores
+            box(h, 30 + i * 2, 37, new ItemStack(Items.COBBLESTONE, 64), new ItemStack(Items.COBBLESTONE, 64), new ItemStack(Items.OAK_FENCE, 64),
+                    new ItemStack(Items.OAK_FENCE_GATE, 8));
+        }
+    }
+
+    private static void plot(GameTestHelper h, SettlementData.Town town, BlockPos hall, DistrictKind kind, int x0, int z0, int x1, int z1,
+                             net.minecraft.world.level.block.Block ground) {
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) h.setBlock(x, 0, z, ground);
+        BlockPos a = h.absolutePos(new BlockPos(x0, 1, z0)), b = h.absolutePos(new BlockPos(x1, 1, z1));
+        town.districts.paint(kind, a.getX(), a.getZ(), b.getX(), b.getZ(), (x, z) -> true, hall.getX(), hall.getZ());
+    }
+
+    private static void box(GameTestHelper h, int x, int z, ItemStack... what) {
+        h.setBlock(x, 1, z, Blocks.BARREL);
+        BarrelBlockEntity barrel = (BarrelBlockEntity) h.getBlockEntity(new BlockPos(x, 1, z));
+        for (int i = 0; i < what.length; i++) barrel.setItem(i, what[i]);
     }
 
     /** Beds, barrels of goods, and every fitted station twice over with its crates, as a town of fifty has. */
