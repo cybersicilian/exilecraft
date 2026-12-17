@@ -1,34 +1,44 @@
 package com.cybersicilian.exile_wilderness.world.wayworks;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
+import org.jetbrains.annotations.Nullable;
 
 /** Change only the interior of a learned span. Native caves, ores and empty space outside it survive. */
 final class WorldSpans {
     static final int LAND = 0, NETHER = 1, END = 2;
-    private record Interval(int x, int z, int low, int high) {}
+    private static final int SEA = 63;
+    /** One opening, and on land a second below it. */
+    private record Interval(int x, int z, int low, int high, int low2, int high2) {
+        Interval(int x, int z, int low, int high) { this(x,z,low,high,1,0); }
+        static Interval of(int x, int z, Karst.Span a, Karst.Span b) {
+            return b == null ? new Interval(x,z,a.floor()+1,a.roof()-1)
+                    : new Interval(x,z,a.floor()+1,a.roof()-1,b.floor()+1,b.roof()-1);
+        }
+        boolean holds(int y) { return y >= low && y <= high || y >= low2 && y <= high2; }
+    }
     private final AtomicReferenceArray<Interval> columns = new AtomicReferenceArray<>(4096);
     private final RealmTerrain realm;
-    private final Karst karst;
-    private final Relief relief;
+    private final WayworksOffset land;
     final int layer, shore;
     final long seed;
 
-    WorldSpans(long seed, int layer, int shore) {
+    /** {@code land} is the overworld's relief, whose ground the cuts follow; without it the land gets none. */
+    WorldSpans(long seed, int layer, int shore, @Nullable WayworksOffset land) {
         this.seed = seed;
         this.layer = layer;
         this.shore = shore;
-        relief = Relief.forSeed(seed);
-        realm = layer == LAND ? null : new RealmTerrain(relief, layer == NETHER);
-        karst = layer == LAND ? new Karst(relief, (x,z) -> 54 + relief.height(x,z)) : null;
+        this.land = land;
+        realm = layer == LAND ? null : new RealmTerrain(Relief.forSeed(seed), layer == NETHER);
     }
 
     private Interval sample(int x, int z) {
         double r2 = (double)x*x + (double)z*z;
         if (layer == LAND) {
-            if (r2 > 704*704 && r2 < (double)(shore-192)*(shore-192) && shore > 896) {
-                int h = karst.surface(x,z,54+relief.height(x,z));
-                Karst.Span s = karst.sample(x,z,h);
-                if (s != null) return new Interval(x,z,s.floor()+1,s.roof()-1);
+            if (land != null && r2 > 704*704 && r2 < (double)(shore-192)*(shore-192) && shore > 896) {
+                Karst karst = land.terrain().karst();
+                Karst.Span s = karst.sample(x,z,land), under = karst.under(x,z,land);
+                if (s != null && s.roof() >= SEA && land.graded(x,z)) s = under;
+                if (s != null) return Interval.of(x,z,s,under);
             }
         } else if (layer == NETHER) {
             // Leave the coreward seam, starting area and upper Nether intact.
@@ -44,14 +54,14 @@ final class WorldSpans {
     }
 
     double apply(int x, int y, int z, double original) {
-        if (y < -56 || y > 160 || (layer == END ? original > 0 : original < 0)) return original;
+        if (y < -56 || y > (layer == LAND ? 236 : 160) || (layer == END ? original > 0 : original < 0)) return original;
         int slot = (x & 63) | ((z & 63) << 6);
         Interval c = columns.get(slot);
         if (c == null || x != c.x || z != c.z) {
             c = sample(x,z);
             columns.set(slot,c);
         }
-        if (y < c.low || y > c.high) return original;
+        if (!c.holds(y)) return original;
         return layer == END ? .16 : -.16;
     }
 }

@@ -21,8 +21,13 @@ public record SpanDensity(DensityFunction argument, WorldSpans spans) implements
             Codec.LONG.fieldOf("seed").forGetter(d -> d.spans.seed),
             Codec.intRange(0,2).fieldOf("layer").forGetter(d -> d.spans.layer),
             Codec.INT.fieldOf("shore").forGetter(d -> d.spans.shore)
-    ).apply(i, (arg,seed,layer,shore) -> new SpanDensity(arg,new WorldSpans(seed,layer,shore))));
+    ).apply(i, (arg,seed,layer,shore) -> new SpanDensity(arg,new WorldSpans(seed,layer,shore,land(layer,arg)))));
     private static final KeyDispatchDataCodec<SpanDensity> CODEC = KeyDispatchDataCodec.of(DATA);
+
+    private static WayworksOffset land(int layer, DensityFunction terrain) {
+        var offset = layer == WorldSpans.LAND ? WayworksOffset.in(terrain) : null;
+        return offset != null && offset.terrain().living() ? offset : null;
+    }
 
     public static void install(ServerLevel level) {
         int layer = level.dimension() == Level.OVERWORLD ? WorldSpans.LAND
@@ -37,7 +42,8 @@ public record SpanDensity(DensityFunction argument, WorldSpans spans) implements
         // second load listener would lay the spans a second time over the cut (#3460).
         if (com.cybersicilian.exile_wilderness.world.thanok.ThanokCavern.under(r.finalDensity()) instanceof SpanDensity) return;
         var sea = RingInstaller.sea();
-        var spans = new WorldSpans(level.getSeed(),layer,sea.on() ? sea.radius()-sea.shore() : Integer.MAX_VALUE);
+        var spans = new WorldSpans(level.getSeed(),layer,sea.on() ? sea.radius()-sea.shore() : Integer.MAX_VALUE,
+                land(layer,r.finalDensity()));
         var wrapped = new SpanDensity(r.finalDensity(), spans);
         ((RandomStateAccessor)(Object)state).exile$setRouter(new NoiseRouter(
                 r.barrierNoise(), r.fluidLevelFloodednessNoise(), r.fluidLevelSpreadNoise(), r.lavaNoise(),

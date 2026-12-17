@@ -11,6 +11,7 @@ final class WayworksTerrain {
     private static final int TRANSITION = 192;
     private static final int BASE = 54;
     private static final int STREET = 77;
+    private static final int CLOUDS = 224;
 
     private final Relief model;
     private final long seed;
@@ -25,7 +26,7 @@ final class WayworksTerrain {
         this.seed = seed;
         this.shore = shore;
         this.model = Relief.forSeed(seed);
-        karst = living ? new Karst(model, (x,z) -> BASE + model.height(x,z)) : null;
+        karst = living ? new Karst(model) : null;
     }
 
     boolean living() {
@@ -45,22 +46,43 @@ final class WayworksTerrain {
         return t * t * (3 - 2 * t);
     }
 
-    double offset(int x, int z, double original) {
-        double height = Lift.height(original);
-        if (height <= 63 || height >= 224) return original;
+    Karst karst() {
+        return karst;
+    }
+
+    /** How much of the relief a place takes: none at sea, on the Foundry's land or near the clouds. */
+    private double weight(int x, int z, double height) {
+        if (height <= 63 || height >= CLOUDS) return 0;
         double radius = Math.hypot(x, z);
-        if (radius <= FOUNDRY || radius >= shore) return original;
-        double weight = ease((radius - FOUNDRY) / TRANSITION) * ease((shore - radius) / TRANSITION)
-                * ease((height - 63) / 12) * ease((224 - height) / 80);
+        if (radius <= FOUNDRY || radius >= shore) return 0;
+        return ease((radius - FOUNDRY) / TRANSITION) * ease((shore - radius) / TRANSITION)
+                * ease((height - 63) / 12) * ease((CLOUDS - height) / 80);
+    }
+
+    /** The ground in blocks with the relief and the ridges, before a cave mouth or an arch is cut. */
+    double ridged(int x, int z, double height, Highlands.Vault vault) {
+        double weight = weight(x, z, height);
+        if (weight == 0) return height;
         // At street elevation the full Flight profile is recovered. Carry the same
         // variations up the foothills without levelling the ranges or raising sea beds.
         int h = BASE + model.height(x, z);
         double delta = h - STREET;
+        if (!living()) return height + weight * delta;
+        // Leave the pack's continental profile and cloud threshold in charge.
+        Highlands highlands = karst.highlands();
+        delta += Math.min(highlands.rise(x, z, h, vault), Math.min(124, CLOUDS - height - delta));
+        double ground = height + weight * delta;
+        return Math.max(ground, Math.min(CLOUDS, ground + highlands.crown(x, z, ground, vault)));
+    }
+
+    double offset(int x, int z, double original, Karst.Ground ground) {
+        double height = Lift.height(original);
+        if (weight(x, z, height) == 0) return original;
+        double ridged = ridged(x, z, height, living() ? karst.vault(x, z, ground) : null);
         if (living()) {
-            // Leave the pack's continental profile and cloud threshold in charge.
-            double local = karst.surface(x, z, h) - h;
-            delta += Math.min(local, Math.min(124, 224 - height - delta));
+            int h = (int) Math.round(ridged);
+            ridged += karst.surface(x, z, h, ground) - h;
         }
-        return original + weight * delta / Lift.BLOCKS_PER_OFFSET;
+        return original + (ridged - height) / Lift.BLOCKS_PER_OFFSET;
     }
 }
