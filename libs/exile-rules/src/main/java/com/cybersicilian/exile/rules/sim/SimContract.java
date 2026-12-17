@@ -12,6 +12,8 @@ import java.util.Optional;
 public final class SimContract {
     /** The contract this game was built for: the rules crate's {@code CONTRACT} when it was. */
     public static final int SPOKEN = 3;
+    /** How the database's refusal ends when it is the older of the two ({@code simcore::contract::speak}). */
+    public static final String OLD_DATABASE = "update the database";
 
     private SimContract() {
     }

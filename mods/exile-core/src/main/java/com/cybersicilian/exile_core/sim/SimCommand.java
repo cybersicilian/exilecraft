@@ -1,9 +1,12 @@
 package com.cybersicilian.exile_core.sim;
 
+import com.cybersicilian.exile.rules.sim.SimContract;
+import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile.rules.sim.SpacetimeLogin;
 import com.cybersicilian.exile.rules.sim.SpacetimeWebLogin;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.mojang.brigadier.CommandDispatcher;
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,7 +17,9 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -48,6 +53,8 @@ final class SimCommand {
     static final String ACCOUNT_FILE = "exile-sim.account";
     /** How long a sign-in link stays good for before setup gives up on it. */
     private static final Duration SIGN_IN_WAIT = Duration.ofMinutes(10);
+    private static final String REOPEN = "A world still without its history is given it when it is next opened.";
+    private static final Set<UUID> WARNED = ConcurrentHashMap.newKeySet();
     private static final AtomicBoolean SIGNING_IN = new AtomicBoolean();
     private static final ExecutorService WORK = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "Exile sim setup");
@@ -90,6 +97,29 @@ final class SimCommand {
         if (server == null || !(p.hasPermissions(4) || server.isSingleplayerOwner(p.getGameProfile()))) return;
         p.sendSystemMessage(Component.literal("This world is a copy of the save in " + SimSetup.copiedFrom().get()
                 + ", so its simulation is not linked (two copies would rewind each other)." + COPY_HOW));
+    }
+
+    /**
+     * Tells each operator once a link why the simulation will not serve this world: with no word, a world is made and
+     * played without its history and nobody knows but the log (2026-12-17). An old database is updated with a click.
+     */
+    static void warnOfRefusal(MinecraftServer server) {
+        SimService.Status s = ExileServices.sim().status();
+        if (s.state() != SimService.State.REFUSED) return;
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (!(p.hasPermissions(4) || server.isSingleplayerOwner(p.getGameProfile())) || !WARNED.add(p.getUUID())) continue;
+            p.sendSystemMessage(Component.literal("The world's history and its realms are not running: " + s.why() + "."));
+            if (!s.why().endsWith(SimContract.OLD_DATABASE) || SimSetup.annalEnabled()) continue;
+            p.sendSystemMessage(Component.literal("[Update the database]").withStyle(t -> t.withColor(ChatFormatting.AQUA)
+                            .withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/exile sim setup")))
+                    .append(Component.literal(" publishes this game's version to your SpacetimeDB account. "
+                            + REOPEN).withStyle(ChatFormatting.RESET)));
+        }
+    }
+
+    /** A new link: whoever was told of the last one's refusal is told of the next one's. */
+    static void forgetWarned() {
+        WARNED.clear();
     }
 
     private static boolean admin(CommandSourceStack src) {
@@ -210,7 +240,8 @@ final class SimCommand {
                 if (!refused.isEmpty()) throw new IOException("the gate refused the key: " + refused);
                 server.execute(() -> {
                     SimSetup.configure(server, t);
-                    say(src, "Linked to " + t.database() + ". Its towns go up within half a minute; /exile sim lists them.");
+                    say(src, "Linked to " + t.database() + ". Its towns go up within half a minute; /exile sim lists them. "
+                            + REOPEN);
                 });
             } catch (IOException | RuntimeException e) {
                 ExileCore.LOGGER.warn("/exile sim setup: {}", e.toString());

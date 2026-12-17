@@ -37,6 +37,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 public final class SimSetup {
     private static final long RETRY_MS = 1_000;
+    /** Ticks between looks for a refusal the operators have not been told of. */
+    private static final int WARN_EVERY = 100;
     /** How long a link waits for the world's identity to be made before trying again on its next round. */
     private static final long IDENTITY_WAIT_MS = 20_000;
     /** The key file in the game directory: never in config/ or the pack. */
@@ -77,7 +79,10 @@ public final class SimSetup {
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
             if (live == null) start(e.getServer());
         });
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> poll(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
+            poll(e.getServer());
+            if (live != null && e.getServer().getTickCount() % WARN_EVERY == 0) SimCommand.warnOfRefusal(e.getServer());
+        });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SimCommand.register(e.getDispatcher()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> SimCommand.warnOfCopy(e.getEntity()));
@@ -177,6 +182,7 @@ public final class SimSetup {
 
     private static void start(MinecraftServer server) {
         stop();
+        SimCommand.forgetWarned();
         if (annalEnabled()) {
             SimData data = SimData.get(server);
             String identity = data.last().token();
