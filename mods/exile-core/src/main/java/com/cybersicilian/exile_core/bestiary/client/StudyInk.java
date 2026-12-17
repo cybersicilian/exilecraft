@@ -18,6 +18,7 @@ import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -62,6 +63,9 @@ record StudyInk(String labels) {
         List<Component> tip = new ArrayList<>();
         tip.add(Component.translatable("exile_core.ledger.bestiary.at", Math.min(t.studies(), u.at()), u.at()));
         for (Field f : Field.values()) if (u.reveals().contains(f)) tip.add(field(f).withStyle(ChatFormatting.GRAY));
+        // how a study is made, on a bar still to fill, in the books that count one pickup a day
+        String how = "exile_core.ledger." + labels + ".how";
+        if (t.studies() < u.at() && Language.getInstance().has(how)) tip.add(Component.translatable(how));
         return tip;
     }
 
