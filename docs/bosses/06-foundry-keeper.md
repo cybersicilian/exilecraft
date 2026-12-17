@@ -419,7 +419,9 @@ None. The pressure is the floor (molten lines, ridges) and its own cast copies. 
 ## Drops
 
 The Archivist is freed on the first kill, so in-world refights wait on #114. The Recurrence runs it again.
-- **Core:** Keeper's Crucible, **one per participant** (each player in the hall at death). It crafts the fourth
+- **Core:** the Cold Crucible, **one per participant** (each player in the hall at death). Set at a bench with the
+  Mossback Engine's Gearwork Heart (each fighter has their own from Act 3) it is the Keeper's Crucible (Ian's Q7,
+  2026-12-16, #3567; a step after the fight, and the Heart's use). The Descent still opens on the kill. The Crucible crafts the fourth
   harness slot, which is per player, and opens Tinkers alloying and the Descent.
   The harness is built (#3459, not compiled): `exile_frontier:crucible_harness`, 3 scorchsteel ingots and 3 leather
   round the Crucible (handed back by the grid); used once, it opens one accessory slot for that character for good.

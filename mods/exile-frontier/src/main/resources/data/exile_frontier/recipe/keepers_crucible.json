@@ -1,0 +1,17 @@
+{
+  "_comment": "Ian's Q7 (2026-12-16, #3567): the Keeper leaves its crucible cold; the Mossback Engine's Gearwork Heart sets it going.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exile_frontier:cold_crucible"
+    },
+    {
+      "item": "exile_frontier:gearwork_heart"
+    }
+  ],
+  "result": {
+    "id": "exile_frontier:keepers_crucible",
+    "count": 1
+  }
+}

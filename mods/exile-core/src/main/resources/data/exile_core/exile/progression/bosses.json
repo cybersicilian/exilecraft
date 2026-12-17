@@ -254,6 +254,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:cold_crucible",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:comb_light",
       "act": 2,
       "change": "keep"

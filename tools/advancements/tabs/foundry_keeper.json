@@ -393,6 +393,21 @@
       ],
       "required": false
     },
+    "crucible": {
+      "pillar": "fight",
+      "parent": "keeper",
+      "required": false,
+      "icon": "exile_frontier:keepers_crucible",
+      "title": "The Crucible Kindled",
+      "description": "The Keeper leaves its crucible cold. Set the Gearwork Heart in it at a bench and it is the Keeper's Crucible.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:keepers_crucible",
+          "say": "The Keeper's Crucible"
+        }
+      ]
+    },
     "void": {
       "pillar": "store",
       "parent": "steel",

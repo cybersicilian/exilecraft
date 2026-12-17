@@ -98,8 +98,8 @@ public final class FoundryGameTest {
         helper.runAtTickTime(6, () -> {
             helper.assertTrue(town.hasFlag(FoundryKeeperEntity.FLAG), "the Keeper's death did not set its flag");
             List<ItemEntity> crucibles = level.getEntitiesOfClass(ItemEntity.class, new AABB(keeperPos).inflate(32.0),
-                    e -> e.getItem().is(FrontierRegistries.KEEPERS_CRUCIBLE.get()));
-            helper.assertTrue(!crucibles.isEmpty(), "the Keeper dropped no Keeper's Crucible");
+                    e -> e.getItem().is(FrontierRegistries.COLD_CRUCIBLE.get()));   // crafted with the Gearwork Heart (#3567)
+            helper.assertTrue(!crucibles.isEmpty(), "the Keeper dropped no Cold Crucible");
             boolean archivistLeft = level.getEntitiesOfClass(TownspersonEntity.class, new AABB(keeperPos).inflate(64.0),
                     r -> r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false)).isEmpty();
             helper.assertTrue(archivistLeft, "the Archivist is still chained after the Keeper fell");

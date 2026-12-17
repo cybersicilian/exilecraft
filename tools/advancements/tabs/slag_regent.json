@@ -26,7 +26,7 @@
       "frame": "goal",
       "icon": "exile_frontier:scorchsteel_ingot",
       "title": "Scorchsteel",
-      "description": "The Keeper drops its crucible and scorchsteel. Pick both up where it fell.",
+      "description": "The Keeper leaves its cold crucible and scorchsteel. Set the Gearwork Heart in the crucible at a bench, and pick up the scorchsteel where it fell.",
       "criteria": [
         {
           "kind": "have",
