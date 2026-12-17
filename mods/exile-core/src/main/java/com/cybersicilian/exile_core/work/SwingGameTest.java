@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.work;
 
 import com.cybersicilian.exile.rules.work.Cadence;
+import com.cybersicilian.exile.rules.work.Phrase;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
@@ -28,7 +29,7 @@ public final class SwingGameTest {
     private static FakePlayer strike(GameTestHelper helper, int gap, int[] worth) {
         FakePlayer p = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "swing" + gap));
         for (int i = 0; i < STROKES; i++) helper.runAtTickTime(1 + i * gap, () -> {
-            worth[1] = Swing.swing(p, Worker.of(p), helper.absolutePos(AT), TEMPO, null);
+            worth[1] = Swing.swing(p, Worker.of(p), helper.absolutePos(AT), TEMPO, null, Phrase.EVEN);
             worth[0] += worth[1];
         });
         return p;
@@ -45,7 +46,7 @@ public final class SwingGameTest {
         helper.runAtTickTime(1 + STROKES * TEMPO, () -> {
             helper.assertTrue(timed[1] == full, "a full swing is worth " + full + ", got " + timed[1]);
             helper.assertTrue(held[0] == STROKES, "held strokes are worth one each, got " + held[0] + " from " + STROKES);
-            helper.assertTrue(Swing.swing(p, Worker.of(p), helper.absolutePos(OTHER), TEMPO, null) == 1, "another block starts over");
+            helper.assertTrue(Swing.swing(p, Worker.of(p), helper.absolutePos(OTHER), TEMPO, null, Phrase.EVEN) == 1, "another block starts over");
             helper.succeed();
         });
     }

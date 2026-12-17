@@ -327,8 +327,29 @@ button down did all hand work at one rate, so there was nothing to be good at.
 Now a stroke at a hand station that lands about one tempo after the last builds a **swing** (`work/Swing`, rules in
 `exile-rules` `work/Cadence`). The player sees a ring close on the station's dial; a stroke as it touches is in time.
 
+**Rhythms** (Ian, 2026-12-17: "Diegetics should feel mini-game-esque and animated, and sleek and smooth
+comprehensively"). Each kind of work has its own phrase (`work/Phrase`), chosen from the stroke's verb in `Swing.phrase`.
+Its beats average one tempo, so all of them pay alike:
+
+| Phrase | Verbs | Beats, as shares of the tempo |
+|---|---|---|
+| Hammer | strike, tap | 1, 1, 1.35, 0.65: two taps, a wind-up, the blow |
+| Crank | crank, grind | 1.3, 1.1, 0.9, 0.7: gathering speed |
+| Saw | saw, file, pull, cut | 1.3, 0.7, twice: long push, short draw |
+| Stir | stir, knead | 1.15, 1.15, 0.7 |
+| Bellows | pump | 1.5, 0.75, 0.75 |
+| Even | rock and the rest | 1, 1, 1, 1 |
+
+Every ring closes at one speed and the next follows it in, so a long or short beat is seen before it comes. A bead on the
+rim for each beat lights as it is struck, and each thump is a note higher. A phrase struck in time from end to end is a
+**flourish**: the beads fly out, and that stroke is worth one more. A missed beat starts the phrase again.
+
+The click is judged on the client the moment it is made, by the same `Cadence`, and the server settles it
+(`work/client/SwingRing`). Three rushed strokes running with no swing is a held button, which shows no rings.
+
 | Stroke | What it does to the swing |
 |---|---|
+| True (within a tick of the beat) | Two deeper, with a bright ring thrown outward |
 | In time (3 ticks either side; up to 5 with the station's skill) | One deeper: found at 2, full at 6 |
 | Rushed | Halves it |
 | Late, up to four tempos | Keeps it, so there is time to load the next piece |
@@ -343,6 +364,9 @@ Who uses it: quern, sawhorse, crank sawmill, crank stamp mill, crank stone saw, 
 plates), rocker box, mason table, bench vise, lab appliances, the blast furnace's pump and kitchen handwork. Stations that
 already reward aim (knapping, carving, forge, assembly, cauldron, gunsmith's vise) don't. To add one, count strokes
 with `Swing.stroke(...)` in place of 1 and send no `Beats.beat` of your own.
+
+**Pieces settle.** A piece laid on a `Worktop` glides from the nearest hand to its place (`worktop/Settling`), and a new
+thing in any `Shows` block comes down and settles (`part/client/Arrivals`). A station needs to do nothing for either.
 
 ## What a station shows
 

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.work;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.work.Cadence;
+import com.cybersicilian.exile.rules.work.Phrase;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
@@ -17,7 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
@@ -36,7 +36,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  * player keeps the station's tempo ({@link Cadence}). The station calls {@link #stroke} where it counts a stroke and
  * does that many strokes' work; the body's beat ({@link Beats}) goes out from here too, once a stroke.
  *
- * <p>The striker sees a ring close on the station's dial over one tempo ({@code work/client/SwingRing}): a stroke as it
+ * <p>Each kind of work has its own rhythm ({@link #phrase}), and a phrase struck in time from end to end is worth a stroke
+ * more. The striker sees a ring close on the station's dial for each beat ({@code work/client/SwingRing}): a stroke as it
  * touches is in time. Everyone near hears the swing found and filled. Townsfolk, automatons and fake players have no
  * swing: their stroke is worth one.
  */
@@ -48,12 +49,30 @@ public final class Swing {
     /** Below this many calories the arms are too tired to hold a swing. */
     static final double TIRED = 10;
 
-    /** Server to client, the striker alone: close a ring on {@code pos} over {@code ticks}; {@code depth} is its metal. */
-    public record Ring(BlockPos pos, int ticks, byte depth, boolean timed) implements CustomPacketPayload {
+    /**
+     * Server to client, the striker alone: how the swing at {@code pos} stands after a stroke, and all the client needs
+     * to judge the next one itself, so its answer never waits for the server. {@code flourish}: that stroke ended a phrase.
+     */
+    public record Ring(BlockPos pos, int tempo, int window, Phrase phrase, int run, int beat, Cadence.Hit hit, boolean flourish)
+            implements CustomPacketPayload {
         public static final Type<Ring> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "swing_ring"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Ring> CODEC = StreamCodec.composite(
-                BlockPos.STREAM_CODEC, Ring::pos, ByteBufCodecs.VAR_INT, Ring::ticks,
-                ByteBufCodecs.BYTE, Ring::depth, ByteBufCodecs.BOOL, Ring::timed, Ring::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, Ring> CODEC = StreamCodec.of(Ring::write, Ring::read);
+
+        private static void write(RegistryFriendlyByteBuf buf, Ring r) {
+            buf.writeBlockPos(r.pos);
+            buf.writeVarInt(r.tempo);
+            buf.writeVarInt(r.window);
+            buf.writeVarInt(r.phrase.ordinal());
+            buf.writeVarInt(r.run);
+            buf.writeVarInt(r.beat);
+            buf.writeEnum(r.hit);
+            buf.writeBoolean(r.flourish);
+        }
+
+        private static Ring read(RegistryFriendlyByteBuf buf) {
+            return new Ring(buf.readBlockPos(), buf.readVarInt(), buf.readVarInt(), Phrase.of(buf.readVarInt()), buf.readVarInt(),
+                    buf.readVarInt(), buf.readEnum(Cadence.Hit.class), buf.readBoolean());
+        }
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -73,11 +92,23 @@ public final class Swing {
     public static int stroke(Worker who, BlockPos pos, int tempo, @Nullable Skill skill, WorkBeat verb, String family) {
         Beats.beat(who, verb, family);
         ServerPlayer player = who.asPlayer().filter(p -> !(p instanceof FakePlayer)).orElse(null);
-        return player == null ? 1 : swing(player, who, pos, tempo, skill);
+        return player == null ? 1 : swing(player, who, pos, tempo, skill, phrase(verb));
+    }
+
+    /** The rhythm a verb is worked in. */
+    static Phrase phrase(WorkBeat verb) {
+        return switch (verb) {
+            case STRIKE, TAP -> Phrase.HAMMER;
+            case CRANK, GRIND -> Phrase.CRANK;
+            case SAW, FILE, PULL, CUT -> Phrase.SAW;
+            case STIR, KNEAD -> Phrase.STIR;
+            case PUMP -> Phrase.BELLOWS;
+            default -> Phrase.EVEN;
+        };
     }
 
     /** The swing of a body that has one; {@code SwingGameTest} calls it with a fake player. */
-    static int swing(ServerPlayer player, Worker who, BlockPos pos, int tempo, @Nullable Skill skill) {
+    static int swing(ServerPlayer player, Worker who, BlockPos pos, int tempo, @Nullable Skill skill, Phrase phrase) {
         ServerLevel level = player.serverLevel();
         GlobalPos at = GlobalPos.of(level.dimension(), pos.immutable());
         Held was = HELD.get(player.getUUID());
@@ -88,25 +119,35 @@ public final class Swing {
         }
         long now = level.getGameTime();
         int window = Cadence.window(skill == null ? 1 : who.level(skill));
-        boolean timed = was.cadence().inTime(now, tempo, window);
-        Cadence is = was.cadence().stroke(now, tempo, window);
+        Cadence.Hit hit = was.cadence().hit(now, tempo, window, phrase);
+        boolean flourish = was.cadence().flourish(now, tempo, window, phrase);
+        Cadence is = was.cadence().stroke(now, tempo, window, phrase);
         int plain = is.depth() > 0 ? 0 : was.plain() + 1;
         HELD.put(player.getUUID(), new Held(at, is, plain));
         if (plain == LESSON) ExileHints.fire(player, HINT, level.getBlockState(pos), pos);
-        // the ring starts on the client half a round trip late and the answer comes back as late again
-        int lag = player.connection == null ? 0 : player.connection.latency() / 50;
-        ToClient.send(player, new Ring(pos, Math.max(tempo / 2, tempo - lag), (byte) is.depth(), timed));
-        if (timed) sound(level, pos, was.cadence().depth(), is.depth());
-        return is.worth(tempo);
+        ToClient.send(player, new Ring(pos, tempo, window, phrase, is.run(), is.beat(), hit, flourish));
+        if (hit.inTime()) sound(player, level, pos, was.cadence(), is, flourish);
+        return is.worth(tempo) + (flourish ? 1 : 0);
     }
 
-    /** A soft thump for a stroke in time; a chime and gold motes when the swing is found, and again when it is full. */
-    private static void sound(ServerLevel level, BlockPos pos, int was, int is) {
-        level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.BLOCKS, 0.25f, 0.8f + 0.1f * is);
-        if (is <= was) return;
-        level.playSound(null, pos, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.35f, is > 1 ? 1.5f : 1.0f);
-        level.sendParticles(ParticleTypes.WAX_ON, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 3 * is, 0.3, 0.15, 0.3, 0.5);
+    /**
+     * A soft thump for a stroke in time, a note higher each beat of the phrase (the striker's own client has played it
+     * already); a chime and gold motes when the swing is found, when it is full, and for a flourish.
+     */
+    private static void sound(ServerPlayer striker, ServerLevel level, BlockPos pos, Cadence was, Cadence is, boolean flourish) {
+        level.playSound(striker, pos, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.BLOCKS, THUMP, pitch(was.beat()));
+        boolean deeper = is.depth() > was.depth();
+        if (!deeper && !flourish) return;
+        level.playSound(null, pos, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.35f, deeper && is.depth() < 2 ? 1.0f : 1.5f);
+        level.sendParticles(ParticleTypes.WAX_ON, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 3 + 2 * is.depth(), 0.3, 0.15, 0.3, 0.5);
     }
+
+    /** How loud a stroke in time thumps. */
+    public static final float THUMP = 0.25f;
+    private static final int[] STEPS = {0, 4, 7, 12};
+
+    /** The thump's pitch at a beat of the phrase: up a chord, so a whole phrase is heard as one. */
+    public static float pitch(int beat) { return 0.8f * (float) Math.pow(2, STEPS[beat % STEPS.length] / 12.0); }
 
     @SubscribeEvent
     public static void left(PlayerEvent.PlayerLoggedOutEvent e) {

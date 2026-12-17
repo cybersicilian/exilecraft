@@ -67,7 +67,7 @@ public class PartRenderer<T extends BlockEntity> implements BlockEntityRenderer<
         pose.pushPose();
         face(be, pose);
         if (be instanceof Moves moves) for (Moving m : moving.apply(be.getBlockState())) part(moves, m, now, pose, buffers, light);
-        if (be instanceof Shows shows && near(be)) for (Shows.Shown s : shows.shown(now)) item(be, s, pose, buffers, light);
+        if (be instanceof Shows shows && near(be)) items(be, shows.shown(now), now, pose, buffers, light);
         pose.popPose();
     }
 
@@ -93,10 +93,10 @@ public class PartRenderer<T extends BlockEntity> implements BlockEntityRenderer<
     public static void shows(BlockEntity be, PoseStack pose, MultiBufferSource buffers, int light) {
         if (!(be instanceof Shows shows) || be.getLevel() == null) return;
         List<Shows.Shown> shown = shows.shown();
-        if (shown.isEmpty()) return;
+        double now = be.getLevel().getGameTime() + (double) Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
         pose.pushPose();
         face(be, pose);
-        for (Shows.Shown s : shown) item(be, s, pose, buffers, light);
+        items(be, shown, now, pose, buffers, light);
         pose.popPose();
     }
 
@@ -132,14 +132,21 @@ public class PartRenderer<T extends BlockEntity> implements BlockEntityRenderer<
         return share;
     }
 
-    private static <T extends BlockEntity> void item(T be, Shows.Shown s, PoseStack pose, MultiBufferSource buffers, int light) {
+    /** What it holds, each new thing coming down into its place ({@link Arrivals}). */
+    private static void items(BlockEntity be, List<Shows.Shown> shown, double now, PoseStack pose, MultiBufferSource buffers, int light) {
+        float[] settled = Arrivals.settled(be, shown, now);
+        for (int i = 0; i < settled.length; i++) item(be, shown.get(i), settled[i], pose, buffers, light);
+    }
+
+    private static void item(BlockEntity be, Shows.Shown s, float settled, PoseStack pose, MultiBufferSource buffers, int light) {
         if (s.stack().isEmpty()) return;
         pose.pushPose();
-        pose.translate(s.x() / 16, s.y() / 16, s.z() / 16);
+        pose.translate(s.x() / 16, s.y() / 16 + Arrivals.above(settled), s.z() / 16);
         pose.mulPose(Axis.YP.rotationDegrees(s.yRot()));
         pose.mulPose(Axis.XP.rotationDegrees(s.xRot()));
         pose.mulPose(Axis.ZP.rotationDegrees(s.zRot()));
-        pose.scale(s.scale(), s.scale(), s.scale());
+        float size = s.scale() * Arrivals.size(settled);
+        pose.scale(size, size, size);
         Minecraft.getInstance().getItemRenderer().renderStatic(s.stack(), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY,
                 pose, buffers, be.getLevel(), (int) be.getBlockPos().asLong());
         pose.popPose();

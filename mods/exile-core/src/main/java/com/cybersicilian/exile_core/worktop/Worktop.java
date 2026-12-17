@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.worktop;
 
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.minecraft.world.entity.player.Player;
+import javax.annotation.Nullable;
 import com.mojang.math.Transformation;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -51,6 +54,9 @@ public final class Worktop {
     private static final double PREVIEW_LIFT = 0.45;
     private static final float PREVIEW_SCALE = 0.4F;
 
+    /** A piece set down comes from a hand within this many blocks, over the last of the way only. */
+    private static final double REACH = 5, GLIDE = 0.8;
+
     /** One item on a worktop. */
     public record Placed(String slot, ItemStack stack) {
     }
@@ -82,8 +88,17 @@ public final class Worktop {
         CompoundTag mark = new CompoundTag();
         mark.putString(SLOT, slot);
         mark.putInt(ORDER, nextOrder(level, pos));
-        spawn(level, pos, spot(pos, offset), stack, rotation, scale, "fixed", mark);
+        Vec3 at = spot(pos, offset);
+        Settling.add(spawn(level, pos, at, from(level, at), stack, rotation, scale * Settling.SMALL, "fixed", mark), rotation, scale);
         return previous;
+    }
+
+    /** The way to the hand a piece set at {@code at} came from: the nearest player's, or straight up with nobody by. */
+    private static Vector3f from(ServerLevel level, Vec3 at) {
+        Player by = level.getNearestPlayer(at.x, at.y, at.z, REACH, p -> !p.isSpectator() && !(p instanceof FakePlayer));
+        if (by == null) return new Vector3f(0, 0.3F, 0);
+        Vec3 way = by.getEyePosition().add(0, -0.5, 0).subtract(at);
+        return way.scale(Math.min(1, GLIDE / Math.max(GLIDE, way.length()))).toVector3f();
     }
 
     /**
@@ -95,10 +110,11 @@ public final class Worktop {
         float jolt = (level.random.nextFloat() - 0.5f) * 0.5f;
         find(level, pos, slot).ifPresent(d -> {
             CompoundTag nbt = d.saveWithoutId(new CompoundTag());
-            pose(nbt, flat().rotateZ(jolt), new Vector3f(wide, wide, SCALE * (1 - flat)));
+            pose(nbt, new Vector3f(), flat().rotateZ(jolt), new Vector3f(wide, wide, SCALE * (1 - flat)));
             nbt.putInt("start_interpolation", 0);
             nbt.putInt("interpolation_duration", 3);
             d.load(nbt);
+            Settling.forget(d);
         });
     }
 
@@ -131,33 +147,35 @@ public final class Worktop {
         CompoundTag mark = new CompoundTag();
         mark.putBoolean(PREVIEW, true);
         Vec3 at = Vec3.atBottomCenterOf(pos).add(0, 1 + PREVIEW_LIFT, 0);
-        spawn(level, pos, at, stack.copyWithCount(1), new Quaternionf(), PREVIEW_SCALE, "vertical", mark);
+        spawn(level, pos, at, new Vector3f(), stack.copyWithCount(1), new Quaternionf(), PREVIEW_SCALE, "vertical", mark);
         return true;
     }
 
-    /** A display of {@code stack} at {@code at}, marked as this block's with {@code mark}. */
-    private static void spawn(ServerLevel level, BlockPos pos, Vec3 at, ItemStack stack, Quaternionf rotation, float scale,
+    /** A display of {@code stack} at {@code at}, drawn {@code shift} away from there, marked as this block's with {@code mark}. */
+    @Nullable
+    private static Display.ItemDisplay spawn(ServerLevel level, BlockPos pos, Vec3 at, Vector3f shift, ItemStack stack, Quaternionf rotation, float scale,
             String billboard, CompoundTag mark) {
         Display.ItemDisplay display = EntityType.ITEM_DISPLAY.create(level);
         if (display == null) {
-            return;
+            return null;
         }
         display.moveTo(at.x, at.y, at.z, 0F, 0F);
         // The display's setters are private: its own save format is the public way in.
         CompoundTag nbt = display.saveWithoutId(new CompoundTag());
         nbt.putString("item_display", "fixed");
         nbt.putString("billboard", billboard);
-        pose(nbt, rotation, new Vector3f(scale));
+        pose(nbt, shift, rotation, new Vector3f(scale));
         display.load(nbt);
         display.getSlot(0).set(stack.copy());
         mark.putLong(POS, pos.asLong());
         display.getPersistentData().put(TAG, mark);
         display.addTag(TAG);
         level.addFreshEntity(display);
+        return display;
     }
 
-    private static void pose(CompoundTag nbt, Quaternionf rotation, Vector3f scale) {
-        Transformation.EXTENDED_CODEC.encodeStart(NbtOps.INSTANCE, new Transformation(null, rotation, scale, null))
+    static void pose(CompoundTag nbt, Vector3f shift, Quaternionf rotation, Vector3f scale) {
+        Transformation.EXTENDED_CODEC.encodeStart(NbtOps.INSTANCE, new Transformation(shift, rotation, scale, null))
                 .ifSuccess(t -> nbt.put("transformation", t));
     }
 
