@@ -64,7 +64,8 @@ public final class WatchGameTest {
         Townsperson watchman = new Townsperson(guard.getUUID(), null);
         watchman.profession = Duties.GUARD;   // the ledger's word: at dawn everyone is dressed for the trade it gives them
         town.settlement.people.add(watchman);
-        town.settlement.people.add(new Townsperson(UUID.randomUUID(), null));
+        // Enough folk to keep a watch: at dawn a smaller town stands its guards down.
+        for (int i = 1; i < Duties.WATCH_FROM; i++) town.settlement.people.add(new Townsperson(UUID.randomUUID(), null));
         ServerPlayer player = MockPlayers.join(h, name.toLowerCase(java.util.Locale.ROOT).replace(' ', '_'));
         player.teleportTo(level, post.getX() + 2.5, post.getY(), post.getZ() + 0.5, 90, 0);
         Law.addHeat(level, town.settlement.id, Characters.id(player), Heat.WANTED, Optional.empty());

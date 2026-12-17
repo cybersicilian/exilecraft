@@ -50,6 +50,18 @@ public final class GatheringsGameTest {
 
     @GameTest(template = "empty", batch = "gathering_wedding", timeoutTicks = TIMEOUT)
     public static void aWeddingGathersTheTownAtTheSquareAndTheCoupleAtItsMiddle(GameTestHelper helper) {
+        ticking(helper, () -> wedding(helper));
+    }
+
+    /**
+     * Runs {@code then} once the ground round {@link #AT} ticks entities: folk stand off the one-block template, and on
+     * a plot at its chunk's edge that is the next chunk, which nothing loads (as {@code MarketHourGameTest}).
+     */
+    private static void ticking(GameTestHelper helper, Runnable then) {
+        com.cybersicilian.exile_core.gametest.Arena.whenLoaded(helper, AT.offset(-16, 0, -16), AT.offset(16, 0, 16), then);
+    }
+
+    private static void wedding(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, helper.absolutePos(AT), "Wedding Test");
         TownspersonEntity a = resident(helper, town, helper.absolutePos(AT));
@@ -78,6 +90,10 @@ public final class GatheringsGameTest {
 
     @GameTest(template = "empty", batch = "gathering_funeral", timeoutTicks = TIMEOUT)
     public static void aFuneralDrawsOnlyTheMournersToTheGrave(GameTestHelper helper) {
+        ticking(helper, () -> funeral(helper));
+    }
+
+    private static void funeral(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, helper.absolutePos(AT), "Funeral Test");
         TownspersonEntity mourner = resident(helper, town, helper.absolutePos(AT));

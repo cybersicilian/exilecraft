@@ -41,6 +41,7 @@ public final class StampGameTest {
         if (s.isEmpty()) return;
         h.succeedWhen(() -> {
             raised(h, s.get());
+            RaiseGameTest.loadTown(h.getLevel(), s.get().town().center);
             TownRooms.refresh(h.getLevel(), s.get().town());
             if (s.get().town().settlement.rooms.getOrDefault(RoomType.STOREHOUSE, 0) <= 0) {
                 h.fail("the raised storehouse should be typed a storehouse: " + s.get().town().settlement.rooms);
@@ -55,6 +56,7 @@ public final class StampGameTest {
         h.succeedWhen(() -> {
             raised(h, s.get());
             SettlementData.Town town = s.get().town();
+            RaiseGameTest.loadTown(h.getLevel(), town.center);
             TownRooms.refresh(h.getLevel(), town);
             if (!town.settlement.features.contains("smithy") || !town.settlement.features.contains("mill")) {
                 h.fail("the smithy and the mill should report their features: " + town.settlement.features);

@@ -174,7 +174,8 @@ public final class RaiseGameTest {
      * finished test's town, whose hall was nearer), their plans and repairs (one book each for the whole world, which
      * every builder within 48 blocks works, repairs first), and their folk and monsters (builders who empty these
      * barrels for another test's plan, a husk that sends the builders to shelter). Those towns are taken off the books
-     * (as {@code SettlementData.forget} is for, #2917), the gaps struck off, the units and hostiles removed.
+     * (as {@code SettlementData.forget} is for, #2917), the gaps struck off, the units and hostiles removed, and so are
+     * their stores: builders fetched from a finished test's barrels, off this test's ticking ground, and froze there.
      */
     static void ownGround(GameTestHelper h, BlockPos a, BlockPos b) {
         ServerLevel level = h.getLevel();
@@ -190,6 +191,20 @@ public final class RaiseGameTest {
             }
         }
         stale.forEach(data::forget);
+        for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
+            for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
+                net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) continue;
+                List<BlockPos> stores = new ArrayList<>();
+                chunk.getBlockEntities().forEach((pos, be) -> {
+                    if (be instanceof Container) stores.add(pos.immutable());
+                });
+                for (BlockPos pos : stores) {
+                    if (level.getBlockEntity(pos) instanceof Container c) c.clearContent();   // so nothing spills
+                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
         BlockPos mid = new BlockPos((x0 + x1) / 2, p.getY(), (z0 + z1) / 2);
         int reach = Math.max(x1 - x0, z1 - z0);   // a circle round the middle that holds the whole box
         com.cybersicilian.exile_command.role.PlanBook plans = com.cybersicilian.exile_command.role.PlanBook.get(level);
@@ -200,6 +215,14 @@ public final class RaiseGameTest {
         for (net.minecraft.world.entity.PathfinderMob m : level.getEntitiesOfClass(net.minecraft.world.entity.PathfinderMob.class, box,
                 e -> com.cybersicilian.exile_command.role.Roles.unit(e) || e instanceof net.minecraft.world.entity.monster.Enemy)) {
             m.discard();
+        }
+    }
+
+    /** Loads every chunk of the town's ground, which the room ledger reads only whole. */
+    static void loadTown(ServerLevel level, BlockPos hall) {
+        int r = SettlementData.TOWN_RADIUS;
+        for (int cx = (hall.getX() - r) >> 4; cx <= (hall.getX() + r) >> 4; cx++) {
+            for (int cz = (hall.getZ() - r) >> 4; cz <= (hall.getZ() + r) >> 4; cz++) level.getChunk(cx, cz);
         }
     }
 

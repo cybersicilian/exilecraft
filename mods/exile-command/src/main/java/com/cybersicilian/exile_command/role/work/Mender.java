@@ -42,6 +42,8 @@ public final class Mender extends Work {
     /** How near its gap it stands to work, and how far over or under its feet it reaches. */
     private static final double ARM = 3.5;
     private static final int UP = 5, DOWN = 4;
+    /** How far over its feet it sets a planned block: as high as a site's scaffold stands (growth/Scaffolds). */
+    private static final int SCAFFOLD = 24;
 
     /** The gaps menders have taken, by place: whose each is. A mender that is gone or dropped the gap holds nothing. */
     private static final java.util.Map<net.minecraft.core.GlobalPos, java.lang.ref.WeakReference<Mender>> TAKEN = new java.util.concurrent.ConcurrentHashMap<>();
@@ -151,18 +153,18 @@ public final class Mender extends Work {
     }
 
     /**
-     * Walks to the gap; true once it is in arm's reach. A planned block over its head that no walk gets nearer to is set
-     * from below, as off the site's scaffold, rather than left for good.
+     * Walks to the gap; true once it is in arm's reach. A planned block over its head is set from beside or under it, as
+     * off the site's scaffold: no walk gets nearer to a roof while it is going up.
      */
     private boolean atGap() {
         net.minecraft.world.phys.Vec3 c = net.minecraft.world.phys.Vec3.atBottomCenterOf(job.pos());
         double dx = c.x - mob.getX(), dz = c.z - mob.getZ(), up = c.y - mob.getY();
         boolean beside = dx * dx + dz * dz <= ARM * ARM;
-        if (beside && up <= UP && up >= -DOWN) {
+        if (beside && up <= (book instanceof PlanBook ? SCAFFOLD : UP) && up >= -DOWN) {
             mob.getNavigation().stop();
             return true;
         }
-        return walk(job.pos(), 3.0) || lost() && beside && up > 0 && book instanceof PlanBook;
+        return walk(job.pos(), 3.0);
     }
 
     private static boolean upperWaitingOnLower(GapBook from, GapBook.Gap d) {

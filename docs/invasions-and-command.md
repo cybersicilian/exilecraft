@@ -102,7 +102,7 @@ one click.
 
 | Role | Starts as | Does | Takes from the stores |
 | --- | --- | --- | --- |
-| Mender | builder, mechanic | Puts back blocks that mobs and explosions took out of the town, as they were | The block itself, from the stores within 32 blocks of the gap |
+| Mender | builder, mechanic | Puts back blocks that mobs and explosions took out of the town, as they were | The block itself, from the stores within 64 blocks of the gap |
 | Hauler | farmer, herder, fisher, miner | Picks up loose items in town (a fight's drops, a blast's rubble) and carries them home into the stores | Stores, never takes |
 | Guard | iron golems | Walks between home and the town's centre and fights what it sees within 16 blocks; never shelters | Nothing |
 | Medic | scribe | Tends hurt townspeople and players (below 3/4 health): one food from the stores near the patient heals 6 | One food per tending |

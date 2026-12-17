@@ -148,7 +148,7 @@ public final class ResidentialGameTest {
         h.succeedWhen(() -> {
             if (t.works.containsKey(site.id) || !site.complete) h.fail("the house is still going up" + RaiseGameTest.progress(h, t, site, builders));
             if (!movedIn[0]) {
-                loadTown(level, hall);
+                RaiseGameTest.loadTown(level, hall);
                 TownRooms.refresh(level, town);
                 // Its own bedroom, not one in a neighbouring test's build: a free room standing on the house's lot.
                 boolean own = town.placedRooms.stream().anyMatch(r -> r.freeBed() && r.min().getX() >= lot.x0() && r.max().getX() < lot.x1()
@@ -172,18 +172,10 @@ public final class ResidentialGameTest {
                 if (!town.settlement.settle(newcomer)) h.fail("a newcomer should take the house's bedroom");
                 movedIn[0] = true;
             }
-            loadTown(level, hall);
+            RaiseGameTest.loadTown(level, hall);
             TownRooms.refresh(level, town);
             if (town.settlement.people.stream().noneMatch(p -> p.housed)) h.fail("the newcomer should be housed in the new house");
         });
-    }
-
-    /** Loads every chunk of the town's ground, which the room ledger reads only whole. */
-    private static void loadTown(ServerLevel level, BlockPos hall) {
-        int r = SettlementData.TOWN_RADIUS;
-        for (int cx = (hall.getX() - r) >> 4; cx <= (hall.getX() + r) >> 4; cx++) {
-            for (int cz = (hall.getZ() - r) >> 4; cz <= (hall.getZ() + r) >> 4; cz++) level.getChunk(cx, cz);
-        }
     }
 
     /** The smallest residential blueprint (fewest blocks in its first stage) whose first stage holds a bed. */

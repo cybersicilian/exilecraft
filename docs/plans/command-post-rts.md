@@ -131,8 +131,8 @@ Phase 0 makes "stay in the post and build up the town" true end to end for one t
   and saving. `DamageLedger` keeps its name, tags and behaviour.
 
 Known limits: the preview finds the ground with the client's heightmap, which counts leaves, so under a canopy it can sit higher
-than the server's plan. The tray counts stores within 64 blocks of the post, but a builder looks within 32 blocks of
-each plan's cell, so a far plan can still wait, and the town line says so.
+than the server's plan. The tray counts stores within 64 blocks of the post, and a builder looks within 64 blocks of
+each plan's cell (32 until 2026-12-17), so a plan far out on the other side of the post can still wait, and the town line says so.
 
 ## 6. Mechanics mapped: keep, merge or cut
 

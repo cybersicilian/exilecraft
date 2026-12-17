@@ -2420,7 +2420,8 @@ mannequin takes its trophy down. A pelt rug on a pedestal still only exhibits. A
    specialist wares; the town still pays the market price for what it buys from them. Grimy and sick is refused like a
    hostile customer: no talk, no shop, sold out through a Trading Post.
 2. **Menders fetch on foot (#898, #899).** A mender walks to the store that holds the block before carrying it to the
-   gap. Menders and the post's panel look at the stores within 32 blocks of the centre of the gap's 8-block cell, one
+   gap. Menders and the post's panel look at the stores within 64 blocks (32 until 2026-12-17: a town picks what to raise from
+   stores 64 blocks from its hall, and its builders could not reach them) of the centre of the gap's 8-block cell, one
    scan per cell; a store two cells share counts for both on the panel. Pack animals' packs aren't walked to (they move).
 3. **Commission rewards sell for 400 copper, one a day (#486)** unless the commission file sets `copper` (0 never
    sells), at the seller's mood like wares.

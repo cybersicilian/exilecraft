@@ -37,8 +37,11 @@ import net.minecraft.world.level.saveddata.SavedData;
  * capped, oldest dropped.
  */
 public abstract class GapBook extends SavedData {
-    /** How far round a gap's cell menders look for the block to fill it. */
-    public static final int STORES = 32;
+    /**
+     * How far round a gap's cell menders look for the block to fill it: as far as a town counts its stores from its hall
+     * when it picks what to raise ({@code TownGrowth.STORES}), so it does not start a building its builders can't supply.
+     */
+    public static final int STORES = 64;
     /** Ground that only silk touch picks up whole (grass, podzol, mycelium): a mender fills it with dirt, which greens. */
     public static final TagKey<Block> MENDED_WITH_DIRT = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath("exile_command", "mended_with_dirt"));
