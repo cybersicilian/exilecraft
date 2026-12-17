@@ -769,10 +769,6 @@ file = "config/vinery-common.toml"
 hash = "8a1870c036b9039ff713a929186f60d0fc2b7092463a1424e8d160dcef3d77a4"
 
 [[files]]
-file = "config/voicechat/voicechat-client.properties"
-hash = "35cd6adcdf3a8c23caa870a8bd62c084e68684d56f988b8007f884e8f13ccd7e"
-
-[[files]]
 file = "config/voltaic-common.toml"
 hash = "a0a8068849159bc4d482e91febd42398d651fa0687de8b8deffcc2e71df9f307"
 
@@ -2649,11 +2645,6 @@ metafile = true
 [[files]]
 file = "mods/simple-hats.pw.toml"
 hash = "b66eafdfececfbf620287485b229d72ae613dc4766e23879e590bb8508acfc4a"
-metafile = true
-
-[[files]]
-file = "mods/simple-voice-chat.pw.toml"
-hash = "6f9502735fcac7a35468358e2aa0fd9333b12df885db3325c472d298ce315a72"
 metafile = true
 
 [[files]]
