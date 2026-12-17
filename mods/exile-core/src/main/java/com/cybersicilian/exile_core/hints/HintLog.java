@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Server to client: the text keys of the last hints the player met, newest first ({@link RecentHints}), for the journal
+ * Server to client: the text keys of the last hints the player met and has not cleared ({@link HintClear}), newest first ({@link RecentHints}), for the journal
  * at the screen's edge ({@code hints/client/HintJournal}). Read off what the player has seen once a second and sent
  * when it changed, so a login, a change of character and a note written by an advancement all reach it the same way.
  */
@@ -38,8 +38,9 @@ public record HintLog(List<String> texts) implements CustomPacketPayload {
     /** Called every player tick; nothing is shown while hints are switched off. */
     static void tick(ServerPlayer player) {
         if (player.tickCount % EVERY != 0) return;
-        List<String> now = ExileHints.enabled()
-                ? RecentHints.of(player.getData(ExileHints.SEEN).ids(), HintTable.INSTANCE.book()) : List.of();
+        HintsSeen seen = player.getData(ExileHints.SEEN);
+        List<String> now = !ExileHints.enabled() ? List.of() : RecentHints.of(seen.ids(), HintTable.INSTANCE.book())
+                .stream().filter(text -> !seen.cleared().contains(text)).toList();
         if (now.equals(SENT.get(player.getUUID()))) return;
         if (ToClient.send(player, new HintLog(now))) SENT.put(player.getUUID(), now);
     }

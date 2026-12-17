@@ -98,6 +98,9 @@ public final class ExileHints {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(HintTip.TYPE, HintTip.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onTip.accept(msg)))
                 .playToClient(HintLog.TYPE, HintLog.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> HintLog.onLog.accept(msg)))
+                .playToServer(HintClear.TYPE, HintClear.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) msg.apply(p);
+                }))
                 .playToServer(HowTo.TYPE, HowTo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) HowTo.recall(p);
                 })));
@@ -266,6 +269,7 @@ public final class ExileHints {
         HintsSeen seen = player.getData(SEEN);
         if (seen.has(hint.id())) return false;
         seen.add(hint.id(), WorldCalendar.today(player.server));
+        seen.showLine(hint.text());
         player.setData(SEEN, seen);
         com.cybersicilian.exile_core.ledger.Ledger.noted(player);
         return true;

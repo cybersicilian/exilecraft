@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.hints.client;
 import com.cybersicilian.exile.rules.hints.Hint;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.client.TellRenderer;
+import com.cybersicilian.exile_core.hints.HintClear;
 import com.cybersicilian.exile_core.hints.HintLog;
 import com.cybersicilian.exile_core.house.client.RoomPanel;
 import com.cybersicilian.exile_core.ledger.client.LedgerInk;
@@ -10,6 +11,7 @@ import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.process.Process;
 import com.cybersicilian.exile_core.process.client.Processes;
 import com.cybersicilian.exile_core.scene.client.Cinematics;
+import com.cybersicilian.exile_core.ui.client.LookAtArea;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -21,6 +23,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -32,7 +35,9 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The hint journal (Ian, 2026-12-16: "I'd also like a journal on the side of the screen that kinda helps surface those
@@ -40,10 +45,16 @@ import net.neoforged.neoforge.common.NeoForge;
  * the last hints you met. The newest is written out, the ones before it a line each. It opens for a new hint for as long
  * as that takes to read, and while you look at a station one of them tells of, with the step you are on; the rest of the
  * time it is a tab with the newest one's name. Sneak and tap the How-to key to turn it ({@link HintJournalConfig}).
+ * <p>Cleaned up (Ian, 2026-12-17: "I also want to be able to clean up the journal"): sneak and hold the How-to key to
+ * clear it, or with the chat open click the tab to clear the hint it names ({@link HintClear}).
+ * <p>It stands a third of the way down, clear of the look-at panel and the room card in the corner above.
  */
 public final class HintJournal {
     private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "hint_journal");
-    private static final int X = 4, TOP = 36, W = 136, PAD = 6, LINE = 9, HEAD = 11, GAP = 3, ICON = 10;
+    private static final int X = 4, MIN_TOP = 36, W = 136, PAD = 6, LINE = 9, HEAD = 11, GAP = 3, ICON = 10;
+    /** A headline's width beside its icon, and the most lines it takes. */
+    private static final int HEAD_W = W - 2 * PAD - ICON - GAP, HEAD_LINES = 2;
+    private static final Component CLEAR = Component.literal("×");
     /** Least time a new hint keeps it open; how long it stays after you look away from a station; its slide in. */
     private static final long NEW_MS = 10_000, AWAY_MS = 1_500, SLIDE_MS = 220;
 
@@ -54,7 +65,13 @@ public final class HintJournal {
             return new Entry(text, p, p == null ? List.of() : HintCards.stepIcons(p));
         }
 
-        Component head() { return process == null ? Component.translatable(text) : process.name(); }
+        /** A process's name, or a plain line's first sentence. */
+        Component head() {
+            if (process != null) return process.name();
+            String line = Component.translatable(text).getString();
+            int end = line.indexOf(". ");
+            return Component.literal(end < 0 ? line : line.substring(0, end + 1));
+        }
 
         /** The step's own icon, else the first step's; a quill for a plain line. */
         ItemStack icon(int step) {
@@ -71,6 +88,8 @@ public final class HintJournal {
     private static long left, turnedAt, lastFrame;
     /** The entry written out, and the step its station last told (0 for none). */
     private static int front, step;
+    /** The tab as drawn over the open chat, where a click clears its hint; null otherwise. */
+    @Nullable private static Rect2i clickable;
 
     private HintJournal() {}
 
@@ -81,6 +100,14 @@ public final class HintJournal {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             accept(new HintLog(List.of()));
             joined = false;
+        });
+        NeoForge.EVENT_BUS.addListener((ScreenEvent.MouseButtonPressed.Pre e) -> {
+            if (e.getButton() != 0 || !(e.getScreen() instanceof ChatScreen) || clickable == null || texts.isEmpty()
+                    || !clickable.contains((int) e.getMouseX(), (int) e.getMouseY())) return;
+            Entry shown = entries().get(0);
+            clear(texts.stream().filter(t -> t.equals(shown.text())
+                    || shown.process() != null && Entry.of(t).process() == shown.process()).toList());
+            e.setCanceled(true);
         });
     }
 
@@ -98,6 +125,23 @@ public final class HintJournal {
     /** Turns it to its next view and saves it; a page turns, as in the Ledger. Called by the How-to key while sneaking. */
     static void turn() {
         HintJournalConfig.set(HintJournalConfig.view().next());
+        pageTurns();
+    }
+
+    /** Clears every hint it holds. Called by the How-to key held while sneaking; true, as that hold is then spent. */
+    static boolean clearAll() {
+        if (!texts.isEmpty()) clear(texts);
+        return true;
+    }
+
+    /** Takes {@code gone} off the journal at once, and has the server remember it. */
+    private static void clear(List<String> gone) {
+        PacketDistributor.sendToServer(new HintClear(gone));
+        accept(new HintLog(texts.stream().filter(t -> !gone.contains(t)).toList()));
+        pageTurns();
+    }
+
+    private static void pageTurns() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) mc.player.playSound(SoundEvents.BOOK_PAGE_TURN, 0.6f, 1.1f);
     }
@@ -134,6 +178,7 @@ public final class HintJournal {
         Minecraft mc = Minecraft.getInstance();
         long now = System.currentTimeMillis(), dt = Mth.clamp(now - lastFrame, 0, 250);
         lastFrame = now;
+        clickable = null;
         HintJournalConfig.View view = HintJournalConfig.view();
         if (mc.player == null || mc.level == null || texts.isEmpty() || view == HintJournalConfig.View.HIDDEN || mc.options.hideGui
                 || Cinematics.guiHidden() || mc.screen instanceof LedgerScreen || mc.getDebugOverlay().showDebugScreen()) return;
@@ -154,44 +199,68 @@ public final class HintJournal {
         }
         Font font = mc.font;
         List<FormattedCharSequence> body = open ? body(font, all.get(front)) : List.of();
-        boolean headed = !open || all.get(front).process() != null;
-        int others = open ? all.size() - 1 : 0, w = W;
-        FormattedCharSequence tab = open ? null : clipped(font, all.get(0).head(), W - 2 * PAD - ICON - GAP);
-        if (tab != null) w = 2 * PAD + ICON + GAP + font.width(tab);
-        int h = 2 * PAD - 2 + (headed ? HEAD : 0) + body.size() * LINE + (others > 0 ? 2 * GAP + others * HEAD : 0);
+        Entry shown = all.get(open ? front : 0);
+        boolean headed = !open || shown.process() != null, clears = mc.screen instanceof ChatScreen;
+        List<FormattedCharSequence> head = headed ? headline(font, shown) : List.of();
+        List<Entry> others = open ? all.stream().filter(e -> e != shown).toList() : List.of();
+        int w = W, h = 2 * PAD - 2 + height(head) + body.size() * LINE;
+        if (!open) w = 2 * PAD + ICON + GAP + head.stream().mapToInt(font::width).max().orElse(0) + (clears ? GAP + font.width(CLEAR) : 0);
+        if (!others.isEmpty()) h += 2 * GAP + others.stream().mapToInt(e -> height(headline(font, e))).sum();
         float in = Mth.clamp((now - turnedAt) / (float) SLIDE_MS, 0f, 1f);
-        int x = X - Math.round((w + X) * (1 - in) * (1 - in)), y = top(x, w, h);
+        int x = X - Math.round((w + X) * (1 - in) * (1 - in)), y = top(w, h, g.guiHeight());
         LedgerInk.slip(g, x, y, w, h, false);
-        int tx = x + PAD, ty = y + PAD;
-        if (headed) {
-            line(g, font, all.get(front).icon(step), tab != null ? tab : clipped(font, all.get(front).head(), W - 2 * PAD - ICON - GAP), tx, ty, LedgerScreen.RED_INK);
-            ty += HEAD;
+        if (clears) {
+            clickable = new Rect2i(x, y, w, h);
+            g.drawString(font, CLEAR, x + w - PAD - font.width(CLEAR), y + PAD, LedgerScreen.FADED, false);
         }
+        int tx = x + PAD, ty = y + PAD;
+        if (headed) ty = lines(g, font, shown.icon(step), head, tx, ty, LedgerScreen.RED_INK);
         for (FormattedCharSequence row : body) {
             g.drawString(font, row, tx, ty, LedgerScreen.INK, false);
             ty += LINE;
         }
-        if (others == 0) return;
+        if (others.isEmpty()) return;
         ty += GAP;
         g.fill(tx, ty - 1, x + w - PAD, ty, LedgerScreen.FADED);
         ty += GAP;
-        for (int i = 0; i < all.size(); i++) {
-            if (i == front) continue;
-            line(g, font, all.get(i).icon(0), clipped(font, all.get(i).head(), W - 2 * PAD - ICON - GAP), tx, ty, LedgerScreen.FADED);
-            ty += HEAD;
+        for (Entry e : others) ty = lines(g, font, e.icon(0), headline(font, e), tx, ty, LedgerScreen.FADED);
+    }
+
+    /**
+     * A third of the way down, moved up if a long slip would run off the bottom, then down past whatever shows in the
+     * corner above: the room card, and the look-at panel (which stands under that card itself).
+     */
+    private static int top(int w, int h, int screen) {
+        int y = Math.max(MIN_TOP, Math.min(screen / 3, screen - h - GAP));
+        return under(LookAtArea.get(), w, h, under(RoomPanel.area(), w, h, y));
+    }
+
+    /** {@code y}, or just under {@code card} where a slip of this size in its resting place would meet it. */
+    private static int under(@Nullable Rect2i card, int w, int h, int y) {
+        boolean meets = card != null && card.getX() < X + w && card.getY() < y + h && card.getY() + card.getHeight() + GAP > y;
+        return meets ? card.getY() + card.getHeight() + GAP : y;
+    }
+
+    /** A hint's headline, wrapped beside its icon; past {@link #HEAD_LINES} it is cut with an ellipsis. */
+    private static List<FormattedCharSequence> headline(Font font, Entry e) {
+        List<FormattedText> rows = font.getSplitter().splitLines(e.head(), HEAD_W, Style.EMPTY);
+        List<FormattedCharSequence> out = new ArrayList<>();
+        for (int i = 0; i < rows.size() && i < HEAD_LINES; i++) {
+            FormattedText row = rows.get(i);
+            if (i == HEAD_LINES - 1 && rows.size() > HEAD_LINES)
+                row = FormattedText.composite(font.substrByWidth(row, HEAD_W - font.width("…")), FormattedText.of("…"));
+            out.add(Language.getInstance().getVisualOrder(row));
         }
+        return out;
     }
 
-    /** Under the room card when that holds the same corner ({@code RoomPanelConfig.Placement.TOP_LEFT}). */
-    private static int top(int x, int w, int h) {
-        Rect2i room = RoomPanel.area();
-        boolean meets = room != null && room.getX() < x + w && room.getY() < TOP + h && room.getY() + room.getHeight() > TOP;
-        return meets ? room.getY() + room.getHeight() + GAP : TOP;
-    }
+    private static int height(List<FormattedCharSequence> head) { return head.isEmpty() ? 0 : HEAD + (head.size() - 1) * LINE; }
 
-    private static void line(GuiGraphics g, Font font, ItemStack icon, FormattedCharSequence words, int x, int y, int colour) {
+    /** Draws a headline by its icon; returns where the next thing starts. */
+    private static int lines(GuiGraphics g, Font font, ItemStack icon, List<FormattedCharSequence> head, int x, int y, int colour) {
         LedgerInk.smallItem(g, icon, x, y);
-        g.drawString(font, words, x + ICON + GAP, y, colour, false);
+        for (int i = 0; i < head.size(); i++) g.drawString(font, head.get(i), x + ICON + GAP, y + i * LINE, colour, false);
+        return y + height(head);
     }
 
     /**
@@ -210,12 +279,5 @@ public final class HintJournal {
             out.addAll(font.split(Component.literal(number).withColor(LedgerScreen.GOLD).append(p.step(n).copy().withColor(LedgerScreen.INK)), wide));
         }
         return out;
-    }
-
-    /** {@code words} on one line, cut with an ellipsis where they run past {@code wide}. */
-    private static FormattedCharSequence clipped(Font font, Component words, int wide) {
-        if (font.width(words) <= wide) return words.getVisualOrderText();
-        FormattedText cut = FormattedText.composite(font.substrByWidth(words, wide - font.width("…")), FormattedText.of("…"));
-        return Language.getInstance().getVisualOrder(cut);
     }
 }

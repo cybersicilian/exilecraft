@@ -227,13 +227,19 @@ Ian, 2026-12-16: "I'd also like a journal on the side of the screen that kinda h
 exception to "no words on the HUD" (§ Never). A slip of the Ledger's paper at the left edge holds the last four hints
 you met (`hints/HintLog`, `hints/client/HintJournal`), process cards and plain Diary lines alike.
 
-- **The newest is written out; the older ones are a line each**, with the process's name and icon.
+- **The newest is written out; the older ones are a headline each**, with the process's name and icon.
 - **It opens** for a new hint, for as long as that takes to read (10 s at least), and while you look at a station one of the
   four tells of: that hint comes forward with the step you are on ("2/4"). Otherwise it folds to a tab with the newest
   one's name.
 - **A process** shows what it is for and its first step until its block tells the next one; where no block can, every step.
 - **Sneak and tap the How-to key (H)** to turn it: opens by itself, always open, hidden. Saved in
   `config/exile_core-hint_journal.toml` and in the Ledger's settings.
+- **Clearing it** (Ian, 2026-12-17: "I also want to be able to clean up the journal"): sneak and hold H clears every hint;
+  with the chat open, a click on the tab clears the one it names and brings up the next. Cleared hints stay cleared
+  (`hints/HintClear`, saved with the hints seen) and stay in the Diary. A new hint opens the journal again.
+- **Its place** is a third of the way down the left edge. The corner above is the look-at panel's and the room card's; when
+  either reaches that far down, the journal steps below it (`ui/client/LookAtArea`). A headline wraps to two lines, and a
+  plain line's headline is its first sentence.
 - The server reads the list off the hints seen, once a second, so it survives a login and follows a change of character.
 
 ## Other homes for information

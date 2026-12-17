@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat.jade;
 
 import com.cybersicilian.exile_core.house.client.RoomPanel;
+import com.cybersicilian.exile_core.ui.client.LookAtArea;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
@@ -16,7 +17,8 @@ import snownee.jade.api.ui.TooltipRect;
  * past the screen's top-left edge while the player was hurt. This measures where the box will land under that
  * transform and moves the rect back inside the screen, {@link #MARGIN} from each edge, whatever pushed it out.
  * <p>The room card ({@link RoomPanel}) holds the same corner while you stand in a room, so the panel steps down under
- * it rather than being drawn beneath it ({@link #clear}).
+ * it rather than being drawn beneath it ({@link #clear}). Where it ends up is kept in {@link LookAtArea}, so the hint
+ * journal steps down under it in turn.
  */
 enum LookAtFit implements JadeBeforeRenderCallback {
     INSTANCE;
@@ -36,6 +38,7 @@ enum LookAtFit implements JadeBeforeRenderCallback {
         if (fitLeft != left || fitTop != top) {
             r.setPosition(Math.round((fitLeft - m.m30()) / sx), Math.round((fitTop - m.m31()) / sy));
         }
+        LookAtArea.drawn(new Rect2i(Math.round(fitLeft), Math.round(fitTop), Math.round(w), Math.round(h)));
         return false;
     }
 

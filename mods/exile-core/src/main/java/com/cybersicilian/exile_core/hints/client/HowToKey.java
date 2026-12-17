@@ -24,6 +24,7 @@ import org.lwjgl.glfw.GLFW;
  * were shown. Hold it while looking at a block to watch its process's scene (#2544, docs/diegetic-tells.md layer 5),
  * when one is there ({@link Watch}, given by compat/ponder). H because it was free in every situation and reads as
  * "how to" (docs/feedback.md, "How a process is taught"). Every card names the key at its foot, so it can be found.
+ * Sneaking, a tap turns the hint journal to its next view and a hold clears it ({@link HintJournal}).
  * A tap acts when the key comes up, so a hold is never also a tap.
  */
 public final class HowToKey {
@@ -78,7 +79,7 @@ public final class HowToKey {
             return;
         }
         if (KEY.isDown()) {
-            if (++held == HOLD_TICKS) opened = watchLooked(mc);
+            if (++held == HOLD_TICKS) opened = mc.player.isShiftKeyDown() ? HintJournal.clearAll() : watchLooked(mc);
             return;
         }
         if (held > 0 && !opened) {
