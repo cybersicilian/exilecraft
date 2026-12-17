@@ -30,6 +30,7 @@ from PIL import Image
 
 from entity_sheet import png
 from skin import Skin
+from skin_form import Form, FormSkin
 
 Cube = tuple[str, int, dict]  # bone, index within the bone, the cube's JSON
 
@@ -151,9 +152,12 @@ def shared(found: list[Cube], dims: list[tuple[int, int, int]], materials: dict)
 
 
 def paint(geo: dict, materials: dict, k: int, start: int = 256,
-          sheets: dict[str, np.ndarray] | None = None) -> tuple[dict, np.ndarray, np.ndarray]:
+          sheets: dict[str, np.ndarray] | None = None, form: bool = True,
+          hidden: set[str] = frozenset()) -> tuple[dict, np.ndarray, np.ndarray]:
     """Re-packs the model's UVs and paints its skin and glowmask. ``sheets``, if given, also gets ``"heat"``: the heat
-    sheet (skin.py's ``heat`` finish), drawn over the skin in game rather than cut from it as the glowmask is."""
+    sheet (skin.py's ``heat`` finish), drawn over the skin in game rather than cut from it as the glowmask is. ``form`` shades the model as one body
+    (``skin_form.py``); without it each box is painted alone. ``hidden``: bones
+    not there at rest, which cast no shade on the rest."""
     found, parents = cubes(geo)
     dims = [size(c, k) for _, _, c in found]
     share = shared(found, dims, materials)
@@ -166,14 +170,22 @@ def paint(geo: dict, materials: dict, k: int, start: int = 256,
         uv[n] = uv[m]
     desc = geo.setdefault("description", {})
     desc["texture_width"], desc["texture_height"] = width // k, height // k
-    skin = Skin(width // k, height // k, k)
-    for n, ((bone, i, cube), (u, v), (w, h, d)) in enumerate(zip(found, uv, dims)):
+    for n, ((_, _, cube), (u, v)) in enumerate(zip(found, uv)):
         cube["uv"] = [u / k if u % k else u // k, v / k if v % k else v // k]
+    if form:
+        body = Form(geo, set(hidden) | {b["name"] for b in geo["bones"] if "stump" in b["name"]})
+        skin = FormSkin(width // k, height // k, k, body)
+    else:
+        skin = Skin(width // k, height // k, k)
+    for n, ((bone, i, cube), (u, v), (w, h, d)) in enumerate(zip(found, uv, dims)):
         if n not in share:
             spec = look(bone, parents, materials)
             if spec.get("cells"):  # built of blocks: the painter lines its squares up on the model's grid
                 spec = {**spec, "origin": cube["origin"], "size": cube["size"]}
-            skin.cube(f"{bone}#{i}", (u, v, w, h, d), spec)  # in texels
+            if form:
+                skin.cube_on(f"{bone}#{i}", (u, v, w, h, d), spec, cube)  # in texels
+            else:
+                skin.cube(f"{bone}#{i}", (u, v, w, h, d), spec)
     base, glow = skin.images()
     hollow(geo, materials, parents, base, glow, k)
     if sheets is not None:

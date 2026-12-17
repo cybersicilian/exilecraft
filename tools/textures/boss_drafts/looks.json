@@ -1,0 +1,44 @@
+{
+ "_doc": "Colour blocks, laid over each boss's materials before it is painted (bosses.py dressed). A pattern names bones; what it gives replaces that part of their look. tone: a shade lighter or darker; trim: the metal of a hem or braid.",
+ "anu": {
+  "body": {"material": "linen", "finish": ["wrapped", "soot"], "tone": -0.14},
+  "arm_*": {"material": "linen", "finish": ["wrapped", "soot"], "tone": -0.14},
+  "forearm_*": {"material": "linen", "finish": ["wrapped", "soot"], "tone": -0.18},
+  "neck": {"material": "linen", "finish": ["wrapped"], "tone": -0.2},
+  "shroud": {"material": "linen", "finish": ["wrapped", "soaked"], "tone": -0.2},
+  "shroud_tip": {"material": "linen", "finish": ["wrapped", "soaked"], "tone": -0.2},
+  "shroud*_tatters": {"material": "ultramarine", "finish": ["hem"]},
+  "lappet_?": {"material": "ultramarine", "finish": ["soot"]},
+  "lappet_back": {"material": "ultramarine", "finish": ["soot"]},
+  "head": {"material": "ultramarine", "finish": []}
+ },
+ "dread_lich": {
+  "mantle": {"material": "soot_cloth", "finish": ["hem", "soot"], "trim": "silver"},
+  "hood": {"material": "soot_cloth", "finish": ["soot"]},
+  "arm_*": {"material": "soot_cloth", "finish": ["hem", "soot"], "trim": "silver"},
+  "robe": {"finish": ["soot", "soaked"], "tone": 0.08},
+  "robe_mid": {"finish": ["soot", "soaked"], "tone": 0.08},
+  "robe_hem": {"finish": ["soot", "soaked"], "tone": 0.08}
+ },
+ "escapement": {
+  "*_thigh": {"material": "wood", "finish": ["rivets"], "tone": -0.16},
+  "trunk": {"material": "wood", "finish": [], "tone": -0.2},
+  "hood": {"material": "wood", "finish": ["gilt"], "tone": -0.14},
+  "*_upper_arm": {"material": "wood", "finish": ["rivets"], "tone": -0.16},
+  "*_shin": {"material": "steel", "finish": ["seams", "worn"]}
+ },
+ "dread_queen": {
+  "gown*": {"finish": ["hem", "soot"], "trim": "silver"},
+  "train": {"finish": ["hem", "soot"], "trim": "silver"},
+  "body": {"finish": ["soot"]},
+  "forearm_?": {"finish": ["hem"], "trim": "silver"},
+  "throne_banner_?": {"material": "court_violet", "finish": ["gilt", "soot"], "trim": "silver"}
+ },
+ "crane_foreman": {
+  "outrigger_*_jack": {"material": "safety_orange", "finish": ["chipped", "rivets"], "tone": -0.1},
+  "boom_bucket_1": {"material": "sunwort", "finish": ["chipped", "rivets"]},
+  "boom_torch_1": {"same": null, "material": "garnet", "finish": ["chipped", "rivets"]},
+  "boom_hook_1": {"same": null, "material": "cobalt", "finish": ["chipped", "rivets"]},
+  "boom_ball_1": {"same": null, "material": "enamel", "finish": ["chipped", "rivets"], "tone": -0.1}
+ }
+}

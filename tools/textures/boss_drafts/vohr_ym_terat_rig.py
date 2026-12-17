@@ -64,20 +64,50 @@ def dags(y: float, xs: list[float], z: float, side: bool = False) -> list[dict]:
     return [cube((x, y, z), (2, 2, 1.25), (0, 0, 45)) for x in xs]
 
 
+def fan(i: int, s: int) -> tuple[float, float, float]:
+    """Where pleat ``i`` of a tail hangs: how far along the hem side its top is, its slant in degrees, and how far it
+    stands out (every other pleat proud, so the cloth falls in folds). ``s`` 0 for the back, else the side's sign."""
+    return (2.6 * i, 5.5 * i, 0.5 * (i % 2)) if s == 0 else (0.5 + 2.4 * i, 5.0 * i, 0.5 * (i % 2 == 0))
+
+
+def pleat(i: int, s: int, down: float, size: tuple[float, float, float], turn: float = 0.0) -> dict:
+    """A piece of pleat ``i``, ``down`` from the tail's waist along the pleat's slant: ``size`` is across the cloth,
+    down it and through it."""
+    at, slant, out = fan(i, s)
+    r = math.radians(slant)
+    along, y = at + down * math.sin(r), 51.0 - down * math.cos(r)
+    if s == 0:
+        return cube((along, y, 3.5 + out), size, (0, 0, -slant + turn))
+    return cube(((5.5 + out) * s, y, along), (size[2], size[1], size[0]), (-slant + turn, 0, 0))
+
+
+def tail(i: int, s: int) -> list[dict]:
+    """One pleat of the coat's tail: narrow at the waist, wider below, ending in a point."""
+    n = 43.0 - (3.0 if i % 2 else 0.0)
+    return [pleat(i, s, n * 0.22, (3.5, n * 0.44, 1)), pleat(i, s, n * 0.72, (5, n * 0.56, 1)),
+            pleat(i, s, n, (3.5, 3.5, 1), 45.0)]
+
+
+def hem(i: int, s: int) -> dict:
+    n = 43.0 - (3.0 if i % 2 else 0.0)
+    return pleat(i, s, n - 1.5, (5.5, 1, 1.5))
+
+
 def leg(name: str, s: int) -> list[dict]:
     """Thigh, shin and a pointed foot: she stands on her toes, so the foot hangs straight down off the shin, a gold
     ribbon wound up the shin."""
     x = 3.0 * s
     return [
-        bone(f"{name}_leg", "root", (x, 48, 0), [cube((x, 36.5, 0), (4, 23, 4))]),
+        bone(f"{name}_leg", "root", (x, 48, 0), [
+            cube((x, 42.5, 0), (5, 11, 5)), cube((x, 33.5, 0), (4, 9, 4)), cube((x, 27.5, 0), (3.5, 4, 3.5))]),
         bone(f"{name}_shin", f"{name}_leg", (x, 25, 0), [
-            cube((x, 25, 0), (3.5, 2, 3.5)), cube((x, 14.5, 0), (3, 21, 3))]),
+            cube((x, 25, -0.25), (3.5, 3, 4)), cube((x, 19, 0.5), (3.5, 10, 4)), cube((x, 9, 0), (2.5, 11, 2.5))]),
         bone(f"{name}_foot", f"{name}_shin", (x, 4, 0), [
             cube((x, 2, -0.25), (2.5, 4, 2.5)), cube((x, 4.25, 1.25), (2, 1.5, 1.5)),
             cube((x, 0.25, -0.25), (1.5, 0.5, 1.5))]),
         bone(f"{name}_ribbon", f"{name}_foot", (x, 6, 0), [
-            cube((x, 6, 0), (3.5, 1, 3.5)), cube((x, 10, 0), (3.5, 0.75, 3.5), (0, 0, 18 * s)),
-            cube((x, 14, 0), (3.5, 0.75, 3.5), (0, 0, -18 * s))]),
+            cube((x, 6, 0), (3.5, 1, 3.5)), cube((x, 9, 0), (3.5, 0.5, 3.5), (0, 0, 18 * s)),
+            cube((x, 12, 0), (3.5, 0.5, 3.5), (0, 0, -18 * s))]),
     ]
 
 
@@ -101,15 +131,21 @@ def arm(name: str, s: int) -> list[dict]:
         bone(f"{name}_thumb_talon", f"{name}_thumb", (tx, 23.75, -1.9), [cube((tx, 23.25, -1.9), (0.5, 1.5, 0.5))])]
     return [
         bone(f"{name}_arm", "chest", (9.0 * s, 70, 0), [
-            cube((x, 68, 0), (6, 5, 6)), cube((x, 57.5, 0), (2.5, 21, 2.5))], rotation=(0, 0, -8 * s)),
+            cube((x, 68.5, 0), (5.5, 5, 5.5)), cube((x, 64.5, 0), (4.5, 4, 4.5)), cube((x, 60.5, 0), (3.5, 5, 3.5)),
+            cube((x, 52.5, 0), (2.5, 11, 2.5))], rotation=(0, 0, -8 * s)),
         bone(f"{name}_pauldron", f"{name}_arm", (9.0 * s, 72, 0), [
-            cube((x + 0.5 * s, 71.25, 0), (7.5, 2, 7.5), (0, 0, -18 * s)),
-            cube((x + 0.25 * s, 73, 0), (6, 1.5, 6), (0, 0, -26 * s)),
-            cube((x + 1.5 * s, 69.25, 0), (6.5, 1.5, 7), (0, 0, -10 * s))]),
+            # three plates lapped down the shoulder like a lily's petals, each longer and steeper than the one over it
+            cube((x - 0.5 * s, 72.75, 0), (6.5, 1, 6), (0, 0, 14 * s)),
+            cube((x + 1.75 * s, 71, 0), (6.5, 1, 7.5), (0, 0, 34 * s)),
+            cube((x + 3 * s, 68.25, 0), (6, 1, 6.5), (0, 0, 60 * s))]),
         bone(f"{name}_pauldron_spike", f"{name}_pauldron", (9.0 * s, 72, 0), [
-            rod((x + 2 * s, 73, 0), (x + 6.5 * s, 79.5, 0), 1.25), rod((x + 6.5 * s, 79.5, 0), (x + 8 * s, 82, 0), 0.5)]),
+            rod((x + 1.5 * s, 72, 0), (x + 5.5 * s, 76.5, 0), 1.5), rod((x + 5.5 * s, 76.5, 0), (x + 7 * s, 81, 0), 1),
+            rod((x + 7 * s, 81, 0), (x + 6.5 * s, 85, 0), 0.5)]),
         bone(f"{name}_forearm", f"{name}_arm", (x, 47.5, 0), [
-            cube((x, 38.5, 0), (2.5, 18, 2.5)), cube((x, 31, 0), (4.5, 2.5, 4.5)),
+            # the sleeve opens down the forearm to a bell, its back drawn out long
+            cube((x, 45, 0), (2.5, 6, 2.5)), cube((x, 39.5, 0), (3, 6, 3)), cube((x, 35, 0.25), (3.5, 4, 4)),
+            cube((x, 31.5, 0.5), (4.5, 4, 5)), cube((x, 29.5, 3), (3.5, 8, 1), (14, 0, 0)),
+            *dags(25.75, [x], 4),
             *dags(29.5, [x - 1.25, x + 1.25], -2.25), *dags(29.5, [x - 1.25, x + 1.25], 2.25),
             *dags(29.5, [-1.25, 1.25], x + 2.25 * s, side=True)]),
         bone(f"{name}_cuff", f"{name}_forearm", (x, 32.5, 0), [cube((x, 32.5, 0), (5, 0.75, 5))]),
@@ -171,23 +207,22 @@ def head() -> list[dict]:
         # The half-mask, stepped to the Phantom's shape: broad over the brow, its inner edge down the parting of the
         # face, its lower edge sweeping up from the lip to the jaw; a raised brow and cheekbone; an almond eye.
         bone("mask", "shade", (-1, 86, -4.5), [
-            cube((-1.75, 91.5, -4.75), (5.5, 1, 1.5)),        # the top of the brow, rounded at its corners
-            cube((-2.25, 87.5, -4.75), (7.5, 7, 1.5)),        # brow and eye
-            cube((-2.5, 82.75, -4.75), (6.5, 2.5, 1.5)),      # the cheek
-            cube((-2, 80.5, -4.75), (4.5, 2, 1.5)),           # under the cheekbone
-            cube((-1.5, 79, -4.75), (2.5, 1, 1.5)),           # its point at the lip
-            cube((-6.25, 86.5, -2.5), (1, 8, 4)),             # wrapped round her right side
-            cube((-5.5, 82, -4), (1, 3, 1.5)),                # the jaw's sweep up to it
-            cube((-1.75, 92.25, -3.75), (4.5, 1, 2)),         # over the crown, toward the clasp
-            cube((1.75, 85.5, -5), (0.75, 9, 1.5))]),         # the nose's edge down the parting
+            cube((-2, 93, -5), (5, 1, 1.5)), cube((-2.25, 92, -5), (7, 1, 1.5)),   # the brow, rounded over
+            cube((-2.25, 88, -5), (8.5, 7, 1.5)),             # forehead and eye, across the parting
+            cube((-2.75, 83.5, -5), (7.5, 2, 1.5)),           # the cheek
+            cube((-2.75, 81.5, -5), (6, 2, 1.5)),             # under the cheekbone
+            cube((-2.25, 79.75, -5), (4, 1.5, 1.5)),          # down to its point at the lip
+            cube((-1.75, 78.5, -5), (2, 1, 1.5)),
+            cube((-6.75, 87, -2.5), (1, 9, 5)),               # wrapped round her right side
+            cube((-6.25, 82, -3.75), (1, 3, 2.5)),            # the jaw's sweep up to it
+            cube((1.25, 85.75, -6), (1, 4.5, 1)), cube((1.0, 83.75, -6.25), (1.5, 1, 1.5))]),   # the nose
         bone("mask_trim", "mask", (-1, 86, -5.5), [
-            cube((-2.75, 89.5, -5.75), (5.5, 1, 0.5), (0, 0, -6)),   # the brow ridge
-            cube((-3, 83.75, -5.75), (5, 1, 0.5), (0, 0, 8)),        # the cheekbone
-            cube((-5.75, 91, -5.25), (2.5, 1, 0.5), (0, 0, 38)),     # its scroll at the temple
-            cube((-3.5, 82.25, -5.9), (0.75, 1.5, 0.5))]),           # a tear
+            rod((0.5, 89, -5.9), (-3.5, 90.5, -5.9), 0.75), rod((-3.5, 90.5, -5.9), (-6, 89, -5.6), 0.75),   # the brow
+            rod((-1.5, 83, -5.9), (-5.5, 85, -5.6), 0.75),     # the cheekbone
+            cube((-3.25, 83.5, -5.9), (0.5, 2, 0.5))]),        # a tear
         bone("mask_clasp", "mask", (-1, 91, -4.5), [
-            rod((-1.5, 90.75, -4.75), (-0.75, 96.5, -2), 1), rod((-0.75, 96.5, -2), (0, 97, 1.5), 1)]),
-        bone("mask_eye", "mask", (-2.5, 86.5, -5.75), [cube((-2.5, 86.5, -5.75), (4, 1.5, 0.5)), cube((-2.5, 86.5, -5.75), (2.5, 2.5, 0.5))]),
+            rod((-1.5, 93, -4.75), (-0.75, 97.5, -2), 1), rod((-0.75, 97.5, -2), (0, 97.5, 1.5), 1)]),
+        bone("mask_eye", "mask", (-2.5, 86.5, -5.75), [cube((-3, 87, -5.75), (4.5, 1.5, 0.5)), cube((-3.25, 87, -5.75), (2.5, 2.5, 0.5))]),
         bone("mask_glint", "mask_eye", (-2.5, 86.5, -6.1), [cube((-2.25, 86.5, -6.1), (1, 1, 0.5))]),
         bone("mask_stump", "spike", (0, 96.5, 1.5), [cube((0, 96.5, 1.5), (2, 1.5, 2))]),
         bone("spike", "shade", (0, 76, 1.5), [rod((0, 76, 1.5), (0, 98, 1.5), 1.5)]),
@@ -204,42 +239,53 @@ def head() -> list[dict]:
 
 
 def body() -> list[dict]:
-    ruff = (ring((0, 73.5, 0.5), 5.25, 3, 2, "xz", 14, 0, 360, 0.92)
-            + ring((0, 75.25, 0.5), 6, 3.5, 2, "xz", 16, 10, 370, 0.9)
-            + ring((0, 77, 0.5), 5.5, 2.5, 1.5, "xz", 14, 13, 373, 0.9))
+    # A cartwheel ruff: one great disc of set pleats, every other one lifted, on a narrow band.
+    pleats = 24
+    ruff = ring((0, 74.25, 0.5), 3.25, 1, 2.5, "xz", 12)
+    for i in range(pleats):
+        a = 360.0 * i / pleats
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        y, lift = (75.75, 9.0) if i % 2 else (74.75, 3.0)
+        r = 6.0
+        bar = cube((r * ca, y, 0.5 + r * sa), (6, 1, 2), (0, 0, 0))
+        bar["pivot"], bar["rotation"] = [round(r * ca, 3), y, round(0.5 + r * sa, 3)], [0, round(-a, 3), round(-lift, 3)]
+        ruff.append(bar)
     out = [
         bone("body", "root", (0, 48, 0), []),
         bone("hips", "body", (0, 48, 0), [cube((0, 49.5, 0), (9, 5, 6))]),
         bone("peplum", "hips", (0, 52, 0), [
-            cube((s * 3.25, 47.5, -3.25), (4.5, 8, 1), (-12, 0, 8 * s)) for s in (1, -1)]),
+            c for s in (1, -1) for c in (cube((s * 2.75, 49, -3.0), (4, 5.5, 1), (-10, 0, 12 * s)),
+                                         cube((s * 3.35, 46, -3.5), (3, 3, 1), (-10, 0, 45 + 12 * s)))]),
         # Its side tabs hang over the hip joints, so each is its own bone hinged at its top: it opens with a leg
         # raised to its side (``clips.dressed``), as the coat's side tails do, instead of the thigh's root passing
         # through it (#2072).
         *[bone(f"peplum_{name}", "peplum", (s * 4.5, 51.5, 0.5),
-               [cube((s * 4.75, 47.5, 0.5), (1, 8, 6.5), (0, 0, -12 * s))]) for name, s in SIDES.items()],
-        bone("coat_back", "hips", (0, 51, 3), [cube((0, 28, 3.5), (14, 46, 1)),
-                                               *dags(4.5, [-6, -3, 0, 3, 6], 3.5)], rotation=(7, 0, 0)),
-        bone("coat_back_hem", "coat_back", (0, 6, 3.5), [cube((0, 6, 3.5), (14.5, 1, 1.5))]),
+               [cube((s * 4.5, 49, 0.5), (1, 5.5, 5.5), (0, 0, -12 * s)),
+                cube((s * 5.05, 46.25, 0.5), (1, 3.5, 3.5), (45, 0, -12 * s))]) for name, s in SIDES.items()],
+        bone("coat_back", "hips", (0, 51, 3), [c for i in range(-2, 3) for c in tail(i, 0)],
+             rotation=(7, 0, 0)),
+        bone("coat_back_hem", "coat_back", (0, 6, 3.5), [hem(i, 0) for i in range(-2, 3)]),
         bone("waist", "body", (0, 52, 0), [cube((0, 56, 0.5), (6, 8, 4.5))]),
         bone("belt", "waist", (0, 53, 0.5), [cube((0, 53, 0.5), (7, 1.5, 5.5)), cube((0, 53, -2.5), (2.5, 2.5, 0.75))]),
         # The chest carries the arms; its own cubes are the bodice's, so the torso's hitbox leaves out the arms and
         # the scythe in her fist (a six-block haft would swallow every blow aimed at her).
         bone("chest", "body", (0, 60, 0), [], rotation=(5, 0, 0)),
-        bone("bodice", "chest", (0, 60, 0), [cube((0, 63, 0.5), (8, 6, 5.5)), cube((0, 68, 0.5), (13, 6, 6.5)),
-                                             cube((0, 71.25, 0.5), (17, 2.5, 6))]),
+        bone("bodice", "chest", (0, 60, 0), [
+            cube((0, 61.5, 0.5), (7, 3, 5)), cube((0, 64.5, 0.5), (9, 3, 5.5)), cube((0, 67.5, 0.5), (11.5, 3, 6.5)),
+            cube((0, 70.25, 0.5), (13.5, 2.5, 6)), cube((0, 72, 0.5), (15, 1.5, 5))]),
         bone("stomacher", "chest", (0, 65, -2.5), [
             cube((0, 64.5, -2.75), (2, 9, 0.5)), cube((-1.75, 67, -3), (1, 7, 0.5), (0, 0, -24)),
             cube((1.75, 67, -3), (1, 7, 0.5), (0, 0, 24)), cube((0, 60.25, -2.75), (1, 1.5, 0.5), (0, 0, 45))]),
         bone("chest_trim", "chest", (0, 60.75, 0.5), [cube((0, 60.75, 0.5), (9, 1, 6.25))]),
         bone("gorget", "chest", (0, 72.5, 0.5), ring((0, 72.5, 0.5), 5.25, 1.5, 1.5, "xz", 12)),
         bone("ruff", "chest", (0, 73, 0.5), ruff),
-        bone("ruff_trim", "ruff", (0, 75.25, 0.5), ring((0, 75.25, 0.5), 7.9, 0.5, 0.75, "xz", 20, 10, 370, 0.9)),
+        bone("ruff_trim", "ruff", (0, 75.25, 0.5), ring((0, 74.75, 0.5), 9.0, 0.5, 0.5, "xz", 24)),
     ]
     for name, s in SIDES.items():
         x = 5.5 * s
         out.append(bone(f"coat_{name}", "hips", (5.0 * s, 51, 0), [
-            cube((x, 28.5, 0.5), (1, 45, 7)), *dags(5, [-2.5, 0.5, 3.5], x, side=True)], rotation=(0, 0, -5 * s)))
-        out.append(bone(f"coat_{name}_hem", f"coat_{name}", (x, 6.5, 0.5), [cube((x, 6.5, 0.5), (1.5, 1, 7.5))]))
+            c for i in range(-1, 2) for c in tail(i, s)], rotation=(0, 0, -5 * s)))
+        out.append(bone(f"coat_{name}_hem", f"coat_{name}", (x, 6.5, 0.5), [hem(i, s) for i in range(-1, 2)]))
     return out
 
 
@@ -262,6 +308,7 @@ def model() -> dict:
 
 WHITE = {"material": "wraith_white", "finish": ["glow"]}
 GILT = {"material": "wraith_white", "finish": ["glow", "gilt"]}
+HEMMED = {"material": "wraith_white", "finish": ["glow", "hem"]}  # gold braid along its foot alone
 MOTLEY = {"material": "wraith_white", "finish": ["glow", "harlequin"]}
 GOLD = {"material": "gold"}
 ORNATE = {"material": "gold", "finish": ["filigree"]}
@@ -269,21 +316,21 @@ UMBRA = {"material": "umbra", "cracks": "none"}  # a shadow has nothing to crack
 
 
 def materials() -> dict:
-    out = {"root": WHITE, "hips": MOTLEY, "peplum": GILT, "coat_back": GILT, "waist": MOTLEY, "chest": MOTLEY, "bodice": MOTLEY,
-           "ruff": WHITE, "ruff_trim": GOLD, "gorget": ORNATE, "stomacher": ORNATE,
+    out = {"root": WHITE, "hips": WHITE, "peplum": HEMMED, "coat_back": WHITE, "waist": MOTLEY, "chest": MOTLEY, "bodice": MOTLEY,
+           "ruff": WHITE, "ruff_trim": GOLD, "gorget": ORNATE, "stomacher": GOLD,
            "belt": ORNATE, "chest_trim": GOLD, "coat_back_hem": GOLD,
-           "neck": UMBRA, "shade": UMBRA, "mask": {"material": "gold", "finish": ["glow"]}, "mask_trim": ORNATE, "mask_clasp": GOLD,
+           "neck": UMBRA, "shade": UMBRA, "mask": {"material": "gold", "finish": ["glow"]}, "mask_trim": GOLD, "mask_clasp": GOLD,
            "mask_eye": UMBRA, "mask_glint": WHITE, "shadow_eye": WHITE, "spike": GOLD, "spike_tail": ORNATE,
            "nimbus": GOLD, "mask_stump": GOLD, "spike_stump": GOLD,
            "scythe": UMBRA, "scythe_fittings": GOLD, "blade": {"material": "silver"},
            "blade_spine": GOLD, "blade_edge": WHITE, "blade_stump": {"material": "silver"}, "held_spike": GOLD}
     for name in SIDES:
         out.update({f"{name}_leg": MOTLEY, f"{name}_shin": MOTLEY, f"{name}_foot": WHITE, f"{name}_ribbon": GOLD,
-                    f"coat_{name}": GILT, f"coat_{name}_hem": GOLD, f"{name}_arm": MOTLEY, f"{name}_forearm": GILT,
-                    f"{name}_hand": WHITE, f"{name}_pauldron": GILT, f"{name}_pauldron_spike": GOLD,
-                    f"{name}_cuff": GOLD, f"{name}_claws": GOLD, f"{name}_thumb": WHITE, f"{name}_thumb_talon": GOLD})
+                    f"coat_{name}": WHITE, f"coat_{name}_hem": GOLD, f"{name}_arm": WHITE, f"{name}_forearm": HEMMED,
+                    f"{name}_hand": UMBRA, f"{name}_pauldron": GILT, f"{name}_pauldron_spike": GOLD,
+                    f"{name}_cuff": GOLD, f"{name}_claws": GOLD, f"{name}_thumb": UMBRA, f"{name}_thumb_talon": GOLD})
         for i in range(4):
-            out.update({f"{name}_finger_{i}": WHITE, f"{name}_finger_{i}_tip": WHITE, f"{name}_talon_{i}": GOLD})
+            out.update({f"{name}_finger_{i}": UMBRA, f"{name}_finger_{i}_tip": UMBRA, f"{name}_talon_{i}": GOLD})
     return out
 
 

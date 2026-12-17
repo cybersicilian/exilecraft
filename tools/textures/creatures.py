@@ -149,13 +149,13 @@ def outputs() -> dict[str, np.ndarray | str]:
         for variant, spec in load(model + ".variants.json").items():
             swap = spec.get("swap", {})
             looks = {b: {**m, "material": swap.get(m.get("material", ""), m.get("material"))} for b, m in materials.items()}
-            painted, base, glow = paint(copy.deepcopy(geo), looks, 1, 32)
+            painted, base, glow = paint(copy.deepcopy(geo), looks, 1, 32, form=False)
             for bone, d in spec.get("decals", {}).items():
                 decal(base, painted, bone, d)
             out[os.path.join(tex, f"{model}_{variant}.png")] = base
             if glow[..., 3].any():
                 out[os.path.join(tex, f"{model}_{variant}_glowmask.png")] = glow
-        paint(geo, materials, 1, 32)  # the UVs every variant shares, on the model itself
+        paint(geo, materials, 1, 32, form=False)  # the UVs every variant shares, on the model itself
         separate(geo)  # flush faces at joints stand apart, so they don't flicker
         clips, turned = unclip(geo, thinned(anims["animations"]), still(geo, materials))
         for clip, frames in turned.items():

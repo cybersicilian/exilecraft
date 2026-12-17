@@ -58,6 +58,15 @@ just ain't right" and "her limbs collide with each other". So the second pass gi
 claws, a gorget, a stomacher, gold-edged dags and hems), turned the spike from a nail through the mask into a spire
 driven down through the shadow with the mask clasped to it, and set her arms out past the ruff so she stands clean.
 
+**Third pass (2026-12-16).** Ian: "Vohr looks like shit". Her white had blown out to one flat glare over a scribble of
+gold lines, and her body read as a stack of thin boxes. Now she is an empty costume with a shadow in it: the coat's
+tails fall in lapped, fanned pleats to points of different lengths, the sleeves open to bells with the shadow's own
+black hands and gold talons coming out of them, one cartwheel ruff of set pleats with a gold rim replaces three rings,
+the pauldrons are three petals and a gold horn, the mask is one clean curve of gold with a brow, a nose and a tear, and
+the motley is true harlequin: white and midnight lozenges that run on round her bodice and tights, gold where they
+meet, against the plain white of coat and sleeves. Her white is painted a step down (`skin_form.BRIGHT`), so it still
+blazes full bright but its folds show. Where the table below differs, `vohr_ym_terat_rig.py` is right.
+
 **Silhouette:** a towering, thin, blazing-white dancer en pointe, legs far too long in diamond tights wound with
 ribbons, a long dagged coat whose tails sweep the floor, a great layered ruff over a gold gorget, spiked pauldrons,
 arms that hang below her knees ending in long gloved fingers with gold claws, and in place of a head a mass of shadow

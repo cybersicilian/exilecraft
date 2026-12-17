@@ -19,6 +19,7 @@ that would fight for the depth buffer (flush sides at a joint) are stood apart b
 from __future__ import annotations
 
 import copy
+import fnmatch
 import json
 import os
 import sys
@@ -31,7 +32,7 @@ from anim_thin import thin_clips
 from boss_hands import POSED_FIRST, posed as hands_posed
 from entity_sheet import main
 from geo_cracks import cracks
-from geo_paint import paint
+from geo_paint import look, paint
 from geo_stumps import LIMB, stumps
 from geo_toes import flexed, hinge
 from geo_unclip import still, unclip
@@ -274,6 +275,21 @@ def text(data: dict) -> str:
     return json.dumps(data, indent=1) + "\n"
 
 
+def dressed(geo: dict, materials: dict, model: str) -> dict:
+    """``materials`` with the model's colour blocks (``boss_drafts/looks.json``) laid over them."""
+    with open(os.path.join(DRAFTS, "looks.json")) as f:
+        blocks = json.load(f).get(model, {})
+    if not blocks:
+        return materials
+    parents = {b["name"]: b.get("parent") for b in geo["bones"]}
+    out = dict(materials)
+    for pattern, part in blocks.items():
+        for name in fnmatch.filter(parents, pattern):
+            merged = {**look(name, parents, materials), **part}
+            out[name] = {k: v for k, v in merged.items() if v is not None}  # "same": null: a sheet patch of its own
+    return out
+
+
 def outputs() -> dict[str, np.ndarray | str]:
     out: dict[str, np.ndarray | str] = {}
     for boss, models in BOSSES.items():
@@ -294,11 +310,13 @@ def outputs() -> dict[str, np.ndarray | str]:
             with open(os.path.join(DRAFTS, model + ".geo.json")) as f:
                 source = json.load(f)
             shot = model in SHOTS.get(boss, [])
+            materials = dressed(source["minecraft:geometry"][0], materials, model)
             hinge(source["minecraft:geometry"][0], materials, model)  # toes on a joint of their own (geo_toes.py)
             if model in CRACKS:  # every limb that can break off leaves a stump in its place (geo_stumps.py)
                 stumps(source["minecraft:geometry"][0], materials, [z for z in CRACKS[model]["zones"] if LIMB.search(z)])
             sheets: dict[str, np.ndarray] = {}
-            _, base, glow = paint(source["minecraft:geometry"][0], materials, 2, 32 if shot else 256, sheets)
+            _, base, glow = paint(source["minecraft:geometry"][0], materials, 2, 32 if shot else 256, sheets,
+                                   hidden=set(HIDDEN.get(model, [])))
             separate(source["minecraft:geometry"][0])  # flush faces at joints stand apart, so they don't flicker
             out[os.path.join(ASSETS, "geo", "entity", model + ".geo.json")] = text(source)
             out[os.path.join(ASSETS, "textures", "entity", model + ".png")] = base
@@ -308,7 +326,8 @@ def outputs() -> dict[str, np.ndarray | str]:
             for variant, swap in VARIANTS.get(model, {}).items():
                 looks = {b: {**spec, "material": swap.get(spec.get("material", ""), spec.get("material"))}
                          for b, spec in materials.items()}
-                _, vbase, vglow = paint(copy.deepcopy(source["minecraft:geometry"][0]), looks, 2)
+                _, vbase, vglow = paint(copy.deepcopy(source["minecraft:geometry"][0]), looks, 2,
+                                         hidden=set(HIDDEN.get(model, [])))
                 out[os.path.join(ASSETS, "textures", "entity", f"{model}_{variant}.png")] = vbase
                 out[os.path.join(ASSETS, "textures", "entity", f"{model}_{variant}_glowmask.png")] = vglow
             if model in CRACKS:
