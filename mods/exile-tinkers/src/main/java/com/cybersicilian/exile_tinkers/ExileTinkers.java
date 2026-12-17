@@ -51,8 +51,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.AccessoryUnmaking.INSTANCE);   // after gems, so they are pried first (#2421 gemcutting.unmake)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.WorktableWork.INSTANCE);   // the modifier worktable's work, by hand (#2560)
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.Engraving.INSTANCE);   // naming, from a book and quill (#2559); before the station, which would take a written book as Writable (#3570)
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.StationWork.INSTANCE);   // the Tinker Station's: repair, modifiers, part swap (#2559)
-        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.vise.Engraving.INSTANCE);   // naming, from a book and quill (#2559)
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs::registerModifiers);   // Artefact born verbs (#2585)
         com.cybersicilian.exile_tinkers.artefact.verb.ArtefactVerbs.register();

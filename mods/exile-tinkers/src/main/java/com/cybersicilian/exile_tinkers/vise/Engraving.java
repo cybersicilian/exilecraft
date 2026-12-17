@@ -15,6 +15,12 @@ import net.minecraft.world.item.component.WritableBookContent;
  * The first line of the page is engraved as the piece's name (at most {@link #MAX} letters, as an anvil allowed); a
  * blank page takes the name off. The book comes back. Any single item (a tool, a weapon, armour, a ring) can be
  * clamped for it.
+ *
+ * <p>The Tinker Station's own work also takes a book and quill (Tinkers' Writable, one more upgrade slot), and the
+ * station's fitter came first, so a written book gave Writable and no name (GameTest theViseRepairsModifiesSwapsAndNames,
+ * #3570). Engraving now comes before it and takes only a book that does something here: a written page, or a blank
+ * page on a named piece (which takes the name off). A blank book on an unnamed piece falls through to the station's
+ * Writable.
  */
 public final class Engraving implements ItemFitter {
     public static final Engraving INSTANCE = new Engraving();
@@ -32,7 +38,8 @@ public final class Engraving implements ItemFitter {
 
     @Override
     public boolean fits(ItemStack held, ItemStack fitting) {
-        return handles(held) && fitting.is(Items.WRITABLE_BOOK);
+        return handles(held) && fitting.is(Items.WRITABLE_BOOK)
+                && (name(fitting).isPresent() || held.has(DataComponents.CUSTOM_NAME));
     }
 
     @Override
