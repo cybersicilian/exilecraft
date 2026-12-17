@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import weather2.ServerTickHandler;
 import weather2.config.ConfigStorm;
+import weather2.util.WindReader;
 import weather2.weathersystem.WeatherManagerServer;
 import weather2.weathersystem.storm.StormObject;
 import weather2.weathersystem.storm.WeatherObject;
@@ -19,7 +20,7 @@ import weather2.weathersystem.storm.WeatherObjectParticleStorm;
 /**
  * Weather, Storms &amp; Tornadoes as the pack's {@link Sky}: its storm fronts, funnels and particle storms become
  * {@link Storm}s, its regional precipitation answers "is it raining here", and its wind is the wind. Server side only;
- * on a client level it answers as clear and still (Core's weather rules all run on the server).
+ * on a client level it answers as clear and still, {@link #breeze} apart (Core's weather rules all run on the server).
  */
 final class Weather2Sky implements Sky.Source {
     /** WS&amp;T's stage numbers: 0 rain, 1 thunder, 2 high wind, 3 hail, 4 to 9 F0 to F5 (C0 to C5 over water). */
@@ -53,6 +54,10 @@ final class Weather2Sky implements Sky.Source {
         Vec3 f = wm.getWindManager().getWindForce(pos);
         return f == null ? Vec3.ZERO : new Vec3(f.x, 0, f.z);
     }
+
+    /** WS&amp;T keeps a wind on the client as well, gusts and storms in it. */
+    @Override
+    public double breeze(Level level, BlockPos pos) { return WindReader.getWindSpeed(level, pos); }
 
     @Override
     public List<Storm> storms(Level level, BlockPos pos, double radius) {

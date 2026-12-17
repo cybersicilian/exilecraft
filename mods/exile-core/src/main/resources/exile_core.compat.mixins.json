@@ -196,7 +196,8 @@
     "jei.farmersdelight.CuttingToolIngredientMixin",
     "accessories.client.AccessoryDyeMixin",
     "punchy.MappedModelBonesMixin",
-    "werewolves.client.BeastCoatMixin"
+    "werewolves.client.BeastCoatMixin",
+    "supplementaries.client.FlagBlockTileRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

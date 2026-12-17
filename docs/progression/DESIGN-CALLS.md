@@ -17551,3 +17551,15 @@ should be a few blocks of vertical overlap."
 1. **Four glasses.** Crude (new, Act 0), leaded and stained (Chipped's, already in), crystal (new, Act 4: quartz).
 2. **Walls choose.** Wood, cobble and mud take crude; dressed stone and metal leaded; tall lights stained; quartz and marble crystal.
 3. **Clear glass stays craftable.** Sand in a kiln still makes it, since many recipes need it; only generated buildings lose it.
+
+## Flags fly in the wind, and castles fly them (2026-12-17, #3579; agent default on Ian's direction)
+
+Ian: "I'd like you to make flags like on castles etc. to be animated blocks that work like banners but flap."
+
+1. **Supplementaries' flags are the block.** They were already kept, woven and patterned at the loom table, and a
+   banner's pattern copies onto one. No second flag block (one mod per job).
+2. **They fly in the pack's wind** (`Sky.breeze`): slow with a sagging end when calm, fast and wide in a storm, hardly at
+   all under a roof. Core draws them, in fewer pieces the farther off they are.
+3. **A castle's flag is two or three matching flags stacked on one pole**, drawn as one cloth that many times the size.
+4. **Wayworks towers and keeps fly them** in place of wool pennants, each site with one charge of its own.
+5. Banner Flags (sneak-placed banners as display entities, #880) stays as it was.

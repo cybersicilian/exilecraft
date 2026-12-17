@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](docs/handoff/current-state-2026-12-13-merge.md), [Dec 14](docs/handoff/current-state-2026-12-14.md) [Dec 15, closed work](docs/handoff/current-state-2026-12-15.md) and [Dec 15, implants, SCP, town growth, far terrain, vehicles, Wayworks survey, perks](docs/handoff/current-state-2026-12-15-more.md) first.
 
+**Flags 12/17** ([#3579](https://github.com/cybersicilian/exilecraft/issues/3579)): Supplementaries' flags flap in the pack's wind (Core `compat/supplementaries/client/FlagCloth`, exile-rules `weather/Flutter`), two or three stacked join into one large flag, and Wayworks towers and keeps fly them (Wayworks `heraldry.py`; the 96 compiled templates patched to match). Type-checked with javac, `FlutterTest` passes; not seen in a client.
+
 **Performance pass 12/17** ([#3573](https://github.com/cybersicilian/exilecraft/issues/3573)): eight server and landmark costs cut from a JFR of a live game; table in docs/performance.md § Results. Type-checked with javac and `SiteSearchTest` passes; no Gradle build, boot or after-run.
 
 **Towns, guns, places 12/17** ([#3576](https://github.com/cybersicilian/exilecraft/issues/3576)): every trader gets a shop that grows with their trade (`world/ShopFronts`); walled structures are named places (`WalledPlaces`); crewed guns fire ([#1913](https://github.com/cybersicilian/exilecraft/issues/1913)); a refused history says so in chat. Not built or seen in play.

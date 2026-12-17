@@ -33,6 +33,14 @@ public final class Sky {
         /** The wind's push at {@code pos}: a horizontal vector, roughly blocks per tick; zero when still. */
         Vec3 wind(Level level, BlockPos pos);
 
+        /**
+         * The wind's speed at {@code pos} as a client may know it, for drawing only (flags): about 0.3 on a still day, 1
+         * in a strong wind, more in a storm. Reckoned here from the rain and thunder every client is told of.
+         */
+        default double breeze(Level level, BlockPos pos) {
+            return 0.35 + 0.35 * level.getRainLevel(1) + 0.5 * level.getThunderLevel(1);
+        }
+
         /** The weather systems within {@code radius} blocks of {@code pos}, storms and whiteouts alike. */
         List<Storm> storms(Level level, BlockPos pos, double radius);
 
@@ -173,6 +181,9 @@ public final class Sky {
     public static boolean wetFromSky(Level level, BlockPos pos) {
         return level.canSeeSky(pos.above()) && precipitating(level, pos);
     }
+
+    /** How hard it blows at {@code pos}, for drawing: the one answer here that a client level gives too. */
+    public static double breeze(Level level, BlockPos pos) { return source(level).breeze(level, pos); }
 
     /** The wind's push at {@code pos}. */
     public static Vec3 wind(Level level, BlockPos pos) { return source(level).wind(level, pos); }
