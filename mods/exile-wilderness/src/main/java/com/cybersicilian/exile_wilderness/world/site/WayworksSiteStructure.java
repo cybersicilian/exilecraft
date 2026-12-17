@@ -14,8 +14,13 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -35,6 +40,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  *  "foundation": {"Name": "minecraft:cobblestone"}, "loot": "minecraft:chests/simple_dungeon", "biomes": "#minecraft:is_taiga", "step": "surface_structures",
  *  "spawn_overrides": {}, "terrain_adaptation": "none"}
  * </pre>
+ * {@code biome_loot} names other tables by biome tag; the first that takes the start's biome wins over {@code loot}.
  * {@code kinds} are drawn from evenly by the start's seed; without {@code variant} the seed picks one.
  */
 public final class WayworksSiteStructure extends Structure {
@@ -44,9 +50,17 @@ public final class WayworksSiteStructure extends Structure {
             Codec.STRING.optionalFieldOf("variant").forGetter(s -> s.variant),
             BlockState.CODEC.optionalFieldOf("foundation").forGetter(s -> s.foundation),
             ResourceLocation.CODEC.optionalFieldOf("loot").forGetter(s -> s.loot),
+            BiomeLoot.CODEC.listOf().optionalFieldOf("biome_loot", List.of()).forGetter(s -> s.biomeLoot),
             Codec.STRING.listOf().optionalFieldOf("drape", List.of()).forGetter(s -> s.drape),
             Codec.STRING.listOf().optionalFieldOf("low", List.of()).forGetter(s -> s.low)
     ).apply(i, WayworksSiteStructure::new));
+
+    /** The loot table a site gets in the biomes of a tag. */
+    record BiomeLoot(TagKey<Biome> biomes, ResourceLocation loot) {
+        static final Codec<BiomeLoot> CODEC = RecordCodecBuilder.create(i -> i.group(
+                TagKey.hashedCodec(Registries.BIOME).fieldOf("biomes").forGetter(BiomeLoot::biomes),
+                ResourceLocation.CODEC.fieldOf("loot").forGetter(BiomeLoot::loot)).apply(i, BiomeLoot::new));
+    }
 
     /** How long a start waits for the host's helper before it takes a library site. */
     private static final long WAIT_MILLIS = Long.getLong("exile.wayworks.siteWait", 3_000L);
@@ -59,6 +73,7 @@ public final class WayworksSiteStructure extends Structure {
     final Optional<BlockState> foundation;
     /** The loot table its chests and barrels get; Wayworks leaves them empty. */
     final Optional<ResourceLocation> loot;
+    final List<BiomeLoot> biomeLoot;
     /** Kinds draped over the land column by column (loose natural features), so they follow a slope. */
     final List<String> drape;
     /** Kinds seated on the lowest ground under them and not the middle: a pool must not stand proud of a slope. */
@@ -66,11 +81,12 @@ public final class WayworksSiteStructure extends Structure {
 
     public WayworksSiteStructure(StructureSettings settings, List<String> kinds, Optional<String> variant,
                                  Optional<BlockState> foundation, Optional<ResourceLocation> loot,
-                                 List<String> drape, List<String> low) {
+                                 List<BiomeLoot> biomeLoot, List<String> drape, List<String> low) {
         super(settings);
         this.drape = drape;
         this.low = low;
         this.loot = loot;
+        this.biomeLoot = biomeLoot;
         this.kinds = kinds;
         this.variant = variant;
         this.foundation = foundation;
@@ -88,8 +104,9 @@ public final class WayworksSiteStructure extends Structure {
         }
         // The biome is checked before the helper is asked: a set of one structure per habitat tries each of them at
         // every start, and each try used to have a site made that the biome then refused.
-        if (!ctx.validBiome().test(gen.getBiomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(cx),
-                net.minecraft.core.QuartPos.fromBlock(top), net.minecraft.core.QuartPos.fromBlock(cz), ctx.randomState().sampler()))) {
+        Holder<Biome> biome = gen.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(cx), QuartPos.fromBlock(top),
+                QuartPos.fromBlock(cz), ctx.randomState().sampler());
+        if (!ctx.validBiome().test(biome)) {
             return Optional.empty();
         }
         long seed = WayworksTowns.seed(ctx.seed(), chunk.x, chunk.z) ^ kinds.hashCode() * 0x9E3779B97F4A7C15L;
@@ -136,7 +153,7 @@ public final class WayworksSiteStructure extends Structure {
         // The templates carry their own air (a tower's rooms, a dungeon's cells), so the plot is not cleared.
         var footing = kind.equals("camp") ? Optional.of(net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()) : foundation;
         var piece = new TemplateSitePiece(templates, id, pos, rotation, inn, draped ? Optional.empty() : footing)
-                .withLoot(loot.orElse(null));
+                .withLoot(biomeLoot.stream().filter(l -> biome.is(l.biomes)).map(BiomeLoot::loot).findFirst().or(() -> loot).orElse(null));
         if (inn && !piece.asInn().followLand(ctx)) return Optional.empty();
         return Optional.of(new GenerationStub(pos, builder -> builder.addPiece(draped ? piece.draped(depth) : piece)));
     }

@@ -1,0 +1,212 @@
+{
+  "_comment": "Who stands at a Wayworks site's data markers, dweller:<role> (#3562; SiteDwellers, wayworks life_net.py). Rings from the middle out: wake, settling, frontier, hardlands, outlands. An absent mod's creature is passed over; a role with none for its ring stays empty, so the wake has no bands or mages.",
+  "ringless": "settling",
+  "roles": {
+    "sentry": [
+      {
+        "entity": "minecraft:pillager",
+        "rings": [
+          "settling",
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 3
+      },
+      {
+        "entity": "minecraft:vindicator",
+        "rings": [
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 2
+      },
+      {
+        "entity": "irons_spellbooks:magehunter_vindicator",
+        "rings": [
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 1
+      }
+    ],
+    "captain": [
+      {
+        "entity": "minecraft:vindicator",
+        "rings": [
+          "settling",
+          "frontier"
+        ],
+        "weight": 1
+      },
+      {
+        "entity": "minecraft:evoker",
+        "rings": [
+          "frontier",
+          "hardlands"
+        ],
+        "weight": 1
+      },
+      {
+        "entity": "irons_spellbooks:archevoker",
+        "rings": [
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 1
+      }
+    ],
+    "corpse": [
+      {
+        "entity": "minecraft:zombie",
+        "rings": [
+          "wake",
+          "settling",
+          "frontier"
+        ],
+        "weight": 3
+      },
+      {
+        "entity": "minecraft:skeleton",
+        "rings": [
+          "wake",
+          "settling",
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 3
+      },
+      {
+        "entity": "irons_spellbooks:catacombs_zombie",
+        "rings": [
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 2
+      },
+      {
+        "entity": "enderzoology:fallen_knight",
+        "rings": [
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 2
+      },
+      {
+        "entity": "species:ghoul",
+        "rings": [
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 1
+      }
+    ],
+    "caster": [
+      {
+        "entity": "minecraft:witch",
+        "rings": [
+          "settling",
+          "frontier"
+        ],
+        "weight": 2
+      },
+      {
+        "entity": "irons_spellbooks:apothecarist",
+        "rings": [
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 1
+      },
+      {
+        "entity": "irons_spellbooks:cryomancer",
+        "rings": [
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 1
+      },
+      {
+        "entity": "irons_spellbooks:pyromancer",
+        "rings": [
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 1
+      },
+      {
+        "entity": "irons_spellbooks:necromancer",
+        "rings": [
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 1
+      }
+    ],
+    "spider": [
+      {
+        "entity": "minecraft:spider",
+        "rings": [
+          "wake",
+          "settling",
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 2
+      },
+      {
+        "entity": "minecraft:cave_spider",
+        "rings": [
+          "settling",
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 2
+      }
+    ],
+    "mount": [
+      {
+        "entity": "minecraft:donkey",
+        "rings": [
+          "wake",
+          "settling",
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 2
+      },
+      {
+        "entity": "minecraft:horse",
+        "rings": [
+          "wake",
+          "settling",
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 2
+      },
+      {
+        "entity": "minecraft:llama",
+        "rings": [
+          "wake",
+          "settling",
+          "frontier",
+          "hardlands",
+          "outlands"
+        ],
+        "weight": 1
+      }
+    ]
+  }
+}

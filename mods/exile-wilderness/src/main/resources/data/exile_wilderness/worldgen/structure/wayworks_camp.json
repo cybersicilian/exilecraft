@@ -4,7 +4,19 @@
   "kinds": [
     "camp"
   ],
-  "loot": "exile_wilderness:chests/biome_resin_tappers_camp",
+  "loot": "exile_wilderness:chests/biome_windbreak_bivouac",
+  "biome_loot": [
+    {"biomes": "#c:is_snowy", "loot": "exile_wilderness:chests/biome_ice_fishers_camp"},
+    {"biomes": "#c:is_desert", "loot": "exile_wilderness:chests/biome_bone_scavengers_blind"},
+    {"biomes": "#c:is_badlands", "loot": "exile_wilderness:chests/biome_bone_scavengers_blind"},
+    {"biomes": "#c:is_swamp", "loot": "exile_wilderness:chests/biome_reed_cutters_jetty"},
+    {"biomes": "#minecraft:is_taiga", "loot": "exile_wilderness:chests/biome_resin_tappers_camp"},
+    {"biomes": "#c:is_mountain", "loot": "exile_wilderness:chests/biome_alpine_bothy"},
+    {"biomes": "#minecraft:is_savanna", "loot": "exile_wilderness:chests/biome_herders_corral"},
+    {"biomes": "#c:is_plains", "loot": "exile_wilderness:chests/biome_herders_corral"},
+    {"biomes": "#minecraft:is_jungle", "loot": "exile_wilderness:chests/biome_herbalists_drying_frame"},
+    {"biomes": "#minecraft:is_forest", "loot": "exile_wilderness:chests/biome_loggers_sawpit"}
+  ],
   "biomes": "#minecraft:is_overworld",
   "step": "surface_structures",
   "spawn_overrides": {},

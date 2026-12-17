@@ -1,4 +1,5 @@
 """Survey the bundled Wayworks plans and exercise the actual saved terrace arithmetic."""
+import json
 from pathlib import Path
 import random
 import subprocess
@@ -122,6 +123,19 @@ class FitTest(unittest.TestCase):
                     and any(air(x+dx,1,z+dz) and air(x+dx,2,z+dz) and (x+dx,0,z+dz) not in cells
                             and air(x-dx,1,z-dz) and solid(x-dx,0,z-dz) for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)))]
             self.assertEqual(bare, [], path)
+
+    def test_sites_have_stores_and_dwellers(self):
+        """Every built site keeps something for the host to fill and marks where its dwellers stand, in roles it knows."""
+        roles = json.loads((SITES.parents[1] / 'wayworks/dwellers.json').read_text())['roles']
+        plans = [p for kind in ('tower','keep','camp','dungeon') for p in (SITES / kind).glob('*.nbt')]
+        self.assertEqual(len(plans), 116)
+        for path in plans:
+            plan = read_nbt(path.read_bytes())
+            names = {s['Name'] for s in plan['palette']}
+            self.assertTrue(names & {'minecraft:chest','minecraft:barrel'}, path)
+            marks = [b['nbt']['metadata'] for b in plan['blocks'] if b.get('nbt',{}).get('mode')=='DATA']
+            self.assertTrue(marks, path)
+            self.assertLessEqual({m.removeprefix('dweller:') for m in marks}, set(roles), path)
 
 
 PROBE = """
