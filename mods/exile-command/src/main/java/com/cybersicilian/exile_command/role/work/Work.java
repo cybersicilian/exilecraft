@@ -85,6 +85,11 @@ public abstract class Work {
         return lost;
     }
 
+    /** Pieces of work done so far, for a job made of many: the give-up watch ({@code RoleGoal}) starts over at each. */
+    public int finished() {
+        return 0;
+    }
+
     /** Whether a stuck walk may hop beside its target when no player is near to see it (Millénaire's jump). */
     protected boolean hops() {
         return false;

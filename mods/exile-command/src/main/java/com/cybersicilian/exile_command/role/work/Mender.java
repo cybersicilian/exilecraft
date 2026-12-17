@@ -29,7 +29,9 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * takes down into the stores. A gap someone else has since filled is struck off, and one another crew has taken
  * (MineTorio's robots, #1911) is left to it, while a gap a mender takes holds the other crews off ({@link CoreRepairs}),
  * so a broken block is mended once. Menders share the work the same way: a gap one has taken the rest leave, and a block
- * brought to a gap that was filled meanwhile goes back to the stores. Burnt's char left in a gap is cleared and the block
+ * brought to a gap that was filled meanwhile goes back to the stores. One trip brings an armful of a
+ * block when more gaps near it take the same one: it fills them in turn before it walks back. The stores count each
+ * block until it is set, so a mender that is unloaded or killed on the way takes none of them with it. Burnt's char left in a gap is cleared and the block
  * set back once the fire is out (#3068). Nothing is set without its block from the stores.
  */
 public final class Mender extends Work {
@@ -37,6 +39,8 @@ public final class Mender extends Work {
     public static final int RANGE = 48;
     /** ...and how far round a gap it looks for the block to fill it (round the gap's cell, as the panel counts). */
     public static final int STORES = DamageLedger.STORES;
+    /** The most of one block it carries from the stores at once. */
+    private static final int ARMFUL = 16;
     /** How many store searches one look may make: past these only gaps it already knows the stores for are weighed. */
     private static final int SEARCHES = 8;
     /** How near its gap it stands to work, and how far over or under its feet it reaches. */
@@ -63,6 +67,11 @@ public final class Mender extends Work {
     private BlockPos store;
     private ItemStack carried = ItemStack.EMPTY;
     private boolean lacking;
+    /** The store its armful came from, and how many more blocks of it this trip is good for. */
+    private BlockPos source;
+    private int armful;
+    /** Gaps it has filled or taken down since it was made, so the give-up watch counts from the last one. */
+    private int finished;
 
     public Mender(PathfinderMob mob) {
         super(mob);
@@ -81,29 +90,7 @@ public final class Mender extends Work {
     private boolean find(ServerLevel level, GapBook from) {
         int searches = 0;
         for (GapBook.Gap d : from.within(mob.blockPosition(), RANGE)) {
-            if (takenByAnother(level, d.pos())) continue;
-            BlockState now = level.getBlockState(d.pos());
-            boolean done = d.state().isAir() ? !PlanBook.clearable(level, d.pos(), now) // a take-down: gone, or not ours to take
-                    : now.equals(d.state()) || !now.canBeReplaced() && !DamageLedger.burnt(now); // already there, or something else stands there now
-            if (done) {
-                from.clear(d.pos());
-                continue;
-            }
-            if (upperWaitingOnLower(from, d)) continue;
-            if (orphanedUpper(level, from, d)) { // its lower half was struck off: a door's top is never set alone
-                from.clear(d.pos());
-                continue;
-            }
-            if (DamageLedger.stillBurning(now)) continue; // Burnt's fire is still at it (#3068)
-            if (CoreRepairs.claimed(level, d.pos())) continue; // the robots have it (#1911)
-            if (duty == Alarm.Duty.SAFE_GAPS && !hostiles(level, new net.minecraft.world.phys.AABB(d.pos()).inflate(Alarm.GAP_CLEAR)).isEmpty()) {
-                continue; // in battle, no gap with a hostile near it
-            }
-            Long gaveUp = gaveUpAt.get(d.pos().asLong());
-            if (gaveUp != null) {
-                if (level.getGameTime() - gaveUp < GAVE_UP_FOR) continue;
-                gaveUpAt.remove(d.pos().asLong());
-            }
+            if (!workable(level, from, d)) continue;
             if (d.cost() != Items.AIR) {
                 Long lacked = lackedAt.get(d.cost());
                 if (lacked != null && level.getGameTime() - lacked < LACK_RETRY) {
@@ -120,13 +107,71 @@ public final class Mender extends Work {
                 }
                 store = at.get();
             }
-            job = d;
-            book = from;
-            CoreRepairs.take(level, d.pos()); // and the robots leave it to us
-            TAKEN.put(net.minecraft.core.GlobalPos.of(level.dimension(), d.pos()), self);
+            take(level, from, d);
             return true;
         }
         return false;
+    }
+
+    /** The nearest gap of the same book that takes another {@code item} of its armful; false when there is none. */
+    private boolean next(ServerLevel level, Item item) {
+        if (item == Items.AIR || carried.isEmpty() && armful <= 0) return false;
+        for (GapBook.Gap d : book.within(mob.blockPosition(), RANGE)) {
+            if (d.cost() != item || !workable(level, book, d)) continue;
+            if (carried.isEmpty()) {
+                armful--;
+                carried = CoreStores.take(level, source, 1, s -> s.is(item), 1);
+                if (carried.isEmpty()) return false;   // the store ran out meanwhile: look again
+            }
+            take(level, book, d);
+            return true;
+        }
+        return false;
+    }
+
+    /** How many of {@code cost} one trip brings: one for each gap near it that takes one, up to {@link #ARMFUL}. */
+    private int armful(ServerLevel level, Item cost) {
+        int n = 0;
+        for (GapBook.Gap d : book.within(job.pos(), RANGE)) {
+            if (d.cost() == cost && !takenByAnother(level, d.pos()) && ++n >= ARMFUL) break;
+        }
+        return Math.max(1, Math.min(n, cost.getDefaultMaxStackSize()));
+    }
+
+    /** Takes {@code d} as its job, and holds the other menders and crews off it. */
+    private void take(ServerLevel level, GapBook from, GapBook.Gap d) {
+        job = d;
+        book = from;
+        CoreRepairs.take(level, d.pos()); // and the robots leave it to us
+        TAKEN.put(net.minecraft.core.GlobalPos.of(level.dimension(), d.pos()), self);
+    }
+
+    /** Whether {@code d} is there to do and free for it now; one already done, or never to be, is struck off. */
+    private boolean workable(ServerLevel level, GapBook from, GapBook.Gap d) {
+        if (takenByAnother(level, d.pos())) return false;
+        BlockState now = level.getBlockState(d.pos());
+        boolean done = d.state().isAir() ? !PlanBook.clearable(level, d.pos(), now) // a take-down: gone, or not ours to take
+                : now.equals(d.state()) || !now.canBeReplaced() && !DamageLedger.burnt(now); // already there, or something else stands there now
+        if (done) {
+            from.clear(d.pos());
+            return false;
+        }
+        if (upperWaitingOnLower(from, d)) return false;
+        if (orphanedUpper(level, from, d)) { // its lower half was struck off: a door's top is never set alone
+            from.clear(d.pos());
+            return false;
+        }
+        if (DamageLedger.stillBurning(now)) return false; // Burnt's fire is still at it (#3068)
+        if (CoreRepairs.claimed(level, d.pos())) return false; // the robots have it (#1911)
+        if (duty == Alarm.Duty.SAFE_GAPS && !hostiles(level, new net.minecraft.world.phys.AABB(d.pos()).inflate(Alarm.GAP_CLEAR)).isEmpty()) {
+            return false; // in battle, no gap with a hostile near it
+        }
+        Long gaveUp = gaveUpAt.get(d.pos().asLong());
+        if (gaveUp != null) {
+            if (level.getGameTime() - gaveUp < GAVE_UP_FOR) return false;
+            gaveUpAt.remove(d.pos().asLong());
+        }
+        return true;
     }
 
     /** Whether another mender is at work on the gap at {@code pos}. */
@@ -186,6 +231,8 @@ public final class Mender extends Work {
             if (!walk(store, 2.5)) return !outOfReach();
             Item cost = job.cost();
             ItemStack got = CoreStores.take(level, store, 1, s -> s.is(cost), 1);
+            source = store;
+            armful = armful(level, cost) - 1;
             store = null;
             if (got.isEmpty()) { // someone took it first: look again
                 CoreRepairs.release(level, job.pos());
@@ -200,6 +247,7 @@ public final class Mender extends Work {
         if (!atGap()) return !outOfReach();
         if (job.state().isAir()) {
             takeDown(level, job);
+            finished++;
             drop();
             return false;
         }
@@ -208,9 +256,17 @@ public final class Mender extends Work {
         if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
             book.at(job.pos().above()).ifPresent(o -> place(level, o));
         }
-        if (set) carried = ItemStack.EMPTY;   // else it was filled meanwhile: stop() puts the block back in the stores
+        Item item = job.cost();
+        if (set) carried = ItemStack.EMPTY;   // else it was filled meanwhile, and the block is still in hand
+        finished++;
+        CoreRepairs.release(level, job.pos());
         drop();
-        return false;
+        return next(level, item);   // a block still in hand, stop() puts back in the stores
+    }
+
+    @Override
+    public int finished() {
+        return finished;
     }
 
     /** The walk gave up: the gap is left for a while, and the next one gets its turn at once. */

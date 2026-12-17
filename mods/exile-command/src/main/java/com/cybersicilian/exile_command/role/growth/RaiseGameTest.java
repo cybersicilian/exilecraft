@@ -193,7 +193,9 @@ public final class RaiseGameTest {
         stale.forEach(data::forget);
         for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
             for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
-                net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                // What a builder could reach is loaded to be cleared; past that only what is loaded already.
+                boolean near = cx >= (x0 + 64) >> 4 && cx <= (x1 - 64) >> 4 && cz >= (z0 + 64) >> 4 && cz <= (z1 - 64) >> 4;
+                net.minecraft.world.level.chunk.LevelChunk chunk = near ? level.getChunk(cx, cz) : level.getChunkSource().getChunkNow(cx, cz);
                 if (chunk == null) continue;
                 List<BlockPos> stores = new ArrayList<>();
                 chunk.getBlockEntities().forEach((pos, be) -> {

@@ -43,6 +43,7 @@ public final class RoleGoal extends Goal {
     private boolean busy;
     private int look;
     private int ticks;
+    private int finished;
     private int recheck;
 
     public RoleGoal(PathfinderMob mob) {
@@ -157,6 +158,10 @@ public final class RoleGoal extends Goal {
         // A guard's beat and a worker's shift run until they end themselves; other jobs give up after a minute.
         boolean endless = active == shelter || role == RoleKind.GUARD || role == RoleKind.WORKER;
         boolean going = active.tick();
+        if (active.finished() != finished) {   // one piece of a longer job is done: the minute starts over
+            finished = active.finished();
+            ticks = 0;
+        }
         if (going && !endless && ++ticks >= GIVE_UP) {
             active.gaveUp();
             going = false;
