@@ -137,19 +137,36 @@ def picks(by_act, act):
     return by_act[str(max(keys))] if keys else None
 
 
-def drawn(material):
-    """Projectile damage the Drawn trait puts on a longbow of two limbs of this material (#3565): its limb level, from
-    our traits file, times the modifier's each_level, twice. 0 where the material has no Drawn."""
+CROSSBOWS = "tconstruct:modifiable/ranged/crossbows"
+
+
+def drawn(material, limbs=2, tags=()):
+    """Projectile damage the Drawn trait puts on a launcher of `limbs` limbs of this material (#3565): its limb level,
+    from our traits file, times each of the modifier's modules that applies to the tool (no tool filter, or a tag the
+    tool has: crossbows get a second, #3565), once a limb. 0 where the material has no Drawn."""
     mod = os.path.join(TINKERS, "exile_tinkers/tinkering/modifiers/drawn.json")
     if not os.path.exists(mod):
         return 0.0
-    each = json.load(open(mod, encoding="utf-8"))["modules"][0]["each_level"]
+    each = sum(m.get("each_level", 0.0) for m in json.load(open(mod, encoding="utf-8"))["modules"]
+               if "tool" not in m or m["tool"].get("tag") in tags)
     for path in glob.glob(os.path.join(TINKERS, f"*/tinkering/materials/traits/{material}.json")):
         limb = json.load(open(path, encoding="utf-8")).get("perStat", {}).get("tconstruct:limb", [])
         level = sum(t["level"] for t in limb if t.get("name") == "exile_tinkers:drawn")
         if level:
-            return 2 * level * each
+            return limbs * level * each
     return 0.0
+
+
+def tool_multipliers(tinkers_jar, tool):
+    """A Tinkers tool definition's multiply_stats, ours over the jar's (stat -> factor, without the namespace)."""
+    ours = os.path.join(TINKERS, f"tconstruct/tinkering/tool_definitions/{tool}.json")
+    data = (json.load(open(ours, encoding="utf-8")) if os.path.exists(ours)
+            else zjson(tinkers_jar, f"data/tconstruct/tinkering/tool_definitions/{tool}.json")) or {"modules": []}
+    out = {}
+    for m in data["modules"]:
+        if m.get("type") == "tconstruct:multiply_stats":
+            out.update({k.split(":")[-1]: v for k, v in m["multipliers"].items()})
+    return out
 
 
 FOCI = os.path.join(ROOT, "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/focus/SpellFoci.java")
@@ -199,16 +216,25 @@ def ranged(act, stats, open_ids, cfg, apoth, tinkers_jar, bonus, level):
     elven = affix(apoth, o["ranged_affixes"][0], rarity) if apoth and slots else None
     dmg_mult = (1 + (elven or 0.0)) * (1 + bonus("archery", "archery.damage", level))
     draw_mult = 1 + bonus("archery", "archery.draw_speed", level)
-    bow = None
-    for mid in sorted(open_ids):
-        limb = stats[mid].get("limb")
-        if not limb:
-            continue
-        vel, draw = 1 + limb.get("velocity", 0.0), max(0.1, 1 + limb.get("draw_speed", 0.0)) * draw_mult
-        hit = (2.0 + proj + drawn(mid)) * 3.0 * vel * dmg_mult
-        seconds = math.ceil(20 / draw) / 20 + 0.25
-        if not bow or hit / seconds > bow["dps"]:
-            bow = {"limb": mid, "hit": round(hit, 2), "seconds": round(seconds, 2), "dps": round(hit / seconds, 2)}
+    def launcher(limbs, tags, mult):
+        """The best limb for a launcher of `limbs` limbs: Tinkers sets the arrow's base damage to the projectile damage
+        stat ((2 + adds) x the definition's factor) and shoots it at 3 x velocity, loaded in 20 ticks over draw speed;
+        a quarter second to nock (bow) or to bring it up and loose (crossbow)."""
+        best = None
+        for mid in sorted(open_ids):
+            limb = stats[mid].get("limb")
+            if not limb:
+                continue
+            vel = (1 + limb.get("velocity", 0.0)) * mult.get("velocity", 1.0)
+            draw = max(0.1, 1 + limb.get("draw_speed", 0.0)) * mult.get("draw_speed", 1.0) * draw_mult
+            hit = (2.0 + proj + drawn(mid, limbs, tags)) * mult.get("projectile_damage", 1.0) * 3.0 * vel * dmg_mult
+            seconds = math.ceil(20 / draw) / 20 + 0.25
+            if not best or hit / seconds > best["dps"]:
+                best = {"limb": mid, "hit": round(hit, 2), "seconds": round(seconds, 2), "dps": round(hit / seconds, 2)}
+        return best
+
+    bow = launcher(2, (), tool_multipliers(tinkers_jar, "longbow"))
+    crossbow = launcher(1, (CROSSBOWS,), tool_multipliers(tinkers_jar, "crossbow")) if act >= o.get("crossbow_from_act", 0) else None
     gun = None
     # A built gun's damage follows its barrel's head attack against iron's (libs/exile-rules GunStats: REF_ATTACK 2.0,
     # clamped to 0.5-2), so the act's best head is its usual barrel; a Plain grade adds nothing. A plan's "damage" is
@@ -229,7 +255,7 @@ def ranged(act, stats, open_ids, cfg, apoth, tinkers_jar, bonus, level):
                    "plan_factor": plan.get("damage", 1.0)}
     unread = sorted(p for p in (json.load(open(x, encoding="utf-8"))["output"] for x in plans) if p not in o["guns"])
     best = max([x["dps"] for x in (bow, gun) if x] or [0.0])
-    return {"bow": bow, "gun": gun, "power": power, "affix": round(elven, 3) if elven else None, "dps": round(best, 2),
+    return {"bow": bow, "crossbow": crossbow, "gun": gun, "power": power, "affix": round(elven, 3) if elven else None, "dps": round(best, 2),
             "guns_not_read": unread}
 
 

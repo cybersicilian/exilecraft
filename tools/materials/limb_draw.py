@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Writes the Drawn trait onto every Tinkers limb material (#3565): `exile_tinkers:drawn` at the material's act + 1 in
 its traits file's `tconstruct:limb` list, after the traits the limb had (its own limb list, or the material's default).
-Also writes the modifier itself from limb_draw.json. A material whose traits file is the jar's gets an override in
+Also writes the modifier itself from limb_draw.json, with a second module for one-limb launchers (crossbows) so their
+shot carries a longbow's whole Drawn. A material whose traits file is the jar's gets an override in
 Exile Tinkers' data. `--check` exits 1 when a written file would change.
 
     python3 tools/materials/limb_draw.py [--check]
@@ -74,7 +75,10 @@ def main(check):
     writes = {os.path.join(OURS, ns, "tinkering/modifiers", path + ".json"): {
         "level_display": "tconstruct:default",
         "modules": [{"type": "tconstruct:stat_boost", "each_level": cfg["each_level"], "operation": "add",
-                     "stat": "tconstruct:projectile_damage"}]}}
+                     "stat": "tconstruct:projectile_damage"}]
+        + [{"type": "tconstruct:stat_boost", "each_level": o["each_level"], "operation": "add",
+            "stat": "tconstruct:projectile_damage", "tool": {"type": "mantle:tag", "tag": o["tag"]}}
+           for o in cfg.get("one_limb", [])]}}
     sources = traits_sources()
     missing = []
     for name, act in sorted(acts(cfg).items()):

@@ -6,6 +6,16 @@
       "each_level": 0.55,
       "operation": "add",
       "stat": "tconstruct:projectile_damage"
+    },
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.55,
+      "operation": "add",
+      "stat": "tconstruct:projectile_damage",
+      "tool": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:modifiable/ranged/crossbows"
+      }
     }
   ]
 }

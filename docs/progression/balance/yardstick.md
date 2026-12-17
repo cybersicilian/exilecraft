@@ -108,23 +108,37 @@ open; the reference bolt; the usual constructs; healing per fighting minute; hea
 | 9 | 141.6 (sharpness 3; epic) | 2.37 | 98.9 (moonhorn) | 61.8 (launcher, moonhorn barrel x2.00, plan x1) | 58.6 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
 | 10 | 149.6 (sharpness 3; epic) | 2.37 | 102.7 (moonhorn) | 64.1 (launcher, moonhorn barrel x2.00, plan x1) | 60.8 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
 
-Gap melee is the sword with its picks alone, gap bow the longbow alone: each class against the road (#2482).
+Gap melee is the sword with its picks alone, gap bow the longbow alone, gap crossbow the crossbow alone: each class against the road (#2482).
 
-| Act | DPS all-in / target | Gap all-in | Gap plain | Gap melee | Gap bow | Health gap all-in | Health gap plain |
+| Act | DPS all-in / target | Gap all-in | Gap plain | Gap melee | Gap bow | Gap crossbow | Health gap all-in | Health gap plain |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 9.1 / 9.1 | 1.00 | 1.00 | 1.00 | 0.82 | 0.00 | 1.00 | 1.00 |
+| 1 | 18.0 / 12.3 | 1.46 | 0.87 | 1.21 | 1.00 | 0.00 | 1.33 | 1.33 |
+| 2 | 24.9 / 16.7 | 1.49 | 0.73 | 1.23 | 1.06 | 0.99 | 1.19 | 1.11 |
+| 3 | 32.9 / 22.5 | 1.46 | 0.60 | 1.00 | 0.98 | 0.91 | 1.19 | 1.11 |
+| 4 | 41.7 / 30.4 | 1.37 | 0.52 | 1.11 | 0.95 | 0.87 | 1.15 | 1.00 |
+| 5 | 60.8 / 41.0 | 1.48 | 0.43 | 0.93 | 1.02 | 0.96 | 1.59 | 1.22 |
+| 6 | 82.1 / 55.3 | 1.48 | 0.34 | 1.12 | 0.90 | 0.83 | 1.66 | 1.15 |
+| 7 | 110.0 / 74.7 | 1.47 | 0.32 | 0.98 | 0.94 | 0.87 | 1.42 | 0.98 |
+| 8 | 200.5 / 100.8 | 1.99 | 0.37 | 0.97 | 0.81 | 0.78 | 1.37 | 0.82 |
+| 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.73 | 0.68 | 1.14 | 0.68 |
+| 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.56 | 0.53 | 0.95 | 0.57 |
+
+Bow and crossbow, a shot each and kept up (the crossbow from its act): the crossbow is the heavy, slow shot.
+
+| Act | Bow limb | Bow shot | Bow seconds | Crossbow limb | Crossbow shot | Over the bow's | Crossbow seconds |
 |---|---|---|---|---|---|---|---|
-| 0 | 9.1 / 9.1 | 1.00 | 1.00 | 1.00 | 0.82 | 1.00 | 1.00 |
-| 1 | 18.0 / 12.3 | 1.46 | 0.87 | 1.21 | 1.00 | 1.33 | 1.33 |
-| 2 | 24.9 / 16.7 | 1.49 | 0.73 | 1.23 | 1.06 | 1.19 | 1.11 |
-| 3 | 32.9 / 22.5 | 1.46 | 0.60 | 1.00 | 0.98 | 1.19 | 1.11 |
-| 4 | 41.7 / 30.4 | 1.37 | 0.52 | 1.11 | 0.95 | 1.15 | 1.00 |
-| 5 | 60.8 / 41.0 | 1.48 | 0.43 | 0.93 | 1.02 | 1.59 | 1.22 |
-| 6 | 82.1 / 55.3 | 1.48 | 0.34 | 1.12 | 0.90 | 1.66 | 1.15 |
-| 7 | 110.0 / 74.7 | 1.47 | 0.32 | 0.98 | 0.94 | 1.42 | 0.98 |
-| 8 | 200.5 / 100.8 | 1.99 | 0.37 | 0.97 | 0.81 | 1.37 | 0.82 |
-| 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.73 | 1.14 | 0.68 |
-| 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.56 | 0.95 | 0.57 |
+| 2 | silver | 22.1 | 1.25 | silver | 36.4 | 1.65 | 2.2 |
+| 3 | bronze | 28.5 | 1.3 | bronze | 47.0 | 1.65 | 2.3 |
+| 4 | steel | 37.5 | 1.3 | ironwood | 54.1 | 1.44 | 2.05 |
+| 5 | knightmetal | 50.2 | 1.2 | knightmetal | 82.8 | 1.65 | 2.1 |
+| 6 | gravitite | 62.5 | 1.25 | gravitite | 103.1 | 1.65 | 2.25 |
+| 7 | starsteel | 76.9 | 1.1 | starsteel | 126.9 | 1.65 | 1.95 |
+| 8 | enderite | 90.0 | 1.1 | enderite | 148.6 | 1.65 | 1.9 |
+| 9 | moonhorn | 108.8 | 1.1 | moonhorn | 179.5 | 1.65 | 1.95 |
+| 10 | moonhorn | 112.9 | 1.1 | moonhorn | 186.3 | 1.65 | 1.9 |
 
-Gates (Ian's Q3, 2026-12-16), Acts 0-7: the bow alone at least 0.8 of the road, the reference spell at least 0.7 (from the act it opens), the fully stacked kit at most 1.5. Arrow heads are counted and add no damage: every Tinkers arrow head's stats are empty, its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516). The bow's limbs carry Drawn at their act + 1 (tools/materials/limb_draw.py) and the spell has the act's focus in the off hand (exile_core SpellFoci), Ian's picks for #3565 (2026-12-17).
+Gates (Ian's Q3, 2026-12-16), Acts 0-7: the bow alone at least 0.8 of the road, the reference spell at least 0.7 (from the act it opens), the fully stacked kit at most 1.5. Arrow heads are counted and add no damage: every Tinkers arrow head's stats are empty, its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516). From its act the crossbow alone at least 0.8 of the road and under the bow, its shot at least 1.4 times the bow's: the heavy, slow shot (Ian, 2026-12-17). The bow's limbs carry Drawn at their act + 1 (tools/materials/limb_draw.py) and the spell has the act's focus in the off hand (exile_core SpellFoci), Ian's picks for #3565 (2026-12-17).
 
 - every gate holds
 

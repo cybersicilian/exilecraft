@@ -26,7 +26,8 @@
     "WardenFight": 6, "WitherTithe": 7
   },
   "_gates": "Ian's Q3 (2026-12-16, by card): with the usual picks, the bow alone reaches 0.8 of the road and the reference spell 0.7 (from the act it opens), and the fully stacked kit (best source plus constructs) stays under 1.5 of it, over Acts 0-7. yardstick.py lists the misses under the owed table.",
-  "gates": {"acts": [0, 7], "bow_min": 0.8, "magic_min": 0.7, "all_in_max": 1.5},
+  "gates": {"acts": [0, 7], "bow_min": 0.8, "magic_min": 0.7, "all_in_max": 1.5, "crossbow_min": 0.8, "crossbow_shot_min": 1.4},
+  "_gates_crossbow": "Ian, 2026-12-17: crossbows a distinct trade-off to bows. From the act it opens the crossbow alone reaches crossbow_min of the road, stays under the bow alone, and its shot is at least crossbow_shot_min times the bow's (the heavy, slow shot; #3565)",
   "_side_bosses": "Optional Frontier bosses off the core route (docs/bosses/README.md), read like bosses against their act's boss window; added 2026-12-16 so the yardstick shows them",
   "side_bosses": {
     "OozeRegentEntity": 1, "ThrummotherEntity": 2, "AnuEntity": 5, "DreadLichEntity": 6, "DreadQueenEntity": 6, "HundredcarEntity": 7
@@ -60,6 +61,8 @@
     "melee_affixes": ["apotheosis:melee/attribute/violent", "apotheosis:melee/attribute/graceful", "apotheosis:melee/attribute/murderous"],
     "_ranged_modifiers": "power takes ichor slime crystals (Act 5)",
     "ranged_modifiers": {"0": {}, "5": {"power": 2}, "7": {"power": 3}},
+    "_crossbow_from_act": "The Tinkers crossbow opens at Act 2 (ledger: bow parts and a tough binding); the yardstick reads it from then on, #3565",
+    "crossbow_from_act": 2,
     "ranged_affixes": ["apotheosis:ranged/attribute/elven"],
     "_guns": "Iron's Artifice 1.2.0's gun profiles (io.redspace.irons_artifice.gun.Guns, read with javap; damage per shot, magazine, ticks between shots, reload ticks). The blunderbuss's 22 is the whole shot, not a pellet: it fires 8 pellets (projectileCount), each doing damage x speed factor / projectile count (Bullet.resolveDamage), and every pellet lands since a bullet hit clears the target's invulnerability (ServerEvents.onDamage); so 22 at point blank with all 8 on, less as the shot spreads (#2623). Create Gunsmithing 1.4.9's guns are data (data/cgs/weapons/*.json on NTGL 3.2.0, read #2623) with the first listed ammo: rate is ticks between shots, damage is the whole shot (NTGL divides it over projectileAmount, ProjectileEntity.getDamage) and every hit clears invulnerability. Nailgun: plain nails 5 (steel 8), 40 a load refilled 10 at a time (15 + 4 x 15 + 20 ticks). Gatling: 8 (piercing 12). Blazegun: 2 a fireball every 3 ticks, 200 of its 20000 fuel a shot (100 shots), fire on top not counted. Launcher: a rocket's 5 on impact plus its 20 explosion at the centre (radius 4), 4 a load",
     "guns": {

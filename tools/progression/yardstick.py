@@ -203,6 +203,9 @@ def target(rows, cfg):
                     # each class alone against the road, as Terraria's classes each reach it (#2482)
                     "damage_gap_melee": round(r["owed"]["melee"]["dps"] / dps, 2),
                     "damage_gap_bow": round((r["owed"]["ranged"]["bow"] or {}).get("dps", 0.0) / dps, 2),
+                    "damage_gap_crossbow": round((r["owed"]["ranged"].get("crossbow") or {}).get("dps", 0.0) / dps, 2),
+                    "crossbow_shot_over_bow": round((r["owed"]["ranged"].get("crossbow") or {}).get("hit", 0.0)
+                                                    / max(0.01, (r["owed"]["ranged"]["bow"] or {}).get("hit", 0.0)), 2),
                     "damage_gap_magic": round(r["owed"]["magic"]["dps"] / dps, 2),
                     "budgets": roles})
     return out
@@ -264,7 +267,9 @@ def build():
 
 def gates(cfg, road, rows):
     """Ian's Q3 (2026-12-16): over the acts named, the bow alone reaches bow_min of the road, the reference spell
-    magic_min from the act it opens, and the fully stacked kit stays under all_in_max. Misses are listed, not fatal."""
+    magic_min from the act it opens, and the fully stacked kit stays under all_in_max. From the act it opens, the
+    crossbow reaches crossbow_min, stays under the bow, and hits at least crossbow_shot_min times the bow's shot (Ian,
+    2026-12-17). Misses are listed, not fatal."""
     g = cfg["gates"]
     lo, hi = g["acts"]
     misses = []
@@ -274,9 +279,13 @@ def gates(cfg, road, rows):
         checks = [("bow alone", t["damage_gap_bow"], g["bow_min"], ">=")]
         if r["owed"]["magic"]["spell_level"]:
             checks.append(("spell alone", t["damage_gap_magic"], g["magic_min"], ">="))
+        if r["owed"]["ranged"].get("crossbow"):
+            checks += [("crossbow alone", t["damage_gap_crossbow"], g["crossbow_min"], ">="),
+                       ("crossbow under the bow", t["damage_gap_crossbow"], t["damage_gap_bow"], "<"),
+                       ("crossbow shot over the bow's", t["crossbow_shot_over_bow"], g["crossbow_shot_min"], ">=")]
         checks.append(("stacked kit", t["damage_gap_all_in"], g["all_in_max"], "<="))
         for name, value, want, op in checks:
-            if (value < want) if op == ">=" else (value > want):
+            if {">=": value < want, "<=": value > want, "<": value >= want}[op]:
                 misses.append({"act": t["act"], "gate": name, "value": value, "want": f"{op} {want:g}"})
     return {**{k: v for k, v in g.items() if not k.startswith("_")}, "misses": misses}
 
@@ -360,18 +369,29 @@ def owed_table(data):
         lines.append(f"| {r['act']} | {m['dps']:.1f} ({picks}; {m['affix_rarity'] or 'no affixes'}) | {m['over_plain']:.2f} | {bow} | {gun} | "
                      f"{mg['dps']:.1f} ({mg['spell_level']}) | {sm['dps']:.1f} ({sm['construct'] or 'none'} x{sm['count']}) | "
                      f"{h['per_minute']:.0f} ({h['food']:.0f}+{h['brew']:.0f}+{h['warding']:.0f}) | {ht['health']:g} ({ht['health_with_flask']:g}) |")
-    lines += ["", "Gap melee is the sword with its picks alone, gap bow the longbow alone: each class against the road (#2482).", "",
-              "| Act | DPS all-in / target | Gap all-in | Gap plain | Gap melee | Gap bow | Health gap all-in | Health gap plain |",
-              "|---|---|---|---|---|---|---|---|"]
+    lines += ["", "Gap melee is the sword with its picks alone, gap bow the longbow alone, gap crossbow the crossbow alone: each "
+              "class against the road (#2482).", "",
+              "| Act | DPS all-in / target | Gap all-in | Gap plain | Gap melee | Gap bow | Gap crossbow | Health gap all-in | Health gap plain |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for t in data["target"]:
         lines.append(f"| {t['act']} | {t['dps_all_in']:.1f} / {t['dps']:.1f} | {t['damage_gap_all_in']:.2f} | {t['damage_gap']:.2f} | "
-                     f"{t['damage_gap_melee']:.2f} | {t['damage_gap_bow']:.2f} | "
+                     f"{t['damage_gap_melee']:.2f} | {t['damage_gap_bow']:.2f} | {t.get('damage_gap_crossbow', 0.0):.2f} | "
                      f"{t['health_gap_all_in']:.2f} | {t['health_gap']:.2f} |")
+    lines += ["", "Bow and crossbow, a shot each and kept up (the crossbow from its act): the crossbow is the heavy, slow shot.", "",
+              "| Act | Bow limb | Bow shot | Bow seconds | Crossbow limb | Crossbow shot | Over the bow's | Crossbow seconds |",
+              "|---|---|---|---|---|---|---|---|"]
+    for r, t in zip(data["acts"], data["target"]):
+        b, c = r["owed"]["ranged"]["bow"], r["owed"]["ranged"].get("crossbow")
+        if b and c:
+            lines.append(f"| {r['act']} | {b['limb']} | {b['hit']:.1f} | {b['seconds']:g} | {c['limb']} | {c['hit']:.1f} | "
+                         f"{t['crossbow_shot_over_bow']:.2f} | {c['seconds']:g} |")
     g = data["gates"]
     lines += ["", f"Gates (Ian's Q3, 2026-12-16), Acts {g['acts'][0]}-{g['acts'][1]}: the bow alone at least {g['bow_min']:g} of the road, "
               f"the reference spell at least {g['magic_min']:g} (from the act it opens), the fully stacked kit at most "
               f"{g['all_in_max']:g}. Arrow heads are counted and add no damage: every Tinkers arrow head's stats are empty, "
-              "its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516). The bow's limbs carry Drawn at "
+              "its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516). From its act the crossbow "
+              f"alone at least {g['crossbow_min']:g} of the road and under the bow, its shot at least {g['crossbow_shot_min']:g} "
+              "times the bow's: the heavy, slow shot (Ian, 2026-12-17). The bow's limbs carry Drawn at "
               "their act + 1 (tools/materials/limb_draw.py) and the spell has the act's focus in the off hand "
               "(exile_core SpellFoci), Ian's picks for #3565 (2026-12-17).", ""]
     misses = g["misses"]
