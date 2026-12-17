@@ -492,6 +492,12 @@ pass the tour. Twilight Forest keeps its own names, because it is its own world.
 Cut so far for clashing rather than restyled: Bok's Butterflies' lone grave of the Butterfly Lovers (a plain sign
 with real-world names, and a grave the cold camps already make; 2026-12-11, DESIGN-CALLS).
 
+**Walled places (Ian, 2026-12-17: "Areas inside of walls from structure generation, of course, should also count as locations").**
+Any other structure counts too, once a player stands within its walls: `WalledPlaces` draws a plan of what stands at head
+height and `geo/Enclosure` asks whether the ground is closed in (openings up to 4 wide are gates, 40 blocks of ground at
+least, 60% of the bounds built and not natural). `landmarks/walled.json` picks the sort of name from the words in the
+structure's id. The name is kept in the register of place names, so the Ledger, the map and the Chronicle all use it.
+
 **Loot by place** (2026-11-29). Every structure's chests, brushable blocks, pots and spawner rewards roll the act of
 where they stand: in the overworld the ring the chest is in (the `exile_wilderness:ring` loot condition picks the
 ring's copy of the pools), in another dimension that dimension's act, with the structure's own tier held inside that

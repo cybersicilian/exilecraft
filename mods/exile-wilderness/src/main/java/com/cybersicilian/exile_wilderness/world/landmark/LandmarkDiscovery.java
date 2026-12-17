@@ -56,6 +56,7 @@ public final class LandmarkDiscovery {
         BlockPos pos = player.blockPosition();
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         Map<ResourceLocation, AdoptedLandmarks.Entry> adopted = AdoptedLandmarks.get(level.getServer());
+        WalledPlaces.tick(player); // any other structure with walled ground
         for (Structure structure : level.structureManager().getAllStructuresAt(pos).keySet()) {
             ResourceLocation id = registry.getKey(structure);
             AdoptedLandmarks.Entry entry = id == null ? null : adopted.get(id);
@@ -86,7 +87,7 @@ public final class LandmarkDiscovery {
     /** Another mod's structure: named from its start and the world seed, so every player sees the same name. */
     static void discoverAdopted(ServerPlayer player, ResourceLocation id, AdoptedLandmarks.Entry entry, StructureStart start) {
         BlockPos at = start.getBoundingBox().getCenter();
-        String key = id + "@" + start.getChunkPos().toLong();
+        String key = WalledPlaces.key(id, start);
         CompoundTag all = player.getPersistentData().getCompound(KEY);
         if (found(all, key)) {
             return;
@@ -97,6 +98,11 @@ public final class LandmarkDiscovery {
                 LandmarkNames.name(entry.culture(), rnd)), entry.culture(), entry.titles(), seed);
         record(player, all, key, name, id.toString(), at);
         announce(player, name, Discoveries.credit(player, key, "landmark", at, Component.literal("Landmark")));
+    }
+
+    /** The name another mod's structure or a walled place already holds: one that somebody has found. */
+    static Optional<String> held(ResourceLocation id, StructureStart start) {
+        return Optional.ofNullable(Places.names().held("landmark:" + WalledPlaces.key(id, start)));
     }
 
     static void discover(ServerPlayer player, LandmarkPiece lp, ChunkPos start) {
@@ -225,14 +231,14 @@ public final class LandmarkDiscovery {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         for (Structure structure : level.structureManager().getAllStructuresAt(pos).keySet()) {
+            ResourceLocation id = registry.getKey(structure);
+            StructureStart whole = level.structureManager().getStructureAt(pos, structure); // a court lies between its pieces
+            if (id != null && whole.isValid() && all.contains(WalledPlaces.key(id, whole))) {
+                return WalledPlaces.key(id, whole);
+            }
             StructureStart start = level.structureManager().getStructureWithPieceAt(pos, structure);
             if (!start.isValid()) {
                 continue;
-            }
-            ResourceLocation id = registry.getKey(structure);
-            String adopted = id + "@" + start.getChunkPos().toLong();
-            if (all.contains(adopted)) {
-                return adopted;
             }
             for (StructurePiece piece : start.getPieces()) {
                 if (piece instanceof LandmarkPiece lp && all.contains(Long.toString(lp.origin().asLong()))) {
@@ -247,11 +253,19 @@ public final class LandmarkDiscovery {
 
     /**
      * The name of the mapped landmark a place lies in, whoever stands there, or empty: what the Chronicle calls the
-     * place before its region (#157, through {@code LandSurveyor.landmarkAt}). Wayside finds are not named.
+     * place before its region (#157, through {@code LandSurveyor.landmarkAt}): a landmark of ours, or another mod's
+     * structure or walled place once somebody has found it. Wayside finds are not named.
      */
     public static Optional<String> nameAt(ServerLevel level, BlockPos pos) {
+        Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         for (Structure structure : level.structureManager().getAllStructuresAt(pos).keySet()) {
             if (!(structure instanceof LandmarkStructure)) {
+                ResourceLocation id = registry.getKey(structure);
+                StructureStart whole = level.structureManager().getStructureAt(pos, structure);
+                Optional<String> name = id == null || !whole.isValid() ? Optional.empty() : held(id, whole);
+                if (name.isPresent()) {
+                    return name;
+                }
                 continue;
             }
             StructureStart start = level.structureManager().getStructureWithPieceAt(pos, structure);

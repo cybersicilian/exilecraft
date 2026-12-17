@@ -1,0 +1,243 @@
+{
+  "_comment": "What a walled place world generation built is called (WalledPlaces): the first line with a word the structure's id holds names it; the last, with no words, names the rest. A structure with a line of its own in adopted.json keeps that.",
+  "names": [
+    {
+      "words": [
+        "dungeon",
+        "catacomb",
+        "crypt",
+        "mausoleum",
+        "graveyard",
+        "tomb",
+        "labyrinth",
+        "vault"
+      ],
+      "culture": "hollowed",
+      "titles": [
+        "%s Vaults",
+        "Crypts of %s"
+      ],
+      "label": "Vaults"
+    },
+    {
+      "words": [
+        "mineshaft",
+        "mine",
+        "refinery",
+        "quarry",
+        "pithead"
+      ],
+      "culture": "settler",
+      "titles": [
+        "%s Workings",
+        "%s Delve"
+      ],
+      "label": "Workings"
+    },
+    {
+      "words": [
+        "tower",
+        "spire",
+        "lighthouse"
+      ],
+      "culture": "starwatch",
+      "titles": [
+        "%s Tower",
+        "Tower of %s"
+      ],
+      "label": "Tower"
+    },
+    {
+      "words": [
+        "keep",
+        "castle",
+        "citadel",
+        "stronghold",
+        "fortress",
+        "fort",
+        "donjon"
+      ],
+      "culture": "settler",
+      "titles": [
+        "%s Keep",
+        "Castle %s"
+      ],
+      "label": "Keep"
+    },
+    {
+      "words": [
+        "palace",
+        "manor",
+        "mansion"
+      ],
+      "culture": "settler",
+      "titles": [
+        "%s Manor",
+        "%s Hall"
+      ],
+      "label": "Manor"
+    },
+    {
+      "words": [
+        "temple",
+        "chapel",
+        "cathedral",
+        "monastery",
+        "shrine",
+        "basilica",
+        "altar",
+        "sepulchre"
+      ],
+      "culture": "adherent",
+      "titles": [
+        "%s Temple",
+        "Shrine of %s"
+      ],
+      "label": "Temple"
+    },
+    {
+      "words": [
+        "library",
+        "academy",
+        "observatory",
+        "lab",
+        "station"
+      ],
+      "culture": "starwatch",
+      "titles": [
+        "%s Library",
+        "Halls of Study at %s"
+      ],
+      "label": "House of learning"
+    },
+    {
+      "words": [
+        "tavern",
+        "inn",
+        "brewery",
+        "bakery"
+      ],
+      "culture": "settler",
+      "titles": [
+        "%s Inn",
+        "The House at %s"
+      ],
+      "label": "Inn"
+    },
+    {
+      "words": [
+        "market",
+        "stall",
+        "shop",
+        "blacksmith"
+      ],
+      "culture": "settler",
+      "titles": [
+        "%s Market",
+        "%s Yard"
+      ],
+      "label": "Market"
+    },
+    {
+      "words": [
+        "village",
+        "town",
+        "settlement",
+        "hamlet",
+        "city",
+        "farmstead"
+      ],
+      "culture": "settler",
+      "titles": [
+        "%s"
+      ],
+      "label": "Settlement"
+    },
+    {
+      "words": [
+        "camp",
+        "outpost",
+        "hideout",
+        "bunker",
+        "yard",
+        "outstation"
+      ],
+      "culture": "settler",
+      "titles": [
+        "%s Camp",
+        "Camp at %s"
+      ],
+      "label": "Camp"
+    },
+    {
+      "words": [
+        "ship",
+        "galleon",
+        "barge",
+        "boat"
+      ],
+      "culture": "settler",
+      "titles": [
+        "Wreck of the %s"
+      ],
+      "label": "Wreck"
+    },
+    {
+      "words": [
+        "cave",
+        "lair",
+        "den",
+        "roost",
+        "nest",
+        "hive"
+      ],
+      "culture": "hollowed",
+      "titles": [
+        "%s Den",
+        "Lair of %s"
+      ],
+      "label": "Den"
+    },
+    {
+      "words": [
+        "ruin",
+        "remnant",
+        "rubble",
+        "collapsed"
+      ],
+      "culture": "hollowed",
+      "titles": [
+        "Ruins of %s",
+        "%s Walls"
+      ],
+      "label": "Ruin"
+    },
+    {
+      "words": [
+        "house",
+        "cottage",
+        "hut",
+        "cabin",
+        "lodge",
+        "chalet",
+        "shelter",
+        "barn"
+      ],
+      "culture": "settler",
+      "titles": [
+        "%s House",
+        "%s Lodge"
+      ],
+      "label": "House"
+    },
+    {
+      "words": [],
+      "culture": "settler",
+      "titles": [
+        "%s Court",
+        "%s Walls"
+      ],
+      "label": "Walled place"
+    }
+  ]
+}
