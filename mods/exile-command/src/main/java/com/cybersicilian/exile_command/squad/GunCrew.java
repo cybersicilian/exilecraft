@@ -24,9 +24,9 @@ import org.slf4j.Logger;
  * crew nearby Superb Warfare artillery pieces (such as {@code MortarEntity} / {@code ArtilleryEntity}) without adding
  * a hard compile dependency on Superb Warfare.
  *
- * <p>When a crewed gun is within {@link #CREW_REACH} blocks (or mounted by the soldier), {@link #tickVolley} aims it
- * toward the Command Post's volley target and invokes {@code ArtilleryEntity.vehicleShoot(LivingEntity, String, Vec3)}
- * reflectively every {@link #FIRE_INTERVAL} ticks. Headless tests can also register a {@link GunHandler} for a probe
+ * <p>When a crewed gun is within {@link #CREW_REACH} blocks (or mounted by the soldier), {@link #tickVolley} lays it
+ * on the Command Post's volley target and, once it bears and while it has rounds, fires its main gun
+ * ({@code ArtilleryEntity.vehicleShoot(LivingEntity, String, Vec3)}, reflectively) every {@link #FIRE_INTERVAL} ticks. Headless tests can also register a {@link GunHandler} for a probe
  * entity via {@link #registerTestGun(UUID, GunHandler)} when Superb Warfare is absent from the dev classpath.
  */
 public final class GunCrew {
@@ -36,7 +36,13 @@ public final class GunCrew {
     /** Ticks between crewed artillery salvos. */
     public static final int FIRE_INTERVAL = 80;
     private static final String SBW_ARTILLERY = "com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity";
-    private static final String SBW_VEHICLE = "com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity";
+    private static final String SBW_MORTAR = "com.atsuishio.superbwarfare.entity.vehicle.MortarEntity";
+    /** The name every one of its artillery pieces gives its gun. */
+    private static final String MAIN = "Main";
+    /** Ticks a gun is given to turn onto a new target, and how near its barrel must come (the cosine of about eight degrees). */
+    private static final int LAY_TICKS = 60;
+    private static final double BEARS = 0.99;
+    private static final String LAID_ON_KEY = "exile_command.gun_laid_on", LAID_AT_KEY = "exile_command.gun_laid_at";
     private static final String NEXT_SHOT_KEY = "exile_command.gun_crew_next";
 
     /** Optional hook for firing a custom or test gun entity. */
@@ -58,11 +64,11 @@ public final class GunCrew {
         TEST_GUNS.remove(gunId);
     }
 
-    /** True when {@code entity} is a Superb Warfare artillery/weapon vehicle or a registered test gun. */
+    /** True when {@code entity} is a Superb Warfare artillery piece (not its trucks, boats or drones) or a registered test gun. */
     public static boolean isGun(Entity entity) {
         if (entity == null || !entity.isAlive()) return false;
         if (TEST_GUNS.containsKey(entity.getUUID())) return true;
-        return hasSuperclass(entity.getClass(), SBW_ARTILLERY) || hasSuperclass(entity.getClass(), SBW_VEHICLE);
+        return hasSuperclass(entity.getClass(), SBW_ARTILLERY);
     }
 
     /** Nearest crewable artillery entity within {@code radius} blocks of {@code mob} (including its own mount). */
@@ -116,7 +122,7 @@ public final class GunCrew {
         return true;
     }
 
-    /** Aims {@code gun} at {@code target} and fires via Superb Warfare's {@code vehicleShoot} or test handler. */
+    /** Lays {@code gun} on {@code target} and fires it when it is ready ({@link #fireSbw}), or asks the test handler. True when a round left. */
     public static boolean fireGun(ServerLevel level, PathfinderMob crew, Entity gun, Vec3 target) {
         GunHandler custom = TEST_GUNS.get(gun.getUUID());
         if (custom != null) {
@@ -124,29 +130,61 @@ public final class GunCrew {
             if (fired) boom(level, gun);
             return fired;
         }
-        boolean fired = invokeSbwShoot(crew, gun, target);
-        if (fired) boom(level, gun);
-        return fired;
+        return fireSbw(level, crew, gun, target);
     }
 
-    private static boolean invokeSbwShoot(LivingEntity gunner, Entity gun, Vec3 target) {
+    /**
+     * One look at a Superb Warfare gun: laid on a new target first, then fired once it has had time to turn, bears on
+     * the target and has a round in it. The round, its sound and its smoke are the gun's own. False while it is not
+     * yet ready, is empty, or cannot bear.
+     */
+    private static boolean fireSbw(ServerLevel level, LivingEntity gunner, Entity gun, Vec3 target) {
         try {
-            // Superb Warfare ArtilleryEntity.vehicleShoot(LivingEntity, String, Vec3)
-            Method m = findMethod(gun.getClass(), "vehicleShoot", LivingEntity.class, String.class, Vec3.class);
-            if (m != null) {
-                m.invoke(gun, gunner, "", target);
-                return true;
+            long now = level.getGameTime(), at = BlockPos.containing(target).asLong();
+            var data = gun.getPersistentData();
+            if (!data.contains(LAID_AT_KEY) || data.getLong(LAID_ON_KEY) != at) {
+                call(gun, "setTargetPos", new Class<?>[] {BlockPos.class}, BlockPos.containing(target));
+                call(gun, "setLockTurret", new Class<?>[] {boolean.class}, false);
+                call(gun, "resetTarget", new Class<?>[] {String.class}, MAIN);
+                data.putLong(LAID_ON_KEY, at);
+                data.putLong(LAID_AT_KEY, now);
+                return false;
             }
-            // Fallback overload: vehicleShoot(LivingEntity, String)
-            Method m2 = findMethod(gun.getClass(), "vehicleShoot", LivingEntity.class, String.class);
-            if (m2 != null) {
-                m2.invoke(gun, gunner, "");
-                return true;
+            if (now - data.getLong(LAID_AT_KEY) < LAY_TICKS || !loaded(gun)) return false;
+            if (!bears(gun, target)) {   // knocked off its aim, or it cannot reach: lay it again
+                data.remove(LAID_AT_KEY);
+                return false;
             }
+            call(gun, "vehicleShoot", new Class<?>[] {LivingEntity.class, String.class, Vec3.class}, gunner, MAIN, target);
+            return true;
         } catch (ReflectiveOperationException ex) {
             LOG.warn("Could not fire crewed gun {}: {}", gun.getType(), ex.toString());
+            return false;
         }
-        return false;
+    }
+
+    /** Whether a round is ready: a shell in a mortar's tube, or rounds in any other gun's magazine. */
+    private static boolean loaded(Entity gun) throws ReflectiveOperationException {
+        if (hasSuperclass(gun.getClass(), SBW_MORTAR)) {
+            return call(gun, "getItems", new Class<?>[0]) instanceof List<?> items && !items.isEmpty()
+                    && items.get(0) instanceof net.minecraft.world.item.ItemStack shell && !shell.isEmpty();
+        }
+        return call(gun, "getAmmoCount", new Class<?>[] {String.class}, MAIN) instanceof Integer rounds && rounds > 0;
+    }
+
+    /** Whether the barrel points the target's way, as seen from above (its rise is the gun's own reckoning). */
+    private static boolean bears(Entity gun, Vec3 target) throws ReflectiveOperationException {
+        Vec3 barrel = hasSuperclass(gun.getClass(), SBW_MORTAR) ? gun.getLookAngle()
+                : call(gun, "getShootVec", new Class<?>[] {String.class, float.class}, MAIN, 1.0F) instanceof Vec3 v ? v : gun.getLookAngle();
+        Vec3 way = target.subtract(gun.position()).multiply(1, 0, 1), flat = barrel.multiply(1, 0, 1);
+        if (flat.lengthSqr() < 1.0E-6) return true;   // straight up: no way to read it
+        return flat.normalize().dot(way.normalize()) > BEARS;
+    }
+
+    private static Object call(Entity gun, String name, Class<?>[] params, Object... args) throws ReflectiveOperationException {
+        Method m = findMethod(gun.getClass(), name, params);
+        if (m == null) throw new NoSuchMethodException(name);
+        return m.invoke(gun, args);
     }
 
     private static void boom(ServerLevel level, Entity gun) {

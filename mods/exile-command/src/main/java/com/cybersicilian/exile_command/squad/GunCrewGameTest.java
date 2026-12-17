@@ -33,10 +33,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class GunCrewGameTest {
     private GunCrewGameTest() {}
 
-    @GameTest(template = "empty", timeoutTicks = 120)
+    // A batch of its own: the grid lays tests 6 blocks apart, so a neighbour's walls can stand in the post's line of sight.
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "gun_crew")
     public static void crewedGunOrderedFromPostFiresAtTarget(GameTestHelper h) {
         // The floor runs ten blocks past the one-block template: its chunks must tick for the crew to take the order.
         com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, 0, 0), new BlockPos(10, 3, 6));
+        com.cybersicilian.exile_core.gametest.Arena.open(h, new BlockPos(0, 2, 0), new BlockPos(10, 6, 6));
         for (int x = 0; x <= 10; x++) {
             for (int z = 0; z <= 6; z++) {
                 h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
