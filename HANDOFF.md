@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-17 12:19 MST, by local-agent-mode-eng-journal: Wayworks towns are planned by a hand-written network: varied houses with sub-rooms, stairs, wings and roofs by tradition, on bending streets (39 templates recompiled, 1b6cd62ea9; wayworks 6ff2589). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-17 12:33 MST, by local-agent-mode-eng-journal: Wayworks towers, keeps, camps and dungeons are lived in: a hand-written network marks who holds each and where they stand, and SiteDwellers picks the creature by ring. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -81,7 +81,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Period glass 12/17** ([#3577](https://github.com/cybersicilian/exilecraft/issues/3577)): no plain glass in generated structures. Crude and crystal glass are new (`block/PeriodGlass`); the `glazing` motif (`world/motif/Glazing`, `Glaze`) gives each window crude, leaded, stained or crystal glass by its walls. Type-checked, `GlazeTest` passes; not seen in a client. Then glass by grade: windows count in a room's looks (`furniture/windows.json`, category `window`), 16 gem powders stain glass (`lapidary/GemPowder`, `gem_powder_gen.py`), crude makes bottles, crystal makes mirrors and the beacon (`c:glass_blocks/crystal`). Room rules tested; recipes not loaded in a game.
 
-**Wayworks 12/17**: towns are planned by a hand-written network (varied houses with sub-rooms, whole on slopes; cybersicilian/wayworks#61), cave mouths and arches follow the real ground, and structure sets keep apart. With the 12/16 audit fixes, uncompiled and unplayed. Detail: [docs/handoff/wayworks-2026-12.md](docs/handoff/wayworks-2026-12.md).
+**Wayworks 12/17**: towns are planned by a hand-written network (varied houses with sub-rooms, whole on slopes; cybersicilian/wayworks#61), sites have dwellers by ring and camps loot by biome ([#3562](https://github.com/cybersicilian/exilecraft/issues/3562)), cave mouths and arches follow the real ground, and structure sets keep apart. With the 12/16 audit fixes, uncompiled and unplayed. Detail: [docs/handoff/wayworks-2026-12.md](docs/handoff/wayworks-2026-12.md).
 
 **Stations move 12/17** ([#3571](https://github.com/cybersicilian/exilecraft/issues/3571)): a rhythm per kind of work (`work/Phrase`), taken pieces fly to the hand (`cue/Handed`), waits show progress and twinkle when done (`part/Waits`), stores and wires answer a hand (`part/Stir`). Type-checked; not built or played. **Herbarium and Lapidary 12/17** ([#3572](https://github.com/cybersicilian/exilecraft/issues/3572)): 620 plants, 197 minerals; parts, kin and Chipped looks by `exile-rules` `bestiary/Kinship`; `tools/bestiary/cabinet_gaps.py` finds gaps. Not seen in game.
 
@@ -258,7 +258,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-17 12:19 MST** · local-agent-mode-eng-journal · `h-1dac54` — Wayworks towns are planned by a hand-written network: varied houses with sub-rooms, stairs, wings and roofs by tradition, on bending streets (39 templates recompiled, 1b6cd62ea9; wayworks 6ff2589). **Next:** After a build and boot: look at a town on a slope, stairs, citizens reaching beds and a tavern (cybersicilian/wayworks#61); survey seed 27 for overlaps (#3561).
+- **2026-12-17 12:33 MST** · local-agent-mode-eng-journal · `h-c1fad3` — Wayworks towers, keeps, camps and dungeons are lived in: a hand-written network marks who holds each and where they stand, and SiteDwellers picks the creature by ring. **Next:** After a build and boot: check that no structure block is left standing in a tower, keep, camp or dungeon, that dwellers spawn, and that eight to a keep is fair (#3562).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
