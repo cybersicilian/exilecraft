@@ -11,7 +11,15 @@
   "habitat": [
     "minecraft:badlands",
     "minecraft:eroded_badlands",
-    "minecraft:wooded_badlands"
+    "minecraft:wooded_badlands",
+    "terralith:bryce_canyon",
+    "terralith:white_mesa",
+    "terralith:warped_mesa",
+    "terralith:savanna_badlands",
+    "terralith:painted_mountains",
+    "terralith:desert_canyon",
+    "terralith:sandstone_valley",
+    "exile_wilderness:banded_scarps"
   ],
   "drops": "exile_frontier:entities/canyon_leaper",
   "weaknesses": [

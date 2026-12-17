@@ -11,7 +11,19 @@
   "habitat": [
     "minecraft:forest",
     "minecraft:birch_forest",
-    "minecraft:dark_forest"
+    "minecraft:dark_forest",
+    "bloomingnature:aspen_forest",
+    "bloomingnature:larch_forest",
+    "bloomingnature:highland_woods",
+    "terralith:birch_taiga",
+    "terralith:forested_highlands",
+    "terralith:lavender_forest",
+    "terralith:moonlight_grove",
+    "exile_wilderness:hazel_coppice",
+    "exile_wilderness:gall_oak_pasture",
+    "terralith:sakura_grove",
+    "terralith:shield",
+    "terralith:yosemite_lowlands"
   ],
   "drops": "exile_frontier:entities/rootling",
   "weaknesses": [

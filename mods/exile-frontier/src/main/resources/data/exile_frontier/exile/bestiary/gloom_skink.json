@@ -9,7 +9,8 @@
   "role": "bruiser",
   "level": 405,
   "habitat": [
-    "minecraft:dripstone_caves"
+    "minecraft:dripstone_caves",
+    "minecraft:deep_dark"
   ],
   "drops": "exile_frontier:entities/gloom_skink",
   "weaknesses": [

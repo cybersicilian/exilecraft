@@ -11,7 +11,15 @@
   "habitat": [
     "minecraft:swamp",
     "minecraft:mangrove_swamp",
-    "minecraft:river"
+    "minecraft:river",
+    "terralith:orchid_swamp",
+    "terralith:ice_marsh",
+    "terralith:warm_river",
+    "bloomingnature:fen",
+    "bloomingnature:marshland",
+    "bloomingnature:cypress_fields",
+    "bloomingnature:cold_river",
+    "bloomingnature:jungle_river"
   ],
   "drops": "exile_frontier:entities/tadshoal",
   "weaknesses": [

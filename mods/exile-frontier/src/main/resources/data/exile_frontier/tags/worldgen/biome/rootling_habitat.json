@@ -4,6 +4,54 @@
     "minecraft:forest",
     "minecraft:birch_forest",
     "minecraft:old_growth_birch_forest",
-    "minecraft:dark_forest"
+    "minecraft:dark_forest",
+    {
+      "id": "bloomingnature:aspen_forest",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:larch_forest",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:highland_woods",
+      "required": false
+    },
+    {
+      "id": "terralith:birch_taiga",
+      "required": false
+    },
+    {
+      "id": "terralith:forested_highlands",
+      "required": false
+    },
+    {
+      "id": "terralith:lavender_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:moonlight_grove",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hazel_coppice",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:gall_oak_pasture",
+      "required": false
+    },
+    {
+      "id": "terralith:sakura_grove",
+      "required": false
+    },
+    {
+      "id": "terralith:shield",
+      "required": false
+    },
+    {
+      "id": "terralith:yosemite_lowlands",
+      "required": false
+    }
   ]
 }

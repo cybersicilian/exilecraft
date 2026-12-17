@@ -18,7 +18,19 @@
     "minecraft:snowy_beach",
     "minecraft:frozen_peaks",
     "minecraft:snowy_slopes",
-    "minecraft:grove"
+    "minecraft:grove",
+    "terralith:snowy_shield",
+    "terralith:wintry_forest",
+    "terralith:wintry_lowlands",
+    "terralith:snowy_cherry_grove",
+    "terralith:snowy_maple_forest",
+    "terralith:snowy_badlands",
+    "terralith:ice_marsh",
+    "terralith:frozen_cliffs",
+    "terralith:glacial_chasm",
+    "terralith:siberian_taiga",
+    "terralith:siberian_grove",
+    "terralith:cave/frostfire_caves"
   ],
   "drops": "exile_frontier:entities/rimeling",
   "weaknesses": [

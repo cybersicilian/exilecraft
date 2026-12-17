@@ -14,7 +14,20 @@
     "minecraft:old_growth_pine_taiga",
     "minecraft:old_growth_spruce_taiga",
     "minecraft:windswept_hills",
-    "minecraft:windswept_forest"
+    "minecraft:windswept_forest",
+    "terralith:birch_taiga",
+    "terralith:forested_highlands",
+    "terralith:siberian_taiga",
+    "terralith:siberian_grove",
+    "exile_wilderness:pinewood_barrens",
+    "exile_wilderness:redwood_grove",
+    "terralith:moonlight_grove",
+    "terralith:moonlight_valley",
+    "terralith:highlands",
+    "terralith:cold_shrubland",
+    "exile_wilderness:lichen_woodland",
+    "terralith:shield",
+    "terralith:alpine_grove"
   ],
   "drops": "exile_frontier:entities/cairn_warden",
   "weaknesses": [

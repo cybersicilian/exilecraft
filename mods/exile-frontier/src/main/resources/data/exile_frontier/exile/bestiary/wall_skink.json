@@ -10,7 +10,23 @@
   "level": 85,
   "habitat": [
     "minecraft:windswept_hills",
-    "minecraft:stony_peaks"
+    "minecraft:stony_peaks",
+    "terralith:rocky_mountains",
+    "terralith:granite_cliffs",
+    "terralith:yosemite_cliffs",
+    "terralith:white_cliffs",
+    "terralith:stony_spires",
+    "terralith:windswept_spires",
+    "terralith:rocky_shrubland",
+    "terralith:highlands",
+    "exile_wilderness:banded_scarps",
+    "exile_wilderness:summit_scree",
+    "exile_wilderness:outwash_plain",
+    "terralith:basalt_cliffs",
+    "terralith:emerald_peaks",
+    "terralith:scarlet_mountains",
+    "terralith:haze_mountain",
+    "minecraft:jagged_peaks"
   ],
   "drops": "exile_frontier:entities/wall_skink",
   "weaknesses": [

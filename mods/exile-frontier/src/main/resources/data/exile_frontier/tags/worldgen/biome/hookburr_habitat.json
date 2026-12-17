@@ -25,6 +25,128 @@
     {
       "id": "exile_wilderness:wildflower_sward",
       "required": false
+    },
+    {
+      "id": "terralith:valley_clearing",
+      "required": false
+    },
+    {
+      "id": "terralith:lush_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:shrubland",
+      "required": false
+    },
+    {
+      "id": "terralith:rocky_shrubland",
+      "required": false
+    },
+    {
+      "id": "terralith:shield_clearing",
+      "required": false
+    },
+    {
+      "id": "terralith:temperate_highlands",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:forest_edge",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:flower_glade",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:golden_glade",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chalk_downs",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:orchard_vale",
+      "required": false
+    },
+    {
+      "id": "terralith:steppe",
+      "required": false
+    },
+    {
+      "id": "terralith:highlands",
+      "required": false
+    },
+    {
+      "id": "terralith:cold_shrubland",
+      "required": false
+    },
+    {
+      "id": "terralith:brushland",
+      "required": false
+    },
+    {
+      "id": "terralith:blooming_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:blooming_plateau",
+      "required": false
+    },
+    {
+      "id": "terralith:lavender_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:alpine_highlands",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:brushland",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:baobab_savanna",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cold_grassland",
+      "required": false
+    },
+    {
+      "id": "terralith:arid_highlands",
+      "required": false
+    },
+    {
+      "id": "terralith:hot_shrubland",
+      "required": false
+    },
+    {
+      "id": "terralith:fractured_savanna",
+      "required": false
+    },
+    {
+      "id": "terralith:ashen_savanna",
+      "required": false
+    },
+    {
+      "id": "terralith:savanna_slopes",
+      "required": false
+    },
+    "minecraft:savanna_plateau",
+    "minecraft:flower_forest",
+    {
+      "id": "exile_wilderness:loess_bluffs",
+      "required": false
+    },
+    {
+      "id": "terralith:sakura_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:yosemite_lowlands",
+      "required": false
     }
   ]
 }

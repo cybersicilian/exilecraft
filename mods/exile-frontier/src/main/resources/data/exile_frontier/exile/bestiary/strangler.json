@@ -11,7 +11,13 @@
   "habitat": [
     "minecraft:jungle",
     "minecraft:sparse_jungle",
-    "minecraft:bamboo_jungle"
+    "minecraft:bamboo_jungle",
+    "terralith:tropical_jungle",
+    "terralith:rocky_jungle",
+    "terralith:jungle_mountains",
+    "terralith:amethyst_rainforest",
+    "terralith:cave/underground_jungle",
+    "exile_wilderness:sinkwater_karst"
   ],
   "drops": "exile_frontier:entities/strangler",
   "weaknesses": [

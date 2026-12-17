@@ -11,7 +11,15 @@
   "habitat": [
     "minecraft:beach",
     "minecraft:stony_shore",
-    "minecraft:river"
+    "minecraft:river",
+    "terralith:gravel_beach",
+    "terralith:warm_river",
+    "exile_wilderness:black_sand_coast",
+    "exile_wilderness:tidal_flats",
+    "exile_wilderness:salt_marsh",
+    "bloomingnature:cold_river",
+    "bloomingnature:desert_river",
+    "bloomingnature:jungle_river"
   ],
   "drops": "exile_frontier:entities/shellpicker",
   "weaknesses": [

@@ -23,6 +23,38 @@
     {
       "id": "exile_wilderness:blackmoss_fen",
       "required": false
+    },
+    {
+      "id": "terralith:orchid_swamp",
+      "required": false
+    },
+    {
+      "id": "terralith:ice_marsh",
+      "required": false
+    },
+    {
+      "id": "terralith:warm_river",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:fen",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:marshland",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cypress_fields",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cold_river",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:jungle_river",
+      "required": false
     }
   ]
 }

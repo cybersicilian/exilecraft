@@ -48,6 +48,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/progression/coin_worth.py --check || status=1   # finds pay by worth, no mob table holds money, bosses name beads (#3487)
   python3 tools/progression/apothic_hosts.py --check || status=1   # every bestiary monster may be an Apotheosis elite
   python3 tools/progression/mob_spans.py --index "$IDX" --check > /dev/null || status=1   # each monster's acts from its places (#2487)
+  python3 tools/progression/check_mob_habitats.py --index "$IDX" || status=1   # every Frontier mob has a biome that generates, a cave one if it keeps underground (#3574)
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --index "$IDX" --check || status=1
   python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --index "$IDX" --check || status=1
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
