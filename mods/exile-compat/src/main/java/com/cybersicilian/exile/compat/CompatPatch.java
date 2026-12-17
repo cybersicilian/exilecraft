@@ -426,6 +426,12 @@ public enum CompatPatch {
     DATA_ANCHOR_BLOCK_ENTITIES("BlockEntityDataUnusedMixin", null, Mods.DATA_ANCHOR),
     /** Animals look for what they fear about twice a second, not ten times ({@code goals.AvoidLookBeatMixin}). */
     AVOID_LOOK_BEAT("AvoidLookBeatMixin", null),
+    /** Animals far from every player choose what to do four times less often ({@code goals.FarAnimalBeatMixin}). */
+    FAR_ANIMAL_BEAT("FarAnimalBeatMixin", null),
+    /** The level's lunar forecast looked up once a tick ({@code enhancedcelestials.ForecastLookupMixin}). */
+    LUNAR_FORECAST_LOOKUP("ForecastLookupMixin", null, Mods.ENHANCED_CELESTIALS),
+    /** Serene Seasons' melting walks the chunks every 8th tick, with 8 times the rolls ({@code sereneseasons}). */
+    SERENE_MELT_BEAT("MeltBeatMixin", null, Mods.SERENE_SEASONS),
     /** Compact Every Compat benches on disposable saves while the migration and renderer qualify (#2867). */
     COMPACT_BENCHES(Set.of("BenchBlockMixin", "BenchChunkReadMixin", "BenchChunkStateMixin", "BenchModelsMixin",
             "BenchStateMixin", "BenchStructureMixin", "EveryCompatBenchFactoryMixin"), Set.of(), Mods.EVERY_COMPAT,

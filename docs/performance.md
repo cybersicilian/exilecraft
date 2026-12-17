@@ -235,6 +235,16 @@ woodlots, pastures and roads; 28 of them are then at work or on the way to it.
 haulers look over (`HaulBoard`, every second, struck when one of them moves goods); its stock (`Hand.stock`, every 2 s);
 and each cell of a room, once a scan (`RoomScan`). New town work should ask these before it searches for itself.
 
+**17 Dec 2026, second in-play pass (no after-run).** Leftovers from the same recording:
+
+| Change | Share it was charged | Where |
+|---|---|---|
+| An animal over 48 blocks from every player chooses its next goal every 8th tick, not every 2nd (not while hunting, hurt, ridden or led) | choosing goals was 9.1% server, all mobs | Exile Compat `FAR_ANIMAL_BEAT` |
+| A level's lunar forecast is looked up once a tick | 2.1% server | Exile Compat `LUNAR_FORECAST_LOOKUP` |
+| Serene Seasons' melting walks the chunks every 8th tick with 8 times the rolls | 2.0% server | Exile Compat `SERENE_MELT_BEAT` |
+
+Side effect: goals picked by chance (a stroll, a sheep grazing) come up about four times less often for far animals.
+
 ## Chunk generation
 
 **7 Dec 2026, chunk generation pass (compiled: no; Ian: "improve and optimize chunk generation speed and loading").**
