@@ -59,6 +59,7 @@ public final class ResidentialGameTest {
         // The quarter lies past the field template, whose chunks alone the runner keeps ticking: all the test's ground ticks.
         com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
         RaiseGameTest.ownGround(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
+        RaiseGameTest.fence(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
 
         // Flat ground: dirt over stone, open at y 2, from the hall to past the quarter.
         for (int x = 0; x <= X0 + side + 2; x++) {

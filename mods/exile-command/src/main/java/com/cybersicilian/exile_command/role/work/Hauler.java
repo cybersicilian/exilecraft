@@ -270,6 +270,12 @@ public final class Hauler extends Work {
         return false;
     }
 
+    /** A hauler that fell where it can't climb out hops beside its work when nobody is near to see it, as a mender does. */
+    @Override
+    protected boolean hops() {
+        return true;
+    }
+
     private BlockPos dropOff() {
         if (ModList.get().isLoaded("exile_commons")) {
             Optional<BlockPos> home = CommonsRoles.home(mob);

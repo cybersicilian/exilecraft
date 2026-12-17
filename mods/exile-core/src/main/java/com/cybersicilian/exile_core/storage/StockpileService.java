@@ -278,28 +278,60 @@ public final class StockpileService implements StockpileAccess {
         return kind == null || count == 0 ? ItemStack.EMPTY : kind.copyWithCount(count);
     }
 
+    /**
+     * The store nearest {@code center} that holds a matching item, so whoever walks to it does not cross town past a
+     * nearer one: of each stockpile the cell taken from first (top layer first), and every container.
+     */
+    @Override
+    public Optional<BlockPos> locateNear(Level level, BlockPos center, int radius, Predicate<ItemStack> filter) {
+        if (level.isClientSide()) return Optional.empty();
+        BlockPos a = center.offset(-radius, -radius, -radius), b = center.offset(radius, radius, radius);
+        BlockPos best = null;
+        for (Stockpiles.Area area : areas(level, a, b)) {
+            BlockPos p = topCell(level, area, a, b, filter);
+            if (p != null && (best == null || p.distSqr(center) < best.distSqr(center))) best = p;
+        }
+        for (BlockPos p : blockEntitiesIn(level, a, b)) {
+            if (best != null && p.distSqr(center) >= best.distSqr(center)) continue;
+            if (stores(level, p, filter)) best = p.immutable();
+        }
+        return Optional.ofNullable(best);
+    }
+
+    /** The cell of {@code area} within the box that a matching item is taken from first, or null. */
+    @Nullable
+    private static BlockPos topCell(Level level, Stockpiles.Area area, BlockPos a, BlockPos b, Predicate<ItemStack> filter) {
+        List<Pos> cells = area.cellsIn(StockpileData.pos(a), StockpileData.pos(b));
+        for (int i = cells.size() - 1; i >= 0; i--) {
+            BlockPos bp = StockpileData.block(cells.get(i));
+            if (!level.isLoaded(bp)) continue;
+            Held h = held(level, bp, level.getBlockState(bp));
+            if (h != null && filter.test(new ItemStack(h.item()))) return bp;
+        }
+        return null;
+    }
+
+    /** Whether the container at {@code p}, or a pouch in it, holds a matching item. */
+    private static boolean stores(Level level, BlockPos p, Predicate<ItemStack> filter) {
+        IItemHandler h = container(level, p);
+        if (h == null) return false;
+        if (holds(h, filter)) return true;
+        for (IItemHandler pouch : com.cybersicilian.exile_core.storage.pouch.Pouches.inside(h)) {
+            if (holds(pouch, filter)) return true;
+        }
+        return false;
+    }
+
     /** Where {@link #take} would take a matching item first: a stockpile cell, top layer first, then a container. */
     @Override
     public Optional<BlockPos> locate(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter) {
         if (level.isClientSide()) return Optional.empty();
         BlockPos a = lo(min, max), b = hi(min, max);
         for (Stockpiles.Area area : areas(level, a, b)) {
-            List<Pos> cells = area.cellsIn(StockpileData.pos(a), StockpileData.pos(b));
-            for (int i = cells.size() - 1; i >= 0; i--) {
-                BlockPos bp = StockpileData.block(cells.get(i));
-                if (!level.isLoaded(bp)) continue;
-                Held h = held(level, bp, level.getBlockState(bp));
-                if (h != null && filter.test(new ItemStack(h.item()))) return Optional.of(bp);
-            }
+            BlockPos p = topCell(level, area, a, b, filter);
+            if (p != null) return Optional.of(p);
         }
-        for (BlockPos p : blockEntitiesIn(level, a, b)) {
-            IItemHandler h = container(level, p);
-            if (h == null) continue;
-            if (holds(h, filter)) return Optional.of(p.immutable());
-            for (IItemHandler pouch : com.cybersicilian.exile_core.storage.pouch.Pouches.inside(h)) {
-                if (holds(pouch, filter)) return Optional.of(p.immutable());
-            }
-        }
+        for (BlockPos p : blockEntitiesIn(level, a, b)) if (stores(level, p, filter)) return Optional.of(p.immutable());
         return Optional.empty();
     }
 

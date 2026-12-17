@@ -103,6 +103,7 @@ public final class StampGameTest {
         // in a chunk not loaded cannot be stamped, and a builder who walks off the ticking chunks freezes.
         com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, -2), new BlockPos(east, 12, 10));
         RaiseGameTest.ownGround(h, new BlockPos(0, -2, -2), new BlockPos(east, 12, 10));
+        RaiseGameTest.fence(h, new BlockPos(0, -2, -2), new BlockPos(east, 12, 10));
         for (int x = 0; x <= east; x++) {
             for (int z = -2; z <= 10; z++) {
                 for (int y = -2; y <= 12; y++) h.setBlock(x, y, z, y <= 0 ? Blocks.STONE : y == 1 ? Blocks.DIRT : Blocks.AIR);

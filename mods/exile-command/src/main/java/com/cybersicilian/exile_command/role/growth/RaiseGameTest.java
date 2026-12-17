@@ -62,6 +62,7 @@ public final class RaiseGameTest {
         // them froze in mid-stride and the stage never stood. All the test's ground ticks.
         com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + fx + 2, 16, Z0 + fz + 2));
         ownGround(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + fx + 2, 16, Z0 + fz + 2));
+        fence(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + fx + 2, 16, Z0 + fz + 2));
 
         // The ground: dirt over stone, first open at y 2; a hill (open at 5) on the east third, a hollow (open at 1) in
         // the south-west corner. It rises and falls four blocks: past the old limit of two.
@@ -191,6 +192,12 @@ public final class RaiseGameTest {
             }
         }
         stale.forEach(data::forget);
+        var yards = com.cybersicilian.exile_core.storage.StockpileData.get(level);   // roped stockpiles are stores too
+        for (var yard : yards.all()) {
+            if (yard.maxX() >= x0 && yard.minX() <= x1 && yard.maxZ() >= z0 && yard.minZ() <= z1) {
+                yards.removeByStake(com.cybersicilian.exile_core.storage.StockpileData.block(yard.stakeA()));
+            }
+        }
         for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
             for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
                 // What a builder could reach is loaded to be cleared; past that only what is loaded already.
@@ -217,6 +224,19 @@ public final class RaiseGameTest {
         for (net.minecraft.world.entity.PathfinderMob m : level.getEntitiesOfClass(net.minecraft.world.entity.PathfinderMob.class, box,
                 e -> com.cybersicilian.exile_command.role.Roles.unit(e) || e instanceof net.minecraft.world.entity.monster.Enemy)) {
             m.discard();
+        }
+    }
+
+    /**
+     * Walls the ground between {@code a} and {@code b} in with barriers: it stands two blocks over the world round it, so
+     * folk who strolled off its edge could not climb back, and froze where no chunk ticks.
+     */
+    static void fence(GameTestHelper h, BlockPos a, BlockPos b) {
+        for (int x = a.getX() - 1; x <= b.getX() + 1; x++) {
+            for (int z = a.getZ() - 1; z <= b.getZ() + 1; z++) {
+                if (x >= a.getX() && x <= b.getX() && z >= a.getZ() && z <= b.getZ()) continue;
+                for (int y = 1; y <= 8; y++) h.setBlock(x, y, z, Blocks.BARRIER);
+            }
         }
     }
 

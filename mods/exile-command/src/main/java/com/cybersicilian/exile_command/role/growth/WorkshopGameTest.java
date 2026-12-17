@@ -156,6 +156,7 @@ public final class WorkshopGameTest {
         // tradesperson froze where they walked off them. All the test's ground ticks.
         com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(-16, -2, Z0 - 18), new BlockPos(X0 + side + 18, 16, Z0 + side + 18));   // and where folk wander off it
         RaiseGameTest.ownGround(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
+        RaiseGameTest.fence(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
 
         // Flat ground: dirt over stone, open at y 2, from the hall to past the quarter.
         for (int x = 0; x <= X0 + side + 2; x++) {
@@ -245,7 +246,8 @@ public final class WorkshopGameTest {
             if (!TradeStations.workedToday(level, town.center, trade)) {
                 h.fail("the " + trade + " should do real work at the station" + RoleGameTest.doing(h, worker[0]) + ", hauler"
                         + RoleGameTest.doing(h, hauler) + ", goods in stores "
-                        + com.cybersicilian.exile_command.compat.CoreStores.count(level, town.center, 48, goods));
+                        + com.cybersicilian.exile_command.compat.CoreStores.count(level, town.center, 48, goods) + ", the station short of "
+                        + CoreWork.wants(level, in).stream().map(w -> w.count() + " " + w.ghost()).toList());
             }
             if (!TradeStations.holder(level, station).filter(worker[0].getUUID()::equals).isPresent()) {
                 h.fail("the " + trade + " should hold the workshop's station");
