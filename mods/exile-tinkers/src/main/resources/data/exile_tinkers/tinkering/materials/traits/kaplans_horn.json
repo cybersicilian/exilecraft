@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:broadhead"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:broadhead"
+      },
+      {
+        "level": 11,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

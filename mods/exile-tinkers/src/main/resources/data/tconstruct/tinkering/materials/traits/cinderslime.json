@@ -1,0 +1,28 @@
+{
+  "default": [
+    {
+      "level": 1,
+      "name": "tconstruct:overburn"
+    },
+    {
+      "level": 1,
+      "name": "tconstruct:overslime"
+    }
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:overburn"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:overslime"
+      },
+      {
+        "level": 6,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
+}

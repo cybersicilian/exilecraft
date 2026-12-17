@@ -168,14 +168,14 @@
         "ranged": {
           "bow": {
             "limb": "wood",
-            "hit": 6.03,
+            "hit": 9.35,
             "seconds": 1.25,
-            "dps": 4.82
+            "dps": 7.48
           },
           "gun": null,
           "power": 0,
           "affix": null,
-          "dps": 4.82,
+          "dps": 7.48,
           "guns_not_read": []
         },
         "magic": {
@@ -345,9 +345,9 @@
         "ranged": {
           "bow": {
             "limb": "bellbronze",
-            "hit": 7.95,
+            "hit": 16.7,
             "seconds": 1.35,
-            "dps": 5.89
+            "dps": 12.37
           },
           "gun": {
             "gun": "irons_artifice:flintlock",
@@ -358,14 +358,15 @@
           },
           "power": 0,
           "affix": 0.175,
-          "dps": 10.0,
+          "dps": 12.37,
           "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 3,
-          "hit": 7.18,
-          "dps": 7.18,
+          "focus": 0.25,
+          "hit": 8.97,
+          "dps": 8.97,
           "casts_per_bar": 7
         },
         "summoning": {
@@ -532,9 +533,9 @@
         "ranged": {
           "bow": {
             "limb": "silver",
-            "hit": 8.32,
+            "hit": 22.05,
             "seconds": 1.25,
-            "dps": 6.66
+            "dps": 17.64
           },
           "gun": {
             "gun": "irons_artifice:blunderbuss",
@@ -551,8 +552,9 @@
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 5,
-          "hit": 8.4,
-          "dps": 8.4,
+          "focus": 0.45,
+          "hit": 12.19,
+          "dps": 12.19,
           "casts_per_bar": 5
         },
         "summoning": {
@@ -718,9 +720,9 @@
         "ranged": {
           "bow": {
             "limb": "bronze",
-            "hit": 8.91,
+            "hit": 28.5,
             "seconds": 1.3,
-            "dps": 6.85
+            "dps": 21.93
           },
           "gun": {
             "gun": "irons_artifice:six_shooter",
@@ -737,8 +739,9 @@
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 7,
-          "hit": 9.68,
-          "dps": 9.68,
+          "focus": 0.7,
+          "hit": 16.46,
+          "dps": 16.46,
           "casts_per_bar": 4
         },
         "summoning": {
@@ -906,9 +909,9 @@
         "ranged": {
           "bow": {
             "limb": "steel",
-            "hit": 10.0,
+            "hit": 37.5,
             "seconds": 1.3,
-            "dps": 7.69
+            "dps": 28.85
           },
           "gun": {
             "gun": "cgs:gatling",
@@ -925,8 +928,9 @@
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 7,
-          "hit": 10.0,
-          "dps": 10.0,
+          "focus": 1.2,
+          "hit": 22.0,
+          "dps": 22.0,
           "casts_per_bar": 4
         },
         "summoning": {
@@ -1095,9 +1099,9 @@
         "ranged": {
           "bow": {
             "limb": "knightmetal",
-            "hit": 17.38,
+            "hit": 50.16,
             "seconds": 1.2,
-            "dps": 14.48
+            "dps": 41.8
           },
           "gun": {
             "gun": "cgs:launcher",
@@ -1114,8 +1118,9 @@
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 9,
-          "hit": 11.52,
-          "dps": 11.52,
+          "focus": 1.6,
+          "hit": 29.94,
+          "dps": 29.94,
           "casts_per_bar": 3
         },
         "summoning": {
@@ -1281,10 +1286,10 @@
         },
         "ranged": {
           "bow": {
-            "limb": "knightmetal",
-            "hit": 18.71,
-            "seconds": 1.15,
-            "dps": 16.27
+            "limb": "gravitite",
+            "hit": 62.48,
+            "seconds": 1.25,
+            "dps": 49.98
           },
           "gun": {
             "gun": "cgs:launcher",
@@ -1295,14 +1300,15 @@
           },
           "power": 2,
           "affix": 0.3,
-          "dps": 48.05,
+          "dps": 49.98,
           "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 9,
-          "hit": 11.92,
-          "dps": 11.92,
+          "focus": 2.3,
+          "hit": 39.33,
+          "dps": 39.33,
           "casts_per_bar": 3
         },
         "summoning": {
@@ -1469,9 +1475,9 @@
         "ranged": {
           "bow": {
             "limb": "starsteel",
-            "hit": 24.03,
+            "hit": 76.9,
             "seconds": 1.1,
-            "dps": 21.85
+            "dps": 69.91
           },
           "gun": {
             "gun": "cgs:launcher",
@@ -1482,14 +1488,15 @@
           },
           "power": 3,
           "affix": 0.3,
-          "dps": 57.32,
+          "dps": 69.91,
           "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 10,
-          "hit": 12.94,
-          "dps": 12.94,
+          "focus": 3.2,
+          "hit": 54.35,
+          "dps": 54.35,
           "casts_per_bar": 3
         },
         "summoning": {
@@ -1656,9 +1663,9 @@
         "ranged": {
           "bow": {
             "limb": "enderite",
-            "hit": 25.91,
+            "hit": 90.05,
             "seconds": 1.1,
-            "dps": 23.56
+            "dps": 81.86
           },
           "gun": {
             "gun": "cgs:launcher",
@@ -1669,14 +1676,15 @@
           },
           "power": 3,
           "affix": 0.3,
-          "dps": 59.43,
+          "dps": 81.86,
           "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 10,
-          "hit": 13.42,
-          "dps": 13.42,
+          "focus": 3.2,
+          "hit": 56.35,
+          "dps": 56.35,
           "casts_per_bar": 3
         },
         "summoning": {
@@ -1843,9 +1851,9 @@
         "ranged": {
           "bow": {
             "limb": "moonhorn",
-            "hit": 29.01,
+            "hit": 108.79,
             "seconds": 1.1,
-            "dps": 26.37
+            "dps": 98.9
           },
           "gun": {
             "gun": "cgs:launcher",
@@ -1856,14 +1864,15 @@
           },
           "power": 3,
           "affix": 0.3,
-          "dps": 61.78,
+          "dps": 98.9,
           "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 10,
-          "hit": 13.95,
-          "dps": 13.95,
+          "focus": 3.2,
+          "hit": 58.58,
+          "dps": 58.58,
           "casts_per_bar": 3
         },
         "summoning": {
@@ -2030,9 +2039,9 @@
         "ranged": {
           "bow": {
             "limb": "moonhorn",
-            "hit": 30.11,
+            "hit": 112.92,
             "seconds": 1.1,
-            "dps": 27.38
+            "dps": 102.66
           },
           "gun": {
             "gun": "cgs:launcher",
@@ -2043,14 +2052,15 @@
           },
           "power": 3,
           "affix": 0.3,
-          "dps": 64.13,
+          "dps": 102.66,
           "guns_not_read": []
         },
         "magic": {
           "spell": "irons_spellbooks:firebolt",
           "spell_level": 10,
-          "hit": 14.48,
-          "dps": 14.48,
+          "focus": 3.2,
+          "hit": 60.8,
+          "dps": 60.8,
           "casts_per_bar": 3
         },
         "summoning": {
@@ -2092,7 +2102,7 @@
       "damage_gap_all_in": 1.0,
       "health_gap_all_in": 1.0,
       "damage_gap_melee": 1.0,
-      "damage_gap_bow": 0.53,
+      "damage_gap_bow": 0.82,
       "damage_gap_magic": 0.0,
       "budgets": {
         "swarm": {
@@ -2161,8 +2171,8 @@
       "damage_gap_all_in": 1.46,
       "health_gap_all_in": 1.33,
       "damage_gap_melee": 1.21,
-      "damage_gap_bow": 0.48,
-      "damage_gap_magic": 0.58,
+      "damage_gap_bow": 1.0,
+      "damage_gap_magic": 0.73,
       "budgets": {
         "swarm": {
           "health": [
@@ -2230,8 +2240,8 @@
       "damage_gap_all_in": 1.49,
       "health_gap_all_in": 1.19,
       "damage_gap_melee": 1.23,
-      "damage_gap_bow": 0.4,
-      "damage_gap_magic": 0.5,
+      "damage_gap_bow": 1.06,
+      "damage_gap_magic": 0.73,
       "budgets": {
         "swarm": {
           "health": [
@@ -2299,8 +2309,8 @@
       "damage_gap_all_in": 1.46,
       "health_gap_all_in": 1.19,
       "damage_gap_melee": 1.0,
-      "damage_gap_bow": 0.3,
-      "damage_gap_magic": 0.43,
+      "damage_gap_bow": 0.98,
+      "damage_gap_magic": 0.73,
       "budgets": {
         "swarm": {
           "health": [
@@ -2368,8 +2378,8 @@
       "damage_gap_all_in": 1.37,
       "health_gap_all_in": 1.15,
       "damage_gap_melee": 1.11,
-      "damage_gap_bow": 0.25,
-      "damage_gap_magic": 0.33,
+      "damage_gap_bow": 0.95,
+      "damage_gap_magic": 0.72,
       "budgets": {
         "swarm": {
           "health": [
@@ -2437,8 +2447,8 @@
       "damage_gap_all_in": 1.48,
       "health_gap_all_in": 1.59,
       "damage_gap_melee": 0.93,
-      "damage_gap_bow": 0.35,
-      "damage_gap_magic": 0.28,
+      "damage_gap_bow": 1.02,
+      "damage_gap_magic": 0.73,
       "budgets": {
         "swarm": {
           "health": [
@@ -2506,8 +2516,8 @@
       "damage_gap_all_in": 1.48,
       "health_gap_all_in": 1.66,
       "damage_gap_melee": 1.12,
-      "damage_gap_bow": 0.29,
-      "damage_gap_magic": 0.22,
+      "damage_gap_bow": 0.9,
+      "damage_gap_magic": 0.71,
       "budgets": {
         "swarm": {
           "health": [
@@ -2575,8 +2585,8 @@
       "damage_gap_all_in": 1.47,
       "health_gap_all_in": 1.42,
       "damage_gap_melee": 0.98,
-      "damage_gap_bow": 0.29,
-      "damage_gap_magic": 0.17,
+      "damage_gap_bow": 0.94,
+      "damage_gap_magic": 0.73,
       "budgets": {
         "swarm": {
           "health": [
@@ -2644,8 +2654,8 @@
       "damage_gap_all_in": 1.99,
       "health_gap_all_in": 1.37,
       "damage_gap_melee": 0.97,
-      "damage_gap_bow": 0.23,
-      "damage_gap_magic": 0.13,
+      "damage_gap_bow": 0.81,
+      "damage_gap_magic": 0.56,
       "budgets": {
         "swarm": {
           "health": [
@@ -2713,8 +2723,8 @@
       "damage_gap_all_in": 2.21,
       "health_gap_all_in": 1.14,
       "damage_gap_melee": 1.04,
-      "damage_gap_bow": 0.19,
-      "damage_gap_magic": 0.1,
+      "damage_gap_bow": 0.73,
+      "damage_gap_magic": 0.43,
       "budgets": {
         "swarm": {
           "health": [
@@ -2782,8 +2792,8 @@
       "damage_gap_all_in": 1.71,
       "health_gap_all_in": 0.95,
       "damage_gap_melee": 0.81,
-      "damage_gap_bow": 0.15,
-      "damage_gap_magic": 0.08,
+      "damage_gap_bow": 0.56,
+      "damage_gap_magic": 0.33,
       "budgets": {
         "swarm": {
           "health": [
@@ -2848,98 +2858,7 @@
     "bow_min": 0.8,
     "magic_min": 0.7,
     "all_in_max": 1.5,
-    "misses": [
-      {
-        "act": 0,
-        "gate": "bow alone",
-        "value": 0.53,
-        "want": ">= 0.8"
-      },
-      {
-        "act": 1,
-        "gate": "bow alone",
-        "value": 0.48,
-        "want": ">= 0.8"
-      },
-      {
-        "act": 1,
-        "gate": "spell alone",
-        "value": 0.58,
-        "want": ">= 0.7"
-      },
-      {
-        "act": 2,
-        "gate": "bow alone",
-        "value": 0.4,
-        "want": ">= 0.8"
-      },
-      {
-        "act": 2,
-        "gate": "spell alone",
-        "value": 0.5,
-        "want": ">= 0.7"
-      },
-      {
-        "act": 3,
-        "gate": "bow alone",
-        "value": 0.3,
-        "want": ">= 0.8"
-      },
-      {
-        "act": 3,
-        "gate": "spell alone",
-        "value": 0.43,
-        "want": ">= 0.7"
-      },
-      {
-        "act": 4,
-        "gate": "bow alone",
-        "value": 0.25,
-        "want": ">= 0.8"
-      },
-      {
-        "act": 4,
-        "gate": "spell alone",
-        "value": 0.33,
-        "want": ">= 0.7"
-      },
-      {
-        "act": 5,
-        "gate": "bow alone",
-        "value": 0.35,
-        "want": ">= 0.8"
-      },
-      {
-        "act": 5,
-        "gate": "spell alone",
-        "value": 0.28,
-        "want": ">= 0.7"
-      },
-      {
-        "act": 6,
-        "gate": "bow alone",
-        "value": 0.29,
-        "want": ">= 0.8"
-      },
-      {
-        "act": 6,
-        "gate": "spell alone",
-        "value": 0.22,
-        "want": ">= 0.7"
-      },
-      {
-        "act": 7,
-        "gate": "bow alone",
-        "value": 0.29,
-        "want": ">= 0.8"
-      },
-      {
-        "act": 7,
-        "gate": "spell alone",
-        "value": 0.17,
-        "want": ">= 0.7"
-      }
-    ]
+    "misses": []
   },
   "bosses": [
     {

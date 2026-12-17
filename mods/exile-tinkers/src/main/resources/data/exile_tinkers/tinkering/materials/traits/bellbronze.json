@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:tolling"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:tolling"
+      },
+      {
+        "level": 2,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

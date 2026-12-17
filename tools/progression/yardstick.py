@@ -371,7 +371,9 @@ def owed_table(data):
     lines += ["", f"Gates (Ian's Q3, 2026-12-16), Acts {g['acts'][0]}-{g['acts'][1]}: the bow alone at least {g['bow_min']:g} of the road, "
               f"the reference spell at least {g['magic_min']:g} (from the act it opens), the fully stacked kit at most "
               f"{g['all_in_max']:g}. Arrow heads are counted and add no damage: every Tinkers arrow head's stats are empty, "
-              "its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516).", ""]
+              "its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516). The bow's limbs carry Drawn at "
+              "their act + 1 (tools/materials/limb_draw.py) and the spell has the act's focus in the off hand "
+              "(exile_core SpellFoci), Ian's picks for #3565 (2026-12-17).", ""]
     misses = g["misses"]
     lines += ([f"- Act {m['act']}: {m['gate']} {m['value']:.2f} (wants {m['want']})" for m in misses]
               or ["- every gate holds"])

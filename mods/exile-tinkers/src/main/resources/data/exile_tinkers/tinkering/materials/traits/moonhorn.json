@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:unmoored"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:unmoored"
+      },
+      {
+        "level": 10,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

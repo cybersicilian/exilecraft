@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:manaborne"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:manaborne"
+      },
+      {
+        "level": 5,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

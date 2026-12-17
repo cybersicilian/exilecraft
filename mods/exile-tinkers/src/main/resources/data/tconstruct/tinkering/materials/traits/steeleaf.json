@@ -4,5 +4,17 @@
       "level": 1,
       "name": "tconstruct:harvest"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:harvest"
+      },
+      {
+        "level": 5,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

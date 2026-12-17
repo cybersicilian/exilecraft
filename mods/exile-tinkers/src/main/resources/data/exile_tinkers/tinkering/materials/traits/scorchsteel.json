@@ -4,5 +4,17 @@
       "level": 1,
       "name": "tconstruct:scorching"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:scorching"
+      },
+      {
+        "level": 5,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

@@ -11,6 +11,16 @@
         "level": 1,
         "name": "tconstruct:warded"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:insatiable"
+      },
+      {
+        "level": 6,
+        "name": "exile_tinkers:drawn"
+      }
     ]
   }
 }

@@ -23,6 +23,12 @@
         "level": 1,
         "name": "tconstruct:crystalbound"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 4,
+        "name": "exile_tinkers:drawn"
+      }
     ]
   }
 }

@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:serrated"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:serrated"
+      },
+      {
+        "level": 10,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

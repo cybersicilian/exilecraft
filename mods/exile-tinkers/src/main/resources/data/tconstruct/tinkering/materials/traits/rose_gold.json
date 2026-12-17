@@ -15,6 +15,16 @@
         "level": 1,
         "name": "tconstruct:piglin_brute_disguise"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:luck"
+      },
+      {
+        "level": 3,
+        "name": "exile_tinkers:drawn"
+      }
     ]
   }
 }

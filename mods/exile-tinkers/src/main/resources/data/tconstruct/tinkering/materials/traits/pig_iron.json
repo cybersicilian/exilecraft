@@ -15,6 +15,16 @@
         "level": 1,
         "name": "tconstruct:zombified_piglin_disguise"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:dense"
+      },
+      {
+        "level": 2,
+        "name": "exile_tinkers:drawn"
+      }
     ]
   }
 }

@@ -96,51 +96,37 @@ open; the reference bolt; the usual constructs; healing per fighting minute; hea
 
 | Act | Melee DPS (picks, affix rarity) | x plain | Bow DPS (limb) | Gun DPS | Bolt DPS (level) | Constructs DPS | Healing /min (food+brew+ward) | Health (with Vigor) |
 |---|---|---|---|---|---|---|---|---|
-| 0 | 9.1 (none; no affixes) | 1.00 | 4.8 (wood) | none | 0.0 (0) | 0.0 (none x0) | 4 (4+0+0) | 20 (20) |
-| 1 | 14.9 (none; common) | 1.38 | 5.9 (bellbronze) | 10.0 (flintlock, iron barrel x1.00, plan x1) | 7.2 (3) | 3.1 (humanoid_golem (modulargolems:copper) x1) | 19 (6+12+0) | 20 (20) |
-| 2 | 20.5 (none; uncommon) | 1.69 | 6.7 (silver) | 18.5 (blunderbuss, silver barrel x1.17, plan x0.55) | 8.4 (5) | 4.4 (dog_golem (modulargolems:iron) x1) | 36 (9+12+15) | 21.5 (21.5) |
-| 3 | 22.4 (none; uncommon) | 1.66 | 6.8 (bronze) | 25.4 (six_shooter, bronze barrel x1.33, plan x0.7) | 9.7 (7) | 7.5 (metal_golem (modulargolems:iron) x1) | 41 (9+13+19) | 21.5 (21.5) |
-| 4 | 33.6 (sharpness 2; rare) | 2.14 | 7.7 (steel) | 33.9 (gatling, steel barrel x1.50, plan x0.7) | 10.0 (7) | 7.8 (metal_golem (modulargolems:iron) x1) | 44 (10+13+20) | 23 (23) |
-| 5 | 38.1 (sharpness 3; rare) | 2.18 | 14.5 (knightmetal) | 44.6 (launcher, manyullyn barrel x1.67, plan x1) | 11.5 (9) | 16.1 (metal_golem (twilightforest:knightmetal) x2) | 61 (11+27+23) | 26 (31.2) |
-| 6 | 61.9 (sharpness 3; epic) | 3.29 | 16.3 (knightmetal) | 48.0 (launcher, gravewax barrel x1.73, plan x1) | 11.9 (9) | 20.3 (metal_golem (modulargolems:netherite) x2) | 63 (11+28+24) | 29 (34.8) |
-| 7 | 73.0 (sharpness 3; epic) | 3.02 | 21.9 (starsteel) | 57.3 (launcher, starsteel barrel x2.00, plan x1) | 12.9 (10) | 37.0 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
-| 8 | 98.3 (sharpness 3; epic) | 2.65 | 23.6 (enderite) | 59.4 (launcher, enderite barrel x2.00, plan x1) | 13.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
-| 9 | 141.6 (sharpness 3; epic) | 2.37 | 26.4 (moonhorn) | 61.8 (launcher, moonhorn barrel x2.00, plan x1) | 13.9 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
-| 10 | 149.6 (sharpness 3; epic) | 2.37 | 27.4 (moonhorn) | 64.1 (launcher, moonhorn barrel x2.00, plan x1) | 14.5 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
+| 0 | 9.1 (none; no affixes) | 1.00 | 7.5 (wood) | none | 0.0 (0) | 0.0 (none x0) | 4 (4+0+0) | 20 (20) |
+| 1 | 14.9 (none; common) | 1.38 | 12.4 (bellbronze) | 10.0 (flintlock, iron barrel x1.00, plan x1) | 9.0 (3) | 3.1 (humanoid_golem (modulargolems:copper) x1) | 19 (6+12+0) | 20 (20) |
+| 2 | 20.5 (none; uncommon) | 1.69 | 17.6 (silver) | 18.5 (blunderbuss, silver barrel x1.17, plan x0.55) | 12.2 (5) | 4.4 (dog_golem (modulargolems:iron) x1) | 36 (9+12+15) | 21.5 (21.5) |
+| 3 | 22.4 (none; uncommon) | 1.66 | 21.9 (bronze) | 25.4 (six_shooter, bronze barrel x1.33, plan x0.7) | 16.5 (7) | 7.5 (metal_golem (modulargolems:iron) x1) | 41 (9+13+19) | 21.5 (21.5) |
+| 4 | 33.6 (sharpness 2; rare) | 2.14 | 28.9 (steel) | 33.9 (gatling, steel barrel x1.50, plan x0.7) | 22.0 (7) | 7.8 (metal_golem (modulargolems:iron) x1) | 44 (10+13+20) | 23 (23) |
+| 5 | 38.1 (sharpness 3; rare) | 2.18 | 41.8 (knightmetal) | 44.6 (launcher, manyullyn barrel x1.67, plan x1) | 29.9 (9) | 16.1 (metal_golem (twilightforest:knightmetal) x2) | 61 (11+27+23) | 26 (31.2) |
+| 6 | 61.9 (sharpness 3; epic) | 3.29 | 50.0 (gravitite) | 48.0 (launcher, gravewax barrel x1.73, plan x1) | 39.3 (9) | 20.3 (metal_golem (modulargolems:netherite) x2) | 63 (11+28+24) | 29 (34.8) |
+| 7 | 73.0 (sharpness 3; epic) | 3.02 | 69.9 (starsteel) | 57.3 (launcher, starsteel barrel x2.00, plan x1) | 54.4 (10) | 37.0 (metal_golem (modulargolems:sculk) x2) | 69 (11+28+30) | 29 (34.8) |
+| 8 | 98.3 (sharpness 3; epic) | 2.65 | 81.9 (enderite) | 59.4 (launcher, enderite barrel x2.00, plan x1) | 56.4 (10) | 102.2 (metal_golem (legendary_monsters:obliterator) x2) | 72 (12+29+31) | 33.5 (40.2) |
+| 9 | 141.6 (sharpness 3; epic) | 2.37 | 98.9 (moonhorn) | 61.8 (launcher, moonhorn barrel x2.00, plan x1) | 58.6 (10) | 159.4 (metal_golem (legendary_monsters:obliterator) x3) | 74 (12+30+32) | 33.5 (40.2) |
+| 10 | 149.6 (sharpness 3; epic) | 2.37 | 102.7 (moonhorn) | 64.1 (launcher, moonhorn barrel x2.00, plan x1) | 60.8 (10) | 165.4 (metal_golem (legendary_monsters:obliterator) x3) | 77 (12+31+33) | 33.5 (40.2) |
 
 Gap melee is the sword with its picks alone, gap bow the longbow alone: each class against the road (#2482).
 
 | Act | DPS all-in / target | Gap all-in | Gap plain | Gap melee | Gap bow | Health gap all-in | Health gap plain |
 |---|---|---|---|---|---|---|---|
-| 0 | 9.1 / 9.1 | 1.00 | 1.00 | 1.00 | 0.53 | 1.00 | 1.00 |
-| 1 | 18.0 / 12.3 | 1.46 | 0.87 | 1.21 | 0.48 | 1.33 | 1.33 |
-| 2 | 24.9 / 16.7 | 1.49 | 0.73 | 1.23 | 0.40 | 1.19 | 1.11 |
-| 3 | 32.9 / 22.5 | 1.46 | 0.60 | 1.00 | 0.30 | 1.19 | 1.11 |
-| 4 | 41.7 / 30.4 | 1.37 | 0.52 | 1.11 | 0.25 | 1.15 | 1.00 |
-| 5 | 60.8 / 41.0 | 1.48 | 0.43 | 0.93 | 0.35 | 1.59 | 1.22 |
-| 6 | 82.1 / 55.3 | 1.48 | 0.34 | 1.12 | 0.29 | 1.66 | 1.15 |
-| 7 | 110.0 / 74.7 | 1.47 | 0.32 | 0.98 | 0.29 | 1.42 | 0.98 |
-| 8 | 200.5 / 100.8 | 1.99 | 0.37 | 0.97 | 0.23 | 1.37 | 0.82 |
-| 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.19 | 1.14 | 0.68 |
-| 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.15 | 0.95 | 0.57 |
+| 0 | 9.1 / 9.1 | 1.00 | 1.00 | 1.00 | 0.82 | 1.00 | 1.00 |
+| 1 | 18.0 / 12.3 | 1.46 | 0.87 | 1.21 | 1.00 | 1.33 | 1.33 |
+| 2 | 24.9 / 16.7 | 1.49 | 0.73 | 1.23 | 1.06 | 1.19 | 1.11 |
+| 3 | 32.9 / 22.5 | 1.46 | 0.60 | 1.00 | 0.98 | 1.19 | 1.11 |
+| 4 | 41.7 / 30.4 | 1.37 | 0.52 | 1.11 | 0.95 | 1.15 | 1.00 |
+| 5 | 60.8 / 41.0 | 1.48 | 0.43 | 0.93 | 1.02 | 1.59 | 1.22 |
+| 6 | 82.1 / 55.3 | 1.48 | 0.34 | 1.12 | 0.90 | 1.66 | 1.15 |
+| 7 | 110.0 / 74.7 | 1.47 | 0.32 | 0.98 | 0.94 | 1.42 | 0.98 |
+| 8 | 200.5 / 100.8 | 1.99 | 0.37 | 0.97 | 0.81 | 1.37 | 0.82 |
+| 9 | 301.0 / 136.1 | 2.21 | 0.44 | 1.04 | 0.73 | 1.14 | 0.68 |
+| 10 | 315.0 / 183.8 | 1.71 | 0.34 | 0.81 | 0.56 | 0.95 | 0.57 |
 
-Gates (Ian's Q3, 2026-12-16), Acts 0-7: the bow alone at least 0.8 of the road, the reference spell at least 0.7 (from the act it opens), the fully stacked kit at most 1.5. Arrow heads are counted and add no damage: every Tinkers arrow head's stats are empty, its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516).
+Gates (Ian's Q3, 2026-12-16), Acts 0-7: the bow alone at least 0.8 of the road, the reference spell at least 0.7 (from the act it opens), the fully stacked kit at most 1.5. Arrow heads are counted and add no damage: every Tinkers arrow head's stats are empty, its material gives a trait (Jagged, Keen, Valiant...), not a number (#3516). The bow's limbs carry Drawn at their act + 1 (tools/materials/limb_draw.py) and the spell has the act's focus in the off hand (exile_core SpellFoci), Ian's picks for #3565 (2026-12-17).
 
-- Act 0: bow alone 0.53 (wants >= 0.8)
-- Act 1: bow alone 0.48 (wants >= 0.8)
-- Act 1: spell alone 0.58 (wants >= 0.7)
-- Act 2: bow alone 0.40 (wants >= 0.8)
-- Act 2: spell alone 0.50 (wants >= 0.7)
-- Act 3: bow alone 0.30 (wants >= 0.8)
-- Act 3: spell alone 0.43 (wants >= 0.7)
-- Act 4: bow alone 0.25 (wants >= 0.8)
-- Act 4: spell alone 0.33 (wants >= 0.7)
-- Act 5: bow alone 0.35 (wants >= 0.8)
-- Act 5: spell alone 0.28 (wants >= 0.7)
-- Act 6: bow alone 0.29 (wants >= 0.8)
-- Act 6: spell alone 0.22 (wants >= 0.7)
-- Act 7: bow alone 0.29 (wants >= 0.8)
-- Act 7: spell alone 0.17 (wants >= 0.7)
+- every gate holds
 
 Later gear: prefab plans opening by act 0: 9, 1: 27, 2: 38, 3: 37, 4: 17, 5: 31, 6: 11, 7: 10, 8: 37, 9: 4, 10: 4; starsteel (Tinkers, Act 7); platinum not a Tinkers material yet; tungsten not a Tinkers material yet.
 

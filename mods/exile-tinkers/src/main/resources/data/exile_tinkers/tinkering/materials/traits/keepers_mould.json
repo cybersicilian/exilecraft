@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:burrowing"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:burrowing"
+      },
+      {
+        "level": 5,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

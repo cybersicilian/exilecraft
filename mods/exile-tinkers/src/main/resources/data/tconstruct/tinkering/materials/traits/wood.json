@@ -1,0 +1,26 @@
+{
+  "default": [
+    {
+      "level": 1,
+      "name": "tconstruct:cultivated"
+    }
+  ],
+  "perStat": {
+    "tconstruct:ammo": [
+      {
+        "level": 1,
+        "name": "tconstruct:economical"
+      }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:cultivated"
+      },
+      {
+        "level": 1,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
+}

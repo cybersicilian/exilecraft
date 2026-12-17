@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:thornshot"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:thornshot"
+      },
+      {
+        "level": 3,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

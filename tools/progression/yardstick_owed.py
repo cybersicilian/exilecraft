@@ -137,6 +137,32 @@ def picks(by_act, act):
     return by_act[str(max(keys))] if keys else None
 
 
+def drawn(material):
+    """Projectile damage the Drawn trait puts on a longbow of two limbs of this material (#3565): its limb level, from
+    our traits file, times the modifier's each_level, twice. 0 where the material has no Drawn."""
+    mod = os.path.join(TINKERS, "exile_tinkers/tinkering/modifiers/drawn.json")
+    if not os.path.exists(mod):
+        return 0.0
+    each = json.load(open(mod, encoding="utf-8"))["modules"][0]["each_level"]
+    for path in glob.glob(os.path.join(TINKERS, f"*/tinkering/materials/traits/{material}.json")):
+        limb = json.load(open(path, encoding="utf-8")).get("perStat", {}).get("tconstruct:limb", [])
+        level = sum(t["level"] for t in limb if t.get("name") == "exile_tinkers:drawn")
+        if level:
+            return 2 * level * each
+    return 0.0
+
+
+FOCI = os.path.join(ROOT, "mods/exile-core/src/main/java/com/cybersicilian/exile_core/compat/irons/focus/SpellFoci.java")
+
+
+def focus(act):
+    """The spell power the act's newest spell focus adds in the off hand (#3565), read from SpellFoci's tiers."""
+    if not os.path.exists(FOCI):
+        return 0.0
+    tiers = [(int(a), float(p)) for a, p in re.findall(r'new Tier\("\w+", (\d+), ([0-9.]+)\)', open(FOCI, encoding="utf-8").read())]
+    return max([p for a, p in tiers if a <= act] or [0.0])
+
+
 def melee(act, row, stats, open_ids, sword, cfg, apoth, tinkers_jar, bonus, level):
     o = cfg["owed"]
     mods = picks(o["melee_modifiers"], act) or {}
@@ -179,7 +205,7 @@ def ranged(act, stats, open_ids, cfg, apoth, tinkers_jar, bonus, level):
         if not limb:
             continue
         vel, draw = 1 + limb.get("velocity", 0.0), max(0.1, 1 + limb.get("draw_speed", 0.0)) * draw_mult
-        hit = (2.0 + proj) * 3.0 * vel * dmg_mult
+        hit = (2.0 + proj + drawn(mid)) * 3.0 * vel * dmg_mult
         seconds = math.ceil(20 / draw) / 20 + 0.25
         if not bow or hit / seconds > bow["dps"]:
             bow = {"limb": mid, "hit": round(hit, 2), "seconds": round(seconds, 2), "dps": round(hit / seconds, 2)}
@@ -213,9 +239,10 @@ def magic(act, cfg, bonus, level):
     if not spell:
         return {"spell_level": 0, "hit": 0.0, "dps": 0.0, "casts_per_bar": 0}
     power = m["base_power"] + m["power_per_level"] * (spell - 1)
-    hit = power * m["damage_per_power"] * (1 + bonus("channeling", "channeling.spell_damage", level))
+    held = focus(act)   # Iron's spell power is 1 plus the focus's share, and multiplies the spell's damage
+    hit = power * m["damage_per_power"] * (1 + held) * (1 + bonus("channeling", "channeling.spell_damage", level))
     cost = m["mana_cost"][0] + m["mana_cost"][1] * (spell - 1)
-    return {"spell": m["reference_spell"], "spell_level": spell, "hit": round(hit, 2),
+    return {"spell": m["reference_spell"], "spell_level": spell, "focus": held, "hit": round(hit, 2),
             "dps": round(hit / m["cooldown_seconds"], 2), "casts_per_bar": int(m["mana_bar"] // cost)}
 
 

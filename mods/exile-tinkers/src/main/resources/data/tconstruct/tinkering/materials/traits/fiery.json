@@ -11,6 +11,16 @@
         "level": 1,
         "name": "tconstruct:tempered_protection"
       }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:fiery"
+      },
+      {
+        "level": 6,
+        "name": "exile_tinkers:drawn"
+      }
     ]
   }
 }

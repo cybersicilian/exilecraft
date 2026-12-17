@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:thunderstrike"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:thunderstrike"
+      },
+      {
+        "level": 11,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

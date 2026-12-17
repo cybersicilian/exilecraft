@@ -1,0 +1,20 @@
+{
+  "default": [
+    {
+      "level": 1,
+      "name": "tconstruct:heavy"
+    }
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "tconstruct:heavy"
+      },
+      {
+        "level": 3,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
+}

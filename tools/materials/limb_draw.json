@@ -1,0 +1,20 @@
+{
+  "_note": "The Drawn trait (#3565, Ian's pick 2026-12-17: better bow limbs add arrow damage). Every Tinkers limb material carries exile_tinkers:drawn at its act + 1, so a longbow's two limbs add 2 x (act + 1) x each_level projectile damage. Acts come from the role table (docs/progression/material-roles.md, read as the yardstick reads it); extra_acts names the limb materials it lacks, from the bosses' and materials' ledger rows. Materials with no act are not in play and get nothing. Written by tools/materials/limb_draw.py.",
+  "modifier": "exile_tinkers:drawn",
+  "each_level": 0.55,
+  "extra_acts": {
+    "royal_stinger": 2,
+    "keepers_mould": 4,
+    "blazing_bone": 4,
+    "necrotic_bone": 4,
+    "manasteel": 4,
+    "gale_brass": 5,
+    "dragonbone": 5,
+    "cinderslime": 5,
+    "elementium": 6,
+    "terrasteel": 6,
+    "harriers_talon": 9,
+    "kaplans_horn": 10,
+    "tyrants_coil": 10
+  }
+}

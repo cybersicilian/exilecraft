@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:cling"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:cling"
+      },
+      {
+        "level": 6,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

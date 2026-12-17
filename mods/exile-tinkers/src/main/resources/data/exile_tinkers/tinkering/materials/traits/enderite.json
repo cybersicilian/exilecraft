@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:displace"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:displace"
+      },
+      {
+        "level": 9,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }

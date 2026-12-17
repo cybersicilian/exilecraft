@@ -4,5 +4,17 @@
       "level": 1,
       "name": "exile_tinkers:uplift"
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "exile_tinkers:uplift"
+      },
+      {
+        "level": 7,
+        "name": "exile_tinkers:drawn"
+      }
+    ]
+  }
 }
