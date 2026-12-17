@@ -28,7 +28,11 @@
     "SkyBandMixin",
     "RandomStateAccessor",
     "ServerLevelLightningInvoker",
-    "TrapPistonHeadMixin"
+    "TrapPistonHeadMixin",
+    "SkyCullChunkMixin",
+    "SkyCullSliceMixin",
+    "SkyCullAquiferMixin",
+    "SkyCullGeneratorMixin"
   ],
   "client": [
     "FallMistMixin",

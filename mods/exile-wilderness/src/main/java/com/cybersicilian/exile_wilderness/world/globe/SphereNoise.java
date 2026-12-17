@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_wilderness.world.globe;
 
+import com.cybersicilian.exile_wilderness.world.noise.Bounded;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import java.util.Objects;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -18,7 +20,7 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
  * ({@link FlatMemo}): the aquifer's surface probe and the climate sampler read one column at many heights. A value
  * class, not a record, so it can carry its memo id; equality is still its seven fields.
  */
-public final class SphereNoise implements DensityFunction {
+public final class SphereNoise implements Bounded {
     public static final MapCodec<SphereNoise> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             NoiseHolder.CODEC.fieldOf("noise").forGetter(SphereNoise::noise),
             Codec.DOUBLE.fieldOf("xz_scale").forGetter(SphereNoise::xzScale),
@@ -135,6 +137,17 @@ public final class SphereNoise implements DensityFunction {
     @Override
     public double maxValue() {
         return noise.maxValue();
+    }
+
+    /** None to ask: {@link #flat()} has already looked at the warp. */
+    @Override
+    public List<DensityFunction> reads() {
+        return List.of();
+    }
+
+    @Override
+    public boolean heightFree() {
+        return flat();
     }
 
     @Override

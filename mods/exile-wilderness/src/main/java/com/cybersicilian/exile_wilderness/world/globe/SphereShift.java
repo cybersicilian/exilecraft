@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_wilderness.world.globe;
 
+import com.cybersicilian.exile_wilderness.world.noise.Bounded;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import java.util.Objects;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -16,7 +18,7 @@ import net.minecraft.world.level.levelgen.DensityFunction;
  * field's warp reads it, and outside a chunk's caches each field read it again. A value class, not a record, so it
  * can carry its memo id; equality is still its four fields.
  */
-public final class SphereShift implements DensityFunction {
+public final class SphereShift implements Bounded {
     public static final MapCodec<SphereShift> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             NoiseHolder.CODEC.fieldOf("argument").forGetter(SphereShift::offset),
             Codec.intRange(0, 2).fieldOf("turn").forGetter(SphereShift::turn),
@@ -105,6 +107,17 @@ public final class SphereShift implements DensityFunction {
     @Override
     public double maxValue() {
         return offset.maxValue() * 4.0;
+    }
+
+    /** None to ask: {@link #flat()} has already looked at the warp. */
+    @Override
+    public List<DensityFunction> reads() {
+        return List.of();
+    }
+
+    @Override
+    public boolean heightFree() {
+        return flat();
     }
 
     @Override

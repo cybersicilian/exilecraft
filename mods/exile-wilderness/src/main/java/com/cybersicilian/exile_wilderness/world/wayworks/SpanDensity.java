@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_wilderness.world.wayworks;
 
 import com.cybersicilian.exile_wilderness.mixin.RandomStateAccessor;
+import com.cybersicilian.exile_wilderness.world.noise.Bounded;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.Level;
@@ -13,7 +15,7 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 
 /** Apply the same shape to terrain surveys, base columns and noise fill before structure adaptation. */
-public record SpanDensity(DensityFunction argument, WorldSpans spans) implements DensityFunction {
+public record SpanDensity(DensityFunction argument, WorldSpans spans) implements Bounded {
     static final MapCodec<SpanDensity> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(SpanDensity::argument),
             Codec.LONG.fieldOf("seed").forGetter(d -> d.spans.seed),
@@ -60,5 +62,10 @@ public record SpanDensity(DensityFunction argument, WorldSpans spans) implements
     }
     @Override public double minValue() { return Math.min(-.16,argument.minValue()); }
     @Override public double maxValue() { return Math.max(.16,argument.maxValue()); }
+    /** A span only ever opens or fills: the terrain's own value, or {@link WorldSpans#apply}'s. */
+    @Override public List<DensityFunction> reads() { return List.of(argument); }
+    @Override public boolean heightFree() { return false; }
+    @Override public double lower(double read, int y0, int y1) { return Math.min(-.16,read); }
+    @Override public double upper(double read, int y0, int y1) { return Math.max(spans.layer == WorldSpans.END ? .16 : -.16,read); }
     @Override public KeyDispatchDataCodec<? extends DensityFunction> codec() { return CODEC; }
 }

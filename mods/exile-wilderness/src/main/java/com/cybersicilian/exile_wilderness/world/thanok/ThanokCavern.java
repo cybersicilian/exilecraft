@@ -2,11 +2,14 @@ package com.cybersicilian.exile_wilderness.world.thanok;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.mixin.RandomStateAccessor;
+import com.cybersicilian.exile_wilderness.world.noise.Bounded;
 import com.cybersicilian.exile_wilderness.world.noise.Hollow;
 import com.cybersicilian.exile_wilderness.world.noise.HollowShape.Shape;
+import com.cybersicilian.exile_wilderness.world.noise.HollowShape;
 import com.cybersicilian.exile_wilderness.world.wonder.SiteSearch.Site;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.KeyDispatchDataCodec;
@@ -68,7 +71,7 @@ public final class ThanokCavern {
     }
 
     /** The terrain with the mines cut into it. */
-    public record Carved(DensityFunction argument, Shape shape) implements DensityFunction {
+    public record Carved(DensityFunction argument, Shape shape) implements Bounded {
         static final MapCodec<Carved> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
                 DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(Carved::argument),
                 Hollow.SHAPE.forGetter(Carved::shape)
@@ -102,6 +105,28 @@ public final class ThanokCavern {
         @Override
         public double maxValue() {
             return Math.max(argument.maxValue(), 1.0);
+        }
+
+        @Override
+        public List<DensityFunction> reads() {
+            return List.of(argument);
+        }
+
+        @Override
+        public boolean heightFree() {
+            return false;
+        }
+
+        @Override
+        public double lower(double read, int y0, int y1) {
+            return Double.NEGATIVE_INFINITY;
+        }
+
+        /** It sets rock only as its floor and its plinth ({@link ThanokPlan#apply}); over them it only cuts. */
+        @Override
+        public double upper(double read, int y0, int y1) {
+            int rock = Math.max(ThanokPlan.FLOOR, shape.plinth().map(HollowShape.Plinth::top).orElse(Integer.MIN_VALUE));
+            return y0 > rock ? read : Math.max(read, 1.0);
         }
 
         @Override

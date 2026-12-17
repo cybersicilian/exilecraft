@@ -1,13 +1,15 @@
 package com.cybersicilian.exile_wilderness.world.wayworks;
 
+import com.cybersicilian.exile_wilderness.world.noise.Bounded;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
 
 /** A two-dimensional terrain offset. Visitors still reach all the pack fields below it. */
-record WayworksOffset(DensityFunction argument, WayworksTerrain terrain, SitePads pads) implements DensityFunction {
+record WayworksOffset(DensityFunction argument, WayworksTerrain terrain, SitePads pads) implements Bounded {
     static final MapCodec<WayworksOffset> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(WayworksOffset::argument),
             Codec.LONG.fieldOf("seed").forGetter(o -> o.terrain.seed()),
@@ -42,6 +44,16 @@ record WayworksOffset(DensityFunction argument, WayworksTerrain terrain, SitePad
     @Override
     public double maxValue() {
         return argument.maxValue() + (terrain.living() ? 136.0 : 12.0) / 128;
+    }
+
+    @Override
+    public List<DensityFunction> reads() {
+        return List.of(argument);
+    }
+
+    @Override
+    public boolean heightFree() {
+        return true;
     }
 
     @Override

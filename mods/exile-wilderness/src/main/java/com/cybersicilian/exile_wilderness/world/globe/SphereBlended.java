@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_wilderness.world.globe;
 
+import com.cybersicilian.exile_wilderness.world.noise.Bounded;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
@@ -18,7 +21,7 @@ import net.minecraft.world.level.levelgen.synth.PerlinNoise;
  *
  * @param noise the seeded BlendedNoise of the wired router
  */
-public record SphereBlended(BlendedNoise noise, double radius) implements DensityFunction.SimpleFunction {
+public record SphereBlended(BlendedNoise noise, double radius) implements DensityFunction.SimpleFunction, Bounded {
     public static final MapCodec<SphereBlended> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             BlendedNoise.CODEC.codec().codec().fieldOf("noise").forGetter(SphereBlended::noise),
             Codec.DOUBLE.fieldOf("sphere_radius").forGetter(SphereBlended::radius)
@@ -65,6 +68,34 @@ public record SphereBlended(BlendedNoise noise, double radius) implements Densit
     @Override
     public double maxValue() {
         return noise.maxValue();
+    }
+
+    /** A constant stands in for the noise, whose own limits are no use here ({@link #MOST}). */
+    @Override
+    public List<DensityFunction> reads() {
+        return List.of(DensityFunctions.zero());
+    }
+
+    @Override
+    public boolean heightFree() {
+        return false;
+    }
+
+    /**
+     * An octave of gradient noise never passes 1.0363 (every corner's best gradient at once, in the middle of a cell).
+     * Sixteen of them, each half the last, over 512 and then 128, come to just under that. Vanilla's own limits
+     * allow for its smear and are some eighty times wider.
+     */
+    private static final double MOST = 1.04;
+
+    @Override
+    public double lower(double read, int y0, int y1) {
+        return -MOST;
+    }
+
+    @Override
+    public double upper(double read, int y0, int y1) {
+        return MOST;
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.sea;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.noise.Bounded;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -22,7 +23,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * sets it so the ball holds {@code boundary_sea.sea_share} of sea on every seed (the same as raising Tectonic's
  * {@code ocean_offset}, so the coastlines stay the noise's own).
  */
-public record SeaContinents(DensityFunction argument, BoundarySea sea, double lift) implements DensityFunction {
+public record SeaContinents(DensityFunction argument, BoundarySea sea, double lift) implements Bounded {
     public static final MapCodec<SeaContinents> DATA = RecordCodecBuilder.mapCodec(i -> i.group(
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(SeaContinents::argument),
             Codec.INT.fieldOf("radius").forGetter(s -> s.sea.radius()),
@@ -81,6 +82,16 @@ public record SeaContinents(DensityFunction argument, BoundarySea sea, double li
     public double maxValue() {
         return Math.max(Math.max(argument.maxValue() + lift, sea.continentalness()),
                 sea.home().on() ? sea.home().continentalness() : Double.NEGATIVE_INFINITY);
+    }
+
+    @Override
+    public List<DensityFunction> reads() {
+        return List.of(argument);
+    }
+
+    @Override
+    public boolean heightFree() {
+        return true;
     }
 
     @Override

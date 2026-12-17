@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_wilderness.world.sky;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.noise.Bounded;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -14,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * A terrain offset with its high ground lifted by a {@link Lift} (docs/welkin.md, "Mountains of a certain size"). Only
  * the offset moves, not the jaggedness, so the crags keep their size. Registered as {@code exile_wilderness:uplift}.
  */
-public record Uplift(DensityFunction argument, Lift shape) implements DensityFunction {
+public record Uplift(DensityFunction argument, Lift shape) implements Bounded {
     /** The lift's numbers in data: {@code from}, {@code span}, {@code rise} and an optional {@code power}. */
     public static final Codec<Lift> LIFT_CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.DOUBLE.fieldOf("from").forGetter(Lift::from),
@@ -67,6 +69,16 @@ public record Uplift(DensityFunction argument, Lift shape) implements DensityFun
     public double maxValue() {
         double max = argument.maxValue();
         return Math.max(max, shape.liftOffset(max));
+    }
+
+    @Override
+    public List<DensityFunction> reads() {
+        return List.of(argument);
+    }
+
+    @Override
+    public boolean heightFree() {
+        return true;
     }
 
     @Override

@@ -229,6 +229,22 @@ the chunk's flat cache, which snaps to quart corners. Features ran one chunk at 
 about 7%, Blueprint's and Lithostitched's biome-source layers about 7%).
 Measure it with #2691.
 
+**17 Dec 2026, Sky culling (Ian: "can we implement the Wayworks culling?"; checked outside the game, not booted).** The
+Wayworks Overworld's noise fill stops at a height over which a chunk can only be air. `DensityBounds` proves that height
+by interval arithmetic over the chunk's own density functions (column fields read exactly, a 3D noise at the most it can
+be, an unknown function without limit); `SkyCull` turns it into the cells to fill, a skyline over which the aquifer
+answers air at once, and a lower start for the preliminary surface scan. Structures count up to 32 blocks over their
+highest piece. No cut where old chunks blend in. `-Dexile.skyCull=false` turns it off. A density function of ours must say its limits
+(`Bounded`), or the cull finds no cut above it.
+
+A bench ran the game's generator, with the four mixins applied by Mixin itself, on the pack's Tectonic and Terralith data
+and our own wiring (globe, Boundary Seas, relief without graded sites, spans, uplift). Cut and whole chunks matched in
+every block, heightmap, fluid update and preliminary surface: 520 of 520 chunks (two seeds, Thanok's cavern, a third with a
+structure near). 32 to 40% of the height was skipped. Timed side by side over 100 chunks on a loaded Mac, the fill took
+14% less time in total (median pair 22% less, quartiles 3 to 32%); separate runs at different loads disagreed, so treat
+it as rough. Cutting `getBaseHeight`'s single column too gave no gain, so it is left whole. Other mods' hooks on
+the same code were read, not run. Measure it in play with #3573.
+
 **7 Dec 2026, chunk steps in parallel (#1317, road 1 done in our own code; compiled: no).** Vanilla 1.21.1 sends every
 generation step through `ChunkMap`'s one "worldgen" queue. Noise and biomes hand back futures that run on the worker
 pool, but structure starts, surface, carvers and features did their work in place, one chunk at a time, on whichever
