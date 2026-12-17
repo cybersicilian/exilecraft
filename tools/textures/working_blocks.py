@@ -32,6 +32,7 @@ import works_defence  # noqa: E402
 import works_faces  # noqa: E402
 import works_foundry  # noqa: E402
 import works_hand  # noqa: E402
+import works_lab  # noqa: E402
 import works_pit  # noqa: E402
 import works_room  # noqa: E402
 import works_models  # noqa: E402
@@ -53,7 +54,7 @@ ITEM_FACE = {"electric_heater": {"coil": "coil_cold"}}
 def works() -> dict[str, Works]:
     return {**works_models.models(), **works_models_arms.models(), **works_foundry.models(), **works_defence.models(),
             **works_pottery.models(), **works_hand.models(), **works_room.models(),
-            **works_pit.models()}
+            **works_pit.models(), **works_lab.models()}
 
 
 def assets(namespace: str) -> Path:
@@ -100,10 +101,14 @@ def item(block: str, w: Works) -> dict[str, object]:
     return m
 
 
+def given(w: Works, m: dict[str, object]) -> dict[str, object]:
+    """The model with the textures it is given."""
+    return {**m, "textures": {k: w.given.get(v.rsplit("/", 1)[-1], v) for k, v in m["textures"].items()}}
+
+
 def dressed(w: Works, m: dict[str, object]) -> dict[str, object]:
     """The model with its render type, and the textures it is given."""
-    textures = {k: w.given.get(v.rsplit("/", 1)[-1], v) for k, v in m["textures"].items()}
-    return {**({"render_type": w.layer} if w.layer else {}), **m, "textures": textures}
+    return {**({"render_type": w.layer} if w.layer else {}), **given(w, m)}
 
 
 def written(data: dict[str, object]) -> str:
@@ -137,7 +142,7 @@ def files() -> dict[Path, bytes]:
             put(base / f"models/block/{block}_{name}.json", model(still + extra, TEXTURE, w.particle))
             wanted |= used(extra)
         for name, boxes in w.parts.items():
-            put(base / f"models/block/works/{block}_{name}.json", model(boxes, TEXTURE, w.particle))
+            put(base / f"models/block/works/{block}_{name}.json", given(w, model(boxes, TEXTURE, w.particle)))
         if w.cold:  # its cold state: the still boxes and every part the cold state shows, gone cold
             put(base / f"models/block/{block}_cold.json", model(cooled(still, w.cold), TEXTURE, w.particle))
             wanted |= set(w.cold.values())

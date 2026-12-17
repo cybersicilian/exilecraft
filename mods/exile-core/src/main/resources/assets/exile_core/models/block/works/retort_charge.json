@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/retort_glass", "brine": "exile_core:block/works/brine"},
+  "elements": [
+    {"from": [5.5, 4, 5.5], "to": [10.5, 7, 10.5], "faces": {"north": {"uv": [5.5, 9, 10.5, 12], "texture": "#brine"}, "south": {"uv": [5.5, 9, 10.5, 12], "texture": "#brine"}, "west": {"uv": [5.5, 9, 10.5, 12], "texture": "#brine"}, "east": {"uv": [5.5, 9, 10.5, 12], "texture": "#brine"}, "up": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#brine"}, "down": {"uv": [5.5, 5.5, 10.5, 10.5], "texture": "#brine"}}}
+  ]
+}

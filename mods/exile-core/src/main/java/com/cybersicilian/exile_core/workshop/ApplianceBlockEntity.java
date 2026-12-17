@@ -1,15 +1,17 @@
 package com.cybersicilian.exile_core.workshop;
 
-import com.cybersicilian.exile_core.anim.WorkBeat;
+import com.cybersicilian.exile.rules.units.Electrolysis;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
-import com.cybersicilian.exile_core.process.hub.Courier;
 import com.cybersicilian.exile_core.keep.KeepsState;
-import com.cybersicilian.exile_core.work.WorkCrates;
+import com.cybersicilian.exile_core.part.Moves;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.process.hub.Courier;
 import com.cybersicilian.exile_core.work.Swing;
+import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
-import com.cybersicilian.exile.rules.units.Electrolysis;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +53,10 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  */
 @KeepsState.Exempt("A worksite: its batch belongs to the table and room that planned it (Batch.table), and finished "
         + "products spill when it is broken.")
-public final class ApplianceBlockEntity extends BlockEntity implements Tell {
+public final class ApplianceBlockEntity extends BlockEntity implements Tell, Moves {
+    /** What moves as it works (#3558): its fire or current, how far the batch is along, and each stroke. */
+    public static final int FIRE = 0, LEVEL = 1, STROKE = 2;
+    private final PartState parts = new PartState(3);
     private static final Map<String, TagKey<Item>> TOOLS = new ConcurrentHashMap<>();
 
     /** Why a batch stops at an electric appliance with no current: {@code exile_core.hub.why.power}. */
@@ -70,6 +75,19 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
     static TagKey<Item> tools(String domain) {
         return TOOLS.computeIfAbsent(domain, d -> TagKey.create(Registries.ITEM,
                 ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "workshop/" + d + "/tools")));
+    }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    /** Sets the parts to what it is doing: burning while it works, as far along as the batch, drained while products wait. */
+    private void showWork() {
+        boolean working = batch != null && !batch.carrying() && (!electric() || powered());
+        parts.set(this, FIRE, working ? 1 : 0);
+        parts.set(this, LEVEL, batch != null ? (float) batch.progress() : done.isEmpty() ? 0 : 1);
     }
 
     public boolean busy() { return batch != null || !done.isEmpty(); }
@@ -145,6 +163,7 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
         sl.playSound(null, worldPosition, look().strokeSound(), SoundSource.BLOCKS, 0.6f, 0.9f + sl.random.nextFloat() * 0.2f);
         sl.sendParticles(look().working(), worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5,
                 3, 0.2, 0.05, 0.2, 0.01);
+        parts.pulse(this, STROKE);
         who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, batch.progress(), working));
         changed();
         return true;
@@ -187,7 +206,10 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
             sl.sendParticles(be.look().working(), pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.01);
         }
         if (!be.batch.tick()) {
-            if (be.batch.ticksLeft() % 20 == 0) be.setChanged();
+            if (be.batch.ticksLeft() % 20 == 0) {
+                be.showWork();
+                be.setChanged();
+            }
             return;
         }
         Batch b = be.batch;
@@ -255,6 +277,7 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
 
     private void changed() {
         setChanged();
+        showWork();
         if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
@@ -282,10 +305,16 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell {
             ItemStack s = ItemStack.parseOptional(provider, (CompoundTag) t);
             if (!s.isEmpty()) done.add(s);
         }
+        if (tag.contains("parts")) parts.read(tag);   // a client's copy
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) { return saveWithoutMetadata(provider); }
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+        CompoundTag tag = saveWithoutMetadata(provider);
+        showWork();
+        parts.write(tag);
+        return tag;
+    }
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }

@@ -438,8 +438,12 @@ def png(im: Image.Image) -> bytes:
 def outputs() -> dict[Path, bytes]:
     out: dict[Path, bytes] = {ASSETS / f"textures/block/{n}.png": png(fn().render(RAMPS)) for n, fn in DESIGNS.items()}
     for name, model in models().items():
+        if name != "chemists_bench":
+            continue  # the appliances have moving parts: working_blocks.py writes them (works_lab.py)
         out[ASSETS / f"models/block/{name}.json"] = (json.dumps(model, indent=2) + "\n").encode()
     for name, facing in BLOCKS.items():
+        if facing:
+            continue
         out[ASSETS / f"blockstates/{name}.json"] = (json.dumps(blockstate(name, facing), indent=2) + "\n").encode()
         out[ASSETS / f"models/item/{name}.json"] = (json.dumps({"parent": f"exile_core:block/{name}"}, indent=2) + "\n").encode()
     return out

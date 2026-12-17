@@ -369,7 +369,7 @@ station that holds its piece as a worktop item extends `work/HandStationBlock`. 
 `tools/textures/works_hand.py`.
 
 The workshops' furniture (Ian, 2026-12-16: "lets continue to make sure that everything is appropriately and properly
-modeled") stands in its own art too, from `tools/textures/works_room.py`; the open fires and refuse pits are in `works_pit.py`. Each bench of the ladder is its age's: a joiner's
+modeled") stands in its own art too, from `tools/textures/works_room.py`; the open fires and refuse pits are in `works_pit.py`, the lab's appliances in `works_lab.py`. Each bench of the ladder is its age's: a joiner's
 planks with a wooden vise and a mallet, an engineer's steel plate on copper with a gauge, the master's brass-inlaid slab on
 cast iron, the study's silver-inlaid night wood with a candle, the tailor's cloth top with spools and a measure. The slate
 hangs on a board on the right flank, and the grid and shelf keep their places.
@@ -385,6 +385,13 @@ hangs on a board on the right flank, and the grid and shelf keep their places.
 | Pit kiln, charcoal pit | | Straw, kindling and logs as they are laid; charred over glowing embers; ash |
 | Landfill, lined landfill | The heap rises as the pit fills | The refuse, under bars you stand on |
 | Nullium bin | The slab that unmakes turns in it | |
+| Leaching tub | The lye drains as the charge leaches; the paddle goes round with a stroke | The charge in the lye, the products on the bottom |
+| Roasting hearth | Embers glow round the dish; the rake draws over the charge | The charge, then the products, in the dish |
+| Retort | The brazier glows, the charge boils down, the distillate gathers in the receiver; the cap lifts with a stroke | The charge in the bulb |
+| Cupel hearth | Embers glow, the molten lead shrinks in the cupel; the poker stirs with a stroke | The products on the cupel |
+| Electrolysis cell | The rods sink into the bath and their collars glow while current runs | The products on its lid |
+| Larder | The cuts swing when one is hung or taken down | The cuts on their hooks |
+| Alarm bell | The bell rocks on its arm as it tolls, its clapper a beat behind | |
 
 The other processes' blocks: [#3558](https://github.com/cybersicilian/exilecraft/issues/3558).
 

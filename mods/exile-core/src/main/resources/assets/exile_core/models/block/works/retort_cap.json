@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/retort_glass", "retort_copper": "exile_core:block/retort_copper"},
+  "elements": [
+    {"from": [6, 10, 6], "to": [10, 12, 10], "faces": {"north": {"uv": [0, 0, 4, 2], "texture": "#retort_copper"}, "south": {"uv": [0, 0, 4, 2], "texture": "#retort_copper"}, "west": {"uv": [0, 0, 4, 2], "texture": "#retort_copper"}, "east": {"uv": [0, 0, 4, 2], "texture": "#retort_copper"}, "up": {"uv": [0, 2, 4, 6], "texture": "#retort_copper"}}}
+  ]
+}

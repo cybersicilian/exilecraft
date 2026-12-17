@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/electrolysis_cell_side", "coil": "exile_core:block/works/coil"},
+  "elements": [
+    {"from": [3.5, 10, 6.5], "to": [6.5, 11, 9.5], "faces": {"north": {"uv": [9.5, 5, 12.5, 6], "texture": "#coil"}, "south": {"uv": [3.5, 5, 6.5, 6], "texture": "#coil"}, "west": {"uv": [6.5, 5, 9.5, 6], "texture": "#coil"}, "east": {"uv": [6.5, 5, 9.5, 6], "texture": "#coil"}, "up": {"uv": [3.5, 6.5, 6.5, 9.5], "texture": "#coil"}}},
+    {"from": [9.5, 10, 6.5], "to": [12.5, 11, 9.5], "faces": {"north": {"uv": [3.5, 5, 6.5, 6], "texture": "#coil"}, "south": {"uv": [9.5, 5, 12.5, 6], "texture": "#coil"}, "west": {"uv": [6.5, 5, 9.5, 6], "texture": "#coil"}, "east": {"uv": [6.5, 5, 9.5, 6], "texture": "#coil"}, "up": {"uv": [9.5, 6.5, 12.5, 9.5], "texture": "#coil"}}}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/cupel_hearth_side", "molten": "exile_core:block/works/molten"},
+  "elements": [
+    {"from": [6.5, 7, 6.5], "to": [9.5, 7.5, 9.5], "faces": {"north": {"uv": [6.5, 8.5, 9.5, 9.0], "texture": "#molten"}, "south": {"uv": [6.5, 8.5, 9.5, 9.0], "texture": "#molten"}, "west": {"uv": [6.5, 8.5, 9.5, 9.0], "texture": "#molten"}, "east": {"uv": [6.5, 8.5, 9.5, 9.0], "texture": "#molten"}, "up": {"uv": [6.5, 6.5, 9.5, 9.5], "texture": "#molten"}, "down": {"uv": [6.5, 6.5, 9.5, 9.5], "texture": "#molten"}}, "neoforge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}}
+  ]
+}

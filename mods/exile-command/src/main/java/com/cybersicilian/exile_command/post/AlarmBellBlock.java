@@ -13,7 +13,9 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -29,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * arms ({@link Alarms#ring}): a toll heard across the town, everyone but the guards goes to shelter, the guards muster
  * at the bell, and every Command Post over the town shows the alarm at battle.
  */
-public final class AlarmBellBlock extends HorizontalDirectionalBlock {
+public final class AlarmBellBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final MapCodec<AlarmBellBlock> CODEC = simpleCodec(AlarmBellBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     /** The bell facing north, its plate on the wall to the south: plate, arm and bell. */
@@ -63,6 +65,16 @@ public final class AlarmBellBlock extends HorizontalDirectionalBlock {
     @Override
     protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
         return CODEC;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AlarmBellBlockEntity(pos, state); }
+
+    /** A toll reaches the block entity, which swings the bell. */
+    @Override
+    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int value) {
+        BlockEntity be = level.getBlockEntity(pos);
+        return be != null && be.triggerEvent(id, value);
     }
 
     @Override

@@ -25,6 +25,7 @@ public final class ExileCommand {
 
     public ExileCommand(IEventBus modBus, ModContainer container) {
         CommandRegistries.register(modBus);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) com.cybersicilian.exile_command.client.AlarmBellRenderer.init(modBus);
         container.registerConfig(ModConfig.Type.SERVER, CommandConfig.SPEC);
         modBus.addListener(CommandNetwork::register);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {

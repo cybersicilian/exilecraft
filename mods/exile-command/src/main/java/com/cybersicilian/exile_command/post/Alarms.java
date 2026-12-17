@@ -120,6 +120,7 @@ public final class Alarms {
         if (last != null && now - last < BELL_COOLDOWN) return;
         RUNG.put(at, now);
         level.playSound(null, bell, CommandRegistries.ALARM_BELL_RING.get(), SoundSource.BLOCKS, TOLL_VOLUME, 1.0F);
+        AlarmBellBlockEntity.toll(level, bell);
         level.gameEvent(null, GameEvent.BLOCK_CHANGE, bell);
         UUID town = town(level, bell);
         AlarmBook book = AlarmBook.get(level);

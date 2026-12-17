@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/electrolysis_cell_side", "electrolysis_cell_rod": "exile_core:block/electrolysis_cell_rod"},
+  "elements": [
+    {"from": [4, 10, 7], "to": [6, 15, 9], "faces": {"north": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "south": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "west": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "east": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "up": {"uv": [4, 7, 6, 9], "texture": "#electrolysis_cell_rod"}, "down": {"uv": [4, 7, 6, 9], "texture": "#electrolysis_cell_rod"}}},
+    {"from": [10, 10, 7], "to": [12, 15, 9], "faces": {"north": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "south": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "west": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "east": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "up": {"uv": [10, 7, 12, 9], "texture": "#electrolysis_cell_rod"}, "down": {"uv": [10, 7, 12, 9], "texture": "#electrolysis_cell_rod"}}}
+  ]
+}

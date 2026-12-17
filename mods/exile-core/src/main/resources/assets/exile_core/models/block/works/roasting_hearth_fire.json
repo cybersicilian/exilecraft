@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/roasting_hearth_side", "embers": "exile_core:block/works/embers"},
+  "elements": [
+    {"from": [2, 6, 2], "to": [14, 6.75, 14], "faces": {"north": {"uv": [2, 9.25, 14, 10.0], "texture": "#embers"}, "south": {"uv": [2, 9.25, 14, 10.0], "texture": "#embers"}, "west": {"uv": [2, 9.25, 14, 10.0], "texture": "#embers"}, "east": {"uv": [2, 9.25, 14, 10.0], "texture": "#embers"}, "up": {"uv": [2, 2, 14, 14], "texture": "#embers"}, "down": {"uv": [2, 2, 14, 14], "texture": "#embers"}}, "neoforge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}}
+  ]
+}

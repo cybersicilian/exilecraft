@@ -5,9 +5,11 @@ import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.keep.KeepsState;
-import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.part.Moves;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -35,7 +37,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The larder is the cellar's hub (#2672, {@link Cellar}): its plate opens the panel ({@link CellarPanel}), and while it
  * runs its courier keeps the hooks and crocks around it filled and emptied, one carry a tick at a time.
  */
-public class LarderBlockEntity extends BlockEntity implements KeepsState, MachineHost.Hosted {
+public class LarderBlockEntity extends BlockEntity implements KeepsState, MachineHost.Hosted, Moves {
+    /** The rail, jogged as a cut is hung or taken down: what hangs from it swings. */
+    public static final int RAIL = 0;
+    private final PartState parts = new PartState(1);
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
 
     /** The hung cuts drop when it is broken, so they never travel on the item (KeepsState). */
     @Override
@@ -78,6 +89,7 @@ public class LarderBlockEntity extends BlockEntity implements KeepsState, Machin
     /** Hangs one of {@code held} on the first free hook; false when the larder is full. */
     public boolean hang(ItemStack held) {
         if (!rack.hang(held, today())) return false;
+        parts.pulse(this, RAIL);
         changed();
         return true;
     }
@@ -87,7 +99,10 @@ public class LarderBlockEntity extends BlockEntity implements KeepsState, Machin
         advance();
         if (level == null) return ItemStack.EMPTY;
         ItemStack cut = rack.takeDown(level, cook);
-        if (!cut.isEmpty()) changed();
+        if (!cut.isEmpty()) {
+            parts.pulse(this, RAIL);
+            changed();
+        }
         return cut;
     }
 

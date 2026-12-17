@@ -24,6 +24,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
  */
 public final class LarderRenderer implements BlockEntityRenderer<LarderBlockEntity> {
     private static final float[] HOOK_X = {0.2f, 0.4f, 0.6f, 0.8f};
+    /** Where the hooks hold a cut, the degrees a jog of the rail swings it, and the ticks of a swing and of its fading. */
+    private static final float HOOK_Y = 10 / 16f, SWING = 14, PERIOD = 18, FADE = 20;
     private static final float HANG_Y = 0.45f, SCALE = 0.35f, NET_DROP = 0.06f;
     private final ItemRenderer items;
 
@@ -46,7 +48,10 @@ public final class LarderRenderer implements BlockEntityRenderer<LarderBlockEnti
             pose.pushPose();
             pose.translate(0.5f, 0f, 0.5f);
             pose.mulPose(Axis.YP.rotationDegrees(yaw));
-            pose.translate(HOOK_X[i] - 0.5f, HANG_Y, 0f);
+            pose.translate(HOOK_X[i] - 0.5f, HOOK_Y, 0f);
+            float swing = be.parts().sway(LarderBlockEntity.RAIL, PERIOD + i, FADE, t) * 2 - 1;   // each on its own beat
+            pose.mulPose(Axis.XP.rotationDegrees(SWING * swing));
+            pose.translate(0f, HANG_Y - HOOK_Y, 0f);
             hang(items, rack, i, t, pose, buffers, light, overlay, level, seed + i);
             pose.popPose();
         }

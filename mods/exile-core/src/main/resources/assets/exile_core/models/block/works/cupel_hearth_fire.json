@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/cupel_hearth_side", "embers": "exile_core:block/works/embers"},
+  "elements": [
+    {"from": [3, 6, 3], "to": [13, 6.75, 13], "faces": {"north": {"uv": [3, 9.25, 13, 10.0], "texture": "#embers"}, "south": {"uv": [3, 9.25, 13, 10.0], "texture": "#embers"}, "west": {"uv": [3, 9.25, 13, 10.0], "texture": "#embers"}, "east": {"uv": [3, 9.25, 13, 10.0], "texture": "#embers"}, "up": {"uv": [3, 3, 13, 13], "texture": "#embers"}, "down": {"uv": [3, 3, 13, 13], "texture": "#embers"}}, "neoforge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}}
+  ]
+}

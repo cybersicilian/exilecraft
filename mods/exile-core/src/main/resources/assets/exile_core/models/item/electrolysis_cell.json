@@ -1,3 +1,11 @@
 {
-  "parent": "exile_core:block/electrolysis_cell"
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/electrolysis_cell_side", "coil": "exile_core:block/works/coil", "electrolysis_cell_rod": "exile_core:block/electrolysis_cell_rod", "electrolysis_cell_side": "exile_core:block/electrolysis_cell_side", "electrolysis_cell_top": "exile_core:block/electrolysis_cell_top"},
+  "elements": [
+    {"from": [2, 0, 2], "to": [14, 10, 14], "faces": {"north": {"uv": [2, 6, 14, 16], "texture": "#electrolysis_cell_side"}, "south": {"uv": [2, 6, 14, 16], "texture": "#electrolysis_cell_side"}, "west": {"uv": [2, 6, 14, 16], "texture": "#electrolysis_cell_side"}, "east": {"uv": [2, 6, 14, 16], "texture": "#electrolysis_cell_side"}, "up": {"uv": [2, 2, 14, 14], "texture": "#electrolysis_cell_top"}, "down": {"uv": [2, 2, 14, 14], "texture": "#electrolysis_cell_side"}}},
+    {"from": [4, 10, 7], "to": [6, 15, 9], "faces": {"north": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "south": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "west": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "east": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "up": {"uv": [4, 7, 6, 9], "texture": "#electrolysis_cell_rod"}, "down": {"uv": [4, 7, 6, 9], "texture": "#electrolysis_cell_rod"}}},
+    {"from": [10, 10, 7], "to": [12, 15, 9], "faces": {"north": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "south": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "west": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "east": {"uv": [0, 0, 2, 5], "texture": "#electrolysis_cell_rod"}, "up": {"uv": [10, 7, 12, 9], "texture": "#electrolysis_cell_rod"}, "down": {"uv": [10, 7, 12, 9], "texture": "#electrolysis_cell_rod"}}},
+    {"from": [3.5, 10, 6.5], "to": [6.5, 11, 9.5], "faces": {"north": {"uv": [9.5, 5, 12.5, 6], "texture": "#coil"}, "south": {"uv": [3.5, 5, 6.5, 6], "texture": "#coil"}, "west": {"uv": [6.5, 5, 9.5, 6], "texture": "#coil"}, "east": {"uv": [6.5, 5, 9.5, 6], "texture": "#coil"}, "up": {"uv": [3.5, 6.5, 6.5, 9.5], "texture": "#coil"}}},
+    {"from": [9.5, 10, 6.5], "to": [12.5, 11, 9.5], "faces": {"north": {"uv": [3.5, 5, 6.5, 6], "texture": "#coil"}, "south": {"uv": [9.5, 5, 12.5, 6], "texture": "#coil"}, "west": {"uv": [6.5, 5, 9.5, 6], "texture": "#coil"}, "east": {"uv": [6.5, 5, 9.5, 6], "texture": "#coil"}, "up": {"uv": [9.5, 6.5, 12.5, 9.5], "texture": "#coil"}}}
+  ]
 }

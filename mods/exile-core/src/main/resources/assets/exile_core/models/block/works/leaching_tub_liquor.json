@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "exile_core:block/leaching_tub_side", "leaching_tub_liquor": "exile_core:block/leaching_tub_liquor"},
+  "elements": [
+    {"from": [2, 7, 2], "to": [14, 8, 14], "faces": {"up": {"uv": [2, 2, 14, 14], "texture": "#leaching_tub_liquor"}}}
+  ]
+}

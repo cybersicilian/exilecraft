@@ -2,6 +2,7 @@ package com.cybersicilian.exile_command;
 
 import com.cybersicilian.exile_command.order.Order;
 import com.cybersicilian.exile_command.post.AlarmBellBlock;
+import com.cybersicilian.exile_command.post.AlarmBellBlockEntity;
 import com.cybersicilian.exile_command.post.CommandPostBlock;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -26,6 +28,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public final class CommandRegistries {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCommand.MODID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCommand.MODID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCommand.MODID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ExileCommand.MODID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCommand.MODID);
@@ -56,6 +60,9 @@ public final class CommandRegistries {
                     .sound(SoundType.LANTERN).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredItem<BlockItem> ALARM_BELL_ITEM =
             ITEMS.register("alarm_bell", () -> new BlockItem(ALARM_BELL.get(), new Item.Properties()));
+    /** The alarm bell's swing as it tolls. */
+    public static final Supplier<BlockEntityType<AlarmBellBlockEntity>> ALARM_BELL_BE = BLOCK_ENTITIES.register("alarm_bell",
+            () -> BlockEntityType.Builder.of(AlarmBellBlockEntity::new, ALARM_BELL.get()).build(null));
     /**
      * The alarm bell's toll, heard across a town ({@link #TOLL_RANGE} blocks). Its own sound, not the village bell's, so
      * an alarm never counts toward the Long Toll that summons an invasion.
@@ -83,6 +90,7 @@ public final class CommandRegistries {
     static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         SOUNDS.register(modBus);
         ATTACHMENTS.register(modBus);
         com.cybersicilian.exile_command.role.growth.Settlements.register(modBus); // settlements laid out at generation (#131)
