@@ -149,7 +149,7 @@ public final class RaiseGameTest {
     private static Optional<Pick> pick(ServerLevel level) {
         Pick best = null;
         for (Blueprint bp : Blueprints.INSTANCE.all()) {
-            if (bp.trades().isEmpty()) continue;
+            if (bp.trades().isEmpty() || !bp.standsAlone()) continue;
             for (Blueprint.Variant v : bp.variants()) {
                 Optional<Blueprint.Stage> st = v.stage(0);
                 if (st.isEmpty() || st.get().size().getX() > 12 || st.get().size().getZ() > 12) continue;

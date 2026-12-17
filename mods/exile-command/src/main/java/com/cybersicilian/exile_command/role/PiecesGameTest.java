@@ -39,7 +39,7 @@ public final class PiecesGameTest {
     }
 
     /** A planned birch door: one door from the barrel, both halves set, both struck off the plan. */
-    @GameTest(template = "field", timeoutTicks = 600)
+    @GameTest(template = "field", timeoutTicks = 600, batch = "pieces_door")   // alone: a builder mends a neighbour's damage first
     public static void aPlannedDoorIsRaisedAsBothHalvesFromOneItem(GameTestHelper h) {
         floor(h);
         town(h, "Doorham");

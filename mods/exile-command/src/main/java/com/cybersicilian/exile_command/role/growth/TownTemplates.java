@@ -106,7 +106,7 @@ public final class TownTemplates extends SavedData {
     static Blueprint blueprint(ResourceLocation id, BlockPos size, int act) {
         Blueprint.Stage stage = new Blueprint.Stage(0, act, id, size, 0, -1, 0, Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), List.of());
         Blueprint.Variant v = new Blueprint.Variant("captured", 0, Set.of(), List.of(stage));
-        return new Blueprint(id, "captured", "residential", 0, List.of(), Set.of("captured"), List.of(v), "");
+        return new Blueprint(id, "captured", "residential", 0, List.of(), Set.of("captured"), List.of(v), "", "");
     }
 
     @Override

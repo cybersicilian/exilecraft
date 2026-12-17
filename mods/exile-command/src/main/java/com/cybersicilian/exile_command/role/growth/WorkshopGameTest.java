@@ -393,7 +393,7 @@ public final class WorkshopGameTest {
         Shop best = null;
         for (Blueprint bp : Blueprints.INSTANCE.all()) {
             if (DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL) != DistrictKind.WORKSHOP || !bp.trades().contains(trade)) continue;
-            if (only.isPresent() && !only.get().equals(bp.id())) continue;
+            if (only.isPresent() ? !only.get().equals(bp.id()) : !bp.standsAlone()) continue;
             for (Blueprint.Variant v : bp.variants()) {
                 Optional<Blueprint.Stage> st = v.stage(0);
                 if (st.isEmpty() || st.get().size().getX() > max || st.get().size().getZ() > max) continue;

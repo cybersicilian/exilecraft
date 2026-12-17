@@ -19,10 +19,12 @@ import net.minecraft.resources.ResourceLocation;
  * upgrades a finished stage 0 in place. Points are the spots the building's people use (work, stall, store, door).
  * The district says where a town puts it ({@code DistrictKind} ids); trades are Exile Commons trade ids it houses.
  * The icon is an item id the post's template tray draws it by ({@code ""}: none); those under {@code stamp/} are the
- * pack's catalogue a commander stamps from the post ({@link Stamps}, #1925).
+ * pack's catalogue a commander stamps from the post ({@link Stamps}, #1925). A wing (Millénaire's sub-building) names
+ * the building it is part of in {@code wingOf} ({@code ""}: it stands alone); its plan is laid over that building's, so
+ * by itself it has no walls or door of its own.
  */
 public record Blueprint(ResourceLocation id, String style, String district, int maxCount, List<String> trades,
-                        Set<String> tags, List<Variant> variants, String icon) {
+                        Set<String> tags, List<Variant> variants, String icon, String wingOf) {
 
     /** One shape of the building: its facing in the plan (Millénaire's 0-3) and its stages in order. */
     public record Variant(String name, int orientation, Set<String> tags, List<Stage> stages) {
@@ -43,6 +45,11 @@ public record Blueprint(ResourceLocation id, String style, String district, int 
 
     /** A spot in the plan a building's people use, in plan coordinates. */
     public record Point(String kind, BlockPos pos, String facing) {
+    }
+
+    /** Whether it is a building of its own rather than a wing of another. */
+    public boolean standsAlone() {
+        return wingOf.isEmpty();
     }
 
     public Optional<Variant> variant(String name) {
@@ -93,7 +100,7 @@ public record Blueprint(ResourceLocation id, String style, String district, int 
         }
         if (variants.isEmpty()) throw new IllegalArgumentException("no variants");
         return new Blueprint(id, str(o, "style", id.getNamespace()), str(o, "district", "residential"), intOr(o, "max_count", 0),
-                List.copyOf(strings(o, "trades")), strings(o, "tags"), List.copyOf(variants), str(o, "icon", ""));
+                List.copyOf(strings(o, "trades")), strings(o, "tags"), List.copyOf(variants), str(o, "icon", ""), str(o, "sub_of", ""));
     }
 
     private static Stage stage(JsonObject s) {

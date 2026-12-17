@@ -61,7 +61,8 @@ public final class MineGameTest {
         return miner;
     }
 
-    @GameTest(template = "field", timeoutTicks = 8000, skyAccess = true)
+    // A batch of its own: hands of the tests beside it draw on the same stores, and the pit needs all its stairs.
+    @GameTest(template = "field", timeoutTicks = 8000, skyAccess = true, batch = "mine_pit")
     public static void aMinerDigsAPitWithItsRampAndSealsTheWater(GameTestHelper h) {
         TownspersonEntity miner = mine(h, "Deepdale");
         h.setBlock(PICK, Blocks.BARREL);

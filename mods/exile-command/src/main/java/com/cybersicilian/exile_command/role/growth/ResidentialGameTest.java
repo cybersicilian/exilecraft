@@ -190,12 +190,14 @@ public final class ResidentialGameTest {
     private static Optional<House> house(ServerLevel level) {
         House best = null;
         for (Blueprint bp : Blueprints.INSTANCE.all()) {
-            if (DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL) != DistrictKind.RESIDENTIAL) continue;
+            if (DistrictKind.of(bp.district()).orElse(DistrictKind.RESIDENTIAL) != DistrictKind.RESIDENTIAL || !bp.standsAlone()) continue;
             for (Blueprint.Variant v : bp.variants()) {
                 Optional<Blueprint.Stage> st = v.stage(0);
                 if (st.isEmpty() || st.get().beds() <= 0 || st.get().size().getX() > 12 || st.get().size().getZ() > 12) continue;
                 Optional<StageSteps.Steps> steps = Fittings.steps(level, bp, v, st.get()); // with any fittings (#2451)
                 if (steps.isEmpty()) continue;
+                // A bedroom is a room with a door: a house left open to the street has beds but nowhere to lodge.
+                if (steps.get().steps().stream().noneMatch(p -> p.state().getBlock() instanceof net.minecraft.world.level.block.DoorBlock)) continue;
                 if (best == null || steps.get().steps().size() < best.steps().steps().size()) best = new House(bp, v, st.get(), steps.get());
             }
         }
