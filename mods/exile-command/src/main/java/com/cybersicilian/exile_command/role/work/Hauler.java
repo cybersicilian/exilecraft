@@ -33,7 +33,13 @@ import net.neoforged.fml.ModList;
  * any crate. What doesn't fit is set down and marked, so no hauler picks it up again.
  */
 public final class Hauler extends Work {
+    /** How far from itself it notices loose items. */
     public static final int RANGE = 24;
+    /**
+     * How far from itself it looks for its own town's crates and fed turrets: as far as builders fetch, so a workshop
+     * or a gun across town is stocked like one by the hall.
+     */
+    public static final int CRATES = 64;
     /** The drop-off's stores: this far round home (or the town's centre). */
     public static final int STORES = 24;
     /** The stores right at the drop-off, filled before any further out (#784). */
@@ -99,7 +105,7 @@ public final class Hauler extends Work {
         BlockPos drop = dropOff();
         long now = level.getGameTime();
         SELF_FED.values().removeIf(t -> t <= now);
-        for (CoreTurrets.Feed f : CoreTurrets.feeds(level, mob.blockPosition(), RANGE)) {
+        for (CoreTurrets.Feed f : CoreTurrets.feeds(level, mob.blockPosition(), CRATES)) {
             if (CLAIMED_CRATES.contains(f.crate()) || SELF_FED.containsKey(f.crate()) || !inTown(level, f.crate())) continue;
             if (CoreStores.locate(level, drop, STORES, f.wants()).isEmpty()) continue;
             feedTurret = f.turret();
@@ -107,7 +113,7 @@ public final class Hauler extends Work {
         }
         CoreWork.Crate stock = null, wantAt = null;
         List<CoreWork.Want> wants = new ArrayList<>();
-        for (CoreWork.Crate c : CoreWork.crates(level, mob.blockPosition(), RANGE)) {
+        for (CoreWork.Crate c : CoreWork.crates(level, mob.blockPosition(), CRATES)) {
             if (CLAIMED_CRATES.contains(c.pos()) || !inTown(level, c.pos())) continue;
             if (c.out() && c.holds()) return claim(Trip.EMPTY, c.pos(), List.of());
             if (c.out()) continue;

@@ -154,7 +154,7 @@ public final class WorkshopGameTest {
         int side = 2 * Math.max(shop.stage().size().getX(), shop.stage().size().getZ()) + 4;
         // The quarter lies past the field template, whose chunks alone the runner keeps ticking: builders and the
         // tradesperson froze where they walked off them. All the test's ground ticks.
-        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
+        com.cybersicilian.exile_core.gametest.Arena.forceLoad(h, new BlockPos(-16, -2, Z0 - 18), new BlockPos(X0 + side + 18, 16, Z0 + side + 18));   // and where folk wander off it
         RaiseGameTest.ownGround(h, new BlockPos(0, -2, Z0 - 2), new BlockPos(X0 + side + 2, 16, Z0 + side + 2));
 
         // Flat ground: dirt over stone, open at y 2, from the hall to past the quarter.
@@ -217,7 +217,8 @@ public final class WorkshopGameTest {
         RaiseGameTest.barrels(h, stock);
         List<net.minecraft.world.entity.PathfinderMob> builders = new ArrayList<>();
         for (int i = 0; i < BUILDERS; i++) builders.add(RaiseGameTest.builder(h, new BlockPos(8, 2, 1 + i)));
-        h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 8)).setOutfit("farmer");
+        TownspersonEntity hauler = h.spawn(RoleGameTest.townsperson(), new BlockPos(12, 2, 8));
+        hauler.setOutfit("farmer");
 
         Fittings.Fit fit = shop.plan().fits().get(0);
         TownspersonEntity[] worker = {null};
@@ -242,7 +243,9 @@ public final class WorkshopGameTest {
                 worker[0].setOutfit(trade);
             }
             if (!TradeStations.workedToday(level, town.center, trade)) {
-                h.fail("the " + trade + " should do real work at the station" + RoleGameTest.doing(h, worker[0]));
+                h.fail("the " + trade + " should do real work at the station" + RoleGameTest.doing(h, worker[0]) + ", hauler"
+                        + RoleGameTest.doing(h, hauler) + ", goods in stores "
+                        + com.cybersicilian.exile_command.compat.CoreStores.count(level, town.center, 48, goods));
             }
             if (!TradeStations.holder(level, station).filter(worker[0].getUUID()::equals).isPresent()) {
                 h.fail("the " + trade + " should hold the workshop's station");

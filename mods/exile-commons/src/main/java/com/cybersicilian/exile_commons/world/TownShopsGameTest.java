@@ -149,9 +149,11 @@ public final class TownShopsGameTest {
             }
             port.settlement.market.setStock("grain", 0);
             Townsperson keeper = port.settlement.person(importer).orElseThrow();
-            if (TownShop.open(level, importer).offers().stream().anyMatch(o -> o.getResult().is(item))
-                    || TownShops.expects(level, port, keeper).isEmpty()) {
-                helper.fail("Out of grain, the importer offers none and says when more is due");
+            boolean offers = TownShop.open(level, importer).offers().stream().anyMatch(o -> o.getResult().is(item));
+            if (offers || TownShops.expects(level, port, keeper).isEmpty()) {
+                helper.fail("Out of grain, the importer offers none and says when more is due; still offered " + offers + ", says "
+                        + TownShops.expects(level, port, keeper) + ", roster " + TownShops.roster(level, port) + ", stock "
+                        + port.settlement.market.stock("grain"));
                 return;
             }
             helper.succeed();

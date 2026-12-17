@@ -222,7 +222,7 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
 `WorkCrates.near`; test `role/CrateHaulGameTest`). What landed, and the defaults it took:
 
 - A hauler takes the first job it finds, in this order: a loose item, an *out* crate that holds anything, then an *in*
-  crate short of a stack of its sample that the stores can top up. Crates count only within 24 blocks of the hauler
+  crate short of a stack of its sample that the stores can top up. Crates count only within 64 blocks of the hauler
   and inside a town. Each crate is claimed while a hauler is on its way, so two don't go for the same one.
 - **A station's wants (#2809).** Before any lid sample, a hauler stocks the first *in* crate of a station with what
   the station's next step is short of: `Step.needs()` (a load's separate inputs when the station names them as its
