@@ -7,82 +7,74 @@ import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
 
-/** Limited to the single-player Overworld. The DH data API can wait for disk, so
- * never call it from the render or tick thread. One outstanding read batch, no queue. */
+/**
+ * Asks Distant Horizons which far terrain it holds round the camera ({@link HorizonCover}), for {@link FogCover}.
+ * Limited to the single-player Overworld; elsewhere nothing is known and the view stays open. The DH data API can
+ * wait for disk, so never call it from the render or tick thread. One outstanding read batch, no queue. Only loaded
+ * when DH is.
+ */
 final class DhCoverage {
     private static HorizonCover coverage = new HorizonCover();
-    private static CompletableFuture<Integer> pending;
+    private static CompletableFuture<int[]> pending;
     private static Object level;
-    private static long next, expires;
+    private static long next;
     private static int x, z;
-    private static float yaw, edge = Float.POSITIVE_INFINITY;
+    private static int[] sectors;
 
     private DhCoverage() {}
 
-    static void tick(Minecraft mc, int lod) {
+    /** What is known of the far terrain by sector, or null where it can't be asked. */
+    static int[] tick(Minecraft mc, int lod) {
         long now = Util.getMillis();
-        if (mc.level != level) {
+        var pos = mc.level == null ? null : mc.gameRenderer.getMainCamera().getBlockPosition();
+        // A new world or a teleport: nothing is known there, so every sector starts closed.
+        if (mc.level != level || pos == null || Math.abs(pos.getX() - x) > 128 || Math.abs(pos.getZ() - z) > 128) {
             level = mc.level;
             coverage = new HorizonCover();
             next = 0;
-            edge = Float.POSITIVE_INFINITY;
+            sectors = HorizonCover.closed();
         }
-        if (level==null || mc.level.dimension()!=Level.OVERWORLD || !mc.hasSingleplayerServer()
-                || lod<=mc.gameRenderer.getRenderDistance() || DhApi.Delayed.terrainRepo==null
-                || DhApi.Delayed.worldProxy==null) {
-            edge = Float.POSITIVE_INFINITY;
-            return;
-        }
-        var camera = mc.gameRenderer.getMainCamera();
-        var pos = camera.getBlockPosition();
-        float angle = camera.getYRot();
-        if (now>=expires || Math.abs(pos.getX()-x)>48 || Math.abs(pos.getZ()-z)>48
-                || Math.abs(net.minecraft.util.Mth.wrapDegrees(angle-yaw))>50) edge = Float.POSITIVE_INFINITY;
-        if (pending!=null && !pending.isDone()) return;
-        if (now<next) return;
-        next = now+1500;
+        if (pos == null || mc.level.dimension() != Level.OVERWORLD || !mc.hasSingleplayerServer()
+                || lod <= mc.gameRenderer.getRenderDistance() || DhApi.Delayed.terrainRepo == null
+                || DhApi.Delayed.worldProxy == null) return null;
+        x = pos.getX();
+        z = pos.getZ();
+        if ((pending != null && !pending.isDone()) || now < next) return sectors;
+        next = now + 1000;
         IDhApiLevelWrapper wrapper;
         try {
             wrapper = DhApi.Delayed.worldProxy.getSinglePlayerLevel();
         } catch (IllegalStateException transitioning) {
-            return;
+            return sectors;
         }
-        if (wrapper==null) return;
+        if (wrapper == null) return sectors;
         Object wrapped = wrapper.getWrappedMcObject();
-        if (wrapped!=level && (!(wrapped instanceof Level world) || world.dimension()!=Level.OVERWORLD)) return;
+        if (wrapped != level && (!(wrapped instanceof Level world) || world.dimension() != Level.OVERWORLD)) return sectors;
         var repo = DhApi.Delayed.terrainRepo;
         HorizonCover current = coverage;
-        int view = (int)mc.gameRenderer.getRenderDistance();
-        int bx=pos.getX(), bz=pos.getZ();
+        int[] previous = sectors;
+        int view = (int) mc.gameRenderer.getRenderDistance();
+        int bx = x, bz = z;
+        float yaw = mc.gameRenderer.getMainCamera().getYRot();
         pending = CompletableFuture.supplyAsync(() -> {
-            try (var cache=repo.createSoftCache()) {
-                return current.distance(bx,bz,angle,view,lod,now,(sx,sz) -> {
-                    var data=repo.getColumnDataAtBlockPos(wrapper,sx,sz,cache);
-                    if (data.success) return data.payload!=null && data.payload.length>0;
+            try (var cache = repo.createSoftCache()) {
+                return current.sweep(bx, bz, yaw, view, lod, now, previous, (sx, sz) -> {
+                    var data = repo.getColumnDataAtBlockPos(wrapper, sx, sz, cache);
+                    if (data.success) return data.payload != null && data.payload.length > 0;
                     // 3.4.1 reports absent sections as failures too. An unrelated
                     // error must not permanently turn a player's view into fog.
-                    if (data.message!=null && data.message.startsWith("Unable to find/generate any data")) return false;
+                    if (data.message != null && data.message.startsWith("Unable to find/generate any data")) return false;
                     return null;
                 });
             }
         }, Util.backgroundExecutor());
-        pending.whenCompleteAsync((result,error) -> {
-            // A slow disk read can finish after a teleport, camera turn or
-            // settings change. Never apply its edge to the replacement view.
-            if (current!=coverage || mc.level!=level || Util.getMillis()>=now+3000
-                    || view!=(int)mc.gameRenderer.getRenderDistance() || lod!=ActFogDh.lodBlocks()) return;
-            var eye=mc.gameRenderer.getMainCamera();
-            if (Math.abs(eye.getBlockPosition().getX()-bx)>48 || Math.abs(eye.getBlockPosition().getZ()-bz)>48
-                    || Math.abs(net.minecraft.util.Mth.wrapDegrees(angle-eye.getYRot()))>50) return;
-            expires=now+3000;
-            x=bx;
-            z=bz;
-            yaw=angle;
-            edge=error==null && result<lod ? result : Float.POSITIVE_INFINITY;
-        },mc);
-    }
-
-    static float edge() {
-        return edge;
+        pending.whenCompleteAsync((result, error) -> {
+            // A slow disk read can finish after a teleport or a settings change.
+            // Never apply its sectors to the replacement view.
+            if (error != null || current != coverage || mc.level != level
+                    || view != (int) mc.gameRenderer.getRenderDistance() || lod != ActFogDh.lodBlocks()) return;
+            sectors = result;
+        }, mc);
+        return sectors;
     }
 }

@@ -69,7 +69,7 @@ final class ActFogDh {
             DhApiMutableFogRenderParam fog = event.value.getFogRenderParam();
             boolean near = ActFogClient.hasNearFog();
             int lod = Math.max(1,lodBlocks());
-            if (near || Math.abs(DhCoverage.edge()-scale*lod)<0.5F) {
+            if (near || Math.abs(FogCover.edge()-scale*lod)<0.5F) {
                 // A cloud or weather system sets both planes in blocks. Scaling the
                 // player's DH curve alone makes its start a different distance.
                 float start = near ? ActFogClient.nearStart()/lod : scale*0.9F;

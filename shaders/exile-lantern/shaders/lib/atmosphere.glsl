@@ -273,7 +273,8 @@ vec3 skyGradient(vec3 dir, DayState s, Place p) { return skyGradientOf(DIMENSION
 // ---------------------------------------------------------------------------------------------
 // Fog. Returns transmittance in w (1 = clear) and in-scattered colour in rgb. fogOf takes the world by its DIM_* code
 // and the camera's own place as numbers: fw the Sunken Foundry weight, caveDark how far from the sky the eye is (0..1),
-// mist the ground mist round the camera (exileMist). fogFor is this folder's world from where the camera stands; a
+// mist the ground mist round the camera (exileMist). fogFor is this folder's world from where the camera stands, and
+// closes at the loaded edge (exileFogFar) while nothing is drawn beyond it; a
 // window's far side (#1601) calls fogOf with its own world.
 vec4 fogOf(int dim, vec3 worldDir, float dist, float worldY, DayState s, Place p, float fw, float caveDark, vec2 mist) {
     vec3 col;
@@ -327,7 +328,12 @@ vec4 fogOf(int dim, vec3 worldDir, float dist, float worldY, DayState s, Place p
 
 vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
     float caveDark = 1.0 - smoothstep(0.0, 0.6, float(eyeBrightnessSmooth.y) / 240.0);
-    return fogOf(DIMENSION, worldDir, dist, worldY, s, p, foundryWeight(), caveDark, exileMist);
+    vec4 fog = fogOf(DIMENSION, worldDir, dist, worldY, s, p, foundryWeight(), caveDark, exileMist);
+    // The loaded edge: where no far land stands behind new chunks, they arrive inside the fog, never in clear view.
+    // A cylinder round the camera, as chunks load, so looking down from a height closes nothing extra.
+    if (exileFogFar > 0.0 && isEyeInWater == 0)
+        fog.a = min(fog.a, 1.0 - smoothstep(exileFogFar * 0.85, exileFogFar, dist * length(worldDir.xz)));
+    return fog;
 }
 
 // Fog on a window's far side (#1601): its own world's fog, with the surface's own sky light standing in for the eye's

@@ -15,9 +15,13 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Act staging's fog (#774, {@link ActStaging}): in the overworld, in open air, the far fog closes in at the act's
  * share of Distant Horizons' LOD distance, so the far view widens act by act: it is DH's own far fog drawn nearer
- * ({@link ActFogDh}, Ian, 2026-12-10, #3153). It never closes in on loaded terrain (Ian, 2026-12-14): the edge is
+ * ({@link ActFogDh}, Ian, 2026-12-10, #3153). It never closes in on loaded terrain (Ian, 2026-12-14): the act's edge is
  * held at the render distance or beyond, so without DH, or with DH no farther than the render distance, there is no
  * act fog at all. Only ever nearer than vanilla's, so water, lava, blindness and other mods' thicker fog win.
+ *
+ * <p>The one fog that does reach loaded terrain is {@link FogCover}'s (Ian, 2026-12-17): where nothing is drawn beyond
+ * the loaded chunks, the fog ends a chunk and a half inside them, in every dimension, so a chunk never loads in clear
+ * view. The nearer of the two edges is drawn.
  *
  * <p>Any fog nearer than the render distance, ours or another mod's (the cloud deck's 18 blocks, dense fog), is read
  * after every other listener has set it ({@link #seen}), and DH follows it: its far fog is drawn in to the same edge,
@@ -41,7 +45,7 @@ public final class ActFogClient {
         NeoForge.EVENT_BUS.addListener(ActFogClient::onFog);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, ActFogClient::onFogSet);
         dh = ModList.get().isLoaded("distanthorizons");
-        if (dh) NeoForge.EVENT_BUS.addListener(ActFogClient::onTick);
+        NeoForge.EVENT_BUS.addListener(ActFogClient::onTick);
     }
 
     /** The act's share of the full view while its fog is in (overworld), else 1. */
@@ -54,15 +58,22 @@ public final class ActFogClient {
     private static int lodBlocks() { return dh ? ActFogDh.lodBlocks() : 0; }
 
     /**
-     * The act fog's far edge in blocks, or a negative number while it isn't in. Never nearer than the render
+     * The act fog's own far edge in blocks, or a negative number while it isn't in. Never nearer than the render
      * distance (Ian, 2026-12-14: "the fog is way too intense"): loaded terrain always shows to vanilla's own fog, and
      * the act only trims how far Distant Horizons' far terrain reaches.
      */
-    private static double edge(Minecraft mc) {
+    private static double actEdge(Minecraft mc) {
         double fraction = fraction(mc);
         if (fraction >= 1.0) return -1.0;
         float view = mc.gameRenderer.getRenderDistance();
         return Math.max(view, fraction * Math.max(view, lodBlocks()));
+    }
+
+    /** The nearer of the act's edge and {@link FogCover}'s, or a negative number while neither is in. */
+    private static double edge(Minecraft mc) {
+        double edge = actEdge(mc);
+        float cover = FogCover.edge();
+        return !Float.isInfinite(cover) && (edge < 0 || cover < edge) ? cover : edge;
     }
 
     /** A fog nearer than the render distance, in blocks, or a negative number while there is none. */
@@ -80,22 +91,22 @@ public final class ActFogClient {
         if (lod <= 0) return 1.0F;
         double edge = edge(mc), near = near(mc);
         if (near >= 0 && (edge < 0 || near < edge)) edge = near;
-        float cover = DhCoverage.edge();
-        if (cover < lod && (edge < 0 || cover < edge)) edge = Math.max(mc.gameRenderer.getRenderDistance(),cover);
         if (edge < 0) return 1.0F;
         return (float) Math.min(1.0, edge / lod);
     }
 
     /**
      * While the act fog or a nearer fog is in, DH's fog is held on, so its far terrain can't show past the edge; while
-     * a nearer fog is in, Minecraft's fog is held on too, or DH would draw the near terrain unfogged.
+     * a nearer fog is in, Minecraft's fog is held on too, or DH would draw the near terrain unfogged. {@link FogCover}
+     * is kept here, with or without DH.
      */
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        boolean near = mc.level != null && near(mc) >= 0;
         int lod = lodBlocks();
-        DhCoverage.tick(mc,lod);
-        boolean force = near || fraction(mc) < 1.0 || DhCoverage.edge()<lod;
+        FogCover.tick(mc, lod, dh ? DhCoverage.tick(mc, lod) : null);
+        if (!dh) return;
+        boolean near = mc.level != null && near(mc) >= 0;
+        boolean force = near || fraction(mc) < 1.0 || FogCover.edge() < lod;
         if ((dhFogForced == null || dhFogForced != force) && ActFogDh.forceFog(force)) dhFogForced = force;
         if ((vanillaFogForced == null || vanillaFogForced != near) && ActFogDh.forceVanillaFog(near)) vanillaFogForced = near;
     }

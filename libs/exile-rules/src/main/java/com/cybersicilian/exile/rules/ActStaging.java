@@ -7,7 +7,8 @@ package com.cybersicilian.exile.rules;
  *
  * <p>{@link #fogFraction} is the share of the player's full view (Distant Horizons' LOD distance) at which the far fog
  * closes in: Act 0 sees a bit over half, each act adds about a tenth, and from Act 5 the fog sits where the player set
- * it. The client never draws it nearer than the render distance (Ian, 2026-12-14), so loaded terrain is never fogged.
+ * it. The client never draws it nearer than the render distance (Ian, 2026-12-14), so the act never fogs loaded terrain
+ * (the client's loaded-edge fog, {@code FogCover}, is another matter).
  */
 public final class ActStaging {
     private static final double[] FOG = {0.55, 0.62, 0.70, 0.79, 0.89, 1.0};

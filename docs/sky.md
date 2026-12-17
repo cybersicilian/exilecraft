@@ -188,6 +188,15 @@ Serene Seasons) gives a `LocalSeason`: `month`, `season`, `dayOfYear`, `hemisphe
   makes drier country misty too. Vanilla's fog closes round an eye in it; Exile Lantern draws it per pixel under its top,
   so from a hill it lies in the valley (uniform `exileMist`: thickness, top). It is only ever nearer than the fog already
   there. The cloud layer and WS&T's storm clouds draw above it.
+- **The loaded edge** (Ian, 2026-12-17: "chunks are popping in before the fog covers them"). A chunk must never load
+  in clear view. Where nothing is drawn beyond the loaded chunks (no Distant Horizons, or no far land made there yet),
+  the fog ends a chunk and a half inside the nearest chunk still missing ahead, so new chunks arrive inside it; where
+  far land stands behind them the view stays open, and the fog opens again over about two seconds once it is made.
+  Exile Core's `progress/client/FogCover` keeps the edge each tick (`HorizonCover` asks DH by compass sector, so
+  turning never waits for an answer); vanilla's fog, DH's own fog and Exile Lantern (uniform `exileFogFar`: blocks,
+  measured level, 0 while open) all draw it. Before this, Exile Lantern closed its fog at DH's distance whether or not
+  DH had land there, and the edge without shaders was dropped on every turn of the head. DH's land is asked only in
+  the single-player overworld; elsewhere with DH drawing, the view stays open.
 - **A rainbow** stands 42° round the point opposite the local sun for about four and a half minutes after rain stops over
   you, while the sun is up and under 42°. The server tells a client when rain starts and stops (`RainSync`), because
   storms are local.

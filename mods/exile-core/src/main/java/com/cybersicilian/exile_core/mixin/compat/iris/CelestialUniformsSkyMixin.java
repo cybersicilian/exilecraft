@@ -28,7 +28,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * ({@code exileSkyX}, {@code exileSkyY}, {@code exileSkyZ}) and the celestial pole ({@code exileNorthPole}), so a pack
  * can wheel its own stars; they are zero where the sky is vanilla's. {@code exileMist} is the ground mist's thickness and
  * the height of its top ({@link SkyMist}, #1784). {@code exileStarsHome} is 1 once the Hollow Star has fallen and the
- * stars are home ({@code sky/StarsHome}, #3200), else 0.
+ * stars are home ({@code sky/StarsHome}, #3200), else 0. {@code exileFogFar} is where the fog has to end, in blocks
+ * measured level, so chunks load inside it ({@code progress/client/FogCover}); 0 while the view is open.
  */
 @Mixin(value = CelestialUniforms.class, remap = false)
 abstract class CelestialUniformsSkyMixin {
@@ -60,6 +61,9 @@ abstract class CelestialUniformsSkyMixin {
                             : new Vector3f((float) v.pole().x(), (float) v.pole().y(), (float) v.pole().z());
                 })
                 .uniform2f(UniformUpdateFrequency.PER_FRAME, "exileMist", () -> new Vector2f(SkyMist.strength(), SkyMist.top()))
+                // Where the fog must end so chunks load inside it, in blocks; 0 while the view is open (FogCover).
+                .uniform1f(UniformUpdateFrequency.PER_FRAME, "exileFogFar",
+                        () -> com.cybersicilian.exile_core.progress.client.FogCover.uniform())
                 .uniform1f(UniformUpdateFrequency.PER_FRAME, "exileStarsHome",
                         () -> com.cybersicilian.exile_core.sky.StarsHome.amount()); // the Hollow Star fell: a full sky (#3200)
     }
