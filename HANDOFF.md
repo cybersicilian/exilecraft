@@ -98,7 +98,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 ## Triage
 
 - Agents (one client): [#3584](https://github.com/cybersicilian/exilecraft/issues/3584) (M) · see and profile a generated town of more than 24; done when the issue's list is ticked.
-- Agents (one client): [#3580](https://github.com/cybersicilian/exilecraft/issues/3580), [#3586](https://github.com/cybersicilian/exilecraft/issues/3586) (S) · compile, then look at the new notice board, its posters and asks; done when the issue's checklist holds.
+- Agents (one client): #3580, #3586 (S) · compile, then check the notice board against both checklists.
 - Agents (Ian's build, one client): [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) (S) · boot the performance pass; done when its mixins apply and a JFR shows the costs down.
 - Agents (Ian's build, one client): [#3569](https://github.com/cybersicilian/exilecraft/issues/3569) (S) · compile `:exile-frontier` and look at eight bosses' new hands and feet in trials; done when each has been seen in a fight.
 - Agents (Ian's build): [#3559](https://github.com/cybersicilian/exilecraft/issues/3559) (S) · play-check live towers and local rain; done when a new world saves a live tower and a cistern fills.
