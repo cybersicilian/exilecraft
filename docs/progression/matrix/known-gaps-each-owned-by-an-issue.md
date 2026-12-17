@@ -14,14 +14,95 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 
 | Consumer | Supplier | Recipes | Example parts |
 | --- | --- | --- | --- |
+| pamhc2foodextended | pamhc2crops | 179 | `#c:crops/blackberry`, `#c:crops/broccoli`, `#c:crops/cauliflower`, `#c:crops/celery` |
+| pamhc2foodextended | fruitsdelight | 116 | `#c:crops/fig`, `#c:crops/lemon`, `#c:crops/mango`, `#c:crops/orange` |
+| pamhc2foodextended | farmersdelight | 115 | `#c:crops/onion`, `#c:crops/tomato`, `farmersdelight:chicken_sandwich`, `farmersdelight:fried_egg` |
+| pamhc2foodextended | pamhc2trees | 95 | `#c:citrusfruits`, `#c:crops/apricot`, `#c:crops/grapefruit`, `#c:crops/jackfruit` |
+| pamhc2foodextended | bakery | 63 | `bakery:toast` |
+| pamhc2foodextended | culturaldelights | 57 | `#c:crops/avocado`, `#c:crops/bean`, `#c:crops/cucumber`, `#c:crops/eggplant` |
+| pamhc2foodextended | rusticdelight | 54 | `#c:crops/bellpepper`, `rusticdelight:batter`, `rusticdelight:fried_chicken` |
+| pamhc2foodextended | ubesdelight | 52 | `#c:crops/garlic`, `#c:crops/ginger` |
+| pamhc2foodextended | farm_and_charm | 44 | `#c:crops/barley`, `#c:crops/corn`, `#c:crops/lettuce`, `#c:crops/oats` |
+| pamhc2foodextended | expandeddelight | 36 | `#c:crops/asparagus`, `#c:crops/chilipepper`, `#c:crops/cinnamon`, `#c:crops/cranberry` |
+| create | bloomingnature | 33 | `bloomingnature:aspen_slab`, `bloomingnature:baobab_slab`, `bloomingnature:cactus_slab`, `bloomingnature:chestnut_slab` |
+| pamhc2foodextended | vinery | 26 | `#c:crops/cherry`, `#c:crops/grape`, `#c:fruits/cherry`, `#c:fruits/grapes` |
+| pamhc2foodcore | rusticdelight | 25 | `rusticdelight:batter`, `rusticdelight:fried_chicken` |
+| pamhc2foodextended | garnished | 25 | `#c:crops/almond`, `#c:crops/cashew`, `#c:crops/chestnut`, `#c:crops/pecan` |
+| pamhc2foodextended | create | 22 | `create:bar_of_chocolate` |
+| exile_core | ae2 | 19 | `#c:gems/certus_quartz`, `#c:silicon`, `ae2:charged_certus_quartz_crystal`, `ae2:engineering_processor` |
+| create | goety | 18 | `goety:chorus_slab`, `goety:corrupt_chorus_slab`, `goety:haunted_slab`, `goety:marsh_slab` |
+| exile_core | exile_frontier | 18 | `#c:ores/prismium`, `#c:ores/pyrrhium`, `#c:ores/tensium`, `#c:raw_materials/prismium` |
+| exile_wilderness | create | 18 | `#c:ingots/brass`, `create:cut_asurine_bricks`, `create:cut_crimsite_bricks`, `create:cut_ochrum_bricks` |
+| pamhc2foodcore | pamhc2foodextended | 15 | `#c:cookingoil` |
+| pamhc2foodcore | create_confectionery | 13 | `create_confectionery:caramel`, `create_confectionery:cocoa_powder`, `create_confectionery:marshmallow` |
+| exile_core | undergarden | 12 | `undergarden:grongle_planks`, `undergarden:smogstem_planks`, `undergarden:wigglewood_planks` |
+| pamhc2foodextended | brewery | 12 | `brewery:mashed_potatoes`, `brewery:sausage` |
+| exile_core | astikorcartsredux | 11 | `astikorcartsredux:wheel` |
+| createcafe | pamhc2trees | 10 | `#c:fruits/apricot`, `#c:fruits/dragonfruit`, `#c:fruits/gooseberry`, `#c:fruits/grapefruit` |
+| pamhc2foodextended | create_confectionery | 10 | `create_confectionery:caramel`, `create_confectionery:cocoa_powder`, `create_confectionery:marshmallow` |
+| create | undergarden | 9 | `undergarden:grongle_slab`, `undergarden:smogstem_slab`, `undergarden:wigglewood_slab` |
 | farmersdelight | kaleidoscope_cookery | 9 | `kaleidoscope_cookery:stuffed_dough_food` |
-| exile_core | ae2 | 4 | `#c:gems/certus_quartz`, `ae2:charged_certus_quartz_crystal` |
-| exile_core | ars_nouveau | 4 | `ars_nouveau:air_essence`, `ars_nouveau:glyph_dispel`, `ars_nouveau:green_archwood_log`, `ars_nouveau:purple_archwood_log` |
+| exile_core | satiscraftory | 9 | `#c:screws` |
+| pamhc2foodextended | alexsmobs | 9 | `#c:crops/banana`, `#c:fruits/banana` |
+| create | satiscraftory | 8 | `#c:screws` |
+| exile_core | ars_nouveau | 8 | `ars_nouveau:air_essence`, `ars_nouveau:archwood_planks`, `ars_nouveau:glyph_dispel`, `ars_nouveau:green_archwood_log` |
+| create | garnished | 7 | `garnished:nut_slab`, `garnished:sepia_slab`, `garnished:torrid_blend` |
+| not_enough_glyphs | exile_core | 7 | `exile_core:timer_1s` |
+| pamhc2foodcore | farmersdelight | 7 | `farmersdelight:melon_juice`, `farmersdelight:minced_beef` |
+| pamhc2foodextended | spawn | 7 | `#c:crops/date`, `#c:fruits/date` |
+| create | hexalia | 6 | `hexalia:cottonwood_slab`, `hexalia:willow_slab` |
+| create | spawn | 6 | `spawn:date_slab`, `spawn:rotten_slab` |
+| create | botania | 6 | `botania:dreamwood_slab`, `botania:livingwood_slab` |
+| create | alexscaves | 6 | `alexscaves:pewen_slab`, `alexscaves:thornwood_slab` |
+| pamhc2foodextended | autumnity | 6 | `#c:crops/maple` |
+| create | createaddition | 5 | `#c:rods/iron`, `#c:wires/copper`, `#c:wires/electrum` |
+| exile_tinkers | exile_wilderness | 5 | `#c:ingots/enderite`, `exile_wilderness:gorgon_eye`, `exile_wilderness:hoplite_spearhead`, `exile_wilderness:larvikite_core` |
+| exile_tinkers | irons_spellbooks | 5 | `#c:ingots/pyrium`, `irons_spellbooks:divine_pearl`, `irons_spellbooks:lightning_bottle` |
+| exile_core | rocketnautics | 5 | `rocketnautics:lunar_regolith`, `rocketnautics:titanium_alloy`, `rocketnautics:titanium_alloy_sheet` |
+| exile_frontier | tconstruct | 5 | `#c:ingots/cobalt`, `tconstruct:ender_slime_crystal`, `tconstruct:seared_brick`, `tconstruct:sky_congealed_slime` |
+| exile_frontier | create | 5 | `#c:ingots/brass`, `#c:plates/brass`, `create:nozzle`, `create:precision_mechanism` |
+| pamhc2foodcore | bakery | 5 | `bakery:toast` |
+| pamhc2foodcore | expandeddelight | 5 | `expandeddelight:apple_juice`, `expandeddelight:sweet_berry_jelly`, `expandeddelight:sweet_berry_juice` |
+| pamhc2foodextended | herbalbrews | 5 | `#c:crops/tealeaf` |
+| pamhc2foodextended | fishofthieves | 5 | `#c:fruits/pomegranate` |
+| create | tconstruct | 4 | `#tconstruct:casts/multi_use/nugget`, `#tconstruct:casts/single_use/nugget`, `tconstruct:pick_head`, `tconstruct:small_blade` |
+| exile_core | aether | 4 | `aether:skyroot_planks` |
+| exile_core | alpinewhispers | 4 | `alpinewhispers:arolla_pine_planks` |
+| exile_core | immersive_weathering | 4 | `immersive_weathering:charred_planks` |
+| exile_core | trailandtales_delight | 4 | `trailandtales_delight:crystal_wood_planks` |
+| exile_core | deeperdarker | 4 | `deeperdarker:echo_planks` |
+| exile_core | autumnity | 4 | `autumnity:maple_planks` |
+| exile_core | meadow | 4 | `meadow:pine_planks` |
+| exile_core | beachparty | 4 | `beachparty:palm_planks` |
 | exile_core | neovitae | 4 | `neovitae:blood_stained_glass`, `neovitae:bloodstone_brick`, `neovitae:tabula_animata` |
-| exile_core | irons_spellbooks | 3 | `#irons_spellbooks:blood_focus`, `irons_spellbooks:legendary_ink` |
+| createcafe | farm_and_charm | 4 | `#c:foods/strawberry`, `#c:fruits/strawberries`, `#neoforge:fruits/strawberry`, `farm_and_charm:strawberry` |
+| pamhc2foodcore | create | 4 | `create:bar_of_chocolate` |
+| pamhc2foodextended | twilightdelight | 4 | `twilightdelight:blackberry_jelly`, `twilightdelight:raspberry_jelly` |
+| create | aether | 3 | `aether:skyroot_slab` |
+| create | alpinewhispers | 3 | `alpinewhispers:arolla_pine_slab` |
+| create | immersive_weathering | 3 | `immersive_weathering:charred_slab` |
+| create | expandeddelight | 3 | `expandeddelight:cinnamon_slab` |
+| create | fishofthieves | 3 | `fishofthieves:coconut_slab` |
+| create | trailandtales_delight | 3 | `trailandtales_delight:crystal_wood_slab` |
+| create | autumnity | 3 | `autumnity:maple_slab` |
+| create | meadow | 3 | `meadow:pine_slab` |
+| create | beachparty | 3 | `beachparty:palm_slab` |
+| chemlib | celestech | 3 | `#c:dusts/ilmenite`, `celestech:spodumene` |
+| chemlib | exile_core | 3 | `exile_core:alum`, `exile_core:beryl_crystal`, `exile_core:raw_tin_block` |
 | chemlib | oritech | 3 | `oritech:copper_gem`, `oritech:iron_gem`, `oritech:nickel_gem` |
-| createcafe | farm_and_charm | 3 | `#c:foods/strawberry`, `#c:fruits/strawberries`, `#neoforge:fruits/strawberry` |
+| exile_core | irons_spellbooks | 3 | `#irons_spellbooks:blood_focus`, `irons_spellbooks:legendary_ink` |
+| createcafe | pamhc2crops | 3 | `#c:fruits/blackberry`, `#c:fruits/raspberry` |
+| dustydecorations | farmersdelight | 3 | `farmersdelight:canvas` |
 | goety | tconstruct | 3 | `tconstruct:tinkers_anvil` |
+| wok_and_bowl | naturalist | 3 | `naturalist:bushmeat`, `naturalist:mammoth_meat`, `naturalist:venison` |
+| pamhc2crops | createcafe | 3 | `#c:crops/cassava` |
+| pamhc2crops | herbalbrews | 3 | `#c:crops/tealeaf` |
+| pamhc2crops | ubesdelight | 3 | `#c:crops/garlic` |
+| pamhc2crops | farmersdelight | 3 | `#c:crops/onion` |
+| pamhc2foodcore | culturaldelights | 3 | `culturaldelights:ice_cream`, `culturaldelights:vinegar` |
+| pamhc2foodextended | createcafe | 3 | `#c:crops/coffeebean`, `createcafe:iced_coffee` |
+| pamhc2trees | crittersandcompanions | 3 | `crittersandcompanions:acorn` |
+| pamhc2trees | alexscaves | 3 | `alexscaves:pine_nuts` |
 
 ## Excluded
 
