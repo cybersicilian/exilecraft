@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-16 15:26 MST, by local-agent-mode-eng-journal: Seventeen process blocks left vanilla textures for their own models and art: twelve workshop blocks (96d174eef, tools/textures/works_room.py) and the pit kiln, charcoal pit, landfills and Nullium bin (tools/textures/wor… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-17 09:57 MST, by local-agent-mode-eng-journal: Notice board reworked: 3x3 block (one block without room, old boards grow), posters drawn on the cork (wanted, needs, pests, relief, notes, builders, town news), eleven new errand forms, and towns no longer ask for dirt… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -258,7 +258,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-16 15:26 MST** · local-agent-mode-eng-journal · `h-d40034` — Seventeen process blocks left vanilla textures for their own models and art: twelve workshop blocks (96d174eef, tools/textures/works_room.py) and the pit kiln, charcoal pit, landfills and Nullium bin (tools/textures/works_pit.py). **Next:** #3558: the blocks with own art where nothing moves (list on the issue).
+- **2026-12-17 09:57 MST** · local-agent-mode-eng-journal · `h-ec3a78` — Notice board reworked: 3x3 block (one block without room, old boards grow), posters drawn on the cork (wanted, needs, pests, relief, notes, builders, town news), eleven new errand forms, and towns no longer ask for dirt paths, farmland, leaves or patterned bl… **Next:** Look at the board in a client against the checklist in #3580. **Issues:** opened #3580.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
