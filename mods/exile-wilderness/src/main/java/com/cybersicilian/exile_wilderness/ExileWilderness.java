@@ -89,6 +89,9 @@ public final class ExileWilderness {
         // Ring holds refuse starts through Exile Core's one structure veto (generation, /locate, the world map: #1683).
         com.cybersicilian.exile_core.world.structure.StructureVetoes.register(
                 com.cybersicilian.exile_wilderness.world.rings.RingStructures::refuses);
+        // and one shared spacing between structure sets (#3561).
+        com.cybersicilian.exile_core.world.structure.StructureVetoes.register(
+                com.cybersicilian.exile_wilderness.world.rings.StructureSpacing::refuses);
         Landmarks.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag
@@ -142,6 +145,8 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onLevelLoad);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
                 com.cybersicilian.exile_wilderness.world.border.DimensionBorders.onServerStopped());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.rings.StructureSpacing.onServerStopped());
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.EdgeWind::onPlayerTick);
         // The Boundary Seas past the land's circle, and sailing over the square's edge to the opposite one (2026-12-01).
         com.cybersicilian.exile_wilderness.world.sea.SeaContinents.register(modBus);

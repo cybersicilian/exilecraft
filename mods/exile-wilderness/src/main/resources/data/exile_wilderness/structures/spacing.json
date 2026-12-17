@@ -1,0 +1,28 @@
+{
+  "_comment": "Structures keep off each other across their sets (StructureSpacing, #3561). Sets from the most important to the least, each with its reach: how many chunks it spreads from its start. A start is refused where a set above it starts within both reaches together. A set not listed here is untouched, and ids a run doesn't have never match.",
+  "sets": [
+    {"set": "exile_command:settlement_hubs", "reach": 5},
+    {"set": "exile_command:settlement_hamlets", "reach": 4},
+    {"set": "exile_wilderness:wayworks_keeps", "reach": 2},
+    {"set": "exile_frontier:hall_of_standards", "reach": 3},
+    {"set": "exile_frontier:sepulchre", "reach": 3},
+    {"set": "exile_wilderness:wayworks_market", "reach": 1},
+    {"set": "exile_command:settlement_steadings", "reach": 1},
+    {"set": "exile_wilderness:wayworks_towers", "reach": 1},
+    {"set": "exile_wilderness:wayworks_taverns", "reach": 1},
+    {"set": "exile_frontier:starfall_crater", "reach": 4},
+    {"set": "exile_wilderness:relay_pylon", "reach": 2},
+    {"set": "exile_wilderness:tuning_tower", "reach": 1},
+    {"set": "exile_frontier:sour_chasm", "reach": 5},
+    {"set": "exile_wilderness:wayworks_dungeons", "reach": 1},
+    {"set": "apotheosis:towers", "reach": 0},
+    {"set": "exile_wilderness:old_workings", "reach": 2},
+    {"set": "exile_wilderness:survey_post", "reach": 0},
+    {"set": "exile_wilderness:cold_camp", "reach": 0},
+    {"set": "exile_wilderness:wayworks_camps", "reach": 0},
+    {"set": "exile_wilderness:old_well", "reach": 0},
+    {"set": "exile_wilderness:wayside_shrine", "reach": 0},
+    {"set": "exile_wilderness:wayworks_geology", "reach": 0},
+    {"set": "exile_wilderness:wayworks_nature", "reach": 0}
+  ]
+}
