@@ -111,6 +111,9 @@ public final class DressingGameTest {
         int want = Dressing.ROCKER_BOX.yield(heavy.getCount());
         helper.assertTrue(count(got, heavy.getItem()) == want, "the heavy fraction " + want + ", got " + count(got, heavy.getItem()));
         helper.assertTrue(!RockerBoxBlock.rock(level, pos, who), "nothing left to rock");
+        helper.assertTrue(RockerBoxBlock.tip(level, pos, crushed.copyWithCount(1), who), "another goes in");
+        level.destroyBlock(pos, false);
+        helper.assertItemEntityPresent(crushed.getItem(), AT, 2);
         helper.succeed();
     }
 

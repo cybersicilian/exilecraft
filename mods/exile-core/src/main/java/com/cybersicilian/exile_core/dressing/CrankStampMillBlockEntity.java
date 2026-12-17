@@ -129,16 +129,6 @@ public final class CrankStampMillBlockEntity extends CrankedBlockEntity implemen
         return inventory.take();
     }
 
-    /** Hands a player everything in the tray; false when it is empty. */
-    boolean handOut(Worker who) {
-        boolean any = false;
-        for (ItemStack s = take(who); !s.isEmpty(); s = take(who)) {
-            who.receive(s);
-            any = true;
-        }
-        return any;
-    }
-
     @Override public Optional<Skill> skill() { return Optional.of(Skill.MINING); }
 
     @Override public int strokeTicks() { return 12; }

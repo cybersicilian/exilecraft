@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** How a {@link HandStationBlock} stands: the cut so far, the jaws, the dust under it. Saved, so it looks the same after a reload. */
 @KeepsState.Exempt("keeps only how the station's parts stand, for the piece on it, which drops")
-public final class HandStationBlockEntity extends FixtureBlockEntity {
+public class HandStationBlockEntity extends FixtureBlockEntity {
     HandStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int parts) { super(type, pos, state, parts); }
 
     /** Registers {@code station}'s block entity under its own name. */

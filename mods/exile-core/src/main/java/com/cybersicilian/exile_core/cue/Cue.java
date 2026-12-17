@@ -115,6 +115,7 @@ public final class Cue {
             Marks.init(r);
             com.cybersicilian.exile_core.ask.Tracker.register(r);   // the quest tracker (#2683)
             Made.register(r);
+            Handed.register(r);
             Tells.register(r);
         });
         Why.init(modBus);
@@ -285,6 +286,11 @@ public final class Cue {
     /** Something was made from things out of sight (crates, storage): only the popup of what it made. */
     public static void made(ServerLevel level, BlockPos pos, List<ItemStack> made) {
         Made.show(level, over(pos), List.of(), made);
+    }
+
+    /** Something was made and handed straight to {@code taker}: it pops up, then flies to their hand. */
+    public static void made(ServerLevel level, BlockPos pos, ItemStack made, Entity taker) {
+        Made.show(level, over(pos), List.of(), List.of(made), taker);
     }
 
     /** Where a station's pieces meet and its made things pop up: a little over the block's top. */

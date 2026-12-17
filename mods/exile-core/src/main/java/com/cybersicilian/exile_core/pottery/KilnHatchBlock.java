@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.part.Stir;
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
@@ -110,14 +112,18 @@ public class KilnHatchBlock extends BaseEntityBlock implements Heat.Source {
         // The same calls a townsperson working the kiln makes (Workable.Station; docs/station-work.md).
         Worker who = Worker.of((ServerPlayer) player);
         if (ignite) kiln.ignite(who, stack);
-        else kiln.offer(who, stack);
+        else if (kiln.offer(who, stack)) Stir.at(level, pos, Stir.Kind.THUMP);
         return ItemInteractionResult.SUCCESS;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (level.getBlockEntity(pos) instanceof KilnHatchBlockEntity kiln && player instanceof ServerPlayer sp) kiln.handUse(Worker.of(sp));
+        if (level.getBlockEntity(pos) instanceof KilnHatchBlockEntity kiln && player instanceof ServerPlayer sp) {
+            int held = kiln.pieces().size();
+            kiln.handUse(Worker.of(sp));
+            if (kiln.pieces().size() != held) Stir.at(level, pos, Stir.Kind.THUMP);
+        }
         return InteractionResult.CONSUME;
     }
 
@@ -131,12 +137,17 @@ public class KilnHatchBlock extends BaseEntityBlock implements Heat.Source {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(LIT)) return;
+        if (!(level.getBlockEntity(pos) instanceof KilnHatchBlockEntity kiln) || !state.getValue(LIT) && !kiln.fired()) return;
         Direction f = state.getValue(FACING);
         double x = pos.getX() + 0.5 + f.getStepX() * 0.52 + (random.nextDouble() - 0.5) * 0.5 * Math.abs(f.getStepZ());
         double z = pos.getZ() + 0.5 + f.getStepZ() * 0.52 + (random.nextDouble() - 0.5) * 0.5 * Math.abs(f.getStepX());
         double y = pos.getY() + 0.2 + random.nextDouble() * 0.5;
+        if (kiln.fired()) {
+            Waits.ready(level, x, y, z, 0, random);
+            return;
+        }
+        float share = Waits.share(kiln, (float) kiln.progress(), kiln.burnLeft(), !kiln.damped(), level.getGameTime());
         if (random.nextInt(3) == 0) level.addParticle(ParticleTypes.SMALL_FLAME, x, y, z, 0, 0.01, 0);
-        level.addParticle(ParticleTypes.SMOKE, x, pos.getY() + 0.9, z, 0, 0.02, 0);
+        Waits.smoke(level, x, pos.getY() + 0.9, z, share, random);
     }
 }

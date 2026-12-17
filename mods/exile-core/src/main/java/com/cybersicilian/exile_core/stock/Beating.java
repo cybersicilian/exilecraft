@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import org.joml.Vector3f;
@@ -91,9 +92,9 @@ public final class Beating {
         return true;
     }
 
-    /** Takes the ingot back off, blows and all; empty when there is none. */
-    public static ItemStack take(ServerLevel level, BlockPos pos) {
-        return Worktop.take(level, pos, SLOT);
+    /** Takes the ingot back off into {@code taker}'s hand, blows and all; empty when there is none. */
+    public static ItemStack take(ServerLevel level, BlockPos pos, Entity taker) {
+        return Worktop.take(level, pos, SLOT, taker);
     }
 
     /** With an ingot on the face, the blows dial and the plate it gives; null when there is none. */

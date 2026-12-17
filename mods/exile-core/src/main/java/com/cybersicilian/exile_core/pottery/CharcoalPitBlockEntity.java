@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.pottery;
 
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.Packet;
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.cue.Cue;
 import javax.annotation.Nullable;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -125,6 +129,9 @@ public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
     @Override
     public @Nullable com.cybersicilian.exile_core.work.Step next() { return logs.isEmpty() ? null : new com.cybersicilian.exile_core.work.Step.Wait(left); }
 
+    /** How far the pile has charred, for a client: what it was last told, run on. */
+    float charred(double now) { return Waits.share(this, (TICKS - left) / (float) TICKS, left, true, now); }
+
     public void status(ServerPlayer player) {
         Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, (TICKS - left) / (double) TICKS, new ItemStack(Items.CHARCOAL));
     }
@@ -174,5 +181,17 @@ public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
         logs.clear();
         for (long l : tag.getLongArray("logs")) logs.add(BlockPos.of(l));
         left = tag.contains("left") ? tag.getInt("left") : TICKS;
+        Waits.heard(this);
     }
+
+    /** A client is told only how long is left, for the smoke. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("left", left);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 }

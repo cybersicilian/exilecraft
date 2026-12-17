@@ -83,7 +83,7 @@ public class WorkCrateBlock extends BaseEntityBlock implements Part.Parted {
             return InteractionResult.CONSUME;
         }
         if (part.equals(SAMPLE)) {
-            ItemStack sample = Worktop.take(sl, pos, SAMPLE);
+            ItemStack sample = Worktop.take(sl, pos, SAMPLE, player);
             if (!sample.isEmpty() && !player.getInventory().add(sample)) player.drop(sample, false);
             if (!sample.isEmpty()) return InteractionResult.CONSUME;
         }
@@ -103,7 +103,8 @@ public class WorkCrateBlock extends BaseEntityBlock implements Part.Parted {
                                               InteractionHand hand, BlockHitResult hit) {
         if (held.isEmpty() || !Part.is(SAMPLE, state, pos, hit.getLocation())) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level instanceof ServerLevel sl)) return ItemInteractionResult.SUCCESS;
-        ItemStack previous = setSample(sl, pos, held);
+        ItemStack previous = Worktop.take(sl, pos, SAMPLE, player);
+        setSample(sl, pos, held);
         if (!player.getAbilities().instabuild) held.shrink(1);
         if (!previous.isEmpty() && !player.getInventory().add(previous)) player.drop(previous, false);
         level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.6f, 1.2f);

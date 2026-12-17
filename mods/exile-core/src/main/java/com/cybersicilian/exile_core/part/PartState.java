@@ -86,9 +86,9 @@ public final class PartState {
     // --- what the client shows ---------------------------------------------------------------------------------------
 
     /**
-     * The part's share at {@code now} (game time with the partial tick), on its way to {@code want} at the pace of a full
-     * travel in {@code ticks}. {@code round}: 0 and 1 are the same place, so it goes the short way. A part first seen is
-     * already there.
+     * The part's share at {@code now} (game time with the partial tick), on its way to {@code want}: nearly there after
+     * {@code ticks} for a full travel, slowing as it comes in so it never stops dead. {@code round}: 0 and 1 are the same
+     * place, so it goes the short way. A part first seen is already there.
      */
     public float ease(int part, float want, float ticks, boolean round, double now) {
         double since = now - seen[part];
@@ -96,8 +96,8 @@ public final class PartState {
         if (Double.isNaN(since) || since > 200) return shown[part] = want;
         float away = want - shown[part];
         if (round) away -= Math.round(away);
-        float step = (float) Math.max(0, since) / ticks;
-        shown[part] += Math.clamp(away, -step, step);
+        float gone = (float) Math.max(0, since) / ticks, step = 1.5f * gone;
+        shown[part] += Math.abs(away) < 0.002f ? away : Math.clamp(away * (1 - (float) Math.exp(-5 * gone)), -step, step);
         if (round) shown[part] -= (float) Math.floor(shown[part]);
         return shown[part];
     }
@@ -125,6 +125,27 @@ public final class PartState {
             speed[part] = (speed[part] - stiff * pull * since) * fade;
         }
         return (float) (come[part] - Math.floor(come[part]));
+    }
+
+    /**
+     * A part hung on a hinge or dropped into place, on its way to {@code want}: it swings a little past and back before it
+     * rests. {@code stiff}: how hard it is pulled (0.5 is there in about five ticks, at rest in fifteen). The share goes
+     * past 0 or 1 on the way; what stops the part there is its linkage's to say (part/client {@code Linkage}).
+     */
+    public float swing(int part, float want, float stiff, double now) {
+        double since = now - seen[part];
+        seen[part] = now;
+        if (Double.isNaN(since) || since > 200) {
+            speed[part] = 0;
+            return shown[part] = want;
+        }
+        if (since <= 0) return shown[part];
+        // a lightly damped spring, solved exactly, so a slow frame can't throw it
+        double off = shown[part] - want, damp = 0.6 * stiff, beat = 0.8 * stiff;
+        double fade = Math.exp(-damp * since), cos = Math.cos(beat * since), sin = Math.sin(beat * since);
+        double push = speed[part];
+        speed[part] = fade * (push * cos - (damp * push + stiff * stiff * off) / beat * sin);
+        return shown[part] = (float) (want + fade * (off * cos + (push + damp * off) / beat * sin));
     }
 
     /** A part set rocking by a pulse: to and fro about the middle (0.5), each swing smaller, still again in time. */

@@ -38,6 +38,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.TellRenderer.init();   // a looked-at block's dial and next step, for the looker (docs/diegetic-tells.md)
         com.cybersicilian.exile_core.cue.client.MadeRenderer.init();   // a station's pieces gather and what they made pops up
+        com.cybersicilian.exile_core.cue.client.HandedRenderer.init();   // what you take off a station flies to your hand (#3571)
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
         com.cybersicilian.exile_core.hints.client.HintCards.init();   // a process's how-to, once, as a card in the world
         com.cybersicilian.exile_core.hints.client.HintJournal.init(modBus);   // the last hints, at the screen's left edge

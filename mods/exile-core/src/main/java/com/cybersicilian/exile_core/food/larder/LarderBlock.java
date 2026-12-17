@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.food.larder;
 
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.ExileFood;
@@ -48,6 +51,17 @@ public final class LarderBlock extends FacingEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide ? null : createTickerHelper(type, ExileFood.LARDER_BE.get(), LarderBlockEntity::serverTick);
+    }
+
+    /** A cured cut glints where it hangs. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (!(level.getBlockEntity(pos) instanceof LarderBlockEntity larder)) return;
+        int i = random.nextInt(larder.rack().size());
+        if (larder.rack().cure(i) < 1) return;
+        Direction along = state.getValue(FACING).getClockWise();
+        double at = (i + 1) * 0.2 - 0.5;   // the hooks stand a fifth of the frame apart (LarderRenderer)
+        Waits.ready(level, pos.getX() + 0.5 + along.getStepX() * at, pos.getY() + 0.5, pos.getZ() + 0.5 + along.getStepZ() * at, 0.08, random);
     }
 
     @Override

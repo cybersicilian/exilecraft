@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.world.weather.Sky;
@@ -99,6 +100,9 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station,
         }
         return need > 0 ? need : FuelTable.kilnDefaultEnergy();
     }
+
+    /** Ticks of the burn left. */
+    public int burnLeft() { return burnLeft; }
 
     /** Share of the burn done, 0 to 1 (for the status line). */
     public float progress() { return burnTotal <= 0 ? 0f : 1f - (float) burnLeft / burnTotal; }
@@ -469,6 +473,7 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station,
         ContainerHelper.loadAllItems(tag.getCompound("pieces"), pieces, registries);
         burnLeft = tag.getInt("burn_left");
         burnTotal = tag.getInt("burn_total");
+        Waits.heard(this);
         energy = tag.getInt("energy");
         kindling = tag.getInt("kindling");
         ListTag list = tag.getList("fuel", Tag.TAG_COMPOUND);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.client;
 
+import com.cybersicilian.exile_core.part.client.Arrivals;
 import com.cybersicilian.exile.rules.Curing;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.larder.CuringRack;
@@ -18,8 +19,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /**
  * The cuts on a larder's hooks (docs/food-systems.md § The slice): each hangs under its bone hook, facing out of the
- * frame. A cured cut hangs still; one still curing turns a little in the draught, so the frame shows at a glance which
- * are done. A cheese wheel (#2362) hangs in its net a little lower and still. The hook positions match the block
+ * frame. A raw cut turns in the draught, less and less as it cures, and a cured one hangs still, so the frame shows at a
+ * glance how far each has come. A cheese wheel (#2362) hangs in its net a little lower and still. The hook positions match the block
  * model's ({@code models/block/larder.json}). {@link #hang} draws one hook for the curing chamber too.
  */
 public final class LarderRenderer implements BlockEntityRenderer<LarderBlockEntity> {
@@ -43,8 +44,10 @@ public final class LarderRenderer implements BlockEntityRenderer<LarderBlockEnti
         int seed = (int) be.getBlockPos().asLong();
         float yaw = 180f - be.getBlockState().getValue(FacingEntityBlock.FACING).toYRot();
         CuringRack rack = be.rack();
+        Arrivals.Seats seats = Arrivals.seats(be, Curing.HOOKS, t);
         for (int i = 0; i < Curing.HOOKS; i++) {
-            if (rack.cut(i).isEmpty()) continue;
+            Arrivals.Seat seat = seats.at(i, rack.cut(i));
+            if (seat.empty()) continue;
             pose.pushPose();
             pose.translate(0.5f, 0f, 0.5f);
             pose.mulPose(Axis.YP.rotationDegrees(yaw));
@@ -52,21 +55,23 @@ public final class LarderRenderer implements BlockEntityRenderer<LarderBlockEnti
             float swing = be.parts().sway(LarderBlockEntity.RAIL, PERIOD + i, FADE, t) * 2 - 1;   // each on its own beat
             pose.mulPose(Axis.XP.rotationDegrees(SWING * swing));
             pose.translate(0f, HANG_Y - HOOK_Y, 0f);
-            hang(items, rack, i, t, pose, buffers, light, overlay, level, seed + i);
+            hang(items, seat, rack, i, t, pose, buffers, light, overlay, level, seed + i);
             pose.popPose();
         }
     }
 
     /**
-     * One hook's cut at the pose's hook point, facing the pose's +Z: it turns in the draught while it cures; a wheel
-     * hangs lower, in its net, and still. Shared with the curing chamber's chains.
+     * One hook's cut at the pose's hook point, facing the pose's +Z: it turns in the draught, less as it cures; a wheel
+     * hangs lower, in its net, and still. {@code seat}: the cut as it comes onto the hook or goes off it. Shared with the curing chamber's chains.
      */
-    static void hang(ItemRenderer items, CuringRack rack, int i, float t, PoseStack pose, MultiBufferSource buffers,
+    static void hang(ItemRenderer items, Arrivals.Seat seat, CuringRack rack, int i, float t, PoseStack pose, MultiBufferSource buffers,
                      int light, int overlay, Level level, int seed) {
-        ItemStack cut = rack.cut(i);
+        ItemStack cut = seat.stack();
+        pose.translate(0f, -seat.above(), 0f);   // up onto the hook, and down off it
         if (CuringRack.cheese(cut)) pose.translate(0f, -NET_DROP, 0f);
-        if (rack.curing(i)) pose.mulPose(Axis.YP.rotationDegrees(12f * (float) Math.sin(t / 30f + i * 1.7f)));
-        pose.scale(SCALE, SCALE, SCALE);
+        if (rack.curing(i)) pose.mulPose(Axis.YP.rotationDegrees(12f * (1 - 0.8f * rack.cure(i)) * (float) Math.sin(t / 30f + i * 1.7f)));
+        float scale = SCALE * seat.size();
+        pose.scale(scale, scale, scale);
         items.renderStatic(cut, ItemDisplayContext.FIXED, light, overlay, pose, buffers, level, seed);
     }
 }

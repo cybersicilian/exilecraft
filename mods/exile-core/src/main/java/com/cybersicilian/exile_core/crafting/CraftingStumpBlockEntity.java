@@ -278,6 +278,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         ItemStack here = item(row, col);
         if (here.isEmpty()) return;
         setItem(row, col, ItemStack.EMPTY);
+        StumpWork.lifted(this, row, col, here, player);   // before the inventory takes the stack (#3571)
         give(player, here);
         changed();
     }

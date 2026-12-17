@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.workshop;
 
+import net.minecraft.util.RandomSource;
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
@@ -124,6 +126,14 @@ public final class ApplianceBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof ApplianceBlockEntity be) || !be.busy()) return InteractionResult.PASS;
         if (!level.isClientSide && player instanceof ServerPlayer sp) be.use(Worker.of(sp), ItemStack.EMPTY);
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** What it made glints until it is taken. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof ApplianceBlockEntity be && !be.shownDone().isEmpty()) {
+            Waits.ready(level, pos.getX() + 0.5, pos.getY() + shape.max(Direction.Axis.Y), pos.getZ() + 0.5, 0.25, random);
+        }
     }
 
     @Override

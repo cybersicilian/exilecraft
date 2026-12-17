@@ -360,13 +360,28 @@ stays worth 1 a stroke, as before; a full swing is about a third faster with a t
 10 calories there is no swing. Townsfolk, automatons and fake players always work at 1. A chime and gold motes mark the swing
 found and full, for everyone near. After six strokes with no swing, a card explains it once (`exile_core:swing`).
 
-Who uses it: quern, sawhorse, crank sawmill, crank stamp mill, crank stone saw, drawing bench, spalling stone (ore and
+Who uses it: spinning wheel, quern, sawhorse, crank sawmill, crank stamp mill, crank stone saw, drawing bench, spalling stone (ore and
 plates), rocker box, mason table, bench vise, lab appliances, the blast furnace's pump and kitchen handwork. Stations that
 already reward aim (knapping, carving, forge, assembly, cauldron, gunsmith's vise) don't. To add one, count strokes
 with `Swing.stroke(...)` in place of 1 and send no `Beats.beat` of your own.
 
 **Pieces settle.** A piece laid on a `Worktop` glides from the nearest hand to its place (`worktop/Settling`), and a new
 thing in any `Shows` block comes down and settles (`part/client/Arrivals`). A station needs to do nothing for either.
+
+**And go to your hand.** What a player takes off flies from where it stood to their hand in a quarter second, seen by
+everyone near (`cue/Handed`). The real thing is in the inventory at once; only its picture flies. `Worktop.take(level, pos,
+slot, taker)` and `CrankedBlockEntity.handOut` do it; any other `Shows` block calls `Handed.fly(taker, pos, state, shown)`,
+and `Cue.made(level, pos, stack, taker)` sends a finished thing on after its popup. A piece that must move with the
+station's parts is held by a `HeldPieceBlockEntity`, not a `Worktop` display.
+
+**Waits and stores move too.** Shared pieces, so a new block needs a line or two:
+
+- `part/Waits`: call `heard(be)` on loading what the server sent, and `share(...)` runs the count on smoothly, with no packet
+  a tick. `smoke` thins a fire's smoke by how far along it is; `ready` is the gold twinkle of a thing that is done.
+- `part/Stir`: a block's small answer to a hand, with or without a block entity (a crate thumps, a sack bulges, a wire
+  quivers and tugs its neighbours). For hands only, never for a hopper's every move.
+- `part/client/Arrivals.seats`: for a renderer that isn't `Shows`, things come down into place and lift away when taken.
+- `Drive.lid`, `Drive.swing`: lids and handles with weight. `part/client/Eases`: a level or glow with no part of its own.
 
 ## What a station shows
 
@@ -382,10 +397,10 @@ station is the real thing.
 | Crank stamp mill | Crank, shaft and cams; three stamps lift in turn and drop | The ore under the stamps |
 | Drawing bench | Crank and two rolls turning against each other | The piece going through the rolls |
 | Bench vise | The screw turns and the jaw closes; tongs pull at the draw plate | The piece clamped |
-| Rocker box | The cradle rocks and settles, water runs over the riffles | The ore on the screen |
+| Rocker box | The cradle rocks and settles, water runs over the riffles | The ore on the screen, rocking with the cradle |
 | Sawhorse | | The log, the cut deepening, sawdust heaping under it |
 | Spalling stone | The piece jolts and flattens under each blow | Chips gathering |
-| Spinning wheel | Wheel, bobbin and treadle | |
+| Spinning wheel | Wheel, bobbin and treadle, a stroke a turn | The wool thinning on the distaff, the yarn filling the bobbin |
 
 A crank has weight (`PartState.spin`): a stroke sends it round, it coasts to rest, and strokes kept in time run into one
 another. Motion is in `part/client/HandWorks`; a crank station extends `work/CrankedBlockEntity` (feed, tray, progress), a

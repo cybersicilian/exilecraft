@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.part.Stir;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -116,6 +117,7 @@ public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source 
         if (moved > 0) {
             player.setItemInHand(hand, rest);
             level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.7f, 1f);
+            Stir.at(level, pos, Stir.Kind.THUMP);
         }
         if (player instanceof ServerPlayer sp) peek(sp, pos, be);   // full or not, what it holds now
         return ItemInteractionResult.SUCCESS;
@@ -135,6 +137,7 @@ public class PotteryStorageBlock extends BaseEntityBlock implements Tell.Source 
             ItemStack out = h.extractItem(i, h.getStackInSlot(i).getCount(), false);
             if (!sp.getInventory().add(out)) sp.drop(out, false);
             level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.5f, 0.8f);
+            Stir.at(level, pos, Stir.Kind.THUMP);
             peek(sp, pos, be);   // what's left
             return InteractionResult.CONSUME;
         }

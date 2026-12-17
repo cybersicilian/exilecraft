@@ -25,15 +25,17 @@ import org.joml.Quaternionf;
 /**
  * Draws {@link Made}: the pieces lift from where they lay, turning up from flat, and draw together over the block with a
  * little arc; then what they made pops up there with a puff of its crumbs, swells past full size, settles, turns once
- * and shrinks away. Several made things fly outward from the spot as they pop. The same finish as the crafting stump's
- * ({@code crafting/client/StumpRenderer}), timed in wall time so a slow tick never stalls it. It is the world moving,
- * not an overlay, so it draws with the HUD hidden too.
+ * and shrinks away, or flies to the hand of whoever it was handed to. Several made things fly outward from the spot as
+ * they pop. The same finish as the crafting stump's ({@code crafting/client/StumpRenderer}), timed in wall time so a slow
+ * tick never stalls it. It is the world moving, not an overlay, so it draws with the HUD hidden too.
  */
 public final class MadeRenderer {
     static final long GATHER_MS = 380, POP_MS = 720;
     static final int MAX_LIVE = 8;
     /** A piece's size where it lay ({@code worktop.Worktop.SCALE}) and where the pieces meet; the popup's size. */
     static final float LAID = 0.5f, MET = 0.18f, POP = 0.42f;
+    /** The share of the popup after which it goes: what is left of it is about as long as {@link HandedRenderer}'s flight. */
+    static final float GOES = 0.66f;
 
     static final class Live {
         final Made.Show show;
@@ -112,12 +114,13 @@ public final class MadeRenderer {
         }
     }
 
-    /** What was made at t (0..1): swells to 1.25, settles, turns once, shrinks away; several spread outward. */
+    /** What was made at t (0..1): swells to 1.25, settles, turns once, shrinks away or goes to a hand; several spread outward. */
     static void pop(PoseStack pose, MultiBufferSource buffers, Minecraft mc, Camera cam, Made.Show s, float t, int light) {
         float size = t < 0.15f ? 1.25f * t / 0.15f
                 : t < 0.3f ? 1.25f - 0.25f * (t - 0.15f) / 0.15f
-                : t < 0.7f ? 1f
-                : 1f - (t - 0.7f) / 0.3f;
+                : 1f;
+        float going = smooth((t - GOES) / (1 - GOES));
+        Vec3 hand = s.taker() == Made.NOBODY || going <= 0 ? null : HandedRenderer.hand(mc, cam, s.taker());
         float spin = 360f * smooth(t);
         Vec3 c = cam.getPosition(), at = s.over();
         int n = s.made().size();
@@ -131,10 +134,13 @@ public final class MadeRenderer {
                 dy = 0.15 * Mth.sin(out * Mth.PI) - 0.1 * t;
             }
             pose.pushPose();
-            pose.translate(at.x + dx - c.x, at.y + dy - c.y, at.z + dz - c.z);
+            Vec3 is = at.add(dx, dy, dz);
+            if (hand != null) is = is.lerp(hand, going);
+            pose.translate(is.x - c.x, is.y - c.y, is.z - c.z);
             pose.mulPose(cam.rotation());   // faces the camera, as the cue ghosts do
             pose.mulPose(Axis.YP.rotationDegrees(spin));
-            float sc = POP * Math.max(0f, size) * (n > 1 ? 0.75f : 1f);
+            float sc = POP * size * (n > 1 ? 0.75f : 1f);
+            sc = Mth.lerp(going, sc, hand == null ? 0 : Math.min(sc, HandedRenderer.IN_HAND));
             pose.scale(sc, sc, sc);
             draw(pose, buffers, mc, s.made().get(i), light, i);
             pose.popPose();

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.client;
 
+import com.cybersicilian.exile_core.part.client.Arrivals;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.larder.ChamberRacks;
 import com.cybersicilian.exile_core.food.larder.CuringChamber;
@@ -54,18 +55,22 @@ public final class CuringChamberRenderer implements FormedDressings.Dressing {
         ItemRenderer items = Minecraft.getInstance().getItemRenderer();
         float t = level.getGameTime() + partial;
         BlockPos origin = be.getBlockPos();
+        int places = 0, place = 0;
+        for (CuringRack rack : racks.all().values()) places += rack.size();
+        Arrivals.Seats seats = Arrivals.seats(be, places, t);
         for (Map.Entry<BlockPos, CuringRack> chain : racks.all().entrySet()) {
             BlockPos o = chain.getKey();
             CuringRack rack = chain.getValue();
             int lit = LevelRenderer.getLightColor(level, origin.offset(o));
             int seed = (int) origin.offset(o).asLong();
             for (int i = 0; i < rack.size(); i++) {
-                if (rack.cut(i).isEmpty()) continue;
+                Arrivals.Seat seat = seats.at(place++, rack.cut(i));
+                if (seat.empty()) continue;
                 pose.pushPose();
                 pose.translate(o.getX() + 0.5f, o.getY() + HOOK_Y, o.getZ() + 0.5f);
                 pose.mulPose(Axis.YP.rotationDegrees(90f * i));
                 pose.translate(0f, 0f, OUT);
-                LarderRenderer.hang(items, rack, i, t, pose, buffers, lit, overlay, level, seed + i);
+                LarderRenderer.hang(items, seat, rack, i, t, pose, buffers, lit, overlay, level, seed + i);
                 pose.popPose();
             }
         }

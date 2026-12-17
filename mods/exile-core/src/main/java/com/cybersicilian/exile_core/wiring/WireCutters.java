@@ -70,6 +70,7 @@ final class WireCutters {
 
     /** Cuts {@code colour}'s strand out of the tile and hands its wire to {@code who}; the cutters wear by one. */
     static void cut(ServerLevel level, BlockPos pos, WireBundleBlockEntity be, WireColour colour, Worker who, ItemStack cutters) {
+        be.pluck();
         be.remove(colour);
         if (who.spends()) who.receive(new ItemStack(Wiring.wire(colour, be.isSignal())));
         who.use(cutters);

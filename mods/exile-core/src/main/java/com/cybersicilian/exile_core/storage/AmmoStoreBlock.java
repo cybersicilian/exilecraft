@@ -149,9 +149,11 @@ public final class AmmoStoreBlock extends StorageBoxBlock {
         if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box)) return ItemInteractionResult.FAIL;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         int n = Places.put(box, aimed(state, pos, hit.getLocation()), held, player);
-        if (n > 0) level.playSound(null, pos, kind == Kind.SHELLS ? SoundEvents.NETHERITE_BLOCK_PLACE : SoundEvents.BUNDLE_INSERT,
-                SoundSource.BLOCKS, 0.6f, 1.1f);
-        else if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.FULL);
+        if (n > 0) {
+            level.playSound(null, pos, kind == Kind.SHELLS ? SoundEvents.NETHERITE_BLOCK_PLACE : SoundEvents.BUNDLE_INSERT,
+                    SoundSource.BLOCKS, 0.6f, 1.1f);
+            box.jog();
+        } else if (player instanceof ServerPlayer sp) Cue.no(sp, pos, Why.FULL);
         return ItemInteractionResult.CONSUME;
     }
 
@@ -167,6 +169,7 @@ public final class AmmoStoreBlock extends StorageBoxBlock {
         }
         player.getInventory().placeItemBackInInventory(got);
         level.playSound(null, pos, SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.BLOCKS, 0.6f, 1.0f);
+        box.jog();
         return InteractionResult.CONSUME;
     }
 

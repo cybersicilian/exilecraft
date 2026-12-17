@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.part.Waits;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -102,7 +103,9 @@ public class MouldBlock extends BaseEntityBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (!(level.getBlockEntity(pos) instanceof MouldBlockEntity m) || !m.hot() || random.nextInt(3) != 0) return;
+        if (!(level.getBlockEntity(pos) instanceof MouldBlockEntity m) || m.empty()) return;
+        if (!m.hot()) Waits.ready(level, pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5, 0.3, random);
+        if (random.nextFloat() > m.heat()) return;   // it steams less and less as it cools
         level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.3,
                 pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0, 0.02, 0);
     }

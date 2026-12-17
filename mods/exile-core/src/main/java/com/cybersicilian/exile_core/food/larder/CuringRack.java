@@ -81,6 +81,9 @@ public final class CuringRack {
     /** Whether hook {@code i}'s cut is still curing: it turns in the draught; a cured cut and a heavy wheel hang still. */
     public boolean curing(int i) { return hooks[i] != null && !hooks[i].cured() && !cheese(cuts[i]); }
 
+    /** How far hook {@code i}'s cut has cured, 0 to 1; 0 for none and for a wheel, which only ages. */
+    public float cure(int i) { return hooks[i] == null || cheese(cuts[i]) ? 0 : (float) hooks[i].progress(); }
+
     /** A cheese wheel that ages on a hook. */
     public static boolean cheese(ItemStack s) { return !s.isEmpty() && s.is(AGEABLE_CHEESE); }
 

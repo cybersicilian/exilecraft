@@ -297,16 +297,6 @@ public final class CrankStoneSawBlockEntity extends CrankedBlockEntity implement
         return ItemStack.EMPTY;
     }
 
-    /** Hands a player everything in the tray; false when it is empty. */
-    boolean handOut(Worker who) {
-        boolean any = false;
-        for (ItemStack s = take(who); !s.isEmpty(); s = take(who)) {
-            who.receive(s);
-            any = true;
-        }
-        return any;
-    }
-
     /** No skill of its own: it trains Masonry through its niche act. */
     @Override public Optional<Skill> skill() { return Optional.empty(); }
 

@@ -52,6 +52,7 @@ public final class WireItem extends BlockItem {
         if (ctx.getPlayer() != null && !ctx.getPlayer().mayUseItemAt(pos, ctx.getClickedFace(), ctx.getItemInHand())) return false;
         if (!ctx.getLevel().isClientSide) {
             be.add(colour);
+            be.pluck();
             if (ctx.getPlayer() == null || !ctx.getPlayer().getAbilities().instabuild) ctx.getItemInHand().shrink(1);
             SoundType s = SoundType.COPPER;
             ctx.getLevel().playSound(null, pos, s.getPlaceSound(), SoundSource.BLOCKS, s.getVolume(), s.getPitch());

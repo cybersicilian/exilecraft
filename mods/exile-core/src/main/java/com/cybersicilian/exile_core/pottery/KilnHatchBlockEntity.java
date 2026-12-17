@@ -568,12 +568,12 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         super.loadAdditional(tag, registries);
         loadList(tag.getList("pieces", Tag.TAG_COMPOUND), pieces, registries);
         loadList(tag.getList("fuel", Tag.TAG_COMPOUND), fuel, registries);
+        com.cybersicilian.exile_core.part.Waits.heard(this);
         energy = tag.getInt("energy");
         kindling = tag.getInt("kindling");
         burnLeft = tag.getInt("burn_left");
         burnTotal = tag.getInt("burn_total");
-        fired = tag.getBoolean("fired");
-        damped = tag.getBoolean("damped");
+        fired = tag.getBoolean("fired"); damped = tag.getBoolean("damped");
         int[] b = tag.getIntArray("box");
         box = b.length == 6 ? new Chamber.Box(b[0], b[1], b[2], b[3], b[4], b[5]) : null;
     }

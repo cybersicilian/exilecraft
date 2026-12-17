@@ -11,6 +11,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Handed;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.food.FoodStacks;
@@ -101,9 +102,12 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     @Override
     public List<Shown> shown() {
         List<Shown> out = new ArrayList<>(shelf.shown());
-        out.add(new Shown(onBoard, 9.5f, 15.3f, 7.5f, 90, 0, 0, 0.45f));
+        out.add(laid(onBoard));
         return out;
     }
+
+    /** A dish as it lies on the board. */
+    private static Shown laid(ItemStack dish) { return new Shown(dish, 9.5f, 15.3f, 7.5f, 90, 0, 0, 0.45f); }
 
     @Override
     public Shelf shelf() { return shelf; }
@@ -257,7 +261,9 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
      */
     private boolean busy(ServerPlayer player) {
         if (ready.isEmpty()) return false;
-        Worker.of(player).receive(take(Worker.of(player)));
+        ItemStack dish = take(Worker.of(player));
+        Handed.fly(player, worldPosition, getBlockState(), List.of(laid(dish)));
+        Worker.of(player).receive(dish);
         return true;
     }
 

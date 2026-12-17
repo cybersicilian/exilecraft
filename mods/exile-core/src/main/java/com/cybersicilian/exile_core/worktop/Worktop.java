@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.worktop;
 
+import com.cybersicilian.exile_core.cue.Handed;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraft.world.entity.player.Player;
 import javax.annotation.Nullable;
@@ -16,6 +17,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -187,6 +189,23 @@ public final class Worktop {
     /** Takes what is in {@code slot} off the block. */
     public static ItemStack take(ServerLevel level, BlockPos pos, String slot) {
         return find(level, pos, slot).map(Worktop::remove).orElse(ItemStack.EMPTY);
+    }
+
+    /** As {@link #take(ServerLevel, BlockPos, String)}, for {@code taker}: it flies from where it lies to their hand ({@link Handed}). */
+    public static ItemStack take(ServerLevel level, BlockPos pos, String slot, Entity taker) {
+        Optional<Display.ItemDisplay> there = find(level, pos, slot);
+        there.ifPresent(d -> Handed.fly(taker, List.of(lying(d))));
+        return there.map(Worktop::remove).orElse(ItemStack.EMPTY);
+    }
+
+    /** A display's item as clients see it now, beaten flat or still on its way down. */
+    private static Handed.Piece lying(Display.ItemDisplay d) {
+        Transformation is = Transformation.EXTENDED_CODEC.parse(NbtOps.INSTANCE, d.saveWithoutId(new CompoundTag()).get("transformation"))
+                .result().orElseGet(Transformation::identity);
+        Vector3f shift = is.getTranslation();
+        // a display draws its item turned half round
+        return new Handed.Piece(stackOf(d), d.position().add(shift.x(), shift.y(), shift.z()),
+                is.getLeftRotation().rotateY((float) Math.PI), is.getScale().x());
     }
 
     /** Everything on the block, first placed first (copies). */

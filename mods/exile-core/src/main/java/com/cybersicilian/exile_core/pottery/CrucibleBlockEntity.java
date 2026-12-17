@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -60,6 +61,12 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
     public float meltShare() {
         PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
         return m == null || m.ticks() <= 0 ? 0f : Math.min(1f, progress / (float) m.ticks());
+    }
+
+    /** Ticks over a fire until the piece melting now is gone. */
+    public int meltLeft() {
+        PotteryTables.Melting m = charge.isEmpty() ? null : PotteryTables.melting(charge);
+        return m == null ? 0 : Math.max(0, m.ticks() - progress) / (quick ? 2 : 1);
     }
 
     @Nullable public Molten molten() { return fluid == null || amount <= 0 ? null : new Molten(fluid, amount); }
@@ -215,6 +222,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         charge = tag.contains("charge") ? ItemStack.parseOptional(registries, tag.getCompound("charge")) : ItemStack.EMPTY;
         progress = tag.getInt("progress");
         quick = tag.getBoolean("quick");
+        Waits.heard(this);
     }
 
     @Override

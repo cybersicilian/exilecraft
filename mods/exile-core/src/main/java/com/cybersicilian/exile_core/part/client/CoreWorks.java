@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.part.client;
 
+import com.cybersicilian.exile_core.part.client.Moving.Linkage;
 import com.cybersicilian.exile_core.defense.DefenseRegistry;
 import com.cybersicilian.exile_core.defense.ListeningDrumBlockEntity;
 import com.cybersicilian.exile_core.food.ExileFood;
@@ -74,24 +75,24 @@ public final class CoreWorks {
                 part("fire_control", "sight", YAW, Drive.round(40), Motion.turn(0, 1, 0, 8, 16, 12, 0, 360)));
     }
 
-    static final List<Moving> BREAKER = List.of(part("breaker", "handle", 0, Drive.ease(5), Motion.turn(1, 0, 0, 4.5f, 8, 4, 0, -150)));
+    static final List<Moving> BREAKER = List.of(part("breaker", "handle", 0, Drive.swing(0.7f).through(Linkage.STOP), Motion.turn(1, 0, 0, 4.5f, 8, 4, 0, -150)));
 
     static final List<Moving> VENT_CAP = List.of(
             part("vent_cap", "needle", VentCapBlockEntity.NEEDLE, Drive.ease(60), needle(8, 10.5f, 2)),
             part("vent_cap", "flap", VentCapBlockEntity.FLAP, Drive.work(30), Motion.turn(0, 0, 1, 13.75f, 12, 8, 0, 25)));
 
     static final List<Moving> AMMO_CRATE = List.of(
-            part("ammo_crate", "lid", StorageBoxBlockEntity.LID, Drive.ease(8), Motion.turn(1, 0, 0, 8, 10, 13, 0, 100)));
+            part("ammo_crate", "lid", StorageBoxBlockEntity.LID, Drive.lid(0.45f), Motion.turn(1, 0, 0, 8, 10, 13, 0, 100)));
 
     /** Each pack chest's lid (#3437), hinged at the back: lifts as you come near, as the ammo crate's does. */
     static final java.util.Map<net.minecraft.world.level.block.Block, List<Moving>> CHEST_LIDS = new java.util.HashMap<>();
 
     private static List<Moving> chestLid(String wood) {
-        return List.of(part(wood + "_chest", "lid", StorageBoxBlockEntity.LID, Drive.ease(8), Motion.turn(1, 0, 0, 8, 10, 15, 0, 95)));
+        return List.of(part(wood + "_chest", "lid", StorageBoxBlockEntity.LID, Drive.lid(0.45f), Motion.turn(1, 0, 0, 8, 10, 15, 0, 95)));
     }
 
     static final List<Moving> WORK_CRATE = List.of(
-            part("work_crate", "lid", WorkCrateBlockEntity.LID, Drive.ease(6), Motion.turn(1, 0, 0, 8, 15, 15, 0, 75)),
+            part("work_crate", "lid", WorkCrateBlockEntity.LID, Drive.lid(0.5f), Motion.turn(1, 0, 0, 8, 15, 15, 0, 75)),
             part("work_crate", "mark_north", WorkCrateBlockEntity.MARK, Drive.ease(6), Motion.turn(0, 0, 1, 8, 7, 0.5f, 0, 180)),
             part("work_crate", "mark_south", WorkCrateBlockEntity.MARK, Drive.ease(6), Motion.turn(0, 0, 1, 8, 7, 15.5f, 0, 180)));
 
@@ -189,6 +190,7 @@ public final class CoreWorks {
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
                 StorageRegistry.CHESTS.forEach((wood, chest) -> CHEST_LIDS.put(chest.get(), chestLid(wood)))));
         PartOutlines.init();
+        Stirs.init();
     }
 
     /** The ammo stores' renderer: the crate's lid and what each store holds. */

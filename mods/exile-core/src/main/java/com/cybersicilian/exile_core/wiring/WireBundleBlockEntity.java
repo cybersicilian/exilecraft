@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.part.Stir;
 import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -110,6 +111,21 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
             return true;
         }
         return false;
+    }
+
+    /** A hand was at its strands (#3571): they quiver, and tug at the wires they run on into. Call it before a cut, after a join. */
+    void pluck() {
+        if (level == null) return;
+        if (facade == null) Stir.at(level, worldPosition, Stir.Kind.PLUCK);
+        WireLook look = look();
+        for (Direction d : Direction.values()) {
+            for (WireColour c : WireColour.values()) {
+                if (!has(c) || !look.toWire(c, d)) continue;
+                BlockPos n = worldPosition.relative(d);
+                if (level.getBlockEntity(n) instanceof WireBundleBlockEntity o && o.facade == null) Stir.at(level, n, Stir.Kind.TUG);
+                break;
+            }
+        }
     }
 
     /** Adds a colour; false when the tile already holds it. */

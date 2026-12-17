@@ -277,6 +277,7 @@ public final class GearRackBlock extends StorageBoxBlock {
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         if (put(rack, at, held, player) == 0) return ItemInteractionResult.FAIL;   // full: nowhere to put it
         level.playSound(null, pos, putSound(), SoundSource.BLOCKS, 0.8f, kind == Kind.SET_DOWN ? 1.4f : 1f);
+        rack.jog();
         return ItemInteractionResult.CONSUME;
     }
 
@@ -299,6 +300,7 @@ public final class GearRackBlock extends StorageBoxBlock {
             if (!player.addItem(taken)) player.drop(taken, false);
             level.playSound(null, pos, kind == Kind.SET_DOWN || kind == Kind.BREWS ? SoundEvents.BOTTLE_FILL
                     : SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.6f, 1.2f);
+            rack.jog();
             if (kind == Kind.SET_DOWN && rack.isEmpty()) level.removeBlock(pos, false);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());

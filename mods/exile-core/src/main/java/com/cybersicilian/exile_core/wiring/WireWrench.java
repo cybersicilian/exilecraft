@@ -39,6 +39,7 @@ final class WireWrench {
         if (player.isSecondaryUseActive() && be.look().hasFacade()) {
             give(player, be.facadeItem());
             be.setFacade(null, null);
+            be.pluck();   // bare again, the strands spring loose
             WireBundleBlock.click(level, pos);
             return;
         }
@@ -50,6 +51,7 @@ final class WireWrench {
         boolean toWire = level.getBlockEntity(pos.relative(side)) instanceof WireBundleBlockEntity;
         WireMode next = toWire ? be.mode(c, side).toggled() : be.mode(c, side).next();
         be.setMode(c, side, next);
+        be.pluck();
         modeCue((ServerLevel) level, pos, side, next);
         com.cybersicilian.exile_core.event.HandActs.wireTurned(player);   // Engineering (#2145)
         WireBundleBlock.click(level, pos);

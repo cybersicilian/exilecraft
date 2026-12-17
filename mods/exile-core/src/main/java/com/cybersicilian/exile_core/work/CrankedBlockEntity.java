@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.work;
 
+import com.cybersicilian.exile_core.cue.Handed;
 import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile_core.part.PartState;
 import com.cybersicilian.exile_core.part.Shows;
@@ -52,6 +53,9 @@ public abstract class CrankedBlockEntity extends BlockEntity implements Moves, S
     /** What lies in the tray. */
     protected abstract List<ItemStack> tray();
 
+    /** Takes the tray's first stack; empty when there is none. */
+    public abstract ItemStack take(Worker who);
+
     /** Where the tray's floor is, in texels facing north: its middle and its height. */
     protected abstract Vec3 trayFloor();
 
@@ -79,6 +83,19 @@ public abstract class CrankedBlockEntity extends BlockEntity implements Moves, S
         parts.set(this, TRAY, full());
         BlockState state = level.getBlockState(worldPosition);
         if (state.is(getBlockState().getBlock())) level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
+    }
+
+    /** Hands {@code who} everything in the tray, flying from where it lay to their hand; false when it is empty. */
+    public final boolean handOut(Worker who) {
+        List<Shown> lay = new ArrayList<>();
+        heaps(lay);
+        boolean any = false;
+        for (ItemStack s = take(who); !s.isEmpty(); s = take(who)) {
+            who.receive(s);
+            any = true;
+        }
+        if (any) Handed.fly(who.body(), worldPosition, getBlockState(), lay);
+        return any;
     }
 
     private float full() {

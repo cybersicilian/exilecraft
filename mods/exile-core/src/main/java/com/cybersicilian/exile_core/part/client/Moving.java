@@ -37,6 +37,21 @@ public record Moving(ModelResourceLocation model, int part, Drive drive, Motion 
         /** Rocking after each pulse, about the middle of its travel. */
         static Drive sway(float period, float fade) { return (be, p, now) -> be.parts().sway(p, period, fade, now); }
 
+        /** Swings to where it should stand, a little past it and back ({@code PartState.swing}): a lid, a handle. */
+        static Drive swing(float stiff) { return (be, p, now) -> be.parts().swing(p, be.want(p), stiff, now); }
+
+        /**
+         * A lid on its hinge: it lifts with a swing, drops with a small bounce on its rim, and dips when a hand puts
+         * something under it or takes it out ({@code PartState.pulse}).
+         */
+        static Drive lid(float stiff) {
+            Drive hinge = swing(stiff).through(Linkage.STOP);
+            return (be, p, now) -> {
+                float dip = be.parts().pulse(p, 2, 0, 7, now), at = hinge.at(be, p, now);
+                return at + dip * Mth.clampedLerp(0.12f, -0.22f, at);   // shut, the hand lifts it a crack instead
+            };
+        }
+
         /** This drive through a linkage: a cam, a pitman, a gear ({@code shape} takes its share and gives the part's). */
         default Drive through(Linkage shape) { return (be, p, now) -> shape.at(at(be, p, now)); }
 
@@ -53,6 +68,9 @@ public record Moving(ModelResourceLocation model, int part, Drive drive, Motion 
 
         /** The other way about. */
         Linkage BACK = s -> 1 - s;
+
+        /** It can't go below 0: it bounces there (a lid on its rim). */
+        Linkage STOP = Math::abs;
 
         /** A pitman on a crank: out and back once a turn. */
         Linkage PITMAN = s -> 0.5f - 0.5f * Mth.cos(s * Mth.TWO_PI);

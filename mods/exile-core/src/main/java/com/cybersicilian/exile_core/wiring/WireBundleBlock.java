@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.part.Stir;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -118,6 +119,7 @@ public final class WireBundleBlock extends BaseEntityBlock {
         if (!level.isClientSide && stack.getItem() instanceof WireItem w && w.signal == signal
                 && level.getBlockEntity(pos) instanceof WireBundleBlockEntity be) {
             be.add(w.colour);
+            be.pluck();
         }
     }
 
@@ -136,6 +138,7 @@ public final class WireBundleBlock extends BaseEntityBlock {
         if (be.look().hasFacade()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
             be.setFacade(paint.defaultBlockState(), f.kind);
+            Stir.at(level, pos, Stir.Kind.THUMP);
             if (!player.getAbilities().instabuild) stack.shrink(1);
             level.playSound(null, pos, paint.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1f, 1f);
         }

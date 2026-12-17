@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.food.pickle;
 
+import com.cybersicilian.exile_core.part.Stir;
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile.rules.Pickling;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -86,6 +88,7 @@ public final class PicklingCrockBlock extends BaseEntityBlock implements Tell.So
             }
             player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, new ItemStack(Items.GLASS_BOTTLE)));
             level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.8f, 0.9f);
+            Stir.at(level, pos, Stir.Kind.THUMP);
             fill(sp, pos, be);
             return ItemInteractionResult.CONSUME;
         }
@@ -96,6 +99,7 @@ public final class PicklingCrockBlock extends BaseEntityBlock implements Tell.So
             return ItemInteractionResult.CONSUME;
         }
         level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.7f, 0.8f);
+        Stir.at(level, pos, Stir.Kind.THUMP);
         if (be.crock().sealed()) lid(level, pos);
         else fill(sp, pos, be);
         return ItemInteractionResult.CONSUME;
@@ -134,11 +138,12 @@ public final class PicklingCrockBlock extends BaseEntityBlock implements Tell.So
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6f, 1.3f);
     }
 
-    /** While a sealed batch works, a bubble now and then breaks at the lid's rim; a finished one is still. */
+    /** While a sealed batch works, bubbles break at the lid's rim, fewer as the days go by; a finished one is still, and glints. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(SEALED) || random.nextInt(4) != 0) return;
-        if (!(level.getBlockEntity(pos) instanceof PicklingCrockBlockEntity be) || be.ready()) return;
+        if (!state.getValue(SEALED) || !(level.getBlockEntity(pos) instanceof PicklingCrockBlockEntity be)) return;
+        if (be.ready()) Waits.ready(level, pos.getX() + 0.5, pos.getY() + 0.95, pos.getZ() + 0.5, 0.25, random);
+        if (be.ready() || random.nextDouble() > 0.6 - 0.5 * be.progress()) return;
         double a = random.nextDouble() * Math.PI * 2;
         level.addParticle(ParticleTypes.BUBBLE_POP, pos.getX() + 0.5 + Math.cos(a) * 0.22, pos.getY() + 0.8,
                 pos.getZ() + 0.5 + Math.sin(a) * 0.22, 0, 0.01, 0);

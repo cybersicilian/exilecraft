@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.work.Step;
@@ -71,6 +72,8 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
 
     /** The metal is still running in. */
     public boolean filling() { return fill(0f) < 1f; }
+
+    public int coolLeft() { return coolLeft; }
 
     /** 1 just poured, 0 cold. */
     public float heat() { return coolTotal <= 0 ? 0f : (float) coolLeft / coolTotal; }
@@ -209,6 +212,7 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         coolTotal = tag.getInt("cool_total");
         pouredAt = tag.getLong("poured_at");
         fillTicks = tag.getInt("fill_ticks");
+        Waits.heard(this);
     }
 
     @Override

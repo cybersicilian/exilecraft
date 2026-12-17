@@ -100,7 +100,8 @@ final class HandWorks {
     static final List<Moving> ROCKER_BOX = rockerBox();
 
     private static List<Moving> rockerBox() {
-        Moving cradle = part("rocker_box", "cradle", RockerBoxBlock.CRADLE, Drive.sway(14, 12), Motion.turn(0, 0, 1, 8, 12, 8, -10, 10));
+        Moving cradle = part("rocker_box", "cradle", RockerBoxBlock.CRADLE, Drive.sway(RockerBoxBlock.PERIOD, RockerBoxBlock.FADE),
+                Motion.turn(0, 0, 1, 8, RockerBoxBlock.PIVOT, 8, -RockerBoxBlock.LEAN, RockerBoxBlock.LEAN));
         return List.of(cradle, part("rocker_box", "water", RockerBoxBlock.WASH, Drive.pulse(4, 10, 14), Motion.raise(-0.7f, 0).unlessNone()).on(cradle));
     }
 
@@ -110,12 +111,27 @@ final class HandWorks {
     static final List<Moving> SPALLING_STONE = List.of(
             part("spalling_stone", "chips", SpallingStoneBlock.CHIPS, GATHER, Motion.grow(8, 10, 8).unlessNone()));
 
-    /** One handful of wool is three turns of the wheel and nine of the bobbin, the treadle going under it. */
-    private static final Drive SPUN = Drive.spin(0.12f);
-    static final List<Moving> SPINNING_WHEEL = List.of(part("spinning_wheel", "wheel", SpinningWheelBlock.WHEEL, SPUN, axle(10, 8, 3)),
-            part("spinning_wheel", "bobbin", SpinningWheelBlock.WHEEL, SPUN, axle(9.5f, 8, 9)),
-            part("spinning_wheel", "treadle", SpinningWheelBlock.WHEEL, SPUN.through(s -> 0.5f - 0.5f * Mth.cos(s * 3 * Mth.TWO_PI)),
-                    Motion.turn(1, 0, 0, 8, 1, 1.5f, 0, 12)));
+    /** The wheel coasts longer than a crank: strokes in time keep it turning without a stop. */
+    private static final Drive SPUN = Drive.spin(0.2f);
+    static final List<Moving> SPINNING_WHEEL = spinningWheel();
+
+    /** A stroke is one press of the treadle, one turn of the wheel and two of the bobbin, the yarn winding on round it. */
+    private static List<Moving> spinningWheel() {
+        Moving bobbin = part("spinning_wheel", "bobbin", SpinningWheelBlock.WHEEL, SPUN, axle(9.5f, 8, 2));
+        return List.of(part("spinning_wheel", "wheel", SpinningWheelBlock.WHEEL, SPUN, axle(10, 8, 1)), bobbin,
+                part("spinning_wheel", "yarn", SpinningWheelBlock.YARN, Drive.forward(SpinningWheelBlock.WINDING), wound(9.5f, 8, 0.5f).unlessNone()).on(bobbin),
+                part("spinning_wheel", "treadle", SpinningWheelBlock.WHEEL, SPUN.through(Linkage.PITMAN), Motion.turn(1, 0, 0, 8, 1, 1.5f, 0, 12)));
+    }
+
+    /** Thickens round an axle along x, at (y, z), from {@code bare} of its full width. */
+    private static Motion wound(float y, float z, float bare) {
+        return (pose, s) -> {
+            float k = Mth.lerp(s, bare, 1);
+            pose.translate(0, y / 16, z / 16);
+            pose.scale(1, k, k);
+            pose.translate(0, -y / 16, -z / 16);
+        };
+    }
 
     /** The rod set on the bank nods at the fork while a catch pulls, its bell and its line with it. */
     static final List<Moving> ROD_HOLDER = List.of(part("rod_holder", "rod", RodHolderBlockEntity.NOD, Drive.work(16), Motion.turn(1, 0, 0, 8, 11, 8, 0, -6))

@@ -8,8 +8,11 @@ import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.part.FixtureBlockEntity;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Shows;
 import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.work.HandStationBlock;
+import com.cybersicilian.exile_core.work.HeldPieceBlockEntity;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Workable;
@@ -27,6 +30,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -36,6 +40,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -47,14 +52,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * cradle on rockers, set at a stream. Use a crushed ore on it to tip it into the hopper; rock it with an empty hand, a
  * stroke a use, while water stands beside it (any side, or under it). After {@link Dressing#ROCKER_BOX}'s strokes the
  * light rock has washed out over the riffles and the heavy fraction stays: what Create's fan washing guarantees for that
- * ore ({@link OreDressing#washed}, nuggets). No tool wears; the work trains Mining. No block entity: the ore is a
- * {@link Worktop} item. A townsperson rocks it through {@link #WORK}.
+ * ore ({@link OreDressing#washed}, nuggets). No tool wears; the work trains Mining. The ore lies on the
+ * hopper's screen and rocks with the cradle ({@link #lying}). A townsperson rocks it through {@link #WORK}.
  */
 public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
     public static final MapCodec<RockerBoxBlock> CODEC = simpleCodec(RockerBoxBlock::new);
-    static final String ORE = "ore";
+    /** The {@link Worktop} slot ore lay in before the box held it itself. */
+    private static final String ORE = "ore";
     /** The cradle, rocking after a stroke; the water over the riffles, in and out with it. */
     public static final int CRADLE = 0, WASH = 1;
+    /** The cradle's rocking: ticks to and fro, ticks it fades over, and how far it leans either way about {@link #PIVOT}. */
+    public static final float PERIOD = 14, FADE = 12, LEAN = 10;
+    /** The height it rocks about, over the block's middle, in texels. */
+    public static final float PIVOT = 12;
+    /** Where the hopper's screen is, and how far the ore slides on it to the low side. */
+    private static final float SCREEN = 10, SCREEN_Z = 4, SLIDE = 1;
     static final double CALORIES = 2;
     static final double XP = 1;
     private static final VoxelShape SHAPE = Shapes.or(
@@ -69,11 +81,44 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new HeldPieceBlockEntity(DressingRegistry.ROCKER_BOX_BE.get(), pos, state, 2, RockerBoxBlock::lying);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+        HeldPieceBlockEntity.spill(level, pos, state, next);
+        super.onRemove(state, level, pos, next, moved);
+    }
+
+    /** The ore flat on the screen, leaning as the cradle does and sliding to its low side. */
+    private static Shows.Shown lying(PartState parts, ItemStack ore, double now) {
+        float share = parts.sway(CRADLE, PERIOD, FADE, now), lean = Mth.lerp(share, -LEAN, LEAN);
+        float cos = Mth.cos(lean * Mth.DEG_TO_RAD), sin = Mth.sin(lean * Mth.DEG_TO_RAD);
+        float along = -SLIDE * lean / LEAN, under = SCREEN - PIVOT;
+        // flat, then leant about z: in the renderer's order of turns (y, x, z) that is 90, 90 - lean, 90
+        return new Shows.Shown(ore, 8 + along * cos - under * sin, PIVOT + along * sin + under * cos, SCREEN_Z, 90 - lean, 90, 90, Worktop.SCALE);
+    }
+
+    /** The box at {@code pos}; ore left on it as a {@link Worktop} item by an older world is tipped in first. */
+    private static Optional<HeldPieceBlockEntity> box(ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof HeldPieceBlockEntity box)) return Optional.empty();
+        if (box.piece().isEmpty()) {
+            ItemStack left = Worktop.take(level, pos, ORE);
+            if (!left.isEmpty()) box.put(left);
+        }
+        return Optional.of(box);
+    }
+
+    /** The ore in the hopper, or {@link ItemStack#EMPTY}. */
+    private static ItemStack ore(ServerLevel level, BlockPos pos) { return box(level, pos).map(HeldPieceBlockEntity::piece).orElse(ItemStack.EMPTY); }
+
+    @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
         if (!OreDressing.isCrushed(held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
-        if (!Worktop.get(sl, pos, ORE).isEmpty()) Cue.no(sp, pos, Why.FULL);
+        if (!ore(sl, pos).isEmpty()) Cue.no(sp, pos, Why.FULL);
         else if (!tip(sl, pos, held, Worker.of(sp))) Cue.no(sp, pos, Why.WRONG_TOOL);
         return ItemInteractionResult.SUCCESS;
     }
@@ -81,7 +126,7 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
-        if (Worktop.get(sl, pos, ORE).isEmpty()) {
+        if (ore(sl, pos).isEmpty()) {
             Cue.want(sp, pos, OreDressing.crushedSample());
         } else if (!watered(sl, pos)) {
             Cue.want(sp, pos, new ItemStack(Items.WATER_BUCKET));
@@ -102,19 +147,21 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
 
     /** Tips one crushed ore from {@code held} into the hopper; false when one is there already or it doesn't wash. */
     static boolean tip(ServerLevel level, BlockPos pos, ItemStack held, Worker who) {
-        if (!Worktop.get(level, pos, ORE).isEmpty() || !OreDressing.washes(level, held)) return false;
+        HeldPieceBlockEntity box = box(level, pos).orElse(null);
+        if (box == null || !box.piece().isEmpty() || !OreDressing.washes(level, held)) return false;
         ItemStack one = held.copyWithCount(1);
         if (who.spends()) held.shrink(1);
-        Worktop.place(level, pos, ORE, one, at(level.getBlockState(pos), 8, 10, 4));   // on the hopper's screen
+        box.put(one);
         level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
         return true;
     }
 
     /** One rock of the cradle; false when the hopper is empty or no water stands beside the box. */
     static boolean rock(ServerLevel level, BlockPos pos, Worker who) {
-        ItemStack ore = Worktop.get(level, pos, ORE);
-        if (ore.isEmpty() || !watered(level, pos)) return false;
-        int done = Math.min(Dressing.ROCKER_BOX.strokes(), Worktop.work(level, pos, ORE,
+        HeldPieceBlockEntity box = box(level, pos).orElse(null);
+        if (box == null || box.piece().isEmpty() || !watered(level, pos)) return false;
+        ItemStack ore = box.piece();
+        int done = Math.min(Dressing.ROCKER_BOX.strokes(), box.work(
                 Swing.stroke(who, pos, WORK.strokeTicks(), Skill.MINING, WorkBeat.ROCK, "dressing")));
         Optional<ServerPlayer> player = who.asPlayer();
         ItemStack heavy = OreDressing.washed(level, ore, Dressing.ROCKER_BOX);
@@ -132,7 +179,7 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
             Cue.spent(player.get());
             return true;   // the last rock waits for a meal
         }
-        Worktop.take(level, pos, ORE);
+        box.take();
         Cue.made(level, pos, List.of(heavy));
         Cue.done(level, pos);
         if (player.isPresent()) {
@@ -148,7 +195,7 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
     public static final Workable WORK = new Workable() {
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
-            if (Worktop.get(level, pos, ORE).isEmpty()) return Step.Load.batchOf("crushed ore", OreDressing::isCrushed, Step.Load.ARMLOAD, OreDressing.crushedSample());
+            if (ore(level, pos).isEmpty()) return Step.Load.batchOf("crushed ore", OreDressing::isCrushed, Step.Load.ARMLOAD, OreDressing.crushedSample());
             return Step.Stroke.bareHanded();
         }
 
@@ -181,9 +228,10 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
     /** Read at rest while a player looks: with ore in the hopper, the rocking dial and what stays behind. */
     @Override
     public Tell tellAt(ServerLevel level, BlockPos pos) {
-        ItemStack ore = Worktop.get(level, pos, ORE);
-        if (ore.isEmpty()) return null;
-        int done = Worktop.worked(level, pos, ORE);
+        HeldPieceBlockEntity box = box(level, pos).orElse(null);
+        if (box == null || box.piece().isEmpty()) return null;
+        ItemStack ore = box.piece();
+        int done = box.worked();
         return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, Dressing.ROCKER_BOX.progress(done), OreDressing.washed(level, ore, Dressing.ROCKER_BOX)));
     }
 }

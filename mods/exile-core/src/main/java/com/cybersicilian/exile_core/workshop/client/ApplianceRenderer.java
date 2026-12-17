@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.workshop.client;
 
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.client.Arrivals;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile_core.part.client.Moving;
@@ -30,6 +32,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
  * (tools/textures/works_lab.py), and the charge, then what came of it, lying in the tub, the dish or the cupel.
  */
 public final class ApplianceRenderer implements BlockEntityRenderer<ApplianceBlockEntity> {
+    /** Products drawn at most. */
+    private static final int PRODUCTS = 3;
     private static final int FIRE = ApplianceBlockEntity.FIRE, LEVEL = ApplianceBlockEntity.LEVEL, STROKE = ApplianceBlockEntity.STROKE;
     /** A fire takes a second and a half to draw up or die; what the work uses up or makes moves as slowly as it does. */
     private static final Drive LIT = Drive.ease(30), DONE = Drive.ease(60);
@@ -89,24 +93,36 @@ public final class ApplianceRenderer implements BlockEntityRenderer<ApplianceBlo
         if (!PartRenderer.near(be)) return;
         double now = be.getLevel().getGameTime() + (double) partialTick;
         List<ItemStack> done = be.shownDone();
-        int shown = Math.min(3, done.size());
-        for (int i = 0; i < shown; i++) {
-            lay(pose, buffers, light, done.get(i), 8 + (i - (shown - 1) / 2f) * 3.5f, bench.product() + i * 0.1f, 25 - 40 * i);
+        Arrivals.Seats seats = Arrivals.seats(be, PRODUCTS + 1, now);
+        Arrivals.Seat[] laid = new Arrivals.Seat[PRODUCTS];
+        int shown = 0;
+        for (int i = 0; i < PRODUCTS; i++) {
+            laid[i] = seats.at(i, i < done.size() ? done.get(i) : ItemStack.EMPTY);
+            if (!laid[i].empty()) shown = i + 1;
         }
-        if (shown == 0 && be.working() && !be.shownWorking().isEmpty()) {
-            float sunk = ((Moves) be).parts().target(LEVEL) * (bench.charge() - bench.product());
-            lay(pose, buffers, light, be.shownWorking(), 8, bench.charge() - sunk, 25 + 4 * (float) Math.sin(now / 20));
+        for (int i = 0; i < shown; i++) {
+            if (laid[i].empty()) continue;
+            lay(pose, buffers, light, laid[i], 8 + (i - (shown - 1) / 2f) * 3.5f, bench.product() + i * 0.1f, 25 - 40 * i);
+        }
+        // the charge lies in it from when it is brought over until the work has used it up
+        boolean charged = done.isEmpty() && be.batch() != null && !be.batch().carrying();
+        Arrivals.Seat charge = seats.at(PRODUCTS, charged ? be.shownWorking() : ItemStack.EMPTY);
+        if (charged && !charge.empty()) {
+            PartState parts = ((Moves) be).parts();
+            float sunk = parts.ease(LEVEL, parts.target(LEVEL), 60, false, now) * (bench.charge() - bench.product());
+            lay(pose, buffers, light, charge, 8, bench.charge() - sunk, 25 + 4 * (float) Math.sin(now / 20));
         }
     }
 
     /** Lays an item flat at a height (texels), turned a little. */
-    private static void lay(PoseStack pose, MultiBufferSource buffers, int light, ItemStack stack, float x, float y, float turn) {
+    private static void lay(PoseStack pose, MultiBufferSource buffers, int light, Arrivals.Seat seat, float x, float y, float turn) {
         pose.pushPose();
-        pose.translate(x / 16, y / 16, 0.5);
+        pose.translate(x / 16, y / 16 + seat.above(), 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(turn));
         pose.mulPose(Axis.XP.rotationDegrees(90));
-        pose.scale(0.3f, 0.3f, 0.3f);
-        Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light,
+        float scale = 0.3f * seat.size();
+        pose.scale(scale, scale, scale);
+        Minecraft.getInstance().getItemRenderer().renderStatic(seat.stack(), ItemDisplayContext.FIXED, light,
                 OverlayTexture.NO_OVERLAY, pose, buffers, Minecraft.getInstance().level, 0);
         pose.popPose();
     }

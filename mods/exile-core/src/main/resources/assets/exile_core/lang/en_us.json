@@ -7944,7 +7944,7 @@
   "exile_core.hint.process.mortar": "Hold the mortar in one hand and an alchemy ingredient in the other, then use it: each use grinds the ingredient finer, up to 100%, and a finer grind carries its path further on the cauldron's chart. The ingredient's tooltip shows how ground it is.",
   "exile_core.hint.process.implant_mirror": "Look into the glass and use the part of your reflection you want to read: it names the implants fitted there (including CelesTech's) and how well they work at that part's health. Sneak-use a part to take out an adapter implant; CelesTech surgery uses its implant table. Use the frame instead of the glass to read your whole body.",
   "exile_core.hint.process.nullium_bin": "Use garbage or tailings on it, or feed it from a hopper: it unmakes them, and it never fills.",
-  "exile_core.hint.process.spinning_wheel": "Use wool on it to spin it into three string. The power loom weaves string back into cloth.",
+  "exile_core.hint.process.spinning_wheel": "Use wool on it to put it on the distaff, then work the treadle: four strokes a wool, for three string. A bare hand finishes the last one. The power loom weaves string back into cloth.",
   "exile_core.ledger.tab.forms": "Forms",
   "exile_core.ledger.forms.none": "You carry no form now. Its tree comes back with it.",
   "exile_core.ledger.forms.choose": "Click: show its perks",

@@ -110,7 +110,7 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
             draw(sl, pos, Worker.of(sp));
             return InteractionResult.SUCCESS;
         }
-        ItemStack back = Worktop.take(sl, pos, PIECE);
+        ItemStack back = Worktop.take(sl, pos, PIECE, player);
         HandStationBlockEntity.set(sl, pos, JAW, 0);
         if (!player.getInventory().add(back)) player.drop(back, false);
         Cue.took(sl, pos);
@@ -178,7 +178,7 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
         HandStationBlockEntity.set(level, pos, JAW, 0);
         if (!tool.isEmpty()) who.use(tool);
         ItemStack out = made.isEmpty() ? piece : made;   // its recipe went with a reload: the piece comes back
-        Cue.made(level, pos, List.of(out));
+        Cue.made(level, pos, out, who.body());
         Cue.done(level, pos);
         who.receive(out);
         player.ifPresent(p -> ExileXp.award(p, Skill.SMITHING, XP));

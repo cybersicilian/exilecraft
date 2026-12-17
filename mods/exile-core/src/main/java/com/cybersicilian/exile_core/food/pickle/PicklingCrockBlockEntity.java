@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.food.pickle;
 
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.Pickling;
 import com.cybersicilian.exile.rules.RoomClimate;
@@ -37,7 +39,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link Cooking#dishCooked} (Cooking XP and the cook's grade) and given its pickled shelf. A batch released unpickled
  * (the crock broken) only has its batch day settled for the days it sat in the crock, at a crock's rate.
  */
-public class PicklingCrockBlockEntity extends BlockEntity implements KeepsState {
+public class PicklingCrockBlockEntity extends BlockEntity implements KeepsState, Moves {
+    /** The lid: on at 1, and off and put by at 0. */
+    public static final int LID = 0;
+    private final PartState parts = new PartState(1);
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public float want(int part) { return getBlockState().getValue(PicklingCrockBlock.SEALED) ? 1 : 0; }
 
     /** The batch pops out when it is broken; its brine and dates go with it, so a picked-up crock is empty (KeepsState). */
     @Override
@@ -62,6 +73,9 @@ public class PicklingCrockBlockEntity extends BlockEntity implements KeepsState 
     public ItemStack food() { return food; }
 
     public Pickling.Crock crock() { return crock; }
+
+    /** How far the batch under the lid has pickled, 0 to 1. */
+    public double progress() { return crock.progress(today()); }
 
     long today() { return level == null ? 0L : FoodStacks.today(level); }
 

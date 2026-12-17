@@ -111,7 +111,10 @@ public class LarderBlockEntity extends BlockEntity implements KeepsState, Machin
         advance();
         if (level == null) return ItemStack.EMPTY;
         ItemStack cut = rack.takeDown(level, null, s -> !CuringRack.cheese(s), true);
-        if (!cut.isEmpty()) changed();
+        if (!cut.isEmpty()) {
+            parts.pulse(this, RAIL);
+            changed();
+        }
         return cut;
     }
 

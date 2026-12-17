@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_core.food.client;
 
+import java.util.List;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.part.client.Moving;
+import com.cybersicilian.exile_core.part.client.PartRenderer;
+import com.cybersicilian.exile_core.part.client.Arrivals;
 import com.cybersicilian.exile_core.food.pickle.PickleRegistry;
 import com.cybersicilian.exile_core.food.pickle.PicklingCrockBlock;
 import com.cybersicilian.exile_core.food.pickle.PicklingCrockBlockEntity;
@@ -21,17 +26,22 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * The batch in an open pickling crock (#980): the produce lies in the brine at the crock's mouth, bobbing a little,
- * so the crock shows at a glance what it holds before the lid goes on. Under the lid nothing is drawn (the model's lid
- * covers it). Also the pickled food's tooltip line. The mouth matches {@code models/block/pickling_crock_open.json}.
+ * so the crock shows at a glance what it holds before the lid goes on. The lid is a part of its own: it comes
+ * down with a small bounce and lifts away when the batch is taken, and nothing is drawn under it. Also the pickled food's tooltip line. The mouth matches {@code models/block/pickling_crock_open.json}.
  */
 public final class PicklingCrockRenderer implements BlockEntityRenderer<PicklingCrockBlockEntity> {
     private static final float MOUTH_Y = 11.1f / 16f, SCALE = 0.25f;
+    /** Down onto the rim, a little up off it again, and home; off, it rises and is put by. */
+    private static final Moving.Drive DOWN = Moving.Drive.swing(0.5f).through(s -> 1 - Math.abs(1 - s)), OFF = Moving.Drive.ease(6);
+    private static final List<Moving> LID = List.of(Moving.of(ExileCore.MODID, "pickling_crock", "lid", PicklingCrockBlockEntity.LID,
+            (be, p, now) -> be.want(p) > 0 ? DOWN.at(be, p, now) : OFF.at(be, p, now), Moving.Motion.raise(5, 0).unlessNone()));
     private final ItemRenderer items;
 
     private PicklingCrockRenderer(BlockEntityRendererProvider.Context ctx) { this.items = ctx.getItemRenderer(); }
 
     /** The renderer and the tooltip line; PickleRegistry calls this on the client. */
     public static void init(IEventBus modBus) {
+        PartRenderer.load(modBus, LID);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class,
                 e -> e.registerBlockEntityRenderer(PickleRegistry.PICKLING_CROCK_BE.get(), PicklingCrockRenderer::new));
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, PicklingCrockRenderer::tooltip);
@@ -46,15 +56,18 @@ public final class PicklingCrockRenderer implements BlockEntityRenderer<Pickling
     @Override
     public void render(PicklingCrockBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Level level = be.getLevel();
-        ItemStack food = be.food();
-        if (level == null || food.isEmpty() || be.getBlockState().getValue(PicklingCrockBlock.SEALED)) return;
+        if (level == null) return;
+        PartRenderer.moving(be, LID, partialTick, pose, buffers, light);
         float t = level.getGameTime() + partialTick;
+        Arrivals.Seat seat = Arrivals.seats(be, 1, t).at(0, be.food());
+        if (seat.empty() || be.getBlockState().getValue(PicklingCrockBlock.SEALED)) return;
         pose.pushPose();
-        pose.translate(0.5f, MOUTH_Y + 0.01f * (float) Math.sin(t / 20f), 0.5f);
+        pose.translate(0.5f, MOUTH_Y + seat.above() + 0.01f * (float) Math.sin(t / 20f), 0.5f);
         pose.mulPose(Axis.XP.rotationDegrees(90f));
         pose.mulPose(Axis.ZP.rotationDegrees(be.getBlockPos().hashCode() % 360));
-        pose.scale(SCALE, SCALE, SCALE);
-        items.renderStatic(food, ItemDisplayContext.FIXED, light, overlay, pose, buffers, level, (int) be.getBlockPos().asLong());
+        float scale = SCALE * seat.size();
+        pose.scale(scale, scale, scale);
+        items.renderStatic(seat.stack(), ItemDisplayContext.FIXED, light, overlay, pose, buffers, level, (int) be.getBlockPos().asLong());
         pose.popPose();
     }
 }

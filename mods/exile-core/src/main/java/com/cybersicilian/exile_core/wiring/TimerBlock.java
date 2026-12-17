@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.part.Stir;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -58,7 +59,10 @@ public final class TimerBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide) toggle(level, pos, state);
+        if (!level.isClientSide) {
+            toggle(level, pos, state);
+            Stir.at(level, pos, Stir.Kind.THUMP);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

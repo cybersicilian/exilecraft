@@ -198,9 +198,10 @@ def spinning_wheel() -> Works:
     legs = corners([box(3, 0, 5, 4, 2, 6, "post")])
     return Works(
         still=[box(2, 2, 4, 14, 4, 12, "timber"), *legs, box(6.5, 4, 7.5, 7.25, 10.5, 8.5, "post"), box(8.75, 4, 7.5, 9.5, 10.5, 8.5, "post"),
-               box(11, 4, 9, 12, 13, 10, "post"), box(10.5, 10, 8.5, 12.5, 14, 10.5, "linen"), box(3, 4, 7, 4, 9, 9, "post")],
+               box(11, 4, 9, 12, 13, 10, "post"), box(10.5, 9.5, 8.5, 12.5, 10, 10.5, "post"), box(3, 4, 7, 4, 9, 9, "post")],
         parts={"wheel": [*rim, *turned, *spokes, *cross, box(6.75, 9.5, 7.5, 9.25, 10.5, 8.5, "bar")],
-               "bobbin": [box(2.5, 9, 7.5, 5, 10, 8.5, "bar"), box(2.9, 8.75, 7.25, 4.6, 10.25, 8.75, "linen")],
+               "bobbin": [box(2.5, 9, 7.5, 5, 10, 8.5, "bar")],
+               "yarn": [box(2.9, 8.375, 6.875, 4.6, 10.625, 9.125, "linen")],  # full; the wool on the distaff is the real thing
                "treadle": [box(5, 0.75, 1.5, 11, 1.25, 5, "board"), box(7.6, 1, 4, 8.4, 5, 4.5, "bar")]},
         particle="timber")
 

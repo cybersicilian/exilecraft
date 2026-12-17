@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
@@ -147,10 +148,12 @@ public class PitKilnBlock extends BaseEntityBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(LIT)) return;
+        if (state.getValue(STAGE) == FIRED) Waits.ready(level, pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5, 0.3, random);
+        if (!state.getValue(LIT) || !(level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln)) return;
         double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.8;
         double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.8;
-        level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, pos.getY() + 0.9, z, 0, 0.05, 0);
-        if (random.nextInt(3) == 0) level.addParticle(ParticleTypes.FLAME, x, pos.getY() + 0.8, z, 0, 0.01, 0);
+        float share = Waits.share(kiln, kiln.progress(), kiln.burnLeft(), true, level.getGameTime());
+        Waits.smoke(level, x, pos.getY() + 0.9, z, share, random);
+        if (random.nextFloat() < 0.5f - 0.35f * share) level.addParticle(ParticleTypes.FLAME, x, pos.getY() + 0.8, z, 0, 0.01, 0);
     }
 }

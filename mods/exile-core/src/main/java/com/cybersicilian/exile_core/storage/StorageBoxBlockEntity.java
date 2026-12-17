@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.part.Stir;
 import com.cybersicilian.exile_core.part.Shows;
 import com.cybersicilian.exile_core.part.PartState;
 import com.cybersicilian.exile_core.part.Moves;
@@ -19,12 +20,13 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A basket's, sack's, crate's or gear rack's contents: a row of nine of which only {@link #openSlots()} take items (see {@link StorageRules}). */
 public final class StorageBoxBlockEntity extends BlockEntity implements KeepsState, Container, MenuProvider, ItemsOnly, Moves, Shows {
-    /** An ammo crate's lid. */
+    /** An ammo crate's or a chest's lid, and the rattle of a rack. */
     public static final int LID = 0;
     /** Lifts when someone comes this near (blocks). */
     private static final double NEAR = 3;
@@ -58,6 +60,19 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
     public float want(int part) {
         return level != null && level.getNearestPlayer(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
                 worldPosition.getZ() + 0.5, NEAR, false) != null ? 1 : 0;
+    }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    /**
+     * A hand was in it (#3571): a lid dips, what hangs on a rack rattles, a crate thumps and a sack bulges. Hands only: a
+     * hopper's trickle would keep it twitching.
+     */
+    void jog() {
+        Block block = getBlockState().getBlock();
+        if (block instanceof GearRackBlock || block instanceof PackChestBlock || getBlockState().is(StorageRegistry.AMMO_CRATE.get())) parts.pulse(this, LID);
+        else if (level != null) Stir.at(level, worldPosition, block instanceof StorageBoxBlock b && b.crate() ? Stir.Kind.THUMP : Stir.Kind.BULGE);
     }
 
     @Override

@@ -5,11 +5,13 @@ import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Handed;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.food.GrownWhere;
+import com.cybersicilian.exile_core.part.Turned;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
@@ -21,15 +23,20 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /**
@@ -248,11 +255,21 @@ final class StumpWork {
     /** A player's use on the station's side gathers what a worker left made on it; false when there was none. */
     static boolean gather(ServerPlayer player, CraftingStumpBlockEntity stump) {
         if (!(stump.getLevel() instanceof ServerLevel level)) return false;
-        ItemStack made = Worktop.take(level, stump.getBlockPos(), MADE);
+        ItemStack made = Worktop.take(level, stump.getBlockPos(), MADE, player);
         if (made.isEmpty()) return false;
         player.getInventory().placeItemBackInInventory(made);
         Cue.took(level, stump.getBlockPos());
         return true;
+    }
+
+    /** What lay on a cell flies to {@code taker}'s hand from where the bench drew it ({@code client/StumpRenderer}). */
+    static void lifted(CraftingStumpBlockEntity stump, int row, int col, ItemStack stack, Entity taker) {
+        Direction front = Turned.facing(stump.getBlockState());
+        StationKind kind = stump.kind();
+        float[] cell = CraftingStumpBlock.cellCentre(kind, front, row, col);
+        Vec3 at = Vec3.atBottomCenterOf(stump.getBlockPos()).add(cell[0], kind.top() + 0.01, cell[1]);
+        Quaternionf flat = new Quaternionf().rotateY((180 - front.toYRot()) * Mth.DEG_TO_RAD).rotateX(Mth.HALF_PI);
+        Handed.fly(taker, List.of(new Handed.Piece(stack, at, flat, 0.88f * kind.cell())));
     }
 
     /** One set of a recipe against the grid: the cells each ingredient goes on, and what lies there now. */

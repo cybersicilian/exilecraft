@@ -88,7 +88,7 @@ public class SawhorseBlock extends HandStationBlock implements Tell.Source {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
-        ItemStack log = Worktop.take(sl, pos, LOG);
+        ItemStack log = Worktop.take(sl, pos, LOG, player);
         if (log.isEmpty()) return InteractionResult.PASS;
         HandStationBlockEntity.set(sl, pos, KERF, 0);
         if (!player.getInventory().add(log)) player.drop(log, false);

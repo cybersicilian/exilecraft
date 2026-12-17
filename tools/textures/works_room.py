@@ -149,15 +149,16 @@ def specimen_case() -> Works:
 
 
 def pickling_crock() -> Works:
-    """A salt-glazed crock with a blue band and two lugs; open, the brine at its mouth; shut, a board lid under a stone."""
+    """A salt-glazed crock with a blue band and two lugs, the brine at its mouth. The lid, a board
+    under a stone, comes down on it when it is sealed (PicklingCrockRenderer)."""
     lug = [box(1.75, 6.5, 6.5, 3, 8.5, 9.5, "stoneware")]
     mouth = [box(5, 10, 5, 11, 12, 6, "stoneware", sides=("stoneware", [5, 8, 11, 10])), box(5, 10, 10, 11, 12, 11, "stoneware", sides=("stoneware", [5, 8, 11, 10])), box(5, 10, 6, 6, 12, 10, "stoneware", sides=("stoneware", [5, 8, 11, 10])), box(10, 10, 6, 11, 12, 10, "stoneware", sides=("stoneware", [5, 8, 11, 10]))]
     crock = [box(4, 0, 4, 12, 1, 12, "stoneware"), box(3, 1, 3, 13, 9, 13, "stoneware", sides=("stoneware", [3, 1, 13, 9])),
                         box(4, 9, 4, 12, 10, 12, "stoneware"), *lug, *mirror(lug), *mouth]
-    return Works(variants={"open": [*crock, box(6, 10, 6, 10, 11, 10, "brine")],
-                           "sealed": [*crock, box(4.25, 12, 4.25, 11.75, 12.75, 11.75, "linen"), box(4.5, 12.75, 4.5, 11.5, 13.5, 11.5, "board"),
-                                      box(6, 13.5, 6, 10, 15, 10, "stone"), box(4, 11, 4, 12, 11.5, 12, "grip", omit="up down")]},
-                 sprite=True, particle="stoneware")
+    open_crock = [*crock, box(6, 10, 6, 10, 11, 10, "brine")]
+    lid = [box(4.25, 12, 4.25, 11.75, 12.75, 11.75, "linen"), box(4.5, 12.75, 4.5, 11.5, 13.5, 11.5, "board"),
+           box(6, 13.5, 6, 10, 15, 10, "stone"), box(4, 11, 4, 12, 11.5, 12, "grip", omit="up down")]
+    return Works(variants={"open": open_crock, "sealed": open_crock}, parts={"lid": lid}, sprite=True, particle="stoneware")
 
 
 def rod_holder() -> Works:

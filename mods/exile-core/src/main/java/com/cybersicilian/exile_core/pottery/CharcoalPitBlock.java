@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.part.Waits;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -67,8 +68,8 @@ public class CharcoalPitBlock extends BaseEntityBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5,
-                (random.nextDouble() - 0.5) * 0.01, 0.06, (random.nextDouble() - 0.5) * 0.01);
+        if (!(level.getBlockEntity(pos) instanceof CharcoalPitBlockEntity pit)) return;
+        Waits.smoke(level, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, pit.charred(level.getGameTime()), random);
         if (random.nextInt(4) == 0) {
             level.addParticle(ParticleTypes.SMALL_FLAME, pos.getX() + 0.3 + random.nextDouble() * 0.4, pos.getY() + 0.3,
                     pos.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.01, 0);

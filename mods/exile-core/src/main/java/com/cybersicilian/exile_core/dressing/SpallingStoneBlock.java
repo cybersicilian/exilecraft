@@ -96,8 +96,8 @@ public class SpallingStoneBlock extends HandStationBlock implements Tell.Source 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
-        ItemStack ore = Worktop.take(sl, pos, ORE);
-        if (ore.isEmpty()) ore = Beating.take(sl, pos);
+        ItemStack ore = Worktop.take(sl, pos, ORE, player);
+        if (ore.isEmpty()) ore = Beating.take(sl, pos, player);
         if (ore.isEmpty()) return InteractionResult.PASS;
         if (!player.getInventory().add(ore)) player.drop(ore, false);
         Cue.took(sl, pos);

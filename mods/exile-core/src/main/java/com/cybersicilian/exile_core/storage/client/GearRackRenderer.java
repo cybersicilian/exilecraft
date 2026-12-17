@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage.client;
 
+import com.cybersicilian.exile_core.part.client.Arrivals;
 import com.cybersicilian.exile_core.storage.AmmoStoreBlock;
 import com.cybersicilian.exile_core.part.client.PartRenderer;
 import com.cybersicilian.exile_core.part.client.CoreWorks;
@@ -52,34 +53,43 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
         pose.mulPose(Axis.YP.rotationDegrees(-state.getValue(GearRackBlock.FACING).toYRot()));
         GearRackBlock.Kind kind = rack.kind();
         int seed = (int) box.getBlockPos().asLong();
+        double now = box.getLevel() == null ? 0 : box.getLevel().getGameTime() + (double) partial;
+        Arrivals.Seats seats = Arrivals.seats(box, kind.places(), now);
         for (int i = 0; i < kind.places(); i++) {
-            ItemStack stack = box.getItem(i);
-            if (stack.isEmpty()) continue;
+            Arrivals.Seat seat = seats.at(i, box.getItem(i));
+            if (seat.empty()) continue;
+            ItemStack stack = seat.stack();
+            float rattle = box.parts().sway(StorageBoxBlockEntity.LID, 9 + i % 3, 9, now) * 2 - 1, size = seat.size();   // each on its own beat
             int col = i % kind.cols, row = i / kind.cols;
             pose.pushPose();
             switch (kind) {
                 case WEAPONS -> {
                     // across the board, left to right as you face it; a sword's icon runs corner to corner, so turn it upright
-                    pose.translate(-0.375 + col * 0.25, 0.55, 0.06);
-                    pose.mulPose(Axis.ZP.rotationDegrees(45));
-                    pose.scale(0.7f, 0.7f, 0.7f);
+                    pose.translate(-0.375 + col * 0.25, 0.55 + seat.above(), 0.06);
+                    pose.mulPose(Axis.ZP.rotationDegrees(45 + 5 * rattle));
+                    pose.scale(0.7f * size, 0.7f * size, 0.7f * size);
                     item(box, stack, pose, buffers, light, seed + i);
                 }
                 case ARMOUR -> {
-                    pose.translate(0, 0.86 - row * 0.24, 0.12);
-                    pose.scale(0.42f, 0.42f, 0.42f);
+                    pose.translate(0, 0.86 - row * 0.24 + seat.above(), 0.12);
+                    pose.mulPose(Axis.YP.rotationDegrees(8 * rattle));
+                    pose.scale(0.42f * size, 0.42f * size, 0.42f * size);
                     item(box, stack, pose, buffers, light, seed + i);
                 }
                 case BREWS -> {
                     // two places across the 14-pixel inside, on the top board (row 0) or the bottom one; the bottles shown grow
                     // with the count, so a full place (16) stands six
-                    pose.translate(((col + 0.5) / kind.cols - 0.5) * 14 / 16.0, row == 0 ? 8 / 16.0 : 1 / 16.0, -3.5 / 16.0);
+                    pose.translate(((col + 0.5) / kind.cols - 0.5) * 14 / 16.0, (row == 0 ? 8 / 16.0 : 1 / 16.0) + seat.above() / 2, -3.5 / 16.0);
+                    pose.mulPose(Axis.ZP.rotationDegrees(2 * rattle));
+                    pose.scale(size, size, size);
                     int shown = (int) Math.ceil(stack.getCount() * (double) BrewBottles.MOST / kind.perPlace);
                     BrewBottles.group(stack, shown, 0.5, pose, buffers, light, box.getLevel(), seed + i);
                 }
                 case SET_DOWN -> {
                     // one to a corner: row 0 is the front, toward the side the group faces
-                    pose.translate(col == 0 ? -0.22 : 0.22, 0, row == 0 ? 0.2 : -0.2);
+                    pose.translate(col == 0 ? -0.22 : 0.22, seat.above(), row == 0 ? 0.2 : -0.2);
+                    pose.mulPose(Axis.ZP.rotationDegrees(3 * rattle));
+                    pose.scale(size, size, size);
                     BrewBottles.bottle(stack, 1.0, pose, buffers, light, box.getLevel(), seed + i);
                 }
             }

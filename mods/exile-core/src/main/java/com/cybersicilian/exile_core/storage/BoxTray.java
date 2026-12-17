@@ -93,6 +93,7 @@ public final class BoxTray {
         send(player, box, true);
         player.level().playSound(null, pos, box.getBlockState().getBlock() instanceof StorageBoxBlock b && b.crate()
                 ? SoundEvents.BARREL_OPEN : SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.6f, 1f);
+        box.jog();
     }
 
     /** Whether the box takes {@code held} at all (the chest rule, a store's one tag). */
@@ -112,6 +113,7 @@ public final class BoxTray {
             return;
         }
         player.level().playSound(null, pos, SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.6f, 1f);
+        box.jog();
         send(player, box, false);
     }
 
@@ -129,6 +131,7 @@ public final class BoxTray {
             if (!player.getInventory().add(got) && !got.isEmpty()) player.drop(got, false);
             InventoryLock.evict(player);
             level.playSound(null, pos, SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.BLOCKS, 0.6f, 1f);
+            box.jog();
         }
         send(player, box, false);
     }

@@ -121,7 +121,7 @@ public final class MasonTable {
         } else if (chisel) {
             if (!chisel(level, pos, held, who)) Cue.want(sp, pos, new ItemStack(Items.COBBLESTONE));
         } else {
-            ItemStack back = plain(Worktop.take(level, pos, STONE));
+            ItemStack back = plain(Worktop.take(level, pos, STONE, sp));
             who.receive(back);
             Cue.took(level, pos);
         }
