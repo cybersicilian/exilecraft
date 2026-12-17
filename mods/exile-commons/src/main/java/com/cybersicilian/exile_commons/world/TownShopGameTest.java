@@ -200,15 +200,20 @@ public final class TownShopGameTest {
         else helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    /** A batch of its own: grain in other tests' chests on the town's ground filled its want, so the herder bought none (#2917). */
+    @GameTest(template = "empty", batch = "town_shop_herder")
     public static void aHerderSellsMeatAndBuysGrainAtTheMarketsPrices(GameTestHelper helper) {
         Shop1 s = shop(helper, "butcher");
+        while (TownStock.take(helper.getLevel(), s.town(), "grain", 64, false) > 0) {
+            // a stack at a time, till the town's ground holds no grain
+        }
+        s.market().setStock("grain", 0);
         Item meat = goods("meat"), grain = goods("grain");
         ServerPlayer p = customer(helper, 10_000);
         MerchantOffers offers = s.entity().getOffers();
         int sells = find(offers, meat, null), buys = find(offers, null, grain);
         if (offers.size() != 2 || sells < 0 || buys < 0) {
-            helper.fail("A herder should sell meat and buy grain, offered " + offers.size() + ": " + offers);
+            helper.fail("A herder should sell meat and buy grain, offered " + offers.size() + ": " + s.market().stockView());
             return;
         }
         s.entity().setTradingPlayer(p);

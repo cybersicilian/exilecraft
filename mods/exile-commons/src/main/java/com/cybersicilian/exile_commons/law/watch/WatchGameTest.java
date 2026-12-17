@@ -61,7 +61,9 @@ public final class WatchGameTest {
         TownspersonEntity guard = CommonsRegistries.TOWNSPERSON.get().spawn(level, post, MobSpawnType.COMMAND);
         guard.setOutfit(Duties.GUARD);
         guard.setHome(post);
-        town.settlement.people.add(new Townsperson(guard.getUUID(), null));
+        Townsperson watchman = new Townsperson(guard.getUUID(), null);
+        watchman.profession = Duties.GUARD;   // the ledger's word: at dawn everyone is dressed for the trade it gives them
+        town.settlement.people.add(watchman);
         town.settlement.people.add(new Townsperson(UUID.randomUUID(), null));
         ServerPlayer player = MockPlayers.join(h, name.toLowerCase(java.util.Locale.ROOT).replace(' ', '_'));
         player.teleportTo(level, post.getX() + 2.5, post.getY(), post.getZ() + 0.5, 90, 0);
