@@ -17563,3 +17563,9 @@ Ian: "I'd like you to make flags like on castles etc. to be animated blocks that
 3. **A castle's flag is two or three matching flags stacked on one pole**, drawn as one cloth that many times the size.
 4. **Wayworks towers and keeps fly them** in place of wool pennants, each site with one charge of its own.
 5. Banner Flags (sneak-placed banners as display entities, #880) stays as it was.
+
+## Glass by grade (2026-12-17, #3577; Ian: "We can use gem powder to make stained glass, maybe, but I do want glass to obviously affect quality and aesthetic, and maybe have different uses in crafting?"; the numbers are the agent's defaults)
+
+- **Looks:** glass in a room's walls and roof counts as decoration, best piece in full and each further one half as much: crude 0.5, clear 1, leaded 2, stained 3, crystal 4.
+- **Gem powder:** any gem, rough or cut, gives two powders of the nearest dye colour under the millstone. One stains eight glass. A dye now stains two, not eight. The six metal-oxide colours are unchanged.
+- **Crafting:** crude holds (bottles at full yield, flask bodies at half); clear shows (microscope, season sensor, gem case and scroll forge no longer take crude or stained); crystal aims (enchanter's mirror, storm lens, laser turret, laser mirror, implant mirror, beacon, starfire lure), all Act 4 or later, where crystal glass is made. Crystal works wherever clear glass is asked for by tag.

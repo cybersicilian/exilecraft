@@ -1,0 +1,73 @@
+{
+  "_comment": "Gem powder (gem_powder_gen.py): any gem of the colour, rough or cut, under the millstone.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    [
+      {
+        "item": "quark:red_corundum_cluster"
+      },
+      {
+        "item": "quark:jasper"
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:core/warlord"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:beryl/red_beryl"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:the_nether/blood_lord"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:core/brawlers"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:spell/jasper"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:single/spinel"
+        }
+      }
+    ]
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "exile_tinkers:red_gem_powder",
+      "count": 2
+    }
+  ]
+}

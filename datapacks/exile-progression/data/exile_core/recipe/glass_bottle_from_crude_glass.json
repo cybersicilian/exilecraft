@@ -1,0 +1,24 @@
+{
+  "_comment": "Crude glass holds as well as clear, so it makes as many bottles (Ian, 2026-12-17: glass has its own uses in crafting).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G G",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "exile_wilderness:crude_glass"
+    }
+  },
+  "result": {
+    "id": "minecraft:glass_bottle",
+    "count": 3
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 0 thinning (docs/progression/vanilla-rework.md section 6, #415): replaces the crafting recipe.",
+  "_comment": "Most of a dye burns off in the melt, so it stains two glass; gem powder stains eight.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -16,30 +16,12 @@
     },
     {
       "item": "minecraft:glass"
-    },
-    {
-      "item": "minecraft:glass"
-    },
-    {
-      "item": "minecraft:glass"
-    },
-    {
-      "item": "minecraft:glass"
-    },
-    {
-      "item": "minecraft:glass"
-    },
-    {
-      "item": "minecraft:glass"
-    },
-    {
-      "item": "minecraft:glass"
     }
   ],
   "results": [
     {
       "id": "minecraft:light_gray_stained_glass",
-      "count": 8
+      "count": 2
     }
   ]
 }

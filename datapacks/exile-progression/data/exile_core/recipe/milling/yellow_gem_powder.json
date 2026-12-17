@@ -1,0 +1,66 @@
+{
+  "_comment": "Gem powder (gem_powder_gen.py): any gem of the colour, rough or cut, under the millstone.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    [
+      {
+        "item": "quark:yellow_corundum_cluster"
+      },
+      {
+        "item": "exile_core:rough_citrine"
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:corundum/yellow_sapphire"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:beryl/heliodor"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:spell/citrine"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:chrysoberyl/cats_eye"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:iron/pyrite"
+        }
+      }
+    ]
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "exile_tinkers:yellow_gem_powder",
+      "count": 2
+    }
+  ]
+}

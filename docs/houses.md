@@ -17,7 +17,7 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
   - **Aesthetics** is how it looks, as the Realtor assessed it (below): the grade's points, 0 in a room of a player's
     home nobody has assessed. What its decoration *counts* for (`RoomScore.looks`) guides that, and is the whole of it in
     town rooms, which the Realtor doesn't see: plants, pictures, rugs, banners, carvings, trophies, mounted fish, fossils, photos,
-    candles, ornaments (`decor`) and detail work (`decoration`), x the walls' finish. A wall block in
+    candles, windows (`window`: crude glass 0.5, clear 1, leaded 2, stained 3, crystal 4; `exile/furniture/windows.json`), ornaments (`decor`) and detail work (`decoration`), x the walls' finish. A wall block in
     `#exile_core:room_unworked` (earth and natural rock) with nothing on it counts as bare; all bare is x 0.6.
   - Litter comes off aesthetics first, then quality. Quality + aesthetics is always the room's score.
   - Each category also says what one more piece as good as its best would add (`Part.next`).

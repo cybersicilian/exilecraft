@@ -56,7 +56,7 @@ public record RoomReading(double quality, double aesthetics, double size, double
             parts.add(new Part(p.category(), p.count(), s.share(p, p.value()), s.share(p, p.next()), item(level, p.best())));
         }
         List<RoomScan.Placed> standing = room.furniture().stream()
-                .filter(p -> !p.spec().category().equals(HomeScore.DECORATION)).limit(MAX_PIECES).toList();
+                .filter(p -> !p.spec().category().equals(HomeScore.DECORATION) && !p.spec().category().equals(HomeScore.WINDOW)).limit(MAX_PIECES).toList();
         int[] pieces = standing.stream().mapToInt(p -> pack(p.pos(), originX, originZ)).toArray();
         List<String> kinds = standing.stream().map(p -> p.spec().category()).toList();
         return new RoomReading(s.quality(), s.aesthetics(), s.size(), s.light(), s.finish(), s.litter(), s.looks(), "", "", "", false, room.floorArea(),

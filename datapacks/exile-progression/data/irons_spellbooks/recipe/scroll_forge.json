@@ -11,7 +11,7 @@
       "tag": "c:plates/brass"
     },
     "G": {
-      "tag": "c:glass_blocks"
+      "tag": "c:glass_blocks/colorless"
     },
     "O": {
       "item": "minecraft:polished_deepslate"

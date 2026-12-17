@@ -53,7 +53,8 @@ the Arcana bench).
   their tears (`forge/Carved`).
 - **Finish.** When the last facet is ground, the gem pops off cut, with a grade made the way a forged part's grade
   is made: the cells kept against the pattern. A cut that loses too much drops one purity, so the stone is cut
-  smaller. Grinding through the middle shatters it into gem dust.
+  smaller. Grinding through the middle shatters it into gem dust. A stone not worth cutting goes under the millstone instead: two gem
+  powders of its colour, each staining eight glass (`lapidary/GemPowder`, `gem_powder_gen.py`).
 - **Sneak-use with an empty hand** lifts the stone back off, with its work kept on it.
 
 Cutting the step and rose patterns (normal and flawless stones) needs Gemcutting 45, which is the skill's fixed

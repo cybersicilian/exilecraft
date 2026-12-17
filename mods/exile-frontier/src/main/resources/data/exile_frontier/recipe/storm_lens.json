@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [ " G ", "CRC", " C " ],
   "key": {
-    "G": { "item": "minecraft:glass" },
+    "G": { "tag": "c:glass_blocks/crystal" },
     "C": { "tag": "c:ingots/cobalt" },
     "R": { "item": "minecraft:lightning_rod" }
   },

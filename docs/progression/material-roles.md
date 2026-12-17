@@ -51,7 +51,7 @@ have a row here.
 | Flint | 0 | The first edge: knapped blades | gear | ok |
 | Bone | 0 | Phosphorus and bone ash: fertilizer and the cupel for refining silver | alchemy | ok |
 | Clay | 0 | Formed and fired: vessels, the pit kiln, seared bricks | world | ok |
-| Sand and glass | 0 | Holds and shows: flask bodies, lenses | alchemy | ok |
+| Sand and glass | 0 | Holds and shows, by grade: crude holds (bottles, flask bodies), clear shows (lenses, instruments, flasks), crystal aims (mirrors, storm lens, laser turret, beacon; Act 4). Finer glass also makes a finer room (`furniture/windows.json`) | alchemy, building | ok (Ian, 2026-12-17) |
 | Hides and leather | 0 | Light armor that never slows you (Tinkers' Tanned: no double wear) | gear | ok (C2 applied) |
 | Cordage, bark, rawhide | 0 | Bindings: Retwined, Stripping, Hydraulic (decided 2026-11-29) | gear | ok |
 | Copper | 0 | Carries power: every wire, spool and cable, and the Tinkers lightning rod | machine | ok |

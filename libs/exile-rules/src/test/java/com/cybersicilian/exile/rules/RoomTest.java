@@ -81,6 +81,23 @@ class RoomTest {
         assertEquals(1.0, HomeScore.decoration(List.of(0.25, 0.25, 0.25, 0.25)));
     }
 
+    @Test
+    void finerGlassMakesAFinerRoom() {
+        double plain = glazed(null), clear = glazed(1.0), crystal = glazed(4.0);
+        assertTrue(plain < clear && clear < crystal, "the glass counts by what it is");
+        assertTrue(crystal - plain < 8.0 * 1.25, "a wall of it adds less than two of the best");
+    }
+
+    /** A bedroom's score with six windows of one glass, worth {@code value} each (null: glass with no row). */
+    private static double glazed(Double value) {
+        Box box = room(List.of(BED));
+        for (int z = 1; z <= 6; z++) {
+            box.overrides.put(new Pos(7, 2, z), BlockGrid.Kind.WINDOW);
+            if (value != null) box.furniture.put(new Pos(7, 2, z), new FurnitureSpec("glass", HomeScore.WINDOW, value, "any", 0));
+        }
+        return HomeScore.houseRoomScore(RoomScan.scan(box, new Pos(1, 1, 3), 4096), 0);
+    }
+
     /** {@link #room} with a bed and {@code n} decorated blocks in its walls (n up to the shell's own size). */
     private static Box walled(int n, FurnitureSpec deco) {
         Box box = room(List.of(BED));

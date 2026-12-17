@@ -2144,5 +2144,8 @@
     {"exile_frontier:item/chiavellite_ingot": ["rope", "tint_lemon", "force_brass"]},
     {"exile_wilderness:item/gypsum": ["marble", "andesite", "steam"]},
     {"exile_commons:item/forged_paper": ["lizard_tan_throat", "blood", "wood"]}
+  ]},
+  "gem_powder": {"grid": [1, 1], "cells": [
+    {"exile_tinkers:item/gem_powder": [["3a3a3a", "626262", "8c8c8c", "b4b4b4", "dadada", "fafafa"]]}
   ]}
 }

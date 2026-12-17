@@ -17,7 +17,7 @@ import java.util.Set;
 public record RoomScore(double quality, double aesthetics, double size, double light, double finish, double litter,
                         List<Part> parts) {
     /** Categories that are looked at rather than used; every other category is furnishing. */
-    public static final Set<String> AESTHETIC = Set.of("decor", HomeScore.DECORATION, "plant", "picture", "rug", "banner",
+    public static final Set<String> AESTHETIC = Set.of("decor", HomeScore.DECORATION, HomeScore.WINDOW, "plant", "picture", "rug", "banner",
             "carving", "trophy", "fish_mount", "fossil", "photo", "candle");
 
     /** The share of a room's looks that bare ground on every side leaves it. */

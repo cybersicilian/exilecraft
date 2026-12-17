@@ -1,0 +1,25 @@
+{
+  "_comment": "Crude glass cracks on the stump: one flask body where clear glass makes two.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "G G",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "exile_wilderness:crude_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:flask_body",
+    "count": 1
+  }
+}

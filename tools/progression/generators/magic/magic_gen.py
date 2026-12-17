@@ -96,7 +96,7 @@ REW = {
     "netherite_spell_book": shaped(["TNT", "BRB", "TLT"], {"T": I("irons_spellbooks:magic_cloth"), "N": T("c:ingots/platinum"), "B": I("irons_spellbooks:blood_vial"), "R": I("irons_spellbooks:diamond_spell_book"), "L": I("irons_spellbooks:lightning_bottle")}, "irons_spellbooks:netherite_spell_book"),
     # Act 1 Arcana stations: brass and glass, no crying obsidian or diamonds
     "inscription_table": shaped([" GB", "TTT", "L L"], {"G": T("c:ingots/brass"), "B": I("minecraft:book"), "T": T("minecraft:wooden_slabs"), "L": T("minecraft:wooden_fences")}, "irons_spellbooks:inscription_table"),
-    "scroll_forge": shaped(["DDD", " G ", "OOO"], {"D": T("c:plates/brass"), "G": T("c:glass_blocks"), "O": I("minecraft:polished_deepslate")}, "irons_spellbooks:scroll_forge"),
+    "scroll_forge": shaped(["DDD", " G ", "OOO"], {"D": T("c:plates/brass"), "G": T("c:glass_blocks/colorless"), "O": I("minecraft:polished_deepslate")}, "irons_spellbooks:scroll_forge"),
     # verb accessories: mithril scrap becomes silver (Act 2)
     "fireward_ring": shaped([" M ", "MXM", " M "], {"M": I("minecraft:blaze_powder"), "X": T("c:ingots/silver")}, "irons_spellbooks:fireward_ring"),
     "frostward_ring": shaped(["M ", " X"], {"M": I("irons_spellbooks:permafrost_shard"), "X": T("c:ingots/silver")}, "irons_spellbooks:frostward_ring"),

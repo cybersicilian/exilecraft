@@ -61,6 +61,7 @@ public final class Lapidary {
 
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
+        GemPowder.register(ITEMS);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);

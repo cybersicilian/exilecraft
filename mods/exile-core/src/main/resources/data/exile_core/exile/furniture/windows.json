@@ -1,0 +1,435 @@
+{
+  "_note": "Glass in a room's walls and roof, by how fine it is (Ian, 2026-12-17: 'I do want glass to obviously affect quality and aesthetic'). Crude 0.5, clear 1, leaded 2, stained 3, crystal 4; the best counts in full and each further one half as much.",
+  "exile_wilderness:crude_glass": {
+    "category": "window",
+    "value": 0.5,
+    "room": "any",
+    "act": 0
+  },
+  "minecraft:glass": {
+    "category": "window",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "#chipped:glass": {
+    "category": "window",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "exile_wilderness:crystal_glass": {
+    "category": "window",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "minecraft:white_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:white_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:orange_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:orange_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:magenta_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:magenta_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:light_blue_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:light_blue_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:yellow_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:yellow_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:lime_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:lime_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:pink_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:pink_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:gray_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:gray_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:light_gray_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:light_gray_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:cyan_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:cyan_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:purple_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:purple_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:blue_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:blue_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:brown_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:brown_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:green_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:green_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:red_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:red_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:black_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:black_stained_glass": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "exile_wilderness:crude_glass_pane": {
+    "category": "window",
+    "value": 0.5,
+    "room": "any",
+    "act": 0
+  },
+  "minecraft:glass_pane": {
+    "category": "window",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "#chipped:glass_pane": {
+    "category": "window",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "exile_wilderness:crystal_glass_pane": {
+    "category": "window",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "minecraft:white_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:white_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:orange_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:orange_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:magenta_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:magenta_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:light_blue_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:light_blue_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:yellow_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:yellow_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:lime_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:lime_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:pink_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:pink_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:gray_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:gray_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:light_gray_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:light_gray_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:cyan_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:cyan_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:purple_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:purple_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:blue_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:blue_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:brown_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:brown_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:green_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:green_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:red_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:red_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "minecraft:black_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  },
+  "#chipped:black_stained_glass_pane": {
+    "category": "window",
+    "value": 3,
+    "room": "any",
+    "act": 3
+  }
+}

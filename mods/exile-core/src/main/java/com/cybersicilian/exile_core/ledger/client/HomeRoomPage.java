@@ -52,6 +52,7 @@ final class HomeRoomPage {
         LOOKS.put("banner", Items.WHITE_BANNER);
         LOOKS.put("trophy", Items.SKELETON_SKULL);
         LOOKS.put("decor", Items.DECORATED_POT);
+        LOOKS.put(HomeScore.WINDOW, Items.GLASS_PANE);
         LOOKS.put(HomeScore.DECORATION, Items.CHISELED_STONE_BRICKS);
     }
 

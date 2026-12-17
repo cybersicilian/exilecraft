@@ -100,7 +100,11 @@ public final class RoomScan {
                 switch (kind) {
                     case OPEN -> { seen.add(n); queue.add(n); }
                     case DOOR -> doors.add(n);
-                    case WINDOW -> windows.add(n);
+                    case WINDOW -> {
+                        // What the glass is counts for the room's looks, skylights too (Ian, 2026-12-17).
+                        FurnitureSpec pane = windows.add(n) ? grid.furniture(n.x(), n.y(), n.z()) : null;
+                        if (pane != null) furniture.add(new Placed(n, pane));
+                    }
                     case LIGHT -> { lights.add(n); seen.add(n); queue.add(n); }
                     case WALL -> {
                         // A shell piece counts as furniture only beside the room, not over or under it: a stair roof

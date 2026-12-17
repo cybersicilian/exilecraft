@@ -2,7 +2,7 @@
   "keepNbtOfReagent": false,
   "pedestalItems": [
     {
-      "tag": "c:glass_blocks"
+      "tag": "c:glass_blocks/crystal"
     },
     {
       "tag": "c:glass_blocks"

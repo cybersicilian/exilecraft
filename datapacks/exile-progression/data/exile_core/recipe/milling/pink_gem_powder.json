@@ -1,0 +1,63 @@
+{
+  "_comment": "Gem powder (gem_powder_gen.py): any gem of the colour, rough or cut, under the millstone.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    [
+      {
+        "item": "create:rose_quartz"
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:beryl/morganite"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:spell/rose_quartz"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:manganese/rhodochrosite"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:manganese/rhodonite"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:single/kunzite"
+        }
+      }
+    ]
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "exile_tinkers:pink_gem_powder",
+      "count": 2
+    }
+  ]
+}

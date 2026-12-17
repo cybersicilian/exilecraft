@@ -1,0 +1,104 @@
+{
+  "_comment": "Gem powder (gem_powder_gen.py): any gem of the colour, rough or cut, under the millstone.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    [
+      {
+        "item": "quark:green_corundum_cluster"
+      },
+      {
+        "item": "exile_core:malachite"
+      },
+      {
+        "item": "goety:jade"
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:corundum/green_sapphire"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:overworld/earth"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:garnet/tsavorite"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:twilight/forest"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:spell/chrysoprase"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:spell/bloodstone"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:spell/aventurine"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:overworld/verdant_ruin"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:the_end/mageslayer"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:core/samurai"
+        }
+      }
+    ]
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "exile_tinkers:green_gem_powder",
+      "count": 2
+    }
+  ]
+}

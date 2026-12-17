@@ -1,0 +1,60 @@
+{
+  "_comment": "Gem powder (gem_powder_gen.py): any gem of the colour, rough or cut, under the millstone.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    [
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "apotheosis:core/combatant"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:quartz/fire_agate"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:spell/agate"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:organic/ammolite"
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "apotheosis:gem",
+        "components": {
+          "apotheosis:gem": "exile_tinkers:single/painite"
+        }
+      }
+    ]
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "exile_tinkers:brown_gem_powder",
+      "count": 2
+    }
+  ]
+}

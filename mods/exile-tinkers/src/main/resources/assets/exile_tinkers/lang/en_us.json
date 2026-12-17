@@ -3010,5 +3010,21 @@
   "material.exile_tinkers.tithe_jaw": "Tithe Jaw",
   "material.exile_tinkers.tithe_jaw.flavor": "The Wither's centre jaw, still hinged",
   "material.exile_tinkers.seal_plumb": "Seal Plumb",
-  "material.exile_tinkers.seal_plumb.flavor": "The plumb that hung from the Dragon's tail"
+  "material.exile_tinkers.seal_plumb.flavor": "The plumb that hung from the Dragon's tail",
+  "item.exile_tinkers.white_gem_powder": "White Gem Powder",
+  "item.exile_tinkers.orange_gem_powder": "Orange Gem Powder",
+  "item.exile_tinkers.magenta_gem_powder": "Magenta Gem Powder",
+  "item.exile_tinkers.light_blue_gem_powder": "Light Blue Gem Powder",
+  "item.exile_tinkers.yellow_gem_powder": "Yellow Gem Powder",
+  "item.exile_tinkers.lime_gem_powder": "Lime Gem Powder",
+  "item.exile_tinkers.pink_gem_powder": "Pink Gem Powder",
+  "item.exile_tinkers.gray_gem_powder": "Gray Gem Powder",
+  "item.exile_tinkers.light_gray_gem_powder": "Light Gray Gem Powder",
+  "item.exile_tinkers.cyan_gem_powder": "Cyan Gem Powder",
+  "item.exile_tinkers.purple_gem_powder": "Purple Gem Powder",
+  "item.exile_tinkers.blue_gem_powder": "Blue Gem Powder",
+  "item.exile_tinkers.brown_gem_powder": "Brown Gem Powder",
+  "item.exile_tinkers.green_gem_powder": "Green Gem Powder",
+  "item.exile_tinkers.red_gem_powder": "Red Gem Powder",
+  "item.exile_tinkers.black_gem_powder": "Black Gem Powder"
 }

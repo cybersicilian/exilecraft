@@ -72,6 +72,9 @@ public final class HomeScore {
     /** The most a room's decoration adds, all pieces together: a bookshelf's worth, so it never stands in for furniture. */
     public static final double DECORATION_CAP = 4.0;
 
+    /** The furniture category of glass in a room's walls and roof: finer glass, finer looks. */
+    public static final String WINDOW = "window";
+
     /** The furniture category of garbage placed in a room: it never adds value, it costs {@link #GARBAGE_PENALTY} each. */
     public static final String GARBAGE_CATEGORY = "garbage";
     public static final double GARBAGE_PENALTY = 2.0;
