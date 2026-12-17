@@ -10,9 +10,10 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
 /**
  * Raging on armour, the Warrior prefab's born trait (Immersive Armors' warrior set, DESIGN-CALLS gear call 10, #3018):
  * the more you're hurt, the harder your blows land. Tinkers' own Raging ({@code tconstruct:raging}) also raised the
- * wearer's blow from armour, a flat quarter point a piece at half health on top of this (the eighth GameTest
- * ragingArmorHitsHarderWhenHurt kept finding, #3570); our copy of its file limits that part to melee tools, so on armour
- * this alone counts: each raging piece adds an
+ * wearer's blow from armour, an eighth of a point a piece at half health on top of this (the eighth GameTest
+ * ragingArmorHitsHarderWhenHurt kept finding, #3570): Tinkers counts a chestplate as an unarmed melee tool (tconstruct:modifiable/melee/unarmed) and
+ * runs its modifiers on a monster's blow. Our copy of its file limits that part to held weapons
+ * (tconstruct:modifiable/melee/weapon), so on armour this alone counts: each raging piece adds an
  * eighth of the blow for the share of health you've lost, so a full set near death hits half again as hard, and at
  * half health a quarter harder. Only blows struck by the wearer's own hand (not arrows or spells) count.
  */

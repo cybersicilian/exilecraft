@@ -98,7 +98,9 @@ public final class StationWorkGameTest {
                 + vise.clamped().get(DataComponents.CUSTOM_NAME) + ", in the jaws " + vise.clamped() + " with modifiers "
                 + (ToolStack.isInitialized(vise.clamped()) ? ToolStack.from(vise.clamped()).getModifiers().getModifiers() : "none")
                 + ")");
-        helper.assertTrue(smith.getInventory().contains(new ItemStack(Items.WRITABLE_BOOK)), "the book comes back");
+        // The book comes back with its page written, so match the item, not a blank book's components (#3570, run
+        // 2026-12-16: the name took, and a blank-book match failed).
+        helper.assertTrue(smith.getInventory().hasAnyMatching(s -> s.is(Items.WRITABLE_BOOK)), "the book comes back");
         helper.succeed();
     }
 
