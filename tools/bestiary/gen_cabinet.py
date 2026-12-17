@@ -48,7 +48,7 @@ MODS = {"Terralith", "Quark", "Garnished", "Ars Nouveau", "Botania", "Oritech", 
         "Fruits Delight", "Kaleidoscope Cookery", "Ube's Delight", "Miner's Delight", "Cosmonautics", "Blooming Nature", "Let's Do Meadow",
         "Alpine Whispers", "Cultural Delights", "Hexalia", "Alex's Caves", "Goety", "HerbalBrews", "Farmer's Spell", "Deeper and Darker",
         "Candlelight", "Rustic Delight", "Vinery", "Brewery", "Fish of Thieves", "Mystical Agriculture", "Farm and Charm", "Goety's Delight",
-        "Species", "Spawn", "Create", "Twilight Forest"}
+        "Species", "Spawn", "HarvestCraft 2", "Wok and Bowl", "Trail and Tales Delight", "Create", "Twilight Forest"}
 
 
 def place(text):

@@ -291,6 +291,11 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
 To add a plant, give it a row in `flora.csv` (and its genus in `genera.csv`), a row in `cabinet.csv` and three notes, then
 run `gen_systema.py` and `gen_cabinet.py`; to add a mineral, the same in `minerals.csv` with `gen_cabinet.py` alone.
 
+**Finding what has no page.** An item no page lists teaches nothing when it is picked up or sketched, and says nothing
+about it. After adding a mod with plants or ores, run `python3 tools/bestiary/cabinet_gaps.py <instance>/mods` and then
+`gen_cabinet.py --check`. On 2026-12-17 Ian met both faults in play: agave and the loose ore samples were never listed,
+and 76 plants (nearly all HarvestCraft 2's) stood in `flora.csv` but the book had not been written again since.
+
 ## The fish gallery
 
 The Nature chapter's Fish page (`ledger/FishingPage`, `ledger/client/FishGallery`; #350, #2709) is the line's own

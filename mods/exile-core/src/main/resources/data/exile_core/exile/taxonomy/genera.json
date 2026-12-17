@@ -29,6 +29,12 @@
     "Acipenseriformes",
     "Acipenseridae"
   ],
+  "Aconitum": [
+    "Plantae",
+    "Magnoliopsida",
+    "Ranunculales",
+    "Ranunculaceae"
+  ],
   "Acropora": [
     "Animalia",
     "Anthozoa",
@@ -107,6 +113,12 @@
     "Agaricales",
     "Agaricaceae"
   ],
+  "Agave": [
+    "Plantae",
+    "Liliopsida",
+    "Asparagales",
+    "Asparagaceae"
+  ],
   "Aglais": [
     "Animalia",
     "Insecta",
@@ -172,6 +184,12 @@
     "Liliopsida",
     "Asparagales",
     "Amaryllidaceae"
+  ],
+  "Aloe": [
+    "Plantae",
+    "Liliopsida",
+    "Asparagales",
+    "Asphodelaceae"
   ],
   "Amanita": [
     "Fungi",
@@ -1127,6 +1145,12 @@
     "Laurales",
     "Lauraceae"
   ],
+  "Cirsium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Asteraceae"
+  ],
   "Citrullus": [
     "Plantae",
     "Magnoliopsida",
@@ -1661,6 +1685,12 @@
     "Natantes",
     "Draconichthyidae"
   ],
+  "Dracula": [
+    "Plantae",
+    "Liliopsida",
+    "Asparagales",
+    "Orchidaceae"
+  ],
   "Drakon": [
     "Animalia",
     "Draconia",
@@ -1780,6 +1810,12 @@
     "Mammalia",
     "Perissodactyla",
     "Equidae"
+  ],
+  "Erica": [
+    "Plantae",
+    "Magnoliopsida",
+    "Ericales",
+    "Ericaceae"
   ],
   "Erinaceus": [
     "Animalia",
@@ -2267,6 +2303,12 @@
     "Primates",
     "Hominidae"
   ],
+  "Gossypium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Malvales",
+    "Malvaceae"
+  ],
   "Grapsus": [
     "Animalia",
     "Malacostraca",
@@ -2717,6 +2759,12 @@
     "Polyporales",
     "Laetiporaceae"
   ],
+  "Lagenaria": [
+    "Plantae",
+    "Magnoliopsida",
+    "Cucurbitales",
+    "Cucurbitaceae"
+  ],
   "Lama": [
     "Animalia",
     "Mammalia",
@@ -2933,6 +2981,12 @@
     "Lucifloriales",
     "Lucifloraceae"
   ],
+  "Lucibulbus": [
+    "Plantae",
+    "Liliopsida",
+    "Asparagales",
+    "Amaryllidaceae"
+  ],
   "Lucifloris": [
     "Plantae",
     "Magnoliopsida",
@@ -3010,6 +3064,12 @@
     "Mammalia",
     "Carnivora",
     "Canidae"
+  ],
+  "Lycium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Solanales",
+    "Solanaceae"
   ],
   "Lymantria": [
     "Animalia",
@@ -3179,11 +3239,23 @@
     "Polypodiales",
     "Onocleaceae"
   ],
+  "Medicago": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
+  ],
   "Megaptera": [
     "Animalia",
     "Mammalia",
     "Artiodactyla",
     "Balaenopteridae"
+  ],
+  "Melaleuca": [
+    "Plantae",
+    "Magnoliopsida",
+    "Myrtales",
+    "Myrtaceae"
   ],
   "Melanocetus": [
     "Animalia",
@@ -3202,6 +3274,12 @@
     "Artificia",
     "Volatiliformes",
     "Mensoridae"
+  ],
+  "Mentha": [
+    "Plantae",
+    "Magnoliopsida",
+    "Lamiales",
+    "Lamiaceae"
   ],
   "Mephitis": [
     "Animalia",
@@ -3250,6 +3328,12 @@
     "Malacostraca",
     "Decapoda",
     "Ocypodidae"
+  ],
+  "Mirabilis": [
+    "Plantae",
+    "Magnoliopsida",
+    "Caryophyllales",
+    "Nyctaginaceae"
   ],
   "Mnemiopsis": [
     "Animalia",
@@ -3436,6 +3520,12 @@
     "Magnoliopsida",
     "Myxales",
     "Myxodendraceae"
+  ],
+  "Narcissus": [
+    "Plantae",
+    "Liliopsida",
+    "Asparagales",
+    "Amaryllidaceae"
   ],
   "Naucrates": [
     "Animalia",
@@ -3730,6 +3820,12 @@
     "Mammalia",
     "Artiodactyla",
     "Bovidae"
+  ],
+  "Oxyhelium": [
+    "Plantae",
+    "Magnoliopsida",
+    "Asterales",
+    "Asteraceae"
   ],
   "Pachycephalosaurus": [
     "Animalia",
@@ -4523,6 +4619,12 @@
     "Horologiformes",
     "Rotariidae"
   ],
+  "Rotavitis": [
+    "Plantae",
+    "Magnoliopsida",
+    "Vitales",
+    "Vitaceae"
+  ],
   "Rothschildia": [
     "Animalia",
     "Insecta",
@@ -4582,6 +4684,12 @@
     "Actinopterygii",
     "Salmoniformes",
     "Salmonidae"
+  ],
+  "Salvia": [
+    "Plantae",
+    "Magnoliopsida",
+    "Lamiales",
+    "Lamiaceae"
   ],
   "Sambucus": [
     "Plantae",
@@ -4836,6 +4944,12 @@
     "Sonodraconidae"
   ],
   "Sorghastrum": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Poaceae"
+  ],
+  "Sorghum": [
     "Plantae",
     "Liliopsida",
     "Poales",
@@ -5128,6 +5242,12 @@
     "Artificia",
     "Magnetiformes",
     "Teletoridae"
+  ],
+  "Tempestiflora": [
+    "Plantae",
+    "Magnoliopsida",
+    "Ranunculales",
+    "Ranunculaceae"
   ],
   "Tenebrana": [
     "Animalia",
@@ -5597,6 +5717,12 @@
     "Ferae",
     "Wildenidae"
   ],
+  "Wisteria": [
+    "Plantae",
+    "Magnoliopsida",
+    "Fabales",
+    "Fabaceae"
+  ],
   "Wixia": [
     "Fae",
     "Sylvestria",
@@ -5608,6 +5734,12 @@
     "Actinopterygii",
     "Carangiformes",
     "Xiphiidae"
+  ],
+  "Yucca": [
+    "Plantae",
+    "Liliopsida",
+    "Asparagales",
+    "Asparagaceae"
   ],
   "Zea": [
     "Plantae",
