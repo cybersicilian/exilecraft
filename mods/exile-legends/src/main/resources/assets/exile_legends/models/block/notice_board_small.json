@@ -1,0 +1,6 @@
+{
+  "parent": "exile_legends:block/notice_board",
+  "textures": {
+    "face": "exile_legends:block/notice_board_cork"
+  }
+}

@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  *   {@link #YARD_SIDE} by {@link #YARD_SIDE} ground, {@link #YARD_HEIGHT} high, a few steps off the hall. It is where
  *   the town's goods stand where everyone can see them (Exile Commons carries its books' goods out to it,
  *   {@code StoreKeeping}), where its builders take their blocks from, and where a thief can help themselves.</li>
- *   <li><b>A notice board</b> (Exile Legends' {@code notice_board}) beside the hall, where the town's asks are pinned:
+ *   <li><b>A notice board</b> (Exile Legends' {@code notice_board}, three wide and three high) beside the hall, where the town's asks are pinned:
  *   the reeve's, its folk's errands, and the goods its builders are waiting on ({@code BuildAsks}).</li>
  * </ul>
  *
@@ -36,8 +37,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 final class TownFixtures {
     /** The yard's ground, each way, and its stack height. */
     static final int YARD_SIDE = 4, YARD_HEIGHT = 2;
+    /** The notice board's length and height at its full size, and the square of ground kept for it. */
+    static final int BOARD_SIDE = 3;
     /** How near and how far from the hall each is looked for. */
-    static final int BOARD_NEAR = 3, BOARD_FAR = 7, YARD_NEAR = 8, YARD_FAR = 28;
+    static final int BOARD_NEAR = 3, BOARD_FAR = 9, YARD_NEAR = 8, YARD_FAR = 28;
     /** Yards roped beyond the first as the stores fill, before a storehouse must take the rest (#3340). */
     static final int MORE_YARDS = 2;
     static final ResourceLocation BOARD = ResourceLocation.fromNamespaceAndPath("exile_legends", "notice_board");
@@ -54,11 +57,13 @@ final class TownFixtures {
         if (t.board == null) {
             Optional<Block> board = BuiltInRegistries.BLOCK.getOptional(BOARD);
             if (board.isPresent()) {
-                Optional<BlockPos> at = spot(level, t, town, ground, 1, BOARD_NEAR, BOARD_FAR);
+                Optional<BlockPos> at = spot(level, t, town, ground, BOARD_SIDE, BOARD_SIDE, BOARD_NEAR, BOARD_FAR).map(c -> c.offset(1, 0, 1))
+                        .or(() -> spot(level, t, town, ground, 1, 2, BOARD_NEAR, BOARD_FAR));   // no room for the full size: a small one
                 if (at.isPresent()) {
                     BlockState s = facingHall(board.get().defaultBlockState(), at.get(), town.hall());
                     if (s.canSurvive(level, at.get())) {
                         level.setBlock(at.get(), s, Block.UPDATE_ALL);
+                        board.get().setPlacedBy(level, at.get(), s, null, ItemStack.EMPTY);   // the board opens to its full size itself
                         t.board = at.get();
                         changed = true;
                     }
@@ -67,7 +72,7 @@ final class TownFixtures {
         }
         if (t.yard == null) {
             int across = YARD_SIDE + 2; // the posts stand outside the ground
-            Optional<BlockPos> at = spot(level, t, town, ground, across, YARD_NEAR, YARD_FAR);
+            Optional<BlockPos> at = spot(level, t, town, ground, across, 2, YARD_NEAR, YARD_FAR);
             if (at.isPresent() && CoreStores.ropeYard(level, at.get(), YARD_SIDE, YARD_HEIGHT)) {
                 t.yard = at.get();
                 changed = true;
@@ -75,7 +80,7 @@ final class TownFixtures {
         }
         if (t.yard != null && t.yards.size() < MORE_YARDS && CommonsTowns.storesFull(town.id())) {
             // Its keepers had goods and no room for them: they rope another yard, farther out (#3340).
-            Optional<BlockPos> at = spot(level, t, town, ground, YARD_SIDE + 2, YARD_NEAR, YARD_FAR + 12);
+            Optional<BlockPos> at = spot(level, t, town, ground, YARD_SIDE + 2, 2, YARD_NEAR, YARD_FAR + 12);
             if (at.isPresent() && CoreStores.ropeYard(level, at.get(), YARD_SIDE, YARD_HEIGHT)) {
                 t.yards.add(at.get());
                 changed = true;
@@ -96,7 +101,9 @@ final class TownFixtures {
     /** The ground the town's fixtures take, as rects for {@link Sites#cut}. */
     static List<Sites.Rect> taken(TownBuilds.Town t) {
         List<Sites.Rect> out = new ArrayList<>();
-        if (t.board != null) out.add(new Sites.Rect(t.board.getX(), t.board.getZ(), t.board.getX() + 1, t.board.getZ() + 1));
+        if (t.board != null) {   // its foot is the middle of its ground; a small one keeps the room to grow into
+            out.add(new Sites.Rect(t.board.getX() - 1, t.board.getZ() - 1, t.board.getX() + 2, t.board.getZ() + 2));
+        }
         int across = YARD_SIDE + 2;
         List<BlockPos> yards = new ArrayList<>(t.yards);
         if (t.yard != null) yards.add(t.yard);
@@ -106,10 +113,10 @@ final class TownFixtures {
 
     /**
      * The first corner, nearest the hall, of a flat, dry square {@code across} wide between {@code near} and {@code far}
-     * blocks out, clear of every site and fixture, with open air over it; empty when there is none in loaded ground.
+     * blocks out, clear of every site and fixture, with open air {@code high} blocks up from it; empty when there is none in loaded ground.
      */
     static Optional<BlockPos> spot(ServerLevel level, TownBuilds.Town t, CommonsTowns.View town, TownPlan.Ground ground,
-                                   int across, int near, int far) {
+                                   int across, int high, int near, int far) {
         BlockPos hall = town.hall();
         List<Sites.Rect> taken = new ArrayList<>();
         for (TownBuilds.Site s : t.sites.values()) Sites.rect(s).ifPresent(taken::add);
@@ -123,7 +130,7 @@ final class TownFixtures {
                     Sites.Rect here = new Sites.Rect(x, z, x + across, z + across);
                     if (taken.stream().anyMatch(o -> o.overlaps(here, 1))) continue;
                     if (worked(town, x, z, across)) continue;
-                    Optional<Integer> y = flat(level, ground, x, z, across);
+                    Optional<Integer> y = flat(level, ground, x, z, across, high);
                     if (y.isPresent()) return Optional.of(new BlockPos(x, y.get(), z));
                 }
             }
@@ -144,7 +151,7 @@ final class TownFixtures {
     }
 
     /** The open level of a square of ground when every column of it is loaded, dry (and off the shore) and level, with air over it. */
-    private static Optional<Integer> flat(ServerLevel level, TownPlan.Ground ground, int x0, int z0, int across) {
+    private static Optional<Integer> flat(ServerLevel level, TownPlan.Ground ground, int x0, int z0, int across, int high) {
         if (!TownPlan.dry(new Sites.Rect(x0, z0, x0 + across, z0 + across), ground, 1)) return Optional.empty();
         int y = Integer.MIN_VALUE;
         for (int x = x0; x < x0 + across; x++) {
@@ -154,7 +161,8 @@ final class TownFixtures {
                 if (y == Integer.MIN_VALUE) y = h;
                 else if (h != y) return Optional.empty();
                 BlockPos p = new BlockPos(x, h, z);
-                if (!level.getBlockState(p).canBeReplaced() || !level.getBlockState(p.above()).isAir()) return Optional.empty();
+                if (!level.getBlockState(p).canBeReplaced()) return Optional.empty();
+                for (int up = 1; up < high; up++) if (!level.getBlockState(p.above(up)).isAir()) return Optional.empty();
             }
         }
         return Optional.of(y);

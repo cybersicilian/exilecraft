@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.CrimeActs;
+import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile.rules.crime.BountyRules;
 import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_legends.folk.Folk;
@@ -19,7 +20,6 @@ import com.cybersicilian.exile_legends.raids.RaidData;
 import com.cybersicilian.exile_legends.raids.RaidLeader;
 import com.cybersicilian.exile_legends.raids.RaidManager;
 import com.cybersicilian.exile_legends.raids.RaidsInit;
-import com.cybersicilian.exile_legends.reeve.NoticePayloads.Row;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -93,32 +93,29 @@ public final class LairAsks {
         }
     }
 
-    /** The board's lair cards: "Clear Grask's camp, 420 blocks northwest of Hollowmere". */
-    static List<Row> rows(ServerLevel level, SettlementData.Town town, ServerPlayer player) {
+    /** The board's posters on leaders at large: "Clear Grask's camp, 420 blocks northwest of Hollowmere". */
+    static List<Poster> posters(ServerLevel level, SettlementData.Town town, ServerPlayer player) {
         MinecraftServer server = level.getServer();
-        Set<UUID> none = Set.of();
-        UUID me = Characters.id(player);
-        List<Row> rows = new ArrayList<>();
-        for (RaidLeader l : open(server, town.settlement)) {
-            MutableComponent line = line(town, l).append(Posters.line(l));   // the poster's bounty (#1501)
-            if (ReeveData.get(server).lairTakers.getOrDefault(id(l), none).contains(me)) {
-                line.append(Component.translatable("exile_legends.notice.taken"));
-            }
-            rows.add(new Row(id(l), icon(), 1, false, line));
-        }
+        List<Poster> out = new ArrayList<>();
+        for (RaidLeader l : open(server, town.settlement)) out.add(poster(player, l, line(town, l)));
         // Most Wanted: a master hunter finds the realm's most wanted on every reeve's board, not only its own town's.
         mostWanted(server).filter(l -> !l.town.equals(town.settlement.id) && posted(server, town.settlement, player, l)).ifPresent(l -> {
             BlockPos c = town.center;
             int far = (int) Math.round(Math.sqrt((double) (l.lairX - c.getX()) * (l.lairX - c.getX())
                     + (double) (l.lairZ - c.getZ()) * (l.lairZ - c.getZ())));
-            MutableComponent line = Component.translatable("exile_legends.lair.most_wanted", l.name, far,
-                    RaidManager.compass(c.getX(), c.getZ(), l.lairX, l.lairZ), l.townName).append(Posters.line(l));
-            if (ReeveData.get(server).lairTakers.getOrDefault(id(l), none).contains(me)) {
-                line.append(Component.translatable("exile_legends.notice.taken"));
-            }
-            rows.add(new Row(id(l), icon(), 1, false, line));
+            out.add(poster(player, l, Component.translatable("exile_legends.lair.most_wanted", l.name, far,
+                    RaidManager.compass(c.getX(), c.getZ(), l.lairX, l.lairZ), l.townName)));
         });
-        return rows;
+        return out;
+    }
+
+    /** One leader's poster: a portrait of its force's leader as this hunter would meet it, and the bounty (#1501). */
+    private static Poster poster(ServerPlayer player, RaidLeader l, Component line) {
+        boolean taken = ReeveData.get(player.server).lairTakers.getOrDefault(id(l), Set.of()).contains(Characters.id(player));
+        String creature = RaidsInit.Forces.INSTANCE.get(l.force).flatMap(f -> f.leader(Acts.of(player))).orElse("minecraft:vindicator");
+        return new Poster(id(l), Poster.Kind.WANTED, Component.literal(l.name), line, Component.empty(),
+                NoticeBoard.hint(taken, false), icon(), ItemStack.EMPTY, creature, 0, Posters.offered(l), asAsk(l, null).stars(),
+                taken, false);
     }
 
     private static MutableComponent line(SettlementData.Town town, RaidLeader l) {

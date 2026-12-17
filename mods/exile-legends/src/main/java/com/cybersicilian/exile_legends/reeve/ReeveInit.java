@@ -6,7 +6,13 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.core.registries.Registries;
+import java.util.function.Supplier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 import com.cybersicilian.exile_core.ask.Asks;
 import java.util.Collection;
 import java.util.List;
@@ -19,21 +25,28 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** The reeve's asks (Living world, idea 9): the Notice Board, its world board's messages, and the daily reeve, asks and bounties. */
+/** The reeve's asks (Living world, idea 9): the Notice Board, the messages of what is pinned on it, and the daily reeve, asks and bounties. */
 public final class ReeveInit {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileLegends.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileLegends.MOD_ID);
 
     public static final DeferredBlock<NoticeBoardBlock> NOTICE_BOARD = BLOCKS.registerBlock("notice_board",
             NoticeBoardBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F)
-                    .sound(SoundType.WOOD).ignitedByLava().noOcclusion());
+                    .sound(SoundType.WOOD).ignitedByLava().noOcclusion().pushReaction(PushReaction.BLOCK));
     public static final DeferredItem<BlockItem> NOTICE_BOARD_ITEM = ITEMS.registerSimpleBlockItem(NOTICE_BOARD);
+
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileLegends.MOD_ID);
+    public static final Supplier<BlockEntityType<NoticeBoardBlockEntity>> NOTICE_BOARD_ENTITY = BLOCK_ENTITIES.register(
+            "notice_board", () -> BlockEntityType.Builder.of(NoticeBoardBlockEntity::new, NOTICE_BOARD.get()).build(null));
 
     private ReeveInit() {}
 
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_legends.reeve.client.NoticeClient.init(modBus);
         modBus.addListener(ReeveInit::creativeTab);
         TownEvents.register(ReeveHooks.INSTANCE);
         TownEvents.register(Bounties.INSTANCE);   // rare-creature bounties (#1177)
@@ -50,6 +63,8 @@ public final class ReeveInit {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(NoticePayloads.View.TYPE, NoticePayloads.View.CODEC, (m, ctx) -> ctx.enqueueWork(
                         () -> com.cybersicilian.exile_legends.reeve.client.NoticeClient.open(m)))
+                .playToClient(NoticePayloads.Pinned.TYPE, NoticePayloads.Pinned.CODEC, (m, ctx) -> ctx.enqueueWork(
+                        () -> com.cybersicilian.exile_legends.reeve.client.NoticeClient.pin(m)))
                 .playToServer(NoticePayloads.Pick.TYPE, NoticePayloads.Pick.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer sp) NoticeBoard.pick(sp, m);
                 })));

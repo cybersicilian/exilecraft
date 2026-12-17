@@ -75,11 +75,6 @@ public final class Posters implements TownEvents.Listener {
         return BountyRules.posted(l.raidsLed);
     }
 
-    /** " Bounty: 1 topaz 50 garnets", for the poster's card. */
-    static Component line(RaidLeader l) {
-        return Component.translatable("exile_legends.lair.bounty", Coins.format(offered(l)));
-    }
-
     static String key(UUID town, UUID who) {
         return town + "/" + who;
     }

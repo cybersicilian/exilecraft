@@ -1,0 +1,15 @@
+{
+  "kind": "delivery",
+  "with": "giver",
+  "goods": [
+    "stone"
+  ],
+  "days": 5,
+  "days_of_use": 4,
+  "below": 1.01,
+  "reward": {
+    "pay": 1.2,
+    "regard": 3
+  },
+  "penalty": 1
+}

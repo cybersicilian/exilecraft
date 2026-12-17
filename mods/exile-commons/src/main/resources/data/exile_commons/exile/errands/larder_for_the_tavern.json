@@ -1,0 +1,18 @@
+{
+  "kind": "delivery",
+  "with": "giver",
+  "goods": [
+    "meat",
+    "fish",
+    "produce",
+    "drink"
+  ],
+  "days": 4,
+  "days_of_use": 2,
+  "below": 1.01,
+  "reward": {
+    "pay": 1.2,
+    "regard": 3
+  },
+  "penalty": 1
+}

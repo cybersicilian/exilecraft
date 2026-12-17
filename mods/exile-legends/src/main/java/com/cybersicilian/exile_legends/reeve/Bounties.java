@@ -16,7 +16,6 @@ import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_legends.chronicle.ChronicleText;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Towns;
-import com.cybersicilian.exile_legends.reeve.NoticePayloads.Row;
 import com.mojang.serialization.Codec;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -37,7 +36,6 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -59,7 +57,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
  * with a reeve posts a bounty, up to {@link #MAX}, on each kind of dangerous beast ({@link #QUARRY}) seen within
  * {@link #RANGE} blocks of it, while its treasury can cover every bounty standing; the bounty is worth the beast's
  * health ({@link #copper}). Proof pays it from the treasury (coins move, none are made) and warms the town to the hunter:
- * a kill within twice the range, or the beast brought to the board alive in a jar or cage (sneak-pick its card); a
+ * a kill within twice the range, or the beast brought to the board alive in a jar or cage (use its poster again); a
  * photograph of its kind handed in the same way pays half ({@link #handIn}). The
  * Hunting perk Bounty ({@link #PERK}) shows every bounty on the board (others see the first), and taking one on puts
  * where its beast was last seen on the compass bar.
@@ -270,18 +268,20 @@ public final class Bounties implements TownEvents.Listener {
         return false;
     }
 
-    /** The board's bounty cards for {@code player}: the first, or every one with the perk. */
-    static List<Row> rows(ServerLevel level, Settlement s, ServerPlayer player, long today, long shift) {
+    /** The board's bounty posters for {@code player}: the first, or every one with the perk. */
+    static List<Poster> posters(ServerLevel level, Settlement s, ServerPlayer player, long today, long shift) {
         List<Bounty> open = ReeveData.get(level.getServer()).bounties(s.id);
         if (!ExileSkills.has(player, PERK)) open = open.subList(0, Math.min(SHOWN, open.size()));
         UUID me = Characters.id(player);
-        List<Row> rows = new ArrayList<>();
+        List<Poster> out = new ArrayList<>();
         for (Bounty b : open) {
-            MutableComponent line = Component.translatable("exile_legends.bounty.ask", name(b), b.copper, when(b, today, shift));
-            if (b.takers.contains(me)) line.append(Component.translatable("exile_legends.notice.taken"));
-            rows.add(new Row(b.id, icon(b), 1, carries(player, b), line));
+            boolean taken = b.takers.contains(me), ready = carries(player, b);
+            out.add(new Poster(b.id, Poster.Kind.WANTED, name(b),
+                    Component.translatable("exile_legends.poster.bounty", name(b), when(b, today, shift)), Component.empty(),
+                    NoticeBoard.hint(taken, ready), icon(b), ItemStack.EMPTY, b.species, 0, b.copper, b.asAsk(null).stars(),
+                    taken, ready));
         }
-        return rows;
+        return out;
     }
 
     /** The bounties {@code player} took on and that still stand, for the quest tracker. */

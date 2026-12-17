@@ -1,0 +1,17 @@
+{
+  "kind": "delivery",
+  "with": "giver",
+  "goods": [
+    "paper",
+    "books",
+    "dyes"
+  ],
+  "days": 7,
+  "days_of_use": 14,
+  "below": 1.01,
+  "reward": {
+    "pay": 1.2,
+    "regard": 3
+  },
+  "penalty": 1
+}

@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -28,6 +29,8 @@ public final class ReeveRules {
     public static final int ASK_DAYS = 8;
     public static final int MIN_AMOUNT = 4;
     public static final int MAX_AMOUNT = 64;
+    /** A good worth this much copper or more is asked for by the piece, at most {@link #MIN_AMOUNT} of it. */
+    public static final long DEAR = 100;
     /** A neighbour's tie counts this much toward being picked, next to players' regard. */
     public static final int TIE_WEIGHT = 5;
     /**
@@ -90,9 +93,10 @@ public final class ReeveRules {
         return Math.max(MIN_AMOUNT, Math.min(MAX_AMOUNT, n));
     }
 
-    /** How many to ask for: the shortfall rounded up to a multiple of four, between four and sixty-four. */
+    /** How many to ask for: the shortfall rounded up to a multiple of four, between four and sixty-four; dear goods by the piece. */
     public static int amount(Settlement s, Commodity c) {
         double shortfall = s.target(c) - s.market.stock(c.id());
+        if (c.baseValue() >= DEAR) return Math.max(1, Math.min(MIN_AMOUNT, (int) Math.ceil(shortfall)));
         int n = (int) Math.ceil(Math.max(0, shortfall) / 4.0) * 4;
         return Math.max(MIN_AMOUNT, Math.min(MAX_AMOUNT, n));
     }
@@ -102,12 +106,18 @@ public final class ReeveRules {
      * ones (the caller adds them to the board).
      */
     public static List<Ask> post(Settlement s, CommodityRegistry goods, List<Ask> open, long day, Supplier<String> ids) {
+        return post(s, goods, open, day, ids, c -> true);
+    }
+
+    /** As {@link #post(Settlement, CommodityRegistry, List, long, Supplier)}, only for goods that can be {@code brought}. */
+    public static List<Ask> post(Settlement s, CommodityRegistry goods, List<Ask> open, long day, Supplier<String> ids,
+                                 Predicate<String> brought) {
         List<Ask> made = new ArrayList<>();
         if (!hasReeve(s)) return made;
         Set<String> asked = open.stream().map(a -> a.commodity).collect(Collectors.toCollection(java.util.HashSet::new));
         int room = MAX_ASKS - open.size();
         // The season's good first: laid in ahead of the month that needs it, even before the town runs short.
-        Optional<Commodity> season = seasonal(s).flatMap(goods::get);
+        Optional<Commodity> season = seasonal(s).filter(brought).flatMap(goods::get);
         if (room > 0 && season.isPresent()) {
             Commodity c = season.get();
             double target = s.target(c);
@@ -118,7 +128,7 @@ public final class ReeveRules {
         }
         for (String id : shortages(s, goods)) {
             if (room <= 0) break;
-            if (asked.contains(id)) continue;
+            if (asked.contains(id) || !brought.test(id)) continue;
             Commodity c = goods.require(id);
             made.add(new Ask(ids.get(), s.id, id, amount(s, c), day, day + ASK_DAYS));
             room--;

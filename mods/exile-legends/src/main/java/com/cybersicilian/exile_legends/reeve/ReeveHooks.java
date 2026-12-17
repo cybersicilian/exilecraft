@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.reeve;
 
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -25,6 +26,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,8 +37,9 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The reeve glue (Living world, idea 9): after Commons' daily step, the town picks its reeve and the reeve posts
- * and lapses asks; the Notice Board stands them up as a world board ({@link NoticeBoard}) and takes deliveries. Goods
- * count toward an ask by the item tag {@code exile_legends:commodity/<commodity>}.
+ * and lapses asks; the Notice Board pins them up ({@link NoticeBoard}) and takes deliveries. Goods
+ * count toward an ask when the town's market knows them as that commodity ({@link EconomyData#tag}), or by the item tag
+ * {@code exile_legends:commodity/<commodity>}. A good no item stands for is never asked for.
  */
 public final class ReeveHooks implements TownEvents.Listener {
     public static final ReeveHooks INSTANCE = new ReeveHooks();
@@ -44,7 +48,21 @@ public final class ReeveHooks implements TownEvents.Listener {
 
     private ReeveHooks() {}
 
-    public static TagKey<Item> tag(String commodity) {
+    /** Whether {@code stack} counts toward an ask for {@code commodity}. */
+    public static boolean counts(ItemStack stack, String commodity) {
+        return !stack.isEmpty() && (EconomyData.tag(commodity).filter(t -> stack.is(t)).isPresent() || stack.is(tag(commodity)));
+    }
+
+    /** The first item that counts as {@code commodity}, as its picture; empty when nothing does, so nobody could bring it. */
+    public static Optional<ItemStack> picture(String commodity) {
+        return EconomyData.tag(commodity).flatMap(ReeveHooks::first).or(() -> first(tag(commodity))).map(ItemStack::new);
+    }
+
+    private static Optional<Item> first(TagKey<Item> tag) {
+        return BuiltInRegistries.ITEM.getTag(tag).flatMap(set -> set.stream().findFirst()).map(Holder::value);
+    }
+
+    private static TagKey<Item> tag(String commodity) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("exile_legends", "commodity/" + commodity));
     }
 
@@ -74,6 +92,8 @@ public final class ReeveHooks implements TownEvents.Listener {
                     List.of(pick.get()), false);
         }
 
+        // Asks written before a good had to be one somebody can bring come down quietly.
+        if (data.asks.removeIf(a -> a.town.equals(s.id) && !a.isRelief() && picture(a.commodity).isEmpty())) data.setDirty();
         for (Ask a : data.ordinary(s.id)) {
             if (!a.expired(day)) continue;
             data.asks.remove(a);
@@ -83,7 +103,7 @@ public final class ReeveHooks implements TownEvents.Listener {
             folk.setDirty();
             Towns.chronicle(server, town.get(), "ask_expired", Map.of("town", s.name, "what", what), List.of(), false);
         }
-        List<Ask> made = ReeveRules.post(s, DailyTick.goods, data.ordinary(s.id), day, data::newId);
+        List<Ask> made = ReeveRules.post(s, DailyTick.goods, data.ordinary(s.id), day, data::newId, c -> picture(c).isPresent());
         if (!made.isEmpty()) {
             data.asks.addAll(made);
             data.setDirty();
@@ -117,14 +137,14 @@ public final class ReeveHooks implements TownEvents.Listener {
         Settlement s = town.get().settlement;
         ReeveData data = ReeveData.get(server);
         // Relief first: a town that has just been struck needs it more than its everyday asks.
-        Ask ask = data.relief(s.id).stream().filter(a -> stack.is(tag(a.commodity))).findFirst()
-                .or(() -> data.ordinary(s.id).stream().filter(a -> stack.is(tag(a.commodity))).findFirst()).orElse(null);
+        Ask ask = data.relief(s.id).stream().filter(a -> counts(stack, a.commodity)).findFirst()
+                .or(() -> data.ordinary(s.id).stream().filter(a -> counts(stack, a.commodity)).findFirst()).orElse(null);
         return ask != null && hand(level, pos, player, town.get(), ask, stack);
     }
 
     /** Goods from {@code stack} go toward {@code ask}, posted on the board at {@code pos}; false when none went in. */
     static boolean hand(ServerLevel level, BlockPos pos, Player player, SettlementData.Town town, Ask ask, ItemStack stack) {
-        if (!stack.is(tag(ask.commodity))) return false;
+        if (!counts(stack, ask.commodity)) return false;
         MinecraftServer server = level.getServer();
         Settlement s = town.settlement;
         ReeveData data = ReeveData.get(server);

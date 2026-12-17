@@ -287,8 +287,8 @@ public final class Undertakings {
                 .append(StoryText.hook(server, w.get(), q)));
     }
 
-    /** A board's card for a questline: its title, and who asks. */
-    public record Card(String id, ItemStack icon, Component line) {
+    /** A board's card for a questline: its title, and its hook as townsfolk tell it. */
+    public record Card(String id, ItemStack icon, Component title, Component hook) {
     }
 
     /** The undertakings a town's board has word of, as cards. */
@@ -299,8 +299,8 @@ public final class Undertakings {
         StoryData data = StoryData.get(server);
         List<Card> out = new ArrayList<>();
         for (Questline q : wordOf(server, w.get(), data, Characters.id(player), town)) {
-            out.add(new Card(BOARD + q.id(), new ItemStack(Items.WRITABLE_BOOK), Component.translatable(
-                    StoryText.BASE + "board.card", StoryText.title(q), StoryText.hook(server, w.get(), q))));
+            out.add(new Card(BOARD + q.id(), new ItemStack(Items.WRITABLE_BOOK), StoryText.title(q),
+                    StoryText.hook(server, w.get(), q)));
         }
         return out;
     }

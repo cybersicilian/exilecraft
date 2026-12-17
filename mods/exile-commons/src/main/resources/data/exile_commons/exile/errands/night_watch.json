@@ -1,0 +1,19 @@
+{
+  "kind": "hunt",
+  "with": "giver",
+  "days": 3,
+  "hunt": {
+    "heads": 4,
+    "per_head": 16
+  },
+  "reward": {
+    "pay": 1.0,
+    "regard": 5
+  },
+  "penalty": 2,
+  "tags": {
+    "done": [
+      "errands:cleared_pests"
+    ]
+  }
+}

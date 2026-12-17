@@ -1,0 +1,22 @@
+{
+  "kind": "delivery",
+  "with": "giver",
+  "months": [
+    "leaffall",
+    "salting",
+    "frost"
+  ],
+  "goods": [
+    "wool",
+    "cloth",
+    "hides"
+  ],
+  "days": 7,
+  "days_of_use": 14,
+  "below": 1.01,
+  "reward": {
+    "pay": 1.3,
+    "regard": 3
+  },
+  "penalty": 1
+}

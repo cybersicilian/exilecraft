@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.reeve;
 
+import com.cybersicilian.exile.rules.ask.Spread;
 import com.cybersicilian.exile_commons.law.watch.WantedNotices;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.BuildAsks;
@@ -10,18 +11,17 @@ import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
-import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Towns;
-import com.cybersicilian.exile_legends.reeve.NoticePayloads.Row;
+import com.cybersicilian.exile_legends.story.Undertakings;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,86 +29,78 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The notice board as a world board (#2146, the third after the card rack and the tally): using it stands the town's
- * asks up on it as cards, relief first, then the reeve's, then townsfolk's own errands ({@link ErrandBoard}, #2279), then
- * the goods the town's builders wait on ({@link BuildAsks}; sneak-pick to hand them in, paid from the treasury), then
- * the reeve's bounties ({@link Bounties}), the great hunts ({@link GreatHunts}) and the camps of raid leaders who got away ({@link LairAsks}), then the
- * watch's wanted notices. Each card is the goods'
- * picture and how many are still wanted, lit while you carry some. Pick a card to take the ask on (the quest tracker
- * follows it); sneak-pick to hand in what you carry for it. Everyone within the board relay's reach sees it.
+ * What is pinned on a town's notice board, and what using a sheet does (Ian, 2026-12-16: "wanted posters and other
+ * posters ... that describe wants and needs", "look more like a board than the crafting menu"). Every sheet comes from
+ * the town's real state: relief, the reeve's asks, outlaws, raid leaders at large ({@link LairAsks}), bounties
+ * ({@link Bounties}) and great hunts ({@link GreatHunts}), townsfolk's own notes ({@link ErrandBoard}, #2279), what the
+ * builders wait on ({@link BuildAsks}), undertakings, and the town's news ({@link TownNotices}). They are dealt round
+ * the sorts in turn ({@link Spread}), so the first page shows some of each. Use a sheet to take it on (the quest tracker
+ * follows it); use it again with the goods on you to hand them in.
  */
 public final class NoticeBoard {
-    /** How near the board a pick must come from. */
-    private static final double REACH = 8;
+    /** How near the board's foot a pick must come from. */
+    private static final double REACH = 9;
 
     private NoticeBoard() {}
 
-    /** Using the board: its cards for {@code player}, or a refusal when it stands outside a town or is bare. */
-    public static void open(ServerLevel level, BlockPos pos, ServerPlayer player) {
+    /** What using a sheet does now, as its last line says it. */
+    static Component hint(boolean taken, boolean ready) {
+        return Component.translatable("exile_legends.poster.hint." + (ready ? "hand_in" : taken ? "taken" : "take"));
+    }
+
+    /** A sheet used on the board at {@code m.pos()}: taken on, or handed in; the board is pinned afresh either way. */
+    public static void pick(ServerPlayer player, NoticePayloads.Pick m) {
+        ServerLevel level = player.serverLevel();
+        BlockPos pos = m.pos();
+        if (!level.isLoaded(pos) || player.distanceToSqr(Vec3.atCenterOf(pos)) > REACH * REACH
+                || !(level.getBlockEntity(pos) instanceof NoticeBoardBlockEntity board)) return;
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
         if (town.isEmpty()) {
             Cue.no(player, pos, Why.PLACE);
             return;
         }
-        List<Row> rows = rows(level, town.get(), player);
-        if (rows.isEmpty()) Cue.no(player, pos, Why.EMPTY);
-        else ToClient.send(player, new NoticePayloads.View(pos, rows));
+        use(level, pos, player, town.get(), m.id(), m.deliver());
+        board.show(player);
     }
 
-    /** A card picked on the board at {@code m.pos()}: taken on, or handed in; the board is rewritten either way. */
-    public static void pick(ServerPlayer player, NoticePayloads.Pick m) {
-        ServerLevel level = player.serverLevel();
-        BlockPos pos = m.pos();
-        if (!level.getBlockState(pos).is(ReeveInit.NOTICE_BOARD.get())
-                || player.distanceToSqr(Vec3.atCenterOf(pos)) > REACH * REACH) return;
-        Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
-        if (town.isEmpty()) return;
-        if (m.id().startsWith(Bounties.PREFIX)) {
-            Bounties.pick(level, pos, player, town.get(), m.id(), m.deliver());
-            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
-            return;
-        }
-        if (m.id().startsWith(GreatHunts.PREFIX)) {   // a great hunt: its quarry is found a place and spawned fresh (#1472)
-            if (m.deliver()) Cue.no(player, pos, Why.MISSING);
-            else GreatHunts.pick(level, pos, player, town.get(), m.id());
-            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
-            return;
-        }
-        if (m.id().startsWith(ErrandBoard.PREFIX)) {   // promised here, handed in to the giver, who pays
-            if (ErrandBoard.take(player, town.get(), m.id())) Cue.took(level, pos);
-            else Cue.no(player, pos, Why.EMPTY);
-            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
-            return;
-        }
-        if (m.id().startsWith(BuildAsks.PREFIX)) {   // building goods: handed straight into the town's stores, paid for
-            if (BuildAsks.deliver(player, town.get(), m.id())) Cue.took(level, pos);
+    private static void use(ServerLevel level, BlockPos pos, ServerPlayer player, SettlementData.Town town, String id, boolean deliver) {
+        if (id.isEmpty()) {   // the board itself, goods in hand: they go toward the first ask they count for
+            ItemStack held = player.getMainHandItem();
+            if (!held.isEmpty() && !ReeveHooks.deliver(level, pos, player, held)) Cue.no(player, pos, Why.MISSING);
+        } else if (id.startsWith(Bounties.PREFIX)) {
+            Bounties.pick(level, pos, player, town, id, deliver);
+        } else if (id.startsWith(GreatHunts.PREFIX)) {   // its quarry is found a place and spawned fresh (#1472)
+            GreatHunts.pick(level, pos, player, town, id);
+        } else if (id.startsWith(LairAsks.PREFIX)) {
+            LairAsks.pick(level, pos, player, town, id, false);
+        } else if (id.startsWith(ErrandBoard.PREFIX)) {   // promised here, handed in to the giver, who pays
+            if (ErrandBoard.take(player, town, id)) Cue.took(level, pos);
             else Cue.no(player, pos, Why.MISSING);
-            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
-            return;
-        }
-        if (m.id().startsWith(com.cybersicilian.exile_legends.story.Undertakings.BOARD)) {   // an undertaking taken up (#1660)
-            if (com.cybersicilian.exile_legends.story.Undertakings.pick(player, m.id())) Cue.took(level, pos);
+        } else if (id.startsWith(BuildAsks.PREFIX)) {   // building goods: handed straight into the town's stores, paid for
+            if (BuildAsks.deliver(player, town, id)) Cue.took(level, pos);
+            else Cue.no(player, pos, Why.MISSING);
+        } else if (id.startsWith(Undertakings.BOARD)) {   // an undertaking taken up (#1660)
+            if (Undertakings.pick(player, id)) Cue.took(level, pos);
             else Cue.no(player, pos, Why.EMPTY);
-            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
-            return;
+        } else {
+            ask(level, pos, player, town, id, deliver);
         }
-        if (m.id().startsWith(LairAsks.PREFIX)) {
-            LairAsks.pick(level, pos, player, town.get(), m.id(), m.deliver());
-            ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
-            return;
-        }
+    }
+
+    private static void ask(ServerLevel level, BlockPos pos, ServerPlayer player, SettlementData.Town town, String id, boolean deliver) {
         ReeveData data = ReeveData.get(level.getServer());
-        Ask ask = data.open(town.get().settlement.id).stream().filter(a -> a.id.equals(m.id())).findFirst().orElse(null);
-        if (ask != null && m.deliver()) {
-            if (!handIn(level, pos, player, town.get(), ask)) Cue.no(player, pos, Why.MISSING);
-        } else if (ask != null && ask.takers.add(Characters.id(player))) {
+        Ask ask = data.open(town.settlement.id).stream().filter(a -> a.id.equals(id)).findFirst().orElse(null);
+        if (ask == null) return;
+        if (deliver) {
+            if (!handIn(level, pos, player, town, ask)) Cue.no(player, pos, Why.MISSING);
+        } else if (ask.takers.add(Characters.id(player))) {
             data.setDirty();
             Cue.took(level, pos);
         }
-        ToClient.send(player, new NoticePayloads.View(pos, rows(level, town.get(), player)));
     }
 
     /** Everything {@code player} carries toward {@code ask}, stack by stack until it is met; false when none went in. */
@@ -121,41 +113,74 @@ public final class NoticeBoard {
         return any;
     }
 
-    /** The board's cards for {@code player}: relief, the reeve's asks and bounties (while the town has one), then wanted notices. */
-    static List<Row> rows(ServerLevel level, SettlementData.Town town, ServerPlayer player) {
+    /** Every sheet pinned up for {@code player}: those they took on first, then the sorts dealt round in turn. */
+    static List<Poster> posters(ServerLevel level, SettlementData.Town town, ServerPlayer player) {
         MinecraftServer server = level.getServer();
         Settlement s = town.settlement;
-        ReeveData data = ReeveData.get(server);
         long today = Towns.day(server);
         long shift = WorldCalendar.today(server) - today;
-        UUID me = Characters.id(player);
+        List<Poster> all = new ArrayList<>();
+        asks(server, s, player, today, shift, all);
+        wanted(level, s, all);
+        all.addAll(LairAsks.posters(level, town, player));   // raid leaders at large (#2939); none without a reeve
+        if (ReeveRules.hasReeve(s)) {
+            all.addAll(Bounties.posters(level, s, player, today, shift));
+            all.addAll(GreatHunts.posters(level, player));   // one per monster, by act (#1472)
+        }
+        for (ErrandBoard.Posting p : ErrandBoard.postings(player, town)) all.add(errand(p));
+        for (BuildAsks.Posting p : BuildAsks.postings(player, town)) all.add(build(town, p));
+        for (Undertakings.Card c : Undertakings.cards(player, town.center)) {   // what the town has word of (#1660)
+            all.add(new Poster(c.id(), Poster.Kind.TALE, c.title(), c.hook(), Component.empty(), hint(false, false), c.icon(),
+                    ItemStack.EMPTY, "", 0, 0, 0, false, false));
+        }
+        all.addAll(TownNotices.of(server, town));
+        all.sort(Comparator.comparing(Poster::kind));   // stable: each sort keeps its own order
+        List<Poster> out = new ArrayList<>(all.stream().filter(Poster::taken).toList());
+        all.removeIf(Poster::taken);
+        out.addAll(Spread.of(all, Poster::kind, NoticePayloads.MOST, Math.max(0, NoticePayloads.MOST - out.size())));
+        return out;
+    }
+
+    /** Relief, then the reeve's asks while the town has one: what it is short of, how many, and by when. */
+    private static void asks(MinecraftServer server, Settlement s, ServerPlayer player, long today, long shift, List<Poster> out) {
+        ReeveData data = ReeveData.get(server);
         List<Ask> asks = new ArrayList<>(data.relief(s.id));
         if (ReeveRules.hasReeve(s)) asks.addAll(data.ordinary(s.id));
-        List<Row> rows = new ArrayList<>();
+        UUID me = Characters.id(player), reeve = data.reeve(s.id);
+        Component by = reeve == null ? Component.empty() : Component.literal(FolkData.get(server).name(reeve));
         for (Ask a : asks) {
-            MutableComponent line = ReeveHooks.line(a, today, shift);
-            if (a.takers.contains(me)) line.append(Component.translatable("exile_legends.notice.taken"));
-            rows.add(new Row(a.id, icon(a.commodity), a.remaining(), carried(player, a) > 0, line));
+            boolean taken = a.takers.contains(me), ready = carried(player, a) > 0;
+            Component goods = Component.translatableWithFallback("commodity.exile_legends." + a.commodity, a.commodity.replace('_', ' '));
+            out.add(new Poster(a.id, a.isRelief() ? Poster.Kind.RELIEF : Poster.Kind.NEED, goods,
+                    Component.translatable("exile_legends.poster.need", s.name, ReeveHooks.line(a, today, shift)), by, hint(taken, ready),
+                    icon(a.commodity), ItemStack.EMPTY, "", a.remaining(), 0, 0, taken, ready));
         }
-        for (ErrandBoard.Posting p : ErrandBoard.postings(player, town)) {
-            rows.add(new Row(p.id(), p.icon(), p.remaining(), p.ready(), p.line()));
+    }
+
+    /** The watch's posters: whoever is wanted here, their face and the price on it. Read, not taken. */
+    private static void wanted(ServerLevel level, Settlement s, List<Poster> out) {
+        for (WantedNotices.Posted w : WantedNotices.posted(level, s.id)) {
+            ItemStack head = new ItemStack(Items.PLAYER_HEAD);
+            head.set(DataComponents.PROFILE, new ResolvableProfile(w.player().getGameProfile()));
+            out.add(new Poster("", Poster.Kind.WANTED, Component.literal(w.name()), w.line(), Component.empty(), Component.empty(),
+                    ItemStack.EMPTY, head, "", 0, w.bounty(), 0, false, false));
         }
-        for (BuildAsks.Posting p : BuildAsks.postings(player, town)) {   // what the town's builders wait on
-            rows.add(new Row(p.id(), p.icon(), p.remaining(), p.ready(), p.line()));
-        }
-        if (ReeveRules.hasReeve(s)) rows.addAll(Bounties.rows(level, s, player, today, shift));
-        if (ReeveRules.hasReeve(s)) rows.addAll(GreatHunts.rows(level, player));   // one per monster, by act (#1472)
-        // the undertakings the town has word of (#1660): a card each, taken up by picking it
-        for (com.cybersicilian.exile_legends.story.Undertakings.Card c
-                : com.cybersicilian.exile_legends.story.Undertakings.cards(player, town.center)) {
-            rows.add(new Row(c.id(), c.icon(), 0, false, c.line()));
-        }
-        rows.addAll(LairAsks.rows(level, town, player));   // escaped raid leaders' camps (#2939); empty without a reeve
-        List<Component> wanted = WantedNotices.lines(level, s.id);
-        for (Component w : wanted.subList(Math.min(1, wanted.size()), wanted.size())) {   // the first is their heading
-            rows.add(new Row("", new ItemStack(Items.PAPER), 0, true, w));
-        }
-        return rows;
+    }
+
+    /** A townsperson's note: goods on a slip, a pest on a poster with its portrait. Handed in to whoever wrote it. */
+    private static Poster errand(ErrandBoard.Posting p) {
+        Component hint = p.taken() ? Component.translatable("exile_commons.errand.board_taken", p.giver()) : hint(false, false);
+        return new Poster(p.id(), p.fight() ? Poster.Kind.HUNT : Poster.Kind.ERRAND, p.wanted(), p.words(),
+                p.giver(), hint, p.icon().copyWithCount(1), p.face(), ErrandBoard.quarry(p.errand()), p.errand().ask().remaining(),
+                p.errand().pay(), p.errand().stars(), p.taken(), p.ready());
+    }
+
+    private static Poster build(SettlementData.Town town, BuildAsks.Posting p) {
+        Component what = p.icon().getHoverName();
+        return new Poster(p.id(), Poster.Kind.BUILD, what,
+                Component.translatable("exile_legends.poster.build", town.settlement.name, p.remaining(), what), Component.empty(),
+                Component.translatable("exile_legends.poster.hint." + (p.ready() ? "hand_in" : "bring")), p.icon(), ItemStack.EMPTY,
+                "", p.remaining(), p.each() * p.remaining(), 0, false, p.ready());
     }
 
     /** The asks {@code player} took on at a board and that still stand, for the quest tracker (#2683), bounties last. */
@@ -182,8 +207,7 @@ public final class NoticeBoard {
 
     /** The goods an ask wants, as a picture: the first item that counts toward it. */
     static ItemStack icon(String commodity) {
-        return BuiltInRegistries.ITEM.getTag(ReeveHooks.tag(commodity)).flatMap(set -> set.stream().findFirst())
-                .map(ItemStack::new).orElseGet(() -> new ItemStack(Items.PAPER));
+        return ReeveHooks.picture(commodity).orElseGet(() -> new ItemStack(Items.PAPER));
     }
 
     /** How many of an ask's goods {@code player} carries. */
@@ -192,7 +216,7 @@ public final class NoticeBoard {
         int n = 0;
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack st = inv.getItem(i);
-            if (st.is(ReeveHooks.tag(a.commodity))) n += st.getCount();
+            if (ReeveHooks.counts(st, a.commodity)) n += st.getCount();
         }
         return n;
     }

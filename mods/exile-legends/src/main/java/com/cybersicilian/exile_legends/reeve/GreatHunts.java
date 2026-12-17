@@ -14,7 +14,6 @@ import com.cybersicilian.exile_core.skills.NavigationPerks;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Towns;
-import com.cybersicilian.exile_legends.reeve.NoticePayloads.Row;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -38,7 +37,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -254,23 +252,29 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
     // ---- The board -------------------------------------------------------------------------------------------
 
     /** The board's hunt cards for {@code player}: every hunt their act has opened that they are not resting from. */
-    static List<Row> rows(ServerLevel level, ServerPlayer player) {
+    static List<Poster> posters(ServerLevel level, ServerPlayer player) {
         Book book = Book.get(level.getServer());
         UUID me = Characters.id(player);
         long today = Towns.day(level.getServer());
         int act = Acts.of(player);
-        List<Row> rows = new ArrayList<>();
+        List<Poster> out = new ArrayList<>();
         for (Map.Entry<ResourceLocation, Hunt> e : all()) {
             Hunt h = e.getValue();
             if (h.act() > act) continue;
             String key = Standing.key(me, e.getKey());
             boolean taken = book.standing.containsKey(key);
             if (!taken && resting(book, key, today)) continue;
-            MutableComponent line = Component.translatable("exile_legends.hunt.ask", name(h), h.purse());
-            if (taken) line.append(Component.translatable("exile_legends.notice.taken"));
-            rows.add(new Row(PREFIX + e.getKey(), icon(h), 1, false, line));
+            out.add(new Poster(PREFIX + e.getKey(), Poster.Kind.WANTED, name(h),
+                    Component.translatable("exile_legends.poster.great_hunt", name(h)), Component.empty(),
+                    NoticeBoard.hint(taken, false), icon(h), ItemStack.EMPTY, h.species().toString(), 0, h.purse(), stars(h),
+                    taken, false));
         }
-        return rows;
+        return out;
+    }
+
+    private static int stars(Hunt h) {
+        return com.cybersicilian.exile.rules.ask.Stars.rate(new com.cybersicilian.exile.rules.ask.Stars.Effort(
+                com.cybersicilian.exile.rules.ask.Ask.Kind.HUNT, 0, h.purse(), HUNT_DAYS), com.cybersicilian.exile.rules.ask.Stars.Scale.DEFAULT);
     }
 
     private static boolean resting(Book book, String key, long today) {
@@ -362,10 +366,8 @@ public final class GreatHunts extends SimpleJsonResourceReloadListener {
                     : Component.literal(FolkData.get(server).name(reeve));
             String where = SettlementData.get(server).town(s.town).map(t -> t.settlement.name).orElse(null);
             var kind = com.cybersicilian.exile.rules.ask.Ask.Kind.HUNT;
-            int stars = com.cybersicilian.exile.rules.ask.Stars.rate(new com.cybersicilian.exile.rules.ask.Stars.Effort(
-                    kind, 0, h.purse(), HUNT_DAYS), com.cybersicilian.exile.rules.ask.Stars.Scale.DEFAULT);
             out.add(new Asks.Held(new com.cybersicilian.exile.rules.ask.Ask(kind, PREFIX + s.key(), reeve, s.town,
-                    h.species().toString(), 1, 0, Long.MAX_VALUE, stars), giver,
+                    h.species().toString(), 1, 0, Long.MAX_VALUE, stars(h)), giver,
                     where == null ? Component.empty() : Component.literal(where), icon(h), false));
         }
         return out;

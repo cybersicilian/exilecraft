@@ -719,7 +719,7 @@
     ],
     "items": ["minecraft:wheat 32", "minecraft:bread 16"],
     "commands": ["commons found Demo Town"],
-    "note": "use the board to read the town's asks, then use the goods asked for on it"
+    "note": "point at a sheet to read it, use it to take it on, use it again with the goods on you to hand them in; the wheel turns pages"
   },
   "exile_legends:rat_trap": {
     "blocks": [

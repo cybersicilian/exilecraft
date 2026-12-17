@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.ask.Ask;
 import com.cybersicilian.exile.rules.ask.Errand;
+import com.cybersicilian.exile.rules.ask.Spread;
+import com.cybersicilian.exile_commons.look.FolkFace;
 import com.cybersicilian.exile_commons.town.Absences;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
@@ -17,7 +20,9 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Townsfolk's errands pinned on their town's notice board (#2279): each grown townsperson at home who has an errand for
- * the player posts it, with their name, its stars and what it asks, in the form's own words. Picking a card promises
+ * the player posts it, with their name, its stars and what it asks, in the form's own words. The board is spread over
+ * what is wanted ({@link Spread}): at most {@link #SAME} notes ask for one good or one pest, however many want it.
+ * Picking a note promises
  * it, as taking it in talk does (a carry's goods are handed over then); it is handed in to the giver, who pays from
  * their own purse. The board (Exile Legends' {@code NoticeBoard}) reads it through here, so the errands stay Commons'.
  */
@@ -26,31 +31,57 @@ public final class ErrandBoard {
     public static final String PREFIX = "errand|";
     /** The most errand cards one board shows, so the reeve's asks and bounties keep their room. */
     public static final int MOST = 12;
+    /** The most notes that ask for the same good, pest or place. */
+    public static final int SAME = 2;
 
     private ErrandBoard() {
     }
 
-    /** One errand's card: its id, the thing wanted, how many are still wanted, whether the player can meet it, its line. */
-    public record Posting(String id, ItemStack icon, int remaining, boolean ready, MutableComponent line) {
+    /**
+     * One errand's note: its id, the errand, who asks and their face, the thing wanted, whether the player can meet it
+     * and has promised it, what it wants in a word or two, and what it asks in the form's own words.
+     */
+    public record Posting(String id, Errand errand, Component giver, ItemStack face, ItemStack icon, boolean ready,
+                          boolean taken, Component wanted, MutableComponent words) {
+        /** Whether it asks for heads or a place cleared, not goods. */
+        public boolean fight() {
+            return errand.ask().kind() == Ask.Kind.HUNT || errand.ask().kind() == Ask.Kind.CLEAR;
+        }
     }
 
-    /** The errands {@code town}'s folk post for {@code player}, at most {@link #MOST}. */
+    /** The errands {@code town}'s folk post for {@code player}: those promised first, then at most {@link #MOST} in all. */
     public static List<Posting> postings(ServerPlayer player, SettlementData.Town town) {
         Errands book = Errands.get(player.server);
         UUID who = Characters.id(player);
+        List<Found> taken = new ArrayList<>(), open = new ArrayList<>();
+        for (Found f : found(player, town)) (book.promised(who, f.errand().ask().id()) ? taken : open).add(f);
+        List<Found> shown = new ArrayList<>(taken);
+        shown.addAll(Spread.of(open, f -> f.errand().ask().want(), SAME, Math.max(0, MOST - taken.size())));
         List<Posting> out = new ArrayList<>();
-        for (Found f : found(player, town)) {
-            if (out.size() >= MOST) break;
+        for (Found f : shown) {
             Errand x = f.errand();
-            MutableComponent line = Component.translatable("exile_commons.errand.board_line", f.name(),
-                    TownErrands.stars(x.stars()), TownTongues.dressBoard(player, town, TownErrands.describe(player, x)));
-            if (book.promised(who, x.ask().id())) {
-                line.append(" ").append(Component.translatable("exile_commons.errand.board_taken", f.name()));
-            }
-            out.add(new Posting(PREFIX + x.ask().id(), TownErrands.icon(x.ask()), x.ask().remaining(),
-                    TownErrands.ready(player, x.ask()), line));
+            MutableComponent words = TownTongues.dressBoard(player, town, TownErrands.describe(player, x));
+            out.add(new Posting(PREFIX + x.ask().id(), x, f.name(), FolkFace.of(player.serverLevel(), town, f.person()).stack(),
+                    TownErrands.icon(x.ask()), TownErrands.ready(player, x.ask()), taken.contains(f),
+                    TownTongues.dressBoard(player, town, wanted(x).copy()), words));
         }
         return out;
+    }
+
+    /**
+     * What a hunt's note shows of its quarry: the pest's entity type id, or empty for any other errand.
+     */
+    public static String quarry(Errand x) {
+        return x.ask().kind() == Ask.Kind.HUNT ? x.ask().want() : "";
+    }
+
+    /** The name of what an errand wants: the good, the pest or the place, as its words name it. */
+    private static Component wanted(Errand x) {
+        return switch (x.ask().kind()) {
+            case HUNT -> TownPests.name(x.ask().want());
+            case CLEAR -> Component.translatable("exile_commons.errand.board_place");
+            default -> TownErrands.icon(x.ask()).getHoverName();
+        };
     }
 
     /** A card picked: the player promises its errand (a lapse now costs regard). False when it no longer stands. */
@@ -70,8 +101,8 @@ public final class ErrandBoard {
         return false;
     }
 
-    /** A giver's errand and their name as the player would know them. */
-    private record Found(Errand errand, Component name) {
+    /** A giver, their errand and their name as the player would know them. */
+    private record Found(Townsperson person, Errand errand, Component name) {
     }
 
     /** Every grown townsperson at home with an errand for {@code player}, in the town's own order. */
@@ -81,7 +112,7 @@ public final class ErrandBoard {
         for (Townsperson p : List.copyOf(s.people)) {
             if (p.isChild(s.day) || Absences.away(s, p)) continue;
             Optional<Errand> x = TownErrands.errand(player, town, p);
-            x.ifPresent(e -> out.add(new Found(e, TownCarries.name(player.server, p.id, s.id))));
+            x.ifPresent(e -> out.add(new Found(p, e, TownCarries.name(player.server, p.id, s.id))));
         }
         return out;
     }

@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.ask.Spread;
+import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.ShopValues;
 import java.util.ArrayList;
@@ -8,8 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,16 +22,18 @@ import net.minecraft.world.item.ItemStack;
  * What a town's builders are waiting on, pinned on its notice board (Ian 2026-12-11: towns grow with "resource needs"
  * and "we probably will want noticeboards of course too"). Exile Command's growth knows what its works under way and
  * its next project lack from the stores ({@code TownGrowth.wanted}) and hands it here through {@link #wanted}; the
- * board (Exile Legends' {@code NoticeBoard}) shows each good as a card with how many are still wanted. Sneak-picking a
- * card hands over what the player carries of it: the goods go straight into the town's stores, where the builders take
+ * board (Exile Legends' {@code NoticeBoard}) pins a note for each good, what it pays and how many to bring. Using the
+ * note hands over what the player carries of it: the goods go straight into the town's stores, where the builders take
  * them from, and the town pays for them out of its treasury at what its market would give, never more than it has.
- * With no growth installed, or nothing short, there are no cards.
+ * With no growth installed, or nothing short, there are no notes.
  */
 public final class BuildAsks {
     /** The id prefix of a building ask's card. */
     public static final String PREFIX = "build|";
     /** The most building cards one board shows. */
-    public static final int MOST = 6;
+    public static final int MOST = 4;
+    /** The most of one good a note asks for at a time: a stack, what one person carries in a trip. */
+    public static final int LOAD = 64;
 
     /** What a town's building waits on, by item; set by Exile Command's growth. */
     public static volatile BiFunction<ServerLevel, SettlementData.Town, Map<Item, Integer>> wanted = (l, t) -> Map.of();
@@ -38,29 +41,37 @@ public final class BuildAsks {
     private BuildAsks() {
     }
 
-    /** One card: its id, the good, how many are still wanted, whether the player carries any, its line. */
-    public record Posting(String id, ItemStack icon, int remaining, boolean ready, MutableComponent line) {
+    /** One note: its id, the good, how many the builders want of it now, whether the player carries any, what it pays each. */
+    public record Posting(String id, ItemStack icon, int remaining, boolean ready, long each) {
     }
 
-    /** The building asks {@code town} posts, most wanted first, at most {@link #MOST}. */
+    /**
+     * The building asks {@code town} posts: the most wanted first, one of each sort of good before a second of any, at
+     * most {@link #MOST}, each for no more than a {@link #LOAD} a time. A town that waits on two hundred planks asks for a
+     * stack of them, and asks again when that is in.
+     */
     public static List<Posting> postings(ServerPlayer player, SettlementData.Town town) {
         List<Map.Entry<Item, Integer>> short_ = new ArrayList<>(wanted.apply(player.serverLevel(), town).entrySet());
-        short_.sort(Map.Entry.<Item, Integer>comparingByValue(Comparator.reverseOrder()));
+        short_.removeIf(e -> e.getValue() <= 0);
+        short_.sort(Map.Entry.<Item, Integer>comparingByValue(Comparator.reverseOrder())
+                .thenComparing(e -> BuiltInRegistries.ITEM.getKey(e.getKey())));
         List<Posting> out = new ArrayList<>();
-        for (Map.Entry<Item, Integer> e : short_) {
-            if (out.size() >= MOST) break;
-            if (e.getValue() <= 0) continue;
+        for (Map.Entry<Item, Integer> e : Spread.of(short_, e -> sort(e.getKey()), 2, MOST)) {
             ItemStack icon = new ItemStack(e.getKey());
-            boolean carried = carried(player.getInventory(), e.getKey()) > 0;
-            MutableComponent line = Component.translatable("exile_commons.build_ask.line", town.settlement.name,
-                    e.getValue(), icon.getHoverName());
-            out.add(new Posting(PREFIX + BuiltInRegistries.ITEM.getKey(e.getKey()), icon, e.getValue(), carried, line));
+            out.add(new Posting(PREFIX + BuiltInRegistries.ITEM.getKey(e.getKey()), icon, Math.min(LOAD, e.getValue()),
+                    carried(player.getInventory(), e.getKey()) > 0, Math.max(1, ShopValues.appraise(player, icon))));
         }
         return out;
     }
 
+    /** The sort of good an item is, so the board's few building notes differ: its commodity, else itself. */
+    private static String sort(Item item) {
+        return EconomyData.commodityFor(new ItemStack(item)).map(Commodity::id)
+                .orElseGet(() -> BuiltInRegistries.ITEM.getKey(item).toString());
+    }
+
     /**
-     * Hands in what {@code player} carries toward the building ask {@code cardId}, up to what is still wanted and what
+     * Hands in what {@code player} carries toward the building ask {@code cardId}, up to all that is still wanted and what
      * the stores have room for, paid from the town's treasury; false when nothing went in.
      */
     public static boolean deliver(ServerPlayer player, SettlementData.Town town, String cardId) {

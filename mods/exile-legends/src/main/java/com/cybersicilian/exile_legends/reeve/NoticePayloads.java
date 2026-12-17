@@ -13,8 +13,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The town boards' messages (#2146): what hangs on the notice board, or the census board (folk/CensusBoard, all of its
- * cards read only), for its world board, and a pick from the notice board.
+ * The town boards' messages (#2146): the sheets pinned on the notice board and a pick from it, and the census board's
+ * cards (folk/CensusBoard, all of them read only) for its world board.
  */
 public final class NoticePayloads {
     private NoticePayloads() {}
@@ -60,7 +60,29 @@ public final class NoticePayloads {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Client to server: take ask {@code id} on at the board at {@code pos}, or ({@code deliver}) hand in what you carry for it. */
+    /** Server to client: what is pinned on the notice board whose foot is at {@code pos}, as this player reads it. */
+    public record Pinned(BlockPos pos, List<Poster> posters) implements CustomPacketPayload {
+        public static final Type<Pinned> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "notice_pinned"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Pinned> CODEC = StreamCodec.of(
+                (buf, m) -> {
+                    buf.writeBlockPos(m.pos);
+                    List<Poster> some = m.posters.subList(0, Math.min(MOST, m.posters.size()));
+                    buf.writeVarInt(some.size());
+                    for (Poster p : some) Poster.CODEC.encode(buf, p);
+                },
+                buf -> {
+                    BlockPos pos = buf.readBlockPos();
+                    int n = Math.min(MOST, buf.readVarInt());
+                    List<Poster> posters = new ArrayList<>(n);
+                    for (int i = 0; i < n; i++) posters.add(Poster.CODEC.decode(buf));
+                    return new Pinned(pos, posters);
+                });
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Client to server: use the sheet {@code id} on the board at {@code pos} (empty: the board itself, with goods in hand); {@code deliver} to hand in what you carry for it. */
     public record Pick(BlockPos pos, String id, boolean deliver) implements CustomPacketPayload {
         public static final Type<Pick> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "notice_pick"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Pick> CODEC = StreamCodec.of(

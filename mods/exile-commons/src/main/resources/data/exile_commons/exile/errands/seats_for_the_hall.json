@@ -1,0 +1,15 @@
+{
+  "kind": "delivery",
+  "with": "giver",
+  "goods": [
+    "furniture"
+  ],
+  "days": 10,
+  "days_of_use": 14,
+  "below": 1.01,
+  "reward": {
+    "pay": 1.15,
+    "regard": 3
+  },
+  "penalty": 1
+}
