@@ -26,6 +26,7 @@ import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.folk.Gossip;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Tie;
+import com.cybersicilian.exile_legends.tale.TaleTalk;
 import com.cybersicilian.exile_legends.folk.Towns;
 import com.cybersicilian.exile_legends.folk.WordHooks;
 import com.cybersicilian.exile_legends.realm.RealmLore;
@@ -117,6 +118,7 @@ public final class TalkActions {
             case "spin" -> c.voice().accept(Gossip.spin(c.server(), player, c.town()));
             case "court" -> court(c);
             case "family" -> family(c);
+            case "tale" -> TaleTalk.press(player, c.found().town(), c.person(), c.folk(), c.day()).ifPresent(c.voice());
             case "start_family" -> c.say("start_family." + FamilyRules.startFamily(Characters.id(player), c.folk(), c.town(),
                     DailyTick.goods, FamilyData.get(c.server()).tree, c.day()).orElse("yes"));
             case "part_ways" -> partWays(c);
@@ -134,7 +136,7 @@ public final class TalkActions {
             return ctx(player, e).filter(c -> !c.folk().refuses(Characters.id(player), c.day()))
                     .map(c -> TalkRules.visible(TalkBook.options(), facts(c)).stream().filter(o -> !o.id().equals("shop"))
                             .filter(o -> says(c, o.id()))
-                            .map(o -> new Talk.Option(BOX + o.id(), Component.translatable("exile_legends.talk.option." + o.id())))
+                            .map(o -> new Talk.Option(BOX + o.id(), label(c, o.id())))
                             .toList()).orElse(List.of());
         }
 
@@ -150,6 +152,12 @@ public final class TalkActions {
     };
     private static final String BOX = "legends.";
 
+    /** The button's words; a tale's say whom it is with and what it costs. */
+    private static Component label(Ctx c, String option) {
+        return (option.equals("tale") ? TaleTalk.option(c.server(), c.folk()) : Optional.<Component>empty())
+                .orElseGet(() -> Component.translatable("exile_legends.talk.option." + option));
+    }
+
     /**
      * Whether a button would tell the player anything now (Ian, 2026-12-11: "simplify NPC menus ... don't just have
      * dialogue for the sake of dialogue"): Work only while the reeve has an ask open, Family only for someone with kin.
@@ -157,11 +165,12 @@ public final class TalkActions {
     private static boolean says(Ctx c, String option) {
         return switch (option) {
             case "work" -> !ReeveData.get(c.server()).open(c.town().id).isEmpty();
+            case "tale" -> TaleTalk.option(c.server(), c.folk()).isPresent();
             case "family" -> {
                 FamilyTree tree = FamilyData.get(c.server()).tree;
                 UUID id = c.folk().id;
                 yield tree.spouse(id).isPresent() || !tree.parents(id).isEmpty() || !tree.children(id).isEmpty()
-                        || !tree.siblings(id).isEmpty();
+                        || !tree.siblings(id).isEmpty() || !c.folk().ties.isEmpty();
             }
             default -> true;
         };
@@ -205,6 +214,11 @@ public final class TalkActions {
     /** Word of the nearest other town in this dimension, by how its people feel. */
     private static void news(Ctx c) {
         if (tale(c)) return;
+        Optional<Component> town = TaleTalk.news(c.server(), c.town(), c.folk().id, c.day());   // who is at odds, who made it up
+        if (town.isPresent()) {
+            c.voice().accept(town.get());
+            return;
+        }
         SettlementData data = SettlementData.get(c.server());
         if (data.hasFlag("realm/star_alloy") && !seenNews(c.player(), "star_alloy")) {
             markNewsSeen(c.player(), "star_alloy");
@@ -267,6 +281,13 @@ public final class TalkActions {
         tree.parents(id).forEach(p -> lines.add(line(tree, "parent", p)));
         tree.children(id).forEach(k -> lines.add(line(tree, "child", k)));
         tree.siblings(id).forEach(k -> lines.add(line(tree, "sibling", k)));
+        FolkData folk = FolkData.get(c.server());
+        for (Tie t : c.folk().ties.values()) {
+            Folk other = folk.folk.get(t.other());
+            if (other == null || tree.spouse(id).filter(t.other()::equals).isPresent()) continue;
+            lines.add(Component.translatable("exile_legends.talk.tie." + t.kind().id(), other.name,
+                    t.why().isEmpty() ? Component.empty() : Component.translatable("exile_legends.talk.tie.why." + t.why())));
+        }
         if (lines.size() == 1) lines.add(Component.translatable("exile_legends.talk.family.none"));
         Cue.read(c.player(), lines);
     }

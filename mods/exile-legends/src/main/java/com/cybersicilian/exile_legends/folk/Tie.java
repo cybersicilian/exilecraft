@@ -2,8 +2,20 @@ package com.cybersicilian.exile_legends.folk;
 
 import java.util.UUID;
 
-/** A tie from one townsperson to another. Each side holds its own end (a mentor's apprentice holds APPRENTICE). */
-public record Tie(UUID other, Kind kind, long since) {
+/**
+ * A tie from one townsperson to another. Each side holds its own end (a mentor's apprentice holds APPRENTICE).
+ *
+ * @param why what made it ("work", "home", "raid", "debt"...), said on their family page; "" when nobody remembers
+ */
+public record Tie(UUID other, Kind kind, long since, String why) {
+    public Tie {
+        why = why == null ? "" : why;
+    }
+
+    public Tie(UUID other, Kind kind, long since) {
+        this(other, kind, since, "");
+    }
+
     public enum Kind {
         FRIEND(1.5), RIVAL(-2), COUPLE(4), MENTOR(1), APPRENTICE(1);
 

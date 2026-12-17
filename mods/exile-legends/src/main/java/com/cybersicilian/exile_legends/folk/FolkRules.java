@@ -235,7 +235,8 @@ public final class FolkRules {
             for (int j = i + 1; j < here.size(); j++) {
                 if (here.get(i).isChild(s.day) || here.get(j).isChild(s.day)) continue; // children make no ties yet (#674)
                 boolean home = around.housemates().test(here.get(i).id, here.get(j).id);
-                TieFormed t = maybeTie(here.get(i), here.get(j), folk, book, jobs, day, r, home);
+                TieFormed t = maybeTie(here.get(i), here.get(j), folk, book, jobs, day, r, home,
+                        around.kin().test(here.get(i).id, here.get(j).id));
                 if (t != null) formed.add(t);
             }
         }
@@ -265,18 +266,23 @@ public final class FolkRules {
         folk.values().removeIf(f -> town.equals(f.town) && !here.contains(f.id));
     }
 
-    static double warmth(Folk f, TraitBook book) {
+    /** Whether something in one grates on the other. */
+    public static boolean clash(Folk a, Folk b, TraitBook book) {
+        return a.traits.stream().anyMatch(x -> b.traits.stream().anyMatch(y -> clashes(book, x, y)));
+    }
+
+    public static double warmth(Folk f, TraitBook book) {
         return f.traits.stream().mapToDouble(id -> book.get(id).map(Trait::warmth).orElse(0.0)).sum();
     }
 
     private static TieFormed maybeTie(Townsperson pa, Townsperson pb, Map<UUID, Folk> folk, TraitBook book,
-                                      Map<String, Profession> jobs, long day, Random r, boolean home) {
+                                      Map<String, Profession> jobs, long day, Random r, boolean home, boolean kin) {
         Folk a = folk.get(pa.id), b = folk.get(pb.id);
         double roll = r.nextDouble();
         Optional<Tie> existing = a.tie(b.id);
         if (existing.isPresent()) {
             Tie t = existing.get();
-            if (t.kind() == Tie.Kind.FRIEND && day - t.since() >= COUPLE_AFTER_DAYS && !hasKind(a, Tie.Kind.COUPLE)
+            if (t.kind() == Tie.Kind.FRIEND && !kin && day - t.since() >= COUPLE_AFTER_DAYS && !hasKind(a, Tie.Kind.COUPLE)
                     && !hasKind(b, Tie.Kind.COUPLE) && warmth(a, book) >= -0.25 && warmth(b, book) >= -0.25
                     && roll < 0.04) {
                 return tie(a, b, Tie.Kind.COUPLE, Tie.Kind.COUPLE, day);
@@ -297,13 +303,13 @@ public final class FolkRules {
             }
         }
         boolean together = sameWork || home;   // a shared trade or a shared house: they see each other daily
-        boolean clash = a.traits.stream().anyMatch(x -> b.traits.stream().anyMatch(y -> clashes(book, x, y)));
-        if (clash) {
-            return roll < (together ? 0.06 : 0.015) ? tie(a, b, Tie.Kind.RIVAL, Tie.Kind.RIVAL, day) : null;
+        String why = sameWork ? "work" : home ? "home" : "town";
+        if (clash(a, b, book)) {
+            return roll < (together ? 0.06 : 0.015) ? tie(a, b, Tie.Kind.RIVAL, Tie.Kind.RIVAL, day, why) : null;
         }
         double chance = (together ? 0.08 : 0.02) * (1 + warmth(a, book) + warmth(b, book));
         chance = Math.max(0, Math.min(0.3, chance));
-        return roll < chance ? tie(a, b, Tie.Kind.FRIEND, Tie.Kind.FRIEND, day) : null;
+        return roll < chance ? tie(a, b, Tie.Kind.FRIEND, Tie.Kind.FRIEND, day, why) : null;
     }
 
     private static boolean hasKind(Folk f, Tie.Kind kind) {
@@ -312,8 +318,13 @@ public final class FolkRules {
 
     /** Ties a to b ({@code aKind} on a's side, {@code bKind} on b's). */
     public static TieFormed tie(Folk a, Folk b, Tie.Kind aKind, Tie.Kind bKind, long day) {
-        a.ties.put(b.id, new Tie(b.id, aKind, day));
-        b.ties.put(a.id, new Tie(a.id, bKind, day));
+        return tie(a, b, aKind, bKind, day, "");
+    }
+
+    /** As above, with what made it ({@link Tie#why}). */
+    public static TieFormed tie(Folk a, Folk b, Tie.Kind aKind, Tie.Kind bKind, long day, String why) {
+        a.ties.put(b.id, new Tie(b.id, aKind, day, why));
+        b.ties.put(a.id, new Tie(a.id, bKind, day, why));
         return new TieFormed(a.id, b.id, aKind);
     }
 
@@ -370,7 +381,7 @@ public final class FolkRules {
         a.remember(new Memory("quarrel", -6, day, 5, b.id, b.name), day);
         b.remember(new Memory("quarrel", -6, day, 5, a.id, a.name), day);
         if (a.tie(b.id).isEmpty() && a.ties.size() < TIE_CAP && b.ties.size() < TIE_CAP) {
-            tie(a, b, Tie.Kind.RIVAL, Tie.Kind.RIVAL, day);
+            tie(a, b, Tie.Kind.RIVAL, Tie.Kind.RIVAL, day, "quarrel");
         }
     }
 

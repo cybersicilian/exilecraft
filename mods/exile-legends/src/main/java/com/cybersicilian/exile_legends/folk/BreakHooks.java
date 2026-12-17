@@ -139,6 +139,7 @@ public final class BreakHooks {
         Towns.chronicle(server, town, b.sides().isEmpty() ? "townsfolk_blows" : "townsfolk_blows_kin",
                 Map.of("winner", data.name(b.winner()), "loser", data.name(b.loser()), "kin", names, "town", town.settlement.name),
                 List.of(b.winner(), b.loser()), false);
+        com.cybersicilian.exile_legends.tale.TaleHooks.fought(server, town, b.winner(), b.loser());
     }
 
     private static void parted(MinecraftServer server, SettlementData.Town town, UUID a, UUID b, String who) {

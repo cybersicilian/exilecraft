@@ -55,6 +55,7 @@ public final class FolkInit {
         MoodModifiers.register(FolkHooks::moodOffset);
         Settlement.WORK = AgeHooks::work;   // elders work at half (#1898)
         Relationship.witness = WordHooks::felt;   // deeds become word of the player (§ Word gets around)
+        com.cybersicilian.exile_legends.tale.TaleTalk.init();   // peace half made, on the quest tracker
         WantHooks.init();   // a hoped-for dish becomes an errand (#1899)
         // A refusal's Ledger line names the person and a gift they like (Commons' RefusalNotes).
         com.cybersicilian.exile_commons.world.RefusalNotes.folk = new com.cybersicilian.exile_commons.world.RefusalNotes.Folk() {

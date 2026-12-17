@@ -26,6 +26,9 @@ public final class FolkData extends SavedData {
     /** Word left by those who went, until it comes off the Census Board. */
     public final List<Breaks.Letter> letters = new ArrayList<>();
 
+    /** What is going on between them, and what lately was ({@link com.cybersicilian.exile_legends.tale.Tale}). */
+    public final List<com.cybersicilian.exile_legends.tale.Tale> tales = new ArrayList<>();
+
     public static FolkData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(FolkData::new, FolkData::load, null), NAME);
@@ -78,6 +81,7 @@ public final class FolkData extends SavedData {
                 tt.putUUID("other", tie.other());
                 tt.putString("kind", tie.kind().id());
                 tt.putLong("since", tie.since());
+                if (!tie.why().isEmpty()) tt.putString("why", tie.why());
                 ties.add(tt);
             }
             t.put("ties", ties);
@@ -100,6 +104,7 @@ public final class FolkData extends SavedData {
         ListTag posted = new ListTag();
         for (Breaks.Letter l : letters) posted.add(saveLetter(l));
         tag.put("letters", posted);
+        tag.put("tales", com.cybersicilian.exile_legends.tale.TaleCodec.save(tales));
         return tag;
     }
 
@@ -217,7 +222,7 @@ public final class FolkData extends SavedData {
             for (Tag x : t.getList("ties", Tag.TAG_COMPOUND)) {
                 CompoundTag tt = (CompoundTag) x;
                 Tie.Kind kind = Tie.Kind.byId(tt.getString("kind"));
-                if (kind != null) f.ties.put(tt.getUUID("other"), new Tie(tt.getUUID("other"), kind, tt.getLong("since")));
+                if (kind != null) f.ties.put(tt.getUUID("other"), new Tie(tt.getUUID("other"), kind, tt.getLong("since"), tt.getString("why")));
             }
             f.refuses = t.hasUUID("refuses") ? t.getUUID("refuses") : null;
             f.refuseUntil = t.getLong("refuseUntil");
@@ -240,6 +245,9 @@ public final class FolkData extends SavedData {
             CompoundTag t = (CompoundTag) raw;
             d.letters.add(new Breaks.Letter(t.getUUID("town"), t.getUUID("who"), t.getString("name"), t.getString("to"),
                     new FolkRules.Thought(t.getString("why"), t.getString("detail")), t.getLong("day")));
+        }
+        for (Tag raw : tag.getList("tales", Tag.TAG_COMPOUND)) {
+            com.cybersicilian.exile_legends.tale.TaleCodec.load((CompoundTag) raw).ifPresent(d.tales::add);
         }
         return d;
     }

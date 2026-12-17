@@ -50,6 +50,13 @@
       ]
     },
     {
+      "id": "tale",
+      "order": 38,
+      "when": [
+        "adult"
+      ]
+    },
+    {
       "id": "family",
       "order": 40,
       "when": []

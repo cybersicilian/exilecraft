@@ -91,6 +91,7 @@ public final class FolkHooks implements TownEvents.Listener {
             f = FolkRules.create(p.id, s.id, book, new Random(p.id.getMostSignificantBits()), drawnFemale(p));
             f.age = AgeHooks.arrival(s, p);
             assignPast(server, s, p, f, book);
+            com.cybersicilian.exile_legends.tale.Kinships.arrive(server, s, p, f, book, Towns.day(server));
             data.folk.put(p.id, f);
             data.setDirty();
         } else if (!s.id.equals(f.town)) {
@@ -254,6 +255,7 @@ public final class FolkHooks implements TownEvents.Listener {
                 // Nothing is said: the player finds out when this one turns away from them (onInteract).
             }
         }
+        com.cybersicilian.exile_legends.tale.TaleHooks.day(server, town.get(), data, result, day);   // what grows out of it
         for (Breaks.Event b : result.breaks()) BreakHooks.happened(server, town.get(), b, day);
         WantHooks.day(server, town.get(), data, day);   // what each hopes for, and whose hope came today (#1899)
         AgeHooks.day(server, s, data, day);   // last: the dead of age leave the ledger (#1898)
@@ -385,6 +387,7 @@ public final class FolkHooks implements TownEvents.Listener {
         Settlement s = found.town().settlement;
         s.remove(found.person().id);
         SettlementData.get(server).setDirty();
+        com.cybersicilian.exile_legends.tale.TaleHooks.died(server, found.town(), found.person(), how);   // before their ties are grieved away
         deathPos = at;
         try {
             TownEvents.died(s, found.person(), how);

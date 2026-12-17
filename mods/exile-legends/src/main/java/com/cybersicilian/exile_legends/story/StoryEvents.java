@@ -155,7 +155,7 @@ public final class StoryEvents {
     /** Chronicle kinds that are a town's own doings, and the event each is word of. */
     private static final Map<String, Happening.Kind> WORD = Map.of("townsfolk_couple", Happening.Kind.COURTSHIP,
             "townsfolk_quarrel", Happening.Kind.QUARREL, "townsfolk_rivals", Happening.Kind.QUARREL,
-            "townsfolk_mentor", Happening.Kind.AMBITION);
+            "townsfolk_mentor", Happening.Kind.AMBITION, "tale_feud_quarrel", Happening.Kind.QUARREL);
     /** Days a town's doings are still word in it. */
     private static final long WORD_DAYS = 8;
 
@@ -181,6 +181,9 @@ public final class StoryEvents {
     /** Townsfolk an event touched remember what was done about it: a kindness, or a side taken against them. */
     private static void remembered(MinecraftServer server, ServerPlayer p, Happening h, Reply r) {
         if (h.folk().isEmpty()) return;
+        if (h.kind() == Happening.Kind.QUARREL && r.does() == Reply.Does.MEDIATE) {
+            com.cybersicilian.exile_legends.tale.TaleHooks.brokered(server, h.folk(), Characters.id(p), Characters.name(p));
+        }
         FolkData folk = FolkData.get(server);
         long day = Towns.day(server);
         UUID me = Characters.id(p);

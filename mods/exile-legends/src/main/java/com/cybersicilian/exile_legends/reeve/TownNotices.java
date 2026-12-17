@@ -10,10 +10,14 @@ import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_legends.dead.DeadData;
 import com.cybersicilian.exile_legends.dead.Departed;
+import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.Towns;
+import com.cybersicilian.exile_legends.tale.Tale;
+import com.cybersicilian.exile_legends.tale.TaleRules;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
@@ -54,7 +58,30 @@ final class TownNotices {
         DeadData.get(server).ofTown(s.id).stream().filter(d -> today - d.diedDay >= 0 && today - d.diedDay <= MOURNED)
                 .max(Comparator.comparingLong((Departed d) -> d.diedDay))
                 .ifPresent(d -> out.add(Poster.notice("dead", new ItemStack(Items.CANDLE), ItemStack.EMPTY, d.name)));
+        tales(server, s, today, out);
         return out;
+    }
+
+    /** What is going on between its people, the newest first: trouble someone could settle, and trouble settled. */
+    private static void tales(MinecraftServer server, Settlement s, long today, List<Poster> out) {
+        int shown = 0;
+        for (Tale t : TaleRules.told(FolkData.get(server).tales, s.id, today)) {
+            if (shown >= EACH) return;
+            Optional<String> key = t.open() ? switch (t.kind) {
+                case FEUD -> Optional.of("feud");
+                case DEBT -> Optional.of("debt");
+                case BLAME, VOW -> Optional.<String>empty();
+            } : List.of("mended", "joined", "raid", "brokered").contains(t.ended) && today - t.endedOn <= MOURNED
+                    ? Optional.of("peace") : Optional.empty();
+            if (key.isEmpty()) continue;
+            shown++;
+            ItemStack picture = new ItemStack(switch (key.get()) {
+                case "feud" -> Items.IRON_SWORD;
+                case "debt" -> Items.PAPER;
+                default -> Items.WHITE_BANNER;
+            });
+            out.add(Poster.notice("tale_" + key.get(), picture, ItemStack.EMPTY, t.aName, t.bName, Coins.format(t.owed)));
+        }
     }
 
     /** Trades the town has room for and too few hands in: the emptiest first. */

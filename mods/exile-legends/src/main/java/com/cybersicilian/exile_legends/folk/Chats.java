@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.world.TownClock;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_legends.tale.TaleTalk;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -153,7 +154,12 @@ public final class Chats {
         int line = level.random.nextInt(ChatRules.LINES);
         Scene s = new Scene(town, first, second, pair.kind(), line, now);
         SCENES.add(s);
-        Cue.say(first, Component.translatable(ChatRules.key(pair.kind(), false, line), pair.second().name));
+        FolkData data = FolkData.get(level.getServer());
+        // What is between them comes first; two friends may have the town's latest to tell; else the old pleasantries.
+        Cue.say(first, TaleTalk.chat(data, pair.first(), pair.second(), false)
+                .or(() -> pair.kind() == ChatRules.Kind.FRIEND && line == 2
+                        ? TaleTalk.gossip(data, town, pair.first(), pair.second(), Towns.day(level.getServer())) : Optional.empty())
+                .orElseGet(() -> Component.translatable(ChatRules.key(pair.kind(), false, line), pair.second().name)));
         if (pair.kind() == ChatRules.Kind.ARGUE) {
             level.sendParticles(ParticleTypes.ANGRY_VILLAGER, first.getX(), first.getEyeY() + 0.4, first.getZ(), 2, 0.3, 0.2, 0.3, 0);
         }
@@ -174,7 +180,8 @@ public final class Chats {
             FolkData data = FolkData.get(server);
             Folk first = data.folk.get(s.first.getUUID()), second = data.folk.get(s.second.getUUID());
             if (first == null || second == null) continue;
-            Cue.say(s.second, Component.translatable(ChatRules.key(s.kind, true, s.line), first.name));
+            Cue.say(s.second, TaleTalk.chat(data, second, first, true)
+                    .orElseGet(() -> Component.translatable(ChatRules.key(s.kind, true, s.line), first.name)));
             if (s.kind == ChatRules.Kind.ARGUE && s.second.level() instanceof ServerLevel level) {
                 level.sendParticles(ParticleTypes.ANGRY_VILLAGER, s.second.getX(), s.second.getEyeY() + 0.4, s.second.getZ(),
                         2, 0.3, 0.2, 0.3, 0);
