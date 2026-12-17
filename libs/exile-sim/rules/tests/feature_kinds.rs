@@ -5,7 +5,7 @@ use std::path::PathBuf;
 fn every_java_feature_kind_deserializes() {
     let java = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../exile-rules/src/main/java/com/cybersicilian/exile/rules/realm/world/Feature.java");
-    let Ok(src) = std::fs::read_to_string(&java) else { return };
+    let src = std::fs::read_to_string(&java).unwrap_or_else(|e| panic!("cannot read {}: {e}", java.display()));
     let body = src.split("enum Kind {").nth(1).expect("Kind enum").split("\n    }").next().unwrap();
     let kinds: Vec<&str> = body
         .lines()
