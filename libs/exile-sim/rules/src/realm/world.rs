@@ -37,6 +37,10 @@ pub enum FeatureKind {
     Volcanic,
     /// Another generator's structure start; the tag is its structure id.
     Structure,
+    /// Where a river too wide to ford is crossed into a neighbouring land; the tag is the river's name.
+    Bridge,
+    /// A named lake.
+    Lake,
 }
 
 /// Something on a land that the history reads: what it is, its name, a tag for what it holds, and where it lies.
