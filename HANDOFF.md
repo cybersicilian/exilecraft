@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-17 09:57 MST, by local-agent-mode-eng-journal: Notice board reworked: 3x3 block (one block without room, old boards grow), posters drawn on the cork (wanted, needs, pests, relief, notes, builders, town news), eleven new errand forms, and towns no longer ask for dirt… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-17 11:05 MST, by local-agent-mode-eng-journal: Wayworks towns wear their tradition's walls and roofs (39 templates, 3e4c6a6082; wayworks 0c11e46). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -81,9 +81,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Period glass 12/17** ([#3577](https://github.com/cybersicilian/exilecraft/issues/3577)): no plain glass in generated structures. Crude and crystal glass are new (`block/PeriodGlass`); the `glazing` motif (`world/motif/Glazing`, `Glaze`) gives each window crude, leaded, stained or crystal glass by its walls. Type-checked, `GlazeTest` passes; not seen in a client. Then glass by grade: windows count in a room's looks (`furniture/windows.json`, category `window`), 16 gem powders stain glass (`lapidary/GemPowder`, `gem_powder_gen.py`), crude makes bottles, crystal makes mirrors and the beacon (`c:glass_blocks/crystal`). Room rules tested; recipes not loaded in a game.
 
-**Wayworks land and towns 12/17** ([#3560](https://github.com/cybersicilian/exilecraft/issues/3560), cybersicilian/wayworks#60): cave mouths and arches are cut at the pack's real ground (`Karst.Ground`, answered by `WayworksOffset`), arches stand only where the land is fairly level, and no cut goes under a site's pad. `Highlands` and `Karst` are ours now, not a Flight export. The 39 `wayworks_town` templates wear their tradition's own walls and roofs. Checked offline on the pack's terrain data; not built or seen in a world. New land in an old world meets a seam at its edge.
-
-**World audit fixes 12/16** ([#3559](https://github.com/cybersicilian/exilecraft/issues/3559)): Wayworks towers and keeps can compile live (their 64-bit seeds were refused by the fortification builder; `LiveTowns.planSeed`), and helper errors go to `logs/wayworks-helper.log`. Our own rain and thunder checks ask Core's `Sky`, with one forecast (`Sky.outlook`) and one rain call (`Sky.summonRain`); `python3 tools/weather/check_rain.py` keeps it so. Uncompiled. 12/16: the sites themselves are new (furnished towers and dungeons, keeps with working yards, real camps; `sites.py`, library re-exported in `f69201f89`); unplayed, [wayworks#59](https://github.com/cybersicilian/wayworks/issues/59). The rest of the audit is #3560 to #3564.
+**Wayworks 12/17**: towns wear their tradition, cave mouths and arches follow the real ground, and structure sets keep apart. With the 12/16 audit fixes, uncompiled and unplayed. Detail: [docs/handoff/wayworks-2026-12.md](docs/handoff/wayworks-2026-12.md).
 
 **Stations move 12/17** ([#3571](https://github.com/cybersicilian/exilecraft/issues/3571)): a rhythm per kind of work (`work/Phrase`), taken pieces fly to the hand (`cue/Handed`), waits show progress and twinkle when done (`part/Waits`), stores and wires answer a hand (`part/Stir`). Type-checked; not built or played. **Herbarium and Lapidary 12/17** ([#3572](https://github.com/cybersicilian/exilecraft/issues/3572)): 620 plants, 197 minerals; parts, kin and Chipped looks by `exile-rules` `bestiary/Kinship`; `tools/bestiary/cabinet_gaps.py` finds gaps. Not seen in game.
 
@@ -260,7 +258,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-17 11:05 MST** · local-agent-mode-eng-journal · `h-567446` — Wayworks towns wear their tradition's walls and roofs (39 templates, 3e4c6a6082; wayworks 0c11e46). **Next:** After a build and boot: survey seed 27 for overlaps (#3561), look at a town, a cave mouth and an arch. **Issues:** closed #3560.
 - **2026-12-17 09:57 MST** · local-agent-mode-eng-journal · `h-ec3a78` — Notice board reworked: 3x3 block (one block without room, old boards grow), posters drawn on the cork (wanted, needs, pests, relief, notes, builders, town news), eleven new errand forms, and towns no longer ask for dirt paths, farmland, leaves or patterned bl… **Next:** Look at the board in a client against the checklist in #3580. **Issues:** opened #3580.
+- **2026-12-17 09:17 MST** · local-agent-mode-eng-journal · `h-dbb2f5` — Building in the band the overworld and the Welkin share (y 272 to 320) is mirrored both ways (world/sky/SkyBand, SkyBandMixin); on foot you cross upward on landing, not mid-jump; the way down is y 284 (was 290); the snow pad works both ways. **Next:** #3575: build exile-wilderness and exile-compat, run WelkinGameTest and ShipCrossingGameTest, then play the crossing by pillar, ladder and bridge. **Issues:** opened #3575.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
