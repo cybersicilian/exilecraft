@@ -31,9 +31,17 @@ public final class WayworksTownPiece extends ClearedTemplatePiece {
         this.size = Settlements.Size.valueOf(tag.getString("Size"));
     }
 
-    /** The template for a size and tradition: {@code exile_command:wayworks_town/<size>/<tradition>}. */
-    static ResourceLocation template(Settlements.Size size, String tradition) {
-        return ResourceLocation.fromNamespaceAndPath("exile_command", "wayworks_town/" + size.getSerializedName() + "/" + tradition);
+    /** How many towns the compiled library holds for each size and tradition. */
+    private static final int VARIANTS = 4;
+
+    /**
+     * One of the library's towns of a size and tradition, by the town's seed: {@code <size>/<tradition>}, then
+     * {@code <tradition>_2} and so on.
+     */
+    static ResourceLocation template(Settlements.Size size, String tradition, long seed) {
+        long variant = Math.floorMod(seed >> 17, (long) VARIANTS);
+        return ResourceLocation.fromNamespaceAndPath("exile_command", "wayworks_town/" + size.getSerializedName() + "/" + tradition
+                + (variant == 0 ? "" : "_" + (variant + 1)));
     }
 
     @Override

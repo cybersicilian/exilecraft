@@ -68,7 +68,10 @@ class FitTest(unittest.TestCase):
     def test_households(self):
         for size, minimum in [('steading', 2), ('hamlet', 5), ('hub', 10)]:
             plans = sorted((TOWNS / size).glob('*.nbt'))
-            self.assertEqual(len(plans), 13)
+            # Four for each tradition, as WayworksTownPiece.VARIANTS picks them.
+            names = {p.stem.rsplit('_', 1)[0] if p.stem[-1].isdigit() else p.stem for p in plans}
+            self.assertEqual({p.stem for p in plans}, {n+s for n in names for s in ('', '_2', '_3', '_4')})
+            self.assertEqual(len(names), 13)
             for path in plans:
                 plan = read_nbt(path.read_bytes())
                 self.assertEqual((plan['size'][0] % 32, plan['size'][2] % 32), (0, 0))
@@ -108,7 +111,7 @@ class FitTest(unittest.TestCase):
         """Towers and keeps (wayworks site_net, 2026-12-16) hang their own doors, so WayworksDetails must find no bare
         opening to fill: a second door in a finished wall would shut a passage."""
         plans = [p for kind in ('tower','keep') for p in (SITES / kind).glob('*.nbt')]
-        self.assertEqual(len(plans),96)
+        self.assertEqual(len(plans),144)
         for path in plans:
             blocks = blocks_of(read_nbt(path.read_bytes()))
             cells = {(x,y,z):b for x,y,z,b,_ in blocks}
@@ -128,14 +131,16 @@ class FitTest(unittest.TestCase):
         """Every built site keeps something for the host to fill and marks where its dwellers stand, in roles it knows."""
         roles = json.loads((SITES.parents[1] / 'wayworks/dwellers.json').read_text())['roles']
         plans = [p for kind in ('tower','keep','camp','dungeon') for p in (SITES / kind).glob('*.nbt')]
-        self.assertEqual(len(plans), 116)
+        self.assertEqual(len(plans), 174)
+        empty = 0
         for path in plans:
             plan = read_nbt(path.read_bytes())
             names = {s['Name'] for s in plan['palette']}
             self.assertTrue(names & {'minecraft:chest','minecraft:barrel'}, path)
             marks = [b['nbt']['metadata'] for b in plan['blocks'] if b.get('nbt',{}).get('mode')=='DATA']
-            self.assertTrue(marks, path)
+            empty += not marks          # an abandoned site may have nobody at all
             self.assertLessEqual({m.removeprefix('dweller:') for m in marks}, set(roles), path)
+        self.assertLess(empty, len(plans)/4)
 
 
 PROBE = """

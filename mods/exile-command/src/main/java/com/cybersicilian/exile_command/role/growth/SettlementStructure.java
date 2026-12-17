@@ -182,10 +182,10 @@ public final class SettlementStructure extends Structure implements com.cybersic
     private Optional<GenerationStub> wayworksTown(GenerationContext ctx, int x, int z, int floor) {
         String tradition = com.cybersicilian.exile_core.world.gen.WayworksTowns.tradition(ctx.seed(), x, z);
         // Planned for this start by the host's Wayworks helper when it has one (usually already, from the prefetch
-        // around players); else the compiled library's town of this size and tradition.
+        // around players); else the compiled library's towns of this size and tradition.
         long townSeed = com.cybersicilian.exile_core.world.gen.WayworksTowns.seed(ctx.seed(), x >> 4, z >> 4);
         var id = com.cybersicilian.exile_core.world.gen.WayworksTowns.town(size.getSerializedName(), tradition, townSeed, WAIT_MILLIS)
-                .orElse(WayworksTownPiece.template(size, tradition));
+                .orElse(WayworksTownPiece.template(size, tradition, townSeed));
         var templates = ctx.structureTemplateManager();
         var template = templates.get(id).orElse(null);
         if (template == null) return Optional.empty();
