@@ -1,10 +1,13 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /** The pruned search picks exactly the spot the plain one did (same seed, same landmarks), with fewer height reads. */
@@ -14,7 +17,8 @@ class SiteSearchTest {
         final long seed;
         final int water;
         final int roughness;
-        int reads;
+        /** Columns read: a real world scans a column once for both heights (BaseHeights), so each counts once. */
+        final Set<Long> columns = new HashSet<>();
 
         Field(long seed, int water, int roughness) {
             this.seed = seed;
@@ -24,13 +28,13 @@ class SiteSearchTest {
 
         @Override
         public int floor(int x, int z) {
-            reads++;
+            columns.add((long) x << 32 | (z & 0xffffffffL));
             return ground(x, z);
         }
 
         @Override
         public int surface(int x, int z) {
-            reads++;
+            columns.add((long) x << 32 | (z & 0xffffffffL));
             return Math.max(ground(x, z), water);
         }
 
@@ -92,11 +96,21 @@ class SiteSearchTest {
             int midZ = r.nextInt(200000) - 100000;
             assertEquals(plain(midX, midZ, s[0], s[1], s[2], a), SiteSearch.find(midX, midZ, s[0], s[1], s[2], b),
                     "trial " + trial);
-            plainReads += a.reads;
-            prunedReads += b.reads;
+            plainReads += a.columns.size();
+            prunedReads += b.columns.size();
         }
         // About 38% fewer reads on this field (25 ground reads stay; the surface and slope reads mostly go).
         assertTrue(prunedReads * 3 < plainReads * 2, "pruned " + prunedReads + " vs plain " + plainReads);
+    }
+
+    @Test
+    void readsNoSlopeWhereNoSpotWouldHoldTheStart() {
+        Field f = new Field(11, 0, 3);
+        SiteSearch.Spots spots = SiteSearch.spots(0, 0, 0, f);
+        assertFalse(spots.any((x, floor, surface, z) -> false));
+        assertEquals(25, f.columns.size());
+        assertTrue(spots.any((x, floor, surface, z) -> x == 24 && z == 24));
+        assertEquals(SiteSearch.find(0, 0, 0, 2, 6, f), spots.best(2, 6, f));
     }
 
     @Test

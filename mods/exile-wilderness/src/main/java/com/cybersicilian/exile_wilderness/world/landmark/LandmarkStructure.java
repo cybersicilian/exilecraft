@@ -9,6 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
@@ -93,7 +94,8 @@ public final class LandmarkStructure extends Structure {
             LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
             return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
         }
-        SiteSearch.Site site = SiteSurveys.landmark(ctx,k.reach,k.wetDepth,k.maxSlope);
+        SiteSearch.Site site = SiteSurveys.landmark(ctx,k.reach,k.wetDepth,k.maxSlope,
+                (x, floor, surface, z) -> biomeHolds(ctx, x, (k.seabed() ? floor : surface) + 1, z));
         if (site == null || site.surface() <= height.getMinBuildHeight() + 4) {
             return Optional.empty(); // no site, or no ground at all: the void between the End's islands (#3431)
         }
@@ -108,6 +110,12 @@ public final class LandmarkStructure extends Structure {
         Geography g = k.announce ? Places.of(ctx.chunkGenerator(), ctx.randomState(), ctx.heightAccessor()) : null;
         LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
         return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
+    }
+
+    /** Structure's own biome check of a start at this block, asked before the search instead of after it. */
+    private static boolean biomeHolds(GenerationContext ctx, int x, int y, int z) {
+        return ctx.validBiome().test(ctx.chunkGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y),
+                QuartPos.fromBlock(z), ctx.randomState().sampler()));
     }
 
     /**

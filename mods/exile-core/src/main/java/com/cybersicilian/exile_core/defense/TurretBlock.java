@@ -126,6 +126,13 @@ public final class TurretBlock extends FacingEntityBlock implements Tell.Source 
         return level.isClientSide() ? null : createTickerHelper(type, DefenseRegistry.TURRET_BE.get(), TurretBlockEntity::serverTick);
     }
 
+    /** A plate, tripwire or wire beside a trap changed: it reads its trigger at once. */
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block from, BlockPos fromPos, boolean moved) {
+        super.neighborChanged(state, level, pos, from, fromPos, moved);
+        if (trap && level.getBlockEntity(pos) instanceof TurretBlockEntity be && be.trap() != null) be.trap().stir();
+    }
+
     @Override
     protected boolean isSignalSource(BlockState state) { return kind == Kind.CANNON; }
 

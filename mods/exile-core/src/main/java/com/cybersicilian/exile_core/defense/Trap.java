@@ -57,6 +57,8 @@ final class Trap {
     /** A template's loot table, rolled into the store the first time the trap ticks. */
     @Nullable private ResourceKey<LootTable> loot;
     private long lootSeed;
+    /** A neighbour changed, so the trigger is read this tick; else it is read every {@link #LOOK_EVERY} ticks. */
+    private boolean stirred = true;
     /** The trigger's last reading: a plate held down sets the trap off once, not every tick. */
     private boolean signal;
     /** Where the pending tell aimed, or null when none is pending. Not saved: a tell lasts half a second. */
@@ -112,11 +114,21 @@ final class Trap {
         }
     }
 
+    /** A block beside the trap changed: read the trigger on the next tick. */
+    void stir() { stirred = true; }
+
     /** One tick of the trap (every tick, so the tell keeps its timing). */
     void tick(TurretBlockEntity be, ServerLevel level, BlockPos pos, Launcher launcher) {
         long now = level.getGameTime();
         if (loot != null) unpack(be, level, pos);
-        boolean powered = level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above());   // wired as a dispenser was
+        // Reading the trigger asks a dozen blocks for their signal, and a tomb holds many traps: only when one of them
+        // changed, or on this trap's own beat (which catches the cell above, that tells no one).
+        boolean beat = Math.floorMod(now + pos.hashCode(), LOOK_EVERY) == 0;
+        boolean powered = signal;
+        if (stirred || beat) {
+            stirred = false;
+            powered = level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above());   // wired as a dispenser was
+        }
         boolean triggered = powered && !signal;
         if (powered != signal) {
             signal = powered;
@@ -131,7 +143,7 @@ final class Trap {
             return;
         }
         if (!Turrets.ready(now, shotAt, p.interval())) return;
-        if (!triggered && Math.floorMod(now + pos.hashCode(), LOOK_EVERY) != 0) return;   // a tomb holds many traps
+        if (!triggered && !beat) return;   // a tomb holds many traps
         if (!hasRound(level, pos, launcher)) return;
         Player target = target(level, muzzle, face, p.range(), triggered ? Turrets.TRAP_FRONT : Turrets.TRAP_CONE);
         Vec3 at = target != null ? target.getBoundingBox().getCenter()

@@ -186,6 +186,26 @@ pooling, not a static buffer, because every star twinkles (#1362); Quark's per-e
 counts (Ian's call, #1397); Incendium's every-tick entity selectors; `jfr_hot.py` should skip wrapper frames; and the
 smaller own-code items. Measure the pass with #1332.
 
+**17 Dec 2026, in-play pass (type-checked with javac, not built, not booted, no after-run).** From a six-minute JFR of
+Ian's running game (08:33 to 08:39, Wayworks overworld, simulation and view distance 16). The integrated server was 2 to
+9 s behind about every 20 s through most of it. Shares are inclusive and overlap. Server thread: entities 54.6%, chunk
+ticking 19.1%, block entities 11.6%. Worldgen workers: decoration 29%, structure starts 23%, noise fill 20.5%.
+Collection was not the main cause (recent young pauses mostly 10 to 60 ms), though 7.5 of 8 GB was in use.
+
+| Change | Share it was charged | Where |
+|---|---|---|
+| The cut-content audit (`-Dexile.unload.audit=true` only) asks each holder once, not on every read | 6.6% server, 2.8% render | Exile Compat `unload.DeferredHolderAuditMixin` |
+| The Sift's ichor check: no enchantment lookup on an empty chest slot; a creature out of ichor looks every 4 ticks | 3.9% server | Exile Compat `SIFT_ICHOR_CHECK` |
+| Data Anchor's second lookup of each ticking block entity skipped while no block entity data is registered | 3.0% server | Exile Compat `DATA_ANCHOR_BLOCK_ENTITIES` |
+| Vanilla's avoid goal searches on every 5th asking | 2.3% server (Mowzie's goal) | Exile Compat `AVOID_LOOK_BEAT` |
+| A Farm and Charm stove checks its ingredient count before planning a recipe | 2.1% server | Exile Compat `FARM_AND_CHARM_STOVE` |
+| A trap reads its trigger when a neighbour changed, else on its 4-tick beat | 1.9% server | exile-core `Trap`, `TurretBlock` |
+| A workshop table's plate (a room scan) refreshes only with a player within 40 blocks | 1.7% server | exile-core `WorkshopTableBlockEntity`, `MachinePlates.watched` |
+| A landmark reads no slope where no spot's biome would hold it, and measures slopes from the best spot down | `SiteSearch` about 20% of worldgen workers, over half of it slopes | exile-wilderness `SiteSearch`, `SiteSurveys`, `LandmarkStructure` |
+
+`SiteSearchTest` passes (4 tests): 4,000 random trials pick the same spot as the plain search. Mixin targets were not
+validated. Checks to do in play, and the costs left alone: #3573. The noise-fill cull is separate work (`SkyCull`).
+
 ## Chunk generation
 
 **7 Dec 2026, chunk generation pass (compiled: no; Ian: "improve and optimize chunk generation speed and loading").**

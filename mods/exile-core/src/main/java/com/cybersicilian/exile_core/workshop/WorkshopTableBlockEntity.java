@@ -273,7 +273,9 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     // ---- A batch the table holds itself (no Core appliance to hold it) ---------------------------------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WorkshopTableBlockEntity be) {
-        if (Math.floorMod(level.getGameTime() + pos.asLong(), PLATE_TICKS) == 0) new WorkshopPanel(be).refreshPlate();   // #2589
+        if (Math.floorMod(level.getGameTime() + pos.asLong(), PLATE_TICKS) == 0 && MachinePlates.watched(level, pos)) {
+            new WorkshopPanel(be).refreshPlate();   // #2589; reading it scans the room, so only with someone near to see it
+        }
         if (be.held == null || !(level instanceof ServerLevel sl)) return;
         if (be.held.ticksLeft() % 20 == 0) {
             sl.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);

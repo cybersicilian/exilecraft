@@ -23,6 +23,16 @@ public final class MachinePlates {
     static final String TAG = "machine_plate";
     /** How often a ticking machine's plate is read again. */
     public static final int REFRESH_TICKS = 20;
+    /** Past this many blocks a plate is too small to read, so the client's {@code MachinePlate} doesn't draw it. */
+    public static final double SEEN = 24;
+    /** How near a player must be for a plate that costs a room scan to be read again: a margin over {@link #SEEN}. */
+    private static final double WATCHED = SEEN + 16;
+
+    /** Whether someone is near enough to see a plate at {@code pos} soon: a host whose reading scans a room asks first. */
+    public static boolean watched(net.minecraft.world.level.Level level, BlockPos pos) {
+        return level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, WATCHED, false) != null;
+    }
+
     /** The plate fits this many dials. */
     public static final int MAX_GAUGES = 3;
     /** A full plate's half width and half height, in blocks, before its {@link Mount#scale}. */

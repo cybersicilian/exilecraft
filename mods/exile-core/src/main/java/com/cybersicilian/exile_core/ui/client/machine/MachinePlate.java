@@ -30,7 +30,7 @@ import org.joml.Matrix4f;
  */
 public final class MachinePlate {
     /** Beyond this, the plate isn't drawn. */
-    static final double SEEN = 24;
+    static final double SEEN = MachinePlates.SEEN;
     static final float HALF_W = MachinePlates.HALF_W, HALF_H = MachinePlates.HALF_H, BORDER = 0.03f, OUT = 0.502f;
 
     /** The plate's look by era: rim, face, rivets, lettering (ARGB). */

@@ -105,6 +105,9 @@ dependencies {
     implementation "com.github.bawnorton.mixinsquared:mixinsquared-neoforge:${mixinsquared_version}"
     jarJar "com.github.bawnorton.mixinsquared:mixinsquared-neoforge:${mixinsquared_version}"
 
+    // Data Anchor 2.0.0.18 (the file pack/mods/data-anchor.pw.toml pins), only for mixin/dataanchor; applies only with it.
+    compileOnly 'maven.modrinth:z2XEADmE:WwTx4TaQ'
+
     // The Numismatics bridge (NumismaticsCompat, mixin/numismatics): Create: Numismatics on the pack's coins, the Core
     // purse and the Exile Commons Town Ledger. Only compiled against; each mixin applies only when all of them load.
     compileOnly project(':exile-core')

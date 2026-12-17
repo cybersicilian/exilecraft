@@ -418,6 +418,14 @@ public enum CompatPatch {
      */
     MACAW_ROOF_SHAPE_HAMMER("RoofHammerMixin", null, Mods.MACAW_ROOFS),
     MACAW_WINDOW_SHAPE_HAMMER("WindowHammerMixin", null, Mods.MACAW_WINDOWS),
+    /** The Sift's ichor check on every living thing, every tick, made cheap ({@code thesift.IchorTouchBeatMixin}). */
+    SIFT_ICHOR_CHECK(Set.of("IchorEmptyChestMixin", "IchorTouchBeatMixin"), Set.of(), Mods.THE_SIFT),
+    /** A stove with nothing to cook plans no recipe ({@code farmandcharm.StoveRecipeCountMixin}). */
+    FARM_AND_CHARM_STOVE("StoveRecipeCountMixin", null, Mods.FARM_AND_CHARM),
+    /** Data Anchor's second lookup of every ticking block entity, skipped while nothing uses it ({@code dataanchor}). */
+    DATA_ANCHOR_BLOCK_ENTITIES("BlockEntityDataUnusedMixin", null, Mods.DATA_ANCHOR),
+    /** Animals look for what they fear about twice a second, not ten times ({@code goals.AvoidLookBeatMixin}). */
+    AVOID_LOOK_BEAT("AvoidLookBeatMixin", null),
     /** Compact Every Compat benches on disposable saves while the migration and renderer qualify (#2867). */
     COMPACT_BENCHES(Set.of("BenchBlockMixin", "BenchChunkReadMixin", "BenchChunkStateMixin", "BenchModelsMixin",
             "BenchStateMixin", "BenchStructureMixin", "EveryCompatBenchFactoryMixin"), Set.of(), Mods.EVERY_COMPAT,
@@ -511,6 +519,9 @@ public enum CompatPatch {
         public static final String MINETORIO = "minetorio";
         public static final String DUSTY_DECORATIONS = "dustydecorations";
         public static final String WEREWOLVES = "werewolves";
+        public static final String THE_SIFT = "the_sift";
+        public static final String FARM_AND_CHARM = "farm_and_charm";
+        public static final String DATA_ANCHOR = "dataanchor";
         public static final String MACAW_ROOFS = "mcwroofs";
         public static final String MACAW_WINDOWS = "mcwwindows";
 
