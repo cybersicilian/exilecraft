@@ -1,0 +1,209 @@
+{
+ "name": "Fen",
+ "kind": "alphabet",
+ "kind_why": "set by # script.kind",
+ "style": "round",
+ "style_why": "set by # script.style",
+ "cell": 12,
+ "weight": 1,
+ "base": 6,
+ "direction": "ltr",
+ "font": "exile_core:script/fen",
+ "digraphs": [
+  "bl",
+  "gl",
+  "lp",
+  "ou",
+  "rk"
+ ],
+ "inherent_vowel": "e",
+ "vowels": [
+  "a",
+  "e",
+  "o",
+  "u"
+ ],
+ "signs": true,
+ "figures": [
+  "U+0030",
+  "U+0031",
+  "U+0032",
+  "U+0033",
+  "U+0034",
+  "U+0035"
+ ],
+ "minecraft": [
+  {
+   "font": "exile_core:script/fen",
+   "height": 15,
+   "ascent": 14,
+   "use": "inscriptions: signs, banners, stones (1:1 pixels)"
+  },
+  {
+   "font": "exile_core:script/fen_line",
+   "height": 8,
+   "ascent": 7,
+   "use": "lines of text: chat, books, tooltips"
+  }
+ ],
+ "affixes": {},
+ "bands": {
+  "lab": 0,
+  "tip": 2,
+  "back": 4
+ },
+ "marks": {
+  "stop": "fall",
+  "nasal": "bar",
+  "fric": "hook",
+  "sib": "pocket",
+  "liquid": "tick"
+ },
+ "vowel_form": "ring",
+ "glyph": {
+  "cell": [
+   7,
+   15
+  ],
+  "top": -3,
+  "baseline": 13,
+  "ascent": 14,
+  "space": 3,
+  "advance": "rightmost ink column + 2",
+  "bitmap": "rows from the cell's top, '#' ink, '.' none"
+ },
+ "units": [
+  {
+   "key": "g",
+   "char": "U+0067"
+  },
+  {
+   "key": "k",
+   "char": "U+006B"
+  },
+  {
+   "key": "a",
+   "char": "U+0061"
+  },
+  {
+   "key": "b",
+   "char": "U+0062"
+  },
+  {
+   "key": "e",
+   "char": "U+0065"
+  },
+  {
+   "key": "m",
+   "char": "U+006D"
+  },
+  {
+   "key": "o",
+   "char": "U+006F"
+  },
+  {
+   "key": "ou",
+   "char": "U+E000"
+  },
+  {
+   "key": "u",
+   "char": "U+0075"
+  },
+  {
+   "key": "lp",
+   "char": "U+E001"
+  },
+  {
+   "key": "rk",
+   "char": "U+E002"
+  },
+  {
+   "key": "bl",
+   "char": "U+E003"
+  },
+  {
+   "key": "d",
+   "char": "U+0064"
+  },
+  {
+   "key": "gl",
+   "char": "U+E004"
+  },
+  {
+   "key": "r",
+   "char": "U+0072"
+  },
+  {
+   "key": "w",
+   "char": "U+0077"
+  },
+  {
+   "key": "0",
+   "char": "U+0030"
+  },
+  {
+   "key": "1",
+   "char": "U+0031"
+  },
+  {
+   "key": "2",
+   "char": "U+0032"
+  },
+  {
+   "key": "3",
+   "char": "U+0033"
+  },
+  {
+   "key": "4",
+   "char": "U+0034"
+  },
+  {
+   "key": "5",
+   "char": "U+0035"
+  },
+  {
+   "key": ".",
+   "char": "U+002E"
+  },
+  {
+   "key": ",",
+   "char": "U+002C"
+  },
+  {
+   "key": ":",
+   "char": "U+003A"
+  },
+  {
+   "key": ";",
+   "char": "U+003B"
+  },
+  {
+   "key": "!",
+   "char": "U+0021"
+  },
+  {
+   "key": "?",
+   "char": "U+003F"
+  },
+  {
+   "key": "-",
+   "char": "U+002D"
+  },
+  {
+   "key": "'",
+   "char": "U+0027"
+  },
+  {
+   "key": "\"",
+   "char": "U+0022"
+  },
+  {
+   "key": "(",
+   "char": "U+0028"
+  },
+  {
+   "key": ")",
+   "char": "U+0029"
+  }
+ ]
+}

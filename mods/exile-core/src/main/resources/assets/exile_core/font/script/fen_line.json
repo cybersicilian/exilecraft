@@ -1,0 +1,25 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 1
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/fen.png",
+   "ascent": 7,
+   "height": 8,
+   "chars": [
+    "gGkKaAbBeEmMoOu",
+    "UdDrRwW01234",
+    "5.,:;!?-'\"()\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

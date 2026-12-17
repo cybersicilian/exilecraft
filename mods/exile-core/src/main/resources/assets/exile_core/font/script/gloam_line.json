@@ -1,0 +1,29 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 2
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/gloam.png",
+   "ascent": 7,
+   "height": 8,
+   "chars": [
+    "sSxXzZaAeEiIu",
+    "UyYdDnNrRvV0123",
+    "456789.,:;!?-'\"(",
+    ")",
+    "",
+    "",
+    "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

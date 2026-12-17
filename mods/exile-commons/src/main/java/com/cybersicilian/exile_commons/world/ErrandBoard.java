@@ -39,10 +39,11 @@ public final class ErrandBoard {
 
     /**
      * One errand's note: its id, the errand, who asks and their face, the thing wanted, whether the player can meet it
-     * and has promised it, what it wants in a word or two, and what it asks in the form's own words.
+     * and has promised it, what it wants in a word or two, how many as its writer writes it, and what it asks in the
+     * form's own words.
      */
     public record Posting(String id, Errand errand, Component giver, ItemStack face, ItemStack icon, boolean ready,
-                          boolean taken, Component wanted, MutableComponent words) {
+                          boolean taken, Component wanted, Component tally, MutableComponent words) {
         /** Whether it asks for heads or a place cleared, not goods. */
         public boolean fight() {
             return errand.ask().kind() == Ask.Kind.HUNT || errand.ask().kind() == Ask.Kind.CLEAR;
@@ -63,7 +64,8 @@ public final class ErrandBoard {
             MutableComponent words = TownTongues.dressBoard(player, town, TownErrands.describe(player, x));
             out.add(new Posting(PREFIX + x.ask().id(), x, f.name(), FolkFace.of(player.serverLevel(), town, f.person()).stack(),
                     TownErrands.icon(x.ask()), TownErrands.ready(player, x.ask()), taken.contains(f),
-                    TownTongues.dressBoard(player, town, wanted(x).copy()), words));
+                    TownTongues.dressTitle(player, town, wanted(x)),
+                    TownTongues.dressCount(player, town, x.ask().remaining()), words));
         }
         return out;
     }

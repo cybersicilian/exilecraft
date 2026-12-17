@@ -1,5 +1,6 @@
 {
   "name": "Urun",
+  "numerals": "urun",
   "about": "The precursor tongue: the order's high speech, cut on bells, stones and tallies before the Cant and Vigil grew from it. Written only; nobody living speaks it. docs/urun.md. Edit with tools/urun/urun.py, which checks this file.",
   "people": "",
   "kin": [

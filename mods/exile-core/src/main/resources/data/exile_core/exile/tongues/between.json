@@ -1,5 +1,6 @@
 {
   "name": "Between-speech",
+  "script": "between",
   "people": "exile_legends:gleaning",
   "species": [
     "endling"

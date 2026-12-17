@@ -24,6 +24,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -46,6 +49,9 @@ public final class TownTongues {
 
     /** Active hired interpreters: {@code playerUuid + "|" + townId} -> calendar day hired. */
     private static final Map<String, Long> INTERPRETERS = new ConcurrentHashMap<>();
+
+    /** A whole number in a line; a decimal is left as it is. */
+    private static final Pattern FIGURE = Pattern.compile("(?<![\\d.,])\\d{1,9}(?!\\d|[.,]\\d)");
 
     private TownTongues() {}
 
@@ -153,7 +159,7 @@ public final class TownTongues {
         double effective = TownTongue.effectiveKnown(listenerKnown, p.commonFluency, mix, foreignBorn, interp);
         if (effective >= 0.999) return line;
 
-        MutableComponent out = render(tongue, line.getString(), effective, heard.guess(), false);
+        MutableComponent out = render(tongue, tongue.hear(line.getString(), effective, heard.guess()), false, effective);
         if (heard.named()) {
             out.append("\n").append(Component.translatable("exile_core.tongue.named", tongue.name()));
         }
@@ -170,17 +176,34 @@ public final class TownTongues {
     }
 
     /**
-     * Renders a notice-board errand line in {@code town}'s home tongue and script (when the tongue has one) for a
-     * player who does not fluently read it and has no interpreter today (#2279). Capitalized names and counts stay plain.
+     * A notice-board line as written in {@code town}'s home tongue and script (when the tongue has one) for a player who
+     * does not fluently read it and has no interpreter today (#2279). People's and places' names stay plain; counts are
+     * in the people's own figures where they have them, until the reader knows {@link Tongue#FIGURES} of the tongue.
      */
     public static MutableComponent dressBoard(ServerPlayer player, SettlementData.Town town, MutableComponent line) {
-        if (hasInterpreter(player, town.settlement.id)) return line;
-        Optional<Tongue> optTongue = homeTongue(player.serverLevel(), town);
-        if (optTongue.isEmpty()) return line;
-        Tongue tongue = optTongue.get();
-        double known = Hearing.known(player, tongue);
-        if (known >= Fluency.FLUENT) return line;
-        return render(tongue, line.getString(), known, 0.0, true);
+        return unread(player, town).map(t -> {
+            double known = Hearing.known(player, t);
+            return render(t, t.hear(line.getString(), known, 0), true, known);
+        }).orElse(line);
+    }
+
+    /** {@link #dressBoard} for the name of a thing, every word of it a word of the tongue. */
+    public static MutableComponent dressTitle(ServerPlayer player, SettlementData.Town town, Component name) {
+        return unread(player, town).map(t -> {
+            double known = Hearing.known(player, t);
+            return render(t, t.title(name.getString(), known), true, known);
+        }).orElseGet(name::copy);
+    }
+
+    /** A count as a note on the board writes it: in the people's own figures until the reader knows them. */
+    public static MutableComponent dressCount(ServerPlayer player, SettlementData.Town town, int n) {
+        return dressBoard(player, town, Component.literal(String.valueOf(n)));
+    }
+
+    /** The town's tongue when this player has to read it as it stands: not fluent, and no interpreter today. */
+    private static Optional<Tongue> unread(ServerPlayer player, SettlementData.Town town) {
+        if (hasInterpreter(player, town.settlement.id)) return Optional.empty();
+        return homeTongue(player.serverLevel(), town).filter(t -> Hearing.known(player, t) < Fluency.FLUENT);
     }
 
     /** Talk button offering to hire a bilingual townsperson as an interpreter for the day. */
@@ -234,20 +257,42 @@ public final class TownTongues {
         return player.getUUID() + "|" + townId;
     }
 
-    private static MutableComponent render(Tongue tongue, String text, double known, double guess, boolean written) {
+    private static MutableComponent render(Tongue tongue, List<Tongue.Span> line, boolean written, double known) {
         Script script = written ? TongueScripts.of(tongue).orElse(null) : null;
+        Script numerals = written && known < Tongue.FIGURES ? TongueScripts.numerals(tongue).orElse(null) : null;
         MutableComponent out = Component.empty();
-        for (Tongue.Span s : tongue.hear(text, known, guess)) {
-            out.append(switch (s.sense()) {
-                case PLAIN -> Component.literal(s.text());
-                case GUESS -> Component.literal(s.text().stripTrailing() + "?"
+        for (Tongue.Span s : line) {
+            switch (s.sense()) {
+                case PLAIN -> figures(out, s.text(), numerals, false);
+                case GUESS -> out.append(Component.literal(s.text().stripTrailing() + "?"
                         + " ".repeat(s.text().length() - s.text().stripTrailing().length()))
-                        .withStyle(ChatFormatting.ITALIC);
-                case FOREIGN -> script == null ? Component.literal(s.text()).withStyle(ChatFormatting.ITALIC)
-                        : Component.literal(script.spell(s.text()))
-                                .withStyle(st -> st.withFont(ResourceLocation.parse(script.lineFont())));
-            });
+                        .withStyle(ChatFormatting.ITALIC));
+                case FOREIGN -> {
+                    if (script == null) figures(out, s.text(), numerals, true);
+                    else out.append(inScript(script.spell(s.text()), script));
+                }
+            }
         }
         return out;
+    }
+
+    /** Adds {@code text} in our letters, its figures in {@code numerals} when there are any. */
+    private static void figures(MutableComponent out, String text, @Nullable Script numerals, boolean italic) {
+        Matcher m = FIGURE.matcher(text);
+        int at = 0;
+        while (numerals != null && m.find()) {
+            letters(out, text.substring(at, m.start()), italic);
+            out.append(inScript(numerals.figure(Long.parseLong(m.group())), numerals));
+            at = m.end();
+        }
+        letters(out, text.substring(at), italic);
+    }
+
+    private static void letters(MutableComponent out, String text, boolean italic) {
+        if (!text.isEmpty()) out.append(italic ? Component.literal(text).withStyle(ChatFormatting.ITALIC) : Component.literal(text));
+    }
+
+    private static Component inScript(String spelled, Script script) {
+        return Component.literal(spelled).withStyle(st -> st.withFont(ResourceLocation.parse(script.lineFont())));
     }
 }

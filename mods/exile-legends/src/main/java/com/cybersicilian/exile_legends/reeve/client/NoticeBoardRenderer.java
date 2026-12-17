@@ -155,7 +155,7 @@ final class NoticeBoardRenderer implements BlockEntityRenderer<NoticeBoardBlockE
 
     /** "24 × Oak Planks", or the name alone when there is nothing to count. */
     private static Component what(Poster p) {
-        return p.count() > 1 ? Component.translatable("exile_legends.poster.count", p.count(), p.title()) : p.title();
+        return p.count() > 1 ? Component.translatable("exile_legends.poster.count", p.tally(), p.title()) : p.title();
     }
 
     @Override

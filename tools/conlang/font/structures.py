@@ -23,7 +23,7 @@ import forms
 import logograms
 from glyphs import (ACCENT_MARKS, Atlas, Design, Grid, PUNCT, STYLES, Skel, consonant, free_letter, hat_mark,
                     sign, vowel, vowel_hat, width)
-from glyphs import figure as figure_skel
+from numerals import numeral
 from letters import Inventory, Letter, inventory
 from phonotactics import Shape, choose, measure, segments, syllabify
 
@@ -280,7 +280,7 @@ def build(spec, opts: dict | None = None) -> Script:
                    direction=opts.get("direction", "ltr"), grammar=spec.g,
                    signs=str(opts.get("signs", "yes")).lower() not in ("no", "false", "0"), logo=logo)
         try:
-            _fill(s, spec, sylls, points)
+            _fill(s, spec, sylls, points, opts.get("figures", ""))
             return s
         except ValueError as e:
             last = e
@@ -306,7 +306,7 @@ def _logo(spec, shape: Shape, opts: dict) -> logograms.Logo:
     return logograms.Logo(phon, mode, dets not in ("no", "false", "0"), names, suf, pre)
 
 
-def _fill(s: Script, spec, sylls, points: str = "no") -> None:
+def _fill(s: Script, spec, sylls, points: str = "no", figures: str = "") -> None:
     g = s.grid
     if s.logo and (g.cell < 16 or g.weight > 1):
         raise ValueError("logograms are drawn in a 16 px cell at stroke 1: their pictures keep their own sizes")
@@ -333,7 +333,7 @@ def _fill(s: Script, spec, sylls, points: str = "no") -> None:
         sk, px = atlas.accept("·", [[(2, 0), (2, 6)], [(1, 0), (3, 0)]])   # the carrier of a first or last vowel
         s.units.append(Unit("·", chars.next(), "vowels", "first or last vowel", sk, px))
     for n, ch in enumerate(s.figure_chars()):
-        sk, px = atlas.accept(str(n), figure_skel(n, s.inv.base))
+        sk, px = atlas.accept(str(n), numeral(n, s.inv.base, figures))
         s.units.append(Unit(ch, ch, "figures", str(n), sk, px))
     for p, psk in PUNCT.items():
         sk, px = atlas.accept(p, psk)

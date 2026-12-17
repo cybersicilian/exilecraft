@@ -172,7 +172,7 @@ public final class NoticeBoard {
         Component hint = p.taken() ? Component.translatable("exile_commons.errand.board_taken", p.giver()) : hint(false, false);
         return new Poster(p.id(), p.fight() ? Poster.Kind.HUNT : Poster.Kind.ERRAND, p.wanted(), p.words(),
                 p.giver(), hint, p.icon().copyWithCount(1), p.face(), ErrandBoard.quarry(p.errand()), p.errand().ask().remaining(),
-                p.errand().pay(), p.errand().stars(), p.taken(), p.ready());
+                p.errand().pay(), p.errand().stars(), p.taken(), p.ready(), p.tally());
     }
 
     private static Poster build(SettlementData.Town town, BuildAsks.Posting p) {

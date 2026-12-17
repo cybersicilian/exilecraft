@@ -62,7 +62,32 @@ each word with the word of ours it stands for (`rukut|oak`), so a reader sees th
 and the rest as cut. Any tongue can be written that way.
 
 A new one is a file: `name`, `people` (a faction id), `culture` or `sounds`, `species` and `cultures` born to it,
-`speakers` (entity ids), `kin`, `mutters` (lang keys), `script` (a generated script in `data/exile_core/scripts/`, for its books).
+`speakers` (entity ids), `kin`, `mutters` (lang keys), `script` (a generated script in `data/exile_core/scripts/`, for its books, boards and shop signs), `numerals` (a script for its figures alone).
+
+### Letters and figures of their own
+
+Ian, 2026-12-17, of the notice boards: "numbers on these should maybe be foreign sometimes, and consider for some
+languages having eclectic fonts (though not every language needs to, of course)".
+
+| Tongue | Letters | Figures | Counts in |
+|---|---|---|---|
+| the Order's Cant, Vigil | their own (from word lists) | tallies | tens |
+| Deepsong | syllables stacked in blocks | a ring with an arm for each one | eights |
+| Cinderspeech | straight chiselled cuts | a staff with arms | tens |
+| Between-speech | consonants only, the vowels left out | hanging tallies | twelves |
+| Gloaming | tall letters, vowels as points above | claw scratches | tens |
+| Urun | (its runes, on stones) | tallies | twelves |
+| Umvuthi | ours | pecks, a bar for five | tens |
+| Warren | ours | claw scratches | eights |
+| Reedspeech | ours | leaves on a reed | sixes |
+| Hollowtongue, Hedgespeech, Rootsong, Tidetongue, Fellspeech | ours | ours | tens |
+
+A townsperson's note on a board has its words, its count and its days written this way. Figures are the first thing a
+reader learns: at a tenth of the tongue (`Tongue.FIGURES`; Linguistics 20 gives a fifth of every tongue) they come
+through in ours. Coins are always in ours, the goods or the quarry are pictured on the sheet, and an interpreter reads
+all of it. The town's own sheets (the reeve's needs, bounties, builders' slips, news) are in the common tongue. Books
+keep our figures. The scripts are made by `tools/conlang/font/tongue_scripts.py` from each tongue's sounds (`--check`
+finds a stale one; run it after changing a tongue's `sounds`), the ways of drawing figures are in `numerals.py` there.
 
 ## Hearing and learning
 

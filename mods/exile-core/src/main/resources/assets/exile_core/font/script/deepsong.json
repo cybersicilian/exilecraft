@@ -1,0 +1,31 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 5
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/deepsong.png",
+   "ascent": 15,
+   "height": 16,
+   "chars": [
+    "oOaAlLuUmMnNgG",
+    "hHvVwW012345",
+    "67.,:;!?-'\"()",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

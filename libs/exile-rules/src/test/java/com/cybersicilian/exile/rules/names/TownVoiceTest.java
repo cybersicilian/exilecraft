@@ -14,7 +14,7 @@ class TownVoiceTest {
     private static Tongue stubTongue(String id, String onset, String vowel, String coda) {
         Phonetic p = new Phonetic(Weighted.uniform(List.of(onset)), Weighted.uniform(List.of(vowel)), Weighted.uniform(List.of(coda)),
                 Weighted.uniform(List.of()), Weighted.uniform(List.of(1, 2)), 1, 0.5, 0.5);
-        return new Tongue(id, id, "", p, Spelling.PLAIN, List.of(), Set.of(), Set.of(), Set.of(), List.of(), "");
+        return new Tongue(id, id, "", p, Spelling.PLAIN, List.of(), Set.of(), Set.of(), Set.of(), List.of(), "", "");
     }
 
     @Test

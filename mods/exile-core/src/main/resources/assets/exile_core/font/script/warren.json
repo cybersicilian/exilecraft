@@ -1,0 +1,26 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 3
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/warren.png",
+   "ascent": 9,
+   "height": 10,
+   "chars": [
+    "aAeEiIuUkKpPtT",
+    "xXnNrRyY0",
+    "1234567.,:;!?-'\"",
+    "()\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

@@ -151,8 +151,35 @@ class TongueTest {
                         t.id() + ": " + t.word(w) + " spells " + Character.toString(c) + ", which " + t.script() + " lacks"));
             }
         }
-        assertEquals(2, scripted, "the Cant and Vigil are written in their scripts; Urun keeps its runes");
-        assertTrue(TONGUES.get("urun").script().isEmpty());
+        assertEquals(6, scripted, "the Cant, Vigil, Deepsong, Cinderspeech, Between-speech and Gloaming have letters of their own");
+        assertTrue(TONGUES.get("urun").script().isEmpty(), "Urun keeps its runes");
+    }
+
+    /** Some peoples count in their own figures, some of those in our letters (Ian, 2026-12-17); the rest use ours. */
+    @Test
+    void someTonguesHaveTheirOwnFigures() throws IOException {
+        int plain = 0;
+        for (Tongue t : TONGUES.values()) {
+            if (t.numerals().isEmpty()) {
+                plain++;
+                continue;
+            }
+            if (!t.script().isEmpty()) assertEquals(t.script(), t.numerals());
+            Script s = Script.generated(Files.readString(DIR.resolve("../../scripts/" + t.numerals() + ".json")));
+            assertTrue(s.figure(24).length() >= 2, t.id());
+        }
+        assertTrue(plain > 0, "not every language needs its own");
+        Script eights = Script.generated(Files.readString(DIR.resolve("../../scripts/warren.json")));
+        assertEquals("30", eights.figure(24), "a kobold counts in eights");
+        assertTrue(Tongue.FIGURES < Tongue.COMMON, "figures come before the common words");
+    }
+
+    @Test
+    void titlesAndContractionsAreWords() {
+        Tongue t = TONGUES.get("umvuthi");
+        assertEquals(1, t.title("Skeleton Archer", 0).size(), "no word of a thing's name is a person's");
+        assertEquals(Tongue.Sense.FOREIGN, t.title("Skeleton Archer", 0).getFirst().sense());
+        assertEquals(List.of(new Tongue.Span(t.word("so") + " " + t.word("i'll"), Tongue.Sense.FOREIGN)), t.hear("so I'll", 0, 0));
     }
 
     @Test

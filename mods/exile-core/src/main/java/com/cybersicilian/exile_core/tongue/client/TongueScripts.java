@@ -22,7 +22,16 @@ public final class TongueScripts {
 
     /** The script this tongue is written in, or empty for our letters (or a script that failed to load). */
     public static Optional<Script> of(Tongue t) {
-        return t.script().isEmpty() ? Optional.empty() : LOADED.computeIfAbsent(t.script(), TongueScripts::load);
+        return named(t.script());
+    }
+
+    /** The script this tongue's people write their figures in, or empty for ours. */
+    public static Optional<Script> numerals(Tongue t) {
+        return named(t.numerals());
+    }
+
+    private static Optional<Script> named(String script) {
+        return script.isEmpty() ? Optional.empty() : LOADED.computeIfAbsent(script, TongueScripts::load);
     }
 
     private static Optional<Script> load(String name) {

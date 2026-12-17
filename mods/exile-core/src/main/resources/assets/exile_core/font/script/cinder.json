@@ -1,0 +1,26 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 3
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/cinder.png",
+   "ascent": 12,
+   "height": 13,
+   "chars": [
+    "aAiIoOuUgGmM",
+    "bBhHnNrRzZ",
+    "0123456789.,:;!?",
+    "-'\"()\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

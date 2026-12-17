@@ -1,0 +1,25 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 3
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/between.png",
+   "ascent": 7,
+   "height": 8,
+   "chars": [
+    "vVxXlLqQsS",
+    "wWyY0123456789↊",
+    "↋.,:;!?-'\"()\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

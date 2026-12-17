@@ -23,10 +23,12 @@ import java.util.regex.Pattern;
  * @param mutters  lang keys of what its speakers say among themselves
  * @param script   the generated script its books are written in ({@code data/exile_core/scripts/<script>.json},
  *                 tools/conlang/font), or "" for our letters
+ * @param numerals the script its people's figures are written in ("" for ours): the tongue's own unless the file names
+ *                 another, for a people who write our letters and count in their own way
  */
 public record Tongue(String id, String name, String people, Phonetic sounds, Spelling spelling, List<String> kin,
                      Set<String> species, Set<String> cultures, Set<String> speakers, List<String> mutters,
-                     String script) {
+                     String script, String numerals) {
     /** How a stretch of a heard line came through. */
     public enum Sense {
         /** Understood, or the same in every tongue. */
@@ -50,7 +52,11 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
      * same words as the same line heard said.
      */
     private static final Pattern GLOSSED = Pattern.compile("([\\p{L}_~]+)\\|([\\p{L}\\p{N}_'’-]+)");
+    /** The forms of "I" that are no name however they stand in a line. */
+    private static final Set<String> I = Set.of("i", "i'll", "i'm", "i've", "i'd");
     private static final int TRIES = 8;
+    /** How much of a tongue teaches its figures: they come before most of its common words. */
+    public static final double FIGURES = 0.1;
     /** The commonest words hold the lowest ranks, below this; any other word's rank lies between it and 1. */
     static final double COMMON = 0.2;
     private static final Set<String> COMMON_WORDS = Set.of("i", "me", "my", "we", "us", "our", "you", "your", "he", "she",
@@ -69,6 +75,7 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
         speakers = Set.copyOf(speakers);
         mutters = List.copyOf(mutters);
         script = script == null ? "" : script;
+        numerals = numerals == null || numerals.isEmpty() ? script : numerals;
     }
 
     /** Reads {@code exile/tongues/<id>.json}; a tongue may take its sounds from a naming culture. */
@@ -81,7 +88,7 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
         return new Tongue(id, o.get("name") instanceof String s ? s : id, o.get("people") instanceof String s ? s : "", sounds,
                 peoples.spelling(), words(o, "kin", id), Set.copyOf(words(o, "species", id)), Set.copyOf(words(o, "cultures", id)),
                 Set.copyOf(words(o, "speakers", id)), words(o, "mutters", id),
-                o.get("script") instanceof String s ? s : "");
+                o.get("script") instanceof String s ? s : "", o.get("numerals") instanceof String s ? s : "");
     }
 
     private static List<String> words(Map<String, Object> o, String key, String id) {
@@ -114,20 +121,29 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
      * figures come through whole.
      */
     public List<Span> hear(String line, double known, double guess) {
-        if (line.indexOf('|') >= 0) return read(line, known, guess);
+        return line.indexOf('|') >= 0 ? read(line, known, guess) : hear(line, known, guess, false);
+    }
+
+    /** {@link #hear} for a title or the name of a thing ("Skeleton Archer"): every word is a word, none a person's name. */
+    public List<Span> title(String line, double known) {
+        return hear(line, known, 0, true);
+    }
+
+    private List<Span> hear(String line, double known, double guess, boolean title) {
         List<Span> out = new ArrayList<>();
         Matcher m = WORD.matcher(line);
         int at = 0;
         while (m.find()) {
             if (m.start() > at) add(out, line.substring(at, m.start()), Sense.PLAIN);
             String w = m.group();
-            boolean name = Character.isUpperCase(w.charAt(0)) && !first(line, m.start()) && !root(w).equals("i");
+            boolean capital = Character.isUpperCase(w.charAt(0)), opens = title || first(line, m.start());
+            boolean name = capital && !opens && !I.contains(root(w));
             double rank = rank(w);
             if (name || rank < known) add(out, w, Sense.PLAIN);
             else if (rank < known + guess) add(out, w, Sense.GUESS);
             else {
                 String foreign = word(w);
-                add(out, Character.isUpperCase(w.charAt(0)) && first(line, m.start()) ? Spelling.capitalise(foreign) : foreign, Sense.FOREIGN);
+                add(out, capital && opens ? Spelling.capitalise(foreign) : foreign, Sense.FOREIGN);
             }
             at = m.end();
         }

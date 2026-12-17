@@ -98,6 +98,7 @@ Put these in a vocabulary list's header (they land in the spec's grammar as `scr
 # script.phonetic: alphabet | abugida | syllabary | block   (a logographic kind's letters for sounds)
 # script.logograms: all | content | pictured | N            (which words are logograms; default all, or pictured
 #                                                             for logosyllabic: content words near a picture)
+# script.figures: tally | dots | staff | claws | arms | reed   (how numbers are drawn, numerals.py; default tally)
 # script.determinatives: yes | no                            (default yes for logosyllabic)
 ```
 
@@ -142,6 +143,8 @@ When a cell is too small for that, the next size up is tried. Rounded scripts st
 | `forms.py` | syllabary figures and turns; syllable blocks |
 | `pictograms.py` | the pictogram catalogue: drawings, anchors, radical places; a gloss's meanings |
 | `logograms.py` | logographic and logosyllabic kinds: logograms, compounds, determinatives, cartouches, their spelling; acrophony |
+| `numerals.py` | the other ways to draw figures: dots and bars, a staff's arms, claw scratches, a ring's arms, a reed's leaves |
+| `tongue_scripts.py` | the scripts and numerals of the game's tongues that have sounds and no word list |
 | `structures.py` | building a script of each kind, and spelling text in it |
 | `write.py` | the Minecraft font, the TTF, `script.json`, the specimen and the gallery |
 | `check.py` | the invariants |

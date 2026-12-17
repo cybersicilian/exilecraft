@@ -1,0 +1,227 @@
+{
+ "name": "Between",
+ "kind": "abjad",
+ "kind_why": "set by # script.kind",
+ "style": "square",
+ "style_why": "set by # script.style",
+ "cell": 8,
+ "weight": 1,
+ "base": 12,
+ "direction": "ltr",
+ "font": "exile_core:script/between",
+ "digraphs": [
+  "ei",
+  "ia",
+  "sh",
+  "th",
+  "vw",
+  "zh"
+ ],
+ "inherent_vowel": "i",
+ "vowels": [
+  "a",
+  "e",
+  "i",
+  "o",
+  "u"
+ ],
+ "signs": true,
+ "figures": [
+  "U+0030",
+  "U+0031",
+  "U+0032",
+  "U+0033",
+  "U+0034",
+  "U+0035",
+  "U+0036",
+  "U+0037",
+  "U+0038",
+  "U+0039",
+  "U+218A",
+  "U+218B"
+ ],
+ "minecraft": [
+  {
+   "font": "exile_core:script/between",
+   "height": 8,
+   "ascent": 7,
+   "use": "inscriptions: signs, banners, stones (1:1 pixels)"
+  }
+ ],
+ "affixes": {},
+ "bands": {
+  "back": 0,
+  "tip": 2,
+  "lab": 4
+ },
+ "marks": {
+  "stop": "bar",
+  "nasal": "fall",
+  "fric": "hook",
+  "sib": "tick",
+  "liquid": "pocket"
+ },
+ "vowel_form": "box",
+ "glyph": {
+  "cell": [
+   5,
+   8
+  ],
+  "top": 0,
+  "baseline": 6,
+  "ascent": 7,
+  "space": 3,
+  "advance": "rightmost ink column + 2",
+  "bitmap": "rows from the cell's top, '#' ink, '.' none"
+ },
+ "units": [
+  {
+   "key": "v",
+   "char": "U+0076"
+  },
+  {
+   "key": "x",
+   "char": "U+0078"
+  },
+  {
+   "key": "zh",
+   "char": "U+E000"
+  },
+  {
+   "key": "ei",
+   "char": "U+E001"
+  },
+  {
+   "key": "ia",
+   "char": "U+E002"
+  },
+  {
+   "key": "l",
+   "char": "U+006C"
+  },
+  {
+   "key": "sh",
+   "char": "U+E003"
+  },
+  {
+   "key": "q",
+   "char": "U+0071"
+  },
+  {
+   "key": "s",
+   "char": "U+0073"
+  },
+  {
+   "key": "th",
+   "char": "U+E004"
+  },
+  {
+   "key": "vw",
+   "char": "U+E005"
+  },
+  {
+   "key": "w",
+   "char": "U+0077"
+  },
+  {
+   "key": "y",
+   "char": "U+0079"
+  },
+  {
+   "key": "·",
+   "char": "U+E400"
+  },
+  {
+   "key": "0",
+   "char": "U+0030"
+  },
+  {
+   "key": "1",
+   "char": "U+0031"
+  },
+  {
+   "key": "2",
+   "char": "U+0032"
+  },
+  {
+   "key": "3",
+   "char": "U+0033"
+  },
+  {
+   "key": "4",
+   "char": "U+0034"
+  },
+  {
+   "key": "5",
+   "char": "U+0035"
+  },
+  {
+   "key": "6",
+   "char": "U+0036"
+  },
+  {
+   "key": "7",
+   "char": "U+0037"
+  },
+  {
+   "key": "8",
+   "char": "U+0038"
+  },
+  {
+   "key": "9",
+   "char": "U+0039"
+  },
+  {
+   "key": "↊",
+   "char": "U+218A"
+  },
+  {
+   "key": "↋",
+   "char": "U+218B"
+  },
+  {
+   "key": ".",
+   "char": "U+002E"
+  },
+  {
+   "key": ",",
+   "char": "U+002C"
+  },
+  {
+   "key": ":",
+   "char": "U+003A"
+  },
+  {
+   "key": ";",
+   "char": "U+003B"
+  },
+  {
+   "key": "!",
+   "char": "U+0021"
+  },
+  {
+   "key": "?",
+   "char": "U+003F"
+  },
+  {
+   "key": "-",
+   "char": "U+002D"
+  },
+  {
+   "key": "'",
+   "char": "U+0027"
+  },
+  {
+   "key": "\"",
+   "char": "U+0022"
+  },
+  {
+   "key": "(",
+   "char": "U+0028"
+  },
+  {
+   "key": ")",
+   "char": "U+0029"
+  }
+ ]
+}

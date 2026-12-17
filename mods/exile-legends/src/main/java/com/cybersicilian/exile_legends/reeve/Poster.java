@@ -23,9 +23,16 @@ import net.minecraft.world.item.ItemStack;
  * @param stars    how hard it is, one to five (0: unrated)
  * @param taken    the reader has taken it on
  * @param ready    the reader can hand it in now
+ * @param tally    {@code count} as its writer writes it, in their own figures when they have them
  */
 public record Poster(String id, Kind kind, Component title, Component body, Component by, Component hint, ItemStack icon,
-                     ItemStack face, String creature, int count, long pay, int stars, boolean taken, boolean ready) {
+                     ItemStack face, String creature, int count, long pay, int stars, boolean taken, boolean ready, Component tally) {
+    /** A sheet that counts in our figures. */
+    public Poster(String id, Kind kind, Component title, Component body, Component by, Component hint, ItemStack icon,
+                  ItemStack face, String creature, int count, long pay, int stars, boolean taken, boolean ready) {
+        this(id, kind, title, body, by, hint, icon, face, creature, count, pay, stars, taken, ready, Component.literal(String.valueOf(count)));
+    }
+
     /** The sorts of sheet, in the order a board deals them out. {@code tall} ones take a whole place, slips half of one. */
     public enum Kind {
         /** A town just struck asks for help. */
@@ -66,7 +73,7 @@ public record Poster(String id, Kind kind, Component title, Component body, Comp
 
     /** What it shows, so a board is sent again only when something on it changed. */
     String fingerprint() {
-        return id + '|' + kind + '|' + title.getString() + '|' + body.getString() + '|' + hint.getString() + '|' + count + '|' + pay
+        return id + '|' + kind + '|' + title.getString() + '|' + body.getString() + '|' + hint.getString() + '|' + count + '|' + tally.getString() + '|' + pay
                 + '|' + taken + '|' + ready;
     }
 
@@ -83,10 +90,12 @@ public record Poster(String id, Kind kind, Component title, Component body, Comp
                 buf.writeVarInt(p.stars);
                 buf.writeBoolean(p.taken);
                 buf.writeBoolean(p.ready);
+                ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, p.tally);
             },
             buf -> new Poster(buf.readUtf(), buf.readEnum(Kind.class),
                     ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf),
                     ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf),
                     ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readUtf(),
-                    buf.readVarInt(), buf.readVarLong(), buf.readVarInt(), buf.readBoolean(), buf.readBoolean()));
+                    buf.readVarInt(), buf.readVarLong(), buf.readVarInt(), buf.readBoolean(), buf.readBoolean(),
+                    ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf)));
 }

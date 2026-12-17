@@ -1,5 +1,6 @@
 {
   "name": "Cinderspeech",
+  "script": "cinder",
   "people": "exile_legends:cinder_host",
   "species": [
     "piglin",

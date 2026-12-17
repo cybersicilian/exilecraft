@@ -1,5 +1,6 @@
 {
   "name": "Deepsong",
+  "script": "deepsong",
   "people": "exile_legends:deep_ones",
   "species": [
     "deep_one"
