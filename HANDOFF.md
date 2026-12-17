@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-17 12:33 MST, by local-agent-mode-eng-journal: Wayworks towers, keeps, camps and dungeons are lived in: a hand-written network marks who holds each and where they stand, and SiteDwellers picks the creature by ring. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-17 15:19 MST, by local-agent-mode-eng-journal: Towns of fifty (#3584): Wayworks towns can start with up to 50 people, one per bed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -75,13 +75,13 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Performance pass 12/17** ([#3573](https://github.com/cybersicilian/exilecraft/issues/3573)): eight server and landmark costs cut from a JFR of a live game; table in docs/performance.md § Results. Type-checked with javac and `SiteSearchTest` passes; no Gradle build, boot or after-run.
 
-**Towns, guns, places 12/17** ([#3576](https://github.com/cybersicilian/exilecraft/issues/3576)): every trader gets a shop that grows with their trade (`world/ShopFronts`); walled structures are named places (`WalledPlaces`); crewed guns fire ([#1913](https://github.com/cybersicilian/exilecraft/issues/1913)); a refused history says so in chat. Not built or seen in play.
+**Towns 12/17**: Wayworks towns start with up to 50 people, one per bed ([#3584](https://github.com/cybersicilian/exilecraft/issues/3584)); fifty folk cost about 3.3 ms of CPU a tick, quiet or busy (docs/performance.md § Towns of fifty; `CrowdGameTest`). All 164 exile-command GameTests passed at 15:17; no pack build, no generated town that big seen. Before that ([#3576](https://github.com/cybersicilian/exilecraft/issues/3576)): every trader gets a shop that grows with their trade (`world/ShopFronts`), walled structures are named places (`WalledPlaces`), crewed guns fire ([#1913](https://github.com/cybersicilian/exilecraft/issues/1913)); not seen in play.
 
-**Boss hands and feet 12/16** ([#3569](https://github.com/cybersicilian/exilecraft/issues/3569)): Kaplan has jointed hands, feet and all 37 clips ([#2202](https://github.com/cybersicilian/exilecraft/issues/2202)); the Dread Queen and Archon wear jointed hands (`tools/textures/glove.py`), the Arc Tyrant's and Iron Harrier's claws have knuckles, and the Slag Regent, Foundry Keeper, Archon and Mossback Engine bend their toes (`geo_toes.py`). How: docs/bosses/README.md § Hands and feet. Preview renders only; not compiled, not seen in a client. **Skins and clipping 12/16:** every boss and minion is painted as one body (`skin_form.py`), Vohr is rebuilt, and Kaplan's axe and arms are carried clear of his body (`geo_clear.py`; `kaplan_rig.py CLIP ...` redoes named clips). What overlaps are left sit at his hips, wrists and grip.
+**Boss hands, feet and skins 12/16** ([#3569](https://github.com/cybersicilian/exilecraft/issues/3569)): jointed hands and feet, all 37 Kaplan clips and one-body skins; preview renders only, not compiled. Detail in [more](docs/handoff/current-state-2026-12-15-more.md) and docs/bosses/README.md.
 
 **Mob habitats 12/17** ([#3574](https://github.com/cybersicilian/exilecraft/issues/3574)): the Frontier mobs' habitat tags and bestiary pages now name the Terralith, Blooming Nature, Quark and own biomes the rings really lay, caves too (Knocker, Pitfiller and Flitterfang keep underground and had no cave biome). `tools/progression/check_mob_habitats.py` (in `regen.sh`) fails a mob with nowhere to spawn and lists bare land. Not built or seen in a world.
 
-**Period glass 12/17** ([#3577](https://github.com/cybersicilian/exilecraft/issues/3577)): no plain glass in generated structures. Crude and crystal glass are new (`block/PeriodGlass`); the `glazing` motif (`world/motif/Glazing`, `Glaze`) gives each window crude, leaded, stained or crystal glass by its walls. Type-checked, `GlazeTest` passes; not seen in a client. Then glass by grade: windows count in a room's looks (`furniture/windows.json`, category `window`), 16 gem powders stain glass (`lapidary/GemPowder`, `gem_powder_gen.py`), crude makes bottles, crystal makes mirrors and the beacon (`c:glass_blocks/crystal`). Room rules tested; recipes not loaded in a game.
+**Period glass 12/17** ([#3577](https://github.com/cybersicilian/exilecraft/issues/3577)): no plain glass in generated structures; glass grades count in room looks and recipes. Rule tests pass; not seen in a client. Detail in [more](docs/handoff/current-state-2026-12-15-more.md).
 
 **Wayworks 12/17**: towns are planned by a hand-written network (varied houses with sub-rooms, whole on slopes; cybersicilian/wayworks#61), sites have dwellers by ring and camps loot by biome ([#3562](https://github.com/cybersicilian/exilecraft/issues/3562)), cave mouths and arches follow the real ground, and structure sets keep apart. With the 12/16 audit fixes, uncompiled and unplayed. Detail: [docs/handoff/wayworks-2026-12.md](docs/handoff/wayworks-2026-12.md).
 
@@ -95,10 +95,9 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Mob rosters 12/15:** waves 1 to 4 and every own mob model are in and compile; not seen in a client. Plan docs/plans/mob-rosters.md; detail in [more](docs/handoff/current-state-2026-12-15-more.md). Left: [#3519](https://github.com/cybersicilian/exilecraft/issues/3519), [#3520](https://github.com/cybersicilian/exilecraft/issues/3520), [#3521](https://github.com/cybersicilian/exilecraft/issues/3521), [#3522](https://github.com/cybersicilian/exilecraft/issues/3522), [#3523](https://github.com/cybersicilian/exilecraft/issues/3523), [#2660](https://github.com/cybersicilian/exilecraft/issues/2660).
 
-**Ian's overrule calls 12/15 ([#3485](https://github.com/cybersicilian/exilecraft/issues/3485)):** done; detail in [history](docs/handoff/history-2026-12.md). Open: Spatial IO into Cyberspace needs a build and boot ([#2375](https://github.com/cybersicilian/exilecraft/issues/2375)); only the trip-hammer forge is sculpted in Blender, the other formed machines keep cuboid models ([#2550](https://github.com/cybersicilian/exilecraft/issues/2550)).
-
 ## Triage
 
+- Agents (one client): [#3584](https://github.com/cybersicilian/exilecraft/issues/3584) (M) · see and profile a generated town of more than 24; done when the issue's list is ticked.
 - Agents (one client): [#3580](https://github.com/cybersicilian/exilecraft/issues/3580) (S) · look at the new notice board, its posters and asks; done when the issue's checklist holds.
 - Agents (Ian's build, one client): [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) (S) · boot the performance pass; done when its mixins apply and a JFR shows the costs down.
 - Agents (Ian's build, one client): [#3569](https://github.com/cybersicilian/exilecraft/issues/3569) (S) · compile `:exile-frontier` and look at eight bosses' new hands and feet in trials; done when each has been seen in a fight.
@@ -152,6 +151,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 ## Open work
 
 - Townsfolk relations: [#3581](https://github.com/cybersicilian/exilecraft/issues/3581) playtest and tune; [#3582](https://github.com/cybersicilian/exilecraft/issues/3582) townsfolk act on their ties; [#3583](https://github.com/cybersicilian/exilecraft/issues/3583) errands from a person's own story.
+- [#2375](https://github.com/cybersicilian/exilecraft/issues/2375) · Spatial IO into Cyberspace: build and boot. [#2550](https://github.com/cybersicilian/exilecraft/issues/2550) · Sculpts for the other formed machines.
+- [#3584](https://github.com/cybersicilian/exilecraft/issues/3584) · Towns of fifty: what is left after the tick cost was cut.
+- [#3585](https://github.com/cybersicilian/exilecraft/issues/3585) · Pasture animals stray and no herder brings them back.
 - [#3389](https://github.com/cybersicilian/exilecraft/issues/3389) · implants: build and run `ImplantGameTest`; [#3533](https://github.com/cybersicilian/exilecraft/issues/3533) · the power leech on a real FE machine in the pack.
 - [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) · Performance pass of 2026-12-17: boot it, check the new Exile Compat mixins apply, and compare a JFR at the same place and distance. Includes the Wayworks sky culling (exile-wilderness `SkyCull`, docs/performance.md § Chunk generation).
 - Early-game Phase 3, Ian's Q1-Q7 cards of 2026-12-16 (landed: boss health, elite tier by place, floor refusal, Monument, Mossback armour, chest money, inlay, price by ring, yardstick gates). Left: [#3565](https://github.com/cybersicilian/exilecraft/issues/3565) the bow, spell and construct levers for the Q3 gates; [#3566](https://github.com/cybersicilian/exilecraft/issues/3566) the hive floor's Act 7 tier; [#3567](https://github.com/cybersicilian/exilecraft/issues/3567) where the Gearwork Heart goes; [#3568](https://github.com/cybersicilian/exilecraft/issues/3568) guides sell the Mossback shrine.
@@ -212,7 +214,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - `tools/game-slot/game-slot.sh status` is not a status command: any argument is a label, so it queues for the slot and launches nothing. See holders with `pgrep -f "unix_args.txt nogui"`. A server hung in `stop` (#3553) survives SIGTERM (only `run.sh` dies) and holds the slot until killed.
 
-- **Stale content index (2026-12-15):** `pack-run/content-index` is from 12-07, and `build.py --write` against it drops thousands of hidden and food entries. Boot the pack and run `regen.sh` first.
 - **Running exile-rules tests without Gradle (2026-12-13):** `javac -d OUT -cp JUNIT $(find libs/exile-rules/src/main/java libs/exile-rules/src/test/java -name '*.java')` takes about 7 s; copy `src/test/resources` into OUT, then run the JUnit 5.11.3 launcher jars from `~/.gradle/caches/modules-2` from `libs/exile-rules` (tests find pack data at `../../mods/...`). On d4f4023 the whole suite had 2346 tests and 29 failures after #3288's fixes, all tracked: #3474, #3475, #3476, #3479.
 
 - **The content index in `pack-run` is stale (7 Dec; [#3070](https://github.com/cybersicilian/exilecraft/issues/3070)).** It lacks Vampirism, Burnt, Electrodynamics, Pam's HC2 crops and others, and has no `missing.txt`. So `tools/progression/build.py --write` drops thousands of their progression entries and hidden ids. Until `tools/progression/index_pack.sh` reruns, `--check` lists 27 stale index-dependent outputs on main. Don't land a `--write`: keep its index-free outputs (cuts.md, map/) and patch your own rows into the rest.
@@ -235,9 +236,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
 - A mod that compiles `libs/exile-rules` in and loads exile_core at runtime clashes on its package; use `compileOnly` plus `localRuntime` exile_core, as Frontier does ([gotchas](docs/handoff/gotchas.md)).
 - A worktree or branch that seems to have vanished may be in `refs/backup/worktrees/<name>` or `refs/backup/branches/<name>` (30 Nov cleanup): `git worktree add <dir> refs/backup/worktrees/<name>` restores the snapshot, uncommitted files included.
-- The shared `pack-run/content-index` is from 29 Nov and lacks several mods: re-index into a scratch folder before trusting `build.py --index`.
 - Never `./gradlew --stop`: it kills every session's builds. Jars rewritten under a running game: fixed, d7790d0d ([gotchas](docs/handoff/gotchas.md)).
-- `tools/game-slot/game-slot.sh` has no status mode: any call (even `status`) takes the 90 s launch lock, holding up everyone's launch. Look with `pgrep -f 'fml\.modFolders|unix_args'` instead.
 - A roofed GameTest (the default, `skyAccess = false`) has a barrier ceiling, so a heightmap read over it hits the roof: a walker set down "on the surface" walks the roof. Give tests that set things down or read the top block `skyAccess = true` ([#1985](https://github.com/cybersicilian/exilecraft/issues/1985); likely part of [#1995](https://github.com/cybersicilian/exilecraft/issues/1995)).
 
 ## Decisions
@@ -260,9 +259,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-17 15:05 MST** · local-agent-mode-eng-journal · `h-febeb6` — Townsfolk relations make stories: ties remember why they began, and feuds, debts, blame and vows (exile-legends `tale/`) open from quarrels, fights, lost loves, bad debts and deaths. **Next:** Build, boot and playtest (#3581); townsfolk act on their ties (#3582, agree with whoever holds exile-commons); errands from a person's own story (#3583). **Issues:** opened #3581, #3582, #3583.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-17 12:33 MST** · local-agent-mode-eng-journal · `h-c1fad3` — Wayworks towers, keeps, camps and dungeons are lived in: a hand-written network marks who holds each and where they stand, and SiteDwellers picks the creature by ring. **Next:** After a build and boot: check that no structure block is left standing in a tower, keep, camp or dungeon, that dwellers spawn, and that eight to a keep is fair (#3562).
+- **2026-12-17 15:19 MST** · local-agent-mode-eng-journal · `h-405064` — Towns of fifty (#3584): Wayworks towns can start with up to 50 people, one per bed. **Next:** See a generated town founded with more than 24 people and profile it in the full pack; run exile-core's rooms and storage GameTests for the RoomScan, FurnitureTable and takeNear changes; herders brin… **Issues:** opened #3584, #3585.
+- **2026-12-17 15:05 MST** · local-agent-mode-eng-journal · `h-febeb6` — Townsfolk relations make stories: ties remember why they began, and feuds, debts, blame and vows (exile-legends `tale/`) open from quarrels, fights, lost loves, bad debts and deaths. **Next:** Build, boot and playtest (#3581); townsfolk act on their ties (#3582, agree with whoever holds exile-commons); errands from a person's own story (#3583). **Issues:** opened #3581, #3582, #3583.
+- **2026-12-17 13:35 MST** · local-agent-mode-eng-journal · `h-102cfc` — Wayworks raises town houses round a floor plan (drawn by its network, or written as a text grid), and some towers, keeps, camps and town houses stand abandoned. **Next:** After a build and boot: look at an abandoned house in a town and an abandoned tower, and check that townsfolk leave empty houses alone (cybersicilian/wayworks#61, #3562).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
