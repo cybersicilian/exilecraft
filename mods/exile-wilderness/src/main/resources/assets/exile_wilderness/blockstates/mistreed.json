@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "beaded=false": {
+      "model": "exile_wilderness:block/mistreed"
+    },
+    "beaded=true": {
+      "model": "exile_wilderness:block/mistreed_beaded"
+    }
+  }
+}

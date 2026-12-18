@@ -35,6 +35,8 @@ import org.jetbrains.annotations.Nullable;
  *   updraft off an island's rim ({@link SkyBlocks#UPDRAFT}) carries it up.</li>
  *   <li><b>Sky moth</b>: a pale moth round minor islands and the Welkin's islands at night, drawn to light: it climbs the block light towards
  *   the brightest lamp near it and circles there, so lanterns on a sky platform by an island bring them over.</li>
+ *   <li><b>Petal skimmer</b>: the Bloom Isle's, out by day among the flowers.</li>
+ *   <li><b>Mere skater</b>: the Sky Fen's, out by day on the skin of the meres ({@link Kind#skates}).</li>
  * </ul>
  * Both stay round land: a wander target with no ground within {@link #LAND_REACH} blocks above or below is refused, so
  * they never drift off over the void. Models and skins are placeholders until the remodel drafts (#2701 follow-up).
@@ -44,7 +46,11 @@ public class SkyCritter extends AmbientCreature {
         /** Drifts by day, slowly; a wide wander. */
         SKYJELLY(0.12, 7, 2),
         /** Flutters by night, quickly; a short wander round its lamp. */
-        SKY_MOTH(0.5, 5, 3);
+        SKY_MOTH(0.5, 5, 3),
+        /** The Bloom Isle's: flits from flower to flower by day, a loose petal until it moves. */
+        PETAL_SKIMMER(0.3, 5, 2),
+        /** The Sky Fen's: skates the meres by day, never leaving the water's skin. */
+        MERE_SKATER(0.25, 5, 0);
 
         final double speed;
         final int wander, rise;
@@ -59,9 +65,14 @@ public class SkyCritter extends AmbientCreature {
             return name().toLowerCase(Locale.ROOT);
         }
 
-        /** Whether the kind is out at this local time of day: skyjellies by day, moths by night. */
+        /** Whether the kind is out at this local time of day: moths by night, the rest by day. */
         public boolean outAt(double timeOfDay) {
-            return this == SKYJELLY ? WildVoices.day(timeOfDay) : WildVoices.night(timeOfDay);
+            return this == SKY_MOTH ? WildVoices.night(timeOfDay) : WildVoices.day(timeOfDay);
+        }
+
+        /** Whether the kind keeps to the skin of open water (the mere skater). */
+        public boolean skates() {
+            return this == MERE_SKATER;
         }
     }
 
@@ -100,12 +111,17 @@ public class SkyCritter extends AmbientCreature {
     public static boolean checkSpawnRules(Kind kind, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
         if (reason == MobSpawnType.SPAWNER || reason == MobSpawnType.SPAWN_EGG || reason == MobSpawnType.COMMAND) return true;
         ServerLevel server = level.getLevel();
-        return spawns(kind, SkyGround.skyward(server, pos), WildChorus.timeOfDay(server, pos), openAir(level, pos), nearLand(level, pos));
+        return spawns(kind, SkyGround.skyward(server, pos), WildChorus.timeOfDay(server, pos), spot(kind, level, pos), nearLand(level, pos));
     }
 
     /** The rule itself, apart from the world: a GameTest checks it hour by hour. */
     static boolean spawns(Kind kind, boolean skyward, double timeOfDay, boolean openAir, boolean nearLand) {
         return skyward && openAir && nearLand && kind.outAt(timeOfDay);
+    }
+
+    /** A place the kind can be: open air, and for a skater open air resting on water. */
+    public static boolean spot(Kind kind, BlockGetter level, BlockPos pos) {
+        return openAir(level, pos) && (!kind.skates() || level.getFluidState(pos.below()).is(net.minecraft.tags.FluidTags.WATER));
     }
 
     static boolean openAir(BlockGetter level, BlockPos pos) {
@@ -158,7 +174,7 @@ public class SkyCritter extends AmbientCreature {
             if (lit != here) target = lit;
         }
         if (target == null || target.distToCenterSqr(position()) < 2 || random.nextInt(kind == Kind.SKYJELLY ? 120 : 40) == 0
-                || !level.getBlockState(target).isAir()) {
+                || !spot(kind, level, target)) {
             target = wander(level, here);
         }
         Vec3 v = getDeltaMovement();
@@ -182,7 +198,7 @@ public class SkyCritter extends AmbientCreature {
         int w = kind.wander, r = kind.rise;
         for (int i = 0; i < 6; i++) {
             BlockPos p = here.offset(random.nextInt(2 * w + 1) - w, random.nextInt(2 * r + 1) - r, random.nextInt(2 * w + 1) - w);
-            if (openAir(level, p) && nearLand(level, p)) return p;
+            if (spot(kind, level, p) && nearLand(level, p)) return p;
         }
         return here;
     }

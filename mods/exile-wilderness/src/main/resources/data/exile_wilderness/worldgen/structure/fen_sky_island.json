@@ -87,6 +87,18 @@
         "Properties": {
           "age": "7"
         }
+      },
+      {
+        "Name": "exile_wilderness:mistreed",
+        "Properties": {
+          "beaded": "false"
+        }
+      },
+      {
+        "Name": "exile_wilderness:mistreed",
+        "Properties": {
+          "beaded": "false"
+        }
       }
     ]
   },

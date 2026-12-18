@@ -18,6 +18,8 @@ public final class WildSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> HERON = sound("heron");
     public static final DeferredHolder<SoundEvent, SoundEvent> CRANE = sound("crane");
     public static final DeferredHolder<SoundEvent, SoundEvent> QUAIL = sound("quail");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRIFTLARK = sound("driftlark");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GALE_SWIFT = sound("gale_swift");
     public static final DeferredHolder<SoundEvent, SoundEvent> CRICKET = sound("cricket");
     public static final DeferredHolder<SoundEvent, SoundEvent> CICADA = sound("cicada");
     public static final DeferredHolder<SoundEvent, SoundEvent> GRASSHOPPER = sound("grasshopper");

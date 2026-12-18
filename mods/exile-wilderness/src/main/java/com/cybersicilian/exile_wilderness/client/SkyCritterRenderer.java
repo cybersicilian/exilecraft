@@ -25,7 +25,8 @@ import net.minecraft.util.Mth;
  * through the creature remodel pipeline (docs/creatures.md; briefs in tools/textures/creature_drafts/briefs.py):
  * once drafted, a row in Exile Core's {@code remodel/Remodel.ALL} draws them over this renderer.
  * The skyjelly is a pulsing bell with four trailing threads, drawn translucent and a little lit from within; the sky
- * moth a body and two broad wings that beat.
+ * moth a body and two broad wings that beat. The petal skimmer and the mere skater wear the moth's boxes with their own
+ * skins: the skimmer's wings are two petals, the skater's are its legs, held flat.
  */
 public final class SkyCritterRenderer extends MobRenderer<SkyCritter, SkyCritterRenderer.Model> {
     static final Map<SkyCritter.Kind, ModelLayerLocation> LAYERS = new EnumMap<>(SkyCritter.Kind.class);
@@ -119,8 +120,16 @@ public final class SkyCritterRenderer extends MobRenderer<SkyCritter, SkyCritter
                     threads[i].xRot = Mth.sin(age * 0.07F + i * 1.7F) * 0.15F;
                     threads[i].zRot = Mth.cos(age * 0.05F + i * 1.1F) * 0.12F;
                 }
+            } else if (critter.kind == SkyCritter.Kind.MERE_SKATER) {
+                // Its "wings" are its legs, held out flat on the water; they twitch as it rows.
+                float row = Mth.sin(age * 0.6F) * 0.08F;
+                leftWing.zRot = 0.12F + row;
+                rightWing.zRot = -0.12F - row;
+                leftWing.yRot = row * 2;
+                rightWing.yRot = row * 2;
             } else {
-                float beat = Mth.sin(age * 1.7F) * 0.9F;
+                boolean petal = critter.kind == SkyCritter.Kind.PETAL_SKIMMER;
+                float beat = Mth.sin(age * (petal ? 0.9F : 1.7F)) * (petal ? 0.7F : 0.9F);
                 leftWing.zRot = beat;
                 rightWing.zRot = -beat;
             }

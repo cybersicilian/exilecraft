@@ -76,6 +76,44 @@ a ChatGPT draft (`tools/textures/starheath_draft/`); the windspar's own art in `
 built by `build_families.py --family windspar`. Its crates and stores redraw from the planks (`gen_crates.py`,
 `gen_pack_chests.py`). Checked by `WelkinLifeGameTest`.
 
+## Each isle's own plant and creature (2026-12-17)
+
+Ian, 2026-12-17: "The Welkin Isles should get its on flora and fauna", then "Go for it and get things built in for the
+Welkin." Before this the isles' cover was overworld flowers, cane and lilies under the sky crops, and their small life
+was overworld birds. Each island biome now has one plant and one creature found nowhere else.
+
+| Isle | Plant | Verb | Creature | Verb |
+|---|---|---|---|---|
+| Bloom Isle | **Parasol bloom**: a rose cup that ripens by day in the Welkin into a white clock of seed-parasols. Picked ripe it gives a bloom to plant; left alone the seeds lift off and a few root within 4 blocks, never more than 5 to a stand | sow | **Petal skimmer** (*Petalopteryx florivaga*): flits among the flowers by day, a loose petal until it moves | catch |
+| Sky Isle | **Kitegrass**: tall straw seed-heads that all lean along the island's long axis. The updrafts rise off the two ends of that axis, so a meadow points a glider to its lift | read | **Driftlark** (*Alauda nubivaga*): a lark that sings on the wing over the meadow | — it sings at dawn; a cage holds it |
+| Sky Fen | **Mistreed**: a pale reed that beads water out of the cloud. A glass bottle on a beaded reed fills; it beads again in time. A slow well on a bare island or a platform | tap | **Mere skater** (*Gerris nubicola*): skates the skin of the meres by day and never leaves the water | catch |
+| Gale Isle | (starheath and the windspar, above) | | **Gale swift** (*Apus procellarum*): screaming parties round the calcite bands | — a cage holds it |
+
+How each is built:
+
+- **The plants** are `block/sky/IslePlantBlock` and its three (`ParasolBloomBlock`, `KitegrassBlock`,
+  `MistreedBlock`), registered in `SkyBlocks`. Each stands on soil anywhere, so it can be carried home, but ripens or
+  beads only in the Welkin. Each is its own item (no seed item) and drops itself.
+- **Where they grow.** They are in each island's `wild` palette (`worldgen/structure/{bloom,fen}_sky_island.json`,
+  `major_sky_island.json`, `sky_lake.json`), so the island places them in patches as it does the sky crops. A plant
+  with a facing is set to the island's long axis (`SkyIslandPiece`, `IslandShape.lean`). The Bloom Isle lost
+  `flower_default` and `flower_plains` and the Sky Fen lost `patch_sugar_cane_swamp`, so the new plants replace
+  overworld cover instead of joining it. Islands already generated keep what they have: a structure is not redrawn,
+  and no world update can add to one.
+- **The critters** are two more `SkyCritter.Kind`s on the moth's boxes (`SkyCritterRenderer`), with their own skins:
+  placeholder looks like the skyjelly's and the moth's, until remodel drafts (#2785). The skater's rule is
+  `SkyCritter.spot`: open air resting on water. Spawns: `bloom_isle_petal_skimmer`, `sky_fen_mere_skater`.
+- **The birds** are two more `WildBird.Kind`s (perching build), so they sing in the dawn chorus of their isle, flee
+  and are caged like the woods' birds. Homes: `tags/worldgen/biome/spawns/{driftlark,gale_swift}.json`. Calls are
+  synthesised (`tools/sounds/wild_voices.py`). They have no egg or nest yet: `tools/bestiary/gen_bird_eggs.py` already
+  stops on seven other birds with no shell (ashpicker, bonebreaker, gallows bird, gleaner, moa, pyre kite, strix);
+  the two shells are in its table for when that backlog is cleared.
+- **Words.** Systema names, accounts, anatomy notes and Herbarium pages are rows in `tools/bestiary/`; ledger rows in
+  `nature.csv` and `fauna.csv`; a look-hint for each plant (`exile/hints/processes.json`).
+- **Art.** Plants: `tools/textures/sky_crops.py` (kitegrass has a side and a front texture on its own two-plane
+  model, so the lean shows). Skins: `tools/textures/wild_creatures.py`.
+- **Checked by** `block/sky/IslePlantsGameTest`.
+
 ## Rim updrafts
 
 Air rises off every island's windward rim: the end of its long axis that faces its heading. A few open columns

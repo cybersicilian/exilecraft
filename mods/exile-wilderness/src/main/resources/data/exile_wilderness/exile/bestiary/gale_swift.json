@@ -1,0 +1,12 @@
+{
+  "entity": "exile_wilderness:gale_swift",
+  "kind": "critter",
+  "act": 4,
+  "level": 9,
+  "habitat": [
+    "exile_wilderness:gale_isle"
+  ],
+  "drops": "exile_wilderness:entities/gale_swift",
+  "lore": "exile_bestiary.account.exile_wilderness.gale_swift",
+  "behaviour": "exile_core.bestiary.exile_wilderness.gale_swift.behaviour"
+}

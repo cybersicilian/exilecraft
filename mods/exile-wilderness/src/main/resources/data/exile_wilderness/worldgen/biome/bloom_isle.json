@@ -33,8 +33,6 @@
     [],
     [
       "minecraft:flower_meadow",
-      "minecraft:flower_plains",
-      "minecraft:flower_default",
       "minecraft:patch_grass_plain",
       "exile_wilderness:bloom_drifts",
       "exile_wilderness:bloom_isle_crops"

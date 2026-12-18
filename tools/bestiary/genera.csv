@@ -847,6 +847,10 @@ Cantatrix,Animalia,Mammalia,Sirenia,Cantatricidae
 Chalcornis,Animalia,Aves,Accipitriformes,Chalcornithidae
 Nephelomedusa,Animalia,Scyphozoa,Semaeostomeae,Nephelomedusidae
 Aerobiston,Animalia,Insecta,Lepidoptera,Geometridae
+Petalopteryx,Animalia,Insecta,Lepidoptera,Petalopterygidae
+Gerris,Animalia,Insecta,Hemiptera,Gerridae
+Alauda,Animalia,Aves,Passeriformes,Alaudidae
+Apus,Animalia,Aves,Apodiformes,Apodidae
 Procellavis,Animalia,Aves,Accipitriformes,Procellavidae
 Psammonectes,Animalia,Chondrichthyes,Psammoformes,Psammonectidae
 Ankylosaurus,Animalia,Reptilia,Ornithischia,Ankylosauridae
@@ -950,6 +954,7 @@ Lycium,Plantae,Magnoliopsida,Solanales,Solanaceae
 Mirabilis,Plantae,Magnoliopsida,Caryophyllales,Nyctaginaceae
 Cirsium,Plantae,Magnoliopsida,Asterales,Asteraceae
 Erica,Plantae,Magnoliopsida,Ericales,Ericaceae
+Stipa,Plantae,Liliopsida,Poales,Poaceae
 Gossypium,Plantae,Magnoliopsida,Malvales,Malvaceae
 Wisteria,Plantae,Magnoliopsida,Fabales,Fabaceae
 Oxyhelium,Plantae,Magnoliopsida,Asterales,Asteraceae

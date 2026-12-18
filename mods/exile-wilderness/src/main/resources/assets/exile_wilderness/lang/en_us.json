@@ -1006,5 +1006,21 @@
   "block.exile_wilderness.kelp_line": "Kelp Line",
   "block.exile_wilderness.pen_float": "Pen Float",
   "block.exile_wilderness.tidewater": "Tidewater",
-  "item.exile_wilderness.rock_oyster": "Rock Oyster"
+  "item.exile_wilderness.rock_oyster": "Rock Oyster",
+  "entity.exile_wilderness.petal_skimmer": "Petal Skimmer",
+  "exile_core.bestiary.exile_wilderness.petal_skimmer.behaviour": "Flits from bloom to bloom on the flowering islands by day and settles among fallen petals, where it is hard to tell from one. Gone at dusk.",
+  "entity.exile_wilderness.mere_skater": "Mere Skater",
+  "exile_core.bestiary.exile_wilderness.mere_skater.behaviour": "Skates the pools of the high fens by day and never leaves the water's skin. Gone at dusk.",
+  "entity.exile_wilderness.driftlark": "Driftlark",
+  "exile_core.bestiary.exile_wilderness.driftlark.behaviour": "Sings on the wing over the meadows of the high islands, climbing as it goes, and keeps clear of anyone who does not creep up on it.",
+  "subtitles.exile_wilderness.entity.driftlark.call": "Driftlark calls",
+  "entity.exile_wilderness.gale_swift": "Gale Swift",
+  "exile_core.bestiary.exile_wilderness.gale_swift.behaviour": "Wheels in screaming parties round the bare high islands by day and keeps clear of anyone who does not creep up on it.",
+  "subtitles.exile_wilderness.entity.gale_swift.call": "Gale Swift calls",
+  "block.exile_wilderness.parasol_bloom": "Parasol Bloom",
+  "block.exile_wilderness.kitegrass": "Kitegrass",
+  "block.exile_wilderness.mistreed": "Mistreed",
+  "exile_wilderness.hint.process.parasol_bloom": "Ripens into a white seed clock by day above the cloud sea (the Welkin). Use it with an empty hand while ripe to pick a bloom you can plant; left alone its seeds drift off and a few take root nearby.",
+  "exile_wilderness.hint.process.kitegrass": "Leans along the length of the island it grew on. Updrafts rise off the two ends of that line.",
+  "exile_wilderness.hint.process.mistreed": "Beads with water above the cloud sea (the Welkin). Use a Glass Bottle on a beaded reed to fill it; the reed beads again in time."
 }

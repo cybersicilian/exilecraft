@@ -118,6 +118,18 @@
         "Properties": {
           "bloom": "bud"
         }
+      },
+      {
+        "Name": "exile_wilderness:kitegrass",
+        "Properties": {
+          "facing": "north"
+        }
+      },
+      {
+        "Name": "exile_wilderness:kitegrass",
+        "Properties": {
+          "facing": "north"
+        }
       }
     ]
   },

@@ -13,6 +13,14 @@ Each is told apart by its habit:
 - starheath (#3393): a low domed cushion of tiny dark leaves on the summits; shut by day, buds tight; open by night,
   pale star-flowers with gold eyes across its top.
 
+
+The isles' own plants (2026-12-17, Ian: "The Welkin Isles should get its own flora and fauna"):
+- parasol bloom (Bloom Isle): one stem, two low leaves and a rose cup; ripe, the cup is a white clock of seed-parasols
+  with two already loose above it.
+- kitegrass (Sky Isle): three straw stalks, each ending in a small kite-shaped seed-head with a gold tip. Two textures:
+  the side view leans hard to the left (the model turns it to the block's facing), the front view stands straight.
+- mistreed (Sky Fen): four thin pale reeds with dark nodes; beaded, sky-blue drops sit on the nodes.
+
     python3 tools/textures/sky_crops.py                 # write textures and models
     python3 tools/textures/sky_crops.py --sheet <png>   # also a review sheet at 8x
     python3 tools/textures/sky_crops.py --check         # exit 1 if any output is stale
@@ -198,6 +206,77 @@ def starheath(open_: bool) -> Canvas:
     return c
 
 
+# ---------------------------------------------------------------- the isles' own plants
+
+ROSE = "tint_rose"
+CUP = [".123.", "12343", "02332", ".011."]       # the shut flower: a rose cup, lit top-right
+CLOCK = [".565.", "56665", "65656", "56665", ".545."]  # the seed clock, wraith_white
+KITE = [".5.", "454", "343", ".3."]              # a seed-head: a little kite of linen
+
+
+def parasol_bloom(ripe: bool) -> Canvas:
+    c = Canvas("foliage", 0)
+    filled = np.zeros((N, N), bool)
+    stem(c, filled, 8, 7, 6, [1, 2, 3, 3])
+    blot(c, filled, 4, 11, ["34.", ".23"], "foliage")
+    blot(c, filled, 9, 12, [".43", "32."], "foliage")
+    if ripe:
+        blot(c, filled, 5, 2, CLOCK, "wraith_white")
+        c.mat[4, 7], c.idx[4, 7] = ROSE, 1                      # the heart the seeds hang from
+        for x, y in ((11, 1), (13, 3)):                          # two parasols already loose
+            blot(c, filled, x - 1, y - 1, ["565", ".4."], "wraith_white")
+    else:
+        blot(c, filled, 5, 3, CUP, ROSE)
+        c.mat[2, 7], c.idx[2, 7] = "gold", 5
+        filled[2, 7] = True
+    c.clear(~filled)
+    return c
+
+
+def kitegrass(side: bool) -> Canvas:
+    c = Canvas("linen", 0)
+    filled = np.zeros((N, N), bool)
+    stalks = [(6, 1, 3), (10, 4, 1), (13, 8, 5)] if side else [(4, 4, 4), (8, 8, 1), (12, 12, 5)]
+    for x0, x1, top in stalks:
+        stem(c, filled, x0, x1, top + 3, [1, 2, 2, 3])
+        blot(c, filled, x1 - 1, top, KITE, "linen")
+        c.mat[top, x1], c.idx[top, x1] = "gold", 5
+    for x in (3, 7, 11, 14):                                     # short green blades at the foot
+        blot(c, filled, x, 13, ["3", "2", "2"], "foliage")
+    c.clear(~filled)
+    return c
+
+
+def mistreed(beaded: bool) -> Canvas:
+    c = Canvas("quartz", 0)
+    filled = np.zeros((N, N), bool)
+    reeds = [(3, 3, 2), (7, 6, 0), (10, 11, 1), (13, 13, 4)]
+    for x0, x1, top in reeds:
+        stem(c, filled, x0, x1, top, [1, 2, 3, 4, 4])
+    for i, (x0, x1, top) in enumerate(reeds):
+        for y in range(top + 3 + i % 2, N - 1, 4):               # nodes down each reed
+            x = round(x0 + (x1 - x0) * (N - 1 - y) / max(N - 1 - top, 1))
+            c.mat[y, x], c.idx[y, x] = ("sky_slime", 5) if beaded else ("foliage", 2)
+            if beaded and x + 1 < N and not filled[y, x + 1]:
+                c.mat[y, x + 1], c.idx[y, x + 1] = "wraith_white", 6  # the bead's glint
+                filled[y, x + 1] = True
+    c.clear(~filled)
+    return c
+
+
+#: A plane across the block and one along it, so a leaning plant shows its lean from the side (kitegrass).
+LEANING = {
+    "render_type": "minecraft:cutout", "ambientocclusion": False,
+    "textures": {"particle": "#front"},
+    "elements": [
+        {"from": [0, 0, 8], "to": [16, 16, 8], "shade": False,
+         "faces": {"north": {"uv": [16, 0, 0, 16], "texture": "#front"}, "south": {"uv": [0, 0, 16, 16], "texture": "#front"}}},
+        {"from": [8, 0, 0], "to": [8, 16, 16], "shade": False,
+         "faces": {"west": {"uv": [0, 0, 16, 16], "texture": "#side"}, "east": {"uv": [16, 0, 0, 16], "texture": "#side"}}},
+    ],
+}
+
+
 # ---------------------------------------------------------------- outputs
 
 
@@ -209,6 +288,12 @@ def textures() -> dict[str, Image.Image]:
     out["block/starmoss"] = starmoss().render(RAMPS)
     out["block/starheath"] = starheath(False).render(RAMPS)
     out["block/starheath_open"] = starheath(True).render(RAMPS)
+    out["block/parasol_bloom"] = parasol_bloom(False).render(RAMPS)
+    out["block/parasol_bloom_ripe"] = parasol_bloom(True).render(RAMPS)
+    out["block/kitegrass"] = kitegrass(False).render(RAMPS)
+    out["block/kitegrass_side"] = kitegrass(True).render(RAMPS)
+    out["block/mistreed"] = mistreed(False).render(RAMPS)
+    out["block/mistreed_beaded"] = mistreed(True).render(RAMPS)
     return out
 
 
@@ -220,7 +305,10 @@ def models() -> dict[str, dict]:
                                              "textures": {"crop": f"exile_wilderness:block/{crop}_stage{s}"}}
     out["block/starmoss"] = {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
                              "textures": {"cross": "exile_wilderness:block/starmoss"}}
-    for k in ("starheath", "starheath_open"):
+    out["block/kitegrass"] = LEANING | {"textures": {"particle": "exile_wilderness:block/kitegrass",
+                                                     "front": "exile_wilderness:block/kitegrass",
+                                                     "side": "exile_wilderness:block/kitegrass_side"}}
+    for k in ("starheath", "starheath_open", "parasol_bloom", "parasol_bloom_ripe", "mistreed", "mistreed_beaded"):
         out[f"block/{k}"] = {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
                              "textures": {"cross": f"exile_wilderness:block/{k}"}}
     return out
@@ -236,7 +324,9 @@ def sheet(path: Path) -> None:
     """Cloudcotton's stages, sunmelon's, then starmoss, at 8x on a grass-dark ground."""
     imgs = textures()
     rows = [[f"block/cloudcotton_stage{s}" for s in range(STAGES)], [f"block/sunmelon_stage{s}" for s in range(STAGES)],
-            ["block/starmoss", "block/starheath", "block/starheath_open"]]
+            ["block/starmoss", "block/starheath", "block/starheath_open", "block/parasol_bloom", "block/parasol_bloom_ripe",
+             "block/kitegrass", "block/kitegrass_side", "block/mistreed"],
+            ["block/mistreed_beaded"]]
     out = Image.new("RGBA", (STAGES * 136 + 8, len(rows) * 136 + 8), (52, 58, 44, 255))
     for j, row in enumerate(rows):
         for i, k in enumerate(row):

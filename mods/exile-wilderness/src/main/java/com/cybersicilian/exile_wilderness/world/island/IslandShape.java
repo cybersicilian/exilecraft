@@ -286,6 +286,14 @@ public final class IslandShape {
         return noise(dx, dz, 3, 19) > 0.64 ? 2 + (int) (hash(dx, dz, 20) * 7) : 0;
     }
 
+    /**
+     * The compass direction nearest the island's long axis: the way its kitegrass leans (docs/sky-life.md). The
+     * updrafts rise off the two ends of that axis.
+     */
+    public net.minecraft.core.Direction lean() {
+        return net.minecraft.core.Direction.getNearest(cosHeading, 0, sinHeading);
+    }
+
     /** Whether starmoss hangs under a column of the hanging rock: clumps a few blocks across, over about a fifth of it. */
     public boolean starmoss(int dx, int dz) {
         return bottom(dx, dz) >= 3 && noise(dx, dz, 4, 23) > 0.7 && hash(dx, dz, 24) < 0.75;

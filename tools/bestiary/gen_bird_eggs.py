@@ -97,6 +97,9 @@ SHELLS = {
     "heron": ("#9cc9c4", None, "plain", "large"),
     "crane": ("#b3a27a", "#6a4f3a", "blotched", "large"),
     "quail": ("#e2d3a8", "#4c3626", "blotched", "small"),
+    # The Welkin's two (docs/sky-life.md): a lark's ground-nest egg, and a swift's plain white one.
+    "driftlark": ("#d9d2bc", "#7a6a4c", "speckled", "tiny"),
+    "gale_swift": ("#f3f1ea", None, "plain", "tiny"),
     # a running, leaping mount bird (#1788): a big ratite egg, lichen-green with bark-brown speckle
     "arborix": ("#b9c79a", "#4f5a33", "speckled", "large"),
     # Nest-only textures for eggs other mods draw, matched to their item art.

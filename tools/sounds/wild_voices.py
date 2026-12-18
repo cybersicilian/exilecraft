@@ -120,9 +120,25 @@ def tree_frog(rng):  # two quick barks
     return song(.42, [(.02 + .18 * k, note(.12, 1150, 1500, rough=.35, rate=95, rng=rng)) for k in range(2)])
 
 
+def driftlark(rng):  # a long climbing run of quick liquid notes, sung on the wing
+    notes, at = [], 0.04
+    for k in range(int(rng.integers(14, 20))):
+        hz = 3000 + 90 * k + rng.uniform(-150, 150)
+        length = rng.uniform(.045, .075)
+        notes.append((at, note(length, hz, hz + rng.uniform(200, 500), .8, vibrato=40)))
+        at += length + rng.uniform(.015, .04)
+    return song(at + .08, notes)
+
+
+def gale_swift(rng):  # a thin screaming trill, falling
+    return song(.75, [(.04, note(.6, 6400, 5200, .8, vibrato=260, rate=38, rough=.2, rng=rng))])
+
+
 VOICES = {"thrush": thrush, "wren": wren, "finch": finch, "woodpecker": woodpecker, "kingfisher": kingfisher,
           "heron": heron, "crane": crane, "quail": quail, "cricket": cricket, "cicada": cicada,
-          "grasshopper": grasshopper, "tree_frog": tree_frog}
+          "grasshopper": grasshopper, "tree_frog": tree_frog,
+          # The Welkin's two birds (docs/sky-life.md). New voices go at the end: a voice's seed is its place here.
+          "driftlark": driftlark, "gale_swift": gale_swift}
 
 
 def write(path, s):
@@ -134,7 +150,7 @@ def write(path, s):
 def main():
     table = {}
     for i, (name, voice) in enumerate(VOICES.items()):
-        takes = 1 if name in ("heron", "quail", "kingfisher") else 2
+        takes = 1 if name in ("heron", "quail", "kingfisher", "gale_swift") else 2
         for n in range(1, takes + 1):
             write(RES / f"sounds/entity/{name}/call_{n}.ogg", voice(np.random.default_rng(1777 + 10 * i + n)))
         table[f"entity.{name}.call"] = {"subtitle": f"subtitles.exile_wilderness.entity.{name}.call",

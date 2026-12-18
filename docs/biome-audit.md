@@ -324,6 +324,11 @@ fauna that are truly each isle's own need new blocks, models and textures, so th
 
 No placed feature was added, so no world update is needed and the vampire forest's epoch is untouched.
 
+**Built the same day** (Ian: "Go for it and get things built in for the Welkin"): all seven, as three plant blocks,
+two sky critters and two birds, placed by the islands' own wild palettes and spawn data. The Bloom Isle's overworld
+flower patches and the Sky Fen's cane were taken out for them. See [sky-life.md](sky-life.md) § Each isle's own plant
+and creature.
+
 **Sound beds, kept sparse so the stillness still reads.** Vanilla biome sound, so they play without AmbientSounds.
 
 | Biome | Bed | How often |

@@ -128,6 +128,25 @@ def birds():
     for face in ("left", "right"):
         w(face, [(0, 0), (2, 1), (1, 2)], "dcc694")
     s.save()
+    # The Welkin's two (docs/sky-life.md): the driftlark, sand-streaked with a cloud-white wing bar and outer tail; the
+    # gale swift, soot-slate with a white throat and rump.
+    s, body, head, w = small_bird("driftlark", "b79c6c", "efe4c4", "f6efdc", "9a7f52", "cdb78a", "6a5a44", "8f7650", "c9a27a",
+                                  tail="f4f2ea")
+    body("top", [(0, 0), (2, 1), (1, 2), (0, 3), (2, 4)], "8a6f46")
+    head("top", [(1, 0), (1, 1), (0, 2), (2, 2)], "7a6038")
+    both(head, [(0, 0), (2, 0)], "f1e8cf", 3)
+    for face in ("left", "right"):
+        w(face, [(0, 1), (1, 1), (2, 1), (3, 1)], "f4f2ea")
+    s.save()
+    s, body, head, w = small_bird("gale_swift", "3c4150", "e8ecf0", "4a5062", "2f3340", "3c4150", "1c1c20", "2a2e3a", "4a4a52",
+                                  tail="2a2e3a", tail_len=5)
+    body("front", [(0, 2), (1, 2), (2, 2)], "4a5062")
+    body("top", [(0, 4), (1, 4), (2, 4)], "e8ecf0")
+    both(body, [(0, 1), (0, 2), (1, 2), (2, 2)], "4a5062", 5)
+    head("front", [(0, 2), (1, 2), (2, 2)], "e8ecf0")
+    for face in ("left", "right"):
+        w(face, [(3, 0), (3, 1), (2, 2)], "565c70")
+    s.save()
     s, body, head, throat, w = wader("heron", "8b97a3", "e4e4de", "d6d8d6", "eceae2", "d9a23c", "7d8996", "8a7a4c")
     both(head, [(1, 0), (2, 0), (3, 0)], "23252b", 4)
     throat("front", [(0, 1), (1, 3), (0, 5)], "3a3d44")
@@ -268,6 +287,34 @@ def sky():
     for u, rows in ((4, wing), (9, wing)):
         drawn(s.im, u, 8, key, rows)
         drawn(s.im, u, 12, key, [r[::-1] for r in rows])
+    s.save()
+
+    # The petal skimmer (the moth's boxes): a leaf-green body under two wings that are cherry petals, rose at the root
+    # and nearly white at the notched tip, one dark vein down each.
+    s = Sheet("sky/petal_skimmer", 32, 32)
+    body = s.box(0, 0, 2, 2, 4, "bfd9a0", "a6c487", "8fae72")
+    body("top", [(0, 0), (1, 0)], "7d9a60")
+    body("front", [(0, 0), (1, 0)], "2c3a22")
+    drawn(s.im, 16, 0, {"a": "7d9a60", "b": "5c7446"}, ["aa", "bb"])
+    key = {"r": "b88791", "d": "d6a5af", "p": "e8b8c2", "l": "f4c6cf", "w": "fadde3", "v": "a8687a"}
+    wing = ["rdplw", "vvvpl", "dpllw", "rdpl."]
+    for u, rows in ((4, wing), (9, wing)):
+        drawn(s.im, u, 8, key, rows)
+        drawn(s.im, u, 12, key, [r[::-1] for r in rows])
+    s.save()
+
+    # The mere skater (the moth's boxes): a slim pond-dark body with a silver flank, and for wings two flat pairs of
+    # hair-thin legs, each ending in the pale dimple it presses into the water.
+    s = Sheet("sky/mere_skater", 32, 32)
+    body = s.box(0, 0, 2, 2, 4, "3a4a52", "56686f", "9fb4bc", fleck=.1)
+    body("top", [(0, 1), (1, 2)], "2a363c")
+    body("front", [(0, 0), (1, 0)], "111618")
+    drawn(s.im, 16, 0, {"a": "2a363c", "b": "1c2428"}, ["aa", "bb"])
+    key = {"k": "2a363c", "f": "cfe6ee"}
+    legs = ["kkkkf", ".....", ".....", "kkkkf"]
+    for u in (4, 9):
+        drawn(s.im, u, 8, key, legs)
+        drawn(s.im, u, 12, key, [r[::-1] for r in legs])
     s.save()
 
     # The skyjelly: a clear bell, rose at the crown, violet at the hem, over a bright heart; threads that fade out.
