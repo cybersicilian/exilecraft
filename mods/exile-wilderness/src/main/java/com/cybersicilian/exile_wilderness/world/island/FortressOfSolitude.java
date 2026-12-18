@@ -23,7 +23,13 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * where the Lich Lord and his vampire lieutenants reign", and "The fortress should have some wayworks shit going on").
  * It stands on the crown of its own island over the Hardlands, in the Blood Courts' dark stone.
  *
- * <p>Wayworks compiles it ({@code site_fortress.py} there, the Court tradition): a curtain with machicolations and
+ * <p>The fortress is its island (Ian: "The fortress itself should pretty much occupy the entire island"): the island
+ * is levelled under it ({@link IslandBuilding.Siting#CROWN}) and is smaller than the outer curtain, so the walls stand
+ * at the rim and past it on the fortress's own rock.
+ *
+ * <p>Wayworks compiles it ({@code site_fortress.py} there, the Court tradition): a twelve-sided outer curtain with its
+ * gate to the south, graveyards and dead outbuildings in the outer ward, and to the north the ring of piers that
+ * carries the Pale Court; then the inner ward, a curtain with machicolations and
  * four corner towers, one fallen; an octagonal keep, the great hall at its foot and the sanctum under the belfry; and
  * a range against the curtain for each lieutenant, drawn as a floor plan and furnished: the Confessor's chapel to the
  * west, the Cupbearer's cellar to the east, the Castellan's gaol to the north. Local frame: y 0 is the pad's top, the
@@ -34,8 +40,10 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * Every file of the fortress is conditioned on Vampirism, so the template names its blocks outright.
  */
 final class FortressOfSolitude {
-    /** Half the template's width: the scree at the foot of the corner towers. */
-    static final int HALF = 28;
+    /** Half the template's width: the scree at the foot of the outer curtain's towers. The island is levelled this far. */
+    static final int HALF = 59;
+    /** The fortress's own rock under its floor: this deep at the rim and this much deeper under the middle. */
+    private static final int ROCK_RIM = 7, ROCK_MID = 24;
     /** From the floor to the spire's finial. */
     static final int HEIGHT = 54;
 
@@ -63,6 +71,17 @@ final class FortressOfSolitude {
         if (!fortress.touches(pl)) {
             return;
         }
+        // The fortress is the island: where the island's own rock stops short of a wall, the fortress carries its
+        // own under it, a keel deepest at the middle, so every wall rises from rock and nothing hangs in the air.
+        BlockState rock = Placer.modBlock("vampirism:dark_stone", Blocks.DEEPSLATE);
+        BlockState rubble = Placer.modBlock("vampirism:cobbled_dark_stone", Blocks.COBBLED_DEEPSLATE);
+        long seed = site.plan().seed();
+        fortress.floor((x, z) -> {
+            double out = Math.min(1, (x * x + z * z) / (double) (HALF * HALF));
+            long h = (seed ^ x * 0x9E3779B97F4A7C15L ^ z * 0xC2B2AE3D27D4EB4FL) * 0xD6E8FEB86659FD93L;
+            int jitter = (int) ((h >>> 40) % 5);
+            pl.footing(x, 0, z, jitter == 0 ? rubble : rock, ROCK_RIM + (int) Math.round(ROCK_MID * (1 - out)) + jitter);
+        });
         fortress.lay(pl);
         for (SiteTemplate.Mark m : fortress.marks()) {
             String kind = m.kind(), range = kind.substring(kind.indexOf(':') + 1);

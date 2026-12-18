@@ -17613,3 +17613,9 @@ Supersedes "Cut with the invented boss" and "Not grafted on" under "The Dread Li
 - **Gibbets kept:** eight, four in the yard and four on the court. A freed prisoner follows the nearest player for 40 seconds, counts as company (the Cupbearer), and on the court shuts the Dread Lich's open lids, one every five seconds. Reverse by removing the `openLid` branch in `CourtPrisoner`.
 - **Stays cut:** blows halved by company and healing from players alone (they would replace his verb), lieutenants joining his fight, the rib wall, the banishment islet, the dark phase, the court sinking, the invented boss's drops and dye.
 - **Filler cut from the first fortress:** the causeway, tower ladders, skulls on stakes, the bar portcullis.
+
+## The Fortress of Solitude is its island (2026-12-17; Ian: "The fortress itself should pretty much occupy the entire island"; the particulars are the agent's defaults)
+
+- **Island shaped to the fortress, and fortress grown to the rim:** the island is radius 38 to 41 and levelled (`Siting.CROWN`, always fits); a twelve-sided outer curtain stands 54 out on the fortress's own rock. Supersedes "Island: radius 70 to 76" above (that figure was also over the spec's limit of 64).
+- **No islets and no ground way in:** islets would float inside the walls; the outer gate opens on the sky.
+- **Pale Court inside the footprint:** the inner ward sits 16 south of the middle; the court rises over the north ward on eight piers.

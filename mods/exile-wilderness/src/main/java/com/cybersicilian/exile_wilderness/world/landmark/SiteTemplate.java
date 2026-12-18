@@ -105,6 +105,20 @@ public final class SiteTemplate {
         return pl.touches(low[0], low[2], high[0], high[2]);
     }
 
+    /** A column of the site's floor: a block of the template's lowest course. */
+    public interface Column {
+        void at(int x, int z);
+    }
+
+    /** Every column the site has a floor block in (its lowest course): where a host that carries its own ground lays it. */
+    public void floor(Column column) {
+        for (Cell cell : cells) {
+            if (cell.y() == 0 && !cell.state().isAir()) {
+                column.at(cell.x(), cell.z());
+            }
+        }
+    }
+
     /** From the origin to its highest block. */
     public int height() {
         return high[1];

@@ -37,10 +37,10 @@ public enum IslandBuilding implements StringRepresentable {
     /** A skrythe's nest of torn-up logs with the wyvern at home and its hoard under the lining. Verb: raid. */
     WYVERN_ROOST("wyvern_roost", Siting.PAD, 7, 4, WyvernRoost::build),
     /**
-     * The Fortress of Solitude (docs/places/fortress-of-solitude.md): the Lich Lord's keep with its curtain wall, three
-     * halls for his vampire lieutenants and his sanctum under the spire. Verb: storm.
+     * The Fortress of Solitude (docs/places/fortress-of-solitude.md): the Dread Lich's fortress, which is its whole
+     * island: an outer curtain at the rim, an inner ward with his lieutenants' three ranges, the keep. Verb: storm.
      */
-    FORTRESS_OF_SOLITUDE("fortress_of_solitude", Siting.PAD, FortressOfSolitude.HALF, FortressOfSolitude.HEIGHT,
+    FORTRESS_OF_SOLITUDE("fortress_of_solitude", Siting.CROWN, FortressOfSolitude.HALF, FortressOfSolitude.HEIGHT,
             FortressOfSolitude::build);
 
     public static final Codec<IslandBuilding> CODEC = StringRepresentable.fromEnum(IslandBuilding::values);
@@ -49,6 +49,11 @@ public enum IslandBuilding implements StringRepresentable {
     enum Siting {
         /** A level pad well inside the rim, away from the lake; the ground blends into it. */
         PAD,
+        /**
+         * The whole top of the island, at its middle: the island is levelled under the building, which may reach to
+         * the rim and past it on its own footing. Always fits, so it asks nothing of the island but its size.
+         */
+        CROWN,
         /** Over a lake's water near its shore, facing the shore, away from the stream. */
         SHORE,
         /** On a lake's bed at its middle; needs a lake 4 deep. */
@@ -109,7 +114,7 @@ public enum IslandBuilding implements StringRepresentable {
         IslandPlan.Hut hut = plan.hut();
         IslandBuilding kind = hut.kind();
         int base = switch (kind.siting) {
-            case PAD -> shape.padTop();
+            case PAD, CROWN -> shape.padTop();
             case SHORE -> 0;
             case LAKE_BED -> -shape.water(hut.dx(), hut.dz()) + 1; // on the bed, under the water
         };

@@ -6,8 +6,10 @@ neighboring island)".
 
 Status: the island, the fortress, its garrison and the malignance were built 2026-12-17. The same day Ian asked for
 "some wayworks shit going on, and other good structure aesthetics", and of the retired work: "we do like the
-prisoner's gibbets, etc. too - ditch shit and improve shit". So the fortress is now **compiled by Wayworks**, the
-Pale Court is rebuilt in the fortress's materials, and the gibbets and their prisoners are back. It compiles and its
+prisoner's gibbets, etc. too - ditch shit and improve shit". Then: "The fortress itself should pretty much occupy the entire island". So the
+fortress is now **compiled by Wayworks**, **it is the island** (an outer curtain at the rim, on its own rock), the
+Pale Court is rebuilt in the fortress's materials on piers inside the walls, and the gibbets and their prisoners are
+back. It compiles and its
 unit tests pass; `FortressGameTest` (registration and placement) has not been run since. **Nobody has seen it in a
 world yet.** Its lord is the **Dread Lich** ([bosses/28-dread-lich.md](../bosses/28-dread-lich.md)), the lich the
 pack already had, moved here from the Dread Land's Sepulchre (Ian: "Can't you move the lich boss we already have
@@ -22,15 +24,16 @@ from the Vampirism and vanilla jars.
 
 ![before and after](img/fortress-of-solitude-before-after.png)
 
-*Left: the first, hand-laid fortress. Right: the Wayworks one.*
+*Left: the first, hand-laid fortress on its field. Right: the Wayworks one, which is its island.*
 
 | Picture | What it shows |
 |---|---|
-| ![exterior](img/fortress-of-solitude-exterior.png) | The whole fortress on its island from the south-east, the Pale Court behind the spire |
-| ![approach](img/fortress-of-solitude-approach.png) | Toward the gatehouse from the south |
-| ![halls](img/fortress-of-solitude-halls.png) | Cut at three blocks over the floor: the yard, the great hall, the three lieutenants' ranges and the gibbets |
+| ![exterior](img/fortress-of-solitude-exterior.png) | The whole island from the south-east: outer curtain at the rim, inner ward, keep, the Pale Court on its piers |
+| ![approach](img/fortress-of-solitude-approach.png) | Inside the outer gate, toward the inner gatehouse |
+| ![halls](img/fortress-of-solitude-halls.png) | Cut at three blocks over the floor: the whole footprint, both wards, the three ranges, the graveyards, the court's piers |
 | ![sanctum](img/fortress-of-solitude-sanctum.png) | The keep cut at the sanctum: the dais, the throne and the two treasury chests |
-| ![pale court](img/fortress-of-solitude-pale-court.png) | The Pale Court: nine grave lids, eight headstones, the parapet, four gallows, the bridge to the belfry |
+| ![pale court](img/fortress-of-solitude-pale-court.png) | The Pale Court from the north-east: nine grave lids, eight headstones, the parapet, four gallows, the bridge to the belfry |
+| ![rock](img/fortress-of-solitude-rock.png) | From below: the walls stand on the fortress's own rock, the island's keel under it |
 | ![blight](img/fortress-of-solitude-blight.png) | Six plain meadow islands set 138 to 545 blocks out, after the malignance: wholly taken, 99%, half, 8%, clean, clean |
 
 What is not as in game: the light is one plain sun with hard shadows, the background is a flat gradient chosen so
@@ -56,15 +59,21 @@ condition, so without the mod there is no fortress rather than a broken one.
 
 ## The island
 
-A `sky_island` like the others (`worldgen/structure/fortress_of_solitude.json`): radius 70 to 76 (raised from 58 to 64 for the larger fortress), deep-keeled, five to
-eight islets, no bridges. Its ground is Vampirism's cursed grass and cursed earth on dark stone, with vampire orchids
-and cursed roots. It paints its own biome, **Malign Isle** (`exile_wilderness:malign_isle`): a dark violet sky and fog,
-blood-dark water, falling ash, dead trees and tors from the vampire forest's set, blinding bats and ghosts, and
-Vampirism's own vampires (the biome is in `#vampirism:has_faction/vampire` and `#c:is_spooky`).
+**The fortress is the island** (Ian: "The fortress itself should pretty much occupy the entire island"). A
+`sky_island` like the others (`worldgen/structure/fortress_of_solitude.json`), but small: radius 38 to 41, where the
+outer curtain's corners are 54 from the middle. The building's siting is `CROWN` (`IslandBuilding.Siting`): it stands
+at the island's middle, the whole top is levelled under it, and it always fits, so the placement asks nothing of the
+island's shape. Where the island's rock stops short of a wall the fortress lays its own under every floor block, 7
+deep at the rim and up to 31 under the middle (`FortressOfSolitude.build`), so every wall rises from rock and the
+island's own keel hangs under that. Over 2,000 simulated islands at radius 40, on average 0.05% of the island's ground
+lay outside the curtain (worst 3%). No islets: they would have floated inside the walls.
 
-The placement is a landmark ring (`worldgen/structure_set/fortress_of_solitude.json`), as Kaplan's keep is. The
-fortress is certain: if the first island drawn has no level ground for it, the island is drawn again (up to 32
-times; in 3,000 simulated worlds at each radius the worst case was 5 and none came out bare).
+The rock is Vampirism's dark stone; the island paints its own biome, **Malign Isle** (`exile_wilderness:malign_isle`):
+a dark violet sky and fog, blood-dark water, falling ash, dead trees and tors from the vampire forest's set, blinding
+bats and ghosts, and Vampirism's own vampires (the biome is in `#vampirism:has_faction/vampire` and `#c:is_spooky`).
+The malignance is unchanged: it is measured from the island's middle.
+
+The placement is a landmark ring (`worldgen/structure_set/fortress_of_solitude.json`), as Kaplan's keep is.
 
 ## The fortress
 
@@ -72,8 +81,9 @@ times; in 3,000 simulated worlds at each radius the worst case was 5 and none ca
 `structure/wayworks/fortress_of_solitude.nbt` and its marks, `wayworks/fortress_of_solitude.json`
 (`python site_fortress.py --exilecraft ../exilecraft`). `world/island/FortressOfSolitude.java`, building kind
 `fortress_of_solitude`, lays that template through the island's `Placer` (`world/landmark/SiteTemplate`, which any
-hand builder can use for a compiled place) and then puts down what is the pack's own, each at its mark. Fifty-five
-blocks square with its scree, 51 tall.
+hand builder can use for a compiled place) and then puts down what is the pack's own, each at its mark. It is 117
+blocks across and 51 tall. The inner ward stands 16 blocks south of the island's middle, so the Pale Court has the
+north of the island.
 
 **The Court tradition.** The fort and tower compilers run in the `hollow` tradition (old, martial masonry) and are
 re-dressed in one palette: Vampirism's dark stone bricks for walls, tuff brick for piers, quoins and buttresses,
@@ -83,13 +93,16 @@ stained panes and every other opening is barred. Nothing grows: moss and vines a
 
 | Part | Built by | What it is |
 |---|---|---|
-| Curtain and gatehouse | Wayworks' fort compiler | Walls seven high with a wall-walk, machicolations and bone-capped merlons, a twin-towered gatehouse on the south side, a scree of cobble and gravel at the foot |
-| Corner towers | fort compiler, then `spire` and `fallen` | Three under purple witch's hats on piers; the north-west one has lost its head |
+| Outer curtain | Wayworks' fort compiler, on a twelve-sided outline | Walls seven high with a wall-walk at the island's rim, a tower at each corner, the outer gate to the south with a soul fire either side |
+| Outer ward | `site_fortress.ward` | A gravel walk under the wall, a graveyard east and west under Vampirism's tombstones, two dead outbuildings by the gate, scree at every wall's foot |
+| The court's ward | `site_fortress.ward` | North of the inner ward: eight piers 17 high in a ring, their heads just under the deck the throne raises, and an ossuary floor of bone and skulls between them |
+| Inner curtain and gatehouse | Wayworks' fort compiler | Walls seven high with a wall-walk, machicolations and bone-capped merlons, a twin-towered gatehouse on the south side, a scree of cobble and gravel at the foot |
+| Inner corner towers | fort compiler, then `spire` and `fallen` | Three under purple witch's hats on piers; the north-west one has lost its head |
 | The keep | Wayworks' tower compiler (`Donjon`) | An octagon seven out with buttresses and a battered foot, five storeys by a stair turret: great hall, guard room, library, crypt, then the sanctum; over it a belfry with an open gallery and a steep octagonal spire with four lucarnes |
 | The Confessor's chapel | a written floor plan, the town home compiler | West range against the curtain: a nave, a study and a shrine, furnished |
 | The Cupbearer's cellar | the same | East range: a hall and a store of casks |
 | The Castellan's gaol | the same, and the dungeon compiler's gaol | North range: a guard hall, a study, and a walk of barred cells |
-| The yard | `site_fortress.build` | Gravel ways on cursed earth, a well, a dead stable (the abandonment pass), a cart, graves under Vampirism's tombstones, soul campfires by the way in, four gallows |
+| The inner yard | `site_fortress.build` | Gravel ways on cursed earth, a well, a dead stable (the abandonment pass), a cart, graves under Vampirism's tombstones, soul campfires by the way in, four gallows |
 | The sanctum | `Donjon.sanctum` | A dais of purple brick across the north end, the throne against the wall under a wither skull, the treasury either side |
 | The belfry | `Donjon._belfry` | The phylactery (crying obsidian on a chiselled plinth) between four soul fires; its north side is open for the Pale Court's bridge |
 
@@ -125,8 +138,9 @@ lieutenant's book over `chests/fortress_hall`); the treasury is `chests/fortress
 ## The Pale Court
 
 `boss/lichlord/PaleCourt` (Exile Frontier). The court is shaped for the Dread Lich's fight, not his fight for the
-court: a deck 22 blocks out, level with the belfry floor (2 above the throne) and 43 blocks north of the throne, so
-it hangs clear of the north curtain. His nine lidded graves lie three by three round the middle (8 apart, pits 2
+court: a deck 22 blocks out, level with the belfry floor (2 above the throne) and 43 blocks north of the throne. That
+puts it over the court's ward, inside the outer curtain, on the ring of eight piers the fortress builds for it; it
+clears the inner curtain's north wall and touches nothing (a Wayworks test holds the template to that). His nine lidded graves lie three by three round the middle (8 apart, pits 2
 deep, his own `GraveLidBlock`s), with eight headstones two high for cover. It is built as the fortress is:
 
 - **Floor:** dark flagstone (`court_flag`), with pale tile kept for what the fight needs read: a ring round each
@@ -174,7 +188,7 @@ git at `da4ccacf6e`. Taken back or left:
 | The court sinking after a wipe | Cut | His own reset (lids open, he re-forms, the Signet stays in the throne) is the reset; the court staying is also what lets a party come back to it |
 | Unmourned Crown, Empty Cup, Kithbone, Unmourned Ash dye | Cut | He has his own core, trophy, material and dye |
 
-Cut from the first fortress as filler: the causeway (the gate now opens on the scree), the ladders in the towers
+Cut from the first fortress as filler: the open field round it, the islets, the causeway (the outer gate opens on the sky; you fly in), the ladders in the towers
 (the keep has a stair, the towers the compiler's own), the skulls on stakes, the half-lowered portcullis of bars.
 
 ## Owed
@@ -198,5 +212,5 @@ Recorded in [DESIGN-CALLS.md](../progression/DESIGN-CALLS.md) (2026-12-17). In s
 rather than low over the overworld; one per world; three lieutenants with those titles; the blight fixed at
 generation rather than creeping in play; it does not lift when the Lich dies. From the move (2026-12-17): the
 Sepulchre no longer generates; the Sexton's Register also works at the throne; the lieutenants do not join his fight.
-From the rework (2026-12-17): compiled by Wayworks in the Court tradition; the island 12 blocks wider; the Pale
-Court dark with a parapet; the gibbets back, eight of them, and what a freed prisoner does (table above).
+From the rework (2026-12-17): compiled by Wayworks in the Court tradition; the fortress is the whole island, with
+no islets and no ground way in; the Pale Court dark with a parapet, on piers; the gibbets back, eight of them, and what a freed prisoner does (table above).

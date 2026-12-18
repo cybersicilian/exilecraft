@@ -31,7 +31,8 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
     public record Hut(int dx, int dz, Direction facing, ResourceKey<LootTable> loot, IslandBuilding kind) {
         /** The level ground a padded kind stands on: its eaves and a block round them (none for the others). */
         IslandShape.Pad pad() {
-            return kind.siting == IslandBuilding.Siting.PAD ? new IslandShape.Pad(dx, dz, kind.half + 1) : null;
+            return kind.siting == IslandBuilding.Siting.PAD || kind.siting == IslandBuilding.Siting.CROWN
+                    ? new IslandShape.Pad(dx, dz, kind.half + 1) : null;
         }
     }
 
@@ -111,6 +112,7 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
                             RandomSource rnd) {
         return switch (kind.siting) {
             case PAD -> pad(shape, lake, kind, hs, rnd);
+            case CROWN -> new Hut(0, 0, Direction.from2DDataValue(rnd.nextInt(4)), hs.loot(), kind);
             case SHORE -> shore(shape, lake, kind, hs, rnd);
             case LAKE_BED -> bed(shape, lake, kind, hs);
         };
