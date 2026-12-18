@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:archon"
+  ],
+  "pieces": [
+    "exile_tinkers:counts_edge",
+    "exile_tinkers:twelfth_bow",
+    "exile_tinkers:archons_wand",
+    "exile_tinkers:pod_horn",
+    "exile_tinkers:pod_shell",
+    "exile_tinkers:artificers_count"
+  ]
+}

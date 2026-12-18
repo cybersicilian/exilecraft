@@ -1,0 +1,15 @@
+{
+  "entities": [
+    "exile_frontier:echo_chord",
+    "exile_frontier:echo_fall",
+    "exile_frontier:echo_voice"
+  ],
+  "pieces": [
+    "exile_tinkers:discord_mace",
+    "exile_tinkers:first_voice_bow",
+    "exile_tinkers:chord_wand",
+    "exile_tinkers:afterlight_whip",
+    "exile_tinkers:robe_of_light",
+    "exile_tinkers:afterlight_lamp"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:sapper_leviathan"
+  ],
+  "pieces": [
+    "exile_tinkers:sappers_pick",
+    "exile_tinkers:chain_chakram",
+    "exile_tinkers:undermine_staff",
+    "exile_tinkers:leviathan_whip",
+    "exile_tinkers:oxblood_girdle",
+    "exile_tinkers:stall_chain"
+  ]
+}

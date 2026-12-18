@@ -80,7 +80,7 @@
      "summoning": ["remains_whip", "Remains Whip", "whip", "A crack ties a root from the foe to a summon: what one bleeds, the other heals."],
      "keepsake": ["mothers_seed", "Mother's Seed", "accessory", "At a tenth of your health you go dormant in a root shell for 5 seconds and take a quarter harm."],
      "oddity": ["heartroot", "Heartroot", "placeable", "Plant it by your bed: once a day, a death within 64 blocks wakes you there with all you carried."]},
-    {"boss": "keel_widow", "name": "The Keel Widow", "act": 5,
+    {"boss": "keel_widow", "name": "The Keel Widow", "act": 5, "entities": ["exile_frontier:keel_widow"],
      "melee": ["widows_barb", "Widow's Barb", "spear", "Thrown into water, it shocks every foe in that water within 8 blocks."],
      "ranged": ["swellbow", "Swellbow", "longbow", "Its arrows fly under water as they do through air."],
      "magic": ["trough_staff", "Trough Staff", "staff", "Cast on water, it draws the sea back for 10 seconds and leaves the bed bare."],

@@ -132,6 +132,27 @@ def item_files(src):
     return artefact_items.spoil_files(arms(src), born)
 
 
+def drop_files(src):
+    """Each boss's drop set for Exile Tinkers' SpoilDrops: data/<ns>/exile/spoils/<boss>.json, with the entity types
+    whose death pays it (every bosses.csv mob row of that name, or the set's own `entities` where the ledger has none yet) and its pieces (one not registered yet is skipped
+    at load, so keepsakes and oddities are listed before they exist)."""
+    import csv
+    ns = src["namespace"]
+    mobs = collections.defaultdict(list)
+    with open(os.path.join(ROOT, "docs/progression/ledger/bosses.csv"), newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["item"].startswith("mob:"):
+                mobs[row["item"].rsplit(":", 1)[1]].append(row["item"][4:])
+    out, errs = {}, []
+    for s in src["spoils"]:
+        entities = s.get("entities") or sorted({m for b in s.get("bosses", [s["boss"]]) for m in mobs.get(b, [])})
+        if not entities:
+            errs.append(f"{s['boss']}: no mob row in bosses.csv, so nothing drops its spoils")
+        path = os.path.join(ROOT, f"mods/exile-tinkers/src/main/resources/data/{ns}/exile/spoils/{s['boss']}.json")
+        out[path] = json.dumps({"entities": entities, "pieces": [f"{ns}:{s[p][0]}" for p in PIECES]}, indent=2) + "\n"
+    return out, errs
+
+
 def lang_keys(src):
     ns = src["namespace"]
     out = {}
@@ -150,7 +171,9 @@ def main():
     errs = validate(src)
     text = doc(src)
     files, item_errs = item_files(src)
-    errs += item_errs
+    drops, drop_errs = drop_files(src)
+    files.update(drops)
+    errs += item_errs + drop_errs
     with open(LANG, encoding="utf-8") as f:
         lang = json.load(f)
     want = lang_keys(src)

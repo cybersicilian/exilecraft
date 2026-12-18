@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:crucible_wyrm"
+  ],
+  "pieces": [
+    "exile_tinkers:bead_breaker",
+    "exile_tinkers:kiln_glass_bow",
+    "exile_tinkers:annealing_staff",
+    "exile_tinkers:wyrm_whip",
+    "exile_tinkers:riders_stirrups",
+    "exile_tinkers:bead_wyrmling"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:vohr_ym_terat"
+  ],
+  "pieces": [
+    "exile_tinkers:maskspike",
+    "exile_tinkers:limelight_bow",
+    "exile_tinkers:shadow_play_wand",
+    "exile_tinkers:mummers_lute",
+    "exile_tinkers:gold_mask",
+    "exile_tinkers:stage_lamp"
+  ]
+}

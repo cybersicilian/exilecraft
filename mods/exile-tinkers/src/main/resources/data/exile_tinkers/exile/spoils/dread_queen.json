@@ -1,0 +1,14 @@
+{
+  "entities": [
+    "exile_frontier:dread_queen",
+    "iceandfire:dread_queen"
+  ],
+  "pieces": [
+    "exile_tinkers:pale_court_lance",
+    "exile_tinkers:standard_bearers_crossbow",
+    "exile_tinkers:decree_wand",
+    "exile_tinkers:queens_whip",
+    "exile_tinkers:iron_crown",
+    "exile_tinkers:dread_destrier"
+  ]
+}

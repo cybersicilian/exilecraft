@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:ooze_regent"
+  ],
+  "pieces": [
+    "exile_tinkers:regents_core",
+    "exile_tinkers:gelbow",
+    "exile_tinkers:engulfing_staff",
+    "exile_tinkers:splitting_horn",
+    "exile_tinkers:gel_crown",
+    "exile_tinkers:gel_flask"
+  ]
+}

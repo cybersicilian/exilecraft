@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:crane_foreman"
+  ],
+  "pieces": [
+    "exile_tinkers:rivet_hammer",
+    "exile_tinkers:chalk_knives",
+    "exile_tinkers:boom_staff",
+    "exile_tinkers:shift_whistle",
+    "exile_tinkers:outrigger_boots",
+    "exile_tinkers:foremans_jib"
+  ]
+}

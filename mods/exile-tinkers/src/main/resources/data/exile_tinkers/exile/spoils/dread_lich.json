@@ -1,0 +1,14 @@
+{
+  "entities": [
+    "exile_frontier:dread_lich",
+    "iceandfire:dread_lich"
+  ],
+  "pieces": [
+    "exile_tinkers:gravedigger",
+    "exile_tinkers:coffin_nail_knives",
+    "exile_tinkers:lichs_lantern",
+    "exile_tinkers:ninth_grave_horn",
+    "exile_tinkers:black_iron_ribs",
+    "exile_tinkers:sextons_coffin"
+  ]
+}

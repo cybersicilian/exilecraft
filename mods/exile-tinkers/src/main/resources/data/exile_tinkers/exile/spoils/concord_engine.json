@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:concord_engine"
+  ],
+  "pieces": [
+    "exile_tinkers:uncoupling_blade",
+    "exile_tinkers:relay_bow",
+    "exile_tinkers:concord_staff",
+    "exile_tinkers:engine_whistle",
+    "exile_tinkers:coupling_pin",
+    "exile_tinkers:concord_yoke"
+  ]
+}

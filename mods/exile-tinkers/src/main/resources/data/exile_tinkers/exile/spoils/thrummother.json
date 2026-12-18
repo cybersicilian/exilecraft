@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:thrummother"
+  ],
+  "pieces": [
+    "exile_tinkers:thrum_sting",
+    "exile_tinkers:waggle_chakram",
+    "exile_tinkers:thrum_staff",
+    "exile_tinkers:comb_whip",
+    "exile_tinkers:queens_scent",
+    "exile_tinkers:thrum_grub"
+  ]
+}

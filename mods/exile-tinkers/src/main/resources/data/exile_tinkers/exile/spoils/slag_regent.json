@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:slag_regent"
+  ],
+  "pieces": [
+    "exile_tinkers:tapping_bar",
+    "exile_tinkers:clinker_knives",
+    "exile_tinkers:flue_staff",
+    "exile_tinkers:stokers_horn",
+    "exile_tinkers:regents_damper",
+    "exile_tinkers:walking_hearth"
+  ]
+}

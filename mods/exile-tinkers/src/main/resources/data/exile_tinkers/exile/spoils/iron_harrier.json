@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:iron_harrier"
+  ],
+  "pieces": [
+    "exile_tinkers:stoop_dagger",
+    "exile_tinkers:flak_crossbow",
+    "exile_tinkers:stall_wand",
+    "exile_tinkers:harrier_horn",
+    "exile_tinkers:sail_wings",
+    "exile_tinkers:updraft_bellows"
+  ]
+}

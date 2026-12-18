@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:prism_choir"
+  ],
+  "pieces": [
+    "exile_tinkers:mirror_blade",
+    "exile_tinkers:prism_chakram",
+    "exile_tinkers:canon_staff",
+    "exile_tinkers:choirmasters_whip",
+    "exile_tinkers:crystal_bell",
+    "exile_tinkers:heliostat"
+  ]
+}

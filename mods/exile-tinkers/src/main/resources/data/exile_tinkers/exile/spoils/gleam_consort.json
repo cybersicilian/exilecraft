@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:gleam_consort"
+  ],
+  "pieces": [
+    "exile_tinkers:veil_dagger",
+    "exile_tinkers:glaze_sling",
+    "exile_tinkers:consorts_staff",
+    "exile_tinkers:digesting_horn",
+    "exile_tinkers:enamel_veil",
+    "exile_tinkers:gleam_mote"
+  ]
+}

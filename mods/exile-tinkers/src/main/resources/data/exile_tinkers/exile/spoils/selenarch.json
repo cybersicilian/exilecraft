@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:selenarch"
+  ],
+  "pieces": [
+    "exile_tinkers:skid_mace",
+    "exile_tinkers:moonbow",
+    "exile_tinkers:impact_glass_wand",
+    "exile_tinkers:moon_shepherds_whip",
+    "exile_tinkers:anorthosite_plates",
+    "exile_tinkers:lunar_kid"
+  ]
+}

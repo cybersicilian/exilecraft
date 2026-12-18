@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:escapement"
+  ],
+  "pieces": [
+    "exile_tinkers:pendulum_axe",
+    "exile_tinkers:second_hand_chakram",
+    "exile_tinkers:hour_wand",
+    "exile_tinkers:clockmakers_lute",
+    "exile_tinkers:stopped_watch",
+    "exile_tinkers:longcase_clock"
+  ]
+}

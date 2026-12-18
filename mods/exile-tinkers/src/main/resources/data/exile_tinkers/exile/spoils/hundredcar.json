@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:hundredcar"
+  ],
+  "pieces": [
+    "exile_tinkers:coupling_cleaver",
+    "exile_tinkers:railspike_crossbow",
+    "exile_tinkers:drawbar_wand",
+    "exile_tinkers:hundredcar_whistle",
+    "exile_tinkers:bore_petal",
+    "exile_tinkers:bore_car"
+  ]
+}

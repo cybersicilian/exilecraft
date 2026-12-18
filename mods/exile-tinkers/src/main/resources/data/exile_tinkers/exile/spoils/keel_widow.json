@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:keel_widow"
+  ],
+  "pieces": [
+    "exile_tinkers:widows_barb",
+    "exile_tinkers:swellbow",
+    "exile_tinkers:trough_staff",
+    "exile_tinkers:eel_horn",
+    "exile_tinkers:manta_mantle",
+    "exile_tinkers:widows_keel"
+  ]
+}

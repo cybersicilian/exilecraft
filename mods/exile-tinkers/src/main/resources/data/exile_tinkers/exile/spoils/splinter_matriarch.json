@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:splinter_matriarch"
+  ],
+  "pieces": [
+    "exile_tinkers:matriarchs_leg",
+    "exile_tinkers:web_peg_crossbow",
+    "exile_tinkers:shardfall_wand",
+    "exile_tinkers:spinners_lute",
+    "exile_tinkers:strandwalkers_claws",
+    "exile_tinkers:matriarchs_strand"
+  ]
+}

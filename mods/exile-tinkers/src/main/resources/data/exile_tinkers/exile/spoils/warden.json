@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "minecraft:warden"
+  ],
+  "pieces": [
+    "exile_tinkers:bone_plate_cleaver",
+    "exile_tinkers:tremor_sling",
+    "exile_tinkers:decoy_wand",
+    "exile_tinkers:sculk_lute",
+    "exile_tinkers:listeners_ear",
+    "exile_tinkers:dark_lantern"
+  ]
+}

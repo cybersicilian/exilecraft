@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:anu"
+  ],
+  "pieces": [
+    "exile_tinkers:embalmers_hook",
+    "exile_tinkers:feather_of_truth",
+    "exile_tinkers:balance_staff",
+    "exile_tinkers:canopic_horn",
+    "exile_tinkers:scales_of_anu",
+    "exile_tinkers:tar_linen"
+  ]
+}

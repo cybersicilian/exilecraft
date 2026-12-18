@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:arc_tyrant"
+  ],
+  "pieces": [
+    "exile_tinkers:earthing_spear",
+    "exile_tinkers:coil_sling",
+    "exile_tinkers:breaker_wand",
+    "exile_tinkers:tyrants_horn",
+    "exile_tinkers:tyrants_crown",
+    "exile_tinkers:storm_rod"
+  ]
+}

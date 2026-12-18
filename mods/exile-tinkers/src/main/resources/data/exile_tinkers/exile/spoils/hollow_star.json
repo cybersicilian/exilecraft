@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:hollow_star"
+  ],
+  "pieces": [
+    "exile_tinkers:nullium_edge",
+    "exile_tinkers:pull_bow",
+    "exile_tinkers:starcarriers_staff",
+    "exile_tinkers:homing_lute",
+    "exile_tinkers:star_of_rays",
+    "exile_tinkers:caught_star"
+  ]
+}

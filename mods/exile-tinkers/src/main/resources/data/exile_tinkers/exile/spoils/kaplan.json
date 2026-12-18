@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:kaplan"
+  ],
+  "pieces": [
+    "exile_tinkers:colliers_rake",
+    "exile_tinkers:keystone_sling",
+    "exile_tinkers:clamp_staff",
+    "exile_tinkers:lieutenants_horn",
+    "exile_tinkers:colliers_hood",
+    "exile_tinkers:charcoal_clamp"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "minecraft:wither"
+  ],
+  "pieces": [
+    "exile_tinkers:yoke_scythe",
+    "exile_tinkers:skullbow",
+    "exile_tinkers:tithe_staff",
+    "exile_tinkers:collectors_lute",
+    "exile_tinkers:caged_star",
+    "exile_tinkers:tithe_post"
+  ]
+}

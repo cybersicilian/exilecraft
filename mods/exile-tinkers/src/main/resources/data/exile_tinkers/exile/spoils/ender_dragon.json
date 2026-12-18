@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "minecraft:ender_dragon"
+  ],
+  "pieces": [
+    "exile_tinkers:winch_hammer",
+    "exile_tinkers:hauling_bow",
+    "exile_tinkers:perch_staff",
+    "exile_tinkers:dragons_whip",
+    "exile_tinkers:dragons_eye",
+    "exile_tinkers:dragon_winch"
+  ]
+}

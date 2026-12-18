@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:foundry_keeper"
+  ],
+  "pieces": [
+    "exile_tinkers:keepers_ladle",
+    "exile_tinkers:casting_bow",
+    "exile_tinkers:temper_wand",
+    "exile_tinkers:mouldmakers_whip",
+    "exile_tinkers:fireclay_mitts",
+    "exile_tinkers:pocket_sluice"
+  ]
+}

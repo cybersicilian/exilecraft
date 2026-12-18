@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:mossback_engine"
+  ],
+  "pieces": [
+    "exile_tinkers:plough_scythe",
+    "exile_tinkers:rollshot_sling",
+    "exile_tinkers:tunnel_wand",
+    "exile_tinkers:grubwhistle",
+    "exile_tinkers:mossback_shell",
+    "exile_tinkers:cogvine_seed"
+  ]
+}

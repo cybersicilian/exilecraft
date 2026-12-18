@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "vampirism:vulnerable_remains_dummy"
+  ],
+  "pieces": [
+    "exile_tinkers:rootcutter",
+    "exile_tinkers:bloodthorn_crossbow",
+    "exile_tinkers:pulse_wand",
+    "exile_tinkers:remains_whip",
+    "exile_tinkers:mothers_seed",
+    "exile_tinkers:heartroot"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:gale_orrery"
+  ],
+  "pieces": [
+    "exile_tinkers:gimbal_blade",
+    "exile_tinkers:orbit_chakram",
+    "exile_tinkers:gust_wand",
+    "exile_tinkers:armillary_lute",
+    "exile_tinkers:lee_cloak",
+    "exile_tinkers:weather_vane"
+  ]
+}

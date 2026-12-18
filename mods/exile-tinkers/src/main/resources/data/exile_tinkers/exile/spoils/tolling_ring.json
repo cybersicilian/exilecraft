@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "exile_frontier:tolling_ring"
+  ],
+  "pieces": [
+    "exile_tinkers:knell_mace",
+    "exile_tinkers:bellfounders_bow",
+    "exile_tinkers:beat_wand",
+    "exile_tinkers:chime_whip",
+    "exile_tinkers:ringers_anklets",
+    "exile_tinkers:hush_bell"
+  ]
+}
