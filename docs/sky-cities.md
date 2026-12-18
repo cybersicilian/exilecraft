@@ -112,12 +112,16 @@ biome source paints ([#3591](https://github.com/cybersicilian/exilecraft/issues/
 Booted on the pack server on 2026-12-18 (fresh worlds, seed 3589; `/locate` from twelve spots in the Welkin, then
 the first sites force-loaded and their blocks counted):
 
-- **They place.** Four cities and eleven eyries were found from twelve spots between 1,800 and 3,600 blocks out.
+- **They place.** Four cities and twelve eyries were found from twelve spots between 1,800 and 3,600 blocks out.
+  The cities found were all west or south of the middle: about one city try in six places, so a world has few.
 - **They stand.** Within 40 blocks of a city's hall isle: about 2,200 grass, 60 to 310 windspar planks, 17 to 69
-  fences, a lantern. An eyrie: 540 grass, 59 planks, 10 fences, 2 lanterns.
-- **A search is slow where starts fail.** One `/locate` held a server tick for a minute and the watchdog stopped
-  the server. A start now plans its isles and checks the wild islands before it reads any ground (a column's
-  height is a whole noise column), and reads 9 columns, not 17.
+  fences, a lantern. Eyries: 540 to 2,400 grass, 59 to 85 planks, 10 to 19 fences.
+- **A search was slow where starts fail.** In the first boot one `/locate` held a server tick for a minute and the
+  watchdog stopped the server. A start now plans its isles and checks the wild islands before it reads any ground
+  (a column's height is a whole noise column), and reads 9 columns, not 17. After that every search answered in a
+  second, but the first one after a boot took 12 to 69 seconds on a loaded machine; what it waits on is not found.
+- **The cloud crossing crashed once** while a city loaded (`SkyCrossing`, a map written from several threads);
+  fixed, and the next two boots ran clean.
 - **Not yet seen:** a walk through one in a client, its people, its growth.
 
 ## What they look like
