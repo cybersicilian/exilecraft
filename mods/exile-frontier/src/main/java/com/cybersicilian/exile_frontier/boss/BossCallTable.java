@@ -129,6 +129,14 @@ public final class BossCallTable {
                     l.setCentre(at);
                     l.setPersistenceRequired();
                 })));
+        // The Lich Lord stands where he is called, with no Pale Court; his own summon is a lieutenant's Signet in the
+        // throne of the Fortress of Solitude (LichThroneBlock).
+        add(com.cybersicilian.exile_frontier.boss.lichlord.LichLordRegistry.LICH_LORD, "lich_lord", "the Lich Lord", Set.of(), null,
+                com.cybersicilian.exile_frontier.boss.lichlord.LichLordEntity.class,
+                (level, p) -> found(ahead(level, p, com.cybersicilian.exile_frontier.boss.lichlord.LichLordRegistry.LICH_LORD, 14.0, (l, at) -> {
+                    l.setCentre(at);
+                    l.setPersistenceRequired();
+                })));
         // The Dread Queen is seated where she is called and her riders come out round her until the Hall of Standards
         // and the Seal of the Seneschal land (#3113).
         add(FrontierRegistries.DREAD_QUEEN, "dread_queen", "the Dread Queen", Set.of(), null,

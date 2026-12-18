@@ -1,0 +1,11 @@
+{
+  "entity": "exile_frontier:lich_lord",
+  "on": {
+    "below_65": [
+      "exile_frontier.bark.lich_lord.below_65.1"
+    ],
+    "below_30": [
+      "exile_frontier.bark.lich_lord.below_30.1"
+    ]
+  }
+}

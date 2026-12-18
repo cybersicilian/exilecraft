@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
@@ -480,7 +481,12 @@ final class FortressOfSolitude {
             pl.set(x, SANCTUM + 1, -3, stair(pl, Direction.NORTH));
         }
         fill(pl, 0, SANCTUM + 2, -6, 0, SANCTUM + 5, -6, CHISEL);
-        pl.set(0, SANCTUM + 2, -5, stair(pl, Direction.NORTH));
+        // The seat is the throne itself where Exile Frontier is loaded: a lieutenant's Signet pressed into it calls
+        // the Lich Lord (docs/bosses/33-lich-lord.md). It faces down the hall; the Pale Court rises behind it.
+        BlockState seat = Placer.modBlock("exile_frontier:lich_throne", STAIRS);
+        pl.set(0, SANCTUM + 2, -5, seat.getBlock() instanceof StairBlock ? stair(pl, Direction.NORTH)
+                : seat.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                        ? seat.setValue(BlockStateProperties.HORIZONTAL_FACING, pl.turn(Direction.SOUTH)) : seat);
         fill(pl, -1, SANCTUM + 2, -6, -1, SANCTUM + 3, -6, PURPLE);
         fill(pl, 1, SANCTUM + 2, -6, 1, SANCTUM + 3, -6, PURPLE);
         pl.set(0, SANCTUM + 6, -6, Blocks.WITHER_SKELETON_SKULL.defaultBlockState());

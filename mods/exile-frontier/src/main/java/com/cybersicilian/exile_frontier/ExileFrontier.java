@@ -51,6 +51,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_frontier.boss.mossback.MossbackRegistry.register(modBus);
         com.cybersicilian.exile_frontier.boss.Tempering.register(modBus); // the Starborn Plate, every returned boss's part (#3380)
         com.cybersicilian.exile_frontier.boss.dreadlich.DreadLichRegistry.register(modBus); // the Sepulchre's lids, lectern and Register (#3201)
+        com.cybersicilian.exile_frontier.boss.lichlord.LichLordRegistry.register(modBus); // the Lich Lord, his throne, court and Signets
         com.cybersicilian.exile_frontier.boss.hollowstar.HollowRegistry.register(modBus); // the Hollow Star's Nullium and motes (#3200)
         com.cybersicilian.exile_frontier.boss.leviathan.LeviathanRegistry.register(modBus); // the Sapper Leviathan (#2999)
         com.cybersicilian.exile_frontier.boss.archon.ArchonRegistry.register(modBus); // the Archon's Key (#3223)

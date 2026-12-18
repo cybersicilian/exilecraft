@@ -1,0 +1,9 @@
+{
+  "_doc": "Creature types that keep a player company whatever else is true of them (boss/lichlord/Company). Owned creatures, townspeople, team mates and the court's prisoners already count in code; name here what a mod's soldiers and squad members are.",
+  "values": [
+    {
+      "id": "exile_frontier:court_prisoner",
+      "required": false
+    }
+  ]
+}

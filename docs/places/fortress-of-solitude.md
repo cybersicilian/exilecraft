@@ -4,8 +4,11 @@ Ian, 2026-12-17: "add somewhere (probably in ring 3) called the "Fortress of Sol
 floating fortress where the Lich Lord and his vampire lieutenants reign", "(which the malignance spreads out to
 neighboring island)".
 
-Status: the island, the fortress, its garrison and the malignance are built in code 2026-12-17, **not compiled and
-not seen in a world**. The Lich Lord's fight is planned, not built ([bosses/33-lich-lord.md](../bosses/33-lich-lord.md)).
+Status: the island, the fortress, its garrison and the malignance are built 2026-12-17 and compile; a GameTest
+(`FortressGameTest`) checks the structure, the Malign Isle biome and its two biome modifiers are registered, that the
+set places the one fortress over the Hardlands and that an island carrying the fortress starts there. **Nobody has
+seen it in a world yet.** The Lich Lord's fight and his lieutenants' moves are built on stand-in art and not yet
+played ([bosses/33-lich-lord.md](../bosses/33-lich-lord.md) § What is built).
 
 ![plan](img/fortress-of-solitude-plan.png)
 
@@ -56,12 +59,15 @@ goods (pure blood, hearts, fangs, a vampire book) and coins, and no finished gea
 ## Who holds it
 
 - **The Lich Lord, Unmourned King** (Act 6 side boss, level 520). Verb: never stand alone. He is called by pressing a
-  lieutenant's Signet into the arm of the throne. Planned only; today the throne is empty and nothing guards the
-  treasury but the garrison.
+  lieutenant's Signet into the arm of the throne in the sanctum, which raises the Pale Court out past the belfry: climb
+  the keep's ladder to the belfry and cross the rib bridge from its arch.
 - **Three vampire lieutenants**, one per hall: **the Confessor**, **the Cupbearer** and **the Castellan**. Today each
-  is a Vampirism vampire baron carrying his title, with one elder vampire and two vampires round him. Their own
-  moves and their Signets are owed. A lieutenant left alive joins the Lich Lord's second phase, so clearing the
-  halls first is a choice and not a lock (soft gate).
+  is a Vampirism vampire baron carrying his title, with one elder vampire and two vampires round him, and one move
+  of his own. The Confessor kneels to mend his court, and a blow while he kneels breaks it. The Cupbearer's cup fills
+  each time a player with nobody near is hurt; at three he drinks, unless a blow spills it. The Castellan rings the
+  largest knot of players and holds whoever is still in it. Each always drops his Signet. A lieutenant left alive
+  joins the Lich Lord's second phase, so clearing the halls first is a choice and not a lock (soft gate), though one
+  Signet is needed to call him.
 
 ## The malignance
 
@@ -84,12 +90,13 @@ The island's blight reaches the islands round it (`world/island/Taint`, `Maligna
 
 No GitHub issues were filed for these yet (the repository is public; they wait on Ian's word):
 
-1. **Build, boot and look.** Compile Exile Wilderness, fly to the fortress, check it stands whole on its island, the
-   garrison does not burn at dawn (they are all indoors as a hedge), and a neighbouring island shows the blight.
-2. **The Lich Lord's fight** ([33-lich-lord.md](../bosses/33-lich-lord.md)): entity, model, the Pale Court arena, the
-   throne as a block that takes a Signet.
-3. **The lieutenants:** each his own entity with one move of his own, and his Signet.
-4. **Art:** nothing here has art of its own; it is all Vampirism's and vanilla blocks.
+1. **Look at it in a world.** Fly to the fortress (`/locate structure exile_wilderness:fortress_of_solitude` in the
+   Welkin), check it stands whole on its island, the garrison does not burn at dawn (they are all indoors as a
+   hedge), a neighbouring island shows the blight, and the rib bridge meets the belfry's north arch.
+2. **Play the fight** and tune it: nothing in it has been fought ([33-lich-lord.md](../bosses/33-lich-lord.md)).
+3. **Art and sound:** the list in his plan (§ What is built). Nothing here has art of its own yet.
+4. **Exile Tinkers:** Kithbone as a plating material with Kinship, and the Forsaken modifier for Dissonant.
+5. **GameTests for the fight** (Kept and Alone by every lens, the Lance's one re-aim, Unanswered, the Solitude).
 
 ## Choices Ian may want to change
 

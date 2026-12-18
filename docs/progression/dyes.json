@@ -1131,6 +1131,20 @@
       "look": "a grave-green pallor, half there"
     },
     {
+      "id": "unmourned_ash",
+      "name": "Unmourned Ash",
+      "program": "drift",
+      "colours": [
+        "d9d2c0",
+        "8a8478"
+      ],
+      "source": [],
+      "boss": "exile_frontier:lich_lord",
+      "drop": "exile_frontier:entities/lich_lord",
+      "act": 6,
+      "look": "pale bone ash streaming off the piece"
+    },
+    {
       "id": "queens_velvet",
       "name": "Queen's Velvet",
       "program": "deep",

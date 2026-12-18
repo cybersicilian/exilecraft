@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "held=true": {
+      "model": "exile_frontier:block/gibbet_held"
+    },
+    "held=false": {
+      "model": "exile_frontier:block/gibbet"
+    }
+  }
+}

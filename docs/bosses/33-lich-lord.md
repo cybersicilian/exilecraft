@@ -3,8 +3,9 @@
 **Rung / act / level band:** Act 6 side boss, in the Welkin over the Hardlands (not a ladder gate, so it stays off the
 Reckoning Board). Levels 450 to 550, fought at level 520: above the Dread Lich and the Dread Queen, whom he outranks.
 **Fight:** 5 minutes, 3 phases (Dissonant adds a fourth). **Status:** new (2026-12-17). Ian: "a dark, ominous floating
-fortress where the Lich Lord and his vampire lieutenants reign". **Planning only: his fight is not built.** His house
-is: the [Fortress of Solitude](../places/fortress-of-solitude.md) stands in code, with his three lieutenants in it.
+fortress where the Lich Lord and his vampire lieutenants reign". **His fight is built in code (2026-12-17) on a
+stand-in body, and has not been played**: see [What is built](#what-is-built). His house, the
+[Fortress of Solitude](../places/fortress-of-solitude.md), stands in code with his three lieutenants in it.
 **Signature verb:** never stand alone. He is the lord of solitude, and every blow he owns is aimed at whoever has
 nobody beside them. A player in company takes half; a player alone takes it whole and feeds him.
 
@@ -196,6 +197,40 @@ but your own steps stops), `lich_lord.found` (two voices breathing in), `lich_lo
   `lich_lord_reveal`, `lich_lord_fall`; bestiary page; loot; `boss_shares`.
 - GameTests: Kept and Alone by every lens; Lance re-aims once; Unanswered ends when the banished are fetched; the
   Solitude's lights are the true places turned; a lieutenant alive arrives and a dead one does not.
+
+## What is built
+
+Built 2026-12-17 in `mods/exile-frontier/.../boss/lichlord/`, and not yet played by anyone:
+
+| Piece | In code | Differs from the plan above |
+|---|---|---|
+| The lever | `Company`: Kept is another player, a freed prisoner, an owned creature, a townsperson, a team mate or anything in the entity tag `exile_frontier:company`, within 5 blocks | Goety servants, Command squads and clay soldiers count only if they are owned, teamed or named in the tag; nothing names them yet |
+| Summon | `LichThroneBlock` (the fortress seats it in the sanctum): a Signet in its arm raises the Pale Court and calls him. A kill spends the Signet; a wipe sinks the court and keeps the Signet, and a bare hand calls him again | The court is level with the belfry (y + 8), 39 blocks behind the throne, joined to the belfry's arch by a rib bridge: a bridge from the sanctum would have met the gaol's roof |
+| The Pale Court | `PaleCourt`: a 22-block disc of its own blocks, six pillars, three gibbets, the oubliette islet 42 blocks off. Laid only in air and removed only where it is its own blocks, so it cannot eat the fortress | No crumbling floor in Hollow yet |
+| Halving and Heed | Every blow of his is halved on a Kept player; each Alone player heals him 0.5% a second, with ash streaming from them to him | As planned |
+| Pale Lance | A thread from the sceptre to the most-alone player for 22 ticks, re-aimed once if they become Kept, then a beam down the line, 16% | A beam, not a projectile of his own |
+| Sunder | A marked line across the floor (30 ticks), 10%, then a rib wall 3 high for 8 seconds; a rib breaks in a few blows | As planned |
+| Grasp | Circles under the three most-alone players (26 ticks), 12% and a 2-second hold unless Kept. Ends when his asking hand breaks | As planned |
+| Banish | Phase two on: a crimson thread (40 ticks, 80 with the crown broken), 8%, then the oubliette. He takes half until they are back, dead or fetched; the islet's bridge grows over 10 seconds. Two marks in phase three, never the whole group | As planned |
+| Long Night | Phase two on: a closing ring (60 ticks), then six seconds of dark with two Lances | Vanilla's Darkness effect, not a look of his own |
+| The Solitude | Once at 30%: 12 seconds in which nobody can be hurt. Players are blinded and each other, and the freed prisoners, glow through it; the gibbets open. Whoever comes within 2 blocks of another is found: 2 seconds of Bereft each (to 8), in which he takes double. Whoever is still alone at the end takes 30% and heals him 5% | Vanilla Blindness and Glowing stand in for the fog and the far lights; the lights are true places, not turned |
+| Dissonant, Hollow | Fourth phase at 15%: No Company But Mine (8 seconds in which only players and prisoners keep you). Hollow: he learns Mass Grave from a group fighting on one tile and says so; no Recall | As planned |
+| Recall | Fall off the court and you are set back on its rim at a quarter of your health; a second fall within 10 seconds is a real fall | As planned |
+| Lieutenants | `Lieutenant` lays one move over each titled baron, and each always drops his Signet. Those alive within 96 blocks come to the court at 65% | A layer over Vampirism's baron (as `MotherFight` over the Mother), not entities of their own |
+| Finisher | Forgotten (`LichLordFinisher`): broken by anyone on the held player's side stepping within 2 blocks | The shared finisher's clips; none of his own |
+| Drops | The Unmourned Crown (core, boss shares), 3 to 6 Kithbone, the Empty Cup, 1,200 to 2,400 coins, the Unmourned Ash dye | Forsaken (Dissonant) and Kithbone's smithing in Exile Tinkers are owed |
+
+**Art and sound owed** (every one a stand-in today, by the pack's convention of borrowing a finished creature until
+the new one's art exists):
+
+- His model, skin, crack and stump art and clips: he is drawn as the Dread Lich at 1.4 scale and plays its clips.
+- His particles (bone dust, cold wisp and grave fire are the Dread Lich's; crimson is plain dust) and his sounds
+  (all the Dread Lich's).
+- The prisoner: a plain humanoid in the default skin until the folk renderer dresses them.
+- Blocks and items: the throne (blackstone stairs), Pale Tile (calcite), Court Rib and Rib Wall (bone block), the
+  gibbet (iron bars, a spawner cage while it holds someone), the Signets, crown, cup and Kithbone (vanilla icons).
+- The lieutenants' tells are vanilla dust and bell sounds.
+- His reveal scene is the Dread Lich's cut scaled up; no fall scene; painting and disc wait on #1484.
 
 ## Open questions
 

@@ -17579,3 +17579,14 @@ Ian: "I'd like you to make flags like on castles etc. to be animated blocks that
 - **Malignance:** islands within 160 blocks are wholly blighted, thinning to none at 448; decided when an island generates and saved with it, never ticking or creeping in play. Islands at half strength or more take the Malign Isle biome. Overworld minor islands under the fortress are tainted too.
 - **Open:** whether the blight lifts when the Lich Lord dies (as built it cannot); one Signet or all three.
 - **Needs Vampirism:** every file naming it is conditioned, so without it there is no fortress.
+
+## The Lich Lord's fight as built (2026-12-17; Ian: "Let's continue to build that out please"; these are the agent's defaults)
+
+- **Where he is fought:** the Pale Court is level with the belfry, 39 blocks behind the throne, and is reached from the belfry's arch. A court at the sanctum's level would have run through the gaol's roof.
+- **Lieutenants:** a move laid over Vampirism's baron by his title, not an entity of their own. Smaller, and they stay Vampirism's creature for everything else (factions, drops).
+- **One Signet calls him;** a kill spends it, a wipe keeps it in the throne. All three are never required (soft gate).
+- **Company:** owned creatures, townspeople, team mates, other players, freed prisoners, and the entity tag `exile_frontier:company` for anything else a mod's followers are.
+- **Stand-ins, flagged as owed:** the Dread Lich's body, clips, particles and sounds; vanilla Blindness, Glowing and Darkness for the Solitude and the Long Night; vanilla textures on his blocks and items.
+- **His dye:** Unmourned Ash (drift), dropped as the vial.
+- **Open:** Kithbone's smithing (Kinship) and Forsaken wait on Exile Tinkers; whether the blight lifts at his death.
+

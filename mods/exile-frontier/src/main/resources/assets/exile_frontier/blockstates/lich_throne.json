@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "facing=south,signet=false": {
+      "model": "exile_frontier:block/lich_throne",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=south,signet=true": {
+      "model": "exile_frontier:block/lich_throne_signet",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=north,signet=false": {
+      "model": "exile_frontier:block/lich_throne",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,signet=true": {
+      "model": "exile_frontier:block/lich_throne_signet",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=east,signet=false": {
+      "model": "exile_frontier:block/lich_throne",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,signet=true": {
+      "model": "exile_frontier:block/lich_throne_signet",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west,signet=false": {
+      "model": "exile_frontier:block/lich_throne",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=west,signet=true": {
+      "model": "exile_frontier:block/lich_throne_signet",
+      "y": 0,
+      "uvlock": true
+    }
+  }
+}

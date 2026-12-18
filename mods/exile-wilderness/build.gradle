@@ -94,6 +94,9 @@ dependencies {
     // The other mods whose blocks the Overworld features place, for dev and GameTest runs only (shared pins:
     // gradle/worldgen-dev-mods.gradle). Without them the datapack fails to load and no world opens.
     worldgenOverworldMods.each { localRuntime it }
+    // Vampirism 1.10.13 (pack/mods/vampirism.pw.toml), for dev and GameTest runs only: the Fortress of Solitude's
+    // files are conditioned on it, so FortressGameTest finds no fortress without it.
+    localRuntime 'maven.modrinth:jVZ0F1wn:8KCSZKt6'
     // Curios gives the atlas its own slot. Soft: only world/atlas/AtlasCurios names its classes, behind
     // ModList.isLoaded("curios"). Same version as Exile Core's and pack/mods/curios.pw.toml.
     compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
