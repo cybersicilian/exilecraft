@@ -17731,5 +17731,5 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **Counts and positions:** a roost isle plus none to `gardens` wild isles by the seed; every form's positions are jittered.
 - **Isles hang 9 to 21 apart** (was 6 to 12), so a bridge has room to sag and wind.
 - **Bridges hang and wind:** sag up to 5, bow up to 8, wind up to 4, never steeper than half a block a block.
-- **A graph:** a spanning tree of the shortest clear bridges plus one to a third as many again. The ring-and-spokes wheel is gone; the form keeps the name `RING` and is a scatter in two shells.
+- **A web** (Ian, later that day: "like a web - some of them can be connected to more than one island"): a spanning tree of the shortest clear bridges plus half as many again to as many again as there are isles; 4 bridges an isle at most, 6 on the hall's (agent's figures). The ring-and-spokes wheel is gone; the form keeps the name `RING` and is a scatter in two shells.
 - **One roost isle** a town, set high: a spire and four lesser masts. The other garden isles have no spire.

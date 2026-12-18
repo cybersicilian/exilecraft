@@ -75,7 +75,7 @@ class SkyIsleTest {
                 new int[] {-8, -12, 4, -1}, new int[] {8, -11, 19, -1}, new int[] {-24, -12, -12, -1}, new int[] {-40, 3, -30, 12},
                 new int[] {29, 3, 40, 13}, new int[] {23, -12, 34, -1}, new int[] {-38, -13, -28, -1}, new int[] {-6, -28, 6, -16});
         java.util.Set<Integer> counts = new java.util.HashSet<>();
-        int sagging = 0, winding = 0, loops = 0, trees = 0, far = 0;
+        int sagging = 0, winding = 0, loops = 0, trees = 0, far = 0, isles = 0, webbed = 0;
         for (SkyCluster.Form form : SkyCluster.Form.values()) {
             for (long seed = 1; seed <= 8; seed++) {
                 SkyCluster.Plan plan = SkyCluster.plan(rects, 6, 26, 26, 420, seed, 3, form);
@@ -84,6 +84,16 @@ class SkyIsleTest {
                 int gardens = plan.isles().size() - plan.built();
                 assertTrue(gardens >= 1 && gardens <= 4, what + ": a roost isle and up to three wild ones");
                 assertEquals(plan.built(), plan.roost(), what + ": one roost isle");
+                int[] degree = new int[plan.isles().size()];
+                for (SkyBridge b : plan.bridges()) {
+                    degree[isleAt(plan, b.x0(), b.z0())]++;
+                    degree[isleAt(plan, b.x1(), b.z1())]++;
+                }
+                for (int d : degree) {
+                    isles++;
+                    if (d >= 2) webbed++;
+                    assertTrue(d <= SkyCluster.WEB + 2, what + ": " + d + " bridges on one isle");
+                }
                 if (plan.bridges().size() == plan.isles().size() - 1) trees++;
                 else loops++;
                 for (SkyIsle isle : plan.isles()) if (Math.abs(isle.floor() - 420) >= 4) far++;
@@ -141,7 +151,7 @@ class SkyIsleTest {
         }
         assertTrue(counts.size() >= 4, "towns differ in how many isles they have: " + counts);
         assertTrue(sagging >= 60 && winding >= 60, sagging + " bridges sag, " + winding + " wind");
-        assertTrue(loops >= 12, "a graph: " + loops + " towns with a loop, " + trees + " without");
+        assertTrue(loops >= 24 && webbed * 2 >= isles, "a web: " + loops + " of 32 towns with a loop, " + webbed + " of " + isles + " isles with two bridges or more");
         assertTrue(far >= 60, "isles stand at unlike heights: " + far + " four or more off the hall's");
         assertEquals(SkyCluster.Form.CLUSTER, SkyCluster.plan(rects.subList(0, 2), 6, 26, 26, 420, 3L, 0, SkyCluster.Form.RING).form(),
                 "too few isles for a form");

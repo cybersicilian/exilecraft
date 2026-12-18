@@ -34,13 +34,15 @@ public final class SkyCluster {
     /** The most a bridge bows to one side and winds, and the span it takes to bow or wind one block. */
     static final int BOW = 8, WIND = 4;
     static final double BOW_SPAN = 4, WIND_SPAN = 8;
+    /** The most bridges an isle takes in the web; the hall's takes two more. */
+    static final int WEB = 4;
     /** How far a town plan's isle may be shifted before the isles are pushed apart. */
     static final int JITTER = 10;
 
     /**
      * How a settlement's isles are set out. In every form the bridges make a graph (Ian, 2026-12-18: "islands should
      * not necessarily connect circularly, but in a graph"): the form's own chain where it has one, then the shortest
-     * clear bridges that make one town of it, then a few more between isles that hang close.
+     * clear bridges that make one town of it, then enough more between isles that hang close to make a web of it.
      */
     public enum Form {
         /** Where the town plan put them, shifted and pushed apart. */
@@ -263,12 +265,15 @@ public final class SkyCluster {
         for (int[] p : pairs) {   // any way sooner than an isle left alone
             if (net.find(p[0]) != net.find(p[1])) net.join(p[0], p[1], SkyBridge.between(isles[p[0]], isles[p[1]]));
         }
-        int more = n < 6 ? rng.nextInt(2) : 1 + rng.nextInt(n / 3);   // one to a third as many again, where two isles hang close
+        // A web (Ian, 2026-12-18: "like a web - some of them can be connected to more than one island"): half as many
+        // again to as many again, between isles that hang close, no isle with more than WEB bridges but the hall's.
+        int more = n < 4 ? rng.nextInt(2) : (n + 1) / 2 + rng.nextInt(n / 2 + 1);
         for (int[] p : pairs) {
             double gap = Math.hypot(px[p[1]] - px[p[0]], pz[p[1]] - pz[p[0]]) - reach[p[0]] - reach[p[1]];
-            if (more == 0 || gap > GAP + GAP_MORE + 10) break;
+            if (more == 0 || gap > GAP + GAP_MORE + 14) break;
+            if (net.degree(p[0]) >= (p[0] == 0 ? WEB + 2 : WEB) || net.degree(p[1]) >= WEB) continue;
             // not between two turns of a stair, or two reaches of a spine, that stand far apart in height
-            if (!net.linked(p[0], p[1]) && Math.abs(dy[p[1]] - dy[p[0]]) <= STEP && rng.nextInt(5) < 3 && net.hang(p[0], p[1])) more--;
+            if (!net.linked(p[0], p[1]) && Math.abs(dy[p[1]] - dy[p[0]]) <= STEP && rng.nextInt(5) < 4 && net.hang(p[0], p[1])) more--;
         }
         List<int[]> links = net.links;
         if (form == Form.CLUSTER || form == Form.RING) climb(links, dy, n, rng);
@@ -485,6 +490,12 @@ public final class SkyCluster {
             spans.add(b);
             covers.add(new java.util.HashSet<>(b.cells().keySet()));
             group[find(i)] = find(j);
+        }
+
+        int degree(int i) {
+            int d = 0;
+            for (int[] l : links) if (l[0] == i || l[1] == i) d++;
+            return d;
         }
 
         boolean linked(int i, int j) {

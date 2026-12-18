@@ -60,9 +60,11 @@ The sky has no ground to score, so a sky start raises its own (`role/growth/SkyS
     Outside a stair an isle stands 9 under to 12 over the hall's. After the form sets them out, the isles are pushed
     apart until 9 to 21 blocks of open sky lie between each pair. A town that would reach past 220 blocks from its
     hall is set out as a scatter instead.
-  - **The bridges make a graph.** In order: the form's own chain (spine and stair), then the shortest clear bridges
-    that make one town of it, then one to a third as many again between isles that hang close (none or one in a town of under
-    six isles). So a town branches and loops, and no form is a wheel.
+  - **The bridges make a web** (Ian, 2026-12-18: "like a web - some of them can be connected to more than one
+    island"). In order: the form's own chain (spine and stair), then the shortest clear bridges that make one town
+    of it, then half as many again to as many again as there are isles, between isles that hang within 36 blocks.
+    No isle takes more than 4 bridges (the hall's 6), and none joins two isles more than 6 apart in height. In the
+    test's 32 towns, three isles in four have two bridges or more.
   - **Clear of the wild islands, isle by isle.** Every isle's rim keeps 44 blocks from each place a wild island may
     start, or the start gives up. So `clear_blocks` only needs to cover the hall's isle (112 or 128).
 - **Bridges** (`SkyBridge`; Ian, 2026-12-18: "bridges should be roughly parabolic and curvey and windy"). A bridge
