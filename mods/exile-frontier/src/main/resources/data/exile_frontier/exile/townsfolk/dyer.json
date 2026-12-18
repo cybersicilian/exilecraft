@@ -1,0 +1,69 @@
+{
+  "name": "Dyer",
+  "order": 28,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:red_dye",
+      "minecraft:blue_dye",
+      "minecraft:yellow_dye",
+      "exile_core:wearable_dye"
+    ]
+  },
+  "slim": true,
+  "room": "weaving_room",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.dyer.greet.1",
+      "exile_frontier.dyer.greet.2",
+      "exile_frontier.dyer.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:red_dye",
+      "count": 2,
+      "copper": 12
+    },
+    {
+      "item": "minecraft:blue_dye",
+      "count": 2,
+      "copper": 12
+    },
+    {
+      "item": "minecraft:yellow_dye",
+      "count": 2,
+      "copper": 12
+    },
+    {
+      "item": "minecraft:black_dye",
+      "count": 2,
+      "copper": 12
+    },
+    {
+      "item": "minecraft:white_dye",
+      "count": 2,
+      "copper": 12
+    },
+    {
+      "item": "exile_core:alum",
+      "count": 2,
+      "copper": 20
+    },
+    {
+      "item": "exile_core:wearable_dye",
+      "copper": 40,
+      "per_day": 4
+    }
+  ],
+  "likes": [
+    "shepherd",
+    "tailor",
+    "exile_frontier:clothier"
+  ],
+  "dislikes": [
+    "mason"
+  ],
+  "_note": "Dyes and dyed clothes: the primaries, black and white, alum as the mordant, and wearable dye. Needs a weaving room."
+}

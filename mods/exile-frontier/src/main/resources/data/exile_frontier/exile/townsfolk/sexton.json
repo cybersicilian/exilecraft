@@ -1,0 +1,47 @@
+{
+  "name": "Sexton",
+  "order": 42,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_legends:headstone",
+      "exile_legends:coffin",
+      "minecraft:bone"
+    ]
+  },
+  "slim": false,
+  "room": "chapel",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.sexton.greet.1",
+      "exile_frontier.sexton.greet.2",
+      "exile_frontier.sexton.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:candle",
+      "count": 2,
+      "copper": 16
+    },
+    {
+      "item": "exile_legends:headstone",
+      "copper": 80
+    },
+    {
+      "item": "exile_legends:coffin",
+      "copper": 150,
+      "per_day": 2
+    }
+  ],
+  "likes": [
+    "cleric",
+    "mason"
+  ],
+  "dislikes": [
+    "exile_frontier:hexer",
+    "exile_frontier:zoologist"
+  ],
+  "_note": "Funerals, graves and shades: headstones, coffins and candles. Needs a chapel."
+}

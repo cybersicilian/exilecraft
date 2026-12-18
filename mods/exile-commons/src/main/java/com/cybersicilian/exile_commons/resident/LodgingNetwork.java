@@ -13,7 +13,10 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/** The lodge's two packets: a lodger's board of towns ({@link Lodgings#interact}), and the town picked on it. */
+/**
+ * The lodge's two packets: a lodger's board of towns ({@link Lodgings#interact}), and the town picked on it. A
+ * specialist asked to move town uses the same two ({@code world/Relocations}).
+ */
 public final class LodgingNetwork {
     /** Most towns one board lists (the board's own limit). */
     static final int MOST_TOWNS = 160;
@@ -69,7 +72,11 @@ public final class LodgingNetwork {
         r.playToClient(Board.TYPE, Board.CODEC, (board, ctx) -> ctx.enqueueWork(
                 () -> com.cybersicilian.exile_commons.client.LodgingBoard.open(board)));
         r.playToServer(Place.TYPE, Place.CODEC, (place, ctx) -> ctx.enqueueWork(() -> {
-            if (ctx.player() instanceof ServerPlayer player) Lodgings.place(player, place.lodger(), place.town());
+            if (!(ctx.player() instanceof ServerPlayer player)) return;
+            // A specialist living in a town is being moved (world/Relocations); anyone else on a board is a lodger.
+            if (!com.cybersicilian.exile_commons.world.Relocations.place(player, place.lodger(), place.town())) {
+                Lodgings.place(player, place.lodger(), place.town());
+            }
         }));
     }
 }

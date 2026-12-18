@@ -1,0 +1,55 @@
+{
+  "name": "Cook",
+  "order": 14,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_core:spice_mix",
+      "exile_core:clay_cooking_pot"
+    ]
+  },
+  "slim": false,
+  "room": "dining_room",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.cook.greet.1",
+      "exile_frontier.cook.greet.2",
+      "exile_frontier.cook.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exile_core:sea_salt",
+      "count": 4,
+      "copper": 16
+    },
+    {
+      "item": "exile_core:spice_mix",
+      "copper": 30
+    },
+    {
+      "item": "exile_wilderness:pepper_cutting",
+      "copper": 60,
+      "per_day": 2
+    },
+    {
+      "item": "exile_core:clay_cooking_pot",
+      "copper": 120
+    },
+    {
+      "item": "exile_core:pickling_crock",
+      "copper": 150,
+      "after": "boss/tolling_ring"
+    }
+  ],
+  "likes": [
+    "farmer",
+    "butcher",
+    "exile_frontier:potter"
+  ],
+  "dislikes": [
+    "exile_frontier:hexer"
+  ],
+  "_note": "The kitchen by hand and food variety: salt, spice, a pepper cutting, the pot and the pickling crock. Needs a dining room."
+}

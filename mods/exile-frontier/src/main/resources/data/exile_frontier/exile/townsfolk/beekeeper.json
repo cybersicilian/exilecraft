@@ -1,0 +1,51 @@
+{
+  "name": "Beekeeper",
+  "order": 23,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:honeycomb",
+      "minecraft:honey_bottle"
+    ]
+  },
+  "slim": true,
+  "room": "apiary",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.beekeeper.greet.1",
+      "exile_frontier.beekeeper.greet.2",
+      "exile_frontier.beekeeper.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:honeycomb",
+      "count": 2,
+      "copper": 24
+    },
+    {
+      "item": "minecraft:honey_bottle",
+      "copper": 30
+    },
+    {
+      "item": "minecraft:candle",
+      "count": 2,
+      "copper": 16
+    },
+    {
+      "item": "exile_genomics:bee_box",
+      "copper": 200,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "farmer",
+    "exile_frontier:herbalist",
+    "#minecraft:is_forest"
+  ],
+  "dislikes": [
+    "exile_frontier:sapper"
+  ],
+  "_note": "Bee breeding (Exile Genomics) and the apiary room: the bee box, comb, honey and candles. Needs an apiary."
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Marshal",
+  "order": 44,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_command:spotters_glass",
+      "exile_command:alarm_bell",
+      "exile_legends:camp_banner"
+    ]
+  },
+  "slim": false,
+  "room": "command_post",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.marshal.greet.1",
+      "exile_frontier.marshal.greet.2",
+      "exile_frontier.marshal.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exile_core:dart_trap",
+      "copper": 120
+    },
+    {
+      "item": "exile_legends:camp_banner",
+      "copper": 150
+    },
+    {
+      "item": "exile_command:alarm_bell",
+      "copper": 200,
+      "per_day": 1
+    },
+    {
+      "item": "exile_command:spotters_glass",
+      "copper": 250,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:arrow_turret",
+      "copper": 600,
+      "after": "boss/splinter_matriarch",
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:musket_turret",
+      "copper": 1500,
+      "after": "boss/foundry_keeper",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "weaponsmith",
+    "armorer",
+    "exile_frontier:wallwright"
+  ],
+  "dislikes": [
+    "exile_frontier:peddler"
+  ],
+  "_note": "Invasions and command: the alarm bell, spotter's glass and camp banner, dart traps, then turrets down the boss ladder. Needs a command post."
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Apothecary",
+  "order": 32,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_core:mortar_and_pestle",
+      "exile_core:retort"
+    ]
+  },
+  "slim": true,
+  "room": "apothecary",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.apothecary.greet.1",
+      "exile_frontier.apothecary.greet.2",
+      "exile_frontier.apothecary.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exile_core:rock_salt",
+      "count": 4,
+      "copper": 16
+    },
+    {
+      "item": "exile_core:alum",
+      "count": 2,
+      "copper": 20
+    },
+    {
+      "item": "exile_core:flask",
+      "count": 2,
+      "copper": 30
+    },
+    {
+      "item": "exile_core:mortar_and_pestle",
+      "copper": 80,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:retort",
+      "copper": 240,
+      "after": "boss/tolling_ring",
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:crucible",
+      "copper": 300,
+      "after": "boss/foundry_keeper",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "cleric",
+    "exile_frontier:herbalist",
+    "exile_frontier:mender"
+  ],
+  "dislikes": [
+    "exile_frontier:sapper"
+  ],
+  "_note": "Alchemy and early chemistry: flasks, the mortar, salts and alum, the retort after the Tolling Ring, the crucible after the Foundry Keeper. Needs an apothecary."
+}

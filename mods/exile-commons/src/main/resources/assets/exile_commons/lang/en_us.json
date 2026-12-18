@@ -234,6 +234,7 @@
   "exile_commons.talk.rent_short": "Not without beads, I'm afraid.",
   "exile_commons.talk.rent_full": "There is no free room.",
   "exile_commons.talk.offer_room": "This room could be yours",
+  "exile_commons.talk.move_town": "Move to another town",
   "exile_commons.talk.offer_room_done": "It's better than mine. I'll sleep here from tonight.",
   "exile_commons.talk.offer_room_moved_out": "A room of my own at last! I'll move my things tonight.",
   "exile_commons.talk.offer_room_worse": "Thank you, but I'm better off where I am.",

@@ -1,0 +1,52 @@
+{
+  "name": "Prospector",
+  "order": 33,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:raw_copper",
+      "minecraft:raw_iron",
+      "exile_core:davy_lamp"
+    ]
+  },
+  "slim": false,
+  "room": "mine",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.prospector.greet.1",
+      "exile_frontier.prospector.greet.2",
+      "exile_frontier.prospector.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:torch",
+      "count": 8,
+      "copper": 12
+    },
+    {
+      "item": "exile_core:copper_lantern",
+      "copper": 40
+    },
+    {
+      "item": "exile_core:davy_lamp",
+      "copper": 150,
+      "per_day": 1
+    },
+    {
+      "item": "minecraft:brush",
+      "copper": 80,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "mason",
+    "exile_frontier:gemcutter",
+    "exile_frontier:delver"
+  ],
+  "dislikes": [
+    "#minecraft:is_ocean"
+  ],
+  "_note": "Mining and rockhounding: light for the shaft, the Davy lamp for bad air, a brush for finds. Needs a mine."
+}

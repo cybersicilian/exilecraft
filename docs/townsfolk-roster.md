@@ -107,6 +107,53 @@ Realtor 12, Sapper 15, Mender 20, Herbalist 25, Archivist 30, Arcanist 35, Mecha
 Delver 65, Hexer 70. Commons now keeps its own boss flags: any `#c:bosses` creature a player kills sets `killed/<mod>` and
 `killed/<mod>:<creature>` (Goety's bosses were added to the tag), so a specialist or ware can wait on any mod's boss.
 
+## Specialists for the pack's systems (2026-12-18)
+
+Ian: "flesh out the quantity of these well, especially to support various systems in place". Fifteen more, each
+standing for one system and, all but the Aeronaut, asking for that system's room, so building the room is what
+brings them. All are data only (`exile_frontier/exile/townsfolk/`), with a look and three lines each; none has a
+verb of their own yet ([#3612](https://github.com/cybersicilian/exilecraft/issues/3612)). Written unbuilt.
+
+| Specialist | Arrives when | Needs | System | Sells |
+| --- | --- | --- | --- | --- |
+| Potter | someone holds clay or a brick | kiln house | clay forming, pit kiln | unfired crock, jar, pot and flower pot; fired crock and storage jar after the Tolling Ring |
+| Cook | someone holds spice mix or a clay cooking pot | dining room | kitchen by hand, food variety | sea salt, spice mix, pepper cutting, cooking pot; pickling crock after the Ring |
+| Stablemaster | someone holds a saddle, lead or hay bale | stable | husbandry, haulage | hay, lead, saddle, wheelbarrow; name tag after the Ring |
+| Trapper | someone holds a pelt, raw hide or snare | hunting lodge | hunting, bait | cut bait, rat trap, snare, lure; hunt banner after the Splinter Matriarch |
+| Beekeeper | someone holds honeycomb or honey | apiary | bee breeding (Exile Genomics) | comb, honey, candles, bee box |
+| Dyer | someone holds a dye | weaving room | dyes | red, blue, yellow, black, white dye; alum; wearable dye |
+| Clothier | someone holds a cloak, spinning wheel or sewing table | weaving room | clothes, vanity slots | string, wool, cloak, spinning wheel, sewing table |
+| Apothecary | someone holds a mortar or retort | apothecary | alchemy, early chemistry | rock salt, alum, flasks, mortar; retort after the Ring; crucible after the Foundry Keeper |
+| Prospector | someone holds raw copper, raw iron or a Davy lamp | mine | mining, rockhounding | torches, copper lantern, Davy lamp, brush |
+| Shipwright | someone holds a boat or sextant | quay house | seas, finding your way on the globe | boat, chest boat, brass compass; star chart and sextant after the Ring |
+| Chronicler | someone holds a chronicle or a book and quill | archive | history, letters, notices | ink, parchment, book, notice board, seal kit |
+| Sexton | someone holds a headstone, coffin or bone | chapel | funerals, graves, shades | candles, headstone, coffin |
+| Marshal | someone holds a spotter's glass, alarm bell or camp banner | command post | invasions and command, defences | dart trap, camp banner, alarm bell, spotter's glass; arrow turret after the Matriarch; musket turret after the Keeper |
+| Chirurgeon | someone holds an implant frame or mirror | clean room | implants | bandages, splint, implant mirror; implant frame after the Keeper |
+| Aeronaut | the Gale Orrery falls | bedroom | climbing, the sky | cloudcloth, hemp grapnel, barbed grapnel |
+
+Arrival order: Potter 8, Cook 14, Stablemaster 18, Trapper 22, Beekeeper 23, Dyer 28, Clothier 29, Apothecary 32,
+Prospector 33, Shipwright 36, Chronicler 38, Sexton 42, Marshal 44, Chirurgeon 48, Aeronaut 62. The Glassblower now
+sells period glass too: crude panes, lead glass, and crystal panes after the Keeper.
+
+Also in the files and not in the tables above: Gemcutter, Netmender, Tinker Smith, Verdant, Wallwright, Hollowed
+Defector, Piglin Prisoner, the four rescued Reach craftsmen (Glassblower, Horologist, Lens Grinder, Lineman), the
+Locksmith and the Fence (Exile Commons), the Delve Guide (Exile Command), and Exile Legends' ten faction envoys and
+quartermasters. That makes 54 specialists.
+
+## Moving a specialist (2026-12-18)
+
+Ian: "we also need to be able to move them around". Two moves:
+
+- **To another room of their town:** stand in a free bedroom and talk to them; "This room could be yours"
+  ([houses.md](houses.md) § Whose room). This was there already.
+- **To another town:** their talk box has **Move to another town** for one of the town's own (its charter holder or
+  their house) and for anyone they count a friend. The lodge's board of towns stands up beside them: towns that
+  have a free bedroom, the room their work needs and none of their kind are lit, nearest first. Pick one and they
+  go, as the same person: skills, purse and what they think of everyone go with them. The town they left waits 30
+  days before another of their kind comes by the daily step, so a move is not a way to copy them
+  (`exile_commons` `world/Relocations`).
+
 ## Rescued residents lodge until placed (2026-12-06, #2483)
 
 Ian: rescued people "take residence in a residential wing off of the crypod hall until you give them a place to

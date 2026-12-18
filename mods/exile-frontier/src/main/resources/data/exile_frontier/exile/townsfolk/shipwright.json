@@ -1,0 +1,60 @@
+{
+  "name": "Shipwright",
+  "order": 36,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:oak_boat",
+      "minecraft:spruce_boat",
+      "minecraft:birch_boat",
+      "exile_core:sextant"
+    ]
+  },
+  "slim": false,
+  "room": "quay_house",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.shipwright.greet.1",
+      "exile_frontier.shipwright.greet.2",
+      "exile_frontier.shipwright.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:oak_boat",
+      "copper": 80
+    },
+    {
+      "item": "minecraft:oak_chest_boat",
+      "copper": 160
+    },
+    {
+      "item": "exile_core:brass_compass",
+      "copper": 300,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:star_chart",
+      "copper": 200,
+      "after": "boss/tolling_ring",
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:sextant",
+      "copper": 500,
+      "after": "boss/tolling_ring",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "fisher",
+    "exile_frontier:angler",
+    "exile_frontier:netmender",
+    "#minecraft:is_ocean"
+  ],
+  "dislikes": [
+    "#c:is_underground"
+  ],
+  "_note": "The seas and finding your way on the globe: boats, the brass compass, and the star chart and sextant after the Tolling Ring. Needs a quay house."
+}

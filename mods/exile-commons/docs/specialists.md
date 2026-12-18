@@ -77,6 +77,15 @@ a `verb`), **Happiness** (their mood, the neighbour they like or dislike most, a
 press buttons. They stand still and face you while you talk. The box is Exile Core's `Talk` (any entity implementing
 `Talker` can use it); Commons' side is `world/TownTalk`.
 
+## Moving town
+
+A specialist living in a town has a **Move to another town** button for a member of that town (`Town.member`) or
+anyone at `friendly` or better with them. It sends the lodge's board (`LodgingNetwork.Board`, `Lodgings.choices`);
+the pick comes back on `LodgingNetwork.Place`, which `world/Relocations.place` answers first and `Lodgings.place`
+otherwise. The same `Townsperson` record moves (its id, skills, purse and relationships), the old town's
+`specialistReturnDay` is set `Relocations.AWAY_DAYS` (30) ahead, and their body is respawned at the new town by the
+daily step. A keeper at a post is never offered the button.
+
 ## Verbs
 
 A verb is one button in the talk box. Pressing it does the verb and their answer replaces the line. Other mods add

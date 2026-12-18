@@ -29,6 +29,22 @@
       "item": "exile_core:pyrrhium_dust",
       "count": 1,
       "copper": 1200
+    },
+    {
+      "item": "exile_wilderness:crude_glass_pane",
+      "count": 4,
+      "copper": 20
+    },
+    {
+      "item": "exile_core:lead_glass",
+      "count": 2,
+      "copper": 60
+    },
+    {
+      "item": "exile_wilderness:crystal_glass_pane",
+      "count": 2,
+      "copper": 120,
+      "after": "boss/foundry_keeper"
     }
   ],
   "verb": {

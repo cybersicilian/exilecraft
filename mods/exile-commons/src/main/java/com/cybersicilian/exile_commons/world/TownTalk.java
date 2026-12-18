@@ -123,6 +123,7 @@ final class TownTalk {
         TownTongues.option(player, e).ifPresent(options::add);   // bilingual interpreter for the town's tongue (#2277)
         Lettings.option(player, e).ifPresent(options::add);
         RoomOffers.option(player, e).ifPresent(options::add);   // a free bedroom you stand in (docs/houses.md § Whose room)
+        Relocations.option(player, e).ifPresent(options::add);   // a specialist, to another town (2026-12-18)
         if (e.talkPerson(player.serverLevel()).isPresent()) {
             options.add(new Talk.Option(HAPPINESS, Component.translatable("exile_commons.talk.happiness")));
         }
@@ -161,6 +162,7 @@ final class TownTalk {
             });
             case Lettings.RENT -> say(player, e, Lettings.rent(player, e));
             case RoomOffers.OFFER -> say(player, e, RoomOffers.press(player, e));
+            case Relocations.MOVE -> Relocations.press(player, e);
             case TownErrands.ERRAND -> TownErrands.press(player, e);
             case TownErrands.TAKE -> TownErrands.take(player, e);
             case TownTongues.INTERPRET -> say(player, e, TownTongues.hire(player, e));

@@ -830,6 +830,291 @@
      }
     ]
    }
+  },
+  "exile_frontier:potter": {
+   "look": {
+    "tone": "sienna",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "grey"
+     },
+     "face": {
+      "part": "round"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   }
+  },
+  "exile_frontier:cook": {
+   "look": {
+    "tone": "olive",
+    "eyes": "hazel",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "dark_brown"
+     },
+     "beard": {
+      "part": "moustache"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "shopkeeper"
+     }
+    }
+   }
+  },
+  "exile_frontier:stablemaster": {
+   "look": {
+    "tone": "tan",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "ponytail",
+      "colour": "chestnut"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "outfit": {
+      "part": "wayfinder"
+     }
+    }
+   }
+  },
+  "exile_frontier:trapper": {
+   "look": {
+    "tone": "fair",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "shag",
+      "colour": "auburn"
+     },
+     "beard": {
+      "part": "full"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "outfit": {
+      "part": "angler"
+     }
+    }
+   }
+  },
+  "exile_frontier:beekeeper": {
+   "look": {
+    "tone": "honey",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "twin_braids",
+      "colour": "strawberry"
+     },
+     "hide": {
+      "part": "freckles"
+     },
+     "outfit": {
+      "part": "herbalist"
+     }
+    }
+   }
+  },
+  "exile_frontier:dyer": {
+   "look": {
+    "tone": "brown",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "afro",
+      "colour": "black"
+     },
+     "tattoo": {
+      "part": "wrist_bands"
+     },
+     "outfit": {
+      "part": "herbalist"
+     }
+    }
+   }
+  },
+  "exile_frontier:clothier": {
+   "look": {
+    "tone": "porcelain",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "slicked",
+      "colour": "silver"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "shopkeeper"
+     }
+    }
+   }
+  },
+  "exile_frontier:apothecary": {
+   "look": {
+    "tone": "light",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "parted",
+      "colour": "white"
+     },
+     "beard": {
+      "part": "goatee"
+     },
+     "outfit": {
+      "part": "mender"
+     }
+    }
+   }
+  },
+  "exile_frontier:prospector": {
+   "look": {
+    "tone": "umber_brown",
+    "eyes": "black",
+    "picks": {
+     "hair": {
+      "part": "buzzed",
+      "colour": "black"
+     },
+     "beard": {
+      "part": "short"
+     },
+     "scar": {
+      "part": "brow"
+     },
+     "outfit": {
+      "part": "miner"
+     }
+    }
+   }
+  },
+  "exile_frontier:shipwright": {
+   "look": {
+    "tone": "rosy",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "receding",
+      "colour": "grey"
+     },
+     "beard": {
+      "part": "mutton_chops"
+     },
+     "hide": {
+      "part": "weathered"
+     },
+     "outfit": {
+      "part": "angler"
+     }
+    }
+   }
+  },
+  "exile_frontier:chronicler": {
+   "look": {
+    "tone": "fair",
+    "eyes": "hazel",
+    "picks": {
+     "hair": {
+      "part": "bun",
+      "colour": "white"
+     },
+     "face": {
+      "part": "lined"
+     },
+     "outfit": {
+      "part": "archivist"
+     }
+    }
+   }
+  },
+  "exile_frontier:sexton": {
+   "look": {
+    "tone": "porcelain",
+    "eyes": "grey",
+    "picks": {
+     "hair": {
+      "part": "receding",
+      "colour": "black"
+     },
+     "face": {
+      "part": "hollow"
+     },
+     "outfit": {
+      "part": "refugee"
+     }
+    }
+   }
+  },
+  "exile_frontier:marshal": {
+   "look": {
+    "tone": "brown",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "side_shave",
+      "colour": "dark_brown"
+     },
+     "scar": {
+      "part": "cheek"
+     },
+     "face": {
+      "part": "strong_jaw"
+     },
+     "outfit": {
+      "part": "gunsmith"
+     }
+    }
+   }
+  },
+  "exile_frontier:chirurgeon": {
+   "look": {
+    "tone": "light",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "cropped",
+      "colour": "auburn"
+     },
+     "makeup": {
+      "part": "eye_shadow"
+     },
+     "outfit": {
+      "part": "mender"
+     }
+    }
+   }
+  },
+  "exile_frontier:aeronaut": {
+   "look": {
+    "tone": "jet",
+    "eyes": "amber",
+    "picks": {
+     "hair": {
+      "part": "side_shave",
+      "colour": "white"
+     },
+     "tattoo": {
+      "part": "sleeve"
+     },
+     "outfit": {
+      "part": "lineman"
+     }
+    }
+   }
   }
  }
 }

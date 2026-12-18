@@ -54,7 +54,7 @@ public final class Lodgings extends SavedData {
     /** Ticks between sweeps for newly freed residents. */
     static final int SWEEP_TICKS = 200;
     /** How near a lodger the player must stand when they pick a town. */
-    static final double REACH = 8;
+    public static final double REACH = 8;
 
     /** Where lodgers sleep, in the overworld; the world spawn until a content mod says otherwise. */
     private static Function<ServerLevel, List<BlockPos>> beds = level -> List.of(level.getSharedSpawnPos());
@@ -167,7 +167,7 @@ public final class Lodgings extends SavedData {
     }
 
     /** Every town, open ones first, nearest first. */
-    static List<Choice> choices(ServerLevel level, TownspersonEntity lodger) {
+    public static List<Choice> choices(ServerLevel level, TownspersonEntity lodger) {
         ResidentDefinition def = lodger.residentId().map(ResidentDefinitions::get).orElse(null);
         List<Choice> out = new ArrayList<>();
         String here = level.dimension().location().toString();
@@ -181,7 +181,7 @@ public final class Lodgings extends SavedData {
     }
 
     /** What the town lacks for them, as a lang key; empty when they can move in. */
-    static String lacks(SettlementData.Town town, ResidentDefinition def, String id) {
+    public static String lacks(SettlementData.Town town, ResidentDefinition def, String id) {
         if (town.settlement.people.stream().anyMatch(p -> id.equals(p.specialist))) return "exile_commons.lodging.lacks.taken";
         if (town.settlement.freeBedrooms <= 0) return "exile_commons.lodging.lacks.bedroom";
         if (def != null && !def.room().equals("bedroom")) {

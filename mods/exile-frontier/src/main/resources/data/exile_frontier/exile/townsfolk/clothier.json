@@ -1,0 +1,58 @@
+{
+  "name": "Clothier",
+  "order": 29,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_core:cloak",
+      "exile_core:spinning_wheel",
+      "exile_core:sewing_table"
+    ]
+  },
+  "slim": true,
+  "room": "weaving_room",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.clothier.greet.1",
+      "exile_frontier.clothier.greet.2",
+      "exile_frontier.clothier.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:string",
+      "count": 8,
+      "copper": 20
+    },
+    {
+      "item": "minecraft:white_wool",
+      "count": 4,
+      "copper": 24
+    },
+    {
+      "item": "exile_core:cloak",
+      "copper": 120,
+      "per_day": 2
+    },
+    {
+      "item": "exile_core:spinning_wheel",
+      "copper": 200,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:sewing_table",
+      "copper": 260,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "tailor",
+    "shepherd",
+    "exile_frontier:dyer"
+  ],
+  "dislikes": [
+    "butcher"
+  ],
+  "_note": "Clothes and the vanity slots: the cloak, the spinning wheel and the sewing table, wool and thread. Needs a weaving room."
+}

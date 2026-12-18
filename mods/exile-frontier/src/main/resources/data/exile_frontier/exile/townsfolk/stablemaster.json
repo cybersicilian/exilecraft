@@ -1,0 +1,58 @@
+{
+  "name": "Stablemaster",
+  "order": 18,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:saddle",
+      "minecraft:lead",
+      "minecraft:hay_block"
+    ]
+  },
+  "slim": false,
+  "room": "stable",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.stablemaster.greet.1",
+      "exile_frontier.stablemaster.greet.2",
+      "exile_frontier.stablemaster.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:hay_block",
+      "count": 2,
+      "copper": 30
+    },
+    {
+      "item": "minecraft:lead",
+      "copper": 40
+    },
+    {
+      "item": "minecraft:saddle",
+      "copper": 300,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:wheelbarrow",
+      "copper": 250,
+      "per_day": 1
+    },
+    {
+      "item": "minecraft:name_tag",
+      "copper": 200,
+      "after": "boss/tolling_ring",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "farmer",
+    "shepherd",
+    "#minecraft:is_savanna"
+  ],
+  "dislikes": [
+    "exile_frontier:gunsmith"
+  ],
+  "_note": "Husbandry and haulage: tack, fodder and the wheelbarrow. Needs a stable."
+}

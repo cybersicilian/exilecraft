@@ -1,0 +1,57 @@
+{
+  "name": "Potter",
+  "order": 8,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:clay_ball",
+      "minecraft:brick"
+    ]
+  },
+  "slim": false,
+  "room": "kiln_house",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.potter.greet.1",
+      "exile_frontier.potter.greet.2",
+      "exile_frontier.potter.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exile_core:unfired_crock",
+      "copper": 20
+    },
+    {
+      "item": "exile_core:unfired_storage_jar",
+      "copper": 30
+    },
+    {
+      "item": "exile_core:unfired_cooking_pot",
+      "copper": 30
+    },
+    {
+      "item": "exile_core:unfired_flower_pot",
+      "copper": 12
+    },
+    {
+      "item": "exile_core:crock",
+      "copper": 60,
+      "after": "boss/tolling_ring"
+    },
+    {
+      "item": "exile_core:storage_jar",
+      "copper": 90,
+      "after": "boss/tolling_ring"
+    }
+  ],
+  "likes": [
+    "mason",
+    "exile_frontier:cook"
+  ],
+  "dislikes": [
+    "exile_frontier:sapper"
+  ],
+  "_note": "Clay forming and the pit kiln: sells the unfired shapes from the start and fired ones after the Tolling Ring. Needs a kiln house."
+}

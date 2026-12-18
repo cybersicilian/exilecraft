@@ -1,0 +1,56 @@
+{
+  "name": "Trapper",
+  "order": 22,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_core:pelt",
+      "exile_core:raw_hide",
+      "exile_legends:snare"
+    ]
+  },
+  "slim": false,
+  "room": "hunting_lodge",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.trapper.greet.1",
+      "exile_frontier.trapper.greet.2",
+      "exile_frontier.trapper.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exile_core:cut_bait",
+      "count": 4,
+      "copper": 20
+    },
+    {
+      "item": "exile_legends:rat_trap",
+      "copper": 30
+    },
+    {
+      "item": "exile_legends:snare",
+      "copper": 40
+    },
+    {
+      "item": "exile_core:lure",
+      "copper": 50
+    },
+    {
+      "item": "exile_core:hunt_banner",
+      "copper": 300,
+      "after": "boss/splinter_matriarch",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "butcher",
+    "fletcher",
+    "#minecraft:is_taiga"
+  ],
+  "dislikes": [
+    "exile_frontier:zoologist"
+  ],
+  "_note": "Hunting and bait: snares, rat traps, lures, cut bait, and the hunt banner after the Splinter Matriarch. Needs a hunting lodge."
+}

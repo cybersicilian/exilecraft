@@ -1,0 +1,44 @@
+{
+  "name": "Aeronaut",
+  "order": 62,
+  "arrival": {
+    "kind": "flag",
+    "flag": "boss/gale_orrery"
+  },
+  "slim": true,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.aeronaut.greet.1",
+      "exile_frontier.aeronaut.greet.2",
+      "exile_frontier.aeronaut.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exile_wilderness:cloudcloth",
+      "count": 4,
+      "copper": 120
+    },
+    {
+      "item": "exile_core:hemp_grapnel",
+      "copper": 180,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:barbed_grapnel",
+      "copper": 600,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "exile_frontier:lineman",
+    "#minecraft:is_mountain"
+  ],
+  "dislikes": [
+    "exile_frontier:delver",
+    "#c:is_underground"
+  ],
+  "_note": "Climbing and the sky: grapnels and cloudcloth, once the Gale Orrery has fallen."
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Chronicler",
+  "order": 38,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_legends:chronicle",
+      "minecraft:writable_book"
+    ]
+  },
+  "slim": true,
+  "room": "archive",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.chronicler.greet.1",
+      "exile_frontier.chronicler.greet.2",
+      "exile_frontier.chronicler.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:ink_sac",
+      "count": 2,
+      "copper": 10
+    },
+    {
+      "item": "exile_core:parchment",
+      "count": 4,
+      "copper": 20
+    },
+    {
+      "item": "minecraft:book",
+      "copper": 30
+    },
+    {
+      "item": "exile_legends:notice_board",
+      "copper": 120,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:seal_kit",
+      "copper": 150,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "scribe",
+    "exile_frontier:archivist",
+    "exile_frontier:wayfinder"
+  ],
+  "dislikes": [
+    "exile_frontier:gunsmith"
+  ],
+  "_note": "History, letters and notices: parchment, ink, the seal kit and the notice board. Needs an archive."
+}

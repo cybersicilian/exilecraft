@@ -1,0 +1,52 @@
+{
+  "name": "Chirurgeon",
+  "order": 48,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_core:implant_frame",
+      "exile_core:implant_mirror"
+    ]
+  },
+  "slim": true,
+  "room": "clean_room",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.chirurgeon.greet.1",
+      "exile_frontier.chirurgeon.greet.2",
+      "exile_frontier.chirurgeon.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exile_core:bandage",
+      "count": 4,
+      "copper": 30
+    },
+    {
+      "item": "exile_core:splint",
+      "copper": 40
+    },
+    {
+      "item": "exile_core:implant_mirror",
+      "copper": 600,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:implant_frame",
+      "copper": 800,
+      "after": "boss/foundry_keeper",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "exile_frontier:mender",
+    "exile_frontier:mechanist"
+  ],
+  "dislikes": [
+    "butcher",
+    "exile_frontier:trapper"
+  ],
+  "_note": "Implants and the clean room: bandages and splints, the implant mirror, and frames after the Foundry Keeper. Needs a clean room."
+}
