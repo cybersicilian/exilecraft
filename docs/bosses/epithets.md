@@ -26,8 +26,7 @@ or adds a row in the same shape.
 | 5 *side* | Anu | **Exhumed Pharaoh** | none | A piglin god-king dug up and cultured back to life; a title, so the bar's name is the bare name (2026-12-07) |
 | 5 *side* | The Mother | **Buried Heart** | none | Vampirism's Mother: the heart under the vampire forest that every sanguinare bite traces back to (2026-12-10, #3061) |
 | 6 | The Warden | **Listening Dark** | none (vanilla) | Blind; hunts the loudest sound |
-| 6 *side* | The Dread Lich | **Withered Conjurer** | none | A sexton gone to bone who raises the dead by their names (2026-12-06) |
-| 6 *side* | The Lich Lord | **Unmourned King** | none | Lord of the Fortress of Solitude; nobody is left who would grieve him (2026-12-17) |
+| 6 *side* | The Dread Lich | **Withered Conjurer** | none | A sexton gone to bone who raises the dead by their names (2026-12-06). At the Fortress of Solitude, where he rules, he is the Lich Lord (2026-12-17) |
 | 6 *side* | The Dread Queen | **Pallid Majesty** | none | A seneschal who took the crown, pale, with a court that rides when told (2026-12-06) |
 | 7 | The Wither | **Ashen Collector** | none (vanilla) | Brands a debt on you and collects it |
 | 7 *side* | The Hundredcar | **Endless Burrower** | none | A hundred-car boring train that has never stopped digging (2026-12-09) |

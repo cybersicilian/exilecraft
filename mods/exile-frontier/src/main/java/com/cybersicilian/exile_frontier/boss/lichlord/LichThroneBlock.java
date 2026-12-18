@@ -22,10 +22,10 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The Lich Lord's throne, the seat in the sanctum of the Fortress of Solitude (docs/bosses/33-lich-lord.md § Summon and
- * arena). A lieutenant's Signet pressed into its arm calls him: the Pale Court rises behind the throne
- * ({@link PaleCourt#call}). The signet stays in the arm ({@link #SIGNET}) while he stands; a court left empty puts him
- * back with the signet still here, and a bare hand on it calls him again; a kill spends it.
+ * The throne in the sanctum of the Fortress of Solitude (docs/places/fortress-of-solitude.md). A lieutenant's Signet,
+ * or the Sexton's Register, pressed into its arm ({@link LichLordRegistry#SIGNETS}) raises the Pale Court behind the
+ * keep and calls the Dread Lich onto it ({@link PaleCourt#call}). What was pressed in stays ({@link #SIGNET}) while he
+ * stands: a court left empty puts him back under with it still here, and a bare hand calls him again; a kill spends it.
  */
 public class LichThroneBlock extends Block {
     /** The way whoever sits it would face: down the hall. The court rises the other way. */
@@ -74,7 +74,7 @@ public class LichThroneBlock extends Block {
     }
 
     /** The signet is spent (he fell): the throne's arm is empty. */
-    static void spend(ServerLevel level, BlockPos pos) {
+    public static void spend(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof LichThroneBlock && state.getValue(SIGNET)) {
             level.setBlock(pos, state.setValue(SIGNET, false), Block.UPDATE_ALL);

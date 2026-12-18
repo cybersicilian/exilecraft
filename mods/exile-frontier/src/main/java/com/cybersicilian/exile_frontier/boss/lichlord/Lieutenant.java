@@ -19,7 +19,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -36,22 +35,21 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 /**
- * The Lich Lord's three lieutenants (docs/bosses/33-lich-lord.md § Phase 2; docs/places/fortress-of-solitude.md), a
- * layer over Vampirism's vampire baron by entity id (the Frontier does not compile against Vampirism), as the Mother's
- * fight is layered on hers. The Fortress of Solitude posts one baron in each hall under a title, and the title is what
- * makes him a lieutenant. Each has one move of his own, always shown before it lands and always answerable, and each
- * drops his Signet:
+ * The three lieutenants of the Fortress of Solitude (docs/places/fortress-of-solitude.md), a layer over Vampirism's
+ * vampire baron by entity id (the Frontier does not compile against Vampirism), as the Mother's fight is layered on
+ * hers. The fortress posts one baron in each hall under a title, and the title is what makes him a lieutenant. Each
+ * has one move of his own, always shown before it lands and always answerable, and each drops his Signet, which the
+ * throne takes to call their lord, the Dread Lich ({@link LichThroneBlock}):
  * <ul>
  *   <li><b>The Confessor</b> kneels ({@link #KNEEL_TELL} ticks, a ring of pale motes): unless he is struck off his
- *       knees, he heals his court (a fifth of their health to himself and the vampires by him) or, on the Pale Court,
- *       the Lich Lord ({@link #CONFESSOR_LORD} of his).</li>
+ *       knees, he heals his court (a fifth of their health to himself and the vampires by him).</li>
  *   <li><b>The Cupbearer</b>'s cup fills a third each time a player near him is hurt while Alone ({@link Company}).
  *       Full, he raises it ({@link #CUP_TELL} ticks, red motes): any blow spills it; unspilled, he drinks (a quarter
- *       of his health and strength) or passes it to the Lich Lord ({@link #CUP_LORD}).</li>
+ *       of his health and strength).</li>
  *   <li><b>The Castellan</b> marks the largest knot of players ({@link #BARS_TELL} ticks, a ring on the floor) and
  *       drops his bars there: whoever is still in the ring is held to the spot for {@link #BARS_HOLD} ticks. Step out.</li>
  * </ul>
- * A lieutenant left alive when the Lich Lord reaches his second phase is called to the Pale Court ({@link #muster}).
+ * They keep to their halls: none of them joins the Dread Lich's fight.
  */
 public final class Lieutenant {
     private Lieutenant() {
@@ -74,8 +72,8 @@ public final class Lieutenant {
     static final ResourceLocation BARON = ResourceLocation.fromNamespaceAndPath("vampirism", "vampire_baron");
     static final int KNEEL_TELL = 50, KNEEL_EVERY = 240, CUP_TELL = 40, CUP_FULL = 3, BARS_TELL = 30, BARS_EVERY = 200,
             BARS_HOLD = 60;
-    static final float CONFESSOR_COURT = 0.20F, CONFESSOR_LORD = 0.04F, CUP_SELF = 0.25F, CUP_LORD = 0.05F;
-    static final double NEAR = 24.0, COURT_NEAR = 10.0, BARS_RADIUS = 2.5, KNOT = 3.0, MUSTER = 96.0;
+    static final float CONFESSOR_COURT = 0.20F, CUP_SELF = 0.25F;
+    static final double NEAR = 24.0, COURT_NEAR = 10.0, BARS_RADIUS = 2.5, KNOT = 3.0;
 
     private static final DustParticleOptions PALE = new DustParticleOptions(new Vector3f(0.90F, 0.88F, 0.80F), 1.0F);
     private static final DustParticleOptions BLOOD = new DustParticleOptions(new Vector3f(0.65F, 0.04F, 0.08F), 1.0F);
@@ -144,12 +142,6 @@ public final class Lieutenant {
     private static List<Player> players(Mob mob, double radius) {
         return mob.level().getEntitiesOfClass(Player.class, mob.getBoundingBox().inflate(radius),
                 p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
-    }
-
-    private static @Nullable LichLordEntity lord(Mob mob) {
-        List<LichLordEntity> lords = mob.level().getEntitiesOfClass(LichLordEntity.class,
-                mob.getBoundingBox().inflate(PaleCourt.RADIUS * 2.0), LivingEntity::isAlive);
-        return lords.isEmpty() ? null : lords.get(0);
     }
 
     private static void ring(ServerLevel level, Vec3 at, double radius, ParticleOptions mote) {
@@ -223,28 +215,21 @@ public final class Lieutenant {
             return;
         }
         if (s.tell > 0) return;
-        LichLordEntity lord = lord(mob);
         switch (s.office) {
             case CONFESSOR -> {
                 s.rest = KNEEL_EVERY;
-                if (lord != null) lord.heal(lord.getMaxHealth() * CONFESSOR_LORD);
-                else {
-                    mob.heal(mob.getMaxHealth() * CONFESSOR_COURT);
-                    for (Mob kin : level.getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(COURT_NEAR), Lieutenant::court)) {
-                        kin.heal(kin.getMaxHealth() * CONFESSOR_COURT);
-                        level.sendParticles(ParticleTypes.HEART, kin.getX(), kin.getY() + kin.getBbHeight(), kin.getZ(), 2, 0.2, 0.2, 0.2, 0.0);
-                    }
+                mob.heal(mob.getMaxHealth() * CONFESSOR_COURT);
+                for (Mob kin : level.getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(COURT_NEAR), Lieutenant::court)) {
+                    kin.heal(kin.getMaxHealth() * CONFESSOR_COURT);
+                    level.sendParticles(ParticleTypes.HEART, kin.getX(), kin.getY() + kin.getBbHeight(), kin.getZ(), 2, 0.2, 0.2, 0.2, 0.0);
                 }
                 level.playSound(null, mob.blockPosition(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.HOSTILE, 1.6F, 0.7F);
             }
             case CUPBEARER -> {
                 s.cup = 0;
                 s.rest = 100;
-                if (lord != null) lord.heal(lord.getMaxHealth() * CUP_LORD);
-                else {
-                    mob.heal(mob.getMaxHealth() * CUP_SELF);
-                    mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 1));
-                }
+                mob.heal(mob.getMaxHealth() * CUP_SELF);
+                mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 1));
                 level.playSound(null, mob.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.HOSTILE, 1.6F, 0.7F);
             }
             case CASTELLAN -> {
@@ -307,27 +292,5 @@ public final class Lieutenant {
         signet.setUnlimitedLifetime();
         signet.setGlowingTag(true);
         dead.level().addFreshEntity(signet);
-    }
-
-    /**
-     * The Lich Lord's second phase: every lieutenant still alive within {@link #MUSTER} blocks answers, set down at the
-     * court's rim. How many came.
-     */
-    static int muster(ServerLevel level, LichLordEntity lord, BlockPos centre) {
-        int came = 0;
-        synchronized (HELD) {
-            for (Map.Entry<Mob, State> held : HELD.entrySet()) {
-                Mob mob = held.getKey();
-                if (!mob.isAlive() || mob.level() != level || mob.distanceToSqr(Vec3.atCenterOf(centre)) > MUSTER * MUSTER) continue;
-                double a = Math.PI * 2.0 * (held.getValue().office.ordinal() + 0.5) / Office.values().length;
-                double out = PaleCourt.RADIUS - 4.0;
-                mob.teleportTo(centre.getX() + 0.5 + Math.cos(a) * out, centre.getY() + 1.0, centre.getZ() + 0.5 + Math.sin(a) * out);
-                mob.setTarget(lord.getTarget());
-                held.getValue().rest = 60;
-                level.sendParticles(ParticleTypes.LARGE_SMOKE, mob.getX(), mob.getY() + 1.0, mob.getZ(), 20, 0.3, 0.8, 0.3, 0.02);
-                came++;
-            }
-        }
-        return came;
     }
 }

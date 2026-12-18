@@ -1,7 +1,8 @@
 # The Dread Lich, Withered Conjurer
 
-**Rung / act / level band:** Act 6 side boss, in the Dread Land beside the Warden (not a ladder gate, so it stays off
-the Reckoning Board). Levels 450 to 550, fought at level 500. **Fight:** 4 to 5 minutes, 3 phases (Dissonant adds a
+**Rung / act / level band:** Act 6 side boss, lord of the Fortress of Solitude in the Welkin over the Hardlands
+(moved there from the Dread Land's Sepulchre on 2026-12-17, below; not a ladder gate, so it stays off the Reckoning
+Board). Levels 450 to 550, fought at level 500. **Fight:** 4 to 5 minutes, 3 phases (Dissonant adds a
 fourth). **Status:** new (2026-12-06). Ian: "Dread bosses first" (#2497), after Ice and Fire joined the pack. It comes
 from Ice and Fire (`iceandfire:dread_lich`), whose fight is replaced whole: only the name, the Dread Land and the
 skeleton-conjurer idea are kept.
@@ -21,6 +22,29 @@ tidy: he keeps the register of everyone buried here and raises each when the boo
 book on him and he has no one to call."
 
 ## Summon and arena
+
+**Moved to the Fortress of Solitude (2026-12-17).** Ian asked for a fortress "where the Lich Lord and his vampire
+lieutenants reign", and then, of a second lich invented for it: "Can't you move the lich boss we already have
+designed?" So the Dread Lich is that lord, and the pack has one lich. His fight, model, sounds, drops, level band and
+act are unchanged; only where he stands and what calls him moved
+([places/fortress-of-solitude.md](../places/fortress-of-solitude.md)):
+
+- **Where.** **The Pale Court**, raised behind the keep, level with its belfry, when he is called
+  (`boss/lichlord/PaleCourt`): a disc 22 blocks out and 3 deep, laid out as the Sepulchre's court is, with his nine
+  lidded graves three by three (8 apart, pits 2 deep) round its middle and eight headstones for cover. He reads the
+  graves as the court's own, exactly as he does in the Sepulchre. The court has no walls: it is an open deck in the
+  sky, reached by a rib bridge from the belfry's arch. It stays once raised.
+- **The call.** A lieutenant's **Signet**, or the **Sexton's Register** (still found in Ice and Fire's mausoleum
+  chests), pressed into the arm of the throne in the fortress's sanctum (`LichThroneBlock`). It stays in the throne
+  through a reset, where a bare hand calls him again, and a kill spends it.
+- **The Sepulchre no longer generates** (its structure set is removed). The template, the lectern and `Sepulchre.call`
+  are kept, so a Sepulchre already standing in a world, or one placed by hand, still calls him.
+- **Not carried over** from the invented Lich Lord, and only an idea: a "never stand alone" lever (blows halved on
+  players who have company, healing from players who are alone), prisoners in gibbets to free for company, and
+  lieutenants joining his fight. None of it is in his design, so none of it was grafted on. It is in git at
+  `da4ccacf6e` (`docs/bosses/33-lich-lord.md`) if it is ever wanted, for him or for another boss.
+
+What follows is his arena as first planned, in the Sepulchre; the court's measures and rules hold on the Pale Court.
 
 - **Where.** **The Sepulchre**, a sunken crypt court at the middle of a Dread Land graveyard, one per Dread Land
   region, placed by the structure pipeline ([structures-from-models.md](../structures-from-models.md)).

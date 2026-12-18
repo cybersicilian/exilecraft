@@ -17590,3 +17590,15 @@ Ian: "I'd like you to make flags like on castles etc. to be animated blocks that
 - **His dye:** Unmourned Ash (drift), dropped as the vial.
 - **Open:** Kithbone's smithing (Kinship) and Forsaken wait on Exile Tinkers; whether the blight lifts at his death.
 
+## The Dread Lich moves into the Fortress of Solitude (2026-12-17; Ian: "Can't you move the lich boss we already have designed?")
+
+Supersedes "The Lich Lord's fight as built" above and the "Who" and "Gate" lines of "The Fortress of Solitude".
+
+- **One lich:** the fortress's lord is the Dread Lich (`docs/bosses/28-dread-lich.md`). "Lich Lord" is what he is called there. The Lich Lord invented earlier the same day is removed: entity, fight, finisher, drops (Unmourned Crown, Kithbone, Empty Cup), dye (Unmourned Ash), bestiary page, barks, plan 33. It is in git at `da4ccacf6e`.
+- **Unchanged about him:** fight, model, sounds, drops, dye, act 6, levels 450 to 550. Ring 3 over the Hardlands is Acts 5 and 6 and the fortress is level 470 to 540, so nothing needed retuning.
+- **The arena fits him:** the Pale Court is now laid out as his Sepulchre is (nine lidded graves three by three, 8 apart, pits 2 deep, eight headstones, floor 3 deep), so he reads its graves as the court's own. Agent's defaults: the court keeps its open rim (a player can fall), and it stays once raised.
+- **The call:** a lieutenant's Signet or the Sexton's Register in the throne. The Register (mausoleum loot) is a second road that passes the halls by (rule 13).
+- **The old site:** the Sepulchre's structure set is removed, so it no longer generates. Its template, lectern and call code stay, so one already standing in a world still works. Reverse by restoring `worldgen/structure_set/sepulchre.json` and its rows in `structures/spacing.json`, `wayworks/graded_sites.json` and `tools/worldgen/structure_spread.json`.
+- **Lieutenants:** keep their moves and Signets and stay in their halls; they no longer join the fight or heal him.
+- **Cut with the invented boss:** the prisoners' gibbets and the rib wall (they only served his lever). `Company` (who is Kept or Alone) stays, since the Cupbearer reads it.
+- **Not grafted on, an idea only:** "never stand alone" for the Dread Lich.

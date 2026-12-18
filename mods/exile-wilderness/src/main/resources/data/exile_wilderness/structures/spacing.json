@@ -5,7 +5,6 @@
     {"set": "exile_command:settlement_hamlets", "reach": 4},
     {"set": "exile_wilderness:wayworks_keeps", "reach": 2},
     {"set": "exile_frontier:hall_of_standards", "reach": 3},
-    {"set": "exile_frontier:sepulchre", "reach": 3},
     {"set": "exile_wilderness:wayworks_market", "reach": 1},
     {"set": "exile_command:settlement_steadings", "reach": 1},
     {"set": "exile_wilderness:wayworks_towers", "reach": 1},

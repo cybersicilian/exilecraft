@@ -7,8 +7,10 @@ neighboring island)".
 Status: the island, the fortress, its garrison and the malignance are built 2026-12-17 and compile; a GameTest
 (`FortressGameTest`) checks the structure, the Malign Isle biome and its two biome modifiers are registered, that the
 set places the one fortress over the Hardlands and that an island carrying the fortress starts there. **Nobody has
-seen it in a world yet.** The Lich Lord's fight and his lieutenants' moves are built on stand-in art and not yet
-played ([bosses/33-lich-lord.md](../bosses/33-lich-lord.md) § What is built).
+seen it in a world yet.** Its lord is the **Dread Lich** ([bosses/28-dread-lich.md](../bosses/28-dread-lich.md)), the
+lich the pack already had, moved here from the Dread Land's Sepulchre on 2026-12-17 (Ian: "Can't you move the lich
+boss we already have designed?"). A second lich invented for the fortress earlier that day was removed. The
+lieutenants' moves are on stand-in effects and not yet played.
 
 ![plan](img/fortress-of-solitude-plan.png)
 
@@ -58,16 +60,27 @@ goods (pure blood, hearts, fangs, a vampire book) and coins, and no finished gea
 
 ## Who holds it
 
-- **The Lich Lord, Unmourned King** (Act 6 side boss, level 520). Verb: never stand alone. He is called by pressing a
-  lieutenant's Signet into the arm of the throne in the sanctum, which raises the Pale Court out past the belfry: climb
-  the keep's ladder to the belfry and cross the rib bridge from its arch.
+- **The Dread Lich, Withered Conjurer**, who is the Lich Lord here (Act 6 side boss, levels 450 to 550, fought at
+  500; all as he was). Verb: close the lid on him. He is called by pressing a lieutenant's Signet, or his own Sexton's
+  Register from a Dread Land mausoleum, into the arm of the throne in the sanctum, which raises the Pale Court out
+  past the belfry: climb the keep's ladder to the belfry and cross the rib bridge from its arch. The Register lets a
+  party pass the halls by, so the lieutenants are a road and not a lock.
 - **Three vampire lieutenants**, one per hall: **the Confessor**, **the Cupbearer** and **the Castellan**. Today each
   is a Vampirism vampire baron carrying his title, with one elder vampire and two vampires round him, and one move
   of his own. The Confessor kneels to mend his court, and a blow while he kneels breaks it. The Cupbearer's cup fills
   each time a player with nobody near is hurt; at three he drinks, unless a blow spills it. The Castellan rings the
-  largest knot of players and holds whoever is still in it. Each always drops his Signet. A lieutenant left alive
-  joins the Lich Lord's second phase, so clearing the halls first is a choice and not a lock (soft gate), though one
-  Signet is needed to call him.
+  largest knot of players and holds whoever is still in it. Each always drops his Signet. They keep to their halls
+  and take no part in the Lich's fight.
+
+## The Pale Court
+
+`boss/lichlord/PaleCourt` (Exile Frontier). The court was reshaped for the Dread Lich's fight, not his fight for the
+court: a disc of pale tile 22 blocks out and 3 deep, 39 blocks north of the throne and 8 above it, with his nine
+lidded graves three by three round the middle (8 apart, pits 2 deep, his own `GraveLidBlock`s), eight headstones two
+high for cover, and a rib bridge three wide to the belfry's north arch. It is laid only in air, never takes a block
+of the fortress, and stays once raised; a later call mends it. He stands up beside the central grave and his fight
+runs as it does in the Sepulchre (leash 22, the lids, the dissolves). One difference from the Sepulchre: the court
+has no walls, so a player can fall from it.
 
 ## The malignance
 
@@ -93,13 +106,16 @@ No GitHub issues were filed for these yet (the repository is public; they wait o
 1. **Look at it in a world.** Fly to the fortress (`/locate structure exile_wilderness:fortress_of_solitude` in the
    Welkin), check it stands whole on its island, the garrison does not burn at dawn (they are all indoors as a
    hedge), a neighbouring island shows the blight, and the rib bridge meets the belfry's north arch.
-2. **Play the fight** and tune it: nothing in it has been fought ([33-lich-lord.md](../bosses/33-lich-lord.md)).
-3. **Art and sound:** the list in his plan (§ What is built). Nothing here has art of its own yet.
-4. **Exile Tinkers:** Kithbone as a plating material with Kinship, and the Forsaken modifier for Dissonant.
-5. **GameTests for the fight** (Kept and Alone by every lens, the Lance's one re-aim, Unanswered, the Solitude).
+2. **Play the fight on the Pale Court:** the Dread Lich has not been fought there (or booted since the move). Check
+   he reads the court's nine lids, and decide whether the open rim wants a parapet.
+3. **Art:** the throne, pale tile, court rib and the three Signets use vanilla textures; the lieutenants' moves use
+   vanilla particles and sounds.
+4. **A GameTest** that the throne raises the court and he adopts its nine graves.
 
 ## Choices Ian may want to change
 
 Recorded in [DESIGN-CALLS.md](../progression/DESIGN-CALLS.md) (2026-12-17). In short: in the Welkin over ring 3
 rather than low over the overworld; one per world; three lieutenants with those titles; the blight fixed at
-generation rather than creeping in play; it does not lift when the Lich Lord dies (open question in his plan).
+generation rather than creeping in play; it does not lift when the Lich dies. From the move (2026-12-17): the
+Sepulchre no longer generates; the Sexton's Register also works at the throne; the lieutenants do not join his fight;
+the prisoners' gibbets went with the invented Lich Lord, since they only served his lever.

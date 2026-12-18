@@ -50,12 +50,6 @@
       "biomes": true
     },
     {
-      "set": "exile_frontier:sepulchre",
-      "flat": 16,
-      "blend": 16,
-      "biomes": true
-    },
-    {
       "set": "tlc:structure_lost_castle_set",
       "flat": 40,
       "blend": 24,

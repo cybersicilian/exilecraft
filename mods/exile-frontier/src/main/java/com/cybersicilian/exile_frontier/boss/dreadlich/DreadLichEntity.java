@@ -210,8 +210,11 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         arena.setCentre(centre);
     }
 
-    /** The Sepulchre's lectern called him: the Register lies open there until he falls. */
-    void calledAt(BlockPos lectern) {
+    /**
+     * What called him: the Sepulchre's lectern, where the Register lies open until he falls, or the throne of the
+     * Fortress of Solitude, which keeps a Signet the same way.
+     */
+    public void calledAt(BlockPos lectern) {
         this.lectern = lectern;
     }
 
@@ -512,7 +515,10 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
             shallow.clear(server);
             clearWraiths();
             graves.fill(server);
-            if (lectern != null) SextonsLecternBlock.spend(server, lectern); // a kill spends the Register
+            if (lectern != null) {
+                SextonsLecternBlock.spend(server, lectern); // a kill spends the Register
+                com.cybersicilian.exile_frontier.boss.lichlord.LichThroneBlock.spend(server, lectern); // or the Signet
+            }
             BossSound.play(server, position(), S_DEATH, 3.0F, 1.0F);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());

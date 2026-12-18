@@ -1,7 +1,9 @@
 {
+  "_doc": "What the throne of the Fortress of Solitude takes to call the Dread Lich: any lieutenant's Signet, or his own Register from the Dread Land's mausoleums.",
   "values": [
     "exile_frontier:confessors_signet",
     "exile_frontier:cupbearers_signet",
-    "exile_frontier:castellans_signet"
+    "exile_frontier:castellans_signet",
+    "exile_frontier:sextons_register"
   ]
 }

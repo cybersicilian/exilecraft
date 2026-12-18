@@ -13,6 +13,28 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "exile_core:lore_book",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{book:\"exile_wilderness:fortress_unsent_letter\"}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "text": "A Letter, Unsent"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "vampirism:pure_blood_3",
           "weight": 3
         },

@@ -31,7 +31,7 @@ public final class FlagCommand {
     /** The ladder's boss flags, offered as suggestions; any other word is accepted too. */
     static final String[] KNOWN = {
         "boss/tolling_ring", "boss/ooze_regent", "boss/splinter_matriarch", "boss/thrummother", "boss/mossback_engine",
-        "boss/foundry_keeper", "boss/slag_regent", "boss/gale_orrery", "boss/anu", "boss/warden", "boss/dread_lich", "boss/lich_lord",
+        "boss/foundry_keeper", "boss/slag_regent", "boss/gale_orrery", "boss/anu", "boss/warden", "boss/dread_lich",
         "boss/dread_queen", "boss/sapper_leviathan", "boss/crane_foreman", "boss/iron_harrier", "boss/selenarch",
         "boss/gleam_consort", "boss/vohr_ym_terat", "boss/escapement", "boss/crucible_wyrm", "boss/arc_tyrant",
         "boss/prism_choir", "boss/hollow_star", "boss/archon", "boss/concord_engine", "boss/hundredcar"

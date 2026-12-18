@@ -141,9 +141,7 @@ final class BossFinishers {
             // Rolled: it rolls shut round them and grinds; blows on its soft underside spring it open (#3096).
             "mossback_engine", com.cybersicilian.exile_frontier.boss.mossback.MossbackFinisher.SPEC,
             // Heat Ball: the swarm balls them and cooks; a blow on her as she dances its count scatters it (#3093).
-            "thrummother", com.cybersicilian.exile_frontier.boss.thrummother.ThrumFinisher.SPEC,
-            // Forgotten: a cage of ribs closes and they fade; anyone on their side stepping close breaks it.
-            "lich_lord", com.cybersicilian.exile_frontier.boss.lichlord.LichLordFinisher.SPEC);
+            "thrummother", com.cybersicilian.exile_frontier.boss.thrummother.ThrumFinisher.SPEC);
 
     static @Nullable Spec of(EntityType<?> type) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);

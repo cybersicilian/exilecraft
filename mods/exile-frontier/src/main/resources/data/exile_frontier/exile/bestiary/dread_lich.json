@@ -4,7 +4,7 @@
   "act": 6,
   "level": 500,
   "habitat": [
-    "exile_frontier:sepulchre"
+    "exile_wilderness:fortress_of_solitude"
   ],
   "drops": "exile_frontier:entities/dread_lich",
   "weaknesses": [

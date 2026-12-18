@@ -2,6 +2,8 @@ package com.cybersicilian.exile_wilderness.world.island;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.landmark.Placer;
+import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -43,9 +45,12 @@ final class FortressOfSolitude {
     /** From the floor to the spire's finial. */
     static final int HEIGHT = 54;
 
-    /** The treasury's lesser chests, one in each lieutenant's hall. */
-    static final ResourceKey<LootTable> HALL = ResourceKey.create(Registries.LOOT_TABLE,
-            ExileWilderness.id("chests/fortress_hall"));
+    /**
+     * The treasury's lesser chests, one in each lieutenant's hall, in the wings' order: each holds its lieutenant's own
+     * book and then the halls' common stores ({@code chests/fortress_hall}).
+     */
+    static final List<ResourceKey<LootTable>> HALLS = Stream.of("fortress_chapel", "fortress_feast_hall", "fortress_gaol")
+            .map(name -> ResourceKey.create(Registries.LOOT_TABLE, ExileWilderness.id("chests/" + name))).toList();
 
     private static final ResourceLocation VAMPIRE = ResourceLocation.parse("vampirism:vampire");
     private static final ResourceLocation ADVANCED = ResourceLocation.parse("vampirism:advanced_vampire");
@@ -482,7 +487,7 @@ final class FortressOfSolitude {
         }
         fill(pl, 0, SANCTUM + 2, -6, 0, SANCTUM + 5, -6, CHISEL);
         // The seat is the throne itself where Exile Frontier is loaded: a lieutenant's Signet pressed into it calls
-        // the Lich Lord (docs/bosses/33-lich-lord.md). It faces down the hall; the Pale Court rises behind it.
+        // the Lich Lord, who is the Dread Lich (docs/bosses/28-dread-lich.md). It faces down the hall; the Pale Court rises behind it.
         BlockState seat = Placer.modBlock("exile_frontier:lich_throne", STAIRS);
         pl.set(0, SANCTUM + 2, -5, seat.getBlock() instanceof StairBlock ? stair(pl, Direction.NORTH)
                 : seat.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
@@ -521,7 +526,7 @@ final class FortressOfSolitude {
         for (Wing w : Wing.values()) {
             Direction in = w.out.getOpposite();
             pl.loot(w.x(15, 3), 1, w.z(15, 3), Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, pl.turn(in)),
-                    HALL, rnd);
+                    HALLS.get(w.ordinal()), rnd);
             post(pl, rnd, BARON, w.x(14, 0), 1, w.z(14, 0), "entity.exile_wilderness.fortress." + titles[w.ordinal()]);
             post(pl, rnd, ADVANCED, w.x(12, 0), 1, w.z(12, 0), null);
             post(pl, rnd, VAMPIRE, w.x(11, -1), 1, w.z(11, -1), null);
