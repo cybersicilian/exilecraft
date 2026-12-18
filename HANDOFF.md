@@ -69,7 +69,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Town tongues 12/18** (written, not compiled): a town's home tongue is one of six regional tongues (`"towns": true` in the tongue's file: hedge, fell, tide, fen, rootsong, gloam; `TownTongue.regional`), not any of the 15. The other nine are heard only from their own peoples. Towns already saved keep theirs. docs/languages.md § Six in the towns.
 
-**Welkin sky cities 12/18** ([#3589](https://github.com/cybersicilian/exilecraft/issues/3589); written, not compiled): a `sky` site on `exile_command:settlement` raises a cluster of isles in one of four forms (cluster, ring, spine, stair), in one of six building styles, joined by sky bridges, with a dock on the outermost, and is peopled by species that fly (the Aviari). See `docs/sky-cities.md`; follow-ups #3590, #3591, #3592.
+**Welkin sky cities 12/18** ([#3589](https://github.com/cybersicilian/exilecraft/issues/3589); compiles, `SkyIsleTest` passes, not booted): a `sky` site on `exile_command:settlement` raises a cluster of isles in one of four forms (cluster, ring, spine, stair), in one of six building styles, joined by sky bridges, with a dock on the outermost, and is peopled by species that fly (the Aviari). See `docs/sky-cities.md`; follow-ups #3590, #3591, #3592.
 
 **Biome ambience 12/17** (no issue yet: the pass was told to open none): sound beds, small life and air for the biomes that had none, as three data tables in `mods/exile-wilderness/tools` (`soundbeds.py`, `critter_homes.py`, `mod_air.py`) and a survey tool (`tools/worldgen/biome_content/ambience.py` -> docs/biome-ambience.md). On the LOCAL branch `biome-ambience` (one commit over main, not pushed, not on main; its files also stand uncommitted in this working copy). Not built, booted or heard. Detail, what was left alone and what to check in game: docs/biome-audit.md § Ambience pass.
 
@@ -109,7 +109,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 ## Triage
 
-- Agents (Ian's build, one client): [#3589](https://github.com/cybersicilian/exilecraft/issues/3589) (M) · compile, then fly the Welkin; done when a sky city stands with Aviari in it.
+- Agents (Ian's build, one client): [#3589](https://github.com/cybersicilian/exilecraft/issues/3589) (M) · fly the Welkin; done when a sky city stands with Aviari in it.
 - Agents (one client): [#3584](https://github.com/cybersicilian/exilecraft/issues/3584) (M) · see and profile a generated town of more than 24; done when the issue's list is ticked.
 - Agents (one client): #3580, #3586 (S) · compile, then check the notice board against both checklists.
 - Agents (Ian's build, one client): [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) (S) · boot the performance pass; done when its mixins apply and a JFR shows the costs down.
