@@ -206,6 +206,11 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
         return true;
     }
 
+    /** Where his nine lids lie while he is fought: what a helping hand looks for (the fortress's freed prisoners). */
+    public List<BlockPos> graveMouths() {
+        return graves.mouths();
+    }
+
     public void setCentre(BlockPos centre) {
         arena.setCentre(centre);
     }

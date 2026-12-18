@@ -1,0 +1,221 @@
+{
+ "size": [
+  55,
+  51,
+  56
+ ],
+ "centre": [
+  27,
+  0,
+  27
+ ],
+ "seed": 0,
+ "marks": [
+  {
+   "kind": "throne",
+   "at": [
+    0,
+    18,
+    -3
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "phylactery",
+   "at": [
+    0,
+    22,
+    2
+   ]
+  },
+  {
+   "kind": "treasury",
+   "at": [
+    -3,
+    18,
+    -3
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "treasury",
+   "at": [
+    3,
+    18,
+    -3
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "chest:chapel",
+   "at": [
+    -17,
+    1,
+    -7
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "lieutenant:chapel",
+   "at": [
+    -17,
+    1,
+    -1
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    -16,
+    1,
+    -1
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    -15,
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    -16,
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "chest:cellar",
+   "at": [
+    16,
+    1,
+    -7
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "lieutenant:cellar",
+   "at": [
+    15,
+    1,
+    -7
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    16,
+    1,
+    -5
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    18,
+    1,
+    -1
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    17,
+    1,
+    -1
+   ]
+  },
+  {
+   "kind": "chest:gaol",
+   "at": [
+    11,
+    1,
+    -14
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "lieutenant:gaol",
+   "at": [
+    11,
+    1,
+    -12
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    11,
+    1,
+    -11
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    9,
+    1,
+    -16
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    9,
+    1,
+    -11
+   ]
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    -8,
+    3,
+    13
+   ]
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    -4,
+    3,
+    13
+   ]
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    4,
+    3,
+    13
+   ]
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    8,
+    3,
+    13
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    -2,
+    1,
+    12
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    2,
+    1,
+    12
+   ]
+  }
+ ]
+}

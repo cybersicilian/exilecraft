@@ -294,6 +294,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:court_flag",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:court_rib",
       "act": 6,
       "change": "keep"
@@ -621,6 +626,11 @@
       "id": "exile_frontier:gearwork_heart",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "exile_frontier:gibbet",
+      "act": 6,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:gilded_critter_frame",

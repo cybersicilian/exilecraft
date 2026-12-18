@@ -17602,3 +17602,14 @@ Supersedes "The Lich Lord's fight as built" above and the "Who" and "Gate" lines
 - **Lieutenants:** keep their moves and Signets and stay in their halls; they no longer join the fight or heal him.
 - **Cut with the invented boss:** the prisoners' gibbets and the rib wall (they only served his lever). `Company` (who is Kept or Alone) stays, since the Cupbearer reads it.
 - **Not grafted on, an idea only:** "never stand alone" for the Dread Lich.
+
+## The Fortress of Solitude on Wayworks, and the gibbets back (2026-12-17; Ian: "The fortress should have some wayworks shit going on, and other good structure aesthetics", "we do like the prisoner's gibbets, etc. too - ditch shit and improve shit"; the particulars are the agent's defaults)
+
+Supersedes "Cut with the invented boss" and "Not grafted on" under "The Dread Lich moves into the Fortress of Solitude". Full table: [places/fortress-of-solitude.md](../places/fortress-of-solitude.md) § Kept and cut.
+
+- **Built by Wayworks:** curtain, gatehouse, towers, keep and three furnished ranges are compiled (`site_fortress.py`, the Court tradition: the `hollow` tradition re-dressed in dark stone, tuff, purple slate and bone). Throne, chests, garrison and gibbets stay hand-placed at the template's marks, since each is the pack's own block, loot or creature.
+- **Island:** radius 70 to 76 (was 58 to 64), so the 57-block pad always fits.
+- **Pale Court:** dark flagstone with pale tile only where the fight needs it read; a parapet with bone merlons (a dodge no longer ends in a fall); level with the belfry and clear of the north curtain. New block `court_flag`.
+- **Gibbets kept:** eight, four in the yard and four on the court. A freed prisoner follows the nearest player for 40 seconds, counts as company (the Cupbearer), and on the court shuts the Dread Lich's open lids, one every five seconds. Reverse by removing the `openLid` branch in `CourtPrisoner`.
+- **Stays cut:** blows halved by company and healing from players alone (they would replace his verb), lieutenants joining his fight, the rib wall, the banishment islet, the dark phase, the court sinking, the invented boss's drops and dye.
+- **Filler cut from the first fortress:** the causeway, tower ladders, skulls on stakes, the bar portcullis.

@@ -13,8 +13,8 @@
   "terrain_adaptation": "none",
   "radius": {
     "type": "minecraft:uniform",
-    "min_inclusive": 58,
-    "max_inclusive": 64
+    "min_inclusive": 70,
+    "max_inclusive": 76
   },
   "depth": 0.9,
   "level": {

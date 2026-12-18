@@ -46,6 +46,11 @@ final class GraveSet {
         return placed;
     }
 
+    /** The nine mouths, where a lid lies; empty until the graves are placed. */
+    List<BlockPos> mouths() {
+        return placed ? List.copyOf(mouths) : List.of();
+    }
+
     /** Digs the nine pits round {@code centre} (its floor block's top), keeping what was there. */
     void dig(ServerLevel level, BlockPos centre) {
         if (placed) return;

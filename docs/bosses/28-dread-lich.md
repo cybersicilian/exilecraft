@@ -30,19 +30,26 @@ act are unchanged; only where he stands and what calls him moved
 ([places/fortress-of-solitude.md](../places/fortress-of-solitude.md)):
 
 - **Where.** **The Pale Court**, raised behind the keep, level with its belfry, when he is called
-  (`boss/lichlord/PaleCourt`): a disc 22 blocks out and 3 deep, laid out as the Sepulchre's court is, with his nine
-  lidded graves three by three (8 apart, pits 2 deep) round its middle and eight headstones for cover. He reads the
-  graves as the court's own, exactly as he does in the Sepulchre. The court has no walls: it is an open deck in the
-  sky, reached by a rib bridge from the belfry's arch. It stays once raised.
+  (`boss/lichlord/PaleCourt`): a deck 22 blocks out, laid out as the Sepulchre's court is, with his nine lidded
+  graves three by three (8 apart, pits 2 deep) round its middle and eight headstones for cover. He reads the graves
+  as the court's own, exactly as he does in the Sepulchre. The floor is dark flagstone with pale tile round each
+  grave, on a ring 17 out and at the rim; a parapet with bone merlons runs round the edge, open where the railed
+  bridge from the belfry comes in. It stays once raised.
 - **The call.** A lieutenant's **Signet**, or the **Sexton's Register** (still found in Ice and Fire's mausoleum
   chests), pressed into the arm of the throne in the fortress's sanctum (`LichThroneBlock`). It stays in the throne
   through a reset, where a bare hand calls him again, and a kill spends it.
 - **The Sepulchre no longer generates** (its structure set is removed). The template, the lectern and `Sepulchre.call`
   are kept, so a Sepulchre already standing in a world, or one placed by hand, still calls him.
-- **Not carried over** from the invented Lich Lord, and only an idea: a "never stand alone" lever (blows halved on
-  players who have company, healing from players who are alone), prisoners in gibbets to free for company, and
-  lieutenants joining his fight. None of it is in his design, so none of it was grafted on. It is in git at
-  `da4ccacf6e` (`docs/bosses/33-lich-lord.md`) if it is ever wanted, for him or for another boss.
+- **The prisoners (2026-12-17).** Four gibbets stand on the court's rim, a prisoner in each
+  (`boss/lichlord/GibbetBlock`, `CourtPrisoner`). Three blows on a lock free one for 40 seconds: they walk to the
+  nearest open grave and push its lid shut as a hand would, one lid every five seconds. A lid shut by anything is a
+  closed lid (the rule below), so this is his own lever with more hands on it, not a second one. They never strike
+  him; he and his dead can kill them. A court raised again has them back.
+- **Not carried over** from the invented Lich Lord: blows halved on players who have company, healing from players
+  who are alone, lieutenants joining his fight, the rib wall, the banishment islet, the dark phase, the court
+  sinking, and that boss's drops. Each would replace or drown his own verb; the reasons are in
+  [places/fortress-of-solitude.md](../places/fortress-of-solitude.md) § Kept and cut. All of it is in git at
+  `da4ccacf6e` (`docs/bosses/33-lich-lord.md`).
 
 What follows is his arena as first planned, in the Sepulchre; the court's measures and rules hold on the Pale Court.
 
