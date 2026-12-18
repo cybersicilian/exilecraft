@@ -51,6 +51,13 @@ EXISTING = {
 }
 # Birds whose own mod already hatches them some other way; a nest would be a second road to the same job.
 HATCHED_ELSEWHERE = {"aether:moa": "Aether's Incubator hatches moas from its moa eggs (ledger aether.csv)",
+                    "fossilslegacy:moa": "cut: the Aether's moa owns the egg-hatched giant bird (ledger fauna.csv)",
+                    "exile_frontier:ashpicker": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:pyre_kite": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:bonebreaker": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:gleaner": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:gallows_bird": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:strix": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
                     "monsterexpansion:ignathos": "a large monster (AbstractLargeMonster), not an animal that could take the nest goal",
                     "exile_frontier:gale_rider": "a hostile storm-bird (PartedMob), not an animal that could take the nest goal",
                     "iceandfire:stymphalian_bird": "a Monster in its jar (StymphalianBirdEntity), not an animal that could take the nest goal"}
@@ -245,8 +252,12 @@ def sheet_png(key):
     return im
 
 
+# Where the id's spelling is not the name players read (Ian: "Flamingo, not Flaminco", 45be8d864).
+SPELLED = {"flaminco": "flamingo"}
+
+
 def title(s):
-    return " ".join(w.capitalize() for w in s.split("_"))
+    return " ".join(w.capitalize() for w in SPELLED.get(s, s).split("_"))
 
 
 def files():

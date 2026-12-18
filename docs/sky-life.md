@@ -105,9 +105,9 @@ How each is built:
   `SkyCritter.spot`: open air resting on water. Spawns: `bloom_isle_petal_skimmer`, `sky_fen_mere_skater`.
 - **The birds** are two more `WildBird.Kind`s (perching build), so they sing in the dawn chorus of their isle, flee
   and are caged like the woods' birds. Homes: `tags/worldgen/biome/spawns/{driftlark,gale_swift}.json`. Calls are
-  synthesised (`tools/sounds/wild_voices.py`). They have no egg or nest yet: `tools/bestiary/gen_bird_eggs.py` already
-  stops on seven other birds with no shell (ashpicker, bonebreaker, gallows bird, gleaner, moa, pyre kite, strix);
-  the two shells are in its table for when that backlog is cleared.
+  synthesised (`tools/sounds/wild_voices.py`). Each lays its own egg into hay and twig nests
+  (`tools/bestiary/gen_bird_eggs.py`, 2026-12-17: Ian, "yep, eggs and nests"). That generator's backlog is cleared:
+  the Hardlands' six carrion birds are hostile parted beasts and the Fossils moa is cut, so none of them nests.
 - **Words.** Systema names, accounts, anatomy notes and Herbarium pages are rows in `tools/bestiary/`; ledger rows in
   `nature.csv` and `fauna.csv`; a look-hint for each plant (`exile/hints/processes.json`).
 - **Art.** Plants: `tools/textures/sky_crops.py` (kitegrass has a side and a front texture on its own two-plane

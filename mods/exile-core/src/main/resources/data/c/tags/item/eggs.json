@@ -42,11 +42,19 @@
       "required": false
     },
     {
+      "id": "exile_core:driftlark_egg",
+      "required": false
+    },
+    {
       "id": "exile_core:finch_egg",
       "required": false
     },
     {
       "id": "exile_core:flaminco_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:gale_swift_egg",
       "required": false
     },
     {

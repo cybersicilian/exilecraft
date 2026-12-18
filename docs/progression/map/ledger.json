@@ -12578,6 +12578,8 @@
 ["food","exile_core:heron_egg","Heron Egg","item",0,"Laid by its bird into a nest","keep","","","",""],
 ["food","exile_core:crane_egg","Crane Egg","item",0,"Laid by its bird into a nest","keep","","","",""],
 ["food","exile_core:quail_egg","Quail Egg","item",0,"Laid by its bird into a nest","keep","","","",""],
+["food","exile_core:driftlark_egg","Driftlark Egg","item",4,"Laid by its bird into a nest","keep","","","",""],
+["food","exile_core:gale_swift_egg","Gale Swift Egg","item",4,"Laid by its bird into a nest","keep","","","",""],
 ["food","pamhc2crops:*","","item",0,"Fallback: wild gardens and fields, Farming 1","keep","farming","1","",""],
 ["food","pamhc2trees:*","","item",0,"Fallback: wild fruit trees (Dynamic Trees species), Farming 1","keep","farming","1","",""],
 ["food","pamhc2foodcore:*","","item",1,"Fallback: Act 1 kitchen, Cooking 5","keep","cooking","5","exile:kitchen",""],

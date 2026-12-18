@@ -94,10 +94,18 @@ public final class IslePlantsGameTest {
     @GameTest(template = "empty")
     public static void aMereSkaterKeepsToTheWater(GameTestHelper h) {
         BlockPos pool = new BlockPos(1, 1, 1);
+        // A walled pool, so the water stays where it is put.
+        for (Direction side : Direction.Plane.HORIZONTAL) h.setBlock(pool.relative(side), Blocks.STONE);
         h.setBlock(pool, Blocks.WATER);
-        h.setBlock(pool.east(), Blocks.STONE);
+        // The empty template is a barrier box: clear the air a critter needs over the pool and over the bank.
+        for (BlockPos at : new BlockPos[] {pool, pool.east()}) {
+            h.setBlock(at.above(), Blocks.AIR);
+            h.setBlock(at.above(2), Blocks.AIR);
+        }
         SkyCritter.Kind skater = SkyCritter.Kind.MERE_SKATER, petal = SkyCritter.Kind.PETAL_SKIMMER;
-        h.assertTrue(SkyCritter.spot(skater, h.getLevel(), h.absolutePos(pool.above())), "a skater should stand on water");
+        h.assertTrue(SkyCritter.spot(skater, h.getLevel(), h.absolutePos(pool.above())), "a skater should stand on water: below "
+                + h.getLevel().getBlockState(h.absolutePos(pool)) + ", at " + h.getLevel().getBlockState(h.absolutePos(pool.above()))
+                + ", above " + h.getLevel().getBlockState(h.absolutePos(pool.above(2))));
         h.assertFalse(SkyCritter.spot(skater, h.getLevel(), h.absolutePos(pool.east().above())), "a skater stood on stone");
         h.assertTrue(SkyCritter.spot(petal, h.getLevel(), h.absolutePos(pool.east().above())), "a skimmer should fly over land");
         h.succeed();
