@@ -91,6 +91,69 @@ and catch table come from the biome as everywhere else.
 - **Fishing.** Tide's sounding gauge already reads depth: deep lines catch from the zone's table.
 - **A boss of the bottom** is not in this proposal. The Hullbreaker fills the seat until one is wanted.
 
+## The peoples of the deep
+
+Ian, 2026-12-18: "of course the deep sea will need structures, cultures, etc. - I'm thinking very inspired by Shadows
+of the Apt book 6" (*The Sea Watch*). Taken from it as a shape, with nothing of its names or story: a whole civilisation
+the surface has never heard of; peoples each marked by the sea creature they are kin to; cities that are **grown, not
+built**; living beasts doing the work of machines; three ways of life that distrust each other; and a throne whose
+quarrel is waiting for an outsider to walk into it.
+
+The pack already has most of the cast. The coast peoples of the creation sheet (Merrow, Krakeni, Pingari) speak
+Tidetongue, which is cousin to Deepsong, the Deep Ones' own speech. So the coasts are the deep's lost edge: the folk
+who went up. Below are the ones who stayed.
+
+### Three ways to live under the sea
+
+| Way of life | Where | Who, mostly | How they live | What a player gets there |
+|---|---|---|---|---|
+| **The Holds** | Seamounts and trench walls, midnight water | Krakeni rule, Merrow crew, a new shelled people labour and fight | Cities grown from living shell round pockets of held air: chambers, galleries and tube-ways, lit by lamp polyps. Rank, courts, intrigue | Air, a bed, trade, a court to stand well or badly with. The Deep's real rest stops |
+| **The Drift** | Open midnight water, never the floor | Merrow and their beasts | No city. Each family lives in a shell house on the back of one great tamed beast and follows the cold currents. They meet, trade and part | A moving waystation; beast taming; the long way round between holds |
+| **The Tread** | The abyssal plain | The shelled people | Caravans of floor-walking beasts on marked roads between holds, vents and nodule fields, with waystations a day apart | Roads to follow in the dark; hired passage; the plain's ores |
+
+Under all three, in the hadal trenches, are the **Deep Ones**: older than the Holds, feared by them, and the reason
+no hold is built below the plain. They are the deep's enemy as the Hollowed are the land's.
+
+- **The shelled people** are the one new species: crab and lobster kin, the biggest folk in the pack, armoured by
+  birth and slow. Name from the species naming rule (`docs/characters.md`), as the others were.
+- **Who lives where follows the body**, as sky cities take only species that fly (`SkyPeoples`): sea towns take only
+  species that breathe water.
+- **Names, tongues and histories** come from the systems that make them everywhere else: Peoples for persons, the
+  conlang seed for speech (a Deepsong town tongue, cousin to Tidetongue, so a Merrow player half understands it), the
+  lore ledger for who founded which hold and which holds are dead.
+
+### Grown, not built
+
+Nothing burns down there, so nothing is smelted. This is the deep's one new verb, and it reuses the sea farming of
+Wave 2 (`SeaLineBlock`): hang a frame, seed it, come back later.
+
+- **Hold shell**: a living building block that creeps along a frame of rope and stakes a block at a time, as
+  tidewater creeps. A wall is planned and waited for, not placed. It holds air.
+- **Lamp polyps**: the deep's wet light, grown on shell, fed to stay bright.
+- **Beasts for machines**: a pack crab is a cart, a great nautilus is a sealed hull you tame instead of forge. That
+  is a second road to the plain and the trench beside the submarine, by the many-roads rule: build a hull or befriend
+  one.
+- **Shell and chitin gear** come in as Tinkers materials with their own verb, not as a tier.
+
+### Structures
+
+| Place | Zone | What it is |
+|---|---|---|
+| **Hold** (town, city, capital) | Midnight | A `sea` site on `exile_command:settlement`, as the `sky` site made sky cities: chambers of grown shell joined by tube-ways instead of isles joined by bridges, a beast dock outermost. Six building styles came with the sky cities; the Holds get their own |
+| **The Throne Hold** | Midnight, one a world | The capital, grown round the oldest shell. Its succession is in dispute when you arrive |
+| **Dead hold** | Midnight and plain | A hold whose air failed: flooded galleries, its polyps dark, something living in it. The deep's dungeon |
+| **Drift house** | Midnight, open water | One beast and the house on its back, found at rest; more gather at a meet |
+| **Waystation and way-lamps** | Plain | A small air pocket on the caravan road; the lamps are the road. Roads are Via Romana's, laid on the floor |
+| **Fighting pit** | Holds | Where the shelled people settle rank. A hold's arena, and a place for a mini boss |
+| **Deep One warren** | Hadal | Where nobody from the Holds goes. The Hullbreaker's water |
+
+### The surface and the deep
+
+Neither knows the other is there. The first player to reach a hold is the first land-dweller its people have seen,
+and how the Holds take that is the deep's story: one party wants the door shut, one wants the surface's metal and
+fire, and the Drift does not care. The Director (`docs/exile-ai.md`) plays the throne's quarrel as it plays any
+crisis: nobody essential, plots fairly warned, and the player's side chosen by what they do.
+
 ## What it costs
 
 | Piece | Size | Note |
@@ -104,6 +167,12 @@ and catch table come from the biome as everywhere else.
 | Zone biomes, sound beds, air | M | `gen_sea_biomes.py`, `soundbeds.py` |
 | Pressure bands, hull ratings | M | `AreaExposure` data; ratings on the sealed vehicles |
 | Moving the Abyssal Chasm's life and the Hullbreaker | M | Spawn tables and one arena site |
+| Holds: the `sea` site, shell chambers and tube-ways, their building styles | L | The sky cities' kit turned to water: `SkyCluster`, `SkyPeoples`, `SettlementStructure` |
+| Hold shell and lamp polyps (grown blocks) | M | On `SeaLineBlock` and the tidewater's creep |
+| The shelled people (species, look, names) | M | The look kit and creation sheet; art |
+| The Drift's beast houses, the Tread's caravans and roads | L | New moving places; the roads are Via Romana's |
+| Tamed hulls | M | A second sealed vehicle beside the submarine |
+| The throne's quarrel | M | Director data once the Holds stand |
 
 Risks: water-filled chunks are cheap to store and draw (one block all through), but a dimension 1,072 tall is more
 light and height-map work per generated chunk than the Welkin's open air, so the first thing built after the spike is
@@ -118,3 +187,8 @@ a timing test beside the Welkin's. Worlds made before it keep their old sea floo
    overworld? Default: yes.
 5. **More sea by area too?** The ball is 35% sea by your call of 2026-12-01 (`sea_share`). "More presence" was read
    here as depth and life, not area, and the share was left alone.
+6. **The three ways of life** (Holds, Drift, Tread, with the Deep Ones under them) and "grown, not built" as the
+   deep's verb? Default: yes, Holds first.
+7. **Who they are.** Krakeni, Merrow and one new shelled people, with the coast folk as the deep's lost edge? Or peoples
+   that are all new? Default: reuse, plus the one new species.
+8. **Playable from the deep?** A character who starts in a hold rather than on land. Default: not in the first wave.
