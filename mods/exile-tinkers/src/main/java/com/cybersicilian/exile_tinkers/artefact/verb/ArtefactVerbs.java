@@ -90,6 +90,7 @@ public final class ArtefactVerbs {
         Act8Verbs.load();
         Act9Verbs.load();
         Act10Verbs.load();
+        SpoilMeleeVerbs.load();   // the boss spoils' melee arms (#3594)
     }
 
     /** Registers every born verb with Tinkers (mod bus). */
@@ -113,6 +114,7 @@ public final class ArtefactVerbs {
         Act8Verbs.register();
         Act9Verbs.register();
         Act10Verbs.register();
+        SpoilMeleeVerbs.register();
         TempBlocks.register();
         Brought.register();
     }

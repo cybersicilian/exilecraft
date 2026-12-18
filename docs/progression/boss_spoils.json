@@ -1,6 +1,19 @@
 {
   "_note": "Boss spoils (Ian, 2026-12-18: 'boss loot should be unique as well - have cool functionality. Terraria does boss loot in a way I really like'). The one source: every boss has six pieces no other source gives, each with one verb taken from that boss's fight. Four arms, one per archetype, as [id, name, Tinkers form, verb]; a keepsake that is worn, as [id, name, slot, verb]; an oddity that is neither, as [id, name, kind, verb]. tools/progression/boss_spoils.py --emit writes docs/bosses/spoils.md; --check validates. The rule is in that page's head and in docs/bosses/BRIEF.md rule 9. Draft for Ian's review: the items and their verbs' code are follow-ups.",
   "namespace": "exile_tinkers",
+  "born": {
+    "_note": "An arm's born trait, once its verb is coded (Exile Tinkers artefact/verb, SpoilMeleeVerbs): arm id to [modifier, name, flavor]. Its description line is the arm's verb. --emit adds the modifier to the arm's tool definition and writes its lang.",
+    "knell_mace": ["knell", "Knell", "The floor answers"],
+    "regents_core": ["sunk_blow", "Sunk Blow", "It keeps what it's given"],
+    "thrum_sting": ["left_sting", "Left Sting", "Pull it or pay"],
+    "tapping_bar": ["slag_tap", "Slag Tap", "Opened like a furnace"],
+    "rootcutter": ["root_cut", "Root Cut", "Cut where it feeds"],
+    "skid_mace": ["skid", "Skid", "Light on its feet"],
+    "sappers_pick": ["dug_in", "Dug In", "Same spot, three times"],
+    "stoop_dagger": ["stoop", "Stoop", "From above"],
+    "bead_breaker": ["bead_break", "Bead-Break", "Ride it down"],
+    "discord_mace": ["discord", "Discord", "Together or apart"]
+  },
   "slots": ["accessory", "back", "shield"],
   "kinds": ["mount", "pet", "tool", "hook", "placeable", "light", "vehicle"],
   "theirs": {

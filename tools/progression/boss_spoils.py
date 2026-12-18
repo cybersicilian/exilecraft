@@ -94,6 +94,10 @@ def validate(src):
                 errs.append(f"{pid}: verb over {VERB} characters ({len(verb)})")
             if pid in taken_ids or name in taken_names:
                 errs.append(f"{pid}: an Artefact already has this id or name")
+    arm_ids = {s[p][0] for s in src["spoils"] for p in ARMS}
+    errs += [f"born: {k} isn't a boss's arm" for k in born(src) if k not in arm_ids]
+    errs += [f"born: modifier {m} used {n} times"
+             for m, n in collections.Counter(v[0] for v in born(src).values()).items() if n > 1]
     for what, count in (("id", ids), ("name", names), ("verb", verbs)):
         errs += [f"duplicate {what}: {k}" for k, n in count.items() if n > 1]
     try:
@@ -124,12 +128,16 @@ def arms(src):
             for s in src["spoils"] for p in ARMS]
 
 
+def born(src):
+    """{arm id: [modifier, name, flavor]}: the arms whose verb is coded."""
+    return {k: v for k, v in src.get("born", {}).items() if not k.startswith("_")}
+
+
 def item_files(src):
     """The arms' item files (#3594, artefact_items.spoil_files) and errors; an arm's born trait is `born[id]`, once
     its verb is coded (Exile Tinkers spoils/verb)."""
     import artefact_items
-    born = {k: v for k, v in src.get("born", {}).items() if not k.startswith("_")}
-    return artefact_items.spoil_files(arms(src), born)
+    return artefact_items.spoil_files(arms(src), {k: v[0] for k, v in born(src).items()})
 
 
 def drop_files(src):
@@ -159,6 +167,11 @@ def lang_keys(src):
     for e in arms(src):
         out[f"item.{ns}.{e['id']}"] = e["name"]
         out[f"item.{ns}.{e['id']}.description"] = e["verb"]
+        if e["id"] in born(src):
+            mod, name, flavor = born(src)[e["id"]]
+            out[f"modifier.{ns}.{mod}"] = name
+            out[f"modifier.{ns}.{mod}.flavor"] = flavor
+            out[f"modifier.{ns}.{mod}.description"] = e["verb"]
     return out
 
 
