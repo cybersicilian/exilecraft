@@ -1,0 +1,9 @@
+{
+  "_comment": "Dragonflies skim the open water: sea fish come to one twice as often.",
+  "taxon": "Odonata",
+  "speed_bonus": 1,
+  "luck_bonus": 0,
+  "draws": {
+    "#exile_core:fishing/sea": 2.0
+  }
+}

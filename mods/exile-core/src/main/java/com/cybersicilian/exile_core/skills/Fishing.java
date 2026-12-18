@@ -168,6 +168,11 @@ public final class Fishing {
         InterModComms.sendTo(TIDE, "bait_weight", () -> draws);
         InterModComms.sendTo(TIDE, "bait_crate_weight", () -> crateDraw);
         InterModComms.sendTo(TIDE, "bait_kept", () -> kept);
+        // Worn fishing pieces (fishing/AnglerGear): the tackle belt's own save for the bait, the casting glove's cast.
+        ToDoubleBiFunction<Player, ItemStack> belt = (p, stack) -> com.cybersicilian.exile_core.fishing.AnglerGear.keep(p);
+        ToDoubleFunction<Player> cast = com.cybersicilian.exile_core.fishing.AnglerGear::castPower;
+        InterModComms.sendTo(TIDE, "bait_kept", () -> belt);
+        InterModComms.sendTo(TIDE, "cast_power", () -> cast);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }

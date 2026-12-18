@@ -208,7 +208,8 @@ final class FishGallery {
         for (FishingPage.BaitLine b : page.baits()) {
             if (y > c.bottom() - ROW) return;
             ItemStack icon = baitIcon(b);
-            Component name = b.critter() ? BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(b.id())).getDescription() : icon.getHoverName();
+            Component name = b.id().startsWith(FishingPage.TAXON) ? tr("fishing.bait.taxon." + b.id().substring(FishingPage.TAXON.length()))
+                    : b.critter() ? BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(b.id())).getDescription() : icon.getHoverName();
             String figures = tr("fishing.bait.figures", signed(b.speed()), signed(b.luck())).getString() + (b.lava() ? " " + tr("fishing.bait.lava_mark").getString() : "");
             c.g().renderItem(icon, x, y);
             c.text(Component.literal(c.font().plainSubstrByWidth(name.getString(), w() - ICON - c.font().width(figures) - 4)), x + ICON, y + 4, INK);
@@ -227,6 +228,7 @@ final class FishGallery {
     private static ItemStack baitIcon(FishingPage.BaitLine b) {
         ResourceLocation id = ResourceLocation.parse(b.id());
         if (!b.critter()) return new ItemStack(BuiltInRegistries.ITEM.get(id));
+        if (b.id().startsWith(FishingPage.TAXON)) return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("exile_core", "netted_critter")));
         SpawnEggItem egg = SpawnEggItem.byId(BuiltInRegistries.ENTITY_TYPE.get(id));
         return new ItemStack(egg != null ? egg : BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("exile_core", "netted_critter")));
     }

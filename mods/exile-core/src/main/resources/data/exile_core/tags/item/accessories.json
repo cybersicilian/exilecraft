@@ -4,6 +4,9 @@
     "exile_core:challenge_gorget",
     "exile_core:fletchers_satchel",
     "exile_core:knife_bandolier",
-    "exile_core:flask"
+    "exile_core:flask",
+    "exile_core:tackle_belt",
+    "exile_core:casting_glove",
+    "exile_core:tandem_rig"
   ]
 }

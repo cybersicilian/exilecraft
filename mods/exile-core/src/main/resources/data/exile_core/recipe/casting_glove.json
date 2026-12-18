@@ -1,0 +1,23 @@
+{
+  "_comment": "Worn, Act 2: a stiff leather glove with a copper thumb ring. The cast goes 1.6 times as far.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    }
+  ],
+  "result": {
+    "id": "exile_core:casting_glove",
+    "count": 1
+  }
+}

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.fishing;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.critters.CritterNet;
 import com.cybersicilian.exile_core.critters.NettedCritterItem;
+import com.cybersicilian.exile_core.critters.SpecimenCase;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -43,6 +44,10 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
  * that a fish leaves the bait on the hook. Tide asks through {@code "bait_weight"}, {@code "bait_crate_weight"} and
  * {@code "bait_kept"} (FORK.md change 22). An {@code item} file may name one of Tide's own baits to give it a draw; its
  * bite speed and luck stay Tide's.
+ *
+ * <p>Any insect is bait (Ian, 2026-12-18: "Bait can also be insects"): a file with {@code "taxon"} in place of
+ * {@code entity} is the bait of every netted insect of that order or class by the Systema ("Lepidoptera", "Insecta"),
+ * in Core's net or Bok's. An insect takes its own {@code entity} file first, then its order's, then the class's.
  */
 public final class CritterBait extends SimpleJsonResourceReloadListener {
     public static final CritterBait INSTANCE = new CritterBait();
@@ -87,6 +92,7 @@ public final class CritterBait extends SimpleJsonResourceReloadListener {
 
     private volatile Map<ResourceLocation, Bait> baits = Map.of();
     private volatile Map<ResourceLocation, Bait> items = Map.of();
+    private volatile Map<String, Bait> taxa = Map.of();
     private static ResourceManager seen;
     private static Map<ResourceLocation, Bait> tide = Map.of();
 
@@ -99,11 +105,24 @@ public final class CritterBait extends SimpleJsonResourceReloadListener {
 
     /** The bait a stack makes: a netted critter by its kind, else the item's own entry. */
     public static Optional<Bait> of(ItemStack stack) {
-        NettedCritterItem.Netted netted = stack.get(CritterNet.NETTED.get());
-        if (netted == null) return Optional.ofNullable(INSTANCE.items.get(BuiltInRegistries.ITEM.getKey(stack.getItem())));
-        ResourceLocation id = ResourceLocation.tryParse(netted.entity().copyTag().getString("id"));
-        return id == null ? Optional.empty() : Optional.ofNullable(INSTANCE.baits.get(id));
+        Bait own = INSTANCE.items.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        if (own != null) return Optional.of(own);
+        return SpecimenCase.held(stack).flatMap(held -> ofCritter(held.entity()));
     }
+
+    /** The bait a netted creature makes: its own file's, else its order's, else its class's, when it is an insect. */
+    public static Optional<Bait> ofCritter(ResourceLocation entity) {
+        Bait own = INSTANCE.baits.get(entity);
+        if (own != null || INSTANCE.taxa.isEmpty()) return Optional.ofNullable(own);
+        for (String taxon : SpecimenCase.insectTaxa(entity)) {
+            Bait bait = INSTANCE.taxa.get(taxon);
+            if (bait != null) return Optional.of(bait);
+        }
+        return Optional.empty();
+    }
+
+    /** Every bait by insect order or class, for the Ledger's Fish page. */
+    public static Map<String, Bait> byTaxon() { return INSTANCE.taxa; }
 
     /** The factor {@code bait} puts on {@code fish}'s bite weight (Tide's {@code "bait_weight"} gate); 1 for no bait. */
     public static double draw(ItemStack bait, Item fish) {
@@ -152,6 +171,8 @@ public final class CritterBait extends SimpleJsonResourceReloadListener {
     public static ItemStack left(ItemStack spent) {
         NettedCritterItem.Netted netted = spent.get(CritterNet.NETTED.get());
         if (netted != null) return netted.net().copyWithCount(1);
+        if (!INSTANCE.items.containsKey(BuiltInRegistries.ITEM.getKey(spent.getItem())) && of(spent).isPresent())
+            return SpecimenCase.held(spent).map(h -> h.net().copy()).orElse(ItemStack.EMPTY);   // an insect in Bok's net
         return of(spent).flatMap(Bait::leaves).flatMap(BuiltInRegistries.ITEM::getOptional)
                 .map(ItemStack::new).orElse(ItemStack.EMPTY);
     }
@@ -159,6 +180,7 @@ public final class CritterBait extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         Map<ResourceLocation, Bait> critters = new HashMap<>(), stacks = new HashMap<>();
+        Map<String, Bait> orders = new HashMap<>();
         files.forEach((file, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
@@ -171,7 +193,8 @@ public final class CritterBait extends SimpleJsonResourceReloadListener {
                         GsonHelper.getAsBoolean(o, "lavaproof", false), leaves,
                         Math.max(0, Math.min(1, GsonHelper.getAsDouble(o, "keep", 0))),
                         Math.max(0, GsonHelper.getAsDouble(o, "crates", 1)), List.copyOf(draws));
-                if (o.has("item")) stacks.put(ResourceLocation.parse(GsonHelper.getAsString(o, "item")), bait);
+                if (o.has("taxon")) orders.put(GsonHelper.getAsString(o, "taxon"), bait);
+                else if (o.has("item")) stacks.put(ResourceLocation.parse(GsonHelper.getAsString(o, "item")), bait);
                 else critters.put(ResourceLocation.parse(GsonHelper.getAsString(o, "entity")), bait);
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad critter bait file {}: {}", file, ex.getMessage());
@@ -179,5 +202,6 @@ public final class CritterBait extends SimpleJsonResourceReloadListener {
         });
         baits = Map.copyOf(critters);
         items = Map.copyOf(stacks);
+        taxa = Map.copyOf(orders);
     }
 }

@@ -1,0 +1,26 @@
+{
+  "_comment": "Worn, Act 1: a leather belt of tins and hooks. A fish leaves the bait on the hook half the time.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "result": {
+    "id": "exile_core:tackle_belt",
+    "count": 1
+  }
+}

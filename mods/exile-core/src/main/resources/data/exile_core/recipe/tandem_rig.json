@@ -1,0 +1,26 @@
+{
+  "_comment": "Worn, Act 4: a second hook on a dropper line. A fish brings a second roll, which uses bait again and wears the rod.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    }
+  ],
+  "result": {
+    "id": "exile_core:tandem_rig",
+    "count": 1
+  }
+}

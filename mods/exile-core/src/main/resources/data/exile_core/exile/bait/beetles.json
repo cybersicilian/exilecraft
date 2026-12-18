@@ -1,0 +1,7 @@
+{
+  "_comment": "Beetles: the hard shell stays on the hook half the time.",
+  "taxon": "Coleoptera",
+  "speed_bonus": 1,
+  "luck_bonus": 0,
+  "keep": 0.5
+}

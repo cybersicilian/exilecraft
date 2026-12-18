@@ -117,31 +117,18 @@ The Fishing table on Tide (#353):
   regional copies of Tide's); a species added later gets its item art by #250's rule (an `exile_frontier:` texture
   from `tools/textures/palette.json`, never a vanilla placeholder).
 
-## Rods
+## The rod
 
-Ian, 2026-12-18: "different kinds of fishing rods (tinkers?) and bait like in Terraria". Every rod is a Tinkers tool
-built at the tool station from Tinkers' own parts, and every one casts Tide's hook (`#tide:casts_tide_hook`), so all of
-them take Tide's hooks, lines, bobbers and bait. Each kind has one born trait, its verb; none is a better copy of
-another (`mods/exile-tinkers/.../fishing/RodKinds.java`, data from `mods/exile-tinkers/tools/gen_rods.py`).
+Ian, 2026-12-18: "I only want one generic type of Rod, but Tinkers based". There is one rod, Tinkers' own
+`tconstruct:fishing_rod` (limb, bowstring, arrow head), built at the tool station. It casts Tide's hook
+(`#tide:casts_tide_hook`) and takes Tide's hooks, lines, bobbers and bait. Four rod kinds (cane pole, jig rod, surf rod,
+tandem rod) were built and cut the same day; their verbs went to bait and to the worn pieces below.
 
-| Rod | Parts | Born trait | What it does |
-|---|---|---|---|
-| Fishing Rod (`tconstruct:fishing_rod`) | limb, bowstring, arrow head | none | The plain rod |
-| Cane Pole | tool handle, bowstring, arrow head | Thrifty | A fish leaves the bait on the hook half the time; casts 0.6 as far |
-| Jig Rod | bow grip, bowstring, arrow head | Jigging | The bite comes 2 lure levels sooner (plain bait is 2) |
-| Surf Rod | 2 limbs, bowstring, arrow head | Long Cast | Casts 1.6 times as far; twice the durability |
-| Tandem Rod | limb, bowstring, 2 arrow heads | Tandem | A fish brings a second roll of the same water; it uses bait again and wears the rod once more. No bait left, no second fish; crates bring none |
-
-**The ladder.** All five are born Angling: the first part's material sets Fishing power, 4 for each tier past the
-first, while the rod is in a hand (`AnglingModifier`). Wood, bamboo and bone add none; a tier 4 limb adds 12. It is
-Core's `exile_core:skill_stat.fishing.power`, so it adds to the skill's own power and Core turns the sum into hook
-luck, one level per 10. This is Terraria's better rod: the kind is the verb, the material is the grade.
-
-The traits act through the Tide fork's gates (FORK.md change 22: `cast_power`, `bait_kept`; and `lure_bonus`,
-`catch_roller` from before), sent by InterModComms. Without Tide the rods fish as Tinkers' rod does.
-
-Limits: the cane pole's thrift reads the rod in the angler's hand, so a pole set in a rod holder does not keep its
-bait. The four kinds reuse Tinkers' rod art with one layer of their own each; own art is owed.
+**The ladder.** The rod is born Angling: the limb's material sets Fishing power, 4 for each tier past the first, while
+the rod is in a hand (`mods/exile-tinkers/.../fishing/AnglingModifier.java`; the born trait is in the pack's override of
+the tool definition, `data/tconstruct/tinkering/tool_definitions/fishing_rod.json`). Wood, bamboo and bone add none; a
+tier 4 limb adds 12. It is Core's `exile_core:skill_stat.fishing.power`, so it adds to the skill's own power and Core
+turns the sum into hook luck, one level per 10. This is Terraria's better rod: one rod, graded by its material.
 
 ## Bait
 
@@ -163,7 +150,38 @@ Bait says what bites, not only how soon. A bait file (`data/exile_core/exile/bai
 | Earthworm (critter) | netted | Now also stays on the hook a quarter of the time |
 | Firefly, Glowworm, Lava Moth (critters) | netted | Now also draw night and storm x2, cave x2, lava x1.5 |
 
+**Insects** (Ian, 2026-12-18: "Bait can also be insects"). Any insect caught in a net is bait, in Core's net or Bok's:
+a critter page whose Systema class is Insecta (about 330 of them, 283 butterflies and moths). A bait file with
+`"taxon"` in place of `entity` covers a whole order or the class; an insect takes its own file, then its order's, then
+the class's (`CritterBait.ofCritter`, `SpecimenCase.insectTaxa`). The Ledger lists one row an order.
+
+| Insects | Effect |
+|---|---|
+| Butterflies and moths (Lepidoptera) | Bite speed +1, luck +1 |
+| Crickets and grasshoppers (Orthoptera) | Bite speed +2 |
+| Flies and mosquitoes (Diptera) | Bite speed +3, the fastest live bait |
+| Beetles (Coleoptera) | Bite speed +1; stays on the hook half the time |
+| Dragonflies (Odonata) | Bite speed +1; sea fish x2 |
+| Any other insect | Bite speed +1 |
+| Firefly, glowworm, lava moth | Their own files, above |
+
 A draw never opens a water: the Fishing skill's gates still decide which waters give fish. Draws on one rod multiply.
+
+## Accessories
+
+Ian, 2026-12-18: "I'd like fishing related content and accessories too". With one rod, what an angler adds is worn in
+the accessory pool, one verb a piece (`mods/exile-core/.../fishing/AnglerGear.java`). Each is read by a tag
+(`exile_core:angling/<verb>`), so another mod's piece can do the same job. None adds Fishing power: a stat-only piece
+is a collision (the Angler Earring was cut for it).
+
+| Piece | Made from | What it does |
+|---|---|---|
+| Tackle Belt | 2 leather, string, 2 iron nuggets | A fish leaves the bait on the hook half the time |
+| Casting Glove | 2 leather, string, copper ingot | The cast goes 1.6 times as far |
+| Tandem Rig | 2 string, 2 iron nuggets, gold nugget | A fish brings a second roll of the same water; it uses bait again and wears the rod once more. No bait left, no second fish; crates bring none |
+
+Already in the pack and worn the same way: the Angler's Hat (Artifacts), Tide's climate gauge and depth meter, and the
+Angler's Almanac combination (fish finder, weather radio and lunar calendar in one slot).
 
 ## Open
 

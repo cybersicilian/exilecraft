@@ -155,8 +155,14 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
         new TreeMap<>(CritterBait.byCritter()).forEach((id, b) -> {
             if (BuiltInRegistries.ENTITY_TYPE.containsKey(id)) out.add(bait(BaitLine.of(id.toString(), true, b.speed(), b.luck(), b.lavaproof(), b)));
         });
+        // Any insect in a net is bait by its order: one row an order, under the id exile_core:taxon/<order>.
+        new TreeMap<>(CritterBait.byTaxon()).forEach((taxon, b) -> out.add(bait(BaitLine.of(
+                TAXON + taxon.toLowerCase(java.util.Locale.ROOT), true, b.speed(), b.luck(), b.lavaproof(), b))));
         return out;
     }
+
+    /** The id a bait row has when it stands for an insect order or class, not one creature. */
+    public static final String TAXON = "exile_core:taxon/";
 
     private static CompoundTag bait(BaitLine b) {
         CompoundTag t = new CompoundTag();

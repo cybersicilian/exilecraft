@@ -9,19 +9,22 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook;
 import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 /**
- * Angling, every rod's born trait: the rod's first part (the limb, pole or grip) sets Fishing power by its material's
+ * Angling, the fishing rod's born trait (Ian, 2026-12-18: "I only want one generic type of Rod, but Tinkers based";
+ * docs/progression/families/fishing.md § The rod): the rod's first part, its limb, sets Fishing power by its material's
  * tier, {@value #POWER_PER_TIER} for each tier past the first, while the rod is in a hand. It is Exile Core's
  * {@code exile_core:skill_stat.fishing.power} attribute, so it adds to the skill's own power and to gear affixes, and
  * Core turns the sum into the hook's luck (one level per 10). A tier 1 rod (wood, bamboo, bone) adds none; a tier 4 limb
  * adds 12.
  */
 public final class AnglingModifier extends NoLevelsModifier implements AttributesModifierHook {
+    public static final ModifierId ID = new ModifierId(ExileTinkers.id("angling"));
     public static final double POWER_PER_TIER = 4.0;
     private static final ResourceLocation POWER = ResourceLocation.fromNamespaceAndPath("exile_core", "skill_stat.fishing.power");
 

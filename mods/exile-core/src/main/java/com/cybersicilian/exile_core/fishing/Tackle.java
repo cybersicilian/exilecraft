@@ -51,6 +51,9 @@ public final class Tackle {
 
     public static final DeferredItem<Item> LURE = ITEMS.registerSimpleItem("lure", new Item.Properties().durability(LURE_WEAR));
     public static final List<DeferredItem<Item>> MADE_BAIT = BAITS.stream().map(ITEMS::registerSimpleItem).toList();
+    /** The worn fishing pieces ({@link AnglerGear}), in its order. */
+    public static final List<DeferredItem<Item>> GEAR = AnglerGear.PIECES.stream()
+            .map(id -> ITEMS.<Item>registerItem(id, AnglerGear.Piece::new)).toList();
     public static final DeferredItem<Item> CLOUD_FLY = ITEMS.registerSimpleItem("cloud_fly", new Item.Properties().durability(FLY_WEAR));
     public static final DeferredBlock<RodHolderBlock> ROD_HOLDER = BLOCKS.registerBlock("rod_holder", RodHolderBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5f).sound(SoundType.WOOD).noOcclusion()
@@ -65,11 +68,13 @@ public final class Tackle {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        AnglerGear.init();
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 e.accept(LURE);
                 MADE_BAIT.forEach(e::accept);
                 e.accept(CLOUD_FLY);
+                GEAR.forEach(e::accept);
                 e.accept(ROD_HOLDER_ITEM);
             }
         });

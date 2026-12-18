@@ -4,10 +4,6 @@
     {
       "id": "#exile_tinkers:artefacts/crossbow",
       "required": false
-    },
-    "exile_tinkers:cane_pole",
-    "exile_tinkers:jig_rod",
-    "exile_tinkers:surf_rod",
-    "exile_tinkers:tandem_rod"
+    }
   ]
 }

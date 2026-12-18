@@ -413,9 +413,5 @@
   "exile_tinkers:count_staff": "apotheosis:melee_weapon",
   "exile_tinkers:wyrm_bead_lash": "apotheosis:melee_weapon",
   "exile_tinkers:clockwork_horn": "apotheosis:melee_weapon",
-  "exile_tinkers:choir_lute": "apotheosis:melee_weapon",
-  "exile_tinkers:cane_pole": "apotheosis:breaker",
-  "exile_tinkers:jig_rod": "apotheosis:breaker",
-  "exile_tinkers:surf_rod": "apotheosis:breaker",
-  "exile_tinkers:tandem_rod": "apotheosis:breaker"
+  "exile_tinkers:choir_lute": "apotheosis:melee_weapon"
 }

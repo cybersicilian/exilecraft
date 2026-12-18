@@ -196,6 +196,5 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
     the rod comes from the fishing context, so a set line counts too). `BaitContents.Mutable.shrinkEaten` replaces
     `shrinkAll` on the hook and in `UnattendedCatch`: a kept bait is not used and leaves nothing (`"bait_left"` is
     asked only for the baits that were eaten). `ForeignRods.use` casts at `CatchGates.castPower`. Exile Core sends the
-    first three from its bait data (`exile/bait`: `draws`, `crates`, `keep`); Exile Tinkers sends `bait_kept` and
-    `cast_power` for its rod kinds (the cane pole, the surf rod) and adds the jig rod's lure levels and the tandem
-    rod's second roll through changes 4 and 10. The four rod kinds have rows in `FOREIGN_OFFSETS` (change 19).
+    first three from its bait data (`exile/bait`: `draws`, `crates`, `keep`); nothing sends
+    `cast_power` today: the four rod kinds it was made for were cut the same day (Ian: one generic rod).

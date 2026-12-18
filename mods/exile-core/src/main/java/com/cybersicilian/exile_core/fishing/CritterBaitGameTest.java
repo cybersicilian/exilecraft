@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.critters.CritterNet;
 import com.cybersicilian.exile_core.critters.NettedCritterItem;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.Item;
 import net.minecraft.tags.TagKey;
@@ -23,8 +24,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Live bait (#2188): a netted cricket is bait by its kind (data/exile_core/exile/bait/cricket.json) and leaves its net
- * when spent. With Tide in the run (-PwithTide) the cricket on a rod speeds the bite by two levels, and burns in lava
+ * Live bait (#2188): a netted firefly is bait by its kind (data/exile_core/exile/bait/firefly.json) and leaves its net
+ * when spent. With Tide in the run (-PwithTide) the firefly on a rod speeds the bite by two levels, and burns in lava
  * where the lavaproof lava moth does not.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -33,24 +34,45 @@ public final class CritterBaitGameTest {
     private CritterBaitGameTest() {}
 
     @GameTest(template = "empty", batch = "critter_bait")
-    public static void nettedCricketIsLiveBait(GameTestHelper h) throws ReflectiveOperationException {
-        ItemStack cricket = netted("exile_wilderness:cricket");
-        CritterBait.Bait bait = CritterBait.of(cricket).orElse(null);
-        h.assertTrue(bait != null && bait.speed() == 2 && !bait.lavaproof(), "a netted cricket should be +2 bite speed, not lavaproof: " + bait);
+    public static void aNettedFireflyIsLiveBait(GameTestHelper h) throws ReflectiveOperationException {
+        ItemStack firefly = netted("naturalist:firefly");   // its own file: no bestiary page is needed
+        CritterBait.Bait bait = CritterBait.of(firefly).orElse(null);
+        h.assertTrue(bait != null && bait.speed() == 1 && bait.luck() == 1 && !bait.lavaproof(), "a netted firefly should be +1 bite speed, +1 luck, not lavaproof: " + bait);
         h.assertTrue(CritterBait.of(netted("minecraft:pig")).isEmpty(), "a critter with no bait entry is no bait");
-        h.assertTrue(CritterBait.left(cricket).is(Items.STRING), "a spent netted critter leaves its net");
+        h.assertTrue(CritterBait.left(firefly).is(Items.STRING), "a spent netted critter leaves its net");
         if (!ModList.get().isLoaded("tide")) {
             h.succeed();
             return;
         }
-        ItemStack rod = rod(List.of(cricket));
-        h.assertTrue(baitUtils("getCombinedSpeed", rod) == 2, "the cricket on the rod should speed the bite by 2 levels");
-        h.assertTrue(baitUtils("getBurntSpeed", rod) == 2, "the cricket burns in lava: its 2 levels come off there");
+        ItemStack rod = rod(List.of(firefly));
+        h.assertTrue(baitUtils("getCombinedSpeed", rod) == 1, "the firefly on the rod should speed the bite by 1 level");
+        h.assertTrue(baitUtils("getBurntSpeed", rod) == 1, "the firefly burns in lava: its level comes off there");
         ResourceLocation moth = ResourceLocation.parse("butterflies:fireproof_butterfly_net_lava");
         if (BuiltInRegistries.ITEM.containsKey(moth)) {
             h.assertTrue(baitUtils("getBurntSpeed", rod(List.of(new ItemStack(BuiltInRegistries.ITEM.get(moth))))) == 0,
                     "the lava moth is lavaproof: nothing burns");
         }
+        h.succeed();
+    }
+
+    /**
+     * Any insect is bait (Ian, 2026-12-18): a netted insect with no file of its own takes its order's bait, else the
+     * class's; a creature that is no insect is no bait.
+     */
+    @GameTest(template = "empty", batch = "critter_bait")
+    public static void anyNettedInsectIsBait(GameTestHelper h) {
+        CritterBait.Bait bee = CritterBait.of(netted("minecraft:bee")).orElse(null);   // Hymenoptera has no file: the class's
+        h.assertTrue(bee != null && bee.speed() == 1 && bee.luck() == 0 && bee.draws().isEmpty() && bee.keep() == 0,
+                "an insect of no listed order is plain live bait: " + bee);
+        h.assertTrue(CritterBait.ofCritter(ResourceLocation.parse("minecraft:bee")).equals(Optional.of(CritterBait.byTaxon().get("Insecta"))),
+                "the bee's bait is the class's");
+        h.assertTrue(CritterBait.of(netted("minecraft:frog")).isEmpty(), "a frog is no insect and no bait");
+        h.assertTrue(CritterBait.left(netted("minecraft:bee")).is(Items.STRING), "a spent insect leaves its net");
+        CritterBait.Bait beetles = CritterBait.byTaxon().get("Coleoptera"), wings = CritterBait.byTaxon().get("Lepidoptera"),
+                hoppers = CritterBait.byTaxon().get("Orthoptera"), flies = CritterBait.byTaxon().get("Diptera");
+        h.assertTrue(beetles != null && beetles.keep() == 0.5, "a beetle stays on the hook half the time: " + beetles);
+        h.assertTrue(wings != null && wings.luck() == 1, "a butterfly or moth brings luck: " + wings);
+        h.assertTrue(hoppers != null && hoppers.speed() == 2 && flies != null && flies.speed() == 3, "crickets bite fast and flies fastest");
         h.succeed();
     }
 

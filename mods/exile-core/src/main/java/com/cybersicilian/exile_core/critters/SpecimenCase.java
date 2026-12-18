@@ -122,10 +122,10 @@ public final class SpecimenCase {
     }
 
     /** What a held stack holds to pin: the insect's entity id and the empty net to give back. */
-    record Held(ResourceLocation entity, ItemStack net) {}
+    public record Held(ResourceLocation entity, ItemStack net) {}
 
     /** The insect in a full net, Core's or Bok's; empty for anything else. */
-    static Optional<Held> held(ItemStack stack) {
+    public static Optional<Held> held(ItemStack stack) {
         NettedCritterItem.Netted netted = stack.get(CritterNet.NETTED.get());
         if (netted != null) {
             ResourceLocation id = ResourceLocation.tryParse(netted.entity().copyTag().getString("id"));
@@ -145,6 +145,17 @@ public final class SpecimenCase {
     static Optional<ResourceLocation> insect(ResourceLocation entity) {
         return BestiaryBook.of(entity).filter(p -> p.kind() == BestiaryEntry.Kind.CRITTER)
                 .map(p -> ResourceLocation.parse(p.entity())).filter(p -> family(p).isPresent());
+    }
+
+    /**
+     * An insect's order and class by the Systema, most specific first ("Lepidoptera", "Insecta"); empty when the
+     * creature is no insect. Fishing reads it: any netted insect is bait by its order (fishing/CritterBait).
+     */
+    public static List<String> insectTaxa(ResourceLocation entity) {
+        return insect(entity).map(page -> {
+            List<String> lineage = BestiaryBook.systema().lineage(page.toString());
+            return List.of(lineage.get(2), lineage.get(1));
+        }).orElse(List.of());
     }
 
     /** An insect page's family, by the Systema; empty for anything not in class Insecta. */
