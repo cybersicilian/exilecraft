@@ -3922,6 +3922,8 @@
   "exile_core.endgame.panel.why.batch": "Pressing %s: %s more to go.",
   "exile_core.endgame.panel.why.pressing": "Pressing %s.",
   "exile_core.endgame.panel.why.collecting": "Collecting.",
+  "exile_core.endgame.panel.why.reacting": "Reacting.",
+  "exile_core.endgame.panel.why.reactor_idle": "Reactor idle.",
   "exile_core.endgame.panel.why.collector_full": "Full of %s. Pipe it out or take it.",
   "exile_core.ie.panel.gauge.progress": "Progress",
   "exile_core.ie.panel.gauge.creosote": "Creosote",
