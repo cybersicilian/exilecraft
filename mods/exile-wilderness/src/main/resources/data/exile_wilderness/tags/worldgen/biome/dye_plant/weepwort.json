@@ -9,6 +9,10 @@
       "required": false
     },
     {
+      "id": "terralith:jungle_mountains",
+      "required": false
+    },
+    {
       "id": "terralith:tropical_jungle",
       "required": false
     }

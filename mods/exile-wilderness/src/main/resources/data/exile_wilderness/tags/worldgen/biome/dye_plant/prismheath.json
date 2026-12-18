@@ -11,6 +11,10 @@
     {
       "id": "terralith:lavender_valley",
       "required": false
+    },
+    {
+      "id": "terralith:lavender_forest",
+      "required": false
     }
   ]
 }

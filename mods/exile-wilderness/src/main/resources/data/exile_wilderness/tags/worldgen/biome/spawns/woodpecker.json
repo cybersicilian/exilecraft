@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "terralith:valley_clearing",
+      "required": false
+    },
+    {
       "id": "terralith:shield_clearing",
       "required": false
     },

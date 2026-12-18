@@ -1588,7 +1588,8 @@
       "biomes": [
         "exile_wilderness:heathmoor",
         "terralith:highlands",
-        "terralith:lavender_valley"
+        "terralith:lavender_valley",
+        "terralith:lavender_forest"
       ],
       "ring": "Settling",
       "act": 1,
@@ -1650,6 +1651,7 @@
       "biomes": [
         "exile_wilderness:sinkwater_karst",
         "terralith:rocky_jungle",
+        "terralith:jungle_mountains",
         "terralith:tropical_jungle"
       ],
       "ring": "Frontier",
@@ -1683,7 +1685,8 @@
       "biomes": [
         "exile_wilderness:smokewater_hollows",
         "terralith:yellowstone",
-        "terralith:wintry_lowlands"
+        "terralith:wintry_lowlands",
+        "terralith:wintry_forest"
       ],
       "ring": "Hardlands",
       "act": 5,

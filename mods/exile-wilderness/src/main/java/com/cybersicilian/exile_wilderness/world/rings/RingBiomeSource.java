@@ -43,6 +43,8 @@ import net.minecraft.world.level.biome.Climate;
  * cell, and even then never brings snow to rain or rain to snow.</li>
  * <li>A retired biome (the ring data's {@code retired}, mushroom fields since the Foxfire Hollows took their place
  * underground) is swapped for a stand-in in every ring, past the last one too.</li>
+ * <li>A merged biome (the ring data's {@code merged}) is read as its survivor before any of the rules above, so its
+ * ground goes to the near-twin it duplicated.</li>
  * <li>Beyond the last ring nothing is limited, and past the land's circle every column is the Boundary Seas when
  * the ring data sets boundary_sea (BoundarySea; SeaWiring lowers the terrain there to open sea).</li>
  * <li>Then a sub-biome (ring data {@code sub_biomes}, {@link SubBiomes}, #1670) takes the land columns of its blobs
@@ -258,6 +260,7 @@ public final class RingBiomeSource extends BiomeSource {
         if (l == null) {
             return b;
         }
+        b = l.merged.getOrDefault(b, b); // a biome folded into its near-twin reads as the twin from here on
         Kind kind = kindOf(b);
         if (kind == Kind.LAND) {
             Holder<Biome> own = privilegedAt(qx, qz);

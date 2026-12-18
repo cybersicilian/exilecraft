@@ -44,7 +44,7 @@ EXTRA: dict[str, list[str]] = {
     "finch": [W + "heathmoor", W + "krummholz", T + "alpha_islands", T + "caldera", *CLEARINGS, *SKYLANDS, *WINDSWEPT],
     "wren": [W + "krummholz", T + "yosemite_cliffs", T + "skylands_autumn", M + "windswept_forest", *CLEARINGS[:2]],
     "thrush": [T + "skylands_spring", *CLEARINGS],
-    "woodpecker": [T + "yellowstone", T + "yosemite_cliffs", T + "shield_clearing", M + "windswept_forest"],
+    "woodpecker": [T + "yellowstone", T + "yosemite_cliffs", T + "valley_clearing", T + "shield_clearing", M + "windswept_forest"],
     "quail": [W + "heathmoor", T + "cold_shrubland", T + "blooming_plateau", T + "alpha_islands", *SHRUB],
     "cricket": [W + "heathmoor", W + "salt_marsh", T + "blooming_plateau", T + "alpha_islands", "spawn:ant_gardens",
                 *SHRUB, *CLEARINGS[1:]],

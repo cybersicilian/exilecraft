@@ -38,6 +38,13 @@ public final class RingLayout extends RingCells {
      * took their place underground (docs/biomes.md).
      */
     final Set<Holder<Biome>> retired = new HashSet<>();
+    /**
+     * Biomes folded into a near-twin (the ring data's {@code merged}, loser to survivor; docs/biome-audit.md,
+     * "Consolidation"): wherever the climate map says the loser, the rings read the survivor, and every rule above
+     * then applies to the survivor. A loser is also retired, so it is never a stand-in or a slot's sharer. Its
+     * registry entry stays, so ground already generated as it still loads.
+     */
+    final Map<Holder<Biome>, Holder<Biome>> merged = new HashMap<>();
     final int unlistedFrom;
     final int anchorsPerBiome;
     /** Cell key -> the guaranteed biome that cell shows. */

@@ -239,6 +239,70 @@ the same regions as before (the stacked files add none); stand in Sedgemere at d
 for no wind; `/exile` or F3 in Heathmoor for quail and crickets. If the beds are unchanged, the resource order is
 the other way round and the stacked files need to move to a resource pack loaded above the mods.
 
+## Consolidation (2026-12-17)
+
+Ian: "go through biomes and consolidate redundant biomes that are unique or are functionally similar". Eight overworld biomes that
+played the same as a neighbour (same climate, same trees and ground cover, same creatures, a different name) no longer
+generate. Each is folded into one survivor by the `merged` table in `rings/overworld.json` (Java: `RingInstaller`,
+`RingBiomeSource.ringed`): wherever the terrain would place the merged biome the survivor stands, and the merged biome is
+retired, so no anchor cell or stand-in picks it. 364 biomes are registered before and after; 356 can now generate.
+The Java is **not compiled** (no Gradle builds unless asked).
+
+| Merged (no longer generates) | Survivor | Ring | Folded onto the survivor |
+|---|---|---|---|
+| `terralith:wintry_lowlands` | `terralith:wintry_forest` | Hardlands | Rimebloom (dye plant) |
+| `terralith:shield_clearing` | `terralith:valley_clearing` | Wake | Woodpecker home |
+| `terralith:rocky_jungle` | `terralith:jungle_mountains` | Frontier | Weepwort (dye plant); Mossy Temple may stand here |
+| `minecraft:windswept_gravelly_hills` | `minecraft:windswept_hills` | Settling | nothing (it held nothing of its own) |
+| `terralith:desert_canyon` | `minecraft:desert` | Hardlands, Frontier | nothing (see below) |
+| `terralith:sandstone_valley` | `terralith:desert_spires` | Hardlands | Mowzie's structures may stand here |
+| `terralith:sakura_valley` | `terralith:sakura_grove` | Frontier | nothing (same petals, same content) |
+| `terralith:lavender_valley` | `terralith:lavender_forest` | Settling | Prismheath (dye plant) |
+
+What stays as it was:
+
+- **Registry ids, biome files, tags and modifiers of the merged biomes.** Chunks saved with them load and play
+  unchanged; their air, spawns and structures still apply there. Nothing was deleted.
+- **Nothing became unobtainable.** No tag, structure, spawn or feature was held by a merged biome alone
+  (checked across the pack's jars and overlays). Where a merged biome was one of only a few homes, the survivor was
+  added: the three dye plants above (`dye_plant/*.json`, `docs/progression/dyes.json`), `mossy_temple_biomes` and
+  `has_mowzie_structure`.
+- **Not folded on purpose:** Goety's Black Assembly and Buried Ritual list the Desert Canyon. Adding the vanilla desert
+  would bring two Hardlands structures into the Frontier, and both have other homes.
+- **Ambience.** Every survivor already had its own air row (`foreign_air.py`) and sound bed.
+
+Existing worlds: generated chunks do not change. The ring cache is keyed on the table's text, so it is rebuilt once on
+the next load and new chunks follow the new table; where new terrain meets old, a survivor may sit beside a patch of
+the biome it replaced. No world update is needed (no placed feature was added).
+
+### Left alone, for Ian to call
+
+Each pair looks alike on paper but differs in something a player would notice or the pack depends on.
+
+| Pair or group | Why it was left |
+|---|---|
+| `terralith:moonlight_valley` / `moonlight_grove` | The valley alone gets the bees' moonlight tree; the grove alone holds habitat and structure tags |
+| `bloomingnature:fen`, `marshland` / Blackmoss Fen, Wild Rice Mere, Sedgemere | Each has its own flora; folding needs new placed features and a world update |
+| `bloomingnature:brushland` / `terralith:brushland` | Same name, different plants and animals |
+| `bloomingnature:desert_oasis` / `terralith:desert_oasis`, `red_oasis` | Different palms and pools; red oasis sits on red sand |
+| `fishofthieves:tropical_island` / `spawn:tropical_island` | Each has its own fruit plants and fish |
+| `goety:windswept_peaks` / vanilla peaks | Jade and the wind shrine: progression |
+| `terralith:cold_shrubland` / `rocky_shrubland` | Same features, but tags treat one as snowy plains; both were placed deliberately |
+| `terralith:steppe` / `valley_clearing` | Same content, but the steppe is a Settling biome and the ground four pack biomes are built on |
+| `alpha_islands` / `alpha_islands_winter`, the four skylands | Season variants: the difference is the point |
+| `terralith:siberian_grove` / `siberian_taiga` | One is mountain, one is land |
+| `terralith:amethyst_canyon` / `amethyst_rainforest` | Both gate content |
+| `terralith:tropical_jungle` / `minecraft:jungle` | Vanilla jungle is a guaranteed biome; the Terralith one is denser |
+| `savanna_slopes`, `savanna_plateau`, `fractured_savanna` / `windswept_savanna` | Terrain shape differs more than content |
+| `minecraft:eroded_badlands` / `badlands` | Surface differs (spires) |
+| Old-growth pine taiga / old-growth spruce taiga | Vanilla pair; the redwood grove is built on the spruce one |
+| `terralith:flower_glade` / `golden_glade`; `cold_grassland` / `highland_woods` | Close, but colour and tree cover differ |
+| `bloomingnature:baobab_savanna` | The Termite Savanna is built on its ground |
+| `terralith:rocky_mountains` / `stony_peaks`; `emerald_peaks` / `scarlet_mountains` | Mountain tops; emerald peaks carry ore |
+| Duplicate seas and rivers (`spawn` / `terralith` deep warm ocean, `terralith:warm_river` / `river`) | Seas and rivers follow the terrain, outside the ring table; fishing and structures hang on them |
+
+The Vampire Forest was left out (another thread has it).
+
 ## Everywhere modifiers gated to fitting biomes (#3406, 2026-12-12)
 
 None of the broad `#minecraft:is_overworld` modifiers below targets the whole overworld any longer, and none reaches `exile_frontier:dissonance`:
