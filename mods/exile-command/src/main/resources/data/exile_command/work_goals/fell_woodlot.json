@@ -11,5 +11,8 @@
   "town_limits": {
     "#minecraft:logs": 4096
   },
-  "icon": "minecraft:oak_log"
+  "icon": "minecraft:oak_log",
+  "yields": [
+    "timber"
+  ]
 }

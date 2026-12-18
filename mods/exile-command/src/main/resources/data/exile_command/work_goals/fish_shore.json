@@ -1,0 +1,17 @@
+{
+  "handler": "fish",
+  "trades": [
+    "fisher"
+  ],
+  "priority": 110,
+  "priority_random": 10,
+  "stuck_ticks": 400,
+  "max_per_place": 3,
+  "town_limits": {
+    "#exile_commons:commodities/fish": 512
+  },
+  "icon": "minecraft:cod",
+  "yields": [
+    "fish"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "handler": "station",
+  "place": "trade",
+  "trades": [
+    "cleric"
+  ],
+  "priority": 80,
+  "priority_random": 10,
+  "icon": "minecraft:glass_bottle"
+}

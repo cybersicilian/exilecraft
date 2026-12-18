@@ -11,5 +11,8 @@
     "station": "brewinandchewin:keg",
     "sample": "minecraft:wheat",
     "order": "brewinandchewin:beer"
-  }
+  },
+  "yields": [
+    "drink"
+  ]
 }

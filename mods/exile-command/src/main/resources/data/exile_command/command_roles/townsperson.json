@@ -6,7 +6,7 @@
     "mechanic": "mender",
     "farmer": "hauler",
     "butcher": "hauler",
-    "fisher": "hauler",
+    "fisher": "district",
     "miner": "hauler",
     "smith": "worker",
     "scribe": "medic",
@@ -26,6 +26,9 @@
     "woodcutter": "district",
     "shepherd": "district",
     "mason": "district",
-    "lamplighter": "worker"
+    "lamplighter": "worker",
+    "gardener": "district",
+    "collier": "worker",
+    "bookbinder": "worker"
   }
 }

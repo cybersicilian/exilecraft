@@ -38,6 +38,15 @@ public final class CommonsRoles {
         return SettlementData.get(level.getServer()).townAt(level, pos).map(t -> t.center);
     }
 
+    /**
+     * The tasks (work goal ids) the keeper of a unit's town switched off (docs/townsfolk-jobs.md): its home's town,
+     * else the one it stands in; none outside a town.
+     */
+    public static java.util.Set<String> tasksOff(ServerLevel level, PathfinderMob mob) {
+        BlockPos at = mob instanceof TownspersonEntity t && t.home() != null ? t.home() : mob.blockPosition();
+        return SettlementData.get(level.getServer()).townAt(level, at).map(t -> t.settlement.jobs.off()).orElse(java.util.Set.of());
+    }
+
     public static boolean inTown(ServerLevel level, BlockPos pos) {
         return SettlementData.get(level.getServer()).townAt(level, pos).isPresent();
     }

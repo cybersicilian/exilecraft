@@ -55,6 +55,11 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
     private volatile Map<String, ResourceLocation> icons = Map.of();
     /** The station goals' {@code fitting}s (#2451): what a raised building of their trades is fitted with. */
     private volatile List<Fitting> fittings = List.of();
+    /**
+     * Each goal's {@code yields}: the goods (Commons commodity ids) its work gives, for the town page's Jobs tab
+     * (docs/townsfolk-jobs.md). A station goal that names none gives its worker's own trade's product.
+     */
+    private volatile Map<String, List<String>> yields = Map.of();
 
     /**
      * What a station goal fits a raised workshop of its trades with (#2451, {@code role/growth/Fittings}): the station
@@ -82,6 +87,31 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         return INSTANCE.goals;
     }
 
+    /** The goods a goal's file says its work gives; empty when it names none. */
+    public static List<String> yields(WorkGoal goal) {
+        return INSTANCE.yields.getOrDefault(goal.id(), List.of());
+    }
+
+    /**
+     * A trade's job sheet: the work goals its people may take that name the trade (so not the goals anyone may take,
+     * nor leisure), in goal id order. What the Jobs tab lists and a keeper switches off.
+     */
+    public static List<WorkGoal> tasks(String trade) {
+        return all().stream().filter(g -> !g.leisure() && g.trades().contains(trade)).sorted(Comparator.comparing(WorkGoal::id)).toList();
+    }
+
+    /**
+     * The district kinds a trade works: those its goals name, and its built-in one ({@link DistrictHand#TRADES}). A
+     * mason paves roads and quarries pits; real work on any of them stands in for the trade's daily figure.
+     */
+    public static Set<DistrictKind> kinds(String trade) {
+        Set<DistrictKind> out = java.util.EnumSet.noneOf(DistrictKind.class);
+        for (WorkGoal g : tasks(trade)) g.districtKind().ifPresent(out::add);
+        DistrictKind own = DistrictHand.TRADES.get(trade);
+        if (own != null) out.add(own);
+        return out;
+    }
+
     /** Every station goal's fitting loaded (#2451), in goal id order. */
     public static List<Fitting> fittings() {
         return INSTANCE.fittings;
@@ -98,6 +128,7 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         List<WorkGoal> next = new ArrayList<>();
         Map<String, ResourceLocation> nextIcons = new HashMap<>();
         List<Fitting> nextFittings = new ArrayList<>();
+        Map<String, List<String>> nextYields = new HashMap<>();
         files.forEach((rl, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
@@ -106,6 +137,11 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
                 if (problems.isEmpty()) {
                     next.add(g);
                     if (o.has("icon")) nextIcons.put(g.id(), ResourceLocation.parse(o.get("icon").getAsString()));
+                    if (o.has("yields")) {
+                        List<String> goods = new ArrayList<>();
+                        o.getAsJsonArray("yields").forEach(y -> goods.add(y.getAsString()));
+                        nextYields.put(g.id(), List.copyOf(goods));
+                    }
                     if (o.has("fitting") && g.handler().equals(WorkGoal.STATION)) {
                         JsonObject f = o.getAsJsonObject("fitting");
                         nextFittings.add(new Fitting(g.id(), Set.copyOf(trades(o)), ResourceLocation.parse(f.get("station").getAsString()),
@@ -119,6 +155,7 @@ public final class WorkGoals extends SimpleJsonResourceReloadListener {
         });
         goals = next.isEmpty() ? BUILT_IN : List.copyOf(next);
         icons = Map.copyOf(nextIcons);
+        yields = Map.copyOf(nextYields);
         nextFittings.sort(Comparator.comparing(Fitting::goal));
         fittings = List.copyOf(nextFittings);
         com.cybersicilian.exile_command.role.growth.Fittings.forget();

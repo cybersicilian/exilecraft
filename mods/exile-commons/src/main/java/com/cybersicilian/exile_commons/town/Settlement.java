@@ -101,6 +101,11 @@ public final class Settlement {
     public final Map<String, Integer> keeps = new java.util.TreeMap<>();
     /** The most a keep level can be: enough to hold every unit a town has, so nothing of the good is sent. */
     public static final int KEEP_ALL = 1_000_000;
+    /**
+     * What the town's keeper has said about its jobs (docs/townsfolk-jobs.md): posts kept filled, closed trades, pinned
+     * people and tasks switched off, set from a Command Post's town page. Saved with the town ({@link TownJobs}).
+     */
+    public final com.cybersicilian.exile.rules.work.job.JobBook jobs = new com.cybersicilian.exile.rules.work.job.JobBook();
 
     /** Who lives here, by species, largest share first; newcomers fill it ({@code Folk.next}). Empty until given one. */
     public final List<com.cybersicilian.exile.rules.character.Folk.Share> folk = new ArrayList<>();
@@ -494,7 +499,8 @@ public final class Settlement {
         p.employment = null;
     }
 
-    private void chooseJobs(CommodityRegistry goods, Map<String, Profession> professions) {
+    /** Free places by work room: each room of a kind holds {@link #WORKERS_PER_ROOM}, less those who work in one now. */
+    private Map<RoomType, Integer> places(Map<String, Profession> professions) {
         Map<RoomType, Integer> free = new EnumMap<>(RoomType.class);
         rooms.forEach((type, n) -> free.put(type, n * WORKERS_PER_ROOM));
         for (Townsperson p : people) {
@@ -502,8 +508,29 @@ public final class Settlement {
                 free.merge(professions.get(p.profession).workRoom(), -1, Integer::sum);
             }
         }
+        return free;
+    }
+
+    /**
+     * Staffs the town to its job book now, not at the next day's step: called when its keeper changes the book at a
+     * Command Post, so a post set or a person pinned is seen at once.
+     */
+    public void restaff(Map<String, Profession> professions) {
+        staff(professions, places(professions));
+    }
+
+    private void chooseJobs(CommodityRegistry goods, Map<String, Profession> professions) {
+        Map<RoomType, Integer> free = places(professions);
+        staff(professions, free);
+        Map<String, Integer> inTrade = new HashMap<>();
+        for (Townsperson p : people) if (p.profession != null) inTrade.merge(p.profession, 1, Integer::sum);
         for (Townsperson p : people) {
-            if (p.keepsRole() || p.employed() || Duties.is(p.profession) || p.isChild(day)) {
+            if (!onMarket(p)) {
+                continue;
+            }
+            // The keeper's book bounds the market: a pinned person stays, and a trade spares nobody below its posts.
+            if (com.cybersicilian.exile.rules.work.job.Staffing.held(jobs, p.id, p.profession,
+                    p.profession == null ? 0 : inTrade.getOrDefault(p.profession, 0))) {
                 continue;
             }
             Profession current = p.profession == null ? null : professions.get(p.profession);
@@ -511,7 +538,7 @@ public final class Settlement {
             Profession best = null;
             double bestPay = currentPay;
             for (Profession job : professions.values()) {
-                if (job == current || free.getOrDefault(job.workRoom(), 0) <= 0) {
+                if (job == current || jobs.closed(job.id()) || free.getOrDefault(job.workRoom(), 0) <= 0) {
                     continue;
                 }
                 double pay = pay(p, job, goods);
@@ -525,10 +552,39 @@ public final class Settlement {
                 if (current != null) {
                     free.merge(current.workRoom(), 1, Integer::sum);
                 }
+                if (p.profession != null) inTrade.merge(p.profession, -1, Integer::sum);
                 free.merge(best.workRoom(), -1, Integer::sum);
                 p.profession = best.id();
+                inTrade.merge(best.id(), 1, Integer::sum);
             }
         }
+    }
+
+    /** Whether the job market (and the keeper's job book) may move this person: not a founder or specialist, a hired hand, someone on a duty or a child. */
+    private boolean onMarket(Townsperson p) {
+        return !(p.keepsRole() || p.employed() || Duties.is(p.profession) || p.isChild(day));
+    }
+
+    /**
+     * Staffs the town to its job book before the market runs ({@link com.cybersicilian.exile.rules.work.job.Staffing}):
+     * pins, closed trades, then posts. {@code free} is the market's count of free places by work room, kept in step.
+     */
+    private void staff(Map<String, Profession> professions, Map<RoomType, Integer> free) {
+        if (jobs.isEmpty()) return;
+        Set<UUID> living = new HashSet<>();
+        for (Townsperson p : people) living.add(p.id);
+        jobs.prune(living);
+        List<com.cybersicilian.exile.rules.work.job.Staffing.Worker> workers = new ArrayList<>();
+        for (Townsperson p : people) {
+            workers.add(new com.cybersicilian.exile.rules.work.job.Staffing.Worker(p.id, p.profession, onMarket(p),
+                    trade -> Optional.ofNullable(professions.get(trade)).map(j -> p.level(j.skill())).orElse(1)));
+        }
+        Map<String, Integer> places = new HashMap<>();
+        free.forEach((room, n) -> places.put(room.id(), n));
+        var changes = com.cybersicilian.exile.rules.work.job.Staffing.plan(workers, jobs,
+                trade -> Optional.ofNullable(professions.get(trade)).map(j -> j.workRoom().id()).orElse(null), places);
+        changes.forEach((id, trade) -> person(id).ifPresent(p -> p.profession = trade.orElse(null)));
+        for (RoomType room : RoomType.values()) if (places.containsKey(room.id())) free.put(room, places.get(room.id()));
     }
 
     /**

@@ -52,7 +52,8 @@ final class TownPage {
     private enum Tab {
         GOODS("goods"),
         ROOMS("rooms"),
-        STATIONS("stations");
+        STATIONS("stations"),
+        JOBS("jobs");
 
         final String id;
 
@@ -63,14 +64,17 @@ final class TownPage {
     boolean open;
     private Tab tab = Tab.GOODS;
     private int scroll;
+    private final JobsTab jobs;
 
     TownPage(TacticalScreen screen) {
         this.screen = screen;
+        this.jobs = new JobsTab(screen);
     }
 
     void toggle() {
         open = !open;
         if (open) scroll = 0;
+        if (open && tab == Tab.JOBS) JobsTab.ask();
     }
 
     boolean key(int key) {
@@ -99,6 +103,7 @@ final class TownPage {
             case GOODS -> v.goods().size();
             case ROOMS -> roomSummary(v.rooms()).size() + storeSummary().size();
             case STATIONS -> v.stations().size();
+            case JOBS -> jobs.rows();
         };
     }
 
@@ -119,20 +124,25 @@ final class TownPage {
 
     boolean click(double x, double y, int button) {
         if (!contains(x, y)) return false;
-        if (button != 0) return true;
+        if (button != 0 && tab != Tab.JOBS) return true;
         int x0 = x0(), tabY = Y + PAD + HEAD_H;
         if (y >= tabY && y < tabY + TAB_H) {
             int tabW = (WIDTH - PAD * 2) / Tab.values().length;
             int idx = (int) ((x - (x0 + PAD)) / tabW);
-            if (idx >= 0 && idx < Tab.values().length) {
+            if (button == 0 && idx >= 0 && idx < Tab.values().length) {
                 tab = Tab.values()[idx];
                 scroll = 0;
+                if (tab == Tab.JOBS) JobsTab.ask();
             }
             return true;
         }
         int rowsTop = tabY + TAB_H + ROW + 2;
         if (y < rowsTop) return true;
         int idx = scroll + (int) ((y - rowsTop) / ROW);
+        if (tab == Tab.JOBS) {
+            jobs.click(idx, (int) (x - (x0 + PAD)), button);
+            return true;
+        }
         TownView v = TownLayer.view();
         if (tab == Tab.ROOMS) {
             List<RoomGroup> groups = roomSummary(v.rooms());
@@ -212,6 +222,7 @@ final class TownPage {
             case GOODS -> renderGoods(g, font, v.goods(), cx, bodyY, mouseX, mouseY);
             case ROOMS -> renderRoomsAndStores(g, font, v.rooms(), cx, bodyY, mouseX, mouseY);
             case STATIONS -> renderStations(g, font, v.stations(), cx, bodyY, mouseX, mouseY);
+            case JOBS -> jobs.render(g, font, cx, bodyY, WIDTH - PAD * 2, ROW, scroll, MAX_ROWS, mouseX, mouseY);
         }
     }
 

@@ -1,0 +1,10 @@
+{
+  "handler": "station",
+  "place": "trade",
+  "trades": [
+    "salter"
+  ],
+  "priority": 80,
+  "priority_random": 10,
+  "icon": "exile_core:sea_salt"
+}

@@ -1,0 +1,10 @@
+{
+  "handler": "station",
+  "place": "trade",
+  "trades": [
+    "butcher"
+  ],
+  "priority": 80,
+  "priority_random": 10,
+  "icon": "minecraft:porkchop"
+}

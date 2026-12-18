@@ -1,0 +1,10 @@
+{
+  "handler": "station",
+  "place": "trade",
+  "trades": [
+    "builder"
+  ],
+  "priority": 80,
+  "priority_random": 10,
+  "icon": "minecraft:oak_stairs"
+}

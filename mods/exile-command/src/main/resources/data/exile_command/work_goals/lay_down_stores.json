@@ -1,0 +1,10 @@
+{
+  "handler": "station",
+  "place": "trade",
+  "trades": [
+    "preserver"
+  ],
+  "priority": 80,
+  "priority_random": 10,
+  "icon": "minecraft:dried_kelp"
+}

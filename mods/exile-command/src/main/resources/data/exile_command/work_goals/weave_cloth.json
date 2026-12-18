@@ -1,0 +1,10 @@
+{
+  "handler": "station",
+  "place": "trade",
+  "trades": [
+    "tailor"
+  ],
+  "priority": 80,
+  "priority_random": 10,
+  "icon": "minecraft:white_wool"
+}

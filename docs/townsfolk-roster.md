@@ -5,6 +5,9 @@ Terraria treatment", with "a central core of common townsfolk ... like Minecraft
 without any requirements"). Mechanics: `mods/exile-commons/docs/specialists.md`. Looks, days, shops and merchants:
 [townsfolk-and-merchants.md](townsfolk-and-merchants.md).
 
+What each ordinary trade does, gathers and makes, and how a town's jobs are managed from the Command Post, is in
+[townsfolk-jobs.md](townsfolk-jobs.md) (2026-12-18).
+
 ## How a town fills (built)
 
 Each dawn at most one person moves into a town with a free bedroom, in this order:

@@ -1,0 +1,13 @@
+{
+  "handler": "pick",
+  "trades": [
+    "gardener"
+  ],
+  "priority": 115,
+  "priority_random": 10,
+  "max_per_place": 2,
+  "icon": "minecraft:carrot",
+  "yields": [
+    "produce"
+  ]
+}

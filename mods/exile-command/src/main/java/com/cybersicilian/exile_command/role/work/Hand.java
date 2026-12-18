@@ -114,7 +114,8 @@ public final class Hand extends Work {
     /** Tries the goals {@code which} lets through, best first, and starts the first that can start. */
     private boolean tryGoals(ServerLevel level, Predicate<WorkGoal> which) {
         Optional<String> trade = CommonsRoles.profession(mob);
-        Predicate<WorkGoal> eligible = g -> which.test(g) && g.forTrade(trade)
+        java.util.Set<String> off = CommonsRoles.tasksOff(level, mob);    // tasks the town's keeper switched off (the Jobs tab)
+        Predicate<WorkGoal> eligible = g -> which.test(g) && g.forTrade(trade) && !stopped(g, trade, off)
                 && g.districtKind().map(DistrictHand.CRAFTS::containsKey).orElse(true);
         long now = level.getGameTime();
         for (WorkGoal g : GoalPick.order(WorkGoals.all(), eligible, situation(level))) {
@@ -128,6 +129,21 @@ public final class Hand extends Work {
                 return true;
             }
             if (idle == Task.IDLE) idle = w.idleTask();
+        }
+        return false;
+    }
+
+    /**
+     * Whether the town's keeper stopped this goal for someone of {@code trade} (docs/townsfolk-jobs.md § Tasks): the
+     * goal itself is off, or it is a goal anyone may take that does what a stopped task of their trade does (the same
+     * handler at the same place), so stopping "weave cloth" is not undone by the general "work your trade's station".
+     */
+    static boolean stopped(WorkGoal g, Optional<String> trade, java.util.Set<String> off) {
+        if (off.isEmpty()) return false;
+        if (off.contains(g.id())) return true;
+        if (!g.trades().isEmpty() || trade.isEmpty()) return false;
+        for (WorkGoal o : WorkGoals.all()) {
+            if (off.contains(o.id()) && o.trades().contains(trade.get()) && o.handler().equals(g.handler()) && o.place().equals(g.place())) return true;
         }
         return false;
     }

@@ -48,7 +48,7 @@ public final class ShopFronts {
     static final int HOME_REACH = 12, HOME_DOWN = 8, HOME_UP = 4, HOME_CELLS = 600;
     /** Ground the town works or walks, where no shop is set. */
     private static final Set<DistrictKind> WORKED = EnumSet.of(DistrictKind.FIELD, DistrictKind.MINE, DistrictKind.WOODLOT,
-            DistrictKind.PASTURE, DistrictKind.ROAD);
+            DistrictKind.PASTURE, DistrictKind.ROAD, DistrictKind.FISHERY, DistrictKind.GARDEN);
 
     /** A standing shop: its rank, the block at its keeper's right hand, which way it faces, and where its keeper stands. */
     public record Front(ShopRank rank, BlockPos pos, Direction facing, BlockPos stand) {

@@ -246,6 +246,8 @@ public final class Districts {
             case PASTURE -> "Pasture";
             case STOCKPILE -> "Yard";
             case WORKSHOP -> "Workshops";
+            case FISHERY -> "Fishery";
+            case GARDEN -> "Garden";
         };
     }
 

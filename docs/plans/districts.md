@@ -185,9 +185,9 @@ mechanic, scribe and butcher keep their duty roles (mender, medic, hauler), so t
 | smith, toolsmith, armorer, weaponsmith, mechanic | ingots, tools, parts | figure unless hired | forge, anvil and Create stations (#2467) |
 | builder, fletcher, tailor, dyer, glassblower | furniture, arrow parts, cloth, dyes, glass | figure unless hired | workshop stations (#2467) |
 | scribe, cartographer, cleric, brewer | paper, deeds, flasks, drink | figure unless hired | study, shrine and tavern stations (#2467) |
-| mason | stone | abstract | masons pave roads (D4), which yield nothing; pit stone comes through miners |
-| fisher | fish | abstract | no fishery district or station yet |
-| gardener | produce | abstract | no garden district; a field grows crops, not the garden's produce |
+| mason | stone | real with a pit | masons quarry the pit for stone when no road waits to be paved (`quarry_pit`, 2026-12-18) |
+| fisher | fish | real with a fishery | fishery worked: a bank beside open water, painted from the post ([townsfolk-jobs.md](../townsfolk-jobs.md)) |
+| gardener | produce | real with a garden | garden worked: the player plants it, gardeners pick what is ripe ([townsfolk-jobs.md](../townsfolk-jobs.md)) |
 | hunter | hides | abstract | hunting has no block: game is wild |
 
 ## 10. Issues (filed 2026-12-06)

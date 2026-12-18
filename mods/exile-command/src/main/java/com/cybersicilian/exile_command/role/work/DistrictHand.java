@@ -31,8 +31,8 @@ import net.neoforged.fml.ModList;
  * works the nearest one with work, with the kind's tool taken from a container standing on its ground. The tool wears
  * a point a stroke, as a player's would, and a broken one sends the hand back for the next; with none they wait (the
  * table's "no axe"). Each kind is a {@link Craft}: woodlots (D2, #2444, {@link Felling}), fields (D3, #2445,
- * {@link Farming}), open pits (D1, #2443, {@link Mining}), pastures (D7, #2449, {@link Herding}) and roads (D4, #2446,
- * {@link Paving}). What is worked lies loose or goes in the district's out crate, and haulers carry it to the yard.
+ * {@link Farming}), open pits (D1, #2443, {@link Mining}), pastures (D7, #2449, {@link Herding}), roads (D4, #2446,
+ * {@link Paving}), fisheries ({@link Fishing}) and gardens ({@link Gardening}). What is worked lies loose or goes in the district's out crate, and haulers carry it to the yard.
  *
  * <p>{@link Hand} gives it the {@link WorkGoal} it chose (#2508): the goal's handler names the kind, its tool category
  * picks the best tool in the toolbox, its {@code max_per_place} skips a district already full, its action ticks set
@@ -49,7 +49,8 @@ public final class DistrictHand extends Work {
 
     /** Which district each trade works. */
     static final Map<String, DistrictKind> TRADES = Map.of("woodcutter", DistrictKind.WOODLOT, "farmer", DistrictKind.FIELD,
-            "miner", DistrictKind.MINE, "shepherd", DistrictKind.PASTURE, "mason", DistrictKind.ROAD);
+            "miner", DistrictKind.MINE, "shepherd", DistrictKind.PASTURE, "mason", DistrictKind.ROAD,
+            "fisher", DistrictKind.FISHERY, "gardener", DistrictKind.GARDEN);
     /** Each kind's tool, as the item tag {@code exile_command:district_tools/<kind>} lists it (data, #2466). */
     static Predicate<ItemStack> tool(DistrictKind kind) {
         net.minecraft.tags.TagKey<net.minecraft.world.item.Item> tag = ItemTags.create(
@@ -62,7 +63,9 @@ public final class DistrictHand extends Work {
             DistrictKind.FIELD, new Craft(tool(DistrictKind.FIELD), (level, d, lvl, from, stores) -> Farming.next(level, d, from)),
             DistrictKind.MINE, new Craft(tool(DistrictKind.MINE), (level, d, lvl, from, stores) -> Mining.next(level, d, stores)),
             DistrictKind.PASTURE, new Craft(tool(DistrictKind.PASTURE), (level, d, lvl, from, stores) -> Herding.next(level, d, stores, from)),
-            DistrictKind.ROAD, new Craft(tool(DistrictKind.ROAD), (level, d, lvl, from, stores) -> Paving.next(level, d, stores)));
+            DistrictKind.ROAD, new Craft(tool(DistrictKind.ROAD), (level, d, lvl, from, stores) -> Paving.next(level, d, stores)),
+            DistrictKind.FISHERY, new Craft(tool(DistrictKind.FISHERY), (level, d, lvl, from, stores) -> Fishing.next(level, d, lvl, from)),
+            DistrictKind.GARDEN, new Craft(tool(DistrictKind.GARDEN), (level, d, lvl, from, stores) -> Gardening.next(level, d, from)));
     /** Ticks between strokes at trade level 1; each level takes one off, down to {@link #FASTEST}. */
     static final int STROKE = 14, FASTEST = 4;
     /** A district with nothing to do is looked at again after this many ticks, not every second. */

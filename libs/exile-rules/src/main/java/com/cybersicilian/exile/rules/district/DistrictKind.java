@@ -17,7 +17,11 @@ public enum DistrictKind {
     COMMERCIAL("trade", "merchant", 0x4878C8),
     PASTURE("raise", "herder", 0x88C858),
     STOCKPILE("store", "hauler", 0xA07040),
-    WORKSHOP("make", "builder", 0x9058B0);
+    WORKSHOP("make", "builder", 0x9058B0),
+    /** A shore and its water, where fishers stand and cast (docs/townsfolk-jobs.md § Fishery). */
+    FISHERY("fish", "fisher", 0x3A8AC8),
+    /** Beds, bushes, gourds and cane a player planted, which gardeners pick and keep (§ Garden). */
+    GARDEN("pick", "gardener", 0xC85A9A);
 
     /** The kind's one verb. */
     public final String verb;

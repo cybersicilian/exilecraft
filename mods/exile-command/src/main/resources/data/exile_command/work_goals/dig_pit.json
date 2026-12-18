@@ -11,5 +11,9 @@
   "town_limits": {
     "#c:cobblestones": 4096
   },
-  "icon": "minecraft:cobblestone"
+  "icon": "minecraft:cobblestone",
+  "yields": [
+    "ore",
+    "stone"
+  ]
 }

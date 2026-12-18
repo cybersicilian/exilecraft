@@ -4,6 +4,11 @@
     "minecraft:carrot",
     "minecraft:potato",
     "minecraft:beetroot",
+    "minecraft:apple",
+    "minecraft:pumpkin",
+    "minecraft:melon_slice",
+    "minecraft:glow_berries",
+    "minecraft:sweet_berries",
     {
       "id": "#culturaldelights:commodities/produce",
       "required": false
