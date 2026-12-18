@@ -533,6 +533,9 @@ signature verb and whose flavour line is its lesson in five words or fewer. Add 
 Leeward (#729), Rimshot (the Selenarch), Gape (the Ooze Regent, #3138), Fellshot (Kaplan, #3133), Footlight (Vohr Ym
 Terat, #2069), Ploughshare (the Mossback Engine, #3096) and Tally (the Thrummother, #3093).
 
+Every boss also has its **spoils**: six pieces no other source gives, each with a verb from its fight
+([spoils.md](spoils.md), from `docs/progression/boss_spoils.json`; `tools/progression/boss_spoils.py --check`).
+
 ## Open questions for Ian
 
 **Defaults applied 2026-11-29 (#566), Ian to confirm.** Agents settle these with defaults (AGENTS.md, "Boot tests

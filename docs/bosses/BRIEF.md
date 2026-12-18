@@ -85,7 +85,10 @@ planning pass (one agent per boss); `README.md` is the index and the cross-boss 
    see `Keys.java` on the art branch) or synced data, so every client sees the same tell at the same tick.
 9. **Drops follow the pack's rules.** A core that opens the next tier, a Tinkers material (head, binding or armor,
    with a trait that is that material's one role), a trophy part, Apotheosis gems, money beads named in the boss's own table (a count of one bead, never a worth; Ian, 2026-12-13). No finished
-   non-Tinkers weapon or armor.
+   non-Tinkers weapon or armor. **And its spoils** (Ian, 2026-12-18: boss loot is unique and does something, as
+   Terraria's does): six pieces found nowhere else, each with one verb taken from the fight: an arm for each
+   archetype, a worn keepsake and an oddity; a kill always gives each player one they haven't had. The rule and
+   every boss's six are in [spoils.md](spoils.md); a new boss adds its row to `docs/progression/boss_spoils.json`.
 10. **Four players, scaled.** Tune for four with on-band gear; say what changes for one and for eight.
 11. **Planning only.** Write only your own plan file. Do not edit code, data or other docs, do not commit, and do
     not start Minecraft (one game per machine, `tools/game-slot`). Reading code and git history is fine.
