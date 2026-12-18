@@ -16,6 +16,30 @@ lieutenants' moves are on stand-in effects and not yet played.
 
 *A diagram drawn from the builder's numbers (ground plan, sanctum level, south face), not a picture from the game.*
 
+### Offline pictures (2026-12-17)
+
+Ian asked to see it without a boot. These are renders of the blocks the code lays, made outside the game: the real
+`FortressOfSolitude`, `IslandShape` and `Taint` classes were compiled against small stand-ins for the game's classes and
+run for one island seed, and the blocks were drawn with their own textures from the Vampirism and vanilla jars.
+
+| Picture | What it shows |
+|---|---|
+| ![exterior](img/fortress-of-solitude-exterior.png) | The whole fortress on its island from the south-east, two islets, the Pale Court behind the spire |
+| ![approach](img/fortress-of-solitude-approach.png) | From the causeway toward the gatehouse, between the two soul campfires |
+| ![halls](img/fortress-of-solitude-halls.png) | Cut at four blocks over the floor: bailey, great hall and the three lieutenants' halls |
+| ![sanctum](img/fortress-of-solitude-sanctum.png) | The keep cut at the sanctum: the dais, the throne and the two treasury chests |
+| ![pale court](img/fortress-of-solitude-pale-court.png) | The Pale Court as laid out for the Dread Lich: nine grave lids, eight headstones, the rib bridge to the belfry |
+| ![blight](img/fortress-of-solitude-blight.png) | Six plain meadow islands set 138 to 545 blocks out, after the malignance: wholly taken, 99%, half, 8%, clean, clean |
+
+What is not as in game: the light is one plain sun with hard shadows, the background is a flat gradient chosen so
+dark stone reads (Malign Isle's own sky and fog are near black), and there are no particles, mobs, falling ash or
+biome tint. Thin blocks are drawn as simple boxes (bars, chains, fences, skulls, lanterns, plants, fire, chests,
+stairs as half blocks); ladders are left out; Vampirism's three tombstones are a placeholder slab in cobbled dark
+stone. The island columns, the Pale Court's layout and the blight's take are short transcriptions of
+`SkyIslandPiece.column`, `PaleCourt.raise` and `MalignancePiece.take`, and the neighbouring islands are meadow
+islands placed by hand at those distances, not a generated world. The seed is one of many; the fortress faces any of
+four ways in a real world.
+
 ## Where it is
 
 One per world, on a floating island in the Welkin over the **Hardlands** (ring 3, 5,400 to 7,800 blocks out; Acts 5
