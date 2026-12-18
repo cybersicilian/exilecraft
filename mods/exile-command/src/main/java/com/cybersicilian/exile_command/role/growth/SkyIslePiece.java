@@ -175,7 +175,7 @@ public final class SkyIslePiece extends StructurePiece {
         if (works == null) {
             works = new ArrayList<>();
             if (ledge >= 0) works.addAll(SkyWorks.ledge(isle, ledge));
-            if (perch) works.addAll(SkyWorks.perch(isle));
+            if (perch) works.addAll(SkyWorks.roost(isle));
         }
         for (SkyWorks.Cell c : works) {   // the flyers' works: a landing ledge, a roost spire
             if (!chunkBox.isInside(p.set(c.x(), c.y(), c.z()))) continue;

@@ -10,7 +10,7 @@ import java.util.List;
  * <ul>
  * <li><b>A landing ledge</b>: a deck three wide run {@link #LEDGE} past the rim, with no rail, and a lantern on a post
  * at each far corner. Verb: land.</li>
- * <li><b>A roost spire</b>: a mast at a garden isle's middle, 12 to 20 tall, with a perch arm every four blocks,
+ * <li><b>The roost</b>: on the town's one roost isle, four lesser masts with cross-perches round a spire: a mast 12 to 20 tall, with a perch arm every four blocks,
  * turning as it climbs, and a railless platform with a lantern on top. Verb: perch.</li>
  * </ul>
  */
@@ -61,6 +61,38 @@ public final class SkyWorks {
     /** How tall the isle's roost spire stands over its floor, to its platform. */
     static int spire(SkyIsle isle) {
         return SPIRE + (int) Math.floorMod(isle.seed() >>> 20, (long) SPIRE_MORE + 1);
+    }
+
+    /** How far the roost's lesser masts stand from its spire. */
+    static final int ROOST = 6;
+
+    /** Where the roost isle's masts stand, {x, z} each: the spire at the middle, then four lesser masts round it. */
+    static List<int[]> masts(SkyIsle isle) {
+        List<int[]> out = new ArrayList<>();
+        out.add(new int[] {isle.cx(), isle.cz()});
+        int turn = (int) Math.floorMod(isle.seed() >>> 28, 4L);
+        for (int k = 0; k < 4; k++) {
+            int[] s = STEPS[(k + turn) % 4], t = STEPS[(k + turn + 1) % 4];
+            out.add(new int[] {isle.cx() + s[0] * ROOST + t[0] * 2, isle.cz() + s[1] * ROOST + t[1] * 2});
+        }
+        return out;
+    }
+
+    /**
+     * The town's roost, on its one roost isle (Ian, 2026-12-18: "one dedicated roost island per network"): the spire
+     * at the middle and four lesser masts round it, 6 to 10 tall, each with a cross-perch on top and a lantern.
+     */
+    static List<Cell> roost(SkyIsle isle) {
+        List<Cell> out = new ArrayList<>(perch(isle));
+        List<int[]> masts = masts(isle);
+        for (int k = 1; k < masts.size(); k++) {
+            int x = masts.get(k)[0], z = masts.get(k)[1], tall = 6 + (int) Math.floorMod(isle.seed() >>> (8 + 3 * k), 5L);
+            for (int y = 0; y < tall; y++) out.add(new Cell(x, isle.floor() + y, z, Kind.POST));
+            int[] s = STEPS[k % 2];   // the cross-perch, north-south on two and east-west on two
+            for (int d = -2; d <= 2; d++) out.add(new Cell(x + s[0] * d, isle.floor() + tall, z + s[1] * d, Kind.PLANKS));
+            out.add(new Cell(x, isle.floor() + tall + 1, z, Kind.LANTERN));
+        }
+        return out;
     }
 
     /** A roost spire at the isle's middle. */

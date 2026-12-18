@@ -244,7 +244,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
         for (int i = 0; i < cluster.isles().size(); i++) {
             isles.add(new SkyIslePiece(cluster.isles().get(i), sky.palette(), sky.dock(),
                     i == cluster.dock() ? net.minecraft.core.Direction.from2DDataValue(cluster.side()) : null,
-                    cluster.ledges().get(i), cluster.garden(i), cluster.reliefs().get(i), ctx.seed()));
+                    cluster.ledges().get(i), cluster.roost() == i, cluster.reliefs().get(i), ctx.seed()));
         }
         BlockPos hall = buildings.get(0).middle();
         return Optional.of(new GenerationStub(hall, builder -> {

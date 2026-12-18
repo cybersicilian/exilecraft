@@ -78,7 +78,7 @@ public final class SkyIslePreview {
         for (int i = 0; i < plan.isles().size(); i++) {   // the flyers' works, as SkyIslePiece lays them
             List<SkyWorks.Cell> works = new ArrayList<>();
             if (plan.ledges().get(i) >= 0) works.addAll(SkyWorks.ledge(plan.isles().get(i), plan.ledges().get(i)));
-            if (plan.garden(i)) works.addAll(SkyWorks.perch(plan.isles().get(i)));
+            if (plan.roost() == i) works.addAll(SkyWorks.roost(plan.isles().get(i)));
             for (SkyWorks.Cell c : works) {
                 g[((c.x() - x0) * h + (c.y() - y0)) * d + (c.z() - z0)] = (byte) switch (c.kind()) {
                     case PLANKS -> 20;

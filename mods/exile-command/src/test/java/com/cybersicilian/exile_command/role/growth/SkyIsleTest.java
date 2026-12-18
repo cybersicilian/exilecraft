@@ -74,10 +74,19 @@ class SkyIsleTest {
         List<int[]> rects = List.of(new int[] {-10, 3, 10, 20}, new int[] {-26, 3, -14, 13}, new int[] {14, 3, 25, 14},
                 new int[] {-8, -12, 4, -1}, new int[] {8, -11, 19, -1}, new int[] {-24, -12, -12, -1}, new int[] {-40, 3, -30, 12},
                 new int[] {29, 3, 40, 13}, new int[] {23, -12, 34, -1}, new int[] {-38, -13, -28, -1}, new int[] {-6, -28, 6, -16});
+        java.util.Set<Integer> counts = new java.util.HashSet<>();
+        int sagging = 0, winding = 0, loops = 0, trees = 0, far = 0;
         for (SkyCluster.Form form : SkyCluster.Form.values()) {
             for (long seed = 1; seed <= 8; seed++) {
                 SkyCluster.Plan plan = SkyCluster.plan(rects, 6, 26, 26, 420, seed, 3, form);
                 String what = form + " seed " + seed;
+                counts.add(plan.isles().size());
+                int gardens = plan.isles().size() - plan.built();
+                assertTrue(gardens >= 1 && gardens <= 4, what + ": a roost isle and up to three wild ones");
+                assertEquals(plan.built(), plan.roost(), what + ": one roost isle");
+                if (plan.bridges().size() == plan.isles().size() - 1) trees++;
+                else loops++;
+                for (SkyIsle isle : plan.isles()) if (Math.abs(isle.floor() - 420) >= 4) far++;
                 assertEquals(rects.size(), plan.parts().size(), what);
                 assertTrue(plan.reach() <= SkyCluster.SPREAD, what + " reaches " + plan.reach());
                 SkyCluster.Part hall = plan.parts().get(0);
@@ -111,6 +120,18 @@ class SkyIsleTest {
                 for (boolean s : seen) assertTrue(s, what + ": an isle no bridge reaches");
                 for (SkyBridge b : plan.bridges()) {
                     assertTrue(Math.abs(b.y1() - b.y0()) <= SkyCluster.STEP, what);
+                    assertTrue(b.sag() >= 0 && b.sag() <= SkyBridge.SAG && Math.abs(b.bow()) <= SkyCluster.BOW && Math.abs(b.wind()) <= SkyCluster.WIND, what);
+                    // walkable: the steepest of the deck is no more than half a block a block
+                    assertTrue(Math.abs(b.y1() - b.y0()) + 4 * b.sag() <= SkyBridge.STEEP * b.span() + 0.01, what + ": too steep");
+                    if (b.sag() > 0) {
+                        sagging++;
+                        assertTrue(b.at(b.length() / 2)[2] < (b.y0() + b.y1()) / 2.0 + 1, what + ": it hangs under the straight line");
+                    }
+                    if (b.bow() != 0 || b.wind() != 0) winding++;
+                    for (long key : b.cells().keySet()) {   // over no third isle
+                        int over = isleAt(plan, SkyBridge.x(key), SkyBridge.z(key));
+                        assertTrue(over < 0 || over == isleAt(plan, b.x0(), b.z0()) || over == isleAt(plan, b.x1(), b.z1()), what + ": over isle " + over);
+                    }
                     assertTrue(b.length() >= 2 * SkyBridge.INSIDE, what);
                     var cells = b.cells();
                     assertEquals(b.y0(), cells.get(SkyBridge.key(b.x0(), b.z0())).y(), what + ": level with the first isle's top");
@@ -118,6 +139,10 @@ class SkyIsleTest {
                 }
             }
         }
+        assertTrue(counts.size() >= 4, "towns differ in how many isles they have: " + counts);
+        assertTrue(sagging >= 60 && winding >= 60, sagging + " bridges sag, " + winding + " wind");
+        assertTrue(loops >= 12, "a graph: " + loops + " towns with a loop, " + trees + " without");
+        assertTrue(far >= 60, "isles stand at unlike heights: " + far + " four or more off the hall's");
         assertEquals(SkyCluster.Form.CLUSTER, SkyCluster.plan(rects.subList(0, 2), 6, 26, 26, 420, 3L, 0, SkyCluster.Form.RING).form(),
                 "too few isles for a form");
     }
@@ -130,7 +155,7 @@ class SkyIsleTest {
         for (SkyCluster.Form form : SkyCluster.Form.values()) {
             SkyCluster.Plan plan = SkyCluster.plan(rects, 6, 26, 26, 420, 5L, 2, form);
             assertEquals(plan.isles().size(), plan.ledges().size());
-            assertEquals(2, plan.isles().size() - plan.built(), "two garden isles");
+            assertTrue(plan.roost() == plan.built() && plan.garden(plan.roost()), "the roost is the first garden isle");
             for (int i = 0; i < plan.isles().size(); i++) {
                 SkyIsle isle = plan.isles().get(i);
                 int side = plan.ledges().get(i);
@@ -144,8 +169,11 @@ class SkyIsleTest {
                         if (c.kind() == SkyWorks.Kind.PLANKS) assertEquals(isle.floor() - 1, c.y());
                     }
                 }
-                if (plan.garden(i)) {
-                    List<SkyWorks.Cell> spire = SkyWorks.perch(isle);
+                if (plan.roost() == i) {
+                    List<SkyWorks.Cell> spire = SkyWorks.roost(isle);
+                    assertEquals(5, SkyWorks.masts(isle).size());
+                    for (int[] m : SkyWorks.masts(isle)) assertEquals(0, plan.reliefs().get(i).rise(isle, m[0], m[1]), "a mast on level ground");
+                    assertTrue(spire.stream().filter(c -> c.kind() == SkyWorks.Kind.LANTERN).count() == 5, "a lantern a mast");
                     int tall = SkyWorks.spire(isle);
                     assertTrue(tall >= SkyWorks.SPIRE && tall + 2 <= SkyWorks.TOP);
                     assertTrue(spire.stream().allMatch(c -> c.y() >= isle.floor() && c.y() <= isle.floor() + SkyWorks.TOP));

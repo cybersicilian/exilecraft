@@ -17725,3 +17725,11 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **Seventeen more pieces from other games are proposed, not built**
   ([#3599](https://github.com/cybersicilian/exilecraft/issues/3599)).
 
+## Sky cities are looser networks (2026-12-18; Ian: "islands at somewhat different heights, and different numbers of islands and positions, bridges should be roughly parabolic and curvey and windy, and there should be one dedicated roost island per network, and islands should not necessarily conect circularly, but in a grapjh"; the figures are the agent's defaults, docs/sky-cities.md, #3589)
+
+- **Heights:** an isle stands 9 under to 12 over the hall's; a bridge climbs up to 6.
+- **Counts and positions:** a roost isle plus none to `gardens` wild isles by the seed; every form's positions are jittered.
+- **Isles hang 9 to 21 apart** (was 6 to 12), so a bridge has room to sag and wind.
+- **Bridges hang and wind:** sag up to 5, bow up to 8, wind up to 4, never steeper than half a block a block.
+- **A graph:** a spanning tree of the shortest clear bridges plus one to a third as many again. The ring-and-spokes wheel is gone; the form keeps the name `RING` and is a scatter in two shells.
+- **One roost isle** a town, set high: a spire and four lesser masts. The other garden isles have no spire.

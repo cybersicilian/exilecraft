@@ -34,19 +34,21 @@ public final class SkyBridgePiece extends StructurePiece {
     public SkyBridgePiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
         super(Settlements.SKY_BRIDGE.get(), tag);
         int[] at = tag.getIntArray("ends");
-        this.bridge = new SkyBridge(at[0], at[1], at[2], at[3], at[4], at[5]);
+        this.bridge = at.length >= 9 ? new SkyBridge(at[0], at[1], at[2], at[3], at[4], at[5], at[6], at[7], at[8])
+                : new SkyBridge(at[0], at[1], at[2], at[3], at[4], at[5]);
         this.timber = SkyIslePiece.timber(ctx.registryAccess().lookupOrThrow(Registries.BLOCK), tag);
     }
 
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext ctx, CompoundTag tag) {
-        tag.putIntArray("ends", new int[] {bridge.x0(), bridge.y0(), bridge.z0(), bridge.x1(), bridge.y1(), bridge.z1()});
+        tag.putIntArray("ends", new int[] {bridge.x0(), bridge.y0(), bridge.z0(), bridge.x1(), bridge.y1(), bridge.z1(),
+                bridge.bow(), bridge.wind(), bridge.sag()});
         SkyIslePiece.timber(timber, tag);
     }
 
     static BoundingBox box(SkyBridge b) {
-        int pad = SkyBridge.RAIL + 1;
-        return new BoundingBox(Math.min(b.x0(), b.x1()) - pad, Math.min(b.y0(), b.y1()) - 1, Math.min(b.z0(), b.z1()) - pad,
+        int pad = SkyBridge.RAIL + 1 + Math.abs(b.bow()) + Math.abs(b.wind());   // it winds to either side
+        return new BoundingBox(Math.min(b.x0(), b.x1()) - pad, b.lowest() - 1, Math.min(b.z0(), b.z1()) - pad,
                 Math.max(b.x0(), b.x1()) + pad, Math.max(b.y0(), b.y1()) + 2, Math.max(b.z0(), b.z1()) + pad);
     }
 
