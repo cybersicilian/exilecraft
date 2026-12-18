@@ -42,10 +42,14 @@ public final class SkyIslePiece extends StructurePiece {
     /** The side its landing ledge runs out on, as a Direction's 2D value, or -1; and whether a roost spire stands on it. */
     final int ledge;
     final boolean perch;
+    /** The lie of its top. */
+    final SkyRelief relief;
+    /** The seed of the Wayworks land its relief reads, when it reads one. */
+    final long land;
     private List<SkyWorks.Cell> works;
 
     SkyIslePiece(SkyIsle isle, SkySite.Palette palette, SkySite.Dock dock, @javax.annotation.Nullable Direction side,
-                 int ledge, boolean perch) {
+                 int ledge, boolean perch, SkyRelief relief, long land) {
         super(Settlements.SKY_ISLE.get(), 0, box(isle));
         this.isle = isle;
         this.palette = palette;
@@ -53,6 +57,8 @@ public final class SkyIslePiece extends StructurePiece {
         this.side = side;
         this.ledge = ledge;
         this.perch = perch;
+        this.relief = relief;
+        this.land = land;
     }
 
     /** Whether this isle keeps the town's dock. */
@@ -88,6 +94,11 @@ public final class SkyIslePiece extends StructurePiece {
         this.side = tag.contains("side") ? Direction.from2DDataValue(tag.getInt("side")) : null;
         this.ledge = tag.contains("ledge") ? tag.getInt("ledge") : -1;
         this.perch = tag.getBoolean("perch");
+        this.relief = tag.contains("amp") ? new SkyRelief(tag.getIntArray("flats"), tag.getIntArray("spots"), tag.getInt("amp"),
+                tag.getInt("dip"), tag.getBoolean("wet"), isle.seed(),
+                tag.contains("land") ? com.cybersicilian.exile_core.world.gen.WayworksRelief.land(tag.getLong("land")) : null,
+                tag.getInt("base")) : SkyRelief.LEVEL;
+        this.land = tag.getLong("land");
     }
 
     @Override
@@ -108,6 +119,17 @@ public final class SkyIslePiece extends StructurePiece {
         if (side != null) tag.putInt("side", side.get2DDataValue());
         if (ledge >= 0) tag.putInt("ledge", ledge);
         if (perch) tag.putBoolean("perch", true);
+        if (relief.amp() > 0 || relief.dip() > 0) {
+            tag.putIntArray("flats", relief.flats());
+            tag.putIntArray("spots", relief.spots());
+            tag.putInt("amp", relief.amp());
+            tag.putInt("dip", relief.dip());
+            tag.putBoolean("wet", relief.wet());
+            if (relief.land() != null) {   // Wayworks' land is asked for again by its seed
+                tag.putLong("land", land);
+                tag.putInt("base", relief.base());
+            }
+        }
     }
 
     /** The isle's whole reach, the jetty's run on every side (whichever it takes), from the deepest lobe to a spire's lantern. */
@@ -138,7 +160,15 @@ public final class SkyIslePiece extends StructurePiece {
             for (int z = Math.max(b.minZ(), chunkBox.minZ()); z <= Math.min(b.maxZ(), chunkBox.maxZ()); z++) {
                 int bottom = isle.bottom(x, z);
                 if (bottom == Integer.MAX_VALUE) continue;
-                for (int y = bottom; y <= top; y++) level.setBlock(p.set(x, y, z), block(x, y, z, top), 2);
+                int rise = relief.rise(isle, x, z), surface = top + rise;
+                boolean tarn = relief.tarn(rise);
+                for (int y = bottom; y <= surface; y++) {
+                    // a knoll's crown is bare rock, a tarn's bed is soil
+                    BlockState state = y == surface && relief.crag(rise) ? palette.strata().get(isle.band(x, y, z, palette.strata().size()))
+                            : y == surface && tarn ? palette.filler() : block(x, y, z, surface);
+                    level.setBlock(p.set(x, y, z), state, 2);
+                }
+                for (int y = surface + 1; tarn && y <= top; y++) level.setBlock(p.set(x, y, z), Blocks.WATER.defaultBlockState(), 2);
             }
         }
         if (side != null) jetty(level, chunkBox);

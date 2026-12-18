@@ -7,8 +7,8 @@ import java.util.List;
 
 /**
  * Dumps a sky settlement's isles, bridges and dock as voxels for tools/worldgen/sky_city_preview.py, from the real
- * {@link SkyCluster}, {@link SkyIsle} and {@link SkyBridge}. The block choice and the jetty repeat SkyIslePiece and
- * SkyBridgePiece (which need the game's classes to compile); keep them in step. Codes: 1 top, 2 soil, 10.. the
+ * {@link SkyCluster}, {@link SkyIsle}, {@link SkyRelief} and {@link SkyBridge}. The block choice and the jetty repeat SkyIslePiece and
+ * SkyBridgePiece (which need the game's classes to compile); keep them in step. Codes: 1 top, 2 soil, 4 water, 10.. the
  * rock's bands, 20 deck, 21 rail, 22 mast, 23 lantern.
  *
  * <pre>java SkyIslePreview margin hall depth floor seed bands out.vox gardens form minX minZ maxX maxZ ...</pre>
@@ -25,8 +25,8 @@ public final class SkyIslePreview {
         for (int i = 9; i + 3 < a.length; i += 4) {
             rects.add(new int[] {Integer.parseInt(a[i]), Integer.parseInt(a[i + 1]), Integer.parseInt(a[i + 2]), Integer.parseInt(a[i + 3])});
         }
-        SkyCluster.Plan plan = SkyCluster.plan(rects, Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]), floor,
-                Long.parseLong(a[4]), Integer.parseInt(a[7]), a[8].equals("-") ? null : SkyCluster.Form.valueOf(a[8]));
+        SkyCluster.Plan plan = (SkyCluster.plan(rects, Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]), floor,
+                Long.parseLong(a[4]), Integer.parseInt(a[7]), a[8].equals("-") ? null : SkyCluster.Form.valueOf(a[8]))).shaped(com.cybersicilian.exile_wilderness.world.wayworks.ReliefLand.of(Long.parseLong(a[4])));
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE, deep = 0, high = 0;
         for (SkyIsle i : plan.isles()) {
             high = Math.max(high, i.floor() - floor);
@@ -49,16 +49,22 @@ public final class SkyIslePreview {
         }
         System.out.println(plan.form() + ": " + plan.isles().size() + " isles, " + plan.bridges().size() + " bridges, reach "
                 + plan.reach() + ", " + over + " over another isle");
-        for (SkyIsle isle : plan.isles()) {
+        for (int n = 0; n < plan.isles().size(); n++) {
+            SkyIsle isle = plan.isles().get(n);
+            SkyRelief relief = plan.reliefs().get(n);
             int top = isle.floor() - 1;
             for (int x = isle.cx() - isle.reachX(); x <= isle.cx() + isle.reachX(); x++) {
                 for (int z = isle.cz() - isle.reachZ(); z <= isle.cz() + isle.reachZ(); z++) {
                     int bottom = isle.bottom(x, z);
                     if (bottom == Integer.MAX_VALUE) continue;
-                    for (int y = bottom; y <= top; y++) {
-                        int code = y == top ? 1 : y >= top - SkyIsle.SOIL ? 2 : 10 + isle.band(x, y, z, bands);
+                    int rise = relief.rise(isle, x, z), surface = top + rise;
+                    boolean tarn = relief.tarn(rise);
+                    for (int y = bottom; y <= surface; y++) {
+                        int code = y == surface && relief.crag(rise) ? 10 + isle.band(x, y, z, bands) : y == surface && tarn ? 2
+                                : y == surface ? 1 : y >= surface - SkyIsle.SOIL ? 2 : 10 + isle.band(x, y, z, bands);
                         g[((x - x0) * h + (y - y0)) * d + (z - z0)] = (byte) code;
                     }
+                    for (int y = surface + 1; tarn && y <= top; y++) g[((x - x0) * h + (y - y0)) * d + (z - z0)] = 4;
                 }
             }
         }

@@ -231,7 +231,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
                 (gx, gz) -> gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise));
         if (level.isEmpty()) return Optional.empty();
         int lift = level.getAsInt() - planned;
-        SkyCluster.Plan cluster = low.raised(lift);
+        SkyCluster.Plan cluster = low.raised(lift).shaped(com.cybersicilian.exile_core.world.gen.WayworksRelief.land(ctx.seed()));
         List<SkyIslePiece> isles = new ArrayList<>();
         List<SettlementPiece> buildings = new ArrayList<>();
         for (int i = 0; i < lots.size(); i++) {
@@ -244,7 +244,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
         for (int i = 0; i < cluster.isles().size(); i++) {
             isles.add(new SkyIslePiece(cluster.isles().get(i), sky.palette(), sky.dock(),
                     i == cluster.dock() ? net.minecraft.core.Direction.from2DDataValue(cluster.side()) : null,
-                    cluster.ledges().get(i), cluster.garden(i)));
+                    cluster.ledges().get(i), cluster.garden(i), cluster.reliefs().get(i), ctx.seed()));
         }
         BlockPos hall = buildings.get(0).middle();
         return Optional.of(new GenerationStub(hall, builder -> {

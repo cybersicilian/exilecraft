@@ -17692,3 +17692,10 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **Landing ledge** (verb: land) on each built isle but the dock's; **roost spire** (verb: perch) on each garden isle. Neither has a stair or ladder.
 - **Generated, not blueprints:** a few dozen blocks each from `SkyWorks`, in the dock's windspar; no new blocks, items or behaviours. The Aviari do not use the perches yet.
 - **A sky start plans before it reads the ground**, and the hall's isle is its first piece, so a search points at the hall.
+
+## Sky isles have terrain (2026-12-18; Ian: "of course these ilands should have terrain variation too"; the particulars are the agent's defaults, docs/sky-cities.md, #3589)
+
+- **Shaped by Wayworks' land model** (Ian: "wayworks, of course, would be of great assistance"): the overworld's `Relief`, read against each isle's own base; its channels are the becks. Agent's default: 8 blocks of Wayworks height is a full knoll.
+- **Knolls, hollows, tarns, crags** on every isle's top (`SkyRelief`), boldest on garden isles (knolls to 10).
+- **Level where something stands:** under buildings, at bridge ends, ledges, the dock gate, spires and the rim. Buildings still need no groundwork.
+- **The hall's isle is gentle** (knolls to 4, no hollow): growth builds there on its level, so a new building cuts into a knoll. Groundwork for growth on isles is #3592.

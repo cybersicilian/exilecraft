@@ -39,6 +39,7 @@ public final class ExileWilderness {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
+        com.cybersicilian.exile_core.world.gen.WayworksRelief.install(com.cybersicilian.exile_wilderness.world.wayworks.ReliefLand::of);
         com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
         com.cybersicilian.exile_wilderness.world.wayworks.far.FarSource.register(container); // DH far terrain (#3451)
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.wayworks.far.FarCheck::register); // /exile_wilderness far check

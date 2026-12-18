@@ -2,6 +2,8 @@ package com.cybersicilian.exile_command.role.growth;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -154,6 +156,93 @@ class SkyIsleTest {
             }
         }
         assertTrue(ledges >= 4, "ledges are common: " + ledges);
+    }
+
+    @Test
+    void theIslesTopsRollButStayLevelWhereSomethingStands() {
+        List<int[]> rects = List.of(new int[] {-10, 3, 10, 20}, new int[] {-26, 3, -14, 13}, new int[] {14, 3, 25, 14},
+                new int[] {-8, -12, 4, -1}, new int[] {8, -11, 19, -1}, new int[] {-24, -12, -12, -1});
+        int rolling = 0, wet = 0, highest = 0;
+        for (long seed = 1; seed <= 6; seed++) {
+            SkyCluster.Plan plan = SkyCluster.plan(rects, 6, 26, 26, 420, seed, 3);
+            assertEquals(plan.isles().size(), plan.reliefs().size());
+            for (int r = 0; r < rects.size(); r++) {   // level under every building, and a block round it
+                SkyCluster.Part p = plan.parts().get(r);
+                int[] f = rects.get(r);
+                for (int x = f[0] - 1; x <= f[2] + 1; x++) {
+                    for (int z = f[1] - 1; z <= f[3] + 1; z++) {
+                        assertEquals(0, plan.reliefs().get(p.isle()).rise(plan.isles().get(p.isle()), x + p.dx(), z + p.dz()));
+                    }
+                }
+            }
+            for (SkyBridge b : plan.bridges()) {   // and where a bridge lands
+                assertEquals(0, plan.reliefs().get(isleAt(plan, b.x0(), b.z0())).rise(plan.isles().get(isleAt(plan, b.x0(), b.z0())), b.x0(), b.z0()));
+                assertEquals(0, plan.reliefs().get(isleAt(plan, b.x1(), b.z1())).rise(plan.isles().get(isleAt(plan, b.x1(), b.z1())), b.x1(), b.z1()));
+            }
+            for (int i = 0; i < plan.isles().size(); i++) {
+                SkyIsle isle = plan.isles().get(i);
+                SkyRelief relief = plan.reliefs().get(i);
+                if (i == 0) assertEquals(0, relief.dip(), "no hollow on the hall's isle");
+                if (relief.wet()) wet++;
+                boolean rolls = false;
+                for (int x = isle.cx() - isle.reachX() - 2; x <= isle.cx() + isle.reachX() + 2; x++) {
+                    for (int z = isle.cz() - isle.reachZ() - 2; z <= isle.cz() + isle.reachZ() + 2; z++) {
+                        int rise = relief.rise(isle, x, z);
+                        assertTrue(rise >= -relief.dip() && rise <= relief.amp());
+                        if (!isle.on(x, z)) assertEquals(0, rise);
+                        else if (!isle.on(x + 1, z) || !isle.on(x - 1, z) || !isle.on(x, z + 1) || !isle.on(x, z - 1)) {
+                            assertTrue(Math.abs(rise) <= 1, "the rim is all but level: " + rise);
+                        }
+                        if (relief.tarn(rise)) assertTrue(rise < 0 && relief.wet());
+                        rolls |= rise != 0;
+                        highest = Math.max(highest, rise);
+                    }
+                }
+                if (rolls) rolling++;
+            }
+        }
+        assertTrue(rolling >= 20, "most isles roll: " + rolling);
+        assertTrue(wet >= 3, "some isles hold water: " + wet);
+        assertTrue(highest >= SkyRelief.CRAG, "some knoll is high enough for bare rock: " + highest);
+        assertEquals(0, SkyRelief.LEVEL.rise(new SkyIsle(0, 0, 20, 20, 400, 10, 1L), 3, 3));
+    }
+
+    @Test
+    void aLandModelShapesTheTopsAndTheLevelGroundHolds() {
+        List<int[]> rects = List.of(new int[] {-10, 3, 10, 20}, new int[] {-26, 3, -14, 13}, new int[] {14, 3, 25, 14});
+        // a stand-in for Wayworks' land: a ridge every 24 blocks with a trench between, 5 to 35 high
+        java.util.function.IntBinaryOperator land = (x, z) -> 20 + (int) Math.round(15 * Math.sin(x / 12.0) * Math.cos(z / 17.0));
+        SkyCluster.Plan own = SkyCluster.plan(rects, 3, 26, 26, 420, 5L, 3);
+        assertSame(own, own.shaped(null), "no land, no change");
+        SkyCluster.Plan plan = own.shaped(land);
+        int differs = 0, high = 0, low = 0;
+        for (int i = 0; i < plan.isles().size(); i++) {
+            SkyIsle isle = plan.isles().get(i);
+            SkyRelief relief = plan.reliefs().get(i);
+            assertNotNull(relief.land());
+            assertEquals(own.reliefs().get(i).amp(), relief.amp());
+            for (int x = isle.cx() - isle.reachX(); x <= isle.cx() + isle.reachX(); x++) {
+                for (int z = isle.cz() - isle.reachZ(); z <= isle.cz() + isle.reachZ(); z++) {
+                    int rise = relief.rise(isle, x, z);
+                    assertTrue(rise >= -relief.dip() && rise <= relief.amp());
+                    if (!isle.on(x, z)) assertEquals(0, rise);
+                    if (rise != own.reliefs().get(i).rise(isle, x, z)) differs++;
+                    if (rise >= 3) high++;
+                    if (rise < 0) low++;
+                }
+            }
+        }
+        assertTrue(differs > 200 && high > 50 && low > 20, differs + " differ, " + high + " high, " + low + " low");
+        for (int r = 0; r < rects.size(); r++) {
+            SkyCluster.Part p = plan.parts().get(r);
+            int[] f = rects.get(r);
+            for (int x = f[0]; x <= f[2]; x++) {
+                for (int z = f[1]; z <= f[3]; z++) {
+                    assertEquals(0, plan.reliefs().get(p.isle()).rise(plan.isles().get(p.isle()), x + p.dx(), z + p.dz()));
+                }
+            }
+        }
+        assertEquals(plan.reliefs().get(1).base(), plan.raised(7).reliefs().get(1).base(), "raising keeps the land");
     }
 
     private static int isleAt(SkyCluster.Plan plan, int x, int z) {

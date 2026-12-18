@@ -53,18 +53,26 @@ public final class SkyCluster {
     /**
      * The cluster: its form, its isles (the hall's first, the garden isles from {@code built} on), a part per
      * building in the order given, the bridges, which isle keeps the dock on which side, and the side each isle's
-     * landing ledge runs out on (-1 for none; {@link SkyWorks}).
+     * landing ledge runs out on (-1 for none; {@link SkyWorks}), and the lie of each isle's top ({@link SkyRelief}).
      */
     public record Plan(Form form, List<SkyIsle> isles, int built, List<Part> parts, List<SkyBridge> bridges, int dock, int side,
-                       List<Integer> ledges) {
+                       List<Integer> ledges, List<SkyRelief> reliefs) {
         /** The same cluster {@code by} blocks higher: planned at one level, then set at the one the ground allows. */
+        /** This plan with every isle's top shaped by a land model (Wayworks'); itself when there is none. */
+        public Plan shaped(java.util.function.IntBinaryOperator land) {
+            if (land == null) return this;
+            List<SkyRelief> on = new ArrayList<>();
+            for (int i = 0; i < isles.size(); i++) on.add(reliefs.get(i).on(land, isles.get(i)));
+            return new Plan(form, isles, built, parts, bridges, dock, side, ledges, List.copyOf(on));
+        }
+
         public Plan raised(int by) {
             if (by == 0) return this;
             List<SkyIsle> up = new ArrayList<>();
             for (SkyIsle i : isles) up.add(new SkyIsle(i.cx(), i.cz(), i.a(), i.b(), i.floor() + by, i.depth(), i.seed()));
             List<SkyBridge> over = new ArrayList<>();
             for (SkyBridge b : bridges) over.add(new SkyBridge(b.x0(), b.y0() + by, b.z0(), b.x1(), b.y1() + by, b.z1()));
-            return new Plan(form, List.copyOf(up), built, parts, List.copyOf(over), dock, side, ledges);
+            return new Plan(form, List.copyOf(up), built, parts, List.copyOf(over), dock, side, ledges, reliefs);
         }
 
         /** Whether this isle is a garden isle: no building, and a roost spire at its middle. */
@@ -116,7 +124,7 @@ public final class SkyCluster {
         share(rects, isleOf, boxes, rng);
         int built = boxes.size();
         for (int g = 0; g < gardens; g++) {   // a garden isle starts under the hall and is pushed out along its own heading
-            int s = 3 + rng.nextInt(5);
+            int s = 5 + rng.nextInt(7);
             int[] h = rects.get(0);
             int mx = (h[0] + h[2]) / 2, mz = (h[1] + h[3]) / 2;
             boxes.add(new int[] {mx - s, mz - s, mx + s, mz + s});
@@ -296,7 +304,34 @@ public final class SkyCluster {
             }
             ledges.add(best);
         }
-        Plan plan = new Plan(form, List.copyOf(out), built, List.copyOf(parts), List.copyOf(bridges), dock, side, List.copyOf(ledges));
+        // The lie of each top: level under its buildings and where a bridge, the dock, a ledge or a spire meets it.
+        List<SkyRelief> reliefs = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            List<Integer> flats = new ArrayList<>(), spots = new ArrayList<>();
+            for (int r = 0; r < rects.size(); r++) {
+                if (isleOf[r] != i) continue;
+                int[] f = rects.get(r);
+                flats.addAll(List.of(f[0] + mx[i], f[1] + mz[i], f[2] + mx[i], f[3] + mz[i]));
+            }
+            for (int k = 0; k < links.size(); k++) {
+                SkyBridge bridge = bridges.get(k);
+                if (links.get(k)[0] == i) spots.addAll(List.of(bridge.x0(), bridge.z0()));
+                if (links.get(k)[1] == i) spots.addAll(List.of(bridge.x1(), bridge.z1()));
+            }
+            SkyIsle isle = out.get(i);
+            int edge = i == dock ? side : ledges.get(i);
+            if (edge >= 0) {
+                int rim = isle.rim(SkyWorks.STEPS[edge][0], SkyWorks.STEPS[edge][1]) - 2;
+                spots.addAll(List.of(isle.cx() + SkyWorks.STEPS[edge][0] * rim, isle.cz() + SkyWorks.STEPS[edge][1] * rim));
+            }
+            if (i >= built) spots.addAll(List.of(isle.cx(), isle.cz()));
+            // The hall's isle is the growing room: low knolls and no hollow. A garden isle is the wildest.
+            int amp = i == 0 ? 4 : i >= built ? 6 + rng.nextInt(5) : 3 + rng.nextInt(4);
+            reliefs.add(new SkyRelief(flats.stream().mapToInt(Integer::intValue).toArray(), spots.stream().mapToInt(Integer::intValue).toArray(),
+                    amp, i == 0 ? 0 : 2, i != 0 && rng.nextInt(3) == 0, isle.seed()));
+        }
+        Plan plan = new Plan(form, List.copyOf(out), built, List.copyOf(parts), List.copyOf(bridges), dock, side, List.copyOf(ledges),
+                List.copyOf(reliefs));
         // A town too long for its piece of sky is drawn in as a ring, the closest form.
         return plan.reach() > SPREAD && form != Form.RING ? plan(rects, margin, hall, depth, floor, seed, gardens, Form.RING) : plan;
     }

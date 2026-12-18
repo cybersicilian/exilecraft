@@ -36,8 +36,8 @@ The sky has no ground to score, so a sky start raises its own (`role/growth/SkyS
   - **Sharing.** Each building takes an isle, and may take one or two of its nearest neighbours onto it while the
     ground they cover stays under 30 a side (44 on the hall's). How readily is the town's own draw: never, sometimes
     or often. So one city is eleven small isles and another six broad ones.
-  - **Garden isles.** `gardens` isles (1 for an eyrie, 3 for a city) carry no building: small, bridged like the rest,
-    and dressed only by the Sky Isle's own trees and flowers. Verb: none of their own; they are room to build on.
+  - **Garden isles.** `gardens` isles (1 for an eyrie, 3 for a city) carry no building: bridged like the rest, the
+    hilliest of the town, and dressed by the Sky Isle's own trees and flowers. Verb: none of their own; they are room to build on.
   - **An isle** is an ellipse through the corners of the ground it carries with `margin` to spare (5 or 6), its edge
     pushed out into capes. Its top is level, so nothing needs groundwork. Its underside is three blocks at the rim
     and hangs 35 to 90% of its half-width under the middle (at most `depth`, 14 or 26): some are shallow plates and
@@ -60,6 +60,29 @@ The sky has no ground to score, so a sky start raises its own (`role/growth/SkyS
   climbing in half-block steps (slabs); none climbs more than 3. The form's own bridges are laid where the way is
   clear (over no third isle, across no other bridge), then the shortest that make one town of it. Verb: cross. The
   bridges are the town's streets: none is worn into the grass.
+- **Terrain** (`SkyRelief`; Ian, 2026-12-18: "of course these islands should have terrain variation too"). An
+  isle's top is not a table:
+
+  | Feature | Where | How much |
+  |---|---|---|
+  | Knolls | Every isle | Up to 4 over its level on the hall's isle, 3 to 6 on a built isle, 6 to 10 on a garden isle |
+  | Hollows | Every isle but the hall's | Up to 2 under its level |
+  | Tarns | One isle in three | Its hollows hold water, filled to the isle's level |
+  | Crags | Knolls 5 high or more | The crown is bare rock, in the isle's own bands |
+
+  **The shape is Wayworks' land** (Ian: "wayworks, of course, would be of great assistance"). Each column reads
+  Wayworks' terrain model, the one that shapes the overworld's ridges (`Relief`, through Exile Core's
+  `WayworksRelief` and Wilderness's `ReliefLand`): its crags and hills are the knolls, and its channels run across
+  an isle as becks and tarns. An isle reads the model against its own base (the level three columns in ten lie at
+  or under), and 8 blocks of Wayworks height over that is its tallest knoll. Without the model (Command alone) an
+  isle's own noise stands in. Wayworks' buildings and natural features on the isles are
+  [#3601](https://github.com/cybersicilian/exilecraft/issues/3601).
+
+  The ground stays level where something stands on it: under each building and two blocks round it, three blocks
+  round each bridge end, ledge, dock gate and spire, and for a block and a half in from the rim (so no tarn stands
+  at the edge). From there it eases into full relief over four blocks. A garden isle is 10 to 22 across so that it
+  carries a real hill. The hall's isle has low knolls and no hollow, because growth builds there without groundwork
+  and a new building cuts into a knoll (#3592).
 - **Flyers' works** (`SkyWorks`; nothing here has a stair or a ladder, because its builders need none):
   - **A landing ledge** on each built isle but the dock's: a windspar deck three wide run 6 past the rim, no rail,
     a lantern on a post at each far corner. It takes the side furthest from the isle's bridges, and none is laid
@@ -150,7 +173,7 @@ fog or people; slabs, fences and lanterns are drawn as full blocks.
 ## Where the code is
 
 - Exile Command `role/growth/`: `SkySite` (the spot, the level, the `sky` settings), `SkyCluster` (the isles set out, pure),
-  `SkyIsle` (one isle's shape, pure), `SkyBridge` (a bridge's columns, pure), `SkyWorks` (ledges and spires, pure), `SkyIslePiece` (an isle's blocks and
+  `SkyIsle` (one isle's shape, pure), `SkyBridge` (a bridge's columns, pure), `SkyWorks` (ledges and spires, pure), `SkyRelief` (the lie of a top, pure), `SkyIslePiece` (an isle's blocks and
   the dock), `SkyBridgePiece`, `SkyPeoples`, `SettlementStructure.skyTown`, `SettlementFounding`,
   `LiveGround`, `TownBuilds.Town.dock`; `compat/SettlementHubs` (the gate). Test: `SkyIsleTest`.
 - Exile Core `world/gen/PaintsBiome`; Exile Wilderness `world/island/PaintedBiomeSource`, `SkyIslandStructure`.
