@@ -4,6 +4,9 @@
   "born": {
     "_note": "An arm's born trait, once its verb is coded (Exile Tinkers artefact/verb, SpoilMeleeVerbs): arm id to [modifier, name, flavor]. Its description line is the arm's verb. --emit adds the modifier to the arm's tool definition and writes its lang.",
     "knell_mace": ["knell", "Knell", "The floor answers"],
+    "bellfounders_bow": ["bellfounder", "Bellfounder", "A beat behind"],
+    "beat_wand": ["fourth_beat", "Fourth Beat", "Count to four"],
+    "chime_whip": ["chime", "Chime", "Wait for the bell"],
     "regents_core": ["sunk_blow", "Sunk Blow", "It keeps what it's given"],
     "thrum_sting": ["left_sting", "Left Sting", "Pull it or pay"],
     "tapping_bar": ["slag_tap", "Slag Tap", "Opened like a furnace"],

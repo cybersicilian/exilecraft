@@ -90,6 +90,7 @@ public final class ArtefactVerbs {
         Act8Verbs.load();
         Act9Verbs.load();
         Act10Verbs.load();
+        SpoilRingVerbs.load();
         SpoilMeleeVerbs.load();   // the boss spoils' melee arms (#3594)
     }
 
@@ -115,6 +116,7 @@ public final class ArtefactVerbs {
         Act9Verbs.register();
         Act10Verbs.register();
         SpoilMeleeVerbs.register();
+        SpoilRingVerbs.register();
         TempBlocks.register();
         Brought.register();
     }

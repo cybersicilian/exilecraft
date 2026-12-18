@@ -3312,5 +3312,14 @@
   "modifier.exile_tinkers.bead_break.description": "A hit while you ride or stand on the foe is always critical.",
   "modifier.exile_tinkers.discord": "Discord",
   "modifier.exile_tinkers.discord.flavor": "Together or apart",
-  "modifier.exile_tinkers.discord.description": "A hit on a foe standing beside another passes to it too; a foe alone takes it twice."
+  "modifier.exile_tinkers.discord.description": "A hit on a foe standing beside another passes to it too; a foe alone takes it twice.",
+  "modifier.exile_tinkers.bellfounder": "Bellfounder",
+  "modifier.exile_tinkers.bellfounder.flavor": "A beat behind",
+  "modifier.exile_tinkers.bellfounder.description": "Its arrow tolls where it lands, a beat later: foes still on the ground there are hurt.",
+  "modifier.exile_tinkers.fourth_beat": "Fourth Beat",
+  "modifier.exile_tinkers.fourth_beat.flavor": "Count to four",
+  "modifier.exile_tinkers.fourth_beat.description": "It ticks aloud; a cast on every fourth tick hits twice as hard.",
+  "modifier.exile_tinkers.chime": "Chime",
+  "modifier.exile_tinkers.chime.flavor": "Wait for the bell",
+  "modifier.exile_tinkers.chime.description": "A crack hangs a bell on the foe; when it rings, 3 seconds on, all your summons strike it at once."
 }
