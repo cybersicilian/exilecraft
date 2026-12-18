@@ -8,6 +8,26 @@
     {
       "id": "#c:is_swamp",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:smokewater_hollows",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:salt_marsh",
+      "required": false
+    },
+    {
+      "id": "terralith:desert_oasis",
+      "required": false
+    },
+    {
+      "id": "terralith:red_oasis",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:desert_oasis",
+      "required": false
     }
   ]
 }

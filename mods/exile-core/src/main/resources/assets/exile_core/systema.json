@@ -85,6 +85,12 @@
       "Decapoda",
       "Paguridae"
     ],
+    "Alauda": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Alaudidae"
+    ],
     "Alcedo": [
       "Animalia",
       "Aves",
@@ -204,6 +210,12 @@
       "Aves",
       "Sphenisciformes",
       "Spheniscidae"
+    ],
+    "Apus": [
+      "Animalia",
+      "Aves",
+      "Apodiformes",
+      "Apodidae"
     ],
     "Ara": [
       "Animalia",
@@ -1471,6 +1483,12 @@
       "Geraniformes",
       "Geranidae"
     ],
+    "Gerris": [
+      "Animalia",
+      "Insecta",
+      "Hemiptera",
+      "Gerridae"
+    ],
     "Ghula": [
       "Necrota",
       "Revenantia",
@@ -2610,6 +2628,12 @@
       "Insecta",
       "Blattodea",
       "Blattidae"
+    ],
+    "Petalopteryx": [
+      "Animalia",
+      "Insecta",
+      "Lepidoptera",
+      "Petalopterygidae"
     ],
     "Petaurus": [
       "Animalia",
@@ -4438,8 +4462,10 @@
     "exile_wilderness:crane": "Grus grus",
     "exile_wilderness:cricket": "Gryllus campestris",
     "exile_wilderness:crystalback": "Lithosorex gemmifer",
+    "exile_wilderness:driftlark": "Alauda nubivaga",
     "exile_wilderness:finch": "Fringilla coelebs",
     "exile_wilderness:fire_salamander": "Salamandra salamandra",
+    "exile_wilderness:gale_swift": "Apus procellarum",
     "exile_wilderness:glowworm": "Arachnocampa luminosa",
     "exile_wilderness:gorgon": "Gorgo anguicoma",
     "exile_wilderness:grasshopper": "Chorthippus brunneus",
@@ -4449,7 +4475,9 @@
     "exile_wilderness:larvikite_elemental": "Feldspatha orbitans",
     "exile_wilderness:larvikite_golem": "Golemus larvikiticus",
     "exile_wilderness:mantis": "Mantis religiosa",
+    "exile_wilderness:mere_skater": "Gerris nubicola",
     "exile_wilderness:newt": "Triturus cristatus",
+    "exile_wilderness:petal_skimmer": "Petalopteryx florivaga",
     "exile_wilderness:quail": "Coturnix coturnix",
     "exile_wilderness:sky_moth": "Aerobiston lucipeta",
     "exile_wilderness:skyjelly": "Nephelomedusa diurna",
@@ -6071,11 +6099,13 @@
     "exile_wilderness:hawthorn_log": "Crataegus pinnatifida",
     "exile_wilderness:ink_cap": "Coprinopsis picacea",
     "exile_wilderness:jackfruit_leaves": "Artocarpus heterophyllus",
+    "exile_wilderness:kitegrass": "Stipa milvina",
     "exile_wilderness:lime_leaves": "Citrus aurantiifolia",
     "exile_wilderness:lychee_log": "Litchi chinensis",
     "exile_wilderness:mango_log": "Mangifera indica",
     "exile_wilderness:mangosteen_log": "Garcinia mangostana",
     "exile_wilderness:mirage_lily": "Lilium mirabile",
+    "exile_wilderness:mistreed": "Phragmites nebularis",
     "exile_wilderness:nightglory": "Ipomoea noctiluca",
     "exile_wilderness:nightsedge": "Carex nocturna",
     "exile_wilderness:nutmeg_leaves": "Myristica fragrans",
@@ -6084,6 +6114,7 @@
     "exile_wilderness:olive_log": "Olea europaea",
     "exile_wilderness:oyster": "Pleurotus ostreatus",
     "exile_wilderness:papaya_leaves": "Carica papaya",
+    "exile_wilderness:parasol_bloom": "Taraxacum umbella",
     "exile_wilderness:passion_fruit_cutting": "Passiflora edulis",
     "exile_wilderness:passion_fruit_vine": "Passiflora edulis",
     "exile_wilderness:pawpaw_leaves": "Asimina triloba",

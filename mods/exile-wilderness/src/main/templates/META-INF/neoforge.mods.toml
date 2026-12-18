@@ -64,3 +64,12 @@ file="META-INF/accesstransformer.cfg"
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+
+# Load after AmbientSounds (client only), so the sound beds stacked onto its regions are read after its own
+# (assets/ambientsounds/basic/regions, tools/soundbeds.py; docs/biome-audit.md, "Ambience pass").
+[[dependencies.${mod_id}]]
+    modId="ambientsounds"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="CLIENT"

@@ -41,5 +41,23 @@
     "match": "exile_wilderness:starheath",
     "text": "exile_wilderness.hint.process.starheath",
     "tooltip": true
+  },
+  "parasol_bloom": {
+    "trigger": "look",
+    "match": "exile_wilderness:parasol_bloom",
+    "text": "exile_wilderness.hint.process.parasol_bloom",
+    "tooltip": true
+  },
+  "kitegrass": {
+    "trigger": "look",
+    "match": "exile_wilderness:kitegrass",
+    "text": "exile_wilderness.hint.process.kitegrass",
+    "tooltip": true
+  },
+  "mistreed": {
+    "trigger": "look",
+    "match": "exile_wilderness:mistreed",
+    "text": "exile_wilderness.hint.process.mistreed",
+    "tooltip": true
   }
 }

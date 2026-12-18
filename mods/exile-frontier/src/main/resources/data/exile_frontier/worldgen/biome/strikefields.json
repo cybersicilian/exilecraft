@@ -12,6 +12,11 @@
         "type": "minecraft:electric_spark"
       },
       "probability": 0.004
+    },
+    "ambient_sound": "minecraft:block.beacon.ambient",
+    "additions_sound": {
+      "sound": "minecraft:block.amethyst_block.chime",
+      "tick_chance": 0.0008
     }
   },
   "carvers": {},

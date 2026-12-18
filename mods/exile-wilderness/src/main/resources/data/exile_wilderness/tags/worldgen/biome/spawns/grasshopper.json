@@ -8,6 +8,26 @@
     {
       "id": "#minecraft:is_savanna",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:heathmoor",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:alpine_tundra",
+      "required": false
+    },
+    {
+      "id": "terralith:blooming_plateau",
+      "required": false
+    },
+    {
+      "id": "terralith:shrubland",
+      "required": false
+    },
+    {
+      "id": "terralith:hot_shrubland",
+      "required": false
     }
   ]
 }

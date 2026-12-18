@@ -537,6 +537,9 @@ exile_wilderness:ashpetal,Ashpetal,flower,Papaver cinereum,The Nether's basalt d
 exile_wilderness:cloudcotton exile_wilderness:cloudcotton_seeds exile_wilderness:cloudcotton_boll,Cloudcotton,crop,Gossypium nubigenum,Wild on the Welkin islands; grown there or on high ground
 exile_wilderness:sunmelon exile_wilderness:sunmelon_slice exile_wilderness:sunmelon_seeds,Sunmelon,crop,Citrullus solaris,Wild on the Welkin islands; grown only there
 exile_wilderness:starheath exile_wilderness:starheath_flower,Starheath,flower,Erica stellata,Summits and gale islands above the clouds
+exile_wilderness:parasol_bloom,Parasol Bloom,flower,Taraxacum umbella,Bloom Isles above the clouds
+exile_wilderness:kitegrass,Kitegrass,wild,Stipa milvina,Sky Isles above the clouds
+exile_wilderness:mistreed,Mistreed,water,Phragmites nebularis,Sky Fens above the clouds
 exile_core:stormbloom exile_core:stormbloom_bloom,Stormbloom,flower,Tempestiflora fulgens,Wild on the Welkin islands
 exile_core:chime_lily exile_frontier:chime_lily_plant,Chime lily,flower,Convallaria tinnula,Wild in quiet country
 exile_frontier:cogvine exile_core:cogvine_sprig,Cogvine,wild,Rotavitis aerea,The walls of the mossback shrine

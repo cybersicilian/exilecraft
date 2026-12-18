@@ -106,6 +106,24 @@
         "Properties": {
           "age": "7"
         }
+      },
+      {
+        "Name": "exile_wilderness:parasol_bloom",
+        "Properties": {
+          "ripe": "false"
+        }
+      },
+      {
+        "Name": "exile_wilderness:parasol_bloom",
+        "Properties": {
+          "ripe": "false"
+        }
+      },
+      {
+        "Name": "exile_wilderness:parasol_bloom",
+        "Properties": {
+          "ripe": "false"
+        }
       }
     ]
   },

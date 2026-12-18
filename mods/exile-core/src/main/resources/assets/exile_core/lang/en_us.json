@@ -11166,5 +11166,11 @@
   "block.exile_core.rooty_siftslate_growth": "Rooty Siftslate Growth",
   "block.exile_core.rooty_sour_soil": "Rooty Sour Soil",
   "block.exile_core.rooty_sour_turf": "Rooty Sour Turf",
-  "block.exile_core.raw_tin_block": "Block of Cassiterite"
+  "block.exile_core.raw_tin_block": "Block of Cassiterite",
+  "item.exile_core.driftlark_egg": "Driftlark Egg",
+  "item.exile_core.gale_swift_egg": "Gale Swift Egg",
+  "block.exile_core.hay_driftlark_nest": "Hay Nest of Driftlark Eggs",
+  "block.exile_core.twig_driftlark_nest": "Twig Nest of Driftlark Eggs",
+  "block.exile_core.hay_gale_swift_nest": "Hay Nest of Gale Swift Eggs",
+  "block.exile_core.twig_gale_swift_nest": "Twig Nest of Gale Swift Eggs"
 }

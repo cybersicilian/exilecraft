@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=false": {
+      "model": "exile_wilderness:block/parasol_bloom"
+    },
+    "ripe=true": {
+      "model": "exile_wilderness:block/parasol_bloom_ripe"
+    }
+  }
+}

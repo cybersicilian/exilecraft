@@ -8,6 +8,30 @@
     {
       "id": "#minecraft:is_taiga",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:krummholz",
+      "required": false
+    },
+    {
+      "id": "terralith:yosemite_cliffs",
+      "required": false
+    },
+    {
+      "id": "terralith:skylands_autumn",
+      "required": false
+    },
+    {
+      "id": "minecraft:windswept_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:lush_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:valley_clearing",
+      "required": false
     }
   ]
 }

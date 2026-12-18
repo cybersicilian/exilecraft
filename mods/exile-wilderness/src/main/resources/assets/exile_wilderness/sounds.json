@@ -79,5 +79,18 @@
       "exile_wilderness:entity/tree_frog/call_1",
       "exile_wilderness:entity/tree_frog/call_2"
     ]
+  },
+  "entity.driftlark.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.driftlark.call",
+    "sounds": [
+      "exile_wilderness:entity/driftlark/call_1",
+      "exile_wilderness:entity/driftlark/call_2"
+    ]
+  },
+  "entity.gale_swift.call": {
+    "subtitle": "subtitles.exile_wilderness.entity.gale_swift.call",
+    "sounds": [
+      "exile_wilderness:entity/gale_swift/call_1"
+    ]
   }
 }

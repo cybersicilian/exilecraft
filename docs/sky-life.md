@@ -76,6 +76,44 @@ a ChatGPT draft (`tools/textures/starheath_draft/`); the windspar's own art in `
 built by `build_families.py --family windspar`. Its crates and stores redraw from the planks (`gen_crates.py`,
 `gen_pack_chests.py`). Checked by `WelkinLifeGameTest`.
 
+## Each isle's own plant and creature (2026-12-17)
+
+Ian, 2026-12-17: "The Welkin Isles should get its on flora and fauna", then "Go for it and get things built in for the
+Welkin." Before this the isles' cover was overworld flowers, cane and lilies under the sky crops, and their small life
+was overworld birds. Each island biome now has one plant and one creature found nowhere else.
+
+| Isle | Plant | Verb | Creature | Verb |
+|---|---|---|---|---|
+| Bloom Isle | **Parasol bloom**: a rose cup that ripens by day in the Welkin into a white clock of seed-parasols. Picked ripe it gives a bloom to plant; left alone the seeds lift off and a few root within 4 blocks, never more than 5 to a stand | sow | **Petal skimmer** (*Petalopteryx florivaga*): flits among the flowers by day, a loose petal until it moves | catch |
+| Sky Isle | **Kitegrass**: tall straw seed-heads that all lean along the island's long axis. The updrafts rise off the two ends of that axis, so a meadow points a glider to its lift | read | **Driftlark** (*Alauda nubivaga*): a lark that sings on the wing over the meadow | — it sings at dawn; a cage holds it |
+| Sky Fen | **Mistreed**: a pale reed that beads water out of the cloud. A glass bottle on a beaded reed fills; it beads again in time. A slow well on a bare island or a platform | tap | **Mere skater** (*Gerris nubicola*): skates the skin of the meres by day and never leaves the water | catch |
+| Gale Isle | (starheath and the windspar, above) | | **Gale swift** (*Apus procellarum*): screaming parties round the calcite bands | — a cage holds it |
+
+How each is built:
+
+- **The plants** are `block/sky/IslePlantBlock` and its three (`ParasolBloomBlock`, `KitegrassBlock`,
+  `MistreedBlock`), registered in `SkyBlocks`. Each stands on soil anywhere, so it can be carried home, but ripens or
+  beads only in the Welkin. Each is its own item (no seed item) and drops itself.
+- **Where they grow.** They are in each island's `wild` palette (`worldgen/structure/{bloom,fen}_sky_island.json`,
+  `major_sky_island.json`, `sky_lake.json`), so the island places them in patches as it does the sky crops. A plant
+  with a facing is set to the island's long axis (`SkyIslandPiece`, `IslandShape.lean`). The Bloom Isle lost
+  `flower_default` and `flower_plains` and the Sky Fen lost `patch_sugar_cane_swamp`, so the new plants replace
+  overworld cover instead of joining it. Islands already generated keep what they have: a structure is not redrawn,
+  and no world update can add to one.
+- **The critters** are two more `SkyCritter.Kind`s on the moth's boxes (`SkyCritterRenderer`), with their own skins:
+  placeholder looks like the skyjelly's and the moth's, until remodel drafts (#2785). The skater's rule is
+  `SkyCritter.spot`: open air resting on water. Spawns: `bloom_isle_petal_skimmer`, `sky_fen_mere_skater`.
+- **The birds** are two more `WildBird.Kind`s (perching build), so they sing in the dawn chorus of their isle, flee
+  and are caged like the woods' birds. Homes: `tags/worldgen/biome/spawns/{driftlark,gale_swift}.json`. Calls are
+  synthesised (`tools/sounds/wild_voices.py`). Each lays its own egg into hay and twig nests
+  (`tools/bestiary/gen_bird_eggs.py`, 2026-12-17: Ian, "yep, eggs and nests"). That generator's backlog is cleared:
+  the Hardlands' six carrion birds are hostile parted beasts and the Fossils moa is cut, so none of them nests.
+- **Words.** Systema names, accounts, anatomy notes and Herbarium pages are rows in `tools/bestiary/`; ledger rows in
+  `nature.csv` and `fauna.csv`; a look-hint for each plant (`exile/hints/processes.json`).
+- **Art.** Plants: `tools/textures/sky_crops.py` (kitegrass has a side and a front texture on its own two-plane
+  model, so the lean shows). Skins: `tools/textures/wild_creatures.py`.
+- **Checked by** `block/sky/IslePlantsGameTest`.
+
 ## Rim updrafts
 
 Air rises off every island's windward rim: the end of its long axis that faces its heading. A few open columns
@@ -113,7 +151,7 @@ grows cloudcotton; sandy and badlands palettes grow none.
 | **Skrythe** | Monster Expansion | A **wyvern roost** on Gale Isles | raid | Built: the roost and its wyvern. Its overworld lair is gone: `skrythe_biomes` now names the Gale and Sky Isles, which its jigsaw lair never finds, and its hunt quests point there |
 | **Gale-riders** | Exile Frontier (new) | Thunderstorms over minor islands; Welkin thunderheads; Storm Night | dive (you take cover) | Written, not compiled (#2702): `exile_frontier:gale_rider`, Frontier `galerider/` (`GaleDive`, `GaleRiderSpawns`); placeholder art |
 | **Skyjelly** | Exile Wilderness (new) | Drifts round every Welkin island biome (Sky Fens too) by day, bobbing; an updraft carries it up | catch (for the terrarium) | Built, uncompiled (`sky_isle_skyjelly`; #2703). Placeholder look (#2785) |
-| **Sky moth** | Exile Wilderness (new) | Round minor islands at night, drawn to light: lanterns on a sky platform by an island bring them | catch (for the terrarium) | Built, uncompiled (minor islands' `spawn_overrides`, ambient; #2703). Placeholder look (#2785) |
+| **Sky moth** | Exile Wilderness (new) | Round minor islands and, from 2026-12-17, every Welkin island biome at night (`sky_isle_sky_moth`), drawn to light: lanterns on a sky platform by an island bring them | catch (for the terrarium) | Built, uncompiled (minor islands' `spawn_overrides`, ambient; #2703). Placeholder look (#2785) |
 
 Minor islands float in the overworld's biomes, so their creatures come from the structure's `spawn_overrides`
 (hummingbirds and crows), which replace the ground's creatures inside the island's box: no cows on a sky island.
@@ -126,7 +164,9 @@ the critter jar one).
 - **Skyjelly** (*Nephelomedusa diurna*, Act 4): spawns by local day in `#exile_wilderness:sky_isles` (2 to 4, ambient,
   weight 8), in open air with ground within 12 blocks above or below, in the sky (`SkyGround.skyward`). It drifts slowly
   round its island, its bell bobbing, and an updraft block under it lifts it.
-- **Sky moth** (*Aerobiston lucipeta*, Act 1): spawns by local night inside a minor island's box (its
+- **Sky moth** (*Aerobiston lucipeta*, Act 1): spawns by local night in `#exile_wilderness:sky_isles` (ambient, 2 to 4,
+  weight 10; Ian, 2026-12-17: the Welkin isles get their own fauna, so the islands have a night shift to the skyjelly's
+  day) and inside a minor island's box (its
   `spawn_overrides`, ambient: 2 to 4, weight 10; this replaces the ground's bats there), by the same open-air,
   near-land and sky tests. Every half second it tries eight spots within 6 blocks and flies to the one with the most
   block light; at block light 12 it has found its lamp and circles. A platform's lanterns draw the moths of an island

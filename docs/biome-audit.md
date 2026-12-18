@@ -195,6 +195,157 @@ that one key; re-extract and re-run after a Vampirism update). World update: epo
 fog 0x171717, blood-red water) are Vampirism's own and unchanged; cursed hanging roots are in the Herbarium but no
 feature places them; the hard line where cursed grass meets the neighbour's ground. Not compiled, not booted.
 
+## Ambience pass (2026-12-17)
+
+Ian: "I want every biome to feel ambient and *alive*." A survey of all 364 biomes for four signs of life (a sound bed
+of its own, something in its air, small life, ground cover) is in [biome-ambience.md](biome-ambience.md), written by
+`tools/worldgen/biome_content/ambience.py`. The earlier waves had given most biomes air and set pieces, so what was
+dead was mostly sound and small life. Three tables, all data, no features and so no world update:
+
+- **Sound beds** (`mods/exile-wilderness/tools/soundbeds.py`). AmbientSounds plays birds wherever trees stand and
+  crickets wherever grass does; the beds with character (frogs, surf and gulls, the mesa's wind, the plain's night)
+  go by words in the biome's id, and our English-country names hold none. 24 biomes are now named to a bed by files
+  stacked onto AmbientSounds' own regions (`assets/ambientsounds/basic/regions/*.json`, `"stack": "add"`; nothing of
+  its is copied): frogs in Sedgemere and Wild Rice Mere; the open plain's crickets on Chalk Downs, Hay Meads,
+  Hedgerow Country, Loess Bluffs, Gorse Common, Bloom Isle, Terralith's blooming plateau and alpha islands; heavy wind
+  on the Outwash Plain and the Welkin's open isles; the mesa's dry wind on the Saltcrust Flats and Titan's Rest;
+  desert wind and cicadas on the Stormglass Erg; surf and gulls on Spawn's four small islands; jungle in the ant
+  gardens; cold wind in Terralith's glacial chasm and winter skylands. Two wrong beds are taken out: Hazel Coppice
+  and Wild Rice Mere both hold "ice" in their names, which gave the spawn wood and a warm mere the arctic wind.
+- **Small life** (`mods/exile-wilderness/tools/critter_homes.py`). The wild birds, insects and amphibians live by
+  vanilla's kinds of biome, and a biome in none had none, nor a dawn or insect chorus. 86 homes are added across 32
+  biomes, each creature where it would live: Heathmoor gets quail, finches, crickets and grasshoppers; Krummholz
+  finches and wrens; Smokewater Hollows tree frogs, newts and a kingfisher at its warm pools; Banded Scarps and
+  Cactus Forest cicadas; Salt Marsh and Tidal Flats their herons; Terralith's valleys, clearings, shrublands, oases
+  and sky islands what woods, grass and water get.
+- **Air** (`mods/exile-wilderness/tools/mod_air.py`, and the Twilight Forest rows that were waiting in
+  `gen_tf_sift_biomes.py`). 45 more biomes have a particle: 13 of BloomingNature's, Autumnity's two, Spawn's islands
+  and ant gardens, the Aether's four (told apart in the air: golden pollen, cloud wisps, oak motes, cloud under the
+  canopy), 15 Twilight Forest biomes, Ars Nouveau's archwood forest, Goety's peaks, and our larvikite and marble
+  caves (`atmosphere.py`). All 0.0006 to 0.007. The other mods' rows are whole-file copies in
+  `datapacks/exile-world`, each checked equal to its jar's file plus the one key; they pin the versions listed in
+  `mod_air.PINNED` (re-run after an update).
+
+Left alone on purpose: the open sea and rivers (no air, by the tables' rule); peaks, deserts, badlands and volcanic
+ground (sparse is their character); the four Reaches, the Quiet, the Core and HBM's crater (their silence is the
+point); the Welkin's creatures (docs/sky-life.md owns them); hostile spawns, colours, structures and gates
+everywhere; and the vampire forest (its own thread). Still without air: the End (6), the Moon (7, airless), one
+Otherside biome, Create Abyss (4), two Alex's Caves biomes. Thin ground cover remains on the cold open ground
+(Smokewater Hollows, Outwash Plain, Polygon Tundra, Krummholz, Tusk Steppe, Black Sand Coast): new set pieces there
+need a world update, so they wait for their own pass.
+
+Not built, not booted, not heard. To check in game: the AmbientSounds log line "Loaded AmbientEngine" should count
+the same regions as before (the stacked files add none); stand in Sedgemere at dusk for frogs and in Hazel Coppice
+for no wind; `/exile` or F3 in Heathmoor for quail and crickets. If the beds are unchanged, the resource order is
+the other way round and the stacked files need to move to a resource pack loaded above the mods.
+
+## Consolidation (2026-12-17)
+
+Ian: "go through biomes and consolidate redundant biomes that are unique or are functionally similar". Eight overworld biomes that
+played the same as a neighbour (same climate, same trees and ground cover, same creatures, a different name) no longer
+generate. Each is folded into one survivor by the `merged` table in `rings/overworld.json` (Java: `RingInstaller`,
+`RingBiomeSource.ringed`): wherever the terrain would place the merged biome the survivor stands, and the merged biome is
+retired, so no anchor cell or stand-in picks it. 364 biomes are registered before and after; 356 can now generate.
+The Java is **not compiled** (no Gradle builds unless asked).
+
+| Merged (no longer generates) | Survivor | Ring | Folded onto the survivor |
+|---|---|---|---|
+| `terralith:wintry_lowlands` | `terralith:wintry_forest` | Hardlands | Rimebloom (dye plant) |
+| `terralith:shield_clearing` | `terralith:valley_clearing` | Wake | Woodpecker home |
+| `terralith:rocky_jungle` | `terralith:jungle_mountains` | Frontier | Weepwort (dye plant); Mossy Temple may stand here |
+| `minecraft:windswept_gravelly_hills` | `minecraft:windswept_hills` | Settling | nothing (it held nothing of its own) |
+| `terralith:desert_canyon` | `minecraft:desert` | Hardlands, Frontier | nothing (see below) |
+| `terralith:sandstone_valley` | `terralith:desert_spires` | Hardlands | Mowzie's structures may stand here |
+| `terralith:sakura_valley` | `terralith:sakura_grove` | Frontier | nothing (same petals, same content) |
+| `terralith:lavender_valley` | `terralith:lavender_forest` | Settling | Prismheath (dye plant) |
+
+What stays as it was:
+
+- **Registry ids, biome files, tags and modifiers of the merged biomes.** Chunks saved with them load and play
+  unchanged; their air, spawns and structures still apply there. Nothing was deleted.
+- **Nothing became unobtainable.** No tag, structure, spawn or feature was held by a merged biome alone
+  (checked across the pack's jars and overlays). Where a merged biome was one of only a few homes, the survivor was
+  added: the three dye plants above (`dye_plant/*.json`, `docs/progression/dyes.json`), `mossy_temple_biomes` and
+  `has_mowzie_structure`.
+- **Not folded on purpose:** Goety's Black Assembly and Buried Ritual list the Desert Canyon. Adding the vanilla desert
+  would bring two Hardlands structures into the Frontier, and both have other homes.
+- **Ambience.** Every survivor already had its own air row (`foreign_air.py`) and sound bed.
+
+Existing worlds: generated chunks do not change. The ring cache is keyed on the table's text, so it is rebuilt once on
+the next load and new chunks follow the new table; where new terrain meets old, a survivor may sit beside a patch of
+the biome it replaced. No world update is needed (no placed feature was added).
+
+### Left alone, for Ian to call
+
+Each pair looks alike on paper but differs in something a player would notice or the pack depends on.
+
+| Pair or group | Why it was left |
+|---|---|
+| `terralith:moonlight_valley` / `moonlight_grove` | The valley alone gets the bees' moonlight tree; the grove alone holds habitat and structure tags |
+| `bloomingnature:fen`, `marshland` / Blackmoss Fen, Wild Rice Mere, Sedgemere | Each has its own flora; folding needs new placed features and a world update |
+| `bloomingnature:brushland` / `terralith:brushland` | Same name, different plants and animals |
+| `bloomingnature:desert_oasis` / `terralith:desert_oasis`, `red_oasis` | Different palms and pools; red oasis sits on red sand |
+| `fishofthieves:tropical_island` / `spawn:tropical_island` | Each has its own fruit plants and fish |
+| `goety:windswept_peaks` / vanilla peaks | Jade and the wind shrine: progression |
+| `terralith:cold_shrubland` / `rocky_shrubland` | Same features, but tags treat one as snowy plains; both were placed deliberately |
+| `terralith:steppe` / `valley_clearing` | Same content, but the steppe is a Settling biome and the ground four pack biomes are built on |
+| `alpha_islands` / `alpha_islands_winter`, the four skylands | Season variants: the difference is the point |
+| `terralith:siberian_grove` / `siberian_taiga` | One is mountain, one is land |
+| `terralith:amethyst_canyon` / `amethyst_rainforest` | Both gate content |
+| `terralith:tropical_jungle` / `minecraft:jungle` | Vanilla jungle is a guaranteed biome; the Terralith one is denser |
+| `savanna_slopes`, `savanna_plateau`, `fractured_savanna` / `windswept_savanna` | Terrain shape differs more than content |
+| `minecraft:eroded_badlands` / `badlands` | Surface differs (spires) |
+| Old-growth pine taiga / old-growth spruce taiga | Vanilla pair; the redwood grove is built on the spruce one |
+| `terralith:flower_glade` / `golden_glade`; `cold_grassland` / `highland_woods` | Close, but colour and tree cover differ |
+| `bloomingnature:baobab_savanna` | The Termite Savanna is built on its ground |
+| `terralith:rocky_mountains` / `stony_peaks`; `emerald_peaks` / `scarlet_mountains` | Mountain tops; emerald peaks carry ore |
+| Duplicate seas and rivers (`spawn` / `terralith` deep warm ocean, `terralith:warm_river` / `river`) | Seas and rivers follow the terrain, outside the ring table; fishing and structures hang on them |
+
+The Vampire Forest was left out (another thread has it).
+
+## Ambience extras (2026-12-17)
+
+Ian: "The Welkin Isles should get its on flora and fauna, I do like subtle soundbeds, and the End should get drifting
+dust. The moon gets nothing". Data only, apart from two comment lines; not seen or heard in a client.
+
+**Welkin isles.** Sky moths now fly over every island biome at night (`biome_modifier/sky_isle_sky_moth.json`,
+`#exile_wilderness:sky_isles`, ambient, 2 to 4), so the islands have a night shift to the skyjelly's day. Nothing
+else the pack ships is the sky's own and not already there: cloudcotton, sunmelon, stormbloom, starmoss, starheath
+and the windspar are all placed, and the rest of the isles' cover is overworld flowers, cane and lilies. Flora and
+fauna that are truly each isle's own need new blocks, models and textures, so they are listed for Ian, not built:
+
+| Isle | Plant idea | Creature idea |
+|---|---|---|
+| Sky Isle | Kitegrass: tall seed-heads that lean with the island's heading, so the meadow shows which way it sails | Driftlark: a small bird that never lands off the island, nesting under the rim |
+| Bloom Isle | Parasol bloom: its seed-parasols lift off and ride the updrafts; the isle's own flower in place of overworld ones | Petal skimmer: a critter that reads as a loose petal until it moves (catch) |
+| Sky Fen | Mistreed: a pale reed that beads cloud water; replaces sugar cane up here | Mere skater: a water-strider on the fen pools (catch) |
+| Gale Isle | (has starheath and the windspar) | Gale swift: colonies on the calcite bands, out in numbers before a storm |
+| The peaks | (has starheath and the windspar) | none asked |
+
+No placed feature was added, so no world update is needed and the vampire forest's epoch is untouched.
+
+**Built the same day** (Ian: "Go for it and get things built in for the Welkin"): all seven, as three plant blocks,
+two sky critters and two birds, placed by the islands' own wild palettes and spawn data. The Bloom Isle's overworld
+flower patches and the Sky Fen's cane were taken out for them. See [sky-life.md](sky-life.md) § Each isle's own plant
+and creature.
+
+**Sound beds, kept sparse so the stillness still reads.** Vanilla biome sound, so they play without AmbientSounds.
+
+| Biome | Bed | How often |
+|---|---|---|
+| `exile_frontier:long_noon` | no loop; one amethyst resonance | about once in 80 s |
+| `exile_frontier:strikefields` | a low hum (the beacon's); an amethyst chime | chime about once a minute |
+| `exile_frontier:stillwork` | its basalt loop, as before; metal ticks and creaks (basalt additions) | about once in 17 s |
+| `exile_frontier:glassmelt` | unchanged (it already had a loop and additions) | |
+| `exile_scp:the_quiet` | no loop; a far sigh (soul sand valley additions) | about once in 100 s |
+| `exile_wilderness:core` | a low rumble (basalt loop); lava turning over | about once in 25 s |
+
+**The End.** Faint dust in the six biomes that had none: `the_end`, `end_highlands`, `end_midlands`, `end_barrens`,
+`small_end_islands` and `nullscape:void_barrens`, at 0.001 to 0.0015 (`mod_air.py`; the copies are Nullscape's files
+for those ids plus the one key, in `datapacks/exile-world`). Crystal Peaks and the Shadowlands keep their own.
+
+**The Moon.** Nothing, by Ian's word: it stays empty.
+
 ## Everywhere modifiers gated to fitting biomes (#3406, 2026-12-12)
 
 None of the broad `#minecraft:is_overworld` modifiers below targets the whole overworld any longer, and none reaches `exile_frontier:dissonance`:

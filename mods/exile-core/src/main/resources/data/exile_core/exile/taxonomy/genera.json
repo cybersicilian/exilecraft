@@ -149,6 +149,12 @@
     "Decapoda",
     "Paguridae"
   ],
+  "Alauda": [
+    "Animalia",
+    "Aves",
+    "Passeriformes",
+    "Alaudidae"
+  ],
   "Alcedo": [
     "Animalia",
     "Aves",
@@ -352,6 +358,12 @@
     "Aves",
     "Sphenisciformes",
     "Spheniscidae"
+  ],
+  "Apus": [
+    "Animalia",
+    "Aves",
+    "Apodiformes",
+    "Apodidae"
   ],
   "Ara": [
     "Animalia",
@@ -2267,6 +2279,12 @@
     "Geraniformes",
     "Geranidae"
   ],
+  "Gerris": [
+    "Animalia",
+    "Insecta",
+    "Hemiptera",
+    "Gerridae"
+  ],
   "Ghula": [
     "Necrota",
     "Revenantia",
@@ -4091,6 +4109,12 @@
     "Laurales",
     "Lauraceae"
   ],
+  "Petalopteryx": [
+    "Animalia",
+    "Insecta",
+    "Lepidoptera",
+    "Petalopterygidae"
+  ],
   "Petaurus": [
     "Animalia",
     "Mammalia",
@@ -5266,6 +5290,12 @@
     "Artificia",
     "Ancilliformes",
     "Stimulatoridae"
+  ],
+  "Stipa": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Poaceae"
   ],
   "Strelitzia": [
     "Plantae",

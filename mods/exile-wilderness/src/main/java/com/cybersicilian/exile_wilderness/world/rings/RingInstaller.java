@@ -144,6 +144,24 @@ public final class RingInstaller {
             if (json.has("retired")) {
                 layout.retired.addAll(resolve(biomes, json.getAsJsonArray("retired"), rings));
             }
+            if (json.has("merged")) {
+                // Loser -> survivor. A pair either of whose ids this run lacks is skipped (resolve has warned).
+                for (Map.Entry<String, JsonElement> e : json.getAsJsonObject("merged").entrySet()) {
+                    if (e.getKey().startsWith("_")) {
+                        continue; // a comment
+                    }
+                    Holder<Biome> loser = one(biomes, e.getKey(), rings);
+                    Holder<Biome> survivor = one(biomes, e.getValue().getAsString(), rings);
+                    if (loser != null && survivor != null && !loser.equals(survivor)
+                            && rings.kindOf(loser) == rings.kindOf(survivor)) {
+                        layout.merged.put(loser, survivor);
+                        layout.retired.add(loser);
+                    } else if (loser != null && survivor != null) {
+                        ExileWilderness.LOGGER.warn("Ring data: {} is not merged into {} (not the same kind of biome).",
+                                e.getKey(), e.getValue().getAsString());
+                    }
+                }
+            }
             long t0 = System.nanoTime();
             RingCache cache = level.getDataStorage().computeIfAbsent(RingCache.FACTORY, RingCache.NAME);
             long key = cacheKey(rings.seed, text, rings);

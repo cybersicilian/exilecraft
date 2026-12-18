@@ -8,6 +8,26 @@
     {
       "id": "#minecraft:is_taiga",
       "required": false
+    },
+    {
+      "id": "terralith:yellowstone",
+      "required": false
+    },
+    {
+      "id": "terralith:yosemite_cliffs",
+      "required": false
+    },
+    {
+      "id": "terralith:valley_clearing",
+      "required": false
+    },
+    {
+      "id": "terralith:shield_clearing",
+      "required": false
+    },
+    {
+      "id": "minecraft:windswept_forest",
+      "required": false
     }
   ]
 }

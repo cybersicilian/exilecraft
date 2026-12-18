@@ -8,6 +8,14 @@
     {
       "id": "#minecraft:is_taiga",
       "required": false
+    },
+    {
+      "id": "terralith:lush_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:yellowstone",
+      "required": false
     }
   ]
 }

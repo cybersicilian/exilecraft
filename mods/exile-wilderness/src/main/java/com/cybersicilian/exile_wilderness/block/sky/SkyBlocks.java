@@ -20,6 +20,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *   ration, which keeps. Verb: bask.</li>
  *   <li><b>Starmoss</b>: hangs under floating rock; the alchemy scheme's starmoss. Verb: scrape.</li>
  *   <li><b>Starheath</b>: a cushion on the summits above the cloud sea, open only at night. Verb: gather by night.</li>
+ *   <li><b>Parasol bloom, kitegrass, mistreed</b>: the Bloom Isle's, Sky Isle's and Sky Fen's own plants
+ *   ({@link IslePlantBlock}). Verbs: sow, read, tap.</li>
  *   <li><b>Updraft</b>: rising air off an island's windward rim, which lifts a paraglider. Verb: ride.</li>
  * </ul>
  * Stormbloom, the sky's keystone herb, is Exile Core's ({@code alchemy.KeystoneHerbBlock}), with the other seven.
@@ -56,6 +58,16 @@ public final class SkyBlocks {
     /** An opened starheath flower: the Starwatch's chart ink, and an alchemy ingredient. */
     public static final DeferredItem<Item> STARHEATH_FLOWER = WildBlocks.ITEMS.registerSimpleItem("starheath_flower");
 
+    /** The Bloom Isle's flower: its seed-parasols lift off. Verb: sow. */
+    public static final DeferredBlock<ParasolBloomBlock> PARASOL_BLOOM = WildBlocks.BLOCKS.register("parasol_bloom",
+            () -> new ParasolBloomBlock(islePlant(MapColor.COLOR_PINK).randomTicks()));
+    /** The Sky Isle's grass, leaning along its island's long axis, towards the updrafts. Verb: read. */
+    public static final DeferredBlock<KitegrassBlock> KITEGRASS = WildBlocks.BLOCKS.register("kitegrass",
+            () -> new KitegrassBlock(islePlant(MapColor.SAND)));
+    /** The Sky Fen's reed, which beads water out of the cloud. Verb: tap. */
+    public static final DeferredBlock<MistreedBlock> MISTREED = WildBlocks.BLOCKS.register("mistreed",
+            () -> new MistreedBlock(islePlant(MapColor.QUARTZ).randomTicks()));
+
     public static final DeferredBlock<UpdraftBlock> UPDRAFT = WildBlocks.BLOCKS.register("updraft",
             () -> new UpdraftBlock(BlockBehaviour.Properties.of().noCollission().noLootTable().replaceable()
                     .pushReaction(PushReaction.DESTROY).noOcclusion()));
@@ -63,6 +75,14 @@ public final class SkyBlocks {
     static {
         WildBlocks.ITEMS.registerSimpleBlockItem(STARMOSS);
         WildBlocks.ITEMS.registerSimpleBlockItem(STARHEATH);
+        WildBlocks.ITEMS.registerSimpleBlockItem(PARASOL_BLOOM);
+        WildBlocks.ITEMS.registerSimpleBlockItem(KITEGRASS);
+        WildBlocks.ITEMS.registerSimpleBlockItem(MISTREED);
+    }
+
+    private static BlockBehaviour.Properties islePlant(MapColor colour) {
+        return BlockBehaviour.Properties.of().mapColor(colour).noCollission().instabreak().sound(SoundType.GRASS)
+                .pushReaction(PushReaction.DESTROY).noOcclusion().offsetType(BlockBehaviour.OffsetType.XZ);
     }
 
     private static BlockBehaviour.Properties crop(MapColor colour) {

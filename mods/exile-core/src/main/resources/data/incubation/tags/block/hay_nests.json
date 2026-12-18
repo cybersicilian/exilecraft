@@ -54,11 +54,19 @@
       "required": false
     },
     {
+      "id": "exile_core:hay_driftlark_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:hay_finch_nest",
       "required": false
     },
     {
       "id": "exile_core:hay_flaminco_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_gale_swift_nest",
       "required": false
     },
     {

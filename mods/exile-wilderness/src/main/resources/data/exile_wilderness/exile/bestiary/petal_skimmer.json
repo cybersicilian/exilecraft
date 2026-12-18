@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:petal_skimmer",
+  "kind": "critter",
+  "act": 4,
+  "level": 8,
+  "habitat": [
+    "exile_wilderness:bloom_isle"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.petal_skimmer",
+  "behaviour": "exile_core.bestiary.exile_wilderness.petal_skimmer.behaviour"
+}

@@ -51,6 +51,13 @@ EXISTING = {
 }
 # Birds whose own mod already hatches them some other way; a nest would be a second road to the same job.
 HATCHED_ELSEWHERE = {"aether:moa": "Aether's Incubator hatches moas from its moa eggs (ledger aether.csv)",
+                    "fossilslegacy:moa": "cut: the Aether's moa owns the egg-hatched giant bird (ledger fauna.csv)",
+                    "exile_frontier:ashpicker": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:pyre_kite": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:bonebreaker": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:gleaner": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:gallows_bird": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
+                    "exile_frontier:strix": "a hostile parted beast (WildBeast, a PartedMob), not an animal that could take the nest goal",
                     "monsterexpansion:ignathos": "a large monster (AbstractLargeMonster), not an animal that could take the nest goal",
                     "exile_frontier:gale_rider": "a hostile storm-bird (PartedMob), not an animal that could take the nest goal",
                     "iceandfire:stymphalian_bird": "a Monster in its jar (StymphalianBirdEntity), not an animal that could take the nest goal"}
@@ -97,6 +104,9 @@ SHELLS = {
     "heron": ("#9cc9c4", None, "plain", "large"),
     "crane": ("#b3a27a", "#6a4f3a", "blotched", "large"),
     "quail": ("#e2d3a8", "#4c3626", "blotched", "small"),
+    # The Welkin's two (docs/sky-life.md): a lark's ground-nest egg, and a swift's plain white one.
+    "driftlark": ("#d9d2bc", "#7a6a4c", "speckled", "tiny"),
+    "gale_swift": ("#f3f1ea", None, "plain", "tiny"),
     # a running, leaping mount bird (#1788): a big ratite egg, lichen-green with bark-brown speckle
     "arborix": ("#b9c79a", "#4f5a33", "speckled", "large"),
     # Nest-only textures for eggs other mods draw, matched to their item art.
@@ -242,8 +252,12 @@ def sheet_png(key):
     return im
 
 
+# Where the id's spelling is not the name players read (Ian: "Flamingo, not Flaminco", 45be8d864).
+SPELLED = {"flaminco": "flamingo"}
+
+
 def title(s):
-    return " ".join(w.capitalize() for w in s.split("_"))
+    return " ".join(w.capitalize() for w in SPELLED.get(s, s).split("_"))
 
 
 def files():

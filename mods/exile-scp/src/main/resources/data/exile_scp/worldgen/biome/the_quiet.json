@@ -9,6 +9,10 @@
     "water_fog_color": 2305331,
     "grass_color": 7765859,
     "foliage_color": 7107424,
+    "additions_sound": {
+      "sound": "minecraft:ambient.soul_sand_valley.additions",
+      "tick_chance": 0.0005
+    },
     "mood_sound": {
       "sound": "minecraft:ambient.cave",
       "tick_delay": 2400,

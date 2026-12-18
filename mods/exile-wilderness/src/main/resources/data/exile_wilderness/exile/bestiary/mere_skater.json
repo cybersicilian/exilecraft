@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:mere_skater",
+  "kind": "critter",
+  "act": 4,
+  "level": 8,
+  "habitat": [
+    "exile_wilderness:sky_fen"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.mere_skater",
+  "behaviour": "exile_core.bestiary.exile_wilderness.mere_skater.behaviour"
+}

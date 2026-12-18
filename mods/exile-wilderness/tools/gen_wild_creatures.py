@@ -5,12 +5,14 @@ biome tags, spawns, loot, bestiary pages, catching tags and names.
     python3 mods/exile-wilderness/tools/gen_wild_creatures.py
 
 A creature's home tag, exile_wilderness:spawns/<id>, is read by its spawns, by the dawn chorus (birds) and the insect
-choruses. The good-fishing biome tag (entity/FishingGround) is read off tools/fishing/frontier_waters.json: the regions
+choruses. Its home is its row here plus the single biomes critter_homes.py names for it (the ones the broad tags miss). The good-fishing biome tag (entity/FishingGround) is read off tools/fishing/frontier_waters.json: the regions
 with at least four fish of their own.
 """
 import json
 from collections import Counter
 from pathlib import Path
+
+from critter_homes import EXTRA
 
 ROOT = Path(__file__).resolve().parents[3]
 RES = ROOT / "mods/exile-wilderness/src/main/resources"
@@ -31,6 +33,9 @@ CREATURES = {
     "heron": ("Grey Heron", "creature", 0, 4, RIVERS, (3, 1, 1), True, "Stands at the edge of water where the fishing is good, and nowhere else. It flies from no one, but walks off from most.", None),
     "crane": ("Common Crane", "creature", 1, 5, ["#c:is_swamp", "minecraft:meadow"], (3, 2, 2), True, "Goes about wet ground in pairs and bugles at dawn.", None),
     "quail": ("Common Quail", "critter", 0, 1, OPEN, (4, 2, 4), True, "Runs through long grass in small parties and calls three notes at dawn.", "cage"),
+    # The Welkin's two (docs/sky-life.md, 2026-12-17): each lives on one kind of island and nowhere else.
+    "driftlark": ("Driftlark", "critter", 4, 8, ["exile_wilderness:sky_isle"], (6, 2, 3), True, "Sings on the wing over the meadows of the high islands, climbing as it goes, and keeps clear of anyone who does not creep up on it.", "cage"),
+    "gale_swift": ("Gale Swift", "critter", 4, 9, ["exile_wilderness:gale_isle"], (6, 3, 5), True, "Wheels in screaming parties round the bare high islands by day and keeps clear of anyone who does not creep up on it.", "cage"),
     "cricket": ("Field Cricket", "critter", 0, 1, OPEN + WOODS[:1], (10, 1, 3), None, "Chirps in the grass on warm nights, faster the warmer the air. In a jar or a cage it chirps at any hour, so it reads the weather where it stands.", "jar"),
     "grasshopper": ("Grasshopper", "critter", 0, 1, OPEN, (10, 2, 4), None, "Leaps through open grass and rasps by day. The mantis hunts it.", "jar"),
     "cicada": ("Cicada", "critter", 1, 1, WARM + WOODS[:1], (8, 1, 2), None, "Sings from the leaves in the heat of the day, and at no other time.", "jar"),
@@ -77,7 +82,7 @@ def catch_tag(kind):
 def main():
     lang = {}
     for c, (name, kind, act, level, home, (weight, least, most), feathers, behaviour, catch) in CREATURES.items():
-        write(f"data/{NS}/tags/worldgen/biome/spawns/{c}.json", {"replace": False, "values": optional(home)})
+        write(f"data/{NS}/tags/worldgen/biome/spawns/{c}.json", {"replace": False, "values": optional(home + EXTRA.get(c, []))})
         write(f"data/{NS}/neoforge/biome_modifier/spawn_{c}.json", {
             "type": "neoforge:add_spawns", "biomes": f"#{NS}:spawns/{c}",
             "spawners": [{"type": f"{NS}:{c}", "weight": weight, "minCount": least, "maxCount": most}]})

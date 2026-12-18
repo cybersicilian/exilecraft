@@ -99,6 +99,18 @@
         "Properties": {
           "age": "7"
         }
+      },
+      {
+        "Name": "exile_wilderness:kitegrass",
+        "Properties": {
+          "facing": "north"
+        }
+      },
+      {
+        "Name": "exile_wilderness:kitegrass",
+        "Properties": {
+          "facing": "north"
+        }
       }
     ]
   },

@@ -1,0 +1,13 @@
+{
+  "stack": "add",
+  "biomes": [
+    "exile_wilderness:chalk_downs",
+    "exile_wilderness:hay_meads",
+    "exile_wilderness:hedgerow_country",
+    "exile_wilderness:loess_bluffs",
+    "exile_wilderness:gorse_common",
+    "exile_wilderness:bloom_isle",
+    "terralith:blooming_plateau",
+    "terralith:alpha_islands"
+  ]
+}

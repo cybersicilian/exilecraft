@@ -12584,6 +12584,11 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_wilderness:kitegrass",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:larvikite",
       "act": 2,
       "change": "keep"
@@ -12896,6 +12901,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:mistreed",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:native_copper",
       "act": 0,
       "change": "keep",
@@ -13024,6 +13034,11 @@
       "skill": "farming",
       "level": 1,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_wilderness:parasol_bloom",
+      "act": 4,
+      "change": "keep"
     },
     {
       "id": "exile_wilderness:pawpaw_boat",

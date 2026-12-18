@@ -108,6 +108,17 @@
   "retired": [
     "minecraft:mushroom_fields"
   ],
+  "merged": {
+    "_comment": "Near-duplicate biomes folded into one (Ian, 2026-12-17: consolidate redundant biomes). Each key no longer generates: wherever the terrain would place it the value stands instead, and the key is retired like the list above, so no anchor or stand-in picks it either. Both must be the same kind (land, mountain). The registry entry stays, so chunks already saved as the key load unchanged. See docs/biome-audit.md, Consolidation.",
+    "terralith:wintry_lowlands": "terralith:wintry_forest",
+    "terralith:shield_clearing": "terralith:valley_clearing",
+    "terralith:rocky_jungle": "terralith:jungle_mountains",
+    "minecraft:windswept_gravelly_hills": "minecraft:windswept_hills",
+    "terralith:desert_canyon": "minecraft:desert",
+    "terralith:sandstone_valley": "terralith:desert_spires",
+    "terralith:sakura_valley": "terralith:sakura_grove",
+    "terralith:lavender_valley": "terralith:lavender_forest"
+  },
   "rings": [
     {
       "name": "wake",
@@ -123,7 +134,6 @@
         "terralith:shrubland",
         "terralith:temperate_highlands",
         "minecraft:sunflower_plains",
-        "terralith:shield_clearing",
         "terralith:rocky_shrubland",
         "exile_wilderness:sedgemere",
         "exile_wilderness:chalk_downs",
@@ -162,7 +172,6 @@
         "terralith:highlands",
         "terralith:forested_highlands",
         "terralith:moonlight_grove",
-        "terralith:lavender_valley",
         "terralith:moonlight_valley",
         "terralith:cold_shrubland",
         "terralith:brushland",
@@ -225,10 +234,8 @@
         "terralith:desert_oasis",
         "terralith:shield",
         "terralith:yosemite_lowlands",
-        "terralith:sakura_valley",
         "terralith:hot_shrubland",
         "terralith:arid_highlands",
-        "terralith:rocky_jungle",
         "terralith:lush_desert",
         "terralith:red_oasis",
         "terralith:amethyst_rainforest",
@@ -284,13 +291,10 @@
         "terralith:fractured_savanna",
         "terralith:bryce_canyon",
         "terralith:white_mesa",
-        "terralith:sandstone_valley",
         "terralith:ice_marsh",
         "terralith:ancient_sands",
         "terralith:desert_spires",
-        "terralith:desert_canyon",
         "terralith:gravel_desert",
-        "terralith:wintry_lowlands",
         "terralith:snowy_shield",
         "terralith:savanna_badlands",
         "terralith:snowy_cherry_grove",

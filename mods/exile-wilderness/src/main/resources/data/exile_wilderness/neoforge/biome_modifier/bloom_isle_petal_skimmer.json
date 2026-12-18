@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:bloom_isle",
+  "spawners": [
+    {
+      "type": "exile_wilderness:petal_skimmer",
+      "weight": 10,
+      "minCount": 2,
+      "maxCount": 4
+    }
+  ]
+}

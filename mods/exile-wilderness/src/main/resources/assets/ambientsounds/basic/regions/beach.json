@@ -1,0 +1,9 @@
+{
+  "stack": "add",
+  "biomes": [
+    "spawn:sandy_island",
+    "spawn:dodo_island",
+    "spawn:tide_pool",
+    "spawn:volcanic_island"
+  ]
+}

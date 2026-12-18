@@ -61,7 +61,11 @@ public class WildBird extends Animal {
         KINGFISHER(Build.LONG_BILLED, 3, 0.75F, WildSounds.KINGFISHER),
         HERON(Build.WADING, 8, 1.0F, WildSounds.HERON),
         CRANE(Build.WADING, 10, 1.15F, WildSounds.CRANE),
-        QUAIL(Build.GROUND, 4, 1.0F, WildSounds.QUAIL);
+        QUAIL(Build.GROUND, 4, 1.0F, WildSounds.QUAIL),
+        /** The Sky Isle's lark (docs/sky-life.md): sings on the wing over the meadow. */
+        DRIFTLARK(Build.PERCHING, 3, 0.7F, WildSounds.DRIFTLARK),
+        /** The Gale Isle's swift: screams round the calcite bands. */
+        GALE_SWIFT(Build.PERCHING, 3, 0.65F, WildSounds.GALE_SWIFT);
 
         public final Build build;
         public final double health;

@@ -120,7 +120,12 @@ public final class SkyIslandPiece extends StructurePiece {
             int kind = shape.wild(dx, dz, p.wild().size());
             at.set(c.getX() + dx, c.getY() + top + 1, c.getZ() + dz);
             if (kind >= 0 && box.isInside(at) && level.getBlockState(at).isAir() && p.wild().get(kind).canSurvive(level, at)) {
-                level.setBlock(at, p.wild().get(kind), 2);
+                BlockState plant = p.wild().get(kind);
+                if (plant.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)) {
+                    // A plant that leans (kitegrass) leans along the island's long axis.
+                    plant = plant.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, shape.lean());
+                }
+                level.setBlock(at, plant, 2);
             }
         }
         int under = c.getY() - below - 1;
