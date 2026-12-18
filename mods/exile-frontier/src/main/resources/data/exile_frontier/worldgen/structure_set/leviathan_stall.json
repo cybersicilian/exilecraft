@@ -21,6 +21,7 @@
     "guaranteed_within": 10000,
     "min_spacing": 100000,
     "preferred_biomes": "#exile_frontier:has_leviathan_stall",
-    "steer_radius": 4000
+    "steer_radius": 4000,
+    "dry": true
   }
 }

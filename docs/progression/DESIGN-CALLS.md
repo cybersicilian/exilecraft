@@ -17677,7 +17677,7 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **One Tithe Court is certain**, 300 to 900 blocks from the Nether's centre, beside the chance spread: the plan's "within 1,000 blocks of the Descent's landing".
 - **The Hushed City and the Mother get two steered copies each beside their chance spread**, and keep their biome rule (the city's id is read by the Warden's fight and the delver's maps; the Mother is Vampirism's). So they are very likely, not certain; vampire forest is now a guaranteed Hardlands biome.
 - **The Stellar Cannon needed nothing**: the Boundary Seas always hold the pole.
-- Landed as data, not compiled or booted.
+- **Checked on fresh worlds of three seeds (2026-12-18).** Two hangars had fallen back onto the sea, where land structures are refused, so the landmark placement took `"dry": true`: a copy with no preferred biome in reach moves to the nearest ground that is not sea, river or shore. With it every place above stands on all three seeds except the Mother, which stood on one: her start is refused at the forest itself, and that is open in #3595.
 
 ## Sky cities vary in form and style (2026-12-18; Ian: "I want some more structure diversity and topology diversity, please"; the particulars are the agent's defaults, docs/sky-cities.md, #3589)
 

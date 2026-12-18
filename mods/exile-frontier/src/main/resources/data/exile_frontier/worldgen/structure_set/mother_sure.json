@@ -1,5 +1,5 @@
 {
-  "_comment": "The Mother's chamber every world should have (docs/bosses/31-mother.md; #3595): two copies in the Hardlands, each steered up to 1,900 blocks toward a vampire forest (a guaranteed biome of that ring; 1,900 keeps a copy outside the 5,400 its ring holds it to). Vampirism's own set (datapacks/exile-world, written by tools/worldgen/structure_spread.py) still adds the chance copies. The chamber keeps Vampirism's biome rule, so a copy with no forest in reach is not built.",
+  "_comment": "The Mother's chamber (docs/bosses/31-mother.md; #3595): two extra copies in the Hardlands, each steered up to 4,000 blocks toward a vampire forest (a guaranteed biome of that ring). Vampirism's own set (datapacks/exile-world, written by tools/worldgen/structure_spread.py) still adds the chance copies. NOT yet a guarantee: on fresh worlds of seeds 1 and 20261218 no chamber stood, and a whole-map search (12,000) changed nothing, so the start is refused at the forest itself, by Vampirism's own start rules or the biome at the chamber's depth. Seed 777 had one.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -28,6 +28,6 @@
     "preferred_biomes": [
       "vampirism:vampire_forest"
     ],
-    "steer_radius": 1900
+    "steer_radius": 4000
   }
 }

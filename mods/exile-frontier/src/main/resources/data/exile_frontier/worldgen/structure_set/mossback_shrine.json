@@ -23,6 +23,7 @@
     "min_spacing": 2500,
     "globe": "minecraft:overworld",
     "preferred_biomes": "#exile_frontier:has_mossback_shrine",
-    "steer_radius": 2000
+    "steer_radius": 2000,
+    "dry": true
   }
 }

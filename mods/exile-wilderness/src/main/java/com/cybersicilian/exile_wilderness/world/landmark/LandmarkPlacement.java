@@ -52,6 +52,9 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  * (HistorySeats, #1685) when one lies inside the ring, steered toward the preferred biome like any copy: the faction
  * capitals on their realms' seats. A world without a history, or whose seat lies outside the ring, keeps the spread.
  *
+ * <p>{@code "dry": true} is for a land structure every world must have (the Act 9 hangars, #3595): a copy with no
+ * preferred biome in reach moves to the nearest biome that is not sea, river or shore, at least 2,000 blocks out.
+ *
  * <p>Every position is a pure function of the world seed and the salt, so it is the same on every run and needs no
  * saved state. /locate, explorer maps and eyes of ender find these through LandmarkLocate (a mixin on vanilla's
  * search, which only knows rings and random spread); /exile_wilderness landmarks lists the positions.
@@ -62,7 +65,7 @@ public final class LandmarkPlacement extends StructurePlacement implements com.c
     record Params(int innerRadius, int outerRadius, int count, int guaranteedWithin, int minSpacing, float spacingGrowth,
                   Optional<HolderSet<Biome>> preferred, String spread, int steerRadius, int steerY,
                   Optional<ResourceKey<Level>> globe, Optional<Float> bearing, Optional<String> seat,
-                  Optional<String> stands) {
+                  Optional<String> stands, boolean dry) {
         static final MapCodec<Params> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.INT.fieldOf("inner_radius").forGetter(Params::innerRadius),
                 Codec.INT.fieldOf("outer_radius").forGetter(Params::outerRadius),
@@ -77,7 +80,8 @@ public final class LandmarkPlacement extends StructurePlacement implements com.c
                 Level.RESOURCE_KEY_CODEC.optionalFieldOf("globe").forGetter(Params::globe),
                 Codec.FLOAT.optionalFieldOf("bearing").forGetter(Params::bearing),
                 Codec.STRING.optionalFieldOf("seat").forGetter(Params::seat),
-                Codec.STRING.optionalFieldOf("stands").forGetter(Params::stands)
+                Codec.STRING.optionalFieldOf("stands").forGetter(Params::stands),
+                Codec.BOOL.optionalFieldOf("dry", false).forGetter(Params::dry)
         ).apply(i, Params::new));
     }
 
@@ -227,7 +231,7 @@ public final class LandmarkPlacement extends StructurePlacement implements com.c
 
     /** Whether {@link #spread} is where the copies really stand: nothing steers or seats them. */
     public boolean unsteered() {
-        return preferred.isEmpty() && params.seat().isEmpty() && params.stands().isEmpty();
+        return preferred.isEmpty() && params.seat().isEmpty() && params.stands().isEmpty() && !params.dry();
     }
 
     /** Each guaranteed copy's block (x, z) as the spread lays it, before steering. */
@@ -270,7 +274,21 @@ public final class LandmarkPlacement extends StructurePlacement implements com.c
         });
     }
 
-    /** Moves a point up to steer_radius blocks toward a preferred biome (searched at steer_y), when one is near. */
+    /** How far a "dry" copy looks for land at least, in blocks. */
+    private static final int DRY_REACH = 2000;
+
+    /** A biome a land structure can start in: not sea, river or shore (the Boundary Seas are their own biome). */
+    private static boolean dryGround(Holder<Biome> b) {
+        return !b.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !b.is(net.minecraft.tags.BiomeTags.IS_DEEP_OCEAN)
+                && !b.is(net.minecraft.tags.BiomeTags.IS_RIVER) && !b.is(net.minecraft.tags.BiomeTags.IS_BEACH)
+                && b.unwrapKey().map(k -> !k.location().getPath().endsWith("_sea")).orElse(true);
+    }
+
+    /**
+     * Moves a point up to steer_radius blocks toward a preferred biome (searched at steer_y), when one is near. With
+     * {@code "dry": true} a point that found none moves to the nearest land instead, so a land structure built
+     * "wherever it stands" is never left on the sea (#3595).
+     */
     private ChunkPos steer(ChunkGeneratorStructureState state, int x, int z, long seed) {
         if (preferred.isPresent()) {
             HolderSet<Biome> set = preferred.get();
@@ -279,6 +297,16 @@ public final class LandmarkPlacement extends StructurePlacement implements com.c
                     RandomSource.create(seed ^ salt()), true, state.randomState().sampler());
             if (found != null) {
                 return new ChunkPos(found.getFirst());
+            }
+        }
+        if (params.dry() && state.randomState() != null) {
+            // No preferred biome in reach: a land structure left on the sea would be refused (places/DryLand), and
+            // the world would have no copy. Stand it on the nearest ground that is not sea, river or shore.
+            Pair<BlockPos, Holder<Biome>> land = state.biomeSource.findBiomeHorizontal(x, params.steerY(), z,
+                    Math.max(params.steerRadius(), DRY_REACH), 16, LandmarkPlacement::dryGround,
+                    RandomSource.create(seed ^ salt() ^ 0x5EAL), true, state.randomState().sampler());
+            if (land != null) {
+                return new ChunkPos(land.getFirst());
             }
         }
         return new ChunkPos(x >> 4, z >> 4);
