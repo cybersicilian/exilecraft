@@ -72,6 +72,22 @@ The `sky` site needs only open air, so another layered dimension gets sky towns 
 with that layer's level band, palette, dock timber, the island sets to keep clear of, and a biome to paint where its
 biome source paints ([#3591](https://github.com/cybersicilian/exilecraft/issues/3591)).
 
+## What they look like
+
+Offline pictures (2026-12-18, `python3 tools/worldgen/sky_city_preview.py OUT_DIR`): the isle and dock from the real
+`SkyIsle`, the buildings from the real Japanese blueprint templates, in flat colours.
+
+![A sky eyrie](places/img/sky-eyrie.png)
+![A sky city as generated](places/img/sky-city.png)
+![A sky city grown](places/img/sky-city-grown.png)
+
+What differs from the game: where each building stands is the script's own street, not `TownPlan`'s; the Sky Isle's
+trees, flowers and grass are not drawn; no light, sky, fog or people; thin blocks are drawn as full ones.
+
+What the pictures show (the agent's read): it is a village on a level table. The isle is wide and bare round the
+town, the underside is shallow, the dock is small and no road reaches it, and nothing in the buildings says their
+people fly.
+
 ## Open work
 
 - Compile, boot and tour them: the counts, the clearances and the isle's look are first guesses (#3589).
