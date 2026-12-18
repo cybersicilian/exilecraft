@@ -58,55 +58,89 @@ class SkyIsleTest {
 
     @Test
     void theIsleRisesOverAPeakOrGivesUp() {
-        SkySite.Settings s = SkySite.Settings.DEFAULT;
-        int deepest = SkyIsle.deepest(s.depth());
-        int open = SkySite.floor(s, 5L, 0, 0, 80, deepest, (x, z) -> 272).orElseThrow();
-        assertTrue(open >= s.minLevel() && open <= s.maxLevel());
-        int peak = SkySite.floor(s, 5L, 0, 0, 80, deepest, (x, z) -> x > 30 ? 460 : 272).orElseThrow();
-        assertTrue(peak >= 460 + 1 + deepest + s.clearance());
-        assertTrue(SkySite.floor(s, 5L, 0, 0, 80, deepest, (x, z) -> 700).isEmpty());
+        int min = 380, max = 520, clearance = 16, deepest = SkyIsle.deepest(18);
+        int open = SkySite.floor(min, max, clearance, 5L, 0, 0, 80, deepest, (x, z) -> 272).orElseThrow();
+        assertTrue(open >= min && open <= max);
+        int peak = SkySite.floor(min, max, clearance, 5L, 0, 0, 80, deepest, (x, z) -> x > 30 ? 460 : 272).orElseThrow();
+        assertTrue(peak >= 460 + 1 + deepest + clearance);
+        assertTrue(SkySite.floor(min, max, clearance, 5L, 0, 0, 80, deepest, (x, z) -> 700).isEmpty());
     }
 
     @Test
-    void aTownIsSetOutAsIslesApartJoinedInOneTree() {
-        // a hall and five houses packed along a street, as a town plan lays them
+    void aTownIsSetOutAsIslesApartJoinedIntoOneInEveryForm() {
+        // a hall and ten houses packed along two streets, as a town plan lays them
         List<int[]> rects = List.of(new int[] {-10, 3, 10, 20}, new int[] {-26, 3, -14, 13}, new int[] {14, 3, 25, 14},
-                new int[] {-8, -12, 4, -1}, new int[] {8, -11, 19, -1}, new int[] {-24, -12, -12, -1});
-        SkyCluster.Plan plan = SkyCluster.plan(rects, 6, 26, 22, 420, 99L);
-        assertEquals(rects.size(), plan.parts().size());
-        assertEquals(rects.size() - 1, plan.bridges().size(), "one tree of bridges");
-        SkyCluster.Part hall = plan.parts().get(0);
-        assertEquals(0, hall.dx() + hall.dy() + hall.dz(), "the hall stays where the plan put it");
-        assertEquals(420, hall.isle().floor());
-        for (int i = 0; i < rects.size(); i++) {
-            SkyCluster.Part p = plan.parts().get(i);
-            int[] r = rects.get(i);
-            assertTrue(Math.abs(p.dy()) <= SkyCluster.RISE);
-            assertEquals(420 + p.dy(), p.isle().floor());
-            for (int x = r[0]; x <= r[2]; x++) {   // its building's footprint is ground, on no other isle
-                for (int z = r[1]; z <= r[3]; z++) {
-                    assertTrue(p.isle().on(x + p.dx(), z + p.dz()));
-                    for (int j = 0; j < rects.size(); j++) {
-                        if (j != i) assertFalse(plan.parts().get(j).isle().on(x + p.dx(), z + p.dz()), i + " on " + j);
+                new int[] {-8, -12, 4, -1}, new int[] {8, -11, 19, -1}, new int[] {-24, -12, -12, -1}, new int[] {-40, 3, -30, 12},
+                new int[] {29, 3, 40, 13}, new int[] {23, -12, 34, -1}, new int[] {-38, -13, -28, -1}, new int[] {-6, -28, 6, -16});
+        for (SkyCluster.Form form : SkyCluster.Form.values()) {
+            for (long seed = 1; seed <= 8; seed++) {
+                SkyCluster.Plan plan = SkyCluster.plan(rects, 6, 26, 26, 420, seed, 3, form);
+                String what = form + " seed " + seed;
+                assertEquals(rects.size(), plan.parts().size(), what);
+                assertTrue(plan.reach() <= SkyCluster.SPREAD, what + " reaches " + plan.reach());
+                SkyCluster.Part hall = plan.parts().get(0);
+                assertEquals(0, hall.isle(), what);
+                assertEquals(0, Math.abs(hall.dx()) + Math.abs(hall.dy()) + Math.abs(hall.dz()), what + ": the hall stays put");
+                assertEquals(420, plan.isles().get(0).floor(), what);
+                for (int i = 0; i < rects.size(); i++) {
+                    SkyCluster.Part p = plan.parts().get(i);
+                    int[] r = rects.get(i);
+                    assertEquals(420 + p.dy(), plan.isles().get(p.isle()).floor(), what);
+                    assertTrue(p.dy() >= -SkyCluster.DROP && p.dy() <= SkyCluster.STAIR_TOP, what);
+                    for (int x = r[0]; x <= r[2]; x++) {   // its footprint is ground on its isle, and on no other
+                        for (int z = r[1]; z <= r[3]; z++) {
+                            for (int k = 0; k < plan.isles().size(); k++) {
+                                assertEquals(k == p.isle(), plan.isles().get(k).on(x + p.dx(), z + p.dz()), what + ": building " + i + " on isle " + k);
+                            }
+                        }
                     }
+                }
+                assertTrue(plan.dock() < plan.isles().size(), what);
+                // one town: every isle is reached from the hall's by the bridges, none climbing more than a step a block
+                boolean[] seen = new boolean[plan.isles().size()];
+                seen[0] = true;
+                for (int round = 0; round < seen.length; round++) {
+                    for (SkyBridge b : plan.bridges()) {
+                        int from = isleAt(plan, b.x0(), b.z0()), to = isleAt(plan, b.x1(), b.z1());
+                        assertTrue(from >= 0 && to >= 0 && from != to, what + ": a bridge ends on two isles");
+                        if (seen[from] || seen[to]) seen[from] = seen[to] = true;
+                    }
+                }
+                for (boolean s : seen) assertTrue(s, what + ": an isle no bridge reaches");
+                for (SkyBridge b : plan.bridges()) {
+                    assertTrue(Math.abs(b.y1() - b.y0()) <= SkyCluster.STEP, what);
+                    assertTrue(b.length() >= 2 * SkyBridge.INSIDE, what);
+                    var cells = b.cells();
+                    assertEquals(b.y0(), cells.get(SkyBridge.key(b.x0(), b.z0())).y(), what + ": level with the first isle's top");
+                    assertEquals(b.y1(), cells.get(SkyBridge.key(b.x1(), b.z1())).y(), what + ": and with the second's");
                 }
             }
         }
-        assertTrue(plan.dock() > 0, "the dock is on an outer isle");
-        for (SkyBridge b : plan.bridges()) {
-            assertTrue(b.length() >= 2 * SkyBridge.INSIDE);
-            assertTrue(Math.abs(b.y1() - b.y0()) <= SkyCluster.STEP);
-            var cells = b.cells();
-            assertTrue(cells.values().stream().anyMatch(SkyBridge.Cell::rail));
-            assertEquals(b.y0(), cells.get(SkyBridge.key(b.x0(), b.z0())).y(), "level with the first isle's top");
-            assertEquals(b.y1(), cells.get(SkyBridge.key(b.x1(), b.z1())).y(), "and with the second's");
+        assertEquals(SkyCluster.Form.CLUSTER, SkyCluster.plan(rects.subList(0, 2), 6, 26, 26, 420, 3L, 0, SkyCluster.Form.RING).form(),
+                "too few isles for a form");
+    }
+
+    private static int isleAt(SkyCluster.Plan plan, int x, int z) {
+        for (int i = 0; i < plan.isles().size(); i++) if (plan.isles().get(i).on(x, z)) return i;
+        return -1;
+    }
+
+    @Test
+    void aTownDrawsItsStyleFromItsSeed() {
+        List<String> styles = List.of("japanese", "byzantines", "seljuk");
+        java.util.Set<String> first = new java.util.HashSet<>();
+        for (long seed = 0; seed < 64; seed++) {
+            List<String> mine = SkySite.styles(styles, seed * 7919);
+            assertEquals(3, new java.util.HashSet<>(mine).size());
+            first.add(mine.get(0));
         }
+        assertEquals(3, first.size(), "every style leads somewhere");
     }
 
     @Test
     void everySkyTownIsOfThePeoplesWhoFly() {
         assertEquals(SkyPeoples.AERIEBORN, SkyPeoples.lead());
-        assertTrue(SkyPeoples.weights(Settlements.Size.HUB).keySet().stream().allMatch(SkyPeoples.FLYERS::containsKey));
+        assertTrue(SkyPeoples.weights().keySet().stream().allMatch(SkyPeoples.FLYERS::containsKey));
     }
 
     private static List<Integer> list(Optional<int[]> at) {

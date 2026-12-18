@@ -26,6 +26,11 @@ public final class SkyPeoples {
 
     /** Each flying species' weight in a sky settlement of this size (the size changes nothing yet). */
     public static Map<String, Integer> weights(Settlements.Size size) {
+        return weights();
+    }
+
+    /** The flyers' weights whatever the size (no game class: its test's way in). */
+    static Map<String, Integer> weights() {
         return FLYERS;
     }
 

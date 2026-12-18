@@ -17678,3 +17678,11 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **The Hushed City and the Mother get two steered copies each beside their chance spread**, and keep their biome rule (the city's id is read by the Warden's fight and the delver's maps; the Mother is Vampirism's). So they are very likely, not certain; vampire forest is now a guaranteed Hardlands biome.
 - **The Stellar Cannon needed nothing**: the Boundary Seas always hold the pole.
 - Landed as data, not compiled or booted.
+
+## Sky cities vary in form and style (2026-12-18; Ian: "I want some more structure diversity and topology diversity, please"; the particulars are the agent's defaults, docs/sky-cities.md, #3589)
+
+- **Four forms by the seed:** cluster (tree with loops), ring (with spokes), spine (two curling arms), stair (a rising spiral, up to 33 over the hall).
+- **Shared isles:** a building may take one or two neighbours onto its isle; how readily is drawn per town.
+- **Garden isles:** 1 per eyrie, 3 per city, with no building; the biome dresses them.
+- **Six styles, one drawn per town:** Japanese, Byzantine, Seljuk, Indian, Norman, Mayan. Inuit left out (igloos). A flyers' own style is not made (#3592).
+- **Wild islands are avoided isle by isle** (44 blocks rim to start), not by one wide circle, which let only about one city try in seven succeed.

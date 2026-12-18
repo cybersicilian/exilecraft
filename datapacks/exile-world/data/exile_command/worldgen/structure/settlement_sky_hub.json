@@ -5,7 +5,7 @@
       "modid": "exile_wilderness"
     }
   ],
-  "_comment": "A sky city: a hub on isles of its own in the Welkin. role/growth/SettlementStructure with site sky (#3589, docs/sky-cities.md; Ian, 2026-12-18: 'structures on multiple islands joined by sky bridges'): the town is planned as any town is, then every building gets an isle of its own (SkyCluster, SkyIsle), the isles are pushed apart, set a little higher or lower, and joined by windspar sky bridges (SkyBridge); the outermost keeps the dock, the town's gate (SkyIslePiece). Peopled by the species that fly (SkyPeoples: the Aviari). sky: radius is the least the hall's isle reaches (room to grow), margin the ground every isle keeps round its building, depth the most an isle hangs. The level is drawn between min_level and max_level (the wild islands' band, under the thin air at 600) and raised over any peak by clearance; the spot within reach furthest from where exile_wilderness:major_sky_islands may start is taken when it is clear_blocks off. biome: painted over the isles by the Welkin's biome source, so they are Sky Isle and not the snow of the peaks. The palette is the major islands'. max_radius 5,300 keeps it out of the Hardlands' sky, where the Fortress of Solitude stands (6,000 to 7,200) and taints 448 blocks round.",
+  "_comment": "A sky city: a hub on isles of its own in the Welkin. role/growth/SettlementStructure with site sky (#3589, docs/sky-cities.md; Ian, 2026-12-18: 'structures on multiple islands joined by sky bridges'): the town is planned as any town is, then its buildings are shared out over isles (one each, or neighbours together), gardens isles without a building are added, and the isles are set out in one of four forms by the seed (SkyCluster.Form: cluster, ring, spine, stair), pushed apart and joined by windspar sky bridges (SkyBridge); the outermost built isle keeps the dock, the town's gate (SkyIslePiece). Peopled by the species that fly (SkyPeoples: the Aviari). sky: radius is the least the hall's isle reaches (room to grow), margin the ground every isle keeps round its building, depth the most an isle hangs. styles: one is drawn per town (SkySite.styles). The level is drawn between min_level and max_level (the wild islands' band, under the thin air at 600) and raised over any peak by clearance; the spot within reach furthest from where exile_wilderness:major_sky_islands may start is taken when it is clear_blocks off. Then every isle of the cluster must keep 44 blocks (SkyCluster.WILD) between its rim and each such start, or the start gives up. biome: painted over the isles by the Welkin's biome source, so they are Sky Isle and not the snow of the peaks. The palette is the major islands'. max_radius 5,300 keeps it out of the Hardlands' sky, where the Fortress of Solitude stands (6,000 to 7,200) and taints 448 blocks round.",
   "type": "exile_command:settlement",
   "size": "hub",
   "site": "sky",
@@ -18,17 +18,22 @@
     "clearance": 16,
     "radius": 26,
     "margin": 6,
-    "depth": 22,
+    "depth": 26,
     "reach": 80,
-    "clear_blocks": 192,
+    "clear_blocks": 128,
     "clear_of": [
       "exile_wilderness:major_sky_islands"
     ],
     "biome": "exile_wilderness:sky_isle",
     "styles": [
       "japanese",
-      "byzantines"
+      "byzantines",
+      "seljuk",
+      "indian",
+      "norman",
+      "mayan"
     ],
+    "gardens": 3,
     "palette": {
       "top": {
         "Name": "minecraft:grass_block"

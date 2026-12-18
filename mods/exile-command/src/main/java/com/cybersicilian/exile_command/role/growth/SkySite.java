@@ -64,14 +64,14 @@ public final class SkySite {
      * A sky structure's site settings. {@code radius} is the least the hall's isle reaches each way (room to grow) and
      * {@code margin} the open ground every isle keeps round its building; {@code depth} is the most an isle's
      * underside hangs under its middle. {@code biome} is painted over it where the dimension paints (the Welkin: a Sky Isle, so
-     * it is not the snow of the peaks). {@code styles} are the building styles its people prefer, first that the pack
-     * has ({@link Blueprints#layoutFor}).
+     * it is not the snow of the peaks). {@code styles} are the building styles its people build in, one drawn per town
+     * ({@link #styles}); {@code gardens} is how many isles without a building a town gets.
      */
     public record Settings(int minLevel, int maxLevel, int clearance, int radius, int margin, int depth, int reach,
                            List<ResourceLocation> clearOf, int clearBlocks, Optional<Holder<Biome>> biome, List<String> styles,
-                           Palette palette, Dock dock) {
+                           int gardens, Palette palette, Dock dock) {
         public static final Settings DEFAULT = new Settings(380, 520, 16, 40, 12, 18, 64, List.of(), 128, Optional.empty(),
-                List.of(), Palette.DEFAULT, Dock.DEFAULT);
+                List.of(), 0, Palette.DEFAULT, Dock.DEFAULT);
         public static final Codec<Settings> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.optionalFieldOf("min_level", DEFAULT.minLevel).forGetter(Settings::minLevel),
                 Codec.INT.optionalFieldOf("max_level", DEFAULT.maxLevel).forGetter(Settings::maxLevel),
@@ -84,12 +84,25 @@ public final class SkySite {
                 Codec.intRange(0, 1024).optionalFieldOf("clear_blocks", DEFAULT.clearBlocks).forGetter(Settings::clearBlocks),
                 Biome.CODEC.optionalFieldOf("biome").forGetter(Settings::biome),
                 Codec.STRING.listOf().optionalFieldOf("styles", List.of()).forGetter(Settings::styles),
+                Codec.intRange(0, 8).optionalFieldOf("gardens", 0).forGetter(Settings::gardens),
                 Palette.CODEC.optionalFieldOf("palette", Palette.DEFAULT).forGetter(Settings::palette),
                 Dock.CODEC.optionalFieldOf("dock", Dock.DEFAULT).forGetter(Settings::dock)
         ).apply(i, Settings::new));
     }
 
     private SkySite() {
+    }
+
+    /**
+     * A town's own order of the building styles: the list turned to start at the style its seed draws, so the sky's
+     * towns are not all of the first style ({@link Blueprints#layoutFor} keeps to the first the pack has).
+     */
+    static List<String> styles(List<String> styles, long seed) {
+        if (styles.size() < 2) return styles;
+        int first = (int) Math.floorMod(seed * 0x9E3779B97F4A7C15L >>> 40, (long) styles.size());
+        List<String> out = new java.util.ArrayList<>(styles.subList(first, styles.size()));
+        out.addAll(styles.subList(0, first));
+        return out;
     }
 
     /**
@@ -151,6 +164,12 @@ public final class SkySite {
      * block; it is read at the middle and on two rings out to the isle's reach.
      */
     static OptionalInt floor(Settings s, long seed, int x, int z, int reachBlocks, int deepest, IntBinaryOperator ground) {
+        return floor(s.minLevel(), s.maxLevel(), s.clearance(), seed, x, z, reachBlocks, deepest, ground);
+    }
+
+    /** {@link #floor(Settings, long, int, int, int, int, IntBinaryOperator)} by its three settings (no game class: its test's way in). */
+    static OptionalInt floor(int minLevel, int maxLevel, int clearance, long seed, int x, int z, int reachBlocks, int deepest,
+                             IntBinaryOperator ground) {
         int high = ground.applyAsInt(x, z);
         for (int ring = 1; ring <= 2; ring++) {
             for (int i = 0; i < 8; i++) {
@@ -159,9 +178,9 @@ public final class SkySite {
                 high = Math.max(high, ground.applyAsInt(x + (int) Math.round(Math.cos(a) * r), z + (int) Math.round(Math.sin(a) * r)));
             }
         }
-        int span = Math.max(1, s.maxLevel() - s.minLevel() + 1);
-        int level = s.minLevel() + new SplittableRandom(seed ^ 0x3589L).nextInt(span);
-        level = Math.max(level, high + 1 + deepest + s.clearance());
-        return level > s.maxLevel() ? OptionalInt.empty() : OptionalInt.of(level);
+        int span = Math.max(1, maxLevel - minLevel + 1);
+        int level = minLevel + new SplittableRandom(seed ^ 0x3589L).nextInt(span);
+        level = Math.max(level, high + 1 + deepest + clearance);
+        return level > maxLevel ? OptionalInt.empty() : OptionalInt.of(level);
     }
 }

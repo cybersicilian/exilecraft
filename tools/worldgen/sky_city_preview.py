@@ -3,10 +3,11 @@
     python3 tools/worldgen/sky_city_preview.py OUT_DIR [seed]
 
 The isles, bridges and dock come from the real SkyCluster, SkyIsle and SkyBridge (javac, no Gradle;
-sky_city_preview/SkyIslePreview.java repeats the pieces' block choice and jetty). The buildings are the real Japanese blueprint templates the town layout names.
+sky_city_preview/SkyIslePreview.java repeats the pieces' block choice and jetty). The buildings are the real blueprint templates the town layout names, a different style for each picture.
 Where each building stands before the cluster spreads them is this script's own simple street, not TownPlan's (which
 needs the game): the hall in the middle of the street's south side, the rest facing the street in turn. Drawn in flat colours with island_preview's
-renderer. Writes eyrie.png, city.png (as generated: every building at its first stage) and city-grown.png (every stage).
+renderer. Writes eyrie.png (as generated) and one grown city for each form the isles are set out in: city-cluster.png,
+city-ring.png, city-spine.png, city-stair.png.
 """
 import gzip
 import json
@@ -27,15 +28,24 @@ SHAPES = [GROWTH / f"{n}.java" for n in ("SkyIsle", "SkyBridge", "SkyCluster")]
 HARNESS = Path(__file__).resolve().parent / "sky_city_preview/SkyIslePreview.java"
 MAIN = "com.cybersicilian.exile_command.role.growth.SkyIslePreview"
 FLOOR = 420
-# The sky settings of settlement_sky_hamlet.json and settlement_sky_hub.json: margin, radius, depth.
-SIZES = {"hamlet": (5, 20, 14, 2, 0), "hub": (6, 26, 22, 99, 3)}
+# The sky settings of settlement_sky_hamlet.json and settlement_sky_hub.json: margin, radius, depth; then how many
+# start and core buildings the size opens with, and its gardens.
+SIZES = {"hamlet": (5, 20, 14, 2, 0, 1), "hub": (6, 26, 26, 99, 3, 3)}
 STREET, GAP, HALF_RUN = 3, 3, 34
+FORMS = ("cluster", "ring", "spine", "stair")   # SkyCluster.Form, in its order
+CITIES = (("CLUSTER", "japanese", "trading"), ("RING", "byzantines", "tradingvillage"),
+          ("SPINE", "seljuk", "trading_village_seljuks"), ("STAIR", "indian", "palace"))
 
 # Flat colours by a block's name, first match wins; codes 1, 2 and 10..23 are the harness's isle and dock, 4 is water.
 BASE = {1: (106, 170, 64), 2: (134, 96, 67), 4: (63, 118, 228), 10: (125, 125, 125), 11: (125, 125, 125),
         12: (136, 136, 137), 13: (125, 125, 125), 14: (125, 125, 125), 15: (108, 109, 102),
         20: (201, 178, 122), 21: (181, 158, 104), 22: (139, 120, 84), 23: (255, 196, 84)}
-RULES = [("water", 4), ("thatch", (196, 170, 78)), ("paper", (236, 230, 210)), ("daub", (214, 200, 170)),
+RULES = [("water", 4), ("sandstone", (216, 203, 155)), ("terracotta", (152, 94, 67)), ("mud", (137, 103, 79)),
+         ("marble", (228, 226, 220)), ("tile", (170, 80, 60)), ("brick", (150, 97, 83)), ("glass", (190, 220, 230)),
+         ("clay", (160, 166, 179)), ("bamboo", (120, 150, 60)), ("birch", (196, 179, 123)), ("jungle", (160, 115, 80)),
+         ("acacia", (168, 90, 50)), ("dark_oak", (66, 43, 20)), ("plank", (162, 130, 78)), ("wool", (220, 220, 220)),
+         ("carpet", (180, 60, 60)), ("gold", (246, 208, 61)), ("quartz", (235, 229, 222)), ("calcite", (223, 224, 220)),
+         ("andesite", (136, 136, 137)), ("diorite", (188, 188, 188)), ("granite", (149, 103, 85)), ("thatch", (196, 170, 78)), ("paper", (236, 230, 210)), ("daub", (214, 200, 170)),
          ("timber_frame", (190, 170, 135)), ("leaves", (58, 104, 58)), ("spruce_log", (58, 37, 16)),
          ("spruce", (114, 84, 48)), ("log", (102, 81, 50)), ("oak", (162, 130, 78)), ("gravel_path", (150, 144, 136)),
          ("dirt_path", (148, 121, 65)), ("farmland", (81, 49, 26)), ("dirt", (134, 96, 67)),
@@ -121,7 +131,7 @@ def blueprint(style, name):
 
 def town(style, layout, size):
     """The buildings a settlement of this size starts with (Settlements.Size): the hall, its starts, its cores."""
-    _, _, _, starts, cores = SIZES[size]
+    _, _, _, starts, cores, _ = SIZES[size]
     slots = json.loads((DATA / f"command_town_layouts/{style}/{layout}.json").read_text())["slots"]
     pick = lambda tier, n: [s["blueprint"].split("/")[-1] for s in slots if s["tier"] == tier][:n]
     return [blueprint(style, n) for n in pick("centre", 1) + pick("start", starts) + pick("core", cores)]
@@ -159,17 +169,17 @@ def lay(buildings):
     return lots
 
 
-def render(work, pal, style, layout, size, seed, stages, title, out):
-    margin, hall, depth, _, _ = SIZES[size]
+def render(work, pal, style, layout, size, seed, stages, title, out, form="-"):
+    margin, hall, depth, _, _, gardens = SIZES[size]
     lots = [lot for lot in lay(town(style, layout, size)) if lot[0] is not None]   # the bridges are its streets
     rects = [v for b, x, z, _ in lots for v in (x, z, x + b["size"][0] - 1, z + b["size"][2] - 1)]
     vox = work / f"{size}.vox"
     subprocess.run(["java", "-cp", str(work), MAIN, str(margin), str(hall), str(depth), str(FLOOR), str(seed), "6",
-                    str(vox)] + [str(v) for v in rects], check=True)
+                    str(vox), str(gardens), form] + [str(v) for v in rects], check=True)
     raw = vox.read_bytes()
-    x0, y0, z0, w, h, d, n = struct.unpack(">7i", raw[:28])
-    moves = [struct.unpack(">3i", raw[28 + 12 * i:40 + 12 * i]) for i in range(n)]
-    g = np.frombuffer(raw[28 + 12 * n:], dtype=np.uint8).reshape(w, h, d).copy()
+    x0, y0, z0, w, h, d, n, drawn, isles, _ = struct.unpack(">10i", raw[:40])
+    moves = [struct.unpack(">3i", raw[40 + 12 * i:52 + 12 * i]) for i in range(n)]
+    g = np.frombuffer(raw[40 + 12 * n:], dtype=np.uint8).reshape(w, h, d).copy()
     for (b, x, z, far), (dx, dy, dz) in zip(lots, moves):
         bw, _, bd = b["size"]
         floor = FLOOR + dy
@@ -185,12 +195,13 @@ def render(work, pal, style, layout, size, seed, stages, title, out):
                 if name.endswith(":air"):
                     if gy >= floor - y0:
                         g[gx, gy, gz] = 0
-                elif 0 <= gy < h and (code := pal.code(name)):
+                elif 0 <= gy < h and 0 <= gx < w and 0 <= gz < d and (code := pal.code(name)):
                     g[gx, gy, gz] = code
     idx = np.argwhere(g > 0)
     g = g[:, max(idx[:, 1].min() - 1, 0):idx[:, 1].max() + 2, :]
     ip.COLOURS = pal.colours
-    views = [ip.render(g, az, el, 5, f"{title} ({len(moves)} isles, seed {seed})" if v == 0 else "from below")
+    scale = 5 if max(w, d) < 200 else 4 if max(w, d) < 320 else 3
+    views = [ip.render(g, az, el, scale, f"{title}: {FORMS[drawn]}, {style} buildings, {isles} isles (seed {seed})" if v == 0 else "from below")
              for v, (az, el) in enumerate(((215, 32), (215, -16)))]
     from PIL import Image
     canvas = Image.new("RGB", (max(v.width for v in views), sum(v.height for v in views)), ip.SKY)
@@ -213,8 +224,8 @@ def main(argv):
         work = Path(tmp)
         subprocess.run(["javac", "-d", str(work)] + [str(p) for p in SHAPES] + [str(HARNESS)], check=True)
         render(work, pal, "japanese", "nogyo", "hamlet", seed, 1, "Sky eyrie, as generated", out / "eyrie.png")
-        render(work, pal, "japanese", "trading", "hub", seed + 1, 1, "Sky city, as generated", out / "city.png")
-        render(work, pal, "japanese", "trading", "hub", seed + 1, 99, "Sky city, grown", out / "city-grown.png")
+        for k, (form, style, layout) in enumerate(CITIES):
+            render(work, pal, style, layout, "hub", seed + 1 + k, 99, "Sky city, grown", out / f"city-{form.lower()}.png", form)
     if pal.unknown:
         print("no colour for:", ", ".join(sorted(pal.unknown)))
     return 0
