@@ -1,0 +1,22 @@
+{
+  "_comment": "The Hushed Cities every world should have (the Warden's arena and the Otherside's frame, docs/bosses/09-warden.md; #3595): two copies in the Hardlands, each steered up to 1,900 blocks toward the deep dark at the city's depth (1,900 keeps a copy outside the 5,400 its ring holds it to). The chance spread (hushed_city.json) still adds the others. The city keeps its deep dark rule, so a copy with none in reach is not built.",
+  "structures": [
+    {
+      "structure": "exile_wilderness:hushed_city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1701405839,
+    "inner_radius": 7000,
+    "outer_radius": 9000,
+    "count": 2,
+    "guaranteed_within": 10019,
+    "min_spacing": 100000,
+    "globe": "minecraft:overworld",
+    "preferred_biomes": "#minecraft:has_structure/ancient_city",
+    "steer_radius": 1900,
+    "steer_y": -40
+  }
+}

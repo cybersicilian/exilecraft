@@ -1,6 +1,6 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#exile_frontier:has_weighing_hall",
+  "biomes": "#minecraft:is_nether",
   "step": "underground_structures",
   "spawn_overrides": {
     "monster": {"bounding_box": "full", "spawns": []}

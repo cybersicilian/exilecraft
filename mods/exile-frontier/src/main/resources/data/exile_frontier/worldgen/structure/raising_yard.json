@@ -1,6 +1,6 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#exile_frontier:has_raising_yard",
+  "biomes": "#minecraft:is_overworld",
   "step": "underground_structures",
   "spawn_overrides": {
     "monster": {"bounding_box": "full", "spawns": []}

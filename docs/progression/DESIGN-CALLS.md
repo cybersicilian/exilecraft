@@ -17668,3 +17668,13 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **The dock** is on the isle furthest from the hall, facing out.
 - **The hall's isle is the growing room** (at least 20 or 26 each way). Growth cannot raise a new isle yet (#3592).
 - **Not done:** loops in the bridge tree, isles holding several buildings, towers and perches.
+
+## Boss arenas every world has (2026-12-18; Ian: "what other pre-seeded locations do we have that we should make sure generate?"; the particulars are defaults, not his; [#3595](https://github.com/cybersicilian/exilecraft/issues/3595))
+
+- **The four Act 9 hangars build wherever they stand.** Their structures took any overworld biome; the placement still steers each (now up to 4,000 blocks) to its biome, and the Stormglass Erg, Tusk Steppe and Stonewood Barrens are guaranteed biomes of their rings. A hangar with none in reach is built anyway, even on sea: a wet hangar beats a missing rung.
+- **The Mossback shrine is three copies, not a scatter**, spread over the Frontier ring and steered to the Verdigris Wilds. The plan's "one per region" becomes three per world.
+- **The Weighing Hall is two copies** in the Nether, steered to a Soul Sand Valley and built anyway.
+- **One Tithe Court is certain**, 300 to 900 blocks from the Nether's centre, beside the chance spread: the plan's "within 1,000 blocks of the Descent's landing".
+- **The Hushed City and the Mother get two steered copies each beside their chance spread**, and keep their biome rule (the city's id is read by the Warden's fight and the delver's maps; the Mother is Vampirism's). So they are very likely, not certain; vampire forest is now a guaranteed Hardlands biome.
+- **The Stellar Cannon needed nothing**: the Boundary Seas always hold the pole.
+- Landed as data, not compiled or booted.

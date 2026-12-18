@@ -1,4 +1,5 @@
 {
+  "_comment": "The Mossback shrine (docs/bosses/05-mossback-engine.md): three copies spread over the Frontier ring, each steered up to 2,000 blocks toward the Verdigris Wilds (a guaranteed biome of that ring) and built where it stands when none is that near, so every world has the Act 3 boss's arena (#3595). It was a chance spread in that biome only, which a world could miss.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -12,10 +13,16 @@
     }
   ],
   "placement": {
-    "type": "exile_wilderness:globe_spread",
+    "type": "exile_wilderness:landmark",
     "salt": 20578205,
-    "spacing": 40,
-    "separation": 12,
-    "globe": "minecraft:overworld"
+    "spread": "even",
+    "inner_radius": 3200,
+    "outer_radius": 5200,
+    "count": 3,
+    "guaranteed_within": 10019,
+    "min_spacing": 2500,
+    "globe": "minecraft:overworld",
+    "preferred_biomes": "#exile_frontier:has_mossback_shrine",
+    "steer_radius": 2000
   }
 }

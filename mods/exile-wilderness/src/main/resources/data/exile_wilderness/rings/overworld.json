@@ -271,7 +271,8 @@
         "minecraft:cherry_grove",
         "minecraft:jagged_peaks",
         "terralith:amethyst_rainforest",
-        "exile_wilderness:saltcrust_flats"
+        "exile_wilderness:saltcrust_flats",
+        "exile_wilderness:stormglass_erg"
       ]
     },
     {
@@ -327,7 +328,9 @@
         "minecraft:ice_spikes",
         "minecraft:windswept_savanna",
         "minecraft:frozen_peaks",
-        "minecraft:snowy_slopes"
+        "minecraft:snowy_slopes",
+        "exile_wilderness:tusk_steppe",
+        "vampirism:vampire_forest"
       ]
     },
     {
@@ -356,7 +359,8 @@
         "terralith:haze_mountain"
       ],
       "guaranteed": [
-        "terralith:amethyst_canyon"
+        "terralith:amethyst_canyon",
+        "exile_wilderness:stonewood_barrens"
       ]
     }
   ]

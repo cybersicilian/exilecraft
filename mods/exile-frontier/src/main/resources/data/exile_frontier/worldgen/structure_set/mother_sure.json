@@ -1,0 +1,33 @@
+{
+  "_comment": "The Mother's chamber every world should have (docs/bosses/31-mother.md; #3595): two copies in the Hardlands, each steered up to 1,900 blocks toward a vampire forest (a guaranteed biome of that ring; 1,900 keeps a copy outside the 5,400 its ring holds it to). Vampirism's own set (datapacks/exile-world, written by tools/worldgen/structure_spread.py) still adds the chance copies. The chamber keeps Vampirism's biome rule, so a copy with no forest in reach is not built.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "vampirism:mother",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1897236460,
+    "inner_radius": 7000,
+    "outer_radius": 9000,
+    "count": 2,
+    "guaranteed_within": 10019,
+    "min_spacing": 100000,
+    "globe": "minecraft:overworld",
+    "preferred_biomes": [
+      "vampirism:vampire_forest"
+    ],
+    "steer_radius": 1900
+  }
+}

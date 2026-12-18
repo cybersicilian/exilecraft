@@ -1,5 +1,11 @@
 {
-  "_comment": "The Weighing Hall, Anu's sunken pyramid (docs/bosses/27-anu.md, #3099): in Soul Sand Valleys only, its floor at y 38 so the stepped cap and the stair's mouth stand in the valley. One to a Nether region: a 48-chunk grid (768 blocks), at least 24 chunks apart.",
+  "_comment": "The Weighing Hall, Anu's sunken pyramid (docs/bosses/27-anu.md, #3099): its floor at y 38 so the stepped cap and the stair's mouth stand in the valley. Two copies spread over the Nether's disc (1,252 blocks), each steered up to 220 blocks toward a Soul Sand Valley and built where it stands when none is that near, so every world has one (#3595). It was a chance spread in that biome only, which so small a Nether could miss.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
   "structures": [
     {
       "structure": "exile_frontier:weighing_hall",
@@ -7,9 +13,16 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "exile_wilderness:landmark",
     "salt": 427003099,
-    "spacing": 48,
-    "separation": 24
+    "spread": "even",
+    "inner_radius": 200,
+    "outer_radius": 900,
+    "count": 2,
+    "guaranteed_within": 1252,
+    "min_spacing": 600,
+    "preferred_biomes": "#exile_frontier:has_weighing_hall",
+    "steer_radius": 220,
+    "steer_y": 36
   }
 }

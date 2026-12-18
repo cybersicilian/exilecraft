@@ -163,6 +163,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- **Boss arenas every world has** ([#3595](https://github.com/cybersicilian/exilecraft/issues/3595), 2026-12-18): the Act 9 hangars, Mossback shrine, Weighing Hall, a Tithe Court, the Hushed City and the Mother moved onto guaranteed placements as data, unbuilt and unbooted. Left: a forecast or boot on three seeds, RingCellsTest with the longer guaranteed lists. The charting rule for finding unique places waits on Ian ([#3596](https://github.com/cybersicilian/exilecraft/issues/3596)).
+
 - [#3594](https://github.com/cybersicilian/exilecraft/issues/3594) · Boss spoils (Ian, 2026-12-18): six unique pieces a boss, each with a verb from its fight, Terraria's way. Catalogue and rule landed as data (`docs/progression/boss_spoils.json`, `docs/bosses/spoils.md`, `tools/progression/boss_spoils.py --check`); owed: Ian's review, the items, the per-kill drop, the verbs' code, sprites.
 - Townsfolk relations: [#3581](https://github.com/cybersicilian/exilecraft/issues/3581) playtest and tune; [#3582](https://github.com/cybersicilian/exilecraft/issues/3582) townsfolk act on their ties.
 - [#2375](https://github.com/cybersicilian/exilecraft/issues/2375) · Spatial IO into Cyberspace: build and boot. [#2550](https://github.com/cybersicilian/exilecraft/issues/2550) · Sculpts for the other formed machines.

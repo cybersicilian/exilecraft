@@ -1,0 +1,24 @@
+{
+  "_comment": "The one Tithe Court every world has (docs/bosses/10-wither.md: at least one within 1,000 blocks of the Descent's landing; #3595): a single copy between 300 and 900 blocks from the Nether's centre, in any Nether biome. The chance spread (tithe_court.json) still adds the others.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_frontier:tithe_court",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 772293108,
+    "inner_radius": 300,
+    "outer_radius": 900,
+    "count": 1,
+    "guaranteed_within": 100000,
+    "min_spacing": 100000
+  }
+}
