@@ -1,0 +1,9 @@
+{
+  "_comment": "Made bait: a white feather fly. Sky-lake fish come to it twice as often; it wears (32 fish) instead of being eaten (Tide fork change 8).",
+  "item": "exile_core:cloud_fly",
+  "speed_bonus": 1,
+  "luck_bonus": 0,
+  "draws": {
+    "#exile_core:fishing/sky": 2.0
+  }
+}

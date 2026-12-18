@@ -161,6 +161,13 @@ public final class Fishing {
         Function<ItemStack, ItemStack> left = CritterBait::left;
         InterModComms.sendTo(TIDE, "bait", () -> bait);
         InterModComms.sendTo(TIDE, "bait_left", () -> left);
+        // What a bait does of its own (FORK.md change 22): the fish it draws, crates, and whether a fish leaves it on.
+        ToDoubleBiFunction<ItemStack, Item> draws = CritterBait::draw;
+        ToDoubleFunction<ItemStack> crateDraw = CritterBait::crates;
+        ToDoubleBiFunction<Player, ItemStack> kept = (p, stack) -> CritterBait.keep(stack);
+        InterModComms.sendTo(TIDE, "bait_weight", () -> draws);
+        InterModComms.sendTo(TIDE, "bait_crate_weight", () -> crateDraw);
+        InterModComms.sendTo(TIDE, "bait_kept", () -> kept);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }

@@ -4,5 +4,8 @@
   "speed_bonus": 1,
   "luck_bonus": 1,
   "lavaproof": true,
-  "leaves": "butterflies:fireproof_butterfly_net"
+  "leaves": "butterflies:fireproof_butterfly_net",
+  "draws": {
+    "#exile_core:fishing/lava": 1.5
+  }
 }

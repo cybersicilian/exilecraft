@@ -1,0 +1,10 @@
+{
+  "_comment": "Tide's abyss bait (its bite speed is Tide's own file): void fish come to it twice as often.",
+  "item": "tide:abyss_bait",
+  "speed_bonus": 2,
+  "luck_bonus": 0,
+  "lavaproof": true,
+  "draws": {
+    "#exile_core:fishing/void": 2.0
+  }
+}

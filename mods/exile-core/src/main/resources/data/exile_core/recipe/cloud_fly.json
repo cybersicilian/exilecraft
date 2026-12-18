@@ -1,0 +1,23 @@
+{
+  "_comment": "Made bait, Act 3 (sky lakes): a white feather fly tied on a gold hook. Wears out after 32 fish.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "result": {
+    "id": "exile_core:cloud_fly",
+    "count": 1
+  }
+}

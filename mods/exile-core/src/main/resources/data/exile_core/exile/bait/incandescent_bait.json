@@ -1,0 +1,10 @@
+{
+  "_comment": "Tide's incandescent bait (its bite speed is Tide's own file): lava fish come to it twice as often, and it does not burn.",
+  "item": "tide:incandescent_bait",
+  "speed_bonus": 1,
+  "luck_bonus": 0,
+  "lavaproof": true,
+  "draws": {
+    "#exile_core:fishing/lava": 2.0
+  }
+}

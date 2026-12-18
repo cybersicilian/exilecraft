@@ -63,9 +63,19 @@ public final class TinkersItems {
     public static final DeferredItem<ModifiableItem> SCREWDRIVER = tool("screwdriver");
     public static final DeferredItem<ModifiableItem> SOFT_MALLET = tool("soft_mallet");
 
+    /**
+     * The rod kinds (fishing/RodKinds, docs/progression/families/fishing.md § Rods): each casts Tide's hook and is told
+     * from Tinkers' own fishing rod by one born trait. The cane pole keeps its bait, the jig rod brings the bite
+     * sooner, the surf rod casts far and the tandem rod lands two fish.
+     */
+    public static final DeferredItem<ModifiableItem> CANE_POLE = tool("cane_pole");
+    public static final DeferredItem<ModifiableItem> JIG_ROD = tool("jig_rod");
+    public static final DeferredItem<ModifiableItem> SURF_ROD = tool("surf_rod");
+    public static final DeferredItem<ModifiableItem> TANDEM_ROD = tool("tandem_rod");
+
     public static final List<DeferredItem<? extends IModifiable>> TOOLS = List.<DeferredItem<? extends IModifiable>>of(SPEAR, WARHAMMER, SLING, QUARTERSTAFF,
             MACE, THROWING_KNIFE, CHAKRAM, WHIP, BRASS_HORN, LUTE, SAW, FILE, WIRE_CUTTERS, CHISEL, SCREWDRIVER, SOFT_MALLET,
-            FLAIL, REPEATER);
+            FLAIL, REPEATER, CANE_POLE, JIG_ROD, SURF_ROD, TANDEM_ROD);
 
     /**
      * The End-ship frame's prize in place of the elytra (#936): Lootr's {@code lootr:chests/elytra} pays it, and it

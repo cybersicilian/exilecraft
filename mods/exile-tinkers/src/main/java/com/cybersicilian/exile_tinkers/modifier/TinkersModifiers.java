@@ -176,6 +176,8 @@ public final class TinkersModifiers {
         event.registerStatic(ECHOLOCATION, new EcholocationModifier());
         event.registerStatic(RITUAL_EDGE, new RitualEdgeModifier());
         event.registerStatic(TIDE_LUNGE, new TideLungeModifier());
+        // Every rod's born trait (fishing/RodKinds): the limb's material sets Fishing power. The kinds' own traits are data.
+        event.registerStatic(com.cybersicilian.exile_tinkers.fishing.RodKinds.ANGLING, new com.cybersicilian.exile_tinkers.fishing.AnglingModifier());
         event.registerStatic(SLINGING, new com.cybersicilian.exile_tinkers.classtools.SlingingModifier());
         event.registerStatic(DENTING, new com.cybersicilian.exile_tinkers.classtools.DentingModifier());
         event.registerStatic(MARKING, new com.cybersicilian.exile_tinkers.classtools.MarkingModifier());

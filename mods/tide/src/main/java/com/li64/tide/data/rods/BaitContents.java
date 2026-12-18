@@ -131,6 +131,24 @@ public class BaitContents {
             this.items.removeIf(stack -> stack == null || stack.isEmpty());
         }
 
+        /**
+         * Exilecraft fork (FORK.md, change 22): one fish's worth of every bait is used unless the catch gates say the
+         * fish left it on the hook ({@code "bait_kept"}); returns the baits that were used.
+         */
+        public List<ItemStack> shrinkEaten(@Nullable net.minecraft.world.entity.player.Player angler,
+                                           net.minecraft.util.RandomSource rng) {
+            List<ItemStack> eaten = new java.util.ArrayList<>();
+            for (ItemStack bait : List.copyOf(this.items)) {
+                if (bait == null || bait.isEmpty()) continue;
+                double kept = com.li64.tide.compat.CatchGates.baitKept(angler, bait);
+                if (kept > 0 && rng.nextDouble() < kept) continue;
+                eaten.add(bait.copyWithCount(1));
+                this.shrinkStack(bait);
+            }
+            this.items.removeIf(stack -> stack == null || stack.isEmpty());
+            return eaten;
+        }
+
         public BaitContents toImmutable() {
             return new BaitContents(List.copyOf(this.items));
         }

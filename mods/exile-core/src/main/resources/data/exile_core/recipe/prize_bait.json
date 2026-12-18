@@ -1,0 +1,23 @@
+{
+  "_comment": "Made bait, Act 10 (legendary fish): two lucky baits bound with gold and thread.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tide:lucky_bait"
+    },
+    {
+      "item": "tide:lucky_bait"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "result": {
+    "id": "exile_core:prize_bait",
+    "count": 2
+  }
+}

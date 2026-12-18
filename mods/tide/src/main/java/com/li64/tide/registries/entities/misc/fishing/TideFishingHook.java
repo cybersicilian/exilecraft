@@ -721,11 +721,11 @@ public class TideFishingHook extends Projectile {
                                 // consume used bait
                                 BaitContents.Mutable contents = new BaitContents.Mutable(TideItemData.BAIT_CONTENTS.getOrDefault(rod, new BaitContents()));
                                 // Exilecraft fork (FORK.md, change 15): a spent bait may leave something (a netted critter's net).
-                                for (ItemStack spent : BaitUtils.getBaitItems(rod)) {
+                                // Change 22: a bait the gates say the fish left stays on the hook and leaves nothing.
+                                for (ItemStack spent : contents.shrinkEaten(player, this.random)) {
                                     ItemStack left = CatchGates.baitLeft(spent);
                                     if (!left.isEmpty() && !player.getInventory().add(left)) player.drop(left, false);
                                 }
-                                contents.shrinkAll();
                                 TideItemData.BAIT_CONTENTS.set(rod, contents.toImmutable());
                             }
 

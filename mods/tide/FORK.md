@@ -185,3 +185,17 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
 - #351: done (per-biome data in `tools/fishing/gen_frontier_fish.py`, renames in change 6).
 - #352: Create: Integrated Farming's net as the trawler (river fish only).
 - #353: bait from mixers and the bonuses are in; size and release and the perk nodes are still to do.
+
+22. **Bait that draws, bait that stays, and a rod's reach.** `CatchGates` also takes `"bait_weight"`
+    (`ToDoubleBiFunction<ItemStack, Item>`: a factor on a fish's bite weight for one bait on the rod),
+    `"bait_crate_weight"` (`ToDoubleFunction<ItemStack>`: the same for every crate), `"bait_kept"`
+    (`ToDoubleBiFunction<Player, ItemStack>`: the chance from 0 to 1 that a fish leaves a bait on that angler's hook;
+    several senders' chances are independent saves; the angler is null for a line nobody holds) and `"cast_power"`
+    (`ToDoubleFunction<Player>`: a factor on the speed of a foreign rod's cast, held between 0.25 and 2.5).
+    `FishData.weight` and `CrateData.weight` multiply in the rod's baits (`CatchGates.baitWeight`, `baitCrateWeight`;
+    the rod comes from the fishing context, so a set line counts too). `BaitContents.Mutable.shrinkEaten` replaces
+    `shrinkAll` on the hook and in `UnattendedCatch`: a kept bait is not used and leaves nothing (`"bait_left"` is
+    asked only for the baits that were eaten). `ForeignRods.use` casts at `CatchGates.castPower`. Exile Core sends the
+    first three from its bait data (`exile/bait`: `draws`, `crates`, `keep`); Exile Tinkers sends `bait_kept` and
+    `cast_power` for its rod kinds (the cane pole, the surf rod) and adds the jig rod's lure levels and the tandem
+    rod's second roll through changes 4 and 10. The four rod kinds have rows in `FOREIGN_OFFSETS` (change 19).

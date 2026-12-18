@@ -1,0 +1,7 @@
+{
+  "_comment": "Made bait (families/fishing.md \u00a7 Bait): a dough ball is soft and cheap. A fish leaves it on the hook half the time.",
+  "item": "exile_core:dough_ball",
+  "speed_bonus": 1,
+  "luck_bonus": 0,
+  "keep": 0.5
+}

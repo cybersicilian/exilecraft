@@ -1,0 +1,14 @@
+{
+  "_comment": "Made bait, Act 0 by hand: any fish cut into three pieces of bait.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:fishes"
+    }
+  ],
+  "result": {
+    "id": "exile_core:cut_bait",
+    "count": 3
+  }
+}

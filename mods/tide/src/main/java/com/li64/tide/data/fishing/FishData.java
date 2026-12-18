@@ -205,6 +205,8 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
     public double weight(FishingContext context) {
         double w = this.modifyWeight(weight, quality, modifiers, context);
         // Exilecraft fork (FORK.md, change 9): another mod may make a fish likelier for this angler (a targeted species).
+        // Exilecraft fork (FORK.md, change 22): the rod's bait may draw this fish, on a held line or a set one.
+        w *= CatchGates.baitWeight(context.rod(), fish().value());
         return context.hook() == null ? w : w * CatchGates.targetWeight(context.hook().getPlayerOwner(), fish().value());
     }
 

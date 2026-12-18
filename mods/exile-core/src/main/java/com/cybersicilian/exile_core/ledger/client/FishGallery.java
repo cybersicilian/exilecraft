@@ -213,8 +213,12 @@ final class FishGallery {
             c.g().renderItem(icon, x, y);
             c.text(Component.literal(c.font().plainSubstrByWidth(name.getString(), w() - ICON - c.font().width(figures) - 4)), x + ICON, y + 4, INK);
             c.right(figures, x + w(), y + 4, b.lava() ? GOLD : FADED);
-            c.hot().add(x, y - 1, w(), ROW, null, List.of(name, tr("fishing.bait.speed", signed(b.speed())), tr("fishing.bait.luck", signed(b.luck())),
-                    tr(b.lava() ? "fishing.bait.lavaproof" : "fishing.bait.burns").copy().withStyle(ChatFormatting.GRAY)));
+            List<Component> hover = new ArrayList<>(List.of(name, tr("fishing.bait.speed", signed(b.speed())), tr("fishing.bait.luck", signed(b.luck()))));
+            for (String d : b.draws()) hover.add(drawLine(d));
+            if (b.crates() != 100) hover.add(tr("fishing.bait.crates", times(b.crates())));
+            if (b.keep() > 0) hover.add(tr("fishing.bait.keep", b.keep()));
+            hover.add(tr(b.lava() ? "fishing.bait.lavaproof" : "fishing.bait.burns").copy().withStyle(ChatFormatting.GRAY));
+            c.hot().add(x, y - 1, w(), ROW, null, hover);
             y += ROW;
         }
     }
@@ -228,6 +232,25 @@ final class FishGallery {
     }
 
     private static String signed(int n) { return (n < 0 ? "" : "+") + n; }
+
+    /** A factor kept in percent, as the page writes it: 200 is "x2", 150 "x1.5". */
+    private static String times(int percent) {
+        return "x" + (percent % 100 == 0 ? String.valueOf(percent / 100) : String.valueOf(percent / 100.0));
+    }
+
+    /**
+     * One draw of a bait, {@code key=percent}: a water's tag ({@code #exile_core:fishing/sea}) by the water's name,
+     * another tag by its path, one fish by its item's name.
+     */
+    private static Component drawLine(String draw) {
+        int cut = draw.lastIndexOf('=');
+        String key = draw.substring(0, cut);
+        String by = times(Integer.parseInt(draw.substring(cut + 1)));
+        if (key.startsWith("#exile_core:fishing/")) return tr("fishing.bait.draws", tr("fishing.water." + key.substring(20)), by);
+        if (key.startsWith("#")) return tr("fishing.bait.draws", key.substring(key.indexOf(':') + 1).replace('_', ' ').replace('/', ' '), by);
+        ResourceLocation item = ResourceLocation.tryParse(key);
+        return tr("fishing.bait.draws", item == null ? key : new ItemStack(BuiltInRegistries.ITEM.get(item)).getHoverName(), by);
+    }
 
     /** What a fish is found by: its name, its water, its scientific name once learned, and when it bites. */
     private static String words(Caught f) {

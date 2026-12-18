@@ -54,7 +54,7 @@ public final class ForeignRods {
         TideFishingRodItem tide = rodItem(rod);
         if (tide.isHookActive(player)) tide.use(level, player, hand);
         else if (level.isClientSide() || !FishCatchMinigame.delayActive((ServerPlayer) player))
-            tide.castHook(rod, player, level, 1f);
+            tide.castHook(rod, player, level, CatchGates.castPower(player));   // change 22: a rod kind's reach
         return true;
     }
 

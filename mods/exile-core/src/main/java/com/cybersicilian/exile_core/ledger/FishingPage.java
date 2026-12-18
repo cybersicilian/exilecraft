@@ -52,7 +52,15 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
     public record WaterLine(String water, int level, String perk, boolean open) {}
 
     /** One bait: an item, or a critter in a net ({@code critter}); its bite speed and luck levels; whether it works in lava. */
-    public record BaitLine(String id, boolean critter, int speed, int luck, boolean lava) {}
+    public record BaitLine(String id, boolean critter, int speed, int luck, boolean lava, int keep, int crates, List<String> draws) {
+        /** A bait's own doing as the page carries it: keep and crates in percent, each draw as {@code key=percent}. */
+        static BaitLine of(String id, boolean critter, int speed, int luck, boolean lava, CritterBait.Bait own) {
+            List<String> draws = new ArrayList<>();
+            if (own != null) own.draws().forEach(d -> draws.add(d.key() + "=" + Math.round(d.weight() * 100)));
+            return new BaitLine(id, critter, speed, luck, lava, own == null ? 0 : (int) Math.round(own.keep() * 100),
+                    own == null ? 100 : (int) Math.round(own.crates() * 100), draws);
+        }
+    }
 
     /**
      * The fish a town's Angler wants today (#1182): its item id ("" when no Angler is near), its water and hours, the
@@ -142,10 +150,10 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
         ListTag out = new ListTag();
         items.forEach((id, b) -> {
             boolean lava = live.containsKey(id) ? live.get(id).lavaproof() : b.lavaproof();
-            if (BuiltInRegistries.ITEM.containsKey(id)) out.add(bait(new BaitLine(id.toString(), false, b.speed(), b.luck(), lava)));
+            if (BuiltInRegistries.ITEM.containsKey(id)) out.add(bait(BaitLine.of(id.toString(), false, b.speed(), b.luck(), lava, live.get(id))));
         });
         new TreeMap<>(CritterBait.byCritter()).forEach((id, b) -> {
-            if (BuiltInRegistries.ENTITY_TYPE.containsKey(id)) out.add(bait(new BaitLine(id.toString(), true, b.speed(), b.luck(), b.lavaproof())));
+            if (BuiltInRegistries.ENTITY_TYPE.containsKey(id)) out.add(bait(BaitLine.of(id.toString(), true, b.speed(), b.luck(), b.lavaproof(), b)));
         });
         return out;
     }
@@ -157,6 +165,11 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
         t.putInt("speed", b.speed());
         t.putInt("luck", b.luck());
         t.putBoolean("lava", b.lava());
+        t.putInt("keep", b.keep());
+        t.putInt("crates", b.crates());
+        ListTag draws = new ListTag();
+        b.draws().forEach(d -> draws.add(net.minecraft.nbt.StringTag.valueOf(d)));
+        t.put("draws", draws);
         return t;
     }
 
@@ -176,7 +189,10 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
         List<BaitLine> baits = new ArrayList<>();
         for (Tag x : t.getList("baits", Tag.TAG_COMPOUND)) {
             CompoundTag b = (CompoundTag) x;
-            baits.add(new BaitLine(b.getString("id"), b.getBoolean("critter"), b.getInt("speed"), b.getInt("luck"), b.getBoolean("lava")));
+            List<String> draws = new ArrayList<>();
+            for (Tag d : b.getList("draws", Tag.TAG_STRING)) draws.add(d.getAsString());
+            baits.add(new BaitLine(b.getString("id"), b.getBoolean("critter"), b.getInt("speed"), b.getInt("luck"), b.getBoolean("lava"),
+                    b.getInt("keep"), b.contains("crates") ? b.getInt("crates") : 100, draws));
         }
         CompoundTag a = t.getCompound("ask");
         Ask ask = a.getString("item").isEmpty() ? Ask.NONE

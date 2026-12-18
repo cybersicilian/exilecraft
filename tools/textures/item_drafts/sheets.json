@@ -2147,5 +2147,13 @@
   ]},
   "gem_powder": {"grid": [1, 1], "cells": [
     {"exile_tinkers:item/gem_powder": [["3a3a3a", "626262", "8c8c8c", "b4b4b4", "dadada", "fafafa"]]}
+  ]},
+  "tackle_baits": {"grid": [3, 2], "cells": [
+    {"exile_core:item/dough_ball": ["parchment", "linen"]},
+    {"exile_core:item/cut_bait": ["steel", "tint_peach", "bone"]},
+    {"exile_core:item/glow_bait": ["firefly_lantern"]},
+    {"exile_core:item/cloud_fly": ["tint_pearl", "gold"]},
+    {"exile_core:item/prize_bait": ["gold", "blood"]},
+    {}
   ]}
 }

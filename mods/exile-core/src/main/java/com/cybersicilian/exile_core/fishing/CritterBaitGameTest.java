@@ -5,6 +5,10 @@ import com.cybersicilian.exile_core.critters.CritterNet;
 import com.cybersicilian.exile_core.critters.NettedCritterItem;
 import java.util.List;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.world.item.Item;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -47,6 +51,51 @@ public final class CritterBaitGameTest {
             h.assertTrue(baitUtils("getBurntSpeed", rod(List.of(new ItemStack(BuiltInRegistries.ITEM.get(moth))))) == 0,
                     "the lava moth is lavaproof: nothing burns");
         }
+        h.succeed();
+    }
+
+    /**
+     * Made bait (families/fishing.md § Bait): a dough ball stays on the hook half the time, cut bait draws the sea's
+     * fish twice as often and nothing else, magnetic bait draws crates. With Tide in the run its gates give the same
+     * figures for the bait on a rod (Tide fork change 22).
+     */
+    @GameTest(template = "empty", batch = "critter_bait")
+    public static void madeBaitDrawsItsFishAndStaysOn(GameTestHelper h) throws ReflectiveOperationException {
+        ItemStack dough = new ItemStack(Tackle.MADE_BAIT.get(Tackle.BAITS.indexOf("dough_ball")).get());
+        ItemStack cut = new ItemStack(Tackle.MADE_BAIT.get(Tackle.BAITS.indexOf("cut_bait")).get());
+        h.assertTrue(CritterBait.keep(dough) == 0.5, "a dough ball stays on the hook half the time: " + CritterBait.keep(dough));
+        h.assertTrue(CritterBait.keep(cut) == 0.0 && CritterBait.keep(new ItemStack(Items.STICK)) == 0.0, "cut bait and a stick are never kept");
+        CritterBait.Bait bait = CritterBait.of(cut).orElse(null);
+        h.assertTrue(bait != null && bait.speed() == 1 && bait.draws().size() == 1
+                && bait.draws().get(0).key().equals("#exile_core:fishing/sea") && bait.draws().get(0).weight() == 2.0,
+                "cut bait should be +1 bite speed and draw the sea's fish x2: " + bait);
+        TagKey<Item> sea = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fishing/sea"));
+        Item seaFish = BuiltInRegistries.ITEM.getTag(sea).flatMap(t -> t.stream().findFirst()).map(Holder::value).orElse(null);
+        if (seaFish != null) h.assertTrue(CritterBait.draw(cut, seaFish) == 2.0, "cut bait draws a sea fish x2");
+        h.assertTrue(CritterBait.draw(cut, Items.STICK) == 1.0 && CritterBait.draw(dough, Items.STICK) == 1.0, "a bait leaves other catches alone");
+        h.assertTrue(CritterBait.of(new ItemStack(Tackle.CLOUD_FLY.get())).isPresent() && new ItemStack(Tackle.CLOUD_FLY.get()).getMaxDamage() == Tackle.FLY_WEAR,
+                "the cloud fly is bait that wears");
+        if (!ModList.get().isLoaded("tide")) {
+            h.succeed();
+            return;
+        }
+        Class<?> gates = Class.forName("com.li64.tide.compat.CatchGates");
+        double kept = (double) gates.getMethod("baitKept", net.minecraft.world.entity.player.Player.class, ItemStack.class).invoke(null, null, dough);
+        h.assertTrue(kept == 0.5, "Tide should be told a dough ball stays on half the time: " + kept);
+        if (seaFish != null) {
+            double drawn = (double) gates.getMethod("baitWeight", ItemStack.class, Item.class).invoke(null, rod(List.of(cut)), seaFish);
+            h.assertTrue(drawn == 2.0, "Tide should weigh a sea fish x2 for a rod with cut bait: " + drawn);
+        }
+        ResourceLocation magnet = ResourceLocation.fromNamespaceAndPath("tide", "magnetic_bait");
+        double crates = (double) gates.getMethod("baitCrateWeight", ItemStack.class).invoke(null, rod(List.of(new ItemStack(BuiltInRegistries.ITEM.get(magnet)))));
+        h.assertTrue(crates == 1.5, "Tide should weigh crates x1.5 for a rod with magnetic bait: " + crates);
+        // A kept bait is not used: with a certain keep the rod's bait stays whole; an eaten one is used and reported.
+        Class<?> mutable = Class.forName("com.li64.tide.data.rods.BaitContents$Mutable");
+        ItemStack baited = rod(List.of(cut.copyWithCount(3)));
+        Object contents = mutable.getConstructor(Class.forName("com.li64.tide.data.rods.BaitContents")).newInstance(baited.get(baitType()));
+        List<?> eaten = (List<?>) mutable.getMethod("shrinkEaten", net.minecraft.world.entity.player.Player.class, net.minecraft.util.RandomSource.class)
+                .invoke(contents, null, h.getLevel().getRandom());
+        h.assertTrue(eaten.size() == 1, "cut bait is never kept, so one fish eats one: " + eaten);
         h.succeed();
     }
 

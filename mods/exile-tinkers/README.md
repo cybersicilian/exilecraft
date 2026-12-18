@@ -38,7 +38,7 @@ rarity. Everything that crosses is data.
   jar's data after a Tinkers update). Every tool that took a tough handle takes a tool handle in that slot, so the
   cleaver, excavator and scythe take 2 tool handles; a heavier grip is always "takes 2 handles", never another part.
   Every recipe for the tough handle and its casts is off, it is out of piglin bartering, and the ledger hides it.
-- **Fishing rod**: Tinkers' own `fishing_rod` is reused as is.
+- **Fishing rods**: Tinkers' own `fishing_rod` is the plain rod, and four kinds stand beside it, each with one born trait: cane pole (thrifty), jig rod (jigging), surf rod (long cast), tandem rod (tandem). All five are born angling: the first part's material tier sets Fishing power. Code in `fishing/`, data from `tools/gen_rods.py`, design in `docs/progression/families/fishing.md` § Rods.
 - Models reuse Tinkers' javelin and sledge hammer part sprites for now; own art is a follow-up.
 
 ## Materials

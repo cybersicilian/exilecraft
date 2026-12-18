@@ -1,0 +1,9 @@
+{
+  "_comment": "Made bait: a chunk cut from a fish. Sea fish come to it twice as often.",
+  "item": "exile_core:cut_bait",
+  "speed_bonus": 1,
+  "luck_bonus": 0,
+  "draws": {
+    "#exile_core:fishing/sea": 2.0
+  }
+}

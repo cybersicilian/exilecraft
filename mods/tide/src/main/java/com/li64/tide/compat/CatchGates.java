@@ -54,6 +54,15 @@ import java.util.function.ToIntFunction;
  *   weight for this angler's hook (Exile Core's wrecker's draught).</li>
  *   <li>{@code "sees_hook"} (FORK.md, change 17): a {@code Predicate<Player>}, whether this angler learns what bit, as
  *   the echo rod shows it (Exile Core's sounding draught).</li>
+ *   <li>{@code "bait_weight"} (FORK.md, change 22): a {@code ToDoubleBiFunction<ItemStack, Item>}, a factor on a fish's
+ *   bite weight for one bait on the rod (a bait that draws certain fish); 1 leaves it as Tide has it.</li>
+ *   <li>{@code "bait_crate_weight"} (FORK.md, change 22): a {@code ToDoubleFunction<ItemStack>}, a factor on every
+ *   crate's bite weight for one bait on the rod.</li>
+ *   <li>{@code "bait_kept"} (FORK.md, change 22): a {@code ToDoubleBiFunction<Player, ItemStack>}, the chance from 0
+ *   to 1 that a fish leaves this bait on this angler's hook (the angler is null for a line nobody holds). Several
+ *   senders' chances combine as independent saves.</li>
+ *   <li>{@code "cast_power"} (FORK.md, change 22): a {@code ToDoubleFunction<Player>}, a factor on the speed of this
+ *   player's cast with another mod's rod (a rod kind that casts far or short); 1 is Tide's own cast.</li>
  * </ul>
  * Only JDK and Minecraft types cross the boundary, so neither mod compiles against the other.
  */
@@ -71,6 +80,10 @@ public final class CatchGates {
     public static final String BAIT_LEFT = "bait_left";
     public static final String CRATE_WEIGHT = "crate_weight";
     public static final String SEES_HOOK = "sees_hook";
+    public static final String BAIT_WEIGHT = "bait_weight";
+    public static final String BAIT_CRATE_WEIGHT = "bait_crate_weight";
+    public static final String BAIT_KEPT = "bait_kept";
+    public static final String CAST_POWER = "cast_power";
     /** Tide's hook in flight: it falls this much a tick and keeps {@link #DRAG} of its speed ({@code TideFishingHook.tick}). */
     private static final double GRAVITY = 0.03, DRAG = 0.92;
 
@@ -86,6 +99,10 @@ public final class CatchGates {
     private static final List<Function<ItemStack, ItemStack>> BAIT_LEFTS = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleFunction<Player>> CRATES = new CopyOnWriteArrayList<>();
     private static final List<Predicate<Player>> SEES = new CopyOnWriteArrayList<>();
+    private static final List<ToDoubleBiFunction<ItemStack, Item>> BAIT_WEIGHTS = new CopyOnWriteArrayList<>();
+    private static final List<ToDoubleFunction<ItemStack>> BAIT_CRATES = new CopyOnWriteArrayList<>();
+    private static final List<ToDoubleBiFunction<Player, ItemStack>> BAIT_KEEPS = new CopyOnWriteArrayList<>();
+    private static final List<ToDoubleFunction<Player>> CAST_POWERS = new CopyOnWriteArrayList<>();
     /** The angler of a catch picked with no hook ({@link UnattendedCatch}), so their gates still apply. */
     private static final ThreadLocal<Player> ANGLER = new ThreadLocal<>();
 
@@ -112,6 +129,22 @@ public final class CatchGates {
         }
         if (method.equals(BAIT_LEFT) && gate instanceof Function<?, ?> left) {
             BAIT_LEFTS.add((Function<ItemStack, ItemStack>) left);
+            return;
+        }
+        if (method.equals(BAIT_WEIGHT) && gate instanceof ToDoubleBiFunction<?, ?> draw) {
+            BAIT_WEIGHTS.add((ToDoubleBiFunction<ItemStack, Item>) draw);
+            return;
+        }
+        if (method.equals(BAIT_CRATE_WEIGHT) && gate instanceof ToDoubleFunction<?> draw) {
+            BAIT_CRATES.add((ToDoubleFunction<ItemStack>) draw);
+            return;
+        }
+        if (method.equals(BAIT_KEPT) && gate instanceof ToDoubleBiFunction<?, ?> kept) {
+            BAIT_KEEPS.add((ToDoubleBiFunction<Player, ItemStack>) kept);
+            return;
+        }
+        if (method.equals(CAST_POWER) && gate instanceof ToDoubleFunction<?> power) {
+            CAST_POWERS.add((ToDoubleFunction<Player>) power);
             return;
         }
         if (method.equals(CRATE_WEIGHT) && gate instanceof ToDoubleFunction<?> crate) {
@@ -256,6 +289,45 @@ public final class CatchGates {
         if (player == null) return false;
         for (Predicate<Player> sees : SEES) if (sees.test(player)) return true;
         return false;
+    }
+
+    /**
+     * The factor the baits on {@code rod} put on {@code fish}'s bite weight (FORK.md, change 22): each bait's own
+     * factors multiplied together; 1 with no rod, no bait or no sender.
+     */
+    public static double baitWeight(@Nullable ItemStack rod, Item fish) {
+        if (rod == null || BAIT_WEIGHTS.isEmpty()) return 1;
+        double w = 1;
+        for (ItemStack bait : com.li64.tide.util.BaitUtils.getBaitItems(rod))
+            for (ToDoubleBiFunction<ItemStack, Item> draw : BAIT_WEIGHTS) w *= draw.applyAsDouble(bait, fish);
+        return w;
+    }
+
+    /** The factor the baits on {@code rod} put on every crate's bite weight (FORK.md, change 22). */
+    public static double baitCrateWeight(@Nullable ItemStack rod) {
+        if (rod == null || BAIT_CRATES.isEmpty()) return 1;
+        double w = 1;
+        for (ItemStack bait : com.li64.tide.util.BaitUtils.getBaitItems(rod))
+            for (ToDoubleFunction<ItemStack> draw : BAIT_CRATES) w *= draw.applyAsDouble(bait);
+        return w;
+    }
+
+    /**
+     * The chance that a fish leaves {@code bait} on {@code angler}'s hook (FORK.md, change 22): each sender's chance is
+     * its own save, so two halves keep it three times in four. 0 with no sender.
+     */
+    public static double baitKept(@Nullable Player angler, ItemStack bait) {
+        double eaten = 1;
+        for (ToDoubleBiFunction<Player, ItemStack> kept : BAIT_KEEPS)
+            eaten *= 1 - Math.max(0, Math.min(1, kept.applyAsDouble(angler, bait)));
+        return 1 - eaten;
+    }
+
+    /** The factor on the speed of {@code player}'s cast with a foreign rod (FORK.md, change 22); 1 with no sender. */
+    public static float castPower(Player player) {
+        double power = 1;
+        for (ToDoubleFunction<Player> p : CAST_POWERS) power *= p.applyAsDouble(player);
+        return (float) Math.max(0.25, Math.min(2.5, power));
     }
 
     private static int sum(List<ToIntFunction<Player>> bonuses, Player player) {

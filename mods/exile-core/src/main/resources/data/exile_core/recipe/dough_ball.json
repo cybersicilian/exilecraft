@@ -1,0 +1,17 @@
+{
+  "_comment": "Made bait (families/fishing.md \u00a7 Bait), Act 0 by hand: two wheat ears kneaded into four dough balls.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:crops/wheat"
+    },
+    {
+      "tag": "c:crops/wheat"
+    }
+  ],
+  "result": {
+    "id": "exile_core:dough_ball",
+    "count": 4
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": "Made bait, Act 2 (cave water): two dough balls rolled with glow berries.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exile_core:dough_ball"
+    },
+    {
+      "item": "exile_core:dough_ball"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    }
+  ],
+  "result": {
+    "id": "exile_core:glow_bait",
+    "count": 2
+  }
+}

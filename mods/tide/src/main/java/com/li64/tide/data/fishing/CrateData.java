@@ -53,6 +53,8 @@ public record CrateData(BlockStateProvider blockProvider,
     public double weight(FishingContext context) {
         double w = this.modifyWeight(weight, quality, modifiers, context);
         // Exilecraft fork (FORK.md, change 17): another mod may make crates likelier for this angler.
+        // Exilecraft fork (FORK.md, change 22): the rod's bait may draw crates.
+        w *= com.li64.tide.compat.CatchGates.baitCrateWeight(context.rod());
         return context.hook() == null ? w : w * com.li64.tide.compat.CatchGates.crateWeight(context.hook().getPlayerOwner());
     }
 

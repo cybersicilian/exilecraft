@@ -1,0 +1,37 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "tconstruct:item/base/rod",
+  "textures": {
+    "pole": "exile_tinkers:item/tool/cane_pole/pole",
+    "string": "tconstruct:item/tool/fishing_rod/string",
+    "hook": "exile_tinkers:item/tool/cane_pole/hook"
+  },
+  "parts": [
+    {
+      "name": "pole",
+      "index": 0
+    },
+    {
+      "name": "string",
+      "index": 1
+    },
+    {
+      "name": "hook",
+      "index": 2
+    }
+  ],
+  "overrides": [
+    {
+      "predicate": {
+        "tconstruct:cast": 1
+      },
+      "model": "exile_tinkers:item/tool/cane_pole/cast"
+    },
+    {
+      "predicate": {
+        "tconstruct:broken": 1
+      },
+      "model": "exile_tinkers:item/tool/cane_pole/broken"
+    }
+  ]
+}

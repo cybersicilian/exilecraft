@@ -1,0 +1,10 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./tackle_baits_raw.png in the current directory and stop. Do not write code to draw it.
+Draw a sprite sheet of Minecraft-style pixel-art ITEM ICONS, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no numbers, no drop shadows. 3 columns by 2 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Draw each object BIG, filling about 85% of its cell, one whole object by itself (no hand, no scenery), face on; a long thin thing lies on the diagonal from lower left to upper right. A bold silhouette that differs from its neighbours, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Details are few and large, at least two sprite pixels wide, so the icon still reads when reduced to 16x16. A quiet body and one or two bright accents.
+COLOUR RULE: no magenta, pink or purple in any icon.
+Icons, left to right then top to bottom, exactly one per cell:
+1 dough ball: three round pale cream balls of bread dough in a small heap, soft and matte.
+2 cut bait: a thick chunk cut from a raw fish, silver-grey skin on one side, pale peach flesh showing, one small bone end.
+3 glow bait: a fat grub-shaped lump of bait glowing bright yellow-green, with a paler glowing core.
+4 cloud fly: a tied fishing fly, a big white feather wing over a gold hook, the hook's curve and point plain to see.
+5 prize bait: a plump golden bait ball wrapped twice with red thread, a bright shine on its top left.
+6 fish scraps: a pile of fish heads and tails, silver-grey with one orange fin.

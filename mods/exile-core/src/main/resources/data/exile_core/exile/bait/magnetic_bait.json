@@ -1,0 +1,8 @@
+{
+  "_comment": "Tide's magnetic bait: crates come up half again as often, on top of Tide's own crate chance.",
+  "item": "tide:magnetic_bait",
+  "speed_bonus": 0,
+  "luck_bonus": 0,
+  "lavaproof": true,
+  "crates": 1.5
+}

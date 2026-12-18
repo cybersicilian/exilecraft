@@ -56,7 +56,12 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
      * The Tinkers rod's tip sits further in and a touch lower than vanilla's: its pole arcs over to the left.
      */
     public static final Map<ResourceLocation, Vec2> FOREIGN_OFFSETS = Map.of(
-            ResourceLocation.fromNamespaceAndPath("tconstruct", "fishing_rod"), new Vec2(-0.135f, -0.01f)
+            ResourceLocation.fromNamespaceAndPath("tconstruct", "fishing_rod"), new Vec2(-0.135f, -0.01f),
+            // Change 22: the pack's rod kinds are drawn on the Tinkers rod's own model, so their tips sit where its does.
+            ResourceLocation.fromNamespaceAndPath("exile_tinkers", "cane_pole"), new Vec2(-0.135f, -0.01f),
+            ResourceLocation.fromNamespaceAndPath("exile_tinkers", "jig_rod"), new Vec2(-0.135f, -0.01f),
+            ResourceLocation.fromNamespaceAndPath("exile_tinkers", "surf_rod"), new Vec2(-0.135f, -0.01f),
+            ResourceLocation.fromNamespaceAndPath("exile_tinkers", "tandem_rod"), new Vec2(-0.135f, -0.01f)
     );
 
     /** Whether {@code stack} is a rod whose line this renderer draws: vanilla's or Tide's, or another mod's (change 5). */

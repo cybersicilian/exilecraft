@@ -1,0 +1,9 @@
+{
+  "_comment": "Made bait: lucky bait wrapped for the great fish. Legendary fish come to it three times as often.",
+  "item": "exile_core:prize_bait",
+  "speed_bonus": 0,
+  "luck_bonus": 2,
+  "draws": {
+    "#exile_core:fishing/legendary": 3.0
+  }
+}

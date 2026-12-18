@@ -59,7 +59,7 @@ public final class UnattendedCatch {
         if (result.isEmpty()) return List.of();
         if (trap) return result.items();
         BaitContents.Mutable bait = new BaitContents.Mutable(TideItemData.BAIT_CONTENTS.getOrDefault(rod, new BaitContents()));
-        bait.shrinkAll();
+        bait.shrinkEaten(angler, level.getRandom());   // change 22: a bait the fish left stays on
         TideItemData.BAIT_CONTENTS.set(rod, bait.toImmutable());
         return result.items();
     }

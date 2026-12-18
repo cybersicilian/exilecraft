@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.fishing;
 
 import com.cybersicilian.exile_core.ExileCore;
+import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -28,11 +29,20 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li>Rod holder ({@code exile_core:rod_holder}, Night Lines, Fishing 70, #1152): a baited rod set in it fishes
  *       overnight ({@link NightLines}). Anyone sets one, an Act 0 fixture (the Tackle Room's, #3314); only a setter
  *       with the node gets the catch.</li>
+ *   <li>Made bait (docs/progression/families/fishing.md § Bait): the dough ball, cut bait, glow bait, cloud fly and
+ *       prize bait. Each is plain data ({@code data/exile_core/exile/bait/}, {@link CritterBait}): what it draws,
+ *       whether a fish leaves it on the hook. The cloud fly is tied, so it wears like the lure ({@value #FLY_WEAR}
+ *       fish) instead of being eaten.</li>
  * </ul>
  */
 public final class Tackle {
     /** Fish a lure brings in before it is worn out (Ian, 30 Nov: "about 64 casts"). */
     public static final int LURE_WEAR = 64;
+
+    /** Fish a cloud fly brings in before it is worn out: half a lure, since it also draws the sky's fish. */
+    public static final int FLY_WEAR = 32;
+    /** The made baits, in the order the creative tab and the docs list them. */
+    public static final List<String> BAITS = List.of("dough_ball", "cut_bait", "glow_bait", "prize_bait");
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
@@ -40,6 +50,8 @@ public final class Tackle {
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
 
     public static final DeferredItem<Item> LURE = ITEMS.registerSimpleItem("lure", new Item.Properties().durability(LURE_WEAR));
+    public static final List<DeferredItem<Item>> MADE_BAIT = BAITS.stream().map(ITEMS::registerSimpleItem).toList();
+    public static final DeferredItem<Item> CLOUD_FLY = ITEMS.registerSimpleItem("cloud_fly", new Item.Properties().durability(FLY_WEAR));
     public static final DeferredBlock<RodHolderBlock> ROD_HOLDER = BLOCKS.registerBlock("rod_holder", RodHolderBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5f).sound(SoundType.WOOD).noOcclusion()
                     .noCollission().pushReaction(PushReaction.DESTROY));
@@ -56,6 +68,8 @@ public final class Tackle {
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 e.accept(LURE);
+                MADE_BAIT.forEach(e::accept);
+                e.accept(CLOUD_FLY);
                 e.accept(ROD_HOLDER_ITEM);
             }
         });

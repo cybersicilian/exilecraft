@@ -117,6 +117,54 @@ The Fishing table on Tide (#353):
   regional copies of Tide's); a species added later gets its item art by #250's rule (an `exile_frontier:` texture
   from `tools/textures/palette.json`, never a vanilla placeholder).
 
+## Rods
+
+Ian, 2026-12-18: "different kinds of fishing rods (tinkers?) and bait like in Terraria". Every rod is a Tinkers tool
+built at the tool station from Tinkers' own parts, and every one casts Tide's hook (`#tide:casts_tide_hook`), so all of
+them take Tide's hooks, lines, bobbers and bait. Each kind has one born trait, its verb; none is a better copy of
+another (`mods/exile-tinkers/.../fishing/RodKinds.java`, data from `mods/exile-tinkers/tools/gen_rods.py`).
+
+| Rod | Parts | Born trait | What it does |
+|---|---|---|---|
+| Fishing Rod (`tconstruct:fishing_rod`) | limb, bowstring, arrow head | none | The plain rod |
+| Cane Pole | tool handle, bowstring, arrow head | Thrifty | A fish leaves the bait on the hook half the time; casts 0.6 as far |
+| Jig Rod | bow grip, bowstring, arrow head | Jigging | The bite comes 2 lure levels sooner (plain bait is 2) |
+| Surf Rod | 2 limbs, bowstring, arrow head | Long Cast | Casts 1.6 times as far; twice the durability |
+| Tandem Rod | limb, bowstring, 2 arrow heads | Tandem | A fish brings a second roll of the same water; it uses bait again and wears the rod once more. No bait left, no second fish; crates bring none |
+
+**The ladder.** All five are born Angling: the first part's material sets Fishing power, 4 for each tier past the
+first, while the rod is in a hand (`AnglingModifier`). Wood, bamboo and bone add none; a tier 4 limb adds 12. It is
+Core's `exile_core:skill_stat.fishing.power`, so it adds to the skill's own power and Core turns the sum into hook
+luck, one level per 10. This is Terraria's better rod: the kind is the verb, the material is the grade.
+
+The traits act through the Tide fork's gates (FORK.md change 22: `cast_power`, `bait_kept`; and `lure_bonus`,
+`catch_roller` from before), sent by InterModComms. Without Tide the rods fish as Tinkers' rod does.
+
+Limits: the cane pole's thrift reads the rod in the angler's hand, so a pole set in a rod holder does not keep its
+bait. The four kinds reuse Tinkers' rod art with one layer of their own each; own art is owed.
+
+## Bait
+
+Bait says what bites, not only how soon. A bait file (`data/exile_core/exile/bait/<id>.json`) may carry, beside
+`speed`, `luck` and `lavaproof`: `draws` (a fish tag or item and the factor on its weight in the catch table), `crates`
+(the factor on crate weight) and `keep` (the chance a fish leaves it on the hook). Core sends them to Tide as
+`bait_weight`, `bait_crate_weight` and `bait_kept`. The Ledger's Fishing page lists each bait's lines.
+
+| Bait | Made from | Effect |
+|---|---|---|
+| Dough Ball | 2 wheat (makes 4) | Bite speed +1; stays on the hook half the time |
+| Cut Bait | any fish (makes 3) | Bite speed +1; sea fish x2 |
+| Glow Bait | 2 dough balls, glow berries (makes 2) | Bite speed +1; cave fish x2, night and storm fish x2 |
+| Cloud Fly | gold nugget, 2 feathers, string | Bite speed +1; sky fish x2; wears, 32 fish, never eaten |
+| Prize Bait | 2 lucky bait, gold nugget, string (makes 2) | Luck +2; legendary fish x3 |
+| Magnetic Bait (Tide) | as before | Crates x1.5 |
+| Incandescent Bait (Tide) | as before | Lava fish x2 |
+| Abyss Bait (Tide) | as before | Void fish x2 |
+| Earthworm (critter) | netted | Now also stays on the hook a quarter of the time |
+| Firefly, Glowworm, Lava Moth (critters) | netted | Now also draw night and storm x2, cave x2, lava x1.5 |
+
+A draw never opens a water: the Fishing skill's gates still decide which waters give fish. Draws on one rod multiply.
+
 ## Open
 
 - The Tinkers rod casts Tide's hook (`#tide:casts_tide_hook`, FORK.md change 5; Exile Tinkers' `TideRodGameTest`).
