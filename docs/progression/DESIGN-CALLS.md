@@ -17699,3 +17699,10 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **Knolls, hollows, tarns, crags** on every isle's top (`SkyRelief`), boldest on garden isles (knolls to 10).
 - **Level where something stands:** under buildings, at bridge ends, ledges, the dock gate, spires and the rim. Buildings still need no groundwork.
 - **The hall's isle is gentle** (knolls to 4, no hollow): growth builds there on its level, so a new building cuts into a knoll. Groundwork for growth on isles is #3592.
+
+## The deep sea and the Fathom (2026-12-18; Ian: "I'd like the ocean to have a bit more of a presence, and perhaps we can consider an oceanic dimension so we can have an arbitrarily deep ocean"; the particulars are the agent's defaults, docs/oceans.md Wave 3, docs/fathom.md, #3602, #3603)
+
+- **"More presence" is depth and life, not area.** The ball stays 35% sea (his call of 2026-12-01); asked of him as call 5 in docs/fathom.md.
+- **The overworld's deeps are sunk now**, by the Welkin's uplift turned over: shelf to 23 deep untouched, floor past it dropped by up to 62, easing onto y -40 (the lava line is -54). Numbers in `sea/deeps.json`, chosen without a survey of a real world (#3603).
+- **Sea water darkens with depth**: colour fails from 16 down, near black with 26 blocks of sight by 72; night vision and conduit power halve it. Client only.
+- **The dimension is proposed, not built**: the Welkin's mirror at the same x, y, z, 1,024 deep by default, crossed by sinking through dark water, its life drawn from Alex's Caves' Abyssal Chasm, sealed hulls as the soft gate. "The Fathom" is a placeholder name. All five are his calls.

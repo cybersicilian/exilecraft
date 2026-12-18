@@ -103,3 +103,40 @@ From the five calls on the dashboard (rows csea-1 to csea-5, #3504), all answere
 - **Submarines** (csea-5): no work; decided after the Create: Deep Seas boot (#3450).
 
 Resources come from `mods/exile-wilderness/tools/gen_sea_farming.py`; its textures are stand-ins (#3506).
+
+## Wave 3: the deep (2026-12-18; compiled, unit tests pass, not seen in a world; #3603)
+
+Ian, 2026-12-18: "I'd like the ocean to have a bit more of a presence, and perhaps we can consider an oceanic
+dimension so we can have an arbitrarily deep ocean". Read as depth and life, not area: the ball stays 35% sea
+(`sea_share`, his call of 2026-12-01). The dimension is a proposal of its own, [fathom.md](fathom.md) (#3602); this
+wave is what the overworld gets now, and both pieces are what that dimension would stand on.
+
+What the survey found: the sea was wide and well furnished on top (waves 1 and 2) but shallow. The deepest floor lay
+some 30 to 50 blocks down, the Deep's rules began at 24, and the water at the bottom was the same bright blue as at
+the top. Nothing about going down felt like going down.
+
+- **A shelf, a break and real deeps** (`world/sea/Sounding`, `Deepened`, `SeaDeeps`; data in
+  `data/exile_wilderness/sea/deeps.json`). The Welkin's uplift turned over, wired in the same pass (`SkyWiring`), so
+  the overworld is still wired once. Ground shallower than 23 blocks under the waves (y 40) is the **shelf** and keeps
+  its shape, so coasts, reefs, kelp and every wave 1 place are where they were. Past it the floor drops:
+
+      sunk = h - drop × clamp((from - h) / span, 0, 1) ^ power
+
+  with from 40, span 26, drop 62, power 1.5. A floor that lay 33 deep is 48 deep; one that lay 43 deep is 85 deep; the
+  old deepest sea is about 100 deep. The floor eases onto y -40 over its last 14 blocks instead of stopping on it, so
+  the deepest basins still roll. y -40 is the overworld's limit: under y -54 the generator pours lava, not water.
+  Nothing is ever raised, and only the offset moves, so the floor keeps its own roughness.
+- **The water darkens** (`world/sea/DepthRules`, `client/sea/DeepWater`). From 16 blocks down the water's fog loses
+  its colour, and by 72 it is near black and you see 26 blocks: the twilight and the midnight water. Night vision and
+  conduit power halve it. Wet lights matter now. Client only; overworld water only (a flooded cave far under sea level
+  darkens too, which suits it).
+- **The Deep has room.** Pressure sickness and the breath squeeze (`AreaExposure`, from 24 down, a band every 10) had
+  two or three bands of sea to work in; they have seven now, with no change to the rule.
+- **Tuning.** `/exile_wilderness sea soundings [radius]` reads the wired terrain round you (no chunks loaded): the
+  share of sea, how much of it lies past the shelf, mean depth before and after, the deepest floor and where, and the
+  split by depth. The defaults assume natural deep floors between y 10 and 40; a survey in a real world should
+  confirm that (#3603).
+
+Not changed: the sea's share of the ball, the Trench and Vent Field's placing (they follow climate, not the sunk
+floor), and worlds already generated (only new chunks get the deeper floor; an old sea beside a new one meets at a
+step, as after any terrain change).

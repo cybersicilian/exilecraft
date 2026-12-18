@@ -1,0 +1,12 @@
+{
+  "_comment": "The deep sea (docs/oceans.md, Wave 3). The terrain's 2D offset is the Welkin's (sky/welkin.json: ground near y = 128 x (1 + offset)). sounding: ground at or over 'from' is left alone (sea level is 63, so the shelf runs 23 deep); under it the floor drops by drop x clamp((from - h) / span, 0, 1) ^ power blocks, easing onto 'floor' over the last 'ease' blocks. Keep 'floor' over -54: the generator pours lava under that. Tune with /exile_wilderness sea soundings.",
+  "enabled": true,
+  "sounding": {
+    "from": 40,
+    "span": 26,
+    "drop": 62,
+    "power": 1.5,
+    "floor": -40,
+    "ease": 14
+  }
+}

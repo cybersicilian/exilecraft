@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.sky;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.mixin.RandomStateAccessor;
 import com.cybersicilian.exile_wilderness.world.noise.NoiseRewiring;
+import com.cybersicilian.exile_wilderness.world.sea.SeaDeeps;
 import com.cybersicilian.exile_wilderness.world.wayworks.WayworksGenerator;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -23,7 +24,8 @@ import net.minecraft.world.level.levelgen.RandomState;
 /**
  * Puts the Welkin's mountains into the overworld's terrain and gives the Welkin the same terrain (docs/welkin.md).
  * When the overworld loads, its noise is wired once with the terrain's offset wrapped in {@link Uplift} and the
- * terrain's top fade read as 1; the Boundary Seas' wiring runs in the same pass (SeaWiring asks
+ * terrain's top fade read as 1, and under it the deep sea's floor sunk ({@link SeaDeeps}); the Boundary Seas' wiring
+ * runs in the same pass (SeaWiring asks
  * {@link #overworldWraps}). When the Welkin loads, its RandomState adopts the overworld's router and climate sampler,
  * so the two dimensions agree block for block where they meet, and the Welkin carries the mountains on above 320.
  */
@@ -52,28 +54,29 @@ public final class SkyWiring {
         SkyConfig cfg = SkyConfig.load(level.getServer().getResourceManager());
         config = cfg;
         wired = true;
+        // The deep sea sinks the same offset the Welkin lifts (docs/oceans.md, Wave 3), in this one pass.
+        SeaDeeps deeps = SeaDeeps.load(level.getServer().getResourceManager());
         Map<ResourceKey<DensityFunction>, UnaryOperator<DensityFunction>> wraps = new LinkedHashMap<>();
         var generator = level.getChunkSource().getGenerator();
-        if (!cfg.on() && !(generator instanceof WayworksGenerator)) {
+        if (!cfg.on() && !deeps.on() && !(generator instanceof WayworksGenerator)) {
             return wraps;
         }
         Registry<DensityFunction> functions = level.registryAccess().registryOrThrow(Registries.DENSITY_FUNCTION);
-        var targets = generator instanceof WayworksGenerator && cfg.offset().isEmpty()
-                ? SkyConfig.DEFAULT.offset() : cfg.offset();
+        var targets = cfg.offset().isEmpty() ? SkyConfig.DEFAULT.offset() : cfg.offset();
         ResourceKey<DensityFunction> offset = NoiseRewiring.firstPresent(functions, targets);
         if (offset != null) {
             UnaryOperator<DensityFunction> relief = generator instanceof WayworksGenerator wayworks
                     ? wayworks.relief(level) : UnaryOperator.identity();
             wraps.put(offset, inner -> {
-                DensityFunction ground = relief.apply(inner);
+                DensityFunction ground = deeps.deepen(relief.apply(inner));
                 if (!cfg.on()) return ground;
                 natural = ground;
                 Uplift up = new Uplift(ground, cfg.uplift());
                 lifted = up;
                 return up;
             });
-        } else if (generator instanceof WayworksGenerator) {
-            ExileWilderness.LOGGER.error("No terrain offset found in {}. Wayworks relief and Welkin uplift are unavailable.", targets);
+        } else if (generator instanceof WayworksGenerator || !cfg.on()) {
+            ExileWilderness.LOGGER.error("No terrain offset found in {}. Wayworks relief, the deep sea and Welkin uplift are unavailable.", targets);
         } else {
             ExileWilderness.LOGGER.error("The Welkin: none of {} is a density function here, so no mountain reaches the "
                     + "clouds (the Welkin is an empty sea of cloud).", cfg.offset());
@@ -125,6 +128,7 @@ public final class SkyWiring {
         lifted = null;
         natural = null;
         config = SkyConfig.OFF;
+        SeaDeeps.onServerStopped();
     }
 
     /** The lifted ground's height at (x, z), or NaN before the wiring. Excludes the crags (up to {@link #CRAGS}). */

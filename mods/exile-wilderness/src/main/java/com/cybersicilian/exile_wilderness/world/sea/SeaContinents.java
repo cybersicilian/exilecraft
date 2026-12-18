@@ -51,6 +51,8 @@ public record SeaContinents(DensityFunction argument, BoundarySea sea, double li
 
     public static void register(IEventBus modBus) {
         TYPES.register(modBus);
+        Deepened.register(modBus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(SeaCommands::register);
     }
 
     /** The same, its continentalness lifted by {@code by} (not added to any lift it had, so lifting twice is once). */
