@@ -13,6 +13,11 @@
       },
       "probability": 0.02
     },
+    "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+    "additions_sound": {
+      "sound": "minecraft:block.lava.ambient",
+      "tick_chance": 0.002
+    },
     "mood_sound": {
       "sound": "minecraft:ambient.basalt_deltas.mood",
       "tick_delay": 6000,

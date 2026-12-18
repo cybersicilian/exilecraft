@@ -104,7 +104,9 @@ AIR: dict[str, dict] = {
     "guano_caves": plain("mycelium", 0.01),             # dust in the roost's air
     "larvikite_caves": plain("end_rod", 0.0006),        # the feldspar's blue flash, caught now and then
     "marble_caves": plain("white_ash", 0.002),          # marble dust
-    "core": plain("ash", 0.02),
+    # A low rumble and, now and then, lava turning over somewhere: quiet enough that the Core still reads as buried.
+    "core": {**plain("ash", 0.02),
+             **sound("minecraft:ambient.basalt_deltas.loop", "minecraft:block.lava.ambient", 0.002)},
     # The Welkin's islands, above the clouds.
     "sky_isle": dust(0xFFFFFF, 1.4, 0.002),             # cloud wisps
     "gale_isle": dust(0xFFFFFF, 1.4, 0.004),

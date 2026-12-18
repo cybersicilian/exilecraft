@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li><b>Skyjelly</b>: a translucent gas-bag that drifts round the Welkin's islands and Sky Fens by day, bobbing; an
  *   updraft off an island's rim ({@link SkyBlocks#UPDRAFT}) carries it up.</li>
- *   <li><b>Sky moth</b>: a pale moth round minor islands at night, drawn to light: it climbs the block light towards
+ *   <li><b>Sky moth</b>: a pale moth round minor islands and the Welkin's islands at night, drawn to light: it climbs the block light towards
  *   the brightest lamp near it and circles there, so lanterns on a sky platform by an island bring them over.</li>
  * </ul>
  * Both stay round land: a wander target with no ground within {@link #LAND_REACH} blocks above or below is refused, so
@@ -94,7 +94,8 @@ public class SkyCritter extends AmbientCreature {
     /**
      * Out at its hour, in the sky ({@link SkyGround#skyward}: the Welkin, or the overworld from the minor islands'
      * height), in open air with ground near. Which biomes or islands it spawns in is the data's: a biome modifier on
-     * {@code #exile_wilderness:sky_isles} for the skyjelly, the minor island's {@code spawn_overrides} for the moth.
+     * {@code #exile_wilderness:sky_isles} for the skyjelly and the moth, and the minor island's {@code spawn_overrides}
+     * for the moth there.
      */
     public static boolean checkSpawnRules(Kind kind, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
         if (reason == MobSpawnType.SPAWNER || reason == MobSpawnType.SPAWN_EGG || reason == MobSpawnType.COMMAND) return true;

@@ -113,7 +113,7 @@ grows cloudcotton; sandy and badlands palettes grow none.
 | **Skrythe** | Monster Expansion | A **wyvern roost** on Gale Isles | raid | Built: the roost and its wyvern. Its overworld lair is gone: `skrythe_biomes` now names the Gale and Sky Isles, which its jigsaw lair never finds, and its hunt quests point there |
 | **Gale-riders** | Exile Frontier (new) | Thunderstorms over minor islands; Welkin thunderheads; Storm Night | dive (you take cover) | Written, not compiled (#2702): `exile_frontier:gale_rider`, Frontier `galerider/` (`GaleDive`, `GaleRiderSpawns`); placeholder art |
 | **Skyjelly** | Exile Wilderness (new) | Drifts round every Welkin island biome (Sky Fens too) by day, bobbing; an updraft carries it up | catch (for the terrarium) | Built, uncompiled (`sky_isle_skyjelly`; #2703). Placeholder look (#2785) |
-| **Sky moth** | Exile Wilderness (new) | Round minor islands at night, drawn to light: lanterns on a sky platform by an island bring them | catch (for the terrarium) | Built, uncompiled (minor islands' `spawn_overrides`, ambient; #2703). Placeholder look (#2785) |
+| **Sky moth** | Exile Wilderness (new) | Round minor islands and, from 2026-12-17, every Welkin island biome at night (`sky_isle_sky_moth`), drawn to light: lanterns on a sky platform by an island bring them | catch (for the terrarium) | Built, uncompiled (minor islands' `spawn_overrides`, ambient; #2703). Placeholder look (#2785) |
 
 Minor islands float in the overworld's biomes, so their creatures come from the structure's `spawn_overrides`
 (hummingbirds and crows), which replace the ground's creatures inside the island's box: no cows on a sky island.
@@ -126,7 +126,9 @@ the critter jar one).
 - **Skyjelly** (*Nephelomedusa diurna*, Act 4): spawns by local day in `#exile_wilderness:sky_isles` (2 to 4, ambient,
   weight 8), in open air with ground within 12 blocks above or below, in the sky (`SkyGround.skyward`). It drifts slowly
   round its island, its bell bobbing, and an updraft block under it lifts it.
-- **Sky moth** (*Aerobiston lucipeta*, Act 1): spawns by local night inside a minor island's box (its
+- **Sky moth** (*Aerobiston lucipeta*, Act 1): spawns by local night in `#exile_wilderness:sky_isles` (ambient, 2 to 4,
+  weight 10; Ian, 2026-12-17: the Welkin isles get their own fauna, so the islands have a night shift to the skyjelly's
+  day) and inside a minor island's box (its
   `spawn_overrides`, ambient: 2 to 4, weight 10; this replaces the ground's bats there), by the same open-air,
   near-land and sky tests. Every half second it tries eight spots within 6 blocks and flies to the one with the most
   block light; at block light 12 it has found its lamp and circles. A platform's lanterns draw the moths of an island

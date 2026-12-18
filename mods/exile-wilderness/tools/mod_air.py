@@ -42,7 +42,8 @@ SPRAY = dust(0xE6F0F2, 0.5, 0.0015)      # sea spray
 PINNED = {"bloomingnature": "letsdo-bloomingnature-neoforge-1.1.13", "autumnity": "autumnity-1.21.1-6.0.1",
           "spawn": "spawn-4.0.8-1.21.1", "aether": "aether-1.21.1-1.5.10-neoforge",
           "ars_nouveau": "ars_nouveau (the pack's 1.21.1 build)", "goety": "goety (the pack's 1.21.1 build)",
-          "fishofthieves": "fish_of_thieves-mc1.21.1-v21.1.3.1-neoforge"}
+          "fishofthieves": "fish_of_thieves-mc1.21.1-v21.1.3.1-neoforge",
+          "minecraft (the End), nullscape": "Nullscape_1.21.x_v1.2.14"}
 
 AIR: dict[str, dict] = {
     # ---- BloomingNature -----------------------------------------------------------------------------------------
@@ -75,6 +76,13 @@ AIR: dict[str, dict] = {
     A + "skyroot_grove": dust(0xFFFFFF, 1.2, 0.002),      # cloud wisps through the thin trees
     A + "skyroot_woodland": dust(0xF0D890, 0.4, 0.002),   # golden-oak motes
     A + "skyroot_forest": dust(0xDDE3E6, 1.2, 0.003),     # cloud caught under the canopy
+    # ---- The End (Ian, 2026-12-17: "the End should get drifting dust"): Nullscape's files for the vanilla ids ---
+    "minecraft:the_end": dust(0xC8BEDC, 0.5, 0.001),          # pale end-stone dust round the dragon's island
+    "minecraft:end_highlands": dust(0xB79AD0, 0.5, 0.0015),   # chorus-violet motes
+    "minecraft:end_midlands": dust(0xC8BEDC, 0.5, 0.0015),
+    "minecraft:end_barrens": dust(0xD6D2B4, 0.5, 0.0015),     # bare end stone, yellower
+    "minecraft:small_end_islands": dust(0xC8BEDC, 0.4, 0.001),
+    "nullscape:void_barrens": dust(0x8E86A8, 0.5, 0.001),     # dimmer, out by the void
     # ---- Singles ------------------------------------------------------------------------------------------------
     "ars_nouveau:archwood_forest": dust(0xB48CE0, 0.4, 0.0015),  # source-coloured motes under the archwoods
     "goety:windswept_peaks": dust(0x9A9A9A, 0.5, 0.0015),        # stone dust

@@ -19,6 +19,10 @@
         "scale": 0.6
       },
       "probability": 0.003
+    },
+    "additions_sound": {
+      "sound": "minecraft:ambient.basalt_deltas.additions",
+      "tick_chance": 0.003
     }
   },
   "carvers": {},

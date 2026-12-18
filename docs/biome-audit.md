@@ -303,6 +303,44 @@ Each pair looks alike on paper but differs in something a player would notice or
 
 The Vampire Forest was left out (another thread has it).
 
+## Ambience extras (2026-12-17)
+
+Ian: "The Welkin Isles should get its on flora and fauna, I do like subtle soundbeds, and the End should get drifting
+dust. The moon gets nothing". Data only, apart from two comment lines; not seen or heard in a client.
+
+**Welkin isles.** Sky moths now fly over every island biome at night (`biome_modifier/sky_isle_sky_moth.json`,
+`#exile_wilderness:sky_isles`, ambient, 2 to 4), so the islands have a night shift to the skyjelly's day. Nothing
+else the pack ships is the sky's own and not already there: cloudcotton, sunmelon, stormbloom, starmoss, starheath
+and the windspar are all placed, and the rest of the isles' cover is overworld flowers, cane and lilies. Flora and
+fauna that are truly each isle's own need new blocks, models and textures, so they are listed for Ian, not built:
+
+| Isle | Plant idea | Creature idea |
+|---|---|---|
+| Sky Isle | Kitegrass: tall seed-heads that lean with the island's heading, so the meadow shows which way it sails | Driftlark: a small bird that never lands off the island, nesting under the rim |
+| Bloom Isle | Parasol bloom: its seed-parasols lift off and ride the updrafts; the isle's own flower in place of overworld ones | Petal skimmer: a critter that reads as a loose petal until it moves (catch) |
+| Sky Fen | Mistreed: a pale reed that beads cloud water; replaces sugar cane up here | Mere skater: a water-strider on the fen pools (catch) |
+| Gale Isle | (has starheath and the windspar) | Gale swift: colonies on the calcite bands, out in numbers before a storm |
+| The peaks | (has starheath and the windspar) | none asked |
+
+No placed feature was added, so no world update is needed and the vampire forest's epoch is untouched.
+
+**Sound beds, kept sparse so the stillness still reads.** Vanilla biome sound, so they play without AmbientSounds.
+
+| Biome | Bed | How often |
+|---|---|---|
+| `exile_frontier:long_noon` | no loop; one amethyst resonance | about once in 80 s |
+| `exile_frontier:strikefields` | a low hum (the beacon's); an amethyst chime | chime about once a minute |
+| `exile_frontier:stillwork` | its basalt loop, as before; metal ticks and creaks (basalt additions) | about once in 17 s |
+| `exile_frontier:glassmelt` | unchanged (it already had a loop and additions) | |
+| `exile_scp:the_quiet` | no loop; a far sigh (soul sand valley additions) | about once in 100 s |
+| `exile_wilderness:core` | a low rumble (basalt loop); lava turning over | about once in 25 s |
+
+**The End.** Faint dust in the six biomes that had none: `the_end`, `end_highlands`, `end_midlands`, `end_barrens`,
+`small_end_islands` and `nullscape:void_barrens`, at 0.001 to 0.0015 (`mod_air.py`; the copies are Nullscape's files
+for those ids plus the one key, in `datapacks/exile-world`). Crystal Peaks and the Shadowlands keep their own.
+
+**The Moon.** Nothing, by Ian's word: it stays empty.
+
 ## Everywhere modifiers gated to fitting biomes (#3406, 2026-12-12)
 
 None of the broad `#minecraft:is_overworld` modifiers below targets the whole overworld any longer, and none reaches `exile_frontier:dissonance`:

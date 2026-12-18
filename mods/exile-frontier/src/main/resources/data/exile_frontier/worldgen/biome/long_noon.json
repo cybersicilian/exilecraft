@@ -12,6 +12,10 @@
         "type": "minecraft:end_rod"
       },
       "probability": 0.0015
+    },
+    "additions_sound": {
+      "sound": "minecraft:block.amethyst_block.resonate",
+      "tick_chance": 0.0006
     }
   },
   "carvers": {},
