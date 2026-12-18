@@ -20,7 +20,7 @@ designed?"). The lieutenants' moves are on stand-in effects and not yet played.
 Ian asked to see it without a boot. These are renders of the blocks the code lays, made outside the game: the real
 `FortressOfSolitude`, `IslandShape` and `Taint` classes were compiled against small stand-ins for the game's classes and
 run for one island seed, over the same compiled site the mod ships, and the blocks were drawn with their own textures
-from the Vampirism and vanilla jars.
+from the Vampirism, Chipped and vanilla jars.
 
 ![before and after](img/fortress-of-solitude-before-after.png)
 
@@ -31,7 +31,13 @@ from the Vampirism and vanilla jars.
 | ![exterior](img/fortress-of-solitude-exterior.png) | The whole island from the south-east: outer curtain at the rim, inner ward, keep, the Pale Court on its piers |
 | ![approach](img/fortress-of-solitude-approach.png) | Inside the outer gate, toward the inner gatehouse |
 | ![halls](img/fortress-of-solitude-halls.png) | Cut at three blocks over the floor: the whole footprint, both wards, the three ranges, the graveyards, the court's piers |
-| ![sanctum](img/fortress-of-solitude-sanctum.png) | The keep cut at the sanctum: the dais, the throne and the two treasury chests |
+| ![great hall](img/fortress-of-solitude-great-hall.png) | The keep's great hall, cut open: the long table and its benches, the chequered floor |
+| ![chapel](img/fortress-of-solitude-chapel.png) | The Confessor's range: quarters (coffin, desk, shelves) and the chapel (pews, altar, chequered floor) |
+| ![cellar](img/fortress-of-solitude-cellar.png) | The Cupbearer's range: the store and the cellar, varnished casks two high, the bar, the table |
+| ![gaol](img/fortress-of-solitude-gaol.png) | The Castellan's range: quarters, the walk of barred cells, the guardroom |
+| ![library](img/fortress-of-solitude-library.png) | The keep's library |
+| ![crypt](img/fortress-of-solitude-crypt.png) | The keep's crypt: coffins, urns, tombs |
+| ![sanctum](img/fortress-of-solitude-sanctum.png) | The keep cut at the sanctum: the dais, the throne between two candelabra, the two treasury chests |
 | ![pale court](img/fortress-of-solitude-pale-court.png) | The Pale Court from the north-east: nine grave lids, eight headstones, the parapet, four gallows, the bridge to the belfry |
 | ![rock](img/fortress-of-solitude-rock.png) | From below: the walls stand on the fortress's own rock, the island's keel under it |
 | ![blight](img/fortress-of-solitude-blight.png) | Six plain meadow islands set 138 to 545 blocks out, after the malignance: wholly taken, 99%, half, 8%, clean, clean |
@@ -39,8 +45,11 @@ from the Vampirism and vanilla jars.
 What is not as in game: the light is one plain sun with hard shadows, the background is a flat gradient chosen so
 dark stone reads (Malign Isle's own sky and fog are near black), and there are no particles, mobs, falling ash or
 biome tint. Stairs, slabs, panes, bars and doors have their shapes; walls, fences, chains, skulls, lanterns, plants,
-fire, beds and chests are simple boxes; Vampirism's three tombstones are a placeholder slab. The throne, the chests
-and the gibbets are plain boxes in a stand-in texture. The pack's rewrites of vanilla work blocks and loot holds are
+fire and chests are simple boxes; Vampirism's three tombstones are a placeholder slab. The throne, the chests
+and the gibbets are plain boxes in a stand-in texture. Chipped's blocks wear their own textures. The furniture
+(Handcrafted's, Supplementaries', Vampirism's coffins, candelabra and chandeliers) is drawn as boxes of roughly its
+shape in a plain texture, not its models: a table is a top on a leg, a coffin a low black box, a sconce a small
+light on the wall. The pack's rewrites of vanilla work blocks and loot holds are
 not applied. The island columns, the Pale Court and the blight's take are short transcriptions of
 `SkyIslandPiece.column`, `PaleCourt.raise` and `MalignancePiece.take`, and the neighbouring islands are meadow islands
 placed by hand at those distances, not a generated world. The seed is one of many; the fortress faces any of four
@@ -91,6 +100,52 @@ purple stone brick for string courses, purple stone tile for every roof, bone fo
 deepslate at the foot. Wear is cracked, bloody and cobbled dark stone. No plain glass: the chapel's lights are red
 stained panes and every other opening is barred. Nothing grows: moss and vines are stripped.
 
+**Chipped, and the furniture** (Ian, 2026-12-17: "also used chipepd blocks, furniture blocks, etc."). Vampirism's stone
+has no Chipped family, so Chipped's cuts go on the vanilla stone the court already wears (`fortress_rooms.cut`):
+
+| Where | Chipped's cut |
+|---|---|
+| Piers, towers, buttresses (tuff brick) | massive tuff bricks for the two foot courses; cracked and small tuff bricks scattered above |
+| The Pale Court's eight piers | tuff pillar shafts between ornate tuff pillar bands |
+| Merlon caps, finials, the ossuary (bone) | cracked and fractured bone |
+| The ways (gravel) | rough and dusty gravel |
+| Great hall, chapel and sanctum floors | chequered deepslate tiles |
+| Upper floors (dark oak) | double herringbone dark oak planks |
+| Patched masonry in the curtains | weathered deepslate, inlaid deepslate |
+| Windows | large-diamond leaded red panes in the chapel; thorned bars elsewhere; sturdy bars on the cells |
+| Shelves, webs, lamps, casks | dusty, webbed and ancient bookshelves; dense and hanging cobwebs; iron-bowl soul lanterns; varnished barrels |
+| The sanctum | runic carved deepslate plinths under the throne's candelabra |
+
+The roofs and walls stay Vampirism's purple tile and dark stone brick: the palette is the place. Obsidian's and
+blackstone's Chipped families would suit it and were left out, so the fortress is not a quarry of either.
+
+Rooms are furnished twice: by Wayworks' room network (tables, chairs, shelves, rugs, altars, tombs, lamps), then by
+`fortress_rooms.appoint`, which adds what makes each room read as what it is, through the room's own walkability check:
+
+| Room | Added |
+|---|---|
+| Great hall | A long table with a dining bench either side and goblets on it, cupboards, soul sconces, a chandelier |
+| Library | A desk and chair with a candle holder, candelabra, sconces |
+| Crypt | Black coffins, urns, candelabra |
+| Sanctum | A candelabrum either side of the throne on a carved plinth, sconces, a chandelier |
+| Confessor's chapel | Pews facing the altar either side of the aisle, candelabra, sconces, a chandelier |
+| Confessor's and Castellan's quarters | A coffin, a desk and chair, a cupboard, wall shelves, a candelabrum |
+| Cupbearer's cellar | Varnished casks two high along the walls, a bar of counters with jars on it, a table and benches, sconces |
+| Cellar store | More casks, wide pots, jars |
+| Guardroom | A table and benches, a cupboard, a cage, sconces |
+| The walk of cells | Sconces |
+
+Every bed is a black coffin. The outer towers are dressed: three keep a purple hat, one has lost its head, and the
+rest burn a soul fire on the deck (none wears a hat where the Pale Court's deck comes).
+
+**Mods and fallbacks.** Handcrafted (benches, dining benches, tables, chairs, desks, cupboards, counters, shelves, wide
+pots), Supplementaries (soul wall sconces, urns, jars, goblets, a cage, candle holders), Vampirism (coffins,
+candelabra, chandeliers) and Chipped (above). The structure already needs Vampirism. For the other three the marks
+file carries `fallbacks`, a vanilla stand-in for each block (a bench is a dark oak stair, a sconce a soul wall torch, a
+Chipped cut the block it is a cut of), and `SiteTemplate` lays the stand-in where the mod is absent. Not used: Macaw's
+furniture, DecoCraft and Design n' Decor (modern or out of period for a court this old), Let's Do furniture, Dusty
+Decorations, Create Deco, Quark. Wayworks' own lists of pieces are in `furnishings.py` (`piece` and `stand_ins`).
+
 | Part | Built by | What it is |
 |---|---|---|
 | Outer curtain | Wayworks' fort compiler, on a twelve-sided outline | Walls seven high with a wall-walk at the island's rim, a tower at each corner, the outer gate to the south with a soul fire either side |
@@ -100,7 +155,7 @@ stained panes and every other opening is barred. Nothing grows: moss and vines a
 | Inner corner towers | fort compiler, then `spire` and `fallen` | Three under purple witch's hats on piers; the north-west one has lost its head |
 | The keep | Wayworks' tower compiler (`Donjon`) | An octagon seven out with buttresses and a battered foot, five storeys by a stair turret: great hall, guard room, library, crypt, then the sanctum; over it a belfry with an open gallery and a steep octagonal spire with four lucarnes |
 | The Confessor's chapel | a written floor plan, the town home compiler | West range against the curtain: a nave, a study and a shrine, furnished |
-| The Cupbearer's cellar | the same | East range: a hall and a store of casks |
+| The Cupbearer's cellar | the same | East range: a cellar hall and a store of casks |
 | The Castellan's gaol | the same, and the dungeon compiler's gaol | North range: a guard hall, a study, and a walk of barred cells |
 | The inner yard | `site_fortress.build` | Gravel ways on cursed earth, a well, a dead stable (the abandonment pass), a cart, graves under Vampirism's tombstones, soul campfires by the way in, four gallows |
 | The sanctum | `Donjon.sanctum` | A dais of purple brick across the north end, the throne against the wall under a wither skull, the treasury either side |
@@ -204,7 +259,9 @@ No GitHub issues were filed for these yet (the repository is public; they wait o
    the gibbet is a simple cage model; a freed prisoner is a plain humanoid in the default skin until the folk
    renderer dresses them; the lieutenants' moves use vanilla particles and sounds.
 4. **A GameTest** that the throne raises the court, he adopts its nine graves and a prisoner shuts a lid.
-5. **Beds.** The compiler furnishes sleeping corners with beds (dyed black here); coffins would suit vampires better.
+5. **The furniture in a world.** The pieces' block states were read from the mods' jars, not seen in game: check
+   each faces the way it should (benches, desks, coffins, sconces) and that a goblet, jar, urn and cage look right
+   empty.
 
 ## Choices Ian may want to change
 
@@ -213,4 +270,4 @@ rather than low over the overworld; one per world; three lieutenants with those 
 generation rather than creeping in play; it does not lift when the Lich dies. From the move (2026-12-17): the
 Sepulchre no longer generates; the Sexton's Register also works at the throne; the lieutenants do not join his fight.
 From the rework (2026-12-17): compiled by Wayworks in the Court tradition; the fortress is the whole island, with
-no islets and no ground way in; the Pale Court dark with a parapet, on piers; the gibbets back, eight of them, and what a freed prisoner does (table above).
+no islets and no ground way in; Chipped cuts and the decoration mods' furniture, with vanilla stand-ins; the Pale Court dark with a parapet, on piers; the gibbets back, eight of them, and what a freed prisoner does (table above).

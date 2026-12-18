@@ -31,8 +31,9 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>Both files are the mod's own resources: {@code data/<namespace>/structure/<path>.nbt} and
  * {@code data/<namespace>/wayworks/<name>.json} ({@code size}, {@code centre}: the template cell that stands on the
- * Placer's origin, and {@code marks}, each a {@code kind}, a place {@code at} from that origin and, for some, a
- * {@code facing}). Read once and kept.
+ * Placer's origin, {@code marks}, each a {@code kind}, a place {@code at} from that origin and, for some, a
+ * {@code facing}, and {@code fallbacks}: for a block of an optional mod, the block laid in its place where that mod is
+ * absent). Read once and kept.
  */
 public final class SiteTemplate {
     /** A mark: where the host puts something of its own. {@code facing} is local, null where the mark has none. */
@@ -42,7 +43,7 @@ public final class SiteTemplate {
     private record Cell(int x, int y, int z, BlockState state) {
     }
 
-    private record Plan(int[] size, int[] centre, List<RawMark> marks) {
+    private record Plan(int[] size, int[] centre, List<RawMark> marks, Map<String, String> fallbacks) {
     }
 
     private record RawMark(String kind, int[] at, String facing) {
@@ -71,8 +72,14 @@ public final class SiteTemplate {
             throw new UncheckedIOException(e);
         }
         List<BlockState> palette = new ArrayList<>();
-        for (Tag state : tag.getList("palette", Tag.TAG_COMPOUND)) {
-            palette.add(NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), (CompoundTag) state));
+        for (Tag entry : tag.getList("palette", Tag.TAG_COMPOUND)) {
+            CompoundTag state = (CompoundTag) entry;
+            String standIn = read.fallbacks() == null ? null : read.fallbacks().get(state.getString("Name"));
+            if (standIn != null && !BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(state.getString("Name")))) {
+                state = state.copy();       // its mod is not here: the stand-in, with what properties the two share
+                state.putString("Name", standIn);
+            }
+            palette.add(NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), state));
         }
         int[] c = read.centre();
         for (Tag block : tag.getList("blocks", Tag.TAG_COMPOUND)) {

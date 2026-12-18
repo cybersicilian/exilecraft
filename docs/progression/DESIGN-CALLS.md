@@ -17619,3 +17619,9 @@ Supersedes "Cut with the invented boss" and "Not grafted on" under "The Dread Li
 - **Island shaped to the fortress, and fortress grown to the rim:** the island is radius 38 to 41 and levelled (`Siting.CROWN`, always fits); a twelve-sided outer curtain stands 54 out on the fortress's own rock. Supersedes "Island: radius 70 to 76" above (that figure was also over the spec's limit of 64).
 - **No islets and no ground way in:** islets would float inside the walls; the outer gate opens on the sky.
 - **Pale Court inside the footprint:** the inner ward sits 16 south of the middle; the court rises over the north ward on eight piers.
+
+## The Fortress of Solitude's furniture and Chipped stone (2026-12-17; Ian: "also used chipepd blocks, furniture blocks, etc."; the particulars are the agent's defaults)
+
+- **Mods used:** Chipped (cuts of tuff, bone, deepslate, gravel, dark oak, bars, panes, shelves, casks), Handcrafted, Supplementaries, Vampirism (coffins, candelabra, chandeliers). Not Macaw's, DecoCraft or Design n' Decor: out of period.
+- **No Chipped obsidian or blackstone,** though both suit the palette: the fortress should not be a quarry of either.
+- **Optional mods fall back:** each Chipped, Handcrafted and Supplementaries block has a vanilla stand-in in the marks file.
