@@ -2,6 +2,7 @@
   "name": "Rootsong",
   "about": "The slow tongue of the grown peoples, Sylvani and Myconi (docs/languages.md).",
   "people": "",
+  "towns": true,
   "species": [
     "mosskin",
     "sporeling"

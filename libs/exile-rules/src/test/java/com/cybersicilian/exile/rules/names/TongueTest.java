@@ -33,6 +33,17 @@ class TongueTest {
         return out;
     }
 
+    /** Towns speak six regional tongues, not every tongue in the pack (Ian, 2026-12-18). */
+    @Test
+    void townsDrawTheirHomeTongueFromTheSixRegionalOnes() {
+        assertEquals(List.of("fell", "fen", "gloam", "hedge", "rootsong", "tide"), TownTongue.regional(TONGUES.values()));
+        for (Tongue t : TONGUES.values()) {
+            if (t.towns()) assertTrue(t.speakers().isEmpty() && !t.species().isEmpty(), t.id() + " is a mob's or nobody's tongue");
+        }
+        List<Tongue> unmarked = TONGUES.values().stream().filter(t -> !t.towns()).toList();
+        assertEquals(9, TownTongue.regional(unmarked).size(), "with none marked, every tongue");
+    }
+
     @Test
     void everyTongueLoadsAndItsKinExist() {
         assertEquals(15, TONGUES.size());

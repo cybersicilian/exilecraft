@@ -31,6 +31,13 @@ culture (docs/naming.md) or the tongue's own `sounds`.
 | Gloaming (`gloam`) | those who live below the light | Umbrani, Skritchi, Lithari | Warren |
 | Fellspeech (`fell`) | the horned, hoofed and furred hill peoples | Taurani, Caprini, Medvedi, Canidi, Jotnar | Hedgespeech |
 
+### Six in the towns, nine at the edges (Ian, 2026-12-18)
+
+Fifteen is too many to meet all at once, so a town's home tongue is one of six regional ones, those whose file has
+`"towns": true`: Hedgespeech, Fellspeech, Tidetongue, Reedspeech, Rootsong and Gloaming (`TownTongue.regional`; with
+none marked, every tongue). The other nine are heard only from their own peoples and read on their own pages. A town
+that already has a home tongue keeps it. `TongueTest` checks the six.
+
 ### Born to it: every species' starting tongues (Ian, 2026-12-11)
 
 "Give different races different starting languages." Everyone speaks the common tongue. Every species but the Adami
@@ -62,7 +69,7 @@ each word with the word of ours it stands for (`rukut|oak`), so a reader sees th
 and the rest as cut. Any tongue can be written that way.
 
 A new one is a file: `name`, `people` (a faction id), `culture` or `sounds`, `species` and `cultures` born to it,
-`speakers` (entity ids), `kin`, `mutters` (lang keys), `script` (a generated script in `data/exile_core/scripts/`, for its books, boards and shop signs), `numerals` (a script for its figures alone).
+`speakers` (entity ids), `kin`, `mutters` (lang keys), `towns` (true for a tongue a town may have as its home tongue), `script` (a generated script in `data/exile_core/scripts/`, for its books, boards and shop signs), `numerals` (a script for its figures alone).
 
 ### Letters and figures of their own
 

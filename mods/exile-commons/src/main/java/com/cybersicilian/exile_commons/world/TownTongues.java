@@ -17,8 +17,6 @@ import com.cybersicilian.exile_core.tongue.Heard;
 import com.cybersicilian.exile_core.tongue.Hearing;
 import com.cybersicilian.exile_core.tongue.Tongues;
 import com.cybersicilian.exile_core.tongue.client.TongueScripts;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -59,13 +57,15 @@ public final class TownTongues {
         TalkStages.register(TalkStages.Order.TONGUE, TownTongues::dress);
     }
 
-    /** The town's home tongue, chosen deterministically from its region band on the globe and saved on the town. */
+    /**
+     * The town's home tongue, chosen deterministically from the regional tongues by its region band on the globe and
+     * saved on the town.
+     */
     public static Optional<Tongue> homeTongue(ServerLevel level, SettlementData.Town town) {
         Settlement s = town.settlement;
         if (s.homeTongue == null || s.homeTongue.isEmpty() || Tongues.get(s.homeTongue).isEmpty()) {
-            List<String> ids = new ArrayList<>(Tongues.all().keySet());
+            List<String> ids = TownTongue.regional(Tongues.all().values());
             if (ids.isEmpty()) return Optional.empty();
-            Collections.sort(ids);
             long seed = level.getServer().overworld().getSeed();
             s.homeTongue = TownTongue.pickLocale(seed, town.center.getX(), town.center.getZ(), ids);
             SettlementData.get(level.getServer()).setDirty();

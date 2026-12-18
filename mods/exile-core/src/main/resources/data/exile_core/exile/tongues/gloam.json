@@ -3,6 +3,7 @@
   "script": "gloam",
   "about": "The under-tongue of Umbrani, Skritchi and Lithari, who live below the light (docs/languages.md).",
   "people": "",
+  "towns": true,
   "species": [
     "duskfolk",
     "gnawling",

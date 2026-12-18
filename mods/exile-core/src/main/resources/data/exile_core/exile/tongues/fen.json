@@ -3,6 +3,7 @@
   "numerals": "fen",
   "about": "The marsh tongue of Ranari, Grendeli and Testudi (docs/languages.md).",
   "people": "",
+  "towns": true,
   "species": [
     "marshling",
     "fenhulk",

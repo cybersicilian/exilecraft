@@ -25,10 +25,19 @@ import java.util.regex.Pattern;
  *                 tools/conlang/font), or "" for our letters
  * @param numerals the script its people's figures are written in ("" for ours): the tongue's own unless the file names
  *                 another, for a people who write our letters and count in their own way
+ * @param towns    true for a regional tongue a town may have as its home tongue ({@link TownTongue#regional}); the
+ *                 rest are heard only from their own peoples and read on their own pages
  */
 public record Tongue(String id, String name, String people, Phonetic sounds, Spelling spelling, List<String> kin,
                      Set<String> species, Set<String> cultures, Set<String> speakers, List<String> mutters,
-                     String script, String numerals) {
+                     String script, String numerals, boolean towns) {
+    /** A tongue no town speaks as its own. */
+    public Tongue(String id, String name, String people, Phonetic sounds, Spelling spelling, List<String> kin,
+                  Set<String> species, Set<String> cultures, Set<String> speakers, List<String> mutters,
+                  String script, String numerals) {
+        this(id, name, people, sounds, spelling, kin, species, cultures, speakers, mutters, script, numerals, false);
+    }
+
     /** How a stretch of a heard line came through. */
     public enum Sense {
         /** Understood, or the same in every tongue. */
@@ -88,7 +97,8 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
         return new Tongue(id, o.get("name") instanceof String s ? s : id, o.get("people") instanceof String s ? s : "", sounds,
                 peoples.spelling(), words(o, "kin", id), Set.copyOf(words(o, "species", id)), Set.copyOf(words(o, "cultures", id)),
                 Set.copyOf(words(o, "speakers", id)), words(o, "mutters", id),
-                o.get("script") instanceof String s ? s : "", o.get("numerals") instanceof String s ? s : "");
+                o.get("script") instanceof String s ? s : "", o.get("numerals") instanceof String s ? s : "",
+                Boolean.TRUE.equals(o.get("towns")));
     }
 
     private static List<String> words(Map<String, Object> o, String key, String id) {

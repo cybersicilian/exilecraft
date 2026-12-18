@@ -2,6 +2,7 @@
   "name": "Hedgespeech",
   "about": "The hedgerow tongue of small country folk: Pipkin, Opossari, Bandari and Bastari (docs/languages.md).",
   "people": "",
+  "towns": true,
   "species": [
     "smallfolk",
     "possumkin",

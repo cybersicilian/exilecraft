@@ -2,6 +2,7 @@
   "name": "Tidetongue",
   "about": "The coast tongue of Merrow, Krakeni and Pingari (docs/languages.md).",
   "people": "",
+  "towns": true,
   "species": [
     "tidekin",
     "mantlefolk",

@@ -38,6 +38,16 @@ public final class TownTongue {
     private TownTongue() {}
 
     /**
+     * The ids a town may take as its home tongue, sorted: the regional tongues ({@link Tongue#towns}), so a player
+     * among towns meets a handful of languages and not every one in the pack (Ian, 2026-12-18). With none marked,
+     * every tongue, so a pack that marks nothing keeps its towns speaking.
+     */
+    public static List<String> regional(java.util.Collection<Tongue> tongues) {
+        List<String> marked = tongues.stream().filter(Tongue::towns).map(Tongue::id).sorted().toList();
+        return marked.isEmpty() ? tongues.stream().map(Tongue::id).sorted().toList() : marked;
+    }
+
+    /**
      * Deterministically picks a town's home tongue from its locale (2048-block region band × world seed).
      * Returns {@code ""} if {@code available} is empty.
      */

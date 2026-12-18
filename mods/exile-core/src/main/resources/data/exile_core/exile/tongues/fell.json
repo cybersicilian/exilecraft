@@ -2,6 +2,7 @@
   "name": "Fellspeech",
   "about": "The hill tongue of the horned, hoofed and furred peoples: Taurani, Caprini, Medvedi, Canidi and Jotnar (docs/languages.md).",
   "people": "",
+  "towns": true,
   "species": [
     "aurochs",
     "capran",
