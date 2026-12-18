@@ -1,0 +1,15 @@
+{
+  "stack": "add",
+  "bad-biomes": [
+    "exile_wilderness:hazel_coppice",
+    "exile_wilderness:wild_rice_mere"
+  ],
+  "variants": [
+    {
+      "biomes": [
+        "terralith:glacial_chasm",
+        "terralith:skylands_winter"
+      ]
+    }
+  ]
+}

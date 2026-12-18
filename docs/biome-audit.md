@@ -195,6 +195,50 @@ that one key; re-extract and re-run after a Vampirism update). World update: epo
 fog 0x171717, blood-red water) are Vampirism's own and unchanged; cursed hanging roots are in the Herbarium but no
 feature places them; the hard line where cursed grass meets the neighbour's ground. Not compiled, not booted.
 
+## Ambience pass (2026-12-17)
+
+Ian: "I want every biome to feel ambient and *alive*." A survey of all 364 biomes for four signs of life (a sound bed
+of its own, something in its air, small life, ground cover) is in [biome-ambience.md](biome-ambience.md), written by
+`tools/worldgen/biome_content/ambience.py`. The earlier waves had given most biomes air and set pieces, so what was
+dead was mostly sound and small life. Three tables, all data, no features and so no world update:
+
+- **Sound beds** (`mods/exile-wilderness/tools/soundbeds.py`). AmbientSounds plays birds wherever trees stand and
+  crickets wherever grass does; the beds with character (frogs, surf and gulls, the mesa's wind, the plain's night)
+  go by words in the biome's id, and our English-country names hold none. 24 biomes are now named to a bed by files
+  stacked onto AmbientSounds' own regions (`assets/ambientsounds/basic/regions/*.json`, `"stack": "add"`; nothing of
+  its is copied): frogs in Sedgemere and Wild Rice Mere; the open plain's crickets on Chalk Downs, Hay Meads,
+  Hedgerow Country, Loess Bluffs, Gorse Common, Bloom Isle, Terralith's blooming plateau and alpha islands; heavy wind
+  on the Outwash Plain and the Welkin's open isles; the mesa's dry wind on the Saltcrust Flats and Titan's Rest;
+  desert wind and cicadas on the Stormglass Erg; surf and gulls on Spawn's four small islands; jungle in the ant
+  gardens; cold wind in Terralith's glacial chasm and winter skylands. Two wrong beds are taken out: Hazel Coppice
+  and Wild Rice Mere both hold "ice" in their names, which gave the spawn wood and a warm mere the arctic wind.
+- **Small life** (`mods/exile-wilderness/tools/critter_homes.py`). The wild birds, insects and amphibians live by
+  vanilla's kinds of biome, and a biome in none had none, nor a dawn or insect chorus. 86 homes are added across 32
+  biomes, each creature where it would live: Heathmoor gets quail, finches, crickets and grasshoppers; Krummholz
+  finches and wrens; Smokewater Hollows tree frogs, newts and a kingfisher at its warm pools; Banded Scarps and
+  Cactus Forest cicadas; Salt Marsh and Tidal Flats their herons; Terralith's valleys, clearings, shrublands, oases
+  and sky islands what woods, grass and water get.
+- **Air** (`mods/exile-wilderness/tools/mod_air.py`, and the Twilight Forest rows that were waiting in
+  `gen_tf_sift_biomes.py`). 45 more biomes have a particle: 13 of BloomingNature's, Autumnity's two, Spawn's islands
+  and ant gardens, the Aether's four (told apart in the air: golden pollen, cloud wisps, oak motes, cloud under the
+  canopy), 15 Twilight Forest biomes, Ars Nouveau's archwood forest, Goety's peaks, and our larvikite and marble
+  caves (`atmosphere.py`). All 0.0006 to 0.007. The other mods' rows are whole-file copies in
+  `datapacks/exile-world`, each checked equal to its jar's file plus the one key; they pin the versions listed in
+  `mod_air.PINNED` (re-run after an update).
+
+Left alone on purpose: the open sea and rivers (no air, by the tables' rule); peaks, deserts, badlands and volcanic
+ground (sparse is their character); the four Reaches, the Quiet, the Core and HBM's crater (their silence is the
+point); the Welkin's creatures (docs/sky-life.md owns them); hostile spawns, colours, structures and gates
+everywhere; and the vampire forest (its own thread). Still without air: the End (6), the Moon (7, airless), one
+Otherside biome, Create Abyss (4), two Alex's Caves biomes. Thin ground cover remains on the cold open ground
+(Smokewater Hollows, Outwash Plain, Polygon Tundra, Krummholz, Tusk Steppe, Black Sand Coast): new set pieces there
+need a world update, so they wait for their own pass.
+
+Not built, not booted, not heard. To check in game: the AmbientSounds log line "Loaded AmbientEngine" should count
+the same regions as before (the stacked files add none); stand in Sedgemere at dusk for frogs and in Hazel Coppice
+for no wind; `/exile` or F3 in Heathmoor for quail and crickets. If the beds are unchanged, the resource order is
+the other way round and the stacked files need to move to a resource pack loaded above the mods.
+
 ## Everywhere modifiers gated to fitting biomes (#3406, 2026-12-12)
 
 None of the broad `#minecraft:is_overworld` modifiers below targets the whole overworld any longer, and none reaches `exile_frontier:dissonance`:

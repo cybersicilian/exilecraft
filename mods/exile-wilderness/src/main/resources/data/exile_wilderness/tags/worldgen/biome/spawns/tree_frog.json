@@ -12,6 +12,30 @@
     {
       "id": "#minecraft:is_forest",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:smokewater_hollows",
+      "required": false
+    },
+    {
+      "id": "spawn:ant_gardens",
+      "required": false
+    },
+    {
+      "id": "spawn:tropical_island",
+      "required": false
+    },
+    {
+      "id": "terralith:desert_oasis",
+      "required": false
+    },
+    {
+      "id": "terralith:red_oasis",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:desert_oasis",
+      "required": false
     }
   ]
 }

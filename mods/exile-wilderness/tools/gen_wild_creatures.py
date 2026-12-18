@@ -5,12 +5,14 @@ biome tags, spawns, loot, bestiary pages, catching tags and names.
     python3 mods/exile-wilderness/tools/gen_wild_creatures.py
 
 A creature's home tag, exile_wilderness:spawns/<id>, is read by its spawns, by the dawn chorus (birds) and the insect
-choruses. The good-fishing biome tag (entity/FishingGround) is read off tools/fishing/frontier_waters.json: the regions
+choruses. Its home is its row here plus the single biomes critter_homes.py names for it (the ones the broad tags miss). The good-fishing biome tag (entity/FishingGround) is read off tools/fishing/frontier_waters.json: the regions
 with at least four fish of their own.
 """
 import json
 from collections import Counter
 from pathlib import Path
+
+from critter_homes import EXTRA
 
 ROOT = Path(__file__).resolve().parents[3]
 RES = ROOT / "mods/exile-wilderness/src/main/resources"
@@ -77,7 +79,7 @@ def catch_tag(kind):
 def main():
     lang = {}
     for c, (name, kind, act, level, home, (weight, least, most), feathers, behaviour, catch) in CREATURES.items():
-        write(f"data/{NS}/tags/worldgen/biome/spawns/{c}.json", {"replace": False, "values": optional(home)})
+        write(f"data/{NS}/tags/worldgen/biome/spawns/{c}.json", {"replace": False, "values": optional(home + EXTRA.get(c, []))})
         write(f"data/{NS}/neoforge/biome_modifier/spawn_{c}.json", {
             "type": "neoforge:add_spawns", "biomes": f"#{NS}:spawns/{c}",
             "spawners": [{"type": f"{NS}:{c}", "weight": weight, "minCount": least, "maxCount": most}]})

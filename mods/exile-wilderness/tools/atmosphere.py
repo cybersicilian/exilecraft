@@ -102,6 +102,8 @@ AIR: dict[str, dict] = {
     "rime_caves": plain("snowflake", 0.004),
     "selenite_caves": plain("end_rod", 0.0008),         # light caught in the crystal
     "guano_caves": plain("mycelium", 0.01),             # dust in the roost's air
+    "larvikite_caves": plain("end_rod", 0.0006),        # the feldspar's blue flash, caught now and then
+    "marble_caves": plain("white_ash", 0.002),          # marble dust
     "core": plain("ash", 0.02),
     # The Welkin's islands, above the clouds.
     "sky_isle": dust(0xFFFFFF, 1.4, 0.002),             # cloud wisps

@@ -8,6 +8,22 @@
     {
       "id": "#minecraft:is_taiga",
       "required": false
+    },
+    {
+      "id": "terralith:skylands_spring",
+      "required": false
+    },
+    {
+      "id": "terralith:lush_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:valley_clearing",
+      "required": false
+    },
+    {
+      "id": "terralith:shield_clearing",
+      "required": false
     }
   ]
 }

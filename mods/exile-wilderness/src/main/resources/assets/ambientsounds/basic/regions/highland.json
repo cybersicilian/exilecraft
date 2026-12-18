@@ -1,0 +1,9 @@
+{
+  "stack": "add",
+  "biomes": [
+    "exile_wilderness:outwash_plain",
+    "exile_wilderness:gale_isle",
+    "exile_wilderness:sky_isle",
+    "exile_wilderness:welkin"
+  ]
+}

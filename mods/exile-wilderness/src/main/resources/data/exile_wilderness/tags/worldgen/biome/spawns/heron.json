@@ -8,6 +8,14 @@
     {
       "id": "#c:is_swamp",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:salt_marsh",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:tidal_flats",
+      "required": false
     }
   ]
 }
