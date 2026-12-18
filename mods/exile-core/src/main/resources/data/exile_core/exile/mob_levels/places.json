@@ -82,6 +82,7 @@
     {"structure": "exile_wilderness:drowned_resonator", "act": 5},
     {"structure": "exile_wilderness:eyrie", "act": 2},
     {"structure": "exile_wilderness:failed_gate", "act": 1},
+    {"structure": "exile_wilderness:fortress_of_solitude", "act": 6},
     {"structure": "exile_wilderness:foundered_barge", "act": 1},
     {"structure": "exile_wilderness:gilded_hold", "act": 5},
     {"structure": "exile_wilderness:hedge_hut", "act": 1},

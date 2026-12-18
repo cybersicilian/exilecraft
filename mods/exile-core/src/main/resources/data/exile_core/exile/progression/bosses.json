@@ -37,6 +37,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:anu_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:archon_key",
       "act": 10,
       "change": "loot"
@@ -146,6 +151,11 @@
       "id": "exile_frontier:cast_lock",
       "act": 4,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:castellans_signet",
+      "act": 6,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:casting_ladle",
@@ -269,8 +279,23 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:concord_engine_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_frontier:confessors_signet",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:consorts_prism",
       "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:court_rib",
+      "act": 6,
       "change": "keep"
     },
     {
@@ -305,6 +330,11 @@
       "station": "exile:crafting_stump"
     },
     {
+      "id": "exile_frontier:crane_foreman_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:crucible_harness",
       "act": 4,
       "change": "recipe"
@@ -317,6 +347,11 @@
     {
       "id": "exile_frontier:crystal_crown",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:cupbearers_signet",
+      "act": 6,
       "change": "keep"
     },
     {
@@ -366,7 +401,7 @@
     },
     {
       "id": "exile_frontier:discord_heart",
-      "act": 3,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -378,6 +413,11 @@
       "id": "exile_frontier:drawsteel_ingot",
       "act": 7,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:dread_lich_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:dread_queen_spawn_egg",
@@ -603,6 +643,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:goad_hand_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:gorging_cask",
       "act": 9,
       "change": "keep",
@@ -636,7 +681,7 @@
     },
     {
       "id": "exile_frontier:harmonizer",
-      "act": 3,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -671,6 +716,11 @@
     },
     {
       "id": "exile_frontier:hundredcar_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_frontier:iron_harrier_spawn_egg",
       "act": 0,
       "change": "hide"
     },
@@ -725,6 +775,11 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:lich_throne",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:listener_bud",
       "act": 6,
       "change": "keep"
@@ -756,9 +811,19 @@
       "station": "exile:crafting_stump"
     },
     {
+      "id": "exile_frontier:merlin_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:moonhorn",
       "act": 9,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:mossback_engine_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:mossback_plating",
@@ -791,8 +856,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:ooze_regent_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:orrery_gimbal",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:pale_tile",
+      "act": 6,
       "change": "keep"
     },
     {
@@ -990,6 +1065,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:sapper_leviathan_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:scorchsteel_block",
       "act": 4,
       "change": "keep",
@@ -1170,6 +1250,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:splinter_matriarch_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:star_glaze",
       "act": 9,
       "change": "keep"
@@ -1246,6 +1331,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:thrummother_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_frontier:tinted_lens",
       "act": 10,
       "change": "recipe",
@@ -1306,6 +1396,11 @@
       "id": "exile_frontier:verdigris_scrapings",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:vohr_ym_terat_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_frontier:wakesteel_ingot",
@@ -3784,9 +3879,19 @@
       "change": "cut"
     },
     {
+      "id": "terramity:cave_gnome_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "terramity:gnome_statue",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "terramity:gob_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "terramity:golden_gnome_statue",
@@ -3802,6 +3907,11 @@
       "id": "terramity:red_gnome_hat_helmet",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "terramity:royal_gnome_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "terramity:spikes",
@@ -3832,6 +3942,21 @@
       "id": "terramity:stygian_bud",
       "act": 5,
       "change": "keep"
+    },
+    {
+      "id": "terramity:super_sniffer_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:trial_guardian_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:ultra_sniffer_spawn_egg",
+      "act": 0,
+      "change": "hide"
     }
   ]
 }
