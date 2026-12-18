@@ -42,7 +42,8 @@ BEDS: dict[str, list[str]] = {
     "plains": [W + "chalk_downs", W + "hay_meads", W + "hedgerow_country", W + "loess_bluffs", W + "gorse_common",
                W + "bloom_isle", T + "blooming_plateau", T + "alpha_islands"],
     # Heavy wind, and wind in the leaves where trees stand: the open cold ground and the islands above the clouds.
-    "highland": [W + "outwash_plain", W + "gale_isle", W + "sky_isle", W + "welkin"],
+    # The Malign Isle keeps the high wind and nothing else: no birdsong plays over the malignance's ground.
+    "highland": [W + "outwash_plain", W + "gale_isle", W + "sky_isle", W + "welkin", W + "malign_isle"],
     # The mesa's dry wind over bare ground: the salt pan and the giants' bone field.
     "mesa": [W + "saltcrust_flats", W + "titans_rest"],
     # Wind and the desert's cicadas over the dunes.

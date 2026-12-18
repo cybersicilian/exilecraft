@@ -113,6 +113,9 @@ AIR: dict[str, dict] = {
     "sky_fen": dust(0xE0E6E0, 1.2, 0.003),
     "bloom_isle": plain("cherry_leaves", 0.003),
     "welkin": dust(0xFFFFFF, 1.6, 0.003),
+    # An island a malignance rules (docs/places/fortress-of-solitude.md): ash on the air, and the soul valley's moan.
+    "malign_isle": {**plain("ash", 0.012),
+                    **sound("minecraft:ambient.soul_sand_valley.loop", "minecraft:ambient.soul_sand_valley.additions")},
 }
 
 

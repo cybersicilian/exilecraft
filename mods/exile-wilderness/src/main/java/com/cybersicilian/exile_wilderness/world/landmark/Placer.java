@@ -217,6 +217,23 @@ public final class Placer {
         }
     }
 
+    /**
+     * Fills every gap from just under y down {@code depth} blocks, through whatever ground is already there: a keel
+     * for a place that is cut into the rock under it, where the rock may stop short or be hollow.
+     */
+    public void underpin(int x, int y, int z, BlockState s, int depth) {
+        if (!chunkBox.isInside(world(x, chunkBox.minY(), z))) {
+            return;
+        }
+        for (int i = 1; i <= depth; i++) {
+            BlockPos p = world(x, y - i, z);
+            BlockState here = level.getBlockState(p);
+            if (here.isAir() || here.canBeReplaced() || !here.getFluidState().isEmpty()) {
+                level.setBlock(p, s, 2);
+            }
+        }
+    }
+
     public void loot(int x, int y, int z, BlockState container, ResourceKey<LootTable> table, RandomSource rnd) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {

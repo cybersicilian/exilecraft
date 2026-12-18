@@ -17636,3 +17636,13 @@ Supersedes "Cut with the invented boss" and "Not grafted on" under "The Dread Li
 - **Clear of the wild islands** by 152 and 192 blocks from where one may start; a start with no such gap gives up.
 - **The dock is the gate:** a windspar jetty and mooring mast. Airships do not use it yet (#3592).
 - **Style:** Japanese first, then Byzantine, where the layouts have them.
+
+## The Fortress of Solitude: labyrinth, raised keep, every mod's furniture, haunted isles, defences (2026-12-18; Ian: "I'd like it to have a labyrinthine basement", "furniture, etc. from all the mods. and yes", "i want flora and fauna ambience on tinted islands and they should be the realm of undead and vampires etc.", "areas like the fortress should have base defenses too, etc."; the particulars are the agent's defaults, docs/places/fortress-of-solitude.md, docs/defences.md)
+
+- **Labyrinth:** three levels (6, 12 and 18 under the yard) in the island's rock, four compiled variants picked by seed rather than generated in game, so it is bounded and testable. Five ways down; it leads to a reliquary, a vestry with a plain guide book, a shaft out under the island and two oubliettes with prisoners.
+- **The island gains a keel** of rock to 50 blocks out so the maze never opens to the sky.
+- **Keep raised** to seven storeys, finial 66 (was 50), on the coordinator's reading of Ian's "yes"; the throne is at 26.
+- **Every decoration mod** gives pieces where one suits (37 namespaces), each with a vanilla stand-in. Left out: FramedBlocks (needs a camouflage block entity), paintings (entities), pieces that are work blocks.
+- **Tainted isles:** growth and dwellers by strength, placed at generation on taken ground only. Vampires only where the island is painted Malign Isle; the dead elsewhere. No second, milder biome for the fringe.
+- **Defences are a kit** (`site_defence.py`, `Defences`), on the fortress only for now. Archers are helmed skeletons, not a new mob. The alarm is the Castellan's: killing him silences it. Caps: 40 sentries, 12 roosts, 16 traps a site; 12 answer an alarm.
+- **"Tinted" was read as tainted.**

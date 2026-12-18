@@ -1,10 +1,15 @@
 package com.cybersicilian.exile_wilderness.world.island;
 
+import com.cybersicilian.exile_wilderness.world.landmark.Placer;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -12,6 +17,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -25,8 +31,27 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * ground blocks, so a building, a chest, an ore or water in the way is left as it stands.
  */
 public final class MalignancePiece extends StructurePiece {
+    /**
+     * Each dweller's kinds, the first whose mod is in the pack: the Blood Courts' own, Ice and Fire's dread dead, and
+     * plain dead that the sun does not burn where neither is.
+     */
+    private static final Map<Haunt.Dweller, List<ResourceLocation>> DWELLERS = Map.of(
+            Haunt.Dweller.NONE, List.of(),
+            Haunt.Dweller.BATS, ids("vampirism:blinding_bat", "minecraft:bat"),
+            Haunt.Dweller.CROWS, ids("alexsmobs:crow"),
+            Haunt.Dweller.THRALL, ids("iceandfire:dread_thrall", "minecraft:husk"),
+            Haunt.Dweller.GHOUL, ids("iceandfire:dread_ghoul", "minecraft:husk"),
+            Haunt.Dweller.GHOST, ids("vampirism:ghost", "iceandfire:ghost"),
+            Haunt.Dweller.VAMPIRE, ids("vampirism:vampire"),
+            Haunt.Dweller.ELDER, ids("vampirism:advanced_vampire"),
+            Haunt.Dweller.KNIGHT, ids("iceandfire:dread_knight", "minecraft:wither_skeleton"));
+
     final IslandPlan plan;
     final Malignance.Blight blight;
+
+    private static List<ResourceLocation> ids(String... ids) {
+        return java.util.Arrays.stream(ids).map(ResourceLocation::parse).toList();
+    }
 
     MalignancePiece(IslandPlan plan, Malignance.Blight blight) {
         super(SkyIslands.MALIGNANCE.get(), 0, plan.box());
@@ -59,14 +84,15 @@ public final class MalignancePiece extends StructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
-        take(level, chunkBox, plan.shape(), plan.origin());
+        boolean ruled = blight.taint().rules(plan.origin().getX(), plan.origin().getZ());
+        take(level, generator, chunkBox, plan.shape(), plan.origin(), ruled);
         for (IslandPlan.Islet islet : plan.islets()) {
-            take(level, chunkBox, plan.isletShape(islet), plan.origin().offset(islet.dx(), islet.dy(), islet.dz()));
+            take(level, generator, chunkBox, plan.isletShape(islet), plan.origin().offset(islet.dx(), islet.dy(), islet.dz()), ruled);
         }
     }
 
     /** One island's (or islet's) columns that fall in this chunk and that the blight takes. */
-    private void take(WorldGenLevel level, BoundingBox box, IslandShape shape, BlockPos c) {
+    private void take(WorldGenLevel level, ChunkGenerator generator, BoundingBox box, IslandShape shape, BlockPos c, boolean ruled) {
         Taint taint = blight.taint();
         IslandSpec.Palette own = plan.palette();
         IslandSpec.Palette to = blight.palette();
@@ -107,9 +133,80 @@ public final class MalignancePiece extends StructurePiece {
                             break;
                         }
                     }
+                    haunt(level, generator, box, shape, at, dx, dz, taint.strength(x, z), to, ruled);
                 }
             }
         }
+    }
+
+    /**
+     * What the malignance grows and posts on a column it has taken ({@link Haunt}): laid once, here, from the
+     * island's own hashes, so it is the same whichever chunk draws it and nothing is left to tick. Only on the
+     * blight's own turf with open air over it, so a building's floor or a lake's bed gets nothing.
+     */
+    private void haunt(WorldGenLevel level, ChunkGenerator generator, BoundingBox box, IslandShape shape, BlockPos.MutableBlockPos at,
+                       int dx, int dz, double strength, IslandSpec.Palette to, boolean ruled) {
+        if (!level.getBlockState(at).isAir() || !level.getBlockState(at.below()).is(to.top().getBlock())) {
+            return;
+        }
+        int cx = Math.floorDiv(dx, Haunt.CELL), cz = Math.floorDiv(dz, Haunt.CELL);
+        int px = cx * Haunt.CELL + (int) (shape.hash(cx, cz, 44) * Haunt.CELL), pz = cz * Haunt.CELL + (int) (shape.hash(cx, cz, 45) * Haunt.CELL);
+        if (dx == px && dz == pz) {          // this cell's post
+            Haunt.Dweller who = Haunt.dweller(strength, ruled, shape.hash(cx, cz, 46), shape.hash(cx, cz, 47));
+            RandomSource own = RandomSource.create(plan.seed() ^ dx * 0x9E3779B97F4A7C15L ^ dz * 0xC2B2AE3D27D4EB4FL);
+            Placer post = new Placer(level, generator, box, at.immutable(), Direction.SOUTH);
+            for (int i = 0; i < Haunt.count(who); i++) {
+                for (ResourceLocation id : DWELLERS.get(who)) {      // the first kind whose mod is in
+                    if (post.spawn(id, 0, 0, 0, own) != null) {
+                        break;
+                    }
+                }
+            }
+            return;
+        }
+        Haunt.Growth growth = Haunt.growth(strength, shape.noise(dx, dz, 6, 43), shape.hash(dx, dz, 48));
+        int turn = (int) (shape.hash(dx, dz, 49) * 4);
+        Direction facing = Direction.from2DDataValue(turn);
+        switch (growth) {
+            case ROOTS -> plant(level, at, Placer.modBlock("vampirism:cursed_roots", Blocks.DEAD_BUSH));
+            case ORCHID -> plant(level, at, Placer.modBlock("vampirism:vampire_orchid", Blocks.WITHER_ROSE));
+            case DEAD_BUSH -> plant(level, at, Blocks.DEAD_BUSH.defaultBlockState());
+            case SNAG -> pile(level, box, at, Placer.modBlock(turn < 2 ? "vampirism:cursed_spruce_log" : "vampirism:dark_spruce_log", Blocks.SPRUCE_LOG),
+                    2 + (int) (shape.hash(dx, dz, 50) * 4), null);
+            case BONES -> pile(level, box, at, Blocks.BONE_BLOCK.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.values()[turn % 3]), 1,
+                    turn < 2 ? Blocks.SKELETON_SKULL.defaultBlockState().setValue(BlockStateProperties.ROTATION_16, (int) (shape.hash(dx, dz, 50) * 16)) : null);
+            case GRAVE -> level.setBlock(at, faced(Placer.modBlock("vampirism:tombstone" + (1 + (int) (shape.hash(dx, dz, 50) * 3)), Blocks.COBBLED_DEEPSLATE_WALL), facing), 2);
+            case SHRINE -> pile(level, box, at, Placer.modBlock("vampirism:chiseled_dark_stone_bricks", Blocks.CHISELED_DEEPSLATE), 1,
+                    Blocks.WITHER_SKELETON_SKULL.defaultBlockState().setValue(BlockStateProperties.ROTATION_16, turn * 4));
+            // A prisoner hung out on the road in: three blows on the lock and they walk with whoever freed them.
+            case GIBBET -> pile(level, box, at, Blocks.DARK_OAK_FENCE.defaultBlockState(), 2, Placer.modBlock("exile_frontier:gibbet", Blocks.IRON_BARS));
+            default -> { }
+        }
+    }
+
+    private static void plant(WorldGenLevel level, BlockPos at, BlockState plant) {
+        if (plant.canSurvive(level, at)) {
+            level.setBlock(at, plant, 2);
+        }
+    }
+
+    /** A column of a block with something on its head, as far up as the air and this chunk go. */
+    private static void pile(WorldGenLevel level, BoundingBox box, BlockPos at, BlockState block, int high, BlockState head) {
+        BlockPos.MutableBlockPos p = at.mutable();
+        for (int i = 0; i <= high; i++, p.move(Direction.UP)) {
+            if (!box.isInside(p) || !level.getBlockState(p).isAir()) {
+                return;
+            }
+            if (i < high) {
+                level.setBlock(p, block, 2);
+            } else if (head != null) {
+                level.setBlock(p, head, 2);
+            }
+        }
+    }
+
+    private static BlockState faced(BlockState state, Direction to) {
+        return state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? state.setValue(BlockStateProperties.HORIZONTAL_FACING, to) : state;
     }
 
     /** What one of the island's own ground blocks becomes, or null for a block that is not its ground. */

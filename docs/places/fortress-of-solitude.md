@@ -24,7 +24,7 @@ from the Vampirism, Chipped and vanilla jars.
 
 ![before and after](img/fortress-of-solitude-before-after.png)
 
-*Left: the first, hand-laid fortress on its field. Right: the Wayworks one, which is its island.*
+*Left: the fortress before 2026-12-18, finial at 51. Right: the keep raised to seven storeys, finial at 66, with pinnacled buttresses, taller tower hats and barbed coping on the curtain.*
 
 | Picture | What it shows |
 |---|---|
@@ -40,6 +40,20 @@ from the Vampirism, Chipped and vanilla jars.
 | ![sanctum](img/fortress-of-solitude-sanctum.png) | The keep cut at the sanctum: the dais, the throne between two candelabra, the two treasury chests |
 | ![pale court](img/fortress-of-solitude-pale-court.png) | The Pale Court from the north-east: nine grave lids, eight headstones, the parapet, four gallows, the bridge to the belfry |
 | ![rock](img/fortress-of-solitude-rock.png) | From below: the walls stand on the fortress's own rock, the island's keel under it |
+| ![guardroom](img/fortress-of-solitude-keep-guardroom.png) | The keep's new guardroom storey |
+| ![study](img/fortress-of-solitude-keep-study.png) | The keep's new study storey |
+| ![section](img/fortress-of-solitude-section.png) | A drawn cut along the island's middle: keep, both gates, the three levels of the labyrinth in the rock |
+| ![level 1](img/fortress-of-solitude-labyrinth-level-1.png) | Plan of the Undercroft (labyrinth 0 of 4), labelled: the five ways down, chambers, marks |
+| ![level 2](img/fortress-of-solitude-labyrinth-level-2.png) | Plan of the Catacombs |
+| ![level 3](img/fortress-of-solitude-labyrinth-level-3.png) | Plan of the Reliquary level |
+| ![passages](img/fortress-of-solitude-labyrinth-passages.png) | The Undercroft's north passages cut open, round the stair from the bone floor |
+| ![deep cells](img/fortress-of-solitude-labyrinth-deep-cells.png) | The deep cells and their two pits |
+| ![wine vaults](img/fortress-of-solitude-labyrinth-wine-vaults.png) | The wine vaults under the Cupbearer's cellar |
+| ![reliquary](img/fortress-of-solitude-labyrinth-reliquary.png) | The reliquary: two chests, its knights' posts |
+| ![defences](img/fortress-of-solitude-defences.png) | Plan of the defences: archers, bat roosts, dart traps, barbed coping, spikes |
+| ![isle core](img/fortress-of-solitude-isle-core.png) | A wholly taken island: snags, orchids, roots, a graveyard, bone piles, shrines |
+| ![isle half](img/fortress-of-solitude-isle-half.png) | An island at half strength |
+| ![isle fringe](img/fortress-of-solitude-isle-fringe.png) | An island at the fringe: dead brush on the few blots |
 | ![blight](img/fortress-of-solitude-blight.png) | Six plain meadow islands set 138 to 545 blocks out, after the malignance: wholly taken, 99%, half, 8%, clean, clean |
 
 What is not as in game: the light is one plain sun with hard shadows, the background is a flat gradient chosen so
@@ -47,7 +61,8 @@ dark stone reads (Malign Isle's own sky and fog are near black), and there are n
 biome tint. Stairs, slabs, panes, bars and doors have their shapes; walls, fences, chains, skulls, lanterns, plants,
 fire and chests are simple boxes; Vampirism's three tombstones are a placeholder slab. The throne, the chests
 and the gibbets are plain boxes in a stand-in texture. Chipped's blocks wear their own textures. The furniture
-(Handcrafted's, Supplementaries', Vampirism's coffins, candelabra and chandeliers) is drawn as boxes of roughly its
+(Handcrafted's, Supplementaries', Vampirism's coffins, candelabra and chandeliers, and every other decoration
+mod's piece, which wears a near vanilla texture chosen by its name) is drawn as boxes of roughly its
 shape in a plain texture, not its models: a table is a top on a leg, a coffin a low black box, a sconce a small
 light on the wall. The pack's rewrites of vanilla work blocks and loot holds are
 not applied. The island columns, the Pale Court and the blight's take are short transcriptions of
@@ -91,7 +106,7 @@ The placement is a landmark ring (`worldgen/structure_set/fortress_of_solitude.j
 (`python site_fortress.py --exilecraft ../exilecraft`). `world/island/FortressOfSolitude.java`, building kind
 `fortress_of_solitude`, lays that template through the island's `Placer` (`world/landmark/SiteTemplate`, which any
 hand builder can use for a compiled place) and then puts down what is the pack's own, each at its mark. It is 117
-blocks across and 51 tall. The inner ward stands 16 blocks south of the island's middle, so the Pale Court has the
+blocks across and 67 tall (it was 51: the keep and spire were raised on 2026-12-18, see below). The inner ward stands 16 blocks south of the island's middle, so the Pale Court has the
 north of the island.
 
 **The Court tradition.** The fort and tower compilers run in the `hollow` tradition (old, martial masonry) and are
@@ -170,6 +185,65 @@ Each range has its own chest (`chests/fortress_chapel`, `fortress_feast_hall`, `
 lieutenant's book over `chests/fortress_hall`); the treasury is `chests/fortress_treasury`. They hold vampire goods
 (pure blood, hearts, fangs, a vampire book) and coins, and no finished gear.
 
+## The raised keep (2026-12-18)
+
+The coordinator read Ian's "and yes" as yes to a taller keep; the session that built this did not see the question.
+The keep has seven storeys (great hall, stair hall, guardroom, library, study, crypt, sanctum) where it had five,
+and its spire is four times its radius high. The finial is at 66 over the yard (was 50); the throne stands at local
+height 26 (was 18) and the phylactery at 30. The inner ward's corner towers wear hats of 15 (were 10), so the
+silhouette steps up from the outer towers to the inner ones to the keep. Four pinnacled buttresses stand at the
+keep's diagonals. The Pale Court's piers rise with the throne's floor, and the rib bridge still meets the belfry.
+
+## The labyrinth (2026-12-18; Ian: "I'd like it to have a labyrinthine basement")
+
+Three levels of maze in the island's own rock, compiled by Wayworks with the fortress (`fortress_labyrinth.py`,
+`site_fortress.under`) and laid as a second template under it. A world gets one of **four** labyrinths, chosen from
+its seed and the island's (`FortressOfSolitude.labyrinth`), so two worlds seldom share one and a world always has
+the same. The island now has rock under the whole fortress to 50 blocks from its middle (`Placer.underpin`, a keel
+that tapers outward), so no gallery opens to the sky. Nothing in it ticks.
+
+| Level | Floor | Reach | Size (labyrinth 0) | What is there |
+|---|---|---|---|---|
+| The Undercroft | 6 under the yard | 41 blocks about the middle | 212 junctions | deep cells (two pits), cistern, wine vaults, ossuary, guardroom |
+| The Catacombs | 12 | 33 | 136 | the Sluice, bone chapel, fallen hall, crypt, two oubliettes, a drowned gallery |
+| The Reliquary | 18 | 19, under the keep | 45 | the reliquary, the vestry |
+
+- **Layout:** passages on a grid of five, one wide and three high, cut as a spanning maze with a share of loops put
+  back, so there are rings as well as dead ends. Chambers are cleared out of the grid and joined to it by doors.
+- **Ways down (five):** winding stairs from the Cupbearer's cellar, the Castellan's guardroom, the keep's great
+  hall and the bone floor under the Pale Court, and a ladder down the yard's well into the cistern.
+- **Between levels:** two or three stairs each, set apart. The deep cells' two pits drop into the oubliettes.
+- **The lit way:** soul lamps stand only along the shortest ways between stairs; a passage without one leads off it.
+- **Where it leads:** the reliquary (two chests of the court's blood and coin, guarded by two dread knights); the
+  vestry (a chest with the *Sexton's Rounds*, a book that says plainly how the place is laid out); the Sluice, a
+  ladder in a masonry pipe that comes out under the island, a way out for whoever flies or glides; the oubliettes,
+  each with a gibbeted prisoner who can be freed like the yard's.
+- **Who is down there:** the pack's dead and the court. Labyrinth 0 posts 15 dread thralls, 8 dread ghouls, 2 dread
+  knights, 7 vampires and 7 elders, each at a mark, once (skeleton, zombie and wither skeleton where Ice and Fire
+  is out). Dead ends hold a cache, one of the dead, bones, a casket or webs in turn; every other cache is watched by
+  a dart trap in the wall behind it.
+- **Dressed like the rest:** the fortress's palette and Chipped cuts, going to polished blackstone, bone piers and
+  obsidian with depth; each chamber is furnished from the same table as the rooms above.
+
+## The defences (2026-12-18; Ian: "areas like the fortress should have base defenses too")
+
+The kit and what it is made of are in [defences.md](../defences.md). At the fortress (plan above):
+
+| Defence | Where | Count |
+|---|---|---|
+| Archers (helmed skeletons) | one on each of the outer curtain's 11 standing towers, two on each of the inner ward's 3, two over each gate | 21 |
+| Bat roosts (blinding bats, three to a roost) | four in the belfry, four under outer tower hats | 8 roosts, 24 bats |
+| Dart traps | one in each side wall of each gate passage; one behind every other cache below | 4 above, 5 to 7 below |
+| Barbed coping | the outer curtain's top course between towers | about 237 blocks |
+| Spikes and chevaux de frise | either side of the way between the gates | 8 and the frise |
+| The alarm | the Castellan holds it | one |
+
+**The alarm.** Everyone the fortress posts is of its garrison. When one of them first sees a player, and the
+Castellan lives within 48 blocks, a bell tolls there and up to 12 of the nearest garrison within 48 blocks who have
+no target turn on that player. One defender can raise it once a minute at most. **Kill the Castellan first and it
+never rings:** each defender then fights only what it sees. Nothing is spawned by it and nothing runs without a
+player in sight of a defender.
+
 ## Who holds it
 
 - **The Dread Lich, Withered Conjurer**, who is the Lich Lord here (Act 6 side boss, levels 450 to 550, fought at
@@ -223,6 +297,23 @@ The island's blight reaches the islands round it (`world/island/Taint`, `Maligna
 - **How it is bounded:** it is decided once, when an island generates, from the world seed and the island's distance
   to the fortress, and is saved with the island. Nothing ticks and nothing spreads in play, so it costs nothing and
   cannot run away. It changes only the island's own ground, never a building, a chest or a player's block.
+- **What grows and who lives there (2026-12-18; Ian: "flora and fauna ambience on tinted islands and they should be
+  the realm of undead and vampires"; "tinted" read as tainted):** on the taken ground only, by the island's strength
+  (`world/island/Haunt`, placed by `MalignancePiece.haunt` as the island generates):
+
+  | Strength | Grows | Lives |
+  |---|---|---|
+  | under 0.25 (the fringe) | dead bushes, cursed roots | bats, crows |
+  | 0.25 to 0.5 | also vampire orchids, snags (dead cursed and dark spruce trunks) | also dread thralls, a ghost |
+  | 0.5 to 0.8 (painted Malign Isle) | also graveyard patches of tombstones, bone piles with skulls, skull shrines | also dread ghouls, vampires |
+  | 0.8 and up | also gibbets | also elder vampires, a dread knight |
+
+  Growth covers 2% to 14% of taken columns. Dwellers are posted once, one post to a 12-block cell on 4% to 20% of
+  cells (a wholly taken island of 2,800 columns gets about four posts), so they cannot swamp the mob cap, and the
+  Malign Isle biome also spawns dread thralls and ghouls beside its vampires. Vampires stand only on islands the
+  biome rules, where Vampirism's own rule keeps the sun off them; under half strength the dwellers are the dead,
+  who do not burn. Sound and air: Malign Isle joins the highland sound bed and has falling ash and the soul sand
+  valley's loop (`tools/soundbeds.py`, `tools/atmosphere.py`).
 - **Also below:** the overworld's minor sky islands use the same structure type, so one that floats within reach
   under the fortress is tainted too. That reads well (the shadow falls on the land below) but was not asked for; it
   is a one-line change to stop.
@@ -263,6 +354,12 @@ No GitHub issues were filed for these yet (the repository is public; they wait o
    each faces the way it should (benches, desks, coffins, sconces) and that a goblet, jar, urn and cage look right
    empty.
 
+6. **The 2026-12-18 work in a world.** Compiled and unit-tested, never booted. Check: the labyrinth's five ways
+   down and its ladders; that the jail doors and gates (placed open) work by hand; the other mods' pieces face
+   right; a dart trap in a wall is loaded and fires; the archers do not burn; the bell tolls and stops tolling once
+   the Castellan is dead; whether vampires on a painted island keep out of the sun in the Welkin (the pack's
+   Vampirism config overrides the dimension; the biome tag should win, unseen); the causeway over the cistern.
+
 ## Choices Ian may want to change
 
 Recorded in [DESIGN-CALLS.md](../progression/DESIGN-CALLS.md) (2026-12-17). In short: in the Welkin over ring 3
@@ -271,3 +368,4 @@ generation rather than creeping in play; it does not lift when the Lich dies. Fr
 Sepulchre no longer generates; the Sexton's Register also works at the throne; the lieutenants do not join his fight.
 From the rework (2026-12-17): compiled by Wayworks in the Court tradition; the fortress is the whole island, with
 no islets and no ground way in; Chipped cuts and the decoration mods' furniture, with vanilla stand-ins; the Pale Court dark with a parapet, on piers; the gibbets back, eight of them, and what a freed prisoner does (table above).
+From 2026-12-18: the keep raised (on the coordinator's reading of "yes"); the labyrinth of three levels in four variants, its ways down and what it leads to; every decoration mod used where a piece suits; tainted isles grow and are peopled by strength, with no milder fringe biome; the defences and the Castellan's alarm.

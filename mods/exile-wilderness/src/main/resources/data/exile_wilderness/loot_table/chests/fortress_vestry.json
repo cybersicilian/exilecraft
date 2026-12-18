@@ -1,0 +1,44 @@
+{
+  "_comment": "The vestry's chest at the bottom of the labyrinth under the Fortress of Solitude (docs/places/fortress-of-solitude.md): the sexton's own account of the ways down, and the halls' common stores.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:lore_book",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{book:\"exile_wilderness:fortress_sextons_rounds\"}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "text": "Sexton's Rounds"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:chests/fortress_hall"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "exile_wilderness:chests/fortress_vestry"
+}

@@ -1,0 +1,640 @@
+{
+ "size": [
+  85,
+  40,
+  80
+ ],
+ "centre": [
+  42,
+  40,
+  39
+ ],
+ "seed": 1,
+ "fallbacks": {
+  "alpinewhispers:alpine_gneiss": "minecraft:cobbled_deepslate",
+  "amendments:skull_candle_soul": "minecraft:skeleton_skull",
+  "bakery:iron_bench": "minecraft:polished_deepslate_slab",
+  "bakery:iron_table": "minecraft:polished_deepslate_slab",
+  "beachparty:message_in_a_bottle": "minecraft:flower_pot",
+  "brewery:beer_mug": "minecraft:flower_pot",
+  "camping:sleeping_bag_brown": "minecraft:brown_carpet",
+  "candlelight:jewelry_box": "minecraft:flower_pot",
+  "chipped:ancient_oak_bookshelf": "minecraft:bookshelf",
+  "chipped:cracked_bone_block": "minecraft:bone_block",
+  "chipped:cracked_obsidian_bricks": "minecraft:obsidian",
+  "chipped:cracked_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:cubed_oak_webbed_bookshelf": "minecraft:bookshelf",
+  "chipped:dense_cobweb": "minecraft:cobweb",
+  "chipped:dusty_bookshelf": "minecraft:bookshelf",
+  "chipped:fractured_bone_block": "minecraft:bone_block",
+  "chipped:hanging_cobweb": "minecraft:cobweb",
+  "chipped:inscribed_obsidian": "minecraft:obsidian",
+  "chipped:iron_bowl_soul_lantern": "minecraft:soul_lantern",
+  "chipped:massive_blackstone_bricks": "minecraft:polished_blackstone_bricks",
+  "chipped:ornate_blackstone_pillar": "minecraft:polished_blackstone",
+  "chipped:small_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:varnished_barrel": "minecraft:barrel",
+  "create:andesite_ladder": "minecraft:ladder",
+  "createdeco:andesite_bars": "minecraft:iron_bars",
+  "createdeco:cracked_dusk_bricks": "minecraft:cracked_deepslate_bricks",
+  "createdeco:dusk_bricks": "minecraft:deepslate_bricks",
+  "decocraft:chandelier_medieval": "minecraft:soul_lantern",
+  "decocraft:coffin_1": "minecraft:polished_blackstone_slab",
+  "dndecor:blackstone_pillar": "minecraft:polished_blackstone",
+  "dndecor:cut_blackstone_bricks": "minecraft:polished_blackstone_bricks",
+  "dustydecorations:bovine_skull": "minecraft:skeleton_wall_skull",
+  "dustydecorations:canine_skull": "minecraft:skeleton_skull",
+  "dustydecorations:coiled_rope": "minecraft:brown_carpet",
+  "dustydecorations:empty_barrel": "minecraft:barrel",
+  "dustydecorations:fish_bones": "minecraft:skeleton_skull",
+  "dustydecorations:giant_chain": "minecraft:chain",
+  "dustydecorations:polished_blackstone_quoin": "minecraft:polished_blackstone",
+  "farm_and_charm:tool_rack": "minecraft:dark_oak_trapdoor",
+  "furniture:curtain_red": "minecraft:red_wall_banner",
+  "furniture:dark_oak_grandfather_clock": "minecraft:chiseled_bookshelf",
+  "handcrafted:dark_oak_bench": "minecraft:dark_oak_stairs",
+  "handcrafted:dark_oak_chair": "minecraft:dark_oak_stairs",
+  "handcrafted:dark_oak_table": "minecraft:dark_oak_slab",
+  "hearth_and_timber:dark_oak_beam": "minecraft:stripped_dark_oak_log",
+  "hearth_and_timber:groutless_rubblestone": "minecraft:cobbled_deepslate",
+  "iceandfire:dread_torch_wall": "minecraft:soul_wall_torch",
+  "lilis_pottery:black_bricks": "minecraft:deepslate_bricks",
+  "lilis_pottery:black_urn": "minecraft:decorated_pot",
+  "mcwbridges:balustrade_deepslate_bricks_bridge": "minecraft:deepslate_brick_slab",
+  "mcwdoors:jail_door": "minecraft:iron_bars",
+  "mcwfurnitures:dark_oak_bookshelf": "minecraft:bookshelf",
+  "mcwholidays:bat_sleeping": "minecraft:cobweb",
+  "mcwholidays:cornered_cobweb": "minecraft:cobweb",
+  "mcwholidays:ground_skeleton": "minecraft:skeleton_skull",
+  "mcwholidays:sitting_skeleton": "minecraft:skeleton_skull",
+  "mcwlights:chain_lantern": "minecraft:soul_lantern",
+  "mcwlights:iron_chandelier": "minecraft:soul_lantern",
+  "mcwlights:iron_triple_candle_holder": "minecraft:candle",
+  "mcwlights:iron_wall_candle_holder": "minecraft:soul_wall_torch",
+  "mcwtrpdoors:dark_oak_barred_trapdoor": "minecraft:dark_oak_trapdoor",
+  "quark:black_stool": "minecraft:black_carpet",
+  "quark:crate": "minecraft:barrel",
+  "quark:duskbound_lantern": "minecraft:crying_obsidian",
+  "stoneworks:deepslate_pavers": "minecraft:deepslate_tiles",
+  "supplementaries:ash_bricks": "minecraft:deepslate_bricks",
+  "supplementaries:blackstone_lamp": "minecraft:pearlescent_froglight",
+  "supplementaries:blackstone_tile": "minecraft:polished_blackstone_bricks",
+  "supplementaries:pedestal": "minecraft:polished_blackstone_wall",
+  "supplementaries:sconce_wall_soul": "minecraft:soul_wall_torch",
+  "vinery:dark_oak_wine_rack_big": "minecraft:chiseled_bookshelf",
+  "vinery:fermentation_barrel": "minecraft:barrel",
+  "vinery:wine_box": "minecraft:barrel"
+ },
+ "marks": [
+  {
+   "kind": "cache",
+   "at": [
+    -6,
+    -5,
+    13
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    -7,
+    -4,
+    13
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "court",
+   "at": [
+    -30,
+    -5,
+    3
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    10,
+    -5,
+    8
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    5,
+    -5,
+    29
+   ],
+   "facing": "north"
+  },
+  {
+   "kind": "elder",
+   "at": [
+    40,
+    -5,
+    -7
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    20,
+    -5,
+    24
+   ],
+   "facing": "north"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    20,
+    -4,
+    25
+   ],
+   "facing": "north"
+  },
+  {
+   "kind": "court",
+   "at": [
+    20,
+    -5,
+    -7
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    35,
+    -5,
+    3
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    -21,
+    -5,
+    33
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "elder",
+   "at": [
+    5,
+    -5,
+    -2
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    26,
+    -5,
+    -32
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    27,
+    -4,
+    -32
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "court",
+   "at": [
+    -20,
+    -5,
+    3
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    -30,
+    -5,
+    -27
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    10,
+    -5,
+    -37
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    -25,
+    -5,
+    -27
+   ]
+  },
+  {
+   "kind": "ghoul",
+   "at": [
+    15,
+    -5,
+    8
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    -10,
+    -5,
+    -32
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    -28,
+    -5,
+    8
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    -27,
+    -5,
+    9
+   ]
+  },
+  {
+   "kind": "ghoul",
+   "at": [
+    12,
+    -5,
+    -15
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    10,
+    -5,
+    -14
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    27,
+    -5,
+    20
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    -4,
+    -11,
+    -22
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    -3,
+    -10,
+    -22
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    20,
+    -11,
+    23
+   ]
+  },
+  {
+   "kind": "ghoul",
+   "at": [
+    5,
+    -11,
+    8
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    5,
+    -11,
+    -18
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    5,
+    -10,
+    -19
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    -25,
+    -11,
+    -17
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    -4,
+    -11,
+    28
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "elder",
+   "at": [
+    10,
+    -11,
+    18
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    -25,
+    -11,
+    19
+   ],
+   "facing": "north"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    -25,
+    -10,
+    20
+   ],
+   "facing": "north"
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    -5,
+    -11,
+    13
+   ]
+  },
+  {
+   "kind": "ghoul",
+   "at": [
+    25,
+    -11,
+    8
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    26,
+    -11,
+    -17
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    27,
+    -10,
+    -17
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    -15,
+    -11,
+    -12
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    -31,
+    -11,
+    3
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "elder",
+   "at": [
+    30,
+    -11,
+    13
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    -20,
+    -11,
+    -23
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    -20,
+    -10,
+    -24
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    15,
+    -11,
+    3
+   ]
+  },
+  {
+   "kind": "ghoul",
+   "at": [
+    20,
+    -11,
+    -7
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    10,
+    -11,
+    13
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    -25,
+    -11,
+    -12
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    15,
+    -11,
+    -2
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    12,
+    -11,
+    -10
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    10,
+    -11,
+    -9
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    17,
+    -11,
+    15
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    15,
+    -11,
+    16
+   ]
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    -5,
+    -11,
+    -2
+   ]
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    -5,
+    -11,
+    8
+   ]
+  },
+  {
+   "kind": "ghoul",
+   "at": [
+    -30,
+    -11,
+    -7
+   ]
+  },
+  {
+   "kind": "thrall",
+   "at": [
+    -15,
+    -17,
+    3
+   ]
+  },
+  {
+   "kind": "ghoul",
+   "at": [
+    10,
+    -17,
+    -2
+   ]
+  },
+  {
+   "kind": "ghoul",
+   "at": [
+    -5,
+    -17,
+    -2
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    10,
+    -17,
+    3
+   ]
+  },
+  {
+   "kind": "reliquary",
+   "at": [
+    1,
+    -17,
+    13
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "reliquary",
+   "at": [
+    1,
+    -17,
+    16
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "knight",
+   "at": [
+    -3,
+    -17,
+    13
+   ]
+  },
+  {
+   "kind": "knight",
+   "at": [
+    -3,
+    -17,
+    17
+   ]
+  },
+  {
+   "kind": "lectern",
+   "at": [
+    -13,
+    -17,
+    8
+   ]
+  }
+ ]
+}

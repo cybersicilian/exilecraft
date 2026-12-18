@@ -1,7 +1,7 @@
 {
  "size": [
   117,
-  51,
+  67,
   117
  ],
  "centre": [
@@ -11,6 +11,17 @@
  ],
  "seed": 0,
  "fallbacks": {
+  "alpinewhispers:arolla_pine_privy": "minecraft:spruce_planks",
+  "amendments:skull_candle_soul": "minecraft:skeleton_skull",
+  "bakery:bread_crate": "minecraft:barrel",
+  "bakery:iron_bench": "minecraft:polished_deepslate_slab",
+  "bakery:iron_table": "minecraft:polished_deepslate_slab",
+  "brewery:bar_counter": "minecraft:dark_oak_planks",
+  "brewery:beer_mug": "minecraft:flower_pot",
+  "camping:sleeping_bag_brown": "minecraft:brown_carpet",
+  "candlelight:deepslate_counter": "minecraft:deepslate_bricks",
+  "candlelight:jewelry_box": "minecraft:flower_pot",
+  "candlelight:table_set": "minecraft:flower_pot",
   "chipped:ancient_oak_bookshelf": "minecraft:bookshelf",
   "chipped:checkered_deepslate_tiles": "minecraft:deepslate_tiles",
   "chipped:cracked_bone_block": "minecraft:bone_block",
@@ -35,28 +46,81 @@
   "chipped:tuff_pillar": "minecraft:tuff_bricks",
   "chipped:varnished_barrel": "minecraft:barrel",
   "chipped:weathered_deepslate": "minecraft:deepslate",
+  "create:andesite_ladder": "minecraft:ladder",
+  "decocraft:birdcage_black": "minecraft:iron_bars",
+  "decocraft:book_stack_1": "minecraft:flower_pot",
+  "decocraft:chandelier_medieval": "minecraft:soul_lantern",
+  "decocraft:coffin_1": "minecraft:polished_blackstone_slab",
+  "decocraft:gravestone_1": "minecraft:cobbled_deepslate_wall",
+  "decocraft:gravestone_2": "minecraft:cobbled_deepslate_wall",
+  "decocraft:gravestone_3": "minecraft:cobbled_deepslate_wall",
+  "decocraft:gravestone_4": "minecraft:cobbled_deepslate_wall",
+  "decocraft:gravestone_5": "minecraft:cobbled_deepslate_wall",
+  "dustydecorations:book_stack": "minecraft:flower_pot",
+  "dustydecorations:bovine_skull": "minecraft:skeleton_wall_skull",
+  "dustydecorations:canine_skull": "minecraft:skeleton_skull",
+  "dustydecorations:coiled_rope": "minecraft:brown_carpet",
+  "dustydecorations:hanging_knives": "minecraft:chain",
+  "dustydecorations:hanging_sausages": "minecraft:chain",
+  "dustydecorations:ink_and_quill": "minecraft:flower_pot",
+  "dustydecorations:polished_tuff_quoin": "minecraft:polished_tuff",
+  "dustydecorations:scattered_papers": "minecraft:white_carpet",
+  "dustydecorations:vintage_globe": "minecraft:flower_pot",
+  "dustydecorations:wedged_cleaver": "minecraft:stone_button",
+  "exile_core:barbed_coping": "minecraft:iron_bars",
+  "farm_and_charm:flour_bag": "minecraft:white_wool",
+  "farm_and_charm:tool_rack": "minecraft:dark_oak_trapdoor",
+  "furniture:curtain_red": "minecraft:red_wall_banner",
+  "furniture:dark_oak_cabinet": "minecraft:dark_oak_planks",
+  "furniture:dark_oak_grandfather_clock": "minecraft:chiseled_bookshelf",
+  "furniture:dark_oak_mirror": "minecraft:black_wall_banner",
   "handcrafted:dark_oak_bench": "minecraft:dark_oak_stairs",
   "handcrafted:dark_oak_chair": "minecraft:dark_oak_stairs",
-  "handcrafted:dark_oak_counter": "minecraft:dark_oak_planks",
   "handcrafted:dark_oak_cupboard": "minecraft:dark_oak_planks",
   "handcrafted:dark_oak_desk": "minecraft:dark_oak_slab",
   "handcrafted:dark_oak_dining_bench": "minecraft:dark_oak_slab",
   "handcrafted:dark_oak_shelf": "minecraft:dark_oak_trapdoor",
   "handcrafted:dark_oak_table": "minecraft:dark_oak_slab",
-  "handcrafted:terracotta_wide_pot": "minecraft:decorated_pot",
+  "handcrafted:wither_skeleton_trophy": "minecraft:wither_skeleton_wall_skull",
+  "herbalbrews:jug": "minecraft:flower_pot",
+  "lilis_pottery:black_urn": "minecraft:decorated_pot",
+  "mcwdoors:jail_door": "minecraft:iron_bars",
+  "mcwfences:iron_cheval_de_frise": "minecraft:iron_bars",
+  "mcwfences:railing_deepslate_brick_wall": "minecraft:cobbled_deepslate_wall",
+  "mcwfurnitures:dark_oak_bookshelf": "minecraft:bookshelf",
+  "mcwholidays:sitting_skeleton": "minecraft:skeleton_skull",
+  "mcwholidays:slanted_gravestone": "minecraft:cobbled_deepslate_wall",
+  "mcwholidays:tall_gravestone": "minecraft:cobbled_deepslate_wall",
+  "mcwlights:iron_chandelier": "minecraft:soul_lantern",
+  "mcwlights:iron_triple_candle_holder": "minecraft:candle",
+  "mcwlights:iron_wall_candle_holder": "minecraft:soul_wall_torch",
+  "mcwpaths:blackstone_flagstone": "minecraft:polished_blackstone",
+  "mcwroofs:blackstone_roof": "minecraft:blackstone_stairs",
+  "mcwstairs:cobbled_deepslate_railing": "minecraft:cobbled_deepslate_wall",
+  "mcwwindows:blackstone_brick_arrow_slit": "minecraft:iron_bars",
+  "meadow:cheese_wheel": "minecraft:flower_pot",
+  "meadow:firewood": "minecraft:stripped_dark_oak_log",
+  "quark:black_stool": "minecraft:black_carpet",
+  "quark:crate": "minecraft:barrel",
+  "supplementaries:bamboo_spikes": "minecraft:pointed_dripstone",
   "supplementaries:cage": "minecraft:iron_bars",
   "supplementaries:candle_holder_red": "minecraft:red_candle",
   "supplementaries:goblet": "minecraft:flower_pot",
-  "supplementaries:jar": "minecraft:flower_pot",
+  "supplementaries:hourglass": "minecraft:flower_pot",
+  "supplementaries:pedestal": "minecraft:polished_blackstone_wall",
   "supplementaries:sconce_wall_soul": "minecraft:soul_wall_torch",
-  "supplementaries:urn": "minecraft:decorated_pot"
+  "supplementaries:urn": "minecraft:decorated_pot",
+  "vinery:dark_oak_wine_rack_big": "minecraft:chiseled_bookshelf",
+  "vinery:dark_oak_wine_rack_small": "minecraft:chiseled_bookshelf",
+  "vinery:fermentation_barrel": "minecraft:barrel",
+  "wok_and_bowl:rattan_basket": "minecraft:brown_wool"
  },
  "marks": [
   {
    "kind": "throne",
    "at": [
     0,
-    18,
+    26,
     13
    ],
    "facing": "south"
@@ -65,7 +129,7 @@
    "kind": "phylactery",
    "at": [
     0,
-    22,
+    30,
     18
    ]
   },
@@ -73,7 +137,7 @@
    "kind": "treasury",
    "at": [
     -3,
-    18,
+    26,
     13
    ],
    "facing": "south"
@@ -82,7 +146,7 @@
    "kind": "treasury",
    "at": [
     3,
-    18,
+    26,
     13
    ],
    "facing": "south"
@@ -90,7 +154,7 @@
   {
    "kind": "chest:chapel",
    "at": [
-    -16,
+    -15,
     1,
     9
    ],
@@ -107,56 +171,56 @@
   {
    "kind": "elder",
    "at": [
-    -17,
-    1,
-    17
-   ]
-  },
-  {
-   "kind": "court",
-   "at": [
     -16,
     1,
-    17
+    16
    ]
   },
   {
    "kind": "court",
    "at": [
-    -18,
+    -14,
     1,
-    22
+    16
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    -14,
+    1,
+    18
    ]
   },
   {
    "kind": "chest:cellar",
    "at": [
-    18,
+    16,
     1,
-    10
+    9
    ],
    "facing": "west"
   },
   {
    "kind": "lieutenant:cellar",
    "at": [
-    17,
+    15,
     1,
-    10
+    9
    ]
   },
   {
    "kind": "elder",
    "at": [
-    15,
+    16,
     1,
-    10
+    11
    ]
   },
   {
    "kind": "court",
    "at": [
-    16,
+    15,
     1,
     12
    ]
@@ -172,7 +236,7 @@
   {
    "kind": "chest:gaol",
    "at": [
-    10,
+    11,
     1,
     1
    ],
@@ -181,23 +245,15 @@
   {
    "kind": "lieutenant:gaol",
    "at": [
-    9,
+    10,
     1,
-    1
+    0
    ]
   },
   {
    "kind": "elder",
    "at": [
-    8,
-    1,
-    3
-   ]
-  },
-  {
-   "kind": "court",
-   "at": [
-    9,
+    10,
     1,
     -1
    ]
@@ -205,9 +261,17 @@
   {
    "kind": "court",
    "at": [
-    7,
+    10,
     1,
-    1
+    6
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    10,
+    1,
+    -2
    ]
   },
   {
@@ -259,6 +323,120 @@
    ]
   },
   {
+   "kind": "sentry",
+   "at": [
+    22,
+    12,
+    -4
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    20,
+    12,
+    -6
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    22,
+    12,
+    38
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    20,
+    12,
+    36
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -20,
+    12,
+    38
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -22,
+    12,
+    36
+   ]
+  },
+  {
+   "kind": "trap",
+   "at": [
+    -2,
+    2,
+    37
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -2,
+    8,
+    37
+   ]
+  },
+  {
+   "kind": "trap",
+   "at": [
+    2,
+    2,
+    37
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    2,
+    8,
+    37
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    4,
+    32,
+    18
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    0,
+    32,
+    22
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    -4,
+    32,
+    18
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    0,
+    32,
+    14
+   ]
+  },
+  {
    "kind": "court",
    "at": [
     -3,
@@ -288,6 +466,160 @@
     6,
     1,
     -22
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    15,
+    12,
+    53
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    39,
+    12,
+    39
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    53,
+    12,
+    15
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    53,
+    12,
+    -13
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    39,
+    12,
+    -37
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    15,
+    12,
+    -51
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -13,
+    12,
+    -51
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -51,
+    12,
+    -13
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -51,
+    12,
+    15
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -37,
+    12,
+    39
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -13,
+    12,
+    53
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    13,
+    12,
+    53
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    51,
+    12,
+    -13
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    -15,
+    12,
+    -51
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    -39,
+    12,
+    39
+   ]
+  },
+  {
+   "kind": "trap",
+   "at": [
+    -2,
+    2,
+    52
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -2,
+    8,
+    52
+   ]
+  },
+  {
+   "kind": "trap",
+   "at": [
+    2,
+    2,
+    52
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    2,
+    8,
+    52
    ]
   }
  ]
