@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
   "type": "exile_wilderness:landform",
   "config": {
     "shape": "boulders",

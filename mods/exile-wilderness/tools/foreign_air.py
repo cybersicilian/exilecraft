@@ -369,6 +369,12 @@ def pieces() -> dict[str, list[tuple[int, str]]]:
     }
 
 
+#: Mods whose set pieces are built of the mod's own blocks, and whose biome file names its own features and creatures:
+#: their features and their biome override carry the mod_loaded guard as well as the modifier. Terralith adds no
+#: blocks, so its pieces are vanilla and ours and load anywhere.
+OWN_BLOCKS = {V}
+
+
 def write_features() -> None:
     """The set pieces' configured and placed features, and a biome modifier adding each to its biome."""
     for kind in ("worldgen/configured_feature", "worldgen/placed_feature", "neoforge/biome_modifier"):
@@ -380,6 +386,13 @@ def write_features() -> None:
             cond = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": mod}]} if mod else {}
             w(f"data/{NS}/neoforge/biome_modifier/{fid.split(':', 1)[1]}.json",
               {**cond, "type": "neoforge:add_features", "biomes": biome, "features": fid, "step": STEPS[step]})
+            if biome.split(":", 1)[0] + ":" in OWN_BLOCKS:
+                # The features too: a state provider naming a block of a mod that is absent stops the registries
+                # loading (the GameTest server, 2026-12-17), whatever guards the modifier. Both files or neither, as
+                # a placed feature cannot load without its configured one.
+                for kind in ("configured_feature", "placed_feature"):
+                    at = ROOT / f"data/{NS}/worldgen/{kind}/{fid.split(':', 1)[1]}.json"
+                    at.write_text(json.dumps({**cond, **json.loads(at.read_text())}, indent=2) + "\n")
     print(sum(len(v) for v in table.values()), "set pieces in", len(table), "biomes")
 
 
@@ -414,6 +427,8 @@ def write_air(src: pathlib.Path, out: pathlib.Path, dry: bool) -> None:
             print("has its own air", biome)
             kept += 1
             continue
+        if ns + ":" in OWN_BLOCKS:
+            data = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": GUARDS[ns + ":"]}], **data}
         target = out / f"data/{ns}/worldgen/biome/{path}.json"
         if not dry:
             target.parent.mkdir(parents=True, exist_ok=True)
