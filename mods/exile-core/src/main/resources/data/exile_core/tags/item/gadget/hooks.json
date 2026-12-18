@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:hemp_grapnel",
+    "exile_core:silk_line",
+    "exile_core:barbed_grapnel",
+    "exile_core:sinew_sling",
+    "exile_core:reel_winch",
+    "exile_core:void_anchor"
+  ]
+}

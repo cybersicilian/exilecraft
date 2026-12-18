@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LBL",
+    "LIL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:leathers"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:cavebat_wings",
+    "count": 1
+  }
+}

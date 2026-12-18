@@ -272,10 +272,66 @@
       "change": "loot"
     },
     {
+      "id": "exile_core:arc_pack",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 35,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:aurora_wings",
+      "act": 9,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 45,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:barbed_grapnel",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:cavebat_wings",
+      "act": 4,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:challenge_gorget",
       "act": 3,
       "change": "keep",
       "skill": "smithing",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:cinder_wings",
+      "act": 5,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 25,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:dragonfly_wings",
+      "act": 7,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 35,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:duskmoth_wings",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
       "level": 15,
       "station": "exile:workbench"
     },
@@ -288,7 +344,87 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:hemp_grapnel",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:kettle_pack",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:knife_bandolier",
+      "act": 2,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:petrel_wings",
+      "act": 6,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:powder_harness",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 25,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:reel_winch",
+      "act": 6,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:samara_wings",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:silk_line",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:sinew_sling",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:void_anchor",
+      "act": 8,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 40,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:waxwing_pinions",
       "act": 2,
       "change": "keep",
       "skill": "tailoring",

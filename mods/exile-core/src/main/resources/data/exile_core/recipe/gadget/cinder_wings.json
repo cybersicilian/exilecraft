@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RMR",
+    "FCF"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:blaze_rod"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    },
+    "F": {
+      "tag": "c:feathers"
+    },
+    "C": {
+      "tag": "c:ingots/cobalt"
+    }
+  },
+  "result": {
+    "id": "exile_core:cinder_wings",
+    "count": 1
+  }
+}

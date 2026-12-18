@@ -1,4 +1,5 @@
 {
   "replace": false,
-  "values": ["minecraft:elytra", {"id": "#sophisticatedbackpacks:backpacks", "required": false}]
+  "values": ["minecraft:elytra", {"id": "#sophisticatedbackpacks:backpacks", "required": false},
+    "#exile_core:gadget/wings", "#exile_core:gadget/packs"]
 }

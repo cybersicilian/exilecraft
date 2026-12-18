@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FHF",
+    "FSF",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:feathers"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "exile_core:waxwing_pinions",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:waxwing_pinions",
+    "exile_core:duskmoth_wings",
+    "exile_core:samara_wings",
+    "exile_core:cavebat_wings",
+    "exile_core:cinder_wings",
+    "exile_core:petrel_wings",
+    "exile_core:dragonfly_wings",
+    "exile_core:aurora_wings"
+  ]
+}

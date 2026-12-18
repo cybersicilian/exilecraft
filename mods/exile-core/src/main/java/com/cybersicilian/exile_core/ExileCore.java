@@ -127,6 +127,7 @@ public final class ExileCore {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                 e.register(com.cybersicilian.exile_core.vehicle.VehicleWorkHeadsGameTest.class));
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
+        com.cybersicilian.exile_core.gadget.Gadgets.init(modBus);   // wings, jetpacks, grappling hooks
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
         com.cybersicilian.exile_core.shop.PriceSlip.init(modBus);   // price slips carried between towns (#2125)
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)

@@ -9,7 +9,7 @@ to add to it.
 | Slot | Holds | Size |
 | --- | --- | --- |
 | Accessory pool (`curio`) | any accessory of any mod but wings, packs, ammo and shields (Ian, 2026-11-30): rings, necklaces, belts, charms, hats, gloves, shoes, goggles, the atlas, Tide's gauges, the Aether's gloves and pendants | 3, growing to 6 (the Seal Harness adds 1, #3455; the implant frame adds 2, #2968; Mantlefolk have all 6) |
-| Back (`back`) | one backpack, or wings (the elytra): fly or carry. The Paraglider is held, not worn | 1 |
+| Back (`back`) | one backpack, or wings (the elytra, or a pair from [the catalogue](accessories-catalogue.md)), or a jetpack: fly or carry. The Paraglider and grappling hooks are held, not worn | 1 |
 | Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
 | Armour (head, chest, legs, feet) | armour only: any `ArmorItem` (Tinkers' armour too) and `#exile_core:worn_as_armor` | 4 |
 | Arrows (`ammo`) | arrows and rockets, drawn by bows and crossbows after a hand and before the bag | 1, growing to 3 |
@@ -120,6 +120,10 @@ and so are the seven names Artifacts borrowed from Terraria (the Cloud in a Bott
 (lucky horseshoe, stopwatch, metal detector) stay. `tools/lang/terraria_names.py` holds the table and writes Core's
 `assets/terra_curio/` and `assets/artifacts/` lang (Core loads after both); `--check` fails on any Terraria name in
 the repository's lang files.
+
+**Wings, jetpacks and grappling hooks (Ian, 2026-12-18).** Three families of Exile Core's own, seventeen pieces, one
+verb each: [accessories-catalogue.md](accessories-catalogue.md), with the survey behind them and the pieces from other
+games proposed next.
 
 ## Known limits
 

@@ -1,0 +1,22 @@
+Draw a sprite sheet of Minecraft-style pixel-art ITEM ICONS of wings, jetpacks and grappling hooks, as if each were a 16x16 item drawn by Mojang and enlarged with hard square pixels. One square 1024x1024 image. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no text, no numbers, no drop shadows. 6 columns by 3 rows, every icon centred in its own equal cell, none touching a neighbour or a cell edge. Draw each object BIG, filling about 85% of its cell, one whole object by itself (no hand, no body, no scenery), face on; a long thin thing lies on the diagonal from lower left to upper right. A bold silhouette that differs from its neighbours, a one-pixel near-black outline, light from the top left, 4 or 5 clear shades per material in clean clusters, no gradients, no dithering, no noise. Details are few and large, at least two sprite pixels wide, so the icon still reads when reduced to 16x16. A quiet body and one or two bright accents.
+COLOUR RULE: no magenta, pink or purple in any icon except where a line says violet.
+Wings are a matched pair, spread, seen from behind, joined at a small harness in the middle; each pair has its own outline. Jetpacks are seen from behind with two shoulder straps. Grappling hooks are a hook head on a short coil of line, each head its own shape.
+Icons, left to right, top to bottom, exactly one per cell:
+1 Waxwing Pinions: a pair of plain bird wings of grey-brown feathers on a wooden frame, the feather tips dipped in yellow beeswax.
+2 Duskmoth Wings: a pair of broad, rounded moth wings, dusty grey-brown, each with one big pale eyespot.
+3 Samara Wings: a pair of long single-bladed maple seed wings (samaras), papery tan with green veins, joined at two round seeds.
+4 Cavebat Wings: a pair of dark leather bat wings with bone fingers and scalloped lower edges.
+5 Cinder Wings: a pair of charred black feather wings with glowing orange ember edges and a few sparks.
+6 Petrel Wings: a pair of long, narrow, pointed seabird wings, slate grey above and white below, with a brass harness.
+7 Dragonfly Wings: two pairs of long, narrow, clear glassy dragonfly wings with dark veins on a small nickel harness.
+8 Aurora Wings: a pair of tall wings made of hanging ribbons of light, teal and green fading to pale gold at the tips.
+9 Kettle Pack: a round copper kettle boiler worn as a backpack, with a small chimney puffing white steam and two leather straps.
+10 Powder Harness: a leather harness with two short iron rocket tubes side by side and a red fuse cord.
+11 Arc Pack: a boxy nickel backpack with two glass coils glowing electric yellow and a small lightning mark.
+12 Hemp Grapnel: a simple three-pronged iron grapnel on a coil of tan hemp rope.
+13 Silk Line: a slim single silver hook on a neat coil of white silk thread.
+14 Barbed Grapnel: a harpoon-headed steel hook with big backward barbs on a coil of dark tarred cord.
+15 Sinew Sling: a Y-shaped forked hook with a stretchy pink-brown sinew band and a blob of green slime.
+16 Reel Winch: a brass hand winch drum with a crank handle, wound with steel cable ending in a hook.
+17 Void Anchor: a small ship's anchor of dark metal with a glowing violet eye in its crown, on a pale cord.
+18 Rope Coil: a plain coil of tan rope tied with a cord.

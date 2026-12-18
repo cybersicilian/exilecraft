@@ -17706,3 +17706,22 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **The overworld's deeps are sunk now**, by the Welkin's uplift turned over: shelf to 23 deep untouched, floor past it dropped by up to 62, easing onto y -40 (the lava line is -54). Numbers in `sea/deeps.json`, chosen without a survey of a real world (#3603).
 - **Sea water darkens with depth**: colour fails from 16 down, near black with 26 blocks of sight by 72; night vision and conduit power halve it. Client only.
 - **The dimension is proposed, not built**: the Welkin's mirror at the same x, y, z, 1,024 deep by default, crossed by sinking through dark water, its life drawn from Alex's Caves' Abyssal Chasm, sealed hulls as the soft gate. "The Fathom" is a placeholder name. All five are his calls.
+
+## Wings, grappling hooks and jetpacks are families (2026-12-18; Ian: "we're going to need to go through Terraria's accessories and other games accessories and use those as inspirations for items. Wings, grappling hooks, and jetpacks are all necessaries"; the particulars are the agent's defaults, docs/accessories-catalogue.md)
+
+- **Three families of Exile Core's own, one verb a piece:** eight wings (Acts 2 to 9), three jetpacks (Acts 3, 5, 7),
+  six grappling hooks (Acts 2 to 8). This overrules the 2026-11-28 audit's "covered" for wings, hooks and flight
+  (docs/progression/terraria/player-power.md) and "powered gear cut" for packs.
+- **Wings are Terraria's, not the elytra:** worn on the back (fly or carry), hold jump to climb on the stamina wheel,
+  keep it held to glide. No new meter. Tinkers wings from the wing membrane stay the pack's speed flight (Act 8).
+- **Climb speed, stamina cost, reach and thrust rise by act as that act's grade** (automation-tiers call); the verb is
+  what tells two pieces apart, and no two share one (`GadgetTest`).
+- **Jetpacks are fed, wings run on breath:** coal or charcoal (Kettle Pack), gunpowder a blast (Powder Harness), charge
+  cells (Arc Pack). Create Jetpack's hover pack keeps hovering to itself.
+- **Hooks are held, in either hand,** thrown with the use key: no new key and no new slot (Ian's slot list stands). Reach
+  follows `AgilityRules.grappleReach`, as ParCool's hook did.
+- **ParCool's hook is not cut yet:** it is Ian's call, with a recommendation to cut it
+  ([#3598](https://github.com/cybersicilian/exilecraft/issues/3598)).
+- **Seventeen more pieces from other games are proposed, not built**
+  ([#3599](https://github.com/cybersicilian/exilecraft/issues/3599)).
+

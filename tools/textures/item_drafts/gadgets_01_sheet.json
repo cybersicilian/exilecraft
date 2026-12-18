@@ -1,0 +1,21 @@
+{
+  "gadgets_01": {"grid": [6, 3], "cells": [
+    {"exile_core:item/waxwing_pinions": ["ash", "wood", "beeswax"]},
+    {"exile_core:item/duskmoth_wings": ["ash", "parchment", "soot_rag"]},
+    {"exile_core:item/samara_wings": ["parchment", "foliage", "wood"]},
+    {"exile_core:item/cavebat_wings": ["collier_leather", "bone", "soot_rag"]},
+    {"exile_core:item/cinder_wings": ["soot_rag", "ember", "safety_orange"]},
+    {"exile_core:item/petrel_wings": ["steel", "bone_white", "brass"]},
+    {"exile_core:item/dragonfly_wings": ["glass", "nickel", "soot_rag"]},
+    {"exile_core:item/aurora_wings": ["chord_teal", "foliage", "beaten_gold"]},
+    {"exile_core:item/kettle_pack": ["copper", "leather", "steam"]},
+    {"exile_core:item/powder_harness": ["leather", "iron", "blood"]},
+    {"exile_core:item/arc_pack": ["nickel", "amber_lamp", "glass"]},
+    {"exile_core:item/hemp_grapnel": ["iron", "linen"]},
+    {"exile_core:item/silk_line": ["silver", "bone_white"]},
+    {"exile_core:item/barbed_grapnel": ["steel", "soot_rag"]},
+    {"exile_core:item/sinew_sling": ["iron", "hide", "earth_slime"]},
+    {"exile_core:item/reel_winch": ["brass", "steel", "wood"]},
+    {"exile_core:item/void_anchor": ["gunmetal", "void_violet", "linen"]}
+  ]}
+}

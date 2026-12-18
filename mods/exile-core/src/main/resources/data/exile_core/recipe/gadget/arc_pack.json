@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NCN",
+    "NRN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:ingots/nickel"
+    },
+    "C": {
+      "item": "exile_core:charge_cell"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    }
+  },
+  "result": {
+    "id": "exile_core:arc_pack",
+    "count": 1
+  }
+}
