@@ -21,9 +21,9 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 
 /**
- * A sky settlement's isle and its dock (#3589, docs/sky-cities.md): the ground the town stands on, laid chunk by
- * chunk before its buildings ({@link SkyIsle} decides every block), and a jetty run out over the rim to a mooring
- * mast, where airships berth and flyers land. The jetty's landward end is the town's gate ({@link #gate}), as a
+ * One isle of a sky settlement (#3589, docs/sky-cities.md): the ground one building stands on, laid chunk by chunk
+ * before the buildings ({@link SkyIsle} decides every block; {@link SkyCluster} sets the isles out). One isle of the
+ * town keeps the dock: a jetty run out over the rim to a mooring mast, where airships berth and flyers land. The jetty's landward end is the town's gate ({@link #gate}), as a
  * cavern town's mouth is: the path network ends there. Everything the start chose is saved with the piece, so every
  * chunk lays the same isle.
  */
@@ -34,15 +34,35 @@ public final class SkyIslePiece extends StructurePiece {
     final SkyIsle isle;
     final SkySite.Palette palette;
     final SkySite.Dock dock;
-    /** The side the jetty runs out on. */
+    /** The side the jetty runs out on; null on an isle without the dock. */
+    @javax.annotation.Nullable
     final Direction side;
 
-    SkyIslePiece(SkyIsle isle, SkySite.Palette palette, SkySite.Dock dock) {
+    SkyIslePiece(SkyIsle isle, SkySite.Palette palette, SkySite.Dock dock, @javax.annotation.Nullable Direction side) {
         super(Settlements.SKY_ISLE.get(), 0, box(isle));
         this.isle = isle;
         this.palette = palette;
         this.dock = dock;
-        this.side = Direction.from2DDataValue((int) (isle.seed() >>> 32 & 3));
+        this.side = side;
+    }
+
+    /** Whether this isle keeps the town's dock. */
+    boolean docked() {
+        return side != null;
+    }
+
+    /** The timber of a dock or a bridge, read from a piece's tag and written to it. */
+    static SkySite.Dock timber(net.minecraft.core.HolderGetter<net.minecraft.world.level.block.Block> blocks, CompoundTag tag) {
+        return new SkySite.Dock(NbtUtils.readBlockState(blocks, tag.getCompound("planks")),
+                tag.contains("slab") ? NbtUtils.readBlockState(blocks, tag.getCompound("slab")) : SkySite.Dock.DEFAULT.slab(),
+                NbtUtils.readBlockState(blocks, tag.getCompound("fence")), NbtUtils.readBlockState(blocks, tag.getCompound("post")));
+    }
+
+    static void timber(SkySite.Dock dock, CompoundTag tag) {
+        tag.put("planks", NbtUtils.writeBlockState(dock.planks()));
+        tag.put("slab", NbtUtils.writeBlockState(dock.slab()));
+        tag.put("fence", NbtUtils.writeBlockState(dock.fence()));
+        tag.put("post", NbtUtils.writeBlockState(dock.post()));
     }
 
     public SkyIslePiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -55,9 +75,8 @@ public final class SkyIslePiece extends StructurePiece {
         if (strata.isEmpty()) strata.addAll(SkySite.Palette.DEFAULT.strata());
         this.palette = new SkySite.Palette(NbtUtils.readBlockState(blocks, tag.getCompound("top")),
                 NbtUtils.readBlockState(blocks, tag.getCompound("filler")), List.copyOf(strata));
-        this.dock = new SkySite.Dock(NbtUtils.readBlockState(blocks, tag.getCompound("planks")),
-                NbtUtils.readBlockState(blocks, tag.getCompound("fence")), NbtUtils.readBlockState(blocks, tag.getCompound("post")));
-        this.side = Direction.from2DDataValue(tag.getInt("side"));
+        this.dock = timber(blocks, tag);
+        this.side = tag.contains("side") ? Direction.from2DDataValue(tag.getInt("side")) : null;
     }
 
     @Override
@@ -74,10 +93,8 @@ public final class SkyIslePiece extends StructurePiece {
         ListTag strata = new ListTag();
         for (BlockState s : palette.strata()) strata.add(NbtUtils.writeBlockState(s));
         tag.put("strata", strata);
-        tag.put("planks", NbtUtils.writeBlockState(dock.planks()));
-        tag.put("fence", NbtUtils.writeBlockState(dock.fence()));
-        tag.put("post", NbtUtils.writeBlockState(dock.post()));
-        tag.putInt("side", side.get2DDataValue());
+        timber(dock, tag);
+        if (side != null) tag.putInt("side", side.get2DDataValue());
     }
 
     /** The isle's whole reach, the jetty's run on every side (whichever it takes), from the deepest lobe to the mast's lantern. */
@@ -87,7 +104,7 @@ public final class SkyIslePiece extends StructurePiece {
                 isle.cx() + rx, isle.floor() + MAST + 1, isle.cz() + rz);
     }
 
-    /** How far from the isle's middle its ground ends on the jetty's side. */
+    /** How far from the isle's middle its ground ends on the jetty's side (the docked isle only). */
     int rim() {
         return isle.rim(side.getStepX(), side.getStepZ());
     }
@@ -111,7 +128,7 @@ public final class SkyIslePiece extends StructurePiece {
                 for (int y = bottom; y <= top; y++) level.setBlock(p.set(x, y, z), block(x, y, z, top), 2);
             }
         }
-        jetty(level, chunkBox);
+        if (side != null) jetty(level, chunkBox);
     }
 
     /** The isle's block at a spot: its top, {@link SkyIsle#SOIL} of soil, then the rock in its bands. */

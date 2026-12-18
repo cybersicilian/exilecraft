@@ -68,6 +68,42 @@ class SkyIsleTest {
     }
 
     @Test
+    void aTownIsSetOutAsIslesApartJoinedInOneTree() {
+        // a hall and five houses packed along a street, as a town plan lays them
+        List<int[]> rects = List.of(new int[] {-10, 3, 10, 20}, new int[] {-26, 3, -14, 13}, new int[] {14, 3, 25, 14},
+                new int[] {-8, -12, 4, -1}, new int[] {8, -11, 19, -1}, new int[] {-24, -12, -12, -1});
+        SkyCluster.Plan plan = SkyCluster.plan(rects, 6, 26, 22, 420, 99L);
+        assertEquals(rects.size(), plan.parts().size());
+        assertEquals(rects.size() - 1, plan.bridges().size(), "one tree of bridges");
+        SkyCluster.Part hall = plan.parts().get(0);
+        assertEquals(0, hall.dx() + hall.dy() + hall.dz(), "the hall stays where the plan put it");
+        assertEquals(420, hall.isle().floor());
+        for (int i = 0; i < rects.size(); i++) {
+            SkyCluster.Part p = plan.parts().get(i);
+            int[] r = rects.get(i);
+            assertTrue(Math.abs(p.dy()) <= SkyCluster.RISE);
+            assertEquals(420 + p.dy(), p.isle().floor());
+            for (int x = r[0]; x <= r[2]; x++) {   // its building's footprint is ground, on no other isle
+                for (int z = r[1]; z <= r[3]; z++) {
+                    assertTrue(p.isle().on(x + p.dx(), z + p.dz()));
+                    for (int j = 0; j < rects.size(); j++) {
+                        if (j != i) assertFalse(plan.parts().get(j).isle().on(x + p.dx(), z + p.dz()), i + " on " + j);
+                    }
+                }
+            }
+        }
+        assertTrue(plan.dock() > 0, "the dock is on an outer isle");
+        for (SkyBridge b : plan.bridges()) {
+            assertTrue(b.length() >= 2 * SkyBridge.INSIDE);
+            assertTrue(Math.abs(b.y1() - b.y0()) <= SkyCluster.STEP);
+            var cells = b.cells();
+            assertTrue(cells.values().stream().anyMatch(SkyBridge.Cell::rail));
+            assertEquals(b.y0(), cells.get(SkyBridge.key(b.x0(), b.z0())).y(), "level with the first isle's top");
+            assertEquals(b.y1(), cells.get(SkyBridge.key(b.x1(), b.z1())).y(), "and with the second's");
+        }
+    }
+
+    @Test
     void everySkyTownIsOfThePeoplesWhoFly() {
         assertEquals(SkyPeoples.AERIEBORN, SkyPeoples.lead());
         assertTrue(SkyPeoples.weights(Settlements.Size.HUB).keySet().stream().allMatch(SkyPeoples.FLYERS::containsKey));

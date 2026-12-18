@@ -32,9 +32,10 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * the structure set's placement. A surface start stands on the best dry spot near the chunk's middle scored for water,
  * a crossing and a ruin ({@link SurfaceSite}, its {@code surface} settings, #2752). A cavern start also cuts its kit
  * into the hollow's walls (wall rooms and ledges, shelf farms, bridges) for the people drawn to lead it
- * ({@link CavernKitPiece}, #2759). {@code site} {@code sky} raises an isle of its own in the open sky and lays the town
- * on it ({@link SkyIslePiece}, its {@code sky} settings, #3589): clear of the wild islands and the peaks
- * ({@link SkySite}), with a dock at the rim as its gate, and wearing the settings' biome where the dimension paints.
+ * ({@link CavernKitPiece}, #2759). {@code site} {@code sky} raises isles of its own in the open sky and lays the town
+ * on it ({@link SkyCluster}, its {@code sky} settings, #3589): every building on its own isle ({@link SkyIslePiece}),
+ * the isles joined by sky bridges ({@link SkyBridgePiece}), clear of the wild islands and the peaks ({@link SkySite}),
+ * with a dock on the outermost as its gate, and wearing the settings' biome where the dimension paints.
  */
 public final class SettlementStructure extends Structure implements com.cybersicilian.exile_core.world.gen.QuickSite,
         com.cybersicilian.exile_core.world.gen.PaintsBiome {
@@ -190,9 +191,11 @@ public final class SettlementStructure extends Structure implements com.cybersic
 
     /**
      * A sky settlement (#3589, docs/sky-cities.md): a clear spot of sky near the chunk's middle ({@link SkySite#spot}),
-     * a level over the ground under it ({@link SkySite#floor}), the town planned on level ground there, and the isle
-     * fitted round its lots and streets ({@link SkyIsle#fit}). The isle is laid first, then the buildings on its top
-     * (which need no groundwork, as on a cavern's floor), then the streets worn into its grass.
+     * a level over the ground under it ({@link SkySite#floor}), the town planned on level ground there, and then set
+     * out as a cluster ({@link SkyCluster}): every building on an isle of its own, the isles pushed apart and joined by
+     * sky bridges, the outermost keeping the dock. The bridges are laid first, then the isles over their ends, then the
+     * buildings on the isles' level tops (which need no groundwork, as on a cavern's floor). The bridges are its
+     * streets: none is worn.
      */
     private Optional<GenerationStub> skyTown(GenerationContext ctx, int mx, int mz, long seed) {
         ChunkGenerator gen = ctx.chunkGenerator();
@@ -203,45 +206,42 @@ public final class SettlementStructure extends Structure implements com.cybersic
                 SkySite.starts(ctx, sky.clearOf(), sky.reach() + sky.clearBlocks()));
         if (spot.isEmpty()) return Optional.empty();
         int x = spot.get()[0], z = spot.get()[1];
-        java.util.OptionalInt level = SkySite.floor(sky, seed, x, z, sky.radius() * 2, SkyIsle.deepest(sky.depth()),
+        // The cluster's isles stand up to SkyCluster.RISE under the hall's, and spread well past its own reach.
+        java.util.OptionalInt level = SkySite.floor(sky, seed, x, z, sky.radius() * 4, SkyIsle.deepest(sky.depth()) + SkyCluster.RISE,
                 (gx, gz) -> gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise));
         if (level.isEmpty()) return Optional.empty();
         int floor = level.getAsInt();
-        // Its layout suits the biome the isle will wear, not the cold sky it is raised in.
+        // Its layout suits the biome the isles will wear, not the cold sky they are raised in.
         Holder<Biome> biome = sky.biome().orElseGet(() -> ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x),
                 QuartPos.fromBlock(floor), QuartPos.fromBlock(z), noise.sampler()));
         Optional<Blueprints.Layout> layout = Blueprints.INSTANCE.layoutFor(culture, Blueprints.biome(biome), seed, sky.styles());
         if (layout.isEmpty()) return Optional.empty();
-        TownPlan.Plan plan = TownPlan.layout(layout.get(), size, x, z, act, seed, Blueprints.INSTANCE::get, TownPlan.flat(floor));
-        List<TownPlan.Lot> lots = plan.lots();
+        List<TownPlan.Lot> lots = TownPlan.layout(layout.get(), size, x, z, act, seed, Blueprints.INSTANCE::get, TownPlan.flat(floor)).lots();
         if (lots.isEmpty()) return Optional.empty();
         boolean room = lots.stream().anyMatch(l -> TownPlan.townHall(l.blueprint()));
+        Blueprints.Layout chosen = layout.get();
+        List<int[]> rects = new ArrayList<>();
+        for (TownPlan.Lot lot : lots) {
+            var box = new SettlementPiece(lot, false, chosen.id(), size, true, false).getBoundingBox();
+            rects.add(new int[] {box.minX(), box.minZ(), box.maxX(), box.maxZ()});
+        }
+        SkyCluster.Plan cluster = SkyCluster.plan(rects, sky.margin(), sky.radius(), sky.depth(), floor, seed);
+        List<SkyIslePiece> isles = new ArrayList<>();
         List<SettlementPiece> buildings = new ArrayList<>();
-        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
         for (int i = 0; i < lots.size(); i++) {
-            SettlementPiece b = new SettlementPiece(lots.get(i), i == 0, layout.get().id(), size, true, !room);
-            buildings.add(b);
-            minX = Math.min(minX, b.getBoundingBox().minX());
-            minZ = Math.min(minZ, b.getBoundingBox().minZ());
-            maxX = Math.max(maxX, b.getBoundingBox().maxX());
-            maxZ = Math.max(maxZ, b.getBoundingBox().maxZ());
+            SkyCluster.Part part = cluster.parts().get(i);
+            TownPlan.Lot lot = lots.get(i);
+            TownPlan.Lot moved = new TownPlan.Lot(lot.blueprint(), lot.variant(), lot.stage(),
+                    lot.origin().offset(part.dx(), part.dy(), part.dz()), lot.rotation(), lot.tier());
+            buildings.add(new SettlementPiece(moved, i == 0, chosen.id(), size, true, !room));
+            isles.add(new SkyIslePiece(part.isle(), sky.palette(), sky.dock(),
+                    i == cluster.dock() ? net.minecraft.core.Direction.from2DDataValue(cluster.side()) : null));
         }
-        for (List<int[]> line : plan.streets()) {
-            for (int[] at : line) {
-                minX = Math.min(minX, at[0]);
-                minZ = Math.min(minZ, at[1]);
-                maxX = Math.max(maxX, at[0]);
-                maxZ = Math.max(maxZ, at[1]);
-            }
-        }
-        SkyIsle isle = SkyIsle.fit(minX, minZ, maxX, maxZ, sky.margin(), sky.radius(), floor, sky.depth(), seed);
-        SkyIslePiece ground = new SkyIslePiece(isle, sky.palette(), sky.dock());
-        Optional<StreetPiece> streets = plan.streets().isEmpty() ? Optional.empty()
-                : Optional.of(new StreetPiece(plan.streets(), floor, true));
-        return Optional.of(new GenerationStub(lots.get(0).middle(), builder -> {
-            builder.addPiece(ground);
+        BlockPos hall = buildings.get(0).middle();
+        return Optional.of(new GenerationStub(hall, builder -> {
+            for (SkyBridge bridge : cluster.bridges()) builder.addPiece(new SkyBridgePiece(bridge, sky.dock()));
+            isles.forEach(builder::addPiece);
             buildings.forEach(builder::addPiece);
-            streets.ifPresent(builder::addPiece);
         }));
     }
 

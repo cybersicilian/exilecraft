@@ -69,7 +69,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Town tongues 12/18** (written, not compiled): a town's home tongue is one of six regional tongues (`"towns": true` in the tongue's file: hedge, fell, tide, fen, rootsong, gloam; `TownTongue.regional`), not any of the 15. The other nine are heard only from their own peoples. Towns already saved keep theirs. docs/languages.md § Six in the towns.
 
-**Welkin sky cities 12/18** ([#3589](https://github.com/cybersicilian/exilecraft/issues/3589); written, not compiled): a `sky` site on `exile_command:settlement` raises its own isle with a dock and is peopled by species that fly (the Aviari). See `docs/sky-cities.md`; follow-ups #3590, #3591, #3592.
+**Welkin sky cities 12/18** ([#3589](https://github.com/cybersicilian/exilecraft/issues/3589); written, not compiled): a `sky` site on `exile_command:settlement` raises a cluster of isles, one per building, joined by sky bridges, with a dock on the outermost, and is peopled by species that fly (the Aviari). See `docs/sky-cities.md`; follow-ups #3590, #3591, #3592.
 
 **Biome ambience 12/17** (no issue yet: the pass was told to open none): sound beds, small life and air for the biomes that had none, as three data tables in `mods/exile-wilderness/tools` (`soundbeds.py`, `critter_homes.py`, `mod_air.py`) and a survey tool (`tools/worldgen/biome_content/ambience.py` -> docs/biome-ambience.md). On the LOCAL branch `biome-ambience` (one commit over main, not pushed, not on main; its files also stand uncommitted in this working copy). Not built, booted or heard. Detail, what was left alone and what to check in game: docs/biome-audit.md § Ambience pass.
 

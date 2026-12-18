@@ -2,10 +2,10 @@
 
     python3 tools/worldgen/sky_city_preview.py OUT_DIR [seed]
 
-The isle and dock come from the real SkyIsle (javac, no Gradle; sky_city_preview/SkyIslePreview.java repeats
-SkyIslePiece's block choice and jetty). The buildings are the real Japanese blueprint templates the town layout names.
-Where each building stands is this script's own simple street, not TownPlan's (which needs the game): the hall in the
-middle of the street's south side, the rest facing the street in turn. Drawn in flat colours with island_preview's
+The isles, bridges and dock come from the real SkyCluster, SkyIsle and SkyBridge (javac, no Gradle;
+sky_city_preview/SkyIslePreview.java repeats the pieces' block choice and jetty). The buildings are the real Japanese blueprint templates the town layout names.
+Where each building stands before the cluster spreads them is this script's own simple street, not TownPlan's (which
+needs the game): the hall in the middle of the street's south side, the rest facing the street in turn. Drawn in flat colours with island_preview's
 renderer. Writes eyrie.png, city.png (as generated: every building at its first stage) and city-grown.png (every stage).
 """
 import gzip
@@ -22,12 +22,13 @@ import island_preview as ip
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "datapacks/exile-world/data/exile_command"
-SHAPE = ROOT / "mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth/SkyIsle.java"
+GROWTH = ROOT / "mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth"
+SHAPES = [GROWTH / f"{n}.java" for n in ("SkyIsle", "SkyBridge", "SkyCluster")]
 HARNESS = Path(__file__).resolve().parent / "sky_city_preview/SkyIslePreview.java"
 MAIN = "com.cybersicilian.exile_command.role.growth.SkyIslePreview"
 FLOOR = 420
 # The sky settings of settlement_sky_hamlet.json and settlement_sky_hub.json: margin, radius, depth.
-SIZES = {"hamlet": (12, 36, 16, 2, 0), "hub": (16, 64, 28, 99, 3)}
+SIZES = {"hamlet": (5, 20, 14, 2, 0), "hub": (6, 26, 22, 99, 3)}
 STREET, GAP, HALF_RUN = 3, 3, 34
 
 # Flat colours by a block's name, first match wins; codes 1, 2 and 10..23 are the harness's isle and dock, 4 is water.
@@ -154,33 +155,24 @@ def lay(buildings):
             lots.append((b, x, z, side < 0))
             deep[side] = max(deep[side], d)
             i += 1
-        lots.append((None, -max(r[0] for r in rows.values()) - 2, lane_z, max(r[1] for r in rows.values()) + 2))
         lane_z += STREET + deep[+1] + GAP + max((b["size"][2] for b in buildings[i:]), default=0)
     return lots
 
 
 def render(work, pal, style, layout, size, seed, stages, title, out):
-    margin, least, depth, _, _ = SIZES[size]
-    lots = lay(town(style, layout, size))
-    xs, zs = [], []
-    for b, x, z, far in lots:
-        if b is None:
-            xs += [x, far]
-            zs += [z, z + STREET - 1]
-        else:
-            xs += [x, x + b["size"][0] - 1]
-            zs += [z, z + b["size"][2] - 1]
+    margin, hall, depth, _, _ = SIZES[size]
+    lots = [lot for lot in lay(town(style, layout, size)) if lot[0] is not None]   # the bridges are its streets
+    rects = [v for b, x, z, _ in lots for v in (x, z, x + b["size"][0] - 1, z + b["size"][2] - 1)]
     vox = work / f"{size}.vox"
-    subprocess.run(["java", "-cp", str(work), MAIN, str(min(xs)), str(min(zs)), str(max(xs)), str(max(zs)), str(margin),
-                    str(least), str(FLOOR), str(depth), str(seed), "6", str(vox)], check=True)
+    subprocess.run(["java", "-cp", str(work), MAIN, str(margin), str(hall), str(depth), str(FLOOR), str(seed), "6",
+                    str(vox)] + [str(v) for v in rects], check=True)
     raw = vox.read_bytes()
-    cx, cz, a, b_, x0, y0, z0, w, h, d = struct.unpack(">10i", raw[:40])
-    g = np.frombuffer(raw[40:], dtype=np.uint8).reshape(w, h, d).copy()
-    for b, x, z, far in lots:
-        if b is None:   # the street, worn into the isle's top
-            g[x - x0:far - x0 + 1, FLOOR - 1 - y0, z - z0:z - z0 + STREET] = pal.code("minecraft:dirt_path")
-            continue
+    x0, y0, z0, w, h, d, n = struct.unpack(">7i", raw[:28])
+    moves = [struct.unpack(">3i", raw[28 + 12 * i:40 + 12 * i]) for i in range(n)]
+    g = np.frombuffer(raw[28 + 12 * n:], dtype=np.uint8).reshape(w, h, d).copy()
+    for (b, x, z, far), (dx, dy, dz) in zip(lots, moves):
         bw, _, bd = b["size"]
+        floor = FLOOR + dy
         for path in b["stages"][:stages]:
             t = nbt(path)
             names = [p["Name"] for p in t["palette"]]
@@ -188,18 +180,18 @@ def render(work, pal, style, layout, size, seed, stages, title, out):
                 px, py, pz = bl["pos"]
                 if far:
                     px, pz = bw - 1 - px, bd - 1 - pz
-                gx, gy, gz = x + px - x0, FLOOR + b["ground"] + py - y0, z + pz - z0
+                gx, gy, gz = x + dx + px - x0, floor + b["ground"] + py - y0, z + dz + pz - z0
                 name = names[bl["state"]]
                 if name.endswith(":air"):
-                    if gy >= FLOOR - y0:
+                    if gy >= floor - y0:
                         g[gx, gy, gz] = 0
                 elif 0 <= gy < h and (code := pal.code(name)):
                     g[gx, gy, gz] = code
     idx = np.argwhere(g > 0)
     g = g[:, max(idx[:, 1].min() - 1, 0):idx[:, 1].max() + 2, :]
     ip.COLOURS = pal.colours
-    views = [ip.render(g, az, el, 5, f"{title} (isle {2 * a} by {2 * b_}, seed {seed})" if n == 0 else "from below")
-             for n, (az, el) in enumerate(((215, 32), (215, -16)))]
+    views = [ip.render(g, az, el, 5, f"{title} ({len(moves)} isles, seed {seed})" if v == 0 else "from below")
+             for v, (az, el) in enumerate(((215, 32), (215, -16)))]
     from PIL import Image
     canvas = Image.new("RGB", (max(v.width for v in views), sum(v.height for v in views)), ip.SKY)
     y = 0
@@ -219,7 +211,7 @@ def main(argv):
     pal = Palette()
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        subprocess.run(["javac", "-d", str(work), str(SHAPE), str(HARNESS)], check=True)
+        subprocess.run(["javac", "-d", str(work)] + [str(p) for p in SHAPES] + [str(HARNESS)], check=True)
         render(work, pal, "japanese", "nogyo", "hamlet", seed, 1, "Sky eyrie, as generated", out / "eyrie.png")
         render(work, pal, "japanese", "trading", "hub", seed + 1, 1, "Sky city, as generated", out / "city.png")
         render(work, pal, "japanese", "trading", "hub", seed + 1, 99, "Sky city, grown", out / "city-grown.png")

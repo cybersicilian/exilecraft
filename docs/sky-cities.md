@@ -9,11 +9,12 @@ Ian's two sentences are the calls; everything else here is an agent default (REA
 
 ## What it is
 
-A sky city is a settlement whose site is a floating isle of its own. It is not a new system. It is a third **site
-kind** (`surface`, `cavern`, `sky`) on the one settlement builder (`exile_command:settlement`, `docs/worldgen.md`
-§ Settlements on the town layouts), as cavern towns are ([cavern-towns.md](cavern-towns.md)). Everything a surface town
-has, a sky town has the same way: the Town Ledger, townsfolk, needs and mood, the stockpile, prices from stock,
-growth, ties. Only the site and the people differ.
+A sky city is a settlement whose site is a cluster of floating isles of its own: every building on its own isle,
+the isles joined by sky bridges (Ian, 2026-12-18: "I'm imagining structures on multiple islands joined by sky
+bridges"). It is not a new system. It is a third **site kind** (`surface`, `cavern`, `sky`) on the one settlement
+builder (`exile_command:settlement`, `docs/worldgen.md` § Settlements on the town layouts), as cavern towns are
+([cavern-towns.md](cavern-towns.md)). Everything a surface town has, a sky town has the same way: the Town Ledger,
+townsfolk, needs and mood, the stockpile, prices from stock, growth, ties. Only the site and the people differ.
 
 **Its verb: *berth*.** A surface town is where you settle and a cavern town is where you stop on the way down; a sky
 town is where you land. The wild islands hold one building and a chest each; nothing up there is a place with people,
@@ -21,35 +22,44 @@ a market and a dock.
 
 ## The site
 
-The sky has no ground to score, so a sky start raises its own (`role/growth/SkySite`, `SkyIsle`, `SkyIslePiece`):
+The sky has no ground to score, so a sky start raises its own (`role/growth/SkySite`, `SkyCluster`, `SkyIsle`,
+`SkyBridge`, and the pieces `SkyIslePiece` and `SkyBridgePiece`):
 
 - **A clear spot of sky.** The spots round the placement point (every 16 blocks, out to `reach`) are measured against
   where the wild islands may start (`clear_of`: `exile_wilderness:major_sky_islands`, read from its spread by the seed
   alone), and the spot furthest from all of them is taken when it is `clear_blocks` off (152 for an eyrie, 192 for a
   city). Otherwise the start gives up, so a sky town never grows into a wild island.
 - **Its level.** Drawn in the wild islands' band (380 or 400 to 540: over the cloud sea at 296, under the thin air at
-  600), then raised until the underside is 16 over the highest ground beneath it. A peak in the way past 540 and the
-  start gives up.
-- **The isle.** The town is planned first, on level ground at that height, and the isle is fitted round it: an ellipse
-  through the corners of the box of its lots and streets, with `margin` to spare for growth (12 or 16) and never
-  smaller than `radius` (36 or 64), its edge pushed out into capes. The top is level, so nothing needs groundwork. The
-  underside is three blocks at the rim and hangs 16 or 28 under the middle in lobes. It is made as the major islands
-  are: grass, three of dirt, then stone banded with andesite and tuff.
-- **Its biome.** The Welkin paints the isle with the Sky Isle (temperate, no snow), as it paints the wild islands
-  (`PaintedBiomeSource`, now for any structure that `PaintsBiome`, an Exile Core interface), so the isle's grass,
-  flowers and trees are the Sky Isle's and the town's layout suits that biome, not the snow of the peaks.
-- **The dock.** A windspar jetty five wide runs 14 blocks out over the rim to a mooring mast with a lantern. Its
-  landward end is the town's **gate** (`TownBuilds.Town.dock`, Commons `RoadWorks.gate`), as a cavern town's mouth is:
-  roads and merchants end there. It is where you land.
-- **Growth stays on the isle.** A standing sky town's ground is read as a cavern's floor is (`LiveGround`): the air
-  past the rim is a chasm, so no lot, street or paving is laid off it.
+  600), then raised until the lowest underside is 16 over the highest ground beneath it. A peak in the way past 540
+  and the start gives up.
+- **The isles** (`SkyCluster`). The town is planned first, on level ground at that height, as any town is. Then every
+  building gets an isle of its own: an ellipse through the corners of its footprint with `margin` to spare (5 or 6),
+  its edge pushed out into capes. The isles are pushed apart until 6 to 12 blocks of open sky lie between each pair,
+  and each is set up to 3 higher or lower than the one it hangs from, never more than 4 from the hall's. The hall's
+  isle stays where the plan put it and reaches at least `radius` each way (20 or 26): room for the town to grow. Each
+  top is level, so nothing needs groundwork. An underside is three blocks at the rim and hangs about half the isle's
+  width under the middle (at most `depth`, 14 or 22), so small isles are chunky rocks and the hall's is a broad one.
+  They are made as the major islands are: grass, three of dirt, then stone banded with andesite and tuff.
+- **Bridges** (`SkyBridge`). The isles are joined into one tree from the hall's isle, each to the nearest already
+  joined. A bridge is a windspar deck three wide with a rail each side, straight from rim to rim, climbing in
+  half-block steps (slabs) where its isles differ in height. Verb: cross. The bridges are the town's streets: none is
+  worn into the grass.
+- **Their biome.** The Welkin paints the isles with the Sky Isle (temperate, no snow), as it paints the wild islands
+  (`PaintedBiomeSource`, now for any structure that `PaintsBiome`, an Exile Core interface), so their grass, flowers
+  and trees are the Sky Isle's and the town's layout suits that biome, not the snow of the peaks.
+- **The dock.** The isle furthest from the hall keeps it, facing out: a windspar jetty five wide runs 14 blocks over
+  the rim to a mooring mast with a lantern. Its landward end is the town's **gate** (`TownBuilds.Town.dock`, Commons
+  `RoadWorks.gate`), as a cavern town's mouth is: roads and merchants end there. It is where you land.
+- **Growth stays on the isles.** A standing sky town's ground is read as a cavern's floor is (`LiveGround`): the air
+  past a rim is a chasm, so no lot, street or paving is laid off an isle. New buildings therefore only fit on the
+  hall's isle until growth can raise an isle of its own (#3592).
 
 ## Where they stand
 
-| Size | Name | Structure | Grid | Act | Isle |
+| Size | Name | Structure | Grid | Act | Isles |
 |---|---|---|---|---|---|
-| Hamlet | Sky eyrie | `settlement_sky_hamlet` | 72 chunks (about 66 tries) | 4 | At least 36 each way, 16 deep |
-| Hub | Sky city | `settlement_sky_hub` | 120 chunks (about 24 tries) | 5 | At least 64 each way, 28 deep |
+| Hamlet | Sky eyrie | `settlement_sky_hamlet` | 72 chunks (about 66 tries) | 4 | 3: the hall and two buildings |
+| Hub | Sky city | `settlement_sky_hub` | 120 chunks (about 24 tries) | 5 | About 11: the hall, every first building and three core ones |
 
 Both stand between 800 and 5,300 blocks from the Foundry's axis: inside the Hardlands' sky, where the Fortress of
 Solitude stands (6,000 to 7,200) and blights the islands 448 blocks round it. The wild islands and the peaks refuse a
@@ -74,31 +84,31 @@ biome source paints ([#3591](https://github.com/cybersicilian/exilecraft/issues/
 
 ## What they look like
 
-Offline pictures (2026-12-18, `python3 tools/worldgen/sky_city_preview.py OUT_DIR`): the isle and dock from the real
-`SkyIsle`, the buildings from the real Japanese blueprint templates, in flat colours.
+Offline pictures (2026-12-18, `python3 tools/worldgen/sky_city_preview.py OUT_DIR`): the isles, bridges and dock
+from the real `SkyCluster`, `SkyIsle` and `SkyBridge`, the buildings from the real Japanese blueprint templates, in
+flat colours.
 
 ![A sky eyrie](places/img/sky-eyrie.png)
 ![A sky city as generated](places/img/sky-city.png)
 ![A sky city grown](places/img/sky-city-grown.png)
 
-What differs from the game: where each building stands is the script's own street, not `TownPlan`'s; the Sky Isle's
-trees, flowers and grass are not drawn; no light, sky, fog or people; thin blocks are drawn as full ones.
-
-What the pictures show (the agent's read): it is a village on a level table. The isle is wide and bare round the
-town, the underside is shallow, the dock is small and no road reaches it, and nothing in the buildings says their
-people fly.
+What differs from the game: where each building stands before the cluster spreads them is the script's own street,
+not `TownPlan`'s; the Sky Isle's trees, flowers and grass are not drawn; no light, sky, fog or people; slabs and
+fences are drawn as full blocks. The first pictures, one wide isle under the whole town, read as a village on a table
+and were replaced the same day.
 
 ## Open work
 
 - Compile, boot and tour them: the counts, the clearances and the isle's look are first guesses (#3589).
 - More peoples who fly (#3590). Sky towns in the other layers (#3591).
-- The flyers' kit (perches, roost islets), the sky market (`site:sky`), working airship berths, the town's water, and
+- Growth that raises a new isle and bridge for a new building; the flyers' kit (perches, roost islets), the sky market (`site:sky`), working airship berths, the town's water, and
   the map and Ledger marks at the dock ([#3592](https://github.com/cybersicilian/exilecraft/issues/3592)).
 
 ## Where the code is
 
-- Exile Command `role/growth/`: `SkySite` (the spot, the level, the `sky` settings), `SkyIsle` (the shape, pure),
-  `SkyIslePiece` (the isle's blocks and the dock), `SkyPeoples`, `SettlementStructure.skyTown`, `SettlementFounding`,
+- Exile Command `role/growth/`: `SkySite` (the spot, the level, the `sky` settings), `SkyCluster` (the isles set out, pure),
+  `SkyIsle` (one isle's shape, pure), `SkyBridge` (a bridge's columns, pure), `SkyIslePiece` (an isle's blocks and
+  the dock), `SkyBridgePiece`, `SkyPeoples`, `SettlementStructure.skyTown`, `SettlementFounding`,
   `LiveGround`, `TownBuilds.Town.dock`; `compat/SettlementHubs` (the gate). Test: `SkyIsleTest`.
 - Exile Core `world/gen/PaintsBiome`; Exile Wilderness `world/island/PaintedBiomeSource`, `SkyIslandStructure`.
 - Data: `datapacks/exile-world/data/exile_command/worldgen/structure/settlement_sky_{hamlet,hub}.json`,

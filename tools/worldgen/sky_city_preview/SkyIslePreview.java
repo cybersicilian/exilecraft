@@ -2,41 +2,65 @@ package com.cybersicilian.exile_command.role.growth;
 
 import java.io.DataOutputStream;
 import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Dumps a sky settlement's isle and dock as voxels for tools/worldgen/sky_city_preview.py, from the real
- * {@link SkyIsle}. The block choice and the jetty repeat SkyIslePiece (which needs the game's classes to compile);
- * keep the two in step. Codes: 1 top, 2 soil, 10.. the rock's bands, 20 deck, 21 rail, 22 mast, 23 lantern.
+ * Dumps a sky settlement's isles, bridges and dock as voxels for tools/worldgen/sky_city_preview.py, from the real
+ * {@link SkyCluster}, {@link SkyIsle} and {@link SkyBridge}. The block choice and the jetty repeat SkyIslePiece and
+ * SkyBridgePiece (which need the game's classes to compile); keep them in step. Codes: 1 top, 2 soil, 10.. the
+ * rock's bands, 20 deck, 21 rail, 22 mast, 23 lantern.
  *
- * <pre>java SkyIslePreview minX minZ maxX maxZ margin least floor depth seed bands out.vox</pre>
- * The file: cx, cz, a, b, x0, y0, z0, w, h, d (ints), then w*h*d bytes, x outermost, z innermost.
+ * <pre>java SkyIslePreview margin hall depth floor seed bands out.vox minX minZ maxX maxZ ...</pre>
+ * The file: x0, y0, z0, w, h, d, n (ints), n times dx, dy, dz (how far each building moved), then w*h*d bytes,
+ * x outermost, z innermost.
  */
 public final class SkyIslePreview {
-    static final int JETTY = 14, LANDWARD = 3, HALF = 2, MAST = 7, HEAD = 40;
+    static final int JETTY = 14, LANDWARD = 3, HALF = 2, MAST = 7, HEAD = 44;
 
     public static void main(String[] a) throws Exception {
-        int floor = Integer.parseInt(a[6]), bands = Integer.parseInt(a[9]);
-        long seed = Long.parseLong(a[8]);
-        SkyIsle isle = SkyIsle.fit(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3]),
-                Integer.parseInt(a[4]), Integer.parseInt(a[5]), floor, Integer.parseInt(a[7]), seed);
-        int rx = isle.reachX() + JETTY + 1, rz = isle.reachZ() + JETTY + 1;
-        int x0 = isle.cx() - rx, z0 = isle.cz() - rz, y0 = floor - isle.deepest();
-        int w = 2 * rx + 1, d = 2 * rz + 1, h = isle.deepest() + HEAD;
+        int floor = Integer.parseInt(a[3]), bands = Integer.parseInt(a[5]);
+        List<int[]> rects = new ArrayList<>();
+        for (int i = 7; i + 3 < a.length; i += 4) {
+            rects.add(new int[] {Integer.parseInt(a[i]), Integer.parseInt(a[i + 1]), Integer.parseInt(a[i + 2]), Integer.parseInt(a[i + 3])});
+        }
+        SkyCluster.Plan plan = SkyCluster.plan(rects, Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]), floor,
+                Long.parseLong(a[4]));
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE, deep = 0;
+        for (SkyCluster.Part p : plan.parts()) {
+            SkyIsle i = p.isle();
+            minX = Math.min(minX, i.cx() - i.reachX() - JETTY - 1);
+            maxX = Math.max(maxX, i.cx() + i.reachX() + JETTY + 1);
+            minZ = Math.min(minZ, i.cz() - i.reachZ() - JETTY - 1);
+            maxZ = Math.max(maxZ, i.cz() + i.reachZ() + JETTY + 1);
+            deep = Math.max(deep, floor - (i.floor() - i.deepest()));
+        }
+        int x0 = minX, z0 = minZ, y0 = floor - deep - 1, w = maxX - minX + 1, d = maxZ - minZ + 1, h = deep + HEAD;
         byte[] g = new byte[w * h * d];
-        int top = floor - 1;
-        for (int x = x0; x < x0 + w; x++) {
-            for (int z = z0; z < z0 + d; z++) {
-                int bottom = isle.bottom(x, z);
-                if (bottom == Integer.MAX_VALUE) continue;
-                for (int y = bottom; y <= top; y++) {
-                    int code = y == top ? 1 : y >= top - SkyIsle.SOIL ? 2 : 10 + isle.band(x, y, z, bands);
-                    g[((x - x0) * h + (y - y0)) * d + (z - z0)] = (byte) code;
+        for (SkyBridge b : plan.bridges()) {   // the bridges first: the isles' ground covers their ends
+            b.cells().forEach((key, cell) -> {
+                int at = ((SkyBridge.x(key) - x0) * h + (cell.y() - y0)) * d + (SkyBridge.z(key) - z0);
+                g[at] = 20;
+                if (cell.rail()) g[at + d] = 21;
+            });
+        }
+        for (SkyCluster.Part p : plan.parts()) {
+            SkyIsle isle = p.isle();
+            int top = isle.floor() - 1;
+            for (int x = isle.cx() - isle.reachX(); x <= isle.cx() + isle.reachX(); x++) {
+                for (int z = isle.cz() - isle.reachZ(); z <= isle.cz() + isle.reachZ(); z++) {
+                    int bottom = isle.bottom(x, z);
+                    if (bottom == Integer.MAX_VALUE) continue;
+                    for (int y = bottom; y <= top; y++) {
+                        int code = y == top ? 1 : y >= top - SkyIsle.SOIL ? 2 : 10 + isle.band(x, y, z, bands);
+                        g[((x - x0) * h + (y - y0)) * d + (z - z0)] = (byte) code;
+                    }
                 }
             }
         }
-        int side = (int) (seed >>> 32 & 3);
+        SkyIsle isle = plan.parts().get(plan.dock()).isle();
         int[][] steps = {{0, 1}, {-1, 0}, {0, -1}, {1, 0}};   // south, west, north, east: Direction.from2DDataValue
-        int sx = steps[side][0], sz = steps[side][1], rim = isle.rim(sx, sz);
+        int sx = steps[plan.side()][0], sz = steps[plan.side()][1], rim = isle.rim(sx, sz), top = isle.floor() - 1;
         for (int dd = rim - LANDWARD; dd <= rim + JETTY; dd++) {
             for (int wd = -HALF; wd <= HALF; wd++) {
                 int x = isle.cx() + sx * dd - sz * wd, z = isle.cz() + sz * dd + sx * wd;
@@ -50,8 +74,13 @@ public final class SkyIslePreview {
                 }
             }
         }
-        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(a[10]))) {
-            for (int v : new int[] {isle.cx(), isle.cz(), isle.a(), isle.b(), x0, y0, z0, w, h, d}) out.writeInt(v);
+        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(a[6]))) {
+            for (int v : new int[] {x0, y0, z0, w, h, d, plan.parts().size()}) out.writeInt(v);
+            for (SkyCluster.Part p : plan.parts()) {
+                out.writeInt(p.dx());
+                out.writeInt(p.dy());
+                out.writeInt(p.dz());
+            }
             out.write(g);
         }
     }

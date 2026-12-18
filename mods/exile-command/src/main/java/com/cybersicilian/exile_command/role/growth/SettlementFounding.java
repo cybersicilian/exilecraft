@@ -97,7 +97,9 @@ public final class SettlementFounding {
                 return;
             }
             if (p instanceof SettlementPiece sp) pieces.add(sp);
-            else if (p instanceof SkyIslePiece ip) isle = ip;
+            else if (p instanceof SkyIslePiece ip) {
+                if (ip.docked() || isle == null) isle = ip;   // the isle that keeps the dock
+            }
             else if (p instanceof StreetPiece st) streets.addAll(st.lines());
             else if (p instanceof CavernKitPiece kp) {
                 lead = kp.people;
@@ -135,7 +137,7 @@ public final class SettlementFounding {
             }
         }
         if (isle != null) {   // a sky town: its dock is its gate, its folk the peoples who fly (#3589)
-            town.dock = isle.gate();
+            if (isle.docked()) town.dock = isle.gate();
             CommonsTowns.people(level, id.get(), SkyPeoples.weights(first.settlement), SkyPeoples.lead());
         }
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);

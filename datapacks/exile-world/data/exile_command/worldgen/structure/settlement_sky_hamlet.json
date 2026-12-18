@@ -5,7 +5,7 @@
       "modid": "exile_wilderness"
     }
   ],
-  "_comment": "A sky eyrie: a hamlet on its own isle in the Welkin. role/growth/SettlementStructure with site sky (#3589, docs/sky-cities.md): the start raises an isle of its own in the Welkin, fitted round the town's lots and streets (SkyIsle), with a windspar dock at the rim as its gate (SkyIslePiece), and is peopled by the species that fly (SkyPeoples: the Aviari). sky: the level is drawn between min_level and max_level (the wild islands' band, under the thin air at 600) and raised over any peak by clearance; the spot within reach furthest from where exile_wilderness:major_sky_islands may start is taken when it is clear_blocks off. biome: painted over the isle by the Welkin's biome source, so it is a Sky Isle and not the snow of the peaks. The palette is the major islands'. max_radius 5,300 keeps it out of the Hardlands' sky, where the Fortress of Solitude stands (6,000 to 7,200) and taints 448 blocks round. The isle reaches at least 36 each way and hangs about 16 under the middle.",
+  "_comment": "A sky eyrie: a hamlet on isles of its own in the Welkin. role/growth/SettlementStructure with site sky (#3589, docs/sky-cities.md; Ian, 2026-12-18: 'structures on multiple islands joined by sky bridges'): the town is planned as any town is, then every building gets an isle of its own (SkyCluster, SkyIsle), the isles are pushed apart, set a little higher or lower, and joined by windspar sky bridges (SkyBridge); the outermost keeps the dock, the town's gate (SkyIslePiece). Peopled by the species that fly (SkyPeoples: the Aviari). sky: radius is the least the hall's isle reaches (room to grow), margin the ground every isle keeps round its building, depth the most an isle hangs. The level is drawn between min_level and max_level (the wild islands' band, under the thin air at 600) and raised over any peak by clearance; the spot within reach furthest from where exile_wilderness:major_sky_islands may start is taken when it is clear_blocks off. biome: painted over the isles by the Welkin's biome source, so they are Sky Isle and not the snow of the peaks. The palette is the major islands'. max_radius 5,300 keeps it out of the Hardlands' sky, where the Fortress of Solitude stands (6,000 to 7,200) and taints 448 blocks round.",
   "type": "exile_command:settlement",
   "size": "hamlet",
   "site": "sky",
@@ -16,9 +16,9 @@
     "min_level": 380,
     "max_level": 540,
     "clearance": 16,
-    "radius": 36,
-    "margin": 12,
-    "depth": 16,
+    "radius": 20,
+    "margin": 5,
+    "depth": 14,
     "reach": 64,
     "clear_blocks": 152,
     "clear_of": [
@@ -60,6 +60,13 @@
     "dock": {
       "planks": {
         "Name": "exile_wilderness:windspar_planks"
+      },
+      "slab": {
+        "Name": "exile_wilderness:windspar_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
       },
       "fence": {
         "Name": "exile_wilderness:windspar_fence"

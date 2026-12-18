@@ -34,6 +34,9 @@ public final class Settlements {
     /** A sky settlement's isle and dock (#3589). */
     public static final DeferredHolder<StructurePieceType, StructurePieceType> SKY_ISLE =
             PIECES.register("settlement_sky_isle", () -> SkyIslePiece::new);
+    /** A sky bridge between two of a sky settlement's isles (#3589). */
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> SKY_BRIDGE =
+            PIECES.register("settlement_sky_bridge", () -> SkyBridgePiece::new);
     /** A generated settlement's streets, worn to a dirt path as they generate (#2808). */
     public static final DeferredHolder<StructurePieceType, StructurePieceType> STREET =
             PIECES.register("settlement_street", () -> StreetPiece::new);

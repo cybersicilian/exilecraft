@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 
 /**
  * Where in the sky a sky settlement stands (#3589, docs/sky-cities.md § The site). It has no ground to score: it
- * raises its own isle ({@link SkyIsle}). So the site is only a clear piece of sky:
+ * raises its own isles ({@link SkyCluster}, a {@link SkyIsle} per building). So the site is only a clear piece of sky:
  *
  * <ul>
  *   <li><b>Clear of the wild islands.</b> The spots round the placement point (every 16 blocks out to {@code reach})
@@ -37,12 +37,13 @@ public final class SkySite {
     /** The spots tried are this far apart. */
     static final int STEP = 16;
 
-    /** The dock's timber: its deck, its rails and its mooring mast. */
-    public record Dock(BlockState planks, BlockState fence, BlockState post) {
-        public static final Dock DEFAULT = new Dock(Blocks.SPRUCE_PLANKS.defaultBlockState(), Blocks.SPRUCE_FENCE.defaultBlockState(),
-                Blocks.SPRUCE_LOG.defaultBlockState());
+    /** The dock's and the bridges' timber: the deck, its half steps, the rails and the mooring mast. */
+    public record Dock(BlockState planks, BlockState slab, BlockState fence, BlockState post) {
+        public static final Dock DEFAULT = new Dock(Blocks.SPRUCE_PLANKS.defaultBlockState(), Blocks.SPRUCE_SLAB.defaultBlockState(),
+                Blocks.SPRUCE_FENCE.defaultBlockState(), Blocks.SPRUCE_LOG.defaultBlockState());
         public static final Codec<Dock> CODEC = RecordCodecBuilder.create(i -> i.group(
                 BlockState.CODEC.optionalFieldOf("planks", DEFAULT.planks).forGetter(Dock::planks),
+                BlockState.CODEC.optionalFieldOf("slab", DEFAULT.slab).forGetter(Dock::slab),
                 BlockState.CODEC.optionalFieldOf("fence", DEFAULT.fence).forGetter(Dock::fence),
                 BlockState.CODEC.optionalFieldOf("post", DEFAULT.post).forGetter(Dock::post)
         ).apply(i, Dock::new));
@@ -60,9 +61,9 @@ public final class SkySite {
     }
 
     /**
-     * A sky structure's site settings. {@code radius} is the least the isle reaches each way and {@code margin} the
-     * open ground it keeps round the town's lots and streets (room to grow); {@code depth} is how far its underside
-     * hangs under the middle. {@code biome} is painted over it where the dimension paints (the Welkin: a Sky Isle, so
+     * A sky structure's site settings. {@code radius} is the least the hall's isle reaches each way (room to grow) and
+     * {@code margin} the open ground every isle keeps round its building; {@code depth} is the most an isle's
+     * underside hangs under its middle. {@code biome} is painted over it where the dimension paints (the Welkin: a Sky Isle, so
      * it is not the snow of the peaks). {@code styles} are the building styles its people prefer, first that the pack
      * has ({@link Blueprints#layoutFor}).
      */

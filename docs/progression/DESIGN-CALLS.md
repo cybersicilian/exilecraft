@@ -17658,3 +17658,13 @@ Supersedes "Cut with the invented boss" and "Not grafted on" under "The Dread Li
 - **The alarm is the Castellan's bell in the Lockhouse** and is heard on every wall until he has died (was: only while he lived within 48 blocks). Killing him silences it for good, so his castle is the one to take first. The muster itself is unchanged.
 - **One set of defence caps** for the fortress and castles together (38 archers, 11 roosts, 10 traps against 40, 12, 16).
 - **Unchanged:** one Signet calls the Dread Lich at the throne; the Sexton's Register still passes the lieutenants by (rule 13); the lieutenants take no part in his fight; their moves (Exile Frontier's `Lieutenant`) are untouched.
+
+## Welkin sky cities are clusters of isles (2026-12-18; Ian: "I'm imagining structures on multiple islands joined by sky bridges"; the particulars are the agent's defaults, docs/sky-cities.md, #3589)
+
+Supersedes "Its own isle" under "Welkin sky cities".
+
+- **An isle per building:** the town is planned as any town is, then each building gets its own isle; the isles are pushed 6 to 12 apart and set up to 3 higher or lower than their neighbour (4 from the hall's at most).
+- **One tree of bridges** from the hall's isle, each isle joined to the nearest already joined: windspar, three wide, railed, in half-block steps. Verb: cross. The bridges are the streets.
+- **The dock** is on the isle furthest from the hall, facing out.
+- **The hall's isle is the growing room** (at least 20 or 26 each way). Growth cannot raise a new isle yet (#3592).
+- **Not done:** loops in the bridge tree, isles holding several buildings, towers and perches.
