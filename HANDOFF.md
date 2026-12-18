@@ -67,7 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](docs/handoff/current-state-2026-12-13-merge.md), [Dec 14](docs/handoff/current-state-2026-12-14.md) [Dec 15, closed work](docs/handoff/current-state-2026-12-15.md) and [Dec 15, implants, SCP, town growth, far terrain, vehicles, Wayworks survey, perks](docs/handoff/current-state-2026-12-15-more.md) first.
 
-**Welkin sky cities 12/18** ([#3589](https://github.com/cybersicilian/exilecraft/issues/3589); written, not compiled or seen in a client): a third site kind, `sky`, on `exile_command:settlement`. A sky start finds a spot clear of the wild islands (`SkySite`), raises an isle of its own fitted round the town's lots and streets (`SkyIsle`, `SkyIslePiece`), runs a windspar dock out over the rim as the town's gate (`TownBuilds.Town.dock`), and is peopled only by species that fly (`SkyPeoples`: the Aviari alone today). The Welkin paints the isle with the Sky Isle through a new Exile Core interface, `PaintsBiome`, which `SkyIslandStructure` now implements too. Data: `settlement_sky_{hamlet,hub}` and their sets in `datapacks/exile-world`. Design and defaults: `docs/sky-cities.md`, DESIGN-CALLS § Welkin sky cities. Follow-ups: more flying species (#3590, Ian's call), the other layers (#3591), the flyers' kit, sky market, berths and water (#3592).
+**Welkin sky cities 12/18** ([#3589](https://github.com/cybersicilian/exilecraft/issues/3589); written, not compiled): a `sky` site on `exile_command:settlement` raises its own isle with a dock and is peopled by species that fly (the Aviari). See `docs/sky-cities.md`; follow-ups #3590, #3591, #3592.
 
 **Biome ambience 12/17** (no issue yet: the pass was told to open none): sound beds, small life and air for the biomes that had none, as three data tables in `mods/exile-wilderness/tools` (`soundbeds.py`, `critter_homes.py`, `mod_air.py`) and a survey tool (`tools/worldgen/biome_content/ambience.py` -> docs/biome-ambience.md). On the LOCAL branch `biome-ambience` (one commit over main, not pushed, not on main; its files also stand uncommitted in this working copy). Not built, booted or heard. Detail, what was left alone and what to check in game: docs/biome-audit.md § Ambience pass.
 
@@ -107,7 +107,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 ## Triage
 
-- Agents (Ian's build, one client): [#3589](https://github.com/cybersicilian/exilecraft/issues/3589) (M) · compile `:exile-core`, `:exile-wilderness`, `:exile-command`, run `SkyIsleTest`, then fly a new world's Welkin; done when an eyrie and a city stand clear of the wild islands with Aviari in them.
+- Agents (Ian's build, one client): [#3589](https://github.com/cybersicilian/exilecraft/issues/3589) (M) · compile, then fly the Welkin; done when a sky city stands with Aviari in it.
 - Agents (one client): [#3584](https://github.com/cybersicilian/exilecraft/issues/3584) (M) · see and profile a generated town of more than 24; done when the issue's list is ticked.
 - Agents (one client): #3580, #3586 (S) · compile, then check the notice board against both checklists.
 - Agents (Ian's build, one client): [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) (S) · boot the performance pass; done when its mixins apply and a JFR shows the costs down.
