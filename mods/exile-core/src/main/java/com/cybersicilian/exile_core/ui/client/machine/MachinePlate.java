@@ -59,6 +59,8 @@ public final class MachinePlate {
      */
     public static void draw(Level level, BlockPos origin, MachinePlates.Plate plate, PoseStack pose, MultiBufferSource buffers) {
         if (!seen(origin, plate)) return;
+        var custom = PlateStyles.of(plate.era());   // an add-on's style for this era (#705)
+        if (custom.isPresent() && custom.get().draw(level, origin, plate, pose, buffers)) return;
         Minecraft mc = Minecraft.getInstance();
         BlockPos at = origin.offset(plate.control());
         int light = LevelRenderer.getLightColor(level, at.relative(plate.face()));

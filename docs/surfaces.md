@@ -14,3 +14,7 @@ The GUI base exists: `ui/client/dusk/Dusk` (palette) and `DuskArt` (`panel`, `sl
 - Done by that check: Exile Core's skill screen, one third-party screen.
 - Not done: the crafting menu. `CraftingMenuStationMixin` only gates stations; no screen skin draws vanilla's crafting table in `DuskArt`. Also no shared resource pack exists yet (`pack/resourcepacks/` holds only `fluid-foolish.pw.toml`), so panel/slot/button textures for screens we can't mixin are unshipped, and the one UI sound set is not built.
 - Next: a client mixin on `CraftingScreen` background/slots using `DuskArt.panel`/`slot`; then a `pack/resourcepacks/exile-ui` pack for the textures and sounds. Written, not compiled or booted.
+
+## Per-era style extension point (#705, 2026-12-17)
+
+`PlateStyle` / `PlateStyles.register(Era, style)` (`ui/client/machine/`) lets an add-on replace how an era's plate is drawn; `MachinePlate.draw` asks it first and falls back to Core's look when none is registered or it returns false. Core knows no add-on. **Left:** the CelesTech fork's thin adapter registering `MonitorEnVivo`/`PantallaEnMonitor` for `Era.STAR` (private repo, not here); clicks on the monitor (plates are glance-only, so click input needs a hit-test hook, not built); Oritech Act 8 machines in `mods/oritech` declaring plates. Written, not compiled or booted.
