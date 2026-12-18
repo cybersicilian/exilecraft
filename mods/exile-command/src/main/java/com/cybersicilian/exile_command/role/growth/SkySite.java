@@ -161,7 +161,7 @@ public final class SkySite {
      * The isle's floor (the first open block over its top) at ({@code x}, {@code z}): a level drawn from the seed in
      * the settings' band, raised until the underside ({@code deepest} under the top) clears the highest ground under
      * the isle by {@code clearance}; empty when that passes {@code max_level}. {@code ground} gives a column's highest
-     * block; it is read at the middle and on two rings out to the isle's reach.
+     * block; it is read at the middle and on a ring three fifths of the way out to the reach.
      */
     static OptionalInt floor(Settings s, long seed, int x, int z, int reachBlocks, int deepest, IntBinaryOperator ground) {
         return floor(s.minLevel(), s.maxLevel(), s.clearance(), seed, x, z, reachBlocks, deepest, ground);
@@ -171,12 +171,10 @@ public final class SkySite {
     static OptionalInt floor(int minLevel, int maxLevel, int clearance, long seed, int x, int z, int reachBlocks, int deepest,
                              IntBinaryOperator ground) {
         int high = ground.applyAsInt(x, z);
-        for (int ring = 1; ring <= 2; ring++) {
-            for (int i = 0; i < 8; i++) {
-                double a = Math.PI * i / 4;
-                int r = reachBlocks * ring / 2;
-                high = Math.max(high, ground.applyAsInt(x + (int) Math.round(Math.cos(a) * r), z + (int) Math.round(Math.sin(a) * r)));
-            }
+        for (int i = 0; i < 8; i++) {   // one ring: a column's height is a whole noise column, and a search reads many starts
+            double a = Math.PI * i / 4;
+            int r = reachBlocks * 3 / 5;
+            high = Math.max(high, ground.applyAsInt(x + (int) Math.round(Math.cos(a) * r), z + (int) Math.round(Math.sin(a) * r)));
         }
         int span = Math.max(1, maxLevel - minLevel + 1);
         int level = minLevel + new SplittableRandom(seed ^ 0x3589L).nextInt(span);

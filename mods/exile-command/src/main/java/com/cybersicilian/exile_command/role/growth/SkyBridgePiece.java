@@ -17,8 +17,8 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 
 /**
  * A sky bridge between two isles of a sky settlement (#3589; {@link SkyBridge} decides every column): planks, a
- * bottom slab where the deck climbs half a block, and a fence on the rail columns. Laid before the isles, whose ground
- * covers its ends.
+ * bottom slab where the deck climbs half a block, and a fence on the rail columns. Laid after the isles: its ends are a
+ * plank threshold two blocks into each rim.
  */
 public final class SkyBridgePiece extends StructurePiece {
     final SkyBridge bridge;

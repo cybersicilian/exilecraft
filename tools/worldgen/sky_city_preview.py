@@ -24,7 +24,7 @@ import island_preview as ip
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "datapacks/exile-world/data/exile_command"
 GROWTH = ROOT / "mods/exile-command/src/main/java/com/cybersicilian/exile_command/role/growth"
-SHAPES = [GROWTH / f"{n}.java" for n in ("SkyIsle", "SkyBridge", "SkyCluster")]
+SHAPES = [GROWTH / f"{n}.java" for n in ("SkyIsle", "SkyBridge", "SkyCluster", "SkyWorks")]
 HARNESS = Path(__file__).resolve().parent / "sky_city_preview/SkyIslePreview.java"
 MAIN = "com.cybersicilian.exile_command.role.growth.SkyIslePreview"
 FLOOR = 420

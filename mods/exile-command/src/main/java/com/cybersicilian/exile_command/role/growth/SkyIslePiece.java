@@ -23,7 +23,8 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 /**
  * One isle of a sky settlement (#3589, docs/sky-cities.md): the ground one building stands on, laid chunk by chunk
  * before the buildings ({@link SkyIsle} decides every block; {@link SkyCluster} sets the isles out). One isle of the
- * town keeps the dock: a jetty run out over the rim to a mooring mast, where airships berth and flyers land. The jetty's landward end is the town's gate ({@link #gate}), as a
+ * town keeps the dock: a jetty run out over the rim to a mooring mast, where airships berth and flyers land. Other
+ * built isles keep a landing ledge and garden isles a roost spire ({@link SkyWorks}). The jetty's landward end is the town's gate ({@link #gate}), as a
  * cavern town's mouth is: the path network ends there. Everything the start chose is saved with the piece, so every
  * chunk lays the same isle.
  */
@@ -38,12 +39,20 @@ public final class SkyIslePiece extends StructurePiece {
     @javax.annotation.Nullable
     final Direction side;
 
-    SkyIslePiece(SkyIsle isle, SkySite.Palette palette, SkySite.Dock dock, @javax.annotation.Nullable Direction side) {
+    /** The side its landing ledge runs out on, as a Direction's 2D value, or -1; and whether a roost spire stands on it. */
+    final int ledge;
+    final boolean perch;
+    private List<SkyWorks.Cell> works;
+
+    SkyIslePiece(SkyIsle isle, SkySite.Palette palette, SkySite.Dock dock, @javax.annotation.Nullable Direction side,
+                 int ledge, boolean perch) {
         super(Settlements.SKY_ISLE.get(), 0, box(isle));
         this.isle = isle;
         this.palette = palette;
         this.dock = dock;
         this.side = side;
+        this.ledge = ledge;
+        this.perch = perch;
     }
 
     /** Whether this isle keeps the town's dock. */
@@ -77,6 +86,8 @@ public final class SkyIslePiece extends StructurePiece {
                 NbtUtils.readBlockState(blocks, tag.getCompound("filler")), List.copyOf(strata));
         this.dock = timber(blocks, tag);
         this.side = tag.contains("side") ? Direction.from2DDataValue(tag.getInt("side")) : null;
+        this.ledge = tag.contains("ledge") ? tag.getInt("ledge") : -1;
+        this.perch = tag.getBoolean("perch");
     }
 
     @Override
@@ -95,13 +106,15 @@ public final class SkyIslePiece extends StructurePiece {
         tag.put("strata", strata);
         timber(dock, tag);
         if (side != null) tag.putInt("side", side.get2DDataValue());
+        if (ledge >= 0) tag.putInt("ledge", ledge);
+        if (perch) tag.putBoolean("perch", true);
     }
 
-    /** The isle's whole reach, the jetty's run on every side (whichever it takes), from the deepest lobe to the mast's lantern. */
+    /** The isle's whole reach, the jetty's run on every side (whichever it takes), from the deepest lobe to a spire's lantern. */
     static BoundingBox box(SkyIsle isle) {
         int rx = isle.reachX() + JETTY + 1, rz = isle.reachZ() + JETTY + 1;
         return new BoundingBox(isle.cx() - rx, isle.floor() - isle.deepest(), isle.cz() - rz,
-                isle.cx() + rx, isle.floor() + MAST + 1, isle.cz() + rz);
+                isle.cx() + rx, isle.floor() + Math.max(MAST + 1, SkyWorks.TOP), isle.cz() + rz);
     }
 
     /** How far from the isle's middle its ground ends on the jetty's side (the docked isle only). */
@@ -129,6 +142,21 @@ public final class SkyIslePiece extends StructurePiece {
             }
         }
         if (side != null) jetty(level, chunkBox);
+        if (works == null) {
+            works = new ArrayList<>();
+            if (ledge >= 0) works.addAll(SkyWorks.ledge(isle, ledge));
+            if (perch) works.addAll(SkyWorks.perch(isle));
+        }
+        for (SkyWorks.Cell c : works) {   // the flyers' works: a landing ledge, a roost spire
+            if (!chunkBox.isInside(p.set(c.x(), c.y(), c.z()))) continue;
+            level.setBlock(p, switch (c.kind()) {
+                case PLANKS -> dock.planks();
+                case FENCE -> dock.fence();
+                case POST -> dock.post();
+                case LANTERN -> Blocks.LANTERN.defaultBlockState();
+            }, 2);
+            if (c.kind() == SkyWorks.Kind.FENCE) level.getChunk(p).markPosForPostprocessing(p.immutable());
+        }
     }
 
     /** The isle's block at a spot: its top, {@link SkyIsle#SOIL} of soil, then the rock in its bands. */

@@ -193,7 +193,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
      * A sky settlement (#3589, docs/sky-cities.md): a clear spot of sky near the chunk's middle ({@link SkySite#spot}),
      * a level over the ground under it ({@link SkySite#floor}), the town planned on level ground there, and then set
      * out as a cluster ({@link SkyCluster}): the buildings shared out over isles, garden isles added, the isles set
-     * out in one of four forms and joined by sky bridges, the outermost built one keeping the dock. The bridges are laid first, then the isles over their ends, then the
+     * out in one of four forms and joined by sky bridges, the outermost built one keeping the dock. The isles are laid first, then the bridges, then the
      * buildings on the isles' level tops (which need no groundwork, as on a cavern's floor). The bridges are its
      * streets: none is worn.
      */
@@ -207,17 +207,15 @@ public final class SettlementStructure extends Structure implements com.cybersic
         Optional<int[]> spot = SkySite.spot(mx, mz, sky.reach(), sky.clearBlocks(), wild);
         if (spot.isEmpty()) return Optional.empty();
         int x = spot.get()[0], z = spot.get()[1];
-        // The cluster's isles stand up to SkyCluster.DROP under the hall's, and reach up to SkyCluster.SPREAD from it.
-        java.util.OptionalInt level = SkySite.floor(sky, seed, x, z, SkyCluster.SPREAD, SkyIsle.deepest(sky.depth()) + SkyCluster.DROP,
-                (gx, gz) -> gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise));
-        if (level.isEmpty()) return Optional.empty();
-        int floor = level.getAsInt();
+        // Planned at the band's lowest level first, and only a plan that clears the wild islands has the ground under
+        // it read: a column's height is a whole noise column, and a search (locate, a map) tries many starts.
+        int planned = sky.minLevel();
         // Its layout suits the biome the isles will wear, not the cold sky they are raised in.
         Holder<Biome> biome = sky.biome().orElseGet(() -> ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x),
-                QuartPos.fromBlock(floor), QuartPos.fromBlock(z), noise.sampler()));
+                QuartPos.fromBlock(planned), QuartPos.fromBlock(z), noise.sampler()));
         Optional<Blueprints.Layout> layout = Blueprints.INSTANCE.layoutFor(culture, Blueprints.biome(biome), seed, SkySite.styles(sky.styles(), seed));
         if (layout.isEmpty()) return Optional.empty();
-        List<TownPlan.Lot> lots = TownPlan.layout(layout.get(), size, x, z, act, seed, Blueprints.INSTANCE::get, TownPlan.flat(floor)).lots();
+        List<TownPlan.Lot> lots = TownPlan.layout(layout.get(), size, x, z, act, seed, Blueprints.INSTANCE::get, TownPlan.flat(planned)).lots();
         if (lots.isEmpty()) return Optional.empty();
         boolean room = lots.stream().anyMatch(l -> TownPlan.townHall(l.blueprint()));
         Blueprints.Layout chosen = layout.get();
@@ -226,25 +224,33 @@ public final class SettlementStructure extends Structure implements com.cybersic
             var box = new SettlementPiece(lot, false, chosen.id(), size, true, false).getBoundingBox();
             rects.add(new int[] {box.minX(), box.minZ(), box.maxX(), box.maxZ()});
         }
-        SkyCluster.Plan cluster = SkyCluster.plan(rects, sky.margin(), sky.radius(), sky.depth(), floor, seed, sky.gardens());
-        if (!cluster.clearOf(wild, SkyCluster.WILD)) return Optional.empty();
+        SkyCluster.Plan low = SkyCluster.plan(rects, sky.margin(), sky.radius(), sky.depth(), planned, seed, sky.gardens());
+        if (!low.clearOf(wild, SkyCluster.WILD)) return Optional.empty();
+        // The cluster's isles stand up to SkyCluster.DROP under the hall's, and reach up to SkyCluster.SPREAD from it.
+        java.util.OptionalInt level = SkySite.floor(sky, seed, x, z, low.reach(), SkyIsle.deepest(sky.depth()) + SkyCluster.DROP,
+                (gx, gz) -> gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise));
+        if (level.isEmpty()) return Optional.empty();
+        int lift = level.getAsInt() - planned;
+        SkyCluster.Plan cluster = low.raised(lift);
         List<SkyIslePiece> isles = new ArrayList<>();
         List<SettlementPiece> buildings = new ArrayList<>();
         for (int i = 0; i < lots.size(); i++) {
             SkyCluster.Part part = cluster.parts().get(i);
             TownPlan.Lot lot = lots.get(i);
             TownPlan.Lot moved = new TownPlan.Lot(lot.blueprint(), lot.variant(), lot.stage(),
-                    lot.origin().offset(part.dx(), part.dy(), part.dz()), lot.rotation(), lot.tier());
+                    lot.origin().offset(part.dx(), part.dy() + lift, part.dz()), lot.rotation(), lot.tier());
             buildings.add(new SettlementPiece(moved, i == 0, chosen.id(), size, true, !room));
         }
         for (int i = 0; i < cluster.isles().size(); i++) {
             isles.add(new SkyIslePiece(cluster.isles().get(i), sky.palette(), sky.dock(),
-                    i == cluster.dock() ? net.minecraft.core.Direction.from2DDataValue(cluster.side()) : null));
+                    i == cluster.dock() ? net.minecraft.core.Direction.from2DDataValue(cluster.side()) : null,
+                    cluster.ledges().get(i), cluster.garden(i)));
         }
         BlockPos hall = buildings.get(0).middle();
         return Optional.of(new GenerationStub(hall, builder -> {
-            for (SkyBridge bridge : cluster.bridges()) builder.addPiece(new SkyBridgePiece(bridge, sky.dock()));
+            // The hall's isle is the first piece, so a search points at it. A bridge's ends lie over its isles' rims.
             isles.forEach(builder::addPiece);
+            for (SkyBridge bridge : cluster.bridges()) builder.addPiece(new SkyBridgePiece(bridge, sky.dock()));
             buildings.forEach(builder::addPiece);
         }));
     }

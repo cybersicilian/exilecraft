@@ -120,6 +120,42 @@ class SkyIsleTest {
                 "too few isles for a form");
     }
 
+    @Test
+    void flyersWorksStandInOpenSkyWithNoWayUpButWings() {
+        List<int[]> rects = List.of(new int[] {-10, 3, 10, 20}, new int[] {-26, 3, -14, 13}, new int[] {14, 3, 25, 14},
+                new int[] {-8, -12, 4, -1}, new int[] {8, -11, 19, -1}, new int[] {-24, -12, -12, -1});
+        int ledges = 0;
+        for (SkyCluster.Form form : SkyCluster.Form.values()) {
+            SkyCluster.Plan plan = SkyCluster.plan(rects, 6, 26, 26, 420, 5L, 2, form);
+            assertEquals(plan.isles().size(), plan.ledges().size());
+            assertEquals(2, plan.isles().size() - plan.built(), "two garden isles");
+            for (int i = 0; i < plan.isles().size(); i++) {
+                SkyIsle isle = plan.isles().get(i);
+                int side = plan.ledges().get(i);
+                if (plan.garden(i) || i == plan.dock()) assertEquals(-1, side, "no ledge on a garden isle or the dock's");
+                if (side >= 0) {
+                    ledges++;
+                    List<SkyWorks.Cell> ledge = SkyWorks.ledge(isle, side);
+                    assertTrue(ledge.stream().anyMatch(c -> c.kind() == SkyWorks.Kind.LANTERN));
+                    for (SkyWorks.Cell c : ledge) {   // over open sky: on no isle, its own included
+                        for (SkyIsle o : plan.isles()) assertFalse(o.on(c.x(), c.z()), form + ": a ledge over an isle");
+                        if (c.kind() == SkyWorks.Kind.PLANKS) assertEquals(isle.floor() - 1, c.y());
+                    }
+                }
+                if (plan.garden(i)) {
+                    List<SkyWorks.Cell> spire = SkyWorks.perch(isle);
+                    int tall = SkyWorks.spire(isle);
+                    assertTrue(tall >= SkyWorks.SPIRE && tall + 2 <= SkyWorks.TOP);
+                    assertTrue(spire.stream().allMatch(c -> c.y() >= isle.floor() && c.y() <= isle.floor() + SkyWorks.TOP));
+                    assertTrue(spire.stream().allMatch(c -> isle.on(c.x(), c.z())), "the spire stands on its isle");
+                    assertTrue(spire.stream().filter(c -> c.kind() == SkyWorks.Kind.PLANKS && c.y() < isle.floor() + tall).count() >= SkyWorks.ARM,
+                            "a perch arm at least");
+                }
+            }
+        }
+        assertTrue(ledges >= 4, "ledges are common: " + ledges);
+    }
+
     private static int isleAt(SkyCluster.Plan plan, int x, int z) {
         for (int i = 0; i < plan.isles().size(); i++) if (plan.isles().get(i).on(x, z)) return i;
         return -1;

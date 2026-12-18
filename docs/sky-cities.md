@@ -60,6 +60,12 @@ The sky has no ground to score, so a sky start raises its own (`role/growth/SkyS
   climbing in half-block steps (slabs); none climbs more than 3. The form's own bridges are laid where the way is
   clear (over no third isle, across no other bridge), then the shortest that make one town of it. Verb: cross. The
   bridges are the town's streets: none is worn into the grass.
+- **Flyers' works** (`SkyWorks`; nothing here has a stair or a ladder, because its builders need none):
+  - **A landing ledge** on each built isle but the dock's: a windspar deck three wide run 6 past the rim, no rail,
+    a lantern on a post at each far corner. It takes the side furthest from the isle's bridges, and none is laid
+    where another isle is in the way. Verb: land.
+  - **A roost spire** at the middle of each garden isle: a windspar mast 12 to 20 tall with a perch arm every four
+    blocks, turning as it climbs, and a railless platform with a lantern on top. Verb: perch.
 - **Their biome.** The Welkin paints the isles with the Sky Isle (temperate, no snow), as it paints the wild islands
   (`PaintedBiomeSource`, now for any structure that `PaintsBiome`, an Exile Core interface), so their grass, flowers
   and trees are the Sky Isle's and the town's layout suits that biome, not the snow of the peaks.
@@ -101,6 +107,19 @@ The `sky` site needs only open air, so another layered dimension gets sky towns 
 with that layer's level band, palette, dock timber, the island sets to keep clear of, and a biome to paint where its
 biome source paints ([#3591](https://github.com/cybersicilian/exilecraft/issues/3591)).
 
+## Seen in a world
+
+Booted on the pack server on 2026-12-18 (fresh worlds, seed 3589; `/locate` from twelve spots in the Welkin, then
+the first sites force-loaded and their blocks counted):
+
+- **They place.** Four cities and eleven eyries were found from twelve spots between 1,800 and 3,600 blocks out.
+- **They stand.** Within 40 blocks of a city's hall isle: about 2,200 grass, 60 to 310 windspar planks, 17 to 69
+  fences, a lantern. An eyrie: 540 grass, 59 planks, 10 fences, 2 lanterns.
+- **A search is slow where starts fail.** One `/locate` held a server tick for a minute and the watchdog stopped
+  the server. A start now plans its isles and checks the wild islands before it reads any ground (a column's
+  height is a whole noise column), and reads 9 columns, not 17.
+- **Not yet seen:** a walk through one in a client, its people, its growth.
+
 ## What they look like
 
 Offline pictures (2026-12-18, `python3 tools/worldgen/sky_city_preview.py OUT_DIR`): the isles, bridges and dock
@@ -115,19 +134,19 @@ colours. One grown city per form, each in a different style, and an eyrie as gen
 
 What differs from the game: where each building stands before the cluster spreads them is the script's own street,
 not `TownPlan`'s; the Sky Isle's trees, flowers and grass are not drawn (the garden isles look bare); no light, sky,
-fog or people; slabs and fences are drawn as full blocks.
+fog or people; slabs, fences and lanterns are drawn as full blocks.
 
 ## Open work
 
 - Compile, boot and tour them: the counts, the clearances and the isle's look are first guesses (#3589).
 - More peoples who fly (#3590). Sky towns in the other layers (#3591).
-- Growth that raises a new isle and bridge for a new building; the flyers' kit (perches, roost islets), the sky market (`site:sky`), working airship berths, the town's water, and
+- Growth that raises a new isle and bridge for a new building; perches the Aviari use (they are scenery today), a flyers' own building style, the sky market (`site:sky`), working airship berths, the town's water, and
   the map and Ledger marks at the dock ([#3592](https://github.com/cybersicilian/exilecraft/issues/3592)).
 
 ## Where the code is
 
 - Exile Command `role/growth/`: `SkySite` (the spot, the level, the `sky` settings), `SkyCluster` (the isles set out, pure),
-  `SkyIsle` (one isle's shape, pure), `SkyBridge` (a bridge's columns, pure), `SkyIslePiece` (an isle's blocks and
+  `SkyIsle` (one isle's shape, pure), `SkyBridge` (a bridge's columns, pure), `SkyWorks` (ledges and spires, pure), `SkyIslePiece` (an isle's blocks and
   the dock), `SkyBridgePiece`, `SkyPeoples`, `SettlementStructure.skyTown`, `SettlementFounding`,
   `LiveGround`, `TownBuilds.Town.dock`; `compat/SettlementHubs` (the gate). Test: `SkyIsleTest`.
 - Exile Core `world/gen/PaintsBiome`; Exile Wilderness `world/island/PaintedBiomeSource`, `SkyIslandStructure`.

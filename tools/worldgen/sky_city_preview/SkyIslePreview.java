@@ -38,13 +38,6 @@ public final class SkyIslePreview {
         }
         int x0 = minX, z0 = minZ, y0 = floor - deep - 1, w = maxX - minX + 1, d = maxZ - minZ + 1, h = deep + high + HEAD;
         byte[] g = new byte[w * h * d];
-        for (SkyBridge b : plan.bridges()) {   // the bridges first: the isles' ground covers their ends
-            b.cells().forEach((key, cell) -> {
-                int at = ((SkyBridge.x(key) - x0) * h + (cell.y() - y0)) * d + (SkyBridge.z(key) - z0);
-                g[at] = 20;
-                if (cell.rail()) g[at + d] = 21;
-            });
-        }
         int over = 0;
         for (SkyBridge b : plan.bridges()) {
             boolean crosses = false;
@@ -67,6 +60,26 @@ public final class SkyIslePreview {
                         g[((x - x0) * h + (y - y0)) * d + (z - z0)] = (byte) code;
                     }
                 }
+            }
+        }
+        for (SkyBridge b : plan.bridges()) {   // the bridges after the isles, as the pieces go
+            b.cells().forEach((key, cell) -> {
+                int at = ((SkyBridge.x(key) - x0) * h + (cell.y() - y0)) * d + (SkyBridge.z(key) - z0);
+                g[at] = 20;
+                if (cell.rail()) g[at + d] = 21;
+            });
+        }
+        for (int i = 0; i < plan.isles().size(); i++) {   // the flyers' works, as SkyIslePiece lays them
+            List<SkyWorks.Cell> works = new ArrayList<>();
+            if (plan.ledges().get(i) >= 0) works.addAll(SkyWorks.ledge(plan.isles().get(i), plan.ledges().get(i)));
+            if (plan.garden(i)) works.addAll(SkyWorks.perch(plan.isles().get(i)));
+            for (SkyWorks.Cell c : works) {
+                g[((c.x() - x0) * h + (c.y() - y0)) * d + (c.z() - z0)] = (byte) switch (c.kind()) {
+                    case PLANKS -> 20;
+                    case FENCE -> 21;
+                    case POST -> 22;
+                    case LANTERN -> 23;
+                };
             }
         }
         SkyIsle isle = plan.isles().get(plan.dock());

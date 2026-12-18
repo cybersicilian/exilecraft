@@ -53,9 +53,9 @@ public final class SkyCrossing {
             TicketType.create("exile_wilderness:deck", Comparator.comparingLong(ChunkPos::toLong), 60);
     private static final int READY_EVERY = 10;
     private static final int READY_RADIUS = 3;
-    private static final Map<UUID, Runnable> PENDING = new LinkedHashMap<>();
+    private static final Map<UUID, Runnable> PENDING = java.util.Collections.synchronizedMap(new LinkedHashMap<>());
     /** Players' speeds as they reach the deck, for the crossing at the end of the tick. */
-    private static final Map<UUID, Vec3> SPEED = new LinkedHashMap<>();
+    private static final Map<UUID, Vec3> SPEED = java.util.Collections.synchronizedMap(new LinkedHashMap<>());
     /** Each player's position at their last tick: a player's speed is the client's, so it is read from this. */
     private static final Map<ServerPlayer, Vec3> LAST = new WeakHashMap<>();
 
@@ -97,8 +97,13 @@ public final class SkyCrossing {
         if (PENDING.isEmpty()) {
             return;
         }
-        Runnable[] moves = PENDING.values().toArray(Runnable[]::new);
-        PENDING.clear();
+        Runnable[] moves;
+        // Entities tick on several threads in the pack (the Async mod), so crossings are noted from any of them: an
+        // unguarded map threw here mid-copy and stopped the server (2026-12-18, a sky city's first loading).
+        synchronized (PENDING) {
+            moves = PENDING.values().toArray(Runnable[]::new);
+            PENDING.clear();
+        }
         for (Runnable move : moves) {
             move.run();
         }

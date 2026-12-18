@@ -51,10 +51,27 @@ public final class SkyCluster {
     }
 
     /**
-     * The cluster: its form, its isles (the hall's first), a part per building in the order given, the bridges, and
-     * which isle keeps the dock on which side.
+     * The cluster: its form, its isles (the hall's first, the garden isles from {@code built} on), a part per
+     * building in the order given, the bridges, which isle keeps the dock on which side, and the side each isle's
+     * landing ledge runs out on (-1 for none; {@link SkyWorks}).
      */
-    public record Plan(Form form, List<SkyIsle> isles, List<Part> parts, List<SkyBridge> bridges, int dock, int side) {
+    public record Plan(Form form, List<SkyIsle> isles, int built, List<Part> parts, List<SkyBridge> bridges, int dock, int side,
+                       List<Integer> ledges) {
+        /** The same cluster {@code by} blocks higher: planned at one level, then set at the one the ground allows. */
+        public Plan raised(int by) {
+            if (by == 0) return this;
+            List<SkyIsle> up = new ArrayList<>();
+            for (SkyIsle i : isles) up.add(new SkyIsle(i.cx(), i.cz(), i.a(), i.b(), i.floor() + by, i.depth(), i.seed()));
+            List<SkyBridge> over = new ArrayList<>();
+            for (SkyBridge b : bridges) over.add(new SkyBridge(b.x0(), b.y0() + by, b.z0(), b.x1(), b.y1() + by, b.z1()));
+            return new Plan(form, List.copyOf(up), built, parts, List.copyOf(over), dock, side, ledges);
+        }
+
+        /** Whether this isle is a garden isle: no building, and a roost spire at its middle. */
+        public boolean garden(int isle) {
+            return isle >= built;
+        }
+
         /** How far from the hall isle's middle the furthest isle's ground reaches. */
         public int reach() {
             SkyIsle hall = isles.get(0);
@@ -253,7 +270,33 @@ public final class SkyCluster {
         // The dock faces out from the hall: 0 south (+z), 1 west (-x), 2 north (-z), 3 east (+x), as Direction's 2D values.
         double ox = px[dock] - px[0], oz = pz[dock] - pz[0];
         int side = dock == 0 ? (int) (seed >>> 32 & 3) : Math.abs(ox) > Math.abs(oz) ? (ox > 0 ? 3 : 1) : (oz > 0 ? 0 : 2);
-        Plan plan = new Plan(form, List.copyOf(out), List.copyOf(parts), List.copyOf(bridges), dock, side);
+        // A landing ledge on each built isle but the dock's, on the side furthest from its bridges, where the sky is open.
+        List<Integer> ledges = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            int best = -1;
+            double open = Math.toRadians(50);
+            for (int s = 0; i < built && i != dock && s < 4; s++) {
+                double at = Math.atan2(SkyWorks.STEPS[s][1], SkyWorks.STEPS[s][0]), least = Math.PI;
+                for (int[] l : links) {
+                    int j = l[0] == i ? l[1] : l[1] == i ? l[0] : -1;
+                    if (j < 0) continue;
+                    double off = Math.abs(Math.atan2(pz[j] - pz[i], px[j] - px[i]) - at);
+                    least = Math.min(least, Math.min(off, 2 * Math.PI - off));
+                }
+                int[] end = SkyWorks.ledgeEnd(out.get(i), s);
+                boolean clear = true;
+                for (int j = 0; j < n && clear; j++) {
+                    SkyIsle o = out.get(j);
+                    if (j != i && Math.hypot(end[0] - o.cx(), end[1] - o.cz()) < Math.max(o.reachX(), o.reachZ()) + 4) clear = false;
+                }
+                if (clear && least > open) {
+                    open = least;
+                    best = s;
+                }
+            }
+            ledges.add(best);
+        }
+        Plan plan = new Plan(form, List.copyOf(out), built, List.copyOf(parts), List.copyOf(bridges), dock, side, List.copyOf(ledges));
         // A town too long for its piece of sky is drawn in as a ring, the closest form.
         return plan.reach() > SPREAD && form != Form.RING ? plan(rects, margin, hall, depth, floor, seed, gardens, Form.RING) : plan;
     }

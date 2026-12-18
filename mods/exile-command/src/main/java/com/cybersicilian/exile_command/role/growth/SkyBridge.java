@@ -7,7 +7,7 @@ import java.util.Map;
  * A sky bridge between two of a sky settlement's isles (#3589, docs/sky-cities.md § Bridges): a plank deck three wide
  * with a rail each side, straight from one isle's rim to the other's, climbing in half-block steps where the isles
  * stand at different heights. Pure, so generation, its test and the preview read the same cells. Its ends run
- * {@link #INSIDE} blocks into each isle, whose own ground is laid over them.
+ * {@link #INSIDE} blocks into each isle, a plank threshold level with the isle's top.
  *
  * @param y0 the first isle's top block (the deck's level there), {@code y1} the second's
  */

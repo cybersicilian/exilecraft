@@ -17686,3 +17686,9 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **Garden isles:** 1 per eyrie, 3 per city, with no building; the biome dresses them.
 - **Six styles, one drawn per town:** Japanese, Byzantine, Seljuk, Indian, Norman, Mayan. Inuit left out (igloos). A flyers' own style is not made (#3592).
 - **Wild islands are avoided isle by isle** (44 blocks rim to start), not by one wide circle, which let only about one city try in seven succeed.
+
+## Flyers' works on sky cities (2026-12-18; Ian: "Continue", after the agent proposed perch towers and landing ledges; the particulars are the agent's defaults, docs/sky-cities.md, #3592)
+
+- **Landing ledge** (verb: land) on each built isle but the dock's; **roost spire** (verb: perch) on each garden isle. Neither has a stair or ladder.
+- **Generated, not blueprints:** a few dozen blocks each from `SkyWorks`, in the dock's windspar; no new blocks, items or behaviours. The Aviari do not use the perches yet.
+- **A sky start plans before it reads the ground**, and the hall's isle is its first piece, so a search points at the hall.
