@@ -17570,3 +17570,12 @@ Ian: "I'd like you to make flags like on castles etc. to be animated blocks that
 - **Looks:** glass in a room's walls and roof counts as decoration, best piece in full and each further one half as much: crude 0.5, clear 1, leaded 2, stained 3, crystal 4.
 - **Gem powder:** any gem, rough or cut, gives two powders of the nearest dye colour under the millstone. One stains eight glass. A dye now stains two, not eight. The six metal-oxide colours are unchanged.
 - **Crafting:** crude holds (bottles at full yield, flask bodies at half); clear shows (microscope, season sensor, gem case and scroll forge no longer take crude or stained); crystal aims (enchanter's mirror, storm lens, laser turret, laser mirror, implant mirror, beacon, starfire lure), all Act 4 or later, where crystal glass is made. Crystal works wherever clear glass is asked for by tag.
+
+## The Fortress of Solitude (2026-12-17; Ian: "a dark, ominous floating fortress where the Lich Lord and his vampire lieutenants reign", "(which the malignance spreads out to neighboring island)"; the rest are the agent's defaults)
+
+- **Where:** a floating island in the Welkin over the Hardlands (ring 3, as Ian leaned), one per world, level 470 to 540. Not low over the overworld: the Welkin is where the major islands are, and its levels read the ring below.
+- **Who:** the Lich Lord, Unmourned King (Act 6 side boss, verb: never stand alone; planned, `docs/bosses/33-lich-lord.md`) and three lieutenants, the Confessor, the Cupbearer and the Castellan, one per hall. They are titled Vampirism barons until they get their own moves.
+- **Gate:** soft. One lieutenant's Signet calls the Lich Lord; lieutenants left alive join his second phase.
+- **Malignance:** islands within 160 blocks are wholly blighted, thinning to none at 448; decided when an island generates and saved with it, never ticking or creeping in play. Islands at half strength or more take the Malign Isle biome. Overworld minor islands under the fortress are tainted too.
+- **Open:** whether the blight lifts when the Lich Lord dies (as built it cannot); one Signet or all three.
+- **Needs Vampirism:** every file naming it is conditioned, so without it there is no fortress.

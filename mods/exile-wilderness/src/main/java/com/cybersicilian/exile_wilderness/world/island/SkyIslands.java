@@ -23,6 +23,9 @@ public final class SkyIslands {
             STRUCTURES.register("sky_island", () -> () -> SkyIslandStructure.CODEC);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> PIECE =
             PIECES.register("sky_island", () -> SkyIslandPiece::new);
+    /** A malignance's hold on an island near its source ({@link Malignance}). */
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> MALIGNANCE =
+            PIECES.register("malignance", () -> MalignancePiece::new);
     public static final DeferredHolder<MapCodec<? extends BiomeSource>, MapCodec<PaintedBiomeSource>> PAINTED =
             SOURCES.register("painted", () -> PaintedBiomeSource.CODEC);
 

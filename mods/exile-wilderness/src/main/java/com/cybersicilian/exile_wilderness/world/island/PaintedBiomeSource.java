@@ -65,7 +65,9 @@ public final class PaintedBiomeSource extends BiomeSource {
         List<BoundingBox> boxes = new ArrayList<>();
         List<Holder<Biome>> colours = new ArrayList<>();
         for (StructureStart start : starts) {
-            Optional<Holder<Biome>> paint = ((SkyIslandStructure) start.getStructure()).paints();
+            // An island a malignance rules wears the malignance's biome in place of its own (Malignance).
+            Optional<Holder<Biome>> paint = MalignancePiece.paints(start, paints)
+                    .or(((SkyIslandStructure) start.getStructure())::paints);
             if (paint.isPresent() && paints.contains(paint.get())) {
                 boxes.add(start.getBoundingBox().inflatedBy(MARGIN));
                 colours.add(paint.get());

@@ -1210,6 +1210,13 @@
       ],
       "label": "Keep"
     },
+    "exile_wilderness:fortress_of_solitude": {
+      "culture": "hollowed",
+      "titles": [
+        "the Fortress of Solitude"
+      ],
+      "label": "The Lich Lord's Keep"
+    },
     "exile_wilderness:thanok_forge_floor": {
       "culture": "hollowed",
       "titles": [

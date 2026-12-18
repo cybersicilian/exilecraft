@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:malign_isle",
+  "spawners": [
+    {
+      "type": "vampirism:blinding_bat",
+      "weight": 20,
+      "minCount": 2,
+      "maxCount": 4
+    },
+    {
+      "type": "vampirism:ghost",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_comment": "One Fortress of Solitude, in the Welkin over the Hardlands ring (5,400 to 7,800 from the Foundry; the spread stands it between 6,000 and 7,200). Nothing steers it (no preferred biomes, no seat), which is what lets the islands round it know where it is (world/island/Malignance).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "exile_wilderness:fortress_of_solitude",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1766021717,
+    "inner_radius": 5400,
+    "outer_radius": 7800,
+    "count": 1,
+    "guaranteed_within": 100000,
+    "min_spacing": 100000
+  }
+}

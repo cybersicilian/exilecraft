@@ -35,7 +35,13 @@ public enum IslandBuilding implements StringRepresentable {
     /** A glass dome sunk on a sky lake's bed, dry inside. Verb: dive. */
     DROWNED_DOME("drowned_dome", Siting.LAKE_BED, 3, 1, LakeBuildings::dome),
     /** A skrythe's nest of torn-up logs with the wyvern at home and its hoard under the lining. Verb: raid. */
-    WYVERN_ROOST("wyvern_roost", Siting.PAD, 7, 4, WyvernRoost::build);
+    WYVERN_ROOST("wyvern_roost", Siting.PAD, 7, 4, WyvernRoost::build),
+    /**
+     * The Fortress of Solitude (docs/places/fortress-of-solitude.md): the Lich Lord's keep with its curtain wall, three
+     * halls for his vampire lieutenants and his sanctum under the spire. Verb: storm.
+     */
+    FORTRESS_OF_SOLITUDE("fortress_of_solitude", Siting.PAD, FortressOfSolitude.HALF, FortressOfSolitude.HEIGHT,
+            FortressOfSolitude::build);
 
     public static final Codec<IslandBuilding> CODEC = StringRepresentable.fromEnum(IslandBuilding::values);
 

@@ -202,31 +202,60 @@ public final class LandmarkPlacement extends StructurePlacement implements com.c
             return inner.computeIfAbsent(state, s -> {
                 List<ChunkPos> out = new ArrayList<>();
                 long seed = s.getLevelSeed();
-                double turn = unit(seed, -7, 0);
-                double sphere = sphere();
-                for (int i = 0; i < count; i++) {
-                    double a;
-                    double rr;
-                    if (params.bearing().isPresent()) {
-                        // Fixed bearings: x = r sin(bearing), z = -r cos(bearing), so a = bearing - 90 degrees here.
-                        a = Math.toRadians(params.bearing().get() + i * 360.0 / count - 90);
-                        rr = (innerRadius + outerRadius) / 2.0;
-                    } else if (even) {
-                        // Equal areas: copy i stands at the radius that encloses (i + 1/2)/count of the annulus
-                        // (of its ground, on a globe), turned by the golden angle, so no two crowd and no stretch is
-                        // left bare.
-                        double share = (i + 0.5 + 0.3 * (unit(seed, -8, i) - 0.5)) / count;
-                        rr = GlobeDensity.equalAreaRadius(innerRadius, outerRadius, share, sphere);
-                        a = 2 * Math.PI * turn + i * GOLDEN_ANGLE + 0.2 * (unit(seed, -7, i + 1) - 0.5);
-                    } else {
-                        a = 2 * Math.PI * (i + turn + 0.25 * (unit(seed, -7, i + 1) - 0.5)) / count;
-                        rr = innerRadius + (outerRadius - innerRadius) * (0.25 + 0.5 * unit(seed, -8, i));
-                    }
-                    out.add(steer(s, (int) (rr * Math.cos(a)), (int) (rr * Math.sin(a)), seed ^ i));
+                int i = 0;
+                for (int[] at : laid(seed)) {
+                    out.add(steer(s, at[0], at[1], seed ^ i++));
                 }
                 return out;
             });
         }
+    }
+
+    /**
+     * The guaranteed copies' chunks from the world seed and nothing else: the spread as laid, with no steering toward
+     * a preferred biome and no seat or site. A set that names none of those stands exactly here, so a generator that
+     * holds no structure state (a structure start asking what stands near it: the islands round the Fortress of
+     * Solitude, {@code world/island/Malignance}) can still know where its copies are.
+     */
+    public List<ChunkPos> spread(long seed) {
+        List<ChunkPos> out = new ArrayList<>();
+        for (int[] at : laid(seed)) {
+            out.add(new ChunkPos(at[0] >> 4, at[1] >> 4));
+        }
+        return out;
+    }
+
+    /** Whether {@link #spread} is where the copies really stand: nothing steers or seats them. */
+    public boolean unsteered() {
+        return preferred.isEmpty() && params.seat().isEmpty() && params.stands().isEmpty();
+    }
+
+    /** Each guaranteed copy's block (x, z) as the spread lays it, before steering. */
+    private List<int[]> laid(long seed) {
+        List<int[]> out = new ArrayList<>();
+        double turn = unit(seed, -7, 0);
+        double sphere = sphere();
+        for (int i = 0; i < count; i++) {
+            double a;
+            double rr;
+            if (params.bearing().isPresent()) {
+                // Fixed bearings: x = r sin(bearing), z = -r cos(bearing), so a = bearing - 90 degrees here.
+                a = Math.toRadians(params.bearing().get() + i * 360.0 / count - 90);
+                rr = (innerRadius + outerRadius) / 2.0;
+            } else if (even) {
+                // Equal areas: copy i stands at the radius that encloses (i + 1/2)/count of the annulus
+                // (of its ground, on a globe), turned by the golden angle, so no two crowd and no stretch is
+                // left bare.
+                double share = (i + 0.5 + 0.3 * (unit(seed, -8, i) - 0.5)) / count;
+                rr = GlobeDensity.equalAreaRadius(innerRadius, outerRadius, share, sphere);
+                a = 2 * Math.PI * turn + i * GOLDEN_ANGLE + 0.2 * (unit(seed, -7, i + 1) - 0.5);
+            } else {
+                a = 2 * Math.PI * (i + turn + 0.25 * (unit(seed, -7, i + 1) - 0.5)) / count;
+                rr = innerRadius + (outerRadius - innerRadius) * (0.25 + 0.5 * unit(seed, -8, i));
+            }
+            out.add(new int[] {(int) (rr * Math.cos(a)), (int) (rr * Math.sin(a))});
+        }
+        return out;
     }
 
     private ChunkPos outerSlot(ChunkGeneratorStructureState state, int k, int j) {

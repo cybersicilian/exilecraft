@@ -38,10 +38,12 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * @param satellites how many islets float round the island
  * @param bridges    the chance an islet level enough with the island is joined to it by a plank bridge
  * @param biome      a biome painted over the island where the dimension's generator paints (the Welkin's)
+ * @param malignance makes the island a source whose ground spreads to the islands near it ({@link Malignance})
  */
 public record IslandSpec(IntProvider radius, float depth, IntProvider level, int floor, int ceiling, int clearance,
                          boolean dryLand, Palette palette, List<Palette> palettes, Optional<LakeSpec> lake,
-                         Optional<HutSpec> hut, IntProvider satellites, float bridges, Optional<Holder<Biome>> biome) {
+                         Optional<HutSpec> hut, IntProvider satellites, float bridges, Optional<Holder<Biome>> biome,
+                         Optional<Malignance.Spec> malignance) {
 
     public static final MapCodec<IslandSpec> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             IntProvider.codec(2, 64).fieldOf("radius").forGetter(IslandSpec::radius),
@@ -58,7 +60,8 @@ public record IslandSpec(IntProvider radius, float depth, IntProvider level, int
             IntProvider.codec(0, 8).optionalFieldOf("satellites", net.minecraft.util.valueproviders.ConstantInt.ZERO)
                     .forGetter(IslandSpec::satellites),
             Codec.floatRange(0, 1).optionalFieldOf("bridges", 0f).forGetter(IslandSpec::bridges),
-            Biome.CODEC.optionalFieldOf("biome").forGetter(IslandSpec::biome)
+            Biome.CODEC.optionalFieldOf("biome").forGetter(IslandSpec::biome),
+            Malignance.Spec.CODEC.optionalFieldOf("malignance").forGetter(IslandSpec::malignance)
     ).apply(i, IslandSpec::new));
 
     /** The palette for ground of this biome: the first whose biomes hold it, else the default. */

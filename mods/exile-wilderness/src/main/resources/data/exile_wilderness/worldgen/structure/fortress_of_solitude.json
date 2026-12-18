@@ -1,0 +1,92 @@
+{
+  "_comment": "The Fortress of Solitude (docs/places/fortress-of-solitude.md; Ian, 2026-12-17): one island in the Welkin over the Hardlands ring, the Lich Lord's keep on its crown. Its ground is the Blood Courts' (Vampirism's cursed earth and dark stone), and 'malignance' spreads that ground to every floating island within reach blocks of it, all of it within core and less with distance (world/island/Malignance). Without Vampirism there is no fortress.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "type": "exile_wilderness:sky_island",
+  "biomes": "#exile_wilderness:has_structure/fortress_of_solitude",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 58,
+    "max_inclusive": 64
+  },
+  "depth": 0.9,
+  "level": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 470,
+    "max_inclusive": 540
+  },
+  "floor": 304,
+  "ceiling": 760,
+  "clearance": 16,
+  "hut": {
+    "chance": 1.0,
+    "loot": "exile_wilderness:chests/fortress_treasury",
+    "buildings": [
+      {
+        "kind": "fortress_of_solitude",
+        "weight": 1
+      }
+    ]
+  },
+  "satellites": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 5,
+    "max_inclusive": 8
+  },
+  "bridges": 0.0,
+  "palette": {
+    "top": {
+      "Name": "vampirism:cursed_grass"
+    },
+    "filler": {
+      "Name": "vampirism:cursed_earth"
+    },
+    "body": {
+      "Name": "vampirism:dark_stone"
+    },
+    "strata": [
+      {
+        "Name": "vampirism:dark_stone"
+      },
+      {
+        "Name": "vampirism:dark_stone"
+      },
+      {
+        "Name": "vampirism:cobbled_dark_stone"
+      },
+      {
+        "Name": "minecraft:deepslate",
+        "Properties": {
+          "axis": "y"
+        }
+      },
+      {
+        "Name": "vampirism:dark_stone"
+      },
+      {
+        "Name": "minecraft:blackstone"
+      }
+    ],
+    "overgrown": false,
+    "wild": [
+      {
+        "Name": "vampirism:vampire_orchid"
+      },
+      {
+        "Name": "vampirism:cursed_roots"
+      }
+    ]
+  },
+  "biome": "exile_wilderness:malign_isle",
+  "malignance": {
+    "core": 160,
+    "reach": 448
+  }
+}

@@ -44,7 +44,7 @@ public final class SkyIslandStructure extends Structure {
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
         ChunkPos chunk = ctx.chunkPos();
-        RandomSource rnd = RandomSource.create(ctx.seed() ^ chunk.toLong() * 0x9E3779B97F4A7C15L);
+        RandomSource rnd = start(ctx.seed(), chunk);
         int x = chunk.getMinBlockX() + rnd.nextInt(16);
         int z = chunk.getMinBlockZ() + rnd.nextInt(16);
         int radius = spec.radius().sample(rnd);
@@ -77,8 +77,35 @@ public final class SkyIslandStructure extends Structure {
         Holder<Biome> under = ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(centre),
                 QuartPos.fromBlock(z), noise.sampler());
         BlockPos origin = new BlockPos(x, level, z);
-        IslandPlan plan = IslandPlan.draw(spec, origin, radius, depth, spec.paletteFor(under), rnd);
-        return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new SkyIslandPiece(plan))));
+        IslandPlan drawn = IslandPlan.draw(spec, origin, radius, depth, spec.paletteFor(under), rnd);
+        // An island that always has a building (a landmark's, most of all) is drawn again until its outline has room.
+        boolean built = spec.hut().map(h -> h.chance() >= 1).orElse(false);
+        for (int i = 0; i < REDRAWS && built && drawn.hut() == null; i++) {
+            drawn = IslandPlan.draw(spec, origin, radius, depth, spec.paletteFor(under), rnd);
+        }
+        IslandPlan plan = drawn;
+        Malignance.Blight blight = Malignance.over(ctx, spec, x, z);
+        return Optional.of(new GenerationStub(origin, builder -> {
+            builder.addPiece(new SkyIslandPiece(plan));
+            if (blight != null) {
+                builder.addPiece(new MalignancePiece(plan, blight));
+            }
+        }));
+    }
+
+    /** How many more outlines an island that must have its building may draw before it stands bare. */
+    private static final int REDRAWS = 32;
+
+    /** A start's own random source: the same for a chunk on every run, and for whoever asks where its island is. */
+    private static RandomSource start(long seed, ChunkPos chunk) {
+        return RandomSource.create(seed ^ chunk.toLong() * 0x9E3779B97F4A7C15L);
+    }
+
+    /** The column (x, z) an island starting in a chunk is centred on, from the seed alone ({@link Malignance}). */
+    static int[] spot(long seed, ChunkPos chunk) {
+        RandomSource rnd = start(seed, chunk);
+        int x = chunk.getMinBlockX() + rnd.nextInt(16);
+        return new int[] {x, chunk.getMinBlockZ() + rnd.nextInt(16)};
     }
 
     @Override
