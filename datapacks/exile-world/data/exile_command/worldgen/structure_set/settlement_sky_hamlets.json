@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "_comment": "Sky eyries (#3589, docs/sky-cities.md \u00a7 Where they stand; agent default 2026-12-18, DESIGN-CALLS \u00a7 Welkin sky cities): the Welkin inside 5,300 holds about 345,000 chunks, so a 72-chunk grid gives about 66 tries, and the wild islands and the peaks leave perhaps half. Tune on the boot tour.",
+  "structures": [
+    {
+      "structure": "exile_command:settlement_sky_hamlet",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 72,
+    "separation": 24,
+    "salt": 131020109,
+    "globe": "exile_wilderness:welkin"
+  }
+}

@@ -93,6 +93,8 @@ public final class TownBuilds extends SavedData {
         /** A cavern town's mouth, where its paths end, and its site's score ({@link SiteScore.Score#marks}); #2661. */
         @Nullable public BlockPos mouth;
         public int cavernSite;
+        /** A sky town's dock, where its paths end and airships berth (#3589, {@link SkyIslePiece#gate}); null without. */
+        @Nullable public BlockPos dock;
         /** A cavern town's lamps (their light blocks) and how many surface blocks one here stands under; #2662, {@link LampDay}. */
         public final List<BlockPos> lamps = new ArrayList<>();
         public int sunScale = 1;
@@ -212,6 +214,7 @@ public final class TownBuilds extends SavedData {
             if (t.layout != null) c.putString("layout", t.layout.toString());
             if (t.size != null) c.putString("size", t.size.getSerializedName());
             if (t.mouth != null) c.putLong("mouth", t.mouth.asLong());
+            if (t.dock != null) c.putLong("dock", t.dock.asLong());
             if (t.cavernSite != 0) c.putInt("cavern_site", t.cavernSite);
             if (t.lift != null) {
                 c.putLong("lift", t.lift.asLong());
@@ -289,6 +292,7 @@ public final class TownBuilds extends SavedData {
             // Codec<Size> has no byName (it is typed as a plain Codec): match the serialized name (fixes #2699's load line).
             for (Settlements.Size sz : Settlements.Size.values()) if (sz.getSerializedName().equals(c.getString("size"))) t.size = sz;
             if (c.contains("mouth")) t.mouth = BlockPos.of(c.getLong("mouth"));
+            if (c.contains("dock")) t.dock = BlockPos.of(c.getLong("dock"));
             t.cavernSite = c.getInt("cavern_site");
             if (c.contains("lift")) t.lift = BlockPos.of(c.getLong("lift"));
             t.liftDrop = c.getInt("lift_drop");

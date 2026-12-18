@@ -1,0 +1,79 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "_comment": "A sky eyrie: a hamlet on its own isle in the Welkin. role/growth/SettlementStructure with site sky (#3589, docs/sky-cities.md): the start raises an isle of its own in the Welkin, fitted round the town's lots and streets (SkyIsle), with a windspar dock at the rim as its gate (SkyIslePiece), and is peopled by the species that fly (SkyPeoples: the Aviari). sky: the level is drawn between min_level and max_level (the wild islands' band, under the thin air at 600) and raised over any peak by clearance; the spot within reach furthest from where exile_wilderness:major_sky_islands may start is taken when it is clear_blocks off. biome: painted over the isle by the Welkin's biome source, so it is a Sky Isle and not the snow of the peaks. The palette is the major islands'. max_radius 5,300 keeps it out of the Hardlands' sky, where the Fortress of Solitude stands (6,000 to 7,200) and taints 448 blocks round. The isle reaches at least 36 each way and hangs about 16 under the middle.",
+  "type": "exile_command:settlement",
+  "size": "hamlet",
+  "site": "sky",
+  "act": 4,
+  "min_radius": 800,
+  "max_radius": 5300,
+  "sky": {
+    "min_level": 380,
+    "max_level": 540,
+    "clearance": 16,
+    "radius": 36,
+    "margin": 12,
+    "depth": 16,
+    "reach": 64,
+    "clear_blocks": 152,
+    "clear_of": [
+      "exile_wilderness:major_sky_islands"
+    ],
+    "biome": "exile_wilderness:sky_isle",
+    "styles": [
+      "japanese",
+      "byzantines"
+    ],
+    "palette": {
+      "top": {
+        "Name": "minecraft:grass_block"
+      },
+      "filler": {
+        "Name": "minecraft:dirt"
+      },
+      "strata": [
+        {
+          "Name": "minecraft:stone"
+        },
+        {
+          "Name": "minecraft:stone"
+        },
+        {
+          "Name": "minecraft:andesite"
+        },
+        {
+          "Name": "minecraft:stone"
+        },
+        {
+          "Name": "minecraft:stone"
+        },
+        {
+          "Name": "minecraft:tuff"
+        }
+      ]
+    },
+    "dock": {
+      "planks": {
+        "Name": "exile_wilderness:windspar_planks"
+      },
+      "fence": {
+        "Name": "exile_wilderness:windspar_fence"
+      },
+      "post": {
+        "Name": "exile_wilderness:windspar_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  },
+  "biomes": "#exile_command:has_structure/sky_settlement",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

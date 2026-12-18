@@ -55,6 +55,8 @@
     {"structure": "exile_command:settlement_cavern_steading", "act": 1},
     {"structure": "exile_command:settlement_hamlet", "act": 0},
     {"structure": "exile_command:settlement_hub", "act": 1},
+    {"structure": "exile_command:settlement_sky_hamlet", "act": 4},
+    {"structure": "exile_command:settlement_sky_hub", "act": 5},
     {"structure": "exile_command:settlement_steading", "act": 0},
     {"structure": "exile_command:settlement_undergarden_hamlet", "act": 4},
     {"structure": "exile_command:settlement_undergarden_hub", "act": 5},

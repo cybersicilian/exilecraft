@@ -17625,3 +17625,14 @@ Supersedes "Cut with the invented boss" and "Not grafted on" under "The Dread Li
 - **Mods used:** Chipped (cuts of tuff, bone, deepslate, gravel, dark oak, bars, panes, shelves, casks), Handcrafted, Supplementaries, Vampirism (coffins, candelabra, chandeliers). Not Macaw's, DecoCraft or Design n' Decor: out of period.
 - **No Chipped obsidian or blackstone,** though both suit the palette: the fortress should not be a quarry of either.
 - **Optional mods fall back:** each Chipped, Handcrafted and Supplementaries block has a vanilla stand-in in the marks file.
+
+## Welkin sky cities (2026-12-18; Ian: "I also want sky cities in the Welkin (and in the other 'layered' dimensions too, but let's start with the Welkin)", "sky cities, of course should have predominantly, if not completely, flying races"; the particulars are the agent's defaults, docs/sky-cities.md, #3589)
+
+- **A site kind, not a system:** `sky` on the one settlement builder, beside `surface` and `cavern`. Verb: *berth* (where you land); nothing else in the Welkin is a place with people, a market and a dock.
+- **Its own isle:** fitted round the town's lots and streets, level on top, made as the major islands are. Not a wild island reused: those are Exile Wilderness's structures and hold one building each.
+- **Completely flying, for now:** only species that fly are drawn, and the sheet has one, the Aviari, so sky towns are wholly theirs. Astrali (light-bodied, not winged) are left out. More flyers are Ian's call (#3590).
+- **Two sizes:** eyries (hamlets, a 72-chunk grid, Act 4) and cities (hubs, 120 chunks, Act 5), perhaps 30 and 6 to 10 a world. No sky steadings: a wild island's aerie is already one homestead on an island.
+- **Where:** 800 to 5,300 out, level 380 to 540: in the wild islands' band, under the thin air, and inside the Hardlands' sky so the Fortress of Solitude's blight never reaches one.
+- **Clear of the wild islands** by 152 and 192 blocks from where one may start; a start with no such gap gives up.
+- **The dock is the gate:** a windspar jetty and mooring mast. Airships do not use it yet (#3592).
+- **Style:** Japanese first, then Byzantine, where the layouts have them.

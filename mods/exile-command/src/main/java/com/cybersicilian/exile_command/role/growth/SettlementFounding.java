@@ -38,7 +38,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * mouth, its chamber carries the score. A cavern town keeps its kit's cuts, and each floor room of its wall rooms
  * brings a settler to its bed ({@link CavernRooms}, #2784). The streets its houses were laid out along ({@link TownPlan},
  * #2804; worn to a path at generation and a hub's cross street, {@link StreetPiece}, #2808) are drawn as the town's
- * roads, for its road gang to pave and growth to line ({@link Sites#roadside}). Without
+ * roads, for its road gang to pave and growth to line ({@link Sites#roadside}). A sky start (#3589) keeps its dock as
+ * the town's gate and is peopled by the species that fly ({@link SkyPeoples}). Without
  * Commons nothing is founded and the buildings stand empty.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
@@ -84,6 +85,7 @@ public final class SettlementFounding {
         if (!ModList.get().isLoaded("exile_commons") || !book.found(chunk)) return;
         List<SettlementPiece> pieces = new ArrayList<>();
         CavernPiece mouth = null, chamber = null, lift = null;
+        SkyIslePiece isle = null;
         List<CavernPiece> hollow = new ArrayList<>();
         List<CavernKitPiece.Cut> kit = new ArrayList<>();
         List<BlockPos> lamps = new ArrayList<>();
@@ -95,6 +97,7 @@ public final class SettlementFounding {
                 return;
             }
             if (p instanceof SettlementPiece sp) pieces.add(sp);
+            else if (p instanceof SkyIslePiece ip) isle = ip;
             else if (p instanceof StreetPiece st) streets.addAll(st.lines());
             else if (p instanceof CavernKitPiece kp) {
                 lead = kp.people;
@@ -131,8 +134,12 @@ public final class SettlementFounding {
                 town.walls = CavernRooms.Walls.of(hollow, pieces).orElse(null);
             }
         }
+        if (isle != null) {   // a sky town: its dock is its gate, its folk the peoples who fly (#3589)
+            town.dock = isle.gate();
+            CommonsTowns.people(level, id.get(), SkyPeoples.weights(first.settlement), SkyPeoples.lead());
+        }
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
-        if (chamber == null && town.layout != null) {   // its folk are the peoples who build in its style (#3339)
+        if (chamber == null && isle == null && town.layout != null) {   // its folk are the peoples who build in its style (#3339)
             java.util.Map<String, Integer> folk = PeopleStyles.weights(Blueprints.style(town.layout));
             if (!folk.isEmpty()) CommonsTowns.people(level, id.get(), folk);
         }

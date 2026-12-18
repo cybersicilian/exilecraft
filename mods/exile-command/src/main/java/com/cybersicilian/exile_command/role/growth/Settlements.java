@@ -31,6 +31,9 @@ public final class Settlements {
     /** A cavern town's kit: wall rooms and ledges, shelf farms, bridges (#2759). */
     public static final DeferredHolder<StructurePieceType, StructurePieceType> CAVERN_KIT =
             PIECES.register("settlement_cavern_kit", () -> CavernKitPiece::new);
+    /** A sky settlement's isle and dock (#3589). */
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> SKY_ISLE =
+            PIECES.register("settlement_sky_isle", () -> SkyIslePiece::new);
     /** A generated settlement's streets, worn to a dirt path as they generate (#2808). */
     public static final DeferredHolder<StructurePieceType, StructurePieceType> STREET =
             PIECES.register("settlement_street", () -> StreetPiece::new);
@@ -48,11 +51,12 @@ public final class Settlements {
     }
 
     /**
-     * Where a settlement's site is (docs/cavern-towns.md, #2661): on the ground, or in a hollow in the deepslate
-     * ({@link CavernPiece}). Everything else about the town is the same either way.
+     * Where a settlement's site is (docs/cavern-towns.md, #2661): on the ground, in a hollow in the deepslate
+     * ({@link CavernPiece}), or on a floating isle of its own in a sky layer ({@link SkyIslePiece}, docs/sky-cities.md,
+     * #3589). Everything else about the town is the same every way.
      */
     public enum Site implements StringRepresentable {
-        SURFACE, CAVERN;
+        SURFACE, CAVERN, SKY;
 
         public static final Codec<Site> CODEC = StringRepresentable.fromEnum(Site::values);
 

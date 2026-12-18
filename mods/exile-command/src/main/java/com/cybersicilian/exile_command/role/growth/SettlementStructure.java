@@ -32,9 +32,12 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * the structure set's placement. A surface start stands on the best dry spot near the chunk's middle scored for water,
  * a crossing and a ruin ({@link SurfaceSite}, its {@code surface} settings, #2752). A cavern start also cuts its kit
  * into the hollow's walls (wall rooms and ledges, shelf farms, bridges) for the people drawn to lead it
- * ({@link CavernKitPiece}, #2759).
+ * ({@link CavernKitPiece}, #2759). {@code site} {@code sky} raises an isle of its own in the open sky and lays the town
+ * on it ({@link SkyIslePiece}, its {@code sky} settings, #3589): clear of the wild islands and the peaks
+ * ({@link SkySite}), with a dock at the rim as its gate, and wearing the settings' biome where the dimension paints.
  */
-public final class SettlementStructure extends Structure implements com.cybersicilian.exile_core.world.gen.QuickSite {
+public final class SettlementStructure extends Structure implements com.cybersicilian.exile_core.world.gen.QuickSite,
+        com.cybersicilian.exile_core.world.gen.PaintsBiome {
     public static final MapCodec<SettlementStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i),
             Settlements.Size.CODEC.fieldOf("size").forGetter(s -> s.size),
@@ -45,6 +48,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
             Settlements.Site.CODEC.optionalFieldOf("site", Settlements.Site.SURFACE).forGetter(s -> s.site),
             CavernSite.Settings.CODEC.optionalFieldOf("cavern", CavernSite.Settings.DEFAULT).forGetter(s -> s.cavern),
             SurfaceSite.Settings.CODEC.optionalFieldOf("surface", SurfaceSite.Settings.DEFAULT).forGetter(s -> s.surface),
+            SkySite.Settings.CODEC.optionalFieldOf("sky", SkySite.Settings.DEFAULT).forGetter(s -> s.sky),
             Codec.BOOL.optionalFieldOf("wayworks", false).forGetter(s -> s.wayworks)
     ).apply(i, SettlementStructure::new));
 
@@ -57,6 +61,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
     final Settlements.Site site;
     final CavernSite.Settings cavern;
     final SurfaceSite.Settings surface;
+    final SkySite.Settings sky;
     /** How long a start waits for the host's Wayworks helper before it takes the library's town. */
     static final long WAIT_MILLIS = Long.getLong("exile.wayworks.wait", 15_000L);
     /** A whole Wayworks town on ground Wayworks levelled (#3488), in place of the planned town where it did. */
@@ -64,7 +69,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
 
     public SettlementStructure(StructureSettings settings, Settlements.Size size, String culture, int minRadius, int maxRadius,
                                int act, Settlements.Site site, CavernSite.Settings cavern, SurfaceSite.Settings surface,
-                               boolean wayworks) {
+                               SkySite.Settings sky, boolean wayworks) {
         super(settings);
         this.wayworks = wayworks;
         this.size = size;
@@ -75,6 +80,13 @@ public final class SettlementStructure extends Structure implements com.cybersic
         this.site = site;
         this.cavern = cavern;
         this.surface = surface;
+        this.sky = sky;
+    }
+
+    /** A sky settlement's isle wears its settings' biome where the dimension paints (the Welkin's Sky Isle). */
+    @Override
+    public Optional<Holder<Biome>> paints() {
+        return site == Settlements.Site.SKY ? sky.biome() : Optional.empty();
     }
 
     /** Its band of distance from the Foundry, the one test that needs no terrain. */
@@ -96,6 +108,7 @@ public final class SettlementStructure extends Structure implements com.cybersic
         Holder<Biome> above = ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(mx), QuartPos.fromBlock(y), QuartPos.fromBlock(mz), noise.sampler());
         if (above.is(BiomeTags.IS_OCEAN) || above.is(BiomeTags.IS_RIVER) || (above.is(BiomeTags.IS_BEACH) && !(wayworks && GradedSites.terraces(gen)))) return Optional.empty();
         long seed = ctx.seed() ^ chunk.toLong() * 0x9E3779B97F4A7C15L;
+        if (site == Settlements.Site.SKY) return skyTown(ctx, mx, mz, seed);
         boolean cavern = site == Settlements.Site.CAVERN;
         // The survey can fit ungraded shores and high ground too. Do not drop back to
         // the old planner just because the generator omitted a pad above the treeline.
@@ -170,6 +183,63 @@ public final class SettlementStructure extends Structure implements com.cybersic
         return Optional.of(new GenerationStub(lots.get(0).middle(), builder -> {
             hollow.forEach(builder::addPiece);
             kit.forEach(builder::addPiece);
+            buildings.forEach(builder::addPiece);
+            streets.ifPresent(builder::addPiece);
+        }));
+    }
+
+    /**
+     * A sky settlement (#3589, docs/sky-cities.md): a clear spot of sky near the chunk's middle ({@link SkySite#spot}),
+     * a level over the ground under it ({@link SkySite#floor}), the town planned on level ground there, and the isle
+     * fitted round its lots and streets ({@link SkyIsle#fit}). The isle is laid first, then the buildings on its top
+     * (which need no groundwork, as on a cavern's floor), then the streets worn into its grass.
+     */
+    private Optional<GenerationStub> skyTown(GenerationContext ctx, int mx, int mz, long seed) {
+        ChunkGenerator gen = ctx.chunkGenerator();
+        LevelHeightAccessor height = ctx.heightAccessor();
+        RandomState noise = ctx.randomState();
+        // The wild islands' starts are chunk middles and an island reaches well past its start: clear_blocks covers both.
+        Optional<int[]> spot = SkySite.spot(mx, mz, sky.reach(), sky.clearBlocks(),
+                SkySite.starts(ctx, sky.clearOf(), sky.reach() + sky.clearBlocks()));
+        if (spot.isEmpty()) return Optional.empty();
+        int x = spot.get()[0], z = spot.get()[1];
+        java.util.OptionalInt level = SkySite.floor(sky, seed, x, z, sky.radius() * 2, SkyIsle.deepest(sky.depth()),
+                (gx, gz) -> gen.getFirstOccupiedHeight(gx, gz, Heightmap.Types.WORLD_SURFACE_WG, height, noise));
+        if (level.isEmpty()) return Optional.empty();
+        int floor = level.getAsInt();
+        // Its layout suits the biome the isle will wear, not the cold sky it is raised in.
+        Holder<Biome> biome = sky.biome().orElseGet(() -> ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x),
+                QuartPos.fromBlock(floor), QuartPos.fromBlock(z), noise.sampler()));
+        Optional<Blueprints.Layout> layout = Blueprints.INSTANCE.layoutFor(culture, Blueprints.biome(biome), seed, sky.styles());
+        if (layout.isEmpty()) return Optional.empty();
+        TownPlan.Plan plan = TownPlan.layout(layout.get(), size, x, z, act, seed, Blueprints.INSTANCE::get, TownPlan.flat(floor));
+        List<TownPlan.Lot> lots = plan.lots();
+        if (lots.isEmpty()) return Optional.empty();
+        boolean room = lots.stream().anyMatch(l -> TownPlan.townHall(l.blueprint()));
+        List<SettlementPiece> buildings = new ArrayList<>();
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (int i = 0; i < lots.size(); i++) {
+            SettlementPiece b = new SettlementPiece(lots.get(i), i == 0, layout.get().id(), size, true, !room);
+            buildings.add(b);
+            minX = Math.min(minX, b.getBoundingBox().minX());
+            minZ = Math.min(minZ, b.getBoundingBox().minZ());
+            maxX = Math.max(maxX, b.getBoundingBox().maxX());
+            maxZ = Math.max(maxZ, b.getBoundingBox().maxZ());
+        }
+        for (List<int[]> line : plan.streets()) {
+            for (int[] at : line) {
+                minX = Math.min(minX, at[0]);
+                minZ = Math.min(minZ, at[1]);
+                maxX = Math.max(maxX, at[0]);
+                maxZ = Math.max(maxZ, at[1]);
+            }
+        }
+        SkyIsle isle = SkyIsle.fit(minX, minZ, maxX, maxZ, sky.margin(), sky.radius(), floor, sky.depth(), seed);
+        SkyIslePiece ground = new SkyIslePiece(isle, sky.palette(), sky.dock());
+        Optional<StreetPiece> streets = plan.streets().isEmpty() ? Optional.empty()
+                : Optional.of(new StreetPiece(plan.streets(), floor, true));
+        return Optional.of(new GenerationStub(lots.get(0).middle(), builder -> {
+            builder.addPiece(ground);
             buildings.forEach(builder::addPiece);
             streets.ifPresent(builder::addPiece);
         }));

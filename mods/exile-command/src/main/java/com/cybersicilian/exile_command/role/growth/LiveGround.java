@@ -10,7 +10,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /**
  * A standing town's ground as growth reads it (#2826), through {@link TownPlan.Ground} as generation reads its own: a
  * surface town's is the heightmap, a cavern town's its chamber's floor, so lots, new streets and paving in a cavern
- * stand on the floor and not on the surface over it. A cavern floor column is read down from {@link #HEAD} over the
+ * stand on the floor and not on the surface over it. A sky town's is its isle's top, read as a cavern's floor is, so
+ * nothing is laid past the rim (the heightmap there is the bottom of the sky, level and dry). A cavern floor column is read down from {@link #HEAD} over the
  * floor to {@link #HEAD} under it: the first solid block with open floor over it. A column whose top is rock (a wall)
  * or that falls further (a chasm) reads as wet, so nothing is laid there. A column not loaded reads wet everywhere.
  */
@@ -40,7 +41,8 @@ public final class LiveGround {
     static OptionalInt floor(TownBuilds.Town t, BlockPos hall) {
         if (t == null) return OptionalInt.empty();
         if (t.walls != null) return OptionalInt.of(t.walls.floor());
-        return t.mouth != null || t.cavernSite != 0 || !t.kit.isEmpty() ? OptionalInt.of(hall.getY()) : OptionalInt.empty();
+        // A sky town's isle is read the same way (#3589): its level top is the floor, and the air past its rim is a chasm.
+        return t.mouth != null || t.cavernSite != 0 || !t.kit.isEmpty() || t.dock != null ? OptionalInt.of(hall.getY()) : OptionalInt.empty();
     }
 
     /**

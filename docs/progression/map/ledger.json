@@ -26770,6 +26770,8 @@
 ["warfare","structure:exile_command:settlement_undergarden_steading","Undergarden Settlement Steading","structure",4,"Steadings in the Undergarden (exile_command:settlement)","keep","","","",""],
 ["warfare","structure:exile_command:settlement_undergarden_hamlet","Undergarden Settlement Hamlet","structure",4,"Hamlets in the Undergarden (exile_command:settlement)","keep","","","",""],
 ["warfare","structure:exile_command:settlement_undergarden_hub","Undergarden Settlement Hub","structure",5,"Hubs in the deeper Undergarden (exile_command:settlement)","keep","","","",""],
+["warfare","structure:exile_command:settlement_sky_hamlet","Sky Eyrie","structure",4,"Sky eyries on isles of their own in the Welkin (exile_command:settlement)","keep","","","",""],
+["warfare","structure:exile_command:settlement_sky_hub","Sky City","structure",5,"Sky cities on isles of their own in the Welkin (exile_command:settlement)","keep","","","",""],
 ["weathering","mechanic:moss_spread","Moss creeps over stone","mechanic",0,"Stone, cobble and bricks beside moss or water","keep","","","",""],
 ["weathering","mechanic:moss_weave","Moss reaches every modded mossy pair","mechanic",0,"A modded block with a mossy twin, beside moss or a mossy block","retag","","","",""],
 ["weathering","mechanic:crack_weave","Cracks reach every modded cracked pair","mechanic",0,"A modded block with a cracked twin, beside a crack source","retag","","","",""],

@@ -39,11 +39,11 @@ public final class SettlementHubs {
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
             return server == null ? List.of() : groups(server, data);
         };
-        // A cavern town's paths end at its mouth, its gate on the ground (#2661).
+        // A cavern town's paths end at its mouth, its gate on the ground (#2661); a sky town's at its dock (#3589).
         com.cybersicilian.exile_commons.world.RoadWorks.gate = t -> {
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
             TownBuilds book = server == null ? null : book(server, t.dimension);
-            return book == null ? t.center : book.existing(t.settlement.id).map(b -> b.mouth).orElse(t.center);
+            return book == null ? t.center : book.existing(t.settlement.id).map(b -> b.dock != null ? b.dock : b.mouth).orElse(t.center);
         };
     }
 

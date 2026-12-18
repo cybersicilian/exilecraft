@@ -206,6 +206,9 @@ that generated part of an island before 2026-12-02 draws the rest in the new sha
 the Sky Isle once a chunk's biomes are filled (`PaintedBiomeSource`, the Welkin's biome source now), so its own
 decoration dresses the island and its lake doesn't freeze.
 
+**Sky cities** (2026-12-18, #3589): towns of the winged Aviari on isles of their own, an eyrie or a city with a dock at
+the rim, kept clear of the wild islands: [sky-cities.md](sky-cities.md).
+
 **What grows and lives there** is in [sky-life.md](sky-life.md): sky crops that grow only high up
 (cloudcotton, starmoss, sunmelon, stormbloom), updrafts off the windward rims, the four island biomes, and the sky
 mobs.

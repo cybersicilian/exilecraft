@@ -842,6 +842,10 @@ builders.
 overworld's deep caves and towns and hubs in the Undergarden, peopled by the deep species and built for going down
 ([cavern-towns.md](cavern-towns.md), #2661-#2663).
 
+**Sky settlements (#3589, docs/sky-cities.md).** The same structure with `"site": "sky"` raises a floating isle of its
+own in the Welkin, fitted round the town's lots and streets, with a dock at the rim as its gate, and is peopled by the
+species that fly (`SkyPeoples`). `settlement_sky_hamlet` and `settlement_sky_hub`.
+
 | Size | People at start | Look | Per ring (10,000-block world; tune on the tour) |
 |---|---|---|---|
 | Steading | 1 to 2 | One patched house or a squat in a ruin, a garden plot, a fence of scrap and stakes | Wake 8, Settling 12, Frontier 12, Hardlands 8, Outlands 4 |

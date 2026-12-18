@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
  * past the ceiling (a mountain in the way) or the spot is over water and the spec wants dry land. The ground under
  * the centre chooses the palette, so an overworld island is a clod of the land below it.
  */
-public final class SkyIslandStructure extends Structure {
+public final class SkyIslandStructure extends Structure implements com.cybersicilian.exile_core.world.gen.PaintsBiome {
     public static final MapCodec<SkyIslandStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i),
             IslandSpec.CODEC.forGetter(s -> s.spec)
@@ -37,6 +37,7 @@ public final class SkyIslandStructure extends Structure {
     }
 
     /** The biome painted over this island, where the dimension paints (the Welkin's sky isles). */
+    @Override
     public Optional<Holder<Biome>> paints() {
         return spec.biome();
     }

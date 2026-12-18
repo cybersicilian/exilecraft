@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.island;
 
+import com.cybersicilian.exile_core.world.gen.PaintsBiome;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -20,7 +21,8 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 /**
  * One biome everywhere ({@code exile_wilderness:painted}, as vanilla's fixed source) plus the biomes floating islands
  * may paint over themselves: a generator that paints (the Welkin's) calls {@link #paint} once a chunk's biomes are
- * filled, and each island that names a biome gets it over its box. They have to be declared here as well, or the
+ * filled, and each island that names a biome gets it over its box, as does any other structure that
+ * {@link PaintsBiome} (a sky city's isle, #3589). They have to be declared here as well, or the
  * generator would never run their decoration (it keeps only a source's possible biomes).
  */
 public final class PaintedBiomeSource extends BiomeSource {
@@ -58,7 +60,7 @@ public final class PaintedBiomeSource extends BiomeSource {
     /** Paints the islands that reach this chunk with their biomes, where this source declares them. */
     public ChunkAccess paint(ChunkAccess chunk, StructureManager structures, Climate.Sampler sampler) {
         List<StructureStart> starts = structures.startsForStructure(chunk.getPos(),
-                s -> s instanceof SkyIslandStructure island && island.paints().isPresent());
+                s -> s instanceof PaintsBiome painted && painted.paints().isPresent());
         if (starts.isEmpty()) {
             return chunk;
         }
@@ -67,7 +69,7 @@ public final class PaintedBiomeSource extends BiomeSource {
         for (StructureStart start : starts) {
             // An island a malignance rules wears the malignance's biome in place of its own (Malignance).
             Optional<Holder<Biome>> paint = MalignancePiece.paints(start, paints)
-                    .or(((SkyIslandStructure) start.getStructure())::paints);
+                    .or(((PaintsBiome) start.getStructure())::paints);
             if (paint.isPresent() && paints.contains(paint.get())) {
                 boxes.add(start.getBoundingBox().inflatedBy(MARGIN));
                 colours.add(paint.get());
