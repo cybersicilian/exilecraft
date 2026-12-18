@@ -7,6 +7,10 @@
     "exile_tinkers:muffle_sling",
     "exile_tinkers:ashen_sling",
     "exile_tinkers:starfall_sling",
-    "exile_tinkers:pendulum_sling"
+    "exile_tinkers:pendulum_sling",
+    {
+      "id": "#exile_tinkers:spoils/sling",
+      "required": false
+    }
   ]
 }

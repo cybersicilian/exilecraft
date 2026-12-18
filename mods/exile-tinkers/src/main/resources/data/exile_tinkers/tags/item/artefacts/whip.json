@@ -10,6 +10,10 @@
     "exile_tinkers:skull_lash",
     "exile_tinkers:mite_lash",
     "exile_tinkers:ring_plate_lash",
-    "exile_tinkers:wyrm_bead_lash"
+    "exile_tinkers:wyrm_bead_lash",
+    {
+      "id": "#exile_tinkers:spoils/whip",
+      "required": false
+    }
   ]
 }

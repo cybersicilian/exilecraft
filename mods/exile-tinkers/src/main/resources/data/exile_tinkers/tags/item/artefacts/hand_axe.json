@@ -1,6 +1,10 @@
 {
   "values": [
     "exile_tinkers:splinterhew",
-    "exile_tinkers:soulhew"
+    "exile_tinkers:soulhew",
+    {
+      "id": "#exile_tinkers:spoils/hand_axe",
+      "required": false
+    }
   ]
 }

@@ -17,6 +17,10 @@
     "exile_tinkers:regolith_staff",
     "exile_tinkers:tidal_staff",
     "exile_tinkers:hollow_seal_staff",
-    "exile_tinkers:count_staff"
+    "exile_tinkers:count_staff",
+    {
+      "id": "#exile_tinkers:spoils/staff",
+      "required": false
+    }
   ]
 }

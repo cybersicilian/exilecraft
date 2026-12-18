@@ -1,6 +1,10 @@
 {
   "values": [
     "exile_tinkers:pier_breaker",
-    "exile_tinkers:heartbeat_hammer"
+    "exile_tinkers:heartbeat_hammer",
+    {
+      "id": "#exile_tinkers:spoils/sledge_hammer",
+      "required": false
+    }
   ]
 }

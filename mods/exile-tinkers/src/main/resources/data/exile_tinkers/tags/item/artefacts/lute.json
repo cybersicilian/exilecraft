@@ -10,6 +10,10 @@
     "exile_tinkers:tithe_bell_lute",
     "exile_tinkers:void_lute",
     "exile_tinkers:moonwake_lute",
-    "exile_tinkers:choir_lute"
+    "exile_tinkers:choir_lute",
+    {
+      "id": "#exile_tinkers:spoils/lute",
+      "required": false
+    }
   ]
 }

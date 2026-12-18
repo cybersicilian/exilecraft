@@ -6,6 +6,10 @@
     "exile_tinkers:vibration_bow",
     "exile_tinkers:wyrmbreath_bow",
     "exile_tinkers:hanging_bow",
-    "exile_tinkers:mirror_bow"
+    "exile_tinkers:mirror_bow",
+    {
+      "id": "#exile_tinkers:spoils/longbow",
+      "required": false
+    }
   ]
 }

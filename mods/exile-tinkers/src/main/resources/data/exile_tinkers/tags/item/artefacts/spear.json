@@ -3,6 +3,10 @@
     "exile_tinkers:tidebreaker_spear",
     "exile_tinkers:burrowing_spear",
     "exile_tinkers:dragon_harpoon",
-    "exile_tinkers:beadglass_spear"
+    "exile_tinkers:beadglass_spear",
+    {
+      "id": "#exile_tinkers:spoils/spear",
+      "required": false
+    }
   ]
 }

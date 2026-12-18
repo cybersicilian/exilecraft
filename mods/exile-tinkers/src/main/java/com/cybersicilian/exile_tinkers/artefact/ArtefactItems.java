@@ -37,8 +37,8 @@ public final class ArtefactItems {
 
     private ArtefactItems() {}
 
-    /** The item for an Artefact of {@code form}, as Neo Tinkers and Exile Tinkers make that form's own item. */
-    private static Item make(String form, ToolDefinition definition) {
+    /** The item for an Artefact of {@code form}, as Neo Tinkers and Exile Tinkers make that form's own item (the boss spoils' arms are made by it too, #3594). */
+    public static Item make(String form, ToolDefinition definition) {
         Item.Properties props = new Item.Properties().stacksTo(1);
         return switch (form) {
             case "longbow" -> new ModifiableBowItem(props, definition);

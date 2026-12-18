@@ -4,6 +4,10 @@
     "exile_tinkers:gearwheel",
     "exile_tinkers:sun_disc",
     "exile_tinkers:ricochet_ring",
-    "exile_tinkers:hook_chakram"
+    "exile_tinkers:hook_chakram",
+    {
+      "id": "#exile_tinkers:spoils/chakram",
+      "required": false
+    }
   ]
 }

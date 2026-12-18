@@ -17,6 +17,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "textures"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+LANG = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/assets/exile_tinkers/lang/en_us.json")
 SOURCE = os.path.join(ROOT, "docs/progression/boss_spoils.json")
 ARTEFACTS = os.path.join(ROOT, "docs/progression/artefacts.json")
 DOC = os.path.join(ROOT, "docs/bosses/spoils.md")
@@ -116,6 +118,29 @@ def doc(src):
     return "\n".join(lines) + "\n"
 
 
+def arms(src):
+    """Every arm as an item record, in catalogue order."""
+    return [{"id": s[p][0], "name": s[p][1], "form": s[p][2], "verb": s[p][3], "boss": s["boss"], "archetype": p}
+            for s in src["spoils"] for p in ARMS]
+
+
+def item_files(src):
+    """The arms' item files (#3594, artefact_items.spoil_files) and errors; an arm's born trait is `born[id]`, once
+    its verb is coded (Exile Tinkers spoils/verb)."""
+    import artefact_items
+    born = {k: v for k, v in src.get("born", {}).items() if not k.startswith("_")}
+    return artefact_items.spoil_files(arms(src), born)
+
+
+def lang_keys(src):
+    ns = src["namespace"]
+    out = {}
+    for e in arms(src):
+        out[f"item.{ns}.{e['id']}"] = e["name"]
+        out[f"item.{ns}.{e['id']}.description"] = e["verb"]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--emit", action="store_true")
@@ -124,9 +149,28 @@ def main():
     src = load()
     errs = validate(src)
     text = doc(src)
+    files, item_errs = item_files(src)
+    errs += item_errs
+    with open(LANG, encoding="utf-8") as f:
+        lang = json.load(f)
+    want = lang_keys(src)
     if args.emit and not errs:
         with open(DOC, "w", encoding="utf-8") as f:
             f.write(text)
+        for path, body in files.items():
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(body)
+        if any(lang.get(k) != v for k, v in want.items()):
+            lang.update(want)   # an existing key keeps its place
+            with open(LANG, "w", encoding="utf-8") as f:
+                json.dump(lang, f, indent=2, ensure_ascii=False)
+                f.write("\n")
+    if args.check:
+        errs += [f"{os.path.relpath(p, ROOT)} is stale: run --emit" for p, body in files.items()
+                 if not os.path.exists(p) or open(p, encoding="utf-8").read() != body]
+        if any(lang.get(k) != v for k, v in want.items()):
+            errs.append("arm names or description lines missing from the lang: run --emit")
     if args.check and (not os.path.exists(DOC) or open(DOC, encoding="utf-8").read() != text):
         errs.append("docs/bosses/spoils.md is stale: run --emit")
     print(f"Boss spoils: {len(src['spoils'])} bosses, {len(src['spoils']) * len(PIECES)} pieces")

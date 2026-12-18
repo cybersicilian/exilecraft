@@ -2,6 +2,10 @@
   "values": [
     "exile_tinkers:gelcutter",
     "exile_tinkers:pourers_cleaver",
-    "exile_tinkers:overreach_cleaver"
+    "exile_tinkers:overreach_cleaver",
+    {
+      "id": "#exile_tinkers:spoils/cleaver",
+      "required": false
+    }
   ]
 }

@@ -8,6 +8,10 @@
     "exile_tinkers:three_skull_crossbow",
     "exile_tinkers:gateway_crossbow",
     "exile_tinkers:harriers_repeater",
-    "exile_tinkers:lightning_rod_crossbow"
+    "exile_tinkers:lightning_rod_crossbow",
+    {
+      "id": "#exile_tinkers:spoils/crossbow",
+      "required": false
+    }
   ]
 }

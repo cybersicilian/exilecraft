@@ -1,5 +1,9 @@
 {
   "values": [
-    "exile_tinkers:flintspark_knife"
+    "exile_tinkers:flintspark_knife",
+    {
+      "id": "#exile_tinkers:spoils/dagger",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,10 @@
 {
   "values": [
     "exile_tinkers:orrery_staff",
-    "exile_tinkers:chorus_quarterstaff"
+    "exile_tinkers:chorus_quarterstaff",
+    {
+      "id": "#exile_tinkers:spoils/quarterstaff",
+      "required": false
+    }
   ]
 }

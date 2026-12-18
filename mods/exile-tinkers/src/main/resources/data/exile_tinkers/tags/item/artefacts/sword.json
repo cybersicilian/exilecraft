@@ -6,6 +6,10 @@
     "exile_tinkers:quenchblade",
     "exile_tinkers:echo_blade",
     "exile_tinkers:tithe_blade",
-    "exile_tinkers:rewinding_blade"
+    "exile_tinkers:rewinding_blade",
+    {
+      "id": "#exile_tinkers:spoils/sword",
+      "required": false
+    }
   ]
 }

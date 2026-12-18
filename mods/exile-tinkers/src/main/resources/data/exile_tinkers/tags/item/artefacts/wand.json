@@ -14,6 +14,10 @@
     "exile_tinkers:gate_wand",
     "exile_tinkers:shulker_wand",
     "exile_tinkers:gleam_wand",
-    "exile_tinkers:arc_wand"
+    "exile_tinkers:arc_wand",
+    {
+      "id": "#exile_tinkers:spoils/wand",
+      "required": false
+    }
   ]
 }

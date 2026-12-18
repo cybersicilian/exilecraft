@@ -10,6 +10,10 @@
     "exile_tinkers:bone_horn",
     "exile_tinkers:wyrmling_horn",
     "exile_tinkers:crane_horn",
-    "exile_tinkers:clockwork_horn"
+    "exile_tinkers:clockwork_horn",
+    {
+      "id": "#exile_tinkers:spoils/brass_horn",
+      "required": false
+    }
   ]
 }
