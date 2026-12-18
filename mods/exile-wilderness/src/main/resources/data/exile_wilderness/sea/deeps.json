@@ -1,5 +1,5 @@
 {
-  "_comment": "The deep sea (docs/oceans.md, Wave 3). The terrain's 2D offset is the Welkin's (sky/welkin.json: ground near y = 128 x (1 + offset)). sounding: ground at or over 'from' is left alone (sea level is 63, so the shelf runs 23 deep); under it the floor drops by drop x clamp((from - h) / span, 0, 1) ^ power blocks, easing onto 'floor' over the last 'ease' blocks. Keep 'floor' over -54: the generator pours lava under that. Tune with /exile_wilderness sea soundings.",
+  "_comment": "The deep sea (docs/oceans.md, Wave 3). The terrain's 2D offset is the Welkin's (sky/welkin.json: ground near y = 128 x (1 + offset)). sounding: ground at or over 'from' is left alone (sea level is 63, so the shelf runs 23 deep); under it the floor drops by drop x clamp((from - h) / span, 0, 1) ^ power blocks, easing onto 'floor' over the last 'ease' blocks. Keep 'floor' over -54: the generator pours lava under that. Tune with /exile_wilderness sea soundings. fathom: whether the deep sea runs on into the Fathom (docs/fathom.md). abyss: deep sea whose natural floor lies under 'rim' (fully by 'span' lower) opens in basins a broad noise picks; there the overworld's floor falls to 'open' (keep it under -56, out of sight of the crossing at -20) and the Fathom's floor falls to 'plain', rolling by 'relief', with trenches up to 'trench' deeper, never under 'bottom' (the Fathom's own floor is -1088). fathom is false until a server boot has proven the basins and the crossing (#3602); set it true to try them.",
   "enabled": true,
   "sounding": {
     "from": 40,
@@ -8,5 +8,15 @@
     "power": 1.5,
     "floor": -40,
     "ease": 14
+  },
+  "fathom": false,
+  "abyss": {
+    "rim": 16,
+    "span": 8,
+    "open": -62,
+    "plain": -300,
+    "relief": 130,
+    "trench": 600,
+    "bottom": -1070
   }
 }

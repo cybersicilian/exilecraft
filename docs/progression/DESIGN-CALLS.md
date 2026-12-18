@@ -17733,3 +17733,10 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **Bridges hang and wind:** sag up to 5, bow up to 8, wind up to 4, never steeper than half a block a block.
 - **A web** (Ian, later that day: "like a web - some of them can be connected to more than one island"): a spanning tree of the shortest clear bridges plus half as many again to as many again as there are isles; 4 bridges an isle at most, 6 on the hall's (agent's figures). The ring-and-spokes wheel is gone; the form keeps the name `RING` and is a scatter in two shells.
 - **One roost isle** a town, set high: a spire and four lesser masts. The other garden isles have no spire.
+
+## The Fathom's first slice (2026-12-18; Ian, of the plan and its recommendations: "I like that - that's a good start"; the particulars are the agent's defaults, docs/fathom.md, #3602)
+
+- **The recommendations are taken**: the Welkin's mirror, 1,024 deep (as built, y -1,088 to 16), Holds, Drift and Tread with the Deep Ones under them, the cast reused plus one shelled people, no start in a hold in the first wave. The name stays a placeholder; the sea's share of the ball stays 35%.
+- **The seam sits at 83 deep, not 100**, so the overworld's generator needs no patch: over a basin its floor falls to y -62 out of sight, and you cross at -20 down, -11 up.
+- **Basins are picked by a noise**, about half the deep sea, because Tectonic's deep ocean floor is flat; the rest keeps a floor the overworld can hold, with its wrecks and monuments.
+- **Off in data until booted** (`"fathom": false`), since it changes every deep ocean's generation.

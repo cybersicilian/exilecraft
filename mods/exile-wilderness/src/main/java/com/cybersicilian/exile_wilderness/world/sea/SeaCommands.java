@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * {@code /exile_wilderness sea soundings [radius]}: how the sea round you divides into shelf and deeps, and the deepest
- * floor before and after the sounding, for tuning data/exile_wilderness/sea/deeps.json. Reads the overworld's wired
+ * floor before and after the sounding, how much of the sea opens onto the Fathom and its deepest floor, for tuning data/exile_wilderness/sea/deeps.json. Reads the overworld's wired
  * terrain (the floor before its roughness), so it works from any dimension and loads no chunk.
  */
 public final class SeaCommands {
@@ -36,7 +36,9 @@ public final class SeaCommands {
         }
         Vec3 at = src.getPosition();
         int step = Math.max(32, radius / 128);
-        int samples = 0, sea = 0, deeps = 0;
+        int samples = 0, sea = 0, deeps = 0, open = 0;
+        double abyss = 0;
+        int ax = 0, az = 0;
         double sum = 0, sumBefore = 0;
         double deepest = SEA, deepestBefore = SEA;
         int dx = 0, dz = 0;
@@ -57,6 +59,15 @@ public final class SeaCommands {
                 sumBefore += SEA - before;
                 if (now < before - 0.5) {
                     deeps++;
+                }
+                if (SeaDeeps.share(bx, bz) >= 1) {
+                    open++;
+                    double f = SeaDeeps.fathomFloor(bx, bz);
+                    if (f < abyss) {
+                        abyss = f;
+                        ax = bx;
+                        az = bz;
+                    }
                 }
                 bands[(int) Math.min(4, Math.max(0, (SEA - now) / 24))]++;
                 deepestBefore = Math.min(deepestBefore, before);
@@ -83,6 +94,10 @@ public final class SeaCommands {
                 100.0 * bands[4] / total);
         src.sendSuccess(() -> Component.literal(head), false);
         src.sendSuccess(() -> Component.literal(split), false);
+        String fathom = !SeaDeeps.fathomOpen() ? "  the Fathom: closed (sea/deeps.json)" : String.format(Locale.ROOT,
+                "  the Fathom: %.1f%% of the sea opens onto the abyss; deepest floor y %.0f at %d, %d",
+                100.0 * open / total, abyss, ax, az);
+        src.sendSuccess(() -> Component.literal(fathom), false);
         return deeps;
     }
 }

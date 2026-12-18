@@ -26,6 +26,7 @@
     "FallEndMixin",
     "CloudLineMixin",
     "SkyBandMixin",
+    "FluidPickerAccessor",
     "RandomStateAccessor",
     "ServerLevelLightningInvoker",
     "TrapPistonHeadMixin",

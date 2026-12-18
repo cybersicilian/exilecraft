@@ -43,6 +43,19 @@ class DepthRulesTest {
     }
 
     @Test
+    void neitherWorldsEndIsEverInSight() {
+        for (float dark : new float[] {0.5f, 1f}) { // aided eyes and bare ones, in midnight water
+            for (double eye = Fathom.CROSS_DOWN - 12; eye <= 0; eye += 0.5) {
+                assertTrue(eye - DepthRules.fog(false, eye, 96f, dark) > Fathom.OVERWORLD_END, "overworld at " + eye);
+            }
+            for (double eye = -60; eye <= Fathom.CROSS_UP + 4; eye += 0.5) {
+                assertTrue(eye + DepthRules.fog(true, eye, 96f, dark) < Fathom.TOP, "Fathom at " + eye);
+            }
+        }
+        assertEquals(DepthRules.IN_THE_DARK, DepthRules.fog(true, -400, 96f, 1f), 1e-3, "the deep Fathom is as dark as midnight");
+    }
+
+    @Test
     void aidedEyesLoseHalfAsMuch() {
         assertEquals(0.5f, DepthRules.dark(DepthRules.MIDNIGHT, true));
     }

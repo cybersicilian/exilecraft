@@ -1,0 +1,11 @@
+{
+  "type": "exile_wilderness:fathom",
+  "generator": {
+    "type": "exile_wilderness:fathom",
+    "settings": "exile_wilderness:fathom",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "exile_wilderness:fathom"
+    }
+  }
+}

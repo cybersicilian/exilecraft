@@ -68,7 +68,7 @@ public final class SkyWiring {
             UnaryOperator<DensityFunction> relief = generator instanceof WayworksGenerator wayworks
                     ? wayworks.relief(level) : UnaryOperator.identity();
             wraps.put(offset, inner -> {
-                DensityFunction ground = deeps.deepen(relief.apply(inner));
+                DensityFunction ground = deeps.deepen(relief.apply(inner), level.getSeed());
                 if (!cfg.on()) return ground;
                 natural = ground;
                 Uplift up = new Uplift(ground, cfg.uplift());

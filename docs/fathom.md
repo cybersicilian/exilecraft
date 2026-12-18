@@ -3,8 +3,11 @@
 Ian, 2026-12-18: "I'd like the ocean to have a bit more of a presence, and perhaps we can consider an oceanic dimension
 so we can have an arbitrarily deep ocean".
 
-Status: **proposal, nothing built** (#3602). The overworld half of the ask is built: `docs/oceans.md`, Wave 3. The
-name, the depth and the other calls at the bottom are Ian's; everything else here is a default.
+Status: **first slice built, compiled, unit tests pass; not booted, not seen in a client** (#3602). The dimension, its
+terrain, the basins and trenches and the crossing exist; nothing lives there yet. Ian saw the plan with its
+recommendations on 2026-12-18 ("I like that - that's a good start"), so the defaults below are taken; the name is
+still a placeholder. The overworld half is `docs/oceans.md`, Wave 3. § Built so far says what stands and what changed
+from the plan.
 
 ## The idea in one line
 
@@ -16,7 +19,7 @@ dimension at the same x, y and z. You don't take a portal: you sink, and the tre
 |---|---|---|---|
 | Cloud layer | the Welkin | 272 to 1,295 | Rise to 293; fall below 284 |
 | Crust | overworld | -64 to 320 | |
-| Deep sea | **the Fathom** (`exile_wilderness:fathom`) | -1,088 to -17 | Sink below -44 in sea water; rise above -35 |
+| Deep sea | **the Fathom** (`exile_wilderness:fathom`) | -1,088 to 16 | Sink below -20 in the sea over the abyss; rise to -11 |
 
 ## How deep "arbitrarily" can be
 
@@ -52,9 +55,10 @@ The cloud hides the Welkin's seam. **The dark hides this one.** Water already lo
 today): from 16 blocks down the water's colour fails, and by 72 it is near black and you see 26 blocks. The seam sits
 at about 100 deep, well inside the midnight water.
 
-- **Shared band.** Both worlds hold the same terrain and water from y -64 to -17, as the Welkin's band is 272 to 320.
-  The crossing is in the middle: sink below **-44** in the overworld and you are in the Fathom at the same x, y, z,
-  with your speed, heading, air and riders; rise above **-35** in the Fathom and you are back. Nine blocks of
+- **Shared band.** Both worlds hold the same terrain and water in a band, as the Welkin's band is 272 to 320.
+  The crossing is inside it: sink below one height in the overworld and you are in the Fathom at the same x, y, z,
+  with your speed, heading, air and riders; rise above another in the Fathom and you are back (the heights as
+  built are in § Built so far). Nine blocks of
   hysteresis, as above the clouds.
 - **Only the sea crosses.** The rule is the height *in a column whose floor was sunk past the band*, so a miner at
   y -50 under a mountain crosses nothing. The overworld's bedrock floor and its lava (which the generator pours under
@@ -63,6 +67,35 @@ at about 100 deep, well inside the midnight water.
 - **Vehicles** cross with their riders, as ships cross the cloud deck (`ShipCrossing`).
 - **What you see.** The fog always ends short of where each world stops, so neither edge is ever in sight; the far
   side's chunks are made ready as you near the band.
+
+## Built so far (2026-12-18)
+
+All in Exile Wilderness, `world/sea`. Numbers in `data/exile_wilderness/sea/deeps.json` (`fathom`, `abyss`).
+
+- **Where the sea opens** (`Abyss`, `Opened`, `SeaDeeps`). The pack's deep ocean floor is nearly flat (Tectonic puts
+  it near y 6), so depth alone can't pick basins out of it. A broad noise does: about half the deep sea is **basin**,
+  the rest keeps the overworld's floor at about 100 deep, where its wrecks and monuments stand. In a basin the Fathom's
+  floor falls to an abyssal plain near y -300, rolling by 130, and a ridged noise cuts trenches to about y -1,030.
+  `/exile_wilderness sea soundings` reports the share that opens and the deepest floor.
+- **The dimension** (`Fathom`, `FathomGenerator`, `FathomWiring`; `dimension/fathom.json`). y -1,088 to 16, no sky
+  light, sea all the way down. From y -32 up its terrain is the overworld's own final density, so the worlds agree
+  block for block where you cross; from -48 down it is the Fathom's own floor; between, they blend. Chunks with no
+  basin within 24 blocks are filled with plain rock and read no noise.
+- **The crossing** (`SeaCrossing`). In the overworld's sea, over a basin, sinking below **-20** puts you in the Fathom
+  at the same x, y, z with your speed, heading, air and riders; rising to **-11** in the Fathom puts you back. Leaving
+  a basin sideways inside the band also puts you back, since the sea over a closed column is the overworld's. Dry
+  caves and closed columns cross nothing. The far side's chunks are made ready as a player nears the seam.
+- **The dark** (`DepthRules.fog`, `client/sea/DeepWater`): the Fathom's water darkens by the overworld's rule, and the
+  fog ends short of the overworld's last blocks and of the Fathom's top, night vision included.
+
+**Changed from the plan above, and why.** The seam was drawn at about 100 deep, through the overworld's floor, which
+needed the generator patched in two places (its bedrock, and the lava it pours under y -54). It sits at 83 deep
+instead, still in midnight water, where neither patch is needed: over a basin the overworld's floor simply falls away
+to y -62, out of sight, and you cross 36 blocks above it. The shared band is therefore -48 to 16, not -64 to -17.
+
+**Not built yet:** the shared band's building mirror (`SkyBand`), vehicles crossing with a ship, zone biomes and
+their sound, pressure bands and hull ratings (the Deep's rule runs on unchanged, which is far too harsh at depth),
+any life, any place, any people. Sea-floor landmarks don't yet refuse a basin (#3610).
 
 ## What is down there
 

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.client.sea;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.sea.DepthRules;
+import com.cybersicilian.exile_wilderness.world.sea.Fathom;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -17,7 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /**
- * The sea darkens as you go down (docs/oceans.md, "Wave 3: the deep"): with the camera in overworld water, the water's
+ * The sea darkens as you go down (docs/oceans.md, "Wave 3: the deep"): with the camera in the overworld's or the Fathom's water, the water's
  * fog loses its colour and closes in by {@link DepthRules}, from the twilight to the midnight water. Client only. Only
  * ever darker and nearer than the fog already there, so blindness and the rest keep theirs.
  */
@@ -29,7 +30,8 @@ public final class DeepWater {
     /** How dark the water round the camera is, or 0 out of the sea. */
     private static float dark(Camera camera) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (level == null || level.dimension() != Level.OVERWORLD || camera.getFluidInCamera() != FogType.WATER) {
+        if (level == null || (level.dimension() != Level.OVERWORLD && !Fathom.is(level))
+                || camera.getFluidInCamera() != FogType.WATER) {
             return 0f;
         }
         boolean aided = camera.getEntity() instanceof LivingEntity living
@@ -47,7 +49,8 @@ public final class DeepWater {
             return;
         }
         float far = event.getFarPlaneDistance();
-        float end = DepthRules.fogEnd(far, dark);
+        ClientLevel level = Minecraft.getInstance().level;
+        float end = DepthRules.fog(level != null && Fathom.is(level), event.getCamera().getPosition().y, far, dark);
         if (end >= far) {
             return;
         }
