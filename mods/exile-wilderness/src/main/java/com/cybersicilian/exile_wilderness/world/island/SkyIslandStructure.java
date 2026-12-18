@@ -74,6 +74,10 @@ public final class SkyIslandStructure extends Structure implements com.cybersici
         if (level + shape.maxAbove() > top) {
             return Optional.empty();
         }
+        // No island starts in the ground a landmark island keeps for what it builds round itself (the fortress's castles).
+        if (Malignance.crowds(ctx, spec, x, z, shape.extent(), level)) {
+            return Optional.empty();
+        }
 
         Holder<Biome> under = ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(centre),
                 QuartPos.fromBlock(z), noise.sampler());
@@ -102,11 +106,17 @@ public final class SkyIslandStructure extends Structure implements com.cybersici
         return RandomSource.create(seed ^ chunk.toLong() * 0x9E3779B97F4A7C15L);
     }
 
-    /** The column (x, z) an island starting in a chunk is centred on, from the seed alone ({@link Malignance}). */
-    static int[] spot(long seed, ChunkPos chunk) {
+    /**
+     * The column (x, z) an island starting in a chunk is centred on and the level it draws, from the seed alone
+     * ({@link Malignance}): the draws of {@link #findGenerationPoint}, in its order. The level is the one drawn, which
+     * is the island's own wherever the ground under it does not push it up (the Welkin's open sky).
+     */
+    int[] spot(long seed, ChunkPos chunk) {
         RandomSource rnd = start(seed, chunk);
         int x = chunk.getMinBlockX() + rnd.nextInt(16);
-        return new int[] {x, chunk.getMinBlockZ() + rnd.nextInt(16)};
+        int z = chunk.getMinBlockZ() + rnd.nextInt(16);
+        spec.radius().sample(rnd);
+        return new int[] {x, z, spec.level().sample(rnd)};
     }
 
     @Override

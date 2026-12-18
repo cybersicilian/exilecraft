@@ -17646,3 +17646,15 @@ Supersedes "Cut with the invented boss" and "Not grafted on" under "The Dread Li
 - **Tainted isles:** growth and dwellers by strength, placed at generation on taken ground only. Vampires only where the island is painted Malign Isle; the dead elsewhere. No second, milder biome for the fringe.
 - **Defences are a kit** (`site_defence.py`, `Defences`), on the fortress only for now. Archers are helmed skeletons, not a new mob. The alarm is the Castellan's: killing him silences it. Caps: 40 sentries, 12 roosts, 16 traps a site; 12 answer an alarm.
 - **"Tinted" was read as tainted.**
+
+## The Fortress of Solitude: a castle and a sky bridge for each lieutenant (2026-12-18; Ian: "each vampire lord in the fortress should have a smaller castle connected by a sky bridge to the main fortress and be a "mini boss area""; the particulars are defaults, not his)
+
+- **Three castles on three islets**, 104 blocks out: the Castellan's Lockhouse north (gaol-keep and armoury), the Cupbearer's Red Table east (feast hall over cellars), the Confessor's Shriving House west (chapel-castle with a bell tower). South is the causeway. Names and sides are defaults.
+- **Compiled, not generated**, like the fortress: one Wayworks template each, on rock the template carries, laid by the fortress's own structure piece. One structure, one `/locate` id, one per world, as before.
+- **Size is set by the engine:** a structure start is known to chunks within eight of it, so the complex stops at 124 blocks. That gives islets 39 across and bridges of 31. Bigger castles or longer bridges need each castle to be a structure of its own.
+- **Room is kept, not hoped for:** `malignance.clear` (132) refuses any other sky island whose rim would come inside it near the fortress's level.
+- **Bridges:** from a new postern in the outer curtain to the castle's gate, on hanging piers. A stretch of each has lost two of its five blocks of deck; there is no gap to jump, since a fall there is a fall out of the Welkin.
+- **The old ranges stay** as each lord's office with a steward and a cache; the labyrinth's stairs are unchanged. His chest and book go with him.
+- **The alarm is the Castellan's bell in the Lockhouse** and is heard on every wall until he has died (was: only while he lived within 48 blocks). Killing him silences it for good, so his castle is the one to take first. The muster itself is unchanged.
+- **One set of defence caps** for the fortress and castles together (38 archers, 11 roosts, 10 traps against 40, 12, 16).
+- **Unchanged:** one Signet calls the Dread Lich at the throne; the Sexton's Register still passes the lieutenants by (rule 13); the lieutenants take no part in his fight; their moves (Exile Frontier's `Lieutenant`) are untouched.

@@ -158,7 +158,7 @@ the others are tried in turn. Every kind holds the island's chest and has a verb
 | Boathouse | Sky lake, shore (1) | On stilts over the water, a slip open to the lake, a jetty to the bank, Tide tackle (`sky_boathouse`) | fish |
 | Drowned dome | Sky lake, bed (1) | A copper-ribbed glass dome on the bed at the middle, dry inside round a sea lantern | dive |
 | Wyvern roost | Gale Isle, pad (4) | A ring of torn-up logs and roots round a hay-and-bone lining, a Skrythe at home, the chest sunk under the middle as its hoard ([sky-life.md](sky-life.md)) | raid |
-| Fortress of Solitude | Its own island over the Hardlands, pad (certain; one per world) | A dark-stone curtain wall, four spired towers, three lieutenants' halls and a keep with the throne and the phylactery; its blight taints the islands within 448 blocks ([places/fortress-of-solitude.md](places/fortress-of-solitude.md)) | storm |
+| Fortress of Solitude | Its own island over the Hardlands, pad (certain; one per world) | A dark-stone curtain wall, four spired towers and a keep with the throne and the phylactery, and a sky bridge out to each of three lieutenants' castles on their own islets; its blight taints the islands within 448 blocks ([places/fortress-of-solitude.md](places/fortress-of-solitude.md)) | storm |
 
 Half the islets of major islands and sky lakes that float level enough (a rise of at most one in two) are joined to
 the island by a **plank bridge** three wide, sagging a little, in half-block steps (`IsletBridge`; `bridges` in the

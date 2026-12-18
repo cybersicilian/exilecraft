@@ -1,0 +1,167 @@
+{
+ "size": [
+  70,
+  68,
+  39
+ ],
+ "centre": [
+  123,
+  27,
+  19
+ ],
+ "seed": 0,
+ "fallbacks": {
+  "amendments:skull_candle_soul": "minecraft:skeleton_skull",
+  "bakery:iron_bench": "minecraft:polished_deepslate_slab",
+  "candlelight:jewelry_box": "minecraft:flower_pot",
+  "chipped:checkered_deepslate_tiles": "minecraft:deepslate_tiles",
+  "chipped:cracked_bone_block": "minecraft:bone_block",
+  "chipped:cracked_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:dusty_gravel": "minecraft:gravel",
+  "chipped:fractured_bone_block": "minecraft:bone_block",
+  "chipped:iron_bowl_soul_lantern": "minecraft:soul_lantern",
+  "chipped:large_diamond_red_stained_glass_pane": "minecraft:red_stained_glass_pane",
+  "chipped:massive_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:rought_gravel": "minecraft:gravel",
+  "chipped:runic_carved_deepslate": "minecraft:chiseled_deepslate",
+  "chipped:small_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:thorned_iron_bars": "minecraft:iron_bars",
+  "create:andesite_ladder": "minecraft:ladder",
+  "dustydecorations:coiled_rope": "minecraft:brown_carpet",
+  "dustydecorations:polished_tuff_quoin": "minecraft:polished_tuff",
+  "furniture:curtain_red": "minecraft:red_wall_banner",
+  "handcrafted:dark_oak_bench": "minecraft:dark_oak_stairs",
+  "handcrafted:dark_oak_cupboard": "minecraft:dark_oak_planks",
+  "iceandfire:dread_torch_wall": "minecraft:soul_wall_torch",
+  "lilis_pottery:black_urn": "minecraft:decorated_pot",
+  "mcwdoors:iron_portcullis": "minecraft:iron_bars",
+  "mcwfences:iron_cheval_de_frise": "minecraft:iron_bars",
+  "mcwlights:iron_triple_candle_holder": "minecraft:candle",
+  "mcwpaths:blackstone_flagstone": "minecraft:polished_blackstone",
+  "quark:black_stool": "minecraft:black_carpet",
+  "supplementaries:cage": "minecraft:iron_bars",
+  "supplementaries:pedestal": "minecraft:polished_blackstone_wall",
+  "supplementaries:sconce_wall_soul": "minecraft:soul_wall_torch"
+ },
+ "marks": [
+  {
+   "kind": "trap",
+   "at": [
+    -88,
+    2,
+    2
+   ],
+   "facing": "north"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    -88,
+    2,
+    -2
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "lieutenant:chapel",
+   "at": [
+    -112,
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    -114,
+    1,
+    3
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    -114,
+    1,
+    -3
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    -101,
+    1,
+    3
+   ]
+  },
+  {
+   "kind": "chest:chapel",
+   "at": [
+    -119,
+    1,
+    -3
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "roost",
+   "at": [
+    -111,
+    21,
+    -10
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    -95,
+    1,
+    -5
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -88,
+    10,
+    2
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -88,
+    10,
+    -2
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -112,
+    20,
+    -9
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -87,
+    10,
+    5
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -87,
+    10,
+    -5
+   ]
+  }
+ ],
+ "castle": "chapel",
+ "lord": "Confessor",
+ "title": "The Shriving House"
+}

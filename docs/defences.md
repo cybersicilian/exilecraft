@@ -22,12 +22,18 @@ roosts, 16 traps; `capped` drops what is over.
 **Game side:** `world/landmark/Defences` in Exile Wilderness. `Defences.place(placer, random, mark)` places any of
 the three marks and returns false for a mark that is not the kit's, so a host calls it first in its mark loop.
 `Defences.enlist(mob)` makes a posted mob one of the garrison; `Defences.warden(mob)` makes it the holder of the alarm.
+A warden who lives apart from most of his garrison takes a post: `place(placer, random, mark, bell)`, `enlist(mob, bell)`
+and `warden(mob, bell)` tell every defender where his bell is, and `SilencedBells` (saved with the world) remembers a
+post whose warden has died.
 
 ## The alarm
 
 When one of a garrison first targets a player, and a warden lives within 48 blocks, a bell sounds and up to 12 of
 the nearest garrison in that reach with no target of their own turn on the player. A defender raises it at most
-once a minute, and answering counts as having raised it. With no warden alive nobody is mustered. No mob is ever
+once a minute, and answering counts as having raised it. With no warden alive nobody is mustered. A garrison told its
+warden's post (the Fortress of Solitude, whose Castellan lives in the Lockhouse, 104 blocks from the yard) musters
+wherever it is until that warden has died, and never after; the muster is still the 12 nearest within 48 blocks of the
+mob that raised it. No mob is ever
 spawned by it, and it runs only when a garrison mob changes target.
 
 ## Rules

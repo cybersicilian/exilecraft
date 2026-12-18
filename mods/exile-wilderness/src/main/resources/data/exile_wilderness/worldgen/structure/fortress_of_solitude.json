@@ -1,5 +1,5 @@
 {
-  "_comment": "The Fortress of Solitude (docs/places/fortress-of-solitude.md; Ian, 2026-12-17): one island in the Welkin over the Hardlands ring, the Dread Lich's fortress, which covers the whole island: the island is smaller than the outer curtain (radius 38 to 41 against the curtain's 54) and is levelled under it, and the fortress carries its own rock where the island stops short, so there are no islets. Its ground is the Blood Courts' (Vampirism's cursed earth and dark stone), and 'malignance' spreads that ground to every floating island within reach blocks of it, all of it within core and less with distance (world/island/Malignance). Without Vampirism there is no fortress.",
+  "_comment": "The Fortress of Solitude (docs/places/fortress-of-solitude.md; Ian, 2026-12-17): one island in the Welkin over the Hardlands ring, the Dread Lich's fortress, which covers the whole island: the island is smaller than the outer curtain (radius 38 to 41 against the curtain's 54) and is levelled under it, and the fortress carries its own rock where the island stops short, so there are no islets of the island's own; the three lieutenants' castles stand on islets the fortress builds itself, 104 blocks out, and 'clear' keeps every other island's rim that far from the middle so they always have room. Its ground is the Blood Courts' (Vampirism's cursed earth and dark stone), and 'malignance' spreads that ground to every floating island within reach blocks of it, all of it within core and less with distance (world/island/Malignance). Without Vampirism there is no fortress.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
@@ -83,6 +83,7 @@
   "biome": "exile_wilderness:malign_isle",
   "malignance": {
     "core": 160,
-    "reach": 448
+    "reach": 448,
+    "clear": 132
   }
 }

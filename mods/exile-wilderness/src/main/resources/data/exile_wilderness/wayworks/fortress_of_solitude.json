@@ -76,6 +76,7 @@
   "furniture:dark_oak_mirror": "minecraft:black_wall_banner",
   "handcrafted:dark_oak_bench": "minecraft:dark_oak_stairs",
   "handcrafted:dark_oak_chair": "minecraft:dark_oak_stairs",
+  "handcrafted:dark_oak_counter": "minecraft:dark_oak_planks",
   "handcrafted:dark_oak_cupboard": "minecraft:dark_oak_planks",
   "handcrafted:dark_oak_desk": "minecraft:dark_oak_slab",
   "handcrafted:dark_oak_dining_bench": "minecraft:dark_oak_slab",
@@ -84,6 +85,7 @@
   "handcrafted:wither_skeleton_trophy": "minecraft:wither_skeleton_wall_skull",
   "herbalbrews:jug": "minecraft:flower_pot",
   "lilis_pottery:black_urn": "minecraft:decorated_pot",
+  "mcwdoors:iron_portcullis": "minecraft:iron_bars",
   "mcwdoors:jail_door": "minecraft:iron_bars",
   "mcwfences:iron_cheval_de_frise": "minecraft:iron_bars",
   "mcwfences:railing_deepslate_brick_wall": "minecraft:cobbled_deepslate_wall",
@@ -107,6 +109,7 @@
   "supplementaries:candle_holder_red": "minecraft:red_candle",
   "supplementaries:goblet": "minecraft:flower_pot",
   "supplementaries:hourglass": "minecraft:flower_pot",
+  "supplementaries:jar": "minecraft:flower_pot",
   "supplementaries:pedestal": "minecraft:polished_blackstone_wall",
   "supplementaries:sconce_wall_soul": "minecraft:soul_wall_torch",
   "supplementaries:urn": "minecraft:decorated_pot",
@@ -152,7 +155,7 @@
    "facing": "south"
   },
   {
-   "kind": "chest:chapel",
+   "kind": "cache",
    "at": [
     -15,
     1,
@@ -161,7 +164,7 @@
    "facing": "east"
   },
   {
-   "kind": "lieutenant:chapel",
+   "kind": "elder",
    "at": [
     -17,
     1,
@@ -169,7 +172,7 @@
    ]
   },
   {
-   "kind": "elder",
+   "kind": "court",
    "at": [
     -16,
     1,
@@ -177,23 +180,7 @@
    ]
   },
   {
-   "kind": "court",
-   "at": [
-    -14,
-    1,
-    16
-   ]
-  },
-  {
-   "kind": "court",
-   "at": [
-    -14,
-    1,
-    18
-   ]
-  },
-  {
-   "kind": "chest:cellar",
+   "kind": "cache",
    "at": [
     16,
     1,
@@ -202,7 +189,7 @@
    "facing": "west"
   },
   {
-   "kind": "lieutenant:cellar",
+   "kind": "elder",
    "at": [
     15,
     1,
@@ -210,7 +197,7 @@
    ]
   },
   {
-   "kind": "elder",
+   "kind": "court",
    "at": [
     16,
     1,
@@ -218,23 +205,7 @@
    ]
   },
   {
-   "kind": "court",
-   "at": [
-    15,
-    1,
-    12
-   ]
-  },
-  {
-   "kind": "court",
-   "at": [
-    18,
-    1,
-    16
-   ]
-  },
-  {
-   "kind": "chest:gaol",
+   "kind": "cache",
    "at": [
     11,
     1,
@@ -243,7 +214,7 @@
    "facing": "south"
   },
   {
-   "kind": "lieutenant:gaol",
+   "kind": "elder",
    "at": [
     10,
     1,
@@ -251,27 +222,11 @@
    ]
   },
   {
-   "kind": "elder",
+   "kind": "court",
    "at": [
     10,
     1,
     -1
-   ]
-  },
-  {
-   "kind": "court",
-   "at": [
-    10,
-    1,
-    6
-   ]
-  },
-  {
-   "kind": "court",
-   "at": [
-    10,
-    1,
-    -2
    ]
   },
   {
@@ -620,6 +575,30 @@
     2,
     8,
     52
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    0,
+    9,
+    -52
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    52,
+    9,
+    0
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -52,
+    9,
+    0
    ]
   }
  ]

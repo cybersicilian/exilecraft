@@ -1,0 +1,199 @@
+{
+ "size": [
+  39,
+  59,
+  70
+ ],
+ "centre": [
+  19,
+  27,
+  123
+ ],
+ "seed": 0,
+ "fallbacks": {
+  "alpinewhispers:arolla_pine_privy": "minecraft:spruce_planks",
+  "bakery:iron_bench": "minecraft:polished_deepslate_slab",
+  "bakery:iron_table": "minecraft:polished_deepslate_slab",
+  "camping:sleeping_bag_brown": "minecraft:brown_carpet",
+  "chipped:ancient_oak_bookshelf": "minecraft:bookshelf",
+  "chipped:checkered_deepslate_tiles": "minecraft:deepslate_tiles",
+  "chipped:cracked_bone_block": "minecraft:bone_block",
+  "chipped:cracked_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:cubed_oak_webbed_bookshelf": "minecraft:bookshelf",
+  "chipped:double_herringbone_dark_oak_planks": "minecraft:dark_oak_planks",
+  "chipped:dusty_bookshelf": "minecraft:bookshelf",
+  "chipped:dusty_gravel": "minecraft:gravel",
+  "chipped:fractured_bone_block": "minecraft:bone_block",
+  "chipped:iron_bowl_soul_lantern": "minecraft:soul_lantern",
+  "chipped:massive_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:rought_gravel": "minecraft:gravel",
+  "chipped:small_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:sturdy_iron_bars": "minecraft:iron_bars",
+  "chipped:thorned_iron_bars": "minecraft:iron_bars",
+  "create:andesite_ladder": "minecraft:ladder",
+  "dustydecorations:canine_skull": "minecraft:skeleton_skull",
+  "dustydecorations:coiled_rope": "minecraft:brown_carpet",
+  "dustydecorations:empty_barrel": "minecraft:barrel",
+  "dustydecorations:hanging_knives": "minecraft:chain",
+  "dustydecorations:polished_tuff_quoin": "minecraft:polished_tuff",
+  "dustydecorations:wedged_cleaver": "minecraft:stone_button",
+  "farm_and_charm:tool_rack": "minecraft:dark_oak_trapdoor",
+  "furniture:dark_oak_mirror": "minecraft:black_wall_banner",
+  "handcrafted:dark_oak_chair": "minecraft:dark_oak_stairs",
+  "handcrafted:dark_oak_cupboard": "minecraft:dark_oak_planks",
+  "handcrafted:dark_oak_desk": "minecraft:dark_oak_slab",
+  "handcrafted:dark_oak_shelf": "minecraft:dark_oak_trapdoor",
+  "handcrafted:dark_oak_table": "minecraft:dark_oak_slab",
+  "handcrafted:wither_skeleton_trophy": "minecraft:wither_skeleton_wall_skull",
+  "mcwdoors:iron_portcullis": "minecraft:iron_bars",
+  "mcwdoors:jail_door": "minecraft:iron_bars",
+  "mcwfences:iron_cheval_de_frise": "minecraft:iron_bars",
+  "mcwholidays:sitting_skeleton": "minecraft:skeleton_skull",
+  "mcwlights:iron_chandelier": "minecraft:soul_lantern",
+  "mcwlights:iron_wall_candle_holder": "minecraft:soul_wall_torch",
+  "mcwpaths:blackstone_flagstone": "minecraft:polished_blackstone",
+  "mcwwindows:blackstone_brick_arrow_slit": "minecraft:iron_bars",
+  "quark:black_stool": "minecraft:black_carpet",
+  "quark:crate": "minecraft:barrel",
+  "supplementaries:cage": "minecraft:iron_bars",
+  "supplementaries:candle_holder_red": "minecraft:red_candle",
+  "supplementaries:sconce_wall_soul": "minecraft:soul_wall_torch"
+ },
+ "marks": [
+  {
+   "kind": "trap",
+   "at": [
+    -2,
+    2,
+    -88
+   ],
+   "facing": "east"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    2,
+    2,
+    -88
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    -2,
+    3,
+    -104
+   ]
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    2,
+    3,
+    -104
+   ]
+  },
+  {
+   "kind": "lieutenant:gaol",
+   "at": [
+    0,
+    1,
+    -114
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    -3,
+    1,
+    -116
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    3,
+    1,
+    -116
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    0,
+    1,
+    -96
+   ]
+  },
+  {
+   "kind": "chest:gaol",
+   "at": [
+    0,
+    1,
+    -121
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "roost",
+   "at": [
+    1,
+    21,
+    -113
+   ]
+  },
+  {
+   "kind": "cache",
+   "at": [
+    5,
+    9,
+    -120
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -2,
+    10,
+    -88
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    2,
+    10,
+    -88
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    6,
+    21,
+    -108
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -6,
+    21,
+    -108
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    -6,
+    21,
+    -120
+   ]
+  }
+ ],
+ "castle": "gaol",
+ "lord": "Castellan",
+ "title": "The Lockhouse"
+}

@@ -41,7 +41,7 @@ public enum IslandBuilding implements StringRepresentable {
      * island: an outer curtain at the rim, an inner ward with his lieutenants' three ranges, the keep. Verb: storm.
      */
     FORTRESS_OF_SOLITUDE("fortress_of_solitude", Siting.CROWN, FortressOfSolitude.HALF, FortressOfSolitude.HEIGHT,
-            FortressOfSolitude::build);
+            FortressOfSolitude.REACH, FortressOfSolitude::build);
 
     public static final Codec<IslandBuilding> CODEC = StringRepresentable.fromEnum(IslandBuilding::values);
 
@@ -71,13 +71,23 @@ public enum IslandBuilding implements StringRepresentable {
     final int half;
     /** Its height over its floor, finial included. */
     final int height;
+    /**
+     * How far from the island's middle the kind builds on rock of its own, past the island (the fortress's castles on
+     * their islets); 0 for a kind that keeps to its pad. The island's box is widened to hold it.
+     */
+    final int reach;
     final Builder builder;
 
     IslandBuilding(String id, Siting siting, int half, int height, Builder builder) {
+        this(id, siting, half, height, 0, builder);
+    }
+
+    IslandBuilding(String id, Siting siting, int half, int height, int reach, Builder builder) {
         this.id = id;
         this.siting = siting;
         this.half = half;
         this.height = height;
+        this.reach = reach;
         this.builder = builder;
     }
 

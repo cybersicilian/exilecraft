@@ -212,7 +212,7 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
     /** Everything the island, its building and islets can touch (a rim building reaches down past it). */
     public BoundingBox box() {
         IslandShape s = shape();
-        int e = s.extent() + 2;
+        int e = Math.max(s.extent(), hut == null ? 0 : hut.kind().reach) + 2;
         int above = s.maxAbove() + (hut == null ? 0 : hut.kind().height);
         BoundingBox box = new BoundingBox(origin.getX() - e, origin.getY() - s.maxBelow(), origin.getZ() - e,
                 origin.getX() + e, origin.getY() + above, origin.getZ() + e);

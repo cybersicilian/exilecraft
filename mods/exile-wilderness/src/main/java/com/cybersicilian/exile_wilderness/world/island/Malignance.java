@@ -41,14 +41,20 @@ import net.minecraft.world.level.levelgen.structure.StructureSet;
  */
 public final class Malignance {
     /**
-     * What a source's JSON says: how far its malignance is whole and how far it reaches, in blocks.
+     * What a source's JSON says: how far its malignance is whole and how far it reaches, in blocks, and how far from
+     * its middle the source keeps for itself ({@code clear}, 0 for none): no other island starts with its rim inside
+     * that, so what the source builds past its own island (the fortress's castles on their islets) always has room.
      */
-    public record Spec(int core, int reach) {
+    public record Spec(int core, int reach, int clear) {
         public static final Codec<Spec> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(0, 1024).fieldOf("core").forGetter(Spec::core),
-                Codec.intRange(16, 1024).fieldOf("reach").forGetter(Spec::reach)
+                Codec.intRange(16, 1024).fieldOf("reach").forGetter(Spec::reach),
+                Codec.intRange(0, 256).optionalFieldOf("clear", 0).forGetter(Spec::clear)
         ).apply(i, Spec::new));
     }
+
+    /** How far over or under a source's level an island still counts as beside it (the Welkin and the overworld share columns). */
+    private static final int BESIDE = 128;
 
     /**
      * One island's share of a source: where the source is and how far it reaches, the blocks it turns the island's
@@ -102,7 +108,7 @@ public final class Malignance {
     }
 
     /** A source as the world's data and seed lay it: its centre and the island kind that stands there. */
-    private record Source(int x, int z, IslandSpec spec) {
+    private record Source(int x, int z, int level, IslandSpec spec) {
     }
 
     private record Sources(long seed, List<Source> list) {
@@ -139,6 +145,27 @@ public final class Malignance {
                 nearest.spec().biome().flatMap(Holder::unwrapKey));
     }
 
+    /**
+     * Whether an island that would start at a column, reaching {@code extent} from it at {@code level}, would stand in
+     * ground a source keeps clear for itself. An island that is itself a source never does.
+     */
+    static boolean crowds(Structure.GenerationContext ctx, IslandSpec self, int x, int z, int extent, int level) {
+        if (self.malignance().isPresent()) {
+            return false;
+        }
+        for (Source s : sources(ctx)) {
+            if (crowds(s.spec().malignance().get().clear(), Math.hypot(x - s.x(), z - s.z()), extent, level - s.level())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The rule of {@link #crowds}: a source that keeps {@code clear}, an island {@code away} from it, {@code over} its level. */
+    static boolean crowds(int clear, double away, int extent, int over) {
+        return clear > 0 && away < clear + extent && Math.abs(over) < BESIDE;
+    }
+
     private static List<Source> sources(Structure.GenerationContext ctx) {
         synchronized (FOUND) {
             Sources found = FOUND.get(ctx.registryAccess());
@@ -161,8 +188,8 @@ public final class Malignance {
                 if (entry.structure().value() instanceof SkyIslandStructure island
                         && island.spec.malignance().isPresent()) {
                     for (ChunkPos chunk : placement.spread(seed)) {
-                        int[] at = SkyIslandStructure.spot(seed, chunk);
-                        out.add(new Source(at[0], at[1], island.spec));
+                        int[] at = island.spot(seed, chunk);
+                        out.add(new Source(at[0], at[1], at[2], island.spec));
                     }
                 }
             }

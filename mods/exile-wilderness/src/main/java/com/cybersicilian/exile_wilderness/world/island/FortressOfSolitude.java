@@ -6,6 +6,7 @@ import com.cybersicilian.exile_wilderness.world.landmark.Placer;
 import com.cybersicilian.exile_wilderness.world.landmark.SiteTemplate;
 import java.util.List;
 import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -43,6 +44,14 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * Wayworks compiles {@link #LABYRINTHS} of them under the one fortress and a world's island draws one by its seed. The
  * island's own rock is thin toward its rim, so the fortress's keel is laid through it ({@link Placer#underpin}).
  *
+ * <p>Round it stand the lieutenants' three castles (Ian, 2026-12-18: "each vampire lord in the fortress should have a
+ * smaller castle connected by a sky bridge to the main fortress and be a "mini boss area""): the Castellan's Lockhouse
+ * north, the Cupbearer's Red Table east, the Confessor's Shriving House west, each on an islet of its own rock
+ * {@code 104} blocks from the island's middle, across a sky bridge from a postern in the outer curtain. Wayworks
+ * compiles each with its islet and bridge as a template of its own ({@code fortress_castles.py}) in the fortress's
+ * frame, so they turn with it; nothing reaches past {@link #REACH}, inside the eight chunks a structure may span.
+ * Each lieutenant is posted in his castle; his old range in the inner ward is his office, kept by a steward.
+ *
  * <p>This class lays those templates and then places what is the pack's own, each where the template marks it: the
  * throne, the treasury and the halls' chests with their loot, the garrison, and the prisoners' gibbets by the way in.
  * Every file of the fortress is conditioned on Vampirism, so the template names its blocks outright.
@@ -52,6 +61,13 @@ final class FortressOfSolitude {
     static final int HALF = 59;
     /** The fortress's own rock under its floor: this deep at the rim and this much deeper under the middle. */
     private static final int ROCK_RIM = 7, ROCK_MID = 24;
+    /**
+     * The farthest anything of the complex stands from the island's middle: the far side of a castle's islet
+     * ({@code fortress_castles.REACH}). A structure is only known to chunks within eight of its start, 128 blocks.
+     */
+    static final int REACH = 124;
+    /** The castles as their templates and marks name them: the Confessor's, the Cupbearer's, the Castellan's. */
+    static final List<String> CASTLES = List.of("chapel", "cellar", "gaol");
     /** From the floor to the spire's finial. */
     static final int HEIGHT = 70;
     /** The labyrinths Wayworks compiled under the fortress ({@code site_fortress.VARIANTS}); an island draws one by its seed. */
@@ -60,8 +76,8 @@ final class FortressOfSolitude {
     private static final int KEEL = 50;
 
     /**
-     * The treasury's lesser chests, one in each lieutenant's hall: each holds its lieutenant's own book and then the
-     * halls' common stores ({@code chests/fortress_hall}).
+     * The lieutenants' chests, one in each castle's boss chamber: each holds its lieutenant's own book and then the
+     * halls' common stores ({@code chests/fortress_hall}). His old range in the fortress keeps a plain cache.
      */
     static final List<ResourceKey<LootTable>> HALLS = Stream.of("fortress_chapel", "fortress_feast_hall", "fortress_gaol")
             .map(FortressOfSolitude::chests).toList();
@@ -101,6 +117,17 @@ final class FortressOfSolitude {
 
     static void build(Placer pl, RandomSource rnd, IslandBuilding.Site site) {
         SiteTemplate fortress = SiteTemplate.of(TEMPLATE, PLAN);
+        List<SiteTemplate> castles = CASTLES.stream().map(FortressOfSolitude::castle).toList();
+        // The alarm's bell is the Castellan's, in his Lockhouse: every defender of the complex is told his post, so
+        // the bell is rung on any wall until he is dead and on none after (Defences, "A warden who lives apart").
+        BlockPos bell = castles.get(CASTLES.indexOf("gaol")).marks().stream().filter(m -> m.kind().equals("lieutenant:gaol"))
+                .findFirst().map(m -> pl.world(m.x(), m.y(), m.z())).orElse(null);
+        for (SiteTemplate castle : castles) {       // each carries its own rock and bridge, and lies clear of the fortress
+            if (castle.touches(pl)) {
+                castle.lay(pl);
+                place(pl, rnd, site, castle, bell);
+            }
+        }
         if (!fortress.touches(pl)) {
             return;
         }
@@ -124,13 +151,19 @@ final class FortressOfSolitude {
         SiteTemplate below = SiteTemplate.of(ExileWilderness.id(name), ExileWilderness.id(name.substring(name.indexOf('/') + 1)));
         below.lay(pl);
         fortress.lay(pl);
-        place(pl, rnd, site, fortress);
-        place(pl, rnd, site, below);
+        place(pl, rnd, site, fortress, bell);
+        place(pl, rnd, site, below, bell);
     }
 
-    private static void place(Placer pl, RandomSource rnd, IslandBuilding.Site site, SiteTemplate template) {
+    /** A lieutenant's castle with its islet and its sky bridge, in the fortress's frame. */
+    private static SiteTemplate castle(String name) {
+        return SiteTemplate.of(ExileWilderness.id("wayworks/fortress_of_solitude_castle_" + name),
+                ExileWilderness.id("fortress_of_solitude_castle_" + name));
+    }
+
+    private static void place(Placer pl, RandomSource rnd, IslandBuilding.Site site, SiteTemplate template, BlockPos bell) {
         for (SiteTemplate.Mark m : template.marks()) {
-            if (Defences.place(pl, rnd, m)) {      // the walls' archers, the roosts and the traps (docs/defences.md)
+            if (Defences.place(pl, rnd, m, bell)) {      // the walls' archers, the roosts and the traps (docs/defences.md)
                 continue;
             }
             String kind = m.kind(), range = kind.substring(kind.indexOf(':') + 1);
@@ -141,9 +174,9 @@ final class FortressOfSolitude {
                         Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS), pl.turn(m.facing())));
                 case "treasury" -> pl.loot(m.x(), m.y(), m.z(), chest(pl, m), site.loot(), rnd);
                 case "chest" -> pl.loot(m.x(), m.y(), m.z(), chest(pl, m), HALLS.get(RANGES.indexOf(range)), rnd);
-                case "lieutenant" -> post(pl, rnd, BARON, m, "entity.exile_wilderness.fortress." + OFFICES.get(RANGES.indexOf(range)));
-                case "elder" -> post(pl, rnd, ADVANCED, m, null);
-                case "court" -> post(pl, rnd, VAMPIRE, m, null);
+                case "lieutenant" -> post(pl, rnd, BARON, m, "entity.exile_wilderness.fortress." + OFFICES.get(RANGES.indexOf(range)), bell);
+                case "elder" -> post(pl, rnd, ADVANCED, m, null, bell);
+                case "court" -> post(pl, rnd, VAMPIRE, m, null, bell);
                 // A prisoner in each: three blows on the lock and they walk with whoever freed them.
                 case "gibbet" -> pl.set(m.x(), m.y(), m.z(), Placer.modBlock("exile_frontier:gibbet", Blocks.IRON_BARS));
                 // The labyrinth's: a cache at a dead end, the vestry's chest with the sexton's rounds, the reliquary's
@@ -151,9 +184,9 @@ final class FortressOfSolitude {
                 case "cache" -> pl.loot(m.x(), m.y(), m.z(), chest(pl, m), CACHE, rnd);
                 case "lectern" -> pl.loot(m.x(), m.y(), m.z(), chest(pl, m), VESTRY, rnd);
                 case "reliquary" -> pl.loot(m.x(), m.y(), m.z(), chest(pl, m), RELIQUARY, rnd);
-                case "thrall" -> dead(pl, rnd, THRALL, EntityType.SKELETON, m);
-                case "ghoul" -> dead(pl, rnd, GHOUL, EntityType.ZOMBIE, m);
-                case "knight" -> dead(pl, rnd, KNIGHT, EntityType.WITHER_SKELETON, m);
+                case "thrall" -> dead(pl, rnd, THRALL, EntityType.SKELETON, m, bell);
+                case "ghoul" -> dead(pl, rnd, GHOUL, EntityType.ZOMBIE, m, bell);
+                case "knight" -> dead(pl, rnd, KNIGHT, EntityType.WITHER_SKELETON, m, bell);
                 default -> { }
             }
         }
@@ -168,19 +201,20 @@ final class FortressOfSolitude {
     }
 
     /** One of the dead at a mark: the dread kind, or the plain one where Ice and Fire is absent. */
-    private static void dead(Placer pl, RandomSource rnd, ResourceLocation dread, EntityType<? extends Mob> plain, SiteTemplate.Mark m) {
+    private static void dead(Placer pl, RandomSource rnd, ResourceLocation dread, EntityType<? extends Mob> plain, SiteTemplate.Mark m,
+                             BlockPos bell) {
         RandomSource own = RandomSource.create(rnd.nextLong());
         Mob mob = pl.spawn(dread, m.x(), m.y(), m.z(), own);
-        Defences.enlist(mob != null ? mob : pl.spawn(plain, m.x(), m.y(), m.z(), own));
+        Defences.enlist(mob != null ? mob : pl.spawn(plain, m.x(), m.y(), m.z(), own), bell);
     }
 
     /** Posts one of the garrison at a mark, under a title if it holds an office. Nobody when Vampirism is absent. */
-    private static void post(Placer pl, RandomSource rnd, ResourceLocation id, SiteTemplate.Mark m, String title) {
-        Mob mob = Defences.enlist(pl.spawn(id, m.x(), m.y(), m.z(), RandomSource.create(rnd.nextLong())));
+    private static void post(Placer pl, RandomSource rnd, ResourceLocation id, SiteTemplate.Mark m, String title, BlockPos bell) {
+        Mob mob = Defences.enlist(pl.spawn(id, m.x(), m.y(), m.z(), RandomSource.create(rnd.nextLong())), bell);
         if (mob != null && title != null) {
             mob.setCustomName(Component.translatable(title));
             if (title.endsWith("castellan")) {
-                Defences.warden(mob);       // the Castellan holds the alarm: with him dead the garrison is never mustered
+                Defences.warden(mob, bell);       // the Castellan holds the alarm: with him dead no bell is rung anywhere in the complex
             }
         }
     }

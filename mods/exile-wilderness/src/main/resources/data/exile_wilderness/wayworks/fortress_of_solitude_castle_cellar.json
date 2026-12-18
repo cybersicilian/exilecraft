@@ -1,0 +1,189 @@
+{
+ "size": [
+  70,
+  51,
+  39
+ ],
+ "centre": [
+  -54,
+  27,
+  19
+ ],
+ "seed": 0,
+ "fallbacks": {
+  "bakery:bread_crate": "minecraft:barrel",
+  "bakery:iron_bench": "minecraft:polished_deepslate_slab",
+  "candlelight:deepslate_counter": "minecraft:deepslate_bricks",
+  "candlelight:table_set": "minecraft:flower_pot",
+  "chipped:checkered_deepslate_tiles": "minecraft:deepslate_tiles",
+  "chipped:cracked_bone_block": "minecraft:bone_block",
+  "chipped:cracked_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:dusty_gravel": "minecraft:gravel",
+  "chipped:fractured_bone_block": "minecraft:bone_block",
+  "chipped:iron_bowl_soul_lantern": "minecraft:soul_lantern",
+  "chipped:large_diamond_red_stained_glass_pane": "minecraft:red_stained_glass_pane",
+  "chipped:massive_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:rought_gravel": "minecraft:gravel",
+  "chipped:small_tuff_bricks": "minecraft:tuff_bricks",
+  "chipped:thorned_iron_bars": "minecraft:iron_bars",
+  "chipped:varnished_barrel": "minecraft:barrel",
+  "create:andesite_ladder": "minecraft:ladder",
+  "decocraft:chandelier_medieval": "minecraft:soul_lantern",
+  "dustydecorations:coiled_rope": "minecraft:brown_carpet",
+  "dustydecorations:empty_barrel": "minecraft:barrel",
+  "dustydecorations:giant_chain": "minecraft:chain",
+  "dustydecorations:hanging_sausages": "minecraft:chain",
+  "dustydecorations:polished_tuff_quoin": "minecraft:polished_tuff",
+  "farm_and_charm:feeding_trough": "minecraft:cauldron",
+  "farm_and_charm:flour_bag": "minecraft:white_wool",
+  "furniture:dark_oak_grandfather_clock": "minecraft:chiseled_bookshelf",
+  "handcrafted:dark_oak_chair": "minecraft:dark_oak_stairs",
+  "handcrafted:dark_oak_counter": "minecraft:dark_oak_planks",
+  "handcrafted:dark_oak_cupboard": "minecraft:dark_oak_planks",
+  "handcrafted:dark_oak_dining_bench": "minecraft:dark_oak_slab",
+  "handcrafted:dark_oak_table": "minecraft:dark_oak_slab",
+  "handcrafted:wither_skeleton_trophy": "minecraft:wither_skeleton_wall_skull",
+  "hearth_and_timber:dark_oak_beam": "minecraft:stripped_dark_oak_log",
+  "herbalbrews:jug": "minecraft:flower_pot",
+  "iceandfire:dread_torch_wall": "minecraft:soul_wall_torch",
+  "lilis_pottery:black_amphore": "minecraft:decorated_pot",
+  "mcwdoors:iron_portcullis": "minecraft:iron_bars",
+  "mcwfences:iron_cheval_de_frise": "minecraft:iron_bars",
+  "mcwlights:iron_chandelier": "minecraft:soul_lantern",
+  "mcwpaths:blackstone_flagstone": "minecraft:polished_blackstone",
+  "mcwwindows:blackstone_brick_arrow_slit": "minecraft:iron_bars",
+  "meadow:cheese_wheel": "minecraft:flower_pot",
+  "meadow:firewood": "minecraft:stripped_dark_oak_log",
+  "supplementaries:cage": "minecraft:iron_bars",
+  "supplementaries:goblet": "minecraft:flower_pot",
+  "supplementaries:jar": "minecraft:flower_pot",
+  "supplementaries:sack": "minecraft:brown_wool",
+  "supplementaries:sconce_wall_soul": "minecraft:soul_wall_torch",
+  "vinery:dark_oak_wine_rack_big": "minecraft:chiseled_bookshelf",
+  "vinery:dark_oak_wine_rack_small": "minecraft:chiseled_bookshelf",
+  "vinery:fermentation_barrel": "minecraft:barrel",
+  "vinery:wine_box": "minecraft:barrel",
+  "wok_and_bowl:rattan_basket": "minecraft:brown_wool"
+ },
+ "marks": [
+  {
+   "kind": "trap",
+   "at": [
+    88,
+    2,
+    -2
+   ],
+   "facing": "south"
+  },
+  {
+   "kind": "trap",
+   "at": [
+    88,
+    2,
+    2
+   ],
+   "facing": "north"
+  },
+  {
+   "kind": "lieutenant:cellar",
+   "at": [
+    113,
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "elder",
+   "at": [
+    115,
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    106,
+    1,
+    -4
+   ]
+  },
+  {
+   "kind": "court",
+   "at": [
+    106,
+    1,
+    4
+   ]
+  },
+  {
+   "kind": "chest:cellar",
+   "at": [
+    117,
+    1,
+    6
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "cache",
+   "at": [
+    116,
+    -4,
+    -6
+   ],
+   "facing": "west"
+  },
+  {
+   "kind": "gibbet",
+   "at": [
+    115,
+    -3,
+    4
+   ]
+  },
+  {
+   "kind": "roost",
+   "at": [
+    104,
+    7,
+    0
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    88,
+    10,
+    -2
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    88,
+    10,
+    2
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    87,
+    10,
+    -5
+   ]
+  },
+  {
+   "kind": "sentry",
+   "at": [
+    87,
+    10,
+    5
+   ]
+  }
+ ],
+ "castle": "cellar",
+ "lord": "Cupbearer",
+ "title": "The Red Table"
+}

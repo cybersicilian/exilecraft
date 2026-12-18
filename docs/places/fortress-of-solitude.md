@@ -13,7 +13,11 @@ back. It compiles and its
 unit tests pass; `FortressGameTest` (registration and placement) has not been run since. **Nobody has seen it in a
 world yet.** Its lord is the **Dread Lich** ([bosses/28-dread-lich.md](../bosses/28-dread-lich.md)), the lich the
 pack already had, moved here from the Dread Land's Sepulchre (Ian: "Can't you move the lich boss we already have
-designed?"). The lieutenants' moves are on stand-in effects and not yet played.
+designed?"). The lieutenants' moves are on stand-in effects and not yet played. On 2026-12-18 each lieutenant got
+**a castle of his own on an islet, joined by a sky bridge** (Ian: "each vampire lord in the fortress should have a
+smaller castle connected by a sky bridge to the main fortress and be a "mini boss area""): see
+[The lieutenants' castles](#the-lieutenants-castles-2026-12-18). That work compiles and its unit tests pass; it has
+not been booted.
 
 ### Offline pictures (2026-12-17)
 
@@ -181,8 +185,8 @@ court rises), the two treasury chests and the three range chests (each needs its
 are not template blocks here), and the eight gibbets (Exile Frontier's block). The Pale Court is not Wayworks at
 all: it is raised in play by the throne, and its measures are the fight's.
 
-Each range has its own chest (`chests/fortress_chapel`, `fortress_feast_hall`, `fortress_gaol`, each with its
-lieutenant's book over `chests/fortress_hall`); the treasury is `chests/fortress_treasury`. They hold vampire goods
+Each lieutenant's chest (`chests/fortress_chapel`, `fortress_feast_hall`, `fortress_gaol`, each with its
+lieutenant's book over `chests/fortress_hall`) now stands in his castle, and his old range keeps a plain cache; the treasury is `chests/fortress_treasury`. They hold vampire goods
 (pure blood, hearts, fangs, a vampire book) and coins, and no finished gear.
 
 ## The raised keep (2026-12-18)
@@ -225,23 +229,84 @@ that tapers outward), so no gallery opens to the sky. Nothing in it ticks.
 - **Dressed like the rest:** the fortress's palette and Chipped cuts, going to polished blackstone, bone piers and
   obsidian with depth; each chamber is furnished from the same table as the rooms above.
 
+## The lieutenants' castles (2026-12-18)
+
+Ian: "each vampire lord in the fortress should have a smaller castle connected by a sky bridge to the main fortress and
+be a "mini boss area"".
+
+![the complex](img/fortress-of-solitude-castles.png)
+
+![ground plan](img/fortress-of-solitude-castles-plan.png)
+
+Three castles stand on three islets, each 104 blocks from the fortress's middle: the Castellan's north, the
+Cupbearer's east, the Confessor's west (as the fortress faces; the whole complex turns with it). The south side is the
+causeway and the outer gate, and has none. Each is compiled by Wayworks in the Court tradition with the fortress's
+stone, Chipped cuts and the decoration mods' furniture (`fortress_castle_plans.py`, `fortress_castles.py`), on rock it
+carries itself: a round islet 39 across with a keel 24 to 27 deep. Each is its own template
+(`wayworks/fortress_of_solitude_castle_<chapel|cellar|gaol>`), laid by `FortressOfSolitude` beside the fortress.
+
+| Castle | Lord | Footprint, height | Layout, from the gate | Boss chamber |
+|---|---|---|---|---|
+| **The Lockhouse** (north) | The Castellan | 39 by 39 on its islet; a square keep 17 by 17 and 31 high to its bell-cote | gatehouse with two guardrooms; the cell walk, twelve barred cells either side of one passage; the lock yard with two gibbets; the keep: drill floor, then armoury, garrison and bell room up a stair | The drill floor, the keep's whole ground storey: 15 by 15 inside, 11 by 11 of it kept clear (121 blocks). His ring is 2.5 round the largest knot of players, so there is room for several rings and to step out of one |
+| **The Red Table** (east) | The Cupbearer | 39 by 39; a hipped hall 17 by 23 and 23 high, four round turrets | gatehouse under a hat; kitchen and buttery either side of the passage; the feast hall; a stair from the buttery down to the cellars in the rock (wine vault and vat room) | The feast hall, 15 by 21 inside under tie beams, the long table down the middle and the high table on a dais: 201 clear blocks round the table. His cup fills when a player alone is hurt, so the table is there to split a party |
+| **The Shriving House** (west) | The Confessor | 39 by 39; a nave 15 by 20, an apse, and a bell tower 40 high to its spire | gatehouse under a bell-cote; the shriving room and the relic room either side of the passage; the nave; the apse and altar | The nave, 13 by 18 inside and 9 high under a gabled roof with red glass lancets: 162 clear blocks down the middle, pews against the walls. He kneels at the altar end to mend his court (within 10 blocks), so the fight is reaching him down the nave |
+
+Each lord stands in his chamber with one elder vampire and two vampires, and his chest (the hall's old loot table and
+its lore book) stands behind him. Each castle also has a walled-up cache, a bat roost, two to five archers on its
+towers and a dart trap in each side of its gate passage. He always drops his Signet.
+
+**The bridges.** Each runs 31 blocks from a new postern in the outer curtain (a passage three wide with a raised
+portcullis, an archer over it) to the castle's gate: a deck five wide with a parapet, lamp posts, lamps on chains
+under it and three piers that hang from the deck into the sky, since there is nothing under them to stand on. Over
+four blocks of each bridge (30 to 33 from the castle's middle) two of the deck's five blocks and that side's parapet
+have fallen, so the way narrows to three with an open edge, and chevaux de frise before each gate leave a way in one
+block wide. The islets touch nothing else: the bridge is the only way that is not flying. The
+north bridge passes under the Pale Court's deck.
+
+![a bridge](img/fortress-of-solitude-sky-bridge.png)
+
+| Picture | What it shows |
+|---|---|
+| [lockhouse](img/fortress-of-solitude-lockhouse.png), [its drill floor](img/fortress-of-solitude-lockhouse-keep.png) | The Castellan's castle from its bridge, and his chamber cut open |
+| [red table](img/fortress-of-solitude-red-table.png), [its feast hall](img/fortress-of-solitude-red-table-hall.png) | The Cupbearer's castle, and his chamber |
+| [shriving house](img/fortress-of-solitude-shriving-house.png), [its nave](img/fortress-of-solitude-shriving-house-nave.png) | The Confessor's castle, and his chamber |
+
+These pictures were made as the ones above were, except that the island's rock and the fortress's ground are last
+pass's blocks with the new compiled fortress and castles laid over them in Python, not run again through the Java
+classes.
+
+**The old ranges** in the inner ward are now each lord's office: a steward (one elder vampire) and one vampire keep
+it, and where his chest stood there is a plain cache. The labyrinth's stairs still go down from the Cupbearer's
+cellar and the Castellan's guardroom.
+
+**Room for them.** A structure is only known to chunks within eight of its start, 128 blocks, so nothing of the
+complex stands past 124 of the middle (it reaches 123; `FortressOfSolitude.REACH`, and the structure's box is widened
+to it). The fortress's island reaches 78 at most and the islets begin at 84. So that the castles always have room,
+the structure's `malignance.clear` (132) stops any other sky island starting with its rim inside 132 blocks of the
+middle when it is within 128 blocks of the fortress's level (`Malignance.crowds`). The placement is otherwise as it
+was: one per world, `/locate structure exile_wilderness:fortress_of_solitude`.
+
 ## The defences (2026-12-18; Ian: "areas like the fortress should have base defenses too")
 
 The kit and what it is made of are in [defences.md](../defences.md). At the fortress (plan above):
 
 | Defence | Where | Count |
 |---|---|---|
-| Archers (helmed skeletons) | one on each of the outer curtain's 11 standing towers, two on each of the inner ward's 3, two over each gate | 21 |
-| Bat roosts (blinding bats, three to a roost) | four in the belfry, four under outer tower hats | 8 roosts, 24 bats |
-| Dart traps | one in each side wall of each gate passage; one behind every other cache below | 4 above, 5 to 7 below |
+| Archers (helmed skeletons) | one on each of the outer curtain's 11 standing towers, two on each of the inner ward's 3, two over each gate, one over each postern; on the castles' gates and towers | 24, and 14 on the castles |
+| Bat roosts (blinding bats, three to a roost) | four in the belfry, four under outer tower hats, one in each castle | 11 roosts, 33 bats |
+| Dart traps | one in each side wall of each gate passage, the castles' gates too; one behind every other cache below | 10 above, 5 to 7 below |
 | Barbed coping | the outer curtain's top course between towers | about 237 blocks |
 | Spikes and chevaux de frise | either side of the way between the gates | 8 and the frise |
-| The alarm | the Castellan holds it | one |
+| The alarm | the Castellan holds it, from the bell-cote of the Lockhouse | one |
 
-**The alarm.** Everyone the fortress posts is of its garrison. When one of them first sees a player, and the
-Castellan lives within 48 blocks, a bell tolls there and up to 12 of the nearest garrison within 48 blocks who have
-no target turn on that player. One defender can raise it once a minute at most. **Kill the Castellan first and it
-never rings:** each defender then fights only what it sees. Nothing is spawned by it and nothing runs without a
+The fortress and its castles together stay inside one site's caps (40 archers, 12 roosts, 16 traps): 38, 11 and 10.
+
+**The alarm.** Everyone the fortress and its castles post is of one garrison, and each is told where the Castellan's
+bell hangs. When one of them first sees a player, and the Castellan has not died, a bell tolls there and up to 12 of
+the nearest garrison within 48 blocks who have no target turn on that player. One defender can raise it once a
+minute at most. He no longer has to be near: his bell carries to every wall. **Kill the Castellan first and it never
+rings again** (the world remembers, `SilencedBells`): each defender then fights only what it sees. So the Lockhouse
+is the castle to take first, and it is the one whose own garrison is thickest. Nothing is spawned by it and nothing runs without a
 player in sight of a defender.
 
 ## Who holds it
@@ -251,11 +316,11 @@ player in sight of a defender.
   Register from a Dread Land mausoleum, into the arm of the throne in the sanctum, which raises the Pale Court out
   past the belfry: climb the keep's stair to the belfry and cross the bridge from its north side. The Register lets a
   party pass the halls by, so the lieutenants are a road and not a lock.
-- **Three vampire lieutenants**, one per hall: **the Confessor**, **the Cupbearer** and **the Castellan**. Today each
+- **Three vampire lieutenants**, each in his own castle ([above](#the-lieutenants-castles-2026-12-18)): **the Confessor**, **the Cupbearer** and **the Castellan**. Today each
   is a Vampirism vampire baron carrying his title, with one elder vampire and two vampires round him, and one move
   of his own. The Confessor kneels to mend his court, and a blow while he kneels breaks it. The Cupbearer's cup fills
   each time a player with nobody near is hurt; at three he drinks, unless a blow spills it. The Castellan rings the
-  largest knot of players and holds whoever is still in it. Each always drops his Signet. They keep to their halls
+  largest knot of players and holds whoever is still in it. Each always drops his Signet. They keep to their castles
   and take no part in the Lich's fight.
 - **The prisoners.** Eight gibbets (`GibbetBlock`), a prisoner in each: four on gallows along the way in from the gate
   and four on the Pale Court's rim. Three blows on the lock let the prisoner out (`CourtPrisoner`). For 40 seconds
@@ -360,6 +425,13 @@ No GitHub issues were filed for these yet (the repository is public; they wait o
    the Castellan is dead; whether vampires on a painted island keep out of the sun in the Welkin (the pack's
    Vampirism config overrides the dimension; the biome tag should win, unseen); the causeway over the cistern.
 
+7. **The castles in a world.** Compiled and unit-tested, never booted. Check: each castle and bridge is whole
+   whichever way the fortress faces and across chunk borders; the bridge meets its postern and the island's own rock
+   does not rise through the deck; the broken stretch reads as a hazard (it only narrows the deck; a real gap to jump is a choice below); each lord stands in his chamber and his fight reads there (the Castellan's ring on the drill floor, the
+   Confessor's kneel down the nave, the Cupbearer's cup round the table); the bell is heard at the fortress and stops
+   for good when the Castellan dies; no other island starts within 132 blocks; the malignant biome covers the
+   islets.
+
 ## Choices Ian may want to change
 
 Recorded in [DESIGN-CALLS.md](../progression/DESIGN-CALLS.md) (2026-12-17). In short: in the Welkin over ring 3
@@ -369,3 +441,4 @@ Sepulchre no longer generates; the Sexton's Register also works at the throne; t
 From the rework (2026-12-17): compiled by Wayworks in the Court tradition; the fortress is the whole island, with
 no islets and no ground way in; Chipped cuts and the decoration mods' furniture, with vanilla stand-ins; the Pale Court dark with a parapet, on piers; the gibbets back, eight of them, and what a freed prisoner does (table above).
 From 2026-12-18: the keep raised (on the coordinator's reading of "yes"); the labyrinth of three levels in four variants, its ways down and what it leads to; every decoration mod used where a piece suits; tainted isles grow and are peopled by strength, with no milder fringe biome; the defences and the Castellan's alarm.
+From the castles (2026-12-18): which lord is on which side; the castles' names (the Lockhouse, the Red Table, the Shriving House); 104 blocks out with bridges of 31, the longest the structure's 128-block limit allows; a broken stretch in every bridge that narrows the deck but leaves no gap to jump; the old ranges kept as offices with a steward rather than emptied or repurposed; the lords' chests moved out with them; the alarm heard everywhere until the Castellan dies, rather than only near him; one set of defence caps for the whole complex; no other island within 132 blocks.
