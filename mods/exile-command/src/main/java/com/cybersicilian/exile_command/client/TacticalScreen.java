@@ -116,6 +116,7 @@ public final class TacticalScreen extends Screen {
         TownLayer.end();
         TradePage.end();
         JobsTab.end();
+        WorksTab.end();
         StampTray.end();
         if (!fromServer && Minecraft.getInstance().getConnection() != null) {
             PacketDistributor.sendToServer(CommandNetwork.LeaveView.INSTANCE);

@@ -26,6 +26,21 @@ public final class WayworksTowns {
         default Optional<Site> site(String kind, String variant, long seed, long waitMillis) {
             return Optional.empty();
         }
+
+        /**
+         * One building planned to an outline (the pack's building_worker.py, docs/commissions.md): a Wayworks trade
+         * ({@code smithy}, {@code workshop}, ...) in a tradition, on at most {@code width} by {@code depth} of ground,
+         * dressed in {@code dress} ({@code role=block,...}; "" keeps the tradition's own). Its template once compiled,
+         * waiting at most {@code waitMillis}; empty while it is not, and always on a host without the helper.
+         */
+        default Optional<ResourceLocation> building(String trade, String tradition, int width, int depth, long seed, String dress, long waitMillis) {
+            return Optional.empty();
+        }
+
+        /** Whether this host can plan buildings at all: false sends a commission to the pack's own templates. */
+        default boolean plansBuildings() {
+            return false;
+        }
     }
 
     /** A site's template and how many of its layers lie under the ground it stands on. */
@@ -33,6 +48,14 @@ public final class WayworksTowns {
 
     public static Optional<Site> site(String kind, String variant, long seed, long waitMillis) {
         return source.site(kind, variant, seed, waitMillis);
+    }
+
+    public static Optional<ResourceLocation> building(String trade, String tradition, int width, int depth, long seed, String dress, long waitMillis) {
+        return source.building(trade, tradition, width, depth, seed, dress, waitMillis);
+    }
+
+    public static boolean plansBuildings() {
+        return source.plansBuildings();
     }
 
     private static volatile Source source = (size, tradition, seed, wait) -> Optional.empty();

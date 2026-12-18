@@ -51,6 +51,8 @@ public final class TownGrowth {
         if (!(e.getLevel() instanceof ServerLevel level) || level.getGameTime() % WORK_EVERY != 0) return;
         if (!ModList.get().isLoaded("exile_commons")) return;
         long now = level.getGameTime();
+        // Outlines whose plans came in from Wayworks are stamped, and their keepers told (docs/commissions.md).
+        Commissions.tick(level, com.cybersicilian.exile_command.net.BuildNetwork::tell);
         TownBuilds book = TownBuilds.get(level);
         for (CommonsTowns.View town : CommonsTowns.in(level)) {
             if (!level.isLoaded(town.hall())) {
@@ -72,6 +74,8 @@ public final class TownGrowth {
                 if (scaffold(level, t, ground)) book.setDirty();
             }
             if (now % GROW_EVERY == 0 && grow(level, book, t, town, now)) book.setDirty();
+            // Craftsfolk turn raw stock into what the works lack (docs/commissions.md).
+            if (now % GROW_EVERY == 0) BuildCrafts.round(level, town);
             // A cavern town's cut rooms (#2784): the room being cut goes forward, and while beds are short another is begun.
             if (CavernRooms.work(level, t)) book.setDirty();
             if (now % GROW_EVERY == 0 && CavernRooms.grow(level, t, town)) book.setDirty();

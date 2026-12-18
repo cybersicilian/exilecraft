@@ -129,6 +129,31 @@ public final class LiveTowns implements WayworksTowns.Source {
     }
 
     private static final String TOWNS = "flight.town_worker", SITES = "flight.site_worker";
+    /** The pack's own helper (resources {@code wayworks/building_worker.py}), copied beside the plans and run as a script. */
+    private static final String BUILDINGS = "building_worker.py";
+
+    @Override
+    public boolean plansBuildings() {
+        return ready && root != null;
+    }
+
+    /** One commissioned building (docs/commissions.md): named by all it was asked with, so the same ask is planned once. */
+    @Override
+    public Optional<ResourceLocation> building(String trade, String tradition, int width, int depth, long seed, String dress, long waitMillis) {
+        String request = trade + " " + tradition + " " + width + " " + depth + " " + seed + (dress.isBlank() ? "" : " " + dress);
+        if (!request.matches("[a-z_]+ [a-z_]+ \\d+ \\d+ -?\\d+( [a-z0-9_:/.=,]+)?")) return Optional.empty();
+        String name = "building_" + trade + "_" + tradition + "_" + width + "x" + depth + "_" + Long.toHexString(seed)
+                + "_" + Integer.toHexString(dress.hashCode());
+        // Not through PlanChoices: a town's plan is settled once for the world's sake, a commission may simply be asked again.
+        try {
+            return want(name, request, BUILDINGS).get(Math.max(0, waitMillis), TimeUnit.MILLISECONDS) ? Optional.of(id(name)) : Optional.empty();
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            return Optional.empty();
+        } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException | java.util.concurrent.CancellationException pending) {
+            return Optional.empty();
+        }
+    }
 
     private CompletableFuture<Boolean> want(String size, String tradition, long seed) {
         return want(name(size, tradition, seed), size + " " + tradition + " " + seed, TOWNS);
@@ -206,7 +231,8 @@ public final class LiveTowns implements WayworksTowns.Source {
     }
 
     private Process start(String module) throws IOException {
-        var builder = new ProcessBuilder(python.toString(), "-B", "-m", module)
+        var builder = (module.endsWith(".py") ? new ProcessBuilder(python.toString(), "-B", script(module).toString())
+                : new ProcessBuilder(python.toString(), "-B", "-m", module))
                 .directory(root.toFile()).redirectError(ProcessBuilder.Redirect.appendTo(log.toFile()));
         for (String env : new String[]{"OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"}) {
             builder.environment().put(env, "1");
@@ -218,6 +244,17 @@ public final class LiveTowns implements WayworksTowns.Source {
         }
         builder.environment().put("WAYWORKS_MODS", mods.toString());
         return builder.start();
+    }
+
+    /** A helper the pack ships, copied out of the jar beside the plans each time one starts (so an update replaces it). */
+    private Path script(String name) throws IOException {
+        Path out = generated.resolve(name);
+        try (var in = LiveTowns.class.getResourceAsStream("/wayworks/" + name)) {
+            if (in == null) throw new IOException("no helper " + name + " in the jar");
+            Files.createDirectories(generated);
+            Files.copy(in, out, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        }
+        return out.toAbsolutePath();
     }
 
     /** One helper process and its pipe. */

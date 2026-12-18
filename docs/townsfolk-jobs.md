@@ -1,5 +1,7 @@
 # Townsfolk jobs: job sheets and the town's job book
 
+> **Buildings by outline (2026-12-18):** a trade needs its building; draw an outline from the Command Post and the town commissions one, with a bill of materials and craftsfolk who make its goods. See [commissions.md](commissions.md).
+
 Ian, 2026-12-18: "In addition to the specialists, let's flesh out the NPC jobs, which should also be manageable from
 the town center, but informs what resources they gather, what jobs they do, etc."
 

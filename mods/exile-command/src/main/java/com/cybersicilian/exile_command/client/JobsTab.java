@@ -216,14 +216,17 @@ final class JobsTab {
         return tip;
     }
 
-    /** A lack's words: {@code no_room:<room>} or {@code no_district:<kind>}. */
+    /** A lack's words: {@code no_room:<room>[:<building>]} (the building an outline raises for the trade) or {@code no_district:<kind>}. */
     private static Component lack(String lack) {
-        int colon = lack.indexOf(':');
-        String kind = colon < 0 ? lack : lack.substring(0, colon), what = colon < 0 ? "" : lack.substring(colon + 1);
+        String[] parts = lack.split(":");
+        String kind = parts[0], what = parts.length > 1 ? parts[1] : "";
         if (kind.equals("no_district")) {
             return Component.translatable("jobs.exile_command.no_district", Component.translatable("district.exile_command." + what));
         }
         String room = what.isEmpty() ? "" : what.substring(0, 1).toUpperCase(Locale.ROOT) + what.substring(1).replace('_', ' ');
+        if (parts.length > 2) {
+            return Component.translatable("jobs.exile_command.no_building", room, Component.translatable("commission.exile_command.kind." + parts[2]));
+        }
         return Component.translatable("jobs.exile_command.no_room", room);
     }
 

@@ -41,8 +41,22 @@ public final class TownTemplates extends SavedData {
     /** The most templates one town keeps. */
     public static final int MOST_PER_TOWN = 16;
 
-    /** One kept template: the town it belongs to and its blueprint. */
-    public record Kept(UUID town, Blueprint blueprint) {}
+    /** The folder commissioned blueprints live under (docs/commissions.md); their structures are Wayworks' own files. */
+    public static final String COMMISSIONED = "commissioned/";
+
+    /**
+     * One kept template: the town it belongs to and its blueprint. A commissioned one also keeps what it was planned
+     * as (its kind, the trades it houses, its work spot), so it is the same building after a restart.
+     */
+    public record Kept(UUID town, Blueprint blueprint, String kind) {
+        Kept(UUID town, Blueprint blueprint) {
+            this(town, blueprint, "");
+        }
+
+        boolean commissioned() {
+            return !kind.isEmpty();
+        }
+    }
 
     private final Map<ResourceLocation, Kept> kept = new LinkedHashMap<>();
 
@@ -54,15 +68,45 @@ public final class TownTemplates extends SavedData {
     /** A captured blueprint by id, for {@link Blueprints#get}; empty off the server or for any other id. */
     static Optional<Blueprint> find(ResourceLocation id) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server == null || !id.getNamespace().equals(ExileCommand.MODID) || !id.getPath().startsWith(FOLDER)) return Optional.empty();
+        if (server == null || !id.getNamespace().equals(ExileCommand.MODID)
+                || !(id.getPath().startsWith(FOLDER) || id.getPath().startsWith(COMMISSIONED))) return Optional.empty();
         return Optional.ofNullable(get(server.overworld()).kept.get(id)).map(Kept::blueprint);
     }
 
-    /** The town's kept templates, oldest first. */
+    /** The town's captured templates, oldest first: what its tray offers. A commissioned building is planned for one outline and is not offered again. */
     public List<Blueprint> of(UUID town) {
         List<Blueprint> out = new ArrayList<>();
-        for (Kept k : kept.values()) if (k.town().equals(town)) out.add(k.blueprint());
+        for (Kept k : kept.values()) if (k.town().equals(town) && !k.commissioned()) out.add(k.blueprint());
         return out;
+    }
+
+    /** What a commissioned blueprint was planned as ("smithy"); "" for any other id. */
+    public String kind(ResourceLocation id) {
+        Kept k = kept.get(id);
+        return k == null ? "" : k.kind();
+    }
+
+    /**
+     * Keeps a building Wayworks planned for this town (docs/commissions.md): a one-stage blueprint over the planner's
+     * structure, housing {@code trades}, with a work point at {@code work} (plan coordinates) so the builders fit the
+     * trade's station and crates there ({@link Fittings}).
+     */
+    public Blueprint commission(UUID town, ResourceLocation structure, BlockPos size, int act, String kind, List<String> trades, Optional<BlockPos> work) {
+        ResourceLocation id = ExileCommand.id(COMMISSIONED + town.toString().substring(0, 8) + "_" + kept.size());
+        Blueprint bp = commissioned(id, structure, size, act, trades, work);
+        kept.put(id, new Kept(town, bp, kind));
+        setDirty();
+        return bp;
+    }
+
+    /** A planned building's bottom layer is its floor, which replaces the topsoil, as a capture's does. */
+    static final int GROUND = -1;
+
+    static Blueprint commissioned(ResourceLocation id, ResourceLocation structure, BlockPos size, int act, List<String> trades, Optional<BlockPos> work) {
+        List<Blueprint.Point> points = work.map(w -> List.of(new Blueprint.Point("work", w, ""))).orElse(List.of());
+        Blueprint.Stage stage = new Blueprint.Stage(0, act, structure, size, 0, GROUND, 0, Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), points);
+        Blueprint.Variant v = new Blueprint.Variant("commissioned", 0, Set.of(), List.of(stage));
+        return new Blueprint(id, "commissioned", "workshop", 0, List.copyOf(trades), Set.of("commissioned"), List.of(v), "", "");
     }
 
     /**
@@ -119,6 +163,14 @@ public final class TownTemplates extends SavedData {
             c.putUUID("town", k.town());
             c.put("size", NbtUtils.writeBlockPos(s.size()));
             c.putInt("act", s.act());
+            if (k.commissioned()) {
+                c.putString("kind", k.kind());
+                c.putString("structure", s.structure().toString());
+                ListTag trades = new ListTag();
+                for (String t : k.blueprint().trades()) trades.add(net.minecraft.nbt.StringTag.valueOf(t));
+                c.put("trades", trades);
+                s.points().stream().findFirst().ifPresent(p -> c.put("work", NbtUtils.writeBlockPos(p.pos())));
+            }
             list.add(c);
         }
         tag.put("templates", list);
@@ -132,6 +184,14 @@ public final class TownTemplates extends SavedData {
             ResourceLocation id = ResourceLocation.tryParse(c.getString("id"));
             Optional<BlockPos> size = NbtUtils.readBlockPos(c, "size");
             if (id == null || size.isEmpty()) continue;
+            ResourceLocation structure = ResourceLocation.tryParse(c.getString("structure"));
+            if (c.contains("kind") && structure != null) {
+                List<String> trades = new ArrayList<>();
+                for (Tag tr : c.getList("trades", Tag.TAG_STRING)) trades.add(tr.getAsString());
+                out.kept.put(id, new Kept(c.getUUID("town"),
+                        commissioned(id, structure, size.get(), c.getInt("act"), trades, NbtUtils.readBlockPos(c, "work")), c.getString("kind")));
+                continue;
+            }
             out.kept.put(id, new Kept(c.getUUID("town"), blueprint(id, size.get(), c.getInt("act"))));
         }
         return out;

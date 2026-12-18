@@ -48,6 +48,10 @@ final class ClientBridge {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.JobsTab.received(msg);
     }
 
+    static void works(BuildNetwork.Works msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.WorksTab.received(msg);
+    }
+
     static void stamps(StampNetwork.Book msg) {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.StampTray.received(msg);
     }

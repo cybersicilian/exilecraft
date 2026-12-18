@@ -1,5 +1,7 @@
 # Town growth: away building, scaffolding, stores and notice boards
 
+> **Buildings by outline (2026-12-18):** a trade needs its building; draw an outline from the Command Post and the town commissions one, with a bill of materials and craftsfolk who make its goods. See [commissions.md](commissions.md).
+
 Ian, 2026-12-11: "we need more variety in villager structures, continuing to lean into Millenaire gameplay and
 development of course (structures should develop over time, even if the player isn't around), and continue to add
 variety and mechanisms." Then: "shouldn't settlements have physical stockpiles?" and "we probably will want

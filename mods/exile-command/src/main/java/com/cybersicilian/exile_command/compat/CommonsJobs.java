@@ -52,7 +52,9 @@ public final class CommonsJobs {
                 Profession job = DailyTick.professions.get(trade);
                 boolean duty = Duties.is(trade);
                 List<JobNetwork.Task> tasks = new ArrayList<>();
-                String lack = job != null && s.rooms.getOrDefault(job.workRoom(), 0) <= 0 ? "no_room:" + job.workRoom().id() : "";
+                // No work room for the trade: name the room, and the building an outline would raise for it (docs/commissions.md).
+                String lack = job != null && s.rooms.getOrDefault(job.workRoom(), 0) <= 0 ? "no_room:" + job.workRoom().id()
+                        + com.cybersicilian.exile_command.role.growth.Commissions.kindOf(trade).map(k -> ":" + k.id()).orElse("") : "";
                 for (WorkGoal g : WorkGoals.tasks(trade)) {
                     if (tasks.size() >= JobNetwork.MAX_TASKS) break;
                     List<String> yields = WorkGoals.yields(g);
@@ -72,6 +74,52 @@ public final class CommonsJobs {
             rows.sort(Comparator.comparingInt((JobNetwork.Row r) -> -r.people()).thenComparing(JobNetwork.Row::trade));
             return new JobNetwork.Book(jobless, rows.size() > JobNetwork.MAX_ROWS ? List.copyOf(rows.subList(0, JobNetwork.MAX_ROWS)) : rows);
         });
+    }
+
+    /**
+     * What the town with its hall at {@code hall} is short of, as a commissioned outline weighs it (docs/commissions.md):
+     * per trade, posts nobody fills, people whose trade has no work room at all, and each jobless adult counted toward
+     * the trade they are best at; and the best level anyone has in each trade's skill.
+     */
+    public static com.cybersicilian.exile.rules.growth.Commission.Demand demand(ServerLevel level, BlockPos hall, int bedsShort, boolean storesFull) {
+        Map<String, Integer> wanting = new HashMap<>(), skill = new HashMap<>();
+        SettlementData.get(level.getServer()).townAt(level, hall).ifPresent(t -> {
+            Settlement s = t.settlement;
+            Map<String, Integer> people = new HashMap<>();
+            for (Townsperson p : s.people) {
+                if (p.isSpecialist() || p.isChild(s.day)) continue;
+                String best = null;
+                int bestLevel = 0;
+                for (Map.Entry<String, Profession> e : DailyTick.professions.entrySet()) {
+                    int lv = p.level(e.getValue().skill());
+                    skill.merge(e.getKey(), lv, Math::max);
+                    if (lv > bestLevel && !s.jobs.closed(e.getKey())) {
+                        bestLevel = lv;
+                        best = e.getKey();
+                    }
+                }
+                if (p.profession != null) people.merge(p.profession, 1, Integer::sum);
+                else if (best != null) wanting.merge(best, 1, Integer::sum);
+            }
+            for (Map.Entry<String, Profession> e : DailyTick.professions.entrySet()) {
+                int here = people.getOrDefault(e.getKey(), 0);
+                int unfilled = Math.max(0, s.jobs.posts(e.getKey()) - here);
+                int roomless = s.rooms.getOrDefault(e.getValue().workRoom(), 0) <= 0 ? here : 0;
+                if (unfilled + roomless > 0) wanting.merge(e.getKey(), unfilled + roomless, Integer::sum);
+            }
+        });
+        return new com.cybersicilian.exile.rules.growth.Commission.Demand(wanting, skill, bedsShort, storesFull);
+    }
+
+    /** How many adults of the town with its hall at {@code hall} work one of {@code trades}. */
+    public static int count(ServerLevel level, BlockPos hall, java.util.Set<String> trades) {
+        return SettlementData.get(level.getServer()).townAt(level, hall).map(t -> {
+            int n = 0;
+            for (Townsperson p : t.settlement.people) {
+                if (p.profession != null && trades.contains(p.profession) && !p.isChild(t.settlement.day)) n++;
+            }
+            return n;
+        }).orElse(0);
     }
 
     private static String id(ItemStack stack) {

@@ -53,7 +53,8 @@ final class TownPage {
         GOODS("goods"),
         ROOMS("rooms"),
         STATIONS("stations"),
-        JOBS("jobs");
+        JOBS("jobs"),
+        WORKS("works");
 
         final String id;
 
@@ -65,6 +66,7 @@ final class TownPage {
     private Tab tab = Tab.GOODS;
     private int scroll;
     private final JobsTab jobs;
+    private final WorksTab works = new WorksTab();
 
     TownPage(TacticalScreen screen) {
         this.screen = screen;
@@ -75,6 +77,14 @@ final class TownPage {
         open = !open;
         if (open) scroll = 0;
         if (open && tab == Tab.JOBS) JobsTab.ask();
+        if (open && tab == Tab.WORKS) WorksTab.ask();
+    }
+
+    /** Opens the page on the works and their bills (an outline's building just went on the ground). */
+    void showWorks() {
+        open = true;
+        tab = Tab.WORKS;
+        scroll = 0;
     }
 
     boolean key(int key) {
@@ -104,6 +114,7 @@ final class TownPage {
             case ROOMS -> roomSummary(v.rooms()).size() + storeSummary().size();
             case STATIONS -> v.stations().size();
             case JOBS -> jobs.rows();
+            case WORKS -> works.rows();
         };
     }
 
@@ -133,12 +144,14 @@ final class TownPage {
                 tab = Tab.values()[idx];
                 scroll = 0;
                 if (tab == Tab.JOBS) JobsTab.ask();
+                if (tab == Tab.WORKS) WorksTab.ask();
             }
             return true;
         }
         int rowsTop = tabY + TAB_H + ROW + 2;
         if (y < rowsTop) return true;
         int idx = scroll + (int) ((y - rowsTop) / ROW);
+        if (tab == Tab.WORKS) return true;
         if (tab == Tab.JOBS) {
             jobs.click(idx, (int) (x - (x0 + PAD)), button);
             return true;
@@ -223,6 +236,7 @@ final class TownPage {
             case ROOMS -> renderRoomsAndStores(g, font, v.rooms(), cx, bodyY, mouseX, mouseY);
             case STATIONS -> renderStations(g, font, v.stations(), cx, bodyY, mouseX, mouseY);
             case JOBS -> jobs.render(g, font, cx, bodyY, WIDTH - PAD * 2, ROW, scroll, MAX_ROWS, mouseX, mouseY);
+            case WORKS -> works.render(g, font, cx, bodyY, WIDTH - PAD * 2, ROW, scroll, MAX_ROWS, mouseX, mouseY);
         }
     }
 

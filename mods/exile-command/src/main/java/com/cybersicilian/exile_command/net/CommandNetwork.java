@@ -318,6 +318,7 @@ public final class CommandNetwork {
         TradeNetwork.register(event.registrar("9"));      // trade orders from the post (#1926)
         JobNetwork.register(event.registrar("9"));        // the town page's Jobs tab (docs/townsfolk-jobs.md)
         StampNetwork.register(event.registrar("9"));      // buildings stamped from the post (#1925)
+        BuildNetwork.register(event.registrar("9"));      // buildings by outline, and the Works tab (docs/commissions.md)
         event.registrar("9")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
