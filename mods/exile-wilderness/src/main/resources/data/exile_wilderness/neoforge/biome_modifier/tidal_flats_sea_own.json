@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:tidal_flats",
+  "spawners": [
+    {
+      "type": "exile_wilderness:horseshoe_crab",
+      "weight": 6,
+      "minCount": 2,
+      "maxCount": 4
+    },
+    {
+      "type": "exile_wilderness:hermit_crab",
+      "weight": 8,
+      "minCount": 1,
+      "maxCount": 3
+    }
+  ]
+}

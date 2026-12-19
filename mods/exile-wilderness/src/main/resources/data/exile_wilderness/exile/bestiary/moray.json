@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:moray",
+  "kind": "monster",
+  "act": 1,
+  "level": 30,
+  "habitat": [
+    "exile_wilderness:barrier_reef"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.moray",
+  "behaviour": "exile_core.bestiary.exile_wilderness.moray.behaviour"
+}

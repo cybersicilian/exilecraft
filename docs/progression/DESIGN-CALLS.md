@@ -17788,3 +17788,10 @@ seventeenth, the worn flask, already was (#1176). Each keeps to one verb. Defaul
   over 60 health.
 - **Numbers are first guesses** (#3600), by rule 10.
 
+## Sea creatures of our own (2026-12-18; Ian, of the list of 25 in #3624: "build everything"; the particulars are the agent's defaults, docs/oceans.md "Sea creatures of our own")
+
+- **All twenty-five are in, one job each**, as one entity class with a kind, not twenty-five classes: narwhal (breaks a breathing hole), beluga (sings over built things), walrus (herd guards its beach), leafy sea dragon (passes for kelp), wolf eel (bites at its den), basking shark (fish school behind it), humpback (breaches; by season), krill swarm (whale food, bait), man o' war (stinging threads), sargassum frogfish (ambush), lionfish (venom to the touch), moray (lunges from its hole), cuttlefish (wears the floor's colour), cleaner shrimp (big fish queue and heal), whale shark (carries a swimmer), horseshoe crab (ashore on spring tides), hermit crab (trades for a nautilus shell), yeti crab (marks a live vent), siphonophore (a forty-block lit rope), vampire squid (vanishes in its own light), oarfish (rises before a storm), sea cucumber (herd; clay), pack crab (carries a load, slower when loaded), gulper eel (swallows a lure), snailfish (only at the trench's bottom).
+- **Wolf eel and moray both bite from a den**: kept apart by reach. The wolf eel never leaves the den and bites only what comes to it; the moray lunges five blocks and draws back.
+- **Models are boxes written by a script, skins are colour ramps**: first drafts so the creatures exist and can be judged in play. The remodel pipeline draws over them later.
+- **No new items**: the hermit crab pays in prismarine, amethyst, gold nuggets and lapis; the sea cucumber leaves clay; krill is taken by the critter net. A krill bait file, spawn eggs and own drops wait.
+- **The deep's kinds spawn in the axolotl's pool**, so the surface sea's five-creature cap cannot starve the Fathom.

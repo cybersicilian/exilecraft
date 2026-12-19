@@ -21,6 +21,8 @@ import json
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
 NS = "exile_wilderness"
 DATA = pathlib.Path(__file__).resolve().parents[1] / "src/main/resources/data"
 
@@ -113,6 +115,84 @@ def files() -> dict[pathlib.Path, dict]:
     return out
 
 
+# ---- Creatures of our own (#3624): sea_roster.py --------------------------------------------------------------------
+
+WATERS = {"kelp_forest", "ice_shelf", "shoals", "boundary_sea", "sargasso", "barrier_reef", "trench", "vent_field",
+          "salt_marsh", "tidal_flats", "black_sand_coast", "fathom", "abyssal_plain", "hadal_trench"}
+REPO = DATA.parents[5]
+#: Small enough for a Supplementaries jar on a shelf.
+JAR = {"leafy_sea_dragon", "krill_swarm", "sargassum_frogfish", "cuttlefish", "cleaner_shrimp", "horseshoe_crab",
+       "hermit_crab", "yeti_crab", "vampire_squid", "snailfish"}
+
+
+def own_files() -> dict[pathlib.Path, dict]:
+    from sea_roster import ROSTER
+    out: dict[pathlib.Path, dict] = {}
+    by_biome: dict[str, list[dict]] = {}
+    for cid, _name, _latin, _tax, kind, act, level, spawns, _behaviour, _account in ROSTER:
+        for biome, weight, lo, hi in spawns:
+            assert biome in WATERS, biome
+            by_biome.setdefault(biome, []).append({"type": f"{NS}:{cid}", "weight": weight, "minCount": lo, "maxCount": hi})
+        out[DATA / f"{NS}/exile/bestiary/{cid}.json"] = {
+            "entity": f"{NS}:{cid}", "kind": kind, "act": act, "level": level,
+            "habitat": [f"{NS}:{b}" for b, *_ in spawns],
+            "lore": f"exile_bestiary.account.{NS}.{cid}",
+            "behaviour": f"exile_core.bestiary.{NS}.{cid}.behaviour"}
+    for b, spawners in by_biome.items():
+        out[DATA / f"{NS}/neoforge/biome_modifier/{b}_sea_own.json"] = {
+            "type": "neoforge:add_spawns", "biomes": f"{NS}:{b}", "spawners": spawners}
+    return out
+
+
+def merge_tables(check: bool) -> list[str]:
+    """Lang lines, the jar tag and the bestiary's and ledger's tables: merged in place, other rows untouched."""
+    import csv
+    import io
+    from sea_roster import ROSTER
+    stale: list[str] = []
+
+    def put(path: pathlib.Path, text: str) -> None:
+        if path.read_text() != text:
+            stale.append(str(path))
+            if not check:
+                path.write_text(text)
+
+    lang_path = DATA.parent / f"assets/{NS}/lang/en_us.json"
+    lang = json.loads(lang_path.read_text())
+    for cid, name, *_mid, behaviour, _account in ROSTER:
+        lang[f"entity.{NS}.{cid}"] = name
+        lang[f"exile_core.bestiary.{NS}.{cid}.behaviour"] = behaviour
+    put(lang_path, json.dumps(lang, indent=2, ensure_ascii=False) + "\n")
+
+    jar_path = DATA / "supplementaries/tags/entity_type/jar_catchable.json"
+    jar = json.loads(jar_path.read_text())
+    for cid in sorted(JAR):
+        if f"{NS}:{cid}" not in jar["values"]:
+            jar["values"].append(f"{NS}:{cid}")
+    put(jar_path, json.dumps(jar, indent=2) + "\n")
+
+    def append(path: pathlib.Path, rows: list[list[str]], key: int = 0) -> None:
+        text = path.read_text()
+        have = {r[key] for r in csv.reader(io.StringIO(text)) if r}
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator="\n")
+        for r in rows:
+            if r[key] not in have:
+                have.add(r[key])
+                w.writerow(r)
+        put(path, text + ("" if text.endswith("\n") else "\n") + buf.getvalue() if buf.getvalue() else text)
+
+    best = REPO / "tools/bestiary"
+    append(best / "genera.csv", [[t[0], "Animalia", t[1], t[2], t[3]] for _i, _n, _l, t, *_ in ROSTER])
+    append(best / "species.csv", [[f"{NS}:{cid}", latin, ""] for cid, _n, latin, *_ in ROSTER])
+    append(best / "accounts.csv", [[latin, r[-1]] for r in ROSTER for latin in [r[2]]])
+    append(REPO / "docs/progression/ledger/fauna.csv",
+           [[NS, f"mob:{NS}:{cid}", name, "mob", str(act), "Spawns: " + ", ".join(b for b, *_ in spawns), "", "", "", "keep",
+             "none", "", f"Verb: {behaviour} Scientific name {latin} (#3624)"]
+            for cid, name, latin, _t, _k, act, _lv, spawns, behaviour, _a in ROSTER], key=1)
+    return stale
+
+
 def roster() -> str:
     """The table for docs/oceans.md: each biome and what this script gives it."""
     by: dict[str, list[str]] = {}
@@ -126,7 +206,11 @@ def roster() -> str:
         for entity, *_rest, biomes in rows:
             for b in biomes:
                 by.setdefault(b, []).append(entity.replace("_", " "))
-    lines = ["| Water | Creatures added |", "|---|---|"]
+    from sea_roster import ROSTER
+    for row in ROSTER:
+        for b, *_ in row[7]:
+            by.setdefault(b, []).append(f"**{row[1].lower()}**")
+    lines = ["| Water | Creatures added (ours in bold) |", "|---|---|"]
     for b in COLD + TEMPERATE + WARM + DEEP + COAST + FATHOM:
         lines.append(f"| `{b}` | {', '.join(sorted(set(by.get(b, []))))} |")
     return "\n".join(lines)
@@ -136,9 +220,12 @@ def main() -> int:
     if "--roster" in sys.argv:
         print(roster())
         return 0
-    texts = {p: json.dumps(v, indent=2) + "\n" for p, v in files().items()}
+    check = "--check" in sys.argv
+    texts = {p: json.dumps(v, indent=2) + "\n" for p, v in {**files(), **own_files()}.items()}
+    tables = merge_tables(check)
     if "--check" in sys.argv:
         stale = [p for p, t in sorted(texts.items()) if not p.exists() or p.read_text() != t]
+        stale += tables
         print(f"OUT OF DATE ({len(stale)}): {stale[:5]}" if stale else f"OK: {len(texts)} sea creature files up to date.")
         return 1 if stale else 0
     for p, t in sorted(texts.items()):

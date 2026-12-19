@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:siphonophore",
+  "kind": "creature",
+  "act": 5,
+  "level": 60,
+  "habitat": [
+    "exile_wilderness:fathom"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.siphonophore",
+  "behaviour": "exile_core.bestiary.exile_wilderness.siphonophore.behaviour"
+}

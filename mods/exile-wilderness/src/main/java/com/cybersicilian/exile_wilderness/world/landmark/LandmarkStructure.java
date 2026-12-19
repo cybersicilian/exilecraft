@@ -94,11 +94,28 @@ public final class LandmarkStructure extends Structure {
             LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
             return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
         }
-        // In the Fathom most chunks are rock between basins: turn those down before the survey reads its tall columns.
-        if (gen instanceof com.cybersicilian.exile_wilderness.world.sea.FathomGenerator
-                && com.cybersicilian.exile_wilderness.world.sea.SeaDeeps.share(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ())
-                < com.cybersicilian.exile_wilderness.world.sea.Zones.OPEN) {
-            return Optional.empty();
+        // The Fathom's floor: the survey reads the generator's heights, which are wrong there (below); a boot found the
+        // nearest of each place 5,000 to 19,000 blocks off (#3617). So a place there stands at its chunk's middle, on
+        // the drawn floor, wherever that floor's own zone takes it.
+        if (gen instanceof com.cybersicilian.exile_wilderness.world.sea.FathomGenerator) {
+            int x = chunk.getMiddleBlockX();
+            int z = chunk.getMiddleBlockZ();
+            if (com.cybersicilian.exile_wilderness.world.sea.SeaDeeps.share(x, z)
+                    < com.cybersicilian.exile_wilderness.world.sea.Zones.OPEN) {
+                return Optional.empty(); // rock between basins: no need to read its tall column
+            }
+            // The floor as the abyss was drawn, not as the generator reports it: read one column at a time the
+            // generator answers with the dimension's top over open water (a boot: mean y 11 where the floor was
+            // drawn at -402), so nearly every start was judged in the midnight water and turned down.
+            int floor = (int) Math.floor(com.cybersicilian.exile_wilderness.world.sea.SeaDeeps.fathomFloor(x, z));
+            if (floor <= height.getMinBuildHeight() + 4 || !biomeHolds(ctx, x, floor + 1, z)) {
+                return Optional.empty();
+            }
+            BlockPos origin = new BlockPos(x, floor + 1, z);
+            long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;
+            Geography g = k.announce ? Places.of(gen, noise, height) : null;
+            LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
+            return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
         }
         SiteSearch.Site site = SiteSurveys.landmark(ctx,k.reach,k.wetDepth,k.maxSlope,
                 (x, floor, surface, z) -> biomeHolds(ctx, x, (k.seabed() ? floor : surface) + 1, z));

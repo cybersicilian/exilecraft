@@ -257,6 +257,12 @@
     "Poales",
     "Bromeliaceae"
   ],
+  "Anarrhichthys": [
+    "Animalia",
+    "Actinopterygii",
+    "Perciformes",
+    "Anarhichadidae"
+  ],
   "Anas": [
     "Animalia",
     "Aves",
@@ -1097,6 +1103,12 @@
     "Perissodactyla",
     "Rhinocerotidae"
   ],
+  "Cetorhinus": [
+    "Animalia",
+    "Chondrichthyes",
+    "Lamniformes",
+    "Cetorhinidae"
+  ],
   "Chaenocephalus": [
     "Animalia",
     "Actinopterygii",
@@ -1613,6 +1625,12 @@
     "Apiales",
     "Apiaceae"
   ],
+  "Delphinapterus": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Monodontidae"
+  ],
   "Delphinium": [
     "Plantae",
     "Magnoliopsida",
@@ -1937,6 +1955,12 @@
     "Lepidoptera",
     "Nymphalidae"
   ],
+  "Euphausia": [
+    "Animalia",
+    "Malacostraca",
+    "Euphausiacea",
+    "Euphausiidae"
+  ],
   "Euploea": [
     "Animalia",
     "Insecta",
@@ -1948,6 +1972,12 @@
     "Insecta",
     "Lepidoptera",
     "Pieridae"
+  ],
+  "Eurypharynx": [
+    "Animalia",
+    "Actinopterygii",
+    "Saccopharyngiformes",
+    "Eurypharyngidae"
   ],
   "Euthalia": [
     "Animalia",
@@ -2465,6 +2495,12 @@
     "Gelatiniformes",
     "Gummivermidae"
   ],
+  "Gymnothorax": [
+    "Animalia",
+    "Actinopterygii",
+    "Anguilliformes",
+    "Muraenidae"
+  ],
   "Gyps": [
     "Animalia",
     "Aves",
@@ -2596,6 +2632,12 @@
     "Enderia",
     "Natantes",
     "Hirudovacuidae"
+  ],
+  "Histrio": [
+    "Animalia",
+    "Actinopterygii",
+    "Lophiiformes",
+    "Antennariidae"
   ],
   "Homarus": [
     "Animalia",
@@ -2819,6 +2861,12 @@
     "Ericales",
     "Ericaceae"
   ],
+  "Kiwa": [
+    "Animalia",
+    "Malacostraca",
+    "Decapoda",
+    "Kiwaidae"
+  ],
   "Koboldus": [
     "Fae",
     "Sylvestria",
@@ -2992,6 +3040,12 @@
     "Amphibia",
     "Anura",
     "Limivoracidae"
+  ],
+  "Limulus": [
+    "Animalia",
+    "Merostomata",
+    "Xiphosura",
+    "Limulidae"
   ],
   "Linum": [
     "Plantae",
@@ -3185,6 +3239,12 @@
     "Lepidoptera",
     "Lycaenidae"
   ],
+  "Lysmata": [
+    "Animalia",
+    "Malacostraca",
+    "Decapoda",
+    "Lysmatidae"
+  ],
   "Lythrum": [
     "Plantae",
     "Magnoliopsida",
@@ -3208,6 +3268,12 @@
     "Artificia",
     "Volatiliformes",
     "Machinulidae"
+  ],
+  "Macrocheira": [
+    "Animalia",
+    "Malacostraca",
+    "Decapoda",
+    "Inachidae"
   ],
   "Macrochelys": [
     "Animalia",
@@ -3460,6 +3526,12 @@
     "Mammalia",
     "Primates",
     "Monoculidae"
+  ],
+  "Monodon": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Monodontidae"
   ],
   "Monstera": [
     "Plantae",
@@ -3791,6 +3863,12 @@
     "Oculiformes",
     "Oculopiscidae"
   ],
+  "Odobenus": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Odobenidae"
+  ],
   "Odocoileus": [
     "Animalia",
     "Mammalia",
@@ -3964,6 +4042,12 @@
     "Magnoliopsida",
     "Saxifragales",
     "Paeoniaceae"
+  ],
+  "Pagurus": [
+    "Animalia",
+    "Malacostraca",
+    "Decapoda",
+    "Paguridae"
   ],
   "Palmaria": [
     "Plantae",
@@ -4223,6 +4307,12 @@
     "Poales",
     "Poaceae"
   ],
+  "Phycodurus": [
+    "Animalia",
+    "Actinopterygii",
+    "Syngnathiformes",
+    "Syngnathidae"
+  ],
   "Phyllium": [
     "Animalia",
     "Insecta",
@@ -4234,6 +4324,12 @@
     "Liliopsida",
     "Poales",
     "Poaceae"
+  ],
+  "Physalia": [
+    "Animalia",
+    "Hydrozoa",
+    "Siphonophorae",
+    "Physaliidae"
   ],
   "Physalis": [
     "Plantae",
@@ -4439,6 +4535,12 @@
     "Alismatales",
     "Potamogetonaceae"
   ],
+  "Praya": [
+    "Animalia",
+    "Hydrozoa",
+    "Siphonophorae",
+    "Prayidae"
+  ],
   "Prismoceros": [
     "Sidera",
     "Astrozoa",
@@ -4523,6 +4625,12 @@
     "Pinales",
     "Pinaceae"
   ],
+  "Pseudoliparis": [
+    "Animalia",
+    "Actinopterygii",
+    "Scorpaeniformes",
+    "Liparidae"
+  ],
   "Psidium": [
     "Plantae",
     "Magnoliopsida",
@@ -4552,6 +4660,12 @@
     "Aves",
     "Accipitriformes",
     "Accipitridae"
+  ],
+  "Pterois": [
+    "Animalia",
+    "Actinopterygii",
+    "Scorpaeniformes",
+    "Scorpaenidae"
   ],
   "Pueraria": [
     "Plantae",
@@ -4715,6 +4829,12 @@
     "Rodentia",
     "Muridae"
   ],
+  "Regalecus": [
+    "Animalia",
+    "Actinopterygii",
+    "Lampriformes",
+    "Regalecidae"
+  ],
   "Relicheirus": [
     "Animalia",
     "Reptilia",
@@ -4726,6 +4846,12 @@
     "Magnoliopsida",
     "Caryophyllales",
     "Polygonaceae"
+  ],
+  "Rhincodon": [
+    "Animalia",
+    "Chondrichthyes",
+    "Orectolobiformes",
+    "Rhincodontidae"
   ],
   "Rhizophora": [
     "Plantae",
@@ -5728,6 +5854,12 @@
     "Reptilia",
     "Saurischia",
     "Dromaeosauridae"
+  ],
+  "Vampyroteuthis": [
+    "Animalia",
+    "Cephalopoda",
+    "Vampyromorphida",
+    "Vampyroteuthidae"
   ],
   "Vanda": [
     "Plantae",

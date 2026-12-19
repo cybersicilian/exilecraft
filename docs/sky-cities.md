@@ -110,7 +110,7 @@ Seljuk, Indian, Norman or Mayan. They are the pack's ground styles; a flyers' ow
 
 Both stand between 800 and 5,300 blocks from the Foundry's axis: inside the Hardlands' sky, where the Fortress of
 Solitude stands (6,000 to 7,200) and blights the islands 448 blocks round it. The wild islands and the peaks refuse a
-share of the tries, so expect perhaps 12 to 20 cities and 30 eyries a world. The city grid was 120 chunks until 2026-12-18, when a boot found one city from three spots and Ian said to build the doubling; the 84-chunk grid has not been booted. There are no sky
+share of the tries, so expect perhaps 12 to 20 cities and 30 eyries a world. The city grid was 120 chunks until 2026-12-18, when a boot found one city from three spots and Ian said to build the doubling; the 84-chunk grid was booted the same evening (fresh world, seed 3589): eight different cities answered `/locate` from twelve spots 1,800 and 3,600 blocks out, each in 1 to 20 seconds, against four from the same twelve spots on the old grid. The server stopped clean. There are no sky
 steadings: one homestead on its own island is what a wild island's aerie already is.
 
 ## The winged peoples

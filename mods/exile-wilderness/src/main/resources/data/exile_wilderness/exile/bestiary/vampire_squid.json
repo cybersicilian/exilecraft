@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:vampire_squid",
+  "kind": "critter",
+  "act": 5,
+  "level": 60,
+  "habitat": [
+    "exile_wilderness:fathom"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.vampire_squid",
+  "behaviour": "exile_core.bestiary.exile_wilderness.vampire_squid.behaviour"
+}
