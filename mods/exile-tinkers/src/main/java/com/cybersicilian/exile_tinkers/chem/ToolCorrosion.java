@@ -41,7 +41,8 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * tag and its material), that ingot's makeup ({@link MakeupData}, #974) gives its {@link Corrosion.Kind}, and a tool
  * rusts when more than half of its metal parts do. A rusting tool wears twice as fast while its holder is in water or
  * rain ({@code mixin/ToolRustMixin} on Tinkers' one damage path), unless it was oiled: sneak-use the tool with an oil
- * of {@code #exile_tinkers:tool_oils} (the pack's fat) in the off hand, and the wet stays off it for a day
+ * of {@code #exile_tinkers:tool_oils} (rendered fat or tallow, or pressed seed oil: {@code #c:cooking_oil}, whose
+ * bottle comes back) in the off hand, and the wet stays off it for a day
  * ({@link #OILED_UNTIL} on the stack). Bronze, brass and stainless resist by makeup; copper patinas at no cost. The
  * kind shows on tools and parts ({@code chem/client/CorrosionTooltips}). Items only: blocks rust through Immersive
  * Weathering (#650).
@@ -120,7 +121,11 @@ public final class ToolCorrosion {
         if (!oil.is(OILS) || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) return;
         if (kind(ToolStack.from(stack)) != Corrosion.Kind.RUSTS) return;
         oil(stack, player.level().getGameTime());
-        if (!player.getAbilities().instabuild) oil.shrink(1);
+        if (!player.getAbilities().instabuild) {
+            ItemStack bottle = oil.getCraftingRemainingItem();
+            oil.shrink(1);
+            if (!bottle.isEmpty() && !player.getInventory().add(bottle)) player.drop(bottle, false);
+        }
         player.level().playSound(null, player.blockPosition(), SoundEvents.HONEYCOMB_WAX_ON, SoundSource.PLAYERS, 0.8F, 0.9F);
         player.swing(InteractionHand.OFF_HAND, true);
         event.setCanceled(true);
