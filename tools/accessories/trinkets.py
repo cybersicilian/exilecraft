@@ -101,14 +101,8 @@ LANG_MORE = {
     "block.exile_core.spun_web": "Spun Web",
 }
 
-# Until their sheet is drawn (#3597), each piece shows a vanilla sprite. Drop a row once exile_core:item/<id> exists.
-STANDIN = {
-    "hearth_pebble": "flint", "pitchers_mitt": "leather", "hobnail_stompers": "leather_boots", "dancers_charm": "feather",
-    "trackers_nosegay": "poppy", "fallclimbers_fins": "dried_kelp", "flank_bracer": "copper_ingot",
-    "menders_cap": "red_mushroom", "listeners_earring": "amethyst_shard", "coil_spring_greaves": "chainmail_leggings",
-    "spinneret_belt": "spider_eye", "blast_boots": "iron_boots", "aegis_phylactery": "lapis_lazuli",
-    "bloodletters_cuff": "fermented_spider_eye", "stride_air_soles": "phantom_membrane", "mourners_mask": "bone",
-}
+# A piece with no texture of its own yet shows this vanilla sprite; none does since the trinkets_01 sheet was fitted.
+STANDIN: dict[str, str] = {}
 BLOCK_TEXTURE = {"poppy": "minecraft:block/poppy", "red_mushroom": "minecraft:block/red_mushroom"}
 NEVER_RISES = ["minecraft:creeper", "minecraft:wither", "minecraft:ender_dragon", "minecraft:warden", "minecraft:elder_guardian"]
 

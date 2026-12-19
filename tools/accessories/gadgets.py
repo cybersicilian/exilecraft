@@ -106,16 +106,9 @@ HOOKS: dict[str, Piece] = {
                     "Ender pearls on a platinum anchor, on string"),
 }
 
-# Until the sheet is drawn (tools/textures/item_drafts/gadgets_01_prompt.txt; ChatGPT's quota was spent on
-# 2026-12-18), each piece shows a vanilla sprite. Drop a row here once exile_core:item/<id> has its own texture.
-STANDIN = {
-    "waxwing_pinions": "feather", "duskmoth_wings": "phantom_membrane", "samara_wings": "elytra",
-    "cavebat_wings": "leather", "cinder_wings": "blaze_powder", "petrel_wings": "prismarine_shard",
-    "dragonfly_wings": "amethyst_shard", "aurora_wings": "echo_shard",
-    "kettle_pack": "cauldron", "powder_harness": "firework_rocket", "arc_pack": "redstone",
-    "hemp_grapnel": "lead", "silk_line": "string", "barbed_grapnel": "tripwire_hook", "sinew_sling": "slime_ball",
-    "reel_winch": "chain", "void_anchor": "ender_eye",
-}
+# A piece with no texture of its own yet shows this vanilla sprite; none does since the gadgets_01 sheet was fitted
+# (tools/textures/item_drafts.py). The wings' worn skins are tools/accessories/wing_skins.py.
+STANDIN: dict[str, str] = {}
 
 FAMILIES = (("wings", "Wings.java", "Wing", WINGS, "tailoring"), ("packs", "Jetpacks.java", "Pack", PACKS, "engineering"),
             ("hooks", "Hooks.java", "Hook", HOOKS, "smithing"))

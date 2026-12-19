@@ -2155,5 +2155,42 @@
     {"exile_core:item/cloud_fly": ["tint_pearl", "gold"]},
     {"exile_core:item/prize_bait": ["gold", "blood"]},
     {}
+  ]},
+  "gadgets_01": {"grid": [6, 3], "cells": [
+    {"exile_core:item/waxwing_pinions": ["ash", "wood", "beeswax"]},
+    {"exile_core:item/duskmoth_wings": ["ash", "parchment", "soot_rag"]},
+    {"exile_core:item/samara_wings": ["parchment", "foliage", "wood"]},
+    {"exile_core:item/cavebat_wings": ["collier_leather", "bone", "soot_rag"]},
+    {"exile_core:item/cinder_wings": ["soot_rag", "ember", "safety_orange"]},
+    {"exile_core:item/petrel_wings": ["steel", "bone_white", "brass"]},
+    {"exile_core:item/dragonfly_wings": ["glass", "nickel", "soot_rag"]},
+    {"exile_core:item/aurora_wings": ["chord_teal", "foliage", "beaten_gold"]},
+    {"exile_core:item/kettle_pack": ["copper", "leather", "steam"]},
+    {"exile_core:item/powder_harness": ["leather", "iron", "copper"]},
+    {"exile_core:item/arc_pack": ["iron", "amber_lamp"]},
+    {"exile_core:item/hemp_grapnel": ["iron", "linen"]},
+    {"exile_core:item/silk_line": ["silver", "bone_white"]},
+    {"exile_core:item/barbed_grapnel": ["steel", "soot_rag"]},
+    {"exile_core:item/sinew_sling": ["steel", "leather", "earth_slime"]},
+    {"exile_core:item/reel_winch": ["brass", "steel", "wood"]},
+    {"exile_core:item/void_anchor": ["gunmetal", "void_violet", "linen"]}
+  ]},
+  "trinkets_01": {"grid": [4, 4], "cells": [
+    {"exile_core:item/hearth_pebble": ["stone", "ember"]},
+    {"exile_core:item/pitchers_mitt": ["leather", "collier_leather"]},
+    {"exile_core:item/hobnail_stompers": ["leather", "collier_leather"]},
+    {"exile_core:item/dancers_charm": ["bone_white", "fired_clay", "rope"]},
+    {"exile_core:item/trackers_nosegay": ["foliage", "court_crimson", "gold", "linen"]},
+    {"exile_core:item/fallclimbers_fins": ["foliage", "leather"]},
+    {"exile_core:item/flank_bracer": ["copper", "leather"]},
+    {"exile_core:item/menders_cap": ["ash", "court_crimson", "bone_white"]},
+    {"exile_core:item/listeners_earring": ["gold", "amethyst"]},
+    {"exile_core:item/coil_spring_greaves": ["steel", "leather"]},
+    {"exile_core:item/spinneret_belt": ["leather", "ruby_lens"]},
+    {"exile_core:item/blast_boots": ["leather", "steel"]},
+    {"exile_core:item/aegis_phylactery": ["cobalt", "amethyst"]},
+    {"exile_core:item/bloodletters_cuff": ["steel", "ruby_lens"]},
+    {"exile_core:item/stride_air_soles": ["wraith_white", "leather"]},
+    {"exile_core:item/mourners_mask": ["bone", "peat", "rope"]}
   ]}
 }

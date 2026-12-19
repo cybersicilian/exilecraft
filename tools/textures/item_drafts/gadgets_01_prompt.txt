@@ -20,3 +20,9 @@ Icons, left to right, top to bottom, exactly one per cell:
 16 Reel Winch: a brass hand winch drum with a crank handle, wound with steel cable ending in a hook.
 17 Void Anchor: a small ship's anchor of dark metal with a glowing violet eye in its crown, on a pale cord.
 18 Rope Coil: a plain coil of tan rope tied with a cord.
+
+SOURCE NOTE (2026-12-19): ChatGPT's image quota was spent until 2026-12-21, so the raw sheet was not drawn from the
+prompt above in one go. Each cell is a PixelLab candidate (create_image_pro, 32x32, 64 candidates a piece, styled on
+the clothes sheet's look), one picked per piece, enlarged with hard pixels and laid out on magenta in this order.
+Dark drafts had their lit pixels lifted (gamma 0.55 to 0.82) so the fit would not read them as all outline.
+item_drafts.py fits the sheet to 16 px by the usual rule.

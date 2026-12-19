@@ -79,7 +79,7 @@ Names follow #2181: verbs and shapes from other games, never their names.
 | The items | `mods/exile-core/.../gadget/` | `Gadgets` registers one item a row of the rules; `Aloft` is the server's side of wings and packs (stamina, fuel, falls, sparks), `Lines` of hooks (where a throw holds, when it breaks) |
 | The wearer's client | `gadget/client/AloftClient`, `LineClient` | moves the local player by the rules and tells the server what it does; draws every line in sight |
 | Words and recipes | `tools/accessories/gadgets.py` | names, tooltip lines, recipes, tags, ledger rows and the tables above (`--check` in CI) |
-| Sprites | `tools/textures/item_drafts/gadgets_01_*` | the sheet's prompt and ramps; not drawn yet (ChatGPT's quota was spent on 2026-12-18), so each piece shows a vanilla stand-in (`STANDIN` in `gadgets.py`, #3597) |
+| Sprites | `tools/textures/item_drafts/gadgets_01_*` | the sheet's prompt, draft and ramps (`sheets.json`); fitted by `item_drafts.py` on 2026-12-19 from PixelLab candidates, since ChatGPT's quota was spent. The wings' worn skins are `tools/accessories/wing_skins.py`, drawn on the wearer by `gadget/client/WornGadgets` (#3597) |
 
 A new piece is a row in its rules file with a new `Verb`, the verb's case in `step` or in `Aloft`/`Lines`, a row in
 `gadgets.py` and a cell on a sprite sheet.

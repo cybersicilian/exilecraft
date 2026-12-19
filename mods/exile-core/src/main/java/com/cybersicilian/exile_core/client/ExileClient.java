@@ -92,6 +92,8 @@ public final class ExileClient {
             com.cybersicilian.exile_core.compat.client.CuriosCompat.init();
             modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(
                     com.cybersicilian.exile_core.elytra.client.ElytraBackRenderer::register));
+            modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(
+                    com.cybersicilian.exile_core.gadget.client.WornGadgets::register));   // wings and packs on the wearer
         }
         if (net.neoforged.fml.ModList.get().isLoaded("firstaid")) {
             com.cybersicilian.exile_core.body.compat.client.FirstAidStatus.init();

@@ -1,0 +1,24 @@
+Sixteen worn accessories as Minecraft-style pixel-art item icons, one object a cell, 4 columns by 4 rows on flat magenta #FF00FF, each drawn big, a dark outline, light from the top left, few large details.
+Icons, left to right, top to bottom:
+1 Hearth Pebble: Cobblestone packed round a flint.
+2 Pitcher's Mitt: Four leathers laced with string.
+3 Hobnail Stompers: Leather soles shod with iron nuggets.
+4 Dancer's Charm: A feather and a copper weight on a string.
+5 Tracker's Nosegay: Flowers tied to a bone.
+6 Fallclimber's Fins: Dried kelp fins on leather, sealed with slime.
+7 Flank Bracer: Two bronze plates on a leather strap.
+8 Mender's Cap: A wool cap grown over with mushrooms.
+9 Listener's Earring: An amethyst drop on a gold ring.
+10 Coil-Spring Greaves: Steel shins on chain springs, strapped with leather.
+11 Spinneret Belt: A leather belt with a spider's eye and string.
+12 Blast Boots: Leather boots plated in steel, proofed with gunpowder.
+13 Aegis Phylactery: Amethyst in a cobalt case, over lapis.
+14 Bloodletter's Cuff: A steel cuff set with a fermented spider eye.
+15 Stride-Air Soles: Phantom membrane and feathers on leather soles.
+16 Mourner's Mask: A bone mask packed with soul sand, on string.
+
+SOURCE NOTE (2026-12-19): ChatGPT's image quota was spent until 2026-12-21, so the raw sheet was not drawn from the
+prompt above in one go. Each cell is a PixelLab candidate (create_image_pro, 32x32, 64 candidates a piece, styled on
+the clothes sheet's look), one picked per piece, enlarged with hard pixels and laid out on magenta in this order.
+Dark drafts had their lit pixels lifted (gamma 0.55 to 0.82) so the fit would not read them as all outline.
+item_drafts.py fits the sheet to 16 px by the usual rule.
