@@ -91,7 +91,7 @@ public final class BoxTrapBlock extends BaseEntityBlock {
             InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BoxTrapBlockEntity trap)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         boolean net = held.is(CritterNet.NETS) && trap.holds();
-        if (!net && !held.is(Traps.BOX_BAIT)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!net && !Traps.isBoxBait(held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer sp)) return ItemInteractionResult.FAIL;
         if (net) {

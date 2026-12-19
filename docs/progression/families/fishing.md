@@ -180,8 +180,23 @@ is a collision (the Angler Earring was cut for it).
 | Casting Glove | 2 leather, string, copper ingot | The cast goes 1.6 times as far |
 | Tandem Rig | 2 string, 2 iron nuggets, gold nugget | A fish brings a second roll of the same water; it uses bait again and wears the rod once more. No bait left, no second fish; crates bring none |
 
+**Angler's Kit** (combination, `datapacks/exile-progression/.../recipe/combo/anglers_kit.json`): the three pieces, a
+topaz bead and a bronze ingot at the crafting stump become one accessory in one slot that does all three.
+
 Already in the pack and worn the same way: the Angler's Hat (Artifacts), Tide's climate gauge and depth meter, and the
 Angler's Almanac combination (fish finder, weather radio and lunar calendar in one slot).
+
+## Errands
+
+Ian, 2026-12-18: fishing quests that pay in tackle. They are townsfolk errands (`exile/errands`, Exile Commons), not a
+second quest system. A fishing errand pays less coin than a plain delivery (0.8 of the fish's worth, not 1.2) and a
+prize of tackle on top (`ask/ErrandPrizes`: a done-tag on the errand names a gift loot table in
+`data/exile_core/exile/errand_prizes/`).
+
+| Errand | Asked when | Wants | Pays |
+|---|---|---|---|
+| Fish for the table | Any town that eats fish | Two days of the town's fish, in 3 days | Coin, regard 3, and tackle: dough balls, cut bait, glow bait or a lure |
+| The angler's due | You have fished for a town before and the giver's regard is 15+ | Five days of fish, in 5 days | Coin, regard 6, and fine tackle: prize bait, a cloud fly or a lure, with a chance of a worn piece, plus more bait |
 
 ## Traps
 
@@ -210,7 +225,11 @@ to walk in. Ground critters are bestiary critters that walk, no wider than a blo
 pet. The critter is held alive: an empty net takes it as a netted critter (so a trapped beetle is bait, and a trapped
 rabbit goes to a cage or terrarium), an empty hand or breaking the trap lets it go. Fliers stay the net's catch.
 
-Not built: per-bait draws for the box trap (which critter a bait calls). Today any bait calls any ground critter.
+**Which bait calls which critter.** Bait is anything in `#exile_core:trap_bait` or anything edible. Any bait calls a
+ground critter from 6 blocks. A bait the critter likes calls it from 12, and a trap takes a critter that likes its bait
+before one that doesn't. What a critter likes is not a table of ours: it is the foods on its bestiary page
+(`BestiaryNature.foods`, read from the creature's own breeding and following habits), so a carrot calls rabbits, and
+learning a creature's foods in the bestiary tells the trapper what to set.
 
 ## Open
 

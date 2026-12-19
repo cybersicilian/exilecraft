@@ -1,0 +1,5 @@
+{
+  "_comment": "The larger fishing errand pays in fine tackle, with a chance of a worn piece.",
+  "tag": "errands:anglers_due",
+  "loot": "exile_core:errand_prizes/fine_tackle"
+}

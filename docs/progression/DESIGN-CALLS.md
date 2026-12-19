@@ -17759,3 +17759,11 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **Loot is material by where it lies, no vanilla gear**: the plain's goods in the Holds' places, surface metal in the warren and the barge. Signature finds wait for the deep's boss and the living Holds.
 - **The Holds write in Deepsong and never name the surface** ("the roof of the sea"); only the fallen barge's ledger is in the common tongue. Their places are named in a `holdfolk` voice, their people in a `holdfolk` culture.
 - **Sea creatures come from the pack first** (Ian, 2026-12-18: "I want lots of seas creatures to be adedd plz"): about forty kinds its mods already carried are spread through our seas, coasts and the Fathom by kind of water (`gen_sea_creatures.py`, docs/oceans.md "Sea creatures"). Creatures of our own are a list for Ian to cut (#3624). The water creature caps are left as they are.
+
+## Errand prizes in kind (2026-12-18)
+
+Ian asked for fishing quests that pay in tackle. Errand rewards were coin from the giver's purse and gifts from the
+town's stock, never made from nothing. A prize in kind (`ask/ErrandPrizes`) is the one exception: a loot roll made on
+hand-in. To keep it honest the errand pays less coin (0.8 of worth against 1.2), and a prize should be something made
+from the errand's own goods, as bait and flies are from fish. Default taken, not asked: say if prizes should come out
+of town stock instead.

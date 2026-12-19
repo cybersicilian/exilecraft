@@ -64,6 +64,7 @@ final class ErrandRewards {
                 other.relationships.put(who, Regard.move(other.relationship(who), e.townRegard(), 0, 0));
             }
         }
+        com.cybersicilian.exile_core.ask.ErrandPrizes.give(player, e.onDone());   // a prize in kind: a fishing errand pays in tackle
         Errands.get(player.server).done(who, e);
         SettlementData.get(player.server).setDirty();
         return Optional.of(new Paid(pay, gift));

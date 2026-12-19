@@ -82,6 +82,16 @@ public final class TrapsGameTest {
         h.assertTrue(carrots.is(Traps.BOX_BAIT) && trap.bait(carrots) && carrots.getCount() == 3, "one piece of bait sets the trap");
         h.assertTrue(level.getBlockState(h.absolutePos(at)).getValue(BoxTrapBlock.BAITED), "a baited trap shows its bait");
         h.assertTrue(!trap.bait(carrots), "a set trap takes no second bait");
+        var foodsWas = BoxTrapBlockEntity.foods;
+        try {
+            BoxTrapBlockEntity.foods = id -> id.equals("minecraft:rabbit") ? List.of("minecraft:carrot") : List.of();
+            h.assertTrue(trap.likes(rabbit) && trap.calls(rabbit) == BoxTrapBlockEntity.DRAW_LIKED, "bait a critter likes calls it from farther");
+            BoxTrapBlockEntity.foods = id -> List.of("minecraft:wheat");
+            h.assertTrue(!trap.likes(rabbit) && trap.calls(rabbit) == BoxTrapBlockEntity.DRAW, "other bait calls it from near");
+        } finally {
+            BoxTrapBlockEntity.foods = foodsWas;
+        }
+        h.assertTrue(Traps.isBoxBait(new ItemStack(Items.COOKED_BEEF)) && !Traps.isBoxBait(new ItemStack(Items.STICK)), "anything edible baits a trap");
         h.assertTrue(trap.spring(level, rabbit) && trap.holds() && !rabbit.isAlive(), "the box drops and holds the rabbit");
         h.assertTrue(trap.bait().isEmpty() && level.getBlockState(h.absolutePos(at)).getValue(BoxTrapBlock.SPRUNG), "the bait is eaten and the box is down");
         h.assertTrue(!trap.check(level), "a sprung trap takes nothing more");
@@ -100,6 +110,23 @@ public final class TrapsGameTest {
         h.assertTrue(trap.release(level) && !trap.holds(), "an empty hand lets the critter go");
         h.assertTrue(level.getEntitiesOfClass(Rabbit.class, box).size() == before + 1, "the rabbit is back in the world");
         h.assertTrue(!trap.release(level), "an empty trap has nothing to let go");
+        h.succeed();
+    }
+
+    /** A fishing errand's done-tag has a prize table, and its roll is tackle. */
+    @GameTest(template = "empty", batch = "traps")
+    public static void aFishingErrandPaysInTackle(GameTestHelper h) {
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
+        for (String tag : List.of("errands:fished_for_town", "errands:anglers_due")) {
+            h.assertTrue(com.cybersicilian.exile_core.ask.ErrandPrizes.prizes(h.getLevel().getServer()).containsKey(tag), tag + " has a prize");
+            List<ItemStack> won = com.cybersicilian.exile_core.ask.ErrandPrizes.roll(player, List.of(tag));
+            h.assertTrue(!won.isEmpty(), tag + " pays something");
+            for (ItemStack s : won) {
+                h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals(ExileCore.MODID),
+                        "the prize is our tackle: " + s);
+            }
+        }
+        h.assertTrue(com.cybersicilian.exile_core.ask.ErrandPrizes.roll(player, List.of("errands:carried_for_town")).isEmpty(), "other errands pay no prize");
         h.succeed();
     }
 }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing.trap;
 
+import com.cybersicilian.exile_core.bestiary.BestiaryNature;
 import com.cybersicilian.exile_core.critters.CritterNet;
 import com.cybersicilian.exile_core.critters.NettedCritterItem;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -7,8 +8,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -31,7 +34,9 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A box trap's bait and critter ({@link BoxTrapBlock}). While baited and empty it calls the ground critters within
- * {@link #DRAW} blocks to the bait every {@link #CHECK_TICKS}, and drops on the first within {@link #REACH}: the
+ * {@link #DRAW} blocks to the bait every {@link #CHECK_TICKS}, those that like the bait from twice as far and first
+ * (what a creature likes is its own page's foods, {@code BestiaryNature.foods}: no second table), and drops on the
+ * first within {@link #REACH}: the
  * critter is saved whole, as a net saves it, and the bait is eaten. Ground critters are the bestiary's critters
  * ({@link CritterNet#isCritter}) that walk: no fliers, none in water, none that burn, nobody's pet, none wider than
  * the box.
@@ -39,7 +44,10 @@ import net.minecraft.world.phys.Vec3;
 @KeepsState.Exempt("A worksite: the bait spills and the critter walks free when it is broken.")
 public final class BoxTrapBlockEntity extends BlockEntity {
     static final int CHECK_TICKS = 40;
-    static final double DRAW = 8, REACH = 1.6, WIDEST = 1.0;
+    /** How far bait calls: any critter from {@link #DRAW}, one that likes this bait from {@link #DRAW_LIKED}. */
+    static final double DRAW = 6, DRAW_LIKED = 12, REACH = 1.6, WIDEST = 1.0;
+    /** What a creature likes to eat, by entity id: the bestiary's reading of its own habits; a test passes its own. */
+    static Function<String, List<String>> foods = BestiaryNature::foods;
     private ItemStack bait = ItemStack.EMPTY;
     private Optional<CompoundTag> critter = Optional.empty();
     private Component name = Component.empty();
@@ -80,12 +88,26 @@ public final class BoxTrapBlockEntity extends BlockEntity {
         trap.check(sl);
     }
 
-    /** One look round: calls the critters near to the bait and drops on the nearest in reach. True when it sprang. */
+    /** Whether {@code mob} likes this trap's bait: it is one of the foods its bestiary page lists. */
+    boolean likes(Mob mob) {
+        if (bait.isEmpty()) return false;
+        String item = BuiltInRegistries.ITEM.getKey(bait.getItem()).toString();
+        return foods.apply(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString()).contains(item);
+    }
+
+    /** How far this trap's bait calls {@code mob}: twice as far for a critter that likes it. */
+    double calls(Mob mob) { return likes(mob) ? DRAW_LIKED : DRAW; }
+
+    /**
+     * One look round: calls the critters in hearing to the bait and drops on one in reach, a critter that likes the
+     * bait before one that doesn't, then the nearest. True when it sprang.
+     */
     boolean check(ServerLevel level) {
         if (bait.isEmpty() || holds()) return false;
         Vec3 at = Vec3.atBottomCenterOf(worldPosition);
-        List<Mob> near = level.getEntitiesOfClass(Mob.class, new AABB(worldPosition).inflate(DRAW, 2, DRAW), BoxTrapBlockEntity::takes);
-        near.sort(Comparator.comparingDouble(m -> m.distanceToSqr(at)));
+        List<Mob> near = level.getEntitiesOfClass(Mob.class, new AABB(worldPosition).inflate(DRAW_LIKED, 2, DRAW_LIKED),
+                m -> takes(m) && m.distanceToSqr(at) <= calls(m) * calls(m));
+        near.sort(Comparator.comparing((Mob m) -> !likes(m)).thenComparingDouble(m -> m.distanceToSqr(at)));
         for (Mob m : near) {
             if (m.distanceToSqr(at) <= REACH * REACH && m.onGround()) return spring(level, m);
             m.getNavigation().moveTo(at.x, at.y, at.z, 1.0);

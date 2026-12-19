@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/anglers_kit",
+  "parts": [
+    "exile_core:tackle_belt",
+    "exile_core:casting_glove",
+    "exile_core:tandem_rig"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:topaz_bead"
+    },
+    {
+      "tag": "c:ingots/bronze"
+    }
+  ]
+}

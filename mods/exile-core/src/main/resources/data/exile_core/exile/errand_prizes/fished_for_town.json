@@ -1,0 +1,5 @@
+{
+  "_comment": "A fishing errand pays in tackle (ask/ErrandPrizes; families/fishing.md \u00a7 Errands).",
+  "tag": "errands:fished_for_town",
+  "loot": "exile_core:errand_prizes/tackle"
+}

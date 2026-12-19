@@ -27,7 +27,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   <li>Fish pot ({@link FishPotBlock}): a wicker pot sunk in still water. It takes bait and lifts a fish for each
  *       piece it uses, from the chunk's trap stock.</li>
  *   <li>Box trap ({@link BoxTrapBlock}): a propped box on the ground. Baited, it draws the small ground critters near
- *       it and drops on the first to walk in, which it holds alive for a net or an empty hand.</li>
+ *       it, those that like the bait from farther, and drops on the first to walk in, which it holds alive for a net or an empty hand.</li>
  * </ul>
  */
 public final class Traps {
@@ -52,6 +52,11 @@ public final class Traps {
             () -> BlockEntityType.Builder.of(BoxTrapBlockEntity::new, BOX_TRAP.get()).build(null));
 
     private Traps() {}
+
+    /** Whether a box trap takes {@code stack} as bait: the bait tag, or anything edible (a critter may like it). */
+    public static boolean isBoxBait(net.minecraft.world.item.ItemStack stack) {
+        return stack.is(BOX_BAIT) || stack.has(net.minecraft.core.component.DataComponents.FOOD);
+    }
 
     /** Called once from {@code Tackle.init}. */
     public static void init(IEventBus modBus) {

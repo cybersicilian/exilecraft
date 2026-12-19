@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:prize_bait",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:cloud_fly",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:lure",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:tackle_belt",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:casting_glove",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:tandem_rig",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:cut_bait",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:glow_bait",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

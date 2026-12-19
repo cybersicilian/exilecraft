@@ -40,7 +40,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -182,10 +181,10 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
     static LootParams params(ServerLevel level, BlockPos water) {
         ServerPlayer angler = FakePlayerFactory.getMinecraft(level);
         angler.setPos(Vec3.atCenterOf(water.above()));
-        return new LootParams.Builder(level)
-                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(water))
-                .withParameter(LootContextParams.THIS_ENTITY, angler)
-                .create(LootContextParamSets.FISHING);
+        // built by hand: the fishing set requires a tool, so the builder's create() refuses a roll with no rod and the
+        // weir caught nothing in play (#3625)
+        return new LootParams(level, java.util.Map.of(LootContextParams.ORIGIN, Vec3.atCenterOf(water),
+                LootContextParams.THIS_ENTITY, angler), java.util.Map.of(), 0f);
     }
 
     /** Only fish of the river: no crates, junk or fish of harder waters, whatever the roll gave. */

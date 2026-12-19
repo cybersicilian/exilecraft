@@ -1,0 +1,25 @@
+{
+  "_comment": "The larger fishing errand, for someone who has fished for a town before and is liked: five days of the town's fish, paid with fine tackle on top (errand_prizes/anglers_due).",
+  "kind": "delivery",
+  "with": "giver",
+  "goods": [
+    "fish"
+  ],
+  "days": 5,
+  "days_of_use": 5,
+  "below": 1.01,
+  "min_regard": 15,
+  "requires": [
+    "errands:fished_for_town"
+  ],
+  "reward": {
+    "pay": 0.8,
+    "regard": 6
+  },
+  "penalty": 3,
+  "tags": {
+    "done": [
+      "errands:anglers_due"
+    ]
+  }
+}
