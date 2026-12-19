@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.foundry_keeper"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.foundry_keeper"
+  },
+  "length_in_seconds": 51.0,
+  "comparator_output": 4
+}

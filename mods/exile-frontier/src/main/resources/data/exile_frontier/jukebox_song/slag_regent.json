@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.slag_regent"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.slag_regent"
+  },
+  "length_in_seconds": 53.0,
+  "comparator_output": 5
+}

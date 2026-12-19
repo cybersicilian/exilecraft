@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.escapement"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.escapement"
+  },
+  "length_in_seconds": 51.0,
+  "comparator_output": 11
+}

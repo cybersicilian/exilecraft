@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.splinter_matriarch"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.splinter_matriarch"
+  },
+  "length_in_seconds": 39.0,
+  "comparator_output": 2
+}

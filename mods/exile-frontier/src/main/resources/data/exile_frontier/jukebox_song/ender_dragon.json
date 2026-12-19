@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.ender_dragon"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.ender_dragon"
+  },
+  "length_in_seconds": 45.0,
+  "comparator_output": 8
+}

@@ -245,6 +245,56 @@
           ]
         }
       ]
+    },
+    {
+      "name": "trophy_painting_and_disc",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/sapper_leviathan"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:painting",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:entity_data": {
+                  "id": "minecraft:painting",
+                  "variant": "exile_frontier:sapper_leviathan"
+                },
+                "minecraft:item_name": {
+                  "translate": "item.exile_frontier.trophy_painting.sapper_leviathan"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_13",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:jukebox_playable": {
+                  "song": "exile_frontier:sapper_leviathan",
+                  "show_in_tooltip": true
+                },
+                "minecraft:item_name": {
+                  "translate": "item.exile_frontier.boss_disc.sapper_leviathan"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

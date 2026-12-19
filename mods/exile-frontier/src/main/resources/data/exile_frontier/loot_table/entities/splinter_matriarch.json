@@ -195,6 +195,56 @@
           ]
         }
       ]
+    },
+    {
+      "name": "trophy_painting_and_disc",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/splinter_matriarch"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:painting",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:entity_data": {
+                  "id": "minecraft:painting",
+                  "variant": "exile_frontier:splinter_matriarch"
+                },
+                "minecraft:item_name": {
+                  "translate": "item.exile_frontier.trophy_painting.splinter_matriarch"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_13",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:jukebox_playable": {
+                  "song": "exile_frontier:splinter_matriarch",
+                  "show_in_tooltip": true
+                },
+                "minecraft:item_name": {
+                  "translate": "item.exile_frontier.boss_disc.splinter_matriarch"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.mossback_engine"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.mossback_engine"
+  },
+  "length_in_seconds": 41.0,
+  "comparator_output": 3
+}

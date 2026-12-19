@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.iron_harrier"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.iron_harrier"
+  },
+  "length_in_seconds": 32.0,
+  "comparator_output": 10
+}

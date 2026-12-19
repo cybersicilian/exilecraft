@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.sapper_leviathan"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.sapper_leviathan"
+  },
+  "length_in_seconds": 55.0,
+  "comparator_output": 8
+}

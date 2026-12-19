@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.crane_foreman"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.crane_foreman"
+  },
+  "length_in_seconds": 36.0,
+  "comparator_output": 9
+}

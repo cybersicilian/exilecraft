@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "exile_frontier:disc.hollow_star"
+  },
+  "description": {
+    "translate": "jukebox_song.exile_frontier.hollow_star"
+  },
+  "length_in_seconds": 63.0,
+  "comparator_output": 15
+}
