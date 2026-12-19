@@ -60,6 +60,22 @@
       {
         "kind": "aether_gate",
         "weight": 2
+      },
+      {
+        "kind": "aviari_loft",
+        "weight": 2
+      },
+      {
+        "kind": "wind_shrine",
+        "weight": 2
+      },
+      {
+        "kind": "fledging_ledge",
+        "weight": 2
+      },
+      {
+        "kind": "sky_bier",
+        "weight": 1
       }
     ]
   },

@@ -48,6 +48,14 @@
       {
         "kind": "lookout_aerie",
         "weight": 1
+      },
+      {
+        "kind": "fledging_ledge",
+        "weight": 2
+      },
+      {
+        "kind": "sky_bier",
+        "weight": 2
       }
     ]
   },

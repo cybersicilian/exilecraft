@@ -36,6 +36,14 @@ public enum IslandBuilding implements StringRepresentable {
     DROWNED_DOME("drowned_dome", Siting.LAKE_BED, 3, 1, LakeBuildings::dome),
     /** A skrythe's nest of torn-up logs with the wyvern at home and its hoard under the lining. Verb: raid. */
     WYVERN_ROOST("wyvern_roost", Siting.PAD, 7, 4, WyvernRoost::build),
+    /** An Aviari loft: a round windspar tower entered only by flight-holes high up, nests and the chest inside. Verb: reach. */
+    AVIARI_LOFT("aviari_loft", Siting.PAD, 5, 17, AviariBuildings::loft),
+    /** An Aviari wind shrine: a ring of tall poles hung with bells, chimes and lanterns round a dais. Verb: ring. */
+    WIND_SHRINE("wind_shrine", Siting.PAD, 5, 11, AviariBuildings::windShrine),
+    /** An Aviari fledging ledge: a deck on tall posts with a plank run out over nothing, hay below. Verb: leap. */
+    FLEDGING_LEDGE("fledging_ledge", Siting.PAD, 6, 13, AviariBuildings::fledgingLedge),
+    /** Aviari sky biers: their dead laid on platforms on tall poles, the grave goods on the tallest. Verb: pay respects. */
+    SKY_BIER("sky_bier", Siting.PAD, 5, 12, AviariBuildings::skyBier),
     /**
      * The Fortress of Solitude (docs/places/fortress-of-solitude.md): the Dread Lich's fortress, which is its whole
      * island: an outer curtain at the rim, an inner ward with his lieutenants' three ranges, the keep. Verb: storm.

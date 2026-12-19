@@ -48,6 +48,14 @@
       {
         "kind": "lookout_aerie",
         "weight": 1
+      },
+      {
+        "kind": "wind_shrine",
+        "weight": 2
+      },
+      {
+        "kind": "aviari_loft",
+        "weight": 1
       }
     ]
   },

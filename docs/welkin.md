@@ -158,7 +158,19 @@ the others are tried in turn. Every kind holds the island's chest and has a verb
 | Boathouse | Sky lake, shore (1) | On stilts over the water, a slip open to the lake, a jetty to the bank, Tide tackle (`sky_boathouse`) | fish |
 | Drowned dome | Sky lake, bed (1) | A copper-ribbed glass dome on the bed at the middle, dry inside round a sea lantern | dive |
 | Wyvern roost | Gale Isle, pad (4) | A ring of torn-up logs and roots round a hay-and-bone lining, a Skrythe at home, the chest sunk under the middle as its hoard ([sky-life.md](sky-life.md)) | raid |
+| Aviari loft | Major (2), Bloom Isle (1), pad | A round windspar tower with no way in at the ground: four flight-holes two-thirds up, a perch beam under each, a floor of nests inside, a peaked cap | reach |
+| Wind shrine | Major (2), Bloom Isle (2), pad | Six windspar poles of unlike heights in a ring, a bell, an amethyst chime or a lantern hung from each, round a calcite dais | ring |
+| Fledging ledge | Major (2), Gale Isle (2), pad | A deck on four tall posts with a plank run out over nothing, a windsock, hay heaped below | leap |
+| Sky biers | Major (1), Gale Isle (2), pad | Three platforms on single poles, bones and a skull on each under white wool; the grave goods on the tallest | pay respects |
 | Fortress of Solitude | Its own island over the Hardlands, pad (certain; one per world) | A dark-stone curtain wall, four spired towers and a keep with the throne and the phylactery, and a sky bridge out to each of three lieutenants' castles on their own islets; its blight taints the islands within 448 blocks ([places/fortress-of-solitude.md](places/fortress-of-solitude.md)) | storm |
+
+Four of these are **the Aviari's** (`AviariBuildings`; Ian, 2026-12-18: "more aviari themed structures as well in
+the welkin"): the loft, the wind shrine, the fledging ledge and the sky biers. They are built in windspar and for
+wings: none has a ground door, a stair or a ladder, so whoever comes on foot brings blocks to climb by. No Aviari
+stand at them yet ([#3623](https://github.com/cybersicilian/exilecraft/issues/3623)). `AviariGameTest` builds each and
+writes its blocks out; `python3 tools/worldgen/aviari_preview.py DUMP_DIR OUT.png` draws them in flat colours:
+
+![The four Aviari buildings](places/img/aviari-buildings.png)
 
 Half the islets of major islands and sky lakes that float level enough (a rise of at most one in two) are joined to
 the island by a **plank bridge** three wide, sagging a little, in half-block steps (`IsletBridge`; `bridges` in the

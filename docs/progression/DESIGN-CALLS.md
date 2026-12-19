@@ -17740,3 +17740,9 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **The seam sits at 83 deep, not 100**, so the overworld's generator needs no patch: over a basin its floor falls to y -62 out of sight, and you cross at -20 down, -11 up.
 - **Basins are picked by a noise**, about half the deep sea, because Tectonic's deep ocean floor is flat; the rest keeps a floor the overworld can hold, with its wrecks and monuments.
 - **Off in data until booted** (`"fathom": false`), since it changes every deep ocean's generation.
+
+## Aviari buildings on the Welkin's islands (2026-12-18; Ian: "I would like more aviari themed strucutres as well in the welkin too"; the four and their figures are the agent's defaults, docs/welkin.md)
+
+- **Four kinds, one verb each:** loft (reach), wind shrine (ring), fledging ledge (leap), sky biers (pay respects). New `IslandBuilding` kinds, not a new structure type.
+- **For wings:** windspar, no ground door, stair or ladder. A player on foot builds up; that is the many-roads answer, not a key.
+- **Weights:** major islands 2, 2, 2 and 1 beside the six old kinds; Bloom Isles get the shrine and loft, Gale Isles the ledge and biers.
