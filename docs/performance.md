@@ -245,6 +245,21 @@ and each cell of a room, once a scan (`RoomScan`). New town work should ask thes
 
 Side effect: goals picked by chance (a stroll, a sheep grazing) come up about four times less often for far animals.
 
+**19 Dec 2026, third pass (javac only, not built, not booted).** A JFR of Ian's game from world creation through four
+minutes of play (simulation distance 16 again, most of the play paused in menus, so only 330 server samples in play:
+too few to check the 17 Dec cuts). JFR's clock ran 16 min 25 s behind the log's after the Mac slept at the title screen.
+
+| Change | Cost | Where |
+|---|---|---|
+| Single player saves on a pause only once the pause has lasted 8 s (leaving the world saves as before) | each pause held the server 2 to 6 s (`saveEverything` 22% of the server thread in play; every "Can't keep up" in the log sat on a pause) | Exile Compat `PAUSE_SAVE_DELAY` |
+
+Seen and left (#3573): The Sift's main portal search holds the server thread 16 s when a world is first made
+(`SiftPortalStructure.findBestCandidate`, about 4,400 column heights); landmark ground reads are 8.4% of worldgen
+workers (`SiteSearch.spots`; the slope reads of 17 Dec are gone from the profile); `FeatureSorter` behind
+`applyBiomeDecoration`'s `Lazy` 7.4%; sculk patches 5.3%; Patchouli rebuilds its books on the first advancement packet
+(5.7% of the render thread after joining). World creation took 3 min 23 s: 78 s of datapacks, 64 s making the levels
+(wonder sites 5 s, drainage 15 s, land survey 25 s), 15 s of spawn chunks, 46 s of server-started work.
+
 ## Chunk generation
 
 **7 Dec 2026, chunk generation pass (compiled: no; Ian: "improve and optimize chunk generation speed and loading").**

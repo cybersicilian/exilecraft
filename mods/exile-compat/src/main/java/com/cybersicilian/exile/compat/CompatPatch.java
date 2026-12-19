@@ -426,6 +426,8 @@ public enum CompatPatch {
     DATA_ANCHOR_BLOCK_ENTITIES("BlockEntityDataUnusedMixin", null, Mods.DATA_ANCHOR),
     /** Animals look for what they fear about twice a second, not ten times ({@code goals.AvoidLookBeatMixin}). */
     AVOID_LOOK_BEAT("AvoidLookBeatMixin", null),
+    /** Single player saves on a pause only once it has lasted eight seconds ({@code pause.PauseSaveDelayMixin}). */
+    PAUSE_SAVE_DELAY("PauseSaveDelayMixin", null),
     /** Animals far from every player choose what to do four times less often ({@code goals.FarAnimalBeatMixin}). */
     FAR_ANIMAL_BEAT("FarAnimalBeatMixin", null),
     /** The level's lunar forecast looked up once a tick ({@code enhancedcelestials.ForecastLookupMixin}). */

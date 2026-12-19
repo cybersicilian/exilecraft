@@ -106,6 +106,7 @@
     "cosycritters.DaytimeMothGateMixin",
     "thesift.SiftUpdateNotifierMixin",
     "seamless.LeaveScreenshotMixin",
+    "pause.PauseSaveDelayMixin",
     "electricity.BlockTextureSamplerMixin",
     "electricity.BlockTextureSamplerAccess",
     "cosmonautics.StarPlasmaMixin",
