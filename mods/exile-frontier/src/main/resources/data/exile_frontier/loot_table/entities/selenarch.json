@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "trophy_painting_and_disc",
+      "name": "trophy_painting",
       "rolls": {
         "type": "exile_frontier:fighters"
       },
@@ -94,13 +94,25 @@
                   "id": "minecraft:painting",
                   "variant": "exile_frontier:selenarch"
                 },
-                "minecraft:item_name": {
-                  "translate": "item.exile_frontier.trophy_painting.selenarch"
-                }
+                "minecraft:item_name": "{\"translate\": \"item.exile_frontier.trophy_painting.selenarch\"}"
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "trophy_disc",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/selenarch"
+        }
+      ],
+      "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:music_disc_13",
@@ -112,9 +124,7 @@
                   "song": "exile_frontier:selenarch",
                   "show_in_tooltip": true
                 },
-                "minecraft:item_name": {
-                  "translate": "item.exile_frontier.boss_disc.selenarch"
-                }
+                "minecraft:item_name": "{\"translate\": \"item.exile_frontier.boss_disc.selenarch\"}"
               }
             }
           ]

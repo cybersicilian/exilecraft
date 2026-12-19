@@ -371,7 +371,7 @@
       ]
     },
     {
-      "name": "trophy_painting_and_disc",
+      "name": "trophy_painting",
       "rolls": {
         "type": "exile_frontier:fighters"
       },
@@ -393,13 +393,25 @@
                   "id": "minecraft:painting",
                   "variant": "exile_frontier:ooze_regent"
                 },
-                "minecraft:item_name": {
-                  "translate": "item.exile_frontier.trophy_painting.ooze_regent"
-                }
+                "minecraft:item_name": "{\"translate\": \"item.exile_frontier.trophy_painting.ooze_regent\"}"
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "trophy_disc",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/ooze_regent"
+        }
+      ],
+      "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:music_disc_13",
@@ -411,9 +423,7 @@
                   "song": "exile_frontier:ooze_regent",
                   "show_in_tooltip": true
                 },
-                "minecraft:item_name": {
-                  "translate": "item.exile_frontier.boss_disc.ooze_regent"
-                }
+                "minecraft:item_name": "{\"translate\": \"item.exile_frontier.boss_disc.ooze_regent\"}"
               }
             }
           ]

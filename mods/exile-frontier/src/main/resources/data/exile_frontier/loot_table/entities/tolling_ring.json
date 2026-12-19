@@ -17,7 +17,7 @@
     { "rolls": 1, "conditions": [{"condition": "exile_frontier:dissonant"}, {"condition": "exile_frontier:first_kill", "flag": "boss/tolling_ring/dissonant"}], "entries": [{"type": "minecraft:item", "name": "tconstruct:modifier_crystal", "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:afterring\"}"}]}]},
     { "rolls": 1, "conditions": [{"condition": "exile_frontier:dissonant"}, {"condition": "minecraft:inverted", "term": {"condition": "exile_frontier:first_kill", "flag": "boss/tolling_ring/dissonant"}}, {"condition": "minecraft:random_chance", "chance": 0.2}], "entries": [{"type": "minecraft:item", "name": "tconstruct:modifier_crystal", "functions": [{"function": "minecraft:set_custom_data", "tag": "{modifier:\"exile_tinkers:afterring\"}"}]}]},
     {
-      "name": "trophy_painting_and_disc",
+      "name": "trophy_painting",
       "rolls": {
         "type": "exile_frontier:fighters"
       },
@@ -39,13 +39,25 @@
                   "id": "minecraft:painting",
                   "variant": "exile_frontier:tolling_ring"
                 },
-                "minecraft:item_name": {
-                  "translate": "item.exile_frontier.trophy_painting.tolling_ring"
-                }
+                "minecraft:item_name": "{\"translate\": \"item.exile_frontier.trophy_painting.tolling_ring\"}"
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "trophy_disc",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/tolling_ring"
+        }
+      ],
+      "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:music_disc_13",
@@ -57,9 +69,7 @@
                   "song": "exile_frontier:tolling_ring",
                   "show_in_tooltip": true
                 },
-                "minecraft:item_name": {
-                  "translate": "item.exile_frontier.boss_disc.tolling_ring"
-                }
+                "minecraft:item_name": "{\"translate\": \"item.exile_frontier.boss_disc.tolling_ring\"}"
               }
             }
           ]
