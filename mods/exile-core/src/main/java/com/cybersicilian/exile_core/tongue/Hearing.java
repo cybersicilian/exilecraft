@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.tongue;
 
+import com.cybersicilian.exile.rules.gadget.Trinkets;
+import com.cybersicilian.exile_core.trinket.Pieces;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile.rules.names.Fluency;
@@ -80,9 +82,10 @@ public final class Hearing {
         return Fluency.known(level(p), ExileSkills.bonus(p, "linguistics.ear"), learned);
     }
 
-    /** What they know, or what an interpreter beside them does. */
-    private static double withHelp(ServerPlayer p, Tongue t) {
+    /** What they know, what an earring in their ear makes out, or what an interpreter beside them does. */
+    public static double withHelp(ServerPlayer p, Tongue t) {
         double best = known(p, t);
+        if (best < 1 && Pieces.wears(p, Trinkets.Verb.LISTEN)) best = Trinkets.listen(best);   // the Listener's Earring
         if (best >= 1) return best;
         for (ServerPlayer o : p.serverLevel().players()) {
             if (o != p && o.distanceToSqr(p) <= INTERPRETER_RANGE * INTERPRETER_RANGE && ExileSkills.has(o, "linguistics.interpreter")) {

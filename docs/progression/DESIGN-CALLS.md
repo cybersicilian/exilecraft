@@ -17767,3 +17767,25 @@ town's stock, never made from nothing. A prize in kind (`ask/ErrandPrizes`) is t
 hand-in. To keep it honest the errand pays less coin (0.8 of worth against 1.2), and a prize should be something made
 from the errand's own goods, as bait and flies are from fish. Default taken, not asked: say if prizes should come out
 of town stock instead.
+
+## Sixteen worn pieces from other games, and one hook family (2026-12-18)
+
+Ian, of the catalogue's seventeen proposals and the hook question: "build everything". Sixteen are built as Exile
+Core items worn in the accessory pool (`trinket/`, rules `gadget/Trinkets`, `docs/accessories-catalogue.md`); the
+seventeenth, the worn flask, already was (#1176). Each keeps to one verb. Defaults taken, not asked:
+
+- **The grappling hooks are the family's, and both foreign hooks are cut**: ParCool's swing rope (as recommended in
+  #3598) and Critters and Companions' hook, which was the same job a third time. Ziplines and ParCool's other moves
+  stay. The Hemp Grapnel is Act 1, so the family runs Acts 1 to 8 (the entry above says 2).
+- **They are accessories, not armour**, though five are named for boots, greaves, a cap and a mask: they go in the
+  pool, so "all armour is Tinkers" stands.
+- **The Dancer's Charm reads the bag, not a weight**: the pack weighs carried blocks only, so "the less you carry"
+  is bare slots of the 36.
+- **The Tracker's Nosegay makes its own tracks**: the pack had none. If hunting later gets real spoor, the nose
+  should read that instead.
+- **The Bloodletter's Cuff refills an empty bar from health** (a heart for a quarter of the bar) in place of pricing
+  each spell in health: it goes through the one mana bar and needs no hook in any spell mod.
+- **The Mourner's Mask raises one soldier at a time**, outside the warband's count: no bosses, no creepers, nothing
+  over 60 health.
+- **Numbers are first guesses** (#3600), by rule 10.
+
