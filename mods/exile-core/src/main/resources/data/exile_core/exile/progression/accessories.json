@@ -272,6 +272,14 @@
       "change": "loot"
     },
     {
+      "id": "exile_core:aegis_phylactery",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:arc_pack",
       "act": 7,
       "change": "keep",
@@ -293,6 +301,22 @@
       "change": "keep",
       "skill": "smithing",
       "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:blast_boots",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 25,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bloodletters_cuff",
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 25,
       "station": "exile:workbench"
     },
     {
@@ -320,6 +344,22 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:coil_spring_greaves",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:dancers_charm",
+      "act": 2,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:dragonfly_wings",
       "act": 7,
       "change": "keep",
@@ -336,10 +376,34 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:fallclimbers_fins",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:flank_bracer",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:fletchers_satchel",
       "act": 1,
       "change": "keep",
       "skill": "tailoring",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:hearth_pebble",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
       "level": 5,
       "station": "exile:workbench"
     },
@@ -349,6 +413,14 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:hobnail_stompers",
+      "act": 2,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 10,
       "station": "exile:workbench"
     },
     {
@@ -368,11 +440,43 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:listeners_earring",
+      "act": 3,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:menders_cap",
+      "act": 3,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:mourners_mask",
+      "act": 6,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:petrel_wings",
       "act": 6,
       "change": "keep",
       "skill": "tailoring",
       "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:pitchers_mitt",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -413,6 +517,30 @@
       "change": "keep",
       "skill": "smithing",
       "level": 25,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:spinneret_belt",
+      "act": 4,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:stride_air_soles",
+      "act": 6,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:trackers_nosegay",
+      "act": 2,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 10,
       "station": "exile:workbench"
     },
     {

@@ -81,7 +81,6 @@
     "SureFootMixin",
     "character.LightStepMixin",
     "character.ThickSkinMixin",
-    "GrappleReachMixin",
     "MotherRemainsHurtMixin",
     "MerchantPurseMixin",
     "QuickMovePurseMixin",

@@ -181,10 +181,11 @@ def lang() -> dict[str, str]:
     return out
 
 
-def with_lang(text: str) -> str:
-    """The lang file with this script's keys set: a key already there is rewritten in place, a new one goes last."""
+def with_lang(text: str, keys: dict[str, str] | None = None) -> str:
+    """The lang file with these keys set (this script's own by default): a key already there is rewritten in place, a
+    new one goes last."""
     new = []
-    for key, value in lang().items():
+    for key, value in (lang() if keys is None else keys).items():
         line = f"  {json.dumps(key)}: {json.dumps(value, ensure_ascii=False)}"
         at = re.search(rf'^  {re.escape(json.dumps(key))}: .*?(,?)$', text, re.M)
         if at:
@@ -214,10 +215,11 @@ def ledger_rows() -> list[list[str]]:
     return rows
 
 
-def with_ledger(text: str) -> str:
-    """The ledger with this script's rows: its own rows (by item id) replaced where they stand, new ones last."""
+def with_ledger(text: str, rows: list[list[str]] | None = None) -> str:
+    """The ledger with these rows (this script's own by default): a row already there (by item id) is replaced where it
+    stands, a new one goes last."""
     lines = text.splitlines()
-    for row in ledger_rows():
+    for row in ledger_rows() if rows is None else rows:
         buf = io.StringIO()
         csv.writer(buf, lineterminator="").writerow(row)
         at = next((i for i, line in enumerate(lines) if line.startswith(f"exile_core,{row[1]},")), None)
@@ -228,11 +230,11 @@ def with_ledger(text: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def with_progression(text: str) -> str:
+def with_progression(text: str, rows: list[list[str]] | None = None) -> str:
     """The generated progression table with these rows merged in, as tools/progression/build.py would write them."""
     data = json.loads(text)
     entries = {e["id"]: e for e in data["entries"]}
-    for row in ledger_rows():
+    for row in ledger_rows() if rows is None else rows:
         entries[row[1]] = {"id": row[1], "act": int(row[4]), "change": "keep", "skill": row[7], "level": int(row[8]),
                            "station": row[6]}
     data["entries"] = [entries[k] for k in sorted(entries)]
