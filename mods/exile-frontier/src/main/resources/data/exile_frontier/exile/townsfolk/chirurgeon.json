@@ -48,5 +48,9 @@
     "butcher",
     "exile_frontier:trapper"
   ],
+  "verb": {
+    "id": "exile_commons:lift_implant",
+    "copper": 300
+  },
   "_note": "Implants and the clean room: bandages and splints, the implant mirror, and frames after the Foundry Keeper. Needs a clean room."
 }

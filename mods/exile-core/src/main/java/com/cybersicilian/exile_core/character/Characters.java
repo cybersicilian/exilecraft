@@ -181,6 +181,30 @@ public final class Characters {
     /** Whether the player stands where a sleeper may hand over. */
     static boolean atHandOverPlace(ServerPlayer p) { return anywhere(p.getServer()) || place.at(p); }
 
+    /** Players in a barber's chair: who may edit their look away from the pods, and until which game tick. */
+    private static final Map<UUID, Long> RESTYLING = new ConcurrentHashMap<>();
+
+    /**
+     * Opens the look editor for the player wherever they stand, and lets them save a look for {@code ticks} (a
+     * barber's verb in Exile Commons). False when they have no character yet.
+     */
+    public static boolean openLook(ServerPlayer p, int ticks) {
+        if (!created(p)) return false;
+        RESTYLING.put(p.getUUID(), p.serverLevel().getGameTime() + ticks);
+        CharacterNet.sendLook(p);
+        return true;
+    }
+
+    /** Whether the player may save a new look now: at the pods, or in a barber's chair. */
+    static boolean mayEditLook(ServerPlayer p) {
+        if (atHandOverPlace(p)) return true;
+        Long until = RESTYLING.get(p.getUUID());
+        if (until == null) return false;
+        if (p.serverLevel().getGameTime() <= until) return true;
+        RESTYLING.remove(p.getUUID());
+        return false;
+    }
+
     /** Opens the sleepers' register for the player (Exile Frontier: from a Wake Hall pod). */
     public static void openRegister(ServerPlayer p) { CharacterNet.sendRegister(p); }
 

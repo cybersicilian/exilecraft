@@ -1115,6 +1115,81 @@
      }
     }
    }
+  },
+  "exile_frontier:fossil_hunter": {
+   "look": {
+    "tone": "tan",
+    "eyes": "hazel",
+    "picks": {
+     "hair": {
+      "part": "curly",
+      "colour": "chestnut"
+     },
+     "hide": {
+      "part": "freckles"
+     },
+     "outfit": {
+      "part": "zoologist"
+     }
+    }
+   }
+  },
+  "exile_frontier:barber": {
+   "look": {
+    "tone": "olive",
+    "eyes": "brown",
+    "picks": {
+     "hair": {
+      "part": "slicked",
+      "colour": "black"
+     },
+     "beard": {
+      "part": "handlebar"
+     },
+     "outfit": {
+      "part": "shopkeeper"
+     }
+    }
+   }
+  },
+  "exile_frontier:photographer": {
+   "look": {
+    "tone": "light",
+    "eyes": "blue",
+    "picks": {
+     "hair": {
+      "part": "parted",
+      "colour": "auburn"
+     },
+     "face": {
+      "part": "round"
+     },
+     "outfit": {
+      "part": "archivist"
+     }
+    }
+   }
+  },
+  "exile_frontier:brewer": {
+   "look": {
+    "tone": "rosy",
+    "eyes": "green",
+    "picks": {
+     "hair": {
+      "part": "receding",
+      "colour": "strawberry"
+     },
+     "beard": {
+      "part": "full"
+     },
+     "face": {
+      "part": "smiling"
+     },
+     "outfit": {
+      "part": "shopkeeper"
+     }
+    }
+   }
   }
  }
 }

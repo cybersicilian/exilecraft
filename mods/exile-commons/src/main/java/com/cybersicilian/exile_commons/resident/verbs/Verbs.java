@@ -32,6 +32,21 @@ public final class Verbs {
         register("exile_commons:buy_critters", new BuyCritters());
         register("exile_commons:appraise", new Appraise());
         register("exile_commons:buy_gems", new BuyGems());
+        // 2026-12-18: three set up by the specialist's file, then the tellers, then the services.
+        register("exile_commons:buy_items", new TradeVerbs.BuyItems());
+        register("exile_commons:rework", new TradeVerbs.Rework());
+        register("exile_commons:repair", new TradeVerbs.Repair());
+        register("exile_commons:read_table", new ReadVerbs.ReadTable());
+        register("exile_commons:read_hives", new ReadVerbs.ReadHives());
+        register("exile_commons:nearest_port", new ReadVerbs.NearestPort());
+        register("exile_commons:town_record", new ReadVerbs.TownRecord());
+        register("exile_commons:last_fall", new ReadVerbs.LastFall());
+        register("exile_commons:tend", new CareVerbs.Tend());
+        register("exile_commons:drill", new CareVerbs.Drill());
+        register("exile_commons:lift_implant", new CareVerbs.LiftImplant());
+        register("exile_commons:restyle", new CareVerbs.Restyle());
+        register("exile_commons:dye", new CareVerbs.Dye());
+        register("exile_commons:launder", new CareVerbs.Launder());
     }
 
     private Verbs() {

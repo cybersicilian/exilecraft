@@ -43,5 +43,8 @@
     "exile_frontier:hexer",
     "exile_frontier:zoologist"
   ],
+  "verb": {
+    "id": "exile_commons:last_fall"
+  },
   "_note": "Funerals, graves and shades: headstones, coffins and candles. Needs a chapel."
 }

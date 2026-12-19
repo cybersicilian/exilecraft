@@ -100,6 +100,20 @@ verbs with `Verbs.register(id, verb)`.
 | `exile_commons:read_air` | Herbalist | Status | Says how polluted the air around the town is, in four bands. | none |
 | `exile_commons:buy_critters` | Zoologist | Sell critter | Buys a creature in one of `items` (its item component names a mob or entity), returns the empty container, pays `copper` from the treasury, `per_day` a day per town. | `items`, `copper`, `per_day` |
 | `exile_commons:appraise` | Realtor | Show my home | They follow you home and assess how each room you stand in with them looks (`room/RoomAppraiser` asks the judge, with pictures of the room), for a fee a room. Pressing it again sends them back. Ends after ten minutes or when every room is seen. | `copper` a room (default 20) |
+| `exile_commons:buy_items` | Trapper, Apothecary, Prospector, Fossil Hunter, Photographer | Sell | Buys one of what you hold that `items` or `tag` names, for `copper` from the treasury, `per_day` a day per town. | `items`, `tag`, `copper`, `per_day` |
+| `exile_commons:rework` | Potter, Brewer | Work this | Takes one of `items` from your hand and gives the `rewards` entry at the same place in its list, for a fee of `copper`. | `items`, `rewards`, `copper` |
+| `exile_commons:repair` | Aeronaut | Repair | Mends the damaged thing you hold in full; the fee is `copper` scaled by wear, a quarter at least. Only `items` or `tag` when set. | `items`, `tag`, `copper` |
+| `exile_commons:read_table` | Cook | The table | The town's average kinds of food a day, in four bands. | none |
+| `exile_commons:read_hives` | Beekeeper | The hives | Counts bee homes (points of interest) within the town. | none |
+| `exile_commons:nearest_port` | Shipwright | Nearest port | The nearest other town in this dimension with a quay house: name, blocks, compass point. | none |
+| `exile_commons:town_record` | Chronicler | The record | The town's day count, people and treasury. | none |
+| `exile_commons:last_fall` | Sexton | Where I fell | Blocks and compass point to where you last died. | none |
+| `exile_commons:tend` | Stablemaster | Tend my animals | Heals every hurt animal you own or lead within 12 blocks. | `copper` a point of health (default 2) |
+| `exile_commons:drill` | Marshal | Drill the watch | Everyone on the watch gains 50 XP in their duty's skill. | `copper` (default 200), `per_day` |
+| `exile_commons:lift_implant` | Chirurgeon | Take one out | Removes the implant fitted last in the first body part that has one, and hands it back. | `copper` (default 300) |
+| `exile_commons:restyle` | Barber | Change my look | Opens the look editor where you stand and lets you save a look for five minutes (Exile Core `Characters.openLook`). | `copper` (default 100) |
+| `exile_commons:dye` | Dyer | Dye this | Puts the dye in one hand on the `exile_core:takes_dye` piece in the other; the dye is used. | `copper` (default 20) |
+| `exile_commons:launder` | Clothier | Wash the dye out | Takes the carried dye off the piece you hold. | `copper` (default 10) |
 
 Fees and pay go through the price level and the speaker's mood, like wares. Pay comes out of the town's treasury and
 fees go into it, so the verbs make no coins.

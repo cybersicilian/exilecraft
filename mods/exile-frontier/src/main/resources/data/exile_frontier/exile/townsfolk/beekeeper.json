@@ -47,5 +47,8 @@
   "dislikes": [
     "exile_frontier:sapper"
   ],
+  "verb": {
+    "id": "exile_commons:read_hives"
+  },
   "_note": "Bee breeding (Exile Genomics) and the apiary room: the bee box, comb, honey and candles. Needs an apiary."
 }

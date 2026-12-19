@@ -48,5 +48,15 @@
   "dislikes": [
     "#minecraft:is_ocean"
   ],
+  "verb": {
+    "id": "exile_commons:buy_items",
+    "items": [
+      "minecraft:raw_copper",
+      "minecraft:raw_iron",
+      "minecraft:raw_gold"
+    ],
+    "copper": 8,
+    "per_day": 16
+  },
   "_note": "Mining and rockhounding: light for the shaft, the Davy lamp for bad air, a brush for finds. Needs a mine."
 }

@@ -114,8 +114,8 @@ Delver 65, Hexer 70. Commons now keeps its own boss flags: any `#c:bosses` creat
 
 Ian: "flesh out the quantity of these well, especially to support various systems in place". Fifteen more, each
 standing for one system and, all but the Aeronaut, asking for that system's room, so building the room is what
-brings them. All are data only (`exile_frontier/exile/townsfolk/`), with a look and three lines each; none has a
-verb of their own yet ([#3612](https://github.com/cybersicilian/exilecraft/issues/3612)). Written unbuilt.
+brings them. All are data (`exile_frontier/exile/townsfolk/`), with a look and three lines each, and each has
+one verb (below, [#3612](https://github.com/cybersicilian/exilecraft/issues/3612)).
 
 | Specialist | Arrives when | Needs | System | Sells |
 | --- | --- | --- | --- | --- |
@@ -139,10 +139,44 @@ Arrival order: Potter 8, Cook 14, Stablemaster 18, Trapper 22, Beekeeper 23, Dye
 Prospector 33, Shipwright 36, Chronicler 38, Sexton 42, Marshal 44, Chirurgeon 48, Aeronaut 62. The Glassblower now
 sells period glass too: crude panes, lead glass, and crystal panes after the Keeper.
 
+### Their verbs, and four more specialists (2026-12-18, #3612)
+
+Ian: "build everything". Each of the fifteen has one verb, and four more specialists fill systems that had nobody.
+Three of the verbs are set up wholly by the specialist's file, so the next trade needs no code: `buy_items`,
+`rework` and `repair` (`mods/exile-commons/docs/specialists.md`).
+
+| Specialist | Button | What it does |
+| --- | --- | --- |
+| Potter | Work this | fires the unfired piece you hold, for a fee (`rework`) |
+| Cook | The table | says how many kinds of food the town eats a day |
+| Stablemaster | Tend my animals | heals your owned or leashed animals near you, 2 copper a point |
+| Trapper | Sell | buys pelts and raw hide, 8 a day (`buy_items`) |
+| Beekeeper | The hives | counts the hives and nests in town |
+| Dyer | Dye this | puts the dye in one hand on the piece in the other |
+| Clothier | Wash the dye out | takes the dye off the piece you hold |
+| Apothecary | Sell | buys the eight blooms, 12 a day (`buy_items`) |
+| Prospector | Sell | buys raw copper, iron and gold, 16 a day (`buy_items`) |
+| Shipwright | Nearest port | names the nearest other town with a quay house, how far and which way |
+| Chronicler | The record | the town's age, people and treasury |
+| Sexton | Where I fell | how far and which way you last died |
+| Marshal | Drill the watch | once a day, everyone on the watch gains 50 XP in their duty |
+| Chirurgeon | Take one out | removes your last-fitted implant and hands it back |
+| Aeronaut | Repair | mends a worn grapnel (`repair`) |
+
+| New specialist | Arrives when | Needs | System | Sells | Verb |
+| --- | --- | --- | --- | --- | --- |
+| Fossil Hunter | someone holds a fossil or opalised bone | museum | fossils, the museum | brush, find urn | buys fossils, 4 a day |
+| Barber | someone holds shears | bathroom | character looks | shears, alum | Change my look: opens the look editor, as a Wake Hall pod does |
+| Photographer | someone holds a camera or photograph | darkroom | photography | film by grade, frames, lightroom | buys 3 photographs a day |
+| Brewer | someone holds a tankard, beer or mead | cold store | brewing | tankards, keg | turns wheat into beer and honey into mead for a fee |
+
+Orders: Barber 24, Brewer 34, Fossil Hunter 47, Photographer 52. Left out on purpose: a banker (the Town Ledger
+block already keeps accounts) and a librarian (tongue study has no call a townsperson can make yet).
+
 Also in the files and not in the tables above: Gemcutter, Netmender, Tinker Smith, Verdant, Wallwright, Hollowed
 Defector, Piglin Prisoner, the four rescued Reach craftsmen (Glassblower, Horologist, Lens Grinder, Lineman), the
 Locksmith and the Fence (Exile Commons), the Delve Guide (Exile Command), and Exile Legends' ten faction envoys and
-quartermasters. That makes 54 specialists.
+quartermasters. That makes 58 specialists.
 
 ## Moving a specialist (2026-12-18)
 

@@ -60,5 +60,20 @@
   "dislikes": [
     "exile_frontier:sapper"
   ],
+  "verb": {
+    "id": "exile_commons:buy_items",
+    "copper": 12,
+    "per_day": 12,
+    "items": [
+      "exile_core:sunwort_bloom",
+      "exile_core:nightlace_bloom",
+      "exile_core:gravebell_bloom",
+      "exile_core:rainleaf_bloom",
+      "exile_core:frostspine_bloom",
+      "exile_core:flickerroot_bloom",
+      "exile_core:cinderbloom_bloom",
+      "exile_core:stormbloom_bloom"
+    ]
+  },
   "_note": "Alchemy and early chemistry: flasks, the mortar, salts and alum, the retort after the Tolling Ring, the crucible after the Foundry Keeper. Needs an apothecary."
 }

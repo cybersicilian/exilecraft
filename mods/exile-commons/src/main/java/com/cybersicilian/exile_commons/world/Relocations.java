@@ -77,30 +77,49 @@ public final class Relocations {
         SettlementData.Town to = data.town(townId).orElse(null);
         ResidentDefinition def = ResidentDefinitions.get(ResourceLocation.parse(person.specialist));
         if (to == null || to == from || e.distanceToSqr(player) > Lodgings.REACH * Lodgings.REACH
-                || !mayAsk(player, from, person) || !Lodgings.lacks(to, def, person.specialist).isEmpty()
-                || to.settlement.freeBedrooms <= 0) {
+                || !mayAsk(player, from, person) || !Lodgings.lacks(to, def, person.specialist).isEmpty()) {
             Cue.no(player, e, Why.TURNED);
             return true;
         }
         e.setBed(null);   // frees their bed's point of interest
+        if (!move(from, to, person)) {   // shut since the board went up: they stay where they were
+            Cue.no(player, e, Why.TURNED);
+            return true;
+        }
+        data.setDirty();
+        Cue.say(e, Component.translatable("exile_commons.lodging.sets_out", to.settlement.name));
+        e.discard();   // they turn up at the new town's centre, where the daily step spawns its newcomers
+        return true;
+    }
+
+    /**
+     * The ledger's side of a move: {@code person} leaves {@code from}, freeing their room and job, and settles in
+     * {@code to} as the same record; {@code from} then waits {@link #AWAY_DAYS} for another of their kind. False,
+     * with nothing changed, when {@code to} won't take a newcomer.
+     */
+    static boolean move(SettlementData.Town from, SettlementData.Town to, Townsperson person) {
+        if (to.settlement.freeBedrooms <= 0) return false;
         from.settlement.release(person);
         from.settlement.remove(person.id);
+        boolean housed = person.housed, owns = person.ownsBedroom;
+        Long bed = person.bed;
+        double value = person.homeValue;
         person.bed = null;
         person.housed = true;
         person.ownsBedroom = true;
         person.homeValue = 50;
-        if (!to.settlement.settle(person)) {   // shut since the board went up: they stay where they were
+        if (!to.settlement.settle(person)) {
+            person.bed = bed;
+            person.housed = housed;
+            person.ownsBedroom = owns;
+            person.homeValue = value;
             from.settlement.people.add(person);
-            from.settlement.freeBedrooms = Math.max(0, from.settlement.freeBedrooms - 1);
-            from.settlement.freeBeds = Math.max(0, from.settlement.freeBeds - 1);
-            Cue.no(player, e, Why.TURNED);
-            return true;
+            if (housed && owns) from.settlement.freeBedrooms = Math.max(0, from.settlement.freeBedrooms - 1);
+            if (housed && person.post == null) from.settlement.freeBeds = Math.max(0, from.settlement.freeBeds - 1);
+            return false;
         }
         from.specialistReturnDay.put(person.specialist, from.settlement.day + AWAY_DAYS);
         com.cybersicilian.exile_commons.law.Law.roomsChanged(from.settlement.id);
-        data.setDirty();
-        Cue.say(e, Component.translatable("exile_commons.lodging.sets_out", to.settlement.name));
-        e.discard();   // they turn up at the new town's centre, where the daily step spawns its newcomers
         return true;
     }
 }

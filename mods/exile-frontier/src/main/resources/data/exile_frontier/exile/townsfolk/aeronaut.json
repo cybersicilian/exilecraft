@@ -40,5 +40,13 @@
     "exile_frontier:delver",
     "#c:is_underground"
   ],
+  "verb": {
+    "id": "exile_commons:repair",
+    "copper": 120,
+    "items": [
+      "exile_core:hemp_grapnel",
+      "exile_core:barbed_grapnel"
+    ]
+  },
   "_note": "Climbing and the sky: grapnels and cloudcloth, once the Gale Orrery has fallen."
 }

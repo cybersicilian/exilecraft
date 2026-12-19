@@ -320,13 +320,11 @@ public final class CharacterNet {
             }));
             r.playToServer(AskLook.TYPE, AskLook.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (!(ctx.player() instanceof ServerPlayer p) || !Characters.created(p) || !Characters.atHandOverPlace(p)) return;
-                CharacterData d = p.getData(Characters.DATA);
-                Species species = Characters.species(p);
-                ToClient.send(p, new LookView(Characters.id(p), d.species, species == null ? 1f : scale(species), d.look));
+                sendLook(p);
             }));
             r.playToServer(EditLook.TYPE, EditLook.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (!(ctx.player() instanceof ServerPlayer p) || !Characters.created(p) || !Characters.is(p, msg.character)
-                        || !Characters.atHandOverPlace(p) || !msg.look.wellFormed()) return;
+                        || !Characters.mayEditLook(p) || !msg.look.wellFormed()) return;
                 p.getData(Characters.DATA).look = msg.look;
                 p.syncData(Characters.DATA);
                 SleeperRegister reg = SleeperRegister.get(p.getServer());
@@ -398,6 +396,13 @@ public final class CharacterNet {
     }
 
     /** A species' height against a Human's, from its scale modifiers (added to the base scale of 1). */
+    /** Sends the player's own look to their look editor, which opens on it. */
+    static void sendLook(ServerPlayer p) {
+        CharacterData d = p.getData(Characters.DATA);
+        Species species = Characters.species(p);
+        ToClient.send(p, new LookView(Characters.id(p), d.species, species == null ? 1f : scale(species), d.look));
+    }
+
     private static float scale(Species s) {
         double scale = 1;
         for (Effects.AttributeMod m : s.effects().attributes()) {

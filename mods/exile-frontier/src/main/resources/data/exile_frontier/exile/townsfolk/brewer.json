@@ -1,0 +1,61 @@
+{
+  "name": "Brewer",
+  "order": 34,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "brewinandchewin:tankard",
+      "brewinandchewin:beer",
+      "brewinandchewin:mead"
+    ]
+  },
+  "slim": false,
+  "room": "cold_store",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.brewer.greet.1",
+      "exile_frontier.brewer.greet.2",
+      "exile_frontier.brewer.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "brewinandchewin:tankard",
+      "count": 2,
+      "copper": 20
+    },
+    {
+      "item": "brewinandchewin:keg",
+      "copper": 400,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "farmer",
+    "exile_frontier:cook",
+    "exile_frontier:beekeeper"
+  ],
+  "dislikes": [
+    "cleric"
+  ],
+  "verb": {
+    "id": "exile_commons:rework",
+    "copper": 30,
+    "items": [
+      "minecraft:wheat",
+      "minecraft:honey_bottle"
+    ],
+    "rewards": [
+      {
+        "item": "brewinandchewin:beer",
+        "copper": 0
+      },
+      {
+        "item": "brewinandchewin:mead",
+        "copper": 0
+      }
+    ]
+  },
+  "_note": "Brewing: turns wheat into beer and honey into mead for a fee; sells tankards and the keg. Needs a cold store."
+}

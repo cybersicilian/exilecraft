@@ -54,5 +54,9 @@
   "dislikes": [
     "exile_frontier:gunsmith"
   ],
+  "verb": {
+    "id": "exile_commons:tend",
+    "copper": 2
+  },
   "_note": "Husbandry and haulage: tack, fodder and the wheelbarrow. Needs a stable."
 }

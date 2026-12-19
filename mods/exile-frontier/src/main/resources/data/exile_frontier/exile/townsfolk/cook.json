@@ -51,5 +51,8 @@
   "dislikes": [
     "exile_frontier:hexer"
   ],
+  "verb": {
+    "id": "exile_commons:read_table"
+  },
   "_note": "The kitchen by hand and food variety: salt, spice, a pepper cutting, the pot and the pickling crock. Needs a dining room."
 }

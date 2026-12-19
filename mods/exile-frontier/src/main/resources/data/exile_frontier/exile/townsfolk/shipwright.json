@@ -56,5 +56,8 @@
   "dislikes": [
     "#c:is_underground"
   ],
+  "verb": {
+    "id": "exile_commons:nearest_port"
+  },
   "_note": "The seas and finding your way on the globe: boats, the brass compass, and the star chart and sextant after the Tolling Ring. Needs a quay house."
 }

@@ -1,0 +1,44 @@
+{
+  "name": "Barber",
+  "order": 24,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:shears"
+    ]
+  },
+  "slim": true,
+  "room": "bathroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.barber.greet.1",
+      "exile_frontier.barber.greet.2",
+      "exile_frontier.barber.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:shears",
+      "copper": 60,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:alum",
+      "count": 2,
+      "copper": 20
+    }
+  ],
+  "likes": [
+    "exile_frontier:clothier",
+    "exile_frontier:mender"
+  ],
+  "dislikes": [
+    "exile_frontier:trapper"
+  ],
+  "verb": {
+    "id": "exile_commons:restyle",
+    "copper": 100
+  },
+  "_note": "Character looks: changes your hair, face and marks for a fee, as a Wake Hall pod does. Needs a bathroom."
+}

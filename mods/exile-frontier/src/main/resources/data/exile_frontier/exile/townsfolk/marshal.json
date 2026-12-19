@@ -59,5 +59,10 @@
   "dislikes": [
     "exile_frontier:peddler"
   ],
+  "verb": {
+    "id": "exile_commons:drill",
+    "copper": 200,
+    "per_day": 1
+  },
   "_note": "Invasions and command: the alarm bell, spotter's glass and camp banner, dart traps, then turrets down the boss ladder. Needs a command post."
 }

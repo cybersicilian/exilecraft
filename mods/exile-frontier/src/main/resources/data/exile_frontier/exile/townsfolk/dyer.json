@@ -65,5 +65,9 @@
   "dislikes": [
     "mason"
   ],
+  "verb": {
+    "id": "exile_commons:dye",
+    "copper": 20
+  },
   "_note": "Dyes and dyed clothes: the primaries, black and white, alum as the mordant, and wearable dye. Needs a weaving room."
 }

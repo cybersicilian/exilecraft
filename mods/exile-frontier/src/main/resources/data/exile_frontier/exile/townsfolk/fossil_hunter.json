@@ -1,0 +1,51 @@
+{
+  "name": "Fossil Hunter",
+  "order": 47,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_core:fossil",
+      "exile_wilderness:opalised_bone"
+    ]
+  },
+  "slim": false,
+  "room": "museum",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.fossil_hunter.greet.1",
+      "exile_frontier.fossil_hunter.greet.2",
+      "exile_frontier.fossil_hunter.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:brush",
+      "copper": 80,
+      "per_day": 1
+    },
+    {
+      "item": "exile_core:find_urn",
+      "copper": 150,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "exile_frontier:zoologist",
+    "exile_frontier:prospector",
+    "exile_frontier:archivist"
+  ],
+  "dislikes": [
+    "exile_frontier:sapper"
+  ],
+  "verb": {
+    "id": "exile_commons:buy_items",
+    "items": [
+      "exile_core:fossil",
+      "exile_wilderness:opalised_bone"
+    ],
+    "copper": 60,
+    "per_day": 4
+  },
+  "_note": "Fossils and the museum: buys fossils and opalised bone, sells the brush and the find urn. Needs a museum."
+}

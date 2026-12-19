@@ -1,0 +1,66 @@
+{
+  "name": "Photographer",
+  "order": 52,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exposure:camera",
+      "exposure:photograph"
+    ]
+  },
+  "slim": true,
+  "room": "darkroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.photographer.greet.1",
+      "exile_frontier.photographer.greet.2",
+      "exile_frontier.photographer.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exposure:black_and_white_film",
+      "copper": 60,
+      "per_day": 2
+    },
+    {
+      "item": "exposure:color_film",
+      "copper": 150,
+      "after": "boss/tolling_ring",
+      "per_day": 2
+    },
+    {
+      "item": "exposure:photograph_frame",
+      "copper": 40
+    },
+    {
+      "item": "exposure:lightroom",
+      "copper": 500,
+      "per_day": 1
+    },
+    {
+      "item": "exposure:high_sensitivity_black_and_white_film",
+      "copper": 180,
+      "after": "boss/foundry_keeper",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "exile_frontier:builder",
+    "exile_frontier:realtor",
+    "exile_frontier:chronicler"
+  ],
+  "dislikes": [
+    "#c:is_underground"
+  ],
+  "verb": {
+    "id": "exile_commons:buy_items",
+    "items": [
+      "exposure:photograph"
+    ],
+    "copper": 20,
+    "per_day": 3
+  },
+  "_note": "Photography: film by grade, frames and the lightroom; buys three photographs a day. Needs a darkroom."
+}

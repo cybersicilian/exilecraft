@@ -4226,5 +4226,17 @@
   "exile_frontier.chirurgeon.greet.3": "Hold the mirror steady. It's your own skull you'll be looking into.",
   "exile_frontier.aeronaut.greet.1": "Throw the hook past where you want it and let it bite on the way back.",
   "exile_frontier.aeronaut.greet.2": "Cloudcloth holds air the way a sail holds wind. Don't ask it to hold rain.",
-  "exile_frontier.aeronaut.greet.3": "I came down once the Orrery stopped. Before that the sky was its."
+  "exile_frontier.aeronaut.greet.3": "I came down once the Orrery stopped. Before that the sky was its.",
+  "exile_frontier.fossil_hunter.greet.1": "Brush, never chip. It waited this long and it can wait an hour more.",
+  "exile_frontier.fossil_hunter.greet.2": "I pay for bone that has turned to stone. The other kind goes to the Sexton.",
+  "exile_frontier.fossil_hunter.greet.3": "A museum with no old bones in it is a shop that has run out of stock.",
+  "exile_frontier.barber.greet.1": "Sit. Tell me what you want, then let me talk you out of it.",
+  "exile_frontier.barber.greet.2": "Alum for the nicks. Mine are rare, but you'll shave yourself tomorrow.",
+  "exile_frontier.barber.greet.3": "Hair grows back. That's the whole comfort of my trade.",
+  "exile_frontier.photographer.greet.1": "Hold still is all anyone hears. Hold the camera still is what I mean.",
+  "exile_frontier.photographer.greet.2": "I buy three pictures a day. Bring me something I haven't seen.",
+  "exile_frontier.photographer.greet.3": "Light spoils film and makes pictures. Keep the two apart until you mean it.",
+  "exile_frontier.brewer.greet.1": "Bring me grain and I'll give you beer. Bring me honey and I'll give you mead.",
+  "exile_frontier.brewer.greet.2": "Cold keeps it. Warm ruins it. That's why I asked for the cellar.",
+  "exile_frontier.brewer.greet.3": "A keg is a promise that takes a week."
 }

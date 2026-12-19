@@ -52,5 +52,14 @@
   "dislikes": [
     "exile_frontier:zoologist"
   ],
+  "verb": {
+    "id": "exile_commons:buy_items",
+    "items": [
+      "exile_core:pelt",
+      "exile_core:raw_hide"
+    ],
+    "copper": 25,
+    "per_day": 8
+  },
   "_note": "Hunting and bait: snares, rat traps, lures, cut bait, and the hunt banner after the Splinter Matriarch. Needs a hunting lodge."
 }

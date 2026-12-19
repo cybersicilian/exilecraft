@@ -52,5 +52,8 @@
   "dislikes": [
     "exile_frontier:gunsmith"
   ],
+  "verb": {
+    "id": "exile_commons:town_record"
+  },
   "_note": "History, letters and notices: parchment, ink, the seal kit and the notice board. Needs an archive."
 }
