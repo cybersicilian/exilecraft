@@ -17747,3 +17747,14 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **For wings:** windspar, no ground door, stair or ladder. A player on foot builds up; that is the many-roads answer, not a key.
 - **Weights:** major islands 2, 2, 2 and 1 beside the six old kinds; Bloom Isles get the shrine and loft, Gale Isles the ledge and biers.
 - **Five towers more** (Ian, same day: "more structures, towers, etc."; `AviariTowers`): watch spire (signal), twin towers (cross), tiered roost (perch), stilt granary (gather), wind wheel (read the wind). Weight 2 each on major islands, so the Aviari now make up about two thirds of what a major island carries; Gale Isles get the spire, roost and towers, Bloom Isles the granary and wheel.
+
+## What the Fathom holds, first wave (2026-12-18; Ian: "Structures, flora, fauna, mobs, loot, lore"; the particulars are the agent's defaults, docs/fathom.md "What is in it now", #3602, #3617)
+
+- **The Fathom is on** (`"fathom": true`): a server boot proved the basins and the crossing.
+- **Three zones, read from the sea floor**: Midnight Water, Abyssal Plain (within 64 of a basin's floor), Hadal Trench (floor under y -470). One biome each; no further zones until one has its own verb.
+- **Life is the pack's own deep life first**: Alex's Caves' Abyssal Chasm flora and creatures and Alex's Mobs' deep fish, by biome modifiers that load only with the mod, on floors made from the Trench's and Vent Field's features plus a few of vanilla blocks. The Abyssal Chasm still generates in the overworld's caves; closing it there is Ian's call.
+- **Six places, all the Holds' or about them**: Tread Waystation, Lamp Garden, Dead Hold (the dungeon), Deep One Warren, Leviathan Fall, Long-Fallen Barge. Living holds, the Drift and the Tread's caravans wait for the `sea` settlement site.
+- **Hold shell and lamp polyps are stand-ins** (calcite, smooth quartz, froglights) until they are their own blocks with the growing verb.
+- **Loot is material by where it lies, no vanilla gear**: the plain's goods in the Holds' places, surface metal in the warren and the barge. Signature finds wait for the deep's boss and the living Holds.
+- **The Holds write in Deepsong and never name the surface** ("the roof of the sea"); only the fallen barge's ledger is in the common tongue. Their places are named in a `holdfolk` voice, their people in a `holdfolk` culture.
+- **Sea creatures come from the pack first** (Ian, 2026-12-18: "I want lots of seas creatures to be adedd plz"): about forty kinds its mods already carried are spread through our seas, coasts and the Fathom by kind of water (`gen_sea_creatures.py`, docs/oceans.md "Sea creatures"). Creatures of our own are a list for Ian to cut (#3624). The water creature caps are left as they are.
