@@ -134,7 +134,37 @@ pub struct Link {
     pub sea: bool,
 }
 
+/// Ground distance to link length: roads wind (Commons `Transport.DETOUR`).
+pub const DETOUR: f64 = 1.2;
+
 impl Link {
+    /// A fresh trail between two towns `straight` blocks apart, or none when no kind the towns could have reaches
+    /// that far (`Transport.open`).
+    pub fn open(straight: f64, ends: &Ends) -> Option<Link> {
+        let link = Link {
+            length: (straight * DETOUR).round(), built: Kind::Trail, building: None, laid: 0.0, trunk: false, sea: false,
+        };
+        (link.length <= link.best(ends).spec().range).then_some(link)
+    }
+
+    /// A realm road `straight` blocks long: opened whatever the distance (`Transport.trunk`).
+    pub fn realm_road(straight: f64) -> Link {
+        Link { length: (straight * DETOUR).round(), trunk: true, ..Link::open_unchecked() }
+    }
+
+    fn open_unchecked() -> Link {
+        Link { length: 0.0, built: Kind::Trail, building: None, laid: 0.0, trunk: false, sea: false }
+    }
+
+    /// A realm road the realm no longer wants that nothing was done on: still a trail, none begun, and out of reach
+    /// of any kind the towns could have (`Transport.idle`; `kept` is the game's charted or owed flag). It can be dropped.
+    pub fn idle(&self, ends: &Ends, kept: bool) -> bool {
+        if self.trunk || kept || self.built != Kind::Trail || self.building.is_some() {
+            return false;
+        }
+        self.length > self.best(ends).spec().range
+    }
+
     /// Carries trade at all.
     pub fn in_range(&self) -> bool {
         self.length <= self.built.spec().range || (self.trunk && self.built >= Kind::Road)
@@ -312,5 +342,19 @@ mod tests {
         assert_eq!(builders(0, 0), 0);
         assert!(Kind::ALL.iter().all(|&k| Kind::at(k.rank()) == Some(k) && Kind::of(k.name()) == Some(k)));
         assert_eq!((Kind::at(-1), Kind::of("rail")), (None, Some(Kind::Road)), "no kind under way; rails are roads");
+    }
+
+    #[test]
+    fn opens_only_within_reach_and_realm_roads_whatever_the_distance() {
+        let e = ends("village", &[], "town", &[], 0);
+        let near = Link::open(100.0, &e).expect("within reach");
+        assert_eq!((near.length, near.built, near.trunk), (120.0, Kind::Trail, false));
+        assert!(Link::open(1.0e6, &e).is_none());
+        let road = Link::realm_road(1.0e6);
+        assert!(road.trunk && road.length == 1.2e6);
+        assert!(!road.idle(&e, false), "a realm road is never idle");
+        let mut far = near.clone();
+        far.length = 1.0e6;
+        assert!(far.idle(&e, false) && !far.idle(&e, true));
     }
 }

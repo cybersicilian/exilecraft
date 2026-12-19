@@ -120,6 +120,7 @@ public final class ClipStates {
         return switch (clip) {
             case "sleep" -> entity instanceof LivingEntity living && living.isSleeping();
             case "sit" -> entity instanceof TamableAnimal tame && tame.isInSittingPose();
+            case "howl" -> entity.isCrouching() && speed <= MOVE_SPEED_SQR;   // the beast shape's howl (#2837)
             case "swim" -> entity.isInWater();
             case "run" -> speed > RUN_SPEED_SQR || entity.isSprinting() && speed > MOVE_SPEED_SQR;
             case "walk" -> speed > MOVE_SPEED_SQR;

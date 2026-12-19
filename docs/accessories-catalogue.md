@@ -33,7 +33,7 @@ heading; climb speed, reach and the like rise with the act as that act's grade, 
   takes one piece of its fuel from the bag by itself.
 - **Grappling hooks** are held in either hand, so a weapon stays in the other. Use throws the line, which holds at once
   where you look; use again lets go. Reach is half the hook's own at Agility 1, full at 50, half again more at 99
-  (`AgilityRules.grappleReach`, the rule ParCool's hook already followed).
+  (`AgilityRules.grappleReach`, the rule the pack's old hooks followed).
 
 <!-- gadgets:begin -->
 ### Wings
@@ -90,39 +90,62 @@ A new piece is a row in its rules file with a new `Verb`, the verb's case in `st
 |---|---|---|
 | Tinkers wings (wing membrane, Act 8) | kept | They are the elytra: speed gliding and rockets. These wings climb and float, as Terraria's do. Aurora Wings are made from a membrane |
 | Create Jetpack's hover pack (Act 4) | kept | Hovering in place to build is its verb; none of the three packs hovers |
-| ParCool's grappling hook (Agility 60) | **Ian's call** ([#3598](https://github.com/cybersicilian/exilecraft/issues/3598)) | Rule 1 says one mod per job, and the Hemp Grapnel does its job at Act 2. Recommended: cut ParCool's item and keep its Agility reach rule, which the family uses |
+| ParCool's grappling hook (Agility 60) and Critters and Companions' hook | **cut** (Ian, 2026-12-18: "build everything"; [#3598](https://github.com/cybersicilian/exilecraft/issues/3598)) | Rule 1 says one mod per job. Both recipes are off and both are cut in the ledger, replaced by the Hemp Grapnel; ParCool's ziplines and other moves stay. `GrappleReachMixin`, which scaled the Critters hook, is gone: the family reads `AgilityRules.grappleReach` itself |
 | Sail-Wings, the Iron Harrier's keepsake | needs a new verb (#3594, #3600) | "Climb when you flap, each beat costs stamina" is now what every pair does |
 | "Powered gear cut" (audit, 2026-11-28) | overruled for packs | Ian's word above. The Arc Pack runs on charge cells, the ammunition the pack's guns already carry |
 
-## Proposed next, from other games
+## Sixteen more, from other games
 
-Not built. Each is one verb the pack has no accessory for today, leaning on a system we already have. Ian picks.
+Built (Ian, 2026-12-18: "build everything"; [#3599](https://github.com/cybersicilian/exilecraft/issues/3599)). Each is
+one verb the pack had no accessory for, leaning on a system we already have. They are worn in the accessory pool
+(`#exile_core:trinket/pieces`), and what does each verb is a worn-item tag (`#exile_core:trinket/<verb>`), so another
+item can share one. The numbers are pure rules (`libs/exile-rules/.../gadget/Trinkets.java`), the verbs are Exile
+Core's `trinket/` package, and the words and recipes come from `tools/accessories/trinkets.py`.
 
-| Piece | Its verb | After | Leans on |
-|---|---|---|---|
-| Hobnail Stompers | Land on a foe: it takes your fall and you don't | Mario, Spelunky's spike shoes | fall damage |
-| Coil-Spring Greaves | Hold sneak to coil; let go to leap, higher the longer you held | Castlevania's gravity boots | stamina |
-| Blast Boots | Your own blasts throw you but don't harm you | Team Fortress 2's Gunboats | explosives, the Powder Harness |
-| Fallclimber's Fins | Swim up falling water | Breath of the Wild's Zora armour | Welkin falls, streams |
-| Stride-Air Soles | Walk on air for a second and a half off a ledge | Ocarina's Hover Boots | none |
-| Spinneret Belt | Sneak in the air to spin a web floor under you; it frays in 20 seconds | Deep Rock Galactic's platform gun | none |
-| Pitcher's Mitt | What you throw flies flat and half again as far | Spelunky | Throwing, `AimSpread` |
-| Aegis Phylactery | A blow drains your mana before your health | Path of Exile's Mind over Matter | `vitals` pools |
-| Bloodletter's Cuff | Out of mana, a spell is paid for in health | Path of Exile's Blood Magic | `vitals` pools |
-| Mender's Cap | Stand still two seconds and you and allies near you mend | Risk of Rain 2's Bustling Fungus | body, limbs |
-| Mourner's Mask | A foe you kill rises to fight for you for 20 seconds | Risk of Rain 2's Happiest Mask | Summoning's warband cap |
-| Dancer's Charm | The less you carry, the faster you swing | Elden Ring's Blue Dancer Charm | `CarryWeight` |
-| Flank Bracer | Blows from the front harm less, blows from behind more | Hades' Myrmidon Bracer | none |
-| Hearth Pebble | A stone that holds what it sat by: warm from a fire, cold from snow, for five minutes | Don't Starve's Thermal Stone | body temperature |
-| Tracker's Nosegay | Fresh tracks and scent trails show to you | Majora's Mask of Scents | `hunt` |
-| Listener's Earring | Speech in a tongue you don't know reads half clear | Majora's Mask of Truth | `tongue`, conlangs |
-| Worn flask | A flask in the pool drinks one charge by itself at its trigger | Terraria's Mana Flower (the audit's own proposal) | alchemy flasks |
+<!-- trinkets:begin -->
+| Piece | Act | Its verb | Made of | After | Leans on |
+|---|---|---|---|---|---|
+| Hearth Pebble (`exile_core:hearth_pebble`) | 1 | It holds what it sat by: worn near a fire it warms you for 5 minutes after, worn in snow it cools you | Cobblestone packed round a flint | Don't Starve's Thermal Stone | body temperature |
+| Pitcher's Mitt (`exile_core:pitchers_mitt`) | 1 | What you throw leaves your hand a quarter faster: flatter, and half again as far | Four leathers laced with string | Spelunky's Pitcher's Mitt | Throwing |
+| Hobnail Stompers (`exile_core:hobnail_stompers`) | 2 | Land on a creature and it takes your fall. You bounce off unharmed | Leather soles shod with iron nuggets | Mario; Spelunky's Spike Shoes | fall damage |
+| Dancer's Charm (`exile_core:dancers_charm`) | 2 | The emptier your bag, the faster you swing: up to a quarter faster with nothing in it | A feather and a copper weight on a string | Elden Ring's Blue Dancer Charm | the bag |
+| Tracker's Nosegay (`exile_core:trackers_nosegay`) | 2 | Creatures near you leave a trail only you can see: green for beasts, red for foes | Flowers tied to a bone | Majora's Mask of Scents | hunting |
+| Fallclimber's Fins (`exile_core:fallclimbers_fins`) | 3 | Hold jump in falling water to swim up it | Dried kelp fins on leather, sealed with slime | Breath of the Wild's Zora Armor | waterfalls, streams, the Welkin's falls |
+| Flank Bracer (`exile_core:flank_bracer`) | 3 | Blows from the front harm a quarter less. Blows from behind harm a quarter more | Two bronze plates on a leather strap | Hades' Myrmidon Bracer | none |
+| Mender's Cap (`exile_core:menders_cap`) | 3 | Stand still for 2 seconds and you, your party and your animals within 4 blocks mend half a heart a second | A wool cap grown over with mushrooms | Risk of Rain 2's Bustling Fungus | the body, parties |
+| Listener's Earring (`exile_core:listeners_earring`) | 3 | Speech and writing in a tongue you know less than half of read half clear | An amethyst drop on a gold ring | Majora's Mask of Truth | tongues |
+| Coil-Spring Greaves (`exile_core:coil_spring_greaves`) | 4 | Hold sneak on the ground to coil, let go to leap: up to 6 blocks after a second and a half. The leap's own fall doesn't harm you | Steel shins on chain springs, strapped with leather | Castlevania's Gravity Boots | stamina |
+| Spinneret Belt (`exile_core:spinneret_belt`) | 4 | Sneak while falling to spin a web floor under you. It frays after 20 seconds | A leather belt with a spider's eye and string | Deep Rock Galactic's Platform Gun | stamina |
+| Blast Boots (`exile_core:blast_boots`) | 5 | Blasts you set off throw you but don't harm you | Leather boots plated in steel, proofed with gunpowder | Team Fortress 2's Gunboats | explosives, the Powder Harness |
+| Aegis Phylactery (`exile_core:aegis_phylactery`) | 5 | A blow takes your mana before your health: 3 mana for each point of harm | Amethyst in a cobalt case, over lapis | Path of Exile's Mind over Matter | the mana bar |
+| Bloodletter's Cuff (`exile_core:bloodletters_cuff`) | 5 | When your mana is nearly gone, the cuff takes a heart and gives a quarter of the bar back | A steel cuff set with a fermented spider eye | Path of Exile's Blood Magic | the mana bar |
+| Stride-Air Soles (`exile_core:stride_air_soles`) | 6 | Walk off a ledge and you keep walking on air for a second and a half. Jump or sneak to drop | Phantom membrane and feathers on leather soles | Ocarina of Time's Hover Boots | none |
+| Mourner's Mask (`exile_core:mourners_mask`) | 6 | A foe you kill rises to fight beside you for 20 seconds. One at a time; champions and bosses stay dead | A bone mask packed with soul sand, on string | Risk of Rain 2's Happiest Mask | Summoning |
+<!-- trinkets:end -->
+
+The seventeenth proposal, the worn flask, was already built: a flask in the pool drinks one of its own charges when
+health or mana runs low (`alchemy/WornFlask`, #1176).
+
+How each is done, where it isn't plain from its line:
+
+- **Coil-Spring Greaves** leap on the server: the wearer's client counts the sneak and asks, the server takes the
+  stamina (10 to 25) and gives the push. The **Fallclimber's Fins** and **Stride-Air Soles** only steer the wearer's
+  own client, and neither lifts them above where they stood.
+- **Spinneret Belt** places `exile_core:spun_web`, a thin sheet with no item and no drops, three blocks square, for 25
+  stamina; it rests two seconds between webs and does nothing while wings are spread.
+- **Mourner's Mask** raises a fresh body of the same kind with the dead one's arms. It can't turn on a player, drops
+  nothing, and is gone if the world loads it back from disk. Nothing in `#c:bosses` or
+  `#exile_core:trinket/never_rises` (creepers among them) rises, nor anything with more than 60 health.
+- **Aegis Phylactery** and **Bloodletter's Cuff** go through `Spellcraft.body()`, the pack's one mana bar; without
+  Iron's Spells there is no bar and they do nothing.
+- **Tracker's Nosegay** keeps each creature's last eight places within 24 blocks and shows them to the wearer alone.
+  The pack had no tracks before it, so the trail is the nose's own.
+- **Dancer's Charm** counts bare slots in the 36-slot bag: the pack weighs blocks you carry, not the bag.
+- **Listener's Earring** is read where speech and pages are heard (`tongue/Hearing.withHelp`); it teaches nothing.
 
 ## Open
 
 - [#3597](https://github.com/cybersicilian/exilecraft/issues/3597): wings and packs drawn on the wearer's back (they
   show only as their icon today), and a rope with body in place of the line.
-- [#3598](https://github.com/cybersicilian/exilecraft/issues/3598): ParCool's hook against the family (Ian's call).
-- [#3599](https://github.com/cybersicilian/exilecraft/issues/3599): the proposals above, by Ian's pick.
 - [#3600](https://github.com/cybersicilian/exilecraft/issues/3600): combinations, loot and research for the
-  seventeen (they are crafted only; `gen_research.py` has not been re-run for them).
+  seventeen and for the sixteen (all are crafted only; `gen_research.py` has not been re-run for them).

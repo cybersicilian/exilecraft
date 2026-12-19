@@ -1723,8 +1723,8 @@
     },
     {
       "id": "crittersandcompanions:grappling_hook",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "crittersandcompanions:iron_dragonfly_armor",
