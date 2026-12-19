@@ -69,7 +69,7 @@ public final class Sentries {
     public static final Vessel.Stats SENTRY = new Vessel.Stats(new Vessel.Crystal(4, 1, Set.of()),
             new Vessel.Shaft(20, 0), new Vessel.Binding(40, 1f), false, false);
 
-    /** The turrets whose cast runs through {@code BasicSpellTurret.shootSpell} (the rotating one has its own aim and stays Ars'). */
+    /** The turrets whose cast runs through {@code BasicSpellTurretTile.shootSpell} (the rotating one has its own aim and stays Ars'). */
     private static final Set<ResourceLocation> TURRETS = Set.of(
             ResourceLocation.fromNamespaceAndPath("ars_nouveau", "basic_spell_turret"),
             ResourceLocation.fromNamespaceAndPath("ars_nouveau", "timer_spell_turret"),

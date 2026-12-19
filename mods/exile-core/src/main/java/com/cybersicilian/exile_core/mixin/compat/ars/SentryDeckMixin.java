@@ -1,8 +1,7 @@
 package com.cybersicilian.exile_core.mixin.compat.ars;
 
 import com.cybersicilian.exile_core.spellcraft.deck.Sentries;
-import com.hollingsworth.arsnouveau.common.block.BasicSpellTurret;
-import net.minecraft.core.BlockPos;
+import com.hollingsworth.arsnouveau.common.block.tile.BasicSpellTurretTile;
 import net.minecraft.server.level.ServerLevel;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,10 +15,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * {@link Sentries} lays no cards on it. Not required: if Ars renames the method the turret keeps its own cast and the
  * GameTest ({@code aSentryFiresAHolyCard}) says so.
  */
-@Mixin(value = BasicSpellTurret.class, remap = false)
+@Mixin(value = BasicSpellTurretTile.class, remap = false)
 abstract class SentryDeckMixin {
-    @Inject(method = "shootSpell", at = @At("HEAD"), cancellable = true, require = 0)
-    private void exile$playDeck(ServerLevel level, BlockPos pos, CallbackInfo ci) {
-        if (Sentries.is(level.getBlockState(pos)) && Sentries.fire(level, pos)) ci.cancel();
+    @Inject(method = "shootSpell()V", at = @At("HEAD"), cancellable = true, require = 0)
+    private void exile$playDeck(CallbackInfo ci) {
+        var tile = (BasicSpellTurretTile) (Object) this;
+        if (tile.getLevel() instanceof ServerLevel level && Sentries.is(tile.getBlockState())
+                && Sentries.fire(level, tile.getBlockPos())) ci.cancel();
     }
 }

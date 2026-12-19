@@ -87,10 +87,11 @@ public final class GlobeGameTest {
     public static void theCoreFloorOpensOnItsFarSide(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
         LayerCrossing.Arrival far = LayerCrossing.below(server, GlobeLayers.of(GlobeLayers.CORE), 300, 0, 0f);
+        int expectedX = (int) Math.floor(300.0 - GlobeLayers.coreRadius());
         if (far == null || far.level().dimension() != GlobeLayers.CORE
-                || (int) Math.floor(far.at().x) != -325 || (int) Math.floor(far.at().z) != 0
+                || (int) Math.floor(far.at().x) != expectedX || (int) Math.floor(far.at().z) != 0
                 || far.yaw() != 180f || !hasLantern(far)) {
-            helper.fail("Falling through the Core's floor at 300, 0 should come up at -325, 0 facing north, got "
+            helper.fail("Falling through the Core's floor at 300, 0 should come up at " + expectedX + ", 0 facing north, got "
                     + (far == null ? "nothing" : far.at() + " yaw " + far.yaw()));
             return;
         }
