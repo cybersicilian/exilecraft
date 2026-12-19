@@ -53,6 +53,7 @@ public final class Hand extends Work {
     private final Visit visit;
     private final LampRound lamps;
     private final CartRun cart;
+    private final BenchCraft bench;
     private Work active;
     @Nullable private WorkGoal current;
     private Task idle = Task.IDLE;
@@ -67,6 +68,7 @@ public final class Hand extends Work {
         visit = new Visit(mob);
         lamps = new LampRound(mob);
         cart = new CartRun(mob);
+        bench = new BenchCraft(mob);
         active = station;
     }
 
@@ -78,6 +80,7 @@ public final class Hand extends Work {
         visit.duty(duty);
         lamps.duty(duty);
         cart.duty(duty);
+        bench.duty(duty);
     }
 
     @Override
@@ -156,6 +159,10 @@ public final class Hand extends Work {
         if (g.handler().equals(WorkGoal.CART)) {
             cart.use(g);
             return cart;
+        }
+        if (g.handler().equals(WorkGoal.BUILD_CRAFT)) {
+            bench.use(g);
+            return bench;
         }
         if (g.handler().equals(WorkGoal.VISIT)) {
             visit.use(g);

@@ -26,7 +26,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * </ul>
  * Every order is answered with the town's sheets, so the table shows what the server holds.
  */
-final class JobsTab {
+public final class JobsTab {
     /** Column starts, from the body's left edge. */
     private static final int X_NAME = 12, X_HANDS = 104, X_POSTS = 132, X_OPEN = 160, X_TASKS = 182, X_LACK = 284;
     private static final int TASK_W = 12;
@@ -42,7 +42,7 @@ final class JobsTab {
     }
 
     /** The server's sheets, kept while a view is open. */
-    static void received(JobNetwork.Book msg) {
+    public static void received(JobNetwork.Book msg) {
         if (TacticalView.active) book = msg;
     }
 

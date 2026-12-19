@@ -46,7 +46,8 @@ final class TownFixtures {
     static final ResourceLocation BOARD = ResourceLocation.fromNamespaceAndPath("exile_legends", "notice_board");
     /** The districts whose painted ground is worked as it lies, so nothing of the town's is stood on it. */
     static final java.util.Set<DistrictKind> WORKED = java.util.EnumSet.of(DistrictKind.FIELD, DistrictKind.MINE,
-            DistrictKind.WOODLOT, DistrictKind.PASTURE, DistrictKind.ROAD, DistrictKind.FISHERY, DistrictKind.GARDEN);
+            DistrictKind.WOODLOT, DistrictKind.PASTURE, DistrictKind.ROAD, DistrictKind.FISHERY, DistrictKind.GARDEN,
+            DistrictKind.HUNTING_GROUND);
 
     private TownFixtures() {
     }

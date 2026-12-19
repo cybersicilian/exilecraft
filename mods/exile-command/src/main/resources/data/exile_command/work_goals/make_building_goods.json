@@ -1,0 +1,20 @@
+{
+  "handler": "build_craft",
+  "trades": [
+    "armorer",
+    "bookbinder",
+    "dyer",
+    "fletcher",
+    "glassblower",
+    "mason",
+    "smith",
+    "tailor",
+    "toolsmith",
+    "weaponsmith"
+  ],
+  "priority": 120,
+  "priority_random": 5,
+  "stuck_ticks": 300,
+  "max_in_town": 6,
+  "icon": "minecraft:oak_stairs"
+}

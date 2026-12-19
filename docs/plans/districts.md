@@ -188,7 +188,7 @@ mechanic, scribe and butcher keep their duty roles (mender, medic, hauler), so t
 | mason | stone | real with a pit | masons quarry the pit for stone when no road waits to be paved (`quarry_pit`, 2026-12-18) |
 | fisher | fish | real with a fishery | fishery worked: a bank beside open water, painted from the post ([townsfolk-jobs.md](../townsfolk-jobs.md)) |
 | gardener | produce | real with a garden | garden worked: the player plants it, gardeners pick what is ripe ([townsfolk-jobs.md](../townsfolk-jobs.md)) |
-| hunter | hides | abstract | hunting has no block: game is wild |
+| hunter | hides, meat | real with a hunting ground | hunting ground worked: wild game shot past a pair of each kind ([townsfolk-jobs.md](../townsfolk-jobs.md)) |
 
 ## 10. Issues (filed 2026-12-06)
 

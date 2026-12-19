@@ -18,7 +18,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * hammer-mark means the town's craftsfolk can make it from raw stock; red means bring it. The newest work is first,
  * so the outline just drawn is at the top. The table only reads: the bill is paid by filling the town's stores.
  */
-final class WorksTab {
+public final class WorksTab {
     private static final int X_NAME = 14, X_NEED = 168, X_HAVE = 208, X_MARK = 248;
     private static final int HEAD = 0xFF2A2218, WORK = 0xFF3A2E1E, LINE = 0x30FFFFFF, TEXT = 0xFFE8E8E8, DIM = 0xFF9A9A9A,
             GOLD = 0xFFFFD27F, GOOD = 0xFF55DD55, WARN = 0xFFFFB030, BAD = 0xFFFF6050;
@@ -32,7 +32,7 @@ final class WorksTab {
     /** A work's own line ({@code need} null) or one line of its bill. */
     private record Line(BuildNetwork.Row work, BuildNetwork.Need need) {}
 
-    static void received(BuildNetwork.Works msg) {
+    public static void received(BuildNetwork.Works msg) {
         if (!TacticalView.active) return;
         book = msg;
         List<Line> out = new ArrayList<>();

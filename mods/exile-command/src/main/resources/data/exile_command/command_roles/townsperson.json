@@ -7,6 +7,7 @@
     "farmer": "hauler",
     "butcher": "hauler",
     "fisher": "district",
+    "hunter": "district",
     "miner": "hauler",
     "smith": "worker",
     "scribe": "medic",

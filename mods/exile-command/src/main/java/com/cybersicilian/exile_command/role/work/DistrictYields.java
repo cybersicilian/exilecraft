@@ -34,7 +34,8 @@ public final class DistrictYields extends SavedData {
     static final int CHECK = 200;
     /** The kinds that yield, and whether their ground renews each day. */
     static final Map<DistrictKind, Boolean> RENEWS = Map.of(DistrictKind.WOODLOT, false, DistrictKind.MINE, false,
-            DistrictKind.FIELD, true, DistrictKind.PASTURE, true, DistrictKind.FISHERY, true, DistrictKind.GARDEN, true);
+            DistrictKind.FIELD, true, DistrictKind.PASTURE, true, DistrictKind.FISHERY, true, DistrictKind.GARDEN, true,
+            DistrictKind.HUNTING_GROUND, true);
 
     private final Map<String, DistrictYield.Tally> tallies = new HashMap<>();
     /** Goods owed to a town (its hall's key) whose stores were unloaded at the day's turn. */
@@ -138,6 +139,7 @@ public final class DistrictYields extends SavedData {
             case WOODLOT -> Felling.grown(level, d);
             case MINE -> Mining.remaining(level, d);
             case PASTURE -> Herding.herd(level, d).size();
+            case HUNTING_GROUND -> Hunting.spare(level, d);     // never more than the head past each kind's pair
             default -> d.cells.size();
         };
     }

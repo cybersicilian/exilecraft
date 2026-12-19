@@ -36,6 +36,8 @@ public record WorkGoal(String id, String handler, String place, Set<String> trad
     public static final String LAMPS = "lamps";
     /** Draw a yard cart on a town errand ({@code hand_cart}) or an inter-town delivery ({@code supply_cart}, #1859). */
     public static final String CART = "cart";
+    /** Make what the town's building works lack, at a bench, from the stores (docs/commissions.md § Craftsfolk, #3621). */
+    public static final String BUILD_CRAFT = "build_craft";
     /** Millénaire's defaults: ten seconds stuck before a recovery, three blocks of reach. */
     public static final int STUCK_TICKS = 200;
     public static final double RANGE = 3.0;
@@ -66,7 +68,7 @@ public record WorkGoal(String id, String handler, String place, Set<String> trad
     public List<String> problems() {
         List<String> out = new ArrayList<>();
         if (!handler.equals(STATION) && !handler.equals(VISIT) && !handler.equals(LAMPS) && !handler.equals(CART)
-                && districtKind().isEmpty()) {
+                && !handler.equals(BUILD_CRAFT) && districtKind().isEmpty()) {
             out.add("unknown handler " + handler);
         }
         if ((handler.equals(STATION) || handler.equals(VISIT) || handler.equals(CART)) && place.isBlank()) {

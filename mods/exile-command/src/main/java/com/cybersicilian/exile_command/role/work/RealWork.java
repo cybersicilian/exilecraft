@@ -13,7 +13,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /**
  * Real work replaces abstract output (#2453, docs/plans/districts.md § 9): a trade whose work has a yielding district
- * (woodcutter, farmer, miner, shepherd, fisher, gardener, and a mason who quarries) makes no daily figure while its town's district of that kind is worked by
+ * (woodcutter, farmer, miner, shepherd, fisher, gardener, hunter, and a mason who quarries) makes no daily figure while its town's district of that kind is worked by
  * real hands, whose goods reach the stores as items and the market from there. A station trade (smith, cook, tailor
  * and the rest, #2467) makes none while one of its people did real work at a station of their town today
  * ({@link TradeStations}). Only installed with Commons.

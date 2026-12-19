@@ -24,6 +24,9 @@ public final class RolesInit {
             e.register(com.cybersicilian.exile_command.role.work.RealWorkGameTest.class);
             e.register(com.cybersicilian.exile_command.role.work.LampRoundGameTest.class);
             e.register(com.cybersicilian.exile_command.role.work.CartRunGameTest.class);
+            e.register(com.cybersicilian.exile_command.role.work.JobsGameTest.class);
+            e.register(com.cybersicilian.exile_command.role.growth.CommissionGameTest.class);
+            e.register(com.cybersicilian.exile_command.role.growth.CommissionRoomsGameTest.class);
         });
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
             com.cybersicilian.exile_command.role.work.RealWork.install();

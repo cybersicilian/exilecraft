@@ -74,8 +74,6 @@ public final class TownGrowth {
                 if (scaffold(level, t, ground)) book.setDirty();
             }
             if (now % GROW_EVERY == 0 && grow(level, book, t, town, now)) book.setDirty();
-            // Craftsfolk turn raw stock into what the works lack (docs/commissions.md).
-            if (now % GROW_EVERY == 0) BuildCrafts.round(level, town);
             // A cavern town's cut rooms (#2784): the room being cut goes forward, and while beds are short another is begun.
             if (CavernRooms.work(level, t)) book.setDirty();
             if (now % GROW_EVERY == 0 && CavernRooms.grow(level, t, town)) book.setDirty();

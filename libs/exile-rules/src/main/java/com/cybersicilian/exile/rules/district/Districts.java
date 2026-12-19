@@ -248,6 +248,7 @@ public final class Districts {
             case WORKSHOP -> "Workshops";
             case FISHERY -> "Fishery";
             case GARDEN -> "Garden";
+            case HUNTING_GROUND -> "Hunting Ground";
         };
     }
 

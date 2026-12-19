@@ -71,12 +71,15 @@ by filling the town's stores; the notice board still posts the same lacks as ask
 
 ## Craftsfolk
 
-Builder, mason, smith, toolsmith, glassblower, tailor, fletcher, mechanic, dyer and bookbinder are craftsfolk
-(`BuildCrafts.CRAFTSFOLK`). Every ten seconds a town's craftsfolk turn raw stock into what its works lack, by the
-game's own crafting and stonecutting recipes, two batches a craftsperson, one step deep (planks for the stairs the
-bill asks for). So the keeper supplies logs, stone and sand, and the planks, stairs, doors, panes and chairs are made
-in town. A town with no craftsfolk makes nothing and the bill stands as written. The choice of what to make is the
-pure rule `Commission.craft`.
+Mason, smith, toolsmith, armorer, weaponsmith, glassblower, tailor, fletcher, dyer and bookbinder are craftsfolk
+(`BuildCrafts.CRAFTSFOLK`; the work goal `make_building_goods`, which the Jobs tab can stop). When a work lacks
+something the game's crafting or stonecutting recipes can make from the stores, a craftsperson takes the batch
+(`BuildCrafts.claim`, up to eight recipes' worth, one step deep: planks for the stairs the bill asks for), and acts it
+out (`role/work/BenchCraft`): they take the stock from the stores, carry it to a station of their own trade, work it
+there stroke by stroke, and carry the goods back to the stores. With no free station they work beside the stores at
+half the pace. So the keeper supplies logs, stone and sand, and the planks, stairs, doors, panes and chairs are made in
+town. Builders raise the walls and gatherers bring raw stock; neither crafts. A town with no craftsfolk makes nothing
+and the bill stands as written. The choice of what to make is the pure rule `Commission.craft`.
 
 ## Checked
 
@@ -90,5 +93,4 @@ pure rule `Commission.craft`.
 - Compile, GameTest and a look in the client: [#3618](https://github.com/cybersicilian/exilecraft/issues/3618).
 - Whether Wayworks' rooms scan as the trade's work room: [#3619](https://github.com/cybersicilian/exilecraft/issues/3619).
 - A compiled library of buildings for hosts without the planner: [#3620](https://github.com/cybersicilian/exilecraft/issues/3620).
-- Craftsfolk act the crafting out at a bench: [#3621](https://github.com/cybersicilian/exilecraft/issues/3621).
 - Planned buildings use plain glass panes; they should use period glass: [#3622](https://github.com/cybersicilian/exilecraft/issues/3622).

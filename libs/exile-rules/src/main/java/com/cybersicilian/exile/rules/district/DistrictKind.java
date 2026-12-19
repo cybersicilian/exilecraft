@@ -21,7 +21,9 @@ public enum DistrictKind {
     /** A shore and its water, where fishers stand and cast (docs/townsfolk-jobs.md § Fishery). */
     FISHERY("fish", "fisher", 0x3A8AC8),
     /** Beds, bushes, gourds and cane a player planted, which gardeners pick and keep (§ Garden). */
-    GARDEN("pick", "gardener", 0xC85A9A);
+    GARDEN("pick", "gardener", 0xC85A9A),
+    /** Wild land, never fenced, where hunters take game past a breeding pair (§ Hunting ground, #3614). */
+    HUNTING_GROUND("hunt", "hunter", 0x7A5A32);
 
     /** The kind's one verb. */
     public final String verb;

@@ -45,7 +45,7 @@ a new task is a JSON file and a lang line (`work_goal.exile_command.<task>`), no
 | cleric | Filling flasks | flasks | its trade's station | | station |
 | mechanic | Fitting parts | create parts | its trade's station | | station (mender by default) |
 | builder | Joining furniture | furniture | its trade's station | | station (mender by default) |
-| hunter | none yet | hides | | | abstract figure ([#3614](https://github.com/cybersicilian/exilecraft/issues/3614)) |
+| **hunter** | Hunting game | hides, meat | **Hunting Ground district** | bow or crossbow | yes, new (#3614) |
 
 The fourteen named station tasks do what the general `craft` goal did (work a station of the trade's skill), but under
 the trade's own name, so the sheet can show them and the town can stop them. Their goods come from the station's
@@ -69,6 +69,13 @@ berry bush (set back two ages), a gourd (melon, pumpkin), a stalk (cane, cactus,
 What counts is in the block tags `exile_command:garden/{bushes,gourds,stalks}`; mod plants join by tag
 ([#3615](https://github.com/cybersicilian/exilecraft/issues/3615)). Berries, melon slices, pumpkins and apples now
 count as the `produce` commodity.
+
+**Hunting ground** (`DistrictKind.HUNTING_GROUND`, verb *hunt*, trade hunter; `role/work/Hunting`, #3614). Paint it
+over wild land; it is never fenced. A hunter with a bow or crossbow (`district_tools/hunting_ground`) stalks to within
+bowshot of a grown wild animal, draws and looses. A new hunter hits half the time and each level adds a point; a miss
+startles the animal. A hit kills it, and the hunter carries what it drops to the ground's out crate. Of each kind of
+animal two grown head are always left, and young, tamed, named or leashed animals are never shot. Two hunters a
+ground. The hunter's daily figure stops while a ground is worked.
 
 **Quarrying** (`quarry_pit`, mason). A mason with no road to pave digs the town's pit with a pickaxe for stone, at a
 lower priority than a miner's digging, so miners get the face first.

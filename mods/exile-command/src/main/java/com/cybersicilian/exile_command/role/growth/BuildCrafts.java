@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -26,22 +27,24 @@ import net.minecraft.world.item.crafting.RecipeType;
 /**
  * Craftsfolk make what the builders lack (docs/commissions.md; Ian, 2026-12-18: "Craftsfolk are the ones who can turn
  * raw materials into intermediary goods or furniture"). A bill asks for planks, stairs, doors, glass panes and chairs;
- * the keeper supplies logs, stone and sand. Each round a town's craftsfolk ({@link #CRAFTSFOLK}, those with a trade)
- * turn stock into the works' lack by the game's own crafting and stonecutting recipes, a few batches each
- * ({@link #BATCHES}), straight in the stores: what a batch takes leaves them and what it gives goes in. A town with no
- * craftsfolk makes nothing, and the bill stands as written.
+ * the keeper supplies logs, stone and sand. A craftsperson ({@link #CRAFTSFOLK}) with nothing of their own trade more
+ * pressing takes a batch here ({@link #claim}), carries its stock from the stores to their bench, works it there and
+ * carries the goods back ({@code role.work.BenchCraft}, #3621), by the game's own crafting and stonecutting recipes.
+ * A town with no craftsfolk makes nothing, and the bill stands as written.
  *
- * <p>The choice of what to make is the pure rule {@link Commission#craft}. Not yet acted out at a bench: the goods
- * change in the stores while the craftsfolk are at work elsewhere (see the doc's open list).
+ * <p>The choice of what to make is the pure rule {@link Commission#craft}.
  */
 public final class BuildCrafts {
     private BuildCrafts() {}
 
-    /** The trades that make building goods. Gatherers (woodcutter, miner, farmer) bring the raw stock and are not among them. */
-    public static final Set<String> CRAFTSFOLK = Set.of("builder", "mason", "smith", "toolsmith", "glassblower", "tailor",
-            "fletcher", "mechanic", "dyer", "bookbinder");
-    /** Batches one craftsperson manages a round (a round is ten seconds, {@code TownGrowth.GROW_EVERY}). */
-    static final int BATCHES = 2;
+    /**
+     * The trades that make building goods (the work goal {@code make_building_goods} lists the same). Gatherers
+     * (woodcutter, miner, farmer) bring the raw stock, and builders raise the walls; neither is among them.
+     */
+    public static final Set<String> CRAFTSFOLK = Set.of("mason", "smith", "toolsmith", "armorer", "weaponsmith", "glassblower",
+            "tailor", "fletcher", "dyer", "bookbinder");
+    /** Batches one craftsperson carries the stock for in one trip to the bench. */
+    static final int CARRY = 8;
 
     private static final Map<RecipeManager, Map<Item, RecipeHolder<?>>> INDEX = new IdentityHashMap<>();
 
@@ -95,15 +98,30 @@ public final class BuildCrafts {
         });
     }
 
+    /** One trip's work: what to take from the stores, and what the bench turns it into. */
+    public record Batch(Item item, Map<Item, Integer> took, int gave, int batches) {}
+
+    private record Held(UUID town, String item, int gave, long until) {}
+
+    /** What each craftsperson has in hand, so two don't make the same goods; a claim lapses after {@link #HOLD} ticks. */
+    private static final Map<UUID, Held> HELD = new HashMap<>();
+    /** Towns with nothing to make, and when to look again: a look reads every store in the town. */
+    private static final Map<UUID, Long> QUIET = new HashMap<>();
+    static final int HOLD = 1200, RELOOK = 200;
+
     /**
-     * One round for a town: its craftsfolk make what its works lack, and what those goods lack in turn one step down
-     * (planks for the stairs), from the stores round the hall. True when anything was made.
+     * The next goods for the craftsperson {@code who} to make for {@code town}: what its works lack (and what those
+     * goods lack one step down: planks for the stairs), less what other craftsfolk have in hand, as far as the stores
+     * can pay, at most {@link #CARRY} batches. Empty when there is nothing to make or nothing to make it from.
      */
-    static boolean round(ServerLevel level, CommonsTowns.View town) {
-        int hands = CommonsJobs.count(level, town.hall(), CRAFTSFOLK);
-        if (hands <= 0) return false;
+    public static Optional<Batch> claim(ServerLevel level, CommonsTowns.View town, UUID who) {
+        long now = level.getGameTime();
+        Long quiet = QUIET.get(town.id());
+        if (quiet != null && now >= quiet - RELOOK && now < quiet) return Optional.empty();
+        HELD.values().removeIf(h -> now >= h.until() || now < h.until() - HOLD);
+        HELD.remove(who);
         Map<Item, Integer> wanted = TownGrowth.wanted(level, town.id(), town.hall());
-        if (wanted.isEmpty()) return false;
+        if (wanted.isEmpty()) return quiet(town, now);
         TownBuilds.Town builds = TownBuilds.get(level).town(town.id());
         Map<ResourceLocation, Long> stock = TownGrowth.stores(level, builds, town.hall());
         Map<String, Integer> lacking = new HashMap<>();
@@ -125,25 +143,27 @@ public final class BuildCrafts {
                 });
             });
         }
+        for (Held h : HELD.values()) {                        // in another's hands already
+            if (h.town().equals(town.id())) lacking.computeIfPresent(h.item(), (k, n) -> n - h.gave() > 0 ? n - h.gave() : null);
+        }
         Map<String, Long> have = new HashMap<>();
         stock.forEach((id, n) -> have.put(id.toString(), n));
-        boolean made = false;
-        for (Commission.Made m : Commission.craft(lacking, recipes, have, hands * BATCHES)) {
-            boolean paid = true;
-            for (Map.Entry<String, Integer> in : m.took().entrySet()) {
-                Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(in.getKey()));
-                int got = CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(item), in.getValue()).getCount();
-                paid &= got >= in.getValue();
-            }
-            if (!paid) continue;                              // the stores changed under us: what was taken is spent, nothing is made
-            Item out = BuiltInRegistries.ITEM.get(ResourceLocation.parse(m.item()));
-            for (int left = m.gave(); left > 0;) {
-                int n = Math.min(left, out.getDefaultMaxStackSize());
-                CoreStores.put(level, town.hall(), TownGrowth.STORES, new ItemStack(out, n));
-                left -= n;
-            }
-            made = true;
-        }
-        return made;
+        List<Commission.Made> made = Commission.craft(lacking, recipes, have, CARRY);
+        if (made.isEmpty()) return quiet(town, now);
+        Commission.Made m = made.get(0);
+        Map<Item, Integer> took = new LinkedHashMap<>();
+        m.took().forEach((id, n) -> took.put(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), n));
+        HELD.put(who, new Held(town.id(), m.item(), m.gave(), now + HOLD));
+        return Optional.of(new Batch(BuiltInRegistries.ITEM.get(ResourceLocation.parse(m.item())), took, m.gave(), m.batches()));
+    }
+
+    private static Optional<Batch> quiet(CommonsTowns.View town, long now) {
+        QUIET.put(town.id(), now + RELOOK);
+        return Optional.empty();
+    }
+
+    /** The craftsperson is done with what they held (made, or given up). */
+    public static void release(UUID who) {
+        HELD.remove(who);
     }
 }

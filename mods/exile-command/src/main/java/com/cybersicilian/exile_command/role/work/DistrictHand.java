@@ -50,7 +50,7 @@ public final class DistrictHand extends Work {
     /** Which district each trade works. */
     static final Map<String, DistrictKind> TRADES = Map.of("woodcutter", DistrictKind.WOODLOT, "farmer", DistrictKind.FIELD,
             "miner", DistrictKind.MINE, "shepherd", DistrictKind.PASTURE, "mason", DistrictKind.ROAD,
-            "fisher", DistrictKind.FISHERY, "gardener", DistrictKind.GARDEN);
+            "fisher", DistrictKind.FISHERY, "gardener", DistrictKind.GARDEN, "hunter", DistrictKind.HUNTING_GROUND);
     /** Each kind's tool, as the item tag {@code exile_command:district_tools/<kind>} lists it (data, #2466). */
     static Predicate<ItemStack> tool(DistrictKind kind) {
         net.minecraft.tags.TagKey<net.minecraft.world.item.Item> tag = ItemTags.create(
@@ -65,7 +65,8 @@ public final class DistrictHand extends Work {
             DistrictKind.PASTURE, new Craft(tool(DistrictKind.PASTURE), (level, d, lvl, from, stores) -> Herding.next(level, d, stores, from)),
             DistrictKind.ROAD, new Craft(tool(DistrictKind.ROAD), (level, d, lvl, from, stores) -> Paving.next(level, d, stores)),
             DistrictKind.FISHERY, new Craft(tool(DistrictKind.FISHERY), (level, d, lvl, from, stores) -> Fishing.next(level, d, lvl, from)),
-            DistrictKind.GARDEN, new Craft(tool(DistrictKind.GARDEN), (level, d, lvl, from, stores) -> Gardening.next(level, d, from)));
+            DistrictKind.GARDEN, new Craft(tool(DistrictKind.GARDEN), (level, d, lvl, from, stores) -> Gardening.next(level, d, from)),
+            DistrictKind.HUNTING_GROUND, new Craft(tool(DistrictKind.HUNTING_GROUND), (level, d, lvl, from, stores) -> Hunting.next(level, d, lvl, from)));
     /** Ticks between strokes at trade level 1; each level takes one off, down to {@link #FASTEST}. */
     static final int STROKE = 14, FASTEST = 4;
     /** A district with nothing to do is looked at again after this many ticks, not every second. */

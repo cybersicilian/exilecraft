@@ -177,7 +177,7 @@ public final class TownTemplates extends SavedData {
         return tag;
     }
 
-    private static TownTemplates load(CompoundTag tag, HolderLookup.Provider registries) {
+    static TownTemplates load(CompoundTag tag, HolderLookup.Provider registries) {
         TownTemplates out = new TownTemplates();
         for (Tag t : tag.getList("templates", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;

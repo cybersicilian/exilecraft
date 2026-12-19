@@ -1,0 +1,19 @@
+{
+  "handler": "hunt",
+  "trades": [
+    "hunter"
+  ],
+  "priority": 110,
+  "priority_random": 10,
+  "stuck_ticks": 400,
+  "range": 10,
+  "max_per_place": 2,
+  "town_limits": {
+    "#exile_commons:commodities/hides": 256
+  },
+  "icon": "minecraft:bow",
+  "yields": [
+    "hides",
+    "meat"
+  ]
+}
