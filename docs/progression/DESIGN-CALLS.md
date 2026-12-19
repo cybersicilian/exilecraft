@@ -30,8 +30,7 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    metal with the Mechanic Repair Arm. Creative items and items made only from mods not in the pack (Cataclysm, L2
    Hostility, L2 Complements, Allthemodium, Legendary Monsters) are hidden. (Ice and Fire joined the pack on 2026-12-06: families/dragons.md.)
 4. **Golem material collisions (rule 11), open.** Iron brings no trait; andesite alloy and brass both resist magic and
-   carry Create's mechanical modifiers; cardboard (a decoy) and chocolate are joke materials. Applied: unchanged; #629
-   settles them along with the pack's own metals (electrum, bellbronze, Scorchsteel, starsteel), one trait each.
+   carry Create's mechanical modifiers; cardboard (a decoy) and chocolate are joke materials. Applied (#2952): iron gains thorn (retaliate); electrum conducts (thunder immune, quick), bellbronze tolls (sonic boom), Scorchsteel burns clean (fire immune), starsteel mends (healing), each in data/exile/modulargolems_config/materials. Brass and andesite still share magic resistance (their files live in Create's mod, not touched here). Electrum overlaps copper's thunder immunity.
 5. **Constructs take no Resonance cell.** The worker golems run on a cell (docs/automata.md); constructs cost their
    metal and their repairs instead, so the two kinds stay apart. Option: make every golem, constructs too, need a cell.
    Applied: no cell.

@@ -1,0 +1,25 @@
+{
+  "ingredients": {
+    "exile:starsteel": {
+      "item": "exile_tinkers:starsteel_ingot"
+    }
+  },
+  "modifiers": {
+    "exile:starsteel": {
+      "modulargolems:tf_healing": 1
+    }
+  },
+  "partLimitation": {},
+  "repairIngredients": {
+    "exile:starsteel": {
+      "item": "exile_tinkers:starsteel_ingot"
+    }
+  },
+  "stats": {
+    "exile:starsteel": {
+      "modulargolems:attack": 8.0,
+      "modulargolems:max_health": 250.0,
+      "modulargolems:regen": 2.0
+    }
+  }
+}

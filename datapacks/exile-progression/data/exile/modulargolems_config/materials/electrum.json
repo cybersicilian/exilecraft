@@ -1,0 +1,25 @@
+{
+  "ingredients": {
+    "exile:electrum": {
+      "item": "oritech:electrum_ingot"
+    }
+  },
+  "modifiers": {
+    "exile:electrum": {
+      "modulargolems:thunder_immune": 1
+    }
+  },
+  "partLimitation": {},
+  "repairIngredients": {
+    "exile:electrum": {
+      "item": "oritech:electrum_ingot"
+    }
+  },
+  "stats": {
+    "exile:electrum": {
+      "modulargolems:attack": 6.0,
+      "modulargolems:max_health": 80.0,
+      "modulargolems:speed": 0.2
+    }
+  }
+}

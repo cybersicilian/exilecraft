@@ -1,0 +1,24 @@
+{
+  "ingredients": {
+    "exile:scorchsteel": {
+      "item": "exile_frontier:scorchsteel_ingot"
+    }
+  },
+  "modifiers": {
+    "exile:scorchsteel": {
+      "modulargolems:fire_immune": 1
+    }
+  },
+  "partLimitation": {},
+  "repairIngredients": {
+    "exile:scorchsteel": {
+      "item": "exile_frontier:scorchsteel_ingot"
+    }
+  },
+  "stats": {
+    "exile:scorchsteel": {
+      "modulargolems:attack": 8.0,
+      "modulargolems:max_health": 200.0
+    }
+  }
+}

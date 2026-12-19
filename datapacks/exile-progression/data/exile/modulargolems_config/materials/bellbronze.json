@@ -1,0 +1,24 @@
+{
+  "ingredients": {
+    "exile:bellbronze": {
+      "item": "exile_frontier:bellbronze_ingot"
+    }
+  },
+  "modifiers": {
+    "exile:bellbronze": {
+      "modulargolems:sonic_boom": 1
+    }
+  },
+  "partLimitation": {},
+  "repairIngredients": {
+    "exile:bellbronze": {
+      "item": "exile_frontier:bellbronze_ingot"
+    }
+  },
+  "stats": {
+    "exile:bellbronze": {
+      "modulargolems:attack": 7.0,
+      "modulargolems:max_health": 150.0
+    }
+  }
+}
