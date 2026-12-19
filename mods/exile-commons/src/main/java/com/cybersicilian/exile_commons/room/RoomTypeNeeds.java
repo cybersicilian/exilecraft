@@ -42,7 +42,7 @@ public final class RoomTypeNeeds {
         NEEDS.put(RoomType.TAVERN, List.of(count("bar", 1), count("table", 1), count("seat", 4)));
         NEEDS.put(RoomType.WORKSHOP, List.of(n("workbench", r -> r.count("workbench") + r.count("anvil") > 0
                 || r.hasAnyWork("create:") || r.hasAnyWork("tconstruct:"))));
-        NEEDS.put(RoomType.FARMHOUSE, List.of(n("composter", r -> r.count("composter") + r.count("trough") > 0), n("crops", r -> r.crops() > 0)));
+        NEEDS.put(RoomType.FARMHOUSE, List.of(n("composter", r -> r.count("composter") + r.count("trough") > 0), n("crops", r -> r.crops() > 0 || r.count("fodder") > 0)));
         NEEDS.put(RoomType.STOREHOUSE, List.of(n("storage_3", r -> r.count("storage") + r.count("crate") >= 3)));
         NEEDS.put(RoomType.SHOP, List.of(count("counter", 1), n("display", r -> r.count("display") + r.count("register") > 0)));
         NEEDS.put(RoomType.STUDY, List.of(n("desk", r -> r.count("desk") > 0 || r.hasAnyWork("lectern")), count("shelf", 1)));

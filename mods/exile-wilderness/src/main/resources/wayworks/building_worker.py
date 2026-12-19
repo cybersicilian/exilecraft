@@ -28,6 +28,79 @@ from rooms import encode
 from town_raise import Raised
 
 SMALLEST = 9
+AIR = ('minecraft:air', {})
+# What the pack's room rules ask of a trade's work room, beyond what Wayworks furnishes (exilecraft Commons
+# RoomTypeNeeds; the pack's own blocks where the vanilla one is cut): a building lacking one gets it against a wall
+# of its largest room. A block the running game lacks is left out when the template is placed.
+FITTINGS = {
+    'farmhouse': ['minecraft:composter', 'minecraft:hay_block'],
+    'bakehouse': ['exile_core:roasting_hearth'],
+    'shrine': ['exile_core:shrine_altar'],
+    'inn': ['brewery:bar_counter'],
+    'storehouse': ['exile_core:oak_barrel'] * 3,
+}
+SIDES = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def joined(room):
+    """Whether a set of floor cells is one piece to walk."""
+    if not room:
+        return True
+    seen, todo = set(), [next(iter(room))]
+    while todo:
+        c = todo.pop()
+        if c in seen or c not in room:
+            continue
+        seen.add(c)
+        todo.extend((c[0]+dx, c[1]+dz) for dx, dz in SIDES)
+    return len(seen) == len(room)
+
+
+def fit(cells, trade):
+    """Stands the trade's missing fittings in the largest room: by a wall, off the doors, and never cutting the room
+    in two. Cells are template cells with the floor at y 0."""
+    have = [b for b, _ in cells.values()]
+    want = [b for i, b in enumerate(FITTINGS.get(trade, ())) if FITTINGS[trade][:i+1].count(b) > have.count(b)]
+    if not want:
+        return
+
+    def at(x, y, z):
+        return cells.get((x, y, z), AIR)[0]
+
+    def free(x, y, z):
+        return at(x, y, z) == AIR[0]
+
+    top = max(y for _, y, _ in cells)
+    floor = {(x, z) for (x, y, z) in cells if y == 0 and not free(x, 0, z) and free(x, 1, z) and free(x, 2, z)
+             and any(not free(x, h, z) for h in range(3, top+1))}
+    rooms, left = [], set(floor)
+    while left:
+        room, todo = set(), [next(iter(left))]
+        while todo:
+            c = todo.pop()
+            if c in left:
+                left.discard(c)
+                room.add(c)
+                todo.extend((c[0]+dx, c[1]+dz) for dx, dz in SIDES)
+        rooms.append(room)
+    if not rooms:
+        return
+    room = max(rooms, key=lambda r: (len(r), sorted(r)))
+
+    def walls(c):
+        return sum((c[0]+dx, c[1]+dz) not in floor and not free(c[0]+dx, 1, c[1]+dz) for dx, dz in SIDES)
+
+    def by_door(c):
+        return any(at(c[0]+dx, y, c[1]+dz).endswith('_door') for dx, dz in SIDES for y in (1, 2))
+
+    for block in want:
+        spots = [c for c in room if walls(c) and not by_door(c) and joined(room - {c})]
+        if not spots:
+            return
+        c = min(spots, key=lambda c: (-walls(c), c))
+        cells[(c[0], 1, c[1])] = (block, {})
+        room.discard(c)
+        floor.discard(c)
 
 
 class Commissioned(Raised):
@@ -36,6 +109,7 @@ class Commissioned(Raised):
         here is one their stores pay for. The floor is the template's bottom layer, as in the pack's own stamps."""
         low = [min(p[i] for p in self.f.c.cells) for i in range(3)]
         cells = {(x-low[0], y-low[1], z-low[2]): s for (x, y, z), s in self.f.c.cells.items()}
+        fit(cells, self.trade)
         return encode([max(p[i] for p in cells)+1 for i in range(3)], cells)
 
 

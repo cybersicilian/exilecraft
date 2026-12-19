@@ -56,6 +56,16 @@ public final class TownRooms {
     private static final Map<String, SurveyCache> SURVEY_CACHE = new HashMap<>();
     private static long cacheHits, cacheMisses, lastScanNanos;
 
+    /**
+     * A building the town raised for a purpose (Exile Command's commissions, docs/commissions.md): every room with a
+     * cell inside {@code box} counts as each of {@code types}, whatever else it reads as.
+     */
+    public record Deed(net.minecraft.world.level.levelgen.structure.BoundingBox box, Set<RoomType> types) {
+    }
+
+    /** Who names a town's deeds. Deeds are read when the town's ground is surveyed, so one must stand before its walls do. */
+    public static volatile java.util.function.BiFunction<ServerLevel, SettlementData.Town, List<Deed>> deeds = (level, town) -> List.of();
+
     public static void clearCache() {
         SURVEY_CACHE.clear();
         cacheHits = 0;
@@ -145,6 +155,7 @@ public final class TownRooms {
             LevelBlockGrid grid = new LevelBlockGrid(level);
             placed = new ArrayList<>();
             int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+            List<Deed> deeded = deeds.apply(level, town);
             for (BlockPos door : doors) for (int[] side : sides) {
                 Pos seed = new Pos(door.getX() + side[0], door.getY(), door.getZ() + side[1]);
                 if (visited.contains(seed) || grid.kind(seed.x(), seed.y(), seed.z()) != com.cybersicilian.exile.rules.BlockGrid.Kind.OPEN) continue;
@@ -164,7 +175,17 @@ public final class TownRooms {
                     RoomType type = typed == null ? RoomType.UNKNOWN : RoomType.byId(typed.type());
                     if (type == null) type = RoomType.UNKNOWN;
                     // A specialised room counts as its parent too: a smithy is a workshop to the town's smith (2026-12-09).
-                    for (RoomType t = type; t != null; t = t.parent()) counts.merge(t, 1, Integer::sum);
+                    // A room of a building the town raised for a purpose counts as that purpose's room too, and is
+                    // found as one, however its furniture reads.
+                    Set<RoomType> counted = java.util.EnumSet.noneOf(RoomType.class);
+                    for (RoomType t = type; t != null; t = t.parent()) counted.add(t);
+                    for (Deed deed : deeded) {
+                        if (room.interior().stream().noneMatch(c -> deed.box().isInside(c.x(), c.y(), c.z()))) continue;
+                        RoomType read = type;
+                        if (deed.types().stream().noneMatch(read::is)) type = deed.types().iterator().next();
+                        for (RoomType d : deed.types()) for (RoomType t = d; t != null; t = t.parent()) counted.add(t);
+                    }
+                    for (RoomType t : counted) counts.merge(t, 1, Integer::sum);
                     placed.add(box(type.id(), room));
                     if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
                     scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0),

@@ -9,8 +9,10 @@ This covers the ordinary trades (farmer, fisher, smith and the rest). Specialist
 their own system: [townsfolk-roster.md](townsfolk-roster.md). "Town center" is read as the Command Post's town page
 (key O), where the town's goods, rooms and stations are already managed.
 
-**State: written 2026-12-18, not compiled and not booted** (no-build rule). Only the pure staffing rules were run
-(`StaffingTest`, 8 tests, with `javac` alone). The check is [#3613](https://github.com/cybersicilian/exilecraft/issues/3613).
+**State: compiled and GameTested 2026-12-18.** `StaffingTest` (8 tests) passes under Gradle; `JobsGameTest` passes in
+`:exile-command:runGameTestServer`: a fisher by open water lands a catch, a gardener picks a ripe bush and leaves it, a
+hunter takes game past a pair and leaves the pair. Not looked at in a client: the Jobs tab
+([#3613](https://github.com/cybersicilian/exilecraft/issues/3613)).
 
 ## 1. A job is a sheet of tasks
 

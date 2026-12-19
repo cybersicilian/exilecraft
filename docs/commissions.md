@@ -81,16 +81,34 @@ half the pace. So the keeper supplies logs, stone and sand, and the planks, stai
 town. Builders raise the walls and gatherers bring raw stock; neither crafts. A town with no craftsfolk makes nothing
 and the bill stands as written. The choice of what to make is the pure rule `Commission.craft`.
 
+## A commissioned building is its trade's work room
+
+Wayworks furnishes a building as a home of its tradition: one great room, read by the pack's room rules as whatever
+its commonest furniture says (a smithy as an apothecary, a bakehouse and a workshop as libraries, a farmhouse as a
+bedroom). So the town goes by what it commissioned: every room inside a commissioned site counts as the work room of
+the trades its kind houses, and a storehouse's as a storehouse, beside whatever its furniture reads as
+(`compat/CommonsDeeds`, read by Commons' `TownRooms.deeds` when the town's ground is surveyed). A building raised by
+hand is still read by its furniture alone.
+
+The helper also stands what a room rule asks for and the planner leaves out (`FITTINGS` in `building_worker.py`): a
+composter and hay in a farmhouse, a roasting hearth in a bakehouse, a shrine altar in a shrine, a bar counter in an
+inn, three oak barrels in a storehouse; against a wall of the largest room, off the doors. The composter and the hay
+bale are furniture now (`furniture/vanilla.json`), and a farmhouse may keep hay in place of crops (`RoomTypeNeeds`).
+
 ## Checked
 
-- `CommissionTest`: 9 tests pass (javac and JUnit only).
-- The helper, run against the Wayworks checkout: a crown smithy at 11 by 9, a fen farmhouse at 13 by 11 in brick, an
-  inn, a hearth cottage at 9 by 9; an unknown trade and an 8 by 9 outline are refused.
-- Not compiled, not run in the game: everything in Exile Command, Exile Core and Exile Wilderness.
+- Compiled 2026-12-18: the rules, Exile Core, Commons, Wilderness and Command. `CommissionTest` 9 tests and
+  `StaffingTest` 8 tests pass under Gradle.
+- GameTests (`:exile-command:runGameTestServer`, 2026-12-18): `CommissionGameTest` (the stores dress the building;
+  stairs and planks resolve to recipes from the stock; a commissioned plan is kept, saved and loaded; one building a
+  trade) and `CommissionRoomsGameTest` (eight planned buildings, fixtures in `structure/commission_test/`, each give
+  the town its trades' work room; the inn only where its bar's mod is loaded).
+- The helper, run against the Wayworks checkout: the nine kinds in the crown tradition at 11 by 9, a fen inn at 13 by
+  11 in brick; an unknown trade and an 8 by 9 outline are refused.
+- Not looked at in a client: the outline tool, the Works tab, a craftsperson at the bench.
 
 ## Open
 
-- Compile, GameTest and a look in the client: [#3618](https://github.com/cybersicilian/exilecraft/issues/3618).
-- Whether Wayworks' rooms scan as the trade's work room: [#3619](https://github.com/cybersicilian/exilecraft/issues/3619).
+- A look in the client: [#3618](https://github.com/cybersicilian/exilecraft/issues/3618).
 - A compiled library of buildings for hosts without the planner: [#3620](https://github.com/cybersicilian/exilecraft/issues/3620).
 - Planned buildings use plain glass panes; they should use period glass: [#3622](https://github.com/cybersicilian/exilecraft/issues/3622).

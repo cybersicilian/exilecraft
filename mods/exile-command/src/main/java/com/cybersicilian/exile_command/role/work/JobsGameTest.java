@@ -62,7 +62,7 @@ public final class JobsGameTest {
         return s;
     }
 
-    @GameTest(template = "field", timeoutTicks = 40)
+    @GameTest(template = "field", timeoutTicks = 40, skyAccess = true)
     public static void aFisherByOpenWaterLandsACatch(GameTestHelper h) {
         on(h, "Bankside", DistrictKind.FISHERY, () -> {
             for (int x = 2; x < 6; x++) for (int z = 2; z < 6; z++) h.setBlock(x, 1, z, Blocks.WATER);
@@ -78,7 +78,7 @@ public final class JobsGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "field", timeoutTicks = 40)
+    @GameTest(template = "field", timeoutTicks = 40, skyAccess = true)
     public static void aGardenerPicksARipeBushAndLeavesIt(GameTestHelper h) {
         BlockPos bush = new BlockPos(4, 2, 4);
         on(h, "Berrywick", DistrictKind.GARDEN,
@@ -95,7 +95,7 @@ public final class JobsGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "field", timeoutTicks = 40)
+    @GameTest(template = "field", timeoutTicks = 40, skyAccess = true)
     public static void aHunterTakesGamePastAPairAndLeavesThePair(GameTestHelper h) {
         on(h, "Deerholt", DistrictKind.HUNTING_GROUND, () -> { }, (level, ground) -> {
             PathfinderMob hunter = h.spawn(RoleGameTest.townsperson(), new BlockPos(6, 2, 6));

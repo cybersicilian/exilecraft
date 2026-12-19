@@ -54,6 +54,7 @@ public final class ExileCommand {
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {
             com.cybersicilian.exile_command.compat.CommonsTowns.installStalls();
             com.cybersicilian.exile_command.compat.CommonsTowns.installBuildAsks();   // building goods on the notice board
+            com.cybersicilian.exile_command.compat.CommonsDeeds.install();   // a commissioned building is its trade's work room
         }
         // The generated settlements' road tree: hamlets and steadings to their hub, hubs toward the Foundry (#2699).
         if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) com.cybersicilian.exile_command.compat.SettlementHubs.install();
