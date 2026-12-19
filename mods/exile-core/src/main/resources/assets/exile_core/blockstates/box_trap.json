@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "baited=false,sprung=false": {
+      "model": "exile_core:block/box_trap"
+    },
+    "baited=false,sprung=true": {
+      "model": "exile_core:block/box_trap_sprung"
+    },
+    "baited=true,sprung=false": {
+      "model": "exile_core:block/box_trap_baited"
+    },
+    "baited=true,sprung=true": {
+      "model": "exile_core:block/box_trap_sprung"
+    }
+  }
+}

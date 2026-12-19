@@ -1,0 +1,26 @@
+{
+  "_comment": "Set traps (families/fishing.md \u00a7 Traps): a slatted box, a prop stick and a trip string.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:wooden_slabs"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "result": {
+    "id": "exile_core:box_trap",
+    "count": 1
+  }
+}

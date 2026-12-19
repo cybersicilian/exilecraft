@@ -183,6 +183,35 @@ is a collision (the Angler Earring was cut for it).
 Already in the pack and worn the same way: the Angler's Hat (Artifacts), Tide's climate gauge and depth meter, and the
 Angler's Almanac combination (fish finder, weather radio and lunar calendar in one slot).
 
+## Traps
+
+Ian, 2026-12-18: "I would like traps, for fishing and for ground critters too". Each trap has its own water or ground,
+so none is a second copy of another. The fish traps share one stock a chunk (`TrapWater`, with Night Lines), so a
+second trap in the same water thins the catch instead of doubling it.
+
+| Trap | Where | Bait | What it takes |
+|---|---|---|---|
+| Fish Weir (multiblock) | Running water | None | River fish, every two minutes |
+| Fish Pot (`exile_core:fish_pot`) | Still water, sunk in it | Any bait a hook takes, one piece a fish | The easy waters' fish; no crates. Holds 5 |
+| Crab Trap (Crabber's Delight) | Open water, 3x3 | Fish or chum | Shellfish only |
+| Fishing Net (Create: Integrated Farming) | On a contraption, or set with Fish Traps | None | Fish as it moves |
+| Rod Holder | The bank | The rod's own | One haul a night, with Night Lines |
+| Box Trap (`exile_core:box_trap`) | The ground | One piece of `#exile_core:trap_bait` | One small ground critter, alive |
+
+**Fish Pot** (`mods/exile-core/.../fishing/trap/FishPotBlock.java`): five sticks and a string. Use bait on it; an empty
+hand lifts the catch, or the bait when there is none. A lift comes every two minutes, sooner on quicker bait (a fifth
+off for each point of bite speed, to half at most), so a netted fly fills a pot fastest. A fish uses a piece of bait
+unless the bait is one that stays on; a netted insect's empty net comes up with the fish. A float stands up on a pot
+with a catch. It rolls as the weir does (a Fishing 1 hand, no rod), and running water is the weir's.
+
+**Box Trap** (`.../fishing/trap/BoxTrapBlock.java`): three wooden slabs, a stick and a string, set on solid ground.
+Baited with seeds, grain, roots, fruit or scraps, it calls the ground critters within 8 blocks and drops on the first
+to walk in. Ground critters are bestiary critters that walk, no wider than a block: no fliers, none in water, nobody's
+pet. The critter is held alive: an empty net takes it as a netted critter (so a trapped beetle is bait, and a trapped
+rabbit goes to a cage or terrarium), an empty hand or breaking the trap lets it go. Fliers stay the net's catch.
+
+Not built: per-bait draws for the box trap (which critter a bait calls). Today any bait calls any ground critter.
+
 ## Open
 
 - The Tinkers rod casts Tide's hook (`#tide:casts_tide_hook`, FORK.md change 5; Exile Tinkers' `TideRodGameTest`).

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "full=false,waterlogged=false": {
+      "model": "exile_core:block/fish_pot"
+    },
+    "full=false,waterlogged=true": {
+      "model": "exile_core:block/fish_pot"
+    },
+    "full=true,waterlogged=false": {
+      "model": "exile_core:block/fish_pot_full"
+    },
+    "full=true,waterlogged=true": {
+      "model": "exile_core:block/fish_pot_full"
+    }
+  }
+}

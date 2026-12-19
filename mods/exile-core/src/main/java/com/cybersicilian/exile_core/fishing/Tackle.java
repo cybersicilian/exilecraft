@@ -69,6 +69,7 @@ public final class Tackle {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         AnglerGear.init();
+        com.cybersicilian.exile_core.fishing.trap.Traps.init(modBus);   // the fish pot and the box trap
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 e.accept(LURE);

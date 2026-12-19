@@ -1,0 +1,360 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/spruce_trapdoor",
+    "slat": "minecraft:block/spruce_trapdoor",
+    "stick": "minecraft:block/stripped_spruce_log",
+    "bait": "minecraft:block/hay_block_top"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        6,
+        2
+      ],
+      "to": [
+        14,
+        8,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            8,
+            14,
+            10
+          ],
+          "texture": "#slat"
+        },
+        "south": {
+          "uv": [
+            2,
+            8,
+            14,
+            10
+          ],
+          "texture": "#slat"
+        },
+        "west": {
+          "uv": [
+            2,
+            8,
+            14,
+            10
+          ],
+          "texture": "#slat"
+        },
+        "east": {
+          "uv": [
+            2,
+            8,
+            14,
+            10
+          ],
+          "texture": "#slat"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#slat"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#slat"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          0,
+          14
+        ]
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        3,
+        6,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            10,
+            14,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "south": {
+          "uv": [
+            2,
+            10,
+            3,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "west": {
+          "uv": [
+            2,
+            10,
+            14,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "east": {
+          "uv": [
+            2,
+            10,
+            14,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            3,
+            14
+          ],
+          "texture": "#slat"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          0,
+          14
+        ]
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        6,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            10,
+            3,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "south": {
+          "uv": [
+            13,
+            10,
+            14,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "west": {
+          "uv": [
+            2,
+            10,
+            14,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "east": {
+          "uv": [
+            2,
+            10,
+            14,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "down": {
+          "uv": [
+            13,
+            2,
+            14,
+            14
+          ],
+          "texture": "#slat"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          0,
+          14
+        ]
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        13
+      ],
+      "to": [
+        13,
+        6,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            10,
+            13,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "south": {
+          "uv": [
+            3,
+            10,
+            13,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "west": {
+          "uv": [
+            13,
+            10,
+            14,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "east": {
+          "uv": [
+            2,
+            10,
+            3,
+            16
+          ],
+          "texture": "#slat"
+        },
+        "down": {
+          "uv": [
+            3,
+            2,
+            13,
+            3
+          ],
+          "texture": "#slat"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          0,
+          14
+        ]
+      }
+    },
+    {
+      "from": [
+        7.5,
+        0,
+        3
+      ],
+      "to": [
+        8.5,
+        7,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            9,
+            8.5,
+            16
+          ],
+          "texture": "#stick"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            9,
+            8.5,
+            16
+          ],
+          "texture": "#stick"
+        },
+        "west": {
+          "uv": [
+            3,
+            9,
+            4,
+            16
+          ],
+          "texture": "#stick"
+        },
+        "east": {
+          "uv": [
+            12,
+            9,
+            13,
+            16
+          ],
+          "texture": "#stick"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            3,
+            8.5,
+            4
+          ],
+          "texture": "#stick"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            12,
+            8.5,
+            13
+          ],
+          "texture": "#stick"
+        }
+      }
+    }
+  ]
+}

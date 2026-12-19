@@ -66,6 +66,18 @@
     "text": "exile_core.process.storehouse.goal",
     "tooltip": true
   },
+  "process_fish_pot": {
+    "trigger": "look",
+    "match": "exile_core:fish_pot",
+    "text": "exile_core.process.fish_pot.goal",
+    "tooltip": true
+  },
+  "process_box_trap": {
+    "trigger": "look",
+    "match": "exile_core:box_trap",
+    "text": "exile_core.process.box_trap.goal",
+    "tooltip": true
+  },
   "process_rod_holder": {
     "trigger": "look",
     "match": "exile_core:rod_holder",

@@ -1,0 +1,28 @@
+{
+  "_comment": "What a box trap takes as bait (fishing/trap/Traps): seeds, grain, roots, fruit and scraps. One piece sets the trap; the critter eats it.",
+  "replace": false,
+  "values": [
+    "#minecraft:villager_plantable_seeds",
+    "minecraft:wheat",
+    "minecraft:carrot",
+    "minecraft:apple",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:bread",
+    "minecraft:melon_slice",
+    "minecraft:beetroot",
+    "minecraft:rotten_flesh",
+    {
+      "id": "#c:seeds",
+      "required": false
+    },
+    {
+      "id": "#c:foods/berry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/raw_meat",
+      "required": false
+    }
+  ]
+}
