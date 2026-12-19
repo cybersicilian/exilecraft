@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:whale_shark",
+  "kind": "creature",
+  "act": 1,
+  "level": 30,
+  "habitat": [
+    "exile_wilderness:barrier_reef",
+    "exile_wilderness:shoals",
+    "exile_wilderness:sargasso"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.whale_shark",
+  "behaviour": "exile_core.bestiary.exile_wilderness.whale_shark.behaviour"
+}

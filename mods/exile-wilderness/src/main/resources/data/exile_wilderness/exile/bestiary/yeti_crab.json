@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:yeti_crab",
+  "kind": "critter",
+  "act": 3,
+  "level": 40,
+  "habitat": [
+    "exile_wilderness:vent_field",
+    "exile_wilderness:trench",
+    "exile_wilderness:hadal_trench"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.yeti_crab",
+  "behaviour": "exile_core.bestiary.exile_wilderness.yeti_crab.behaviour"
+}

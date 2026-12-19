@@ -1,0 +1,12 @@
+{
+  "entity": "exile_wilderness:horseshoe_crab",
+  "kind": "critter",
+  "act": 0,
+  "level": 15,
+  "habitat": [
+    "exile_wilderness:tidal_flats",
+    "exile_wilderness:salt_marsh"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.horseshoe_crab",
+  "behaviour": "exile_core.bestiary.exile_wilderness.horseshoe_crab.behaviour"
+}

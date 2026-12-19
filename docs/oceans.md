@@ -152,26 +152,78 @@ which creature lives in which kind of water (cold, temperate, warm, deep, coast,
 writes it as tags the other mods read and as spawn modifiers that load only with the mod. `--roster` prints this
 table; `--check` finds stale files.
 
-| Water | Creatures added |
+| Water | Creatures added (ours in bold) |
 |---|---|
-| `kelp_forest` | bluefish, comb jelly, herring, lobster, orca, sea bunny, spider crab, sunfish |
-| `ice_shelf` | bluefish, comb jelly, herring, lobster, orca, puffin, seal, spider crab, sunfish |
-| `shoals` | bluefish, cachalot whale, coastal crab, flying fish, great white shark, hammerhead shark, herring, sea bunny, sea cow, tuna |
-| `boundary_sea` | bluefish, cachalot whale, coastal crab, flying fish, great white shark, hammerhead shark, herring, tuna |
-| `sargasso` | ancientscales, barracuda, giant clam, great white shark, hammerhead shark, mimic octopus, plentifins, sea cow, seahorse, sunfish |
-| `barrier_reef` | ancientscales, barracuda, flying fish, giant clam, great white shark, hammerhead shark, mantis shrimp, mimic octopus, plentifins, sea bunny, seahorse, sunfish |
-| `trench` | angler fish, cachalot whale, comb jelly, dumbo octopus, spider crab, tuna |
-| `vent_field` | angler fish, cachalot whale, comb jelly, dumbo octopus, giant squid, tuna |
-| `salt_marsh` | coastal crab, lobster, seagull |
-| `tidal_flats` | coastal crab, mantis shrimp, seagull |
-| `black_sand_coast` | coastal crab, lobster, puffin, seagull |
-| `fathom` | abyss angler, angler fish, anglerfish, cachalot whale, comb jelly, dumbo octopus, glowfish, jellyfish, luminescent jellyfish |
-| `abyssal_plain` | abyss angler, angler fish, anglerfish, blobfish, deep grouper, dumbo octopus, giant isopod, glowfish, spider crab |
-| `hadal_trench` | abyss angler, angler fish, anglerfish, giant isopod, shadow snapper |
+| `kelp_forest` | **beluga**, **humpback whale**, **krill swarm**, **leafy sea dragon**, **wolf eel**, bluefish, comb jelly, herring, lobster, orca, sea bunny, spider crab, sunfish |
+| `ice_shelf` | **beluga**, **krill swarm**, **narwhal**, **walrus**, bluefish, comb jelly, herring, lobster, orca, puffin, seal, spider crab, sunfish |
+| `shoals` | **basking shark**, **cuttlefish**, **humpback whale**, **krill swarm**, **whale shark**, bluefish, cachalot whale, coastal crab, flying fish, great white shark, hammerhead shark, herring, sea bunny, sea cow, tuna |
+| `boundary_sea` | **basking shark**, **humpback whale**, **krill swarm**, **oarfish**, bluefish, cachalot whale, coastal crab, flying fish, great white shark, hammerhead shark, herring, tuna |
+| `sargasso` | **man o' war**, **sargassum frogfish**, **whale shark**, ancientscales, barracuda, giant clam, great white shark, hammerhead shark, mimic octopus, plentifins, sea cow, seahorse, sunfish |
+| `barrier_reef` | **cleaner shrimp**, **cuttlefish**, **lionfish**, **moray**, **whale shark**, ancientscales, barracuda, flying fish, giant clam, great white shark, hammerhead shark, mantis shrimp, mimic octopus, plentifins, sea bunny, seahorse, sunfish |
+| `trench` | **oarfish**, **yeti crab**, angler fish, cachalot whale, comb jelly, dumbo octopus, spider crab, tuna |
+| `vent_field` | **yeti crab**, angler fish, cachalot whale, comb jelly, dumbo octopus, giant squid, tuna |
+| `salt_marsh` | **hermit crab**, **horseshoe crab**, coastal crab, lobster, seagull |
+| `tidal_flats` | **hermit crab**, **horseshoe crab**, coastal crab, mantis shrimp, seagull |
+| `black_sand_coast` | **hermit crab**, **walrus**, coastal crab, lobster, puffin, seagull |
+| `fathom` | **gulper eel**, **oarfish**, **siphonophore**, **vampire squid**, abyss angler, angler fish, anglerfish, cachalot whale, comb jelly, dumbo octopus, glowfish, jellyfish, luminescent jellyfish |
+| `abyssal_plain` | **pack crab**, **sea cucumber**, abyss angler, angler fish, anglerfish, blobfish, deep grouper, dumbo octopus, giant isopod, glowfish, spider crab |
+| `hadal_trench` | **gulper eel**, **snailfish**, **yeti crab**, abyss angler, angler fish, anglerfish, giant isopod, shadow snapper |
 
 These join what each biome had (seals, otters, blobfish, the Abyssal Chasm's life in the Fathom, and every Tide and
 Naturalist fish that goes by the ocean tag). Not yet seen in a client: a mod's own spawn rule may still turn a
 creature down by height or temperature. More kinds do not mean more animals, because Minecraft caps water creatures
-at 5 and water ambient at 20 a player; raising the sea's caps is an open call. Creatures of our own, for the waters and
-roles no mod fills (narwhals under the ice, a siphonophore in the midnight water, the Tread's pack crab), are listed in
-#3624.
+at 5 and water ambient at 20 a player; raising the sea's caps is an open call. Creatures of our own are the next section.
+
+## Sea creatures of our own (2026-12-18)
+
+Ian, 2026-12-18, of the list of twenty-five in #3624: "build everything".
+
+Twenty-five creatures for the waters and jobs no mod in the pack fills, each with one thing it does. They are one
+entity class with a kind (`entity/sea/SeaCreature`), their jobs in one file (`SeaVerbs`), and one model class over
+boxes that a script writes.
+
+| File | What it holds |
+|---|---|
+| `mods/exile-wilderness/tools/sea_roster.py` | The roster: name, scientific name, waters and weights, the bestiary's plain line and account |
+| `mods/exile-wilderness/tools/gen_sea_creatures.py` | Spawns, bestiary pages, names, jar tag, ledger and naming-table rows, from the roster |
+| `tools/textures/sea_creatures.py` | Each creature's boxes, skin, scale and moving parts; writes `client/sea/SeaShapes.java` and the skins |
+| `entity/sea/SeaCreature.java`, `SeaVerbs.java` | The kinds' sizes and paces; how they get about; what each does |
+
+They get about in four ways: swimmers and drifters hang weightless in water and steer for a wet spot, floor walkers
+and shore walkers keep their weight and walk the bottom. None uses pathfinding. The deep's kinds are counted in
+their own spawn pool (the one axolotls use), so the shallows cannot starve the deep.
+
+| Creature | Scientific name | Waters | What it does |
+|---|---|---|---|
+| Narwhal | *Monodon monoceros* | `ice_shelf` | Swims in pods under the ice and breaks a breathing hole with its tusk. The hole stays open: fish at it. |
+| Beluga | *Delphinapterus leucas* | `ice_shelf`, `kelp_forest` | Follows boats. Sings when something built lies on the sea floor near it: a wreck, a ruin. |
+| Walrus | *Odobenus rosmarus* | `ice_shelf`, `black_sand_coast` | Hauls out in herds and warns off anyone who walks onto its beach. Strike one and the whole herd answers. |
+| Leafy Sea Dragon | *Phycodurus eques* | `kelp_forest` | Holds still beside kelp and passes for a frond. A collector's catch: look for the frond with an eye. |
+| Wolf Eel | *Anarrhichthys ocellatus* | `kelp_forest` | Keeps to a den in the rocks and never leaves it. Bites a hand that comes within reach of the den. |
+| Basking Shark | *Cetorhinus maximus* | `shoals`, `boundary_sea` | Harmless. Swims open-mouthed after krill, and small fish school in its wake. |
+| Humpback Whale | *Megaptera novaeangliae* | `kelp_forest`, `shoals`, `boundary_sea` | Breaches. Keeps to cold water in summer and passes through the open sea the rest of the year. Eats krill swarms. |
+| Krill Swarm | *Euphausia superba* | `shoals`, `boundary_sea`, `kelp_forest`, `ice_shelf` | A drifting pink cloud. Whales and the great sharks come to eat it. A critter net takes a swarm for bait. |
+| Man o' War | *Physalia physalis* | `sargasso` | Drifts on the weed line under a blue sail. The threads trailing five blocks below it sting whatever swims through. |
+| Sargassum Frogfish | *Histrio histrio* | `sargasso` | Sits in the weed mats and does not move until a small fish passes, which it swallows in one lunge. |
+| Lionfish | *Pterois volitans* | `barrier_reef` | Does not attack. Its spines poison whoever touches it or strikes it by hand. |
+| Moray | *Gymnothorax javanicus* | `barrier_reef` | Dens in the reef. Lunges at a swimmer who passes its hole, bites once and draws back. |
+| Cuttlefish | *Sepia officinalis* | `barrier_reef`, `shoals` | Turns the colour of whatever lies under it. |
+| Cleaner Shrimp | *Lysmata amboinensis* | `barrier_reef` | Keeps a station on the reef. Large fish come to it and wait their turn to be cleaned, and leave healed. |
+| Whale Shark | *Rhincodon typus* | `barrier_reef`, `shoals`, `sargasso` | Harmless. Take hold of its fin with an empty hand and it carries you. Eats krill swarms. |
+| Horseshoe Crab | *Limulus polyphemus* | `tidal_flats`, `salt_marsh` | Walks the shallows. On the nights of the full and the new moon it comes ashore in numbers to spawn. |
+| Hermit Crab | *Pagurus bernhardus* | `tidal_flats`, `black_sand_coast`, `salt_marsh` | Wears a borrowed shell. Offer it a nautilus shell and it moves in, leaving behind what it had gathered. |
+| Yeti Crab | *Kiwa hirsuta* | `vent_field`, `trench`, `hadal_trench` | Lives only beside a live vent and waves its arms in the warm water. Where it stands, the smoker still burns. |
+| Siphonophore | *Praya dubia* | `fathom` | A lit rope forty blocks long, hanging in the midnight water. Seen from far off; it does nothing but drift. |
+| Vampire Squid | *Vampyroteuthis infernalis* | `fathom` | When approached or struck it throws out a cloud of light, turns its cloak over itself and is gone. |
+| Oarfish | *Regalecus glesne* | `fathom`, `trench`, `boundary_sea` | Keeps to the deep. Rises towards the top of the water when a storm is coming above. |
+| Sea Cucumber | *Scotoplanes globosa* | `abyssal_plain` | Walks the ooze in herds, all facing the current, eating mud. Now and then one leaves a pellet of clean clay. |
+| Pack Crab | *Macrocheira kaempferi* | `abyssal_plain` | A long-legged crab of the plain that takes a lead and carries a load on its back. Loaded, it walks slower. |
+| Gulper Eel | *Eurypharynx pelecanoides* | `hadal_trench`, `fathom` | Comes to a fishing line and swallows the whole lure, hook and float. What it swallowed is in it when it dies. |
+| Snailfish | *Pseudoliparis swirei* | `hadal_trench` | The deepest fish there is. It lives only near the very bottom of the trenches: to hold one is to have been there. |
+
+**Where it stands.** Built, and on a server all twenty-five were summoned in the Fathom and ticked for forty seconds with no errors (23 still stood; the krill swarm and a sea cucumber did not, in a crowd of 25 at one spot that included three krill eaters). Not yet seen in a client, so the models and skins are first drafts
+(boxes and colour ramps) and the paces are untested guesses. No GameTest yet. Simplifications worth knowing: the
+humpback's migration is a spawn rule by local season, not a journey; the horseshoe crab's spawning is a walk up the
+beach with no eggs laid; the hermit crab takes only a nautilus shell; the beluga sings at any structure within three
+chunks, not only wrecks; the gulper keeps a swallowed lure as string and iron. None has a spawn egg or its own drops
+yet. The creature remodel pipeline (docs/creatures.md) can draw over any of them.

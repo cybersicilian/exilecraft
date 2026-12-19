@@ -1,0 +1,12 @@
+{
+  "entity": "exile_wilderness:beluga",
+  "kind": "creature",
+  "act": 1,
+  "level": 20,
+  "habitat": [
+    "exile_wilderness:ice_shelf",
+    "exile_wilderness:kelp_forest"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.beluga",
+  "behaviour": "exile_core.bestiary.exile_wilderness.beluga.behaviour"
+}

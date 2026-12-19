@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:humpback_whale",
+  "kind": "creature",
+  "act": 1,
+  "level": 30,
+  "habitat": [
+    "exile_wilderness:kelp_forest",
+    "exile_wilderness:shoals",
+    "exile_wilderness:boundary_sea"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.humpback_whale",
+  "behaviour": "exile_core.bestiary.exile_wilderness.humpback_whale.behaviour"
+}

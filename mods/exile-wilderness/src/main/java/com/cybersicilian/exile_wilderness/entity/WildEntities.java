@@ -72,6 +72,20 @@ public final class WildEntities {
         }
     }
 
+    /** The sea creatures of our own (#3624): twenty-five kinds, one class ({@link com.cybersicilian.exile_wilderness.entity.sea.SeaCreature}). */
+    public static final Map<com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind,
+            DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_wilderness.entity.sea.SeaCreature>>> SEA_CREATURES =
+            new EnumMap<>(com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind.class);
+
+    static {
+        for (var kind : com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind.values()) {
+            SEA_CREATURES.put(kind, TYPES.register(kind.id(), () -> EntityType.Builder
+                    .<com.cybersicilian.exile_wilderness.entity.sea.SeaCreature>of(
+                            (t, l) -> new com.cybersicilian.exile_wilderness.entity.sea.SeaCreature(t, l, kind), kind.category())
+                    .sized(kind.width, kind.height).clientTrackingRange(10).build(ExileWilderness.id(kind.id()).toString())));
+        }
+    }
+
     /** The crystalback (#1514): one cave critter for every gem, its gem the place's ({@link GemCritterHomes}). */
     public static final DeferredHolder<EntityType<?>, EntityType<Crystalback>> CRYSTALBACK = TYPES.register("crystalback",
             () -> EntityType.Builder.<Crystalback>of(Crystalback::new, MobCategory.AMBIENT).sized(0.4F, 0.35F).eyeHeight(0.2F)
@@ -183,6 +197,13 @@ public final class WildEntities {
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(CRYSTALBACK.get(), SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Crystalback::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE));
         GemCritterHomes.register();
+        modBus.addListener((EntityAttributeCreationEvent e) -> SEA_CREATURES.forEach((kind, type) ->
+                e.put(type.get(), com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.attributes(kind).build())));
+        modBus.addListener((RegisterSpawnPlacementsEvent e) -> SEA_CREATURES.forEach((kind, type) -> e.register(type.get(),
+                kind.move == com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Move.SHORE ? SpawnPlacementTypes.ON_GROUND : SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (t, level, reason, pos, random) -> com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.checkSpawnRules(kind, level, reason, pos, random),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE)));
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(GLOWWORM.get(), Glowworm.attributes().build()));
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(GLOWWORM.get(), SpawnPlacementTypes.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Glowworm::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE));

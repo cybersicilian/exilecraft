@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:man_o_war",
+  "kind": "monster",
+  "act": 1,
+  "level": 25,
+  "habitat": [
+    "exile_wilderness:sargasso"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.man_o_war",
+  "behaviour": "exile_core.bestiary.exile_wilderness.man_o_war.behaviour"
+}
