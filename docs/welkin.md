@@ -162,10 +162,16 @@ the others are tried in turn. Every kind holds the island's chest and has a verb
 | Wind shrine | Major (2), Bloom Isle (2), pad | Six windspar poles of unlike heights in a ring, a bell, an amethyst chime or a lantern hung from each, round a calcite dais | ring |
 | Fledging ledge | Major (2), Gale Isle (2), pad | A deck on four tall posts with a plank run out over nothing, a windsock, hay heaped below | leap |
 | Sky biers | Major (1), Gale Isle (2), pad | Three platforms on single poles, bones and a skull on each under white wool; the grave goods on the tallest | pay respects |
+| Watch spire | Major (2), Gale Isle (2), pad | One mast 22 tall, braced at the foot, a crow's nest two-thirds up and a signal deck with a brazier on top | signal |
+| Twin towers | Major (2), Gale Isle (1), pad | Two square windspar towers of unlike heights, a flight-hole near each top, joined high up by a sagging, railless rope bridge | cross |
+| Tiered roost | Major (2), Gale Isle (2), pad | A mast with five open rings of perches, each narrower than the one below, nests on the lowest | perch |
+| Stilt granary | Major (2), Bloom Isle (2), pad | A round bin under a thatch cap on four long legs with rat-guards, its only opening a hatch under the eaves | gather |
+| Wind wheel | Major (2), Bloom Isle (1), pad | A tapering tower with a four-armed wheel of wool sails and an open lantern room on top | read the wind |
 | Fortress of Solitude | Its own island over the Hardlands, pad (certain; one per world) | A dark-stone curtain wall, four spired towers and a keep with the throne and the phylactery, and a sky bridge out to each of three lieutenants' castles on their own islets; its blight taints the islands within 448 blocks ([places/fortress-of-solitude.md](places/fortress-of-solitude.md)) | storm |
 
-Four of these are **the Aviari's** (`AviariBuildings`; Ian, 2026-12-18: "more aviari themed structures as well in
-the welkin"): the loft, the wind shrine, the fledging ledge and the sky biers. They are built in windspar and for
+Nine of these are **the Aviari's** (Ian, 2026-12-18: "more aviari themed structures as well in the welkin", then
+"more structures, towers, etc."): the loft, the wind shrine, the fledging ledge and the sky biers (`AviariBuildings`),
+and the watch spire, the twin towers, the tiered roost, the stilt granary and the wind wheel (`AviariTowers`). They are built in windspar and for
 wings: none has a ground door, a stair or a ladder, so whoever comes on foot brings blocks to climb by. No Aviari
 stand at them yet ([#3623](https://github.com/cybersicilian/exilecraft/issues/3623)). `AviariGameTest` builds each and
 writes its blocks out; `python3 tools/worldgen/aviari_preview.py DUMP_DIR OUT.png` draws them in flat colours:

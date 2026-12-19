@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Aviari's island buildings ({@link AviariBuildings}) as their builders lay them: each stands within its kind's
+ * The Aviari's island buildings ({@link AviariBuildings}, {@link AviariTowers}) as their builders lay them: each stands within its kind's
  * footprint and height, holds the island's chest (one block with contents, whatever the pack's finds make of the barrel), and leaves no way in at the ground but the open air.
  * Each is also written out block by block to {@code aviari-dump/<kind>.txt} in the run folder, which
  * {@code tools/worldgen/aviari_preview.py} draws.
@@ -34,7 +34,8 @@ public final class AviariGameTest {
     }
 
     private static final IslandBuilding[] KINDS = {IslandBuilding.AVIARI_LOFT, IslandBuilding.WIND_SHRINE,
-            IslandBuilding.FLEDGING_LEDGE, IslandBuilding.SKY_BIER};
+            IslandBuilding.FLEDGING_LEDGE, IslandBuilding.SKY_BIER, IslandBuilding.WATCH_SPIRE, IslandBuilding.TWIN_TOWERS,
+            IslandBuilding.TIERED_ROOST, IslandBuilding.STILT_GRANARY, IslandBuilding.WIND_WHEEL};
 
     @GameTest(template = "empty", timeoutTicks = 400)
     public static void theAviariBuildingsStandWithinTheirPads(GameTestHelper helper) {
@@ -60,7 +61,7 @@ public final class AviariGameTest {
                     return;
                 }
                 blocks++;
-                if (level.getBlockEntity(p) != null && !s.is(Blocks.BELL) && !s.is(Blocks.SKELETON_SKULL)) barrels++;   // the chest, as the pack keeps finds (LootHolds)
+                if (level.getBlockEntity(p) != null && !s.is(Blocks.BELL) && !s.is(Blocks.SKELETON_SKULL) && !s.is(Blocks.CAMPFIRE)) barrels++;   // the chest, as the pack keeps finds (LootHolds)
                 dump.append(x).append(' ').append(y).append(' ').append(z).append(' ').append(BuiltInRegistries.BLOCK.getKey(s.getBlock())).append('\n');
             }
             try {

@@ -44,6 +44,16 @@ public enum IslandBuilding implements StringRepresentable {
     FLEDGING_LEDGE("fledging_ledge", Siting.PAD, 6, 13, AviariBuildings::fledgingLedge),
     /** Aviari sky biers: their dead laid on platforms on tall poles, the grave goods on the tallest. Verb: pay respects. */
     SKY_BIER("sky_bier", Siting.PAD, 5, 12, AviariBuildings::skyBier),
+    /** An Aviari watch spire: one tall mast with a crow's nest and a signal deck with a brazier on top. Verb: signal. */
+    WATCH_SPIRE("watch_spire", Siting.PAD, 4, 26, AviariTowers::watchSpire),
+    /** Aviari twin towers of unlike heights joined high up by a railless rope bridge. Verb: cross. */
+    TWIN_TOWERS("twin_towers", Siting.PAD, 8, 19, AviariTowers::twinTowers),
+    /** An Aviari tiered roost: a mast with five open rings of perches, narrowing as they climb. Verb: perch. */
+    TIERED_ROOST("tiered_roost", Siting.PAD, 6, 24, AviariTowers::tieredRoost),
+    /** An Aviari granary on four long legs, its only opening a hatch under the thatch. Verb: gather. */
+    STILT_GRANARY("stilt_granary", Siting.PAD, 4, 15, AviariTowers::stiltGranary),
+    /** An Aviari wind wheel: a tapering tower with a four-armed wheel of sails and an open lantern room. Verb: read the wind. */
+    WIND_WHEEL("wind_wheel", Siting.PAD, 6, 20, AviariTowers::windWheel),
     /**
      * The Fortress of Solitude (docs/places/fortress-of-solitude.md): the Dread Lich's fortress, which is its whole
      * island: an outer curtain at the rim, an inner ward with his lieutenants' three ranges, the keep. Verb: storm.

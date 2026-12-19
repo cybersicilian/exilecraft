@@ -77,6 +77,8 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **Town tongues 12/18** (written, not compiled): a town's home tongue is one of six regional tongues (`"towns": true` in the tongue's file: hedge, fell, tide, fen, rootsong, gloam; `TownTongue.regional`), not any of the 15. The other nine are heard only from their own peoples. Towns already saved keep theirs. docs/languages.md § Six in the towns.
 
+**Aviari towers 12/18** ([#3623](https://github.com/cybersicilian/exilecraft/issues/3623)): five more island buildings (`world/island/AviariTowers`: watch spire, twin towers, tiered roost, stilt granary, wind wheel), nine Aviari kinds in all. `AviariGameTest` builds all nine and passes (Wilderness GameTests 17:53: only `thecoreflooropensonitsfarside` fails, not this work's). Still unseen in a generated world.
+
 **Aviari buildings 12/18** ([#3623](https://github.com/cybersicilian/exilecraft/issues/3623)): four new island buildings on the Welkin's wild islands (`world/island/AviariBuildings`: loft, wind shrine, fledging ledge, sky biers; docs/welkin.md). `AviariGameTest` passes (Wilderness GameTests 17:01: three others fail, not this work's: `everypocketdigsalitvugofitsnests`, `thebladestandsinitsstone`, `thecoreflooropensonitsfarside`). Not seen in a generated world; no Aviari at them.
 
 **Sky city networks 12/18** ([#3589](https://github.com/cybersicilian/exilecraft/issues/3589)): isles at unlike heights (9 under to 12 over the hall's) and in varied numbers and places; bridges sag and wind (`SkyBridge` bow, wind, sag) and make a graph (tree plus loops; the `RING` form is a two-shell scatter); one roost isle a town (`Plan.roost`, `SkyWorks.roost`). Command built, `SkyIsleTest` 10 pass; this version not booted.

@@ -25,36 +25,36 @@ final class AviariBuildings {
     private AviariBuildings() {
     }
 
-    private static BlockState planks() {
+    static BlockState planks() {
         return Placer.modBlock("exile_wilderness:windspar_planks", Blocks.SPRUCE_PLANKS);
     }
 
-    private static BlockState post() {
+    static BlockState post() {
         return Placer.modBlock("exile_wilderness:stripped_windspar_log", Blocks.STRIPPED_SPRUCE_LOG);
     }
 
     /** A pole: a fence joined to nothing. */
-    private static BlockState pole() {
+    static BlockState pole() {
         return Placer.modBlock("exile_wilderness:windspar_fence", Blocks.SPRUCE_FENCE);
     }
 
-    private static BlockState slab(boolean top) {
+    static BlockState slab(boolean top) {
         BlockState s = Placer.modBlock("exile_wilderness:windspar_slab", Blocks.SPRUCE_SLAB);
         return s.hasProperty(SlabBlock.TYPE) ? s.setValue(SlabBlock.TYPE, top ? SlabType.TOP : SlabType.BOTTOM) : s;
     }
 
-    private static BlockState beam(Placer pl, Direction.Axis local) {
+    static BlockState beam(Placer pl, Direction.Axis local) {
         Direction.Axis axis = local == Direction.Axis.Y ? local : pl.turn(local == Direction.Axis.X ? Direction.EAST : Direction.SOUTH).getAxis();
         BlockState s = post();
         return s.hasProperty(RotatedPillarBlock.AXIS) ? s.setValue(RotatedPillarBlock.AXIS, axis) : s;
     }
 
-    private static BlockState lantern(boolean hanging) {
+    static BlockState lantern(boolean hanging) {
         return Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, hanging);
     }
 
     /** A nest: hay, now and then with a turtle egg's worth of pale wool in it. */
-    private static BlockState nest(RandomSource rnd) {
+    static BlockState nest(RandomSource rnd) {
         return rnd.nextInt(4) == 0 ? Blocks.WHITE_WOOL.defaultBlockState()
                 : Blocks.HAY_BLOCK.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
     }

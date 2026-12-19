@@ -4,7 +4,7 @@
 
 DUMP_DIR is `aviari-dump/` in the Exile Wilderness GameTest run folder: one `<kind>.txt` per building, a line per
 block (`x y z block_id`), written by `AviariGameTest`. Drawn in flat colours with island_preview's renderer and
-sky_city_preview's block colours, each on a pad of grass, from two sides.
+sky_city_preview's block colours, each on a pad of grass.
 """
 import sys
 from pathlib import Path
@@ -17,7 +17,9 @@ import island_preview as ip
 import sky_city_preview as sc
 
 NAMES = {"aviari_loft": "Aviari loft (reach)", "wind_shrine": "Wind shrine (ring)",
-         "fledging_ledge": "Fledging ledge (leap)", "sky_bier": "Sky biers (pay respects)"}
+         "fledging_ledge": "Fledging ledge (leap)", "sky_bier": "Sky biers (pay respects)",
+         "watch_spire": "Watch spire (signal)", "twin_towers": "Twin towers (cross)", "tiered_roost": "Tiered roost (perch)",
+         "stilt_granary": "Stilt granary (gather)", "wind_wheel": "Wind wheel (read the wind)"}
 
 
 def grid(path, pal):
@@ -39,11 +41,15 @@ def grid(path, pal):
 def main(argv):
     dump, out = Path(argv[1]), argv[2]
     pal = sc.Palette()
-    rows = []
-    for kind, label in NAMES.items():
+    shots, rows = [], []
+    for kind, label in NAMES.items():   # one view each, three to a row
+        if not (dump / f"{kind}.txt").exists():
+            continue
         g = grid(dump / f"{kind}.txt", pal)
         ip.COLOURS = pal.colours
-        rows.append([ip.render(g, az, 28, 12, label if i == 0 else "from behind") for i, az in enumerate((35, 215))])
+        shots.append(ip.render(g, 35, 28, 10, label))
+    for i in range(0, len(shots), 3):
+        rows.append(shots[i:i + 3])
     canvas = Image.new("RGB", (max(sum(i.width for i in r) for r in rows), sum(max(i.height for i in r) for r in rows)), ip.SKY)
     y = 0
     for r in rows:

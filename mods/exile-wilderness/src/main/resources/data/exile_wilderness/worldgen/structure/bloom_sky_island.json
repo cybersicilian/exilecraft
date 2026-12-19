@@ -56,6 +56,14 @@
       {
         "kind": "aviari_loft",
         "weight": 1
+      },
+      {
+        "kind": "stilt_granary",
+        "weight": 2
+      },
+      {
+        "kind": "wind_wheel",
+        "weight": 1
       }
     ]
   },

@@ -76,6 +76,26 @@
       {
         "kind": "sky_bier",
         "weight": 1
+      },
+      {
+        "kind": "watch_spire",
+        "weight": 2
+      },
+      {
+        "kind": "twin_towers",
+        "weight": 2
+      },
+      {
+        "kind": "tiered_roost",
+        "weight": 2
+      },
+      {
+        "kind": "stilt_granary",
+        "weight": 2
+      },
+      {
+        "kind": "wind_wheel",
+        "weight": 2
       }
     ]
   },

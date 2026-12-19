@@ -17746,3 +17746,4 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **Four kinds, one verb each:** loft (reach), wind shrine (ring), fledging ledge (leap), sky biers (pay respects). New `IslandBuilding` kinds, not a new structure type.
 - **For wings:** windspar, no ground door, stair or ladder. A player on foot builds up; that is the many-roads answer, not a key.
 - **Weights:** major islands 2, 2, 2 and 1 beside the six old kinds; Bloom Isles get the shrine and loft, Gale Isles the ledge and biers.
+- **Five towers more** (Ian, same day: "more structures, towers, etc."; `AviariTowers`): watch spire (signal), twin towers (cross), tiered roost (perch), stilt granary (gather), wind wheel (read the wind). Weight 2 each on major islands, so the Aviari now make up about two thirds of what a major island carries; Gale Isles get the spire, roost and towers, Bloom Isles the granary and wheel.
