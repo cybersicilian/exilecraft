@@ -112,7 +112,8 @@ public final class WayworksSiteStructure extends Structure {
         long seed = WayworksTowns.seed(ctx.seed(), chunk.x, chunk.z) ^ kinds.hashCode() * 0x9E3779B97F4A7C15L;
         String kind = kinds.get((int) Math.floorMod(seed >>> 17, (long) kinds.size()));
         boolean inn = kind.equals("tavern");
-        String style = WayworksTowns.tradition(ctx.seed(), cx, cz);
+        var home = com.cybersicilian.exile_core.world.locality.Locality.region(biome);   // the inn's tradition suits the ground (#3630)
+        String style = WayworksTowns.tradition(ctx.seed(), cx, cz, home == null ? null : home.name());
         Optional<WayworksTowns.Site> made = inn ? Optional.of(new WayworksTowns.Site(
                 ResourceLocation.fromNamespaceAndPath("exile_command", "wayworks_inn/" + style), 2))
                 : WayworksTowns.site(kind, variant.orElse("-"), seed, WAIT_MILLIS)

@@ -39,9 +39,13 @@ public final class PieceStages {
     private static final Set<Class<?>> FAILED = ConcurrentHashMap.newKeySet();
     /** The template of the piece the stages are on, per world-generation thread. */
     private static final ThreadLocal<ResourceLocation> CURRENT = new ThreadLocal<>();
+    /** The level the piece is placed into, per world-generation thread (#3630: a stage that reads the biome). */
+    private static final ThreadLocal<ServerLevel> LEVEL = new ThreadLocal<>();
 
     static {
+        register(com.cybersicilian.exile_core.world.locality.Locality.ORDER, com.cybersicilian.exile_core.world.locality.Locality.STAGE);
         register(REWRITES, StructureRewrites.STAGE);
+        register(com.cybersicilian.exile_core.world.footing.FootingStage.ORDER, com.cybersicilian.exile_core.world.footing.FootingStage.STAGE);
     }
 
     private PieceStages() {
@@ -69,11 +73,14 @@ public final class PieceStages {
                                                StructurePlaceSettings settings, @Nullable StructureTemplate template) {
         if (!(level instanceof WorldGenRegion) && !(level instanceof ServerLevel)) return infos;
         ResourceLocation previous = CURRENT.get();
+        ServerLevel previousLevel = LEVEL.get();
         CURRENT.set(TemplateIds.of(template));
+        LEVEL.set(level instanceof WorldGenRegion region ? region.getLevel() : (ServerLevel) level);
         try {
             return runStages(infos, settings);
         } finally {
             CURRENT.set(previous);
+            LEVEL.set(previousLevel);
         }
     }
 
@@ -84,6 +91,14 @@ public final class PieceStages {
      */
     public static @Nullable ResourceLocation template() {
         return CURRENT.get();
+    }
+
+    /**
+     * The level the piece the stages are working on is placed into (a world-generation region's own level), or null
+     * outside a stage. Read its generator, not its chunks: the piece's chunks may not be loaded yet.
+     */
+    public static @Nullable ServerLevel level() {
+        return LEVEL.get();
     }
 
     private static List<StructureBlockInfo> runStages(List<StructureBlockInfo> infos, StructurePlaceSettings settings) {

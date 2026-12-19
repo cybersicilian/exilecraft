@@ -1,0 +1,815 @@
+{
+ "_comment": "Material locality (docs/material-locality.md): what each region builds with, how wealth admits imports, which templates are judged.",
+ "default_region": "temperate",
+ "default_wealth": "modest",
+ "wealth": {
+  "humble": {
+   "accent_share": 0.0,
+   "luxury": false
+  },
+  "modest": {
+   "accent_share": 0.04,
+   "luxury": false
+  },
+  "prosperous": {
+   "accent_share": 0.1,
+   "luxury": false
+  },
+  "wealthy": {
+   "accent_share": 0.18,
+   "luxury": true
+  },
+  "palatial": {
+   "accent_share": 0.28,
+   "luxury": true
+  },
+  "wonder": {
+   "accent_share": 1.0,
+   "luxury": true
+  }
+ },
+ "templates": [
+  {
+   "prefix": "exile_command:wayworks_town/",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_command:wayworks_town/steading/",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_command:wayworks_town/hamlet/",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_command:wayworks_town/hub/",
+   "wealth": "prosperous"
+  },
+  {
+   "prefix": "exile_command:wayworks_inn/",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_command:wayworks_live/steading_",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_command:wayworks_live/hamlet_",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_command:wayworks_live/hub_",
+   "wealth": "prosperous"
+  },
+  {
+   "prefix": "exile_command:wayworks_live/building_",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_command:wayworks_live/site_camp_",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_command:wayworks_live/site_tower_",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_command:wayworks_live/site_dungeon_",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_command:wayworks_live/site_keep_",
+   "wealth": "prosperous"
+  },
+  {
+   "prefix": "exile_wilderness:wayworks_site/camp/",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:wayworks_site/tower/",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_wilderness:wayworks_site/dungeon/",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_wilderness:wayworks_site/keep/",
+   "wealth": "prosperous"
+  },
+  {
+   "prefix": "exile_wilderness:wayworks/",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_wilderness:wayworks/fortress_of_solitude",
+   "wealth": "wonder"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/cold_camp",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/wayside_shrine",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/old_well",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/hunters_stand",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/apiary",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/sheepfold",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/hedge_hut",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/trapper_lodge",
+   "wealth": "humble"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/survey_post",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/workshop_ruin",
+   "wealth": "modest"
+  },
+  {
+   "prefix": "exile_wilderness:landmark/tuning_tower",
+   "wealth": "modest"
+  }
+ ],
+ "traditions": {
+  "crown": [
+   "temperate",
+   "boreal",
+   "dark_forest"
+  ],
+  "hearth": [
+   "temperate",
+   "cherry",
+   "savanna"
+  ],
+  "forge": [
+   "alpine",
+   "deep",
+   "badlands"
+  ],
+  "root": [
+   "dark_forest",
+   "jungle",
+   "temperate",
+   "cherry"
+  ],
+  "tide": [
+   "coast"
+  ],
+  "watch": [
+   "alpine",
+   "frozen"
+  ],
+  "warren": [
+   "deep",
+   "alpine"
+  ],
+  "cinder": [
+   "badlands",
+   "savanna",
+   "nether"
+  ],
+  "sun": [
+   "desert",
+   "savanna",
+   "badlands"
+  ],
+  "hollow": [
+   "dark_forest",
+   "alpine",
+   "frozen"
+  ],
+  "fen": [
+   "wetland",
+   "jungle"
+  ],
+  "fell": [
+   "boreal",
+   "frozen",
+   "alpine"
+  ],
+  "light": [
+   "desert",
+   "coast",
+   "cherry"
+  ]
+ },
+ "regions": {
+  "nether": {
+   "biomes": [
+    "#minecraft:is_nether",
+    "#c:is_nether"
+   ],
+   "woods": [
+    "minecraft:crimson",
+    "minecraft:warped"
+   ],
+   "stones": [
+    "blackstone",
+    "nether_bricks",
+    "basalt",
+    "red_nether_bricks"
+   ],
+   "also": [
+    "gold",
+    "quartz"
+   ]
+  },
+  "end": {
+   "biomes": [
+    "#minecraft:is_end",
+    "#c:is_end"
+   ],
+   "woods": [],
+   "stones": [
+    "end_stone",
+    "purpur"
+   ],
+   "also": [
+    "purpur"
+   ]
+  },
+  "deep": {
+   "biomes": [
+    "minecraft:deep_dark",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "#c:is_cave",
+    "#c:is_underground"
+   ],
+   "woods": [
+    "minecraft:oak",
+    "minecraft:spruce"
+   ],
+   "stones": [
+    "deepslate",
+    "tuff",
+    "cobblestone",
+    "stone"
+   ],
+   "also": [
+    "copper",
+    "amethyst"
+   ]
+  },
+  "badlands": {
+   "biomes": [
+    "#minecraft:is_badlands",
+    "#c:is_badlands"
+   ],
+   "woods": [
+    "minecraft:oak",
+    "minecraft:acacia"
+   ],
+   "stones": [
+    "red_sandstone",
+    "granite",
+    "cobblestone"
+   ],
+   "also": [
+    "gold"
+   ]
+  },
+  "desert": {
+   "biomes": [
+    "#c:is_desert",
+    "minecraft:desert"
+   ],
+   "woods": [
+    "minecraft:acacia",
+    "minecraft:oak"
+   ],
+   "stones": [
+    "sandstone",
+    "mud",
+    "cobblestone"
+   ]
+  },
+  "savanna": {
+   "biomes": [
+    "#minecraft:is_savanna",
+    "#c:is_savanna"
+   ],
+   "woods": [
+    "minecraft:acacia",
+    "minecraft:oak"
+   ],
+   "stones": [
+    "mud",
+    "granite",
+    "cobblestone",
+    "sandstone"
+   ]
+  },
+  "jungle": {
+   "biomes": [
+    "#minecraft:is_jungle",
+    "#c:is_jungle"
+   ],
+   "woods": [
+    "minecraft:jungle",
+    "minecraft:bamboo",
+    "minecraft:oak"
+   ],
+   "stones": [
+    "mossy_stone",
+    "mud",
+    "cobblestone"
+   ]
+  },
+  "wetland": {
+   "biomes": [
+    "#c:is_swamp",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+   ],
+   "woods": [
+    "minecraft:mangrove",
+    "minecraft:oak",
+    "minecraft:bamboo"
+   ],
+   "stones": [
+    "mud",
+    "mossy_stone",
+    "cobblestone"
+   ]
+  },
+  "cherry": {
+   "biomes": [
+    "minecraft:cherry_grove"
+   ],
+   "woods": [
+    "minecraft:cherry",
+    "minecraft:birch"
+   ],
+   "stones": [
+    "stone",
+    "andesite",
+    "calcite"
+   ]
+  },
+  "dark_forest": {
+   "biomes": [
+    "#c:is_dark_forest",
+    "minecraft:dark_forest"
+   ],
+   "woods": [
+    "minecraft:dark_oak",
+    "minecraft:birch"
+   ],
+   "stones": [
+    "mossy_stone",
+    "stone",
+    "cobblestone"
+   ]
+  },
+  "frozen": {
+   "biomes": [
+    "#c:is_icy",
+    "#c:is_snowy",
+    "#c:is_snowy_plains"
+   ],
+   "woods": [
+    "minecraft:spruce",
+    "minecraft:birch"
+   ],
+   "stones": [
+    "stone",
+    "cobblestone",
+    "andesite",
+    "diorite"
+   ]
+  },
+  "alpine": {
+   "biomes": [
+    "#minecraft:is_mountain",
+    "#c:is_mountain",
+    "#c:is_mountain_peak",
+    "#c:is_mountain_slope",
+    "#c:is_windswept",
+    "#c:is_stony_shores",
+    "minecraft:stony_shore"
+   ],
+   "woods": [
+    "minecraft:spruce",
+    "minecraft:oak"
+   ],
+   "stones": [
+    "stone",
+    "andesite",
+    "granite",
+    "diorite",
+    "calcite",
+    "tuff"
+   ],
+   "also": [
+    "copper"
+   ]
+  },
+  "boreal": {
+   "biomes": [
+    "#minecraft:is_taiga",
+    "#c:is_taiga",
+    "#c:is_coniferous_tree"
+   ],
+   "woods": [
+    "minecraft:spruce",
+    "minecraft:birch"
+   ],
+   "stones": [
+    "cobblestone",
+    "mossy_stone",
+    "stone",
+    "andesite"
+   ]
+  },
+  "coast": {
+   "biomes": [
+    "#minecraft:is_beach",
+    "#c:is_beach",
+    "#minecraft:is_ocean",
+    "#c:is_ocean"
+   ],
+   "woods": [
+    "minecraft:oak",
+    "minecraft:birch",
+    "minecraft:spruce"
+   ],
+   "stones": [
+    "sandstone",
+    "stone",
+    "cobblestone",
+    "diorite"
+   ],
+   "also": [
+    "copper"
+   ]
+  },
+  "temperate": {
+   "biomes": [
+    "#minecraft:is_forest",
+    "#c:is_forest",
+    "#c:is_plains",
+    "#c:is_birch_forest",
+    "#c:is_flower_forest",
+    "minecraft:meadow",
+    "#minecraft:is_river",
+    "#c:is_river"
+   ],
+   "woods": [
+    "minecraft:oak",
+    "minecraft:birch",
+    "minecraft:spruce"
+   ],
+   "stones": [
+    "stone",
+    "cobblestone",
+    "andesite",
+    "mossy_stone"
+   ]
+  }
+ },
+ "woods": {
+  "minecraft:oak": {},
+  "minecraft:spruce": {},
+  "minecraft:birch": {},
+  "minecraft:jungle": {},
+  "minecraft:acacia": {},
+  "minecraft:dark_oak": {},
+  "minecraft:mangrove": {},
+  "minecraft:cherry": {},
+  "minecraft:crimson": {},
+  "minecraft:warped": {},
+  "minecraft:bamboo": {
+   "cuts": {
+    "log": "minecraft:bamboo_block",
+    "stripped_log": "minecraft:stripped_bamboo_block",
+    "mosaic": "minecraft:bamboo_mosaic",
+    "stairs~mosaic": "minecraft:bamboo_mosaic_stairs",
+    "slab~mosaic": "minecraft:bamboo_mosaic_slab"
+   }
+  }
+ },
+ "stones": {
+  "cobblestone": {
+   "anywhere": true,
+   "cuts": {
+    "block": "minecraft:cobblestone",
+    "stairs": "minecraft:cobblestone_stairs",
+    "slab": "minecraft:cobblestone_slab",
+    "wall": "minecraft:cobblestone_wall"
+   }
+  },
+  "bricks": {
+   "anywhere": true,
+   "cuts": {
+    "bricks": "minecraft:bricks",
+    "brick_stairs": "minecraft:brick_stairs",
+    "brick_slab": "minecraft:brick_slab",
+    "brick_wall": "minecraft:brick_wall"
+   }
+  },
+  "stone": {
+   "cuts": {
+    "block": "minecraft:stone",
+    "stairs": "minecraft:stone_stairs",
+    "slab": "minecraft:stone_slab",
+    "bricks": "minecraft:stone_bricks",
+    "brick_stairs": "minecraft:stone_brick_stairs",
+    "brick_slab": "minecraft:stone_brick_slab",
+    "brick_wall": "minecraft:stone_brick_wall",
+    "chiseled": "minecraft:chiseled_stone_bricks",
+    "cracked": "minecraft:cracked_stone_bricks",
+    "smooth": "minecraft:smooth_stone",
+    "smooth_slab": "minecraft:smooth_stone_slab"
+   }
+  },
+  "mossy_stone": {
+   "cuts": {
+    "block": "minecraft:mossy_cobblestone",
+    "stairs": "minecraft:mossy_cobblestone_stairs",
+    "slab": "minecraft:mossy_cobblestone_slab",
+    "wall": "minecraft:mossy_cobblestone_wall",
+    "bricks": "minecraft:mossy_stone_bricks",
+    "brick_stairs": "minecraft:mossy_stone_brick_stairs",
+    "brick_slab": "minecraft:mossy_stone_brick_slab",
+    "brick_wall": "minecraft:mossy_stone_brick_wall"
+   }
+  },
+  "andesite": {
+   "cuts": {
+    "block": "minecraft:andesite",
+    "stairs": "minecraft:andesite_stairs",
+    "slab": "minecraft:andesite_slab",
+    "wall": "minecraft:andesite_wall",
+    "polished": "minecraft:polished_andesite",
+    "polished_stairs": "minecraft:polished_andesite_stairs",
+    "polished_slab": "minecraft:polished_andesite_slab"
+   }
+  },
+  "diorite": {
+   "cuts": {
+    "block": "minecraft:diorite",
+    "stairs": "minecraft:diorite_stairs",
+    "slab": "minecraft:diorite_slab",
+    "wall": "minecraft:diorite_wall",
+    "polished": "minecraft:polished_diorite",
+    "polished_stairs": "minecraft:polished_diorite_stairs",
+    "polished_slab": "minecraft:polished_diorite_slab"
+   }
+  },
+  "granite": {
+   "cuts": {
+    "block": "minecraft:granite",
+    "stairs": "minecraft:granite_stairs",
+    "slab": "minecraft:granite_slab",
+    "wall": "minecraft:granite_wall",
+    "polished": "minecraft:polished_granite",
+    "polished_stairs": "minecraft:polished_granite_stairs",
+    "polished_slab": "minecraft:polished_granite_slab"
+   }
+  },
+  "tuff": {
+   "cuts": {
+    "block": "minecraft:tuff",
+    "stairs": "minecraft:tuff_stairs",
+    "slab": "minecraft:tuff_slab",
+    "wall": "minecraft:tuff_wall",
+    "polished": "minecraft:polished_tuff",
+    "polished_stairs": "minecraft:polished_tuff_stairs",
+    "polished_slab": "minecraft:polished_tuff_slab",
+    "polished_wall": "minecraft:polished_tuff_wall",
+    "bricks": "minecraft:tuff_bricks",
+    "brick_stairs": "minecraft:tuff_brick_stairs",
+    "brick_slab": "minecraft:tuff_brick_slab",
+    "brick_wall": "minecraft:tuff_brick_wall",
+    "chiseled": "minecraft:chiseled_tuff_bricks"
+   }
+  },
+  "deepslate": {
+   "cuts": {
+    "natural": "minecraft:deepslate",
+    "block": "minecraft:cobbled_deepslate",
+    "stairs": "minecraft:cobbled_deepslate_stairs",
+    "slab": "minecraft:cobbled_deepslate_slab",
+    "wall": "minecraft:cobbled_deepslate_wall",
+    "polished": "minecraft:polished_deepslate",
+    "polished_stairs": "minecraft:polished_deepslate_stairs",
+    "polished_slab": "minecraft:polished_deepslate_slab",
+    "polished_wall": "minecraft:polished_deepslate_wall",
+    "bricks": "minecraft:deepslate_bricks",
+    "brick_stairs": "minecraft:deepslate_brick_stairs",
+    "brick_slab": "minecraft:deepslate_brick_slab",
+    "brick_wall": "minecraft:deepslate_brick_wall",
+    "tiles": "minecraft:deepslate_tiles",
+    "tile_stairs": "minecraft:deepslate_tile_stairs",
+    "tile_slab": "minecraft:deepslate_tile_slab",
+    "tile_wall": "minecraft:deepslate_tile_wall",
+    "chiseled": "minecraft:chiseled_deepslate",
+    "cracked": "minecraft:cracked_deepslate_bricks",
+    "cracked~tiles": "minecraft:cracked_deepslate_tiles"
+   }
+  },
+  "calcite": {
+   "cuts": {
+    "block": "minecraft:calcite"
+   }
+  },
+  "sandstone": {
+   "cuts": {
+    "block": "minecraft:sandstone",
+    "stairs": "minecraft:sandstone_stairs",
+    "slab": "minecraft:sandstone_slab",
+    "wall": "minecraft:sandstone_wall",
+    "cut": "minecraft:cut_sandstone",
+    "cut_slab": "minecraft:cut_sandstone_slab",
+    "smooth": "minecraft:smooth_sandstone",
+    "smooth_stairs": "minecraft:smooth_sandstone_stairs",
+    "smooth_slab": "minecraft:smooth_sandstone_slab",
+    "chiseled": "minecraft:chiseled_sandstone"
+   }
+  },
+  "red_sandstone": {
+   "cuts": {
+    "block": "minecraft:red_sandstone",
+    "stairs": "minecraft:red_sandstone_stairs",
+    "slab": "minecraft:red_sandstone_slab",
+    "wall": "minecraft:red_sandstone_wall",
+    "cut": "minecraft:cut_red_sandstone",
+    "cut_slab": "minecraft:cut_red_sandstone_slab",
+    "smooth": "minecraft:smooth_red_sandstone",
+    "smooth_stairs": "minecraft:smooth_red_sandstone_stairs",
+    "smooth_slab": "minecraft:smooth_red_sandstone_slab",
+    "chiseled": "minecraft:chiseled_red_sandstone"
+   }
+  },
+  "mud": {
+   "cuts": {
+    "block": "minecraft:packed_mud",
+    "bricks": "minecraft:mud_bricks",
+    "brick_stairs": "minecraft:mud_brick_stairs",
+    "brick_slab": "minecraft:mud_brick_slab",
+    "brick_wall": "minecraft:mud_brick_wall"
+   }
+  },
+  "blackstone": {
+   "cuts": {
+    "block": "minecraft:blackstone",
+    "stairs": "minecraft:blackstone_stairs",
+    "slab": "minecraft:blackstone_slab",
+    "wall": "minecraft:blackstone_wall",
+    "polished": "minecraft:polished_blackstone",
+    "polished_stairs": "minecraft:polished_blackstone_stairs",
+    "polished_slab": "minecraft:polished_blackstone_slab",
+    "polished_wall": "minecraft:polished_blackstone_wall",
+    "bricks": "minecraft:polished_blackstone_bricks",
+    "brick_stairs": "minecraft:polished_blackstone_brick_stairs",
+    "brick_slab": "minecraft:polished_blackstone_brick_slab",
+    "brick_wall": "minecraft:polished_blackstone_brick_wall",
+    "chiseled": "minecraft:chiseled_polished_blackstone",
+    "cracked": "minecraft:cracked_polished_blackstone_bricks"
+   }
+  },
+  "nether_bricks": {
+   "cuts": {
+    "bricks": "minecraft:nether_bricks",
+    "brick_stairs": "minecraft:nether_brick_stairs",
+    "brick_slab": "minecraft:nether_brick_slab",
+    "brick_wall": "minecraft:nether_brick_wall",
+    "fence": "minecraft:nether_brick_fence",
+    "chiseled": "minecraft:chiseled_nether_bricks",
+    "cracked": "minecraft:cracked_nether_bricks"
+   }
+  },
+  "red_nether_bricks": {
+   "cuts": {
+    "bricks": "minecraft:red_nether_bricks",
+    "brick_stairs": "minecraft:red_nether_brick_stairs",
+    "brick_slab": "minecraft:red_nether_brick_slab",
+    "brick_wall": "minecraft:red_nether_brick_wall"
+   }
+  },
+  "basalt": {
+   "cuts": {
+    "block": "minecraft:basalt",
+    "polished": "minecraft:polished_basalt",
+    "smooth": "minecraft:smooth_basalt"
+   }
+  },
+  "end_stone": {
+   "cuts": {
+    "block": "minecraft:end_stone",
+    "bricks": "minecraft:end_stone_bricks",
+    "brick_stairs": "minecraft:end_stone_brick_stairs",
+    "brick_slab": "minecraft:end_stone_brick_slab",
+    "brick_wall": "minecraft:end_stone_brick_wall"
+   }
+  },
+  "purpur": {
+   "luxury": true,
+   "cuts": {
+    "block": "minecraft:purpur_block",
+    "pillar": "minecraft:purpur_pillar",
+    "stairs": "minecraft:purpur_stairs",
+    "slab": "minecraft:purpur_slab"
+   }
+  },
+  "quartz": {
+   "luxury": true,
+   "cuts": {
+    "block": "minecraft:quartz_block",
+    "stairs": "minecraft:quartz_stairs",
+    "slab": "minecraft:quartz_slab",
+    "smooth": "minecraft:smooth_quartz",
+    "smooth_stairs": "minecraft:smooth_quartz_stairs",
+    "smooth_slab": "minecraft:smooth_quartz_slab",
+    "bricks": "minecraft:quartz_bricks",
+    "chiseled": "minecraft:chiseled_quartz_block",
+    "pillar": "minecraft:quartz_pillar"
+   }
+  },
+  "prismarine": {
+   "luxury": true,
+   "cuts": {
+    "block": "minecraft:prismarine",
+    "stairs": "minecraft:prismarine_stairs",
+    "slab": "minecraft:prismarine_slab",
+    "wall": "minecraft:prismarine_wall",
+    "bricks": "minecraft:prismarine_bricks",
+    "brick_stairs": "minecraft:prismarine_brick_stairs",
+    "brick_slab": "minecraft:prismarine_brick_slab",
+    "polished": "minecraft:dark_prismarine",
+    "polished_stairs": "minecraft:dark_prismarine_stairs",
+    "polished_slab": "minecraft:dark_prismarine_slab"
+   }
+  },
+  "copper": {
+   "becomes": "wood",
+   "prefixes": [
+    "",
+    "exposed_",
+    "weathered_",
+    "oxidized_",
+    "waxed_",
+    "waxed_exposed_",
+    "waxed_weathered_",
+    "waxed_oxidized_"
+   ],
+   "cuts": {
+    "cut": "minecraft:cut_copper",
+    "stairs": "minecraft:cut_copper_stairs",
+    "slab": "minecraft:cut_copper_slab",
+    "chiseled": "minecraft:chiseled_copper"
+   }
+  },
+  "gold": {
+   "luxury": true,
+   "cuts": {
+    "chiseled": "minecraft:gold_block"
+   }
+  },
+  "emerald": {
+   "luxury": true,
+   "cuts": {
+    "chiseled": "minecraft:emerald_block"
+   }
+  },
+  "diamond": {
+   "luxury": true,
+   "cuts": {
+    "chiseled": "minecraft:diamond_block"
+   }
+  },
+  "lapis": {
+   "luxury": true,
+   "cuts": {
+    "chiseled": "minecraft:lapis_block"
+   }
+  },
+  "amethyst": {
+   "luxury": true,
+   "cuts": {
+    "chiseled": "minecraft:amethyst_block"
+   }
+  }
+ }
+}

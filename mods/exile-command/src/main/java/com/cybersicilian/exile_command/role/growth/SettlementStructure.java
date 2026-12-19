@@ -257,10 +257,11 @@ public final class SettlementStructure extends Structure implements com.cybersic
 
     /**
      * A Wayworks town on the ground Wayworks levelled for this start, its tradition the region's (one per 512-block
-     * cell, from the seed), turned at random.
+     * cell, from the seed, among those at home in the biome's material region; #3630), turned at random.
      */
     private Optional<GenerationStub> wayworksTown(GenerationContext ctx, int x, int z, int floor) {
-        String tradition = com.cybersicilian.exile_core.world.gen.WayworksTowns.tradition(ctx.seed(), x, z);
+        String tradition = com.cybersicilian.exile_core.world.gen.WayworksTowns.tradition(ctx.chunkGenerator(),
+                ctx.heightAccessor(), ctx.randomState(), ctx.seed(), x, z);
         // Planned for this start by the host's Wayworks helper when it has one (usually already, from the prefetch
         // around players); else the compiled library's towns of this size and tradition.
         long townSeed = com.cybersicilian.exile_core.world.gen.WayworksTowns.seed(ctx.seed(), x >> 4, z >> 4);

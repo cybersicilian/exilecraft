@@ -1,0 +1,23 @@
+{
+ "_comment": "Stair headroom and railings on reachable drops (docs/footing.md). Templates are id prefixes.",
+ "clear_headroom": true,
+ "rail": true,
+ "templates": [
+  "exile_command:wayworks_town/",
+  "exile_command:wayworks_inn/",
+  "exile_command:blueprints/",
+  "exile_command:wayworks_live/hamlet_",
+  "exile_command:wayworks_live/steading_",
+  "exile_command:wayworks_live/hub_",
+  "exile_command:wayworks_live/building_",
+  "exile_command:wayworks_live/site_tower_",
+  "exile_command:wayworks_live/site_keep_",
+  "exile_command:wayworks_live/site_camp_",
+  "exile_command:wayworks_live/site_dungeon_",
+  "exile_wilderness:wayworks_site/tower/",
+  "exile_wilderness:wayworks_site/keep/",
+  "exile_wilderness:wayworks_site/camp/",
+  "exile_wilderness:wayworks_site/dungeon/",
+  "exile_wilderness:wayworks/"
+ ]
+}

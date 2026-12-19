@@ -93,6 +93,9 @@ public final class LandmarkPiece extends StructurePiece {
         }
     }
 
+    /** A landmark's key in the material locality tables: this and its kind's id (#3630). */
+    private static final String LOCALITY = "exile_wilderness:landmark/";
+
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext ctx, CompoundTag tag) {
         tag.putString("kind", kind.id);
@@ -107,13 +110,15 @@ public final class LandmarkPiece extends StructurePiece {
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
         // A fresh random from the landmark's own seed: every chunk replays the same decisions and lays its share.
-        kind.builder.build(this, new Placer(level, generator, chunkBox, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
+        kind.builder.build(this, new Placer(level, generator, chunkBox, origin, facing).localise(LOCALITY + kind.id),
+                RandomSource.create(seed ^ 0x5EEDL));
     }
 
     /** Builds the whole landmark at once in a live world, on the ground that is really there (the build command). */
     void buildLive(WorldGenLevel level, ChunkGenerator generator) {
         BoundingBox box = getBoundingBox();
-        kind.builder.build(this, new Placer(level, generator, Placer.Ground.live(level), box, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
+        kind.builder.build(this, new Placer(level, generator, Placer.Ground.live(level), box, origin, facing).localise(LOCALITY + kind.id),
+                RandomSource.create(seed ^ 0x5EEDL));
     }
 
     public String name() {

@@ -78,10 +78,45 @@ public final class WayworksTowns {
         return h ^ (h >>> 33);
     }
 
-    /** The building tradition of the region around block x, z: one per 512-block cell, from the seed. */
+    /**
+     * The building tradition of the 512-block cell around block x, z, from the seed, among every tradition. Kept for
+     * a caller with no ground to read; {@link #tradition(long, int, int, String)} is the one that suits the place.
+     */
     public static String tradition(long worldSeed, int x, int z) {
+        return pick(worldSeed, x, z, java.util.List.of(TRADITIONS));
+    }
+
+    /**
+     * The building tradition of the 512-block cell around block x, z, among the traditions at home in the material
+     * region there ({@code material_locality}'s {@code traditions}; #3630): a riad of sandstone in the desert, a reed
+     * lodge in the fen, never a tidepool hall a hundred leagues from the sea. Every tradition when the region has none
+     * or is unknown (null).
+     */
+    public static String tradition(long worldSeed, int x, int z, @javax.annotation.Nullable String region) {
+        if (region == null) return tradition(worldSeed, x, z);
+        return pick(worldSeed, x, z, com.cybersicilian.exile_core.world.locality.Locality.table().traditionsIn(region, TRADITIONS));
+    }
+
+    /** The tradition at block x, z in a level: its region read from the generator at the land's height there. */
+    public static String tradition(net.minecraft.server.level.ServerLevel level, int x, int z) {
+        var chunks = level.getChunkSource();
+        return tradition(chunks.getGenerator(), level, chunks.randomState(), level.getSeed(), x, z);
+    }
+
+    /**
+     * The tradition at block x, z as a structure start sees it: the region from the generator's biome at the land's
+     * height. A start and the prefetch around players ask this same question, so they agree on the town.
+     */
+    public static String tradition(net.minecraft.world.level.chunk.ChunkGenerator gen, net.minecraft.world.level.LevelHeightAccessor height,
+                                   net.minecraft.world.level.levelgen.RandomState noise, long worldSeed, int x, int z) {
+        int y = gen.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, height, noise);
+        var region = com.cybersicilian.exile_core.world.locality.Locality.region(gen.getBiomeSource(), noise.sampler(), x, y, z);
+        return tradition(worldSeed, x, z, region == null ? null : region.name());
+    }
+
+    private static String pick(long worldSeed, int x, int z, java.util.List<String> among) {
         long region = worldSeed ^ (x >> 9) * 0x9E3779B97F4A7C15L ^ (z >> 9) * 0xC2B2AE3D27D4EB4FL;
         region ^= region >>> 31;
-        return TRADITIONS[(int) Math.floorMod(region * 0xBF58476D1CE4E5B9L >>> 33, (long) TRADITIONS.length)];
+        return among.get((int) Math.floorMod(region * 0xBF58476D1CE4E5B9L >>> 33, (long) among.size()));
     }
 }

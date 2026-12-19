@@ -191,10 +191,30 @@ public final class Placer {
                 && Math.max(a.getZ(), b.getZ()) >= chunkBox.minZ() && Math.min(a.getZ(), b.getZ()) <= chunkBox.maxZ();
     }
 
+    /** What each block becomes where the landmark stands (material locality, #3630); the identity unless set. */
+    private java.util.function.UnaryOperator<BlockState> local = java.util.function.UnaryOperator.identity();
+
+    /**
+     * Builds in the materials of the place (docs/material-locality.md): blocks out of place there become the local
+     * ones, and the decor's {@code {wood}} is the local wood, when {@code key} ({@code exile_wilderness:landmark/<kind>})
+     * has a rule in the material locality tables. Nothing changes for a landmark without one.
+     */
+    public Placer localise(String key) {
+        net.minecraft.server.level.ServerLevel server = level.getLevel();
+        this.local = com.cybersicilian.exile_core.world.locality.Locality.swapper(server, key, origin.getX(), origin.getY(), origin.getZ());
+        String wood = com.cybersicilian.exile_core.world.locality.Locality.wood(server, key, origin.getX(), origin.getY(), origin.getZ());
+        if (wood != null && !decorVars.containsKey("wood")) {
+            java.util.Map<String, String> vars = new java.util.HashMap<>(decorVars);
+            vars.put("wood", wood);
+            decorVars = Map.copyOf(vars);
+        }
+        return this;
+    }
+
     public void set(int x, int y, int z, BlockState s) {
         BlockPos p = world(x, y, z);
         if (chunkBox.isInside(p)) {
-            LootHolds.place(level, p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(s), 2);   // a vanilla work block becomes the pack's station (#2417); storage, a find or a fixture (docs/loot-finds.md)
+            LootHolds.place(level, p, com.cybersicilian.exile_core.world.rewrite.StructureRewrites.rewriteOne(local.apply(s)), 2);   // a vanilla work block becomes the pack's station (#2417); storage, a find or a fixture (docs/loot-finds.md)
         }
     }
 

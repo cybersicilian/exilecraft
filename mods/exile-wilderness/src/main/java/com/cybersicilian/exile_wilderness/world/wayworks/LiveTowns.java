@@ -114,7 +114,9 @@ public final class LiveTowns implements WayworksTowns.Source {
         long worldSeed = level.getSeed();
         for (ServerPlayer player : level.players()) {
             for (SitePads.Pad p : pads.towns(player.getBlockX(), player.getBlockZ(), PREFETCH_RADIUS)) {
-                String tradition=WayworksTowns.tradition(worldSeed,p.x,p.z);
+                // The pad's tradition reads the land's height and biome once (#3630), as the start itself will.
+                String tradition=live.traditions.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(p.x,p.z),
+                        k->WayworksTowns.tradition(level,p.x,p.z));
                 long seed=WayworksTowns.seed(worldSeed,p.x>>4,p.z>>4);
                 if (!live.choices.library(name(p.town,tradition,seed))) live.want(p.town,tradition,seed);
             }
@@ -127,6 +129,9 @@ public final class LiveTowns implements WayworksTowns.Source {
         return choices.compiled(name,waitMillis,()->want(size,tradition,seed))
                 ? Optional.of(id(name)) : Optional.empty();
     }
+
+    /** Each pad's tradition by its middle, read once a session. */
+    private final java.util.Map<Long,String> traditions=new java.util.concurrent.ConcurrentHashMap<>();
 
     private static final String TOWNS = "flight.town_worker", SITES = "flight.site_worker";
     /** The pack's own helper (resources {@code wayworks/building_worker.py}), copied beside the plans and run as a script. */
