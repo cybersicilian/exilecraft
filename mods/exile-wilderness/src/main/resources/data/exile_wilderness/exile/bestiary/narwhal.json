@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:narwhal",
+  "kind": "creature",
+  "act": 1,
+  "level": 20,
+  "habitat": [
+    "exile_wilderness:ice_shelf"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.narwhal",
+  "behaviour": "exile_core.bestiary.exile_wilderness.narwhal.behaviour"
+}

@@ -25,7 +25,55 @@ public final class SeaCommands {
                 .then(Commands.literal("sea")
                         .then(Commands.literal("soundings").executes(c -> soundings(c, 4096))
                                 .then(Commands.argument("radius", IntegerArgumentType.integer(256, 12000))
-                                        .executes(c -> soundings(c, IntegerArgumentType.getInteger(c, "radius")))))));
+                                        .executes(c -> soundings(c, IntegerArgumentType.getInteger(c, "radius")))))
+                        .then(Commands.literal("floors").executes(c -> floors(c, 2048))
+                                .then(Commands.argument("radius", IntegerArgumentType.integer(256, 12000))
+                                        .executes(c -> floors(c, IntegerArgumentType.getInteger(c, "radius")))))));
+    }
+
+    /**
+     * {@code /exile_wilderness sea floors [radius]}, run in the Fathom: of the chunk middles round you that open onto
+     * the abyss, how the floor the generator reports compares with the floor the abyss was drawn to, and which zone
+     * holds one block over the reported floor. A place stands only where that zone is its own, so this says why
+     * places are rare or common (#3617).
+     */
+    private static int floors(CommandContext<CommandSourceStack> c, int radius) {
+        CommandSourceStack src = c.getSource();
+        net.minecraft.server.level.ServerLevel level = src.getLevel();
+        var gen = level.getChunkSource().getGenerator();
+        var noise = level.getChunkSource().randomState();
+        Vec3 at = src.getPosition();
+        int step = Math.max(16, radius / 48 / 16 * 16);
+        int open = 0, midnight = 0, plain = 0, trench = 0, samples = 0;
+        double read = 0, drawn = 0;
+        for (int x = -radius; x <= radius; x += step) {
+            for (int z = -radius; z <= radius; z += step) {
+                int bx = (((int) at.x + x) >> 4 << 4) + 8;
+                int bz = (((int) at.z + z) >> 4 << 4) + 8;
+                samples++;
+                double share = SeaDeeps.share(bx, bz);
+                if (share < Zones.OPEN) {
+                    continue;
+                }
+                open++;
+                int floor = gen.getFirstOccupiedHeight(bx, bz, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, level, noise);
+                double model = SeaDeeps.fathomFloor(bx, bz);
+                read += floor;
+                drawn += model;
+                switch (Zones.at(share, model, floor + 1)) {
+                    case MIDNIGHT -> midnight++;
+                    case PLAIN -> plain++;
+                    case TRENCH -> trench++;
+                }
+            }
+        }
+        int n = Math.max(1, open);
+        String line = String.format(Locale.ROOT,
+                "floors within %d (every %d): %d of %d chunk middles open; reported floor mean y %.0f, drawn floor mean y %.0f; "
+                        + "one over the reported floor: midnight %d, plain %d, trench %d",
+                radius, step, open, samples, read / n, drawn / n, midnight, plain, trench);
+        src.sendSuccess(() -> Component.literal(line), false);
+        return open;
     }
 
     private static int soundings(CommandContext<CommandSourceStack> c, int radius) {

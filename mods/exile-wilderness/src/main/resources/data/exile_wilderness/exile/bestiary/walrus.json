@@ -1,0 +1,12 @@
+{
+  "entity": "exile_wilderness:walrus",
+  "kind": "creature",
+  "act": 1,
+  "level": 25,
+  "habitat": [
+    "exile_wilderness:ice_shelf",
+    "exile_wilderness:black_sand_coast"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.walrus",
+  "behaviour": "exile_core.bestiary.exile_wilderness.walrus.behaviour"
+}

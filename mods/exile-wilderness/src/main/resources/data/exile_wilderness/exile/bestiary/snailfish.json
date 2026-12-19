@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:snailfish",
+  "kind": "critter",
+  "act": 5,
+  "level": 70,
+  "habitat": [
+    "exile_wilderness:hadal_trench"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.snailfish",
+  "behaviour": "exile_core.bestiary.exile_wilderness.snailfish.behaviour"
+}

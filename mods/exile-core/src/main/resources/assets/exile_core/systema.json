@@ -139,6 +139,12 @@
       "Perciformes",
       "Pomacentridae"
     ],
+    "Anarrhichthys": [
+      "Animalia",
+      "Actinopterygii",
+      "Perciformes",
+      "Anarhichadidae"
+    ],
     "Anas": [
       "Animalia",
       "Aves",
@@ -697,6 +703,12 @@
       "Perissodactyla",
       "Rhinocerotidae"
     ],
+    "Cetorhinus": [
+      "Animalia",
+      "Chondrichthyes",
+      "Lamniformes",
+      "Cetorhinidae"
+    ],
     "Chaenocephalus": [
       "Animalia",
       "Actinopterygii",
@@ -1015,6 +1027,12 @@
       "Cingulata",
       "Dasypodidae"
     ],
+    "Delphinapterus": [
+      "Animalia",
+      "Mammalia",
+      "Artiodactyla",
+      "Monodontidae"
+    ],
     "Dendrocopos": [
       "Animalia",
       "Aves",
@@ -1225,6 +1243,12 @@
       "Lepidoptera",
       "Nymphalidae"
     ],
+    "Euphausia": [
+      "Animalia",
+      "Malacostraca",
+      "Euphausiacea",
+      "Euphausiidae"
+    ],
     "Euploea": [
       "Animalia",
       "Insecta",
@@ -1236,6 +1260,12 @@
       "Insecta",
       "Lepidoptera",
       "Pieridae"
+    ],
+    "Eurypharynx": [
+      "Animalia",
+      "Actinopterygii",
+      "Saccopharyngiformes",
+      "Eurypharyngidae"
     ],
     "Euthalia": [
       "Animalia",
@@ -1615,6 +1645,12 @@
       "Gelatiniformes",
       "Gummivermidae"
     ],
+    "Gymnothorax": [
+      "Animalia",
+      "Actinopterygii",
+      "Anguilliformes",
+      "Muraenidae"
+    ],
     "Gyps": [
       "Animalia",
       "Aves",
@@ -1704,6 +1740,12 @@
       "Enderia",
       "Natantes",
       "Hirudovacuidae"
+    ],
+    "Histrio": [
+      "Animalia",
+      "Actinopterygii",
+      "Lophiiformes",
+      "Antennariidae"
     ],
     "Homarus": [
       "Animalia",
@@ -1819,6 +1861,12 @@
       "Lepidoptera",
       "Nymphalidae"
     ],
+    "Kiwa": [
+      "Animalia",
+      "Malacostraca",
+      "Decapoda",
+      "Kiwaidae"
+    ],
     "Koboldus": [
       "Fae",
       "Sylvestria",
@@ -1914,6 +1962,12 @@
       "Amphibia",
       "Anura",
       "Limivoracidae"
+    ],
+    "Limulus": [
+      "Animalia",
+      "Merostomata",
+      "Xiphosura",
+      "Limulidae"
     ],
     "Lipophrys": [
       "Animalia",
@@ -2029,6 +2083,12 @@
       "Lepidoptera",
       "Lycaenidae"
     ],
+    "Lysmata": [
+      "Animalia",
+      "Malacostraca",
+      "Decapoda",
+      "Lysmatidae"
+    ],
     "Machinaquila": [
       "Automata",
       "Artificia",
@@ -2040,6 +2100,12 @@
       "Artificia",
       "Volatiliformes",
       "Machinulidae"
+    ],
+    "Macrocheira": [
+      "Animalia",
+      "Malacostraca",
+      "Decapoda",
+      "Inachidae"
     ],
     "Macrochelys": [
       "Animalia",
@@ -2202,6 +2268,12 @@
       "Mammalia",
       "Primates",
       "Monoculidae"
+    ],
+    "Monodon": [
+      "Animalia",
+      "Mammalia",
+      "Artiodactyla",
+      "Monodontidae"
     ],
     "Mordax": [
       "Animalia",
@@ -2425,6 +2497,12 @@
       "Oculiformes",
       "Oculopiscidae"
     ],
+    "Odobenus": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Odobenidae"
+    ],
     "Odocoileus": [
       "Animalia",
       "Mammalia",
@@ -2538,6 +2616,12 @@
       "Insecta",
       "Lepidoptera",
       "Pacificatoridae"
+    ],
+    "Pagurus": [
+      "Animalia",
+      "Malacostraca",
+      "Decapoda",
+      "Paguridae"
     ],
     "Panthera": [
       "Animalia",
@@ -2707,11 +2791,23 @@
       "Cypriniformes",
       "Leuciscidae"
     ],
+    "Phycodurus": [
+      "Animalia",
+      "Actinopterygii",
+      "Syngnathiformes",
+      "Syngnathidae"
+    ],
     "Phyllium": [
       "Animalia",
       "Insecta",
       "Phasmatodea",
       "Phylliidae"
+    ],
+    "Physalia": [
+      "Animalia",
+      "Hydrozoa",
+      "Siphonophorae",
+      "Physaliidae"
     ],
     "Physeter": [
       "Animalia",
@@ -2803,6 +2899,12 @@
       "Artiodactyla",
       "Suidae"
     ],
+    "Praya": [
+      "Animalia",
+      "Hydrozoa",
+      "Siphonophorae",
+      "Prayidae"
+    ],
     "Prismoceros": [
       "Sidera",
       "Astrozoa",
@@ -2857,6 +2959,12 @@
       "Phyllodocida",
       "Psammovermidae"
     ],
+    "Pseudoliparis": [
+      "Animalia",
+      "Actinopterygii",
+      "Scorpaeniformes",
+      "Liparidae"
+    ],
     "Psychrolutes": [
       "Animalia",
       "Actinopterygii",
@@ -2874,6 +2982,12 @@
       "Aves",
       "Accipitriformes",
       "Accipitridae"
+    ],
+    "Pterois": [
+      "Animalia",
+      "Actinopterygii",
+      "Scorpaeniformes",
+      "Scorpaenidae"
     ],
     "Putridus": [
       "Necrota",
@@ -2971,11 +3085,23 @@
       "Rodentia",
       "Muridae"
     ],
+    "Regalecus": [
+      "Animalia",
+      "Actinopterygii",
+      "Lampriformes",
+      "Regalecidae"
+    ],
     "Relicheirus": [
       "Animalia",
       "Reptilia",
       "Saurischia",
       "Therizinosauridae"
+    ],
+    "Rhincodon": [
+      "Animalia",
+      "Chondrichthyes",
+      "Orectolobiformes",
+      "Rhincodontidae"
     ],
     "Rosor": [
       "Animalia",
@@ -3570,6 +3696,12 @@
       "Reptilia",
       "Saurischia",
       "Dromaeosauridae"
+    ],
+    "Vampyroteuthis": [
+      "Animalia",
+      "Cephalopoda",
+      "Vampyromorphida",
+      "Vampyroteuthidae"
     ],
     "Vanessa": [
       "Animalia",
@@ -4458,10 +4590,14 @@
     "exile_scp:pest": "Muristella ruderalis",
     "exile_scp:power_leech": "Fulgurisuga sitiens",
     "exile_scp:stalker": "Umbrasequax liminaris",
+    "exile_wilderness:basking_shark": "Cetorhinus maximus",
+    "exile_wilderness:beluga": "Delphinapterus leucas",
     "exile_wilderness:cicada": "Lyristes plebejus",
+    "exile_wilderness:cleaner_shrimp": "Lysmata amboinensis",
     "exile_wilderness:crane": "Grus grus",
     "exile_wilderness:cricket": "Gryllus campestris",
     "exile_wilderness:crystalback": "Lithosorex gemmifer",
+    "exile_wilderness:cuttlefish": "Sepia officinalis",
     "exile_wilderness:driftlark": "Alauda nubivaga",
     "exile_wilderness:finch": "Fringilla coelebs",
     "exile_wilderness:fire_salamander": "Salamandra salamandra",
@@ -4469,22 +4605,43 @@
     "exile_wilderness:glowworm": "Arachnocampa luminosa",
     "exile_wilderness:gorgon": "Gorgo anguicoma",
     "exile_wilderness:grasshopper": "Chorthippus brunneus",
+    "exile_wilderness:gulper_eel": "Eurypharynx pelecanoides",
+    "exile_wilderness:hermit_crab": "Pagurus bernhardus",
     "exile_wilderness:heron": "Ardea cinerea",
     "exile_wilderness:hoplite": "Ossarius hoplites",
+    "exile_wilderness:horseshoe_crab": "Limulus polyphemus",
+    "exile_wilderness:humpback_whale": "Megaptera novaeangliae",
     "exile_wilderness:kingfisher": "Alcedo atthis",
+    "exile_wilderness:krill_swarm": "Euphausia superba",
     "exile_wilderness:larvikite_elemental": "Feldspatha orbitans",
     "exile_wilderness:larvikite_golem": "Golemus larvikiticus",
+    "exile_wilderness:leafy_sea_dragon": "Phycodurus eques",
+    "exile_wilderness:lionfish": "Pterois volitans",
+    "exile_wilderness:man_o_war": "Physalia physalis",
     "exile_wilderness:mantis": "Mantis religiosa",
     "exile_wilderness:mere_skater": "Gerris nubicola",
+    "exile_wilderness:moray": "Gymnothorax javanicus",
+    "exile_wilderness:narwhal": "Monodon monoceros",
     "exile_wilderness:newt": "Triturus cristatus",
+    "exile_wilderness:oarfish": "Regalecus glesne",
+    "exile_wilderness:pack_crab": "Macrocheira kaempferi",
     "exile_wilderness:petal_skimmer": "Petalopteryx florivaga",
     "exile_wilderness:quail": "Coturnix coturnix",
+    "exile_wilderness:sargassum_frogfish": "Histrio histrio",
+    "exile_wilderness:sea_cucumber": "Scotoplanes globosa",
+    "exile_wilderness:siphonophore": "Praya dubia",
     "exile_wilderness:sky_moth": "Aerobiston lucipeta",
     "exile_wilderness:skyjelly": "Nephelomedusa diurna",
+    "exile_wilderness:snailfish": "Pseudoliparis swirei",
     "exile_wilderness:thrush": "Turdus philomelos",
     "exile_wilderness:tree_frog": "Hyla arborea",
+    "exile_wilderness:vampire_squid": "Vampyroteuthis infernalis",
+    "exile_wilderness:walrus": "Odobenus rosmarus",
+    "exile_wilderness:whale_shark": "Rhincodon typus",
+    "exile_wilderness:wolf_eel": "Anarrhichthys ocellatus",
     "exile_wilderness:woodpecker": "Dendrocopos major",
     "exile_wilderness:wren": "Troglodytes troglodytes",
+    "exile_wilderness:yeti_crab": "Kiwa hirsuta",
     "farmers_spell:foodgeist": "Phantasma culinarium",
     "fishofthieves:ancientscale": "Vetustisquama regia",
     "fishofthieves:battlegill": "Bellibranchia pugnax",

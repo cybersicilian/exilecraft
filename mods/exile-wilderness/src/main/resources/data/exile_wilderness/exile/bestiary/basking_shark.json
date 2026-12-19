@@ -1,0 +1,12 @@
+{
+  "entity": "exile_wilderness:basking_shark",
+  "kind": "creature",
+  "act": 1,
+  "level": 20,
+  "habitat": [
+    "exile_wilderness:shoals",
+    "exile_wilderness:boundary_sea"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.basking_shark",
+  "behaviour": "exile_core.bestiary.exile_wilderness.basking_shark.behaviour"
+}

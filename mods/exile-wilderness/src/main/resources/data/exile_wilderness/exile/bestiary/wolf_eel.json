@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:wolf_eel",
+  "kind": "monster",
+  "act": 1,
+  "level": 25,
+  "habitat": [
+    "exile_wilderness:kelp_forest"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.wolf_eel",
+  "behaviour": "exile_core.bestiary.exile_wilderness.wolf_eel.behaviour"
+}

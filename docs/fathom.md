@@ -290,3 +290,13 @@ was 5,000 to 19,000 blocks from that basin, though their spacing asks for one ev
 stand on any slope did not change it, so something else turns the starts down (#3617). The Dead Hold, the warren, the
 Leviathan Fall and the barge were located but not built in the check. No creature has been seen, and nothing has
 been seen in a client.
+
+### Third boot: why the places were rare, and the fix (2026-12-18)
+
+`/exile_wilderness sea floors [radius]`, run in the Fathom, compares the floor the generator reports at open chunk
+middles with the floor the abyss was drawn to. It showed the cause: read one column at a time, the generator answers
+with the top of the water (mean y 11 and y -39 in two worlds, where the floor was drawn near y -400 and -510), so of
+3,583 open chunk middles only 220 were judged to stand in a floor zone. A place in the Fathom now stands at its
+chunk's middle on the drawn floor (`LandmarkStructure`). After the fix the nearest Tread Waystation was 720 blocks
+from a trench's deepest point and the nearest Leviathan Fall 493. Why the generator's column read is wrong there is
+still open (#3617); anything else that asks the Fathom for a height gets the same wrong answer.

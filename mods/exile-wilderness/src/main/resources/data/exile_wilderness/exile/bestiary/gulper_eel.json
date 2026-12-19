@@ -1,0 +1,12 @@
+{
+  "entity": "exile_wilderness:gulper_eel",
+  "kind": "monster",
+  "act": 5,
+  "level": 65,
+  "habitat": [
+    "exile_wilderness:hadal_trench",
+    "exile_wilderness:fathom"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.gulper_eel",
+  "behaviour": "exile_core.bestiary.exile_wilderness.gulper_eel.behaviour"
+}

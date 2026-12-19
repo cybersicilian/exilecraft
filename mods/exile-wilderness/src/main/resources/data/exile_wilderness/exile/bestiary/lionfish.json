@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:lionfish",
+  "kind": "monster",
+  "act": 1,
+  "level": 25,
+  "habitat": [
+    "exile_wilderness:barrier_reef"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.lionfish",
+  "behaviour": "exile_core.bestiary.exile_wilderness.lionfish.behaviour"
+}

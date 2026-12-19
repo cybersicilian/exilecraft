@@ -1,0 +1,11 @@
+{
+  "entity": "exile_wilderness:pack_crab",
+  "kind": "creature",
+  "act": 5,
+  "level": 55,
+  "habitat": [
+    "exile_wilderness:abyssal_plain"
+  ],
+  "lore": "exile_bestiary.account.exile_wilderness.pack_crab",
+  "behaviour": "exile_core.bestiary.exile_wilderness.pack_crab.behaviour"
+}
