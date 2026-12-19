@@ -27,6 +27,7 @@ import skin
 import skin_form
 from entity_sheet import main
 from fauna.kit import Look, Mob, ramp
+from geo_cracks import cracks
 from geo_paint import paint
 from geo_zfight import separate
 
@@ -106,8 +107,8 @@ def flat(image: np.ndarray, colours: int) -> np.ndarray:
     return out
 
 
-def stand(family, form: str) -> tuple[dict, np.ndarray, np.ndarray]:
-    """One form's geometry with its UVs, its skin and its glowmask."""
+def stand(family, form: str) -> tuple[dict, np.ndarray, np.ndarray, dict]:
+    """One form's geometry with its UVs, its skin, its glowmask and its bones' looks (what its cracks are cut from)."""
     m = Mob()
     family.build(m, form)
     bones, roles = m.done()
@@ -118,14 +119,41 @@ def stand(family, form: str) -> tuple[dict, np.ndarray, np.ndarray]:
                            "visible_bounds_height": height, "visible_bounds_offset": [0, height / 2, 0]},
            "bones": copy.deepcopy(bones)}
     Ramped.looks = looks
+    looked = materials(roles, looks)
     import geo_paint
     geo_paint.FormSkin, before = Ramped, geo_paint.FormSkin
     try:
-        geo, base, glow = paint(geo, materials(roles, looks), DENSITY, 64)
+        geo, base, glow = paint(geo, looked, DENSITY, 64)
     finally:
         geo_paint.FormSkin = before
     separate(geo)
-    return geo, flat(base, COLOURS), flat(glow, GLOWS)
+    return geo, flat(base, COLOURS), flat(glow, GLOWS), looked
+
+
+# Forms whose damage shows (geo_cracks.py): the zones that break off (BossParts, each leaving ``<zone>_stump``) and the
+# bones the body's cracks start from. The Ringhorn takes the Moonram's.
+SKIPPER = {"zones": ["legs"], "origins": ["body", "head"]}
+RAM = {"zones": ["horns"], "origins": ["body", "head", "leg_fl", "leg_br"]}
+CRACKS = {"dustskipper": SKIPPER, "shardskipper": SKIPPER, "moonram": RAM, "ringhorn": RAM}
+
+
+class CrackSkin(skin.Skin):
+    """The crack cutter's palette with the form's own ramps beside it (as ``Ramped`` gives the painter)."""
+
+    def __init__(self, *args) -> None:
+        super().__init__(*args)
+        for role, look in Ramped.looks.items():
+            self.ramps["fauna_" + role] = np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)]
+                                                    for c in ramp(look.colour, look.glow)], dtype=np.float64)
+
+
+def cut(geo: dict, looked: dict, form: str) -> np.ndarray:
+    import geo_cracks
+    geo_cracks.Skin, before = CrackSkin, geo_cracks.Skin
+    try:
+        return cracks(geo, looked, DENSITY, **CRACKS[form])
+    finally:
+        geo_cracks.Skin = before
 
 
 def text(data: dict) -> str:
@@ -136,11 +164,11 @@ def outputs() -> dict[str, np.ndarray | str]:
     out: dict[str, np.ndarray | str] = {}
     for name, family in families().items():
         for form in family.FORMS:
-            geo, base, glow = stand(family, form)
+            geo, base, glow, looked = stand(family, form)
             out[os.path.join(ASSETS, "geo", "entity", form + ".geo.json")] = text(
                 {"format_version": "1.12.0", "minecraft:geometry": [geo]})
             at = os.path.join(ASSETS, "textures", "entity", form)
-            out[at + ".png"], out[at + "_glowmask.png"], out[at + "_cracks.png"] = base, glow, np.zeros_like(base)
+            out[at + ".png"], out[at + "_glowmask.png"], out[at + "_cracks.png"] = base, glow, (cut(geo, looked, form) if form in CRACKS else np.zeros_like(base))
             if family.CLIPS is None:  # its clips are kept by hand
                 continue
             have = {b["name"] for b in geo["bones"]}
@@ -159,7 +187,7 @@ def sheet(path: str, yaws: tuple[float, ...] = (145, 325), high: int = 340, pose
     cells = []
     for name, family in families().items():
         for form in family.FORMS:
-            geo, base, glow = stand(family, form)
+            geo, base, glow, _ = stand(family, form)
             geo["bones"] = [{k: v for k, v in b.items() if k != "cubes"} if "stump" in b["name"] else b for b in geo["bones"]]
             at = posed(family.CLIPS[pose[0]], pose[1]) if pose and family.CLIPS and pose[0] in family.CLIPS else {}
             spans = [c["origin"][i] + s for b in geo["bones"] for c in b.get("cubes", []) for i in (0, 1, 2)
