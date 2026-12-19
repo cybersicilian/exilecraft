@@ -9,6 +9,7 @@
 
 pub mod dawn;
 pub mod far;
+pub mod feeder;
 pub mod keeping;
 pub mod life;
 pub mod links;
@@ -16,6 +17,7 @@ pub mod migrate;
 pub mod price_level;
 pub mod season;
 pub mod steps;
+pub mod surface;
 pub mod town;
 pub mod trade;
 
