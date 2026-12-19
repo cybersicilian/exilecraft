@@ -68,7 +68,8 @@ public final class BeastSync {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> SENT.remove(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            com.cybersicilian.exile_core.forms.client.BeastLook.init();
+            if (net.neoforged.fml.ModList.get().isLoaded("geckolib"))   // the drawn werewolf is a GeckoLib model (#2837)
+                com.cybersicilian.exile_core.forms.client.BeastLook.init(modBus);
             com.cybersicilian.exile_core.forms.client.VampireLook.init();
             com.cybersicilian.exile_core.forms.client.BeastCoat.init();   // Werewolves' forms on each species (#3059)
         }
