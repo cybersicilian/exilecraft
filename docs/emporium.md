@@ -89,7 +89,7 @@ from behind his counter.
 - **Nothing hurts him in his shop.** Hit him and he throws you out, and his door won't let you in for 90 days (a
   season); you can still find it, and others can still bring you to it, but he won't have you (`EmporiumVisits.struck`).
 - **Banned players** don't roll his door at all, and are turned away at a door someone else brought.
-- **His look** is a placeholder: the wandering trader's model at half size. His own model and skin are open work.
+- **His look**: his own model (`RhevModel`, vanilla `LayerDefinition`, about a block tall: big head, huge ears, long nose, pocketed waistcoat) and a code-painted skin (`tools/emporium/rhev_skin.py`), with an idle fidget (ears twitch, nose sniffs, arms shift). Not yet booted; open: a ChatGPT concept-drawn skin, a GeckoLib rebuild, and a real beat-3 pop-up animation (#2274).
 
 ## The intro
 
