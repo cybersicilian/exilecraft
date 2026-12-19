@@ -152,6 +152,7 @@
     "world.WorldgenErrorMixin",
     "world.BaseHeightCacheMixin",
     "world.ParallelStepsMixin",
+    "world.LevelRandomMixin",
     "world.StructureRewriteMixin",
     "world.TemplateAccess", "world.PaletteAccess",
     "world.TemplateIdMixin",

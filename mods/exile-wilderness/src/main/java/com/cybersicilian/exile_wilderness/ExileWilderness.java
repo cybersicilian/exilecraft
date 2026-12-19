@@ -191,6 +191,15 @@ public final class ExileWilderness {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        // Vanilla publishes the direction map before filling it. Prime it on one thread before
+        // structure workers rotate jigsaws (Wind Shrine, #3627).
+        event.enqueueWork(() -> {
+            for (var transform : com.mojang.math.OctahedralGroup.values()) {
+                for (var direction : net.minecraft.core.Direction.values()) {
+                    java.util.Objects.requireNonNull(transform.rotate(direction));
+                }
+            }
+        });
         event.enqueueWork(WildBlocks::addSignBlocks);
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.trap.Traps::addBlockEntityBlocks); // spill trap, conjuring frame (#1878)
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);
