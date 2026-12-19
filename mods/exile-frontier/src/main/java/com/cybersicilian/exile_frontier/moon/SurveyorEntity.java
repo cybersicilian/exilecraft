@@ -32,6 +32,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * The Surveyor (#1164; docs/progression/terraria/bosses.md, thin spot 2): the Starwatch's old survey craft, an Act 9
@@ -52,9 +58,9 @@ import org.jetbrains.annotations.Nullable;
  *   as well as the body; after {@link #MAST_SHARE} of its health has landed there the mast snaps, it falls, and it
  *   can only crawl away from you. It never reports again.</li>
  * </ul>
- * Drawn from blocks until its model is made ({@code SurveyorRenderer}). No XP (README rule: no XP).
+ * Its mast and lamp follow the synced chase state. No XP (README rule: no XP).
  */
-public class SurveyorEntity extends Monster {
+public class SurveyorEntity extends Monster implements GeoEntity {
     public enum Mode { SURVEY, RUN, SEND, DOWNED }
 
     /** How long a report takes to send, in ticks: the fair window at the dish. */
@@ -74,6 +80,19 @@ public class SurveyorEntity extends Monster {
 
     private static final EntityDataAccessor<Boolean> MAST = SynchedEntityData.defineId(SurveyorEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SENDING = SynchedEntityData.defineId(SurveyorEntity.class, EntityDataSerializers.BOOLEAN);
+
+    private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "hover", 0,
+                state -> state.setAndContinue(RawAnimation.begin().thenLoop("animation.surveyor.hover"))));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return animationCache;
+    }
 
     private Mode mode = Mode.SURVEY;
     private @Nullable BlockPos tether, dish, home;
