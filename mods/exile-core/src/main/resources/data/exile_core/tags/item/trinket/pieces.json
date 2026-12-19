@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:hearth_pebble",
+    "exile_core:pitchers_mitt",
+    "exile_core:hobnail_stompers",
+    "exile_core:dancers_charm",
+    "exile_core:trackers_nosegay",
+    "exile_core:fallclimbers_fins",
+    "exile_core:flank_bracer",
+    "exile_core:menders_cap",
+    "exile_core:listeners_earring",
+    "exile_core:coil_spring_greaves",
+    "exile_core:spinneret_belt",
+    "exile_core:blast_boots",
+    "exile_core:aegis_phylactery",
+    "exile_core:bloodletters_cuff",
+    "exile_core:stride_air_soles",
+    "exile_core:mourners_mask"
+  ]
+}

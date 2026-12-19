@@ -106,6 +106,18 @@ public final class BodyTemperature {
         s.warmUntil = Math.max(s.warmUntil, p.level().getGameTime() + ticks);
     }
 
+    /** Cools {@code p} from inside for {@code ticks}, as a cool drink does (a Hearth Pebble that sat in snow). */
+    public static void coolFor(ServerPlayer p, long ticks) {
+        State s = state(p);
+        s.coolUntil = Math.max(s.coolUntil, p.level().getGameTime() + ticks);
+    }
+
+    /** Whether something inside cools {@code p} now. */
+    public static boolean cooledInside(ServerPlayer p) {
+        State s = STATES.get(p.getUUID());
+        return s != null && p.level().getGameTime() < s.coolUntil;
+    }
+
     /** Whether something inside warms {@code p} now: a warm drink, a stamp of the feet, a huddle. */
     public static boolean warmedInside(ServerPlayer p) {
         State s = STATES.get(p.getUUID());
@@ -169,7 +181,7 @@ public final class BodyTemperature {
     }
 
     /** A lit room heater (fire, campfire, furnace, forge: {@code #exile_core:room_heat}) within three blocks. */
-    static boolean fireNear(Level level, BlockPos at) {
+    public static boolean fireNear(Level level, BlockPos at) {
         for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 2, 3))) {
             BlockState b = level.getBlockState(q);
             if (b.is(RoomClimates.HEAT) && b.getOptionalValue(BlockStateProperties.LIT).orElse(true)) return true;

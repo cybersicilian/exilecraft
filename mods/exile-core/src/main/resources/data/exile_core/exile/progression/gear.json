@@ -7973,27 +7973,18 @@
     },
     {
       "id": "parcool:grappling_hook",
-      "act": 1,
-      "change": "gate",
-      "skill": "agility",
-      "level": 60,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "parcool:grappling_hook_gui",
-      "act": 1,
-      "change": "gate",
-      "skill": "agility",
-      "level": 60,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "parcool:grappling_hook_in_hand",
-      "act": 1,
-      "change": "gate",
-      "skill": "agility",
-      "level": 60,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "parcool:hook",
