@@ -103,14 +103,14 @@ The sky has no ground to score, so a sky start raises its own (`role/growth/SkyS
 | Size | Name | Structure | Grid | Act | Isles |
 |---|---|---|---|---|---|
 | Hamlet | Sky eyrie | `settlement_sky_hamlet` | 72 chunks (about 66 tries) | 4 | 3 to 5: the hall, one or two built isles, the roost, perhaps a wild isle |
-| Hub | Sky city | `settlement_sky_hub` | 120 chunks (about 24 tries) | 5 | 8 to 20 by its style, its sharing and its wild isles |
+| Hub | Sky city | `settlement_sky_hub` | 84 chunks (about 49 tries) | 5 | 8 to 20 by its style, its sharing and its wild isles |
 
 **Styles.** A town draws one building style from `styles` by its seed (`SkySite.styles`): Japanese, Byzantine,
 Seljuk, Indian, Norman or Mayan. They are the pack's ground styles; a flyers' own style is open work (#3592).
 
 Both stand between 800 and 5,300 blocks from the Foundry's axis: inside the Hardlands' sky, where the Fortress of
 Solitude stands (6,000 to 7,200) and blights the islands 448 blocks round it. The wild islands and the peaks refuse a
-share of the tries, so expect perhaps 6 to 10 cities and 30 eyries a world; tune on the boot tour. There are no sky
+share of the tries, so expect perhaps 12 to 20 cities and 30 eyries a world. The city grid was 120 chunks until 2026-12-18, when a boot found one city from three spots and Ian said to build the doubling; the 84-chunk grid has not been booted. There are no sky
 steadings: one homestead on its own island is what a wild island's aerie already is.
 
 ## The winged peoples

@@ -64,9 +64,12 @@ final class AviariBuildings {
      * each with a perch beam run out under it; inside at that height is a floor of nests and the chest; a peaked
      * cap with a lantern under it. Verb: reach.
      */
+    /** The loft's nest floor, from the pad's top; its household stands on it ({@code SkyIslandPiece#household}). */
+    static final int LOFT_FLOOR = 9;
+
     static void loft(Placer pl, RandomSource rnd, IslandBuilding.Site site) {
         SkyBuildings.clear(pl, 4, 4, IslandBuilding.AVIARI_LOFT.height);
-        int floor = 9, eaves = 13;
+        int floor = LOFT_FLOOR, eaves = 13;
         for (int x = -3; x <= 3; x++) {
             for (int z = -3; z <= 3; z++) {
                 double d = Math.hypot(x, z);
@@ -81,7 +84,7 @@ final class AviariBuildings {
                 }
                 if (!wall) {
                     pl.set(x, floor, z, planks());
-                    if (d > 1.2 && rnd.nextInt(3) != 0) pl.set(x, floor + 1, z, nest(rnd));
+                    if (d > 1.5 && rnd.nextInt(3) != 0) pl.set(x, floor + 1, z, nest(rnd));   // the ring round the chest stays clear to stand on
                 }
             }
         }

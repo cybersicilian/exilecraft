@@ -17747,6 +17747,7 @@ Supersedes "Its own isle" under "Welkin sky cities".
 - **For wings:** windspar, no ground door, stair or ladder. A player on foot builds up; that is the many-roads answer, not a key.
 - **Weights:** major islands 2, 2, 2 and 1 beside the six old kinds; Bloom Isles get the shrine and loft, Gale Isles the ledge and biers.
 - **Five towers more** (Ian, same day: "more structures, towers, etc."; `AviariTowers`): watch spire (signal), twin towers (cross), tiered roost (perch), stilt granary (gather), wind wheel (read the wind). Weight 2 each on major islands, so the Aviari now make up about two thirds of what a major island carries; Gale Isles get the spire, roost and towers, Bloom Isles the granary and wheel.
+- **Lofts are lived in, cities doubled** (Ian, 2026-12-18: "build everything", of the two offers): a loft founds a steading of two Aviari through a general `HouseholdSite` hook in Exile Core, so any lone generated home of any mod can have people; the other eight kinds stay empty. Sky city grid 120 chunks to 84 (separation 40 to 28), about twice the tries.
 
 ## What the Fathom holds, first wave (2026-12-18; Ian: "Structures, flora, fauna, mobs, loot, lore"; the particulars are the agent's defaults, docs/fathom.md "What is in it now", #3602, #3617)
 

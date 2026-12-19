@@ -172,8 +172,11 @@ the others are tried in turn. Every kind holds the island's chest and has a verb
 Nine of these are **the Aviari's** (Ian, 2026-12-18: "more aviari themed structures as well in the welkin", then
 "more structures, towers, etc."): the loft, the wind shrine, the fledging ledge and the sky biers (`AviariBuildings`),
 and the watch spire, the twin towers, the tiered roost, the stilt granary and the wind wheel (`AviariTowers`). They are built in windspar and for
-wings: none has a ground door, a stair or a ladder, so whoever comes on foot brings blocks to climb by. No Aviari
-stand at them yet ([#3623](https://github.com/cybersicilian/exilecraft/issues/3623)). `AviariGameTest` builds each and
+wings: none has a ground door, a stair or a ladder, so whoever comes on foot brings blocks to climb by. **A loft is
+lived in:** the island's piece is a `HouseholdSite` (Exile Core, `world/gen`), and Exile Command founds a steading of
+two Aviari on its nest floor the first time the island's start chunk loads (`HouseholdFounding`; it needs Commons,
+and is not yet seen in a game, [#3623](https://github.com/cybersicilian/exilecraft/issues/3623)). The other eight
+stand empty. `AviariGameTest` builds each and
 writes its blocks out; `python3 tools/worldgen/aviari_preview.py DUMP_DIR OUT.png` draws them in flat colours:
 
 ![The four Aviari buildings](places/img/aviari-buildings.png)

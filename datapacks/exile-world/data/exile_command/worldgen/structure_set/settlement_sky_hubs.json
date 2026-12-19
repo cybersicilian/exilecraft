@@ -5,7 +5,7 @@
       "modid": "exile_wilderness"
     }
   ],
-  "_comment": "Sky cities (#3589, docs/sky-cities.md \u00a7 Where they stand; agent default 2026-12-18, DESIGN-CALLS \u00a7 Welkin sky cities): the Welkin inside 5,300 holds about 345,000 chunks, so a 120-chunk grid gives about 24 tries, and the wild islands (a gap 192 blocks clear is found for perhaps two in five) and the peaks leave perhaps 6 to 10. Tune on the boot tour.",
+  "_comment": "Sky cities (#3589, docs/sky-cities.md \u00a7 Where they stand; agent default 2026-12-18, DESIGN-CALLS \u00a7 Welkin sky cities): the Welkin inside 5,300 holds about 345,000 chunks, so an 84-chunk grid gives about 49 tries (Ian, 2026-12-18, 'build everything': twice as common as the first 120-chunk grid), and the wild islands (a gap 192 blocks clear is found for perhaps two in five) and the peaks leave perhaps 12 to 20. Tune on the boot tour.",
   "structures": [
     {
       "structure": "exile_command:settlement_sky_hub",
@@ -14,8 +14,8 @@
   ],
   "placement": {
     "type": "exile_wilderness:globe_spread",
-    "spacing": 120,
-    "separation": 40,
+    "spacing": 84,
+    "separation": 28,
     "salt": 131020110,
     "globe": "exile_wilderness:welkin"
   }

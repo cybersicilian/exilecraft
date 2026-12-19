@@ -26,7 +26,7 @@ import net.minecraft.world.level.material.Fluids;
  * the islets and the aerie. The biome's own decoration runs afterwards, so the island's plants and trees are those of
  * the biome it floats in (the overworld's, or the Welkin's sky isle).
  */
-public final class SkyIslandPiece extends StructurePiece {
+public final class SkyIslandPiece extends StructurePiece implements com.cybersicilian.exile_core.world.gen.HouseholdSite {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
     private static final BlockState ROOTED = Blocks.ROOTED_DIRT.defaultBlockState();
     private static final BlockState ROOTS = Blocks.HANGING_ROOTS.defaultBlockState();
@@ -46,6 +46,14 @@ public final class SkyIslandPiece extends StructurePiece {
     public SkyIslandPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
         super(SkyIslands.PIECE.get(), tag);
         this.plan = IslandPlan.load(tag.getCompound("plan"));
+    }
+
+    /** An Aviari loft is lived in (#3623): a pair of Aviari, standing on its nest floor beside the chest. */
+    @Override
+    public java.util.Optional<Household> household() {
+        if (plan.hut() == null || plan.hut().kind() != IslandBuilding.AVIARI_LOFT) return java.util.Optional.empty();
+        BlockPos floor = plan.origin().offset(plan.hut().dx(), plan.shape().padTop() + AviariBuildings.LOFT_FLOOR + 1, plan.hut().dz());
+        return java.util.Optional.of(new Household(floor.east(), "aerieborn", 2));
     }
 
     @Override
