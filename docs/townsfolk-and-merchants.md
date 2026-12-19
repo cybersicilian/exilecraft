@@ -292,5 +292,4 @@ by the same machinery as peddlers and merchants.
   road; the economy database's do (§ Caravans).
 - Coaches not yet ridden in a client: the board, the carter and cart, the dark, the far end (#2330).
 - Specialists have no personal names.
-- The fifteen system specialists of 2026-12-18 (townsfolk-roster.md) only keep shop: none has a verb of their own yet.
 - Specialists' own verbs (#702, #724) and the core trades' product collisions (#701).
