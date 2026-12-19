@@ -1923,6 +1923,11 @@ hash = "860ffc3e1d43cfbba518fc1db00c99da187ce353301da4ad5f381181fbaef932"
 metafile = true
 
 [[files]]
+file = "mods/immersive-lanterns.pw.toml"
+hash = "7cdf96fd0fae61e92f02f25da8953313eb5f89f0c47f68b3a60c443d00e3e6ec"
+metafile = true
+
+[[files]]
 file = "mods/immersive-melodies.pw.toml"
 hash = "39cd237dbf3da57a49ca7fd0db1a5a4ed65179e8a1c242677059fcdc721fa3db"
 metafile = true
