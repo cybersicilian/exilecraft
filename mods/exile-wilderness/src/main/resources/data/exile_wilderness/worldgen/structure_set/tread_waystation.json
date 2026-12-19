@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:tread_waystation",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 14,
+    "separation": 5,
+    "salt": 173919303,
+    "globe": "minecraft:overworld"
+  }
+}

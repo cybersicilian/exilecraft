@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:fathom",
+  "spawners": [
+    {
+      "type": "alexscaves:lanternfish",
+      "weight": 60,
+      "minCount": 8,
+      "maxCount": 14
+    },
+    {
+      "type": "alexscaves:gossamer_worm",
+      "weight": 12,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "alexscaves:hullbreaker",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

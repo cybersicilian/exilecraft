@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:trench",
+    "exile_wilderness:vent_field",
+    "exile_wilderness:fathom",
+    "exile_wilderness:abyssal_plain",
+    "exile_wilderness:hadal_trench"
+  ]
+}

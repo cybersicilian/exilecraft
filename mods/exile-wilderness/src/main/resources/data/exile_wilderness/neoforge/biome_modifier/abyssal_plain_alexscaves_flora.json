@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "exile_wilderness:abyssal_plain",
+  "step": "vegetal_decoration",
+  "features": [
+    "alexscaves:tube_worm",
+    "alexscaves:mussel",
+    "alexscaves:ping_pong_sponge",
+    "alexscaves:dusk_anemone",
+    "alexscaves:twilight_anemone",
+    "alexscaves:midnight_anemone"
+  ]
+}

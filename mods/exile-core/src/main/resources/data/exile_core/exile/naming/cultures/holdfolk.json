@@ -1,0 +1,290 @@
+{
+  "_comment": "The Holds, the peoples of the deep sea (docs/fathom.md, 'The peoples of the deep'): Krakeni courts, Merrow crews and the shelled people who labour and fight. Open vowels and soft stops, a craft byname for what a person tends (lamps, shell, air), and the hold they belong to. Landmarks of the Fathom draw their keepers here; its syllables follow geography/voices.json's holdfolk voice (docs/naming.md).",
+  "title": "Holdfolk",
+  "corpora": {
+    "given": [
+      "Ululo",
+      "Maeru",
+      "Sethel",
+      "Onoa",
+      "Vassu",
+      "Ilmer",
+      "Thalo",
+      "Nerui",
+      "Ossa",
+      "Peliu",
+      "Yaru",
+      "Kelu",
+      "Morae",
+      "Sione",
+      "Ethu",
+      "Luan",
+      "Aveli",
+      "Ruose",
+      "Imau",
+      "Corel",
+      "Naiu",
+      "Selue",
+      "Oru",
+      "Halue",
+      "Tuvo",
+      "Meir",
+      "Loen",
+      "Uvel",
+      "Phaeo",
+      "Deru",
+      "Isol",
+      "Wenu",
+      "Zael",
+      "Ouri",
+      "Kaelo",
+      "Suvi",
+      "Maru",
+      "Elue",
+      "Thessu",
+      "Olmae",
+      "Rivu",
+      "Saelo",
+      "Anui",
+      "Veru",
+      "Lomae",
+      "Issu",
+      "Eoru",
+      "Taelu",
+      "Musa",
+      "Qelu"
+    ],
+    "bynames": [
+      "Lampfeeder",
+      "Shellgrower",
+      "Airwarden",
+      "Valvekeeper",
+      "Slackwalker",
+      "Siltreader",
+      "Pearlbinder",
+      "Tidecounter",
+      "Nacrehand",
+      "Currentear",
+      "Polyptender",
+      "Longsounder"
+    ],
+    "holds": [
+      "Palereach",
+      "Slackwater",
+      "Nacrecourt",
+      "Hushgate",
+      "Dimstair",
+      "Lampcrown",
+      "Coilmouth",
+      "Brinerest",
+      "Stillgallery",
+      "Pearlwhorl",
+      "Mantlecourt",
+      "Lowwater",
+      "Saltstair",
+      "Siltgate",
+      "Spirereach",
+      "Shellcrown"
+    ]
+  },
+  "parts": {
+    "given": {
+      "kind": "mix",
+      "of": [
+        {
+          "weight": 3,
+          "kind": "list",
+          "corpus": "given"
+        },
+        {
+          "weight": 4,
+          "kind": "markov",
+          "corpus": "given",
+          "order": 2,
+          "min": 3,
+          "max": 7
+        },
+        {
+          "weight": 3,
+          "kind": "phonetic",
+          "onsets": {
+            "m": 2,
+            "n": 2,
+            "l": 2.5,
+            "s": 2,
+            "v": 1.5,
+            "th": 1.5,
+            "r": 1.5,
+            "y": 1,
+            "k": 1,
+            "t": 1,
+            "p": 0.8,
+            "h": 1,
+            "z": 0.5,
+            "w": 0.8,
+            "d": 0.6
+          },
+          "nuclei": {
+            "a": 3,
+            "e": 3,
+            "u": 3.5,
+            "o": 2.5,
+            "i": 1.5,
+            "ae": 1.2,
+            "ue": 0.8,
+            "ou": 0.6,
+            "ui": 0.6
+          },
+          "codas": {
+            "l": 2,
+            "r": 1.5,
+            "n": 1,
+            "s": 1,
+            "th": 0.5,
+            "m": 0.5
+          },
+          "syllables": {
+            "2": 5,
+            "3": 2
+          },
+          "onset_chance": 0.8,
+          "coda_chance": 0.15,
+          "final_coda_chance": 0.25
+        }
+      ]
+    },
+    "byname": {
+      "kind": "mix",
+      "of": [
+        {
+          "weight": 2,
+          "kind": "list",
+          "corpus": "bynames"
+        },
+        {
+          "weight": 5,
+          "kind": "syllabic",
+          "slots": [
+            {
+              "parts": [
+                "Lamp",
+                "Shell",
+                "Polyp",
+                "Pearl",
+                "Slack",
+                "Tide",
+                "Silt",
+                "Nacre",
+                "Current",
+                "Air",
+                "Valve",
+                "Whorl",
+                "Dark",
+                "Cold",
+                "Long",
+                "Pale",
+                "Brine",
+                "Hush",
+                "Coil",
+                "Mantle"
+              ]
+            },
+            {
+              "parts": [
+                "feeder",
+                "grower",
+                "warden",
+                "tender",
+                "keeper",
+                "reader",
+                "walker",
+                "sounder",
+                "counter",
+                "binder",
+                "hand",
+                "ear",
+                "singer",
+                "diver",
+                "herd",
+                "wright"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "family": {
+      "kind": "derived",
+      "from": "byname",
+      "forms": [
+        "%s"
+      ]
+    },
+    "place": {
+      "kind": "mix",
+      "of": [
+        {
+          "weight": 2,
+          "kind": "list",
+          "corpus": "holds"
+        },
+        {
+          "weight": 6,
+          "kind": "syllabic",
+          "slots": [
+            {
+              "parts": [
+                "Pale",
+                "Slack",
+                "Still",
+                "Lamp",
+                "Nacre",
+                "Cold",
+                "Long",
+                "Low",
+                "Brine",
+                "Pearl",
+                "Hush",
+                "Dim",
+                "Salt",
+                "Silt",
+                "Mantle",
+                "Coil",
+                "Spire",
+                "Shell"
+              ]
+            },
+            {
+              "parts": [
+                "reach",
+                "court",
+                "gallery",
+                "mouth",
+                "rest",
+                "crown",
+                "water",
+                "stair",
+                "gate",
+                "whorl"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "land": {
+      "kind": "derived",
+      "from": "place",
+      "forms": [
+        "%s"
+      ]
+    }
+  },
+  "forms": {
+    "person": {
+      "{given} of {place}": 5,
+      "{given} {byname}": 4,
+      "{given} {byname} of {place}": 1
+    }
+  }
+}

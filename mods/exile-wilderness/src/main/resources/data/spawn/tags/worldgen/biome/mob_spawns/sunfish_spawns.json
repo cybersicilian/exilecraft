@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:kelp_forest",
+    "exile_wilderness:ice_shelf",
+    "exile_wilderness:sargasso",
+    "exile_wilderness:barrier_reef"
+  ]
+}

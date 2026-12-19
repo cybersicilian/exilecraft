@@ -63,7 +63,14 @@ public final class BiomeLandmarksGameTest {
                 LandmarkKind.CLAM_DIGGERS_STAGE,
                 LandmarkKind.GLASSWORT_BURNERS_PIT,
                 LandmarkKind.IRON_SAND_SLUICE,
-                LandmarkKind.LIGHTHOUSE
+                LandmarkKind.LIGHTHOUSE,
+                // The Fathom's floor (FathomLandmarks): built dry here, as the sea's other places are.
+                LandmarkKind.TREAD_WAYSTATION,
+                LandmarkKind.LAMP_GARDEN,
+                LandmarkKind.DEAD_HOLD,
+                LandmarkKind.DEEP_ONE_WARREN,
+                LandmarkKind.LEVIATHAN_FALL,
+                LandmarkKind.LONG_FALL_WRECK
         );
         ServerLevel level = helper.getLevel();
         BlockPos base = helper.absolutePos(new BlockPos(2, 4, 2));

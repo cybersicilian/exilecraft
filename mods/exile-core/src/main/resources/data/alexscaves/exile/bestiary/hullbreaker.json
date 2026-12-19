@@ -3,7 +3,9 @@
   "kind": "boss",
   "act": 4,
   "habitat": [
-    "alexscaves:abyssal_chasm"
+    "alexscaves:abyssal_chasm",
+    "exile_wilderness:hadal_trench",
+    "exile_wilderness:fathom"
   ],
   "drops": "alexscaves:entities/hullbreaker",
   "lore": "exile_core.bestiary.alexscaves.hullbreaker.lore",

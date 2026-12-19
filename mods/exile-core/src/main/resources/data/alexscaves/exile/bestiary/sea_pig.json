@@ -3,7 +3,8 @@
   "kind": "critter",
   "act": 4,
   "habitat": [
-    "alexscaves:abyssal_chasm"
+    "alexscaves:abyssal_chasm",
+    "exile_wilderness:abyssal_plain"
   ],
   "drops": "alexscaves:entities/sea_pig",
   "lore": "exile_core.bestiary.alexscaves.sea_pig.lore",

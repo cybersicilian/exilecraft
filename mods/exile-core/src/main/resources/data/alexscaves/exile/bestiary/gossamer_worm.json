@@ -3,7 +3,10 @@
   "kind": "creature",
   "act": 4,
   "habitat": [
-    "alexscaves:abyssal_chasm"
+    "alexscaves:abyssal_chasm",
+    "exile_wilderness:fathom",
+    "exile_wilderness:abyssal_plain",
+    "exile_wilderness:hadal_trench"
   ],
   "drops": "alexscaves:entities/gossamer_worm",
   "lore": "exile_core.bestiary.alexscaves.gossamer_worm.lore",

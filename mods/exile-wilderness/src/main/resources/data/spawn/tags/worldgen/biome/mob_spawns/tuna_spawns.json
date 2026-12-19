@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:trench",
+    "exile_wilderness:vent_field",
+    "exile_wilderness:shoals",
+    "exile_wilderness:boundary_sea"
+  ]
+}

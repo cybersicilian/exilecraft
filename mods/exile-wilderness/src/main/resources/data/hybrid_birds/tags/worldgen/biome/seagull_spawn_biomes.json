@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:salt_marsh",
+    "exile_wilderness:tidal_flats",
+    "exile_wilderness:black_sand_coast"
+  ]
+}

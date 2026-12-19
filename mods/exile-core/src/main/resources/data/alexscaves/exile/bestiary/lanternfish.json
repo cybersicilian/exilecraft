@@ -3,7 +3,9 @@
   "kind": "critter",
   "act": 4,
   "habitat": [
-    "alexscaves:abyssal_chasm"
+    "alexscaves:abyssal_chasm",
+    "exile_wilderness:fathom",
+    "exile_wilderness:abyssal_plain"
   ],
   "drops": "alexscaves:entities/lanternfish",
   "lore": "exile_core.bestiary.alexscaves.lanternfish.lore",

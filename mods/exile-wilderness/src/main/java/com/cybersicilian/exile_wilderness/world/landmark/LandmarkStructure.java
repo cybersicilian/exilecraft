@@ -94,6 +94,12 @@ public final class LandmarkStructure extends Structure {
             LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
             return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
         }
+        // In the Fathom most chunks are rock between basins: turn those down before the survey reads its tall columns.
+        if (gen instanceof com.cybersicilian.exile_wilderness.world.sea.FathomGenerator
+                && com.cybersicilian.exile_wilderness.world.sea.SeaDeeps.share(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ())
+                < com.cybersicilian.exile_wilderness.world.sea.Zones.OPEN) {
+            return Optional.empty();
+        }
         SiteSearch.Site site = SiteSurveys.landmark(ctx,k.reach,k.wetDepth,k.maxSlope,
                 (x, floor, surface, z) -> biomeHolds(ctx, x, (k.seabed() ? floor : surface) + 1, z));
         if (site == null || site.surface() <= height.getMinBuildHeight() + 4) {

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:fathom",
+    "exile_wilderness:abyssal_plain",
+    "exile_wilderness:hadal_trench"
+  ]
+}

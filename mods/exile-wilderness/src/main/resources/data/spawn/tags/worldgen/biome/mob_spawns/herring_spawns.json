@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:shoals",
+    "exile_wilderness:boundary_sea",
+    "exile_wilderness:kelp_forest",
+    "exile_wilderness:ice_shelf"
+  ]
+}
