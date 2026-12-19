@@ -2,7 +2,7 @@ package com.cybersicilian.exile_frontier.galerider;
 
 import java.util.EnumSet;
 import org.jetbrains.annotations.Nullable;
-import net.minecraft.core.particles.ParticleTypes;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
  * With its wings broken it circles only {@link #LOW} over its target and stoops at half speed.
  */
 final class GaleDive extends Goal {
+    private static final BossParticles.Set FX = BossParticles.of("gale_rider");
     static final int TELL = 20, STOOP_MAX = 30, FLOUNDER = 40, CLIMB = 30, REST = 40, GIVE_UP = 200;
     static final double ALOFT = 12.0, LOW = 4.0, ORBIT = 9.0, STOOP = 1.1, REACH = 1.2, THROW = 0.9;
     private static final double TURN = Math.toRadians(4.0);
