@@ -2,7 +2,7 @@ package com.cybersicilian.exile_frontier.galerider;
 
 import java.util.EnumSet;
 import org.jetbrains.annotations.Nullable;
-import net.minecraft.core.particles.ParticleTypes;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
  * With its wings broken it circles only {@link #LOW} over its target and stoops at half speed.
  */
 final class GaleDive extends Goal {
+    private static final BossParticles.Set FX = BossParticles.of("gale_rider");
     static final int TELL = 20, STOOP_MAX = 30, FLOUNDER = 40, CLIMB = 30, REST = 40, GIVE_UP = 200;
     static final double ALOFT = 12.0, LOW = 4.0, ORBIT = 9.0, STOOP = 1.1, REACH = 1.2, THROW = 0.9;
     private static final double TURN = Math.toRadians(4.0);
@@ -164,7 +165,8 @@ final class GaleDive extends Goal {
         rider.setDeltaMovement(Vec3.ZERO);
         rider.playSound(SoundEvents.PARROT_HURT, 1.5F, 0.6F);
         if (rider.level() instanceof ServerLevel level) {
-            level.sendParticles(ParticleTypes.CLOUD, rider.getX(), rider.getY() + 0.3, rider.getZ(), 10, 0.5, 0.2, 0.5, 0.05);
+            level.sendParticles(FX.get("puff"), rider.getX(), rider.getY() + 0.3, rider.getZ(), 10, 0.5, 0.2, 0.5, 0.05);
+            level.sendParticles(FX.get("feather"), rider.getX(), rider.getY() + 0.8, rider.getZ(), 6, 0.6, 0.3, 0.6, 0.02);
         }
     }
 
@@ -193,8 +195,11 @@ final class GaleDive extends Goal {
         if (!(rider.level() instanceof ServerLevel level)) return;
         float yaw = rider.getYRot() * ((float) Math.PI / 180.0F);
         double sx = Math.cos(yaw) * 1.2, sz = Math.sin(yaw) * 1.2;
-        level.sendParticles(ParticleTypes.CLOUD, rider.getX() + sx, rider.getY() + 0.8, rider.getZ() + sz, 1, 0.1, 0.1, 0.1, 0.02);
-        level.sendParticles(ParticleTypes.CLOUD, rider.getX() - sx, rider.getY() + 0.8, rider.getZ() - sz, 1, 0.1, 0.1, 0.1, 0.02);
+        for (int side = -1; side <= 1; side += 2) {
+            double x = rider.getX() + side * sx, y = rider.getY() + 0.8, z = rider.getZ() + side * sz;
+            level.sendParticles(FX.get("puff"), x, y, z, 2, 0.15, 0.1, 0.15, 0.02);
+            level.sendParticles(FX.get("streak"), x, y, z, 2, 0.4, 0.15, 0.4, 0.03);
+        }
     }
 
     private void enter(Phase next, int length) {
