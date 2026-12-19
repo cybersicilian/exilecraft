@@ -41,7 +41,7 @@ public final class WandererTables extends SimpleJsonResourceReloadListener {
                 JsonObject m = e.getAsJsonObject();
                 materials.add(new WandererGen.Material(m.get("id").getAsString(), num(m, "armor", 4),
                         m.has("fireproof") && m.get("fireproof").getAsBoolean(),
-                        m.has("texture") ? m.get("texture").getAsString() : "spider"));
+                        m.has("texture") ? m.get("texture").getAsString() : "basalt"));
             }
             if (o.has("abilities")) for (JsonElement e : o.getAsJsonArray("abilities")) {
                 JsonObject a = e.getAsJsonObject();

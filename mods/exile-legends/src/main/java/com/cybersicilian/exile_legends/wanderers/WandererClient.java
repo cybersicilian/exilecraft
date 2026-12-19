@@ -12,9 +12,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /**
- * Placeholder look for every wanderer: the spider model, sized by the scale attribute, with the spider or cave spider
- * texture by material. Art need: a model per body plan (crawler, strider, coiled, many-legged) and a texture per
- * material (basalt, verdigris, glass, bone, slag).
+ * Look of every wanderer: the spider model, sized by the scale attribute, in the material's own skin
+ * (textures/entity/wanderer/, drawn by tools/textures/wanderers.py). Art still owed: a model per body plan (crawler,
+ * strider, coiled, many-legged); the skins share the spider's box UV until then.
  */
 @EventBusSubscriber(modid = ExileLegends.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class WandererClient {
@@ -26,16 +26,23 @@ public final class WandererClient {
     }
 
     static final class WandererRenderer extends MobRenderer<WandererEntity, SpiderModel<WandererEntity>> {
-        private static final ResourceLocation SPIDER = ResourceLocation.withDefaultNamespace("textures/entity/spider/spider.png");
-        private static final ResourceLocation CAVE_SPIDER = ResourceLocation.withDefaultNamespace("textures/entity/spider/cave_spider.png");
+        private static final String SKINS = "textures/entity/wanderer/%s.png";
 
         WandererRenderer(EntityRendererProvider.Context context) {
             super(context, new SpiderModel<>(context.bakeLayer(ModelLayers.SPIDER)), 1.0F);
         }
 
+        /** Worlds made before the skins named "spider" or "cave_spider": they get the basalt skin. */
+        private static String skin(String texture) {
+            return switch (texture) {
+                case "basalt", "verdigris", "glass", "bone", "slag" -> texture;
+                default -> "basalt";
+            };
+        }
+
         @Override
         public ResourceLocation getTextureLocation(WandererEntity entity) {
-            return "cave_spider".equals(entity.texture()) ? CAVE_SPIDER : SPIDER;
+            return ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, SKINS.formatted(skin(entity.texture())));
         }
     }
 }

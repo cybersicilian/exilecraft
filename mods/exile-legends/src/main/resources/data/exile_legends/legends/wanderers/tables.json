@@ -1,5 +1,5 @@
 {
-  "_comment": "The deep's wanderers (wanderers/WandererGen.java): one per depth band is built at world creation from a body, a material and an ability. texture picks the placeholder look (spider or cave_spider) until the art pass. Abilities are verbs handled in WandererAbilities.java; delivery is breath (a cone every few seconds) or touch (on a hit).",
+  "_comment": "The deep's wanderers (wanderers/WandererGen.java): one per depth band is built at world creation from a body, a material and an ability. texture names the skin in textures/entity/wanderer/ (tools/textures/wanderers.py); bodies still use the spider model. Abilities are verbs handled in WandererAbilities.java; delivery is breath (a cone every few seconds) or touch (on a hit).",
   "bodies": [
     { "id": "crawler", "health": 80, "speed": 0.22, "scale": 1.4, "climbs": true },
     { "id": "strider", "health": 60, "speed": 0.32, "scale": 1.6 },
@@ -7,11 +7,11 @@
     { "id": "many_legged", "health": 70, "speed": 0.27, "scale": 1.5, "climbs": true }
   ],
   "materials": [
-    { "id": "basalt", "armor": 8, "fireproof": true, "texture": "spider" },
-    { "id": "verdigris", "armor": 6, "texture": "cave_spider" },
-    { "id": "glass", "armor": 2, "texture": "spider" },
-    { "id": "bone", "armor": 4, "texture": "spider" },
-    { "id": "slag", "armor": 10, "fireproof": true, "texture": "spider" }
+    { "id": "basalt", "armor": 8, "fireproof": true, "texture": "basalt" },
+    { "id": "verdigris", "armor": 6, "texture": "verdigris" },
+    { "id": "glass", "armor": 2, "texture": "glass" },
+    { "id": "bone", "armor": 4, "texture": "bone" },
+    { "id": "slag", "armor": 10, "fireproof": true, "texture": "slag" }
   ],
   "abilities": [
     { "id": "searing", "delivery": "breath" },
