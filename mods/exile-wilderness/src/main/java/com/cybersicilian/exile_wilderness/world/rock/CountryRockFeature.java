@@ -10,6 +10,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -135,11 +136,24 @@ public class CountryRockFeature extends Feature<NoneFeatureConfiguration> {
         return out;
     }
 
+    /** Query the geological plan without loading a chunk. Old-save edge blending is placement-only. */
+    public static @javax.annotation.Nullable String rockAt(ChunkGenerator generator, int x, int y, int z) {
+        if (!(generator.getBiomeSource() instanceof RingBiomeSource source)) return null;
+        RingLayout layout = source.layout();
+        if (layout == null || !layout.rock().on() || y < floorAt(layout.rock().floor(), x, z, source.seed())) return null;
+        CountryRock.Rock rock = layout.rock().of(layout, layout.cellAt(x, z));
+        return rock.plain() ? null : rock.id().toString();
+    }
+
+    private static int floorAt(int floor, int x, int z, long seed) {
+        double n = Seeded.noise(seed, x / 40.0, z / 40.0, 61);
+        return floor + (int) Math.round((2 * n - 1) * SWELL);
+    }
+
     private static int[] floors(int floor, int ox, int oz, long seed) {
         int[] out = new int[256];
         for (int i = 0; i < out.length; i++) {
-            double n = Seeded.noise(seed, (ox + (i & 15)) / 40.0, (oz + (i >> 4)) / 40.0, 61);
-            out[i] = floor + (int) Math.round((2 * n - 1) * SWELL);
+            out[i] = floorAt(floor, ox + (i & 15), oz + (i >> 4), seed);
         }
         return out;
     }

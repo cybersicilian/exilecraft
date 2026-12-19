@@ -135,6 +135,8 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.capital.Capitals::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);
+        com.cybersicilian.exile_core.world.locality.Locality.rocks(
+                com.cybersicilian.exile_wilderness.world.rock.CountryRockFeature::rockAt);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
         // The disc: every dimension's border scaled from the overworld's and round, and the wind at its edge (2026-12-01).

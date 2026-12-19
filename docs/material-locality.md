@@ -62,7 +62,13 @@ tuning towers) have rules. Biome-specific landmarks are already built of their b
 ```
 
 Only templates a rule names are judged (the longest prefix wins). A family may carry `anywhere`, `luxury`, `becomes`,
-and for stones `prefixes` (copper's weathering states). A region's `also` lists families local there that are not its
+and for stones `prefixes` (copper's weathering states). The optional `rock_at` sets the highest priority the local geological family can take
+in the stone list (#3632). Zero puts it first, one preserves the biome's signature material, and
+minus one disables geology. The builder reads the seeded rock plan above the same rolling floor
+as terrain generation, without loading chunks. Missing blocks and old-save edge blending do not
+change the plan. A cut the preferred family lacks falls back to the next local family of that shape.
+
+A region's `also` lists families local there that are not its
 building stone or wood (copper in the mountains, gold and quartz in the Nether).
 
 ## Checking it

@@ -38,6 +38,35 @@ class LocalMaterialsTest {
             "minecraft:cyan_terracotta", 40, "minecraft:glass_pane", 30);
 
     @Test
+    void geologyPreservesSignatureStoneAndDoesNotDuplicateFamilies() {
+        var desert = T.regions().get("desert");
+        assertEquals(desert, desert.withRock("sandstone"));
+        assertEquals(List.of("sandstone", "shale", "mud", "cobblestone"), desert.withRock("shale").stones());
+        assertEquals(desert, desert.withRock(null));
+        var deep = T.regions().get("deep");
+        assertEquals(deep, deep.withRock("shale"));
+        assertEquals(null, T.rockFamily("minecraft:oak_log"));
+        assertEquals(null, T.rockFamily("absent:stone"));
+    }
+
+    @Test
+    void localStoneHasMatchingStairsAndMissingCutsFallBackLocally() {
+        var home = T.regions().get("temperate");
+        var humble = T.wealth().get("humble");
+        var stairs = "minecraft:deepslate_brick_stairs";
+        Map.of("quark:shale", "quark:shale_bricks_stairs", "create:limestone", "create:cut_limestone_brick_stairs",
+                "bloomingnature:cragstone", "bloomingnature:cragstone_brick_stairs").forEach((rock, expected) -> {
+            var region = home.withRock(T.rockFamily(rock));
+            assertEquals(expected, LocalMaterials.swap(T, region, humble, stairs, id -> true));
+            assertEquals(expected, LocalMaterials.plan(T, region, humble, Map.of(stairs, 3), id -> true).get(stairs));
+            assertEquals(LocalMaterials.swap(T, home, humble, stairs, id -> true),
+                    LocalMaterials.swap(T, region, humble, stairs, id -> id.startsWith("minecraft:")));
+        });
+        assertEquals(LocalMaterials.swap(T, home, humble, stairs, id -> true),
+                LocalMaterials.swap(T, home.withRock("basalt"), humble, stairs, id -> true));
+    }
+
+    @Test
     void aDesertHamletBuildsInSandstoneAndAcacia() {
         Map<String, String> p = plan("desert", "humble", TIDE_HALL);
         assertEquals("minecraft:sandstone", p.get("minecraft:calcite"));

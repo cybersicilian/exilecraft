@@ -33,6 +33,7 @@ import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -107,6 +108,37 @@ public final class Locality extends SimpleJsonResourceReloadListener {
         return region(chunks.getGenerator().getBiomeSource(), chunks.randomState().sampler(), x, y, z);
     }
 
+    /**
+     * The rock a place stands on, as a block id (#1775 country rock), or null where it is plain stone or has none.
+     * Read from the generator alone, like the biome. Set by the mod that lays the rock.
+     */
+    @FunctionalInterface
+    public interface RockSource {
+        @Nullable String rockAt(ChunkGenerator generator, int x, int y, int z);
+    }
+
+    private static volatile RockSource rocks = (g, x, y, z) -> null;
+
+    public static void rocks(RockSource source) {
+        rocks = source;
+    }
+
+    /**
+     * The region at a place as a builder sees it: its biome's region on the place's own country rock, which leads
+     * its stones where the region takes a rock ({@link LocalityTable.Region#withRock}).
+     */
+    public static @Nullable LocalityTable.Region place(ServerLevel level, int x, int y, int z) {
+        LocalityTable.Region region = region(level, x, y, z);
+        if (region == null || region.rockAt() < 0) return region;
+        String rock;
+        try {
+            rock = rocks.rockAt(level.getChunkSource().getGenerator(), x, y, z);
+        } catch (RuntimeException ex) {
+            return region;   // a rock that can't be read leaves the region as written
+        }
+        return region.withRock(INSTANCE.table.rockFamily(rock));
+    }
+
     private static boolean matches(Holder<Biome> biome, String matcher) {
         ResourceLocation id = ResourceLocation.tryParse(matcher.startsWith("#") ? matcher.substring(1) : matcher);
         if (id == null) return false;
@@ -156,7 +188,7 @@ public final class Locality extends SimpleJsonResourceReloadListener {
         }
         int x = Math.floorDiv((int) (sx / view.size()), CELL) * CELL + CELL / 2;
         int z = Math.floorDiv((int) (sz / view.size()), CELL) * CELL + CELL / 2;
-        LocalityTable.Region region = region(level, x, minY + 1, z);
+        LocalityTable.Region region = place(level, x, minY + 1, z);
         if (region == null) return;
         LocalityTable.TemplateRule rule = table.rule(template.toString());
         Map<String, String> plan = LocalMaterials.plan(table, region, table.wealth(rule), counts, Locality::registered);
@@ -182,7 +214,7 @@ public final class Locality extends SimpleJsonResourceReloadListener {
     public static java.util.function.UnaryOperator<BlockState> swapper(ServerLevel level, String key, int x, int y, int z) {
         LocalityTable t = INSTANCE.table;
         LocalityTable.TemplateRule rule = t.rule(key);
-        LocalityTable.Region region = rule == null ? null : region(level, x, y, z);
+        LocalityTable.Region region = rule == null ? null : place(level, x, y, z);
         if (region == null) return java.util.function.UnaryOperator.identity();
         LocalityTable.Wealth wealth = t.wealth(rule);
         Map<Block, Block> cache = new ConcurrentHashMap<>();

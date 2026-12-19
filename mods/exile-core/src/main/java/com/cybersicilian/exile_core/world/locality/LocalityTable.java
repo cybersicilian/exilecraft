@@ -41,7 +41,28 @@ public record LocalityTable(String defaultRegion, String defaultWealth, Map<Stri
     public enum Kind { WOOD, STONE }
 
     /** A region: the biome matchers that place it and its local families, most used first. */
-    public record Region(String name, List<String> biomes, List<String> woods, List<String> stones, Set<String> also) {
+    public record Region(String name, List<String> biomes, List<String> woods, List<String> stones, Set<String> also,
+                         int rockAt) {
+        /** A region with no country rock slot. */
+        public Region(String name, List<String> biomes, List<String> woods, List<String> stones, Set<String> also) {
+            this(name, biomes, woods, stones, also, -1);
+        }
+
+        /**
+         * This region on its country rock: {@code family} moved to place {@link #rockAt} in its stones (#3632), so a
+         * town builds with the rock under it. Unchanged where the region takes no rock ({@code rock_at} -1, the deep,
+         * the Nether) or the rock is null.
+         */
+        public Region withRock(@Nullable String family) {
+            if (family == null || rockAt < 0) return this;
+            int existing = stones.indexOf(family);
+            if (existing >= 0 && existing <= rockAt) return this;
+            List<String> out = new ArrayList<>(stones);
+            out.remove(family);
+            out.add(Math.min(rockAt, out.size()), family);
+            return new Region(name, biomes, woods, List.copyOf(out), also, rockAt);
+        }
+
         public boolean local(Family f) {
             return f.anywhere() || woods.contains(f.name()) || stones.contains(f.name()) || also.contains(f.name());
         }
@@ -108,7 +129,7 @@ public record LocalityTable(String defaultRegion, String defaultWealth, Map<Stri
             if (o.has("regions")) o.getAsJsonObject("regions").entrySet().forEach(e -> {
                 JsonObject r = e.getValue().getAsJsonObject();
                 regions.put(e.getKey(), new Region(e.getKey(), strings(r, "biomes"), strings(r, "woods"), strings(r, "stones"),
-                        Set.copyOf(strings(r, "also"))));
+                        Set.copyOf(strings(r, "also")), r.has("rock_at") ? r.get("rock_at").getAsInt() : 0));
             });
             if (o.has("wealth")) o.getAsJsonObject("wealth").entrySet().forEach(e -> {
                 JsonObject w = e.getValue().getAsJsonObject();
@@ -180,6 +201,13 @@ public record LocalityTable(String defaultRegion, String defaultWealth, Map<Stri
     /** The cut a block id is, or null for a block no family names. */
     public @Nullable Member member(String id) {
         return members.get(id);
+    }
+
+    /** The stone family a country rock block is a cut of ({@code minecraft:smooth_basalt} is basalt); null for none. */
+    public @Nullable String rockFamily(@Nullable String blockId) {
+        Member m = blockId == null ? null : members.get(blockId);
+        Family f = m == null ? null : families.get(m.family());
+        return f != null && f.kind() == Kind.STONE && !f.anywhere() && !f.luxury() ? f.name() : null;
     }
 
     /** The first region one of whose biome matchers {@code matches} accepts; the default region otherwise. */

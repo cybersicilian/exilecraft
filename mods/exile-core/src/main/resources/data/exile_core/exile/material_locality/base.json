@@ -232,7 +232,8 @@
    "also": [
     "gold",
     "quartz"
-   ]
+   ],
+   "rock_at": -1
   },
   "end": {
    "biomes": [
@@ -246,7 +247,8 @@
    ],
    "also": [
     "purpur"
-   ]
+   ],
+   "rock_at": -1
   },
   "deep": {
    "biomes": [
@@ -269,7 +271,8 @@
    "also": [
     "copper",
     "amethyst"
-   ]
+   ],
+   "rock_at": -1
   },
   "badlands": {
    "biomes": [
@@ -287,7 +290,8 @@
    ],
    "also": [
     "gold"
-   ]
+   ],
+   "rock_at": 1
   },
   "desert": {
    "biomes": [
@@ -302,7 +306,8 @@
     "sandstone",
     "mud",
     "cobblestone"
-   ]
+   ],
+   "rock_at": 1
   },
   "savanna": {
    "biomes": [
@@ -334,7 +339,8 @@
     "mossy_stone",
     "mud",
     "cobblestone"
-   ]
+   ],
+   "rock_at": 1
   },
   "wetland": {
    "biomes": [
@@ -351,7 +357,8 @@
     "mud",
     "mossy_stone",
     "cobblestone"
-   ]
+   ],
+   "rock_at": 1
   },
   "cherry": {
    "biomes": [
@@ -462,7 +469,8 @@
    ],
    "also": [
     "copper"
-   ]
+   ],
+   "rock_at": 1
   },
   "temperate": {
    "biomes": [
@@ -809,6 +817,59 @@
    "luxury": true,
    "cuts": {
     "chiseled": "minecraft:amethyst_block"
+   }
+  },
+  "limestone": {
+   "cuts": {
+    "block": "create:limestone",
+    "polished": "create:polished_cut_limestone",
+    "bricks": "create:cut_limestone_bricks",
+    "cut": "create:cut_limestone",
+    "stairs": "create:cut_limestone_stairs",
+    "slab": "create:cut_limestone_slab",
+    "wall": "create:cut_limestone_wall",
+    "polished_stairs": "create:polished_cut_limestone_stairs",
+    "polished_slab": "create:polished_cut_limestone_slab",
+    "polished_wall": "create:polished_cut_limestone_wall",
+    "brick_stairs": "create:cut_limestone_brick_stairs",
+    "brick_slab": "create:cut_limestone_brick_slab",
+    "brick_wall": "create:cut_limestone_brick_wall",
+    "pillar": "create:limestone_pillar"
+   }
+  },
+  "shale": {
+   "cuts": {
+    "block": "quark:shale",
+    "polished": "quark:polished_shale",
+    "bricks": "quark:shale_bricks",
+    "stairs": "quark:shale_stairs",
+    "slab": "quark:shale_slab",
+    "wall": "quark:shale_wall",
+    "polished_stairs": "quark:polished_shale_stairs",
+    "polished_slab": "quark:polished_shale_slab",
+    "brick_stairs": "quark:shale_bricks_stairs",
+    "brick_slab": "quark:shale_bricks_slab",
+    "brick_wall": "quark:shale_bricks_wall",
+    "pillar": "quark:shale_pillar",
+    "chiseled": "quark:chiseled_shale_bricks"
+   }
+  },
+  "cragstone": {
+   "cuts": {
+    "block": "bloomingnature:cragstone",
+    "polished": "bloomingnature:polished_cragstone",
+    "bricks": "bloomingnature:cragstone_bricks",
+    "stairs": "bloomingnature:cragstone_stairs",
+    "slab": "bloomingnature:cragstone_slab",
+    "wall": "bloomingnature:cragstone_wall",
+    "polished_stairs": "bloomingnature:polished_cragstone_stairs",
+    "polished_slab": "bloomingnature:polished_cragstone_slab",
+    "polished_wall": "bloomingnature:polished_cragstone_wall",
+    "brick_stairs": "bloomingnature:cragstone_brick_stairs",
+    "brick_slab": "bloomingnature:cragstone_brick_slab",
+    "brick_wall": "bloomingnature:cragstone_brick_wall",
+    "chiseled": "bloomingnature:chiseled_cragstone",
+    "cracked": "bloomingnature:cracked_cragstone_bricks"
    }
   }
  }
