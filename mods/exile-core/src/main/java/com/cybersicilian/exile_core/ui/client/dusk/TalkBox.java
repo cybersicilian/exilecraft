@@ -24,6 +24,7 @@ public final class TalkBox {
 
     private static final int WIDTH = 328, WIDE = 410, ONE_COLUMN = 7, GUTTER = 8, PAD = 11, ROW = 11, ANSWER = 12, BOTTOM = 48;
     private static final int PORTRAIT_W = 60, PORTRAIT_H = 66, PORTRAIT_GAP = 10, HEAD_SCALE = 62, MARK_W = 10, ICON = 10;
+    private static final String ELLIPSIS = "\u2026";
 
     private final Font font;
     private final List<Answer> answers;
@@ -97,10 +98,7 @@ public final class TalkBox {
             DuskArt.diamond(g, left + 3, ay + 3, 2, DuskArt.opaque(Dusk.GILT_HI));
         }
         String key = i < 9 ? String.valueOf(i + 1) : "";
-        int icons = a.icons().isEmpty() ? 0 : 3 + a.icons().size() * ICON;
-        int room = columnW - MARK_W - 12 - icons;
-        FormattedCharSequence words = font.width(a.words()) <= room ? a.words().getVisualOrderText()
-                : net.minecraft.locale.Language.getInstance().getVisualOrder(font.substrByWidth(a.words(), room));
+        FormattedCharSequence words = fitted(a);
         g.drawString(font, words, ax, ay, DuskArt.opaque(over ? Dusk.GILT_HI : Dusk.TEXT), true);
         int ix = ax + font.width(words) + 3;
         for (ItemStack icon : a.icons()) {
@@ -113,6 +111,33 @@ public final class TalkBox {
             ix += ICON;
         }
         g.drawString(font, key, left + columnW - font.width(key), ay, DuskArt.opaque(over ? Dusk.GILT_HI : Dusk.MUTED), true);
+    }
+
+    /** The room an answer's words have: its column, less the mark, the key and its fee's icons after the words. */
+    private int room(Answer a) {
+        return columnW - MARK_W - 12 - (a.icons().isEmpty() ? 0 : 3 + a.icons().size() * ICON);
+    }
+
+    /** Whether an answer's words are too long for their row and are drawn cut, with an ellipsis. */
+    private boolean clipped(Answer a) {
+        return font.width(a.words()) > room(a);
+    }
+
+    /** An answer's words as drawn: whole, or cut at the last word that fits and ended with an ellipsis. */
+    private FormattedCharSequence fitted(Answer a) {
+        if (!clipped(a)) return a.words().getVisualOrderText();
+        String full = a.words().getString();
+        String cut = font.plainSubstrByWidth(full, room(a) - font.width(ELLIPSIS));
+        int space = cut.lastIndexOf(' ');
+        if (space > cut.length() / 2) cut = cut.substring(0, space);
+        return Component.literal(cut.stripTrailing() + ELLIPSIS).withStyle(a.words().getStyle()).getVisualOrderText();
+    }
+
+    /** The whole words of the answer under the pointer when its row cuts them, for a tooltip; else null. */
+    @Nullable
+    public Component clippedAt(double mx, double my) {
+        int i = at(mx, my);
+        return i >= 0 && clipped(answers.get(i)) ? answers.get(i).words() : null;
     }
 
     /** Head and shoulders, turned to the pointer. */

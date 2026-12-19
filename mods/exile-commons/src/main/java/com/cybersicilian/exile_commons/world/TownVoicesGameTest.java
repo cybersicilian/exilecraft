@@ -25,9 +25,9 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Per-townsperson voices (#2278): 20 townsfolk across two towns with distinct home tongues deliver 20 distinct
- * greetings for the exact same base situation, carrying idioms and home-tongue code-switches while keeping the
- * core matter intact once understood.
+ * Per-townsperson voices (#2278): 20 townsfolk across two towns with distinct home tongues frame the exact same base
+ * situation in many ways, each with one piece of their voice at most (2026-12-19), keeping the core matter intact once
+ * understood.
  */
 @GameTestHolder(ExileCommons.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -39,7 +39,7 @@ public final class TownVoicesGameTest {
     private TownVoicesGameTest() {}
 
     @GameTest(template = "empty", batch = "town_voices")
-    public static void twentyTownsfolkFromTwoTownsProduceTwentyDistinctGreetings(GameTestHelper helper) {
+    public static void twentyTownsfolkFromTwoTownsSoundDifferent(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         SettlementData data = SettlementData.get(level.getServer());
         BlockPos here = helper.absolutePos(new BlockPos(2, 2, 2));
@@ -80,8 +80,8 @@ public final class TownVoicesGameTest {
                         "matter should stay plain once understood: " + heard);
                 greetings.add(heard);
             }
-            helper.assertTrue(greetings.size() == 20,
-                    "expected 20 distinct greetings from 20 townsfolk across two towns, got " + greetings.size());
+            helper.assertTrue(greetings.size() >= 14,
+                    "expected 20 townsfolk across two towns to sound different, got " + greetings.size());
             helper.succeed();
         } finally {
             for (TownspersonEntity e : spawned) e.discard();

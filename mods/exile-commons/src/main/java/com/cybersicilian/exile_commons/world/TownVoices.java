@@ -17,20 +17,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 /**
- * Per-townsperson voice and register stages (#2278): registers at {@link TalkStages.Order#VOICE} and
- * {@link TalkStages.Order#REGISTER} so every townsperson frames what they say with their own temperament opener,
- * people-specific pet idiom, home-tongue code-switching (oaths, endearments, asides), and regard-shifted register
- * address &amp; sign-off, while keeping the core matter untouched and plain once understood.
+ * Per-townsperson voice (#2278): registers at {@link TalkStages.Order#VOICE} so every townsperson frames what they say
+ * in their own way: a temperament opener, an address in the register their regard for you puts them in, an oath,
+ * endearment or aside in their home tongue, a people's pet idiom or a sign-off. A line gets at most one of these
+ * ({@link TownVoice#frame}, 2026-12-19): stacked, they read as five greetings in a row. The matter itself is never
+ * touched, so what they want, sell or warn of stays plain once understood.
  */
 public final class TownVoices {
-    /** Lines longer than this carry detailed information (happiness, shortages); keep framing tight. */
-    private static final int COMPACT_THRESHOLD = 120;
-
     private TownVoices() {}
 
     public static void init() {
         TalkStages.register(TalkStages.Order.VOICE, TownVoices::applyVoice);
-        TalkStages.register(TalkStages.Order.REGISTER, TownVoices::applyRegister);
     }
 
     /** Returns {@code p}'s persistent voice, drawing and saving it from their seed if not yet stored. */
@@ -44,8 +41,8 @@ public final class TownVoices {
     }
 
     /**
-     * {@link TalkStages.Order#VOICE} stage: frames the matter with the speaker's temperament opener, optional
-     * home-tongue code-switch, and people-specific pet idiom without modifying the matter itself.
+     * {@link TalkStages.Order#VOICE} stage: the matter with the one piece of the speaker's voice that frames it, before
+     * or after it, or the matter alone.
      */
     public static Component applyVoice(ServerPlayer listener, Entity speaker, Component line) {
         if (!(speaker instanceof TownspersonEntity e)) return line;
@@ -61,60 +58,29 @@ public final class TownVoices {
 
         UUID who = Characters.id(listener);
         int regard = p.relationship(who);
+        TownVoice.Register reg = TownVoice.effectiveRegister(voice.baseRegister(), regard,
+                !p.relationships.containsKey(who));
         boolean sameHomeTongue = tongue.map(t -> Hearing.born(listener, t)
                 || Hearing.known(listener, t) >= Fluency.FLUENT).orElse(false);
+        Optional<TownVoice.SwitchKind> sw = tongue.isPresent()
+                ? TownVoice.codeSwitchKind(voice, p.needs.mood(), regard, p.bilingual(), sameHomeTongue)
+                : Optional.empty();
 
+        TownVoice.Piece piece = TownVoice.frame(voice, reg, sw, line.getString());
+        Component framing = switch (piece) {
+            case NONE -> null;
+            case ADDRESS -> Component.translatable("exile_commons.voice.address." + reg.key() + "." + voice.addressIndex());
+            case OPENER -> Component.translatable("exile_commons.voice.opener."
+                    + voice.temperament().key() + "." + voice.openerIndex());
+            case SWITCH -> Component.translatable("exile_commons.voice.switch." + sw.get().key(),
+                    Component.literal(TownVoice.codeSwitchPhrase(tongue.get(), sw.get(), voice.switchIndex()))
+                            .withStyle(ChatFormatting.ITALIC));
+            case IDIOM -> Component.translatable("exile_commons.voice.idiom."
+                    + TownVoice.idiomGroup(tongue.map(Tongue::id).orElse("")) + "." + voice.idiomIndex());
+            case SIGNOFF -> Component.translatable("exile_commons.voice.signoff." + reg.key() + "." + voice.signOffIndex());
+        };
+        if (framing == null) return line;
         MutableComponent out = Component.empty();
-        // 1. Temperament opener.
-        out.append(Component.translatable("exile_commons.voice.opener."
-                + voice.temperament().key() + "." + voice.openerIndex())).append(" ");
-
-        // 2. Bilingual code-switch (oath, endearment, or aside in their home/birth tongue).
-        Optional<TownVoice.SwitchKind> sw = TownVoice.codeSwitchKind(
-                voice, p.needs.mood(), regard, p.bilingual(), sameHomeTongue);
-        if (sw.isPresent() && tongue.isPresent()) {
-            String nativePhrase = TownVoice.codeSwitchPhrase(tongue.get(), sw.get(), voice.switchIndex());
-            out.append(Component.translatable("exile_commons.voice.switch." + sw.get().key(), nativePhrase)
-                    .withStyle(ChatFormatting.ITALIC)).append(" ");
-        }
-
-        // 3. The core matter, untouched so what they want, sell, or warn of stays plain once understood.
-        out.append(line);
-
-        // 4. People-specific pet idiom on short lines & greetings.
-        if (line.getString().length() <= COMPACT_THRESHOLD && TownVoice.includeIdiom(voice)) {
-            String group = TownVoice.idiomGroup(tongue.map(Tongue::id).orElse(""));
-            out.append(" ").append(Component.translatable(
-                    "exile_commons.voice.idiom." + group + "." + voice.idiomIndex()));
-        }
-        return out;
-    }
-
-    /**
-     * {@link TalkStages.Order#REGISTER} stage: adds register-appropriate address and optional sign-off shifted by
-     * the speaker's regard for the listener.
-     */
-    public static Component applyRegister(ServerPlayer listener, Entity speaker, Component line) {
-        if (!(speaker instanceof TownspersonEntity e)) return line;
-        ServerLevel level = listener.serverLevel();
-        Optional<Townsperson> person = e.talkPerson(level);
-        if (person.isEmpty()) return line;
-
-        Townsperson p = person.get();
-        TownVoice.Voice voice = voiceOf(level, p);
-        UUID who = Characters.id(listener);
-        boolean stranger = !p.relationships.containsKey(who);
-        int regard = p.relationship(who);
-        TownVoice.Register reg = TownVoice.effectiveRegister(voice.baseRegister(), regard, stranger);
-
-        MutableComponent out = Component.translatable(
-                "exile_commons.voice.address." + reg.key() + "." + voice.addressIndex())
-                .append(" ")
-                .append(line);
-        if (line.getString().length() <= COMPACT_THRESHOLD && TownVoice.includeSignOff(voice, reg)) {
-            out.append(" ").append(Component.translatable(
-                    "exile_commons.voice.signoff." + reg.key() + "." + voice.signOffIndex()));
-        }
-        return out;
+        return piece.leads(sw) ? out.append(framing).append(" ").append(line) : out.append(line).append(" ").append(framing);
     }
 }

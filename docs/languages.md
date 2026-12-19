@@ -111,6 +111,13 @@ finds a stale one; run it after changing a tongue's `sounds`), the ways of drawi
   notes, tuner's logs and workshop day books in the Cant; the Hollowed creed in Hollowtongue. Pages listed in
   `exile_plain_pages` (every page that gives a bearing) stay in the common tongue. Photographic Memory does not keep
   them in ours.
+- **Talking to townsfolk** (2026-12-19, "clean up dialogue work"). A townsperson who also speaks common talks common
+  with one word of their tongue in italics (`Tongue.lace`, the rarest word you don't know), never half a sentence in
+  each; none when the line already carries an oath or aside in their tongue. One who has no common speaks their tongue,
+  heard word by word as much as you know of it. A hired interpreter (or fluency) makes both plain. Their voice frames a
+  line with one piece at most (`TownVoice.frame`): an address, an opener, an oath or endearment before it, or an idiom,
+  sign-off or aside after it. Talk-box buttons are what the player says, short enough for the column ("Are you happy
+  here?", "Join me for a day?"); a row too long is cut with "…" and shown whole on hover.
 - **How much is known** (`Fluency`): the skill's ear, up to half of any tongue at 99, and study of this one. Either
   road leads all the way. Common words are learned first.
 

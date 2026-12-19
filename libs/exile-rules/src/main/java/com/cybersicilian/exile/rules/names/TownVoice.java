@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules.names;
 
 import com.cybersicilian.exile.rules.regard.Regard;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -225,6 +226,52 @@ public final class TownVoice {
             return first + "-" + second;
         }
         return first;
+    }
+
+    /** Lines longer than this carry detail (happiness, shortages, the law) and are said without any framing. */
+    public static final int COMPACT = 120;
+
+    /**
+     * The one piece of a speaker's voice that frames a line (2026-12-19, Ian: "clean up dialogue work"). Stacking an
+     * address, an opener, an oath, the line, an idiom and a sign-off read as five people talking at once, so a line
+     * gets at most one: before it (an address, a temperament opener, an oath or endearment in their tongue) or after
+     * it (a pet idiom, a sign-off, an aside in their tongue).
+     */
+    public enum Piece {
+        NONE(false), ADDRESS(true), OPENER(true), SWITCH(true), IDIOM(false), SIGNOFF(false);
+
+        /** Whether the piece comes before the line. A switch's place depends on its kind ({@link #leads}). */
+        private final boolean before;
+
+        Piece(boolean before) {
+            this.before = before;
+        }
+
+        /** Whether this piece is said before the line; an aside in their tongue follows it. */
+        public boolean leads(Optional<SwitchKind> sw) {
+            return this == SWITCH ? sw.map(k -> k != SwitchKind.ASIDE).orElse(false) : before;
+        }
+    }
+
+    /**
+     * Which single piece frames {@code matter}: none for a long line; an oath when the speaker is angry or wary (it
+     * says how they feel); a curt or familiar address when regard has moved how they speak to you; otherwise one of
+     * the pieces their voice uses, chosen by the line, so a speaker varies from line to line but says the same line
+     * the same way.
+     */
+    public static Piece frame(Voice voice, Register effective, Optional<SwitchKind> sw, String matter) {
+        if (matter.length() > COMPACT) return Piece.NONE;
+        if (sw.isPresent() && sw.get() == SwitchKind.OATH) return Piece.SWITCH;
+        if (effective != voice.baseRegister() && (effective == Register.CURT || effective == Register.FAMILIAR)) {
+            return Piece.ADDRESS;
+        }
+        List<Piece> can = new ArrayList<>(List.of(Piece.ADDRESS, Piece.OPENER));
+        if (sw.isPresent()) can.add(Piece.SWITCH);
+        if (includeIdiom(voice)) can.add(Piece.IDIOM);
+        if (includeSignOff(voice, effective)) can.add(Piece.SIGNOFF);
+        if (voice.talkativeness() == Talkativeness.TERSE) can.add(Piece.NONE);
+        long h = (voice.serialize().hashCode() * 0x9E3779B97F4A7C15L) ^ (matter.hashCode() * 0xBF58476D1CE4E5B9L);
+        return can.get(Math.floorMod(h ^ (h >>> 31), can.size()));
     }
 
     /** Whether this speaker appends their pet idiom to an ordinary greeting or short line. */

@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.tongue.Heard;
 import com.cybersicilian.exile_core.tongue.Hearing;
 import com.cybersicilian.exile_core.tongue.Tongues;
 import com.cybersicilian.exile_core.tongue.client.TongueScripts;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -29,6 +30,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -159,10 +161,42 @@ public final class TownTongues {
         double effective = TownTongue.effectiveKnown(listenerKnown, p.commonFluency, mix, foreignBorn, interp);
         if (effective >= 0.999) return line;
 
-        MutableComponent out = render(tongue, tongue.hear(line.getString(), effective, heard.guess()), false, effective);
+        // A bilingual speaker talks common with a loanword of their tongue (none when the line already carries an oath
+        // or aside in it); one who has no common talks their tongue, heard as much as the listener knows of it.
+        boolean dialect = !TownTongue.speaksOwnTongue(listenerKnown, p.commonFluency, foreignBorn);
+        List<Spoken> parts = spoken(line);
+        int loanwords = parts.stream().anyMatch(Spoken::inTongue) ? 0 : 1;
+        MutableComponent out = Component.empty();
+        for (Spoken part : parts) {
+            if (part.inTongue()) {
+                out.append(Component.literal(part.text()).withStyle(part.style()));
+                continue;
+            }
+            List<Tongue.Span> spans = dialect ? tongue.lace(part.text(), effective, heard.guess(), loanwords)
+                    : tongue.hear(part.text(), effective, heard.guess());
+            if (spans.stream().anyMatch(sp -> sp.sense() != Tongue.Sense.PLAIN)) loanwords = 0;
+            out.append(render(tongue, spans, false, effective).withStyle(part.style()));
+        }
         if (heard.named()) {
             out.append("\n").append(Component.translatable("exile_core.tongue.named", tongue.name()));
         }
+        return out;
+    }
+
+    /** A stretch of a spoken line in one style; italic stretches are already in the speaker's tongue (a code-switch). */
+    private record Spoken(String text, Style style) {
+        boolean inTongue() {
+            return style.isItalic();
+        }
+    }
+
+    /** A line as the stretches it is drawn in, styles resolved, so a code-switch is not heard a second time. */
+    private static List<Spoken> spoken(Component line) {
+        List<Spoken> out = new ArrayList<>();
+        line.visit((style, text) -> {
+            if (!text.isEmpty()) out.add(new Spoken(text, style));
+            return Optional.empty();
+        }, Style.EMPTY);
         return out;
     }
 

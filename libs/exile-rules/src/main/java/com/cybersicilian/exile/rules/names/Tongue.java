@@ -2,6 +2,7 @@ package com.cybersicilian.exile.rules.names;
 
 import com.cybersicilian.exile.rules.judge.Json;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -132,6 +133,29 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
      */
     public List<Span> hear(String line, double known, double guess) {
         return line.indexOf('|') >= 0 ? read(line, known, guess) : hear(line, known, guess, false);
+    }
+
+    /**
+     * A line in common as a speaker of the tongue's dialect says it (2026-12-19): {@link #hear}, but of the words the
+     * listener does not know only the {@code most} rarest stay in the tongue (or are guessed at); the rest come
+     * through. A dialect is a loanword or two in a sentence that still reads, never half a sentence in each language.
+     * With {@code most} 0 the line comes through whole.
+     */
+    public List<Span> lace(String line, double known, double guess, int most) {
+        if (line.indexOf('|') >= 0) return read(line, known, guess);
+        List<Double> unknown = new ArrayList<>();
+        Matcher m = WORD.matcher(line);
+        while (m.find()) {
+            String w = m.group();
+            boolean name = Character.isUpperCase(w.charAt(0)) && !first(line, m.start()) && !I.contains(root(w));
+            double rank = rank(w);
+            if (!name && rank >= known) unknown.add(rank);
+        }
+        if (unknown.size() <= most) return hear(line, known, guess, false);
+        if (most <= 0) return hear(line, 1.0, 0, false);
+        unknown.sort(Comparator.reverseOrder());
+        double cut = Math.max(known, unknown.get(most - 1));
+        return hear(line, cut, Math.max(0, known + guess - cut), false);   // a word guessed at before is guessed at still
     }
 
     /** {@link #hear} for a title or the name of a thing ("Skeleton Archer"): every word is a word, none a person's name. */

@@ -44,6 +44,24 @@ class TongueTest {
         assertEquals(9, TownTongue.regional(unmarked).size(), "with none marked, every tongue");
     }
 
+    /** A dialect is common with a loanword, never half a sentence in each tongue (2026-12-19). */
+    @Test
+    void aDialectLacesALineWithOneLoanwordAtMost() {
+        String line = "A dull wedge splits only tempers. Slow down, there's more.";
+        for (Tongue t : TONGUES.values()) {
+            for (double known : new double[] {0.0, 0.3, 0.6, 0.9}) {
+                List<Tongue.Span> heard = t.lace(line, known, 0, 1);
+                long foreign = heard.stream().filter(s -> s.sense() != Tongue.Sense.PLAIN)
+                        .mapToLong(s -> s.text().trim().split("\\s+").length).sum();
+                assertTrue(foreign <= 1, t.id() + " at " + known + " laced more than one word: " + heard);
+                long plainHeard = t.hear(line, known, 0).stream().filter(s -> s.sense() != Tongue.Sense.PLAIN).count();
+                if (plainHeard > 0) assertEquals(1, foreign, t.id() + " at " + known + " lost its loanword: " + heard);
+            }
+            String whole = String.join("", t.lace(line, 0.0, 0, 0).stream().map(Tongue.Span::text).toList());
+            assertEquals(line, whole, "with no loanwords the line comes through whole");
+        }
+    }
+
     @Test
     void everyTongueLoadsAndItsKinExist() {
         assertEquals(15, TONGUES.size());

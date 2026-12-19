@@ -29,28 +29,48 @@ class TownVoiceTest {
     }
 
     @Test
-    void twentyTownsfolkAcrossTwoTownsProduceTwentyDistinctComposedGreetings() {
+    void twentyTownsfolkAcrossTwoTownsFrameTheSameLineInManyWaysWithOnePieceEach() {
         Tongue north = stubTongue("urun", "k", "a", "r");
         Tongue coast = stubTongue("tide", "m", "e", "l");
         String[] jobs = {"farmer", "blacksmith", "scribe", "baker", "carpenter",
                 "miller", "weaver", "guard", "merchant", "tanner"};
+        String matter = "The mill needs grain before dusk.";
         Set<String> greetings = new HashSet<>();
+        Set<TownVoice.Piece> pieces = new HashSet<>();
         for (int i = 0; i < 20; i++) {
             UUID id = new UUID(0x22780000L + i * 7919L, 0xABCD0000L + i * 104729L);
             Tongue home = i < 10 ? north : coast;
             TownVoice.Voice v = TownVoice.forPerson(id, jobs[i % jobs.length]);
             TownVoice.Register reg = TownVoice.effectiveRegister(v.baseRegister(), 10, false);
             Optional<TownVoice.SwitchKind> sw = TownVoice.codeSwitchKind(v, 60.0, 10, true, i % 3 == 0);
-            String swText = sw.map(k -> k.key() + ":" + TownVoice.codeSwitchPhrase(home, k, v.switchIndex())).orElse("");
-            String idiom = TownVoice.includeIdiom(v) ? TownVoice.idiomGroup(home.id()) + ":" + v.idiomIndex() : "";
-            String sign = TownVoice.includeSignOff(v, reg) ? reg.key() + ":" + v.signOffIndex() : "";
-            String composed = v.temperament().key() + ":" + v.openerIndex()
-                    + "|" + reg.key() + ":" + v.addressIndex()
-                    + "|" + swText
-                    + "|MATTER|" + idiom + "|" + sign;
-            greetings.add(composed);
+            TownVoice.Piece piece = TownVoice.frame(v, reg, sw, matter);
+            pieces.add(piece);
+            String framing = switch (piece) {
+                case NONE -> "";
+                case ADDRESS -> reg.key() + ":" + v.addressIndex();
+                case OPENER -> v.temperament().key() + ":" + v.openerIndex();
+                case SWITCH -> sw.get().key() + ":" + TownVoice.codeSwitchPhrase(home, sw.get(), v.switchIndex());
+                case IDIOM -> TownVoice.idiomGroup(home.id()) + ":" + v.idiomIndex();
+                case SIGNOFF -> reg.key() + ":" + v.signOffIndex();
+            };
+            greetings.add(piece.leads(sw) ? framing + "|" + matter : matter + "|" + framing);
         }
-        assertEquals(20, greetings.size(), "20 townsfolk should yield 20 distinct greeting compositions");
+        assertTrue(greetings.size() >= 14, "20 townsfolk should still sound different: " + greetings.size());
+        assertTrue(pieces.size() >= 4, "the frame varies between pieces: " + pieces);
+    }
+
+    @Test
+    void aLongLineIsNeverFramedAndAnAngryOathAlwaysIs() {
+        TownVoice.Voice v = new TownVoice.Voice(
+                TownVoice.Temperament.WARM, TownVoice.Register.PLAIN, TownVoice.Talkativeness.CHATTY, 1, 2, 0, 0, 0);
+        assertEquals(TownVoice.Piece.NONE, TownVoice.frame(v, TownVoice.Register.PLAIN,
+                Optional.of(TownVoice.SwitchKind.OATH), "x".repeat(TownVoice.COMPACT + 1)));
+        assertEquals(TownVoice.Piece.SWITCH, TownVoice.frame(v, TownVoice.Register.PLAIN,
+                Optional.of(TownVoice.SwitchKind.OATH), "Out of my shop."));
+        assertTrue(TownVoice.Piece.SWITCH.leads(Optional.of(TownVoice.SwitchKind.OATH)));
+        assertFalse(TownVoice.Piece.SWITCH.leads(Optional.of(TownVoice.SwitchKind.ASIDE)), "an aside follows the line");
+        assertEquals(TownVoice.Piece.ADDRESS, TownVoice.frame(v, TownVoice.Register.FAMILIAR, Optional.empty(), "Hello."),
+                "regard that changed how they speak to you shows in the address");
     }
 
     @Test

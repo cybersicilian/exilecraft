@@ -56,6 +56,8 @@ public final class TalkScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
         box.draw(g, mx, my);
+        Component whole = box.clippedAt(mx, my);   // a label its row cuts short, whole on hover
+        if (whole != null) g.renderTooltip(font, whole, mx, my);
     }
 
     @Override
