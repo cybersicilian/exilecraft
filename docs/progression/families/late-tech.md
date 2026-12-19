@@ -91,7 +91,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 
 ## Hooks (each can become an issue)
 
-1. **Oritech ore chain and foundry counts** (Oritech fork, #8).
+1. **Oritech ore chain and foundry counts** (Oritech fork, #8). *Partly done (#267): foundry counts shipped, netherite is 4 scrap + 4 gold; the Roast step and yields remain (#120).*
    What: rename the clump-and-gem chain to crush, wash, roast, reduce, refine with SO2 capture; give the foundry
    ingredient counts so netherite is 4 scrap + 4 gold; cut the target designator if nothing kept needs it. Why: the
    design's ore chain, and the foundry ignores counts (the 1:1 netherite recipe is removed meanwhile). Where:
