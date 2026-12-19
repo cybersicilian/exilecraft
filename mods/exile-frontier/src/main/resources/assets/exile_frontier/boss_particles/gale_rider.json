@@ -1,0 +1,74 @@
+{
+ "_doc": "The Gale-rider's own particles (#2793): the white puffs of wind its wingbeats and dives throw, wind streaks along its tell, and the odd storm feather. Each is exile_frontier:gale_rider/<name>; sprites hand-pixeled in tools/textures/boss_drafts/gale_rider.particles.txt and written by tools/textures/boss_particles.py.",
+ "models": [
+  "gale_rider"
+ ],
+ "particles": {
+  "puff": {
+   "_doc": "A white puff of wind torn off its wings: it swells, lifts and thins out.",
+   "replaces": [
+    "minecraft:cloud"
+   ],
+   "frames": 4,
+   "pick": "age",
+   "life": [
+    12,
+    24
+   ],
+   "size": [
+    0.2,
+    0.34
+   ],
+   "scale": [
+    0.7,
+    1.0,
+    1.4
+   ],
+   "alpha": [
+    1,
+    0.85,
+    0
+   ],
+   "friction": 0.88,
+   "gravity": -0.002
+  },
+  "streak": {
+   "_doc": "A streak of wind drawn off its wing tips in the 20-tick tell, bright so it reads at range.",
+   "frames": 3,
+   "pick": "age",
+   "life": [
+    8,
+    14
+   ],
+   "size": [
+    0.14,
+    0.22
+   ],
+   "alpha": [
+    1,
+    0.9,
+    0
+   ],
+   "friction": 0.8,
+   "glow": true,
+   "far": true
+  },
+  "feather": {
+   "_doc": "A storm-grey feather shaken loose, drifting down.",
+   "frames": 3,
+   "pick": "random",
+   "life": [
+    30,
+    60
+   ],
+   "size": [
+    0.06,
+    0.1
+   ],
+   "gravity": 0.015,
+   "friction": 0.95,
+   "spin": 0.2,
+   "collide": true
+  }
+ }
+}

@@ -164,7 +164,8 @@ final class GaleDive extends Goal {
         rider.setDeltaMovement(Vec3.ZERO);
         rider.playSound(SoundEvents.PARROT_HURT, 1.5F, 0.6F);
         if (rider.level() instanceof ServerLevel level) {
-            level.sendParticles(ParticleTypes.CLOUD, rider.getX(), rider.getY() + 0.3, rider.getZ(), 10, 0.5, 0.2, 0.5, 0.05);
+            level.sendParticles(FX.get("puff"), rider.getX(), rider.getY() + 0.3, rider.getZ(), 10, 0.5, 0.2, 0.5, 0.05);
+            level.sendParticles(FX.get("feather"), rider.getX(), rider.getY() + 0.8, rider.getZ(), 6, 0.6, 0.3, 0.6, 0.02);
         }
     }
 
@@ -193,8 +194,11 @@ final class GaleDive extends Goal {
         if (!(rider.level() instanceof ServerLevel level)) return;
         float yaw = rider.getYRot() * ((float) Math.PI / 180.0F);
         double sx = Math.cos(yaw) * 1.2, sz = Math.sin(yaw) * 1.2;
-        level.sendParticles(ParticleTypes.CLOUD, rider.getX() + sx, rider.getY() + 0.8, rider.getZ() + sz, 1, 0.1, 0.1, 0.1, 0.02);
-        level.sendParticles(ParticleTypes.CLOUD, rider.getX() - sx, rider.getY() + 0.8, rider.getZ() - sz, 1, 0.1, 0.1, 0.1, 0.02);
+        for (int side = -1; side <= 1; side += 2) {
+            double x = rider.getX() + side * sx, y = rider.getY() + 0.8, z = rider.getZ() + side * sz;
+            level.sendParticles(FX.get("puff"), x, y, z, 2, 0.15, 0.1, 0.15, 0.02);
+            level.sendParticles(FX.get("streak"), x, y, z, 2, 0.4, 0.15, 0.4, 0.03);
+        }
     }
 
     private void enter(Phase next, int length) {
