@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:abyssal_plain",
+  "spawners": [
+    {
+      "type": "alexsmobs:blobfish",
+      "weight": 8,
+      "minCount": 1,
+      "maxCount": 3
+    }
+  ]
+}

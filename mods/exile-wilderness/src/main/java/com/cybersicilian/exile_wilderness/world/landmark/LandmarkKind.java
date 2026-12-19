@@ -183,7 +183,28 @@ public enum LandmarkKind {
     /** Black Sand Coast: an iron-sand sluice, a stepped trough with riffles and a heap of washed sand. */
     IRON_SAND_SLUICE("iron_sand_sluice", LandmarkNames.Culture.SETTLER, List.of("%s Sluice"), 5, 4, 5, Siting.WAYSIDE_FLAT, SeaLandmarks::ironSandSluice),
     /** The Lighthouse (docs/worldgen.md, the landmark table): a settlers' light on the shore, the keeper's log inside. */
-    LIGHTHOUSE("lighthouse", LandmarkNames.Culture.SETTLER, List.of("%s Light", "Lighthouse of %s"), 4, 6, 20, new Siting(0, 3, true), SeaLandmarks::lighthouse);
+    LIGHTHOUSE("lighthouse", LandmarkNames.Culture.SETTLER, List.of("%s Light", "Lighthouse of %s"), 4, 6, 20, new Siting(0, 3, true), SeaLandmarks::lighthouse),
+    // The Fathom's floor (docs/fathom.md, "Structures"; FathomLandmarks). All lie on the sea floor, however deep.
+    // Any slope: the abyssal plain rolls too steeply for a flat footprint (a boot found one waystation in 5,000 blocks
+    // when they asked for one); each stands on footings.
+    /** Abyssal plain: a Tread waystation, a shell dome holding air on the caravan road, and its way-lamps. */
+    TREAD_WAYSTATION("tread_waystation", LandmarkNames.Culture.HOLDFOLK, List.of("%s Waystation", "The %s Lamps"), 15, 6, 9,
+            new Siting(Siting.ANY_DEPTH, 0, true), FathomLandmarks::treadWaystation),
+    /** Abyssal plain: a lamp garden, rows of lamp polyps grown for the road. */
+    LAMP_GARDEN("lamp_garden", LandmarkNames.Culture.HOLDFOLK, List.of("%s Lamp Garden"), 8, 6, 8,
+            new Siting(Siting.ANY_DEPTH, 0, false), FathomLandmarks::lampGarden),
+    /** Abyssal plain: a dead hold, three flooded chambers of shell whose air failed. The deep's dungeon. */
+    DEAD_HOLD("dead_hold", LandmarkNames.Culture.HOLDFOLK, List.of("Dead Hold of %s", "%s, the Drowned Hold"), 17, 7, 8,
+            new Siting(Siting.ANY_DEPTH, 0, true), FathomLandmarks::deadHold),
+    /** Hadal trench: a Deep One warren, pillars round a pit and its altar, and the Holds' marker to go no deeper. */
+    DEEP_ONE_WARREN("deep_one_warren", LandmarkNames.Culture.HOLDFOLK, List.of("The %s Warren", "%s Pit"), 9, 9, 8,
+            new Siting(Siting.ANY_DEPTH, 0, true), FathomLandmarks::deepOneWarren),
+    /** Abyssal plain: a leviathan fall, the bones of something that sank from the midnight water. */
+    LEVIATHAN_FALL("leviathan_fall", LandmarkNames.Culture.HOLDFOLK, List.of("The %s Fall"), 18, 5, 7,
+            new Siting(Siting.ANY_DEPTH, 0, false), FathomLandmarks::leviathanFall),
+    /** Abyssal plain: a settlers' barge from the surface that fell the whole way, its ledger still in it. */
+    LONG_FALL_WRECK("long_fall_wreck", LandmarkNames.Culture.SETTLER, List.of("%s"), 8, 3, 5,
+            new Siting(Siting.ANY_DEPTH, 0, false), FathomLandmarks::longFallWreck);
 
     /**
      * How a kind picks its spot and whether it is announced. wetDepth: how deep water may stand over the ground (0:
@@ -193,6 +214,8 @@ public enum LandmarkKind {
     record Siting(int wetDepth, int maxSlope, boolean announce) {
         static final Siting WAYSIDE_FLAT = new Siting(0, 2, false);
         static final Siting WAYSIDE_HIGH = new Siting(0, 0, false);
+        /** A wetDepth for the Fathom's floor: any depth of water the dimension can hold. */
+        static final int ANY_DEPTH = 2048;
     }
 
     /**
@@ -201,7 +224,8 @@ public enum LandmarkKind {
      */
     boolean seabed() {
         return switch (this) {
-            case FOUNDERED_BARGE, DROWNED_QUARTER, DROWNED_RESONATOR, SARGASSO_DRIFT_WRECK, TRENCH_WHALE_CACHE, SUNK_BELL -> true;
+            case FOUNDERED_BARGE, DROWNED_QUARTER, DROWNED_RESONATOR, SARGASSO_DRIFT_WRECK, TRENCH_WHALE_CACHE, SUNK_BELL,
+                 TREAD_WAYSTATION, LAMP_GARDEN, DEAD_HOLD, DEEP_ONE_WARREN, LEVIATHAN_FALL, LONG_FALL_WRECK -> true;
             default -> false;
         };
     }

@@ -187,6 +187,7 @@
           {"parts": ["er", "os", "ia", "eia", "ene", "ikon", "aion", "eion", "ousa", "is"]}
         ]
       }
-    }
+    },
+    "holdfolk": {"_comment": "The Holds, the peoples of the deep sea (docs/fathom.md): soft, wet words for what they grow and keep. Names the Fathom's places (landmarks; its people are named by Exile Core's holdfolk culture); no ring's land is named in this voice, so its features borrow the Settler forms.", "words": {"stem": [{"parts": ["Pale", "Slack", "Still", "Lamp", "Nacre", "Cold", "Long", "Low", "Brine", "Pearl", "Hush", "Dim", "Salt", "Silt", "Mantle", "Coil", "Spire", "Shell"]}, {"parts": ["reach", "court", "gallery", "mouth", "rest", "crown", "water", "stair", "gate", "whorl"]}], "place": [{"parts": ["Pale", "Slack", "Still", "Lamp", "Nacre", "Cold", "Long", "Low", "Brine", "Pearl", "Hush", "Dim", "Salt", "Silt", "Mantle", "Coil", "Spire", "Shell"]}, {"parts": ["reach", "court", "gallery", "mouth", "rest", "crown", "water", "stair", "gate", "whorl"]}]}}
   }
 }

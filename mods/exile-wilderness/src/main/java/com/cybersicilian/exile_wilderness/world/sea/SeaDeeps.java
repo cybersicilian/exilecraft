@@ -162,6 +162,12 @@ public record SeaDeeps(boolean on, Sounding sounding, boolean fathom, Abyss abys
         return field != null;
     }
 
+    /** A mark that changes when the abyss is laid for another world, for whoever keeps what it read of the floor. */
+    public static long wiring() {
+        Abyss.Field f = field;
+        return f == null ? 0 : System.identityHashCode(f);
+    }
+
     public static void onServerStopped() {
         natural = null;
         sunk = null;

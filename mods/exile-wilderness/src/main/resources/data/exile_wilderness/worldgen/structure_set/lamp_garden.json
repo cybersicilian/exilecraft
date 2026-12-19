@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:lamp_garden",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 10,
+    "separation": 4,
+    "salt": 1546429522,
+    "globe": "minecraft:overworld"
+  }
+}

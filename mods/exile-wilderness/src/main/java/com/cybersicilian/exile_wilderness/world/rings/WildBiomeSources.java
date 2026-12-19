@@ -15,6 +15,10 @@ public final class WildBiomeSources {
     public static final DeferredHolder<MapCodec<? extends BiomeSource>, MapCodec<BiomeSource>> RINGS =
             SOURCES.register("rings", () -> RingBiomeSource.CODEC);
 
+    /** The Fathom's zones by its sea floor (world/sea/FathomBiomes). */
+    public static final DeferredHolder<MapCodec<? extends BiomeSource>, MapCodec<? extends BiomeSource>> FATHOM_ZONES =
+            SOURCES.register("fathom_zones", () -> com.cybersicilian.exile_wilderness.world.sea.FathomBiomes.CODEC);
+
     private WildBiomeSources() {
     }
 }

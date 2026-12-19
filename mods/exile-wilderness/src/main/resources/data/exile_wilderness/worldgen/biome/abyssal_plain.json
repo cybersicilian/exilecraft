@@ -1,0 +1,58 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "sky_color": 0,
+    "fog_color": 776,
+    "water_color": 1715832,
+    "water_fog_color": 132372,
+    "mood_sound": {
+      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.012
+    }
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "exile_wilderness:trench_floor",
+      "exile_wilderness:abyssal_ooze",
+      "exile_wilderness:abyssal_smoker"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "exile_wilderness:trench_nodules",
+      "exile_wilderness:trench_cold_seep",
+      "exile_wilderness:abyssal_glass_spire",
+      "exile_wilderness:abyssal_cold_reef",
+      "exile_wilderness:abyssal_pickles"
+    ],
+    []
+  ],
+  "spawners": {
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

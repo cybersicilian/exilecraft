@@ -112,7 +112,7 @@ dimension so we can have an arbitrarily deep ocean". Read as depth and life, not
 wave is what the overworld gets now, and both pieces are what that dimension would stand on.
 
 What the survey found: the sea was wide and well furnished on top (waves 1 and 2) but shallow. The deepest floor lay
-some 30 to 50 blocks down, the Deep's rules began at 24, and the water at the bottom was the same bright blue as at
+some 28 to 58 blocks down, the Deep's rules began at 24, and the water at the bottom was the same bright blue as at
 the top. Nothing about going down felt like going down.
 
 - **A shelf, a break and real deeps** (`world/sea/Sounding`, `Deepened`, `SeaDeeps`; data in
@@ -140,3 +140,38 @@ the top. Nothing about going down felt like going down.
 Not changed: the sea's share of the ball, the Trench and Vent Field's placing (they follow climate, not the sunk
 floor), and worlds already generated (only new chunks get the deeper floor; an old sea beside a new one meets at a
 step, as after any terrain change).
+
+## Sea creatures (2026-12-18)
+
+Ian, 2026-12-18: "I want lots of seas creatures to be adedd plz".
+
+The pack already carried well over a hundred sea creatures, but most of their mods pick waters by vanilla biome
+name, so our own seas (the Kelp Forest, the Shoals, the reef, the Trench, the coasts) and the Fathom had only what the
+ocean tag brings: Tide's fish and Naturalist's. `mods/exile-wilderness/tools/gen_sea_creatures.py` holds one table of
+which creature lives in which kind of water (cold, temperate, warm, deep, coast, and the Fathom's three zones) and
+writes it as tags the other mods read and as spawn modifiers that load only with the mod. `--roster` prints this
+table; `--check` finds stale files.
+
+| Water | Creatures added |
+|---|---|
+| `kelp_forest` | bluefish, comb jelly, herring, lobster, orca, sea bunny, spider crab, sunfish |
+| `ice_shelf` | bluefish, comb jelly, herring, lobster, orca, puffin, seal, spider crab, sunfish |
+| `shoals` | bluefish, cachalot whale, coastal crab, flying fish, great white shark, hammerhead shark, herring, sea bunny, sea cow, tuna |
+| `boundary_sea` | bluefish, cachalot whale, coastal crab, flying fish, great white shark, hammerhead shark, herring, tuna |
+| `sargasso` | ancientscales, barracuda, giant clam, great white shark, hammerhead shark, mimic octopus, plentifins, sea cow, seahorse, sunfish |
+| `barrier_reef` | ancientscales, barracuda, flying fish, giant clam, great white shark, hammerhead shark, mantis shrimp, mimic octopus, plentifins, sea bunny, seahorse, sunfish |
+| `trench` | angler fish, cachalot whale, comb jelly, dumbo octopus, spider crab, tuna |
+| `vent_field` | angler fish, cachalot whale, comb jelly, dumbo octopus, giant squid, tuna |
+| `salt_marsh` | coastal crab, lobster, seagull |
+| `tidal_flats` | coastal crab, mantis shrimp, seagull |
+| `black_sand_coast` | coastal crab, lobster, puffin, seagull |
+| `fathom` | abyss angler, angler fish, anglerfish, cachalot whale, comb jelly, dumbo octopus, glowfish, jellyfish, luminescent jellyfish |
+| `abyssal_plain` | abyss angler, angler fish, anglerfish, blobfish, deep grouper, dumbo octopus, giant isopod, glowfish, spider crab |
+| `hadal_trench` | abyss angler, angler fish, anglerfish, giant isopod, shadow snapper |
+
+These join what each biome had (seals, otters, blobfish, the Abyssal Chasm's life in the Fathom, and every Tide and
+Naturalist fish that goes by the ocean tag). Not yet seen in a client: a mod's own spawn rule may still turn a
+creature down by height or temperature. More kinds do not mean more animals, because Minecraft caps water creatures
+at 5 and water ambient at 20 a player; raising the sea's caps is an open call. Creatures of our own, for the waters and
+roles no mod fills (narwhals under the ice, a siphonophore in the midnight water, the Tread's pack crab), are listed in
+#3624.

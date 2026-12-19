@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:deep_one_warren",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 16,
+    "separation": 6,
+    "salt": 1687239401,
+    "globe": "minecraft:overworld"
+  }
+}

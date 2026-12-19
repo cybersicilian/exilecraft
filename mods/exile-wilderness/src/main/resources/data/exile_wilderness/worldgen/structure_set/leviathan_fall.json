@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:leviathan_fall",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 16,
+    "separation": 6,
+    "salt": 1122470712,
+    "globe": "minecraft:overworld"
+  }
+}

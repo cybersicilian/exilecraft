@@ -4,8 +4,10 @@
     "type": "exile_wilderness:fathom",
     "settings": "exile_wilderness:fathom",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "exile_wilderness:fathom"
+      "type": "exile_wilderness:fathom_zones",
+      "midnight": "exile_wilderness:fathom",
+      "plain": "exile_wilderness:abyssal_plain",
+      "trench": "exile_wilderness:hadal_trench"
     }
   }
 }

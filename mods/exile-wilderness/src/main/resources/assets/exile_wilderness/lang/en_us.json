@@ -1028,5 +1028,13 @@
   "block.exile_wilderness.mistreed": "Mistreed",
   "exile_wilderness.hint.process.parasol_bloom": "Ripens into a white seed clock by day above the cloud sea (the Welkin). Use it with an empty hand while ripe to pick a bloom you can plant; left alone its seeds drift off and a few take root nearby.",
   "exile_wilderness.hint.process.kitegrass": "Leans along the length of the island it grew on. Updrafts rise off the two ends of that line.",
-  "exile_wilderness.hint.process.mistreed": "Beads with water above the cloud sea (the Welkin). Use a Glass Bottle on a beaded reed to fill it; the reed beads again in time."
+  "exile_wilderness.hint.process.mistreed": "Beads with water above the cloud sea (the Welkin). Use a Glass Bottle on a beaded reed to fill it; the reed beads again in time.",
+  "biome.exile_wilderness.abyssal_plain": "Abyssal Plain",
+  "biome.exile_wilderness.hadal_trench": "Hadal Trench",
+  "landmark.exile_wilderness.tread_waystation": "Tread Waystation",
+  "landmark.exile_wilderness.lamp_garden": "Lamp Garden",
+  "landmark.exile_wilderness.dead_hold": "Dead Hold",
+  "landmark.exile_wilderness.deep_one_warren": "Deep One Warren",
+  "landmark.exile_wilderness.leviathan_fall": "Leviathan Fall",
+  "landmark.exile_wilderness.long_fall_wreck": "Long-Fallen Barge"
 }

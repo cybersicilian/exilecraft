@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:long_fall_wreck",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 18,
+    "separation": 6,
+    "salt": 1608416569,
+    "globe": "minecraft:overworld"
+  }
+}

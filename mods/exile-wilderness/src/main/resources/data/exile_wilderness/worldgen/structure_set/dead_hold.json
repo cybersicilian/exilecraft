@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:dead_hold",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 1965264905,
+    "globe": "minecraft:overworld"
+  }
+}

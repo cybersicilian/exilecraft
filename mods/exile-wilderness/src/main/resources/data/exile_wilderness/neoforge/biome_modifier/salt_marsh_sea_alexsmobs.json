@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:salt_marsh",
+  "spawners": [
+    {
+      "type": "alexsmobs:lobster",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "alexsmobs:seagull",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 3
+    }
+  ]
+}

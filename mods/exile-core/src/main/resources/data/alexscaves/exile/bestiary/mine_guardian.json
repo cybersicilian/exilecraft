@@ -8,7 +8,8 @@
   ],
   "habitat": [
     "alexscaves:abyssal_chasm",
-    "alexscaves:abyssal_ruins"
+    "alexscaves:abyssal_ruins",
+    "exile_wilderness:abyssal_plain"
   ],
   "drops": "alexscaves:entities/mine_guardian",
   "lore": "exile_core.bestiary.alexscaves.mine_guardian.lore",

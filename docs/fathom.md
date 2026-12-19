@@ -3,11 +3,12 @@
 Ian, 2026-12-18: "I'd like the ocean to have a bit more of a presence, and perhaps we can consider an oceanic dimension
 so we can have an arbitrarily deep ocean".
 
-Status: **first slice built, compiled, unit tests pass; not booted, not seen in a client** (#3602). The dimension, its
-terrain, the basins and trenches and the crossing exist; nothing lives there yet. Ian saw the plan with its
-recommendations on 2026-12-18 ("I like that - that's a good start"), so the defaults below are taken; the name is
-still a placeholder. The overworld half is `docs/oceans.md`, Wave 3. § Built so far says what stands and what changed
-from the plan.
+Status: **on, and filling** (#3602, #3617). The dimension, its basins and trenches and the crossing were proven on a
+server boot (water to y -970 in a real basin, both worlds agreeing at the seam), so `"fathom": true`. The floor now
+has zones, life, six places, their chests and their books (§ What is in it now); nobody has swum it in a client yet.
+Ian saw the plan with its recommendations on 2026-12-18 ("I like that - that's a good start"), so the defaults below
+are taken; the name is still a placeholder. The overworld half is `docs/oceans.md`, Wave 3. § Built so far says what
+stands and what changed from the plan.
 
 ## The idea in one line
 
@@ -93,9 +94,61 @@ needed the generator patched in two places (its bedrock, and the lava it pours u
 instead, still in midnight water, where neither patch is needed: over a basin the overworld's floor simply falls away
 to y -62, out of sight, and you cross 36 blocks above it. The shared band is therefore -48 to 16, not -64 to -17.
 
-**Not built yet:** the shared band's building mirror (`SkyBand`), vehicles crossing with a ship, zone biomes and
-their sound, pressure bands and hull ratings (the Deep's rule runs on unchanged, which is far too harsh at depth),
-any life, any place, any people. Sea-floor landmarks don't yet refuse a basin (#3610).
+**Not built yet:** the shared band's building mirror (`SkyBand`), vehicles crossing with a ship, the zones' sound
+beds, pressure bands and hull ratings (the Deep's rule runs on unchanged, which is far too harsh at depth), and the
+living Holds: towns, the Drift, the Tread's caravans, the shelled people (#3617). Sea-floor landmarks of the overworld
+don't yet refuse a basin (#3610).
+
+**Measured on the boot (2026-12-18):** 64% of the sampled map is sea, 78% of that past the shelf, mean depth 82 (it
+was 44). About one part in five of the sea opens onto the abyss (4% to 19% by region), fewer than the half of the
+deep sea first aimed at; the basin noise's threshold is the number to turn if that reads thin in play.
+
+## What is in it now (2026-12-18)
+
+Ian, 2026-12-18: "Structures, flora, fauna, mobs, loot, lore". A first wave of each, on kits the pack already had.
+Data comes from `mods/exile-wilderness/tools/gen_fathom.py` (`--check` in CI style); the places are
+`world/landmark/FathomLandmarks`, their books `FathomPages`.
+
+**Zones** (`Zones`, `FathomBiomes`; biome source `exile_wilderness:fathom_zones`). A column's biome is read from its
+sea floor: **Midnight Water** over everything and between basins, **Abyssal Plain** within 64 blocks of a basin's
+floor, **Hadal Trench** where the floor is cut below y -470. Each has its own water colour; marine snow falls on the
+plain, and the trench has the odd living spark.
+
+| | Abyssal Plain | Hadal Trench | Midnight Water |
+|---|---|---|---|
+| **Floor and flora** | Gravel under pale ooze (clay, mud, shell sand); manganese nodules; cold seeps; glass sponge spires with a lit tip; cold-water reef mounds; wild sea pickles; a rare smoker. Tube worms, mussels, ping pong sponges and all three anemones (Alex's Caves) | Bare basalt and blackstone, magma seeps, smokers in number, rib arches, black spires with crying obsidian and gilded blackstone in their cracks. Tube worms, midnight anemones, black vents | Open water: nothing grows |
+| **Fauna** | Lanternfish schools, sea pigs, tripod fish, gossamer worms, blobfish, glow squid | Tripod fish, gossamer worms, a few glow squid | Lanternfish, gossamer worms, glow squid, frilled sharks, a rare giant squid |
+| **Mobs** | What a dead hold keeps: its mine guardian, a guardian in a side chamber | Deep Ones, their knights and mages, and the **Hullbreaker** in its own water | A Hullbreaker, rarely, far from the trench |
+
+Creatures of Alex's Caves and Alex's Mobs join by biome modifiers that load only with the mod. The Abyssal Chasm
+still generates in the overworld's caves; closing it there, so the Fathom is these creatures' only home, is a call
+for Ian (#3617).
+
+**Places** (all on the sea floor; `/locate structure exile_wilderness:<id>` in the Fathom).
+
+| Place | Zone | What stands there | Chest | Book |
+|---|---|---|---|---|
+| **Tread Waystation** | Plain | A shell dome on legs holding a breath of air, entered from below through its pool: a bed, the keeper's stores, and the way-lamps of the caravan road running off either way | Nodules, kelp, sea pickles, prismarine, a lamp or two | *Tally of the lamps*, in Deepsong |
+| **Lamp Garden** | Plain | Rows of lamp polyps on their stalks, young ones set between, the tender's basket | Lamps, sea pickles, glow ink | |
+| **Dead Hold** | Plain | The deep's dungeon: three chambers of holed shell joined by tube-ways, the air long gone, the polyps dark, something still on guard | The hold's chest (prismarine, nautilus, scute, diamonds, a heart of the sea) and two store rooms | *Count of the Air*, in Deepsong |
+| **Deep One Warren** | Trench | A ring of pillars round a sunken pit and its altar, held by Deep Ones; outside the ring, the Holds' marker | What fell from above, kept as owed: iron, gold, a lantern, a compass | *Go No Deeper*, a Tread scout's warning, in Deepsong |
+| **Leviathan Fall** | Plain | The spine, ribs and skull of something that sank from the midnight water, muck under it, sea pigs on it | Bone, ink, what it swallowed | |
+| **Long-Fallen Barge** | Plain | A settlers' barge from the surface that fell the whole way | Its cargo, and the wreck's own chests | *Ledger of the barge*, in the common tongue |
+
+**Loot** is material, by where it lies: the plain's own goods in the Holds' places, surface metal in the warren and
+the barge. No vanilla gear. Signature finds with a use of their own belong to the deep's boss and to the living Holds,
+and are not in this wave (#3617).
+
+**Lore.** The Holds' people have never seen the surface, so their books never name it: what falls from above comes
+"through the roof of the sea". They write in **Deepsong**, so a player without the tongue sees the script and a Merrow
+or Krakeni half reads it (`docs/languages.md`); the barge's ledger is the one book down there a land-dweller can read,
+and it gives the bearing home. Each book opens on its place, draws three lines from its pool and closes the same, as
+every landmark's does. The places are named in the Holds' own voice (`holdfolk` in `geography/voices.json`:
+Nacrecourt, Slackwater, Hushgate), and their people in Exile Core's `holdfolk` culture (Maeru Lampfeeder, Sethel of
+Dimstair). The bestiary's Abyssal Chasm entries now list the Fathom's zones as habitat.
+
+**Stand-ins.** Hold shell is calcite and smooth quartz, lamp polyps are froglights, and the Deep Ones' stone falls
+back to blackstone without Alex's Caves. Their own blocks, with the growing-on-a-frame verb, are #3617.
 
 ## What is down there
 
@@ -225,3 +278,15 @@ a timing test beside the Welkin's. Worlds made before it keep their old sea floo
 7. **Who they are.** Krakeni, Merrow and one new shelled people, with the coast folk as the deep's lost edge? Or peoples
    that are all new? Default: reuse, plus the one new species.
 8. **Playable from the deep?** A character who starts in a hold rather than on land. Default: not in the first wave.
+
+### Second boot, with the zones and places in (2026-12-18)
+
+A server boot with all of the above: no error names the Fathom, its places or its features. From the deepest basin
+in 6,000 blocks (floor y -946 at -2320, 3660) all three zones are found within 170 blocks. All six places are found
+by `/locate`; a Tread Waystation (its lamps at y -218 to -189) and a Lamp Garden (y -428 to -399) were built and
+counted, and by the garden the floor held 254 calcite, 457 clay, 102 tube worms and 147 manganese nodules in a
+32-block square (no ping pong sponges or mussels there). **Open:** the places are far too rare. The nearest of each
+was 5,000 to 19,000 blocks from that basin, though their spacing asks for one every 160 to 350 blocks; letting them
+stand on any slope did not change it, so something else turns the starts down (#3617). The Dead Hold, the warren, the
+Leviathan Fall and the barge were located but not built in the check. No creature has been seen, and nothing has
+been seen in a client.
