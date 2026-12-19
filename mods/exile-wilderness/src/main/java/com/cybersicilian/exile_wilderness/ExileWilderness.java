@@ -211,5 +211,8 @@ public final class ExileWilderness {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS || event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             WildBlocks.ITEMS.getEntries().forEach(item -> event.accept(item.get()));
         }
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            com.cybersicilian.exile_wilderness.entity.WildEntities.SEA_EGGS.values().forEach(egg -> event.accept(egg.get()));
+        }
     }
 }

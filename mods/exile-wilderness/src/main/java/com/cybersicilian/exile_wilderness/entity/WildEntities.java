@@ -86,6 +86,21 @@ public final class WildEntities {
         }
     }
 
+    /** A spawn egg for each sea creature, in its own colours ({@link com.cybersicilian.exile_wilderness.entity.sea.SeaEggs}). */
+    public static final Map<com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind,
+            net.neoforged.neoforge.registries.DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem>> SEA_EGGS =
+            new EnumMap<>(com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind.class);
+
+    static {
+        for (var kind : com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind.values()) {
+            var colours = com.cybersicilian.exile_wilderness.entity.sea.SeaEggs.of(kind);
+            var type = SEA_CREATURES.get(kind);
+            SEA_EGGS.put(kind, com.cybersicilian.exile_wilderness.block.WildBlocks.ITEMS.register(kind.id() + "_spawn_egg",
+                    () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(type, colours.shell(), colours.spots(),
+                            new net.minecraft.world.item.Item.Properties())));
+        }
+    }
+
     /** The crystalback (#1514): one cave critter for every gem, its gem the place's ({@link GemCritterHomes}). */
     public static final DeferredHolder<EntityType<?>, EntityType<Crystalback>> CRYSTALBACK = TYPES.register("crystalback",
             () -> EntityType.Builder.<Crystalback>of(Crystalback::new, MobCategory.AMBIENT).sized(0.4F, 0.35F).eyeHeight(0.2F)
