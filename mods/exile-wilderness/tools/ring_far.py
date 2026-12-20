@@ -106,7 +106,7 @@ biome("lichen_woodland", "Lichen Woodland", "hardlands", "taiga", "snowy_taiga",
       # Open spruce far apart (Dynamic Trees, sparse) over pale reindeer lichen ground (#3270); reindeer graze it.
       add={VEGETAL: [flowers("lichen_mat", mix(exile_wilderness__reindeer_lichen=4, short_grass=1), 32, 4)],
            TOP: [ground("lichen_ground", "lichen_woodland",
-                        [layer(patches(1677, "podzol", "moss_block", "coarse_dirt", "moss_block", "podzol"), 1)])]},
+                        [layer(patches(1677, "podzol", "coarse_dirt", "coarse_dirt", "podzol", "podzol"), 1)])]},
       creatures=[mob("minecraft:wolf", 4, 2, 4), mob("minecraft:fox", 4, 1, 2), mob("minecraft:rabbit", 4, 2, 3)],
       mods={"alpinewhispers": [mob("alpinewhispers:reindeer", 10, 3, 6)]},
       tags=COLD + ["minecraft:is_taiga", "c:is_taiga", "c:is_tree/coniferous"])
