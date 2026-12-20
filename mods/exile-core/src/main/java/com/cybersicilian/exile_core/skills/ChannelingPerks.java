@@ -65,7 +65,7 @@ public final class ChannelingPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ChannelingPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(ChannelingPerks::onInteract);
-        NeoForge.EVENT_BUS.addListener(ChannelingPerks::onTick);
+        ServerPerkTicks.add(ChannelingPerks::onTick);
         SpellBolts.init();
     }
 

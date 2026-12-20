@@ -42,7 +42,7 @@ public final class FirePerks {
     private FirePerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(FirePerks::onTick);
+        ServerPerkTicks.add(FirePerks::onTick);
         NeoForge.EVENT_BUS.addListener(FirePerks::onHurt);
         NeoForge.EVENT_BUS.addListener(FirePerks::onHotFloor);
         NeoForge.EVENT_BUS.addListener(FirePerks::onUseHot);

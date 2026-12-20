@@ -75,7 +75,7 @@ public final class ArcanaPerks {
     private ArcanaPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(ArcanaPerks::onTick);
+        ServerPerkTicks.add(ArcanaPerks::onTick);
         NeoForge.EVENT_BUS.addListener(ArcanaPerks::onUse);
         NeoForge.EVENT_BUS.addListener(ArcanaPerks::onHit);
         NeoForge.EVENT_BUS.addListener(ArcanaPerks::onDrops);

@@ -97,7 +97,7 @@ public final class LoggingPerks {
         NeoForge.EVENT_BUS.addListener(LoggingPerks::onLeafDrops);
         NeoForge.EVENT_BUS.addListener(LoggingPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(LoggingPerks::onCoppiceBreak);
-        NeoForge.EVENT_BUS.addListener(LoggingPerks::onWindbreakTick);
+        ServerPerkTicks.add(LoggingPerks::onWindbreakTick);
         TreeFellPerks.init();
     }
 

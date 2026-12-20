@@ -59,7 +59,7 @@ public final class MannersPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(MannersPerks::onDrink);
         NeoForge.EVENT_BUS.addListener(MannersPerks::onEquip);
-        NeoForge.EVENT_BUS.addListener(MannersPerks::onTick);
+        ServerPerkTicks.add(MannersPerks::onTick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             INSIDE.remove(e.getEntity().getUUID());
             STEPS.remove(e.getEntity().getUUID());

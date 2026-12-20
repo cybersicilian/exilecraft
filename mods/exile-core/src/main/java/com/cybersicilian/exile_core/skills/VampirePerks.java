@@ -69,7 +69,7 @@ public final class VampirePerks {
     private VampirePerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(VampirePerks::onTick);
+        ServerPerkTicks.add(VampirePerks::onTick);
         NeoForge.EVENT_BUS.addListener(VampirePerks::onHit);
         NeoForge.EVENT_BUS.addListener(VampirePerks::onTarget);
     }

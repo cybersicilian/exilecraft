@@ -5,7 +5,6 @@ import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -27,7 +26,7 @@ public final class ChasePerks {
     private ChasePerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(ChasePerks::onTick);
+        ServerPerkTicks.add(ChasePerks::onTick);
     }
 
     private static void onTick(PlayerTickEvent.Post e) {

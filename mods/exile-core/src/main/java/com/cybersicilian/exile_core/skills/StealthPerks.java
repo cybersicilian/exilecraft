@@ -52,7 +52,7 @@ public final class StealthPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(StealthPerks::onUseBlock);
         NeoForge.EVENT_BUS.addListener(StealthPerks::onSound);
-        NeoForge.EVENT_BUS.addListener(StealthPerks::onTick);
+        ServerPerkTicks.add(StealthPerks::onTick);
     }
 
     /** Quiet Gate: marks the gate before vanilla opens it and plays its creak. */

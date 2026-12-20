@@ -48,7 +48,7 @@ public final class WerewolfPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, WerewolfPerks::onHit);
-        NeoForge.EVENT_BUS.addListener(WerewolfPerks::onTick);
+        ServerPerkTicks.add(WerewolfPerks::onTick);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, WerewolfPerks::onDeath);
         NeoForge.EVENT_BUS.addListener(WerewolfPerks::onTarget);
     }

@@ -50,7 +50,7 @@ public final class StillnessPerks {
     private StillnessPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(StillnessPerks::onTick);
+        ServerPerkTicks.add(StillnessPerks::onTick);
         NeoForge.EVENT_BUS.addListener(StillnessPerks::onHit);
         NeoForge.EVENT_BUS.addListener(StillnessPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(StillnessPerks::onKnockBack);

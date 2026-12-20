@@ -60,7 +60,8 @@ public final class DietScan<T> {
             asked++;
             if (eats.test(thing)) return true;
         }
-        for (Predicate<T> c : comesTo) if (c.test(thing)) return true;
+        // The immutable list is indexed. Avoid an iterator for each rejected stack.
+        for (int i = 0; i < comesTo.size(); i++) if (comesTo.get(i).test(thing)) return true;
         return false;
     }
 

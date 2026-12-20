@@ -41,7 +41,7 @@ public final class BruntPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BruntPerks::onTaken);
         NeoForge.EVENT_BUS.addListener(BruntPerks::onHit);
-        NeoForge.EVENT_BUS.addListener(BruntPerks::onTick);
+        ServerPerkTicks.add(BruntPerks::onTick);
     }
 
     /** Still Standing: read as the hit comes in, after armour and resistances have cut it. */

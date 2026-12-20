@@ -60,7 +60,7 @@ public final class HazardPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, HazardPerks::onTaken);
         NeoForge.EVENT_BUS.addListener(HazardPerks::onHit);
-        NeoForge.EVENT_BUS.addListener(HazardPerks::onTick);
+        ServerPerkTicks.add(HazardPerks::onTick);
         NeoForge.EVENT_BUS.addListener(HazardPerks::onKill);
     }
 
