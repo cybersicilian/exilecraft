@@ -30,6 +30,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:dissonance",
+      "required": false
+    },
+    {
       "id": "minecraft:meadow",
       "required": false
     },

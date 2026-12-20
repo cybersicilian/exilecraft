@@ -17,6 +17,8 @@ import com.cybersicilian.exile_core.fishing.LegendSeeker;
 import com.cybersicilian.exile_core.fishing.NightLines;
 import com.cybersicilian.exile_core.fishing.Tackle;
 import com.cybersicilian.exile_core.sky.LocalSeasons;
+import com.cybersicilian.exile_core.world.RunningWater;
+import net.minecraft.server.level.ServerLevel;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -135,6 +137,9 @@ public final class Fishing {
                 + (AlchemyEffects.level(sp, DraughtVerbs.ANGLERS) > 0 ? DraughtVerbs.ANGLERS_POWER : 0)) : 0;
         ToIntFunction<Player> lure = p -> p instanceof ServerPlayer sp ? FishingRules.lure(ExileSkills.bonus(sp, "fishing.bite_speed"))
                 + (AlchemyEffects.level(sp, DraughtVerbs.CHUM) > 0 ? DraughtVerbs.CHUM_LURE : 0) : 0;
+        BiPredicate<Level, BlockPos> river = (level, pos) -> level instanceof ServerLevel server
+                && server.canSeeSky(pos.above()) && RunningWater.at(server, pos) == RunningWater.Answer.RUNNING;
+        InterModComms.sendTo(TIDE, "river_water", () -> river);
         InterModComms.sendTo(TIDE, "fish_gate", () -> fish);
         InterModComms.sendTo(TIDE, "medium_gate", () -> medium);
         InterModComms.sendTo(TIDE, "luck_bonus", () -> luck);

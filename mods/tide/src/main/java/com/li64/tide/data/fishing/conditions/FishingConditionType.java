@@ -29,6 +29,7 @@ public interface FishingConditionType<T extends FishingCondition> {
     FishingConditionType<EnchantmentsCondition> HAS_ENCHANTMENTS = register("has_enchantments", EnchantmentsCondition.CODEC);
     // Exilecraft fork (FORK.md, change 11): a lure, and room to fish up a creature.
     FishingConditionType<BaitCondition> BAIT = register("bait", BaitCondition.CODEC);
+    FishingConditionType<PlannedRiverCondition> PLANNED_RIVER = register("planned_river", PlannedRiverCondition.CODEC);
     FishingConditionType<FluidVolumeCondition> FLUID_VOLUME = register("fluid_volume", FluidVolumeCondition.CODEC);
 
     static void register() {

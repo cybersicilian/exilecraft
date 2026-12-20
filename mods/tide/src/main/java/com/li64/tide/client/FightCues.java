@@ -3,14 +3,18 @@ package com.li64.tide.client;
 import com.li64.tide.Tide;
 import com.li64.tide.client.gui.overlays.CatchMinigameOverlay;
 import com.li64.tide.registries.TideSoundEvents;
+import com.li64.tide.registries.entities.misc.fishing.HookAccessor;
 import com.li64.tide.registries.entities.misc.fishing.TideFishingHook;
+import com.li64.tide.registries.entities.misc.fishing.TideFishingHookRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 /**
  * Exilecraft fork (FORK.md, change 21): the catch minigame shown on the water instead of on a bar (#3433). The game is
@@ -21,7 +25,10 @@ import net.minecraft.world.phys.Vec3;
  *   the marker's ends) and the line, already taut (change 20), follows it;</li>
  *   <li>a ring of ripples around the spot where the bobber first sat is the catch window: strike while the bobber is
  *   inside it. The bobber is pulled under as it nears the middle, deepest dead centre (the perfect catch);</li>
- *   <li>the reel clicks each time the bobber comes into the ring.</li>
+ *   <li>the reel clicks each time the bobber comes into the ring;</li>
+ *   <li>in first person the rod bows by the line's tension from the bite on ({@link #rodBow}, drawn by
+ *   {@code ItemInHandRendererMixin}), trembling while the fish fights, and the line leaves the bowed tip
+ *   ({@link #bowLine}).</li>
  * </ul>
  * Only the angler's own hook shows it: other players see the taut line. Client only; the hook calls {@link #tick} from
  * its client tick and its renderer asks {@link #pull}.
@@ -85,5 +92,32 @@ public final class FightCues {
                     SoundSource.NEUTRAL, 0.35f, 1.5f, false);
         }
         inside = now;
+    }
+
+    /** How far a fully taut line bows the rod, and how far a fighting fish shakes it, in degrees. */
+    public static final float BOW = 3.5f, TREMBLE = 0.6f;
+
+    /** How far the rod in {@code stack} is bowed now, in degrees: by the line's tension, shaking while a fish fights. */
+    public static float rodBow(Player player, ItemStack stack, float partialTick) {
+        if (!Tide.CLIENT_CONFIG.minigame.worldCues || player != Minecraft.getInstance().player) return 0f;
+        if (!TideFishingHookRenderer.isRod(stack)) return 0f;
+        TideFishingHook hook = HookAccessor.getHook(player);
+        if (hook == null) return 0f;
+        float bow = BOW * hook.getLineTension(partialTick);
+        if (on(hook)) bow += TREMBLE * Mth.sin((player.tickCount + partialTick) * 1.7f);
+        return bow;
+    }
+
+    /**
+     * {@code fromEye}, the line's start relative to the eye in first person, swung down with the bowed rod. The hand is
+     * pitched about the eye by {@code bow} degrees in view space; here the same turn is made about the camera's left
+     * axis in world space.
+     */
+    public static Vec3 bowLine(Vec3 fromEye, float bow) {
+        if (bow == 0f) return fromEye;
+        Vector3f left = Minecraft.getInstance().gameRenderer.getMainCamera().getLeftVector();
+        Vector3f v = new Vector3f((float) fromEye.x, (float) fromEye.y, (float) fromEye.z)
+                .rotateAxis(bow * Mth.DEG_TO_RAD, left.x, left.y, left.z);
+        return new Vec3(v.x, v.y, v.z);
     }
 }

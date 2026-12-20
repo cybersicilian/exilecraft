@@ -826,6 +826,19 @@ public class TideFishingHook extends Projectile {
         getEntityData().set(DATA_CATCH_TYPE, catchType.ordinal());
     }
 
+    /**
+     * Exilecraft fork (FORK.md, change 21, #3433): {@code catches} bite now with the bite window open, typed as
+     * {@link #selectCatch} types a pick (a fish if any is a journal fish). For GameTests that need a known bite.
+     */
+    public void biteNow(List<ItemStack> catches) {
+        this.hookedItems = List.copyOf(catches);
+        this.catchType = hookedItems.stream().anyMatch(TideUtils::isJournalFish)
+                ? CatchType.FISH : (hookedItems.isEmpty() ? CatchType.NOTHING : CatchType.ITEM);
+        getEntityData().set(DATA_CATCH_TYPE, catchType.ordinal());
+        this.nibble = 40;
+        getEntityData().set(DATA_BITING, true);
+    }
+
     /** Exilecraft fork (FORK.md, change 11): {@code creature} is on the line; a bite is started if none was. */
     void hookCreature(CreatureCatchData creature) {
         this.creatureCatch = creature;

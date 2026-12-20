@@ -35,10 +35,16 @@
         ]
       },
       "b": {
-        "type": "tide:fluid_volume",
-        "min": 500,
-        "radius": 6,
-        "depth": 5
+        "type": "tide:either",
+        "a": {
+          "type": "tide:planned_river"
+        },
+        "b": {
+          "type": "tide:fluid_volume",
+          "min": 500,
+          "radius": 6,
+          "depth": 5
+        }
       }
     }
   ],

@@ -3,7 +3,7 @@
   "regions": {
     "temperate": [
       "minecraft:plains", "minecraft:sunflower_plains", "minecraft:forest", "minecraft:flower_forest", "minecraft:birch_forest",
-      "minecraft:old_growth_birch_forest", "minecraft:dark_forest", "minecraft:meadow", "minecraft:cherry_grove",
+      "minecraft:old_growth_birch_forest", "minecraft:dark_forest", "exile_frontier:dissonance", "minecraft:meadow", "minecraft:cherry_grove",
       "terralith:valley_clearing", "terralith:lush_valley", "terralith:shrubland", "terralith:temperate_highlands",
       "terralith:shield_clearing", "terralith:blooming_valley", "terralith:blooming_plateau", "terralith:lavender_forest",
       "terralith:lavender_valley", "terralith:moonlight_grove", "terralith:moonlight_valley", "terralith:sakura_grove",

@@ -168,6 +168,15 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     the reel clicks each time it comes into the ring. `CatchMinigameOverlay` still keeps the marker, the window, the
     80-tick clock and the click, so difficulty and the server messages are unchanged. Only the angler sees the run;
     others see the taut line. Lava rings are small flames, void rings end-rod sparks.
+    In first person the rod bows by the line's tension from the bite on (3.5° when taut), trembling while the fish
+    fights (`mixin/ItemInHandRendererMixin`, `FightCues.rodBow`), and the line's start follows the bowed tip
+    (`FightCues.bowLine`). `TideFishingHook.biteNow` sets a known bite for GameTests (Exile Tinkers'
+    `TideRodGameTest.aFishOnTheTinkersRodStartsTheMinigame`, which checks that a fish on the Tinkers rod starts the
+    minigame on the right-click).
+
+23. **Planned river fishing (#1582).** `tide:planned_river` asks an optional `river_water`
+    `BiPredicate<Level, BlockPos>` sent over InterModComms. It requires water at the hook; Core supplies
+    the surface running-water plan. Without a provider it is false. Frontier combines it with biome and volume rules.
 
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). `pack/config/tide/tide_client.json`

@@ -8,7 +8,8 @@
    "compatibilityLevel": "JAVA_17",
    "client": [
       "EntityRenderDispatcherMixin",
-      "GuiRenderMixin"
+      "GuiRenderMixin",
+      "ItemInHandRendererMixin"
    ],
    "mixins": [
       "AbstractFishMixin",

@@ -60,7 +60,7 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
     );
 
     /** Whether {@code stack} is a rod whose line this renderer draws: vanilla's or Tide's, or another mod's (change 5). */
-    static boolean isRod(ItemStack stack) {
+    public static boolean isRod(ItemStack stack) {
         return stack.getItem() instanceof FishingRodItem || ForeignRods.isForeign(stack);
     }
 
@@ -154,6 +154,8 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
             i = -i;
             if (isRod(off)) stack = off;
         }
+        // Exilecraft fork (FORK.md, change 21): the rod bowed by a taut line, which the line's start follows.
+        float bow = FightCues.rodBow(player, stack, partialTick);
         Vec2 stringOffset = tipOffset(stack);
 
         if (!Tide.PLATFORM.isModLoaded("firstperson")
@@ -170,7 +172,7 @@ public class TideFishingHookRenderer extends EntityRenderer<TideFishingHook> imp
                     .scale(d4)
                     .yRot(anim * 0.5F)
                     .xRot(-anim * 0.7F);
-            return player.getEyePosition(partialTick).add(vec3);
+            return player.getEyePosition(partialTick).add(FightCues.bowLine(vec3, bow));
         }
         else {
             float f = Mth.lerp(partialTick, player.yBodyRotO, player.yBodyRot) * (float) (Math.PI / 180.0);

@@ -5,8 +5,8 @@ Writes, under mods/exile-frontier/src/main/resources/data/:
   exile_frontier/tags/worldgen/biome/fishing/<region>.json  one biome tag per fresh-water region
   tide/fishing/fish/<folder>/<fish>.json                     Tide's fish file with its biomes set to its regions
 The table's "sky" fish (#2189) are copied with their place set to the Welkin's island biomes, any depth.
-'river' is a river biome or big water: Exile Wilderness's planned rivers and lakes run through land biomes, so a fish
-of the river also bites where at least BIG_WATER's blocks of water lie round the hook (a wide river, a lake).
+'river' is a river biome, planned running water, or big water. Planned streams run through land biomes;
+BIG_WATER also covers wide rivers and lakes outside the plan.
 Swimming fish there come from Exile Wilderness's WaterLife (open water in a land biome borrows a river biome's spawns),
 not from here.
 Tide ranks its own files below any other mod's at the same id (FORK.md, change 3), so Frontier's copies win.
@@ -57,7 +57,8 @@ def regional(data, regions):
     biomes = [RIVER if r == "river" else f"#exile_frontier:fishing/{r}" for r in regions]
     place = {"type": "tide:found_in", "biomes": biomes}
     if "river" in regions:
-        place = {"type": "tide:either", "a": place, "b": BIG_WATER}
+        place = {"type": "tide:either", "a": place, "b": {"type": "tide:either",
+                 "a": {"type": "tide:planned_river"}, "b": BIG_WATER}}
     conds = [c for c in data["conditions"] if c["type"] != "tide:found_in"]
     # Cheap conditions first: the volume count reads up to 845 blocks, so it goes last.
     data["conditions"] = conds + [place]

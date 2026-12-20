@@ -80,6 +80,7 @@ public final class CatchGates {
     public static final String BAIT_LEFT = "bait_left";
     public static final String CRATE_WEIGHT = "crate_weight";
     public static final String SEES_HOOK = "sees_hook";
+    public static final String RIVER_WATER = "river_water";
     public static final String BAIT_WEIGHT = "bait_weight";
     public static final String BAIT_CRATE_WEIGHT = "bait_crate_weight";
     public static final String BAIT_KEPT = "bait_kept";
@@ -98,6 +99,7 @@ public final class CatchGates {
     private static final List<Function<ItemStack, int[]>> BAITS = new CopyOnWriteArrayList<>();
     private static final List<Function<ItemStack, ItemStack>> BAIT_LEFTS = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleFunction<Player>> CRATES = new CopyOnWriteArrayList<>();
+    private static final List<BiPredicate<Level, BlockPos>> RIVERS = new CopyOnWriteArrayList<>();
     private static final List<Predicate<Player>> SEES = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleBiFunction<ItemStack, Item>> BAIT_WEIGHTS = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleFunction<ItemStack>> BAIT_CRATES = new CopyOnWriteArrayList<>();
@@ -175,8 +177,14 @@ public final class CatchGates {
         switch (method) {
             case FISH_GATE -> FISH.add((BiPredicate<Player, Item>) predicate);
             case MEDIUM_GATE -> MEDIUM.add((BiPredicate<Player, ResourceLocation>) predicate);
+            case RIVER_WATER -> RIVERS.add((BiPredicate<Level, BlockPos>) predicate);
             default -> Tide.LOG.warn("Ignoring unknown catch gate '{}'", method);
         }
+    }
+
+    /** Whether an external water planner identifies this position as river water. */
+    public static boolean riverWater(Level level, BlockPos pos) {
+        return RIVERS.stream().anyMatch(river -> river.test(level, pos));
     }
 
     /** Whether {@code player} may hook {@code fish}; true with no player (tests, commands) or no gates. */

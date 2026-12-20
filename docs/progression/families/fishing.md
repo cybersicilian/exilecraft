@@ -36,9 +36,9 @@ sky reaches in a land biome borrows a river biome's water_ambient spawns (`world
 river at 1.0 or more, else the river), so every mod's river fish swims there: Tide's, vanilla salmon, Fish of Thieves'
 pondies, Naturalist's bass, Critters and Companions' koi and the rest. Vanilla's surface-water rule, which most fish
 use, and the Tide fork (FORK.md, change 16) both take running stream water overhead and surface water above sea level
-(`SurfaceWaterFishMixin`, `SurfaceWater`). Each fish's own rule still decides which fish. "River" in the table now means a river biome or big water
-(500 water blocks in the 13 x 13 x 5 round the hook: a wide river or a lake), so sturgeon and mooneye come up in the
-planned rivers and big lakes too.
+(`SurfaceWaterFishMixin`, `SurfaceWater`). Each fish's own rule still decides which fish. "River" in the table means a river biome, surface water on a planned stream or river, or big water
+(500 water blocks in the 13 x 13 x 5 round the hook: a wide river or a lake). Sturgeon and mooneye can therefore bite
+in narrow planned streams as well as planned rivers and big lakes (#1582).
 
 Other mods' fish (2026-12-09, Ian's card): Tide Extra Compatibility (MIT) makes other mods' fish catchable with Tide.
 We ship ten of its 31 mods, so `python3 tools/fishing/port_tide_compat.py <its jar>` copies only those files into
