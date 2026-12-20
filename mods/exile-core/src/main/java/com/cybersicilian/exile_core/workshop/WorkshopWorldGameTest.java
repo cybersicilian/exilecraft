@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.workshop;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.crafting.RackPayloads;
 import com.cybersicilian.exile_core.work.StationWork;
 import com.cybersicilian.exile_core.work.WorkCrateBlock;
@@ -41,6 +43,25 @@ public final class WorkshopWorldGameTest {
     private static final int PLAIN_TICKS = 200;
 
     private WorkshopWorldGameTest() {}
+
+    @GameTest(template = "room7", batch = "workshop_plate", timeoutTicks = 200)
+    public static void anApproachingPlayerSeesTheWorkshopPlate(GameTestHelper helper) {
+        helper.setBlock(IN.below(), Blocks.STONE);
+        helper.setBlock(IN, Blocks.AIR);
+        helper.setBlock(IN.above(), Blocks.AIR);
+        WorkshopTableBlockEntity bench = lab(helper, false);
+        BlockPlates.refresh(bench, java.util.Optional.empty());
+        ServerPlayer viewer = chemist(helper, "ws_plate", 0);
+        viewer.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(IN)));
+        helper.runAfterDelay(2L * MachinePlates.REFRESH_TICKS + 2, () ->
+                MockPlayers.check(helper, List.of(viewer), () -> {
+                    var plate = BlockPlates.of(bench);
+                    if (plate.isEmpty()) return "the bench never refreshed for the nearby player";
+                    var gauges = plate.get().gauges();
+                    return gauges.size() == 3 && gauges.get(1).figure().equals("0/1")
+                            ? null : "the bench should show one idle tub: " + gauges;
+                }));
+    }
 
     private static WorkshopRecipes.Recipe recipe() {
         WorkshopRecipes.Recipe r = new WorkshopRecipes.Recipe("lab", ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "test/charcoal"),

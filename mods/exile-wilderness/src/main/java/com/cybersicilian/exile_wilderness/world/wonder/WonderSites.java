@@ -54,6 +54,44 @@ public final class WonderSites extends SavedData {
         };
     }
 
+    /**
+     * Survey the underlying terrain before any structure is placed. With Goety 3.2.3 an ordinary
+     * height query can assemble an entire Wind Shrine for its blend (#3573, #3627). Use Goety's
+     * own thread-local guard for this survey only. Read columns directly so unblended heights never
+     * enter the shared base-height cache. Saved sites and ordinary terrain generation stay untouched.
+     */
+    private static SiteSearch.Ground survey(ServerLevel level, ChunkGenerator generator, RandomState random) {
+        SiteSearch.Ground normal = (x, z) ->
+                generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, random);
+        try {
+            Class<?> blend = Class.forName("com.Vivideru.Goety.common.world.structures.WindShrineBlend");
+            var suppress = blend.getMethod("suppress");
+            var resume = blend.getMethod("resume");
+            var floor = Heightmap.Types.OCEAN_FLOOR_WG.isOpaque();
+            return (x, z) -> {
+                try {
+                    suppress.invoke(null);
+                    try {
+                        var column = generator.getBaseColumn(x, z, level, random);
+                        for (int y = level.getMaxBuildHeight() - 1; y >= level.getMinBuildHeight(); y--) {
+                            if (floor.test(column.getBlock(y))) return y + 1;
+                        }
+                        return level.getMinBuildHeight();
+                    } finally {
+                        resume.invoke(null);
+                    }
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException("Goety terrain survey guard failed", e);
+                }
+            };
+        } catch (ClassNotFoundException absent) {
+            return normal;
+        } catch (NoSuchMethodException changed) {
+            ExileWilderness.LOGGER.warn("Unknown Wind Shrine API, using ordinary wonder heights", changed);
+            return normal;
+        }
+    }
+
     /** Reads or chooses the sites as the overworld loads, and carves Thanok's cavern into its terrain. */
     public static void install(ServerLevel overworld) {
         ChunkGenerator generator = overworld.getChunkSource().getGenerator();
@@ -64,7 +102,7 @@ public final class WonderSites extends SavedData {
         WonderSites sites = overworld.getDataStorage().computeIfAbsent(FACTORY, NAME);
         if (sites.thanok == null || sites.olsyippius == null) {
             RandomState random = overworld.getChunkSource().randomState();
-            SiteSearch.Ground ground = (x, z) -> generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, overworld, random);
+            SiteSearch.Ground ground = survey(overworld, generator, random);
             long t0 = System.nanoTime();
             if (sites.thanok == null) {
                 sites.thanok = SiteSearch.thanok(overworld.getSeed(), ground, ThanokPlan.RADIUS, ThanokPlan.CENTRE_Y,

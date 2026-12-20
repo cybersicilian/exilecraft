@@ -366,6 +366,11 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         return false;
     }
 
+    /** Check before block entity or capability lookups. A ticking weapon must never ticket a cold neighbour. */
+    public static boolean loaded(ServerLevel level, BlockPos pos) {
+        return level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
+    }
+
     /** The stores touching the turret, then (Siegecraft's Ammo Chain) those touching the turrets chained to it, each once. */
     private static List<IItemHandler> neighbours(ServerLevel level, BlockPos pos) {
         List<IItemHandler> out = new ArrayList<>(6);
@@ -376,7 +381,7 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
         for (BlockPos t : turrets) {
             for (Direction d : Direction.values()) {
                 BlockPos at = t.relative(d);
-                if (!seen.add(at) || level.getBlockEntity(at) instanceof TurretBlockEntity) continue;
+                if (!seen.add(at) || !loaded(level, at) || level.getBlockEntity(at) instanceof TurretBlockEntity) continue;
                 IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, d.getOpposite());
                 if (h != null) out.add(h);
             }

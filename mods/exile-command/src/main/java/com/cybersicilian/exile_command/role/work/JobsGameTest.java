@@ -5,8 +5,15 @@ import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.role.RoleGameTest;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.work.WorkCrateBlock;
+import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
+import com.cybersicilian.exile_core.work.WorkMark;
+import com.cybersicilian.exile_core.work.WorkRegistry;
+import net.minecraft.world.item.Items;
 import java.util.Optional;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -32,6 +39,17 @@ public final class JobsGameTest {
 
     /** Flat grass, a town on it, a district of {@code kind} painted over the whole floor, and the body run with them. */
     private static void on(GameTestHelper h, String name, DistrictKind kind, Runnable ground, BiConsumer<ServerLevel, Districts.District> body) {
+        during(h, name, kind, ground, (level, district) -> {
+            body.accept(level, district);
+            return null;
+        });
+    }
+
+    private static final int HUNT_LIMIT = 60 * (Hunting.DRAW + DistrictHand.STROKE) + Hunting.SETTLE + 40;
+
+    /** Keep the town registered until the last game tick, including failure and timeout paths. */
+    private static void during(GameTestHelper h, String name, DistrictKind kind, Runnable ground,
+                               BiFunction<ServerLevel, Districts.District, BooleanSupplier> body) {
         for (int x = 0; x < 12; x++) {
             for (int z = 0; z < 12; z++) {
                 h.setBlock(x, 0, z, Blocks.STONE);
@@ -43,12 +61,24 @@ public final class JobsGameTest {
         BlockPos c = h.absolutePos(new BlockPos(6, 2, 6));
         SettlementData data = SettlementData.get(h.getLevel().getServer());
         SettlementData.Town town = data.found(h.getLevel(), c, name);
+        boolean scheduled = false;
         try {
             Districts.District d = town.districts.paint(kind, c.getX() - 5, c.getZ() - 5, c.getX() + 5, c.getZ() + 5,
                     (x, z) -> true, c.getX(), c.getZ()).orElseThrow();
-            body.accept(h.getLevel(), d);
+            BooleanSupplier tick = body.apply(h.getLevel(), d);
+            if (tick == null) return;
+            h.onEachTick(() -> {
+                boolean finished = true;
+                try {
+                    h.assertTrue(h.getTick() < HUNT_LIMIT - 2, "the hunt never finished");
+                    finished = tick.getAsBoolean();
+                } finally {
+                    if (finished) data.forget(town.settlement.id);
+                }
+            });
+            scheduled = true;
         } finally {
-            data.forget(town.settlement.id);
+            if (!scheduled) data.forget(town.settlement.id);
         }
     }
 
@@ -95,10 +125,15 @@ public final class JobsGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "field", timeoutTicks = 40, skyAccess = true)
+    @GameTest(template = "field", timeoutTicks = HUNT_LIMIT, skyAccess = true)
     public static void aHunterTakesGamePastAPairAndLeavesThePair(GameTestHelper h) {
-        on(h, "Deerholt", DistrictKind.HUNTING_GROUND, () -> { }, (level, ground) -> {
+        during(h, "Deerholt", DistrictKind.HUNTING_GROUND, () -> { }, (level, ground) -> {
             PathfinderMob hunter = h.spawn(RoleGameTest.townsperson(), new BlockPos(6, 2, 6));
+            hunter.setNoAi(true);
+            BlockPos p = new BlockPos(9, 2, 9);
+            h.setBlock(p, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.OUT));
+            WorkCrateBlockEntity out = (WorkCrateBlockEntity) h.getBlockEntity(p);
+            h.assertTrue(DistrictStock.outCrate(level, ground).filter(h.absolutePos(p)::equals).isPresent(), "missing out crate");
             for (int i = 0; i < 2; i++) {
                 Cow cow = h.spawn(EntityType.COW, new BlockPos(4 + i * 4, 2, 4));
                 cow.setNoAi(true);
@@ -109,13 +144,29 @@ public final class JobsGameTest {
             h.assertTrue(Hunting.spare(level, ground) == 1, "three cows leave one to take: " + Hunting.spare(level, ground));
             Optional<DistrictJob> shot = Hunting.next(level, ground, 1, hunter.blockPosition());
             h.assertTrue(shot.isPresent(), "a third cow should give a shot");
-            // A new hunter hits half the time: sixty arrows miss about once in 10^18.
-            DistrictJob.Stroke end = work(level, shot.get(), hunter, 60 * (Hunting.DRAW + 2) + Hunting.SETTLE + 5);
-            h.assertTrue(end == DistrictJob.Stroke.LAST, "the hunt should end with the gathering: " + end);
-            h.assertTrue(Hunting.game(level, ground).size() == 2, "the pair should be left: " + Hunting.game(level, ground).size());
-            h.assertTrue(shot.get().made.containsKey("minecraft:beef"), "the hunter should gather the meat: " + shot.get().made);
-            h.assertTrue(Hunting.next(level, ground, 1, hunter.blockPosition()).isEmpty(), "with the pair left there is no more to take");
+            // Allow real entity ticks for death and drops, with the level-one hand's cadence between arrows.
+            DistrictJob job = shot.get();
+            int[] wait = {0};
+            return () -> {
+                if (wait[0] > 0) {
+                    wait[0]--;
+                    return false;
+                }
+                DistrictJob.Stroke end = job.stroke(level, hunter);
+                if (end == DistrictJob.Stroke.WALK) return false;
+                if (end == DistrictJob.Stroke.MORE) {
+                    wait[0] = DistrictHand.STROKE - 1;
+                    return false;
+                }
+                h.assertTrue(end == DistrictJob.Stroke.LAST, "the hunt should end with the gathering: " + end);
+                h.assertTrue(Hunting.game(level, ground).size() == 2, "the pair should be left");
+                long beef = job.made.getOrDefault("minecraft:beef", 0L);
+                h.assertTrue(beef > 0 && out.countItem(Items.BEEF) == beef,
+                        "the crate should hold all the gathered beef: " + job.made + " crate=" + out.countItem(Items.BEEF));
+                h.assertTrue(Hunting.next(level, ground, 1, hunter.blockPosition()).isEmpty(), "leave the pair");
+                h.succeed();
+                return true;
+            };
         });
-        h.succeed();
     }
 }

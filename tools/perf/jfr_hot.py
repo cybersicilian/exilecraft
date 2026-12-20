@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Where a game thread spends its time, from a Java Flight Recorder file (docs/performance.md).
 
-    python3 tools/perf/jfr_hot.py RECORDING.jfr [--thread render] [--after 11:20:00] [--before 11:35:00] [--top 25]
+    python3 tools/perf/jfr_hot.py RECORDING.jfr [--thread render | --thread-prefix Worker-Main-] [--after 11:20:00] [--before 11:35:00] [--top 25]
 
 `--thread render` (the default) is the client's render thread, named "Render thread", or "main" on macOS, where the
 client runs with -XstartOnFirstThread. Any other value is a thread name, e.g. "Server thread".
+Use --thread-prefix to pool all workers with the same prefix. Each CPU sample has equal weight.
 Reads jdk.ExecutionSample events through the JDK's `jfr` tool (JFR_BIN, else next to `java` on PATH, else Homebrew's
 openjdk@21) and prints, for samples of that thread inside the time window:
   - owners: the share of samples whose stack passes through each code owner (inclusive), where an owner is a package
@@ -82,7 +83,7 @@ def jfr_bin():
     sys.exit("no jfr tool: set JFR_BIN")
 
 
-def samples(path, threads, depth):
+def samples(path, threads, depth, prefix=None):
     cmd = [jfr_bin(), "print", "--events", "jdk.ExecutionSample", "--stack-depth", str(depth), path]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, bufsize=1 << 20)
     t = th = None
@@ -96,20 +97,23 @@ def samples(path, threads, depth):
         elif s.startswith("sampledThread ="):
             th = s.split('"')[1] if '"' in s else s
         elif s == "}" and th is not None:
-            if th in threads and stack:
+            if stack and (th.startswith(prefix) if prefix is not None else th in threads):
                 yield t, stack
             th = None
         else:
             m = FRAME.match(line)
             if m:
                 stack.append((m.group(1), m.group(2)))
-    proc.wait()
+    if proc.wait():
+        raise subprocess.CalledProcessError(proc.returncode, cmd)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jfr")
-    ap.add_argument("--thread", default="render")
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--thread", default="render")
+    group.add_argument("--thread-prefix")
     ap.add_argument("--after", default="")
     ap.add_argument("--before", default="99:99:99")
     ap.add_argument("--top", type=int, default=25)
@@ -121,7 +125,8 @@ def main():
     within_self, wrapper_self = collections.Counter(), collections.Counter()
     n = 0
     threads = RENDER if a.thread == "render" else {a.thread}
-    for t, stack in samples(a.jfr, threads, a.depth):
+    label = a.thread if a.thread_prefix is None else a.thread_prefix + "*"
+    for t, stack in samples(a.jfr, threads, a.depth, a.thread_prefix):
         if t is None or not (a.after <= t <= a.before):
             continue
         n += 1
@@ -144,8 +149,8 @@ def main():
             caller = f"{stack[out + 1][0]}.{stack[out + 1][1]}" if out + 1 < len(stack) else "?"
             entries[f"{stack[out][0]}.{stack[out][1]}  <-  {caller}"] += 1
     if not n:
-        sys.exit(f"no samples for thread {a.thread!r} in {a.after}..{a.before}")
-    print(f"{n} samples of {a.thread!r} between {a.after or 'start'} and {a.before}")
+        sys.exit(f"no samples for thread {label!r} in {a.after}..{a.before}")
+    print(f"{n} samples of {label!r} between {a.after or 'start'} and {a.before}")
     print("\nowner (inclusive)")
     for o, c in owners.most_common(a.top):
         print(f"  {100 * c / n:5.1f}%  {o}")

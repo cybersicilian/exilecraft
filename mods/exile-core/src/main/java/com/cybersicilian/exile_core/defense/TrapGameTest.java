@@ -120,15 +120,31 @@ public final class TrapGameTest {
         armed(helper, () -> {
             BlockPos cold = new BlockPos(-24_000_001, 64, 0);
             helper.assertFalse(Trap.signalReady(helper.getLevel(), cold), "a cold boundary must defer");
+            helper.assertFalse(TurretBlockEntity.hasRound(helper.getLevel(), cold, DefenseRegistry.DART_TRAP.get().launcher()),
+                    "unloaded stores must not supply rounds");
+            helper.assertFalse(TurretBlockEntity.loaded(helper.getLevel(), cold), "the chain search loaded its origin");
             helper.assertTrue(helper.getLevel().getChunkSource().getChunkNow(-1_500_000, 0) == null,
                     "the probe loaded its neighbour");
             TurretBlockEntity be = trap(helper, 4);
-            helper.setBlock(TRAP.above(), Blocks.REDSTONE_BLOCK);
+            BlockPos plate = TRAP.east();
+            helper.setBlock(plate, Blocks.STONE_PRESSURE_PLATE);
+            ServerPlayer walker = MockPlayers.join(helper, "wire_walker");
+            BlockPos at = helper.absolutePos(plate);
+            walker.moveTo(Vec3.atBottomCenterOf(at));
+            // A mock connection sends no movement packets. Dispatch the contact with the
+            // real plate on the server thread. The block computes its own strength.
+            helper.runAfterDelay(2, () -> helper.getLevel().getBlockState(at).entityInside(helper.getLevel(), at, walker));
             helper.runAfterDelay(80, () -> {
-                helper.assertTrue(rounds(helper) == 3, "one rising edge should loose one dart");
-                helper.assertTrue(be.trap().shotAt() - be.trap().toldAt() >= Turrets.TRAP_TELL,
-                        "the wire skipped the tell");
-                helper.setBlock(TRAP.above(), Blocks.AIR);
+                try {
+                    helper.assertTrue(rounds(helper) == 3, "a step should loose one dart, rounds=" + rounds(helper)
+                            + " plate=" + helper.getBlockState(plate) + " at=" + at + " player=" + walker.position());
+                    helper.assertTrue(be.trap().shotAt() - be.trap().toldAt() >= Turrets.TRAP_TELL, "the wire skipped the tell");
+                    helper.assertTrue(helper.getBlockState(plate).getValue(net.minecraft.world.level.block.PressurePlateBlock.POWERED),
+                            "the plate must remain pressed across the tell");
+                } finally {
+                    MockPlayers.leave(walker);
+                }
+                helper.setBlock(plate, Blocks.AIR);
                 helper.setBlock(TRAP, Blocks.AIR);
                 helper.succeed();
             });

@@ -68,6 +68,7 @@ public final class SiegePerks {
      * every turret joined to it face to face, up to {@link #CHAIN}. Empty otherwise.
      */
     public static List<BlockPos> chained(ServerLevel level, BlockPos pos) {
+        if (!TurretBlockEntity.loaded(level, pos)) return List.of();
         BlockEntity first = level.getBlockEntity(pos);
         if (!(first instanceof TurretBlockEntity) || !ownerHas(level, first, AMMO_CHAIN)) return List.of();
         List<BlockPos> out = new ArrayList<>();
@@ -79,7 +80,7 @@ public final class SiegePerks {
             BlockPos at = next.poll();
             for (Direction d : Direction.values()) {
                 BlockPos n = at.relative(d);
-                if (!seen.add(n) || !(level.getBlockEntity(n) instanceof TurretBlockEntity)) continue;
+                if (!seen.add(n) || !TurretBlockEntity.loaded(level, n) || !(level.getBlockEntity(n) instanceof TurretBlockEntity)) continue;
                 out.add(n);
                 next.add(n);
             }

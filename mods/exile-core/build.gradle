@@ -454,6 +454,7 @@ dependencies {
     // Plain JUnit for logic with no Minecraft types, such as the HUD strip's layout (#678).
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
     testImplementation 'com.google.code.gson:gson:2.11.0' // DecorPalette.parse reads JSON
+    testImplementation 'io.netty:netty-transport:4.1.97.Final' // MockClientSinkTest, same as the 1.21.1 game
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

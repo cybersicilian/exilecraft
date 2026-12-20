@@ -110,6 +110,10 @@ final class Hunting {
                 if (draw == 15) world.playSound(null, hand.blockPosition(), SoundEvents.CROSSBOW_LOADING_MIDDLE.value(), SoundSource.NEUTRAL, 0.4f, 0.8f);
                 return Stroke.WALK;
             }
+            // Another hunter may already have taken this kind's last spare head during the draw.
+            List<Animal> here = game(world, ground);
+            if (!here.contains(quarry) || here.stream().filter(a -> a.getType() == quarry.getType()).count() <= KEEP)
+                return Stroke.NONE;
             world.playSound(null, hand.blockPosition(), SoundEvents.ARROW_SHOOT, SoundSource.NEUTRAL, 0.8f, 1.1f);
             Vec3 from = hand.getEyePosition(), to = quarry.getBoundingBox().getCenter();
             for (int i = 1; i <= 6; i++) {                 // the arrow's line
@@ -122,8 +126,12 @@ final class Hunting {
                 draw = Math.max(FASTEST, DRAW - level);
                 return Stroke.MORE;                        // an arrow spent, the bow worn, the trade trained
             }
-            fell = quarry.blockPosition();
-            quarry.hurt(world.damageSources().mobAttack(hand), Float.MAX_VALUE);
+            BlockPos hit = quarry.blockPosition();
+            if (!quarry.hurt(world.damageSources().mobAttack(hand), Float.MAX_VALUE) || quarry.isAlive()) {
+                draw = Math.max(FASTEST, DRAW - level);
+                return Stroke.MORE;
+            }
+            fell = hit;
             settle = SETTLE;
             units++;
             return Stroke.MORE;

@@ -3,6 +3,7 @@ import collections
 import os
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jfr_hot as j  # noqa: E402
@@ -15,6 +16,25 @@ VANILLA = ("net.minecraft.world.level.Level", "getEntities")
 
 def owners_of(stack):
     return {j.owner(c) for c, _ in j.strip_wrappers(stack)}
+
+
+class WorkerTests(unittest.TestCase):
+    @patch.object(j, "jfr_bin", return_value="jfr")
+    @patch.object(j.subprocess, "Popen")
+    def test_pool_workers_and_reject_incomplete_output(self, popen, _bin):
+        proc = popen.return_value
+        proc.wait.return_value = 0
+        proc.stdout = "".join(
+            f'jdk.ExecutionSample {{\n startTime = 11:11:0{i}\n sampledThread = "{name}"\n'
+            '    net.minecraft.Foo.bar()\n}\n'
+            for i, name in enumerate(["Worker-Main-2", "Server thread", "Worker-Main-5", "main"])
+        ).splitlines()
+        self.assertEqual([t for t, _ in j.samples("file", j.RENDER, 96, "Worker-Main-")],
+                         ["11:11:00", "11:11:02"])
+        self.assertEqual([t for t, _ in j.samples("file", j.RENDER, 96)], ["11:11:03"])
+        proc.wait.return_value = proc.returncode = 1
+        with self.assertRaises(j.subprocess.CalledProcessError):
+            list(j.samples("file", j.RENDER, 96))
 
 
 class WrapperTests(unittest.TestCase):
