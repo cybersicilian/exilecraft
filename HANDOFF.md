@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Long Noon #3300 (12/20):** Existing biome spawns, Belfry, dust recipes, outfit and generic repair verb are present; Act 10 pacing reports 234 rows. Overlapping players no longer multiply sunlight scan output. The quarter-rate helper has no production callers, the scan injects FE rather than routing the existing laser mirrors and sinks, and the Mirror Raider has no base-targeting behavior. Complete and verify those under [#3300](https://github.com/cybersicilian/exilecraft/issues/3300); Java is uncompiled and runtime checks are unrun.
 
+**Stillwork #3302 (12/20):** The biome spawns, Tensium ore and drone loot, Great Dial and Horologist repair definition exist; Act 10 has 234 pacing rows. The rule only scans nearby vanilla furnaces and is incomplete for off-rule machines; the shaft-wound spring is absent, and the gear raider has no shaft-targeting behavior. Deduplicated overlapping player furnace scans. Java is uncompiled and gameplay unverified; continue [#3302](https://github.com/cybersicilian/exilecraft/issues/3302).
+
 **Sand-swimmer #2183 (12/20):** Existing implementation has the spawn, lures and bestiary, with the Mare Lurker as a stand-in. A surfaced swimmer now resumes its surface phase on reload; a GameTest covers surfaced and buried reloads. Java changes are uncompiled and the GameTest is unrun. #2183 remains open for cue/spawn runtime verification, its own shared model and the unbuilt boss reuse.
 
 **Sintering furnace #3294 (12/19):** Existing 6c7e4f02a adds the formed Act 9 furnace and marks the age built; its carbide cycle has not been compiled or run in-game. Explicitly remove the old CelesTech arc-furnace recipe ID alongside Superb Warfare blasting so another data source cannot restore it. `python3 tools/progression/ages.py --check` passes; #3294 remains open for runtime verification.
@@ -231,6 +233,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-19 18:40 MST** · me · `h-79431d` — Corrected Moondrill Cannon recipe to use Act 3 bronze and copper; existing S1b port passes check_port. **Next:** #3263 remains open: verify redstone pulse behavior and survival moonfall in a requested build and game; neighborChanged currently responds to any powered neighbor update.
 - **2026-12-19 17:58 MST** · me · `h-4d0bea` — Corrected the Cyberspace ledger claim after inspecting the AE2 integration. **Next:** #2375 remains open: determine and implement the Virtual Machine network and power behavior, reconcile the Act 7 tab, and verify recipes, survival travel, store, jack and spatial IO in a requested bui…
 - **2026-12-19 17:36 MST** · codex-mcp-client · `h-ef9b30` — Restored fg27-test-all Maincloud to contract 3 in place with Ian’s approval. **Next:** #3634 verify New World history, clock and realm on a requested game run. **Issues:** closed #3534.
+- **2026-12-19 16:38 MST** · me · `h-059a7c` — Created lapidary bench and cast-iron lap and crank textures; reviewed generated rough gems. **Next:** Issue #3458 remains open: verify the wheel and inherited item in game and capture a screenshot.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
