@@ -79,7 +79,7 @@
         },
         {
           "type": "item",
-          "name": "exile_tinkers:sapphire_gem",
+          "name": "quark:blue_corundum_cluster",
           "weight": 1,
           "functions": [
             {

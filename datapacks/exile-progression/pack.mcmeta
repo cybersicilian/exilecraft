@@ -2,5 +2,13 @@
   "pack": {
     "pack_format": 48,
     "description": "Exilecraft: every mod's content placed on the act ladder (docs/progression)"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^minecraft$",
+        "path": "^tags/item/rabbit_food[.]json$"
+      }
+    ]
   }
 }

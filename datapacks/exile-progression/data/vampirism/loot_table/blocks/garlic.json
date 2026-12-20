@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ubesdelight:garlic_crop"
+          "name": "ubesdelight:garlic"
         }
       ],
       "rolls": 1.0
@@ -41,7 +41,7 @@
               }
             }
           ],
-          "name": "ubesdelight:garlic_crop"
+          "name": "ubesdelight:garlic"
         }
       ],
       "rolls": 1.0

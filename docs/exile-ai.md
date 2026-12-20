@@ -668,7 +668,16 @@ reuses cached answers and budgets each distinct first draft separately. With bot
 submits the remaining drafts in one [Message Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing).
 It checks progress once a minute off the game thread for up to 24 hours and joins replies by request hash. It never
 replays a failed submission. Accepted text still has to pass the claim and wording checks. A rewrite uses the ordinary
-Messages path and its own budget. Immediate requests and ongoing story hooks keep their existing path.
+Messages path and its own budget. A failed progress or results read gets up to two retries for transport errors,
+408, 429 or 5xx responses. The host leaves figure dialogue available from the planned story during the wait.
+
+**Catching up on a save.** On the next writing pass, unchanged open questlines loaded without an active run can
+share one batch. New hooks and active runs use the immediate writer. An outstanding draft keeps its original
+template visible. The server checks the current questline and its template before accepting a late answer.
+A submitted draft reserves its template in the answer store. Once saved, that reservation prevents a second
+submission after restart, even if the provider never returns text. A passing result replaces the reservation.
+Drafts denied by the budget stay eligible. The save keeps the UTC day and its usage alongside the world count.
+Older saves retain their world count and start with no recorded daily usage.
 
 The save holds the original planned story while the batch is pending. If the server restarts before the result lands,
 it records the templates once and abandons the local wait. Stopping the host does not cancel work already accepted

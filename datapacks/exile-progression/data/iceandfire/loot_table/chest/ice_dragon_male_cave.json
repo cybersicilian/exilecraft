@@ -747,7 +747,7 @@
         },
         {
           "type": "item",
-          "name": "exile_tinkers:sapphire_gem",
+          "name": "quark:blue_corundum_cluster",
           "functions": [
             {
               "function": "set_count",
@@ -1139,7 +1139,7 @@
         },
         {
           "type": "item",
-          "name": "exile_tinkers:sapphire_gem",
+          "name": "quark:blue_corundum_cluster",
           "functions": [
             {
               "function": "set_count",
@@ -1550,7 +1550,7 @@
         },
         {
           "type": "item",
-          "name": "exile_tinkers:sapphire_gem",
+          "name": "quark:blue_corundum_cluster",
           "functions": [
             {
               "function": "set_count",

@@ -315,6 +315,22 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   it: [design-calls-big-grids.md](design-calls-big-grids.md).
 - **Hooks and forks**: anything data can't do becomes a `hook` row and an item in the family notes for an issue.
 
+## Optional pack drops and tags
+
+For [#3638](https://github.com/cybersicilian/exilecraft/issues/3638), run
+`python3 -B tools/progression/optional_loot.py PATH_TO_STAGED_MODS --check` after changing pins.
+Omit `--check` to regenerate after reviewing the changed entries. A missing optional item skips its whole
+self-drop table before registry decoding. Enabled items retain the original pools. Decocraft’s two basket
+states drop the visible basket. The two Dynamic Trees soul leaf pile overrides specify eight layers
+for a full pile harvested with shears or Silk Touch. The pinned pack still loads the generated tables
+that reference missing leaf items on both server and client. Check resource priority before relying
+on these drops. Gem and garlic replacements live in `tools/progression/loot_heirs.json`.
+
+The progression pack filters only `minecraft:tags/item/rabbit_food.json` because Pam’s malformed IDs fail
+before tag merging. Its replacement includes vanilla, Farmer’s Delight, Ube’s Delight, Pam’s crops and trees.
+Review this union whenever a lower-priority pack adds rabbit foods. Check both Burnt mods when refreshing
+`burnt_leaves_stick`. The Dynamic Trees branches vary by installed wood families.
+
 ## Content index
 
 `tools/progression/index_pack.sh OUT_DIR [PACK_RUN]` builds the whole pack's index from what `pack/tools/boot-test.sh`

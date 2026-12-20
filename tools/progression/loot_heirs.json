@@ -8,9 +8,13 @@
     "crabbersdelight:fish_bones": "tide:fish_bone",
     "fishofthieves:fish_bone": "tide:fish_bone",
     "hexalia:silkworm": "butterflies:silk",
+    "iceandfire:sapphire_block": "quark:blue_corundum",
+    "iceandfire:sapphire_gem": "quark:blue_corundum_cluster",
+    "iceandfire:sapphire_ore": "quark:blue_corundum",
     "irons_spellbooks:fire_ale": "exile_core:draught",
     "naturalist:duck": "duckling:raw_duck",
     "supplementaries:cannonball": "createbigcannons:solid_shot",
+    "vampirism:garlic": "ubesdelight:garlic",
     "wildernature:venison": "naturalist:venison"
   },
   "components": {
