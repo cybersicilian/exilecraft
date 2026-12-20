@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.bridge.gembonus;
 
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.mojang.authlib.GameProfile;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
@@ -154,26 +155,37 @@ public final class GemBonusesGameTest {
         ServerPlayer p = wearing(helper, "storm_call");
         Zombie target = helper.spawn(EntityType.ZOMBIE, 1, 1, 1);
         AABB around = target.getBoundingBox().inflate(4);
-        helper.getLevel().setWeatherParameters(0, 2000, true, false);
-        NeoForge.EVENT_BUS.post(new CriticalHitEvent(p, target, 1.5F, true));
-        helper.assertTrue(helper.getLevel().getEntitiesOfClass(LightningBolt.class, around).isEmpty(), "no lightning in fair or rain");
-        // Level.isThundering reads the storm's strength, which builds a hundredth a tick once the weather is set: the
-        // test brings the storm to full at once, and puts the sky back when it is done.
         ServerLevel level = helper.getLevel();
-        level.setWeatherParameters(0, 2000, true, true);
-        level.setRainLevel(1.0F);
-        level.setThunderLevel(1.0F);
+        var at = p.blockPosition();
+        boolean local = Sky.local(level);
         boolean struck;
         try {
-            helper.assertTrue(level.isThundering(), "the storm is overhead");
+            if (local) Sky.clearStorms(level, at);
+            else {
+                level.setWeatherParameters(0, 2000, true, false);
+                level.setThunderLevel(0);
+            }
+            helper.assertFalse(Sky.thunderingNear(level, at), "no thunder over the player");
+            NeoForge.EVENT_BUS.post(new CriticalHitEvent(p, target, 1.5F, true));
+            helper.assertTrue(level.getEntitiesOfClass(LightningBolt.class, around).isEmpty(), "no lightning in fair or rain");
+            if (local) Sky.summonThunder(level, at);
+            else {
+                level.setWeatherParameters(0, 2000, true, true);
+                level.setRainLevel(1);
+                level.setThunderLevel(1);
+            }
+            helper.assertTrue(Sky.thunderingNear(level, at), "the storm is overhead");
             NeoForge.EVENT_BUS.post(new CriticalHitEvent(p, target, 1.5F, true));
             struck = !level.getEntitiesOfClass(LightningBolt.class, around).isEmpty();
         } finally {
-            level.setThunderLevel(0.0F);
-            level.setRainLevel(0.0F);
-            level.setWeatherParameters(0, 0, false, false);
+            if (local) Sky.clearStorms(level, at);
+            else {
+                level.setThunderLevel(0);
+                level.setRainLevel(0);
+                level.setWeatherParameters(0, 0, false, false);
+            }
+            level.getEntitiesOfClass(LightningBolt.class, around).forEach(net.minecraft.world.entity.Entity::discard);
         }
-        level.getEntitiesOfClass(LightningBolt.class, around).forEach(net.minecraft.world.entity.Entity::discard);
         helper.assertTrue(struck, "a crit in a thunderstorm calls lightning");
         helper.succeed();
     }

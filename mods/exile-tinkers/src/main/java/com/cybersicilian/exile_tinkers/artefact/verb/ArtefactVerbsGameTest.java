@@ -54,9 +54,12 @@ public final class ArtefactVerbsGameTest {
     @GameTest(template = "empty")
     public static void everyArtefactIsBornWithItsVerb(GameTestHelper h) {
         List<ModifierId> verbs = ArtefactVerbs.ids();
-        h.assertTrue(verbs.size() == 132, "132 born verbs for Acts 0-10, got " + verbs.size());
-        for (int i = 0; i < verbs.size(); i++) {
-            Item item = ArtefactItems.items().get(i).get();
+        // Boss spoils register extra verbs after the Act catalogue. They are not ArtefactItems.
+        var catalogue = ArtefactItems.items();
+        h.assertTrue(catalogue.size() == 132, "132 artefacts for Acts 0-10, got " + catalogue.size());
+        h.assertTrue(verbs.size() >= catalogue.size(), "a born verb for each artefact");
+        for (int i = 0; i < catalogue.size(); i++) {
+            Item item = catalogue.get(i).get();
             h.assertTrue(item instanceof IModifiable, item + " is a Tinkers tool");
             ItemStack built = ToolBuildHandler.buildItemRandomMaterials((IModifiable) item, h.getLevel().getRandom());
             h.assertTrue(ModifierUtil.getModifierLevel(built, verbs.get(i)) == 1, item + " is born with " + verbs.get(i));

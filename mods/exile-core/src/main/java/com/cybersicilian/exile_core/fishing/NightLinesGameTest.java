@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.fishing;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.compat.cif.TrapWater;
 import com.cybersicilian.exile_core.skills.Fishing;
 import com.cybersicilian.exile_core.skills.FishingPerksGameTest;
@@ -52,11 +55,15 @@ public final class NightLinesGameTest {
         BlockPos water = new BlockPos(1, 1, 1);
         h.setBlock(water, Blocks.WATER);
         BlockPos at = h.absolutePos(water);
-        if (!NightLines.haul(h.getLevel(), at, FishingPerksGameTest.angler(h, "no_night_lines"), baitedRod()).isEmpty()) {
+        // The pool is underground. Both anglers must qualify for cave fish, differing only by the perk.
+        ServerPlayer control = FishingPerksGameTest.angler(h, "no_night_lines");
+        ExileXp.of(control).progress().restoreXp(Skill.FISHING, XpCurve.xpForLevel(65));
+        if (!NightLines.haul(h.getLevel(), at, control, baitedRod()).isEmpty()) {
             h.fail("without Night Lines a line catches nothing"); return;
         }
         if (!ModList.get().isLoaded(Fishing.TIDE)) { h.succeed(); return; } // the haul is Tide's roll
         ServerPlayer setter = FishingPerksGameTest.angler(h, "night_lines", NightLines.NODE);
+        ExileXp.of(setter).progress().restoreXp(Skill.FISHING, XpCurve.xpForLevel(65));
         ItemStack rod = baitedRod();
         int stock = TrapWater.stock(h.getLevel(), at);
         List<ItemStack> haul = NightLines.haul(h.getLevel(), at, setter, rod);

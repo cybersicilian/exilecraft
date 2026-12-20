@@ -135,6 +135,8 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.capital.Capitals::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);
+        com.cybersicilian.exile_core.world.locality.Locality.rocks(
+                com.cybersicilian.exile_wilderness.world.rock.CountryRockFeature::rockAt);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
         // The disc: every dimension's border scaled from the overworld's and round, and the wind at its edge (2026-12-01).
@@ -191,6 +193,15 @@ public final class ExileWilderness {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        // Vanilla publishes the direction map before filling it. Prime it on one thread before
+        // structure workers rotate jigsaws (Wind Shrine, #3627).
+        event.enqueueWork(() -> {
+            for (var transform : com.mojang.math.OctahedralGroup.values()) {
+                for (var direction : net.minecraft.core.Direction.values()) {
+                    java.util.Objects.requireNonNull(transform.rotate(direction));
+                }
+            }
+        });
         event.enqueueWork(WildBlocks::addSignBlocks);
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.trap.Traps::addBlockEntityBlocks); // spill trap, conjuring frame (#1878)
         event.enqueueWork(com.cybersicilian.exile_wilderness.block.DyePlants::registerPots);

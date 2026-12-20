@@ -4,6 +4,8 @@ import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.world.TownClock;
+import com.cybersicilian.exile_legends.folk.Towns;
 import java.util.EnumSet;
 import java.util.Optional;
 import java.util.UUID;
@@ -131,12 +133,9 @@ public class ShadeEntity extends PathfinderMob implements Wearer {
     public void aiStep() {
         super.aiStep();
         if (level() instanceof ServerLevel server && tickCount % 20 == 0) {
-            if (server.isDay()) {
-                discard();
-                return;
-            }
             Departed d = departed() == null ? null : DeadData.get(server.getServer()).dead.get(departed());
-            if (d == null || d.buried() || !uuidMatches(d)) discard();
+            if (d == null || d.buried() || !uuidMatches(d) || Towns.town(server.getServer(), d.town)
+                    .map(town -> !TownClock.night(server, town)).orElseGet(server::isDay)) discard();
             else if (!dressed) looksLike(d); // loaded from disk: only who it is of is saved
         }
     }

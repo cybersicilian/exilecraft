@@ -12,6 +12,14 @@
     {
       "id": "#c:tallow",
       "required": false
+    },
+    {
+      "id": "#c:cooking_oil",
+      "required": false
+    },
+    {
+      "id": "accdelight:cave_tallow",
+      "required": false
     }
   ]
 }

@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -87,12 +88,15 @@ public final class ToolCorrosionGameTest {
         worker.baseTick();
     }
 
+    /** Wears the tool in the worker's hand the way mining and hitting do ({@code damageAnimated}, not the 4-arg damage). */
     private static int wear(ServerPlayer worker, ItemStack stack) {
+        worker.setItemInHand(InteractionHand.MAIN_HAND, stack);
         ToolStack tool = ToolStack.from(stack);
         int before = tool.getDamage();
         for (int i = 0; i < USES; i++) {
-            ToolDamageUtil.damage(tool, 1, worker, stack);
+            ToolDamageUtil.damageAnimated(tool, 1, worker, InteractionHand.MAIN_HAND);
         }
+        worker.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         return tool.getDamage() - before;
     }
 

@@ -1,12 +1,12 @@
 {
-  "_comment": "Stand-in on vanilla textures until the wheel's own art is drawn (#683): a plank bench, a smooth stone lap, a crank on the cutter's right.",
+  "_comment": "Wooden bench with a cast-iron grinding lap and crank (#3458).",
   "parent": "block/block",
   "textures": {
-    "particle": "minecraft:block/spruce_planks",
-    "bench": "minecraft:block/spruce_planks",
-    "leg": "minecraft:block/stripped_spruce_log",
-    "lap": "minecraft:block/smooth_stone",
-    "iron": "minecraft:block/anvil"
+    "particle": "exile_tinkers:block/lapidary_wheel_bench",
+    "bench": "exile_tinkers:block/lapidary_wheel_bench",
+    "leg": "exile_tinkers:block/lapidary_wheel_leg",
+    "lap": "exile_tinkers:block/lapidary_wheel_lap",
+    "iron": "exile_tinkers:block/lapidary_wheel_frame"
   },
   "elements": [
     {
@@ -194,7 +194,13 @@
           "texture": "#lap"
         },
         "up": {
-          "texture": "#lap"
+          "texture": "#lap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
           "texture": "#lap"

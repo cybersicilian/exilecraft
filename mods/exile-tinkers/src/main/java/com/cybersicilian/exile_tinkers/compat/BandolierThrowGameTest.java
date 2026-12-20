@@ -14,7 +14,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -60,7 +59,8 @@ public final class BandolierThrowGameTest {
             for (net.minecraft.world.entity.Entity e : h.getLevel().getAllEntities()) {
                 if (e instanceof ThrownTool t) all.add(t.position() + (t.isRemoved() ? " removed" : "") + " owner " + t.getOwner());
             }
-            h.assertFalse(h.getLevel().getEntitiesOfClass(ThrownTool.class, new AABB(at, at).inflate(4)).isEmpty(),
+            h.assertFalse(h.getLevel().getEntitiesOfClass(ThrownTool.class, p.getBoundingBox().inflate(4),
+                    t -> t.getOwner() == p && t.getDeltaMovement().lengthSqr() > 0.01).isEmpty(),
                     "a thrown knife is in the air (thrower at " + p.position() + " in " + p.level().dimension().location()
                             + ", alive " + p.isAlive() + ", health " + p.getHealth() + ", last hurt by "
                             + (p.getLastDamageSource() == null ? "nothing" : p.getLastDamageSource().getMsgId())

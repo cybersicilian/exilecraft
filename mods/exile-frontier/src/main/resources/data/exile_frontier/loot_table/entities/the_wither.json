@@ -149,7 +149,7 @@
       ]
     },
     {
-      "name": "trophy_painting_and_disc",
+      "name": "trophy_painting",
       "rolls": {
         "type": "exile_frontier:fighters"
       },
@@ -171,13 +171,25 @@
                   "id": "minecraft:painting",
                   "variant": "exile_frontier:wither"
                 },
-                "minecraft:item_name": {
-                  "translate": "item.exile_frontier.trophy_painting.wither"
-                }
+                "minecraft:item_name": "{\"translate\": \"item.exile_frontier.trophy_painting.wither\"}"
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "trophy_disc",
+      "rolls": {
+        "type": "exile_frontier:fighters"
+      },
+      "conditions": [
+        {
+          "condition": "exile_frontier:first_kill",
+          "flag": "boss/wither"
+        }
+      ],
+      "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:music_disc_13",
@@ -189,9 +201,7 @@
                   "song": "exile_frontier:wither",
                   "show_in_tooltip": true
                 },
-                "minecraft:item_name": {
-                  "translate": "item.exile_frontier.boss_disc.wither"
-                }
+                "minecraft:item_name": "{\"translate\": \"item.exile_frontier.boss_disc.wither\"}"
               }
             }
           ]

@@ -54,10 +54,10 @@ have a row here.
 | Sand and glass | 0 | Holds and shows, by grade: crude holds (bottles, flask bodies), clear shows (lenses, instruments, flasks), crystal aims (mirrors, storm lens, laser turret, beacon; Act 4). Finer glass also makes a finer room (`furniture/windows.json`) | alchemy, building | ok (Ian, 2026-12-17) |
 | Hides and leather | 0 | Light armor that never slows you (Tinkers' Tanned: no double wear) | gear | ok (C2 applied) |
 | Cordage, bark, rawhide | 0 | Bindings: Retwined, Stripping, Hydraulic (decided 2026-11-29) | gear | ok |
-| Copper | 0 | Carries power: every wire, spool and cable, and the Tinkers lightning rod | machine | ok |
+| Copper | 0 | Carries power: every wire, spool and cable, and the Tinkers lightning rod. Wet, it patinas at no cost (#982) | machine | ok |
 | Andesite alloy | 0 | Create's first kinetic tier | machine | ok |
 | Charcoal | 0 | Fire heat from wood | world | ok |
-| Iron | 1 | Vanilla's infrastructure metal: buckets, rails, chains, hoppers, anvils. Its tools are the plain baseline | world | restated |
+| Iron | 1 | Vanilla's infrastructure metal: buckets, rails, chains, hoppers, anvils. Its tools are the plain baseline, and they rust: double wear used wet unless oiled (#982, read from makeup, so steel and cast iron rust too) | world | restated |
 | Cast iron | 1 | Casting: the heavy cast bodies (stove, cooking pot, skillet, diesel engine blocks, cannon mounts and carriage). As a Tinkers head it is Dense; it makes no armor | machine, world | ok (C1, C2 applied) |
 | Coke | 1 | Hot heat, and the reducer that turns ore into iron | world | ok |
 | Fireclay (refractory) | 1 | Holds heat: furnace and kiln linings | world | ok |

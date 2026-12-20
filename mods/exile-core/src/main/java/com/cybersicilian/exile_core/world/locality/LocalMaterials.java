@@ -80,10 +80,9 @@ public final class LocalMaterials {
             List<String> choices = choices(region.of(f.becomes()), byFamily, table, available);
             if (choices.isEmpty()) continue;
             int i = next.merge(f.becomes(), 1, Integer::sum) - 1;
-            Family to = table.families().get(choices.get(i % choices.size()));
             for (Map.Entry<String, String> cut : f.cuts().entrySet()) {
                 if (!counts.containsKey(cut.getValue())) continue;
-                String id = cut(to, LocalityTable.base(cut.getKey()), available);
+                String id = localCut(table, choices, i, LocalityTable.base(cut.getKey()), available);
                 if (id != null && !id.equals(cut.getValue())) out.put(cut.getValue(), id);
             }
         }
@@ -102,8 +101,18 @@ public final class LocalMaterials {
         if (region.local(f) || wealth.accentShare() >= 1 || (f.luxury() && wealth.luxury())) return null;
         List<String> choices = choices(region.of(f.becomes()), Map.of(), table, available);
         if (choices.isEmpty()) return null;
-        String to = cut(table.families().get(choices.get(0)), LocalityTable.base(m.key()), available);
+        String to = localCut(table, choices, 0, LocalityTable.base(m.key()), available);
         return to == null || to.equals(id) ? null : to;
+    }
+
+    // Basalt, for example, makes a wall's blocks but has no stair. Try the next local family for that cut.
+    private static @Nullable String localCut(LocalityTable table, List<String> choices, int start, String key,
+                                             Predicate<String> available) {
+        for (int i = 0; i < choices.size(); i++) {
+            String id = cut(table.families().get(choices.get((start + i) % choices.size())), key, available);
+            if (id != null) return id;
+        }
+        return null;
     }
 
     /** The region's materials of a kind that the game has, those the piece lacks first. */

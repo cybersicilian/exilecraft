@@ -23,5 +23,11 @@
     "count": 1,
     "id": "oritech:quarry_addon"
   },
-  "type": "minecraft:crafting_shaped"
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "oritech:laser_mirror"
+    }
+  ]
 }

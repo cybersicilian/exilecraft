@@ -14300,10 +14300,15 @@ Built unbuilt (not compiled). Defaults taken, all easy to change in `rules/chemi
   by hand and no per-material trait file exists. The tooltip line is how the player sees it.
 - **A tool rusts** when more than half of its metal parts rust. The cost is double wear while its holder is in water
   or rain. No stat changes.
-- **Oiling:** sneak-use the tool with `#exile_tinkers:tool_oils` (the pack's fat) in the off hand; one fat, one day.
-- **Tools only for now.** Armour and plain (non-Tinkers) iron items don't rust; say so if they should.
-- The wear hook is a mixin with `require = 0`: if Tinkers' damage method differs, rust is silently off, so check it
-  in play.
+- **Oiling:** sneak-use the tool with `#exile_tinkers:tool_oils` in the off hand; one oil, one day. The oils are
+  rendered fat (Naturalist's fat, `#c:foods/fat`, `#c:tallow`, cave tallow) and pressed seed oil (`#c:cooking_oil`,
+  Cultural Delights' cooking oil; its bottle comes back). (2026-12-15)
+- **Tinkers tools and armour.** Tinkers armour takes its wear through the same call, so a mostly-iron Tinkers
+  chestplate rusts when hit in the rain. Plain (non-Tinkers) iron items don't rust: no vanilla gear (rule 7).
+- The wear hook is a mixin with `require = 0` on Tinkers' five-argument `ToolDamageUtil.damage` (with `ModifierId`).
+  The first cut hooked the four-argument one, which mining, hitting, armour and bows never call (they go through
+  `damageAnimated`/`damageLauncher` straight to the five-argument one, per the Neo Tinkers 3.12.1 jar's bytecode), so
+  rust would have been off in play; fixed 2026-12-15, and `ToolCorrosionGameTest` now wears through `damageAnimated`.
 
 ## Forgery's first paper (#1501, agent defaults, 2026-12-13)
 
