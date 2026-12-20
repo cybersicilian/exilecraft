@@ -1,0 +1,49 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:part_stats",
+      "parts": [
+        "exile_tinkers:jewel_setting",
+        "exile_tinkers:wand_shaft"
+      ],
+      "primary_part": 0
+    },
+    {
+      "type": "tconstruct:default_materials",
+      "materials": [
+        {
+          "type": "tconstruct:fixed",
+          "material": "tconstruct:electrum"
+        },
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "type": "tconstruct:base_stats",
+      "stats": {
+        "tconstruct:durability": 240.0,
+        "tconstruct:attack_damage": 1.0,
+        "tconstruct:attack_speed": 1.2
+      }
+    },
+    {
+      "type": "tconstruct:modifier_slots",
+      "slots": {
+        "upgrades": 2,
+        "abilities": 1
+      }
+    },
+    {
+      "type": "tconstruct:traits",
+      "traits": [
+        {
+          "level": 1,
+          "name": "exile_tinkers:socket"
+        }
+      ]
+    }
+  ]
+}

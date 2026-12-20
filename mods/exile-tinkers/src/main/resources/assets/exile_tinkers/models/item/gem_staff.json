@@ -1,0 +1,18 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "setting": "exile_tinkers:item/tool/gem_staff/setting",
+    "shaft": "exile_tinkers:item/tool/gem_staff/shaft"
+  },
+  "parts": [
+    {
+      "name": "setting",
+      "index": 0
+    },
+    {
+      "name": "shaft",
+      "index": 1
+    }
+  ]
+}

@@ -661,6 +661,8 @@
   "pattern.exile_tinkers.focus_crystal": "Focus Crystal",
   "pattern.exile_tinkers.wand_shaft": "Wand Shaft",
   "pattern.exile_tinkers.wand_binding": "Wand Binding",
+  "item.exile_tinkers.gem_staff": "Gem Staff",
+  "item.exile_tinkers.gem_staff.description": "A spell gem in an electrum setting on a shaft. A school's gem casts that school's bolt, stronger the purer the gem; set or swap the gem at the vise.",
   "item.exile_tinkers.vessel.timing": "Delay %ss · Recharge %ss · Costs %s%% Resonance",
   "stat.exile_tinkers.crystal": "Focus Crystal",
   "stat.exile_tinkers.shaft": "Wand Shaft",

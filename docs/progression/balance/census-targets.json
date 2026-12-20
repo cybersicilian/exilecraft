@@ -30,7 +30,7 @@
     "tconstruct:longbow": ["ranged", 1, "tool"], "exile_tinkers:throwing_knife": ["ranged", 1, "tool"], "tconstruct:throwing_axe": ["ranged", 1, "tool"],
     "tconstruct:crossbow": ["ranged", 2, "tool"], "exile_tinkers:chakram": ["ranged", 2, "tool"],
     "exile_tinkers:repeater": ["ranged", 7, "tool"],
-    "exile_tinkers:wand": ["magic", 1, "tool"], "exile_tinkers:staff": ["magic", 1, "tool"],
+    "exile_tinkers:wand": ["magic", 1, "tool"], "exile_tinkers:staff": ["magic", 1, "tool"], "exile_tinkers:gem_staff": ["magic", 3, "tool"],
     "school:lightning": ["magic", 1, "school"], "school:evocation": ["magic", 1, "school"], "school:ice": ["magic", 2, "school"],
     "school:nature": ["magic", 2, "school"], "school:holy": ["magic", 2, "school"], "school:ars_glyphs": ["magic", 3, "school"],
     "school:fire": ["magic", 4, "school"], "school:blood": ["magic", 5, "school"], "school:eldritch": ["magic", 6, "school"],

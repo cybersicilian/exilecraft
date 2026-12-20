@@ -60,7 +60,7 @@
     },
     {
       "act": 1,
-      "hostile": 67,
+      "hostile": 71,
       "target": 40,
       "short": 0,
       "held": null,
@@ -70,18 +70,19 @@
         "common": 36,
         "skirmisher": 16,
         "swarm": 9,
-        "bruiser": 6
+        "bruiser": 6,
+        "unrecorded": 4
       },
       "missing_roles": [],
-      "native": 23,
+      "native": 27,
       "planned": 0,
       "planned_roles": [],
       "sources": {
         "exile_frontier": 21,
         "minecraft": 14,
         "creeperoverhaul": 6,
-        "alexsmobs": 3,
-        "butterflies": 3
+        "exile_wilderness": 4,
+        "alexsmobs": 3
       }
     },
     {
@@ -164,7 +165,7 @@
     },
     {
       "act": 5,
-      "hostile": 286,
+      "hostile": 287,
       "target": 40,
       "short": 0,
       "held": null,
@@ -174,10 +175,11 @@
         "skirmisher": 85,
         "bruiser": 28,
         "common": 162,
-        "swarm": 11
+        "swarm": 11,
+        "unrecorded": 1
       },
       "missing_roles": [],
-      "native": 34,
+      "native": 35,
       "planned": 0,
       "planned_roles": [],
       "sources": {
@@ -688,7 +690,8 @@
       },
       "magic": {
         "forms": [
-          "ars_glyphs"
+          "ars_glyphs",
+          "gem_staff"
         ],
         "trophies": []
       },
@@ -956,7 +959,7 @@
     }
   },
   "totals": {
-    "hostile": 467,
+    "hostile": 472,
     "hostile_short_of_total": 0,
     "presence_short": 18,
     "presence_short_held": 18,

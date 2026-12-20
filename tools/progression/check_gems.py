@@ -42,6 +42,9 @@ REPORT = os.path.join(ROOT, "docs/progression/gems.md")
 # Apotheosis's own gems wear their mineral's name and formula (#1510): Exile Tinkers' lang override, makeup minerals.
 GEM_LANG = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/assets/apotheosis/lang/en_us.json")
 MAKEUP = os.path.join(ROOT, "tools/wiki/makeup.json")
+# Gem staves (#1515): each school spell gem picks its school's bolt; the stat spell gems pick none.
+STAFF_SPELLS = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/data/exile_tinkers/exile_tinkers/gem_staff_spells/irons.json")
+PURITIES = ["cracked", "chipped", "flawed", "normal", "flawless", "perfect"]
 # The crystalbacks' homes (#1514): one row per roster gem that has a critter, its crystal in the roster's colour.
 CRITTERS = os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/data/exile_wilderness/exile/gem_critters/gems.json")
 
@@ -134,6 +137,28 @@ def renamed_errors(gems):
             errs.append(f"{g['id']}: {GEM_LANG[len(ROOT) + 1:]} must name {gem} {g['name']!r}")
         if not str(minerals.get(gem, "")).startswith(g["name"] + " "):
             errs.append(f"{g['id']}: tools/wiki/makeup.json minerals needs {gem} as {g['name']!r} and its formula")
+    return errs
+
+
+def staff_errors(gems):
+    """Every spell gem whose verb is a school ("Fire school") picks a bolt on a gem staff, and only those (#1515)."""
+    staff = json.load(open(STAFF_SPELLS, encoding="utf-8"))
+    mapped, schools, levels = staff.get("gems", {}), staff.get("schools", {}), staff.get("levels", {})
+    errs = []
+    for g in gems:
+        if g.get("kind") != "spell":
+            continue
+        school = g["verb"].endswith(" school")
+        if school and g["gem"] not in mapped:
+            errs.append(f"{g['id']}: a school gem needs a bolt in gem_staff_spells/irons.json")
+        if not school and g["gem"] in mapped:
+            errs.append(f"{g['id']}: a stat spell gem picks no bolt; drop it from gem_staff_spells/irons.json")
+    spell_gems = {g["gem"] for g in gems if g.get("kind") == "spell"}
+    errs += [f"gem_staff_spells: {gem} is not a spell gem in gems.json" for gem in mapped if gem not in spell_gems]
+    errs += [f"gem_staff_spells: school {s} has no bolt" for s in set(mapped.values()) if s not in schools]
+    errs += [f"gem_staff_spells: purity {p} has no level" for p in PURITIES if p not in levels]
+    if [levels.get(p, 0) for p in PURITIES] != sorted(levels.get(p, 0) for p in PURITIES):
+        errs.append("gem_staff_spells: a purer gem must cast at least the level of a lesser one")
     return errs
 
 
@@ -273,6 +298,7 @@ def main(argv):
     errs = check(gems)
     errs += renamed_errors(gems) + data_errors(gems) if not errs else []
     errs += critter_errors(gems)
+    errs += staff_errors(gems) if not errs else []
     text = render(gems) if not errs else ""
     if not errs and "--check" in argv:
         old = open(REPORT, encoding="utf-8").read() if os.path.exists(REPORT) else ""

@@ -30,6 +30,7 @@ public final class ExileTinkers {
         TinkersItems.register(modBus);
         com.cybersicilian.exile_tinkers.classtools.ClassTools.register(modBus);   // the class tools' verbs (#542)
         com.cybersicilian.exile_tinkers.vessel.Vessels.register(modBus);   // wands and staves (#736)
+        com.cybersicilian.exile_tinkers.jewel.Jewels.register(modBus);
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
         com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
@@ -62,6 +63,7 @@ public final class ExileTinkers {
         modBus.addListener(com.cybersicilian.exile_tinkers.modifier.metal.MetalTraits::registerModifiers);   // the six mod metals' traits (#3511)
         com.cybersicilian.exile_tinkers.artefact.ArtifactTraitModifiers.register();
         modBus.addListener(AccessoryCategory::register);
+        modBus.addListener(com.cybersicilian.exile_tinkers.jewel.GemStaffCategory::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_tinkers.bridge.gembonus.GemBonuses.class);   // custom gem bonus types (#1511)
@@ -124,6 +126,10 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.bridge.TinkersBuilds.register(NeoForge.EVENT_BUS);   // elites' and invaders' gear as Tinkers builds (#2503)
         com.cybersicilian.exile_tinkers.modifier.Spectralibur.register();   // #2503
         com.cybersicilian.exile_tinkers.compat.TierEight.register(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_tinkers.jewel.GemStaves.register();
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
+            com.cybersicilian.exile_tinkers.compat.irons.GemStaffCasting.register();
+        }
         LOGGER.info("Exile Tinkers loading");
     }
 

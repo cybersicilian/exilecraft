@@ -22,6 +22,7 @@
       "max_inclusive": 4
     },
     "cover": 8,
+    "critter": "green_sapphire",
     "lining": {
       "type": "minecraft:simple_state_provider",
       "state": {

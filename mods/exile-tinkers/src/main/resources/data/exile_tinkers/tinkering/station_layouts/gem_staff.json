@@ -1,0 +1,27 @@
+{
+  "icon": {
+    "item": "exile_tinkers:gem_staff"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "exile_tinkers:jewel_setting"
+      },
+      "icon": "exile_tinkers:jewel_setting",
+      "translation_key": "item.exile_tinkers.jewel_setting",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "filter": {
+        "item": "exile_tinkers:wand_shaft"
+      },
+      "icon": "exile_tinkers:wand_shaft",
+      "translation_key": "item.exile_tinkers.wand_shaft",
+      "x": 14,
+      "y": 62
+    }
+  ],
+  "sortIndex": 45,
+  "translation_key": "item.exile_tinkers.gem_staff"
+}

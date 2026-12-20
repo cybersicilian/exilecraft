@@ -42,8 +42,11 @@ CLASSES = {
     "chestplate": "apotheosis:chestplate",
     "leggings": "apotheosis:leggings",
     "boots": "apotheosis:boots",
-    "accessory": "exile_tinkers:accessory",  # jewels; a spell gem's bonus counts only in electrum (ResonantBonus)
+    "accessory": "exile_tinkers:accessory",  # worn jewels (#684)
 }
+# A spell gem's accessory bonus also sets in a gem staff (#1515, held: jewel/GemStaffCategory); it counts only in
+# electrum (ResonantBonus). Combat gems' accessory bonuses stay jewels-only.
+SPELL_CLASS = {"key": "spell", "types": ["exile_tinkers:accessory", "exile_tinkers:gem_staff"]}
 APOTHEOSIS_TYPES = ("attribute", "multi_attribute", "enchantment", "mob_effect")
 HOOKS = ("effect_ward", "worn_effect", "by_daylight", "sight", "aura", "calm", "mount_ward", "storm_call", "skill_xp")
 EFFECT_TARGETS = ("attack_self", "attack_target", "hurt_self", "hurt_attacker", "break_self", "arrow_self",
@@ -77,10 +80,11 @@ def values(spec, purities):
     return ladder(purities, lambda s: num(spec["peak"] * s))
 
 
-def bonus(spec, purities):
+def bonus(spec, purities, kind=None):
     t = spec["type"]
+    cls = SPELL_CLASS if kind == "spell" and spec["class"] == "accessory" else CLASSES[spec["class"]]
     b = {"type": t if ":" in t else ("exile_tinkers:resonant" if t == "resonant" else f"apotheosis:{t}"),
-         "gem_class": CLASSES[spec["class"]]}
+         "gem_class": cls}
     if t in ("attribute", "resonant"):
         b.update(attribute=spec["attribute"], operation=spec["operation"])
     elif t == "multi_attribute":
@@ -111,9 +115,9 @@ def gem_json(g, spec):
     if late:
         out["min_purity"] = "flawed"
     out["weights"] = tiers(g["act"])
-    bonuses = [bonus(spec, purities)]
+    bonuses = [bonus(spec, purities, g["kind"])]
     for ex in spec.get("extra_bonuses", []):
-        bonuses.append(bonus(ex, purities))
+        bonuses.append(bonus(ex, purities, g["kind"]))
     out["bonuses"] = bonuses
     return out
 

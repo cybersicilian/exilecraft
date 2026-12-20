@@ -1,5 +1,5 @@
 {
-  "_note": "The crystalbacks' homes (#1514, docs/gemstones.md § Gem critters; Exile Wilderness's GemCritterHomes): one row per roster gem (docs/progression/gems.json) that has a rough item or an Apotheosis gem today. colour is the roster's (check_gems.py holds them equal). The place reads as a rockhounding row: in is the block the critter stands on, then min_y/max_y, biome and ring. The find is the rough item (find) or the Apotheosis gem uncut at min_purity (gem): a gem whose rough is a bulk material with another job (diamond, emerald, lapis) gives its socket gem instead, so a hunt never makes diamonds. The new kinds (#1509) join when their gems exist.",
+  "_note": "The crystalbacks' homes (#1514, docs/gemstones.md § Gem critters; Exile Wilderness's GemCritterHomes): one row per roster gem (docs/progression/gems.json) that has a rough item or an Apotheosis gem today. colour is the roster's (check_gems.py holds them equal). The place reads as a rockhounding row: in is the block the critter stands on, then min_y/max_y, biome and ring. The find is the rough item (find) or the Apotheosis gem uncut at min_purity (gem): a gem whose rough is a bulk material with another job (diamond, emerald, lapis) gives its socket gem instead, so a hunt never makes diamonds. The new kinds (#1509) joined on 2026-12-15 with their pocket homes (place and find as the pocket's: gen_gem_pockets.py).",
   "ruby": {
     "colour": "C2152B",
     "find": "quark:red_corundum_cluster",
@@ -239,5 +239,234 @@
     "biome": "#c:is_outer_end_island",
     "gem": "apotheosis:the_end/mageslayer",
     "min_purity": "normal"
+  },
+  "heliodor": {
+    "colour": "E8C547",
+    "gem": "exile_tinkers:beryl/heliodor",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": 48,
+    "max_y": 200,
+    "ring": "settling"
+  },
+  "morganite": {
+    "colour": "F4B6C2",
+    "gem": "exile_tinkers:beryl/morganite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": 48,
+    "max_y": 200,
+    "ring": "settling"
+  },
+  "red_beryl": {
+    "colour": "B0243A",
+    "gem": "exile_tinkers:beryl/red_beryl",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:stonewood_barrens",
+    "min_y": 0,
+    "max_y": 96
+  },
+  "spessartine": {
+    "colour": "E8731C",
+    "gem": "exile_tinkers:garnet/spessartine",
+    "in": "#exile_core:rockhound/granite",
+    "biome": "exile_wilderness:heathmoor",
+    "min_y": 0,
+    "max_y": 96
+  },
+  "tsavorite": {
+    "colour": "2FA84F",
+    "gem": "exile_tinkers:garnet/tsavorite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_savanna",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "demantoid": {
+    "colour": "5FB84A",
+    "gem": "exile_tinkers:garnet/demantoid",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:tusk_steppe",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "amazonite": {
+    "colour": "5BC4B0",
+    "gem": "exile_tinkers:feldspar/amazonite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:sinkwater_karst",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "fire_agate": {
+    "colour": "9C4A1A",
+    "gem": "exile_tinkers:quartz/fire_agate",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:stormglass_erg",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "snow_quartz": {
+    "colour": "F3F3F0",
+    "gem": "exile_tinkers:spell/snow_quartz",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_snowy",
+    "min_y": 32,
+    "max_y": 200
+  },
+  "rutilated_quartz": {
+    "colour": "D9CFA8",
+    "gem": "exile_tinkers:spell/rutilated_quartz",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": 32,
+    "max_y": 200
+  },
+  "chrysoprase": {
+    "colour": "7FD08A",
+    "gem": "exile_tinkers:spell/chrysoprase",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "minecraft:lush_caves",
+    "min_y": -32,
+    "max_y": 48
+  },
+  "bloodstone": {
+    "colour": "2F5A3A",
+    "gem": "exile_tinkers:spell/bloodstone",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:blackmoss_fen",
+    "min_y": 0,
+    "max_y": 48
+  },
+  "smoky_quartz": {
+    "colour": "6B5A4A",
+    "gem": "exile_tinkers:spell/smoky_quartz",
+    "in": "#exile_core:rockhound/granite",
+    "biome": "exile_wilderness:heathmoor",
+    "min_y": 0,
+    "max_y": 96
+  },
+  "aventurine": {
+    "colour": "4FA86A",
+    "gem": "exile_tinkers:spell/aventurine",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:chalk_downs",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "onyx": {
+    "colour": "1C1C1C",
+    "gem": "exile_tinkers:spell/onyx",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_badlands",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "cats_eye": {
+    "colour": "C8B84A",
+    "gem": "exile_tinkers:chrysoberyl/cats_eye",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": 48,
+    "max_y": 200
+  },
+  "alexandrite": {
+    "colour": "3A7A6A",
+    "gem": "exile_tinkers:chrysoberyl/alexandrite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": 0,
+    "max_y": 160,
+    "ring": "hardlands"
+  },
+  "rhodonite": {
+    "colour": "C85A6A",
+    "gem": "exile_tinkers:manganese/rhodonite",
+    "in": "#c:netherracks",
+    "biome": "minecraft:crimson_forest",
+    "min_y": 8,
+    "max_y": 120
+  },
+  "celestine": {
+    "colour": "A8C8E8",
+    "gem": "exile_tinkers:evaporite/celestine",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:saltcrust_flats",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "selenite": {
+    "colour": "F0EFE6",
+    "gem": "exile_tinkers:evaporite/selenite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:saltcrust_flats",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "peridot": {
+    "colour": "A8C83A",
+    "gem": "exile_tinkers:single/peridot",
+    "in": "#minecraft:base_stone_nether",
+    "biome": "minecraft:basalt_deltas",
+    "min_y": 8,
+    "max_y": 120
+  },
+  "spinel": {
+    "colour": "D03A5A",
+    "gem": "exile_tinkers:single/spinel",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#minecraft:is_overworld",
+    "min_y": -48,
+    "max_y": 64,
+    "ring": "outlands"
+  },
+  "kunzite": {
+    "colour": "E8A8D8",
+    "gem": "exile_tinkers:single/kunzite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "#c:is_mountain",
+    "min_y": 0,
+    "max_y": 160,
+    "ring": "hardlands"
+  },
+  "tanzanite": {
+    "colour": "4A3FB0",
+    "gem": "exile_tinkers:single/tanzanite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:smokewater_hollows",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "iolite": {
+    "colour": "5A5AA8",
+    "gem": "exile_tinkers:single/iolite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:fogwood",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "kyanite": {
+    "colour": "3A6FC0",
+    "gem": "exile_tinkers:single/kyanite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:smokewater_hollows",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "fluorite": {
+    "colour": "7AC0A0",
+    "gem": "exile_tinkers:single/fluorite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:chalk_downs",
+    "min_y": 0,
+    "max_y": 64
+  },
+  "charoite": {
+    "colour": "8A4FA8",
+    "gem": "exile_tinkers:single/charoite",
+    "in": "#minecraft:base_stone_overworld",
+    "biome": "exile_wilderness:tusk_steppe",
+    "min_y": 0,
+    "max_y": 64
   }
 }

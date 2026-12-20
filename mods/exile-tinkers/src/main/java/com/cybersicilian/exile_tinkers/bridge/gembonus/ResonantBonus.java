@@ -60,7 +60,12 @@ public final class ResonantBonus extends AttributeBonus {
             return false;
         }
         IMaterialRegistry registry = MaterialRegistry.getInstance();
-        for (MaterialVariant m : ToolStack.from(stack).getMaterials().getList()) {
+        var materials = ToolStack.from(stack).getMaterials().getList();
+        // On a gem staff only the setting conducts. The shaft can itself be electrum.
+        if (com.cybersicilian.exile_tinkers.jewel.GemStaves.isStaff(stack)) {
+            return !materials.isEmpty() && registry.isInTag(materials.getFirst().getId(), MATERIALS);
+        }
+        for (MaterialVariant m : materials) {
             if (registry.isInTag(m.getId(), MATERIALS)) {
                 return true;
             }

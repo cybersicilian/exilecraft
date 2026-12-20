@@ -1,0 +1,31 @@
+{
+  "_comment": "Gem staves (#1515, docs/gemstones.md 'Wearing them'): the school each spell gem rings, the starter bolt of each school, and the spell level each purity casts at (held to the spell's own range). The stat spell gems (Rose Quartz, Smoky Quartz, Agate, Jasper, Onyx) have no school: they give their stat and no bolt. Read by jewel/GemStaves.",
+  "gems": {
+    "exile_tinkers:spell/citrine": "irons_spellbooks:fire",
+    "exile_tinkers:spell/snow_quartz": "irons_spellbooks:ice",
+    "exile_tinkers:spell/rutilated_quartz": "irons_spellbooks:lightning",
+    "exile_tinkers:spell/amethyst": "irons_spellbooks:ender",
+    "exile_tinkers:spell/chrysoprase": "irons_spellbooks:nature",
+    "exile_tinkers:spell/bloodstone": "irons_spellbooks:blood",
+    "exile_tinkers:spell/rock_crystal": "irons_spellbooks:holy",
+    "exile_tinkers:spell/aventurine": "irons_spellbooks:evocation"
+  },
+  "schools": {
+    "irons_spellbooks:fire": "irons_spellbooks:firebolt",
+    "irons_spellbooks:ice": "irons_spellbooks:icicle",
+    "irons_spellbooks:lightning": "irons_spellbooks:lightning_lance",
+    "irons_spellbooks:ender": "irons_spellbooks:magic_missile",
+    "irons_spellbooks:nature": "irons_spellbooks:poison_arrow",
+    "irons_spellbooks:blood": "irons_spellbooks:blood_needles",
+    "irons_spellbooks:holy": "irons_spellbooks:guiding_bolt",
+    "irons_spellbooks:evocation": "irons_spellbooks:fang_strike"
+  },
+  "levels": {
+    "cracked": 1,
+    "chipped": 2,
+    "flawed": 3,
+    "normal": 4,
+    "flawless": 5,
+    "perfect": 6
+  }
+}

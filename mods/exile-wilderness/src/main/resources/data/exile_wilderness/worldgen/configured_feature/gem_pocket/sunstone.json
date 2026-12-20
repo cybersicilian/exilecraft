@@ -21,6 +21,7 @@
       "min_inclusive": 2,
       "max_inclusive": 4
     },
-    "cover": 8
+    "cover": 8,
+    "critter": "sunstone"
   }
 }

@@ -5,6 +5,8 @@ import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.rockhound.CrystalNestBlockEntity;
 import com.cybersicilian.exile_core.rockhound.CrystalNests;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.entity.Crystalback;
+import com.cybersicilian.exile_wilderness.entity.GemCritterHomes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +31,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Gem pockets (#1513): each pocket's configured feature, placed in a block of solid stone with ground over it, digs a
  * hollow with crystal nests of its gem, each lit; one nest broken with a pick gives exactly one rough of that gem. A
  * pocket in another home's rock (granite, netherrack, end stone, banded stone) is tried in that rock's first block.
+ * A pocket that names a crystalback (#1514) holds exactly one, of its gem and kept for good.
  * Pockets this run lacks (a mod not in the test run) are simply not registered.
  */
 @GameTestHolder(ExileWilderness.MODID)
@@ -78,6 +81,8 @@ public final class GemPocketGameTest {
             if (level.getBlockEntity(p) instanceof CrystalNestBlockEntity nest) nests.add(nest);
         }
         if (nests.isEmpty()) return "no nests";
+        String critter = critter(level, cfg, origin);
+        if (critter != null) return critter;
         CrystalNestBlockEntity nest = nests.get(0);
         BlockPos pos = nest.getBlockPos();
         if (nest.find().isEmpty() || nest.shown().isEmpty()) return "a nest holds no gem";
@@ -91,5 +96,16 @@ public final class GemPocketGameTest {
         boolean same = GemStacks.gem(shown).map(g -> GemStacks.gem(got).map(g::equals).orElse(false))
                 .orElseGet(() -> ItemStack.isSameItem(shown, got));
         return same ? null : "dropped " + got + ", not its " + shown;
+    }
+
+    /** The pocket's crystalback, when its config names one with a home row: one, of its gem, persistent; else null. */
+    private static String critter(ServerLevel level, GemPocketFeature.Config cfg, BlockPos origin) {
+        List<Crystalback> found = level.getEntitiesOfClass(Crystalback.class, new AABB(origin).inflate(5));
+        found.forEach(Crystalback::discard);
+        if (cfg.critter().flatMap(GemCritterHomes::of).isEmpty()) return found.isEmpty() ? null : "a crystalback it doesn't name";
+        if (found.size() != 1) return found.size() + " crystalbacks, not one";
+        Crystalback c = found.get(0);
+        if (!c.gem().equals(cfg.critter().get())) return "its crystalback is " + c.gem() + ", not " + cfg.critter().get();
+        return c.isPersistenceRequired() ? null : "its crystalback would despawn";
     }
 }

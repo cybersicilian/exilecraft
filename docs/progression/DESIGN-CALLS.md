@@ -38,12 +38,15 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    holding a spell book, scroll or casting item casts from its own mana; dog golems feed theirs to a rider. Mana comes
    only from parts, so the metals are the gate. Applied (rule 11, one verb each): copper keeps its lightning
    resistance (grounding), netherite is the fire-proof caster's pool (Act 5, so casting opens with it), sculk the
-   eldritch caster (Act 6), pyrium the caster's metal (most mana, spell power and cooldown) at its ingot's act, Act 5,
+   eldritch caster (Act 5 via echo shards), pyrium the caster's metal (most mana, spell power and cooldown) at its ingot's act, Act 5,
    loot-only from the Tyros vault, never farmed. Gold's mana pool is dropped (an Act 1-2 metal would make casters
    early; gold keeps its Modular Golems role) and mithril with Iron's mithril, which the pack cuts. Spells: the pack
    disables no Iron's spell, so a golem casts what its book holds, less Golem Magicka's own blacklist tag. Options:
    (a) open pyrium parts later than Act 5 with a recipe rule on the golem bench; (b) give gold back a small pool as
-   the Act 2 apprentice caster.
+   the Act 2 apprentice caster. **Open (#1475):** pyrium still accepts its Act 5 ingot directly; a later gate is not
+   implemented. The Twilight Forest material override removes Golem Magicka mana from Act 4 ironwood and steeleaf
+   (and fiery), which otherwise bypass the intended Act 5 floor. Dragonsteel arrives at Act 8. The pack drops the two
+   unregistered pyrium modifiers to match Golem Magicka 1.1.2. Check actual casting and exclusions in play.
 
 ## bosses
 
@@ -12217,6 +12220,12 @@ on, depth, biome, ring; Exile Core's `SpecimenTable.parse`), so homes and finds 
 - **Narrow homes win.** Where a climate's gem and an any-stone gem both fit (ruby and rock crystal in the Badlands),
   the climate's gem is picked.
 - **Caught** with the net or a jar it keeps its gem in its save data, so the terrarium shows its crystal.
+- **One in every pocket (2026-12-15, agent default).** Now that pockets exist (#1513), each pocket whose gem has a
+  crystalback holds one, set on its floor when the pocket is dug (`GemPocketFeature`, config `critter`, written by
+  `gen_gem_pockets.py`). It is kept for good (a pocket's resident; an ambient critter would otherwise despawn before a
+  player broke in) and stays finite: one per pocket, no breeding, no regrowth. The 28 new kinds with a pocket got
+  critter rows the same day, their place and find the pocket's (62 gems in all). Options not taken: a pocket-only
+  spawn rule (ambient spawns are capped and rare, so a sealed vug would seldom get one); several per pocket.
 
 ## The Town Ledger's own room (2026-12-11, Ian's ask and pick)
 
@@ -17800,3 +17809,17 @@ seventeenth, the worn flask, already was (#1176). Each keeps to one verb. Defaul
 - **Models are boxes written by a script, skins are colour ramps**: first drafts so the creatures exist and can be judged in play. The remodel pipeline draws over them later.
 - **No new items**: the hermit crab pays in prismarine, amethyst, gold nuggets and lapis; the sea cucumber leaves clay; krill is taken by the critter net. A krill bait file, spawn eggs and own drops wait.
 - **The deep's kinds spawn in the axolotl's pool**, so the surface sea's five-creature cap cannot starve the Fathom.
+
+## Gem staves (#1515, 2026-12-11, agent default)
+
+- **A Tinkers tool, not a jewel plan.** The staff is a setting on a wand shaft, built by Tinkers' tool-building recipe
+  at the assembly bench like every other tool, so it didn't wait on #684's jewel plan source. Its setting is #684's
+  own part (`Jewelry.SETTING`, head stats, forged on the row `jewel_setting`), not a second one: the branch's early
+  copy and its part-builder recipe were dropped when it merged (2026-12-15), so the setting has one route, the forge.
+  The unused `jewel_plans/gem_staff.json` is gone.
+- **Electrum or nothing (Resonance).** A spell gem sets in a staff of any metal, but only an electrum setting casts
+  its bolt, as spell gems' stats count only through electrum. Default setting material is electrum.
+- **Its own loot category, held.** The quartz spell gems' class widened to `spell` (accessory or gem staff); the
+  staff's category counts gems held in either hand, so a stat gem's bonus (and a school gem's) applies while the
+  staff is held, where an accessory's would only count worn.
+- **Swap by prying.** Changing the bolt is pry-and-set at the vise; Gemcutting's Swap Setting makes it one blow.

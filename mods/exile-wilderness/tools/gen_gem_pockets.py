@@ -6,7 +6,8 @@ home's rock with Exile Core's crystal nests of that gem), a placed feature (rare
 depth, in its biome, from its ring outward) and a NeoForge biome modifier adding it to its biome. A nest holds the
 gem's rough: its first `rough` item, or else its Apotheosis gem uncut, never below the floor its rockhounding row
 sets (Exile Core's specimens). A pocket whose gem the game lacks yet (a new kind whose gem data #1509 has not landed)
-is skipped and listed; it joins when this is run again after the data lands.
+is skipped and listed; it joins when this is run again after the data lands. A pocket whose gem has a crystalback
+(exile/gem_critters/gems.json, #1514) names it as `critter`, and one of that gem lives on the pocket's floor.
 
     python3 mods/exile-wilderness/tools/gen_gem_pockets.py           (write)
     python3 mods/exile-wilderness/tools/gen_gem_pockets.py --check   (fail when the written files are stale)
@@ -22,6 +23,7 @@ RES = os.path.join(HERE, "..", "src", "main", "resources", "data", "exile_wilder
 ROSTER = os.path.join(ROOT, "docs", "progression", "gems.json")
 SPECIMENS = os.path.join(ROOT, "mods", "*", "src", "main", "resources", "data", "*", "exile", "specimens", "*.json")
 TINKERS_GEMS = os.path.join(ROOT, "mods", "exile-tinkers", "src", "main", "resources", "data", "exile_tinkers", "gems")
+CRITTERS = os.path.join(RES, "exile", "gem_critters", "gems.json")
 OUT = ("worldgen/configured_feature/gem_pocket", "worldgen/placed_feature/gem_pocket", "neoforge/biome_modifier/gem_pocket")
 
 RARITY = 3                        # one try in this many chunks of the home: "about one pocket per few chunks"
@@ -69,6 +71,7 @@ def needs(*ids):
 def files(gems):
     """Every file to write, by path under the mod's data folder, and the pockets left waiting for their gem."""
     floor_of, out, waiting = floors(), {}, []
+    critters = {k for k in json.load(open(CRITTERS, encoding="utf-8")) if not k.startswith("_")}
     for g in gems:
         p = g.get("pocket")
         if not p:
@@ -83,6 +86,8 @@ def files(gems):
                   "radius": {"type": "minecraft:uniform", "min_inclusive": RADIUS[0], "max_inclusive": RADIUS[1]},
                   "nests": {"type": "minecraft:uniform", "min_inclusive": NESTS[0], "max_inclusive": NESTS[1]},
                   "cover": COVER}
+        if name in critters:
+            config["critter"] = name
         if p.get("lining"):
             config["lining"] = {"type": "minecraft:simple_state_provider", "state": {"Name": p["lining"]}}
         placement = [{"type": "minecraft:rarity_filter", "chance": RARITY}, {"type": "minecraft:in_square"},

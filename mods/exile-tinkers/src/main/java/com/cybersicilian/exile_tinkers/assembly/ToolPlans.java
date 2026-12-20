@@ -47,6 +47,10 @@ public final class ToolPlans {
 
     /** Tinkers' tool-building recipes that are put together by hand. */
     public static final PlanSource TINKERS = (level, laid) -> {
+        // A tool build keeps the material, but would consume a stone seated in the part.
+        if (laid.stream().anyMatch(part -> part.has(com.cybersicilian.exile_tinkers.jewel.Jewelry.SET_GEM.get()))) {
+            return List.of();
+        }
         List<Plan> out = new ArrayList<>();
         for (RecipeHolder<ITinkerStationRecipe> holder
                 : level.getRecipeManager().getAllRecipesFor(TinkerRecipeTypes.TINKER_STATION.get())) {

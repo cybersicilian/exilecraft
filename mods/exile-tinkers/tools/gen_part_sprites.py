@@ -58,6 +58,10 @@ for tool in ("wand", "staff"):  # vessels (#736): a crystal of a crystal materia
         BASES[f"tool/{tool}/{part}"] = stat
 for part, stat in (("focus_crystal", "crystal"), ("wand_shaft", "handle"), ("wand_binding", "binding")):
     BASES[f"tool/parts/{part}"] = stat
+# the jewel setting and the gem staff (#684, #1515): the setting on head stats, the staff's shaft a wand shaft
+BASES["tool/parts/jewel_setting"] = "head"
+for part, stat in (("setting", "head"), ("shaft", "handle")):
+    BASES[f"tool/gem_staff/{part}"] = stat
 OWN_STATS = {"crystal"}  # our own stat types: drawn only for the materials that list them
 
 

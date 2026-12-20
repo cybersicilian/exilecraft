@@ -148,6 +148,7 @@ public final class TinkersItems {
             .displayItems((params, out) -> {
                 TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
                 com.cybersicilian.exile_tinkers.vessel.Vessels.fillTab(out::accept);   // wands and staves (#736)
+                com.cybersicilian.exile_tinkers.jewel.Jewels.fillTab(out::accept);
                 out.accept(WING_MEMBRANE.get());
                 out.accept(GLOAMROOT.get());
                 out.accept(STARSTEEL_INGOT.get());

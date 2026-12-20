@@ -99,10 +99,17 @@ opens the step and rose patterns.
 Gems are set and pried at the gunsmith's vise in anything with sockets (built, #685), and set in rings, pendants and
 circlets on the assembly bench (#684). Two additions:
 
-- **Gem staves** ([#1515](https://github.com/cybersicilian/exilecraft/issues/1515)). A staff from the jewel plans: a
-  shaft and an electrum setting. The spell gem set in it picks a starter bolt of its school (Citrine a firebolt,
-  Snow Quartz an icicle, Amethyst a magic missile...), at a level set by its purity. Terraria's gem staffs, on Iron's
-  spells.
+- **Gem staves** ([#1515](https://github.com/cybersicilian/exilecraft/issues/1515)). A Tinkers tool, `exile_tinkers:gem_staff`:
+  a jewel setting (the first #684 part, on head stats, forged on the `jewel_setting` row) on a wand shaft, built at the
+  assembly bench by Tinkers' own tool-building recipe. Its `exile_tinkers:socket` trait makes the setting its one
+  socket, and its own loot category (`jewel/GemStaffCategory`, held in either hand) takes the quartz spell gems, whose
+  class is now `spell` (accessory or gem staff). The spell gem set in it picks a starter bolt of its school (Citrine a
+  firebolt, Snow Quartz an icicle, Amethyst a magic missile...), at a level set by its purity, but only through an
+  electrum setting (Resonance): a staff of another metal sets the gem and casts nothing. Terraria's gem staffs, on
+  Iron's spells. The map is `data/exile_tinkers/exile_tinkers/gem_staff_spells/irons.json` (gem to school, school to
+  bolt, purity to level 1-6 within the spell's range), read by `jewel/GemStaves`; `compat/irons/GemStaffCasting`
+  writes the bolt onto the staff as its imbued spell and casts it on use, and the vise re-imbues it when it sets or
+  pries a gem. `GemStavesGameTest` (with `-PwithSpells`) sets, pries and swaps gems at the vise and checks the bolt.
 - **Hook verbs** ([#1511](https://github.com/cybersicilian/exilecraft/issues/1511)). A few general bonus types carry
   the verbs Apotheosis can't: an effect ward (Peridot, Selenite, Chrysocolla), a worn effect with a condition (Cat's
   Eye, Heliodor), one bonus by day and another by night (Alexandrite), Sight (Black Star Sapphire), an aura on allies
@@ -205,7 +212,8 @@ How it is built (2026-12-11, landed unbuilt):
 cave critter that grows a crystal of its home's gem on its back, tinted by the gem's colour. Hunted, it drops that
 rough; caught, it lives in a terrarium and keeps its crystal. It never regrows the crystal before Act 7.
 Built as the **crystalback** (*Lithosorex gemmifer*, Exile Wilderness), a pale cave shrew: it spawns in the dark on
-its gem's home rock (`exile_wilderness/exile/gem_critters/gems.json`, 34 gems, rows read as rockhounding rows), flees
+its gem's home rock (`exile_wilderness/exile/gem_critters/gems.json`, 62 gems, rows read as rockhounding rows), and
+one lives in every gem pocket of its gem (set there, kept for good, when the pocket is dug; config `critter`). It flees
 players, and drops its find only to a player's kill. Diamond and emerald critters carry their socket gem uncut, never
 the bulk stone. Calls in DESIGN-CALLS.md, "Gem critters: the crystalback".
 

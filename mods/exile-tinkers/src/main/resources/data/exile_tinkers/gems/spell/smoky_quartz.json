@@ -27,7 +27,13 @@
   "bonuses": [
     {
       "type": "exile_tinkers:resonant",
-      "gem_class": "exile_tinkers:accessory",
+      "gem_class": {
+        "key": "spell",
+        "types": [
+          "exile_tinkers:accessory",
+          "exile_tinkers:gem_staff"
+        ]
+      },
       "attribute": "irons_spellbooks:cooldown_reduction",
       "operation": "add_multiplied_base",
       "values": {

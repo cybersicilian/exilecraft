@@ -133,6 +133,7 @@ public final class GemSetting implements ItemFitter {
             }
             ExileHints.fire(smith, "exile_tinkers:socket", fitting);
         }
+        com.cybersicilian.exile_tinkers.jewel.GemStaves.refresh(held);   // a staff's bolt follows its gem (#1515)
         return true;
     }
 
@@ -146,6 +147,7 @@ public final class GemSetting implements ItemFitter {
         ItemStack gem = gems.get(last).gemStack().copy();
         gems.set(last, GemInstance.EMPTY);
         SocketHelper.setGems(held, new SocketedGems(gems));
+        com.cybersicilian.exile_tinkers.jewel.GemStaves.refresh(held);
         ExileXp.award(smith, GEMCUTTING, XP_PER_PRY);
         if (whole(smith)) {
             return gem;

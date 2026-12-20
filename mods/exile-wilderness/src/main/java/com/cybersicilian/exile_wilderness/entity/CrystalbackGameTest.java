@@ -65,7 +65,7 @@ public final class CrystalbackGameTest {
     /** Every home loads with a colour; a climate's corundum is a narrow home, rock crystal a wide one. */
     @GameTest(template = "empty")
     public static void crystalbackHomesLoadWithTheirColours(GameTestHelper h) {
-        h.assertTrue(GemCritterHomes.all().size() >= 30, "the gem critter table should load ~34 homes, got " + GemCritterHomes.all().size());
+        h.assertTrue(GemCritterHomes.all().size() >= 55, "the gem critter table should load ~62 homes, got " + GemCritterHomes.all().size());
         GemCritterHomes.all().values().forEach(home -> h.assertTrue(home.colour() > 0, home.gem() + " should have a colour"));
         h.assertTrue(GemCritterHomes.of("ruby").map(r -> r.colour() == 0xC2152B && !r.place().everywhere()).orElse(false),
                 "ruby should be red and live only in the Badlands");
