@@ -274,13 +274,18 @@
       "frame": "challenge",
       "icon": "minecraft:netherite_upgrade_smithing_template",
       "title": "Maker's mark",
-      "description": "Smithing 99: a part you forge has a chance to come out a masterwork.",
+      "description": "Reach Smithing 99 and quench a forged part.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "smithing",
           "level": 99,
           "say": "Smithing 99"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_tinkers:quench",
+          "say": "Quench a forged part"
         }
       ]
     }

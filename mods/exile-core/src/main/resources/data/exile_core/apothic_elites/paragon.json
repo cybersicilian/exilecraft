@@ -46,7 +46,7 @@
         }
       },
       {
-        "attribute": "exile_core:skill_level.combat",
+        "attribute": "exile_core:skill_level.warrior",
         "operation": "add_value",
         "value": {
           "min": 20,
@@ -54,7 +54,7 @@
         }
       },
       {
-        "attribute": "exile_core:skill_level.survivor",
+        "attribute": "exile_core:skill_level.resilience",
         "operation": "add_value",
         "value": {
           "min": 20,

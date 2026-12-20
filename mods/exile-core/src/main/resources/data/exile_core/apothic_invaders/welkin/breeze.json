@@ -71,6 +71,22 @@
             "min": -0.15,
             "max": 0.25
           }
+        },
+        {
+          "attribute": "exile_core:skill_level.recovery",
+          "operation": "add_value",
+          "value": {
+            "min": 6,
+            "max": 12
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.recovery.healing",
+          "operation": "add_value",
+          "value": {
+            "min": 0.04,
+            "max": 0.08
+          }
         }
       ],
       "effects": [
@@ -122,6 +138,22 @@
           "value": {
             "min": -0.15,
             "max": 0.25
+          }
+        },
+        {
+          "attribute": "exile_core:skill_level.recovery",
+          "operation": "add_value",
+          "value": {
+            "min": 10,
+            "max": 18
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.recovery.healing",
+          "operation": "add_value",
+          "value": {
+            "min": 0.08,
+            "max": 0.12
           }
         }
       ],
@@ -185,6 +217,22 @@
             "min": -0.15,
             "max": 0.25
           }
+        },
+        {
+          "attribute": "exile_core:skill_level.recovery",
+          "operation": "add_value",
+          "value": {
+            "min": 16,
+            "max": 26
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.recovery.healing",
+          "operation": "add_value",
+          "value": {
+            "min": 0.12,
+            "max": 0.18
+          }
         }
       ],
       "effects": [
@@ -246,6 +294,22 @@
           "value": {
             "min": -0.15,
             "max": 0.25
+          }
+        },
+        {
+          "attribute": "exile_core:skill_level.recovery",
+          "operation": "add_value",
+          "value": {
+            "min": 24,
+            "max": 36
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.recovery.healing",
+          "operation": "add_value",
+          "value": {
+            "min": 0.18,
+            "max": 0.24
           }
         }
       ],

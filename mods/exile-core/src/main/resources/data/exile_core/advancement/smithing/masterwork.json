@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
   "parent": "exile_core:smithing/trip_hammer",
   "display": {
     "icon": {
@@ -22,11 +28,21 @@
         "skill": "smithing",
         "level": 99
       }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_tinkers:quench",
+        "count": 1
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "c1"
     ]
   ]
 }

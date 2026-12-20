@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -57,6 +58,8 @@ public final class SkillEffects {
         if (source.getEntity() instanceof LivingEntity attacker && attacker != event.getEntity()) {
             // A spell is Channeling's, even one that flies like an arrow; anything else is its weapon class's.
             Skill s = source.is(SPELLS) ? null : CombatEvents.skillFor(source, attacker);
+            // A creature's claws and fists are its melee weapon: Warrior's damage reaches an unarmed mob's own blow.
+            if (s == null && !(attacker instanceof Player) && source.getDirectEntity() == attacker) s = Skill.WARRIOR;
             String stat = source.is(SPELLS) ? "channeling.spell_damage" : s == null ? null : s.id() + ".damage";
             if (stat != null) amount *= (float) (1.0 + ExileSkills.bonus(attacker, stat));
             if (!event.isCanceled() && amount > 0 && attacker instanceof ServerPlayer p) {

@@ -87,6 +87,22 @@
             "min": -0.15,
             "max": 0.25
           }
+        },
+        {
+          "attribute": "exile_core:skill_level.warrior",
+          "operation": "add_value",
+          "value": {
+            "min": 6,
+            "max": 12
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.resilience.harm",
+          "operation": "add_value",
+          "value": {
+            "min": 0.01,
+            "max": 0.03
+          }
         }
       ],
       "effects": [
@@ -138,6 +154,22 @@
           "value": {
             "min": -0.15,
             "max": 0.25
+          }
+        },
+        {
+          "attribute": "exile_core:skill_level.warrior",
+          "operation": "add_value",
+          "value": {
+            "min": 10,
+            "max": 18
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.resilience.harm",
+          "operation": "add_value",
+          "value": {
+            "min": 0.03,
+            "max": 0.04
           }
         }
       ],
@@ -201,6 +233,22 @@
             "min": -0.15,
             "max": 0.25
           }
+        },
+        {
+          "attribute": "exile_core:skill_level.warrior",
+          "operation": "add_value",
+          "value": {
+            "min": 16,
+            "max": 26
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.resilience.harm",
+          "operation": "add_value",
+          "value": {
+            "min": 0.04,
+            "max": 0.07
+          }
         }
       ],
       "effects": [
@@ -262,6 +310,22 @@
           "value": {
             "min": -0.15,
             "max": 0.25
+          }
+        },
+        {
+          "attribute": "exile_core:skill_level.warrior",
+          "operation": "add_value",
+          "value": {
+            "min": 24,
+            "max": 36
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.resilience.harm",
+          "operation": "add_value",
+          "value": {
+            "min": 0.07,
+            "max": 0.09
           }
         }
       ],

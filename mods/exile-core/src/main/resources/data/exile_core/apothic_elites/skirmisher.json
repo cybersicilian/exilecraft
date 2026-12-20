@@ -70,7 +70,7 @@
         }
       },
       {
-        "attribute": "exile_core:skill_level.agility",
+        "attribute": "exile_core:skill_level.last_legs",
         "operation": "add_value",
         "value": {
           "min": 6,

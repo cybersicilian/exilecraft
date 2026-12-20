@@ -15,8 +15,9 @@ skill-based (README rule 12, [advancements.md](../advancements.md)).
 4. **Nine new trade tabs**, one per skill that has none: Husbandry, Foraging, Hunting, Smithing, Gunsmithing,
    Gemcutting, Mining, Engineering, Construction. Defaults (ours): Apiary stays its own tab and Husbandry covers
    livestock and animal genetics; Critters keeps kept critters (jars, terrariums, companions) and Foraging the wild
-   plants, herbs and mushrooms; a new tab's nodes are its skill's verbs by act, never levels alone. Done
-   2026-12-10 (#1411): the nine tabs hold 134 nodes, each at its verb's act, ids checked against the ledger.
+   plants, herbs and mushrooms; a new tab's nodes are its skill's verbs by act, never levels alone.
+   The nine tabs hold 134 nodes (#1411). Drover, Apex and Maker’s Mark now require breeding, hunting and
+   quenching respectively. Ten skill-only nodes remain to review against the verb rule.
 
 The tables below are the floor (one node per pillar). Each act lane adds the second and third verbs a pillar's
 subsystems bring that act (from the matrix, `matrix/`) until the act has 15 required.

@@ -22,11 +22,22 @@
         "skill": "husbandry",
         "level": 90
       }
+    },
+    "c1": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "child": {
+          "type": "#exile_core:livestock"
+        }
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "c1"
     ]
   ]
 }

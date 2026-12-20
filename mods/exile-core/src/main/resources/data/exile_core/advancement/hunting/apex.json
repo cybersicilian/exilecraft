@@ -22,11 +22,21 @@
         "skill": "hunting",
         "level": 99
       }
+    },
+    "c1": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "#exile_core:pelted",
+        "count": 1
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "c1"
     ]
   ]
 }

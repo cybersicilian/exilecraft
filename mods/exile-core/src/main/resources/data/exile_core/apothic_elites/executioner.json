@@ -50,7 +50,7 @@
         }
       },
       {
-        "attribute": "exile_core:skill_level.combat",
+        "attribute": "exile_core:skill_level.warrior",
         "operation": "add_value",
         "value": {
           "min": 16,
@@ -63,14 +63,6 @@
         "value": {
           "min": 0.12,
           "max": 0.25
-        }
-      },
-      {
-        "attribute": "exile_core:skill_stat.precision.critical_hit_damage",
-        "operation": "add_value",
-        "value": {
-          "min": 0.15,
-          "max": 0.3
         }
       }
     ],

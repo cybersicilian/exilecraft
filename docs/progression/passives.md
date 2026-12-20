@@ -204,7 +204,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Bomb squad | 4 | 45% | less harm from explosions | ward | less harm |
 | Bomb squad | 4 | 30% | gunpowder from creepers and charges you snuff | own | its system |
 | Bounty hunting | 3 | 50% | less damage from named foes | damage | its system |
-| Bounty hunting | 3 | 30% | bounty coin | own | its system (waiting, #2421) |
+| Bounty hunting | 3 | 30% | bounty coin | own | its system |
 | Bravery | 4 | 70% | less shake, blur and muffle in a fight | own | its system |
 | Bravery | 4 | 45% | damage to foes with twice your health or more | edge | more damage |
 | Bribery | 4 | 30% | less coin a bribe needs | own | its system |
@@ -244,7 +244,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Fencing | 4 | 20% | price for marked goods | own | its system |
 | Fermentation | 3 | 30% | keg speed | own | its system (waiting, #2421) |
 | Firemaking | 4 | 60% | chance a fire starter takes no wear | wear | no wear |
-| Forgery | 4 | 30% | chance a forgery passes a check | own | its system (waiting, #2421) |
+| Forgery | 4 | 30% | chance a forgery passes a check | own | its system |
 | Freeloading | 5 | 50% | lower inn and tavern prices | own | its system |
 | Gardening | 4 | 75% | chance of one more flower you pick | yield | one more drop |
 | Getting ambushed | 5 | 60% | less harm from attackers behind you | ward | less harm |
@@ -258,7 +258,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Grounding | 4 | 45% | less lightning harm | ward | its system |
 | Hats | 5 | 75% | chance a hat takes no wear | wear | no wear |
 | Helm | 3 | 20% | boat and ship speed | own | its system (waiting, #2421) |
-| Highway robbery | 4 | 30% | cargo handed over | own | its system (waiting, #2421) |
+| Highway robbery | 4 | 30% | cargo handed over | own | its system |
 | History | 3 | 100% | distance you learn a place's past from | own | its system |
 | Hitchhiking | 5 | 60% | less harm while you ride as a passenger | ward | less harm |
 | Hitchhiking | 5 | 80% | stamina back faster while you ride as a passenger | stamina | stamina |
@@ -314,7 +314,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Rummaging | 4 | 75% | chance a chest you open first holds one more of a find | yield | its system |
 | Running away | 5 | 30% | sprint speed while you're hurt and hunted | move | attribute |
 | Running away | 5 | 80% | less stamina spent while you're hurt and hunted | stamina | stamina |
-| Rustling | 5 | 30% | speed leading animals | own | its system (waiting, #2421) |
+| Rustling | 5 | 30% | speed leading animals | own | its system |
 | Salvage | 3 | 30% | parts from salvage | own | its system (waiting, #2421) |
 | Seed spitting | 5 | 50% | spit range | own | its system |
 | Shivering | 5 | 60% | less chill gained | ward | its system |
@@ -333,7 +333,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Storm chasing | 5 | 30% | movement speed in rain and storms | move | attribute |
 | Swimming | 4 | 30% | swim speed | own | attribute |
 | Swimming | 4 | +2 | breath: each point is a level of Respiration | own | attribute |
-| Tax evasion | 5 | 30% | less tolls and tithes you pay | own | its system (waiting, #2421) |
+| Tax evasion | 5 | 30% | less tolls and tithes you pay | own | its system |
 | Teaching | 4 | 30% | teaching range | own | its system (waiting, #2421) |
 | Tidying | 5 | 50% | Quick Stack range | own | its system (waiting, #2421) |
 | Trapfinding | 4 | 45% | less harm from traps | ward | less harm |

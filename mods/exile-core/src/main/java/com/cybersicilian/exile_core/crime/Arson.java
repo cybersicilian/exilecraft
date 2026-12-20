@@ -61,7 +61,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * in a room the law says someone else owns (reported as {@link CrimeKind#ARSON} with whoever sees). Your own home
  * counts for nothing. Fire spread is vanilla's random tick and fires no event, so only the lighting counts.
  * <ul>
- *   <li>Bonus: {@value #FIRE_DAMAGE} takes that share off fire's damage to you.</li>
+ *   <li>Bonus: {@value #FIRE_DAMAGE} takes that share off fire's damage to you (to any creature that has it).</li>
  *   <li>20 Slow Burn: light it sneaking and it smoulders (a wisp of smoke) for half a minute before it flames; the
  *       arson is judged at the flame, so a witness who arrives after can't name you.</li>
  *   <li>70 Smoke Them Out: creatures within 8 blocks of a fire you set run for the nearest door, or away.</li>
@@ -281,8 +281,10 @@ public final class Arson {
 
     @SubscribeEvent
     public void onBurn(LivingIncomingDamageEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getSource().is(DamageTypeTags.IS_FIRE)) return;
-        double off = Mth.clamp(ExileSkills.bonus(p, FIRE_DAMAGE), 0, 1);
+        // Any creature's: an elite, an invader or gear on a mob may grant the stat as well as a player's trained level.
+        LivingEntity burnt = e.getEntity();
+        if (burnt.level().isClientSide() || !e.getSource().is(DamageTypeTags.IS_FIRE)) return;
+        double off = Mth.clamp(ExileSkills.bonus(burnt, FIRE_DAMAGE), 0, 1);
         if (off > 0) e.setAmount((float) (e.getAmount() * (1 - off)));
     }
 

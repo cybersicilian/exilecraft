@@ -75,6 +75,22 @@
             "min": -0.15,
             "max": 0.25
           }
+        },
+        {
+          "attribute": "exile_core:skill_level.shivering",
+          "operation": "add_value",
+          "value": {
+            "min": 6,
+            "max": 12
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.shivering.chill_gained",
+          "operation": "add_value",
+          "value": {
+            "min": 0.06,
+            "max": 0.12
+          }
         }
       ],
       "effects": [
@@ -126,6 +142,22 @@
           "value": {
             "min": -0.15,
             "max": 0.25
+          }
+        },
+        {
+          "attribute": "exile_core:skill_level.shivering",
+          "operation": "add_value",
+          "value": {
+            "min": 10,
+            "max": 18
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.shivering.chill_gained",
+          "operation": "add_value",
+          "value": {
+            "min": 0.12,
+            "max": 0.18
           }
         }
       ],
@@ -189,6 +221,22 @@
             "min": -0.15,
             "max": 0.25
           }
+        },
+        {
+          "attribute": "exile_core:skill_level.shivering",
+          "operation": "add_value",
+          "value": {
+            "min": 16,
+            "max": 26
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.shivering.chill_gained",
+          "operation": "add_value",
+          "value": {
+            "min": 0.18,
+            "max": 0.27
+          }
         }
       ],
       "effects": [
@@ -250,6 +298,22 @@
           "value": {
             "min": -0.15,
             "max": 0.25
+          }
+        },
+        {
+          "attribute": "exile_core:skill_level.shivering",
+          "operation": "add_value",
+          "value": {
+            "min": 24,
+            "max": 36
+          }
+        },
+        {
+          "attribute": "exile_core:skill_stat.shivering.chill_gained",
+          "operation": "add_value",
+          "value": {
+            "min": 0.27,
+            "max": 0.36
           }
         }
       ],

@@ -210,13 +210,18 @@
       "frame": "challenge",
       "icon": "minecraft:wither_skeleton_skull",
       "title": "Apex",
-      "description": "Hunting 99: every furred animal you kill gives its pelt.",
+      "description": "Reach Hunting 99 and hunt a furred animal.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "hunting",
           "level": 99,
           "say": "Hunting 99"
+        },
+        {
+          "kind": "kill",
+          "match": "#exile_core:pelted",
+          "say": "Hunt a furred animal"
         }
       ]
     }

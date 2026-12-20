@@ -251,13 +251,23 @@
       "frame": "challenge",
       "icon": "minecraft:golden_carrot",
       "title": "Drover",
-      "description": "Husbandry 90: a herd that follows you, fed and bred over a whole life of keeping animals.",
+      "description": "Reach Husbandry 90 and breed livestock over a life of keeping animals.",
       "criteria": [
         {
           "kind": "skill",
           "skill": "husbandry",
           "level": 90,
           "say": "Husbandry 90"
+        },
+        {
+          "kind": "raw",
+          "say": "Breed livestock",
+          "trigger": "minecraft:bred_animals",
+          "conditions": {
+            "child": {
+              "type": "#exile_core:livestock"
+            }
+          }
         }
       ]
     },
