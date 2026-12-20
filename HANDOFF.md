@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 09:35 MST, by me: Audited existing #1913 bombard and gun crew implementation; game slot process inspection denied Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 09:51 MST, by codex-mcp-client: Recorded decisions for every #3629 art audit row and current scanner results. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Art audit #3629 (12/20):** Decisions recorded in `docs/progression/DESIGN-CALLS.md`; implementation remains at [#3629](https://github.com/cybersicilian/exilecraft/issues/3629). Scanner: 39 stand-ins, two no-model reports.
 
 **War engines #1913 (12/20):** Bombard and Command gun crew implementations and registered GameTests already exist. The bombard test starts within range and checks a guard flag and a shell, not the approach or guard placement; the Command test uses a stand-in gun, and crewing recognizes artillery rather than vehicles. Actual Superb Warfare firing and vehicle sorties remain unverified or unimplemented. Game slot status could not inspect processes in this sandbox, so no GameTests were run. Continue [#1913](https://github.com/cybersicilian/exilecraft/issues/1913).
 - **#1910 on-screen realm siege:** Existing integration and culture files were audited; siege events now reach the handler without the chronicle teller, and faded sieges report a defender hold with a distinct deed per invasion run. Uncompiled and GameTest unrun. The existing GameTest calls `raiseAt` directly and manually copies IDs, so it does not prove the event-to-outcome path. Pending sieges can miss their only handover while another raid is active; wave timing can finish before two nights. Complete and verify these under [#1910](https://github.com/cybersicilian/exilecraft/issues/1910).
@@ -227,11 +229,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 09:51 MST** · codex-mcp-client · `ej/20261220-094859-e5f0b0` at `6b4c0f3`, no commits · `h-4b75e9` — Recorded decisions for every #3629 art audit row and current scanner results. **Next:** Implement and verify outfit generation, role mapping, actual ware stacks, icons, Aviari palette, web and sprite sheets; investigate two missing-model reports. Keep #3629 open. **Decided:** Favor recognizable work-specific looks, reuse meaningful real tools and shared bell materials, and retain distinct functional wares; see DESIGN-CALLS.
 - **2026-12-20 09:35 MST** · me · `ej/20261220-093259-671654` at `9e7a702`, no commits · `h-467b0d` — Audited existing #1913 bombard and gun crew implementation; game slot process inspection denied **Next:** Run BombardGameTest and GunCrewGameTest through game slots; verify real Superb Warfare artillery and implement vehicle sorties; test bombard movement and shield placement. **Decided:** Keep #1913 open: command test uses a stand-in gun and current implementation only recognizes artillery, not vehicles.
 - **2026-12-20 09:34 MST** · me · `ej/20261220-093039-d2cd49` at `9e7a702`, no commits · `h-8d86a8` — Audit #1910 siege path; deliver events independent of teller and report faded sieges with unique run deeds **Next:** Complete pending siege retry and two-night pacing; exercise real SiegeRaised-to-outcome GameTest and off-screen behavior. Changes uncompiled and GameTest unrun. **Decided:** A faded attack holds for the defender; identify each result by persisted invasion run UUID so repeated sieges are distinct.
 - **2026-12-20 09:16 MST** · me · `ej/20261220-091154-747a29` at `555dcd5`, no commits · `h-aef369` — Recovered pure Java court and council rules for #1927; seven court tests and seven historical goldens pass **Next:** Finish player rulings, court days and live council integration for both database-clock and local seasons; add LIVE council golden and run requested Gradle build. **Decided:** Do not apply the obsolete season hook: database-clock seasons can bypass it.
-- **2026-12-20 09:15 MST** · me · `ej/20261220-091238-61167d` at `555dcd5`, no commits · `h-714f39` — Placed Hollowing heart in generated Haunts and removed lantern interaction (#3244). **Next:** Complete affix-specific overcap, enforce sealing across modification paths, register tests and verify in a Haunt; #3244 remains open. **Decided:** Use optional registry lookup to avoid a Legends dependency on Tinkers; retain #3244 open because existing guarantees are incomplete.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 09:15 MST** · me · `h-714f39` — Placed Hollowing heart in generated Haunts and removed lantern interaction (#3244). **Next:** Complete affix-specific overcap, enforce sealing across modification paths, register tests and verify in a Haunt; #3244 remains open.
 - **2026-12-20 09:04 MST** · me · `h-5ec1ae` — Fixed challenge-order wrap on simultaneous departure and arrival for #731 **Next:** Complete the Queen mechanics and presentation, compile, run ParryWindow GameTests and four-player in-world check under #731 and #632.
 - **2026-12-20 08:55 MST** · me · `h-34ca27` — Audited existing structure trap replacements and corrected their verification status (#1878). **Next:** Verify placed arrow corridors, piston doors and crushers, water-fill rooms and observer clocks, including inventory and rotation; finish art under #3391.
 - **2026-12-20 08:48 MST** · me · `h-ff45ef` — Audited industrial vehicle implementation and recorded remaining moving-vehicle integration under #3071. **Next:** Implement and verify the Sable coordinate and driver bridge, tool-dependent drops, cargo transfer and garbage collection; see #3071 and #381.
@@ -242,7 +245,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 08:18 MST** · me · `h-90f79d` — Restricted driven crystals to their originating Sun Spirit for #733. **Next:** Complete missing fight features and GameTests documented in the Sun Spirit plan; validate Aether mixins and run a four-player world test.
 - **2026-12-20 07:24 MST** · codex-mcp-client · `h-77b7a1` — Verified existing #3272 gem rows, definitions, worldgen-only opalised bone and loot; strengthened GameTest and corrected biome documentation. **Next:** Run GemFindsGameTest with wilderness and tinkers loaded; verify actual finds and close #3272 only after runtime passes.
 - **2026-12-20 07:16 MST** · me · `h-4f0605` — Audited #1733 creation sheet and modifier art coverage **Next:** Draw 62 dedicated modifier sprites, assess reachable Tinkers modifiers, and inspect remaining surfaces in client; retain #1733 open
-- **2026-12-20 07:07 MST** · me · `h-0678d9` — Audit Long Noon and prevent overlapping player scans multiplying reflector output **Next:** Complete #3300: integrate quarter-rate off-rule machinery and real laser routing; implement raider base targeting; verify repair and runtime.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
