@@ -193,8 +193,10 @@ final class SelfPage {
     private static int attributes(LedgerCtx c, LedgerView.Self s, int x, int y) {
         c.header(tr("attributes"), x);
         y += 20;
-        int picksX = x + 18, givesX = x + 46;
-        c.text(tr("attr_col.picks"), picksX, y, FADED);
+        Component picks = tr("attr_col.picks");
+        int picksX = x + 18, width = Math.max(16, c.font().width(picks));
+        int givesX = picksX + width + 12;
+        c.text(picks, picksX, y, FADED);
         c.text(tr("attr_col.gives"), givesX, y, FADED);
         y += 10;
         c.g().fill(x, y, x + w(), y + 1, PAPER_EDGE);
@@ -207,7 +209,7 @@ final class SelfPage {
                 case FOCUS -> tr("attr_gives.focus", s.mana());
             };
             LedgerInk.attribute(c.g(), a, x, y);
-            c.right(Integer.toString(s.attributes()[a.ordinal()]), picksX + 16, y + 4, INK);
+            c.right(Integer.toString(s.attributes()[a.ordinal()]), picksX + width, y + 4, INK);
             LedgerInk.gains(c.g(), c.font(), a, s.limbBonus(), s.stamina(), s.carry(), s.mana(), givesX, y, INK);
             c.hot().add(x, y, w(), 16, null, List.of(name.copy().withStyle(ChatFormatting.GOLD), tr("attribute." + a.id()),
                     tr("attr_col.gives").copy().append(": ").append(gives).withStyle(ChatFormatting.GRAY)));

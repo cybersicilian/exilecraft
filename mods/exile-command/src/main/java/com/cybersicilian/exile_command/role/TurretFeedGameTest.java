@@ -58,7 +58,8 @@ public final class TurretFeedGameTest {
         return n;
     }
 
-    @GameTest(template = "field", timeoutTicks = 600)
+    // Adjacent towns in a single batch share the hauler's search radius and pool both arrow stocks.
+    @GameTest(template = "field", batch = "turret_fed", timeoutTicks = 600)
     public static void aHaulerFeedsAFedTurretsCrateFromTheStores(GameTestHelper h) {
         BarrelBlockEntity[] b = town(h, "Quarrel");
         BlockPos turret = h.absolutePos(TURRET);
@@ -73,7 +74,7 @@ public final class TurretFeedGameTest {
         });
     }
 
-    @GameTest(template = "field", timeoutTicks = 200)
+    @GameTest(template = "field", batch = "turret_unfed", timeoutTicks = 200)
     public static void anUnfedTurretsCrateIsLeftAlone(GameTestHelper h) {
         BarrelBlockEntity[] b = town(h, "Fletch");
         h.assertTrue(CoreTurrets.gun(h.getLevel(), h.absolutePos(TURRET)).fed(), "a new turret is fed");

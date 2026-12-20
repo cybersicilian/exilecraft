@@ -176,7 +176,12 @@ public final class StockpileService implements StockpileAccess {
         for (int cx = min.getX() >> 4; cx <= max.getX() >> 4; cx++) {
             for (int cz = min.getZ() >> 4; cz <= max.getZ() >> 4; cz++) {
                 if (!level.hasChunk(cx, cz)) continue;
-                for (BlockPos p : level.getChunk(cx, cz).getBlockEntities().keySet()) {
+                // A ticket can exist before the chunk is ready (#3573). Never wait for generation
+                // while counting town supplies. getChunkNow is restricted to the server thread.
+                var chunk = level instanceof ServerLevel server && server.getServer().isSameThread()
+                        ? server.getChunkSource().getChunkNow(cx, cz) : level.getChunk(cx, cz);
+                if (chunk == null) continue;
+                for (BlockPos p : chunk.getBlockEntities().keySet()) {
                     if (p.getX() >= min.getX() && p.getX() <= max.getX() && p.getY() >= min.getY() && p.getY() <= max.getY()
                             && p.getZ() >= min.getZ() && p.getZ() <= max.getZ()) out.add(p);
                 }
