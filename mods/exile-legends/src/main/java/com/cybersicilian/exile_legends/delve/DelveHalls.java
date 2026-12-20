@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout.Box;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout.Cell;
 import com.cybersicilian.exile.rules.story.delve.Halls;
+import com.cybersicilian.exile_core.defense.DefenseRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -86,14 +87,14 @@ final class DelveHalls {
         }
         if (!level.getBlockState(at).isAir()) level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         ItemFrame frame = new ItemFrame(level, at, face);
-        frame.setItem(new ItemStack(Items.ARROW), false);
+        // CutGear empties vanilla arrows on join. These pointers must never supply Act 5 ammunition.
+        frame.setItem(new ItemStack(DefenseRegistry.PITCH_ARROW.get()), false);
         frame.setRotation(bearing);
         frame.setInvulnerable(true);
-        if (carved) {
-            CompoundTag tag = frame.saveWithoutId(new CompoundTag());
-            tag.putBoolean("Fixed", true);
-            frame.load(tag);
-        }
+        CompoundTag tag = frame.saveWithoutId(new CompoundTag());
+        tag.putFloat("ItemDropChance", 0.0F);
+        tag.putBoolean("Fixed", carved);
+        frame.load(tag);
         level.addFreshEntity(frame);
     }
 
