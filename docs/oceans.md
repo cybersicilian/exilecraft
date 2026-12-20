@@ -225,5 +225,6 @@ their own spawn pool (the one axolotls use), so the shallows cannot starve the d
 (boxes and colour ramps) and the paces are untested guesses. No GameTest yet. Simplifications worth knowing: the
 humpback's migration is a spawn rule by local season, not a journey; the horseshoe crab's spawning is a walk up the
 beach with no eggs laid; the hermit crab takes only a nautilus shell; the beluga sings at any structure within three
-chunks, not only wrecks; the gulper keeps a swallowed lure as string and iron. None has a spawn egg or its own drops
-yet. The creature remodel pipeline (docs/creatures.md) can draw over any of them.
+chunks, not only wrecks; the gulper keeps a swallowed lure as string and iron. Spawn eggs are registered for all 25,
+but need client verification (#3628); creature-specific drops remain unfinished (#3624). The creature remodel pipeline
+(docs/creatures.md) can draw over any of them.

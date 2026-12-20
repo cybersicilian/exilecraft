@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Sea creatures #3624 (12/20):** Ian approved all 25; first-draft entities and spawn eggs exist. The sea generator's `--check` passes for 109 files. Client checks of natural spawns and sea fullness remain outstanding, as do individual behavior tests and the gaps in `docs/oceans.md`; art and eggs are tracked in #3628. Game-slot status could not inspect processes in this environment, so no client was launched. Keep [#3624](https://github.com/cybersicilian/exilecraft/issues/3624) open.
+
 **Valkyrie Queen #731 (12/20):** The checkout is readable. Fixed the challenge order wrapping to an existing fighter when the last challenged fighter leaves as a newcomer joins; a focused Java check passed. The first fight slice remains uncompiled and unbooted. Complete the missing mechanics, presentation, scaling and four-player validation listed in [the Queen plan](docs/bosses/aether-side-bosses.md); run the ParryWindow GameTest and the in-world check at #632. Keep [#731](https://github.com/cybersicilian/exilecraft/issues/731) open.
 
 **Structure traps #1878 (12/20):** Existing replacements are wired but placed trap families remain unverified; see [structure rewrites](docs/structure-rewrites.md). Keep [#1878](https://github.com/cybersicilian/exilecraft/issues/1878) open; art is [#3391](https://github.com/cybersicilian/exilecraft/issues/3391). No build or game run.
