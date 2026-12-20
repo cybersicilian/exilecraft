@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.ai;
 
+import com.cybersicilian.exile.rules.JudgeService;
+import com.cybersicilian.exile.rules.ai.BatchWriter;
 import com.cybersicilian.exile.rules.ai.Budget;
 import com.cybersicilian.exile.rules.ai.ClaimJudge;
 import com.cybersicilian.exile.rules.ai.JevClaims;
@@ -165,6 +167,16 @@ public final class AiSetup {
         ExileServices.installAi(new AiService() {
             @Override public CompletableFuture<Scribe.Written> write(Sheet sheet, String brief, String template) {
                 return scribe.write(sheet, brief, template).whenComplete((w, err) -> store.setDirty());
+            }
+
+            @Override public List<CompletableFuture<Scribe.Written>> writeLater(List<Scribe.Request> requests) {
+                if (!(writer instanceof BatchWriter batch) || (claimJudge == JEV && ExileServices.judge() == JudgeService.NONE))
+                    return AiService.super.writeLater(requests);
+                var answers = scribe.writeLater(requests, batch);
+                store.setDirty(); // Keep the debit even if the server closes before results arrive.
+                CompletableFuture.allOf(answers.toArray(CompletableFuture[]::new))
+                        .whenComplete((v, error) -> server.execute(store::setDirty));
+                return answers;
             }
 
             @Override public boolean on() { return true; }

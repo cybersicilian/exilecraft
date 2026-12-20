@@ -52,16 +52,13 @@ public final class RealmLore {
     /** Jev's questions per world: one per figure, the first figures in id order (the oldest houses' heads). */
     private static final int JEV_CALLS = 48;
     private static final Duration WAIT = Duration.ofSeconds(8);
-    /** How long one written sentence is waited for, and how long the whole fleshing may spend asking for them. */
-    private static final Duration WRITER_WAIT = Duration.ofMinutes(5), WRITER_RUN = Duration.ofMinutes(20);
-
     private RealmLore() {}
 
     /** A Chronicle entry made of a story fact: its kind, when, where, and its words. */
-    private record Line(String kind, long dated, int x, int z, String line, String rumour, String place, String about) {
+    public record Line(String kind, long dated, int x, int z, String line, String rumour, String place, String about) {
     }
 
-    private record Told(Fleshed facts, List<Line> lines, Map<Integer, String> talk) {
+    public record Told(Fleshed facts, List<Line> lines, Map<Integer, String> talk) {
     }
 
     /** The ledger as the director reads it: the records at the history's end, its lands and the events it told. */
@@ -79,7 +76,21 @@ public final class RealmLore {
     /** Starts the fleshing of a world whose history was just made; what it makes lands on the server thread. */
     static void flesh(MinecraftServer server, SimService.Spec spec, StoryWorld w, LedgerNames n, Prehistory.Ages ages,
                       LandSurvey survey) {
-        if (LoreData.get(server).told()) return;
+        LoreData lore = LoreData.get(server);
+        if (!lore.told() && lore.pending == null) lore.onStart = () -> begin(server, spec, w, n, ages, survey);
+    }
+
+    static void started(MinecraftServer server) {
+        LoreData lore = LoreData.get(server);
+        Runnable start = lore.onStart;
+        lore.onStart = null;
+        if (lore.pending != null) keep(server, lore.pending);
+        else if (start != null) start.run();
+    }
+
+    private static void begin(MinecraftServer server, SimService.Spec spec, StoryWorld w, LedgerNames n,
+                              Prehistory.Ages ages, LandSurvey survey) {
+        var ai = ExileServices.ai();
         long seed = spec.config().seed();
         Map<String, String> naming = RealmPeoples.INSTANCE.peoples().stream()
                 .collect(Collectors.toMap(p -> p.culture().id().v(), People::naming, (a, b) -> a));
@@ -90,15 +101,30 @@ public final class RealmLore {
         CompletableFuture.supplyAsync(() -> {
             com.cybersicilian.exile_legends.delve.DelvePlans.keep(server, w, n, survey, spec, ages);   // every delve, kept with the world (#2344)
             bible.ifPresent(k -> RealmBible.keep(k, w, n, spec, ages));   // the writer's cached prefix, before it writes (#3464)
-            // The writer's sentence for each story the Chronicle tells (#1656); off, it is Writer.NONE in effect.
-            Fleshing.Writer writer = com.cybersicilian.exile.rules.ai.WrittenFacts.writer(
-                    (sheet, brief, template) -> ExileServices.ai().write(sheet, brief, template),
-                    slot -> FactText.name(slot, n), WRITER_WAIT, WRITER_RUN, System::currentTimeMillis);
-            Fleshed f = Fleshing.run(w, seed, picks, namer, writer);
-            return told(f, w, n, ages, survey);
-        }).whenComplete((told, ex) -> {
-            if (ex != null) ExileLegends.LOG.error("The world's story facts could not be made", ex);
-            else server.execute(() -> keep(server, told));
+            return told(Fleshing.plan(w, seed, picks, namer), w, n, ages, survey);
+        }).whenComplete((base, ex) -> {
+            if (ex != null) {
+                ExileLegends.LOG.error("The world's story facts could not be made", ex);
+                return;
+            }
+            server.execute(() -> {
+                if (!server.isRunning() || LoreData.get(server).told()) return;
+                if (!ai.on()) {
+                    keep(server, base);
+                    return;
+                }
+                LoreData lore = LoreData.get(server);
+                lore.pending = base;
+                lore.setDirty();
+                CompletableFuture.supplyAsync(() -> com.cybersicilian.exile.rules.ai.WrittenFacts.writeLater(
+                                base.facts(), slot -> FactText.name(slot, n), ai::writeLater))
+                        .thenCompose(f -> f)
+                        .thenApplyAsync(f -> told(f, w, n, ages, survey))
+                        .exceptionally(error -> base)
+                        .thenAccept(done -> server.execute(() -> {
+                            if (lore.pending == base) keep(server, done);
+                        }));
+            });
         });
     }
 

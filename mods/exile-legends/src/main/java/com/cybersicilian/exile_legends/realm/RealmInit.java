@@ -24,6 +24,9 @@ public final class RealmInit {
         });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> RealmCommand.register(e.getDispatcher()));
         WorldPrep.beforeSpawn(RealmHistory::beforeSpawn);
+        // The judge and the host writer install during ServerStarted, after world preparation.
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,
+                (net.neoforged.neoforge.event.server.ServerStartedEvent e) -> RealmLore.started(e.getServer()));
         RealmSitesShown.init();   // the ledger's sites to worldgen: capitals on their seats (#1685)
         RealmSeasons.init();
         RealmStory.init();    // the ledger as the story reads it, live (#1660)

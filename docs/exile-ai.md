@@ -662,6 +662,18 @@ cut-off answer or one that is not the schema's JSON is an empty answer, and the 
 a call (token counts, or a status code and the API's error type); never text, a body or the key. Tested without a
 network: `ClaudeWireTest` (request and reply as text) and `ClaudeHttpWriterTest` (a stub of the API on localhost).
 
+**First region’s writing** ([#3463](https://github.com/cybersicilian/exilecraft/issues/3463)). After the judge and
+host writer start, `RealmLore` plans the facts once. `WrittenFacts` submits only the sentences readers see. `Scribe`
+reuses cached answers and budgets each distinct first draft separately. With both services available, `ClaudeBatches`
+submits the remaining drafts in one [Message Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing).
+It checks progress once a minute off the game thread for up to 24 hours and joins replies by request hash. It never
+replays a failed submission. Accepted text still has to pass the claim and wording checks. A rewrite uses the ordinary
+Messages path and its own budget. Immediate requests and ongoing story hooks keep their existing path.
+
+The save holds the original planned story while the batch is pending. If the server restarts before the result lands,
+it records the templates once and abandons the local wait. Stopping the host does not cancel work already accepted
+by the provider. Missing or malformed replies leave the affected sentences in their template wording.
+
 **Host-only still** (#3465; Ian, 2026-12-13): only the machine that runs the world calls the API. Exile Core installs
 no writer itself; **Exile Writer** (`mods/exile-writer`, `exile_writer`), the host-only jar, installs
 `ClaudeHttpWriter` as it loads (`AiSetup.installWriter`), and without it the writer is off and every piece is its

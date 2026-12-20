@@ -6,6 +6,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
@@ -29,7 +31,8 @@ import java.util.function.Supplier;
  * Redirects are not followed, so it goes nowhere else. The log gets one line for each answered call (token counts)
  * and one for each failure (a status code and the API's error type); never text, a body or the key.
  */
-public final class ClaudeHttpWriter implements Writer, AutoCloseable {
+public final class ClaudeHttpWriter implements Writer, BatchWriter, AutoCloseable {
+    private final ClaudeBatches batches;
     /** Tries after the first, for a failure worth trying again. */
     static final int RETRIES = 2;
     /** The longest wait before a retry, whatever {@code retry-after} asks. */
@@ -55,6 +58,7 @@ public final class ClaudeHttpWriter implements Writer, AutoCloseable {
     public ClaudeHttpWriter(String model, String effort, long timeoutMs, Supplier<String> bible,
                             Supplier<String> keySource, HttpClient http, URI endpoint, LongSupplier clockMs,
                             Consumer<String> log) {
+        batches = new ClaudeBatches(http, endpoint, model, effort, bible, keySource, Math.max(1, timeoutMs), 60_000);
         this.model = model;
         this.effort = effort;
         this.timeoutMs = Math.max(1, timeoutMs);
@@ -174,7 +178,13 @@ public final class ClaudeHttpWriter implements Writer, AutoCloseable {
 
     /** Stops the HTTP client; calls still running complete empty. */
     @Override
+    public CompletableFuture<Map<String, Optional<Piece>>> write(List<BatchWriter.Request> requests) {
+        return batches.write(requests);
+    }
+
+    @Override
     public void close() {
+        batches.close();
         http.shutdownNow();
     }
 }

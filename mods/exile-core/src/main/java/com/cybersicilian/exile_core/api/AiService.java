@@ -14,6 +14,12 @@ public interface AiService {
     /** The text for this sheet and brief; {@code template} stands when nothing better passes the check. */
     CompletableFuture<Scribe.Written> write(Sheet sheet, String brief, String template);
 
+    /** Non-urgent first drafts. A host without batch support keeps templates without making live calls. */
+    default List<CompletableFuture<Scribe.Written>> writeLater(List<Scribe.Request> requests) {
+        return requests.stream().map(r -> CompletableFuture.completedFuture(
+                new Scribe.Written(r.template(), Scribe.Source.TEMPLATE_OFF, List.of()))).toList();
+    }
+
     /** True when a live writer is installed (it may still be out of budget). */
     boolean on();
 

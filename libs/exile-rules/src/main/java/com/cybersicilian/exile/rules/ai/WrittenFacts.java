@@ -36,6 +36,21 @@ public final class WrittenFacts {
     private WrittenFacts() {
     }
 
+    /** Join by fact identity, since distinct witnesses may share a subject. Only printable facts need prose. */
+    public static CompletableFuture<Fleshing.Fleshed> writeLater(Fleshing.Fleshed plan, Function<Said.Slot, String> names,
+            Function<List<Scribe.Request>, List<CompletableFuture<Scribe.Written>>> submit) {
+        var facts = plan.all().stream().filter(f -> !(f instanceof StoryFact.InnerLife)).toList();
+        var requests = facts.stream().map(f -> new Scribe.Request(sheet(f, names), brief(f), f.said().text())).toList();
+        var results = submit.apply(requests);
+        if (results.size() != facts.size()) return CompletableFuture.completedFuture(plan);
+        var answers = new java.util.IdentityHashMap<StoryFact, CompletableFuture<Scribe.Written>>();
+        for (int i = 0; i < facts.size(); i++) answers.put(facts.get(i), results.get(i));
+        return CompletableFuture.allOf(results.toArray(CompletableFuture[]::new)).thenApply(ignored ->
+                Fleshing.writePlanned(plan, f -> Optional.ofNullable(answers.get(f)).map(CompletableFuture::join)
+                        .filter(w -> !w.template() && !f.said().text().equals(w.text())).map(Scribe.Written::text)))
+                .exceptionally(error -> plan);
+    }
+
     /** The writer service as this needs it: Exile Core's {@code ExileServices.ai()::write}. */
     @FunctionalInterface
     public interface Service {

@@ -24,6 +24,8 @@ public final class LoreData extends SavedData {
 
     private Fleshed facts = Fleshed.NONE;
     private boolean told;
+    Runnable onStart;
+    RealmLore.Told pending;
     private final Map<Integer, String> talk = new HashMap<>();
 
     static LoreData get(MinecraftServer server) {
@@ -46,6 +48,7 @@ public final class LoreData extends SavedData {
     void keep(Fleshed f, Map<Integer, String> said) {
         facts = f;
         told = true;
+        pending = null;
         talk.clear();
         talk.putAll(said);
         setDirty();
@@ -54,6 +57,9 @@ public final class LoreData extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("told", told);
+        // A restart abandons an unfinished batch and keeps its original story, without another submission.
+        if (!told && pending != null)
+            tag.putByteArray("pending", Json.write(Tree.encode(pending)).getBytes(StandardCharsets.UTF_8));
         tag.putByteArray("facts", Json.write(Tree.encode(facts)).getBytes(StandardCharsets.UTF_8));
         CompoundTag said = new CompoundTag();
         talk.forEach((id, line) -> said.putString(Integer.toString(id), line));
@@ -68,6 +74,9 @@ public final class LoreData extends SavedData {
         for (String id : said.getAllKeys()) d.talk.put(Integer.parseInt(id), said.getString(id));
         if (tag.contains("facts", Tag.TAG_BYTE_ARRAY)) {
             try {
+                if (!d.told && tag.contains("pending", Tag.TAG_BYTE_ARRAY))
+                    d.pending = (RealmLore.Told) Tree.decode(Json.parse(new String(tag.getByteArray("pending"),
+                            StandardCharsets.UTF_8)), RealmLore.Told.class);
                 d.facts = (Fleshed) Tree.decode(Json.parse(new String(tag.getByteArray("facts"), StandardCharsets.UTF_8)), Fleshed.class);
             } catch (RuntimeException ex) {
                 ExileLegends.LOG.error("Can't read the world's story facts", ex);

@@ -38,6 +38,7 @@ class ClaudeHttpWriterTest {
     volatile List<Integer> statuses = List.of(200);
     volatile String reply = ClaudeWireTest.reply("end_turn", ClaudeWireTest.WRITTEN);
     volatile String retryAfter = "0";
+    volatile List<String> replies = List.of();
     volatile long delayMs = 0;
     final AtomicInteger calls = new AtomicInteger();
 
@@ -57,7 +58,8 @@ class ClaudeHttpWriterTest {
             int n = calls.getAndIncrement();
             int code = statuses.get(Math.min(n, statuses.size() - 1));
             String error = code == 429 ? "rate_limit_error" : code == 401 ? "authentication_error" : "api_error";
-            byte[] out = (code == 200 ? reply
+            String payload = replies.isEmpty() ? reply : replies.get(Math.min(n, replies.size() - 1));
+            byte[] out = (code == 200 ? payload
                     : "{\"type\":\"error\",\"error\":{\"type\":\"" + error + "\",\"message\":\"secret detail\"}}")
                     .getBytes(StandardCharsets.UTF_8);
             ex.getResponseHeaders().add("Content-Type", "application/json");
@@ -83,6 +85,38 @@ class ClaudeHttpWriterTest {
 
     static Optional<Piece> get(java.util.concurrent.CompletableFuture<Optional<Piece>> f) throws Exception {
         return f.get(15, TimeUnit.SECONDS);
+    }
+
+    @Test
+    void oneBatchPollsByIdAndMatchesUnorderedPartialResults() throws Exception {
+        String row = "{\"custom_id\":\"b\",\"result\":{\"type\":\"succeeded\",\"message\":" + reply + "}}";
+        replies = List.of("{\"id\":\"batch1\",\"processing_status\":\"in_progress\"}",
+                "{\"id\":\"batch1\",\"processing_status\":\"ended\",\"results_url\":\"https://invalid.invalid/\"}",
+                row + "\nbad\n{\"custom_id\":\"a\",\"result\":{\"type\":\"errored\"}}");
+        try (HttpClient http = HttpClient.newHttpClient();
+             ClaudeBatches batch = new ClaudeBatches(http, URI.create("http://127.0.0.1:" + server.getAddress().getPort()
+                     + "/v1/messages"), "writer-model", "medium", () -> "Bible", () -> KEY, 5000, 10)) {
+            var results = batch.write(List.of(new BatchWriter.Request("a", SHEET, "One"),
+                    new BatchWriter.Request("b", SHEET, "Two"))).get(10, TimeUnit.SECONDS);
+            assertEquals("Old {name} kept the ford.", results.get("b").orElseThrow().text());
+            assertEquals(Optional.empty(), results.get("a"));
+            assertEquals(List.of("POST", "GET", "GET"), seen.stream().map(Seen::method).toList());
+            assertEquals(List.of("/v1/messages/batches", "/v1/messages/batches/batch1",
+                    "/v1/messages/batches/batch1/results"), seen.stream().map(Seen::path).toList());
+            assertEquals(2, ((List<?>) ((Map<?, ?>) Json.parse(seen.getFirst().body())).get("requests")).size());
+            assertTrue(ClaudeBatches.pieces(java.util.Set.of("b"), row + "\n" + row).get("b").isEmpty());
+        }
+    }
+
+    @Test
+    void batchStopLeavesTemplatesAndNeverResubmits() throws Exception {
+        reply = "{\"id\":\"batch1\",\"processing_status\":\"in_progress\"}";
+        ClaudeHttpWriter w = writer(KEY, 5000, "");
+        var pending = w.write(List.of(new BatchWriter.Request("one", SHEET, "One")));
+        for (int i = 0; calls.get() == 0 && i < 200; i++) Thread.sleep(10);
+        w.close();
+        assertEquals(Map.of(), pending.get(2, TimeUnit.SECONDS));
+        assertEquals(1, calls.get());
     }
 
     @Test

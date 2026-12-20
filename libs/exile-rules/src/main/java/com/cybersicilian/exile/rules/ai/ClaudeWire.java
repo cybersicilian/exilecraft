@@ -44,6 +44,10 @@ public final class ClaudeWire {
      * @param user   the sheet, brief and rewrite note ({@link WriterPrompt#request})
      */
     public static String body(String model, String effort, String bible, String user) {
+        return Json.write(params(model, effort, bible, user));
+    }
+
+    static Map<String, Object> params(String model, String effort, String bible, String user) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("model", model);
         body.put("max_tokens", MAX_TOKENS);
@@ -60,7 +64,7 @@ public final class ClaudeWire {
         turn.put("role", "user");
         turn.put("content", user);
         body.put("messages", List.of(turn));
-        return Json.write(body);
+        return body;
     }
 
     /** The system blocks: the rules, then the bible when there is one; the cache breakpoint is on the last. */
