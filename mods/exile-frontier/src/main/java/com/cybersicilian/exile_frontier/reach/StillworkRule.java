@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.reach;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import java.util.HashSet;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -46,13 +48,15 @@ public final class StillworkRule {
         // Every 4 ticks, pull back CookTime by 3 ticks on lit furnaces near players so fuel smelting runs at 1/4 rate.
         if ((level.getGameTime() & 3L) != 0L) return;
 
+        Set<BlockPos> visited = new HashSet<>();
         for (ServerPlayer player : level.players()) {
             if (player.isSpectator()) continue;
             BlockPos center = player.blockPosition();
             for (BlockPos p : BlockPos.betweenClosed(
                     center.offset(-FURNACE_SCAN, -4, -FURNACE_SCAN),
                     center.offset(FURNACE_SCAN, 4, FURNACE_SCAN))) {
-                if (level.getBlockEntity(p) instanceof AbstractFurnaceBlockEntity furnace) {
+                // Player scan volumes overlap; each furnace must be slowed only once per pass.
+                if (visited.add(p.immutable()) && level.getBlockEntity(p) instanceof AbstractFurnaceBlockEntity furnace) {
                     slowFurnace(level, furnace);
                 }
             }
