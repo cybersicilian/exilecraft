@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 08:48 MST, by me: Audited industrial vehicle implementation and recorded remaining moving-vehicle integration under #3071. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 08:55 MST, by me: Audited existing structure trap replacements and corrected their verification status (#1878). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,7 +65,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Structure traps #1878 (12/20):** The checkout is readable. Existing Wilderness dart, warding eye, ram, hooked ram, spill and conjuring frame replacements are wired in `traps.json` and the six source parts are off `DENY`. They inherit vanilla mechanisms and retain redstone triggering; piston heads and moving pistons remain vanilla. No placed-structure tests for these replacements were found. Verify arrow corridors, piston doors and crushers, water-fill rooms and observer clocks in placed structures, including saved block-entity contents and rotation, before closing [#1878](https://github.com/cybersicilian/exilecraft/issues/1878); art remains [#3391](https://github.com/cybersicilian/exilecraft/issues/3391). No build or game run this turn.
+**Structure traps #1878 (12/20):** Existing replacements are wired but placed trap families remain unverified; see [structure rewrites](docs/structure-rewrites.md). Keep [#1878](https://github.com/cybersicilian/exilecraft/issues/1878) open; art is [#3391](https://github.com/cybersicilian/exilecraft/issues/3391). No build or game run.
 
 **Oak galls #3268 (12/20):** Existing gall item, pasture loot, tannin and dye recipes, icon and ledger row are wired. Added the pinned Dynamic Trees oak block loot-table ID and preserved the gall model when regenerating ring biomes. Static references checked against Dynamic Trees 1.7.2; no build or in-game verification. Keep [#3268](https://github.com/cybersicilian/exilecraft/issues/3268) open for pasture leaf drops and tub/dye gameplay verification.
 
@@ -228,11 +228,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 08:55 MST** · me · `ej/20261220-085306-6b9edb` `414dc1a`→`bc567ef` (1 commit) · `h-34ca27` — Audited existing structure trap replacements and corrected their verification status (#1878). **Next:** Verify placed arrow corridors, piston doors and crushers, water-fill rooms and observer clocks, including inventory and rotation; finish art under #3391. **Decided:** Keep #1878 open until placed trap families fire in game.
 - **2026-12-20 08:48 MST** · me · `ej/20261220-084638-2e5c0c` at `2bda943`, no commits · `h-ff45ef` — Audited industrial vehicle implementation and recorded remaining moving-vehicle integration under #3071. **Next:** Implement and verify the Sable coordinate and driver bridge, tool-dependent drops, cargo transfer and garbage collection; see #3071 and #381. **Decided:** Ian already chose route B on 2026-11-29; landfill code exists, but garbage-truck integration remains open.
 - **2026-12-20 08:41 MST** · me · `ej/20261220-083804-39c547` at `5333573`, no commits · `h-5cf36d` — Fixed oak gall drops to match Dynamic Trees oak block loot and preserved its icon in the biome generator (#3268). **Next:** Verify pasture oak leaf drops, tannin tub and black dye in game before closing #3268. **Decided:** Retain both Dynamic Trees leaf loot table IDs and the vanilla oak leaf ID; keep the gall icon when generating resources.
 - **2026-12-20 08:40 MST** · me · `ej/20261220-083718-85e3c6` at `5333573`, no commits · `h-5d3e80` — Removed moss substrate from the Lichen Woodland and audited existing reindeer lichen integration **Next:** Verify winter feeding and trough acceptance for supported animals, worldgen appearance and dye recipes in game; resolve unsupported animal claims before closing #3270. **Decided:** Keep the lichen carpet in lichen_mat over solid podzol/coarse dirt; ground_cover replaces the ground block and cannot safely substitute a carpet there.
-- **2026-12-20 08:32 MST** · me · `ej/20261220-082918-b6690e` at `1435b15`, no commits · `h-6d5d2e` — Audited pinned Complicated Bees behavior and documented remaining #810 integration **Next:** Implement shared bee breeding and matching Ledger odds, Farming XP, safe effects, upgrade verbs and Act 7 gene lab; verify a two-species cross. **Decided:** Keep #810 open: upstream machine upgrades are numeric and Tribute uses arbitrary animal loot tables.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 08:32 MST** · me · `h-6d5d2e` — Audited pinned Complicated Bees behavior and documented remaining #810 integration **Next:** Implement shared bee breeding and matching Ledger odds, Farming XP, safe effects, upgrade verbs and Act 7 gene lab; verify a two-species cross.
 - **2026-12-20 08:29 MST** · codex-mcp-client · `h-44c0bc` — Built and installed fg27-test-all through 36c9f49a5. **Next:** Profile frame waits and startup under matched load (#3573), compare the two missing ecology entries, and verify an eligible Wind Shrine with its expansions (#3644).
 - **2026-12-20 08:18 MST** · me · `h-90f79d` — Restricted driven crystals to their originating Sun Spirit for #733. **Next:** Complete missing fight features and GameTests documented in the Sun Spirit plan; validate Aether mixins and run a four-player world test.
 - **2026-12-20 07:24 MST** · codex-mcp-client · `h-77b7a1` — Verified existing #3272 gem rows, definitions, worldgen-only opalised bone and loot; strengthened GameTest and corrected biome documentation. **Next:** Run GemFindsGameTest with wilderness and tinkers loaded; verify actual finds and close #3272 only after runtime passes.
@@ -243,7 +244,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 06:51 MST** · codex-mcp-client · `h-42614c` — Rechecked installed ff0c108fc after load fell. **Next:** Investigate the 8.64 TPS interval under controlled load and time to complete bestiary data.
 - **2026-12-20 06:42 MST** · me · `h-fef0db` — Fix sand-swimmer surface phase after reload and add a regression GameTest. **Next:** #2183 remains open: compile and run the reload and cue/spawn tests; create the shared model and implement its reuse when the planned boss is built.
 - **2026-12-20 06:02 MST** · codex-mcp-client · `h-6c6160` — Local main 88be6b701, 246f81347 and ff0c108fc. **Next:** Repeat at stable load, verify complete catalog, profile Punchy and pupfish search (#3573). **Issues:** closed #3643.
-- **2026-12-19 22:49 MST** · codex-mcp-client · `h-e4673d` — Recovered Claude batch and save behavior, boss damage and store overflow. **Next:** Measure join lag and entity tick costs under #3573, preserve Act 6 eligibility while resolving #3644, verify autonomous hunting #3643 and generated leaf piles #3638. **Issues:** opened #3644; closed #3627, #3642.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
