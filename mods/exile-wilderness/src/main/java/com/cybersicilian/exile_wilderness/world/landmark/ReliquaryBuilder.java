@@ -79,6 +79,9 @@ final class ReliquaryBuilder {
             }
         }
 
+        // The drifts can all miss or bury earlier finds. Leave one dry find clear of the entrance.
+        Archaeology.brushable(pl, piece, 4, -3, 0, Blocks.SUSPICIOUS_SAND);
+
         // 3. The way in: a passage out through the tiers, its own walls and roof in the sand, then steps up.
         Ruin.clear(pl, -1, -3, 5, 1, -1, 10);
         for (int z = 5; z <= 13; z++) {

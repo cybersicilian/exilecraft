@@ -13,6 +13,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,28 +34,29 @@ public class KindledCrucibleItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (!(level instanceof ServerLevel server)) {
-            return InteractionResultHolder.success(stack);
-        }
-        if (server.dimension() != Level.NETHER) {
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player == null) return InteractionResult.FAIL;
+        if (!(context.getLevel() instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+        if (!RegentCourt.isMouthTarget(server, player, context.getClickedPos())
+                || !server.getEntitiesOfClass(SlagRegentEntity.class, player.getBoundingBox().inflate(128.0)).isEmpty()) {
             fizzle(player, false);
-            return InteractionResultHolder.fail(stack);
-        }
-        if (!RegentCourt.atMouth(server, player)) {
-            fizzle(player, false);
-            return InteractionResultHolder.fail(stack);
-        }
-        if (!server.getEntitiesOfClass(SlagRegentEntity.class, player.getBoundingBox().inflate(128.0)).isEmpty()) {
-            fizzle(player, false);
-            return InteractionResultHolder.fail(stack);
+            return InteractionResult.FAIL;
         }
         if (wake(server, player, RegentCourt.emerge(server), RegentCourt.centre(server), RegentCourt.vents(server)) == null) {
-            return InteractionResultHolder.fail(stack);
+            return InteractionResult.FAIL;
         }
-        stack.consume(1, player);
-        return InteractionResultHolder.consume(stack);
+        Vec3 mouth = RegentCourt.mouth(server);
+        server.sendParticles(ParticleTypes.LAVA, mouth.x, mouth.y, mouth.z, 30, 0.8, 0.8, 0.3, 0.05);
+        server.sendParticles(ParticleTypes.FLAME, mouth.x, mouth.y, mouth.z, 50, 0.8, 0.8, 0.3, 0.05);
+        context.getItemInHand().consume(1, player);
+        return InteractionResult.CONSUME;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if (level instanceof ServerLevel) fizzle(player, false);
+        return InteractionResultHolder.fail(player.getItemInHand(hand));
     }
 
     /**

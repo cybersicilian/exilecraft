@@ -75,9 +75,9 @@ old Nether landing is gone with that landing (#1573).
 **Summon.** Use a Kindled Crucible on the **great furnace's mouth**, a 3×3 cold opening in the furnace on the
 court's north rim. It pours (20 ticks), the furnace lights over 60 ticks (glow runs along the floor seams, all four
 stacks belch flame as their dampers bang open), and the Regent climbs out of the mouth (the emerge, 60 ticks; it
-takes no damage and deals none). The boss bar appears when it stands. Built (#1594): the Crucible works only within
-5 blocks of the mouth, and the Regent stands six blocks out from it; the pour, lighting and emerge beats, and the
-mouth's lit state, are still to build.
+takes no damage and deals none). The boss bar appears when it stands. Built (#1594): the Crucible must click the mouth’s coal or sill within
+5 blocks; flame and lava particles flare at the mouth and the Regent appears six blocks out. The timed pour, lighting
+and emerge beats, and the mouth’s persistent lit state, are still to build.
 
 **Shape (court centre 0,0; north is −z).**
 - A disc of radius 15 (31 across) of Forge stone floor, walled 5 high. Forge stone is

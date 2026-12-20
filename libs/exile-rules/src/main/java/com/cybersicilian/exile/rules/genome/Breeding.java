@@ -26,14 +26,21 @@ public final class Breeding {
     /** Every gene's Punnett square for a cross: gene id to (genotype to chance). */
     public static Map<String, Map<AllelePair, Double>> odds(GeneSet set, Genome mother, Genome father) {
         Map<String, Map<AllelePair, Double>> out = new LinkedHashMap<>();
-        for (Gene g : set.genes()) out.put(g.id(), punnett(set.pair(mother, g), set.pair(father, g)));
+        for (Gene g : set.genes()) out.put(g.id(), geneOdds(set, mother, father, g));
         return out;
+    }
+
+    /** Offspring distribution for one gene, including the same lock precedence as offspring. */
+    public static Map<AllelePair, Double> geneOdds(GeneSet set, Genome mother, Genome father, Gene gene) {
+        Genome locker = mother.locked().isPresent() ? mother : father;
+        if (locker.locked().filter(gene.id()::equals).isPresent()) return Map.of(set.pair(locker, gene), 1.0);
+        return punnett(set.pair(mother, gene), set.pair(father, gene));
     }
 
     /** The chance the cross shows {@code allele} for {@code gene}. */
     public static double chanceShowing(GeneSet set, Genome mother, Genome father, Gene gene, String allele) {
         double p = 0;
-        for (Map.Entry<AllelePair, Double> e : punnett(set.pair(mother, gene), set.pair(father, gene)).entrySet())
+        for (Map.Entry<AllelePair, Double> e : geneOdds(set, mother, father, gene).entrySet())
             if (gene.showing(e.getKey()).id().equals(allele)) p += e.getValue();
         return p;
     }

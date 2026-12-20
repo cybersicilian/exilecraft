@@ -119,10 +119,16 @@ public final class RegentCourt {
         return FoundryData.get(server).hasFlag(FLAG);
     }
 
-    /** Whether this player, in the Nether, stands at the built furnace's mouth to pour. */
-    static boolean atMouth(ServerLevel level, Player player) {
-        return level.dimension() == Level.NETHER && built(level.getServer())
-                && player.getEyePosition().distanceToSqr(mouth(level)) <= POUR_REACH * POUR_REACH;
+    /** The exposed coal at the back of the mouth or its sill, within reach of the built furnace. */
+    static boolean isMouthTarget(ServerLevel level, Player player, BlockPos target) {
+        if (level.dimension() != Level.NETHER || !built(level.getServer())
+                || player.getEyePosition().distanceToSqr(mouth(level)) > POUR_REACH * POUR_REACH) return false;
+        int y = target.getY() - floorY(level);
+        if (Math.abs(target.getX()) > 1) return false;
+        return (target.getZ() == FURNACE_FACE - 2 && y >= MOUTH_SILL && y < MOUTH_SILL + 3
+                && level.getBlockState(target).is(Blocks.COAL_BLOCK))
+                || (target.getZ() == FURNACE_FACE && y == MOUTH_SILL - 1
+                && level.getBlockState(target).is(FrontierRegistries.CHISELED_FORGE_STONE.get()));
     }
 
     /** Whether this player stands in the built court (the operators' call wakes the Regent there, not on the spot). */

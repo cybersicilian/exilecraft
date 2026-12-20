@@ -5,6 +5,7 @@ import static com.cybersicilian.exile.rules.genome.GenomeTest.YIELD;
 import static com.cybersicilian.exile.rules.genome.GenomeTest.line;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -62,5 +63,25 @@ class BreedingSheetTest {
         assertEquals(0.5, sheet.vigorShare(), 1e-9);
         assertEquals(0.125, sheet.trueBredChance(), 1e-9);
         assertFalse(sheet.rows().get(0).showing().containsKey("meagre"));
+    }
+
+    @Test
+    void lockedGenesPredictThePairActuallyInherited() {
+        Genome mother = line("fair", "brisk", "tender")
+                .with("yield", AllelePair.of("fair", "meagre")).lock("yield");
+        Genome father = line("bountiful", "steady", "frost_hardy").lock("growth");
+        for (Genome[] parents : new Genome[][] {{mother, father}, {father, mother}, {mother.lock(null), father}}) {
+            BreedingSheet sheet = BreedingSheet.of(CROPS, parents[0], parents[1]);
+            Map<String, Map<AllelePair, Double>> odds = Breeding.odds(CROPS, parents[0], parents[1]);
+            for (BreedingSheet.Row row : sheet.rows()) assertEquals(odds.get(row.gene().id()), row.genotypes());
+            var random = new java.util.Random(54);
+            for (int i = 0; i < 100; i++) {
+                Genome child = Breeding.offspring(CROPS, parents[0], parents[1], random);
+                for (Gene gene : CROPS.genes())
+                    assertTrue(odds.get(gene.id()).containsKey(CROPS.pair(child, gene)), gene.id());
+            }
+        }
+        assertEquals(Map.of(AllelePair.of("fair", "meagre"), 1.0),
+                BreedingSheet.of(CROPS, mother, father).rows().get(0).genotypes());
     }
 }

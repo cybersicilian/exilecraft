@@ -48,7 +48,7 @@ public record BreedingSheet(List<Row> rows, double vigorShare, double trueBredCh
         double mixed = 0, trueBred = 1;
         for (Gene g : set.genes()) {
             AllelePair m = set.pair(mother, g), f = set.pair(father, g);
-            Map<AllelePair, Double> square = Breeding.punnett(m, f);
+            Map<AllelePair, Double> square = Breeding.geneOdds(set, mother, father, g);
             Map<String, Double> shows = new LinkedHashMap<>();
             for (Allele a : g.alleles()) {
                 double p = 0;
