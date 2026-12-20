@@ -1,6 +1,10 @@
 # Handoff
 
+<<<<<<< HEAD
 **Last updated:** 2026-12-20 16:45 MST, by me: Audited existing regional animal populations and excluded newly bred livestock from wild kills Earlier hand-offs are under Deltas and in `ej handoff log`.
+=======
+**Last updated:** 2026-12-20 16:42 MST, by me: Investigated #2240 campaign season contracts; implementation remains open Earlier hand-offs are under Deltas and in `ej handoff log`.
+>>>>>>> main
 
 ## Handoff policy
 
@@ -234,12 +238,20 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+<<<<<<< HEAD
 - **2026-12-20 16:45 MST** · me · `ej/20261220-164349-9f8ad8` at `fb14837`, no commits · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341 **Decided:** Mark player-bred offspring persistently; existing unmarked animals retain prior behavior
 - **2026-12-20 16:42 MST** · me · `ej/20261220-164106-8bf601` at `e34b95e`, no commits · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md **Decided:** Do not model losses as temporary strength multipliers or debit only stockDays: both would restore resources next turn
 - **2026-12-20 16:39 MST** · me · `ej/20261220-163722-c5cc5d` at `e34b95e`, no commits · `h-6b830a` — Added isolated hunger and famine timing rules for #2239; live integration remains **Next:** Wire individual feeding and persistence, specialist and spouse priority, migration, famine shocks and relief, deaths and Chronicle; verify seeded end-to-end scenario. Keep #2239 open. **Decided:** A famine death interval advances only after an actual death; unknown food observations do not reset hunger streaks.
 - **2026-12-20 16:23 MST** · me · `ej/20261220-162107-e1b0c3` at `bf30ea2`, no commits · `h-4c453a` — Audited #2182 and fixed Starwake priority and night Starborn souring target **Next:** Implement requested Resonant mote item and drop; run spawn, trait, shardling and invasion GameTests when game-slot process inspection works; retain #2182 open **Decided:** Starwake ground takes precedence over overlapping Dissonance; night Starborn souring bolts use Starwake loam
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 16:09 MST** · me · `h-f04283` — Existing #1920 trade passes six focused tests, nine goldens and module cargo test; rules cargo fails portability guard #3645 **Next:** Fix #3645 and rerun full rules cargo test before closing #1920 **Issues:** opened #3645.
+=======
+- **2026-12-20 16:42 MST** · me · `ej/20261220-164106-8bf601` at `e34b95e`, no commits · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md **Decided:** Do not model losses as temporary strength multipliers or debit only stockDays: both would restore resources next turn
+- **2026-12-20 16:39 MST** · me · `ej/20261220-163722-c5cc5d` at `e34b95e`, no commits · `h-6b830a` — Added isolated hunger and famine timing rules for #2239; live integration remains **Next:** Wire individual feeding and persistence, specialist and spouse priority, migration, famine shocks and relief, deaths and Chronicle; verify seeded end-to-end scenario. Keep #2239 open. **Decided:** A famine death interval advances only after an actual death; unknown food observations do not reset hunger streaks.
+- **2026-12-20 16:23 MST** · me · `ej/20261220-162107-e1b0c3` at `bf30ea2`, no commits · `h-4c453a` — Audited #2182 and fixed Starwake priority and night Starborn souring target **Next:** Implement requested Resonant mote item and drop; run spawn, trait, shardling and invasion GameTests when game-slot process inspection works; retain #2182 open **Decided:** Starwake ground takes precedence over overlapping Dissonance; night Starborn souring bolts use Starwake loam
+- **2026-12-20 16:09 MST** · me · `ej/20261220-155919-cc8f13` at `45a3f8d`, no commits · `h-f04283` — Existing #1920 trade passes six focused tests, nine goldens and module cargo test; rules cargo fails portability guard #3645 **Next:** Fix #3645 and rerun full rules cargo test before closing #1920 **Decided:** Retain existing separate seasonal far-town rows and world-history goldens **Issues:** opened #3645.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+>>>>>>> main
 - **2026-12-20 16:00 MST** · codex-mcp-client · `h-b9ad6d` — Wave 8 restored Claude work, guarded pending responses, reduced selected tick and rendering work, and installed fg27-test-all through 9e7a702d0. **Next:** Build and retest new and existing Delve plots (#3636).
 - **2026-12-20 09:52 MST** · me · `h-d93826` — Audited existing player-house diplomacy for #1919; directory access works **Next:** Implement NPC proposals, reply deeds, tribute orders and Java/Rust parity; add LIVE fixture and run golden and cargo tests
 - **2026-12-20 09:51 MST** · codex-mcp-client · `h-4b75e9` — Recorded decisions for every #3629 art audit row and current scanner results. **Next:** Implement and verify outfit generation, role mapping, actual ware stacks, icons, Aviari palette, web and sprite sheets; investigate two missing-model reports.
@@ -250,6 +262,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 09:04 MST** · me · `h-5ec1ae` — Fixed challenge-order wrap on simultaneous departure and arrival for #731 **Next:** Complete the Queen mechanics and presentation, compile, run ParryWindow GameTests and four-player in-world check under #731 and #632.
 - **2026-12-20 08:55 MST** · me · `h-34ca27` — Audited existing structure trap replacements and corrected their verification status (#1878). **Next:** Verify placed arrow corridors, piston doors and crushers, water-fill rooms and observer clocks, including inventory and rotation; finish art under #3391.
 - **2026-12-20 08:48 MST** · me · `h-ff45ef` — Audited industrial vehicle implementation and recorded remaining moving-vehicle integration under #3071. **Next:** Implement and verify the Sable coordinate and driver bridge, tool-dependent drops, cargo transfer and garbage collection; see #3071 and #381.
+<<<<<<< HEAD
+=======
+- **2026-12-20 08:41 MST** · me · `h-5cf36d` — Fixed oak gall drops to match Dynamic Trees oak block loot and preserved its icon in the biome generator (#3268). **Next:** Verify pasture oak leaf drops, tannin tub and black dye in game before closing #3268.
+>>>>>>> main
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
