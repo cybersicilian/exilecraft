@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.selenarch;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -71,7 +72,7 @@ public class SelenarchSlab extends BossShot {
             if (getOwner() instanceof SelenarchEntity ram) {
                 ram.strike(p, SelenarchEntity.Blow.TOSS, SelenarchAttacks.TOSS, out, 0.8);
             } else {
-                p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
+                p.hurt(BossDamage.shot(this, getOwner(), "selenarch_toss"), ORPHAN_DAMAGE);
             }
         }
         server.sendParticles(SelenarchRig.fx(SelenarchRig.P_REGOLITH), at.x, at.y + 0.2, at.z, 40, r * 0.4, 0.1, r * 0.4,

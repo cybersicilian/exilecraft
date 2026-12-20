@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.dreadlich;
 
 import com.cybersicilian.exile_frontier.boss.fx.BossSound;
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -94,7 +95,7 @@ public class ColdSkull extends BossShot {
         if (getOwner() instanceof DreadLichEntity lich) {
             lich.strike(p, DreadLichEntity.Blow.COLD_SKULL, DreadLichAttacks.SKULL, away, 0.3);
         } else {
-            p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
+            p.hurt(BossDamage.shot(this, getOwner(), "dread_lich_cold_skull"), ORPHAN_DAMAGE);
         }
     }
 

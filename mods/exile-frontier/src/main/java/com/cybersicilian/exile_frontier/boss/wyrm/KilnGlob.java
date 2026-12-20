@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.wyrm;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.HashSet;
@@ -82,7 +83,7 @@ public class KilnGlob extends BossShot {
             if (getOwner() instanceof CrucibleWyrmEntity wyrm) {
                 if (first) wyrm.strike(p, CrucibleWyrmEntity.Blow.GLOB, weight, 0.0);
             } else if (first) {
-                p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
+                p.hurt(BossDamage.shot(this, getOwner(), "crucible_wyrm_glob"), ORPHAN_DAMAGE);
             }
         }
         Vec3 at = hit.getLocation();

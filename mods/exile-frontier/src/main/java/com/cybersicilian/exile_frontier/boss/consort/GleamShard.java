@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.consort;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.UUID;
@@ -108,7 +109,7 @@ public class GleamShard extends BossShot {
             if (getOwner() instanceof GleamConsortEntity consort) {
                 if (consort.attacks().struck(p, volley)) consort.strike(p, GleamConsortEntity.Blow.SHARD, weight, 0.0);
             } else {
-                p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
+                p.hurt(BossDamage.shot(this, getOwner(), "gleam_consort_shard"), ORPHAN_DAMAGE);
             }
         }
         Vec3 at = hit.getLocation();

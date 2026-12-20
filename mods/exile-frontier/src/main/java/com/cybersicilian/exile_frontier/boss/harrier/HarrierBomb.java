@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.harrier;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -76,7 +77,7 @@ public class HarrierBomb extends BossShot {
         for (Player p : server.getEntitiesOfClass(Player.class, getBoundingBox().move(at.subtract(position())).inflate(BURST + 0.5))) {
             if (p.position().distanceTo(at) > BURST + 1.0) continue;
             if (getOwner() instanceof IronHarrierEntity harrier) harrier.strike(p, IronHarrierEntity.Blow.BOMB, weight, 0.3, at);
-            else p.hurt(damageSources().explosion(this, getOwner()), ORPHAN_DAMAGE);
+            else p.hurt(BossDamage.shot(this, getOwner(), "iron_harrier_bomb"), ORPHAN_DAMAGE);
         }
         server.sendParticles(HarrierRig.fx(HarrierRig.P_FLAK), at.x, at.y + 0.4, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         server.sendParticles(HarrierRig.fx(HarrierRig.P_SMOKE), at.x, at.y + 0.3, at.z, 12, 0.6, 0.3, 0.6, 0.03);

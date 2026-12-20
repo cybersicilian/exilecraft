@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.leviathan;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import java.util.HashSet;
 import java.util.Map;
@@ -92,7 +93,7 @@ public class GorgeClod extends BossShot {
             if (first && getOwner() instanceof SapperLeviathanEntity worm) {
                 worm.strike(p, SapperLeviathanEntity.Blow.RETCH, weight, 0.0, null);
             } else if (first) {
-                p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
+                p.hurt(BossDamage.shot(this, getOwner(), "sapper_leviathan_retch"), ORPHAN_DAMAGE);
             }
         }
         Vec3 at = hit.getLocation();

@@ -205,7 +205,7 @@ public class SplinterEntity extends Mob implements GeoEntity {
             Vec3 body = p.getBoundingBox().getCenter();
             if (distance(body, from, to) > LINE_REACH + p.getBbWidth() / 2) continue;
             cutAlready.add(p.getUUID());
-            DamageSource source = her != null ? BossDamage.shot(this, her, "splinter_matriarch_splinter") : damageSources().magic();
+            DamageSource source = BossDamage.shot(this, her, "splinter_matriarch_splinter");
             p.hurt(source, cut);
         }
     }

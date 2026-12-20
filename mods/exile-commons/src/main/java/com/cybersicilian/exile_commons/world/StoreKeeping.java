@@ -88,10 +88,9 @@ public final class StoreKeeping {
             int n = (int) Math.min(Math.min(beyond, CARRY), CARRY_ALL - carried);
             ItemStack rest = TownStock.putQuiet(level, town, new ItemStack(item.get(), n));
             int put = n - rest.getCount();
-            if (put <= 0) { // no room for it: the town wants more stores (a storehouse, another yard)
-                full = true;
-                continue;
-            }
+            // A partial insertion also means this good has run out of usable storage.
+            if (!rest.isEmpty()) full = true;
+            if (put <= 0) continue;
             held.merge(e.getKey(), (long) put, Long::sum);
             carried += put;
         }

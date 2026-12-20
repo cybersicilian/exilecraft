@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.escapement;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.HashSet;
@@ -82,7 +83,7 @@ public class EscapementTooth extends BossShot {
             if (getOwner() instanceof EscapementEntity clock) {
                 if (first) clock.strike(p, EscapementEntity.Blow.TOOTH, weight, 0.0);
             } else if (first) {
-                p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
+                p.hurt(BossDamage.shot(this, getOwner(), "escapement_tooth"), ORPHAN_DAMAGE);
             }
         }
         Vec3 at = hit.getLocation();

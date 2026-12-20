@@ -144,7 +144,7 @@ Tested in `PeopleStylesTest`.
 ## When the stores fill (#3340, first half)
 
 `StoreKeeping` remembers a town whose last look had book goods to carry out and no room for them
-(`StoreKeeping.full`). Then:
+(`StoreKeeping.full`), including when only part of a load fit. Then:
 
 - its folk rope up to two more yards, farther out (`TownFixtures.MORE_YARDS`);
 - its growth weighs its style's storehouses (`Blueprint.STOREHOUSES`: the Norman guild house, the markets, the Indian

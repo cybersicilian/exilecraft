@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss.dreadqueen;
 
+import com.cybersicilian.exile_frontier.boss.BossDamage;
 import com.cybersicilian.exile_frontier.boss.BossShot;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -84,7 +85,7 @@ public class CrownBolt extends BossShot {
         if (getOwner() instanceof DreadQueenEntity queen) {
             queen.strike(p, DreadQueenEntity.Blow.CROWN_BOLT, DreadQueenAttacks.BOLT, away, 0.4);
         } else {
-            p.hurt(damageSources().thrown(this, getOwner()), ORPHAN_DAMAGE);
+            p.hurt(BossDamage.shot(this, getOwner(), "dread_queen_crown_bolt"), ORPHAN_DAMAGE);
         }
     }
 
