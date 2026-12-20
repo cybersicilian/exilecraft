@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.calendar.CalendarEvents;
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_core.sim.SimEvents;
+import com.cybersicilian.exile_core.sim.SimSetup;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.SettlementData;
