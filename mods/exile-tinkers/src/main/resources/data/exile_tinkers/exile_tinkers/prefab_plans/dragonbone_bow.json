@@ -16,7 +16,7 @@
       "item": "iceandfire:dragonbone"
     },
     {
-      "item": "iceandfire:dragonscales"
+      "tag": "iceandfire:scales/dragon"
     }
   ]
 }

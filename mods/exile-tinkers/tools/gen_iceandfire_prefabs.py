@@ -46,7 +46,7 @@ for el in ELEMENTS:
             [ia(f"dragonsteel_{el}_ingot"), ia(f"dragonsteel_{el}_ingot"), ia(f"{el}_dragon_blood")],
             f"Dragonsteel {kind.capitalize()} ({el.capitalize()})", f"Quenched in dragon blood. {VERB[el]}")
 TOOLS.update({
-    "dragonbone_sword": ("sword", ["tconstruct:sturdy"], 5, "smithing", [ia("dragonbone"), ia("dragonbone"), ia("dragonscales")],
+    "dragonbone_sword": ("sword", ["tconstruct:sturdy"], 5, "smithing", [ia("dragonbone"), ia("dragonbone"), {"tag": "iceandfire:scales/dragon"}],
                          "Dragonbone Sword", "Bone that does not break against dragon hide."),
     "stymphalian_bird_dagger": ("dagger", ["tconstruct:swiftstrike"], 3, "smithing",
                                 [ia("stymphalian_bird_feather"), ia("stymphalian_bird_feather")], "Stymphalian Dagger",
@@ -75,7 +75,7 @@ TOOLS.update({
     "troll_weapon_trunk": ("cleaver", ["tconstruct:jagged"], 3, "smithing", [ia("troll_tusk"), ia("troll_tusk")],
                            "Troll Trunk", "A whole trunk for a club."),
     # the rest of the pieces (#2496, every piece per #1497): dragonbone's tools and bow, the blooded swords
-    "dragonbone_bow": ("longbow", ["tconstruct:power"], 5, "smithing", [ia("dragonbone"), ia("dragonbone"), ia("dragonscales")],
+    "dragonbone_bow": ("longbow", ["tconstruct:power"], 5, "smithing", [ia("dragonbone"), ia("dragonbone"), {"tag": "iceandfire:scales/dragon"}],
                        "Dragonbone Bow", "Bone that bends and does not break; its arrows strike harder."),
 })
 DRAGONBONE_BASE = {"pickaxe": "pickaxe", "axe": "hand_axe", "shovel": "pickadze", "hoe": "kama"}
@@ -113,7 +113,7 @@ for el in ELEMENTS:
         [ia(f"dragonsteel_{el}_ingot"), ia(f"dragonsteel_{el}_ingot"), ia(f"{el}_dragon_blood")],
         f"Dragonsteel ({el.capitalize()})", ARMOUR_VERB[el])
 ARMOUR["dragonscale"] = ({s: f"dragon_{s}" for s in SLOTS}, ["tconstruct:fire_protection", "tconstruct:magic_protection"],
-                         5, "smithing", [ia("dragonscales"), ia("dragonscales"), ia("dragonscales")], "Dragon Scale",
+                         5, "smithing", [{"tag": "iceandfire:scales/dragon"}, {"tag": "iceandfire:scales/dragon"}, {"tag": "iceandfire:scales/dragon"}], "Dragon Scale",
                          "Turns fire and magic aside.")
 ARMOUR["sea_serpent"] = ({s: f"sea_serpent_{s}" for s in SLOTS}, ["tconstruct:respiration", "tconstruct:depth_strider"], 5,
                          "smithing", [anyof([f"sea_serpent_scales_{c}" for c in

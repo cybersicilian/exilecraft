@@ -8,13 +8,13 @@
   ],
   "fittings": [
     {
-      "item": "iceandfire:dragonscales"
+      "tag": "iceandfire:scales/dragon"
     },
     {
-      "item": "iceandfire:dragonscales"
+      "tag": "iceandfire:scales/dragon"
     },
     {
-      "item": "iceandfire:dragonscales"
+      "tag": "iceandfire:scales/dragon"
     }
   ]
 }
