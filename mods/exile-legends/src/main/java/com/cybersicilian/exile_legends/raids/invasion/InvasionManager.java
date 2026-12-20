@@ -464,9 +464,10 @@ public final class InvasionManager {
         data.lastEnded.put(a.id, day);
         InvasionAftermath.ended(data, a, how); // its record at the town: a win makes the repeat bigger (#1909)
         data.setDirty();
-        if (a.isSiege() && (how == InvasionPlan.Step.WON || how == InvasionPlan.Step.LOST)) {
+        if (a.isSiege() && (how == InvasionPlan.Step.WON || how == InvasionPlan.Step.LOST
+                || how == InvasionPlan.Step.FADED)) {
             com.cybersicilian.exile_core.api.ExileServices.sim().deed(
-                    "siege:" + a.siegeWar + ":" + a.siegeTown,
+                    "siege:" + a.runId,
                     new com.cybersicilian.exile.rules.realm.world.SiegeOutcome(
                             new com.cybersicilian.exile.rules.realm.model.Ids.WarId(a.siegeWar),
                             new com.cybersicilian.exile.rules.realm.model.Ids.TownId(a.siegeTown),
