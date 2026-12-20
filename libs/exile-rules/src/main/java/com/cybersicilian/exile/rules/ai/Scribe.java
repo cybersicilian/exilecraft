@@ -1,7 +1,9 @@
 package com.cybersicilian.exile.rules.ai;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
@@ -45,16 +47,63 @@ public final class Scribe {
         String hash = Requests.hash(model, sheet, brief);
         Optional<String> stored = answers.get(hash);
         if (stored.isPresent()) return CompletableFuture.completedFuture(new Written(stored.get(), Source.STORED, List.of()));
-        return attempt(sheet, brief, "").<Written>thenCompose(first -> {
-            if (first.off()) return done(template, Source.TEMPLATE_OFF, List.of());
-            if (first.problems().isEmpty()) return keep(hash, first.text(), Source.WRITTEN, List.of());
-            return attempt(sheet, brief, String.join("; ", first.problems())).<Written>thenCompose(second -> {
-                if (!second.off() && second.problems().isEmpty()) return keep(hash, second.text(), Source.REWRITTEN, first.problems());
-                List<String> all = new ArrayList<>(first.problems());
-                all.addAll(second.problems());
-                return keep(hash, template, Source.TEMPLATE_FAILED, all);
-            });
-        }).exceptionally(e -> new Written(template, Source.TEMPLATE_OFF, List.of()));
+        return attempt(sheet, brief, "").thenCompose(first -> finish(hash, sheet, brief, template, first))
+                .exceptionally(e -> new Written(template, Source.TEMPLATE_OFF, List.of()));
+    }
+
+    /** One request for a batch. Results preserve input order, including duplicate requests. */
+    public record Request(Sheet sheet, String brief, String template) {}
+
+    /** Submit uncached, budgeted first drafts together; rewrites use the ordinary writer. */
+    public List<CompletableFuture<Written>> writeLater(List<Request> requests, BatchWriter batch) {
+        Map<String, BatchWriter.Request> pending = new LinkedHashMap<>();
+        Map<String, CompletableFuture<Optional<Piece>>> drafts = new LinkedHashMap<>();
+        Map<String, CompletableFuture<Written>> writing = new LinkedHashMap<>();
+        List<CompletableFuture<Written>> results = new ArrayList<>();
+        for (Request request : requests) {
+            String hash = Requests.hash(model, request.sheet(), request.brief());
+            Optional<String> stored = answers.get(hash);
+            if (stored.isPresent()) {
+                results.add(done(stored.get(), Source.STORED, List.of()));
+                continue;
+            }
+            CompletableFuture<Written> shared = writing.get(hash);
+            if (shared != null) {
+                results.add(shared.thenApply(result -> result.template()
+                        ? new Written(request.template(), result.source(), result.rejected()) : result));
+            } else if (!budget.tryTake()) {
+                results.add(done(request.template(), Source.TEMPLATE_OFF, List.of()));
+            } else {
+                CompletableFuture<Optional<Piece>> draft = new CompletableFuture<>();
+                drafts.put(hash, draft);
+                pending.put(hash, new BatchWriter.Request(hash, request.sheet(), request.brief()));
+                CompletableFuture<Written> written = draft.thenCompose(piece -> check(request.sheet(), piece))
+                        .thenCompose(first -> finish(hash, request.sheet(), request.brief(), request.template(), first))
+                        .exceptionally(e -> new Written(request.template(), Source.TEMPLATE_OFF, List.of()));
+                writing.put(hash, written);
+                results.add(written);
+            }
+        }
+        if (!pending.isEmpty()) {
+            try {
+                batch.write(List.copyOf(pending.values())).whenComplete((pieces, error) -> drafts.forEach((id, future) ->
+                        future.complete(error == null && pieces != null ? pieces.getOrDefault(id, Optional.empty()) : Optional.empty())));
+            } catch (RuntimeException e) {
+                drafts.values().forEach(future -> future.complete(Optional.empty()));
+            }
+        }
+        return List.copyOf(results);
+    }
+
+    private CompletableFuture<Written> finish(String hash, Sheet sheet, String brief, String template, Try first) {
+        if (first.off()) return done(template, Source.TEMPLATE_OFF, List.of());
+        if (first.problems().isEmpty()) return keep(hash, first.text(), Source.WRITTEN, List.of());
+        return attempt(sheet, brief, String.join("; ", first.problems())).thenCompose(second -> {
+            if (!second.off() && second.problems().isEmpty()) return keep(hash, second.text(), Source.REWRITTEN, first.problems());
+            List<String> all = new ArrayList<>(first.problems());
+            all.addAll(second.problems());
+            return keep(hash, template, Source.TEMPLATE_FAILED, all);
+        });
     }
 
     /** One try: off when no call was made or none came back; else the text and what the check found. */
@@ -63,15 +112,17 @@ public final class Scribe {
 
     private CompletableFuture<Try> attempt(Sheet sheet, String brief, String notes) {
         if (writer == Writer.NONE || !budget.tryTake()) return CompletableFuture.completedFuture(new Try(true, "", List.of()));
-        return writer.write(sheet, brief, notes).thenCompose(answer -> {
-            if (answer.isEmpty()) return CompletableFuture.completedFuture(new Try(true, "", List.of()));
-            Piece piece = answer.get();
-            List<String> problems = FactCheck.problems(sheet, piece);
-            if (!problems.isEmpty()) return CompletableFuture.completedFuture(new Try(false, piece.text(), problems));
-            return judge.judge(sheet, piece).thenApply(verdicts -> FactCheck.kept(piece, verdicts)
-                    ? new Try(false, piece.text(), List.of())
-                    : new Try(false, piece.text(), List.of("the judge did not find every claim backed by its fact")));
-        });
+        return writer.write(sheet, brief, notes).thenCompose(answer -> check(sheet, answer));
+    }
+
+    private CompletableFuture<Try> check(Sheet sheet, Optional<Piece> answer) {
+        if (answer.isEmpty()) return CompletableFuture.completedFuture(new Try(true, "", List.of()));
+        Piece piece = answer.get();
+        List<String> problems = FactCheck.problems(sheet, piece);
+        if (!problems.isEmpty()) return CompletableFuture.completedFuture(new Try(false, piece.text(), problems));
+        return judge.judge(sheet, piece).thenApply(verdicts -> FactCheck.kept(piece, verdicts)
+                ? new Try(false, piece.text(), List.of())
+                : new Try(false, piece.text(), List.of("the judge did not find every claim backed by its fact")));
     }
 
     private CompletableFuture<Written> keep(String hash, String text, Source source, List<String> rejected) {

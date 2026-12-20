@@ -12,6 +12,7 @@ import com.cybersicilian.exile.rules.ai.Scribe.Written;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import org.junit.jupiter.api.Test;
@@ -134,6 +135,57 @@ class ScribeTest {
         assertEquals(Source.TEMPLATE_OFF, broke.source());
         assertTrue(fake.notes.isEmpty(), "no call past the cap");
         assertTrue(store.get(Requests.hash("claude-opus-5-5", SHEET, "one line")).isEmpty(), "it can be written another day");
+    }
+
+    @Test
+    void batchMapsResultsByHashAndFallsBackForMissingAnswers() {
+        Budget budget = budget(2, 2);
+        Answers store = Answers.inMemory();
+        Scribe s = scribe(new Fake(), YES, budget, store);
+        CompletableFuture<Map<String, Optional<Piece>>> response = new CompletableFuture<>();
+        List<BatchWriter.Request> submitted = new ArrayList<>();
+        List<Scribe.Request> requests = List.of(new Scribe.Request(SHEET, "one", TEMPLATE),
+                new Scribe.Request(SHEET, "two", TEMPLATE), new Scribe.Request(SHEET, "three", TEMPLATE));
+        List<CompletableFuture<Written>> results = s.writeLater(requests, batch -> {
+            submitted.addAll(batch);
+            return response;
+        });
+        assertEquals(2, submitted.size());
+        assertFalse(results.get(0).isDone());
+        assertEquals(Source.TEMPLATE_OFF, results.get(2).join().source());
+        response.complete(Map.of(submitted.get(1).id(), Optional.of(TRUE)));
+        assertEquals(Source.TEMPLATE_OFF, results.get(0).join().source());
+        assertEquals(TRUE.text(), results.get(1).join().text());
+        assertEquals(2, budget.usedInWorld());
+        assertEquals(Source.STORED, s.write(SHEET, "two", TEMPLATE).join().source());
+    }
+
+    @Test
+    void duplicateDraftsShareOneRewriteAndKeepTheirOwnFallback() {
+        Fake writer = new Fake(INVENTED_DATE);
+        Budget budget = budget(4, 4);
+        Scribe s = scribe(writer, YES, budget, Answers.inMemory());
+        var requests = List.of(new Scribe.Request(SHEET, "same", "one"), new Scribe.Request(SHEET, "same", "two"));
+        var results = s.writeLater(requests, batch -> {
+            assertEquals(1, batch.size());
+            return CompletableFuture.completedFuture(Map.of(batch.getFirst().id(), Optional.of(INVENTED_DATE)));
+        });
+        assertEquals("one", results.getFirst().join().text());
+        assertEquals("two", results.getLast().join().text());
+        assertEquals(Source.TEMPLATE_FAILED, results.getLast().join().source());
+        assertEquals(1, writer.notes.size());
+        assertEquals(2, budget.usedInWorld());
+    }
+
+    @Test
+    void failedBatchCompletesEveryRequest() {
+        Scribe s = scribe(new Fake(), YES, budget(3, 3), Answers.inMemory());
+        var requests = List.of(new Scribe.Request(SHEET, "first", "one"), new Scribe.Request(SHEET, "second", "two"));
+        var failed = s.writeLater(requests, batch -> CompletableFuture.failedFuture(new IllegalStateException()));
+        assertEquals("one", failed.getFirst().join().text());
+        assertEquals("two", failed.getLast().join().text());
+        var thrown = s.writeLater(requests, batch -> { throw new IllegalStateException(); });
+        assertEquals(Source.TEMPLATE_OFF, thrown.getFirst().join().source());
     }
 
     @Test

@@ -83,6 +83,21 @@ public final class Fleshing {
         return new Fleshed(figures, sites, minor, artifacts, rejected);
     }
 
+    /** Plan the complete set of facts before requesting any written sentences. */
+    public static Fleshed plan(StoryWorld w, long seed, Picks picks, Namer namer) {
+        return run(w, seed, picks, namer, Writer.NONE);
+    }
+
+    /** Apply sentences to an already planned set, retaining templates for absent or invalid answers. */
+    public static Fleshed writePlanned(Fleshed planned, Writer writer) {
+        List<String> rejected = new ArrayList<>(planned.rejected());
+        List<InnerLife> figures = planned.figures().stream().map(f -> write(f, writer, rejected)).toList();
+        List<SiteStory> sites = planned.sites().stream().map(f -> write(f, writer, rejected)).toList();
+        List<MinorFigure> minor = planned.minor().stream().map(f -> write(f, writer, rejected)).toList();
+        List<ArtifactEpithet> artifacts = planned.artifacts().stream().map(f -> write(f, writer, rejected)).toList();
+        return new Fleshed(figures, sites, minor, artifacts, rejected);
+    }
+
     /** The figures worth an inner life: the living who hold a title or have earned an epithet. */
     static List<Person> figures(StoryWorld w) {
         return w.s.people().stream().filter(Person::alive)

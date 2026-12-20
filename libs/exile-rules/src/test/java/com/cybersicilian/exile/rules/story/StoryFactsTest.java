@@ -129,6 +129,17 @@ class StoryFactsTest {
     }
 
     @Test
+    void plannedFactsCanBeWrittenAfterPlanning() {
+        long seed = 1;
+        StoryWorld world = StorySitesTest.world(seed);
+        Fleshing.Namer namer = namer(peoples());
+        Fleshing.Writer writer = f -> Optional.of(f.said().text());
+        Fleshed planned = Fleshing.plan(world, seed, Picks.seeded(seed), namer);
+        assertEquals(Fleshing.run(world, seed, Picks.seeded(seed), namer, writer),
+                Fleshing.writePlanned(planned, writer));
+    }
+
+    @Test
     void aWriterThatNamesAnyoneIsTurnedDown() {
         Fleshing.Writer inventive = f -> Optional.of(f instanceof InnerLife ? "{who} longs for the hall of Morwen Ashby." : "Since 212 nobody came.");
         Fleshed plain = flesh(1, Picks.seeded(1), Fleshing.Writer.NONE);
