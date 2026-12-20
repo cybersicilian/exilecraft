@@ -404,8 +404,7 @@ on the built dial and on any floor it is called onto:
 **Built, the leftovers (#3453, not compiled).**
 
 - **The Winding Key and its keyhole** (`WindingKeyItem`, `DialKeyholeBlock`, `EscapementRegistry`). The key is four
-  spring steel and two precision mechanisms at a mechanical crafter (the Governor's Arbor is not an item yet, so it is
-  not in the recipe). The keyhole is an unbreakable block at the centre of the Stillwork's hall floor
+  spring steel and two precision mechanisms at a mechanical crafter. The keyhole is an unbreakable block at the centre of the Stillwork's hall floor
   (`ReachHalls.buildStillworkHall`), where the hall's copper column stood. Hold use on it with the key for 100 ticks:
   five ratchet clicks and one brass sweep of the dial, then the keyhole opens as its arbor (no collision), the clock
   rises through it with that block as its centre, and the key is used up. The keyhole closes again once no clock is

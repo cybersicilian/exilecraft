@@ -54,7 +54,7 @@ above the floor, 2 px thick) that faces one of 8 horizontal bearings.
   if it fired now. The path redraws as the mirror turns.
 - A pane locks while a beam is on it and cannot be turned. Mobs cannot turn mirrors.
 
-**Beam rules** (they hold for the whole fight, and the Occultor teaches them first):
+**Beam rules** (they hold for the whole fight):
 1. A beam is a 1-block-wide ray. It runs from its source to its target, and after a reflection it runs horizontally
    at the pane's centre, 2 blocks up.
 2. **Prism mirrors aim; they don't bounce.** A beam that strikes the front of a pane leaves along the pane's facing,
@@ -419,8 +419,7 @@ Returning and Tinted.
   reflectors (facing, front or back, locked, fogged, tint) and the blockers, it returns the path segments, the first
   player hit and whether the beam was returned. It has no world access, so it can be unit-tested, and it syncs a path
   for clients to draw. The Prism Reach's door puzzles ("turn mirrors to send a beam that opens doors") use the same
-  `ChoirMirrorBlock` and tracer. So the Reach teaches the mirrors, the Occultor tests setting a beam's path ahead of
-  a moving target, and the Choir tests returning one. The Gleam Consort's prism lance could also move onto it.
+  `ChoirMirrorBlock` and tracer. So the Reach teaches the mirrors, and the Choir tests returning a beam. The Gleam Consort's prism lance could also move onto it.
 - **New: `Toll`**, pulled out of `TollingRingEntity.toll()`: a tell, a land tick and a catch predicate (on the ground
   or off it, for the Ring's toll and Hush). The Choir needs it only for the bronze rhyme: the echo bells' small toll.
 

@@ -53,7 +53,7 @@ nothing anyway: nothing is hurt in the glass, and the Wyrm only comes up to stri
 
 **Leash.** The Wyrm cannot leave the basin. If no player is within 48 blocks of the basin's centre for 200 ticks, it
 sinks (any rider is shrugged off onto footing, see the catch; cracks stay), and it heals 1% of max health a second
-until someone returns. Hollow seals the citadel gate behind the group until the fight ends.
+until someone returns.
 
 **Wreck and passives** ([roster](wreck-and-passives.md)). **Wreck: heavy, as this plan has it.** Its breaches and
 lunges break placed blocks at once, and in phase 2 the decks go down with their chains and catwalks (its own attack).
@@ -470,7 +470,6 @@ sheets (vanilla stand-ins), the Gaff's icon, the wake's glow on the glass, the s
 
 - Riders: stand on its back on a RideSurface (crouch to hold through a roll).
 - Monument: the set body crumbles after 6,000 ticks, so a refought Wyrm is no kiln-glass quarry (rule 5, finite early).
-- The Annealer keeps snapping its tails.
 
 The questions as the planning pass left them:
 
@@ -480,5 +479,3 @@ The questions as the planning pass left them:
 2. **The monument.** Leave the Wyrm's set body and its shelves in the basin as about 360 kiln glass blocks (a causeway
    into the sea, and kiln glass for whoever mines it), or crumble them after 6000 ticks so the arena resets cleanly for
    repeat fights?
-3. **The Annealer's verb.** Keep snapping its tails (no collision, glass's own physics), or keep the idea list's quench
-   and instead move the Foundry Keeper or the Slag Regent off water?

@@ -337,8 +337,7 @@ gets that lineman killed. Rotate linemen, and let the last one move off after ea
   particles drawn from a synced seed so every client sees the same crooked leader.
 
 **Data:** loot tables (first kill and repeat), `sounds.json` and OGGs, lang, the bestiary entry, the Ring Main as
-structure NBT in the Switchhouse, Exile Tinkers definitions for Fulgurium (lossless) and Return Stroke, the
-Capacitor's Plate, and a `bosses.csv` ledger row.
+structure NBT in the Switchhouse, Exile Tinkers definitions for Fulgurium (lossless) and Return Stroke, and a `bosses.csv` ledger row.
 
 **Reused:** `Resonance` (modes, `bossFell`), the built leash and heal-at-home pattern, the timed-hazard lists (Slag
 Regent's `Wave`, the Orrery's `Strike`), the Tolling Ring's shown-part mask for the crown, `Keys`, `FoundryData`
@@ -351,7 +350,7 @@ supplies the Fulgurium wire.
 - `Telegraph` with `GroundMarks` (lane, ring, cone, line) and `BossHitGrace`.
 - `PerchGraph`: nodes and edges a boss travels along (the Matriarch's `RailGraph` is the same thing; merge them).
 - `CircuitSwitch`: a player-thrown switch block with a throw time, spring-back, latch, linking and a boss-readable
-  state. The Capacitor's mats, the Slag Regent's dampers and the Reach machines can share it.
+  state. The Slag Regent's dampers and the Reach machines can share it.
 - `HuntTarget`: a damage-recency target with a visible mark and a Hollow override.
 - `PoseDimensions`: entity size by synced state.
 - `WayOut`: given hazard shapes and walk budgets, prove every player has a reachable safe cell (the Escapement's

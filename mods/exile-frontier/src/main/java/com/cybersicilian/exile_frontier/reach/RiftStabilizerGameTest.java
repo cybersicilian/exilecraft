@@ -45,11 +45,7 @@ public final class RiftStabilizerGameTest {
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "rift_stabilizer", timeoutTicks = 120)
     public static void aStabilizerRoundALongNoonRiftSendsAndReturnsAPlayer(GameTestHelper h) {
         Optional<MultiblockDefinition> defOpt = MultiblockTable.INSTANCE.get(RiftStabilizer.ID);
-        if (defOpt.isEmpty()) {
-            ExileFrontier.LOG.warn("RiftStabilizerGameTest skipped: {} definition not loaded", RiftStabilizer.ID);
-            h.succeed();
-            return;
-        }
+        h.assertTrue(defOpt.isPresent(), "rift stabilizer definition must be loaded");
         MultiblockPattern pattern = defOpt.get().pattern();
         MultiblockPattern.Bounds b = pattern.bounds(0);
         BlockPos controllerRel = new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ());
@@ -99,12 +95,7 @@ public final class RiftStabilizerGameTest {
                     "beam charge covers one crossing");
 
             ServerLevel longNoon = overworld.getServer().getLevel(Reach.LONG_NOON.dimension);
-            if (longNoon == null) {
-                ExileFrontier.LOG.info("RiftStabilizerGameTest: {} dimension not loaded in this test server; crossing skipped",
-                        Reach.LONG_NOON.dimension.location());
-                h.succeed();
-                return;
-            }
+            h.assertTrue(longNoon != null, "Long Noon dimension must be loaded");
 
             ServerPlayer player = h.makeMockServerPlayerInLevel();
             // Vanilla's mock player stays logged in when the test ends: take them out, or later tests' bosses play to them.
