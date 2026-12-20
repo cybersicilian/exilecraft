@@ -14,6 +14,7 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.WaterAnimal;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -25,6 +26,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 public final class AnimalPopulations {
     private static final long TICKS_PER_DAY = 24000L;
+    private static final String BRED = "exile_core:population_bred";
 
     private AnimalPopulations() {}
 
@@ -32,6 +34,7 @@ public final class AnimalPopulations {
     static void init() {
         NeoForge.EVENT_BUS.addListener(AnimalPopulations::onPosition);
         NeoForge.EVENT_BUS.addListener(AnimalPopulations::onDeath);
+        NeoForge.EVENT_BUS.addListener(AnimalPopulations::onBreed);
         NeoForge.EVENT_BUS.addListener(AnimalPopulations::onTick);
     }
 
@@ -43,6 +46,7 @@ public final class AnimalPopulations {
 
     /** Whether {@code entity} counts as a wild animal for thinning and spawn gating (excludes tamed pets). */
     public static boolean isTracked(LivingEntity entity) {
+        if (entity.getPersistentData().getBoolean(BRED)) return false;
         if (entity instanceof TamableAnimal tame && tame.isTame()) return false;
         return entity instanceof Animal || entity instanceof WaterAnimal || isTracked(entity.getType());
     }
@@ -97,6 +101,11 @@ public final class AnimalPopulations {
         if (!allowsNaturalSpawn(level, pos, species, level.getRandom().nextDouble())) {
             e.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
         }
+    }
+
+    /** Player-bred offspring are livestock, not animals taken from the wild population. */
+    private static void onBreed(BabyEntitySpawnEvent e) {
+        if (e.getChild() != null) e.getChild().getPersistentData().putBoolean(BRED, true);
     }
 
     private static void onDeath(LivingDeathEvent e) {

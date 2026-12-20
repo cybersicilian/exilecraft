@@ -14,3 +14,6 @@
 
 **Biome gems #3272 (12/20):** Existing generated Outwash rows and worldgen-only opalised bone supply alexandrite, kunzite and black opal; all three gem definitions exist. Strengthened GemFindsGameTest checks named hosts, biomes, tools and chances. Static data checks pass; Java is uncompiled and the GameTest unrun. Keep [#3272](https://github.com/cybersicilian/exilecraft/issues/3272) open until runtime verification.
 
+
+
+**Art pass 12/19** (included in the newer fg27-test-all build, **individual art still needs review**, [#3628](https://github.com/cybersicilian/exilecraft/issues/3628)): the 25 sea creatures have their own silhouettes, painted skins and spawn eggs (`tools/textures/sea_creatures.py` with `sea_shapes.py`, `sea_kit.py`, `sea_paint.py`; `docs/art/sea-creatures.png`); the Fish Pot and Box Trap have their own textures and models (`tools/textures/traps.py`); the 17 gadgets and 16 trinkets have their own icons (sheets `gadgets_01`, `trinkets_01`, drafts from PixelLab while ChatGPT's quota was out) and wings and packs are drawn on the wearer (`gadget/client/WornGadgets`, `tools/accessories/wing_skins.py`). `missing_art.py` lists 41 stand-ins, down from 74. The audit of sky cities, specialists and jobs found no missing art, only reuse to decide: [#3629](https://github.com/cybersicilian/exilecraft/issues/3629).
