@@ -51,6 +51,10 @@ public final class RiftFinds extends SavedData {
         return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(RiftFinds::new, RiftFinds::load, null), NAME);
     }
 
+    boolean isOpen(long key) {
+        return open.containsKey(key);
+    }
+
     /** All currently open overworld rift positions (#2379). */
     public static List<BlockPos> openRifts(MinecraftServer server) {
         RiftFinds f = of(server);

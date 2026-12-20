@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
  * through the arch and you are inside at the entrance, facing in, as the hatch puts you. Inside, the entrance's north
  * wall has a doorway niche holding the window's way back: walk north into it and you are out through the arch. The
  * plot is built before the window opens, so nothing is ever seen half laid. Without a see-through portal mod
- * ({@link SeeThroughPortals#get()} empty) nothing is raised and the hatch is the way in, as before; the hatch and the
+ * ({@link SeeThroughPortals#get()} empty) the shell still stands and the hatch is the way in; the hatch and the
  * sneak-use ways in and out stay either way (a broken arch never shuts a delve). Opening is idempotent in Exile
  * Portals (the same opening returns the window already there), so a restart simply opens it again.
  */
@@ -46,13 +46,16 @@ final class DelveWindows {
     static void look(ServerLevel overworld) {
         if (overworld.getGameTime() % EVERY != 0 || overworld.players().isEmpty()) return;
         SeeThroughPortals portals = SeeThroughPortals.get().orElse(null);
-        if (portals == null) return;
         DelveData data = DelveData.get(overworld.getServer());
         if (!data.planned()) return;
         for (DelvePlanned p : data.delves()) {
             if (OPEN.contains(p.site())) continue;
             Optional<BlockPos> mouth = data.mouth(p.site());
             if (mouth.isEmpty() || !near(overworld, mouth.get())) continue;
+            if (portals == null) {
+                ensureShell(overworld, data, p, mouth.get());
+                continue;
+            }
             if (open(overworld, portals, data, p, mouth.get())) OPEN.add(p.site());
         }
     }
@@ -82,12 +85,7 @@ final class DelveWindows {
             data.build(p.site());
         }
         DelvePalette palette = DelvePalette.of(p.delve().shell(), p.delve().style());
-        BlockPos door = data.door(p.site()).orElseGet(() -> {
-            BlockPos at = arch(overworld, mouth, palette);
-            DelveShells.raise(overworld, at, p, palette);   // the shell round it, once (#2344)
-            data.door(p.site(), at);
-            return at;
-        });
+        BlockPos door = ensureShell(overworld, data, p, mouth);
         DelveLayout.Cell e = layout.get().entrance();
         BlockPos niche = origin.offset(e.x(), e.y(), e.z() - 1);
         niche(interior, niche, palette);
@@ -101,6 +99,17 @@ final class DelveWindows {
             ExileLegends.LOG.error("Couldn't open delve {}'s doorway window; its hatch still goes in", p.site(), ex);
             return true;   // don't retry every two seconds; the hatch works
         }
+    }
+
+    /** Raises the surface shell once, independently of whether portal integration is installed. */
+    private static BlockPos ensureShell(ServerLevel level, DelveData data, DelvePlanned planned, BlockPos mouth) {
+        return data.door(planned.site()).orElseGet(() -> {
+            DelvePalette palette = DelvePalette.of(planned.delve().shell(), planned.delve().style());
+            BlockPos door = arch(level, mouth, palette);
+            DelveShells.raise(level, door, planned, palette);
+            data.door(planned.site(), door);
+            return door;
+        });
     }
 
     /**

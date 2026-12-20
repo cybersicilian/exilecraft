@@ -9,8 +9,8 @@ every quest objective inside it is met in a room the plan names.
 
 Status (2026-12-05): the pure rules run end to end and are tested. The game now plans every delve at world creation,
 keeps it with the world, and builds its interior in its own dimension on first entry (Exile Legends `delve`: a trapdoor
-at the site, or `/legends delve enter <site>`). Questlines are not played yet, and the shell above ground and the Exile
-Portals window are not built: those links are filed below. The risen dead rise in play, the trial chambers' fight
+at the site, or `/legends delve enter <site>`). Questlines are not played yet. The surface shell stands even without
+Exile Portals, which adds a window through the arch. The risen dead rise in play, the trial chambers' fight
 folded in (2026-12-10, § The rising), written but not yet built or booted. Grave
 goods and the hoard are placed (#2329, 2026-12-10). Epics: Exile AI [#1649](https://github.com/cybersicilian/exilecraft/issues/1649), places from lore
 [#1677](https://github.com/cybersicilian/exilecraft/issues/1677).
@@ -34,7 +34,7 @@ history event ─▶ site ─▶ delve (rooms, contents) ─▶ questline hooks 
 | 6 | **Director pacing** | At most two new questlines per realm a season; per player one event a day, quiet after loud, a sign before every strike; the town's tension holds trouble back | `story/Director`, `Pacing`, `Storyteller` | Built and tested (#1718, #1698); not wired in play |
 | 7 | **The letter** | A friend whose house holds the lead writes and asks; going opens the questline; each reply names its price | `story/Happenings` (`ASK`), `Letter` | Rules built and tested (#1698); letters in play are #1698's third step |
 | 8 | **Play** | Objectives tested by the server, the Journal, atlas pins, the party | Exile Legends | Not built ([#1660](https://github.com/cybersicilian/exilecraft/issues/1660)) |
-| 9 | **The delve in the world** | The delve laid out at the site's spot when its chunk generates: shell by kind and culture, rooms by the plan, graves, stones, heirlooms and the beast placed | `story/delve/Layouts` (seeded layout), Exile Legends `delve` (`DelvePlans`, `DelveData`, `DelvePlots`, `DelveBuilder`, `DelveMouths`); shells: Exile Wilderness `template_site` (#2262) | **Interiors built 2026-12-05** in `exile_legends:delves`, entered by a trapdoor at the site; shell and portal window not built ([#1677](https://github.com/cybersicilian/exilecraft/issues/1677), [#2344](https://github.com/cybersicilian/exilecraft/issues/2344)) |
+| 9 | **The delve in the world** | The delve laid out at the site's spot when its chunk generates: shell by kind and culture, rooms by the plan, graves, stones, heirlooms and the beast placed | `story/delve/Layouts` (seeded layout), Exile Legends `delve` (`DelvePlans`, `DelveData`, `DelvePlots`, `DelveBuilder`, `DelveMouths`); shells: Exile Wilderness `template_site` (#2262) | **Interiors built 2026-12-05** in `exile_legends:delves`, entered by a trapdoor at the site; surface shell and optional portal window await a client check ([#1677](https://github.com/cybersicilian/exilecraft/issues/1677), [#2344](https://github.com/cybersicilian/exilecraft/issues/2344)) |
 | 10 | **Deeds back** | What players did becomes history; next season's hooks read it | `story` `Deed`, world turn | Not built ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)) |
 
 Link 3 was the gap: the history knew where its ruins were and the director sent players to them, but nothing said what
@@ -132,7 +132,7 @@ left, 16 razed by one, 2 asked for by a friend's letter):
   blocks north of the hatch, its opening facing north, holding a window onto the threshold. Walk south through it and
   you are at the entrance, facing in; the entrance's north wall opens into a niche holding the way back, so walking
   north into it brings you out through the arch. The hatch and the sneak-use ways stay as the fallback, and without
-  Exile Portals nothing is raised. **The shell** (#2344, 2026-12-13, `DelveShells`): when the arch is first raised, a
+  Exile Portals the hatch under the shell remains the way in. **The shell** (#2344, 2026-12-13, `DelveShells`): when the arch is first raised, a
   shell in the delve's masonry is built round it and south over the hatch, by the delve's shell and decay: a broken
   ring of wall (tower 5 courses, keep 4, village, cloister and shrine 3, the rest 2, less what the years took), a
   roofed house for a crypt, an earth mound for a barrow, mossy rocks for a den. It follows the ground and sets blocks

@@ -72,6 +72,15 @@ public final class BrokenWorldGravity extends SavedData {
         if (level.players().isEmpty()) return;
         long tick = level.getGameTime();
         List<BlockPos> rifts = RiftFinds.openRifts(level.getServer());
+        // A closed rift may have left blocks in unloaded chunks. Retry when those chunks return,
+        // including after a server restart, without forcing them to load.
+        if (tick % LIFT_INTERVAL == 0L) {
+            BrokenWorldGravity data = of(level.getServer());
+            RiftFinds finds = RiftFinds.of(level.getServer());
+            for (long key : new ArrayList<>(data.byRift.keySet())) {
+                if (!finds.isOpen(key)) releaseLoaded(level, data, key);
+            }
+        }
         if (rifts.isEmpty()) return;
 
         for (BlockPos rift : rifts) {
@@ -134,17 +143,22 @@ public final class BrokenWorldGravity extends SavedData {
 
     /** Releases every block suspended by the rift at {@code riftPos}, dropping them back when the rift closes. */
     public static void onRiftClosed(ServerLevel level, BlockPos riftPos) {
-        BrokenWorldGravity data = of(level.getServer());
-        List<Lifted> lifted = data.byRift.remove(riftPos.asLong());
-        if (lifted == null || lifted.isEmpty()) return;
-        for (Lifted entry : lifted) {
-            if (!level.isLoaded(entry.suspended())) continue;
-            if (level.getBlockState(entry.suspended()).is(entry.state().getBlock())) {
-                // FallingBlockEntity.fall removes suspended and drops the block back down cleanly
+        releaseLoaded(level, of(level.getServer()), riftPos.asLong());
+    }
+
+    private static void releaseLoaded(ServerLevel level, BrokenWorldGravity data, long key) {
+        List<Lifted> lifted = data.byRift.get(key);
+        if (lifted == null) return;
+        boolean changed = lifted.removeIf(entry -> {
+            if (!level.isLoaded(entry.suspended())) return false;
+            if (level.getBlockState(entry.suspended()).equals(entry.state())) {
                 FallingBlockEntity.fall(level, entry.suspended(), entry.state());
             }
-        }
-        data.setDirty();
+            // A player may have changed the block; never replace their work.
+            return true;
+        });
+        if (lifted.isEmpty()) data.byRift.remove(key);
+        if (changed) data.setDirty();
     }
 
     public static boolean canLift(ServerLevel level, BlockPos pos, BlockState state) {
