@@ -3,14 +3,8 @@
   "allow_crystal": true,
   "inputs": [
     {
-      "type": "neoforge:components",
-      "items": ["tconstruct:modifier_crystal"],
-      "components": {
-        "minecraft:custom_data": {
-          "modifier": "exile_tinkers:tail_lamp"
-        }
-      },
-      "strict": false
+      "type": "exile_tinkers:modifier_crystal",
+      "modifier": "exile_tinkers:tail_lamp"
     }
   ],
   "level": {

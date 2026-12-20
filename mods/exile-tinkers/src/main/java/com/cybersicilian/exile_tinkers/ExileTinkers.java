@@ -28,6 +28,7 @@ public final class ExileTinkers {
 
     public ExileTinkers(IEventBus modBus, ModContainer container) {
         TinkersItems.register(modBus);
+        com.cybersicilian.exile_tinkers.recipes.ModifierCrystalIngredient.register(modBus);
         com.cybersicilian.exile_tinkers.classtools.ClassTools.register(modBus);   // the class tools' verbs (#542)
         com.cybersicilian.exile_tinkers.vessel.Vessels.register(modBus);   // wands and staves (#736)
         com.cybersicilian.exile_tinkers.jewel.Jewels.register(modBus);
