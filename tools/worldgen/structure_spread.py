@@ -709,12 +709,21 @@ def convert(row, eff, entry, world, biomes, starts):
     return row, override(row, eff, entry, world, placement, reason)
 
 
+# These sets have dependent placements which derive candidate positions from the original grid.
+# Goety's seven wings search within 12 chunks of the unmodified parent grid (#3644).
+GRID_LINKED = {"goety:wind_shrine"}
+
+
 def thin_on_ball(row, eff, entry, world):
     """The set as exile_wilderness:globe_spread: its random spread, each candidate kept with probability k."""
     p = eff["placement"]
     placement = {"type": GLOBE_SPREAD}
     placement.update((k, p[k]) for k in ("salt", "spacing", "separation", "spread_type", *KEPT_FIELDS) if k in p)
-    if isinstance(placement.get("spacing"), int) and isinstance(placement.get("separation"), int):
+    linked = row["set"] in GRID_LINKED
+    if linked:
+        # Match the expected attempts per area of the wider grid, without moving its candidates.
+        placement["frequency"] = placement.get("frequency", 1.0) / SPARSER**2
+    elif isinstance(placement.get("spacing"), int) and isinstance(placement.get("separation"), int):
         spacing = min(4096, round(placement["spacing"] * SPARSER))
         placement["spacing"] = spacing  # half as thick (SPARSER), its gap scaled with it and kept under the spacing
         placement["separation"] = min(spacing - 1, round(placement["separation"] * SPARSER))
@@ -723,7 +732,9 @@ def thin_on_ball(row, eff, entry, world):
     placement["globe"] = row["dimension"]
     dropped = sorted(set(p) - SPREAD_FIELDS)
     reason = (f"{row['attempts']:,.1f} attempts on the ball at spacing {row['spacing']}: thinned to stand evenly on it "
-              f"(globe_spread keeps a candidate with probability k), spacing x{SPARSER} (half as thick)")
+              "(globe_spread keeps a candidate with probability k), ")
+    reason += (f"keep the linked grid and divide frequency by {SPARSER} squared" if linked
+               else f"spacing x{SPARSER} (half as thick)")
     if dropped:
         reason += " (dropped " + ", ".join(dropped) + ")"
     row.update(decision="thin", reason=reason)

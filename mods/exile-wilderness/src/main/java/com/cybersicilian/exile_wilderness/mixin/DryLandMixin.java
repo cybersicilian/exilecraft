@@ -18,6 +18,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(Structure.class)
 public abstract class DryLandMixin {
+    // Height surveys for village sites also ask Goety about nearby shrines. Never assemble an impossible one.
+    @Inject(method = "findValidGenerationPoint", at = @At("HEAD"), cancellable = true)
+    private void exileWilderness$skipInnerShrine(Structure.GenerationContext ctx,
+                                                  CallbackInfoReturnable<Optional<Structure.GenerationStub>> cir) {
+        if (ShrineSite.excludesChunk((Structure) (Object) this, ctx)) cir.setReturnValue(Optional.empty());
+    }
+
     @WrapOperation(method = "findValidGenerationPoint", at = @At(value = "INVOKE",
             target = "Ljava/util/Optional;filter(Ljava/util/function/Predicate;)Ljava/util/Optional;", remap = false))
     private Optional<Structure.GenerationStub> exileWilderness$mountain(Optional<Structure.GenerationStub> stub,

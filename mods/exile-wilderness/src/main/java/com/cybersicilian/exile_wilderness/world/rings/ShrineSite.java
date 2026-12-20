@@ -22,6 +22,14 @@ public final class ShrineSite {
         return set != null && set.placement() instanceof GlobeSpreadPlacement;
     }
 
+    /** The chunk must pass even before Goety picks the precise start. Do this before its terrain survey. */
+    public static boolean excludesChunk(Structure structure, Structure.GenerationContext ctx) {
+        BiomeSource source = ctx.chunkGenerator().getBiomeSource();
+        if (!applies(structure, source, ctx.registryAccess())) return false;
+        RingLayout layout = ((RingBiomeSource) source).layout();
+        return layout != null && !eligible(layout, ctx.chunkPos().getMiddleBlockX(), ctx.chunkPos().getMiddleBlockZ());
+    }
+
     /** Retain the actual structure's predicate and all normal terrain and water checks (#3644). */
     public static boolean allows(Structure.GenerationContext ctx, BlockPos start) {
         RingBiomeSource rings = (RingBiomeSource) ctx.chunkGenerator().getBiomeSource();
