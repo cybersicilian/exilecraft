@@ -13,7 +13,7 @@
     {"at": 1, "reveals": ["name", "sketch"]},
     {"at": 2, "reveals": ["habitat", "level", "health"]},
     {"at": 3, "reveals": ["drops"]},
-    {"at": 5, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 5, "reveals": ["behaviour"]},
     {"at": 8, "reveals": ["lore"]}
   ]
 }

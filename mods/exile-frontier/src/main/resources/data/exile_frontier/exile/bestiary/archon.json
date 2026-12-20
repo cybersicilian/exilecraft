@@ -2,7 +2,7 @@
   "entity": "exile_frontier:archon",
   "kind": "boss",
   "act": 10,
-  "level": 1000,
+  "level": 999,
   "habitat": [
     "minecraft:overworld"
   ],
