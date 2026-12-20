@@ -226,8 +226,11 @@ def weapons(root, repo):
           {"level_display": "tconstruct:single_level", "modules": []})
         w(root, f"data/exile_tinkers/exile_tinkers/prefab_plans/{name}.json",
           {"output": f"exile_tinkers:{name}", "act": act, "skill": "smithing", "parts": parts(d), "fittings": fittings})
-        w(root, f"assets/exile_tinkers/models/item/{name}.json",
-          read(os.path.join(me_res, f"assets/{ME}/models/item/{name}.json")))
+        model = read(os.path.join(me_res, f"assets/{ME}/models/item/{name}.json"))
+        # The upstream model uses Forge's name for the same base and perspective schema.
+        if model.get("loader") == "forge:separate_transforms":
+            model["loader"] = "neoforge:separate_transforms"
+        w(root, f"assets/exile_tinkers/models/item/{name}.json", model)
         w(root, f"data/exile_tinkers/weapon_attributes/{name}.json",
           read(os.path.join(me_res, f"data/{ME}/weapon_attributes/{name}.json")))
         join_tags(root, f"exile_tinkers:{name}", f"exile_tinkers:{template}")
