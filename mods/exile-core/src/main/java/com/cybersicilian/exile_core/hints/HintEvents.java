@@ -69,7 +69,8 @@ public final class HintEvents {
 
     /** The first time the crosshair rests on a block within reach: the encounter with a thing found in the world. */
     private static void look(ServerPlayer player) {
-        if (!ExileHints.wants(player, "look")) return;
+        if (!ExileHints.wants(player, "look")
+                && !com.cybersicilian.exile_core.progress.ProgressTriggers.listens(player, "look")) return;
         if (!(player.pick(player.blockInteractionRange(), 1f, false) instanceof BlockHitResult hit)
                 || hit.getType() != HitResult.Type.BLOCK) return;
         BlockState state = player.level().getBlockState(hit.getBlockPos());
