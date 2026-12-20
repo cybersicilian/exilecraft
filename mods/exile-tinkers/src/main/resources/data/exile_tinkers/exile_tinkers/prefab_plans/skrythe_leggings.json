@@ -11,10 +11,13 @@
       "item": "monsterexpansion:skrythe_armorplate"
     },
     {
-      "item": "monsterexpansion:skrythe_armorplate"
+      "item": "monsterexpansion:skrythe_tail"
     },
     {
-      "item": "monsterexpansion:skrythe_tail"
+      "item": "monsterexpansion:monster_hardbone"
+    },
+    {
+      "item": "monsterexpansion:vocal_resonance_fold"
     }
   ]
 }

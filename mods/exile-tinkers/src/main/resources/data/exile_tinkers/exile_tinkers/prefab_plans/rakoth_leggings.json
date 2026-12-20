@@ -11,10 +11,13 @@
       "item": "monsterexpansion:rakoth_underplate"
     },
     {
-      "item": "monsterexpansion:rakoth_carapace"
+      "item": "monsterexpansion:rakoth_tail"
     },
     {
-      "item": "monsterexpansion:rakoth_tail"
+      "item": "monsterexpansion:monster_hardbone"
+    },
+    {
+      "item": "monsterexpansion:bedrock_core"
     }
   ]
 }

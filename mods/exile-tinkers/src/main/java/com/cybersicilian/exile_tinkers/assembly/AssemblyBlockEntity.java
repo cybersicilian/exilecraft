@@ -45,8 +45,8 @@ import org.jetbrains.annotations.Nullable;
  */
 @KeepsState.Exempt("A worksite: parts laid on a bench; breaking it returns them.")
 public class AssemblyBlockEntity extends BlockEntity {
-    /** The most stacks a plan takes: a Tinkers tool's four parts, or a gun's three and its fittings. */
-    public static final int MAX_PARTS = 6;
+    /** Rainfall Serenity uses four tool parts and five fittings. */
+    public static final int MAX_PARTS = 9;
     /** Smithing XP for a tool put together, raised by its grade; the first of each tool counts five times. */
     static final double XP_PER_TOOL = 4.0;
 

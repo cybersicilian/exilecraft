@@ -11,10 +11,13 @@
       "item": "monsterexpansion:rhyza_scale"
     },
     {
-      "item": "monsterexpansion:rhyza_fur"
+      "item": "monsterexpansion:rhyza_carapace"
     },
     {
-      "item": "monsterexpansion:rhyza_carapace"
+      "item": "monsterexpansion:monster_hardbone"
+    },
+    {
+      "item": "monsterexpansion:rhyza_gleam_core"
     }
   ]
 }

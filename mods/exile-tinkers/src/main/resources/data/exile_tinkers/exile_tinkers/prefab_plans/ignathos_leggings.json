@@ -11,10 +11,13 @@
       "item": "monsterexpansion:ignathos_hide"
     },
     {
-      "item": "monsterexpansion:ignathos_feather"
+      "item": "monsterexpansion:ignathos_tail"
     },
     {
-      "item": "monsterexpansion:ignathos_tail"
+      "item": "monsterexpansion:monster_hardbone"
+    },
+    {
+      "item": "monsterexpansion:catalytic_ignition_crop"
     }
   ]
 }

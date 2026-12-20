@@ -75,9 +75,10 @@ public class AssemblyRenderer implements BlockEntityRenderer<AssemblyBlockEntity
     private static void loose(List<ItemStack> parts, Level level, PoseStack pose, MultiBufferSource buffers,
                               int light, int overlay) {
         int n = parts.size();
+        double spacing = Math.min(0.22, 1.1 / Math.max(1, n - 1));
         for (int i = 0; i < n; i++) {
             pose.pushPose();
-            pose.translate(0.0, 0.02 + i * 0.002, (i - (n - 1) / 2.0) * 0.22);
+            pose.translate(0.0, 0.02 + i * 0.002, (i - (n - 1) / 2.0) * spacing);
             pose.mulPose(Axis.XP.rotationDegrees(90));
             pose.mulPose(Axis.ZP.rotationDegrees(-45));
             pose.scale(0.45F, 0.45F, 0.45F);

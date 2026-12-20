@@ -11,10 +11,13 @@
       "item": "monsterexpansion:leivekilth_armorplate"
     },
     {
-      "item": "monsterexpansion:leivekilth_rimepelt"
+      "item": "monsterexpansion:leivekilth_tail"
     },
     {
-      "item": "monsterexpansion:leivekilth_tail"
+      "item": "monsterexpansion:monster_hardbone"
+    },
+    {
+      "item": "monsterexpansion:deepfreeze_gland"
     }
   ]
 }

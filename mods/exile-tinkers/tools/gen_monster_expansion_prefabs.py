@@ -40,31 +40,35 @@ def me(*items):
 # set -> (born trait, act, skill, fittings by slot, lang title)
 SETS = {
     "skrythe": ("skrythe_might", 2, "smithing", {
-        "helmet": me("skrythe_armorplate", "skrythe_armorplate", "skrythe_frill"),
-        "chestplate": me("skrythe_armorplate", "skrythe_wing_membrane", "skrythe_wing_membrane"),
-        "leggings": me("skrythe_armorplate", "skrythe_armorplate", "skrythe_tail"),
-        "boots": me("skrythe_armorplate", "skrythe_armorplate")}, "Skrythe"),
+        "helmet": me("skrythe_armorplate", "skrythe_frill"),
+        "chestplate": me("skrythe_armorplate", "skrythe_wing_membrane"),
+        "leggings": me("skrythe_armorplate", "skrythe_tail"),
+        "boots": me("skrythe_armorplate", "skrythe_fang")}, "Skrythe"),
     "ignathos": ("ignathos_precision", 3, "tailoring", {
-        "helmet": me("ignathos_hide", "ignathos_feather", "ignathos_beak"),
-        "chestplate": me("ignathos_hide", "ignathos_hide", "ignathos_talon"),
-        "leggings": me("ignathos_hide", "ignathos_feather", "ignathos_tail"),
+        "helmet": me("ignathos_feather", "ignathos_beak"),
+        "chestplate": me("ignathos_hide", "ignathos_talon"),
+        "leggings": me("ignathos_hide", "ignathos_tail"),
         "boots": me("ignathos_hide", "ignathos_talon")}, "Ignathos"),
     "rakoth": ("rakoth_mass", 4, "smithing", {
-        "helmet": me("rakoth_carapace", "sedimentary_scarp_shell", "rakoth_horn"),
-        "chestplate": me("rakoth_carapace", "rakoth_underplate", "sedimentary_scarp_shell"),
-        "leggings": me("rakoth_underplate", "rakoth_carapace", "rakoth_tail"),
+        "helmet": me("rakoth_carapace", "rakoth_horn"),
+        "chestplate": me("rakoth_carapace", "sedimentary_scarp_shell"),
+        "leggings": me("rakoth_underplate", "rakoth_tail"),
         "boots": me("rakoth_carapace", "rakoth_carapace")}, "Rakoth"),
     "leivekilth": ("leivekilth_frost", 5, "smithing", {
-        "helmet": me("leivekilth_armorplate", "hoarfrost_shard", "hoarfrost_shard"),
-        "chestplate": me("leivekilth_armorplate", "leivekilth_rimepelt", "hoarfrost_shard"),
-        "leggings": me("leivekilth_armorplate", "leivekilth_rimepelt", "leivekilth_tail"),
+        "helmet": me("leivekilth_armorplate", "hoarfrost_shard"),
+        "chestplate": me("leivekilth_armorplate", "hoarfrost_shard"),
+        "leggings": me("leivekilth_armorplate", "leivekilth_tail"),
         "boots": me("leivekilth_armorplate", "leivekilth_rimepelt")}, "Leivekilth"),
     "rhyza": ("rhyza_cloak", 8, "tailoring", {
-        "helmet": me("rhyza_fur", "rhyza_fur", "rhyza_scale"),
-        "chestplate": me("rhyza_scale", "rhyza_fur", "rhyza_carapace"),
-        "leggings": me("rhyza_fur", "rhyza_scale", "rhyza_tail"),
+        "helmet": me("rhyza_fur", "rhyza_scale"),
+        "chestplate": me("rhyza_scale", "rhyza_carapace"),
+        "leggings": me("rhyza_fur", "rhyza_tail"),
         "boots": me("rhyza_scale", "rhyza_claw")}, "Rhyza"),
 }
+# Each piece retains monster-specific material, a hardbone binding and its rare core.
+ORGANS = {"skrythe": "vocal_resonance_fold", "ignathos": "catalytic_ignition_crop",
+          "rakoth": "bedrock_core", "leivekilth": "deepfreeze_gland", "rhyza": "rhyza_gleam_core"}
+
 # Rolled material tiers (plating, maille) by act, for creative and loot rolls.
 TIERS = {2: (1, 2), 3: (1, 2), 4: (2, 3), 5: (2, 3), 8: (3, 4)}
 
@@ -90,16 +94,16 @@ TRAIT_LANG = {
 # weapon -> (our prefab definition used as its template, born trait, act, fittings: the organ first, lang title)
 WEAPONS = {
     "horn_of_the_shattercry": ("troll_weapon_column", "shattercry", 2,
-                               me("vocal_resonance_fold", "skrythe_armorplate", "skrythe_wing_membrane"),
+                               me("vocal_resonance_fold", "skrythe_armorplate", "monster_hardbone"),
                                "Horn of the Shattercry"),
     "charcraw": ("ghost_sword", "charcraw_burst", 3,
                  me("catalytic_ignition_crop", "ignathos_beak", "monster_hardbone"), "Charcraw"),
     "spire_shell_bulwark": ("ghost_sword", "bulwark_charge", 4,
-                            me("bedrock_core", "rakoth_carapace", "sedimentary_scarp_shell"), "Spire Shell Bulwark"),
+                            me("bedrock_core", "rakoth_carapace", "monster_hardbone"), "Spire Shell Bulwark"),
     "rimescourge": ("troll_weapon_column", "rimescourge_slam", 5,
-                    me("deepfreeze_gland", "leivekilth_tusk", "hoarfrost_shard"), "Rimescourge"),
+                    me("deepfreeze_gland", "leivekilth_tusk", "monster_hardbone"), "Rimescourge"),
     "duskrend": ("stymphalian_bird_dagger", "duskrend_counter", 8,
-                 me("rhyza_gleam_core", "serrated_sharpclaw", "rhyza_claw"), "Duskrend"),
+                 me("rhyza_gleam_core", "serrated_sharpclaw", "monster_hardbone"), "Duskrend"),
 }
 ME_RESOURCES = "mods/monster-expansion/src/main/resources"
 
@@ -183,7 +187,7 @@ def main(root):
             w(root, f"data/exile_tinkers/tinkering/tool_definitions/{piece}.json", d)
             w(root, f"data/exile_tinkers/exile_tinkers/prefab_plans/{piece}.json",
               {"output": f"exile_tinkers:{piece}", "act": act, "skill": skill, "parts": parts(d),
-               "fittings": fittings[slot]})
+               "fittings": fittings[slot] + me("monster_hardbone", ORGANS[name])})
             w(root, f"assets/exile_tinkers/models/item/{piece}.json", {"parent": f"{ME}:item/{piece}"})
             join_tags(root, f"exile_tinkers:{piece}", f"exile_tinkers:divine_{slot}")
             tag.append(f"exile_tinkers:{piece}")

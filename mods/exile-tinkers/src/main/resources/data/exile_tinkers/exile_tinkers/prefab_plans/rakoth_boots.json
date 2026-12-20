@@ -12,6 +12,12 @@
     },
     {
       "item": "monsterexpansion:rakoth_carapace"
+    },
+    {
+      "item": "monsterexpansion:monster_hardbone"
+    },
+    {
+      "item": "monsterexpansion:bedrock_core"
     }
   ]
 }
