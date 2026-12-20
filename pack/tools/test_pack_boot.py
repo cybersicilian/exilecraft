@@ -127,7 +127,7 @@ class ArtifactsTest(unittest.TestCase):
         self.assertNotEqual(failed.returncode, 0)
         self.assertIn("Server: exited (0)", failed.stdout)
         self.assertFalse((run / "client-test").exists())
-        run_server.write_text("#!/bin/sh\necho 'Done (1.0s)! For help'\nread command\n[ \"$command\" = stop ]\n")
+        run_server.write_text("#!/bin/sh\necho 'Done (1.0s)! For help'\nread command\n[ \"$command\" = list ] || exit 1\necho 'There are 0 of a max of 20 players online:'\nread command\n[ \"$command\" = stop ]\n")
         ready = subprocess.run(cmd, env=run_env, text=True, capture_output=True, timeout=8)
         self.assertEqual(ready.returncode, 0, ready.stdout + ready.stderr)
         self.assertIn("Client: ready", ready.stdout)
@@ -196,11 +196,11 @@ class BootTest(unittest.TestCase):
         (self.root / "logs").mkdir()
         (self.root / "crash-reports").mkdir()
 
-    def run_server(self, body, timeout=2):
+    def run_server(self, body, timeout=2, *args):
         run = self.root / "run.sh"
         run.write_text("#!/usr/bin/env bash\n" + body)
         run.chmod(0o755)
-        return self.boot("server", timeout)
+        return self.boot("server", timeout, *args)
 
     def boot(self, side, timeout, *args):
         return subprocess.run([sys.executable, BOOT, side, self.root, "--timeout", str(timeout), *args],
@@ -213,6 +213,15 @@ test "$command" = stop
 """)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Server: ready", (self.root / "boot-summary.txt").read_text())
+
+    def test_list_probe_must_answer_before_stop(self):
+        result = self.run_server("""echo 'Done (1.0s)! For help'
+read -r command
+test "$command" = list || exit 2
+read -r command
+""", 0.5, "--probe-ready")
+        self.assertIn("timeout before readiness", result.stdout)
+        self.assertNotIn("Sent stop", result.stdout)
 
     def test_zero_exit_before_ready_fails(self):
         result = self.run_server("exit 0\n")

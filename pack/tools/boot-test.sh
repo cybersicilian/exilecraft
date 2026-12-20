@@ -84,5 +84,5 @@ done
 # One modded Minecraft per machine (tools/game-slot): wait for the slot before booting.
 "$ROOT/tools/game-slot/game-slot.sh" boot-test || exit 1
 python3 "$ROOT/pack/tools/boot-check.py" server "$PWD" \
-  --timeout "${BOOT_TIMEOUT:-900}" --hold "${BOOT_HOLD:-0}"
+  --probe-ready --timeout "${BOOT_TIMEOUT:-900}" --hold "${BOOT_HOLD:-0}"
 [ "${BOOT_CLIENT:-0}" != 1 ] || exec "$ROOT/pack/tools/boot-client.sh"

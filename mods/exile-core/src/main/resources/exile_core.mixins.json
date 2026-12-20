@@ -146,6 +146,7 @@
     "CreateStoreBlocksMixin",
     "ToolboxBlocksMixin",
     "world.ChunkMapUpdateMixin",
+    "world.StaleUnloadMixin",
     "world.ChunkStorageScanMixin",
     "world.ServerLevelUpdateMixin",
     "world.PrepareLevelsMixin",

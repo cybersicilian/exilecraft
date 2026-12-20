@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 SERVER_READY = re.compile(r"\bDone \(\d+(?:\.\d+)?s\)! For help")
+LIST_REPLY = re.compile(r"\bThere are \d+ of a max of \d+ players online")
 CLIENT_READY = re.compile(r"Sound engine started|OpenAL initialized")
 DIAGNOSTIC = re.compile(r"ERROR|Exception|Done \(|Mixin apply failed|Mixin transformation|Missing or unsupported mandatory")
 
@@ -46,10 +47,12 @@ def stop_group(process: subprocess.Popen, grace: float = 10) -> None:
 
 
 def observe(process: subprocess.Popen, directory: Path, log: Path, side: str,
-            timeout: float, hold: float, old_crashes: set[Path]) -> str:
+            timeout: float, hold: float, old_crashes: set[Path], probe_ready: bool = False) -> str:
     ready_marker = SERVER_READY if side == "server" else CLIENT_READY
     deadline = time.monotonic() + timeout
     ready_at = stop_at = None
+    probing = False
+    progress = ["Stopping the server", "Stopping server", "Saving worlds", "All dimensions are saved"]
     offset = 0
     while True:
         now = time.monotonic()
@@ -66,11 +69,29 @@ def observe(process: subprocess.Popen, directory: Path, log: Path, side: str,
                         print(line, end="", flush=True)
                     if "This crash report has been saved to" in line:
                         return "crash"
-                    if ready_at is None and ready_marker.search(line):
-                        ready_at = now
+                    if stop_at is not None:
+                        for marker in tuple(progress):
+                            if marker in line:
+                                print(f"Stop +{now-stop_at:.2f}s {marker}", flush=True)
+                                progress.remove(marker)
+                    if ready_at is None and (LIST_REPLY if probing else ready_marker).search(line):
+                        if side == "server" and probe_ready and not probing:
+                            if exited is not None:
+                                continue
+                            assert process.stdin is not None
+                            try:
+                                process.stdin.write(b"list\n")
+                                process.stdin.flush()
+                            except BrokenPipeError:
+                                return "exited before readiness"
+                            probing = True
+                        else:
+                            ready_at = now
         if set((directory / "crash-reports").glob("crash-*")) - old_crashes:
             return "crash"
         if exited is not None:
+            if stop_at is not None:
+                print(f"Stop +{now-stop_at:.2f}s exit {exited}", flush=True)
             ready = ready_at is not None and (side == "client" or stop_at is not None)
             return "ready" if ready and exited == 0 else f"exited ({exited})"
         if side == "client" and ready_at is not None:
@@ -84,7 +105,8 @@ def observe(process: subprocess.Popen, directory: Path, log: Path, side: str,
                 process.stdin.flush()
             except BrokenPipeError:
                 return "exited before shutdown"
-            stop_at = now
+            stop_at = time.monotonic()
+            print(f"Sent stop {stop_at-ready_at:.2f}s after readiness", flush=True)
         if stop_at is not None and now - stop_at >= 30:
             return "timeout waiting for shutdown"
         time.sleep(0.1)
@@ -106,7 +128,8 @@ def dump_threads(process: subprocess.Popen, directory: Path) -> None:
         print(f"Stop hung (#3553): thread dump {target}")
 
 
-def boot(side: str, directory: Path, timeout: float, hold: float, client_command: str | None) -> str:
+def boot(side: str, directory: Path, timeout: float, hold: float, client_command: str | None,
+         probe_ready: bool = False) -> str:
     server = side == "server"
     launch_log = directory / ("boot.log" if server else "launch.log")
     log = launch_log if server else directory / "logs/latest.log"
@@ -119,7 +142,7 @@ def boot(side: str, directory: Path, timeout: float, hold: float, client_command
                                    stdin=subprocess.PIPE if server else subprocess.DEVNULL,
                                    start_new_session=True)
         try:
-            status = observe(process, directory, log, side, timeout, hold, old_crashes)
+            status = observe(process, directory, log, side, timeout, hold, old_crashes, probe_ready)
             if status == "timeout waiting for shutdown":
                 dump_threads(process, directory)
         finally:
@@ -150,6 +173,7 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=900)
     parser.add_argument("--hold", type=float, default=0)
     parser.add_argument("--client-command")
+    parser.add_argument("--probe-ready", action="store_true", help="Wait for a server list reply after Done")
     args = parser.parse_args()
     if args.side == "client" and not args.client_command:
         parser.error("--client-command is required for a client boot")
@@ -157,7 +181,7 @@ def main() -> int:
         parser.error("timeout must be positive and hold must be nonnegative")
     signal.signal(signal.SIGTERM, interrupted)
     try:
-        status = boot(args.side, args.directory.resolve(), args.timeout, args.hold, args.client_command)
+        status = boot(args.side, args.directory.resolve(), args.timeout, args.hold, args.client_command, args.probe_ready)
     except (OSError, KeyboardInterrupt) as exc:
         print(f"{args.side.title()}: launch failed or interrupted ({exc})", flush=True)
         return 1

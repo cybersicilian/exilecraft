@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.gen;
 
+import com.cybersicilian.exile_core.ExileCore;
 import com.google.common.collect.MapMaker;
 import java.util.HashSet;
 import java.util.List;
@@ -78,7 +79,11 @@ public final class ParallelSteps {
     public static CompletableFuture<ChunkAccess> submit(ServerLevel level, ChunkStep step, ChunkPos pos,
                                                         Supplier<CompletableFuture<ChunkAccess>> work) {
         return AREAS.computeIfAbsent(level, l -> new WriteAreas(Util.backgroundExecutor()))
-                .submit(pos, Math.max(0, step.blockStateWriteRadius()), work);
+                .submit(pos, Math.max(0, step.blockStateWriteRadius()), work)
+                .whenComplete((chunk, failure) -> {
+                    if (failure != null) ExileCore.LOGGER.error("Worldgen step {} failed in {} at chunk {}",
+                            step.targetStatus().getName(), level.dimension().location(), pos, failure);
+                });
     }
 
     private static Set<ChunkStatus> steps() {
