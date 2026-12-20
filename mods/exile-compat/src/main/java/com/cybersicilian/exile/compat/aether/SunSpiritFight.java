@@ -96,7 +96,7 @@ public final class SunSpiritFight {
         if (!(direct instanceof Projectile c) || !SunRally.iceCrystal(c)) return false;
         if (!(src.getEntity() instanceof LivingEntity by) || by == s) return false;
         SunRally.Ball b = SunRally.ball(c);
-        if (b != null && b.mode == SunRally.Mode.DRIVE) return false;
+        if (b != null && b.spirit == s && b.mode == SunRally.Mode.DRIVE) return false;
         SunCues.glance(level, c.position());
         SunRally.forget(c);
         c.discard();
