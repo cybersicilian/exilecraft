@@ -290,8 +290,7 @@ merge_tag("item", "c:resins", [i("pine_resin"), {"id": "hexalia:tree_resin", "re
 # Gall-Oak Pasture oak galls (#3268): drop from Dynamic Trees and vanilla oak leaves in Gall-Oak Pasture (unless
 # sheared or silk-touched), leach richer tannin in the Chemist's tub, and crush into black dye.
 w(f"assets/{NS}/models/item/oak_gall.json", {
-    "_comment": "Stand-in until ChatGPT item draft (#3315).",
-    "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/brown_dye"}})
+    "parent": "minecraft:item/generated", "textures": {"layer0": i("item/oak_gall")}})
 w(f"data/{NS}/loot_table/gameplay/oak_gall.json", {
     "type": "minecraft:block",
     "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
@@ -304,6 +303,7 @@ w(f"data/{NS}/loot_modifiers/oak_gall.json", {
     "type": "neoforge:add_table",
     "conditions": [
         {"condition": "minecraft:any_of", "terms": [
+            {"condition": "neoforge:loot_table_id", "loot_table_id": "dynamictrees:blocks/oak_leaves"},
             {"condition": "neoforge:loot_table_id", "loot_table_id": "dynamictrees:trees/leaves/oak"},
             {"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:blocks/oak_leaves"}]},
         {"condition": "minecraft:location_check", "predicate": {"biomes": i("gall_oak_pasture")}},

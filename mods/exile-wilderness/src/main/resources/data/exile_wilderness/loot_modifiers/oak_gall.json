@@ -6,6 +6,10 @@
       "terms": [
         {
           "condition": "neoforge:loot_table_id",
+          "loot_table_id": "dynamictrees:blocks/oak_leaves"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
           "loot_table_id": "dynamictrees:trees/leaves/oak"
         },
         {
