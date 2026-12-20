@@ -5,6 +5,7 @@
   "plugin": "com.cybersicilian.exile.compat.CompatMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "alexsmobs.NoPupfishSearchMixin",
     "thesift.SingerBarterMixin",
     "SableIdlePhysicsMixin",
     "benches.BenchBlockMixin",
@@ -132,7 +133,6 @@
     "minetorio.KitTabsMixin",
     "minetorio.CircuitWireAnchorMixin",
     "curios.PredicateKeyCacheMixin",
-    "alexsmobs.NoPupfishSearchMixin",
     "critters.GrapplingHookSilkMixin",
     "terracurio.InfoHudOverlayMixin"
   ],
