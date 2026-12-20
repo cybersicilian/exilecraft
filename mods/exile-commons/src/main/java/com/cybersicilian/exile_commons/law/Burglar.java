@@ -13,6 +13,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.CrimeActs;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -150,12 +151,11 @@ final class Burglar {
      * How long an unseen take from an owned room goes unnoticed, in ticks: until the next dawn with Ghost, a day
      * with Swap when something was left in its place ({@code decoy}); 0 when it is noticed at once.
      */
-    static long unnoticedFor(ServerLevel level, ServerPlayer p, boolean decoy) {
+    static long unnoticedFor(ServerLevel level, BlockPos at, ServerPlayer p, boolean decoy) {
         long wait = 0;
         if (decoy && ExileSkills.has(p, SWAP)) wait = SWAP_TICKS;
         if (ExileSkills.has(p, GHOST)) {
-            long day = level.getServer().overworld().getDayTime() % 24_000L;
-            wait = Math.max(wait, 24_000L - day);
+            wait = Math.max(wait, LocalSky.ticksToMorningAt(level, at));
         }
         return wait;
     }

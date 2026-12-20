@@ -39,6 +39,7 @@ import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.ledger.LedgerPlaces;
 import com.cybersicilian.exile_core.lore.LoreBooks;
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.delve.DelveData;
 import com.cybersicilian.exile_legends.delve.DelveGoods;
@@ -688,7 +689,7 @@ public final class Undertakings {
             WATCHED.remove(key);
             return true;
         }
-        if (!server.overworld().isNight()) return false;
+        if (!LocalSky.isNightAt(server.overworld(), new BlockPos(town.x(), 0, town.z()))) return false;
         if (WATCHED.merge(key, 1, Integer::sum) < WATCH) return false;
         WATCHED.remove(key);
         return true;

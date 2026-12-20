@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -335,14 +336,14 @@ public final class OddJobsWaveTenPerks {
         }
 
         // Stargazing: North Star, Make a Wish, Meteor Watch, Star-Crossed under night sky
-        if (p.isSecondaryUseActive() && level.isNight() && level.canSeeSky(p.blockPosition().above())) {
+        if (p.isSecondaryUseActive() && LocalSky.isNightAt(level, p.blockPosition()) && level.canSeeSky(p.blockPosition().above())) {
             if (ExileSkills.has(p, NORTH_STAR)) {
                 level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 2.5, p.getZ() - 3.0, 6, 0.1, 0.1, 0.1, 0.01);
                 ExileXp.awardFirst(p, Skill.named("stargazing"), 4.0, "north_star");
             }
-            long night = level.getDayTime() / 24000L;
+            long night = LocalSky.localDayAt(level, p.blockPosition());
             if ((ExileSkills.has(p, MAKE_A_WISH) || ExileSkills.has(p, METEOR_WATCH) || ExileSkills.has(p, STAR_CROSSED))
-                    && p.getPersistentData().getLong(WISH_NIGHT_KEY) != night) {
+                    && (!p.getPersistentData().contains(WISH_NIGHT_KEY) || p.getPersistentData().getLong(WISH_NIGHT_KEY) != night)) {
                 p.getPersistentData().putLong(WISH_NIGHT_KEY, night);
                 p.addEffect(new MobEffectInstance(MobEffects.LUCK, 1200, 1));
                 if (ExileSkills.has(p, MAKE_A_WISH)) ExileXp.awardFirst(p, Skill.named("stargazing"), 5.0, "make_a_wish:" + night);
@@ -444,10 +445,10 @@ public final class OddJobsWaveTenPerks {
                 m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, false, false));
             }
         }
-        long dayTime = level.getDayTime() % 24000L;
+        long dayTime = LocalSky.tickOfDayAt(level, p.blockPosition());
         if (dayTime < 400L) {
-            long day = level.getDayTime() / 24000L;
-            if (p.getPersistentData().getLong(WATCH_REST_DAY) != day) {
+            long day = LocalSky.localDayAt(level, p.blockPosition());
+            if (!p.getPersistentData().contains(WATCH_REST_DAY) || p.getPersistentData().getLong(WATCH_REST_DAY) != day) {
                 p.getPersistentData().putLong(WATCH_REST_DAY, day);
                 if (ExileSkills.has(p, NIGHT_SHIFT)) {
                     p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0));

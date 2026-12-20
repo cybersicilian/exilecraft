@@ -118,6 +118,8 @@ their events) may ask the level as vanilla does.
 | Starfall Night: each player's own night on the feast's date, and about one random night a month (#3276) | Legends `calendar/StarfallNight` |
 | Shades of the restless dead, the Wreckers' shore lights | by the town's clock (`TownClock.night`) |
 | Sun Disc's dazzle, Shadow Reap | Tinkers `artefact/verb/Act5Verbs`, `Act9Verbs` |
+| Party watches use the defended town’s night. Ghost expires at the stolen-from room’s next waking sun, capped at one day as for sleep. | Legends `Undertakings`, Commons `law/Burglar` |
+| Sun Dial, stargazing, Night Shift and Tracks at Dawn use the player’s sun and local day. | Core `WrittenFeatVerbs`, `OddJobsWaveTenPerks` |
 | The Archivist's daytime refusal | Frontier `foundry/BoundCaptives` |
 
 **Kept on the world clock** (the prime meridian's sun), on purpose:

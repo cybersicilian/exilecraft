@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.BlockSense;
 import com.cybersicilian.exile_core.skills.Stance;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -198,10 +199,10 @@ public final class WrittenFeatVerbs {
         Feel f = feel(p);
         long since = Stance.crouchStartedAt(p);
         if (Stance.crouchingFor(p) < LOOK_UP_TICKS || p.getXRot() > LOOK_UP || f.skyFor == since) return;
-        boolean day = level.isDay();
+        boolean day = LocalSky.dayAt(level, p.blockPosition());
         if (day && !has(p, SUN_DIAL) || !day && !has(p, MOON_CALF)) return;
         f.skyFor = since;
-        double share = day ? (level.getDayTime() % 24_000L) / 12_000.0 : level.getMoonBrightness();
+        double share = day ? LocalSky.tickOfDayAt(level, p.blockPosition()) / 12_000.0 : level.getMoonBrightness();
         Cue.glance(p, Cue.hands(p), Cue.Gauge.TIME, share, new ItemStack(Items.CLOCK));
     }
 

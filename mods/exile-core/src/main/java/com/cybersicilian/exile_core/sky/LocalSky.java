@@ -373,6 +373,16 @@ public final class LocalSky {
         return true;
     }
 
+    /** Wait for the next local waking sun. In a polar night we wait a full day, as for sleep. */
+    public static long ticksToMorningAt(ServerLevel level, BlockPos pos) {
+        Geo.Frame frame = local(level) ? frame(level) : null;
+        if (frame == null) return (long) DAY - Math.floorMod(level.getDayTime(), (long) DAY);
+        Geo.Position g = Geo.at(frame, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        long wait = Sky.ticksToMorning(CALIBRATION, level.getDayTime(), dayOfYear(level),
+                g.latitude(), g.longitude(), (long) DAY);
+        return wait < 0 ? (long) DAY : wait;
+    }
+
     // ---- sleep and phantoms ----
 
     /**
@@ -382,15 +392,11 @@ public final class LocalSky {
     static void onSleepFinished(SleepFinishedTimeEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !local(level)) return;
         long now = level.getDayTime();
-        double doy = dayOfYear(level);
-        Geo.Frame frame = cache(level).frame;
         long wait = -1;
         for (ServerPlayer p : level.players()) {
             if (!p.isSleeping()) continue;
             BlockPos at = p.getSleepingPos().orElse(p.blockPosition());
-            Geo.Position g = Geo.at(frame, at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
-            long t = Sky.ticksToMorning(CALIBRATION, now, doy, g.latitude(), g.longitude(), (long) DAY);
-            wait = Math.max(wait, t < 0 ? (long) DAY : t);
+            wait = Math.max(wait, ticksToMorningAt(level, at));
         }
         if (wait > 0) e.setTimeAddition(now + wait);
     }

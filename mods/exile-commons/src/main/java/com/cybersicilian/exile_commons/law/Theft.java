@@ -180,7 +180,7 @@ final class Theft {
         Crime crime = Crime.of(CrimeKind.THEFT, thief, s.owner(), value);
         boolean unseen = !Witnesses.seenByTownsfolk(level.getServer(), seen, thief);
         // Swap and Ghost: an unseen take from a room is noticed late, a day or at the next dawn.
-        long wait = s.inside() && unseen ? Burglar.unnoticedFor(level, p, decoy) : 0;
+        long wait = s.inside() && unseen ? Burglar.unnoticedFor(level, s.pos(), p, decoy) : 0;
         if (wait > 0) Burglar.later(level, s.pos(), crime, wait);
         else Witnesses.report(level, s.pos(), crime, List.copyOf(seen));
         Burglar.took(level, p, s.pos(), crime, unseen && wait == 0);   // Grave Robbing's Fill It In may yet cover it
