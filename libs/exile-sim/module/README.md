@@ -44,3 +44,24 @@ one database holds a server's history and its economy, and `econ_push` of a new 
 `GAME_DIR/config/exile_core-sim.toml`. The game shows the key with `admit` before `create_world` and before a new
 world's `econ_push`, from `EXILE_SIM_KEY` in its environment if set, else that file. Running the script again updates a
 server's module in place; publishing is Ian's word each time.
+
+## Updating an existing world simulation (#3634)
+
+When a game needs a newer contract, record the database and URL in the existing instance's
+`config/exile_core-sim.toml`. Keep the database, gate and save identities together. Use a disposable server for
+`check.py`. It creates worlds, rewinds ledgers and sets a gate. Its closing check waits for the economy scheduler
+to advance a season with no player driving the realm.
+
+1. Check the existing database's identity and owner, current `sim_contract`, world and ledger counts, and
+   `SELECT id, time FROM econ_world`. A CLI login that lists databases can still fail an owner SQL request.
+   If that happens, sign in again as the owner before continuing.
+2. Extract `exile_core/sim/exile_sim_module.wasm` from the installed Core jar. Rehearse the upgrade on a disposable
+   database with the old table definitions and populated ledgers. Check a turn on an existing world after the update.
+3. With Ian's approval for that publish, use the existing database name and the tested binary. For Maincloud use
+   `spacetime publish --no-config --server maincloud --delete-data=never --bin-path "$wasm" "$db"`.
+   Read the migration plan before answering. Contract 2 to 3 rebuilds the `my_worlds` view and disconnects clients.
+   The CLI can allow that disconnection while still refusing data deletion. Do not run server setup to change a contract.
+4. Check `speak 3` and read `SELECT contract, oldest FROM sim_contract` again. Compare the database identity,
+   world and ledger counts and economy IDs. Read the time counters again after a scheduler tick.
+5. Reconnect using the latest matching save. Opening a save behind its ledger can rewind newer turns.
+   Verify history, a season, and the town economy in the game log before marking gameplay checked.
