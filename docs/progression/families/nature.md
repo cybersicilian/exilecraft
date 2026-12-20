@@ -134,6 +134,22 @@ sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tool
    Farming); each apiary upgrade checked to be a verb; tribute and resurrection effects checked to make no gear or ore;
    the Oritech gene lab at Act 7. Where: #54, Complicated Bees fork, Oritech fork. Done when two species cross with
    Ledger odds the tests verify.
+   **Audit 2026-12-20 (#810):** The pack pins upstream Complicated Bees 3.6.2, not a checked-in fork.
+   `BeeGenes` reads its own chromosomes; the shared `Breeding` and `Mutation` rules currently drive crops, not
+   apiary crosses. The Ledger's existing breeding page is crop-oriented. The pinned jar's `UpgradeItem` exposes
+   speed, efficiency, output and processing modifiers; its guide explicitly describes basic and royal as speed and
+   efficiency boosts. These are machine upgrades, not proven apiary verbs; all eight need a use-by-use audit and
+   a pack decision or implementation. Its `TributeEffect` selects a nearby animal and rolls that animal's loot table,
+   so modded loot can include prohibited items; it is not safe to assume its output is limited. `ResurrectionEffect`
+   consumes listed drops and spawns mobs, which can in turn have arbitrary loot; direct and indirect outputs need
+   checking. `ExplorerEffect` calls vanilla `giveExperiencePoints`, not Farming XP.
+
+   **Implementation sequence:** (1) integrate the shipped bee breeding path with the shared genome, including
+   existing bee data and explicit species-mutation conditions and persisted failure counts; (2) expose the same
+   mutation and current bad-luck odds in the Ledger and verify a real two-species cross against them; (3) award
+   Farming XP once per discovered species and true-bred line, and route explorer rewards to Farming; (4) implement
+   and test the upgrade verbs and an output policy for tribute and resurrection; (5) build the Act 7 Oritech
+   sample-and-imprint machine with recipes and tests. Keep #810 open until the integration and runtime checks pass.
 8. **Vanilla bees join the one genome**
    What: vanilla bees become Complicated Bees' common wild species; the crafted beehive is the Act 1 skep until the fork
    adds one. Why: design "vanilla bees become the common wild species". Where: the fork (#54). Done when a vanilla
@@ -213,8 +229,8 @@ Beyond the script:
 - Kept, checked: honey droplet (the pressing product; bottles and Create honey are filled from it, not a second
   route), honeyed planks (intermediate for two recipes), the wax decor set (decor), the meter (already hooked to the
   Ledger as a second meter), the Dynamic Trees dirt bucket and mega seeds (verbs), the analyzer and microscope (hooked).
-- Apiary upgrades: waxed and honeyed upgrades may be pure rate tiers too; left for the fork to check (hook 7), since
-  the upgrades' effects aren't in the index.
+- Machine upgrades: all eight expose numeric machine modifiers in the pinned jar; their actual consumers and any
+  intended distinct verbs still need checking and implementation (hook 7).
 
 Requests: none new. Old worlds: none exist yet, so no conversion recipes for the merged frames.
 
