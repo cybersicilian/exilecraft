@@ -1,0 +1,6 @@
+{
+  "parent": "petrolsparts:block/bevel_cogwheel/encased/diagonal/dual/andesite",
+  "textures": {
+    "particle": "#end"
+  }
+}
