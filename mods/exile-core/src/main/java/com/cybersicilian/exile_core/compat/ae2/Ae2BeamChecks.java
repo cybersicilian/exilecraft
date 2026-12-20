@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.ae2;
 
+import appeng.api.features.IPlayerRegistry;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.spatial.ISpatialService;
 import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
@@ -8,6 +9,8 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.me.cluster.implementations.QuantumCluster;
 import com.cybersicilian.exile.rules.units.LaserPower;
+import com.cybersicilian.exile_core.cyber.CyberData;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
@@ -121,6 +124,11 @@ final class Ae2BeamChecks {
             helper.fail("No spatial IO port");
             return;
         }
+        // A new capture needs a registered port owner with a floor in Cyberspace (#2375).
+        var server = helper.getLevel().getServer();
+        UUID owner = UUID.fromString("f38abe45-bcff-45cd-97b5-40030404ea2a");
+        CyberData.get(server).anchorOnce(owner, new BlockPos(128, 1, 128));
+        port.getMainNode().setOwningPlayerId(IPlayerRegistry.getMapping(server).getPlayerId(owner));
         port.getInternalInventory().insertItem(0, AEItems.SPATIAL_CELL2.stack(), false);
         long[] cost = new long[1];
         helper.startSequence()
