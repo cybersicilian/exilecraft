@@ -48,7 +48,11 @@ final class RealmCommand {
         SimService.Status s = ExileServices.sim().status();
         RealmData data = RealmData.get(src.getServer());
         List<String> lines = new ArrayList<>();
-        lines.add("Simulation: " + s.state() + (s.why().isEmpty() ? "" : " (" + s.why() + ")") + ", season " + ExileServices.sim().turn());
+        int requested = ExileServices.sim().turn();
+        boolean live = s.state() == SimService.State.LIVE;
+        lines.add("Simulation: " + s.state() + (s.why().isEmpty() ? "" : " (" + s.why() + ")")
+                + ", season " + (live ? s.turn() : requested)
+                + (live && requested > s.turn() ? ", queued through " + requested : ""));
         if (s.state() == SimService.State.LIVE) {
             lines.add("Realm clock: " + (ExileServices.sim().clocked() ? "economy" : "game calendar"));
         }

@@ -355,6 +355,9 @@ public final class SimClient implements SimService, AutoCloseable {
                 stay();
                 break;
             } catch (IOException e) {
+                synchronized (this) {
+                    if (closed) break; // Closing interrupts an in-flight read, even on a healthy connection.
+                }
                 if (status().state() != State.UNREACHABLE) log.accept("The simulation is out of reach: " + e.getMessage());
                 say(State.UNREACHABLE, String.valueOf(e.getMessage()));
                 if (!sleep(wait)) break;

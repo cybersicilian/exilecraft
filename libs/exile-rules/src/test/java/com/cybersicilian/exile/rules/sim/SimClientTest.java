@@ -78,6 +78,16 @@ class SimClientTest {
         return c;
     }
 
+    @Test
+    void aQueuedSeasonIsNotYetAnAcknowledgedSeason() {
+        SimClient c = made();
+        c.turn(Optional.empty());
+        assertEquals(5, c.turn());
+        assertEquals(4, c.status().turn());
+        until(c, () -> seasons.contains(5));
+        assertEquals(5, c.status().turn());
+    }
+
     private void turn(SimClient c) {
         c.turn(Optional.empty());
         int t = c.turn();
