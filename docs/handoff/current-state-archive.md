@@ -17,3 +17,9 @@
 
 
 **Art pass 12/19** (included in the newer fg27-test-all build, **individual art still needs review**, [#3628](https://github.com/cybersicilian/exilecraft/issues/3628)): the 25 sea creatures have their own silhouettes, painted skins and spawn eggs (`tools/textures/sea_creatures.py` with `sea_shapes.py`, `sea_kit.py`, `sea_paint.py`; `docs/art/sea-creatures.png`); the Fish Pot and Box Trap have their own textures and models (`tools/textures/traps.py`); the 17 gadgets and 16 trinkets have their own icons (sheets `gadgets_01`, `trinkets_01`, drafts from PixelLab while ChatGPT's quota was out) and wings and packs are drawn on the wearer (`gadget/client/WornGadgets`, `tools/accessories/wing_skins.py`). `missing_art.py` lists 41 stand-ins, down from 74. The audit of sky cities, specialists and jobs found no missing art, only reuse to decide: [#3629](https://github.com/cybersicilian/exilecraft/issues/3629).
+
+
+**Art audit #3629 (12/20):** Decisions recorded in `docs/progression/DESIGN-CALLS.md`; implementation remains at [#3629](https://github.com/cybersicilian/exilecraft/issues/3629). Scanner: 39 stand-ins, two no-model reports.
+
+
+**Mob variants [#2182](https://github.com/cybersicilian/exilecraft/issues/2182) (12/20):** Existing shared trait rules, shardling with bestiary/Systema name, and Dissonant Shard Brood/Backlash references were audited. Starwake now takes precedence over Dissonance and night Starborn souring bolts have a target. JSON checks passed; game-slot status cannot inspect processes in this sandbox, so GameTests are unrun and Java uncompiled. The requested Resonant mote drop is absent; earlier #533 call 2 removed motes, but the current request explicitly asks for them. Implement the item/drop and verify progression use; exercise natural spawn gates, every trait, shardling splitting and both invasion files in GameTests before closing #2182.
