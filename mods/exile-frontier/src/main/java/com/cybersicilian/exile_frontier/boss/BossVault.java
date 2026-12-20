@@ -27,8 +27,7 @@ import org.jetbrains.annotations.Nullable;
  * it. Lootr stays for chests; the vault is the reward at the end. The boss drops one key per fighter
  * ({@code exile_frontier:fighters}), so a group each claims one roll.
  *
- * <p>Each fall sets a fresh vault: one already standing near (a refight's, the Recurrence's) is set again in place, so
- * its list of who has claimed starts over rather than a second vault joining it.
+ * <p>Each fall sets a fresh vault without disturbing existing vaults, so earlier rewards and claim lists remain intact.
  */
 public final class BossVault {
     /** How far from where the boss fell a vault may stand: across, below and above. */
@@ -58,9 +57,6 @@ public final class BossVault {
                                            ResourceKey<LootTable> loot, ItemStack key) {
         BlockPos at = spot(level, near);
         if (at == null) return null;
-        if (level.getBlockState(at).is(Blocks.VAULT)) {
-            level.removeBlock(at, false); // a fresh vault, a fresh list of who has claimed
-        }
         BlockState vault = Blocks.VAULT.defaultBlockState().setValue(VaultBlock.FACING, facing(level, at, otherwise));
         level.setBlock(at, vault, Block.UPDATE_ALL);
         if (level.getBlockEntity(at) instanceof VaultBlockEntity entity) {
@@ -70,12 +66,11 @@ public final class BossVault {
         return at;
     }
 
-    /** A vault already standing near, else the open spot on a solid floor nearest {@code near}. */
+    /** The open spot on a solid floor nearest {@code near}; existing vaults are never replaced. */
     private static @Nullable BlockPos spot(ServerLevel level, BlockPos near) {
         BlockPos best = null;
         double bestDistance = Double.MAX_VALUE;
         for (BlockPos p : BlockPos.betweenClosed(near.offset(-ACROSS, -DOWN, -ACROSS), near.offset(ACROSS, UP, ACROSS))) {
-            if (level.getBlockState(p).is(Blocks.VAULT)) return p.immutable();
             double d = p.distSqr(near);
             if (d < bestDistance && open(level, p)) {
                 bestDistance = d;

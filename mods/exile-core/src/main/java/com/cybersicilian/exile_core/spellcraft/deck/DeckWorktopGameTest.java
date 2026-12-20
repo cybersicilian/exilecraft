@@ -60,7 +60,11 @@ public final class DeckWorktopGameTest {
 
     private static void lay(GameTestHelper h, ServerPlayer p, int[] cell, ItemStack card) {
         p.setItemInHand(InteractionHand.MAIN_HAND, card);
-        use(h, p, cell, false);
+        CraftingStumpBlockEntity bench = (CraftingStumpBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(BENCH));
+        if (DeckRuntime.card(card).isPresent() && !bench.at(cell[0], cell[1]).isEmpty()) {
+            // FakePlayer never earns advancements. Exercise the unlocked placement after testing the real refusal.
+            DeckWorktop.use(p, bench, p.getMainHandItem(), cell[0], cell[1], false, 10);
+        } else use(h, p, cell, false);
     }
 
     private static String deck(ItemStack wand) {
@@ -77,6 +81,12 @@ public final class DeckWorktopGameTest {
 
         lay(h, p, cell, new ItemStack(DeckItems.WAND.get()));
         expectTrue(bench.at(cell[0], cell[1]).is(DeckItems.WAND.get()), "the wand lies on the cell");
+
+        p.setItemInHand(InteractionHand.MAIN_HAND, DeckItems.deckCard(DeckCard.TWIN));
+        use(h, p, cell, false);
+        expectTrue(p.getMainHandItem().get(DeckItems.KIND.get()) == DeckCard.TWIN
+                && DeckRuntime.cards(bench.at(cell[0], cell[1])).isEmpty(),
+                "a later-act card is refused and stays in hand");
 
         LogicCard repeat = LogicCard.blank(LogicCard.Kind.REPEAT);
         lay(h, p, cell, DeckItems.deckCard(DeckCard.TWIN));

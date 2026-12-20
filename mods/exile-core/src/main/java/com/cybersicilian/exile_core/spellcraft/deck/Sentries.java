@@ -157,12 +157,16 @@ public final class Sentries {
      * the block is no sentry, the stack no card, or the deck won't take it (full). The caller takes it from the hand.
      */
     public static boolean lay(ServerLevel level, BlockPos pos, ItemStack card, int cap) {
+        return lay(level, pos, card, cap, Integer.MAX_VALUE);
+    }
+
+    private static boolean lay(ServerLevel level, BlockPos pos, ItemStack card, int cap, int act) {
         BlockEntity be = level.getBlockEntity(pos);
         Card c = DeckRuntime.card(card).orElse(null);
         if (be == null || c == null || !is(level.getBlockState(pos))) return false;
         Held held = be.getData(HELD.get());
         ItemStack deck = held.deck();
-        if (!DeckLaying.takes(deck, SENTRY, c)) return false;
+        if (!DeckLaying.takes(deck, SENTRY, c, act)) return false;
         List<ItemStack> cards = DeckRuntime.cards(deck);
         cards.add(card.copyWithCount(1));
         DeckLaying.relay(deck, cards);
@@ -205,7 +209,7 @@ public final class Sentries {
             p.setItemInHand(InteractionHand.MAIN_HAND, card);
         } else {
             int cap = p.isCreative() ? Integer.MAX_VALUE / 2 : Circles.capAt(ExileSkills.level(p, Skill.CHANNELING));
-            if (!lay(level, pos, held, cap)) {
+            if (!lay(level, pos, held, cap, com.cybersicilian.exile_core.progress.Acts.of(p))) {
                 Cue.no(p, pos, Why.FULL);   // the deck is full; the card stays in hand
                 return;
             }

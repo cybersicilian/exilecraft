@@ -19,8 +19,7 @@ import org.jetbrains.annotations.Nullable;
  * water above it drips a third of plain water at a time into the pack's cauldron below, as vanilla's did. Vanilla only
  * looks for an {@code AbstractCauldronBlock}, and the pack's only cauldron is {@link AlchemistCauldronBlock}, so the
  * search below the tip ({@code DripstoneCauldronMixin}) and the scheduled drip ({@link AlchemistCauldronBlock#tick})
- * come here. Water only: the cauldron holds no lava (the cauldron merge, no infinite fluids), so a lava drip finds no
- * vessel. Mud drying to clay over dripstone is vanilla's own and untouched.
+ * come here. Lava fills an empty vessel in one drop. Mud drying to clay over dripstone is vanilla's own and untouched.
  */
 public final class CauldronDrip {
     /** Vanilla's column a drop falls through ({@code REQUIRED_SPACE_TO_DRIP_THROUGH_NON_SOLID_BLOCK}). */
@@ -33,7 +32,7 @@ public final class CauldronDrip {
     /** The pack cauldron a drop of {@code fluid} from the tip at {@code tip} lands in, or null (vanilla's search, for our block). */
     @Nullable
     public static BlockPos below(Level level, BlockPos tip, Fluid fluid) {
-        if (fluid != Fluids.WATER) return null;
+        if (fluid != Fluids.WATER && fluid != Fluids.LAVA) return null;
         BlockPos.MutableBlockPos at = tip.mutable();
         for (int i = 1; i < REACH; i++) {
             at.move(0, -1, 0);
@@ -47,9 +46,18 @@ public final class CauldronDrip {
     /** The drop lands (the cauldron's scheduled tick): a third of plain water, if a watered stalactite is still over it. */
     public static void land(ServerLevel level, BlockPos pos) {
         BlockPos tip = PointedDripstoneBlock.findStalactiteTipAboveCauldron(level, pos);
-        if (tip == null || PointedDripstoneBlock.getCauldronFillFluidType(level, tip) != Fluids.WATER) return;
+        if (tip == null) return;
+        Fluid fluid = PointedDripstoneBlock.getCauldronFillFluidType(level, tip);
+        if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return;
+        if (fluid == Fluids.LAVA) {
+            if (!be.fillLava()) return;
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(level.getBlockState(pos)));
+            level.levelEvent(1046, pos, 0);
+            return;
+        }
+        if (fluid != Fluids.WATER) return;
         AlchemyTables.MapEntry water = AlchemyTables.map("water");
-        if (water == null || !(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return;
+        if (water == null) return;
         if (!be.pourWater(water, null)) return;
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(level.getBlockState(pos)));
         level.levelEvent(1047, pos, 0);   // vanilla's drip-into-cauldron sound

@@ -445,8 +445,8 @@ Vanilla's two dripstone verbs stay, hands-on and slow, before any pump.
   the cauldron below (up to ten blocks down, through anything a drop falls through), a third of plain water a drip,
   as vanilla's did. The pack's only cauldron is Exile Core's (the clay cauldron of Act 0 and the iron one of Act 1),
   which vanilla's search does not know, so `DripstoneCauldronMixin` and `alchemy/CauldronDrip` look for it and its
-  scheduled tick takes the drop. A brew in the pot takes no drip. **Water only:** the cauldron holds no lava (the
-  cauldron merge, no infinite fluids), so dripstone under lava fills nothing.
+  scheduled tick takes the drop. Lava fills an empty cauldron in one drip and can be drawn with a bucket; the vessel
+  stays the same. Water, lava and brews do not mix. Implementation awaits game verification (#1488).
 - **Mud over dripstone dries to clay.** Mud set on top of the block a stalactite hangs from turns to clay after a
   while (not in the Nether, whose heat leaves mud as it is). Vanilla's own behaviour: nothing in the pack touches it
   (no mixin on `PointedDripstoneBlock`'s fluid transfer, no data on mud or clay). Mud is Act 1 (water on dirt, or

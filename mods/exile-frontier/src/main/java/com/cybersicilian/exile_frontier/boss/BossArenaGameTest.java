@@ -3,9 +3,13 @@ package com.cybersicilian.exile_frontier.boss;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -17,6 +21,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class BossArenaGameTest {
     private BossArenaGameTest() {
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_arena")
+    public static void rewardDoesNotReplaceExistingVault(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos existing = helper.absolutePos(new BlockPos(2, 2, 2));
+        BlockPos floor = existing.east();
+        level.setBlockAndUpdate(existing, Blocks.VAULT.defaultBlockState());
+        level.setBlockAndUpdate(floor.below(), Blocks.STONE.defaultBlockState());
+        VaultBlockEntity original = (VaultBlockEntity) level.getBlockEntity(existing);
+        BlockPos placed = BossVault.place(level, existing, Direction.NORTH, BossVault.table("foundry_keeper"),
+                new ItemStack(FrontierRegistries.CAST_KEY.get()));
+        helper.assertTrue(original == level.getBlockEntity(existing), "an existing vault was replaced");
+        helper.assertTrue(placed != null && !placed.equals(existing), "no separate reward vault was placed");
+        helper.assertTrue(level.getBlockEntity(placed) instanceof VaultBlockEntity, "reward is not a vault");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_arena")

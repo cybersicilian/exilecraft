@@ -44,6 +44,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     public static final int TIP = 0;
     private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
     private String mapId;
+    private boolean lava;
     private List<AlchemyStep> savedSteps = new ArrayList<>();
     private AlchemySkill.Brewer brewer = AlchemySkill.Brewer.of(1);
     private boolean brewerLocked;
@@ -78,7 +79,17 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         parts.pulse(this, TIP);
     }
 
-    public boolean hasLiquid() { return mapId != null; }
+    public boolean hasLiquid() { return lava || mapId != null; }
+
+    public boolean hasLava() { return lava; }
+
+    /** A lava drip fills an empty vessel in one drop, as in vanilla. */
+    public boolean fillLava() {
+        if (hasLiquid()) return false;
+        lava = true;
+        changed();
+        return true;
+    }
 
     public boolean bottling() { return vialsLeft >= 0; }
 
@@ -118,6 +129,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
 
     public void reset() {
         mapId = null;
+        lava = false;
         savedSteps = new ArrayList<>();
         cauldron = null;
         brewerLocked = false;
@@ -183,7 +195,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     }
 
     private Component blocked() {
-        if (!hasLiquid()) return Component.translatable("exile_core.alchemy.no_base");
+        if (!hasLiquid() || lava) return Component.translatable("exile_core.alchemy.no_base");
         if (bottling()) return Component.translatable("exile_core.alchemy.bottling");
         if (cauldron() != null && cauldron().isSludge()) return Component.translatable("exile_core.alchemy.sludged");
         return null;
@@ -430,7 +442,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
      */
     public Component repeat(ServerPlayer player, AlchemyRecipeCard card) {
         AlchemyRecipeCard rc = card.mapId().equals(mapId) ? resolved(player, card) : card;
-        if (!hasLiquid()) return Component.translatable("exile_core.alchemy.no_base");
+        if (!hasLiquid() || lava) return Component.translatable("exile_core.alchemy.no_base");
         if (!rc.mapId().equals(mapId)) return Component.translatable("exile_core.alchemy.card_wrong_base",
                 Component.translatable("exile_core.alchemy.map." + rc.mapId()));
         if (!fresh()) return Component.translatable("exile_core.alchemy.card_needs_fresh");
@@ -479,6 +491,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (lava) { tag.putBoolean("lava", true); return; }
         if (mapId == null) return;
         tag.putString("map", mapId);
         ListTag steps = new ListTag();
@@ -509,6 +522,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             view = CauldronView.read(tag.getCompound("view"));
             return;
         }
+        lava = tag.getBoolean("lava");
         mapId = tag.contains("map") ? tag.getString("map") : null;
         savedSteps = new ArrayList<>();
         ListTag steps = tag.getList("steps", Tag.TAG_STRING);

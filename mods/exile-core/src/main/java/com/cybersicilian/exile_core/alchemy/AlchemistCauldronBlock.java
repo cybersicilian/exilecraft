@@ -167,6 +167,13 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
         }
         ServerPlayer sp = (ServerPlayer) player;
         Component msg;
+        if (be.hasLava()) {
+            if (com.cybersicilian.exile_core.measure.Measures.drawParts(player, hand, net.minecraft.world.level.material.Fluids.LAVA, 1, 1) > 0) {
+                be.reset();
+                level.playSound(null, pos, SoundEvents.BUCKET_FILL_LAVA, SoundSource.BLOCKS, 1f, 1f);
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
         if (waterUse(stack, be, sp, hand, level, pos)) return ItemInteractionResult.SUCCESS;
 
         if (!be.hasLiquid()) {
@@ -388,7 +395,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
         return new ItemStack(kind == BrewKind.FLASK ? AlchemyRegistry.FLASK_BODY.get() : Items.GLASS_BOTTLE);
     }
 
-    /** A drop from pointed dripstone lands (vanilla schedules this tick, #1488): a third of plain water. */
+    /** A drop from pointed dripstone lands (vanilla schedules this tick, #1488): water or lava. */
     @Override
     protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, RandomSource random) {
         CauldronDrip.land(level, pos);
@@ -425,8 +432,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
     /**
      * The vanilla cauldron's uses, kept now that this is the only cauldron: a water bottle pours in a third, a glass
      * bottle draws one, a bucket pours or draws by measure ({@link CauldronBuckets}), and plain water washes dye off leather, the top
-     * layer off a banner and the colour off a shulker box. Lava, powder snow, rain and dripping water are left out
-     * (no infinite fluids). Returns false when none applies, so the alchemy uses get the click.
+     * layer off a banner and the colour off a shulker box. Powder snow and rain are left out. Returns false when none applies, so the alchemy uses get the click.
      */
     private boolean waterUse(ItemStack stack, AlchemistCauldronBlockEntity be, ServerPlayer player, InteractionHand hand,
                              Level level, BlockPos pos) {

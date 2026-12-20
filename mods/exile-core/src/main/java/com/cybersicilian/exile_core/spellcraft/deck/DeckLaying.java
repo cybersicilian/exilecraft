@@ -22,8 +22,8 @@ import net.minecraft.world.item.ItemStack;
  * Laying cards along a vessel (docs/progression/spellcraft.md, Vessels), shared by every vessel item: the test wand
  * and Exile Tinkers' wand and staff. No menu: right-click a card onto the vessel in the inventory to add it at the end,
  * right-click the vessel with an empty hand to take the last one back; laying or taking starts the deck from the top.
- * A Tinkers vessel's deck is edited only within {@link #BENCH_REACH} blocks of an Arcana bench (in the field the deck
- * is fixed); the test wand edits anywhere. On the bench itself the vessel can also lie on the worktop with its cards set
+ * A vessel's deck is edited only within {@link #BENCH_REACH} blocks of an Arcana bench (in the field the deck
+ * is fixed, apart from the Field Shuffle perk). On the bench itself the vessel can also lie on the worktop with its cards set
  * along it ({@link DeckWorktop}, #1518).
  */
 public final class DeckLaying {
@@ -62,7 +62,9 @@ public final class DeckLaying {
             if (cards.isEmpty()) return false;
             cursor.set(cards.remove(cards.size() - 1));
         } else {
-            if (!takes(vessel, stats, DeckRuntime.card(other).orElseThrow())) {
+            int act = player instanceof net.minecraft.server.level.ServerPlayer sp
+                    ? com.cybersicilian.exile_core.progress.Acts.of(sp) : Integer.MAX_VALUE;
+            if (!takes(vessel, stats, DeckRuntime.card(other).orElseThrow(), act)) {
                 no(player, Why.FULL);   // the vessel won't take this card
                 return true;
             }
@@ -74,10 +76,10 @@ public final class DeckLaying {
     }
 
     /** Whether {@code vessel} takes {@code card} at the end of its deck ({@link Vessel#accepts}: capacity and school). */
-    static boolean takes(ItemStack vessel, Vessel.Stats stats, Card card) {
+    static boolean takes(ItemStack vessel, Vessel.Stats stats, Card card, int act) {
         List<Card> laid = new ArrayList<>();
         DeckRuntime.cards(vessel).forEach(s -> DeckRuntime.card(s).ifPresent(laid::add));
-        return Vessel.accepts(stats, laid, card, Integer.MAX_VALUE, false).isEmpty();
+        return Vessel.accepts(stats, laid, card, act, false).isEmpty();
     }
 
     /** Lays {@code cards} on {@code vessel} in place of its deck and starts the deck from the top. */

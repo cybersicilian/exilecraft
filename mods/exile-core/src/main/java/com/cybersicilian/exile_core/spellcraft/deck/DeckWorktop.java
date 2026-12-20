@@ -38,6 +38,11 @@ public final class DeckWorktop {
      */
     public static boolean use(ServerPlayer p, CraftingStumpBlockEntity bench, ItemStack held, int row, int col,
                               boolean sneak) {
+        return use(p, bench, held, row, col, sneak, com.cybersicilian.exile_core.progress.Acts.of(p));
+    }
+
+    static boolean use(ServerPlayer p, CraftingStumpBlockEntity bench, ItemStack held, int row, int col,
+                       boolean sneak, int act) {
         if (bench.kind() != StationKind.ARCANA_BENCH) return false;
         ItemStack vessel = bench.at(row, col);
         Vessel.Stats stats = VesselHolder.of(vessel);
@@ -56,7 +61,7 @@ public final class DeckWorktop {
         } else {
             Optional<Card> card = DeckRuntime.card(held);
             if (card.isEmpty()) return false;   // anything else is laid on the cell as usual
-            if (!DeckLaying.takes(vessel, stats, card.get())) {
+            if (!DeckLaying.takes(vessel, stats, card.get(), act)) {
                 Cue.no(p, at, Why.FULL);   // the vessel won't take this card; it stays in hand
                 return true;
             }

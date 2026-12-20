@@ -59,6 +59,7 @@ public final class BaseFluids {
 
     private static Optional<Fluid> find(String base) {
         if ("water".equals(base)) return Optional.of(Fluids.WATER);
+        if ("lava".equals(base)) return Optional.of(Fluids.LAVA);
         TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy_bases/" + base));
         for (Holder<Item> item : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
             Optional<Fluid> held = FluidUtil.getFluidContained(new ItemStack(item)).filter(f -> !f.isEmpty()).map(FluidStack::getFluid);

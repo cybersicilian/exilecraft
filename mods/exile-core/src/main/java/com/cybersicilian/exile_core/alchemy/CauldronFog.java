@@ -79,6 +79,11 @@ final class CauldronFog {
     /** The map as {@code viewer} sees it: fogged nodes and patches are left out (read by {@link CauldronView#read}). */
     static CompoundTag view(AlchemistCauldronBlockEntity be, Viewer viewer) {
         CompoundTag v = new CompoundTag();
+        if (be.hasLava()) {
+            v.putString("base", "lava");
+            v.putInt("water", 3);
+            return v;
+        }
         AlchemyCauldron c = be.cauldron();
         if (c == null) return v;
         AlchemyMap map = c.map();

@@ -96,6 +96,19 @@ public final class AlchemyBaseFillGameTest {
         h.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void lavaCanBeCollectedWithoutMixing(GameTestHelper h) {
+        BlockPos rel = new BlockPos(1, 2, 1), at = h.absolutePos(rel);
+        h.setBlock(rel, AlchemyRegistry.CAULDRON.get());
+        ServerPlayer p = player(h);
+        AlchemistCauldronBlockEntity be = (AlchemistCauldronBlockEntity) h.getLevel().getBlockEntity(at);
+        h.assertTrue(be.fillLava() && be.hasLava(), "lava fills an empty cauldron");
+        h.assertTrue(!be.fillLava() && !be.pourWater(AlchemyTables.map("water"), p), "lava cannot mix with a drip");
+        use(h, p, at, new ItemStack(Items.BUCKET));
+        h.assertTrue(!be.hasLiquid() && p.getMainHandItem().is(Items.LAVA_BUCKET), "bucket extracts lava");
+        h.succeed();
+    }
+
     private static void fills(GameTestHelper h, ItemStack bucket, String map) {
         BlockPos rel = new BlockPos(1, 2, 1), at = h.absolutePos(rel);
         h.setBlock(rel, AlchemyRegistry.CAULDRON.get());

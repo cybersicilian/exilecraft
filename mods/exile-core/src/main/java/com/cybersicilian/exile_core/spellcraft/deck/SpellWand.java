@@ -38,7 +38,7 @@ public final class SpellWand extends Item implements VesselHolder {
     @Override
     public boolean overrideOtherStackedOnMe(ItemStack wand, ItemStack other, Slot slot, ClickAction action,
                                             Player player, SlotAccess cursor) {
-        return DeckLaying.click(wand, stats(), other, slot, action, player, cursor, false);
+        return DeckLaying.click(wand, stats(), other, slot, action, player, cursor, true);
     }
 
     @Override
