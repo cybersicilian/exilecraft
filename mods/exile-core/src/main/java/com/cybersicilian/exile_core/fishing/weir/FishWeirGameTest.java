@@ -12,9 +12,11 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.world.RunningWater;
+import com.mojang.authlib.GameProfile;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,15 +29,15 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -73,7 +75,9 @@ public final class FishWeirGameTest {
         try {
             build(level, p, controller);
             BlockPos stake = controller.offset(b.minX(), 0, b.minZ());
-            Player player = h.makeMockPlayer(GameType.SURVIVAL);
+            // A plain mock Player initializes Parcool's client-only input config on dedicated servers.
+            Player player = FakePlayerFactory.get(level,
+                    new GameProfile(UUID.randomUUID(), "[WeirSmith]"));
             h.assertTrue(FormService.strike(level, stake, player, hammer.get()) == FormService.Outcome.FORMED, "the weir didn't form");
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the basket");
             BlockPos water = FishWeir.water(master, level).orElseThrow(() -> new AssertionError("the water cells stay water"));

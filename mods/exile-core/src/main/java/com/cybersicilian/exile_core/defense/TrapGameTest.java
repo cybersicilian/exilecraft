@@ -7,12 +7,15 @@ import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.world.structure.PieceStages;
 import java.util.List;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.EntityType;
@@ -33,12 +36,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Structure traps (#1197): the dart trap shoots a player after its tell, never a mob, stops when its store is empty,
  * and drops nothing. Laid out as {@link TurretGameTest} is (each in a batch of its own, the shot's chunks force-loaded),
- * the trap facing south at the player six blocks before its face.
+ * the trap facing south at the player five blocks before its face.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class TrapGameTest {
-    private static final BlockPos TRAP = new BlockPos(3, 1, 0), FRONT = new BlockPos(3, 1, 6);
+    private static final BlockPos TRAP = new BlockPos(3, 1, 0), FRONT = new BlockPos(3, 1, 5);
     private static final int REACH = (int) Turrets.ARROW.range() + 2;
 
     private TrapGameTest() {}
@@ -57,21 +60,25 @@ public final class TrapGameTest {
                 new StructureBlockInfo(TRAP, dispenser.setValue(DispenserBlock.FACING, Direction.SOUTH), ammo.copy()),
                 new StructureBlockInfo(TRAP.east(), dispenser.setValue(DispenserBlock.FACING, Direction.WEST), loot.copy()),
                 new StructureBlockInfo(TRAP.west(), dispenser.setValue(DispenserBlock.FACING, Direction.UP), null));
+        // Wilderness rewrites all dispensers before Core's horizontal-only fallback (#1878).
+        var packTrap = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("exile_wilderness:dart_trap"));
+        var expected = packTrap.orElse(DefenseRegistry.DART_TRAP.get());
         for (Rotation turn : Rotation.values()) {
             var out = PieceStages.run(helper.getLevel(), piece, new StructurePlaceSettings().setRotation(turn));
-            for (int i = 0; i < 2; i++) {
+            for (int i = 0; i < piece.size(); i++) {
+                var original = piece.get(i);
                 var swapped = out.get(i);
-                var facing = piece.get(i).state().getValue(DispenserBlock.FACING);
-                if (!swapped.state().is(DefenseRegistry.DART_TRAP.get())
-                        || swapped.state().getValue(FacingEntityBlock.FACING) != facing
-                        || !(i == 0 ? ammo : loot).equals(swapped.nbt())) {
+                if (i == 2 && packTrap.isEmpty()) {
+                    helper.assertTrue(original.equals(swapped), "vertical dispenser changed at " + turn);
+                    continue;
+                }
+                var facing = original.state().getValue(DispenserBlock.FACING);
+                var property = packTrap.isPresent() ? DispenserBlock.FACING : FacingEntityBlock.FACING;
+                if (!swapped.state().is(expected) || swapped.state().getValue(property) != facing
+                        || !Objects.equals(i == 0 ? ammo : i == 1 ? loot : null, swapped.nbt())) {
                     helper.fail("trap lost facing or store at " + turn + ": " + swapped);
                     return;
                 }
-            }
-            if (!piece.get(2).equals(out.get(2))) {
-                helper.fail("vertical dispenser changed at " + turn);
-                return;
             }
         }
         helper.succeed();
@@ -80,6 +87,13 @@ public final class TrapGameTest {
     private static void armed(GameTestHelper helper, Runnable test) {
         Arena.whenLoaded(helper, TRAP, FRONT, () -> {
             Arena.clear(helper, TRAP, REACH);
+            // The template declares bounds only. Underground tests need an unobstructed firing lane.
+            for (int z = 0; z <= 6; z++) {
+                for (int x = 2; x <= 4; x++) {
+                    helper.setBlock(x, 0, z, Blocks.STONE);
+                    for (int y = 1; y <= 3; y++) helper.setBlock(x, y, z, Blocks.AIR);
+                }
+            }
             test.run();
         });
     }
@@ -101,7 +115,7 @@ public final class TrapGameTest {
         return TurretBlock.rounds(helper.getLevel(), helper.absolutePos(TRAP));
     }
 
-    @GameTest(template = "empty", batch = "trap_wire", timeoutTicks = 400)
+    @GameTest(template = "room7", batch = "trap_wire", timeoutTicks = 400)
     public static void aWiredTrapReadsLoadedNeighboursAndFiresOnce(GameTestHelper helper) {
         armed(helper, () -> {
             BlockPos cold = new BlockPos(-24_000_001, 64, 0);
@@ -121,7 +135,7 @@ public final class TrapGameTest {
         });
     }
 
-    @GameTest(template = "empty", batch = "trap_player", timeoutTicks = 400)
+    @GameTest(template = "room7", batch = "trap_player", timeoutTicks = 400)
     public static void aTrapShootsAPlayerAfterItsTell(GameTestHelper helper) {
         armed(helper, () -> {
             TurretBlockEntity be = trap(helper, 4);
@@ -138,7 +152,7 @@ public final class TrapGameTest {
         });
     }
 
-    @GameTest(template = "empty", batch = "trap_mob", timeoutTicks = 200)
+    @GameTest(template = "room7", batch = "trap_mob", timeoutTicks = 200)
     public static void aTrapNeverShootsAMob(GameTestHelper helper) {
         armed(helper, () -> {
             trap(helper, 4);
@@ -153,7 +167,7 @@ public final class TrapGameTest {
         });
     }
 
-    @GameTest(template = "empty", batch = "trap_spent", timeoutTicks = 400)
+    @GameTest(template = "room7", batch = "trap_spent", timeoutTicks = 400)
     public static void anEmptyTrapIsSpent(GameTestHelper helper) {
         armed(helper, () -> {
             TurretBlockEntity be = trap(helper, 1);
@@ -176,7 +190,7 @@ public final class TrapGameTest {
         });
     }
 
-    @GameTest(template = "empty", batch = "trap_drops", timeoutTicks = 40)
+    @GameTest(template = "room7", batch = "trap_drops", timeoutTicks = 40)
     public static void aBrokenTrapDropsNothing(GameTestHelper helper) {
         trap(helper, 8);
         BlockPos at = helper.absolutePos(TRAP);

@@ -9,6 +9,8 @@ import com.cybersicilian.exile_tinkers.lapidary.GemCut;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import com.cybersicilian.exile_tinkers.vise.ViseBlockEntity;
 import com.mojang.authlib.GameProfile;
+import dev.shadowsoffire.apotheosis.Apoth;
+import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
 import dev.shadowsoffire.apotheosis.socket.gem.Gem;
 import dev.shadowsoffire.apotheosis.socket.gem.GemRegistry;
@@ -84,6 +86,8 @@ public final class GemStavesGameTest {
         ViseBlockEntity vise = (ViseBlockEntity) h.getBlockEntity(at);
 
         ItemStack staff = staff("tconstruct:electrum", "tconstruct:wood");
+        h.assertTrue(GemStaffCategory.ID.equals(Apoth.BuiltInRegs.LOOT_CATEGORY.getKey(
+                LootCategory.forItem(staff))), "the bridge must resolve a staff before generic melee tools");
         h.assertTrue(SocketHelper.getSockets(staff) == 1, "the setting is the staff's one socket");
         h.assertTrue(vise.clamp(smith, staff), "the vise clamps a gem staff");
         set(h, vise, smith, gem(h, "citrine", Purity.NORMAL));
@@ -119,7 +123,8 @@ public final class GemStavesGameTest {
 
     /** Lays the gem on the clamped staff and strikes it home. */
     private static void set(GameTestHelper h, ViseBlockEntity vise, ServerPlayer smith, ItemStack gem) {
-        h.assertTrue(vise.lay(smith, gem.copy()) && vise.strike(smith), "the vise did not set " + gem);
+        h.assertTrue(vise.lay(smith, gem.copy()), "the vise refused " + gem);
+        h.assertTrue(vise.strike(smith), "the vise did not set " + gem);
     }
 
     private static ItemStack gem(GameTestHelper h, String name, Purity purity) {

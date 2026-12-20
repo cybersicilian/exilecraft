@@ -31,7 +31,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 /**
  * Corrosion from makeup (#982): iron reads as rusting and bronze as resisting from their ingots' makeup, with no list
  * of materials; an iron-headed pickaxe used standing in water takes twice the wear through Tinkers' own damage call,
- * the same pickaxe dry or oiled takes the plain wear, and a bronze-headed one takes the plain wear wet.
+ * the same pickaxe dry or oiled takes the plain wear, and plain bronze's Weatherproof prevents wet wear entirely.
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -76,7 +76,8 @@ public final class ToolCorrosionGameTest {
 
         helper.assertTrue(wear(worker, pickaxe(helper, BRONZE)) == USES, "wet amethyst bronze wears as dry");
         if (plainBronze) {
-            helper.assertTrue(wear(worker, pickaxe(helper, "tconstruct:bronze")) == USES, "wet bronze wears as dry");
+            // Plain bronze also has Weatherproof. Amethyst bronze above isolates corrosion resistance.
+            helper.assertTrue(wear(worker, pickaxe(helper, "tconstruct:bronze")) == 0, "Weatherproof bronze takes no wet wear");
         }
         helper.succeed();
     }
