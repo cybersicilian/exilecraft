@@ -24,10 +24,11 @@ underneath it — no second battery block is registered.
 
 ## 3. Charging & firing
 
-On redstone rising edge (`neighborChanged` when `hasNeighborSignal(pos)` turns on):
+On placement or a redstone rising edge (tracked by the `powered` block state):
 
-1. **Charge (`blockstate == 0`):** If `pos.below()` is `terramity:battery`, remove the battery block (playing block
-   break particles `LevelEvent.PARTICLES_DESTROY_BLOCK`) and set `blockstate = 1`.
+1. **Charge (`blockstate == 0`):** If `pos.below()` is `terramity:battery`, set `blockstate = 1` before removing the battery block (playing block
+   break particles `LevelEvent.PARTICLES_DESTROY_BLOCK`). The battery itself supplies power; its removal resets the
+   powered state unless another source remains on, so firing requires a subsequent rising edge.
 2. **Fire (`blockstate == 1`):**
    - Set `blockstate = 2` and schedule cooldown (`1200` ticks = 60 seconds, matching upstream's 60 × 20-tick counter).
      When the scheduled tick fires, return to `blockstate = 0` and play `SoundEvents.NOTE_BLOCK_GUITAR` (vol 2, pitch 1).
@@ -50,6 +51,7 @@ On redstone rising edge (`neighborChanged` when `hasNeighborSignal(pos)` turns o
 - **No MCreator `/summon` commands:** Spawns `FallingBlockEntity` and `ItemEntity` directly on `ServerLevel`.
 - **Safe beam clearing:** Respects `GameRules.RULE_MOBGRIEFING` and skips unbreakable blocks (`destroySpeed < 0`) and
   block entities (same policy as S4 Gob and S5 Trial Spire).
+- **Safe falling-block spawn:** Skip occupied or unloaded sky positions so moonfall does not erase existing blocks.
 - **No BlockEntity overhead:** Uses Minecraft's persistent `scheduleTick(pos, this, 1200)` for the 60-second cooldown
   instead of a ticking BlockEntity storing `double timer`.
 - **Cut gem omitted:** `terramity:opaline_moonstone` is cut with Terramity's gems (`FORK.md` § What is cut).

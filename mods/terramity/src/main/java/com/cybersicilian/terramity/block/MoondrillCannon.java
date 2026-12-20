@@ -30,6 +30,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -42,6 +44,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 public final class MoondrillCannon {
     /** Upstream property: 0 = uncharged, 1 = charged (glowing yellow), 2 = cooling down (60s). */
     public static final IntegerProperty STAGE = IntegerProperty.create("blockstate", 0, 2);
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final int COOLDOWN_TICKS = 1200;
     public static final int MOONFALL_DELAY = 70;
     public static final int BEAM_HEIGHT = 250;
@@ -68,7 +71,7 @@ public final class MoondrillCannon {
 
         CannonBlock(Properties props) {
             super(props);
-            registerDefaultState(stateDefinition.any().setValue(STAGE, 0));
+            registerDefaultState(stateDefinition.any().setValue(STAGE, 0).setValue(POWERED, false));
         }
 
         @Override
@@ -78,18 +81,30 @@ public final class MoondrillCannon {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-            builder.add(STAGE);
+            builder.add(STAGE, POWERED);
+        }
+
+        @Override
+        protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+            super.onPlace(state, level, pos, oldState, moved);
+            if (!oldState.is(state.getBlock())) {
+                neighborChanged(state, level, pos, oldState.getBlock(), pos, moved);
+            }
         }
 
         @Override
         protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor,
                                        BlockPos fromPos, boolean moved) {
             super.neighborChanged(state, level, pos, neighbor, fromPos, moved);
-            if (!(level instanceof ServerLevel sl) || !sl.hasNeighborSignal(pos)) return;
-            int stage = state.getValue(STAGE);
-            if (stage == 0) {
+            if (!(level instanceof ServerLevel sl)) return;
+            boolean powered = sl.hasNeighborSignal(pos);
+            if (powered == state.getValue(POWERED)) return;
+            state = state.setValue(POWERED, powered);
+            sl.setBlock(pos, state, Block.UPDATE_CLIENTS);
+            if (!powered) return;
+            if (state.getValue(STAGE) == 0) {
                 tryCharge(sl, pos, state);
-            } else if (stage == 1) {
+            } else if (state.getValue(STAGE) == 1) {
                 fire(sl, pos, state);
             }
         }
@@ -106,9 +121,9 @@ public final class MoondrillCannon {
             BlockPos below = pos.below();
             BlockState belowState = level.getBlockState(below);
             if (!belowState.is(SpireBlocks.BATTERY.get())) return;
+            level.setBlock(pos, state.setValue(STAGE, 1), Block.UPDATE_CLIENTS);
             level.setBlock(below, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, below, Block.getId(belowState));
-            level.setBlock(pos, state.setValue(STAGE, 1), Block.UPDATE_ALL);
         }
 
         private void fire(ServerLevel level, BlockPos pos, BlockState state) {
@@ -179,7 +194,7 @@ public final class MoondrillCannon {
                 int sx = origin.getX() + Mth.nextInt(rng, -40, 40);
                 int sz = origin.getZ() + Mth.nextInt(rng, -40, 40);
                 BlockPos spawnPos = new BlockPos(sx, dropY, sz);
-                if (!level.isLoaded(spawnPos)) continue;
+                if (!level.isLoaded(spawnPos) || !level.isEmptyBlock(spawnPos)) continue;
                 FallingBlockEntity falling = FallingBlockEntity.fall(level, spawnPos, moonstone);
                 falling.setDeltaMovement(
                         Mth.nextDouble(rng, -1.5, 1.5),
