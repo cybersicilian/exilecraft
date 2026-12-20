@@ -1,7 +1,97 @@
 {
   "variants": {
-    "": {
-      "model": "exile_frontier:block/sour_stone"
-    }
+    "": [
+      {
+        "model": "exile_frontier:block/sour_stone",
+        "weight": 4
+      },
+      {
+        "model": "exile_frontier:block/sour_stone",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "exile_frontier:block/sour_stone",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "exile_frontier:block/sour_stone",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_1",
+        "weight": 3
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_2",
+        "weight": 3
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_3",
+        "weight": 4
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_3",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_3",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_3",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_4"
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_4",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_4",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_stone_4",
+        "y": 270
+      }
+    ]
   }
 }

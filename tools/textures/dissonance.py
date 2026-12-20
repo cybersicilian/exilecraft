@@ -28,6 +28,13 @@ their deepest ends (SourVeins.java).
   from the edges; the arteries' light.
 - hive_crust: umber chitin plates over packed mud, each plate lit top-left, dried ochre resin on a few, pale bone
   flecks in the seams: where the arteries open into the biters' burrows.
+
+The variety pass (2026-12-14, Ian: "ugly and disjointed with repetitive textures"): `python3 tools/textures/dissonance.py
+ground` writes only the ground and chasm blocks, each in several drawings (`sour_stone`, `sour_stone_1` ...) that the
+blockstates pick between at random and turn, so no crack, grain or plate lands on the same texel of every block. A
+feature that would run off the tile's edge is kept inside it, since a neighbour is now a different drawing. The ramps
+share an undertone: the vein's dark lines are the stone's ink-violet, one stone drawing in sixteen carries a ruby
+thread, and one crust drawing has ruby in its seams, so each layer of the ramp shows in the one above it.
 """
 from __future__ import annotations
 
@@ -45,51 +52,77 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "mods/exile-frontier/src/main/resources/assets/exile_frontier/textures/block"
 RAMPS: dict[str, list[str]] = dict(json.loads((Path(__file__).parent / "palette.json").read_text())["ramps"])
 # The sour ground's own ramps, darkest first: soil a soured mauve-brown, turf a grey-violet gone dull.
-RAMPS["sour_soil"] = ["1c1420", "2a1f2e", "3a2b3e", "4b3a50", "5e4a63", "735d78", "8a7390"]
-RAMPS["sour_turf"] = ["2a2236", "3b3049", "4f4361", "655878", "7c6f8e", "948aa6"]
+RAMPS["sour_soil"] = ["1a1322", "281e32", "372a45", "473858", "59486b", "6d5b80", "847297"]
+RAMPS["sour_turf"] = ["2a2238", "3a304c", "4c4164", "60557b", "766b91", "8f85a9"]
 # The chasm ramp: blood ruby (the lining's #6b0f1a to #a3192e at its heart), the bulbs' ruby-to-rose flesh, and the
 # biters' umber chitin over packed mud.
 RAMPS["blood_ruby"] = ["1c0306", "33060c", "4d0a13", "6b0f1a", "861426", "a3192e", "bf3242"]
 RAMPS["vein_flesh"] = ["5a0c17", "7f1222", "a3192e", "c8344a", "e2667a", "f6a6b2", "fde3e7"]
 RAMPS["hive_umber"] = ["1d130b", "2e1f12", "433019", "5a4122", "71532c", "8a6838"]
+RAMPS["vein_ink"] = ["1f0718", "2e0d22", "43163a"]  # ruby gone to the stone's violet: the dark lines in the vein
 RAMPS["packed_mud"] = ["2a1f18", "3d2e23", "54402f", "6b523c"]
 N = ps.N
 ALL = np.ones((N, N), bool)
 
 
-def sour_soil() -> ps.Canvas:
+def sour_soil(v: int = 0) -> ps.Canvas:
     c = ps.Canvas("sour_soil")
-    c.set(ALL, ps.clumps(3301, [1, 2, 3, 4, 5], [1, 3, 5, 3, 1], grain=1))
+    c.set(ALL, ps.clumps(3301 + 40 * v, [1, 2, 3, 4, 5], [1, 4, 5, 3, 0.6], grain=1))
     grains = np.zeros((N, N), bool)
-    for x, y in ps.rng(3302).integers(0, N, (4, 2)):
+    for x, y in ps.rng(3302 + 40 * v).integers(0, N, ((3, 1, 0, 2)[v % 4], 2)):
         grains[y, x] = True
-    c.set(grains, 3, "shardglass")
+    c.set(grains, 2, "shardglass")
+    if v % 4 == 2:  # a clod of the stone showing through
+        c.set(ps.clumps(3303, [0, 1], [11, 1], grain=2) == 1, 3, "violet_chitin")
     return c
 
 
-def turf_top() -> ps.Canvas:
+def turf_top(v: int = 0) -> ps.Canvas:
     c = ps.Canvas("sour_turf")
-    c.set(ALL, ps.clumps(3311, [1, 2, 3, 4], [2, 5, 4, 2], grain=0.6))
+    c.set(ALL, ps.clumps(3311 + 40 * v, [1, 2, 3, 4], [2, 5, 4, 1.2], grain=(0.6, 1, 0.6, 1)[v % 4]))
+    if v % 4 == 1:  # a few pale dead blades
+        blades = ps.clumps(3314, [0, 1], [30, 1], grain=0) == 1
+        c.set(blades, 5)
+    if v % 4 == 3:  # worn through to the soil
+        c.set(ps.clumps(3315, [0, 1], [9, 1], grain=2) == 1, 3, "sour_soil")
     return c
 
 
-def turf_side() -> ps.Canvas:
-    c = sour_soil()
-    hang = ps.rng(3312).integers(2, 5, N)  # the fringe's depth in each column
+def turf_side(v: int = 0) -> ps.Canvas:
+    c = sour_soil(v)
+    hang = ps.rng(3312 + 40 * v).integers(2, 5, N)  # the fringe's depth in each column
     fringe = np.array([[y < hang[x] for x in range(N)] for y in range(N)])
-    c.set(fringe, ps.clumps(3313, [3, 4, 5], [3, 5, 2], grain=0.5), "sour_turf")
+    c.set(fringe, ps.clumps(3313 + 40 * v, [3, 4, 5], [3, 5, 2], grain=0.5), "sour_turf")
     lip = np.array([[y == hang[x] - 1 for x in range(N)] for y in range(N)])
     c.shift(lip, -1, 1)  # the fringe's ragged edge in shadow
     return c
 
 
-def sour_stone() -> tuple[ps.Canvas, np.ndarray]:
+# Each stone drawing's cracks, kept clear of the tile's edge: none, one, two short ones, none (pitted), a ruby thread.
+STONE_CRACKS = [
+    [],
+    [[(3, 4), (6, 6), (9, 5), (11, 8)]],
+    [[(9, 3), (11, 5), (12, 8)], [(3, 10), (5, 12), (8, 12)]],
+    [],
+    [[(4, 11), (6, 9), (9, 9), (11, 6), (12, 4)]],
+]
+
+
+def sour_stone(v: int = 0) -> tuple[ps.Canvas, np.ndarray]:
     c = ps.Canvas("violet_chitin")
-    c.set(ALL, ps.clumps(3321, [1, 2, 3, 4], [2, 5, 4, 1], grain=1))
-    veins = ps.crack(c, [(1, 3), (5, 5), (8, 4), (11, 8)], groove=0, lip_by=-1)
-    veins |= ps.crack(c, [(9, 13), (12, 12), (15, 14)], groove=0, lip_by=-1)
-    glow = np.roll(veins, -1, 0) & ~veins  # the lilac lip above each vein
-    c.set(glow, 2, "shardglass")
+    c.set(ALL, ps.clumps(3321 + 40 * v, [1, 2, 3, 4], [3, 6, 3.5, 0.6], grain=1))
+    veins = np.zeros((N, N), bool)
+    for pts in STONE_CRACKS[v % len(STONE_CRACKS)]:
+        veins |= ps.crack(c, pts, groove=0, lip_by=-1)
+    glow = np.roll(veins, -1, 0) & ~veins  # the lip above each vein
+    if v % len(STONE_CRACKS) == 4:
+        c.set(veins, 3, "blood_ruby")      # the chasm's ruby, threading up into the surface stone
+        c.set(glow, 1, "vein_ink")
+        return c, np.zeros((N, N), bool)
+    if v % len(STONE_CRACKS) == 3:
+        c.set(ps.clumps(3323, [0, 1], [24, 1], grain=0) == 1, 0)  # pits
+    glow &= ps.clumps(3322 + v, [0, 1], [1, 2], grain=1) == 1       # the lilac lip is broken, not a ruled line
+    c.set(glow, 1, "shardglass")
     return c, glow
 
 
@@ -139,15 +172,15 @@ def chime_lily() -> tuple[ps.Canvas, np.ndarray]:
     return c, m["w"]
 
 
-def sour_shardglass() -> tuple[ps.Canvas, np.ndarray]:
+def sour_shardglass(v: int = 0) -> tuple[ps.Canvas, np.ndarray]:
     c = ps.Canvas("shardglass", 2)
-    label, seams = ps.cells(3341, 7)
-    c.set(ALL, ps.clumps(3342, [0, 1, 2], [2, 5, 3], grain=2))
-    ps.per_unit(c, label, 3343, (-1, 0, 0, 1))
+    label, seams = ps.cells(3341 + 40 * v, (7, 5, 9)[v % 3])
+    c.set(ALL, ps.clumps(3342 + 40 * v, [0, 1, 2], [2, 5, 3], grain=2))
+    ps.per_unit(c, label, 3343 + 40 * v, (-1, 0, 0, 1))
     ps.bevel(c, label, top=+2, left=+1, bottom=-1, right=-1, lo=0, hi=4)
     c.set(seams, 3, "violet_chitin")
     glints = np.zeros((N, N), bool)
-    for x, y in ps.rng(3344).integers(0, N, (5, 2)):
+    for x, y in ps.rng(3344 + 40 * v).integers(0, N, ((5, 2, 3)[v % 3], 2)):
         if not seams[y, x]:
             glints[y, x] = True
     c.set(glints, 5, "resonance")
@@ -209,15 +242,27 @@ def swell_vent_side() -> ps.Canvas:
     return c
 
 
-def sour_vein() -> ps.Canvas:
+# Each vein drawing's dark lines, inside the tile: a trunk and its branches.
+VEIN_LINES = [
+    [[(3, 2), (5, 4), (4, 7), (7, 10), (6, 13)], [(5, 4), (9, 5), (12, 3)], [(7, 10), (11, 9), (13, 11)]],
+    [[(12, 2), (10, 5), (11, 8), (8, 11), (9, 13)], [(10, 5), (6, 4), (3, 6)]],
+    [[(2, 8), (5, 7), (8, 9), (11, 8), (13, 10)], [(8, 9), (7, 12), (9, 14)], [(5, 7), (6, 3)]],
+    [[(4, 12), (6, 10), (6, 7), (9, 5)]],
+]
+
+
+def sour_vein(v: int = 0) -> ps.Canvas:
     c = ps.Canvas("blood_ruby")
-    c.set(ALL, ps.clumps(3361, [2, 3, 4, 5], [1, 4, 5, 1], grain=2))
-    veins = ps.crack(c, [(2, 0), (4, 3), (3, 6), (6, 9), (5, 12), (8, 15), (10, 16)], groove=0, lip_by=-1)
-    veins |= ps.crack(c, [(4, 3), (8, 4), (11, 2), (13, 0)], groove=0, lip_by=-1)
-    veins |= ps.crack(c, [(6, 9), (10, 8), (12, 10), (15, 9)], groove=1, lip_by=-1)
-    veins |= ps.crack(c, [(12, 10), (13, 13)], groove=1, lip_by=-1)
-    veins |= ps.crack(c, [(0, 9), (1, 11)], groove=1, lip_by=-1)
-    c.shift(np.roll(veins, -1, 0) & ~veins, +1, 0, 6)  # each vein's upper lip catches the light
+    c.set(ALL, ps.clumps(3361 + 40 * v, [2, 3, 4, 5], [1.5, 4, 5, 0.8], grain=2))
+    if v % 4 == 3:  # the sour stone it grew through still shows
+        patch = ps.clumps(3363, [0, 1], [6, 1], grain=3) == 1
+        c.set(patch, ps.clumps(3364, [1, 2], [2, 3], grain=1), "vein_ink")
+    veins = np.zeros((N, N), bool)
+    for i, pts in enumerate(VEIN_LINES[v % 4]):
+        veins |= ps.crack(c, pts, groove=0, lip_by=-1)
+    lips = np.roll(veins, -1, 0) & ~veins & (c.mat == "blood_ruby")
+    c.shift(lips, +1, 0, 6)                 # each vein's upper lip catches the light
+    c.set(veins, 0, "vein_ink")             # the lines lean to the stone's violet, not to black
     return c
 
 
@@ -238,21 +283,25 @@ def vein_bulb() -> tuple[ps.Canvas, np.ndarray]:
     return c, glow
 
 
-def hive_crust() -> ps.Canvas:
+def hive_crust(v: int = 0) -> ps.Canvas:
     c = ps.Canvas("hive_umber")
-    label, seams = ps.cells(3381, 6)
-    c.set(ALL, ps.clumps(3382, [2, 3, 4], [2, 5, 2], grain=1))
-    ps.per_unit(c, label, 3383, (-1, 0, 0, 1))
+    label, seams = ps.cells(3381 + 40 * v, (6, 5, 7, 6)[v % 4])
+    c.set(ALL, ps.clumps(3382 + 40 * v, [2, 3, 4], [2, 5, 2], grain=1))
+    ps.per_unit(c, label, 3383 + 40 * v, (-1, 0, 0, 1))
     ps.bevel(c, label, top=+2, left=+1, bottom=-1, right=-1, lo=1, hi=5)
-    c.set(seams, ps.clumps(3384, [0, 1], [2, 3], grain=0), "packed_mud")
-    r = ps.rng(3385)
-    for u in r.choice(np.unique(label[label > 0]), 2, replace=False):  # dried resin pooled on a few plates
+    c.set(seams, ps.clumps(3384 + 40 * v, [0, 1], [2, 3], grain=0), "packed_mud")
+    r = ps.rng(3385 + 40 * v)
+    units = np.unique(label[label > 0])
+    for u in r.choice(units, (2, 0, 1, 1)[v % 4], replace=False):  # dried resin pooled on a few plates
         plate = (label == u) & (ps.clumps(int(3386 + u), [0, 1], [3, 1], grain=1) == 1)
         c.set(plate, 3, "court_ochre")
     flecks = np.zeros((N, N), bool)  # old bone pressed into the mud between the plates
-    for y, x in np.argwhere(seams)[r.choice(int(seams.sum()), 5, replace=False)]:
+    for y, x in np.argwhere(seams)[r.choice(int(seams.sum()), (5, 2, 0, 3)[v % 4], replace=False)]:
         flecks[y, x] = True
     c.set(flecks, 3, "bone")
+    if v % 4 == 2:  # the artery's ruby still wet in the seams
+        wet = seams & (ps.clumps(3387, [0, 1], [3, 1], grain=1) == 1)
+        c.set(wet, 3, "blood_ruby")
     return c
 
 
@@ -265,17 +314,30 @@ def save(name: str, c: ps.Canvas, kind: str, glow: np.ndarray | None = None) -> 
     s.save(OUT / f"{name}_s.png")
 
 
+def name(base: str, v: int) -> str:
+    return base if v == 0 else f"{base}_{v}"
+
+
+def save_ground() -> None:
+    """The ground blocks in all their drawings (`ground`): what the blockstates' random variants use."""
+    for v in range(4):
+        save(name("sour_soil", v), sour_soil(v), "stone")
+        save(name("sour_turf_top", v), turf_top(v), "stone")
+    for v in range(2):
+        save(name("sour_turf_side", v), turf_side(v), "stone")
+    for v in range(5):
+        stone, glow = sour_stone(v)
+        save(name("sour_stone", v), stone, "stone", glow)
+    for v in range(3):
+        glass, glints = sour_shardglass(v)
+        save(name("sour_shardglass", v), glass, "stone", glints)
+
+
 def main() -> None:
-    save("sour_soil", sour_soil(), "stone")
-    save("sour_turf_top", turf_top(), "stone")
-    save("sour_turf_side", turf_side(), "stone")
-    stone, glow = sour_stone()
-    save("sour_stone", stone, "stone", glow)
+    save_ground()
     save("bellbronze_edging", bellbronze_edging(), "metal")
     lily, mouths = chime_lily()
     save("chime_lily_plant", lily, "stone", mouths)
-    glass, glints = sour_shardglass()
-    save("sour_shardglass", glass, "stone", glints)
     cluster, tips = shardglass_cluster()
     save("shardglass_cluster", cluster, "stone", tips)
     for drawing in (False, True):
@@ -288,15 +350,20 @@ def main() -> None:
 
 def save_chasm() -> None:
     """Only the chasm ramp: `python3 tools/textures/dissonance.py chasm` leaves the older sour textures alone."""
-    save("sour_vein", sour_vein(), "stone")
+    for v in range(4):
+        save(name("sour_vein", v), sour_vein(v), "stone")
+        save(name("hive_crust", v), hive_crust(v), "stone")
     bulb, core = vein_bulb()
     save("vein_bulb", bulb, "stone", core)
-    save("hive_crust", hive_crust(), "stone")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["chasm"]:
         save_chasm()
         print("chasm textures written to", OUT)
+    elif sys.argv[1:] == ["ground"]:
+        save_ground()
+        save_chasm()
+        print("ground and chasm textures written to", OUT)
     else:
         main()

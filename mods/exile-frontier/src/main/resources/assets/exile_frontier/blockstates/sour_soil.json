@@ -1,7 +1,66 @@
 {
   "variants": {
-    "": {
-      "model": "exile_frontier:block/sour_soil"
-    }
+    "": [
+      {
+        "model": "exile_frontier:block/sour_soil"
+      },
+      {
+        "model": "exile_frontier:block/sour_soil",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_soil",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_soil",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_1"
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_1",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_1",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_1",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_2"
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_2",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_2",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_2",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_3"
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_3",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_3",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_soil_3",
+        "y": 270
+      }
+    ]
   }
 }
