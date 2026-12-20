@@ -161,8 +161,8 @@ public final class AiSetup {
             return;
         }
         live = writer;
-        Budget budget = new Budget(PER_DAY.get(), PER_WORLD.get(), store.calls(), System::currentTimeMillis);
-        store.count(budget::usedInWorld);
+        Budget budget = new Budget(PER_DAY.get(), PER_WORLD.get(), store.usage(), System::currentTimeMillis);
+        store.count(budget::snapshot);
         Scribe scribe = new Scribe(MODEL.get(), writer, claimJudge, budget, store);
         ExileServices.installAi(new AiService() {
             @Override public CompletableFuture<Scribe.Written> write(Sheet sheet, String brief, String template) {
@@ -172,7 +172,7 @@ public final class AiSetup {
             @Override public List<CompletableFuture<Scribe.Written>> writeLater(List<Scribe.Request> requests) {
                 if (!(writer instanceof BatchWriter batch) || (claimJudge == JEV && ExileServices.judge() == JudgeService.NONE))
                     return AiService.super.writeLater(requests);
-                var answers = scribe.writeLater(requests, batch);
+                var answers = scribe.writeLater(requests, batch, true);
                 store.setDirty(); // Keep the debit even if the server closes before results arrive.
                 CompletableFuture.allOf(answers.toArray(CompletableFuture[]::new))
                         .whenComplete((v, error) -> server.execute(store::setDirty));

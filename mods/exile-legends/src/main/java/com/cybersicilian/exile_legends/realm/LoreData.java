@@ -38,11 +38,11 @@ public final class LoreData extends SavedData {
     }
 
     Fleshed facts() {
-        return facts;
+        return pending == null ? facts : pending.facts();
     }
 
     Optional<String> talk(int person) {
-        return Optional.ofNullable(talk.get(person));
+        return Optional.ofNullable((pending == null ? talk : pending.talk()).get(person));
     }
 
     void keep(Fleshed f, Map<Integer, String> said) {

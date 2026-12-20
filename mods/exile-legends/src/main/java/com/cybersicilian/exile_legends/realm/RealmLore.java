@@ -195,7 +195,7 @@ public final class RealmLore {
         LoreData lore = LoreData.get(server);
         Optional<Index> ix = RealmTrade.index(server);
         Optional<Land> land = RealmTrade.landAt(server, player.serverLevel(), town);
-        if (!lore.told() || ix.isEmpty() || land.isEmpty()) return Optional.empty();
+        if (ix.isEmpty() || land.isEmpty()) return Optional.empty();
         Optional<Holding> h = ix.get().barony(land.get().id());
         for (int depth = 0; h.isPresent() && depth < 4; depth++) {
             Optional<String> said = h.get().holder().flatMap(p -> lore.talk(p.v()));

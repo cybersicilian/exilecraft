@@ -161,6 +161,13 @@ public final class StoryData extends SavedData {
     }
 
     private final Map<String, Questline> open = new LinkedHashMap<>();
+    // Load-time snapshot only. Newly opened and actively played hooks retain the immediate path.
+    private final Map<String, Questline> restored = new TreeMap<>();
+    final Map<String, StoryWriting.Ask> pendingHooks = new TreeMap<>();
+
+    boolean catchUp(Questline q) {
+        return q.equals(restored.get(q.id())) && run(q.id()).isEmpty();
+    }
     private final Map<String, StoryRun> runs = new LinkedHashMap<>();
     private final Map<UUID, Sheet> sheets = new TreeMap<>();
     private final Map<String, Integer> opened = new TreeMap<>();
@@ -202,6 +209,8 @@ public final class StoryData extends SavedData {
             StoryRun r = runs.get(q.id());
             if (r != null) kept.put(q.id(), was.containsKey(q.id()) ? r.fit(was.get(q.id()), q) : r);
         }
+        restored.entrySet().removeIf(e -> !e.getValue().equals(open.get(e.getKey())));
+        pendingHooks.keySet().retainAll(open.keySet());
         opened.keySet().retainAll(open.keySet());
         written.keySet().retainAll(open.keySet());
         runs.clear();
@@ -215,6 +224,8 @@ public final class StoryData extends SavedData {
     public void close(String id) {
         open.remove(id);
         runs.remove(id);
+        restored.remove(id);
+        pendingHooks.remove(id);
         opened.remove(id);
         written.remove(id);
         setDirty();
@@ -343,6 +354,7 @@ public final class StoryData extends SavedData {
         try {
             Kept k = (Kept) Tree.decode(Json.parse(new String(tag.getByteArray("kept"), StandardCharsets.UTF_8)), Kept.class);
             k.open().forEach(q -> d.open.put(q.id(), q));
+            d.restored.putAll(d.open);
             k.runs().forEach(r -> { if (d.open.containsKey(r.questline())) d.runs.put(r.questline(), r); });
             d.sheets.putAll(k.sheets());
             d.opened.putAll(k.opened());

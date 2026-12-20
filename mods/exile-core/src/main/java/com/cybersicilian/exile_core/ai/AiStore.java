@@ -4,7 +4,8 @@ import com.cybersicilian.exile.rules.ai.Answers;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.IntSupplier;
+import java.util.function.Supplier;
+import com.cybersicilian.exile.rules.ai.Budget;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
@@ -22,9 +23,9 @@ public final class AiStore extends SavedData implements Answers {
     private static final Factory<AiStore> FACTORY = new Factory<>(AiStore::new, AiStore::load);
 
     private final Map<String, String> kept = new ConcurrentHashMap<>();
-    private volatile int calls;
+    private volatile Budget.Usage usage = new Budget.Usage(Long.MIN_VALUE, 0, 0);
     private volatile String bible = "";
-    private volatile IntSupplier live;
+    private volatile Supplier<Budget.Usage> live;
 
     public static AiStore get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY, NAME);
@@ -43,11 +44,15 @@ public final class AiStore extends SavedData implements Answers {
 
     /** Writer calls this world had spent when it was loaded. */
     public int calls() {
-        return calls;
+        return usage.world();
+    }
+
+    public Budget.Usage usage() {
+        return usage;
     }
 
     /** The running budget's world count, read at each save. */
-    public void count(IntSupplier usedInWorld) {
+    public void count(Supplier<Budget.Usage> usedInWorld) {
         live = usedInWorld;
     }
 
@@ -71,7 +76,7 @@ public final class AiStore extends SavedData implements Answers {
 
     private static AiStore load(CompoundTag tag, HolderLookup.Provider registries) {
         AiStore store = new AiStore();
-        store.calls = tag.getInt("calls");
+        store.usage = new Budget.Usage(tag.getLong("day"), tag.getInt("today"), tag.getInt("calls"));
         store.bible = tag.getString("bible");
         CompoundTag answers = tag.getCompound("answers");
         for (String hash : answers.getAllKeys()) store.kept.put(hash, answers.getString(hash));
@@ -80,9 +85,11 @@ public final class AiStore extends SavedData implements Answers {
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        IntSupplier now = live;
-        if (now != null) calls = Math.max(calls, now.getAsInt());
-        tag.putInt("calls", calls);
+        Supplier<Budget.Usage> now = live;
+        if (now != null) usage = now.get();
+        tag.putInt("calls", usage.world());
+        tag.putLong("day", usage.day());
+        tag.putInt("today", usage.today());
         if (!bible.isEmpty()) tag.putString("bible", bible);
         CompoundTag answers = new CompoundTag();
         kept.forEach(answers::putString);

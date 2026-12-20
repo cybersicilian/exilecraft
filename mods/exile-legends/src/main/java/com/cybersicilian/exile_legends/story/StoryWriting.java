@@ -31,7 +31,7 @@ final class StoryWriting {
 
     private StoryWriting() {}
 
-    private record Ask(Questline questline, Sheet sheet, String template, double far) {
+    record Ask(Questline questline, Sheet sheet, String template, double far) {
     }
 
     /** Starts a round for the hooks still unwritten, unless one is running or the writer is off. Server thread. */
@@ -45,6 +45,8 @@ final class StoryWriting {
             if (StoryEvents.is(q)) continue;   // an event's road is its reader's own, told by the storyteller
             String template = StoryText.hookTemplate(server, w, q).getString();
             if (template.isBlank() || !WrittenQuestlines.wanted(data.written(q.id()), template)) continue;
+            Ask pending = data.pendingHooks.get(q.id());
+            if (pending != null && pending.questline().equals(q) && pending.template().equals(template)) continue;
             double far = q.role(Role.PATRON).flatMap(r -> StoryPlaces.of(server, w, r))
                     .map(p -> p.distance(home.getX(), home.getZ())).orElse(Double.MAX_VALUE);
             Sheet sheet = WrittenQuestlines.sheet(q, template, names.get()::name,
@@ -53,8 +55,35 @@ final class StoryWriting {
         }
         if (asks.isEmpty()) return;
         asks.sort(Comparator.comparingDouble(Ask::far));
+        List<Ask> backlog = asks.stream().filter(a -> data.catchUp(a.questline())).toList();
+        if (!backlog.isEmpty()) {
+            asks.removeIf(a -> data.catchUp(a.questline()));
+            catchUp(server, data, backlog);
+        }
+        if (asks.isEmpty()) return;
         asking = server;
         next(server, asks, 0, 0);
+    }
+
+    private static void catchUp(MinecraftServer server, StoryData data, List<Ask> backlog) {
+        var service = ExileServices.ai();
+        var results = service.writeLater(backlog.stream()
+                .map(a -> WrittenQuestlines.request(a.questline(), a.sheet(), a.template())).toList());
+        for (int i = 0; i < backlog.size(); i++) {
+            Ask a = backlog.get(i);
+            Questline q = a.questline();
+            data.pendingHooks.put(q.id(), a);
+            results.get(i).whenComplete((answer, error) -> server.execute(() -> {
+                if (data.pendingHooks.get(q.id()) != a) return;
+                data.pendingHooks.remove(q.id());
+                if (error != null || answer == null || !server.isRunning() || service != ExileServices.ai()
+                        || data.questline(q.id()).filter(q::equals).isEmpty()) return;
+                WrittenQuestlines.answer(q, a.template(), answer)
+                        .filter(t -> RealmStory.world(server).filter(world ->
+                                a.template().equals(StoryText.hookTemplate(server, world, q).getString())).isPresent())
+                        .ifPresent(data::written);
+            }));
+        }
     }
 
     private static void next(MinecraftServer server, List<Ask> asks, int at, int kept) {

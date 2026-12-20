@@ -109,6 +109,33 @@ class ClaudeHttpWriterTest {
     }
 
     @Test
+    void transientBatchReadsRetryWithoutRepeatingTheSubmission() throws Exception {
+        statuses = List.of(200, 503, 200, 429, 200);
+        replies = List.of("{\"id\":\"b\",\"processing_status\":\"in_progress\"}", "",
+                "{\"id\":\"b\",\"processing_status\":\"ended\"}", "",
+                "{\"custom_id\":\"a\",\"result\":{\"type\":\"succeeded\",\"message\":" + reply + "}}");
+        try (HttpClient http = HttpClient.newHttpClient(); ClaudeBatches batch = localBatch(http)) {
+            var results = batch.write(List.of(new BatchWriter.Request("a", SHEET, "One"))).get(10, TimeUnit.SECONDS);
+            assertEquals("Old {name} kept the ford.", results.get("a").orElseThrow().text());
+            assertEquals(List.of("POST", "GET", "GET", "GET", "GET"), seen.stream().map(Seen::method).toList());
+        }
+    }
+
+    private ClaudeBatches localBatch(HttpClient http) {
+        return new ClaudeBatches(http, URI.create("http://127.0.0.1:" + server.getAddress().getPort()
+                + "/v1/messages"), "writer-model", "medium", () -> "Bible", () -> KEY, 5000, 10);
+    }
+
+    @Test
+    void failedBatchSubmissionIsNeverRetried() throws Exception {
+        statuses = List.of(503);
+        try (HttpClient http = HttpClient.newHttpClient(); ClaudeBatches batch = localBatch(http)) {
+            assertTrue(batch.write(List.of(new BatchWriter.Request("a", SHEET, "One"))).get(10, TimeUnit.SECONDS).isEmpty());
+            assertEquals(1, calls.get());
+        }
+    }
+
+    @Test
     void batchStopLeavesTemplatesAndNeverResubmits() throws Exception {
         reply = "{\"id\":\"batch1\",\"processing_status\":\"in_progress\"}";
         ClaudeHttpWriter w = writer(KEY, 5000, "");

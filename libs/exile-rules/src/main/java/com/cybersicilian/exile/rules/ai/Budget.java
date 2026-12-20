@@ -18,9 +18,22 @@ public final class Budget {
     private int usedInWorld;
 
     public Budget(int perDay, int perWorld, int usedInWorld, LongSupplier clockMs) {
+        this(perDay, perWorld, new Usage(Long.MIN_VALUE, 0, usedInWorld), clockMs);
+    }
+
+    public record Usage(long day, int today, int world) {}
+
+    public synchronized Usage snapshot() {
+        roll();
+        return new Usage(day, usedToday, usedInWorld);
+    }
+
+    public Budget(int perDay, int perWorld, Usage saved, LongSupplier clockMs) {
         this.perDay = perDay;
         this.perWorld = perWorld;
-        this.usedInWorld = usedInWorld;
+        this.day = saved.day();
+        this.usedToday = saved.today();
+        this.usedInWorld = saved.world();
         this.clockMs = clockMs;
     }
 

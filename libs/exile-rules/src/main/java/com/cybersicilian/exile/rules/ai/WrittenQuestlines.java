@@ -80,9 +80,17 @@ public final class WrittenQuestlines {
      */
     public static CompletableFuture<Optional<Text>> write(WrittenFacts.Service service, Questline q, Sheet sheet,
                                                          String template) {
-        return service.write(sheet, brief(q), template).thenApply(w -> w.template() || w.text().equals(template)
-                ? Optional.<Text>empty() : Optional.of(new Text(q.id(), template, w.text())))
+        return service.write(sheet, brief(q), template).thenApply(w -> answer(q, template, w))
                 .exceptionally(e -> Optional.empty());
+    }
+
+    public static Scribe.Request request(Questline q, Sheet sheet, String template) {
+        return new Scribe.Request(sheet, brief(q), template);
+    }
+
+    public static Optional<Text> answer(Questline q, String template, Scribe.Written w) {
+        return w.template() || w.text().equals(template)
+                ? Optional.empty() : Optional.of(new Text(q.id(), template, w.text()));
     }
 
     /** The hook to show: the kept text when it was written from this very template, else the template. */

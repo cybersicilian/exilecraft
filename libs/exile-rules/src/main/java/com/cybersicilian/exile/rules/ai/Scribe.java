@@ -56,6 +56,12 @@ public final class Scribe {
 
     /** Submit uncached, budgeted first drafts together; rewrites use the ordinary writer. */
     public List<CompletableFuture<Written>> writeLater(List<Request> requests, BatchWriter batch) {
+        return writeLater(requests, batch, false);
+    }
+
+    /** Saved-world batches reserve templates so a host restarting while polling cannot pay twice. */
+    public List<CompletableFuture<Written>> writeLater(List<Request> requests, BatchWriter batch, boolean reserveTemplates) {
+        Map<String, String> reserved = new LinkedHashMap<>();
         Map<String, BatchWriter.Request> pending = new LinkedHashMap<>();
         Map<String, CompletableFuture<Optional<Piece>>> drafts = new LinkedHashMap<>();
         Map<String, CompletableFuture<Written>> writing = new LinkedHashMap<>();
@@ -75,6 +81,7 @@ public final class Scribe {
                 results.add(done(request.template(), Source.TEMPLATE_OFF, List.of()));
             } else {
                 CompletableFuture<Optional<Piece>> draft = new CompletableFuture<>();
+                if (reserveTemplates) reserved.put(hash, request.template());
                 drafts.put(hash, draft);
                 pending.put(hash, new BatchWriter.Request(hash, request.sheet(), request.brief()));
                 CompletableFuture<Written> written = draft.thenCompose(piece -> check(request.sheet(), piece))
@@ -84,6 +91,9 @@ public final class Scribe {
                 results.add(written);
             }
         }
+        // Reserve the fallback before a billable submission. A saved world must not submit the
+        // same draft again if it closes during polling. Passing prose replaces this in keep().
+        reserved.forEach(answers::put);
         if (!pending.isEmpty()) {
             try {
                 batch.write(List.copyOf(pending.values())).whenComplete((pieces, error) -> drafts.forEach((id, future) ->

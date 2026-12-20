@@ -62,6 +62,11 @@ final class ClaudeBatches implements BatchWriter, AutoCloseable {
     }
 
     private CompletableFuture<String> send(String suffix, String body) {
+        return send(suffix, body, body == null ? 2 : 0);
+    }
+
+    // Retry transient reads only. A timed-out POST could already have been charged.
+    private CompletableFuture<String> send(String suffix, String body, int retries) {
         if (closed) return CompletableFuture.completedFuture("");
         String token = key.get();
         if (token == null || token.isBlank()) return CompletableFuture.completedFuture("");
@@ -69,7 +74,14 @@ final class ClaudeBatches implements BatchWriter, AutoCloseable {
                 .header("anthropic-version", ClaudeWire.VERSION).header("x-api-key", token.strip());
         if (body != null) request.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body));
         return client.sendAsync(request.build(), HttpResponse.BodyHandlers.ofString())
-                .thenApply(response -> response.statusCode() == 200 ? response.body() : "");
+                .handle((response, error) -> {
+                    int status = error == null ? response.statusCode() : 0;
+                    if (status == 200) return CompletableFuture.completedFuture(response.body());
+                    if (retries > 0 && !closed && (error != null || status == 408 || status == 429 || status >= 500))
+                        return CompletableFuture.supplyAsync(() -> send(suffix, null, retries - 1),
+                                CompletableFuture.delayedExecutor(intervalMs, TimeUnit.MILLISECONDS)).thenCompose(f -> f);
+                    return CompletableFuture.completedFuture("");
+                }).thenCompose(f -> f);
     }
 
     private void poll(Set<String> ids, CompletableFuture<Map<String, Optional<Piece>>> done, String id, String body) {

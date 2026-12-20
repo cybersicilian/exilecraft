@@ -149,9 +149,20 @@ class ScribeTest {
         List<CompletableFuture<Written>> results = s.writeLater(requests, batch -> {
             submitted.addAll(batch);
             return response;
-        });
+        }, true);
         assertEquals(2, submitted.size());
         assertFalse(results.get(0).isDone());
+        Budget restarted = new Budget(2, 4, budget.snapshot(), () -> 0L);
+        assertFalse(restarted.tryTake());
+        Scribe reopened = scribe(new Fake(), YES, budget(5, 5), store);
+        var restored = reopened.writeLater(requests.subList(0, 2), batch -> {
+            throw new AssertionError("submitted paid drafts twice");
+        }, true);
+        assertEquals(TEMPLATE, restored.getFirst().join().text());
+        assertEquals(Source.STORED, restored.getLast().join().source());
+        Budget tomorrow = new Budget(2, 3, budget.snapshot(), () -> 86_400_000L);
+        assertTrue(tomorrow.tryTake());
+        assertFalse(tomorrow.tryTake());
         assertEquals(Source.TEMPLATE_OFF, results.get(2).join().source());
         response.complete(Map.of(submitted.get(1).id(), Optional.of(TRUE)));
         assertEquals(Source.TEMPLATE_OFF, results.get(0).join().source());
