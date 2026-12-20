@@ -5,17 +5,26 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.part.FacingEntityBlock;
+import com.cybersicilian.exile_core.world.structure.PieceStages;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -33,6 +42,40 @@ public final class TrapGameTest {
     private static final int REACH = (int) Turrets.ARROW.range() + 2;
 
     private TrapGameTest() {}
+
+    @GameTest(template = "empty", batch = "trap_swap")
+    public static void templateTrapsKeepFacingAndAmmunition(GameTestHelper helper) {
+        CompoundTag ammo = new CompoundTag();
+        NonNullList<ItemStack> store = NonNullList.withSize(9, ItemStack.EMPTY);
+        store.set(2, new ItemStack(Items.ARROW, 7));
+        ContainerHelper.saveAllItems(ammo, store, helper.getLevel().registryAccess());
+        CompoundTag loot = new CompoundTag();
+        loot.putString("LootTable", "minecraft:chests/desert_pyramid");
+        loot.putLong("LootTableSeed", 1197);
+        var dispenser = Blocks.DISPENSER.defaultBlockState();
+        var piece = List.of(
+                new StructureBlockInfo(TRAP, dispenser.setValue(DispenserBlock.FACING, Direction.SOUTH), ammo.copy()),
+                new StructureBlockInfo(TRAP.east(), dispenser.setValue(DispenserBlock.FACING, Direction.WEST), loot.copy()),
+                new StructureBlockInfo(TRAP.west(), dispenser.setValue(DispenserBlock.FACING, Direction.UP), null));
+        for (Rotation turn : Rotation.values()) {
+            var out = PieceStages.run(helper.getLevel(), piece, new StructurePlaceSettings().setRotation(turn));
+            for (int i = 0; i < 2; i++) {
+                var swapped = out.get(i);
+                var facing = piece.get(i).state().getValue(DispenserBlock.FACING);
+                if (!swapped.state().is(DefenseRegistry.DART_TRAP.get())
+                        || swapped.state().getValue(FacingEntityBlock.FACING) != facing
+                        || !(i == 0 ? ammo : loot).equals(swapped.nbt())) {
+                    helper.fail("trap lost facing or store at " + turn + ": " + swapped);
+                    return;
+                }
+            }
+            if (!piece.get(2).equals(out.get(2))) {
+                helper.fail("vertical dispenser changed at " + turn);
+                return;
+            }
+        }
+        helper.succeed();
+    }
 
     private static void armed(GameTestHelper helper, Runnable test) {
         Arena.whenLoaded(helper, TRAP, FRONT, () -> {
