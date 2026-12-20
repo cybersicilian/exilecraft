@@ -228,3 +228,21 @@ acts = json.loads(procs[-1]["acts"])
 assert [a["action"] for a in acts] == ["fire", "strike", "strike", "strike", "strike", "take"], acts
 assert acts[0]["inputs"] == {"ore": 2.0} and acts[-1]["outputs"] == {"ingots": 2.0}, acts
 print("station steps: the smith's step file laid out as acts for the simulation")
+
+# With nobody driving turns, the economy scheduler must advance the realm on its own (#2322, #3634).
+# Each season lasts 42 days. Put the calendar at the start of the season after the last manual turn.
+now = next(row["time"] for row in a.rows("econ_world") if row["id"] == ours[0])
+target = n + 7
+clock = {"reckoning": {"months": 12, "days_per_month": 14, "year_of_day_zero": 1},
+         "before": 0, "offset": target * 42 - now // 24000}
+a.ok("realm_clock", wid, json.dumps(clock), on_economy)
+try:
+    deadline = time.monotonic() + 45
+    while a.rows("my_worlds")[0]["turn"] < target:
+        assert time.monotonic() < deadline, f"the economy never turned realm {wid} to {target}"
+        time.sleep(0.25)
+    a.ok("look", wid, target, target)
+    assert [row["turn"] for row in a.rows("my_seasons")] == [target]
+    print(f"realm clock: the economy turned season {target} without a player")
+finally:
+    a.ok("realm_clock", wid, "", "")
