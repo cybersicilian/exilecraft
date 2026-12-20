@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "oritech:prometheum_nugget"
+    {
+      "id": "oritech:prometheum_nugget",
+      "required": false
+    }
   ]
 }

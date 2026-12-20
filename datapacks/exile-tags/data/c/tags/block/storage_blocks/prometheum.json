@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "oritech:prometheum_block"
+    {
+      "id": "oritech:prometheum_block",
+      "required": false
+    }
   ]
 }

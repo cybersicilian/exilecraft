@@ -253,9 +253,20 @@ def update_lang(path: Path, updates: dict[str, str], check: bool, stale: list[st
         write_json(path, data, check, stale)
 
 
+# The pack pins upstream Oritech until #267. Its ingot is present, but only our fork adds these forms.
+FORK_ONLY = {"oritech:prometheum_nugget", "oritech:prometheum_block"}
+
+
+def form_tag(form: str) -> dict:
+    entry = {"id": form, "required": False} if form in FORK_ONLY else form
+    return {"replace": False, "values": [entry]}
+
+
 def mod_conditions(*ids: str) -> list[dict]:
     mods = sorted({i.split(":", 1)[0] for i in ids if not i.startswith("#")} - {"minecraft", "c"})
-    return [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
+    conditions = [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
+    conditions.extend({"type": "neoforge:item_exists", "item": item} for item in ids if item in FORK_ONLY)
+    return conditions
 
 
 def main() -> int:
@@ -334,9 +345,9 @@ def main() -> int:
         lang_adds.setdefault(n_ns, {})[f"item.{n_ns}.{n_path}"] = f"{title} Nugget"
 
         # 3. Common c: tags
-        write_json(TAG_ROOT / "item/nuggets" / f"{name}.json", {"replace": False, "values": [m["nugget"]]}, args.check, stale)
-        write_json(TAG_ROOT / "item/storage_blocks" / f"{name}.json", {"replace": False, "values": [m["block"]]}, args.check, stale)
-        write_json(TAG_ROOT / "block/storage_blocks" / f"{name}.json", {"replace": False, "values": [m["block"]]}, args.check, stale)
+        write_json(TAG_ROOT / "item/nuggets" / f"{name}.json", form_tag(m["nugget"]), args.check, stale)
+        write_json(TAG_ROOT / "item/storage_blocks" / f"{name}.json", form_tag(m["block"]), args.check, stale)
+        write_json(TAG_ROOT / "block/storage_blocks" / f"{name}.json", form_tag(m["block"]), args.check, stale)
         root_nuggets.append({"id": f"#c:nuggets/{name}", "required": False})
         root_blocks.append({"id": f"#c:storage_blocks/{name}", "required": False})
 
