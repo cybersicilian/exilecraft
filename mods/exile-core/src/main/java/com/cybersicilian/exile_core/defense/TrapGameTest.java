@@ -101,6 +101,26 @@ public final class TrapGameTest {
         return TurretBlock.rounds(helper.getLevel(), helper.absolutePos(TRAP));
     }
 
+    @GameTest(template = "empty", batch = "trap_wire", timeoutTicks = 400)
+    public static void aWiredTrapReadsLoadedNeighboursAndFiresOnce(GameTestHelper helper) {
+        armed(helper, () -> {
+            BlockPos cold = new BlockPos(-24_000_001, 64, 0);
+            helper.assertFalse(Trap.signalReady(helper.getLevel(), cold), "a cold boundary must defer");
+            helper.assertTrue(helper.getLevel().getChunkSource().getChunkNow(-1_500_000, 0) == null,
+                    "the probe loaded its neighbour");
+            TurretBlockEntity be = trap(helper, 4);
+            helper.setBlock(TRAP.above(), Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(80, () -> {
+                helper.assertTrue(rounds(helper) == 3, "one rising edge should loose one dart");
+                helper.assertTrue(be.trap().shotAt() - be.trap().toldAt() >= Turrets.TRAP_TELL,
+                        "the wire skipped the tell");
+                helper.setBlock(TRAP.above(), Blocks.AIR);
+                helper.setBlock(TRAP, Blocks.AIR);
+                helper.succeed();
+            });
+        });
+    }
+
     @GameTest(template = "empty", batch = "trap_player", timeoutTicks = 400)
     public static void aTrapShootsAPlayerAfterItsTell(GameTestHelper helper) {
         armed(helper, () -> {

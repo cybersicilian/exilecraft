@@ -117,6 +117,22 @@ final class Trap {
     /** A block beside the trap changed: read the trigger on the next tick. */
     void stir() { stirred = true; }
 
+    /**
+     * A direct signal can inspect the block behind a neighbour, then Goety checks the conductor's
+     * own neighbours for polar crystals. Never synchronously generate those chunks from a trap tick
+     * (#3573). The trap's own chunk is already ticking. getChunkNow neither tickets nor waits.
+     */
+    static boolean signalReady(ServerLevel level, BlockPos pos) {
+        int x = pos.getX(), z = pos.getZ();
+        for (int cx = (x - 3) >> 4; cx <= (x + 3) >> 4; cx++) {
+            for (int cz = (z - 3) >> 4; cz <= (z + 3) >> 4; cz++) {
+                if (cx == x >> 4 && cz == z >> 4) continue;
+                if (level.getChunkSource().getChunkNow(cx, cz) == null) return false;
+            }
+        }
+        return true;
+    }
+
     /** One tick of the trap (every tick, so the tell keeps its timing). */
     void tick(TurretBlockEntity be, ServerLevel level, BlockPos pos, Launcher launcher) {
         long now = level.getGameTime();
@@ -125,7 +141,8 @@ final class Trap {
         // changed, or on this trap's own beat (which catches the cell above, that tells no one).
         boolean beat = Math.floorMod(now + pos.hashCode(), LOOK_EVERY) == 0;
         boolean powered = signal;
-        if (stirred || beat) {
+        // Preserve the last signal and any pending neighbour change until a complete read is possible.
+        if ((stirred || beat) && signalReady(level, pos)) {
             stirred = false;
             powered = level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above());   // wired as a dispenser was
         }
