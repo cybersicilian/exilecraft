@@ -20,6 +20,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -133,6 +134,16 @@ final class Trap {
         return true;
     }
 
+    // In the full pack a stone plate can report POWERED while the adjacent block gets
+    // no weak power. Read contact only on a change or while holding a rising edge.
+    private static boolean pressedBeside(ServerLevel level, BlockPos pos) {
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            var state = level.getBlockState(pos.relative(side));
+            if (state.getBlock() instanceof PressurePlateBlock && state.getValue(PressurePlateBlock.POWERED)) return true;
+        }
+        return false;
+    }
+
     /** One tick of the trap (every tick, so the tell keeps its timing). */
     void tick(TurretBlockEntity be, ServerLevel level, BlockPos pos, Launcher launcher) {
         long now = level.getGameTime();
@@ -143,8 +154,9 @@ final class Trap {
         boolean powered = signal;
         // Preserve the last signal and any pending neighbour change until a complete read is possible.
         if ((stirred || beat) && signalReady(level, pos)) {
+            powered = level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above())
+                    || ((stirred || signal) && pressedBeside(level, pos));
             stirred = false;
-            powered = level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above());   // wired as a dispenser was
         }
         boolean triggered = powered && !signal;
         if (powered != signal) {
