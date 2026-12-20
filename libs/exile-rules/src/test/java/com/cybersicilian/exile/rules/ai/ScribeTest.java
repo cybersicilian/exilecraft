@@ -61,6 +61,47 @@ class ScribeTest {
         assertEquals(1, pending.size());
     }
 
+    @Test
+    void cancelledBatchOwnerCannotCancelOtherReadersOrTheCheck() {
+        var gate = new CompletableFuture<Map<String, Optional<Piece>>>();
+        var money = budget(6, 6);
+        var store = Answers.inMemory();
+        var s = scribe(new Fake(), YES, money, store);
+        var a = new Scribe.Request(SHEET, "same", TEMPLATE);
+        var batch = s.writeLater(List.of(a, a), work -> gate, true);
+        assertTrue(batch.getFirst().cancel(false));
+        var ordinary = s.write(SHEET, "same", "other");
+        var later = s.writeLater(List.of(a), work -> { throw new AssertionError("second batch"); }).getFirst();
+        assertFalse(ordinary.isDone(), "a live reader waits for the checked text");
+        assertEquals(Source.STORED, scribe(new Fake(), YES, money, store).write(SHEET, "same", TEMPLATE).join().source());
+        gate.complete(Map.of(Requests.hash("claude-opus-5-5", SHEET, "same"), Optional.of(TRUE)));
+        for (var reader : List.of(batch.getLast(), ordinary, later)) {
+            assertEquals(Source.WRITTEN, reader.join().source());
+            assertEquals(TRUE.text(), reader.join().text());
+        }
+        assertEquals(TRUE.text(), s.write(SHEET, "same", TEMPLATE).join().text());
+        assertEquals(1, money.usedInWorld());
+    }
+
+    @Test
+    void overlappingOrdinaryCallsShareTheDebitButNotTheFallbackAndCanRetry() {
+        var gate = new CompletableFuture<Optional<Piece>>();
+        var money = budget(4, 4);
+        var s = scribe((sheet, brief, notes) -> money.usedInWorld() == 1
+                ? gate : CompletableFuture.completedFuture(Optional.of(TRUE)), YES, money, Answers.inMemory());
+        var owner = s.write(SHEET, "same", "first");
+        var other = s.write(SHEET, "same", "second");
+        var batch = s.writeLater(List.of(new Scribe.Request(SHEET, "same", "third")),
+                work -> { throw new AssertionError("unexpected batch"); }).getFirst();
+        assertEquals(1, money.usedInWorld());
+        owner.cancel(false);
+        gate.complete(Optional.empty());
+        assertEquals("second", other.join().text());
+        assertEquals("third", batch.join().text());
+        assertEquals(Source.WRITTEN, s.write(SHEET, "same", TEMPLATE).join().source());
+        assertEquals(2, money.usedInWorld());
+    }
+
     /** A writer that hands out its pieces in order and keeps the notes it was given. */
     private static final class Fake implements Writer {
         final List<Piece> pieces;
