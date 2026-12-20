@@ -11,7 +11,6 @@
     "#minecraft:village",
     "exile_wilderness:hollowed_hall"
   ],
-  "drops": "minecraft:entities/vindicator",
   "lore": "exile_core.bestiary.minecraft.vindicator.lore",
   "behaviour": "exile_core.bestiary.minecraft.vindicator.behaviour"
 }

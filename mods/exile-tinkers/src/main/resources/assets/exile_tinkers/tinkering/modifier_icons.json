@@ -47,7 +47,6 @@
   "exile_tinkers:abyssal_sight": "exile_tinkers:gui/modifiers/abyssal_sight",
   "exile_tinkers:echolocation": "exile_tinkers:gui/modifiers/echolocation",
   "exile_tinkers:fur_lined": "exile_tinkers:gui/modifiers/fur_lined",
-  "exile_tinkers:grounding_band": "exile_tinkers:gui/modifiers/lead_lined",
   "exile_tinkers:lead_lined": "exile_tinkers:gui/modifiers/lead_lined",
   "exile_tinkers:moonwoven": "exile_tinkers:gui/modifiers/moonwoven",
   "exile_tinkers:cling": "exile_tinkers:gui/modifiers/cling",
@@ -196,7 +195,6 @@
   "exile_tinkers:homeward": "exile_tinkers:gui/modifiers/homeward",
   "exile_tinkers:honeyshot": "exile_tinkers:gui/modifiers/honeyshot",
   "exile_tinkers:hush": "exile_tinkers:gui/modifiers/hush",
-  "exile_tinkers:hushcall": "exile_tinkers:gui/modifiers/hush",
   "exile_tinkers:ice_field": "exile_tinkers:gui/modifiers/ice_field",
   "exile_tinkers:ignathos_precision": "exile_tinkers:gui/modifiers/ignathos_precision",
   "exile_tinkers:immovable": "exile_tinkers:gui/modifiers/immovable",
@@ -292,7 +290,6 @@
   "exile_tinkers:unbinding": "exile_tinkers:gui/modifiers/unbinding",
   "exile_tinkers:undermine": "exile_tinkers:gui/modifiers/undermine",
   "exile_tinkers:undertow": "exile_tinkers:gui/modifiers/undertow",
-  "exile_tinkers:drag_under": "exile_tinkers:gui/modifiers/undertow",
   "exile_tinkers:undying": "exile_tinkers:gui/modifiers/undying",
   "exile_tinkers:unpinning": "exile_tinkers:gui/modifiers/unpinning",
   "exile_tinkers:unplate": "exile_tinkers:gui/modifiers/unplate",
@@ -480,5 +477,8 @@
   "tconstruct:fins_ammo": [
     "minecraft:item/tropical_fish",
     "tconstruct:gui/modifiers/book"
-  ]
+  ],
+  "exile_tinkers:grounding_band": "exile_tinkers:gui/modifiers/lead_lined",
+  "exile_tinkers:hushcall": "exile_tinkers:gui/modifiers/hush",
+  "exile_tinkers:drag_under": "exile_tinkers:gui/modifiers/undertow"
 }

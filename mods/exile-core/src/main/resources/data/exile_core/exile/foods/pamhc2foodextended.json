@@ -6,7 +6,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:almondbutteritem": {
     "calories": 150,
@@ -25,7 +26,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:applecideritem": {
     "calories": 1000,
@@ -34,7 +36,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:applefritteritem": {
     "calories": 1000,
@@ -43,7 +46,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:applejellysandwichitem": {
     "calories": 300,
@@ -61,7 +65,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:apricotglazedporkitem": {
     "calories": 1000,
@@ -70,7 +75,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:apricotjellyitem": {
     "calories": 150,
@@ -142,7 +148,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:avocadoburritoitem": {
     "calories": 1000,
@@ -151,7 +158,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:avocadotoastitem": {
     "calories": 300,
@@ -169,7 +177,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:baconmushroomburgeritem": {
     "calories": 1000,
@@ -178,7 +187,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:baconpancakesitem": {
     "calories": 150,
@@ -196,7 +206,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:baconwrappeddatesitem": {
     "calories": 1000,
@@ -205,7 +216,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bakedalaskaitem": {
     "calories": 1000,
@@ -214,7 +226,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bakedbeansitem": {
     "calories": 150,
@@ -232,7 +245,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bakedhamitem": {
     "calories": 1000,
@@ -241,7 +255,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:baklavaitem": {
     "calories": 1000,
@@ -250,7 +265,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bamboosteamedriceitem": {
     "calories": 1000,
@@ -259,7 +275,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:bananajellyitem": {
     "calories": 150,
@@ -331,7 +348,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bananayogurtitem": {
     "calories": 150,
@@ -349,7 +367,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:battenbergitem": {
     "calories": 1000,
@@ -358,7 +377,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:batteredsausageitem": {
     "calories": 1000,
@@ -367,7 +387,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bbqchickenbiscuititem": {
     "calories": 1000,
@@ -376,7 +397,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:bbqchickenpizzaitem": {
     "calories": 1000,
@@ -385,7 +407,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:bbqjackfruititem": {
     "calories": 1000,
@@ -394,7 +417,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bbqpotatochipsitem": {
     "calories": 300,
@@ -422,7 +446,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:beancornmealitem": {
     "calories": 1000,
@@ -431,7 +456,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:beansandriceitem": {
     "calories": 1000,
@@ -440,7 +466,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:beansontoastitem": {
     "calories": 300,
@@ -458,7 +485,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:beetburgeritem": {
     "calories": 1000,
@@ -467,7 +495,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:bentoboxitem": {
     "calories": 1000,
@@ -476,7 +505,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:berrymeringuenestitem": {
     "calories": 1000,
@@ -485,7 +515,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:berryvinaigrettesaladitem": {
     "calories": 1000,
@@ -494,7 +525,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bibimbapitem": {
     "calories": 1000,
@@ -503,7 +535,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:biscuititem": {
     "calories": 1000,
@@ -512,7 +545,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:biscuitsandgravyitem": {
     "calories": 1000,
@@ -521,7 +555,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:blackberrycobbleritem": {
     "calories": 1000,
@@ -530,7 +565,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:blackberryjellysandwichitem": {
     "calories": 300,
@@ -593,7 +629,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:blueberryjellysandwichitem": {
     "calories": 300,
@@ -656,7 +693,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bolognasandwichitem": {
     "calories": 300,
@@ -674,7 +712,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bratwurstitem": {
     "calories": 1000,
@@ -683,7 +722,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:breadedporkchopitem": {
     "calories": 300,
@@ -764,7 +804,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:briochebunitem": {
     "calories": 1000,
@@ -773,7 +814,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:broccolimacitem": {
     "calories": 1000,
@@ -782,7 +824,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:broccolindipitem": {
     "calories": 1000,
@@ -791,7 +834,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:brownieitem": {
     "calories": 1000,
@@ -800,7 +844,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:bulgogiitem": {
     "calories": 1000,
@@ -809,7 +854,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:buttertartitem": {
     "calories": 1000,
@@ -818,7 +864,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:cactusfruitjellyitem": {
     "calories": 150,
@@ -890,7 +937,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:californiarollitem": {
     "calories": 300,
@@ -1070,7 +1118,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cantonesenoodlesitem": {
     "calories": 1000,
@@ -1079,7 +1128,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:capresesaladitem": {
     "calories": 1000,
@@ -1088,7 +1138,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cashewbutteritem": {
     "calories": 150,
@@ -1107,7 +1158,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:ceasarsaladitem": {
     "calories": 1000,
@@ -1116,7 +1168,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:celeryandpeanutbutteritem": {
     "calories": 150,
@@ -1134,7 +1187,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:chaiteaitem": {
     "calories": 120,
@@ -1152,7 +1206,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cheddarandsourcreampotatochipsitem": {
     "calories": 300,
@@ -1170,7 +1225,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:cheeseontoastitem": {
     "calories": 300,
@@ -1188,7 +1244,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:cheesytacotortillachipsitem": {
     "calories": 300,
@@ -1206,7 +1263,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cherrycoconutchocolatebaritem": {
     "calories": 150,
@@ -1315,7 +1373,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickenandwafflesitem": {
     "calories": 1000,
@@ -1324,7 +1383,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickenbiscuititem": {
     "calories": 1000,
@@ -1333,7 +1393,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickencelerycasseroleitem": {
     "calories": 1000,
@@ -1342,7 +1403,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:chickenchowmeinitem": {
     "calories": 1000,
@@ -1351,7 +1413,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickencordonbleuitem": {
     "calories": 1000,
@@ -1360,7 +1423,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickencurryitem": {
     "calories": 1000,
@@ -1369,7 +1433,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:chickengumboitem": {
     "calories": 1000,
@@ -1378,7 +1443,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickenkatsuitem": {
     "calories": 1000,
@@ -1387,7 +1453,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickenparmasanitem": {
     "calories": 1000,
@@ -1396,7 +1463,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickentendersitem": {
     "calories": 1000,
@@ -1405,7 +1473,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chickentendersmealitem": {
     "calories": 1000,
@@ -1414,7 +1483,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:chikorollitem": {
     "calories": 300,
@@ -1441,7 +1511,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:chiliitem": {
     "calories": 1000,
@@ -1450,7 +1521,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:chilipoppersitem": {
     "calories": 1000,
@@ -1459,7 +1531,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:chimichangaitem": {
     "calories": 1000,
@@ -1468,7 +1541,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:chipsanddipitem": {
     "calories": 300,
@@ -1576,7 +1650,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:chorizoitem": {
     "calories": 1000,
@@ -1585,7 +1660,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cinnamonappleoatmealitem": {
     "calories": 1000,
@@ -1594,7 +1670,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cinnamonbreaditem": {
     "calories": 300,
@@ -1639,7 +1716,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:coffeeconlecheitem": {
     "calories": 120,
@@ -1666,7 +1744,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:coleslawitem": {
     "calories": 1000,
@@ -1675,7 +1754,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cookedtofabbititem": {
     "calories": 1000,
@@ -1684,7 +1764,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cookedtofaconitem": {
     "calories": 1000,
@@ -1693,7 +1774,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cookedtofeakitem": {
     "calories": 1000,
@@ -1702,7 +1784,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cookedtofickenitem": {
     "calories": 1000,
@@ -1711,7 +1794,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cookedtofishitem": {
     "calories": 1000,
@@ -1720,7 +1804,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "taut_line"
   },
   "pamhc2foodextended:cookedtofuttonitem": {
     "calories": 1000,
@@ -1729,7 +1814,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cookoutmealitem": {
     "calories": 1000,
@@ -1738,7 +1824,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cornbreaditem": {
     "calories": 300,
@@ -1765,7 +1852,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cornedbeefandcabbageitem": {
     "calories": 1000,
@@ -1774,7 +1862,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:cornedbeefbreakfastitem": {
     "calories": 1000,
@@ -1783,7 +1872,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:cornedbeefhashitem": {
     "calories": 1000,
@@ -1792,7 +1882,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:cornedbeefitem": {
     "calories": 1000,
@@ -1801,7 +1892,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:cornflakesitem": {
     "calories": 1000,
@@ -1810,7 +1902,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cornishpastyitem": {
     "calories": 1000,
@@ -1819,7 +1912,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cornonthecobitem": {
     "calories": 1000,
@@ -1828,7 +1922,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cottagepieitem": {
     "calories": 150,
@@ -1846,7 +1941,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cracklinsitem": {
     "calories": 1000,
@@ -1855,7 +1951,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cranberryjellytoastitem": {
     "calories": 300,
@@ -1964,7 +2061,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:croissantitem": {
     "calories": 1000,
@@ -1973,7 +2071,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:cucumbersandwichitem": {
     "calories": 300,
@@ -1991,7 +2090,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:currypowderitem": {
     "calories": 1000,
@@ -2000,7 +2100,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:custarditem": {
     "calories": 1000,
@@ -2010,7 +2111,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:damperitem": {
     "calories": 1000,
@@ -2019,7 +2121,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:dandelionteaitem": {
     "calories": 120,
@@ -2037,7 +2140,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:datejellyitem": {
     "calories": 150,
@@ -2109,7 +2213,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:deluxecheeseburgeritem": {
     "calories": 1000,
@@ -2118,7 +2223,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:deluxechickencurryitem": {
     "calories": 1000,
@@ -2127,7 +2233,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:deluxenachoesitem": {
     "calories": 1000,
@@ -2136,7 +2243,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:deviledeggitem": {
     "calories": 1000,
@@ -2145,7 +2253,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:dhalitem": {
     "calories": 1000,
@@ -2154,7 +2263,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:dimsumitem": {
     "calories": 1000,
@@ -2163,7 +2273,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:dragonfruitjellyitem": {
     "calories": 150,
@@ -2235,7 +2346,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:durianjellysandwichitem": {
     "calories": 300,
@@ -2298,7 +2410,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:eggnogitem": {
     "calories": 1000,
@@ -2307,7 +2420,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:eggplantparmitem": {
     "calories": 1000,
@@ -2316,7 +2430,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:eggrollitem": {
     "calories": 300,
@@ -2334,7 +2449,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:eggsbenedictitem": {
     "calories": 1000,
@@ -2343,7 +2459,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:eggtartitem": {
     "calories": 1000,
@@ -2352,7 +2469,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:elderberryjellyitem": {
     "calories": 150,
@@ -2424,7 +2542,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:energydrinkitem": {
     "calories": 120,
@@ -2442,7 +2561,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:espressoitem": {
     "calories": 1000,
@@ -2451,7 +2571,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:etonmessitem": {
     "calories": 1000,
@@ -2460,7 +2581,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:fairybreaditem": {
     "calories": 300,
@@ -2478,7 +2600,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:festivalbreaditem": {
     "calories": 300,
@@ -2496,7 +2619,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:figbaritem": {
     "calories": 150,
@@ -2569,7 +2693,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:fishcakesitem": {
     "calories": 150,
@@ -2587,7 +2712,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "taut_line"
   },
   "pamhc2foodextended:fishfingersandcustarditem": {
     "calories": 1000,
@@ -2596,7 +2722,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "taut_line"
   },
   "pamhc2foodextended:fishlettucewrapitem": {
     "calories": 1000,
@@ -2605,7 +2732,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "taut_line"
   },
   "pamhc2foodextended:fivespiceitem": {
     "calories": 1000,
@@ -2615,7 +2743,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:footlongitem": {
     "calories": 1000,
@@ -2624,7 +2753,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:fortunecookieitem": {
     "calories": 150,
@@ -2660,7 +2790,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:friedgreentomatoesitem": {
     "calories": 1000,
@@ -2669,7 +2800,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:friedonionsitem": {
     "calories": 1000,
@@ -2678,7 +2810,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:friedpecanokraitem": {
     "calories": 1000,
@@ -2687,7 +2820,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:friedriceitem": {
     "calories": 1000,
@@ -2696,7 +2830,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:frosteddonutitem": {
     "calories": 150,
@@ -2732,7 +2867,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:garammasalaitem": {
     "calories": 1000,
@@ -2741,7 +2877,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:gardensoupitem": {
     "calories": 1000,
@@ -2750,7 +2887,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:garlicbreaditem": {
     "calories": 300,
@@ -2768,7 +2906,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:garlicmashedpotatoesitem": {
     "calories": 1000,
@@ -2777,7 +2916,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:garlicsteakitem": {
     "calories": 1000,
@@ -2786,7 +2926,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:generaltsochickenitem": {
     "calories": 1000,
@@ -2795,7 +2936,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:gherkinitem": {
     "calories": 1000,
@@ -2804,7 +2946,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:gingerchickenitem": {
     "calories": 1000,
@@ -2813,7 +2956,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:gingeredrhubarbtartitem": {
     "calories": 1000,
@@ -2822,7 +2966,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:gingersnapsitem": {
     "calories": 150,
@@ -2912,7 +3057,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:gourmetbeefpattyitem": {
     "calories": 1000,
@@ -2921,7 +3067,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:gourmetmuttonburgeritem": {
     "calories": 1000,
@@ -2930,7 +3077,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:gourmetmuttonpattyitem": {
     "calories": 1000,
@@ -2939,7 +3087,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:gourmetporkburgeritem": {
     "calories": 1000,
@@ -2948,7 +3097,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:gourmetporkpattyitem": {
     "calories": 1000,
@@ -2957,7 +3107,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:grandmasmacaronicasseroleitem": {
     "calories": 1000,
@@ -2966,7 +3117,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:grapefruitjellyitem": {
     "calories": 150,
@@ -3119,7 +3271,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:greenbeancasseroleitem": {
     "calories": 1000,
@@ -3128,7 +3281,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:greeneggsandhamitem": {
     "calories": 1000,
@@ -3137,7 +3291,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:greengrapejellyitem": {
     "calories": 150,
@@ -3227,7 +3382,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:gritsitem": {
     "calories": 1000,
@@ -3236,7 +3392,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:groiledcheesesandwichitem": {
     "calories": 300,
@@ -3276,7 +3433,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:guavajellyitem": {
     "calories": 150,
@@ -3348,7 +3506,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:gyudonitem": {
     "calories": 1000,
@@ -3357,7 +3516,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:haggisitem": {
     "calories": 1000,
@@ -3366,7 +3526,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:hamandcheesesandwichitem": {
     "calories": 300,
@@ -3384,7 +3545,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:hamsweetpicklesandwichitem": {
     "calories": 300,
@@ -3402,7 +3564,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:hazelnutbutteritem": {
     "calories": 150,
@@ -3439,7 +3602,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:herbbutterparsnipsitem": {
     "calories": 1000,
@@ -3448,7 +3612,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:herbcheeseballitem": {
     "calories": 1000,
@@ -3457,7 +3622,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:hoisinsauceitem": {
     "calories": 150,
@@ -3485,7 +3651,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:honeybunitem": {
     "calories": 1000,
@@ -3494,7 +3661,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:honeycombchocolatebaritem": {
     "calories": 150,
@@ -3512,7 +3680,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:honeyglazedhamitem": {
     "calories": 1000,
@@ -3521,7 +3690,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:honeylemonlambitem": {
     "calories": 1000,
@@ -3530,7 +3700,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:honeysandwichitem": {
     "calories": 300,
@@ -3548,7 +3719,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:hotandsoursoupitem": {
     "calories": 1000,
@@ -3557,7 +3729,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:hotdishcasseroleitem": {
     "calories": 1000,
@@ -3566,7 +3739,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:hotsauceitem": {
     "calories": 150,
@@ -3585,7 +3759,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:huckleberryjellyitem": {
     "calories": 150,
@@ -3657,7 +3832,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:hushpuppiesitem": {
     "calories": 1000,
@@ -3666,7 +3842,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:imagawayakiitem": {
     "calories": 1000,
@@ -3675,7 +3852,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:imitationcrabsticksitem": {
     "calories": 1000,
@@ -3684,7 +3862,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "taut_line"
   },
   "pamhc2foodextended:jackfruitjellyitem": {
     "calories": 150,
@@ -3756,7 +3935,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:jambalayaitem": {
     "calories": 1000,
@@ -3765,7 +3945,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:jellyrollitem": {
     "calories": 300,
@@ -3856,7 +4037,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:keylimepieitem": {
     "calories": 150,
@@ -3874,7 +4056,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:kiwijellysandwichitem": {
     "calories": 300,
@@ -3928,7 +4111,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:koreandinneritem": {
     "calories": 1000,
@@ -3937,7 +4121,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:kungpaochickenitem": {
     "calories": 1000,
@@ -3946,7 +4131,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:lambbarleysoupitem": {
     "calories": 1000,
@@ -3955,7 +4141,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:lambkebabitem": {
     "calories": 1000,
@@ -3964,7 +4151,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:lambwithmintsauceitem": {
     "calories": 150,
@@ -3982,7 +4170,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:lasagnaitem": {
     "calories": 1000,
@@ -3991,7 +4180,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:lavendershortbreaditem": {
     "calories": 300,
@@ -4027,7 +4217,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:lemonaideitem": {
     "calories": 1000,
@@ -4036,7 +4227,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:lemonchickenitem": {
     "calories": 1000,
@@ -4045,7 +4237,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:lemondrizzlecakeitem": {
     "calories": 150,
@@ -4090,7 +4283,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:lemonpieitem": {
     "calories": 150,
@@ -4189,7 +4383,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:loadedbakedpotatoitem": {
     "calories": 1000,
@@ -4198,7 +4393,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:loxbagelsandwichitem": {
     "calories": 300,
@@ -4270,7 +4466,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mangojellysandwichitem": {
     "calories": 300,
@@ -4333,7 +4530,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:maplecandiedbaconitem": {
     "calories": 150,
@@ -4351,7 +4549,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:maplesausageitem": {
     "calories": 1000,
@@ -4360,7 +4559,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:maplesyruppancakesitem": {
     "calories": 150,
@@ -4378,7 +4578,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:marzipanitem": {
     "calories": 150,
@@ -4396,7 +4597,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:mashedsweetpotatoesitem": {
     "calories": 1000,
@@ -4405,7 +4607,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mcpamitem": {
     "calories": 1000,
@@ -4414,7 +4617,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:meatfeastpizzaitem": {
     "calories": 1000,
@@ -4423,7 +4627,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:meatloafsandwichitem": {
     "calories": 300,
@@ -4450,7 +4655,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:meesuaitem": {
     "calories": 1000,
@@ -4459,7 +4665,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:melonjellysandwichitem": {
     "calories": 300,
@@ -4477,7 +4684,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:meringuebrownieitem": {
     "calories": 1000,
@@ -4486,7 +4694,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:meringuecookieitem": {
     "calories": 150,
@@ -4504,7 +4713,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:meringuerouladeitem": {
     "calories": 1000,
@@ -4513,7 +4723,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:merveilleuxitem": {
     "calories": 1000,
@@ -4522,7 +4733,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mettbrotchenitem": {
     "calories": 1000,
@@ -4531,7 +4743,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mincepieitem": {
     "calories": 150,
@@ -4559,7 +4772,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:misosoupitem": {
     "calories": 1000,
@@ -4568,7 +4782,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:mixedflowerssaladitem": {
     "calories": 1000,
@@ -4577,7 +4792,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mixedsaladitem": {
     "calories": 1000,
@@ -4586,7 +4802,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mochaicecreamitem": {
     "calories": 150,
@@ -4613,7 +4830,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mochiitem": {
     "calories": 1000,
@@ -4622,7 +4840,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:molasseschickenitem": {
     "calories": 1000,
@@ -4631,7 +4850,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:mozzerellasticksitem": {
     "calories": 1000,
@@ -4640,7 +4860,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mulberryjellyitem": {
     "calories": 150,
@@ -4712,7 +4933,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:mushroomketchupitem": {
     "calories": 1000,
@@ -4722,7 +4944,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:mushroomketchupomeletitem": {
     "calories": 1000,
@@ -4731,7 +4954,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:mushroomlasagnaitem": {
     "calories": 1000,
@@ -4740,7 +4964,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:mushroomrisottoitem": {
     "calories": 1000,
@@ -4749,7 +4974,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:mushroomsteakitem": {
     "calories": 1000,
@@ -4758,7 +4984,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:mustarditem": {
     "calories": 1000,
@@ -4767,7 +4994,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:musubiitem": {
     "calories": 1000,
@@ -4776,7 +5004,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:naanitem": {
     "calories": 1000,
@@ -4785,7 +5014,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:nachoesitem": {
     "calories": 1000,
@@ -4794,7 +5024,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:neapolitanicecreamitem": {
     "calories": 150,
@@ -4812,7 +5043,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:nuttoppedicecreamitem": {
     "calories": 150,
@@ -4848,7 +5080,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:oldworldveggiesoupitem": {
     "calories": 1000,
@@ -4857,7 +5090,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:omeletitem": {
     "calories": 1000,
@@ -4866,7 +5100,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:omuriceitem": {
     "calories": 1000,
@@ -4875,7 +5110,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:onigiriitem": {
     "calories": 1000,
@@ -4884,7 +5120,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:onionhamburgeritem": {
     "calories": 1000,
@@ -4893,7 +5130,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:onionringsitem": {
     "calories": 1000,
@@ -4902,7 +5140,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:orangechickenitem": {
     "calories": 1000,
@@ -4911,7 +5150,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:orangegingerbeefitem": {
     "calories": 1000,
@@ -4920,7 +5160,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:orangejellysandwichitem": {
     "calories": 300,
@@ -4983,7 +5224,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:oystersauceitem": {
     "calories": 150,
@@ -5002,7 +5244,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pambitsboxitem": {
     "calories": 1000,
@@ -5011,7 +5254,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pancakesitem": {
     "calories": 150,
@@ -5029,7 +5273,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:paneertikkamasalaitem": {
     "calories": 1000,
@@ -5038,7 +5283,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:papayajellyitem": {
     "calories": 150,
@@ -5110,7 +5356,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:passionfruitjellyitem": {
     "calories": 150,
@@ -5182,7 +5429,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:pavlovaitem": {
     "calories": 1000,
@@ -5191,7 +5439,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pawpawjellyitem": {
     "calories": 150,
@@ -5263,7 +5512,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:peachcobbleritem": {
     "calories": 1000,
@@ -5272,7 +5522,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:peachesandcreamoatmealitem": {
     "calories": 150,
@@ -5371,7 +5622,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:peanutchocolatebaritem": {
     "calories": 150,
@@ -5434,7 +5686,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pecanbutteritem": {
     "calories": 150,
@@ -5462,7 +5715,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:peppermintitem": {
     "calories": 150,
@@ -5480,7 +5734,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pepperonipizzaitem": {
     "calories": 1000,
@@ -5489,7 +5744,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pepperstirfryitem": {
     "calories": 1000,
@@ -5498,7 +5754,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:persimmonjellysandwichitem": {
     "calories": 300,
@@ -5561,7 +5818,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pickledonionsitem": {
     "calories": 1000,
@@ -5571,7 +5829,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:picklesitem": {
     "calories": 1000,
@@ -5581,7 +5840,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pinacoladaitem": {
     "calories": 1000,
@@ -5590,7 +5850,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pineapplehamitem": {
     "calories": 1000,
@@ -5599,7 +5860,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:pineapplejellysandwichitem": {
     "calories": 300,
@@ -5662,7 +5924,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pistachiobutteritem": {
     "calories": 150,
@@ -5681,7 +5944,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pizzasoupitem": {
     "calories": 1000,
@@ -5690,7 +5954,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:ploughmanslunchitem": {
     "calories": 1000,
@@ -5699,7 +5964,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:plumjellyitem": {
     "calories": 150,
@@ -5771,7 +6037,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pokebowlitem": {
     "calories": 1000,
@@ -5780,7 +6047,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pomegranatejellyitem": {
     "calories": 150,
@@ -5852,7 +6120,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:porklomeinitem": {
     "calories": 1000,
@@ -5861,7 +6130,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:porkrindsitem": {
     "calories": 1000,
@@ -5870,7 +6140,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:potatoandcheesepirogiitem": {
     "calories": 1000,
@@ -5879,7 +6150,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:potatoandleeksoupitem": {
     "calories": 1000,
@@ -5888,7 +6160,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:potatocakesitem": {
     "calories": 150,
@@ -5906,7 +6179,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:potatosaladitem": {
     "calories": 1000,
@@ -5915,7 +6189,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:potatoskinsitem": {
     "calories": 1000,
@@ -5924,7 +6199,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:potstickersitem": {
     "calories": 1000,
@@ -5933,7 +6209,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:poutineitem": {
     "calories": 1000,
@@ -5942,7 +6219,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pralinesitem": {
     "calories": 150,
@@ -5960,7 +6238,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:pumpkinspicelatteitem": {
     "calories": 1000,
@@ -5969,7 +6248,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:quesadillaitem": {
     "calories": 1000,
@@ -5978,7 +6258,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:rainbowcurryitem": {
     "calories": 1000,
@@ -5987,7 +6268,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:raisinsitem": {
     "calories": 1000,
@@ -5996,7 +6278,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:rambutanjellyitem": {
     "calories": 150,
@@ -6068,7 +6351,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:ranchfriedchickenitem": {
     "calories": 1000,
@@ -6077,7 +6361,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:raspberryjellysandwichitem": {
     "calories": 300,
@@ -6131,7 +6416,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:raspberryyogurtitem": {
     "calories": 150,
@@ -6212,7 +6498,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:ricecakeitem": {
     "calories": 150,
@@ -6248,7 +6535,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:roastedrootveggiemedleyitem": {
     "calories": 1000,
@@ -6257,7 +6545,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:roastpotatoesitem": {
     "calories": 1000,
@@ -6266,7 +6555,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:rootbeerfloatitem": {
     "calories": 120,
@@ -6303,7 +6593,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:saladdressingitem": {
     "calories": 1000,
@@ -6312,7 +6603,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:salisburysteakitem": {
     "calories": 1000,
@@ -6321,7 +6613,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:salsaitem": {
     "calories": 1000,
@@ -6330,7 +6623,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:saltedcaramelitem": {
     "calories": 150,
@@ -6348,7 +6642,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:sauerbratenitem": {
     "calories": 1000,
@@ -6357,7 +6652,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sausagebeanmeltitem": {
     "calories": 1000,
@@ -6366,7 +6662,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sausageinbreaditem": {
     "calories": 300,
@@ -6393,7 +6690,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:schnitzelitem": {
     "calories": 1000,
@@ -6402,7 +6700,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:seedsoupitem": {
     "calories": 1000,
@@ -6411,7 +6710,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:sesameballitem": {
     "calories": 1000,
@@ -6420,7 +6720,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sesamesnapsitem": {
     "calories": 150,
@@ -6448,7 +6749,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:slawdogitem": {
     "calories": 1000,
@@ -6457,7 +6759,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sorbetitem": {
     "calories": 1000,
@@ -6466,7 +6769,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sourcreamandonionpotatochipsitem": {
     "calories": 300,
@@ -6547,7 +6851,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:soymilkitem": {
     "calories": 120,
@@ -6565,7 +6870,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:spaghettidinneritem": {
     "calories": 1000,
@@ -6574,7 +6880,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:spicebunitem": {
     "calories": 1000,
@@ -6583,7 +6890,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:spicygreensitem": {
     "calories": 1000,
@@ -6592,7 +6900,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:spicymustardporkitem": {
     "calories": 1000,
@@ -6601,7 +6910,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:spinachpieitem": {
     "calories": 150,
@@ -6619,7 +6929,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:springfieldcashewchickenitem": {
     "calories": 1000,
@@ -6628,7 +6939,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:springrollitem": {
     "calories": 300,
@@ -6646,7 +6958,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sprinklescupcakeitem": {
     "calories": 150,
@@ -6736,7 +7049,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:steaktartareitem": {
     "calories": 1000,
@@ -6745,7 +7059,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:strawberryjellyitem": {
     "calories": 150,
@@ -6826,7 +7141,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:strawberryyogurtitem": {
     "calories": 150,
@@ -6844,7 +7160,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:stuffedeggplantitem": {
     "calories": 1000,
@@ -6853,7 +7170,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:stuffedmushroomitem": {
     "calories": 1000,
@@ -6862,7 +7180,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "keen_nose"
   },
   "pamhc2foodextended:stuffedpepperitem": {
     "calories": 1000,
@@ -6871,7 +7190,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:stuffingitem": {
     "calories": 1000,
@@ -6880,7 +7200,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:suaderoitem": {
     "calories": 1000,
@@ -6889,7 +7210,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:succotashitem": {
     "calories": 1000,
@@ -6898,7 +7220,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sugarcookieitem": {
     "calories": 150,
@@ -6916,7 +7239,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sundayhighteaitem": {
     "calories": 120,
@@ -6934,7 +7258,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:sunflowerbroccolisaladitem": {
     "calories": 1000,
@@ -6943,7 +7268,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sunflowerseedsbutteritem": {
     "calories": 150,
@@ -6962,7 +7288,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "pamhc2foodextended:supremepizzaitem": {
     "calories": 1000,
@@ -6971,7 +7298,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:surfandturfitem": {
     "calories": 1000,
@@ -6980,7 +7308,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sushiitem": {
     "calories": 1000,
@@ -6989,7 +7318,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "taut_line"
   },
   "pamhc2foodextended:swedishmeatballsitem": {
     "calories": 1000,
@@ -6998,7 +7328,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:sweetandsourchickenitem": {
     "calories": 1000,
@@ -7007,7 +7338,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:sweetandsourmeatballsitem": {
     "calories": 1000,
@@ -7016,7 +7348,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:sweetandsoursauceitem": {
     "calories": 150,
@@ -7036,7 +7369,8 @@
     "vitamins": 10,
     "tier": "complex",
     "group": "cooked",
-    "intermediate": true
+    "intermediate": true,
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sweetpotatopieitem": {
     "calories": 150,
@@ -7054,7 +7388,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:sweetteaitem": {
     "calories": 120,
@@ -7072,7 +7407,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:tacoitem": {
     "calories": 1000,
@@ -7081,7 +7417,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:taiyakiitem": {
     "calories": 1000,
@@ -7090,7 +7427,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:tamarindjellyitem": {
     "calories": 150,
@@ -7162,7 +7500,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:teriyakichickenitem": {
     "calories": 1000,
@@ -7171,7 +7510,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:theatreboxitem": {
     "calories": 1000,
@@ -7180,7 +7520,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:threebeansaladitem": {
     "calories": 1000,
@@ -7189,7 +7530,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:timpanoitem": {
     "calories": 1000,
@@ -7198,7 +7540,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:timtamitem": {
     "calories": 1000,
@@ -7207,7 +7550,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:tiropitaitem": {
     "calories": 1000,
@@ -7216,7 +7560,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:toadintheholeitem": {
     "calories": 1000,
@@ -7225,7 +7570,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:toastedwesternitem": {
     "calories": 300,
@@ -7252,7 +7598,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "pamhc2foodextended:tomatosoupitem": {
     "calories": 1000,
@@ -7261,7 +7608,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:turkishdelightitem": {
     "calories": 1000,
@@ -7270,7 +7618,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:vanillaconchasbreaditem": {
     "calories": 300,
@@ -7297,7 +7646,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:vegemiteitem": {
     "calories": 1000,
@@ -7306,7 +7656,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:vegemiteontoastitem": {
     "calories": 300,
@@ -7324,7 +7675,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:vegetarianlettucewrapitem": {
     "calories": 1000,
@@ -7333,7 +7685,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:veggiestirfryitem": {
     "calories": 1000,
@@ -7342,7 +7695,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:veggiestripsitem": {
     "calories": 1000,
@@ -7351,7 +7705,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:vindalooitem": {
     "calories": 1000,
@@ -7360,7 +7715,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:wafflesitem": {
     "calories": 1000,
@@ -7369,7 +7725,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:walnutbutteritem": {
     "calories": 150,
@@ -7397,7 +7754,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:wontonsoupitem": {
     "calories": 1000,
@@ -7406,7 +7764,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "pamhc2foodextended:yorkshirepuddingitem": {
     "calories": 150,
@@ -7424,7 +7783,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:zestyzucchiniitem": {
     "calories": 1000,
@@ -7433,7 +7793,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:zucchinibakeitem": {
     "calories": 1000,
@@ -7442,7 +7803,8 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "pamhc2foodextended:zucchinifriesitem": {
     "calories": 1000,
@@ -7451,6 +7813,7 @@
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   }
 }

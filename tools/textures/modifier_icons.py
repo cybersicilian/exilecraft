@@ -33,6 +33,8 @@ NS = "exile_tinkers"
 ASSETS = ROOT / "mods/exile-tinkers/src/main/resources/assets" / NS
 SPRITES = ASSETS / "textures/gui/modifiers"
 TABLE = ASSETS / "tinkering/modifier_icons.json"
+# Use the related modifier's sprite until the dedicated artwork lands (#1733).
+FALLBACK = {"grounding_band": "lead_lined", "hushcall": "hush", "drag_under": "undertow"}
 RAMPS: dict[str, list[str]] = json.loads((ROOT / "tools/textures/palette.json").read_text())["ramps"]
 INK = "140c07"
 N = 16
@@ -123,6 +125,8 @@ def outputs() -> dict[Path, bytes]:
     table = {f"{NS}:{k}": f"{NS}:gui/modifiers/{k}" for k in [*ICONS, *sorted(drafted())]}
     table |= {f"tconstruct:{k}": f"{NS}:gui/modifiers/trait/{k}" for k in TRAITS}
     table |= {f"tconstruct:{k}": v for k, v in SAME.items()}
+    for alias, source in FALLBACK.items():
+        table.setdefault(f"{NS}:{alias}", table[f"{NS}:{source}"])
     out[TABLE] = (json.dumps(table, indent=2) + "\n").encode()
     return out
 

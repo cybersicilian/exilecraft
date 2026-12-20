@@ -460,15 +460,17 @@
   },
   "minecraft:warden": {
     "kind": "boss",
-    "habitat": ["minecraft:ancient_city"],
+    "habitat": ["exile_wilderness:hushed_city"],
     "resistances": ["fire"],
+    "drops": "exile_frontier:entities/warden",
     "lore": "A blind creature of the deep cities that hunts by sound and smell.",
     "behaviour": "Rises from the ground when sculk shriekers sound too often, hunts by vibration and smell, and fires a sonic boom through walls and armour; after a minute of quiet it digs back down. A Sculk Tuning Bell calls it to an arena, where it drops its core."
   },
   "minecraft:wither": {
     "kind": "boss",
-    "habitat": ["minecraft:fortress"],
+    "habitat": ["exile_frontier:tithe_court"],
     "resistances": ["fire", "cold"],
+    "drops": "exile_frontier:entities/the_wither",
     "lore": "Summoned with soul sand and three wither skeleton skulls.",
     "behaviour": "Built from soul sand and three wither skeleton skulls; it flies, fires exploding skulls that bring Wither, and below half health shrugs off arrows. Fought in an arena, it always drops the Nether Star."
   },
@@ -476,6 +478,7 @@
     "kind": "boss",
     "habitat": ["minecraft:the_end"],
     "resistances": ["fire"],
+    "drops": "exile_frontier:entities/ender_dragon",
     "lore": "Lives in the End and heals from crystals on its pillars.",
     "behaviour": "Flies among the obsidian pillars, healed by the End crystals on them, and perches on the exit portal to breathe a lingering cloud of dragon's breath. Its death starts Hardmode, the Second Starfall."
   }

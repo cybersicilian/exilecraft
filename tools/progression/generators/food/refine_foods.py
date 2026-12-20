@@ -172,7 +172,10 @@ def refine_mods(mods, idx=CONTENT_INDEX, check=False):
         print(f"table effects named for {effects_pass()} complex dishes that had none or not their kitchen's")
     for m in mods:
         if check:
-            bad += sum(1 for i, r in current[m].items() if wrong_effect(i, r))
+            for item, row in current[m].items():
+                if wrong_effect(item, row):
+                    print(f"{item}: missing or incorrect table effect")
+                    bad += 1
         for ids in clusters(current[m]):
             bad += 1
             print(f"{m}: {len(ids)} dishes share one row: {', '.join(sorted(ids)[:8])}")
@@ -184,8 +187,20 @@ def main(argv):
         print(f"table effects named for {effects_pass()} complex dishes that had none or not their kitchen's")
         return 0
     idx = argv[argv.index("--index") + 1] if "--index" in argv else CONTENT_INDEX
-    mods = [a for a in argv[1:] if not a.startswith("--") and a != idx] or TEMPLATED
-    return refine_mods(mods, idx, "--check" in argv)
+    mods = [a for a in argv[1:] if not a.startswith("--") and a != idx]
+    check = "--check" in argv
+    result = refine_mods(mods or TEMPLATED, idx, check)
+    if check and not mods:
+        # The effect pass covers every kitchen. Only generated tables have a template cluster limit.
+        for path in sorted(glob.glob(os.path.join(FOODS, "*.json"))):
+            if os.path.splitext(os.path.basename(path))[0] in TEMPLATED:
+                continue
+            with open(path, encoding="utf-8") as f:
+                for item, row in json.load(f).items():
+                    if wrong_effect(item, row):
+                        print(f"{item}: missing or incorrect table effect")
+                        result = 1
+    return result
 
 
 if __name__ == "__main__":
