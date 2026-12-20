@@ -169,7 +169,7 @@ public enum CompatPatch {
      * CelesTech's sky sprites (stars, planets, glows) are built in reused storage instead of fresh vectors, arrays and
      * lists every frame, with the same floats drawn ({@code celestech.SkySprites}, #1362).
      */
-    CELESTECH_SKY_SPRITES(Set.of("SkySpritesMixin", "SkySpritesFrameMixin", "TexturaAccess"), Set.of(), Mods.CELESTECH),
+    CELESTECH_SKY_SPRITES(Set.of("SkySpritesMixin", "SkySpritesFrameMixin", "TexturaAccess", "StarLimitMixin"), Set.of(), Mods.CELESTECH),
     /**
      * Oritech's speed, efficiency, yield and capacitor addons standing against a CelesTech machine count as the matching
      * chips on its upgrade board, at the machine's tier (Ian, 2026-12-01; {@code celestech.OritechAddonChips}, #1399).

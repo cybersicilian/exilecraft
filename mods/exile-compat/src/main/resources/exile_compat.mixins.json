@@ -112,6 +112,7 @@
     "cosmonautics.StarPlasmaMixin",
     "cosmonautics.GroundUniverseMixin",
     "celestech.SkySpritesMixin",
+    "celestech.StarLimitMixin",
     "celestech.SkySpritesFrameMixin",
     "celestech.TexturaAccess",
     "ars.SkyPassGateMixin",

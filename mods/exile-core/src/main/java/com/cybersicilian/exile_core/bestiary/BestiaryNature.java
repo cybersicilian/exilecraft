@@ -83,13 +83,17 @@ public final class BestiaryNature {
     }
 
     static void onTick(ServerTickEvent.Post e) {
-        if (reading != null && !reading.step()) reading = null;
+        if (reading == null) return;
+        // Spend less time cataloguing while the game is behind. Even on a busy server
+        // each pass advances at least one body or diet batch, so the scan still finishes.
+        long budget = e.getServer().getAverageTickTimeNanos() >= 45_000_000L ? 500_000L : TICK_BUDGET_NS;
+        if (!reading.step(budget)) reading = null;
     }
 
     /** Reads everything at once, for a test. */
     static void readNow(MinecraftServer server) {
         Reading r = new Reading(server);
-        while (r.step()) { }
+        while (r.step(TICK_BUDGET_NS)) { }
         reading = null;
     }
 
@@ -114,8 +118,8 @@ public final class BestiaryNature {
         }
 
         /** Takes the next few creatures; false once everything is read. */
-        boolean step() {
-            long until = System.nanoTime() + TICK_BUDGET_NS;
+        boolean step(long budget) {
+            long until = System.nanoTime() + budget;
             // A diet left over from the last tick is taken up first; a tick that makes nothing new still reads on.
             boolean worked = diet != null;
             for (int made = 0; ; made++) {
@@ -127,6 +131,7 @@ public final class BestiaryNature {
             }
             if (toRead == null) toRead = bodies.entrySet().iterator();
             for (int i = 0; i < EACH_TICK && toRead.hasNext(); i++) {
+                if ((worked || i > 0) && System.nanoTime() >= until) return true;
                 Map.Entry<String, LivingEntity> e = toRead.next();
                 BodyTrait.goals(e.getValue()).forEach(goal -> read(e.getKey(), e.getValue(), goal));
             }

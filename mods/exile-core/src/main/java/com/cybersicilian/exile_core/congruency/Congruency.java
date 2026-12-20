@@ -103,18 +103,29 @@ public final class Congruency {
         return tag != null && skip.contains(tag.getNamespace());
     }
 
-    /** Every recipe type each item feeds or comes out of, computed once per audit, leaving out the skipped mods'. */
+    /** Index recipe types only for members of the audited families. Rebuild on each run to pick up tag changes. */
     static Map<Item, Set<String>> recipeTraits(MinecraftServer server, Set<String> skip) {
         Map<Item, Set<String>> out = new HashMap<>();
+        for (ResourceLocation family : CongruencyTable.INSTANCE.families().values()) {
+            for (Holder<Item> member : BuiltInRegistries.ITEM.getTagOrEmpty(TagKey.create(Registries.ITEM, family))) {
+                out.computeIfAbsent(member.value(), k -> new HashSet<>());
+            }
+        }
+        if (out.isEmpty()) return out;
         for (RecipeHolder<?> r : server.getRecipeManager().getRecipes()) {
             ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(r.value().getType());
             if (type == null || skip.contains(type.getNamespace()) || skip.contains(r.id().getNamespace())) continue;
             try {
+                String input = "recipe_in:" + type;
                 for (Ingredient ing : r.value().getIngredients()) {
-                    for (ItemStack s : ing.getItems()) out.computeIfAbsent(s.getItem(), k -> new HashSet<>()).add("recipe_in:" + type);
+                    for (ItemStack stack : ing.getItems()) {
+                        Set<String> traits = out.get(stack.getItem());
+                        if (traits != null) traits.add(input);
+                    }
                 }
                 ItemStack result = r.value().getResultItem(server.registryAccess());
-                if (!result.isEmpty()) out.computeIfAbsent(result.getItem(), k -> new HashSet<>()).add("recipe_out:" + type);
+                Set<String> traits = result.isEmpty() ? null : out.get(result.getItem());
+                if (traits != null) traits.add("recipe_out:" + type);
             } catch (RuntimeException ignored) {
                 // a recipe that cannot list its ingredients outside a real craft is skipped
             }

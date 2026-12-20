@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkPlacement;
 import com.cybersicilian.exile_wilderness.world.places.DryLand;
+import com.cybersicilian.exile_wilderness.world.rings.ShrineSite;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import java.util.ArrayList;
@@ -208,7 +209,8 @@ public final class WorldMapPlaces {
      */
     private int[] start(Holder<Structure> h, ChunkPos c, int x, int y, int z, BiomeSource source, Climate.Sampler climate) {
         Structure s = h.value();
-        if (StructureVetoes.refuses(src.generator(), h, c) || !fits(s, x, y, z, source, climate)) {
+        if (StructureVetoes.refuses(src.generator(), h, c)
+                || (!fits(s, x, y, z, source, climate) && !ShrineSite.applies(s, source, registries))) {
             return null;
         }
         String id = h.unwrapKey().map(k -> k.location().toString()).orElse("unknown");

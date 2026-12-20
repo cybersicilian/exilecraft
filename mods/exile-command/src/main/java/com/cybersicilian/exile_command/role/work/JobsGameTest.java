@@ -4,6 +4,12 @@ import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile.rules.district.Districts;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.role.RoleGameTest;
+import com.cybersicilian.exile_command.role.RoleGoal;
+import com.cybersicilian.exile_command.role.RoleKind;
+import com.cybersicilian.exile_command.role.Roles;
+import com.cybersicilian.exile_commons.world.TownClock;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.work.WorkCrateBlock;
 import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
@@ -61,6 +67,12 @@ public final class JobsGameTest {
         BlockPos c = h.absolutePos(new BlockPos(6, 2, 6));
         SettlementData data = SettlementData.get(h.getLevel().getServer());
         SettlementData.Town town = data.found(h.getLevel(), c, name);
+        TownClock.Source morning = (level, t) -> t == town ? level.dimensionType().timeOfDay(4000L) : Double.NaN;
+        Runnable cleanup = () -> {
+            TownClock.remove(morning);
+            data.forget(town.settlement.id);
+        };
+        TownClock.install(morning);
         boolean scheduled = false;
         try {
             Districts.District d = town.districts.paint(kind, c.getX() - 5, c.getZ() - 5, c.getX() + 5, c.getZ() + 5,
@@ -73,12 +85,12 @@ public final class JobsGameTest {
                     h.assertTrue(h.getTick() < HUNT_LIMIT - 2, "the hunt never finished");
                     finished = tick.getAsBoolean();
                 } finally {
-                    if (finished) data.forget(town.settlement.id);
+                    if (finished) cleanup.run();
                 }
             });
             scheduled = true;
         } finally {
-            if (!scheduled) data.forget(town.settlement.id);
+            if (!scheduled) cleanup.run();
         }
     }
 
@@ -123,6 +135,36 @@ public final class JobsGameTest {
                     h.assertTrue(h.getBlockState(bush).getValue(SweetBerryBushBlock.AGE) < 3, "the picked bush should be set back");
                 });
         h.succeed();
+    }
+
+    @GameTest(template = "field", timeoutTicks = HUNT_LIMIT, skyAccess = true)
+    public static void aHunterChoosesWorkAndDeliversBeef(GameTestHelper h) {
+        during(h, "Hartwood", DistrictKind.HUNTING_GROUND, () -> { }, (level, ground) -> {
+            BlockPos tools = new BlockPos(5, 2, 6), output = new BlockPos(9, 2, 9);
+            h.setBlock(tools, Blocks.BARREL);
+            var box = (BarrelBlockEntity) h.getBlockEntity(tools);
+            box.setItem(0, new ItemStack(Items.BOW));
+            h.setBlock(output, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.OUT));
+            var crate = (WorkCrateBlockEntity) h.getBlockEntity(output);
+            for (BlockPos pos : java.util.List.of(new BlockPos(4, 2, 4), new BlockPos(8, 2, 4), new BlockPos(6, 2, 8))) {
+                h.spawn(EntityType.COW, pos).setNoAi(true);
+            }
+            var hunter = h.spawn(RoleGameTest.townsperson(), new BlockPos(6, 2, 6));
+            hunter.setOutfit("hunter");
+            h.assertTrue(Roles.role(hunter) == RoleKind.DISTRICT && Roles.station(hunter).isEmpty(), "hunter needs district work");
+            h.assertTrue(Hunting.spare(level, ground) == 1, "one spare cow before the shift");
+            boolean[] drew = {false};
+            return () -> {
+                drew[0] |= RoleGoal.goalOf(hunter).filter(g -> g.id().equals("hunt_game")).isPresent()
+                        && hunter.getMainHandItem().is(Items.BOW) && box.countItem(Items.BOW) == 0;
+                if (h.getTick() >= HUNT_LIMIT - 4) h.fail("drew=" + drew[0] + " " + RoleGameTest.doing(h, hunter));
+                if (crate.countItem(Items.BEEF) == 0) return false;
+                h.assertTrue(drew[0], "hunter must choose the job and fetch the bow");
+                h.assertTrue(Hunting.game(level, ground).size() == 2 && Hunting.spare(level, ground) == 0, "keep a pair");
+                h.succeed();
+                return true;
+            };
+        });
     }
 
     @GameTest(template = "field", timeoutTicks = HUNT_LIMIT, skyAccess = true)

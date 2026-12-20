@@ -234,6 +234,17 @@ public final class RingBiomeSource extends BiomeSource {
 
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
+        Holder<Biome> b = columnBiome(qx, qy, qz, sampler);
+        AltitudeBands a = bands;
+        if (!a.on() || kindOf(b) == Kind.PASS || a.isBand(b)) {
+            return b;
+        }
+        Holder<Biome> band = a.at((qy << 2) + 2, b);
+        return band == null ? b : band;
+    }
+
+    /** Ring and sub-biome at this position before the altitude palette is applied. */
+    public Holder<Biome> columnBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
         Holder<Biome> b = ringed(qx, qy, qz, sampler);
         SubBiomes sub = subs;
         if (sub.on() && kindOf(b) == Kind.LAND) {
@@ -242,12 +253,7 @@ public final class RingBiomeSource extends BiomeSource {
                 b = in;
             }
         }
-        AltitudeBands a = bands;
-        if (!a.on() || kindOf(b) == Kind.PASS || a.isBand(b)) {
-            return b;
-        }
-        Holder<Biome> band = a.at((qy << 2) + 2, b);
-        return band == null ? b : band;
+        return b;
     }
 
     /** The column's biome by the climate map and the rings, before any altitude band. */
