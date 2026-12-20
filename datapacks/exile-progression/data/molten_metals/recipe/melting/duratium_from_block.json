@@ -35,6 +35,10 @@
         "type": "neoforge:tag_empty",
         "tag": "c:storage_blocks/duratium"
       }
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "oritech:still_molten_duratium_bucket"
     }
   ]
 }

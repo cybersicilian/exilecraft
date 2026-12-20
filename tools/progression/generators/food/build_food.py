@@ -526,6 +526,11 @@ n_ms = 0
 for rid, r in IX[CF]["recipes"].items():
     if "createcafe:melted_sugar" in json.dumps(r) and rid != "createcafe:mixing/sugar_melting" and rid != "createcafe:mixing/syrups/caramel_syrup_mixing":
         rw(rid, [("createcafe:melted_sugar", "create_confectionery:caramel")]); n_ms += 1
+for fruit in ("banana", "coconut", "raspberry", "strawberry"):
+    rid = f"createcafe:mixing/syrups/{fruit}_syrup_mixing"
+    doc = cur_r(rid)
+    doc["ingredients"][1] = {"amount": 250, "type": "neoforge:tag", "tag": "minecraft:water"}
+    replace(rid, doc)
 remove("createcafe:mixing/sugar_melting")
 W3.append(("createcafe:melted_sugar", 3, "merge", "create_confectionery:caramel", f"Heated sugar, the same fluid; {n_ms} Cafe recipes retargeted, melting recipe removed"))
 W3.append(("createcafe:melted_sugar_bucket", 3, "merge", "create_confectionery:caramel_bucket", ""))

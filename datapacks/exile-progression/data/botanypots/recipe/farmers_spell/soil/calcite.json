@@ -1,0 +1,14 @@
+{
+  "type": "botanypots:block_derived_soil",
+  "block": "minecraft:calcite",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botanypots"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmers_spell"
+    }
+  ]
+}

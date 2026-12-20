@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#bakery:jam",
+      "required": false
+    },
+    {
+      "id": "#fruitsdelight:jam",
+      "required": false
+    }
+  ]
+}

@@ -12,15 +12,7 @@
       "tag": "bakery:eggs"
     },
     {
-      "type": "neoforge:compound",
-      "children": [
-        {
-          "tag": "bakery:jam"
-        },
-        {
-          "tag": "fruitsdelight:jam"
-        }
-      ]
+      "tag": "exile_core:cooking/jam"
     },
     {
       "tag": "bakery:milk"

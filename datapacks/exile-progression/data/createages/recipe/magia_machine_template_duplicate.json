@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createarscompact"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "createages:magia_machine_template"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ars_technica:calibrated_precision_mechanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "ars_technica:calibrated_precision_mechanism"
+    },
+    "T": {
+      "item": "createages:magia_machine_template"
+    }
+  },
+  "pattern": [
+    "TM ",
+    "M  "
+  ],
+  "result": {
+    "count": 2,
+    "id": "createages:magia_machine_template"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "garnished:ungarnished_peanut",
+      "required": false
+    },
+    {
+      "id": "#c:crops/peanut",
+      "required": false
+    }
+  ]
+}

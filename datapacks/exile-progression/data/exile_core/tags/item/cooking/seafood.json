@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#crabbersdelight:cooked_seafood",
+      "required": false
+    },
+    {
+      "id": "#crabbersdelight:raw_seafood",
+      "required": false
+    }
+  ]
+}

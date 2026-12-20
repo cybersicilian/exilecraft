@@ -6,8 +6,8 @@
     },
     {
       "amount": 250,
-      "fluidTag": "minecraft:water",
-      "type": "neoforge:single"
+      "tag": "minecraft:water",
+      "type": "neoforge:tag"
     },
     {
       "amount": 750,

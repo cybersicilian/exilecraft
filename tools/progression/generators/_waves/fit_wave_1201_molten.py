@@ -264,9 +264,18 @@ def alloys(idx, tags, cov):
 
 
 def write_alloys(made):
+    # Create accepts two fluid inputs. Use the matching solid volume for the rest (#3638).
+    solids = {
+        ("cinderslime", "tconstruct:scorched_stone", 250): {"item": "tconstruct:scorched_brick"},
+        ("cinderslime", "c:molten_cobalt", 10): {"tag": "c:nuggets/cobalt"},
+        ("hepatizon", "tconstruct:molten_quartz", 100): {"tag": "c:gems/quartz"},
+        ("queens_slime", "c:magma", 250): {"item": "minecraft:magma_cream"},
+        ("slimesteel", "tconstruct:seared_stone", 250): {"item": "tconstruct:seared_brick"},
+    }
     for a in made:
         w.write(rp(f"alloying/{a['alloy']}"), {
-            "type": "create:mixing", "heat_requirement": a["heat"], "ingredients": a["inputs"],
+            "type": "create:mixing", "heat_requirement": a["heat"], "ingredients": [
+                solids.get((a["alloy"], x.get("tag"), x.get("amount")), x) for x in a["inputs"]],
             "results": [a["result"]], "neoforge:conditions": COND(*a["mods"])})
 
 
@@ -278,6 +287,9 @@ def rp(path):
 def write_recipes(cov):
     for c in cov:
         m, fluid, mod = c["metal"], c["fluid"], c["fluid"].split(":")[0]
+        # These fluids are registered by Oritech only with Productive Metalworks.
+        available = ([{"type": "neoforge:item_exists", "item": fluid + "_bucket"}]
+                     if fluid in {"oritech:still_molten_" + name for name in ("adamant", "duratium", "energite")} else [])
         heat = "superheated" if c["act"] >= SUPERHEAT_ACT else "heated"
         forms = [("ingot", "ingots", INGOT)] + [("nugget", "nuggets", NUGGET)] * c["nugget"] + \
             [("block", "storage_blocks", BLOCK)] * c["block"]
@@ -285,22 +297,22 @@ def write_recipes(cov):
             w.write(rp(f"melting/{m}_from_{form}"), {
                 "type": "create:mixing", "heat_requirement": heat, "ingredients": [{"tag": f"c:{tag}/{m}"}],
                 "results": [{"id": fluid, "amount": mb}],
-                "neoforge:conditions": COND(mod) + [not_empty(f"c:{tag}/{m}")]})
+                "neoforge:conditions": COND(mod) + available + [not_empty(f"c:{tag}/{m}")]})
         held = {f"{ET}:mold_fluid": fluid}
         w.write(rp(f"pouring/{m}"), {
             "type": "create:filling",
             "ingredients": [{"item": MOLD}, {"type": "neoforge:tag", "tag": c["tag"], "amount": INGOT}],
             "results": [{"id": FILLED, "components": {
                 **held, "minecraft:dyed_color": {"rgb": c["rgb"], "show_in_tooltip": False}}}],
-            "neoforge:conditions": COND(mod)})
+            "neoforge:conditions": COND(mod) + available})
         filled = {"type": "neoforge:components", "items": FILLED, "components": held}
         w.write(rp(f"quenching/{m}"), {
             "type": "create:splashing", "ingredients": [filled],
             "results": [{"id": c["ingot"]}, {"id": MOLD}],
-            "neoforge:conditions": COND(mod, c["ingot"].split(":")[0])})
+            "neoforge:conditions": COND(mod, c["ingot"].split(":")[0]) + available})
         w.write(rp(f"draining/{m}"), {
             "type": "create:emptying", "ingredients": [filled],
-            "results": [{"id": MOLD}, {"id": fluid, "amount": INGOT}], "neoforge:conditions": COND(mod)})
+            "results": [{"id": MOLD}, {"id": fluid, "amount": INGOT}], "neoforge:conditions": COND(mod) + available})
     # rule 7: tags, not another mod's items
     w.write(rp("ingot_mold"), {
         "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["X X", "SSS"],

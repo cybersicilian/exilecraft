@@ -13,9 +13,7 @@
       "amount": 250
     },
     {
-      "type": "neoforge:tag",
-      "tag": "tconstruct:seared_stone",
-      "amount": 250
+      "item": "tconstruct:seared_brick"
     }
   ],
   "results": [

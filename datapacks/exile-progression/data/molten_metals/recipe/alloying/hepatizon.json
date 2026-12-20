@@ -13,9 +13,7 @@
       "amount": 90
     },
     {
-      "type": "neoforge:tag",
-      "tag": "tconstruct:molten_quartz",
-      "amount": 100
+      "tag": "c:gems/quartz"
     }
   ],
   "results": [

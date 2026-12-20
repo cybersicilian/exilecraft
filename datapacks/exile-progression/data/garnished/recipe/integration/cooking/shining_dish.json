@@ -14,22 +14,12 @@
     {
       "item": "garnished:yam_o_glow_puffs"
     },
-    [
-      {
-        "item": "garnished:ungarnished_peanut"
-      },
-      {
-        "tag": "c:crops/peanut"
-      }
-    ],
-    [
-      {
-        "item": "garnished:ungarnished_peanut"
-      },
-      {
-        "tag": "c:crops/peanut"
-      }
-    ],
+    {
+      "tag": "exile_core:cooking/peanuts"
+    },
+    {
+      "tag": "exile_core:cooking/peanuts"
+    },
     {
       "item": "minecraft:hanging_roots"
     }

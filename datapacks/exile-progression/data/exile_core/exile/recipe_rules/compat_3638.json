@@ -1,0 +1,8 @@
+{
+  "remove": [
+    "farmersdelight:melon_juice",
+    "farmersrespite:brewing/melon_juice_from_water",
+    "immersive_weathering:burnt_dt/dynamic_burnt_soul_leaf_pile",
+    "immersive_weathering:burnt_dt/dynamic_smoldering_soul_leaf_pile"
+  ]
+}

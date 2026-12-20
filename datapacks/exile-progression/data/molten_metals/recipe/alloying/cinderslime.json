@@ -13,14 +13,10 @@
       "amount": 250
     },
     {
-      "type": "neoforge:tag",
-      "tag": "tconstruct:scorched_stone",
-      "amount": 250
+      "item": "tconstruct:scorched_brick"
     },
     {
-      "type": "neoforge:tag",
-      "tag": "c:molten_cobalt",
-      "amount": 10
+      "tag": "c:nuggets/cobalt"
     }
   ],
   "results": [
