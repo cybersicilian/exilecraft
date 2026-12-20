@@ -130,21 +130,30 @@ public final class GemFindsGameTest {
         ServerPlayer player = MockPlayers.join(helper, "gem_finds_3272");
         BiFunction<ServerLevel, BlockPos, String> rings = ExileServices.ringLookup();
         try {
-            record Check(String id, String gem) {}
+            record Check(String id, String gem, String host, String biome, ItemStack tool, ItemStack wrongTool) {}
             for (Check c : List.of(
-                    new Check("exile_core:gem/alexandrite_pebble", "exile_tinkers:chrysoberyl/alexandrite"),
-                    new Check("exile_core:gem/kunzite_pebble", "exile_tinkers:single/kunzite"),
-                    new Check("exile_core:gem/black_opal", "exile_tinkers:opal/black_opal"))) {
+                    new Check("exile_core:gem/alexandrite_pebble", "exile_tinkers:chrysoberyl/alexandrite",
+                            "minecraft:gravel", "exile_wilderness:outwash_plain", new ItemStack(Items.IRON_SHOVEL), new ItemStack(Items.IRON_PICKAXE)),
+                    new Check("exile_core:gem/kunzite_pebble", "exile_tinkers:single/kunzite",
+                            "minecraft:gravel", "exile_wilderness:outwash_plain", new ItemStack(Items.IRON_SHOVEL), new ItemStack(Items.IRON_PICKAXE)),
+                    new Check("exile_core:gem/black_opal", "exile_tinkers:opal/black_opal",
+                            "exile_wilderness:opalised_bone", "exile_wilderness:titans_rest", new ItemStack(Items.IRON_PICKAXE), new ItemStack(Items.IRON_SHOVEL)))) {
                 SpecimenTable.Row row = SpecimenTable.row(net.minecraft.resources.ResourceLocation.parse(c.id())).orElse(null);
                 if (row == null) { helper.fail("missing specimen row " + c.id()); return; }
-                Optional<Block> host = BuiltInRegistries.BLOCK.getTag(row.in()).flatMap(t -> t.stream().findFirst()).map(Holder::value);
+                Optional<Block> host = BuiltInRegistries.BLOCK.getOptional(net.minecraft.resources.ResourceLocation.parse(c.host()));
                 Optional<Holder<Biome>> biome = biome(level, at, row);
-                if (host.isEmpty() || biome.isEmpty()) { helper.fail("missing host/biome for " + c.id()); return; }
+                if (host.isEmpty() || biome.isEmpty() || row.biomeKey() == null
+                        || !row.biomeKey().location().toString().equals(c.biome())) {
+                    helper.fail("missing or incorrect host/biome for " + c.id()); return;
+                }
+                if (!row.dugWith(c.tool()) || row.dugWith(c.wrongTool()) || row.chance() <= 0) {
+                    helper.fail("incorrect tool or chance for " + c.id()); return;
+                }
                 if (!row.fits(host.get().defaultBlockState(), at, biome.get())) { helper.fail(c.id() + " refused its host/biome"); return; }
                 ExileServices.installRings((l, p) -> row.ring());
                 ItemStack find = SpecimenModifier.find(player, level, at, row, level.getRandom());
                 String err = wrong(row, find);
-                if (err != null || !c.gem().equals(row.gem())) { helper.fail(c.id() + ": " + err); return; }
+                if (err != null || !c.gem().equals(row.gem())) { helper.fail(c.id() + ": expected " + c.gem() + "; " + err); return; }
             }
             helper.succeed();
         } finally {

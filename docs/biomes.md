@@ -158,9 +158,9 @@ line. Seven grounds differ from the design table, for reach (call 21).
 | **Cork Dehesa** | Frontier | Terralith hot shrubland | Wide Dynamic Trees oaks far apart over grazed grass and poppies; pigs, sheep, boar. Cork oak: #3269 | 1.83% |
 | **Polygon Tundra** | Hardlands | Terralith steppe | Gravel-edged turf polygons (fine noise) over Immersive Weathering permafrost; Fossils Legacy's permafrost ore (frozen remains, a whole fossil to a shovel) as in the Tusk Steppe; reindeer, a polar bear | 0.72% |
 | **Lichen Woodland** | Hardlands | taiga | Open Dynamic Trees spruce far apart over moss and podzol (the lichen ground's stand-in); reindeer herds, wolves. Reindeer lichen: #3270 | 0.68% |
-| **Outwash Plain** | Hardlands | taiga | Braided streams (shallow landform bowls) over gravel and sand bars; gravel dug with a shovel gives worn pebbles of Imperial Topaz, alexandrite and kunzite (specimens/outwash.json). Rock flour: #3271; alexandrite and kunzite pebbles: #3272 | 1.43% |
+| **Outwash Plain** | Hardlands | taiga | Braided streams (shallow landform bowls) over gravel and sand bars; gravel dug with a shovel gives worn pebbles of Imperial Topaz, alexandrite and kunzite (specimens/outwash.json). Rock flour: #3271; alexandrite and kunzite pebbles: #3272 implemented | 1.43% |
 | **Obsidian Flows** | Outlands | Terralith volcanic crater | Basalt, blackstone and obsidian flows; lava skylights (landform `shaft` with lava, the site "lava_skylight") and magma vents; the Collapsed Kingdom's biome list includes it. Tar pits: #3273 | 2.73% |
-| **Titan's Rest** | Outlands | Terralith arid highlands | A white calcite and diorite pan over sand, giants' femurs (landform `log` of bone block with worldgen-only `opalised_bone` seams, the site "titan_bones") and standing ribs, vanilla fossils below; vultures. Black opal: #3272 | 2.29% |
+| **Titan's Rest** | Outlands | Terralith arid highlands | A white calcite and diorite pan over sand, giants' femurs (landform `log` of bone block with worldgen-only `opalised_bone` seams, the site "titan_bones") and standing ribs, vanilla fossils below; vultures. Black opal: #3272 implemented | 2.29% |
 
 ### Settling (Acts 1 to 2)
 
@@ -235,8 +235,7 @@ it holds, so a player comes back to it. The calls behind the picks are in
 
 Tusk Steppe opens at Act 5 too (its demantoid and charoite are Act 5 gems), and the Iron Harrier's shaft lies under
 it at Act 9. The three places are built (#1663, uncompiled): the Collapsed Kingdom's biome list includes the Obsidian Flows, the
-tar pits microbiome seeps Oritech crude oil by its edge (#3273), and the plain's gravel gives Rock Flour (#3271) and Imperial Topaz pebbles. Alexandrite, kunzite and black opal have no gem yet (#1509), so their
-finds wait (#3272); until then those finds keep their old homes.
+tar pits microbiome seeps Oritech crude oil by its edge (#3273), and the plain's gravel gives Rock Flour (#3271) and Imperial Topaz pebbles. Alexandrite and kunzite pebbles and black opal in opalised bones are wired as gem finds (#3272).
 
 ## Foxfire Hollows: the glowing mushroom caves (built 2026-11-30)
 
