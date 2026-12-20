@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 07:07 MST, by me: Audit Long Noon and prevent overlapping player scans multiplying reflector output Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 07:16 MST, by me: Audited #1733 creation sheet and modifier art coverage Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -217,11 +217,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 07:16 MST** · me · `ej/20261220-071356-a893d8` at `02cebde`, no commits · `h-4f0605` — Audited #1733 creation sheet and modifier art coverage **Next:** Draw 62 dedicated modifier sprites, assess reachable Tinkers modifiers, and inspect remaining surfaces in client; retain #1733 open **Decided:** Creation sheet now uses individual icons and hover details; retain existing art rather than fill missing sprites with arbitrary placeholders.
 - **2026-12-20 07:07 MST** · me · `ej/20261220-070525-1ace3c` at `1eff7b7`, no commits · `h-0678d9` — Audit Long Noon and prevent overlapping player scans multiplying reflector output **Next:** Complete #3300: integrate quarter-rate off-rule machinery and real laser routing; implement raider base targeting; verify repair and runtime. **Decided:** Keep #3300 open: existing helper is unused and synthetic sunlight FE is not the specified optical network.
 - **2026-12-20 07:05 MST** · me · `ej/20261220-070327-6dd333` at `1eff7b7`, no commits · `h-9bb36c` — Audit Stillwork #3302 and prevent overlapping player scans slowing furnaces twice **Next:** Complete off-rule machine integration, Tensium spring and raider behavior; compile and verify the Reach in game under #3302. **Decided:** Keep #3302 open: the existing furnace scan does not implement the full soft rule.
 - **2026-12-20 07:00 MST** · me · `ej/20261220-065731-c30277` at `4ac2ccd`, no commits · `h-13a2ac` — Rechecked #268 existing Act 7 and generator texture outputs; all 12 match their generator. **Next:** Complete cable art and verify animations and glow in a dev client through the game slot; this session could not inspect processes (ps EPERM), so the guard refused launch. **Decided:** Keep existing GeckoLib models and offline contact sheet; repaint preserves upstream layout and does not establish removal of Techarium licensing constraints.
-- **2026-12-20 06:51 MST** · codex-mcp-client · `main` `7e8a865`→`bf9caf2` (2 commits) · `h-42614c` — Rechecked installed ff0c108fc after load fell. Live season 1201 persisted, all 22 installed jars match and no probe remains. The same build produced 39.79 FPS and 16.54 integrated TPS. Bestiary completed with identical counts at 328s. Updated #3573. **Next:** Investigate the 8.64 TPS interval under controlled load and time to complete bestiary data. Late interval reached 20 TPS at 46.75 FPS. **Decided:** Keep mixed results visible. A single flock query and short GC and monitor waits do not explain the slowdown. No code change or publish.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 06:51 MST** · codex-mcp-client · `h-42614c` — Rechecked installed ff0c108fc after load fell. **Next:** Investigate the 8.64 TPS interval under controlled load and time to complete bestiary data.
 - **2026-12-20 06:42 MST** · me · `h-fef0db` — Fix sand-swimmer surface phase after reload and add a regression GameTest. **Next:** #2183 remains open: compile and run the reload and cue/spawn tests; create the shared model and implement its reuse when the planned boss is built.
 - **2026-12-20 06:02 MST** · codex-mcp-client · `h-6c6160` — Local main 88be6b701, 246f81347 and ff0c108fc. **Next:** Repeat at stable load, verify complete catalog, profile Punchy and pupfish search (#3573). **Issues:** closed #3643.
 - **2026-12-19 22:49 MST** · codex-mcp-client · `h-e4673d` — Recovered Claude batch and save behavior, boss damage and store overflow. **Next:** Measure join lag and entity tick costs under #3573, preserve Act 6 eligibility while resolving #3644, verify autonomous hunting #3643 and generated leaf piles #3638. **Issues:** opened #3644; closed #3627, #3642.
@@ -232,7 +233,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-19 18:41 MST** · me · `h-5c78bc` — Cleaned lingering Reach boss-plan references and made the stabilizer GameTest fail on missing prerequisites; ladder already matches the lean spec. **Next:** Verify sprite art #3639, focus recipes #3640 and stabilizer GameTest #3641 on a requested build. **Issues:** opened #3639, #3640, #3641; closed #3303.
 - **2026-12-19 18:40 MST** · me · `h-79431d` — Corrected Moondrill Cannon recipe to use Act 3 bronze and copper; existing S1b port passes check_port. **Next:** #3263 remains open: verify redstone pulse behavior and survival moonfall in a requested build and game; neighborChanged currently responds to any powered neighbor update.
 - **2026-12-19 17:58 MST** · me · `h-4d0bea` — Corrected the Cyberspace ledger claim after inspecting the AE2 integration. **Next:** #2375 remains open: determine and implement the Virtual Machine network and power behavior, reconcile the Act 7 tab, and verify recipes, survival travel, store, jack and spatial IO in a requested bui…
-- **2026-12-19 17:36 MST** · codex-mcp-client · `h-ef9b30` — Restored fg27-test-all Maincloud to contract 3 in place with Ian’s approval. **Next:** #3634 verify New World history, clock and realm on a requested game run. **Issues:** closed #3534.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
