@@ -233,7 +233,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-19 18:40 MST** · me · `h-79431d` — Corrected Moondrill Cannon recipe to use Act 3 bronze and copper; existing S1b port passes check_port. **Next:** #3263 remains open: verify redstone pulse behavior and survival moonfall in a requested build and game; neighborChanged currently responds to any powered neighbor update.
 - **2026-12-19 17:58 MST** · me · `h-4d0bea` — Corrected the Cyberspace ledger claim after inspecting the AE2 integration. **Next:** #2375 remains open: determine and implement the Virtual Machine network and power behavior, reconcile the Act 7 tab, and verify recipes, survival travel, store, jack and spatial IO in a requested bui…
 - **2026-12-19 17:36 MST** · codex-mcp-client · `h-ef9b30` — Restored fg27-test-all Maincloud to contract 3 in place with Ian’s approval. **Next:** #3634 verify New World history, clock and realm on a requested game run. **Issues:** closed #3534.
-- **2026-12-19 16:38 MST** · me · `h-059a7c` — Created lapidary bench and cast-iron lap and crank textures; reviewed generated rough gems. **Next:** Issue #3458 remains open: verify the wheel and inherited item in game and capture a screenshot.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
