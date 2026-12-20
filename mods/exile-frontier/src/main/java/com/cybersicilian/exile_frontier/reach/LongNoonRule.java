@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.reach;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import java.util.HashSet;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -50,6 +52,7 @@ public final class LongNoonRule {
         if (Reach.of(level).orElse(null) != Reach.LONG_NOON) return;
         if (level.getGameTime() % TICK_INTERVAL != 0 || level.players().isEmpty()) return;
 
+        Set<BlockPos> visited = new HashSet<>();
         for (ServerPlayer player : level.players()) {
             if (player.isSpectator()) continue;
             BlockPos center = player.blockPosition();
@@ -58,7 +61,8 @@ public final class LongNoonRule {
                     center.offset(SCAN_RADIUS, 8, SCAN_RADIUS))) {
                 BlockState st = level.getBlockState(p);
                 if (!isMirror(st) || !level.canSeeSky(p.above())) continue;
-                deliverNoonBeam(level, p.immutable());
+                BlockPos mirror = p.immutable();
+                if (visited.add(mirror)) deliverNoonBeam(level, mirror);
             }
         }
     }
