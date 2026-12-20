@@ -47,6 +47,12 @@ final class SandSwim {
         this.swimmer = swimmer;
     }
 
+    /** Resume a surfaced swimmer after loading; transient tell and lure state are not saved. */
+    void restoreSurface() {
+        phase = Phase.UP;
+        ticks = UP;
+    }
+
     /** Whether its melee may run: up, not stranded or sinking. */
     boolean fighting() {
         return phase == Phase.UP;

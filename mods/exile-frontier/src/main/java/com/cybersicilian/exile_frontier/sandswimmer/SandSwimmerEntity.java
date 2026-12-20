@@ -164,6 +164,7 @@ public class SandSwimmerEntity extends PartedMob implements GeoEntity {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setBuried(!tag.contains("Buried") || tag.getBoolean("Buried"));
+        if (!buried()) swim().restoreSurface();
     }
 
     @Override
