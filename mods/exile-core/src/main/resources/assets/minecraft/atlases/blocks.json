@@ -4,6 +4,11 @@
       "type": "minecraft:directory",
       "source": "biome",
       "prefix": "biome/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "formed",
+      "prefix": "formed/"
     }
   ]
 }

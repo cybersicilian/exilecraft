@@ -44,7 +44,7 @@ final class CindermothSmother extends Goal {
 
     @Nullable BlockPos nearestFire() {
         Level level = moth.level();
-        return BlockPos.findClosestMatch(moth.blockPosition(), SIGHT, 8, pos -> burning(level.getBlockState(pos))).orElse(null);
+        return LoadedBlockSearch.closest(level, moth.blockPosition(), SIGHT, 8, CindermothSmother::burning).orElse(null);
     }
 
     @Override
@@ -56,7 +56,7 @@ final class CindermothSmother extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return moth.isAlive() && fire != null && burning(moth.level().getBlockState(fire));
+        return moth.isAlive() && fire != null && moth.level().isLoaded(fire) && burning(moth.level().getBlockState(fire));
     }
 
     @Override

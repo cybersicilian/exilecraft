@@ -55,13 +55,13 @@ final class GleanerGlean extends Goal {
     /** Whether something stands watch over {@code at}. */
     static boolean guarded(Level level, BlockPos at) {
         if (!level.getEntitiesOfClass(ArmorStand.class, new AABB(at).inflate(SCARE)).isEmpty()) return true;
-        return BlockPos.findClosestMatch(at, SCARE, 4, pos -> level.getBlockState(pos).is(LandfallFauna.SCARES_GLEANERS)).isPresent();
+        return LoadedBlockSearch.closest(level, at, SCARE, 4, state -> state.is(LandfallFauna.SCARES_GLEANERS)).isPresent();
     }
 
     @Nullable BlockPos nearestCrop() {
         Level level = gleaner.level();
-        return BlockPos.findClosestMatch(gleaner.blockPosition(), SIGHT, 8,
-                pos -> ripening(level.getBlockState(pos)) && !guarded(level, pos)).orElse(null);
+        return LoadedBlockSearch.closest(level, gleaner.blockPosition(), SIGHT, 8,
+                GleanerGlean::ripening, pos -> !guarded(level, pos)).orElse(null);
     }
 
     boolean shy() {

@@ -113,6 +113,8 @@
     "cosmonautics.GroundUniverseMixin",
     "celestech.SkySpritesMixin",
     "celestech.StarLimitMixin",
+    "punchy.EmptyBlacklistMixin",
+    "punchy.ToolTuningMixin",
     "celestech.SkySpritesFrameMixin",
     "celestech.TexturaAccess",
     "ars.SkyPassGateMixin",

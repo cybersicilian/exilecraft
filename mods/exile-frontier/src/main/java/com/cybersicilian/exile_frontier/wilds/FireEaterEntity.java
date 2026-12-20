@@ -134,7 +134,7 @@ public class FireEaterEntity extends RingBeast {
             if (eater.getHealth() >= eater.getMaxHealth() || eater.broken(CinderParts.JAW) || !EventHooks.canEntityGrief(level, eater)) {
                 return false;
             }
-            fire = BlockPos.findClosestMatch(eater.blockPosition(), SMELL, 4, at -> level.getBlockState(at).is(BlockTags.FIRE))
+            fire = LoadedBlockSearch.closest(level, eater.blockPosition(), SMELL, 4, state -> state.is(BlockTags.FIRE))
                     .orElse(null);
             if (fire == null) rest = LOOK;
             return fire != null;

@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_frontier.client;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.io.IOException;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.HashMap;
 import java.util.Map;
@@ -47,9 +49,33 @@ public final class HeatSheet {
     /** Each skin's heat sheet, or empty when the model has none. */
     private static final Map<ResourceLocation, Optional<ResourceLocation>> SHEETS = new HashMap<>();
 
+    private static final Map<ResourceLocation, Boolean> GLOW = new HashMap<>();
+
     @SubscribeEvent
     public static void onReload(RegisterClientReloadListenersEvent event) {
-        event.registerReloadListener((ResourceManagerReloadListener) resources -> SHEETS.clear());
+        event.registerReloadListener((ResourceManagerReloadListener) resources -> {
+            SHEETS.clear();
+            GLOW.clear();
+        });
+    }
+
+    /** Skip only known blank generated masks. GeckoLib still owns metadata and missing-file handling. */
+    static boolean hasGlow(ResourceLocation skin) {
+        return GLOW.computeIfAbsent(skin, s -> {
+            var mask = s.withPath(path -> path.replace(".png", "_glowmask.png"));
+            var resource = Minecraft.getInstance().getResourceManager().getResource(mask);
+            if (resource.isEmpty()) return true;
+            try (var in = resource.get().open(); NativeImage image = NativeImage.read(in)) {
+                for (int y = 0; y < image.getHeight(); y++) {
+                    for (int x = 0; x < image.getWidth(); x++) {
+                        if (image.getPixelRGBA(x, y) >>> 24 != 0) return true;
+                    }
+                }
+                return false;
+            } catch (IOException | RuntimeException unreadable) {
+                return true;
+            }
+        });
     }
 
     /** The heat sheet beside {@code skin}, or null when the model has none. */

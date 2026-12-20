@@ -86,7 +86,12 @@ public final class BestiaryNature {
         if (reading == null) return;
         // Spend less time cataloguing while the game is behind. Even on a busy server
         // each pass advances at least one body or diet batch, so the scan still finishes.
-        long budget = e.getServer().getAverageTickTimeNanos() >= 45_000_000L ? 500_000L : TICK_BUDGET_NS;
+        // NeoForge posts after tallying this tick. Avoid throttling the next 99 ticks for one long stall.
+        var server = e.getServer();
+        long[] times = server.getTickTimesNanos();
+        long spent = times[Math.floorMod(server.getTickCount(), times.length)];
+        long spare = server.tickRateManager().nanosecondsPerTick() - spent - 1_000_000L;
+        long budget = Math.clamp(spare, 1_000_000L, TICK_BUDGET_NS);
         if (!reading.step(budget)) reading = null;
     }
 

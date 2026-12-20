@@ -46,6 +46,7 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
             @Override
             public void render(PoseStack pose, T animatable, BakedGeoModel baked, @Nullable RenderType type,
                     MultiBufferSource buffers, @Nullable VertexConsumer buffer, float partial, int light, int overlay) {
+                if (!HeatSheet.hasGlow(getTextureResource(animatable))) return;
                 if (!(getGeoModel() instanceof GlowStrength strength)) {
                     super.render(pose, animatable, baked, type, buffers, buffer, partial, light, overlay);
                     return;

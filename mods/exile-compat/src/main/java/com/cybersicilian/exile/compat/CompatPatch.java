@@ -165,6 +165,8 @@ public enum CompatPatch {
      * ({@code cosmonautics.StarPlasma}, FPS pass of 2 Dec).
      */
     COSMONAUTICS_STAR_PLASMA("StarPlasmaMixin", null, Mods.COSMONAUTICS),
+    /** Avoid building unused item keys and repeatedly constructing the animation serializer on the render thread. */
+    PUNCHY_RENDER(Set.of("EmptyBlacklistMixin", "ToolTuningMixin"), Set.of(), Mods.PUNCHY),
     /**
      * CelesTech's sky sprites (stars, planets, glows) are built in reused storage instead of fresh vectors, arrays and
      * lists every frame, with the same floats drawn ({@code celestech.SkySprites}, #1362).
@@ -503,6 +505,7 @@ public enum CompatPatch {
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";
         public static final String CELESTECH = "celestech";
+        public static final String PUNCHY = "punchy";
         public static final String ARS_NOUVEAU = "ars_nouveau";
         public static final String BUTTERFLIES = "butterflies";
         public static final String SNOW_UNDER_TREES = "snowundertrees";
