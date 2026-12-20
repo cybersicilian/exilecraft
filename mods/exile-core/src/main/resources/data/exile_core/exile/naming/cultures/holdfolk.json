@@ -150,6 +150,54 @@
           "onset_chance": 0.8,
           "coda_chance": 0.15,
           "final_coda_chance": 0.25
+        },
+        {
+          "weight": 2,
+          "kind": "syllabic",
+          "slots": [
+            {
+              "parts": [
+                "Mae",
+                "Tha",
+                "Si",
+                "Ke",
+                "Na",
+                "Ilu",
+                "Ulu",
+                "Ve",
+                "Elo",
+                "Sa",
+                "Lua",
+                "Te",
+                "Oru",
+                "Avo",
+                "Ne",
+                "Su",
+                "Va",
+                "Yae",
+                "Eri"
+              ]
+            },
+            {
+              "parts": [
+                "ru",
+                "lo",
+                "lin",
+                "vu",
+                "ri",
+                "nu",
+                "el",
+                "va",
+                "mi",
+                "ro",
+                "thu",
+                "sa",
+                "ven",
+                "lei",
+                "sel"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -214,10 +262,63 @@
       ]
     },
     "family": {
-      "kind": "derived",
-      "from": "byname",
-      "forms": [
-        "%s"
+      "kind": "mix",
+      "of": [
+        {
+          "weight": 1,
+          "kind": "list",
+          "corpus": "bynames"
+        },
+        {
+          "weight": 6,
+          "kind": "derived",
+          "from": "byname",
+          "forms": [
+            "%s"
+          ]
+        },
+        {
+          "weight": 3,
+          "kind": "syllabic",
+          "slots": [
+            {
+              "parts": [
+                "Reef",
+                "Kelp",
+                "Coral",
+                "Glass",
+                "Grotto",
+                "Rope",
+                "Scale",
+                "Ink",
+                "Bell",
+                "Weir",
+                "Net",
+                "Shoal",
+                "Bone",
+                "Flint",
+                "Stone",
+                "Bead",
+                "Salt"
+              ]
+            },
+            {
+              "parts": [
+                "keeper",
+                "tender",
+                "hand",
+                "warden",
+                "wright",
+                "binder",
+                "watch",
+                "maker",
+                "mender",
+                "cutter",
+                "weaver"
+              ]
+            }
+          ]
+        }
       ]
     },
     "place": {
@@ -251,7 +352,13 @@
                 "Mantle",
                 "Coil",
                 "Spire",
-                "Shell"
+                "Shell",
+                "Deep",
+                "Black",
+                "Quiet",
+                "Coral",
+                "Tide",
+                "Hollow"
               ]
             },
             {
@@ -265,7 +372,15 @@
                 "water",
                 "stair",
                 "gate",
-                "whorl"
+                "whorl",
+                "vault",
+                "hall",
+                "wall",
+                "arch",
+                "weir",
+                "shelf",
+                "cleft",
+                "ring"
               ]
             }
           ]
