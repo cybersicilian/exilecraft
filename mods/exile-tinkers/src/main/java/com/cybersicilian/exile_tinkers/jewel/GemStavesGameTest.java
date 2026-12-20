@@ -5,6 +5,7 @@ import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.bridge.ApothBridge;
 import com.cybersicilian.exile_tinkers.bridge.GemSetting;
 import com.cybersicilian.exile_tinkers.compat.irons.GemStaffCasting;
+import com.cybersicilian.exile_tinkers.lapidary.GemCut;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import com.cybersicilian.exile_tinkers.vise.ViseBlockEntity;
 import com.mojang.authlib.GameProfile;
@@ -124,7 +125,7 @@ public final class GemStavesGameTest {
     private static ItemStack gem(GameTestHelper h, String name, Purity purity) {
         Gem gem = GemRegistry.INSTANCE.getValue(ExileTinkers.id("spell/" + name));
         h.assertTrue(gem != null, "no spell gem " + name);
-        return GemRegistry.createGemStack(gem, purity);
+        return GemCut.stamp(GemRegistry.createGemStack(gem, purity));
     }
 
     /** A gem staff with a setting of {@code setting} on the given shaft, its socket written as on pickup. */

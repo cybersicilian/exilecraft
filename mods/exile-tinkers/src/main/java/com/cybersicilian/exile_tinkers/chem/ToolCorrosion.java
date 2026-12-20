@@ -78,8 +78,13 @@ public final class ToolCorrosion {
         for (ForgeTable.Metal metal : ForgeTable.metals()) {
             if (!metal.material().equals(material)) continue;
             var ingots = BuiltInRegistries.ITEM.getTag(metal.tag());
-            if (ingots.isEmpty() || ingots.get().size() == 0) continue;
-            return Corrosion.of(MakeupData.of(ingots.get().get(0).value()).elements());
+            if (ingots.isEmpty()) continue;
+            // A mod can put an unanalysed alias first in a shared ingot tag (#982). Use the first
+            // known makeup, including known inert materials, before falling back to inert.
+            for (var ingot : ingots.get()) {
+                var elements = MakeupData.of(ingot.value()).elements();
+                if (!elements.isEmpty()) return Corrosion.of(elements);
+            }
         }
         return Corrosion.Kind.INERT;
     }
