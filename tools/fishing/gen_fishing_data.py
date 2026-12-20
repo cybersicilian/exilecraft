@@ -89,12 +89,14 @@ def write_food(all_fish):
     (CORE / "exile/foods/tide.json").write_text(json.dumps(dict(sorted(foods.items())), indent=2) + "\n")
     for ns, (dish, cooked) in SHIPPED_FOOD.items():
         rk, ck, rp, cp, rf, cf, _ = DISHES[dish]
-        rows = {}
+        path = CORE / f"exile/foods/{ns}.json"
+        # This file also contains hand-maintained foods from the same mod (for example fruit).
+        rows = json.loads(path.read_text()) if path.exists() else {}
         for f in sorted((TIDE.parent / ns / "fishing/fish").glob("*/*.json")):
             fish = json.loads(f.read_text())["fish"]
             rows[fish] = food(rk, rp, rf, "raw", "raw_fish", 0.1)
             rows[cooked.format(fish.split(":", 1)[1])] = food(ck, cp, cf, "campfire", "cooked")
-        (CORE / f"exile/foods/{ns}.json").write_text(json.dumps(dict(sorted(rows.items())), indent=2) + "\n")
+        path.write_text(json.dumps(dict(sorted(rows.items())), indent=2) + "\n")
         print(f"foods/{ns}: {len(rows)}")
     (CORE / "exile/kitchen_recipes/tide.json").write_text(json.dumps(kitchen, indent=2) + "\n")
     print(f"foods: {len(foods)}, kitchen dishes: {len(kitchen)}")

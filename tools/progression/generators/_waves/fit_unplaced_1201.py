@@ -350,6 +350,7 @@ def small_mods():
 
 
 def main(argv):
+    sys.exit("Archived one-off wave: later ledger decisions supersede its rows (#1398, #1403). Do not rerun; edit the current ledger instead.")
     if not argv:
         print(__doc__.strip().splitlines()[2].strip())
         return 2
