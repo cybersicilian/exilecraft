@@ -33,6 +33,11 @@ public final class JevClaims implements ClaimJudge {
         this.judge = judge;
     }
 
+    @Override public int checksRemaining() {
+        JudgeService current = judge.get();
+        return current == null ? 0 : current.checksRemaining();
+    }
+
     private static Set<String> stances() {
         Set<String> s = new LinkedHashSet<>();
         s.add(SUPPORTS);

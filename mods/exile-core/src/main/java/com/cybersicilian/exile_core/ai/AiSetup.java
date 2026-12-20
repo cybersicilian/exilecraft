@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.ai;
 
-import com.cybersicilian.exile.rules.JudgeService;
 import com.cybersicilian.exile.rules.ai.BatchWriter;
 import com.cybersicilian.exile.rules.ai.Budget;
 import com.cybersicilian.exile.rules.ai.ClaimJudge;
@@ -163,16 +162,22 @@ public final class AiSetup {
         live = writer;
         Budget budget = new Budget(PER_DAY.get(), PER_WORLD.get(), store.usage(), System::currentTimeMillis);
         store.count(budget::snapshot);
-        Scribe scribe = new Scribe(MODEL.get(), writer, claimJudge, budget, store);
+        // Persist the debit even when the world closes while an ordinary draft or rewrite is in flight.
+        Writer charged = (sheet, brief, notes) -> {
+            server.execute(store::setDirty);
+            return writer.write(sheet, brief, notes);
+        };
+        Scribe scribe = new Scribe(MODEL.get(), charged, claimJudge, budget, store);
         ExileServices.installAi(new AiService() {
             @Override public CompletableFuture<Scribe.Written> write(Sheet sheet, String brief, String template) {
                 return scribe.write(sheet, brief, template).whenComplete((w, err) -> store.setDirty());
             }
 
             @Override public List<CompletableFuture<Scribe.Written>> writeLater(List<Scribe.Request> requests) {
-                if (!(writer instanceof BatchWriter batch) || (claimJudge == JEV && ExileServices.judge() == JudgeService.NONE))
+                if (!(writer instanceof BatchWriter batch))
                     return AiService.super.writeLater(requests);
-                var answers = scribe.writeLater(requests, batch, true);
+                BatchWriter background = work -> CompletableFuture.supplyAsync(() -> batch.write(work)).thenCompose(f -> f);
+                var answers = scribe.writeLater(requests, background, true);
                 store.setDirty(); // Keep the debit even if the server closes before results arrive.
                 CompletableFuture.allOf(answers.toArray(CompletableFuture[]::new))
                         .whenComplete((v, error) -> server.execute(store::setDirty));

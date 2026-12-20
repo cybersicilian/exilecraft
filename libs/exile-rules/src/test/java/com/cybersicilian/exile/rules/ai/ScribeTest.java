@@ -138,6 +138,47 @@ class ScribeTest {
     }
 
     @Test
+    void noCheckMeansNoDraftAndASilentJudgeGetsNoRewrite() {
+        Answers store = Answers.inMemory();
+        Budget budget = budget(5, 5);
+        Fake writer = new Fake(TRUE, TRUE);
+        Scribe off = scribe(writer, ClaimJudge.NONE, budget, store);
+        assertEquals(Source.TEMPLATE_OFF, off.write(SHEET, "off", TEMPLATE).join().source());
+        assertEquals(0, budget.usedInWorld());
+        ClaimJudge silent = (s, p) -> CompletableFuture.completedFuture(List.of());
+        var first = scribe(writer, silent, budget, store).write(SHEET, "try", TEMPLATE).join();
+        assertEquals(Source.TEMPLATE_OFF, first.source());
+        assertEquals(1, writer.notes.size());
+        assertEquals(1, budget.usedInWorld());
+    }
+
+    @Test
+    void checkCapacityAppliesOnlyToNewDistinctDrafts() {
+        ClaimJudge one = new ClaimJudge() {
+            @Override public int checksRemaining() { return 1; }
+            @Override public CompletableFuture<List<Verdict>> judge(Sheet sheet, Piece piece) {
+                return YES.judge(sheet, piece);
+            }
+        };
+        Answers store = Answers.inMemory();
+        Budget budget = budget(5, 5);
+        var a = new Scribe.Request(SHEET, "a", TEMPLATE);
+        var b = new Scribe.Request(SHEET, "b", TEMPLATE);
+        var results = scribe(new Fake(), one, budget, store).writeLater(List.of(a, a, b), batch -> {
+            assertEquals(1, batch.size());
+            return CompletableFuture.completedFuture(Map.of(batch.getFirst().id(), Optional.of(TRUE)));
+        }, true);
+        assertEquals(Source.WRITTEN, results.get(1).join().source());
+        assertEquals(Source.TEMPLATE_OFF, results.getLast().join().source());
+        assertTrue(store.get(Requests.hash("claude-opus-5-5", SHEET, "b")).isEmpty());
+        var replay = scribe(new Fake(), ClaimJudge.NONE, budget, store).writeLater(List.of(a, b),
+                batch -> { throw new AssertionError("uncheckable batch"); });
+        assertEquals(Source.STORED, replay.getFirst().join().source());
+        assertEquals(Source.TEMPLATE_OFF, replay.getLast().join().source());
+        assertEquals(1, budget.usedInWorld());
+    }
+
+    @Test
     void batchMapsResultsByHashAndFallsBackForMissingAnswers() {
         Budget budget = budget(2, 2);
         Answers store = Answers.inMemory();

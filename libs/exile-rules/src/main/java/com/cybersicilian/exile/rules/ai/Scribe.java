@@ -66,6 +66,7 @@ public final class Scribe {
         Map<String, CompletableFuture<Optional<Piece>>> drafts = new LinkedHashMap<>();
         Map<String, CompletableFuture<Written>> writing = new LinkedHashMap<>();
         List<CompletableFuture<Written>> results = new ArrayList<>();
+        int available = judge.checksRemaining();
         for (Request request : requests) {
             String hash = Requests.hash(model, request.sheet(), request.brief());
             Optional<String> stored = answers.get(hash);
@@ -77,7 +78,7 @@ public final class Scribe {
             if (shared != null) {
                 results.add(shared.thenApply(result -> result.template()
                         ? new Written(request.template(), result.source(), result.rejected()) : result));
-            } else if (!budget.tryTake()) {
+            } else if (pending.size() >= available || !budget.tryTake()) {
                 results.add(done(request.template(), Source.TEMPLATE_OFF, List.of()));
             } else {
                 CompletableFuture<Optional<Piece>> draft = new CompletableFuture<>();
@@ -121,7 +122,7 @@ public final class Scribe {
     }
 
     private CompletableFuture<Try> attempt(Sheet sheet, String brief, String notes) {
-        if (writer == Writer.NONE || !budget.tryTake()) return CompletableFuture.completedFuture(new Try(true, "", List.of()));
+        if (writer == Writer.NONE || judge.checksRemaining() <= 0 || !budget.tryTake()) return CompletableFuture.completedFuture(new Try(true, "", List.of()));
         return writer.write(sheet, brief, notes).thenCompose(answer -> check(sheet, answer));
     }
 
@@ -130,9 +131,12 @@ public final class Scribe {
         Piece piece = answer.get();
         List<String> problems = FactCheck.problems(sheet, piece);
         if (!problems.isEmpty()) return CompletableFuture.completedFuture(new Try(false, piece.text(), problems));
-        return judge.judge(sheet, piece).thenApply(verdicts -> FactCheck.kept(piece, verdicts)
-                ? new Try(false, piece.text(), List.of())
-                : new Try(false, piece.text(), List.of("the judge did not find every claim backed by its fact")));
+        return judge.judge(sheet, piece).thenApply(verdicts -> {
+            if (verdicts.isEmpty()) return new Try(true, "", List.of());
+            return FactCheck.kept(piece, verdicts)
+                    ? new Try(false, piece.text(), List.of())
+                    : new Try(false, piece.text(), List.of("the judge did not find every claim backed by its fact"));
+        });
     }
 
     private CompletableFuture<Written> keep(String hash, String text, Source source, List<String> rejected) {

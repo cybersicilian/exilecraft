@@ -69,4 +69,6 @@ public interface JudgeService {
 
     /** No judge: always empty. Used when Core or the key is missing. */
     JudgeService NONE = (q, s, schema) -> CompletableFuture.completedFuture(Optional.empty());
+    /** Upper bound for new checks right now. Other callers may use slots before replies arrive. */
+    default int checksRemaining() { return this == NONE ? 0 : Integer.MAX_VALUE; }
 }

@@ -41,6 +41,23 @@ class WrittenFactsTest {
         return new MinorFigure(id, MinorFigure.Kind.SURVIVOR, "Tobren", new CultureId("frostmarch"), Sex.MALE, SITE, 412L, said);
     }
 
+    @Test
+    void locationOrdersRequestsWithoutChangingTheStoryOrder() {
+        var far = survivor("far");
+        var near = survivor("near");
+        var missing = survivor("missing");
+        var plan = new Fleshing.Fleshed(List.of(), List.of(), List.of(far, missing, near), List.of(), List.of());
+        String checked = "{who} survived the sack of {site} in {when}.";
+        var result = WrittenFacts.writeLater(plan, NAMES, requests -> {
+            assertEquals(2, requests.size());
+            assertTrue(requests.getFirst().brief().contains("near"));
+            assertTrue(requests.getLast().brief().contains("far"));
+            return List.of(CompletableFuture.completedFuture(new Written(checked, Source.WRITTEN, List.of())),
+                    CompletableFuture.completedFuture(new Written(TEMPLATE, Source.TEMPLATE_OFF, List.of())));
+        }, f -> f == near ? 1 : f == far ? 100 : Double.POSITIVE_INFINITY).join();
+        assertEquals(List.of(TEMPLATE, TEMPLATE, checked), result.minor().stream().map(m -> m.said().text()).toList());
+    }
+
     private static Fleshing.Writer writer(WrittenFacts.Service s, AtomicLong clock) {
         return WrittenFacts.writer(s, NAMES, Duration.ofSeconds(5), Duration.ofMinutes(10), clock::get);
     }

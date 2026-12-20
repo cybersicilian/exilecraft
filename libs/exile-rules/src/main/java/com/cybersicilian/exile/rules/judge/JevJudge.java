@@ -159,6 +159,16 @@ public final class JevJudge implements JudgeService, AutoCloseable {
         http.shutdownNow();
     }
 
+    @Override public int checksRemaining() {
+        if (usedToday() >= dailyBudget()) return 0;
+        try {
+            String key = keySource.get();
+            return key == null || key.isBlank() ? 0 : Math.max(0, dailyBudget() - usedToday());
+        } catch (RuntimeException unavailable) {
+            return 0;
+        }
+    }
+
     public int dailyBudget() {
         return budget.cap();
     }

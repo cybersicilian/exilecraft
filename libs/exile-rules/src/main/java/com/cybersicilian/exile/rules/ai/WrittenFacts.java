@@ -39,7 +39,16 @@ public final class WrittenFacts {
     /** Join by fact identity, since distinct witnesses may share a subject. Only printable facts need prose. */
     public static CompletableFuture<Fleshing.Fleshed> writeLater(Fleshing.Fleshed plan, Function<Said.Slot, String> names,
             Function<List<Scribe.Request>, List<CompletableFuture<Scribe.Written>>> submit) {
-        var facts = plan.all().stream().filter(f -> !(f instanceof StoryFact.InnerLife)).toList();
+        return writeLater(plan, names, submit, f -> 0);
+    }
+
+    /** Offer nearby facts first. A non-finite distance leaves an unplaced fact in its original wording. */
+    public static CompletableFuture<Fleshing.Fleshed> writeLater(Fleshing.Fleshed plan, Function<Said.Slot, String> names,
+            Function<List<Scribe.Request>, List<CompletableFuture<Scribe.Written>>> submit,
+            java.util.function.ToDoubleFunction<StoryFact> distance) {
+        var facts = plan.all().stream().filter(f -> !(f instanceof StoryFact.InnerLife))
+                .map(f -> Map.entry(f, distance.applyAsDouble(f))).filter(e -> Double.isFinite(e.getValue()))
+                .sorted(Map.Entry.comparingByValue()).map(Map.Entry::getKey).toList();
         var requests = facts.stream().map(f -> new Scribe.Request(sheet(f, names), brief(f), f.said().text())).toList();
         var results = submit.apply(requests);
         if (results.size() != facts.size()) return CompletableFuture.completedFuture(plan);

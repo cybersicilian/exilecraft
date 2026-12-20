@@ -21,4 +21,6 @@ public interface ClaimJudge {
 
     /** No judge: no verdicts, so no piece is kept. */
     ClaimJudge NONE = (sheet, piece) -> CompletableFuture.completedFuture(List.of());
+    /** Upper bound for new checks right now. Other callers may use slots before replies arrive. */
+    default int checksRemaining() { return this == NONE ? 0 : Integer.MAX_VALUE; }
 }

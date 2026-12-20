@@ -116,8 +116,13 @@ public final class RealmLore {
                 LoreData lore = LoreData.get(server);
                 lore.pending = base;
                 lore.setDirty();
+                BlockPos home = server.overworld().getSharedSpawnPos().immutable();
                 CompletableFuture.supplyAsync(() -> com.cybersicilian.exile.rules.ai.WrittenFacts.writeLater(
-                                base.facts(), slot -> FactText.name(slot, n), ai::writeLater))
+                                base.facts(), slot -> FactText.name(slot, n), ai::writeLater,
+                                fact -> spot(fact.subject(), w, survey).map(at -> {
+                                    double dx = (double) at.x() - home.getX(), dz = (double) at.z() - home.getZ();
+                                    return dx * dx + dz * dz;
+                                }).orElse(Double.POSITIVE_INFINITY)))
                         .thenCompose(f -> f)
                         .thenApplyAsync(f -> told(f, w, n, ages, survey))
                         .exceptionally(error -> base)
