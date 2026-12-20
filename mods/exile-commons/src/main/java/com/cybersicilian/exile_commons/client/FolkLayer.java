@@ -9,10 +9,12 @@ import com.cybersicilian.exile_core.look.client.Shapes;
 import com.cybersicilian.exile_core.look.client.WornMesh;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -34,6 +36,61 @@ final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
     private static final Map<Overlay, WornMesh> OVERLAYS = new HashMap<>();
     /** Each garment place's fit, read once rather than upper-cased and looked up per garment per frame (#1880). */
     private static final Map<String, WornMesh.Fit> FITS = new HashMap<>();
+
+    /** Resolved once per dressed look; weak keys follow the renderer's per-entity cache. */
+    private static final Map<Mob, DrawList> DRAW_LISTS = new WeakHashMap<>();
+    private static int drawGeneration = -1;
+
+    private static final class Piece {
+        final Layers layers;
+        final String shape;
+        final WornMesh.Fit fit;
+        final List<String> around;
+        final boolean hair;
+        WornMesh mesh;
+
+        Piece(Layers layers, String shape, WornMesh.Fit fit, List<String> around, boolean hair, WornMesh mesh) {
+            this.layers = layers;
+            this.shape = shape;
+            this.fit = fit;
+            this.around = around;
+            this.hair = hair;
+            this.mesh = mesh;
+        }
+    }
+
+    private record DrawList(FolkRenderer.Dressed look, boolean slim, List<Piece> pieces) {}
+
+    private static DrawList drawList(Mob wearer, FolkRenderer.Dressed key, boolean slim) {
+        int generation = LookBaker.generation();
+        if (drawGeneration != generation) {
+            DRAW_LISTS.clear();
+            OVERLAYS.clear();
+            drawGeneration = generation;
+        }
+        DrawList prior = DRAW_LISTS.get(wearer);
+        if (prior != null && prior.look() == key && prior.slim() == slim) return prior;
+        DrawList next = resolve(key, slim);
+        DRAW_LISTS.put(wearer, next);
+        return next;
+    }
+
+    private static DrawList resolve(FolkRenderer.Dressed key, boolean slim) {
+        List<Piece> pieces = new ArrayList<>();
+        for (LookKit.Worn w : key.shapes()) {
+            List<String> around = LookKit.around(w, key.worn());
+            WornMesh mesh = Shapes.mesh(w.shape(), slim, around).orElse(null);
+            if (mesh != null) pieces.add(new Piece(w.layers(), w.shape(), null, around, w.slot().equals(HAIR), mesh));
+        }
+        boolean legless = Legless.of(key.shapes());
+        for (Looks.Garb g : key.look().wears()) {
+            WornMesh.Fit fit = FITS.computeIfAbsent(g.place(), place -> WornMesh.Fit.valueOf(place.toUpperCase(Locale.ROOT)));
+            if (legless && Legless.bare(fit)) continue;
+            pieces.add(new Piece(g.layers(slim), g.shape(), fit,
+                    LookKit.around(LookKit.garment(g.shape()), key.shapes()), false, null));
+        }
+        return new DrawList(key, slim, List.copyOf(pieces));
+    }
 
     FolkLayer(FolkRenderer<T> renderer) {
         super(renderer);
@@ -78,21 +135,16 @@ final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
             VertexConsumer out = buffers.getBuffer(renderer.wornType(e, renderer.getTextureLocation(e)));
             for (Layers.Layer l : d.layers().over()) overlays(l.texture(), slim).draw(pose, out, model, age, walk, false, light, overlay, true);
         }
-        for (LookKit.Worn w : d.shapes()) {
-            VertexConsumer out = out(buffers, e, w.layers());
+        DrawList list = drawList(e, d, slim);
+        for (Piece piece : list.pieces()) {
+            // Touch the baked look every draw so its five-minute eviction cannot reclaim an active texture.
+            VertexConsumer out = out(buffers, e, piece.layers);
             if (out == null) continue;
-            Shapes.mesh(w.shape(), slim, LookKit.around(w, d.worn())).ifPresent(mesh -> mesh.draw(pose, out, model, age, walk,
-                    hatted && w.slot().equals(HAIR), light, overlay, near));
-        }
-        boolean legless = Legless.of(d.shapes());
-        for (Looks.Garb g : d.look().wears()) {
-            WornMesh.Fit fit = FITS.computeIfAbsent(g.place(), place -> WornMesh.Fit.valueOf(place.toUpperCase(Locale.ROOT)));
-            if (legless && Legless.bare(fit)) continue;   // no trousers or shoes on a tail
-            Layers look = g.layers(slim);
-            VertexConsumer out = out(buffers, e, look);
-            if (out == null) continue;
-            Shapes.garment(g.shape(), fit, look, slim, LookKit.around(LookKit.garment(g.shape()), d.shapes()))
-                    .ifPresent(mesh -> mesh.draw(pose, out, model, age, walk, false, light, overlay, near));
+            if (piece.mesh == null && piece.fit != null) {
+                piece.mesh = Shapes.garment(piece.shape, piece.fit, piece.layers, list.slim(), piece.around).orElse(null);
+            }
+            if (piece.mesh != null) piece.mesh.draw(pose, out, model, age, walk,
+                    hatted && piece.hair, light, overlay, near);
         }
     }
 
@@ -110,5 +162,6 @@ final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
     /** Drops the meshes; the textures they were cut to may have changed. */
     static void clear() {
         OVERLAYS.clear();
+        DRAW_LISTS.clear();
     }
 }

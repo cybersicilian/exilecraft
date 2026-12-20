@@ -96,7 +96,7 @@ own biome modifiers stand only when Exile Wilderness is absent.
 
 | Material | Where | Ring (act) |
 | --- | --- | --- |
-| Wintereis | Spikes in cold-biome caves, 60 blocks above the floor and down | Hardlands and out (5) |
+| Wintereis | Spikes in cold-biome caves, through Y=60 | Hardlands and out (5) |
 | Lunar scrap | Lunar craters in deep caves, y 30 and down | Hardlands and out (6) |
 | Zephyr | Zephyr deposits on peaks (`#c:is_mountain`), y 100 and up | Hardlands and out (6) |
 | Solar crystal | Solar craters on every Nether layer | The Nether (4 to 5); no rings there, and supernal netherite (Act 5) gates the blade |

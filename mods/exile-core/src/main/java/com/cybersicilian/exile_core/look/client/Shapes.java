@@ -39,7 +39,7 @@ public final class Shapes extends SimplePreparableReloadListener<Map<ResourceLoc
         List<Cube> on(boolean slimArms) { return slimArms ? slim : wide; }
     }
 
-    private record MeshKey(ResourceLocation shape, WornMesh.Fit fit, boolean slim, List<String> around) {}
+    private record MeshKey(ResourceLocation shape, WornMesh.Fit fit, boolean slim, List<String> around, Layers look) {}
 
     private Shapes() {}
 
@@ -50,7 +50,7 @@ public final class Shapes extends SimplePreparableReloadListener<Map<ResourceLoc
     public static Optional<WornMesh> mesh(String shape, boolean slim, List<String> around) {
         ResourceLocation id = LookBaker.id(shape);
         Shape s = shapes.get(id);
-        return s == null ? Optional.empty() : Optional.of(MESHES.computeIfAbsent(new MeshKey(id, null, slim, around),
+        return s == null ? Optional.empty() : Optional.of(MESHES.computeIfAbsent(new MeshKey(id, null, slim, around, null),
                 k -> WornMesh.cubes(s.on(slim), cubes(around, slim))));
     }
 
@@ -67,7 +67,7 @@ public final class Shapes extends SimplePreparableReloadListener<Map<ResourceLoc
     /** The same, its boxes cut round the shapes {@code around} it (the wearer's firmer parts: LookKit.around). */
     public static Optional<WornMesh> garment(String shape, WornMesh.Fit fit, Layers look, boolean slim, List<String> around) {
         ResourceLocation id = LookBaker.id(shape);
-        MeshKey key = new MeshKey(id, fit, slim, around);
+        MeshKey key = new MeshKey(id, fit, slim, around, look);
         WornMesh known = MESHES.get(key);
         if (known != null) return Optional.of(known);
         Optional<NativeImage> image = LookBaker.image(look, null);

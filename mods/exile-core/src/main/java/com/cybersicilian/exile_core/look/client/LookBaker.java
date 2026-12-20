@@ -122,6 +122,8 @@ public final class LookBaker {
             existing.lastUsed = ticks;
             return existing.id;
         }
+        // Do not duplicate a queued job on the next frame or bypass the per-frame upload limit.
+        if (PENDING.containsKey(look)) return fallback;
         if (bakesThisFrame < MAX_BAKES_PER_FRAME) {
             bakesThisFrame++;
             return baked(look, fallback).id;

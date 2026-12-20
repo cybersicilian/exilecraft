@@ -30,32 +30,34 @@ public final class MonsterElementsGameTest {
 
     @GameTest(template = "empty")
     public static void aFierySwordHitsAsFire(GameTestHelper helper) {
-        ItemStack sword = with(tool(helper, "sword"), MonsterElements.FIERY);
+        ItemStack sword = dominant(tool(helper, "sword"), MonsterElements.FIERY, MonsterElements.FREEZING);
         int fire = ModifierUtil.getModifierLevel(sword, MonsterElements.FIERY);
         int ice = ModifierUtil.getModifierLevel(sword, MonsterElements.FREEZING);
         helper.assertTrue(fire > 0, "the sword is fiery");
-        if (ice <= fire) {
-            MonsterElements.Hit hit = MonsterElements.weapon(sword);
-            helper.assertTrue(hit.kind() == MonsterElements.Kind.FIRE, "fiery hits as fire, got " + hit.kind());
-            helper.assertTrue(hit.damage() == fire * MonsterElements.PER_LEVEL, "damage by level, got " + hit.damage());
-            if (ModList.get().isLoaded("monsterexpansion")) {
-                IMonsterWeapon cap = sword.getCapability(ModCapabilities.WEAPON_DATA);
-                helper.assertTrue(cap != null && cap.getElementType(sword) == DamageTypes.ElementType.FIRE, "the port reads FIRE");
-                helper.assertTrue(cap.getWeaponType(sword) == DamageTypes.WeaponType.SLASHING, "weapon_data's type is kept");
-            }
+        helper.assertTrue(fire > ice, "fixture must favor fire");
+        MonsterElements.Hit hit = MonsterElements.weapon(sword);
+        helper.assertTrue(hit.kind() == MonsterElements.Kind.FIRE, "fiery hits as fire, got " + hit.kind());
+        helper.assertTrue(hit.damage() == fire * MonsterElements.PER_LEVEL, "damage by level, got " + hit.damage());
+        if (ModList.get().isLoaded("monsterexpansion")) {
+            IMonsterWeapon cap = sword.getCapability(ModCapabilities.WEAPON_DATA);
+            helper.assertTrue(cap != null && cap.getElementType(sword) == DamageTypes.ElementType.FIRE, "the port reads FIRE");
+            helper.assertTrue(cap.getWeaponType(sword) == DamageTypes.WeaponType.SLASHING, "weapon_data's type is kept");
         }
         helper.succeed();
     }
 
     @GameTest(template = "empty")
     public static void aFreezingSwordHitsAsIce(GameTestHelper helper) {
-        ItemStack sword = with(with(tool(helper, "sword"), MonsterElements.FREEZING), MonsterElements.FREEZING);
+        ItemStack sword = dominant(tool(helper, "sword"), MonsterElements.FREEZING, MonsterElements.FIERY);
         int fire = ModifierUtil.getModifierLevel(sword, MonsterElements.FIERY);
         int ice = ModifierUtil.getModifierLevel(sword, MonsterElements.FREEZING);
-        if (ice > fire) {
-            MonsterElements.Hit hit = MonsterElements.weapon(sword);
-            helper.assertTrue(hit.kind() == MonsterElements.Kind.ICE, "freezing hits as ice, got " + hit.kind());
-            helper.assertTrue(hit.damage() == ice * MonsterElements.PER_LEVEL, "damage by level, got " + hit.damage());
+        helper.assertTrue(ice > fire, "fixture must favor ice");
+        MonsterElements.Hit hit = MonsterElements.weapon(sword);
+        helper.assertTrue(hit.kind() == MonsterElements.Kind.ICE, "freezing hits as ice, got " + hit.kind());
+        helper.assertTrue(hit.damage() == ice * MonsterElements.PER_LEVEL, "damage by level, got " + hit.damage());
+        if (ModList.get().isLoaded("monsterexpansion")) {
+            IMonsterWeapon cap = sword.getCapability(ModCapabilities.WEAPON_DATA);
+            helper.assertTrue(cap != null && cap.getElementType(sword) == DamageTypes.ElementType.ICE, "the port reads ICE");
         }
         helper.succeed();
     }
@@ -78,6 +80,14 @@ public final class MonsterElementsGameTest {
         var item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("tconstruct", path));
         helper.assertTrue(item instanceof IModifiable, "Tinkers' " + path);
         return ToolBuildHandler.buildItemRandomMaterials((IModifiable) item, helper.getLevel().random);
+    }
+
+    private static ItemStack dominant(ItemStack stack, slimeknights.tconstruct.library.modifiers.ModifierId chosen,
+                                      slimeknights.tconstruct.library.modifiers.ModifierId other) {
+        int needed = Math.max(1, ModifierUtil.getModifierLevel(stack, other) - ModifierUtil.getModifierLevel(stack, chosen) + 1);
+        ToolStack tool = ToolStack.from(stack);
+        tool.addModifier(chosen, needed);
+        return tool.createStack();
     }
 
     private static ItemStack with(ItemStack stack, slimeknights.tconstruct.library.modifiers.ModifierId id) {
