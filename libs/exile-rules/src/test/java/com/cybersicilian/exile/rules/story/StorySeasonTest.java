@@ -87,6 +87,23 @@ class StorySeasonTest {
     }
 
     @Test
+    void proofAndBackingGiveOneDegreeOfSupportToTheSameClaim() {
+        RealmFixture.Setup f = RealmFixture.setup(7, 40);
+        StoryWorld w = new StoryWorld(f.genesis(), f.world(), f.config(), List.of());
+        Ref.HouseRef house = Ref.of(w.s.houses().get(0).id());
+        Ref.HoldingRef title = Ref.of(w.s.holdings().get(0).id());
+        Deed proof = Deed.of(Deed.Kind.CLAIM_PROVEN, house, title);
+        Deed backing = Deed.of(Deed.Kind.CLAIM_BACKED, house, title);
+        List<PlayerDeed> expected = List.of(new PlayerDeed(PlayerDeed.Kind.BACKED, house.v(), title.v()));
+        assertEquals(expected, WorldDeeds.of(List.of(proof), w, Optional.empty()));
+        assertEquals(expected, WorldDeeds.of(List.of(backing, proof, proof), w, Optional.empty()));
+        assertEquals(List.of(), WorldDeeds.of(List.of(
+                Deed.of(Deed.Kind.CLAIM_PRESSED, house, title), Deed.of(Deed.Kind.CLAIM_RENOUNCED, house, title),
+                Deed.of(Deed.Kind.CLAIM_PROVEN, house), Deed.of(Deed.Kind.CLAIM_PROVEN, title, house)),
+                w, Optional.empty()));
+    }
+
+    @Test
     void aSlainFigureReachesTheNextTurnAsADeath() {
         Start x = history(7);
         StoryWorld w = new StoryWorld(x.s(), x.w(), x.c(), x.all());
