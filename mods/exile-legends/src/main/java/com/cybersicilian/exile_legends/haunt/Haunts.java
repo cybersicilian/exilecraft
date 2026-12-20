@@ -27,6 +27,7 @@ import java.util.OptionalInt;
 import java.util.Set;
 import java.util.SplittableRandom;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -155,6 +156,14 @@ public final class Haunts {
             dressHaunt(interior, origin, plot, planned, layout, nextDepth, band, omens, player, server);
 
             int heart = heartRoom(planned);
+            layout.box(heart).ifPresent(box -> BuiltInRegistries.BLOCK.getOptional(
+                    ResourceLocation.fromNamespaceAndPath("exile_tinkers", "haunt_heart")).ifPresent(block -> {
+                        BlockPos spot = openSpot(interior, origin, box, 0);
+                        if (interior.isEmptyBlock(spot) && interior.isEmptyBlock(spot.above())
+                                && !interior.isEmptyBlock(spot.below())) {
+                            interior.setBlock(spot, block.defaultBlockState(), Block.UPDATE_ALL);
+                        }
+                    }));
             run = new HauntData.Run(plot, site, nextDepth, band, omens, lantern.getBlockPos(), false, heart, seed);
             haunts.putRun(run);
             LAYOUTS.put(plot, layout);

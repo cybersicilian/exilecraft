@@ -9,3 +9,14 @@
 
 
 **Stillwork #3302 (12/20):** The biome spawns, Tensium ore and drone loot, Great Dial and Horologist repair definition exist; Act 10 has 234 pacing rows. The rule only scans nearby vanilla furnaces and is incomplete for off-rule machines; the shaft-wound spring is absent, and the gear raider has no shaft-targeting behavior. Deduplicated overlapping player furnace scans. Java is uncompiled and gameplay unverified; continue [#3302](https://github.com/cybersicilian/exilecraft/issues/3302).
+
+**Structure traps #1878 (12/20):** Existing replacements are wired but placed trap families remain unverified; see [structure rewrites](docs/structure-rewrites.md). Keep [#1878](https://github.com/cybersicilian/exilecraft/issues/1878) open; art is [#3391](https://github.com/cybersicilian/exilecraft/issues/3391). No build or game run.
+
+**Oak galls #3268 (12/20):** Existing gall item, pasture loot, tannin and dye recipes, icon and ledger row are wired. Added the pinned Dynamic Trees oak block loot-table ID and preserved the gall model when regenerating ring biomes. Static references checked against Dynamic Trees 1.7.2; no build or in-game verification. Keep [#3268](https://github.com/cybersicilian/exilecraft/issues/3268) open for pasture leaf drops and tub/dye gameplay verification.
+
+**Reindeer lichen #3270 (12/20):** Existing carpet block, texture, lichen_mat, purple dye recipes, ruminant food tags and ledger row are present. Replaced moss substrate in lichen_ground with podzol and coarse dirt; its ground-replacement feature cannot safely place a carpet as soil. Static checks passed. Hand feeding and trough consumption, especially horses, llamas and reindeer, need runtime verification; Java and the game were not run. Keep [#3270](https://github.com/cybersicilian/exilecraft/issues/3270) open.
+
+**Bee genetics #810 (12/20):** The checkout is readable. Audited the hash-verified pinned Complicated Bees 3.6.2 jar and recorded the integration sequence in `docs/progression/families/nature.md`: bees still use their own genome, upgrades expose numeric modifiers, Tribute rolls animal loot, Resurrection spawns mobs from drops, and Explorer awards vanilla XP. No implementation or runtime verification yet; [#810](https://github.com/cybersicilian/exilecraft/issues/810) remains open.
+
+**Biome gems #3272 (12/20):** Existing generated Outwash rows and worldgen-only opalised bone supply alexandrite, kunzite and black opal; all three gem definitions exist. Strengthened GemFindsGameTest checks named hosts, biomes, tools and chances. Static data checks pass; Java is uncompiled and the GameTest unrun. Keep [#3272](https://github.com/cybersicilian/exilecraft/issues/3272) open until runtime verification.
+
