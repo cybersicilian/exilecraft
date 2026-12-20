@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 09:15 MST, by me: Placed Hollowing heart in generated Haunts and removed lantern interaction (#3244). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 09:34 MST, by me: Audit #1910 siege path; deliver events independent of teller and report faded sieges with unique run deeds Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+- **#1910 on-screen realm siege:** Existing integration and culture files were audited; siege events now reach the handler without the chronicle teller, and faded sieges report a defender hold with a distinct deed per invasion run. Uncompiled and GameTest unrun. The existing GameTest calls `raiseAt` directly and manually copies IDs, so it does not prove the event-to-outcome path. Pending sieges can miss their only handover while another raid is active; wave timing can finish before two nights. Complete and verify these under [#1910](https://github.com/cybersicilian/exilecraft/issues/1910).
 
 **Hollowing #3244 (12/20):** A tagged Haunt Heart is now placed in a clear spot in newly generated Haunt heart rooms when Exile Tinkers is present; the surface lantern no longer triggers Hollowing. JSON and diff checks passed; Java was not compiled and no game was run. The existing implementation is incomplete: its overcap scales every positive item attribute rather than rerolling only the chosen affix past cap; sealing only guards some pack stations, not every Apotheosis or other modification route; and the GameTest is not registered. Verify heart placement and interaction in a Haunt, implement and test those missing guarantees, and keep [#3244](https://github.com/cybersicilian/exilecraft/issues/3244) open.
 
@@ -224,11 +226,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 09:34 MST** · me · `ej/20261220-093039-d2cd49` at `9e7a702`, no commits · `h-8d86a8` — Audit #1910 siege path; deliver events independent of teller and report faded sieges with unique run deeds **Next:** Complete pending siege retry and two-night pacing; exercise real SiegeRaised-to-outcome GameTest and off-screen behavior. Changes uncompiled and GameTest unrun. **Decided:** A faded attack holds for the defender; identify each result by persisted invasion run UUID so repeated sieges are distinct.
+- **2026-12-20 09:16 MST** · me · `ej/20261220-091154-747a29` at `555dcd5`, no commits · `h-aef369` — Recovered pure Java court and council rules for #1927; seven court tests and seven historical goldens pass **Next:** Finish player rulings, court days and live council integration for both database-clock and local seasons; add LIVE council golden and run requested Gradle build. **Decided:** Do not apply the obsolete season hook: database-clock seasons can bypass it.
 - **2026-12-20 09:15 MST** · me · `ej/20261220-091238-61167d` at `555dcd5`, no commits · `h-714f39` — Placed Hollowing heart in generated Haunts and removed lantern interaction (#3244). **Next:** Complete affix-specific overcap, enforce sealing across modification paths, register tests and verify in a Haunt; #3244 remains open. **Decided:** Use optional registry lookup to avoid a Legends dependency on Tinkers; retain #3244 open because existing guarantees are incomplete.
 - **2026-12-20 09:04 MST** · me · `ej/20261220-090115-1b5891` at `5ea635d`, no commits · `h-5ec1ae` — Fixed challenge-order wrap on simultaneous departure and arrival for #731 **Next:** Complete the Queen mechanics and presentation, compile, run ParryWindow GameTests and four-player in-world check under #731 and #632. **Decided:** Preserve the existing rotation before appending newcomers.
-- **2026-12-20 08:55 MST** · me · `ej/20261220-085306-6b9edb` `414dc1a`→`bc567ef` (1 commit) · `h-34ca27` — Audited existing structure trap replacements and corrected their verification status (#1878). **Next:** Verify placed arrow corridors, piston doors and crushers, water-fill rooms and observer clocks, including inventory and rotation; finish art under #3391. **Decided:** Keep #1878 open until placed trap families fire in game.
-- **2026-12-20 08:48 MST** · me · `ej/20261220-084638-2e5c0c` at `2bda943`, no commits · `h-ff45ef` — Audited industrial vehicle implementation and recorded remaining moving-vehicle integration under #3071. **Next:** Implement and verify the Sable coordinate and driver bridge, tool-dependent drops, cargo transfer and garbage collection; see #3071 and #381. **Decided:** Ian already chose route B on 2026-11-29; landfill code exists, but garbage-truck integration remains open.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 08:55 MST** · me · `h-34ca27` — Audited existing structure trap replacements and corrected their verification status (#1878). **Next:** Verify placed arrow corridors, piston doors and crushers, water-fill rooms and observer clocks, including inventory and rotation; finish art under #3391.
+- **2026-12-20 08:48 MST** · me · `h-ff45ef` — Audited industrial vehicle implementation and recorded remaining moving-vehicle integration under #3071. **Next:** Implement and verify the Sable coordinate and driver bridge, tool-dependent drops, cargo transfer and garbage collection; see #3071 and #381.
 - **2026-12-20 08:41 MST** · me · `h-5cf36d` — Fixed oak gall drops to match Dynamic Trees oak block loot and preserved its icon in the biome generator (#3268). **Next:** Verify pasture oak leaf drops, tannin tub and black dye in game before closing #3268.
 - **2026-12-20 08:40 MST** · me · `h-5d3e80` — Removed moss substrate from the Lichen Woodland and audited existing reindeer lichen integration **Next:** Verify winter feeding and trough acceptance for supported animals, worldgen appearance and dye recipes in game; resolve unsupported animal claims before closing #3270.
 - **2026-12-20 08:32 MST** · me · `h-6d5d2e` — Audited pinned Complicated Bees behavior and documented remaining #810 integration **Next:** Implement shared bee breeding and matching Ledger odds, Farming XP, safe effects, upgrade verbs and Act 7 gene lab; verify a two-species cross.
@@ -238,8 +242,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 07:16 MST** · me · `h-4f0605` — Audited #1733 creation sheet and modifier art coverage **Next:** Draw 62 dedicated modifier sprites, assess reachable Tinkers modifiers, and inspect remaining surfaces in client; retain #1733 open
 - **2026-12-20 07:07 MST** · me · `h-0678d9` — Audit Long Noon and prevent overlapping player scans multiplying reflector output **Next:** Complete #3300: integrate quarter-rate off-rule machinery and real laser routing; implement raider base targeting; verify repair and runtime.
 - **2026-12-20 07:05 MST** · me · `h-9bb36c` — Audit Stillwork #3302 and prevent overlapping player scans slowing furnaces twice **Next:** Complete off-rule machine integration, Tensium spring and raider behavior; compile and verify the Reach in game under #3302.
-- **2026-12-20 07:00 MST** · me · `h-13a2ac` — Rechecked #268 existing Act 7 and generator texture outputs; all 12 match their generator. **Next:** Complete cable art and verify animations and glow in a dev client through the game slot; this session could not inspect processes (ps EPERM), so the guard refused launch.
-- **2026-12-20 06:51 MST** · codex-mcp-client · `h-42614c` — Rechecked installed ff0c108fc after load fell. **Next:** Investigate the 8.64 TPS interval under controlled load and time to complete bestiary data.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

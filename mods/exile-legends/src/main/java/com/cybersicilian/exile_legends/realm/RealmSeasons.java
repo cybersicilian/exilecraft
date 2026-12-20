@@ -157,6 +157,12 @@ final class RealmSeasons {
     }
 
     private static void told(MinecraftServer server, SimService.Season s) {
+        // Deliver gameplay events even when the chronicle teller cannot be constructed yet.
+        for (RealmEvent e : s.events()) {
+            if (e instanceof RealmEvent.SiegeRaised r) {
+                com.cybersicilian.exile_legends.raids.siege.RealmSieges.raised(server, r, s.after());
+            }
+        }
         RealmData data = RealmData.get(server);
         Optional<RealmData.Made> made = data.made();
         Optional<Prehistory.Ages> ages = RealmPeoples.INSTANCE.ages().map(a ->
@@ -183,8 +189,6 @@ final class RealmSeasons {
             if (e instanceof RealmEvent.SiteMade m && m.site().kind() == Site.Kind.HAMLET) {
                 LandSurvey.Spot at = survey.at(m.site());
                 data.plan(new RealmData.Hamlet(m.site().id().v(), at.x(), at.z()));
-            } else if (e instanceof RealmEvent.SiegeRaised r) {
-                com.cybersicilian.exile_legends.raids.siege.RealmSieges.raised(server, r, s.after());
             }
         }
         RealmBeastRaids.onSeason(server, s.turn());   // on-screen beast raids on player-near towns (#1694)
