@@ -154,6 +154,7 @@
     "avaritia.MachineHandMixin"
   ],
   "client": [
+    "weathering.LeafPileTexturesMixin",
     "astikor.client.SupplyCartPileMixin",
     "astikor.client.HandCartPileMixin",
     "pack.client.StorageScreenBandMixin",

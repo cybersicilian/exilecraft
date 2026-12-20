@@ -68,7 +68,7 @@ public final class HeatSheet {
             try (var in = resource.get().open(); NativeImage image = NativeImage.read(in)) {
                 for (int y = 0; y < image.getHeight(); y++) {
                     for (int x = 0; x < image.getWidth(); x++) {
-                        if (image.getPixelRGBA(x, y) >>> 24 != 0) return true;
+                        if (image.getPixelRGBA(x, y) != 0) return true;
                     }
                 }
                 return false;
