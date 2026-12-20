@@ -139,6 +139,11 @@ public interface SimService {
         return false;
     }
 
+    /** Whether the database acknowledged that it runs this realm on the economy clock. */
+    default boolean clocked() {
+        return false;
+    }
+
     /** The last turn reported, whether or not it has come back yet. */
     int turn();
 

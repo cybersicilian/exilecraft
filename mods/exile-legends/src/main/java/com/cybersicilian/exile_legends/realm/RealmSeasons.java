@@ -27,6 +27,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
  * The live world turn (docs/realms.md R4, #1423): each season the calendar passes is reported to the simulation, which
@@ -47,6 +48,7 @@ final class RealmSeasons {
     /** The records the next season begins from, and the teller that has heard every season since. */
     private static Optional<RealmState> opened = Optional.empty();
     private static Prehistory.Teller teller;
+    private static boolean awaitingEconomy;
 
     private RealmSeasons() {}
 
@@ -57,6 +59,7 @@ final class RealmSeasons {
             public void opened(MinecraftServer server, SimService.Opened o) {
                 opened = Optional.of(o.state());
                 teller = null;
+                awaitingEconomy = !SimSetup.annalEnabled();
             }
 
             @Override
@@ -64,10 +67,25 @@ final class RealmSeasons {
                 told(server, s);
             }
         });
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
+            if (awaitingEconomy && e.getServer().getTickCount() % 100 == 0) linkClock(e.getServer());
+        });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            awaitingEconomy = false;
             opened = Optional.empty();
             teller = null;
         });
+    }
+
+    // Commons links asynchronously. A short session may end before the first day boundary (#3634).
+    // Give the database its initial report as soon as both sides are ready, without advancing the calendar.
+    private static void linkClock(MinecraftServer server) {
+        SimService sim = ExileServices.sim();
+        if (sim.status().state() != SimService.State.LIVE || RealmData.get(server).made().isEmpty()) return;
+        RealmPeoples.INSTANCE.ages().ifPresent(ages -> economy(server).ifPresent(report -> {
+            sim.clock(report, calendar(server, ages));
+            awaitingEconomy = false;
+        }));
     }
 
     private static void dayTurned(MinecraftServer server, long day) {

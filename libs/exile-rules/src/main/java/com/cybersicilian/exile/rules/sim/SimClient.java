@@ -457,7 +457,8 @@ public final class SimClient implements SimService, AutoCloseable {
         return 0;
     }
 
-    private synchronized boolean clocked() {
+    @Override
+    public synchronized boolean clocked() {
         return clocked;
     }
 

@@ -49,6 +49,9 @@ final class RealmCommand {
         RealmData data = RealmData.get(src.getServer());
         List<String> lines = new ArrayList<>();
         lines.add("Simulation: " + s.state() + (s.why().isEmpty() ? "" : " (" + s.why() + ")") + ", season " + ExileServices.sim().turn());
+        if (s.state() == SimService.State.LIVE) {
+            lines.add("Realm clock: " + (ExileServices.sim().clocked() ? "economy" : "game calendar"));
+        }
         lines.add(data.made().map(m -> "History: " + m.survey().lands().size() + " lands, " + m.sites().size() + " sites")
                 .orElse(data.owed() ? "History: owed, asked for at the next start" : "History: none"));
         if (!data.hamlets().isEmpty()) lines.add(data.hamlets().size() + " hamlets founded, waiting for their ground to load");

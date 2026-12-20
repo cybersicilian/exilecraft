@@ -296,7 +296,8 @@ class SimClientTest {
         SimService.Calendar calendar = new SimService.Calendar(12, 14, 61, 240, 0);
         SimService.EconomyReport r = new SimService.EconomyReport("Coral", Map.of("a-town", 7), Set.of());
         assertFalse(c.clock(r, calendar), "the game turns its seasons until the database has the clock");
-        until(c, () -> c.clock(r, calendar));
+        until(c, c::clocked);
+        assertTrue(c.clock(r, calendar));
         assertTrue(ledger.clockReport.contains("\"economy\":\"Coral\""), ledger.clockReport);
         ledger.season();
         ledger.season();
