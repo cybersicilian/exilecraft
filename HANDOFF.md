@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 08:55 MST, by me: Audited existing structure trap replacements and corrected their verification status (#1878). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 09:04 MST, by me: Fixed challenge-order wrap on simultaneous departure and arrival for #731 Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Valkyrie Queen #731 (12/20):** The checkout is readable. Fixed the challenge order wrapping to an existing fighter when the last challenged fighter leaves as a newcomer joins; a focused Java check passed. The first fight slice remains uncompiled and unbooted. Complete the missing mechanics, presentation, scaling and four-player validation listed in [the Queen plan](docs/bosses/aether-side-bosses.md); run the ParryWindow GameTest and the in-world check at #632. Keep [#731](https://github.com/cybersicilian/exilecraft/issues/731) open.
+
 **Structure traps #1878 (12/20):** Existing replacements are wired but placed trap families remain unverified; see [structure rewrites](docs/structure-rewrites.md). Keep [#1878](https://github.com/cybersicilian/exilecraft/issues/1878) open; art is [#3391](https://github.com/cybersicilian/exilecraft/issues/3391). No build or game run.
 
 **Oak galls #3268 (12/20):** Existing gall item, pasture loot, tannin and dye recipes, icon and ledger row are wired. Added the pinned Dynamic Trees oak block loot-table ID and preserved the gall model when regenerating ring biomes. Static references checked against Dynamic Trees 1.7.2; no build or in-game verification. Keep [#3268](https://github.com/cybersicilian/exilecraft/issues/3268) open for pasture leaf drops and tub/dye gameplay verification.
@@ -79,11 +81,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Stillwork #3302 (12/20):** The biome spawns, Tensium ore and drone loot, Great Dial and Horologist repair definition exist; Act 10 has 234 pacing rows. The rule only scans nearby vanilla furnaces and is incomplete for off-rule machines; the shaft-wound spring is absent, and the gear raider has no shaft-targeting behavior. Deduplicated overlapping player furnace scans. Java is uncompiled and gameplay unverified; continue [#3302](https://github.com/cybersicilian/exilecraft/issues/3302).
 
-**Sand-swimmer #2183 (12/20):** Existing implementation has the spawn, lures and bestiary, with the Mare Lurker as a stand-in. A surfaced swimmer now resumes its surface phase on reload; a GameTest covers surfaced and buried reloads. 997cb666e built. The reload test passed on both dedicated seeds. #2183 remains open for cue/spawn runtime verification, its own shared model and the unbuilt boss reuse.
+**Sand-swimmer #2183 (12/20):** Reload test passed; remaining runtime and model work is in [current state detail](docs/handoff/current-state-archive.md).
 
 **Sintering furnace #3294 (12/19):** Existing 6c7e4f02a adds the formed Act 9 furnace and marks the age built; its carbide cycle has not been compiled or run in-game. Explicitly remove the old CelesTech arc-furnace recipe ID alongside Superb Warfare blasting so another data source cannot restore it. `python3 tools/progression/ages.py --check` passes; #3294 remains open for runtime verification.
 
-**Act 10 Reaches (12/19):** The ladder matches the lean Reach spec; lingering cut mid-boss and citadel references were removed from boss plans. The stabilizer GameTest now fails on missing prerequisites, but is uncompiled and unrun. Remaining work: sprite provenance and visual review [#3639](https://github.com/cybersicilian/exilecraft/issues/3639), focus recipe and material validation [#3640](https://github.com/cybersicilian/exilecraft/issues/3640), and the round-trip GameTest [#3641](https://github.com/cybersicilian/exilecraft/issues/3641).
+**Act 10 Reaches (12/19):** See [current state detail](docs/handoff/current-state-archive.md) for open verification and art issues.
 
 **December 20, 08:29 MST · fg27-test-all.** Local main through 36c9f49a5 installed. New World showed [#3634](https://github.com/cybersicilian/exilecraft/issues/3634) LIVE 1201, economy clock, 108 lands and 703 sites twice. Price 0.80, 76 houses, 132 holdings and two wars. Ledger Self opened and returned to play. Saved 1201, all dimensions saved, exit 0, probe removed and simulation settings unchanged. Public contract 3, oldest 1. Economy row 11 advanced by 9,300 ticks over 467 seconds with the client closed. No forced turn, season rollover or publish.
 
@@ -228,11 +230,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 09:04 MST** · me · `ej/20261220-090115-1b5891` at `5ea635d`, no commits · `h-5ec1ae` — Fixed challenge-order wrap on simultaneous departure and arrival for #731 **Next:** Complete the Queen mechanics and presentation, compile, run ParryWindow GameTests and four-player in-world check under #731 and #632. **Decided:** Preserve the existing rotation before appending newcomers.
 - **2026-12-20 08:55 MST** · me · `ej/20261220-085306-6b9edb` `414dc1a`→`bc567ef` (1 commit) · `h-34ca27` — Audited existing structure trap replacements and corrected their verification status (#1878). **Next:** Verify placed arrow corridors, piston doors and crushers, water-fill rooms and observer clocks, including inventory and rotation; finish art under #3391. **Decided:** Keep #1878 open until placed trap families fire in game.
 - **2026-12-20 08:48 MST** · me · `ej/20261220-084638-2e5c0c` at `2bda943`, no commits · `h-ff45ef` — Audited industrial vehicle implementation and recorded remaining moving-vehicle integration under #3071. **Next:** Implement and verify the Sable coordinate and driver bridge, tool-dependent drops, cargo transfer and garbage collection; see #3071 and #381. **Decided:** Ian already chose route B on 2026-11-29; landfill code exists, but garbage-truck integration remains open.
 - **2026-12-20 08:41 MST** · me · `ej/20261220-083804-39c547` at `5333573`, no commits · `h-5cf36d` — Fixed oak gall drops to match Dynamic Trees oak block loot and preserved its icon in the biome generator (#3268). **Next:** Verify pasture oak leaf drops, tannin tub and black dye in game before closing #3268. **Decided:** Retain both Dynamic Trees leaf loot table IDs and the vanilla oak leaf ID; keep the gall icon when generating resources.
-- **2026-12-20 08:40 MST** · me · `ej/20261220-083718-85e3c6` at `5333573`, no commits · `h-5d3e80` — Removed moss substrate from the Lichen Woodland and audited existing reindeer lichen integration **Next:** Verify winter feeding and trough acceptance for supported animals, worldgen appearance and dye recipes in game; resolve unsupported animal claims before closing #3270. **Decided:** Keep the lichen carpet in lichen_mat over solid podzol/coarse dirt; ground_cover replaces the ground block and cannot safely substitute a carpet there.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 08:40 MST** · me · `h-5d3e80` — Removed moss substrate from the Lichen Woodland and audited existing reindeer lichen integration **Next:** Verify winter feeding and trough acceptance for supported animals, worldgen appearance and dye recipes in game; resolve unsupported animal claims before closing #3270.
 - **2026-12-20 08:32 MST** · me · `h-6d5d2e` — Audited pinned Complicated Bees behavior and documented remaining #810 integration **Next:** Implement shared bee breeding and matching Ledger odds, Farming XP, safe effects, upgrade verbs and Act 7 gene lab; verify a two-species cross.
 - **2026-12-20 08:29 MST** · codex-mcp-client · `h-44c0bc` — Built and installed fg27-test-all through 36c9f49a5. **Next:** Profile frame waits and startup under matched load (#3573), compare the two missing ecology entries, and verify an eligible Wind Shrine with its expansions (#3644).
 - **2026-12-20 08:18 MST** · me · `h-90f79d` — Restricted driven crystals to their originating Sun Spirit for #733. **Next:** Complete missing fight features and GameTests documented in the Sun Spirit plan; validate Aether mixins and run a four-player world test.
@@ -243,7 +246,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 07:00 MST** · me · `h-13a2ac` — Rechecked #268 existing Act 7 and generator texture outputs; all 12 match their generator. **Next:** Complete cable art and verify animations and glow in a dev client through the game slot; this session could not inspect processes (ps EPERM), so the guard refused launch.
 - **2026-12-20 06:51 MST** · codex-mcp-client · `h-42614c` — Rechecked installed ff0c108fc after load fell. **Next:** Investigate the 8.64 TPS interval under controlled load and time to complete bestiary data.
 - **2026-12-20 06:42 MST** · me · `h-fef0db` — Fix sand-swimmer surface phase after reload and add a regression GameTest. **Next:** #2183 remains open: compile and run the reload and cue/spawn tests; create the shared model and implement its reuse when the planned boss is built.
-- **2026-12-20 06:02 MST** · codex-mcp-client · `h-6c6160` — Local main 88be6b701, 246f81347 and ff0c108fc. **Next:** Repeat at stable load, verify complete catalog, profile Punchy and pupfish search (#3573). **Issues:** closed #3643.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

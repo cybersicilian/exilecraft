@@ -53,6 +53,16 @@ class ChallengeOrderTest {
     }
 
     @Test
+    void departingLastFighterWrapsBeforeNewcomersJoin() {
+        ChallengeOrder<String> o = of("ann", "bea", "cal");
+        o.pass();
+        o.pass();
+        o.sync(List.of("ann", "bea", "dan"));
+        assertEquals("ann", o.current());
+        assertEquals(List.of("ann", "bea", "dan"), o.upcoming());
+    }
+
+    @Test
     void nobodyHere() {
         ChallengeOrder<String> o = of();
         assertNull(o.current());

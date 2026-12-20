@@ -45,6 +45,8 @@ public final class ChallengeOrder<T> {
         }
         order.clear();
         order.addAll(kept);
+        // Choose among existing fighters before appending newcomers, including when the order wraps.
+        int next = kept.isEmpty() ? 0 : keptBefore % kept.size();
         for (T t : present) {
             if (!order.contains(t)) order.add(t);
         }
@@ -53,7 +55,7 @@ public final class ChallengeOrder<T> {
             taken = 0;
             return;
         }
-        at = keptBefore % order.size();
+        at = next;
         if (!currentKept || current == null) taken = 0;
     }
 
