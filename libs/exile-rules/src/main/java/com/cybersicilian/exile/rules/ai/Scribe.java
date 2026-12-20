@@ -47,8 +47,12 @@ public final class Scribe {
         String hash = Requests.hash(model, sheet, brief);
         Optional<String> stored = answers.get(hash);
         if (stored.isPresent()) return CompletableFuture.completedFuture(new Written(stored.get(), Source.STORED, List.of()));
-        return attempt(sheet, brief, "").thenCompose(first -> finish(hash, sheet, brief, template, first))
+        var result = attempt(sheet, brief, "").thenCompose(first -> finish(hash, sheet, brief, template, first))
                 .exceptionally(e -> new Written(template, Source.TEMPLATE_OFF, List.of()));
+        if (result.isDone()) return result;
+        answers.pending(hash, template, result);
+        // A caller timing out must not cancel the check or release the saved fallback early.
+        return result.copy();
     }
 
     /** One request for a batch. Results preserve input order, including duplicate requests. */

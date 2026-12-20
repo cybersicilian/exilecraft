@@ -23,6 +23,8 @@ public final class AiStore extends SavedData implements Answers {
     private static final Factory<AiStore> FACTORY = new Factory<>(AiStore::new, AiStore::load);
 
     private final Map<String, String> kept = new ConcurrentHashMap<>();
+    private record Pending(String hash, String template) {}
+    private final Map<java.util.concurrent.CompletableFuture<?>, Pending> inFlight = new ConcurrentHashMap<>();
     private volatile Budget.Usage usage = new Budget.Usage(Long.MIN_VALUE, 0, 0);
     private volatile String bible = "";
     private volatile Supplier<Budget.Usage> live;
@@ -40,6 +42,17 @@ public final class AiStore extends SavedData implements Answers {
     public void put(String hash, String text) {
         kept.put(hash, text);
         setDirty();
+    }
+
+    /** Save pending drafts as templates only in snapshots. A live service outage can still be retried. */
+    @Override
+    public void pending(String hash, String template, java.util.concurrent.CompletableFuture<?> result) {
+        inFlight.put(result, new Pending(hash, template));
+        setDirty();
+        result.whenComplete((ignored, error) -> {
+            inFlight.remove(result);
+            setDirty();
+        });
     }
 
     /** Writer calls this world had spent when it was loaded. */
@@ -92,7 +105,8 @@ public final class AiStore extends SavedData implements Answers {
         tag.putInt("today", usage.today());
         if (!bible.isEmpty()) tag.putString("bible", bible);
         CompoundTag answers = new CompoundTag();
-        kept.forEach(answers::putString);
+        inFlight.values().forEach(p -> answers.putString(p.hash(), p.template()));
+        kept.forEach(answers::putString); // A checked result always wins, even if cleanup is still running.
         tag.put("answers", answers);
         return tag;
     }

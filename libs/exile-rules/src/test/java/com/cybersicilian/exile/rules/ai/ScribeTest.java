@@ -36,6 +36,31 @@ class ScribeTest {
     private static final ClaimJudge UNSURE = (s, p) -> CompletableFuture.completedFuture(
             p.claims().stream().map(c -> new Verdict(Stance.SUPPORTS, 0.6)).toList());
 
+    @Test
+    void callerCancellationDoesNotAbandonAnAlreadyPaidCheck() {
+        var draft = new CompletableFuture<Optional<Piece>>();
+        var pending = new ArrayList<CompletableFuture<?>>();
+        Answers answers = new Answers() {
+            final Answers kept = Answers.inMemory();
+            public Optional<String> get(String hash) { return kept.get(hash); }
+            public void put(String hash, String text) { kept.put(hash, text); }
+            public void pending(String hash, String template, CompletableFuture<?> result) {
+                assertEquals(TEMPLATE, template);
+                pending.add(result);
+            }
+        };
+        var s = scribe((sheet, brief, notes) -> draft, YES, budget(1, 1), answers);
+        var caller = s.write(SHEET, "one line", TEMPLATE);
+        caller.cancel(false);
+        assertEquals(1, pending.size());
+        assertFalse(pending.getFirst().isDone());
+        assertEquals(Source.TEMPLATE_OFF, s.write(SHEET, "over budget", TEMPLATE).join().source());
+        draft.complete(Optional.of(TRUE));
+        assertTrue(pending.getFirst().isDone());
+        assertEquals(TRUE.text(), s.write(SHEET, "one line", TEMPLATE).join().text());
+        assertEquals(1, pending.size());
+    }
+
     /** A writer that hands out its pieces in order and keeps the notes it was given. */
     private static final class Fake implements Writer {
         final List<Piece> pieces;
