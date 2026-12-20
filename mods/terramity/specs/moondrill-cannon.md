@@ -58,4 +58,4 @@ On redstone rising edge (`neighborChanged` when `hasNeighborSignal(pos)` turns o
 - **Pack recipes:** Upstream `battery_recipe` and `moondrill_cannon_recipe` referenced cut items (`electronic_scrap`,
   `circuit_board`, `conductite`, `profanum`). Replaced in `datapacks/exile-progression` with Act 3 `#c:` tag recipes
   (`#c:ingots/copper`, `#c:ingots/iron`, `#c:dusts/redstone`, `#c:storage_blocks/redstone` for Battery;
-  `#c:ingots/steel`, `#c:ingots/brass`, `#c:gems/amethyst`, `#c:obsidians` for Moondrill Cannon).
+  `#c:ingots/bronze`, `#c:ingots/brass`, `#c:gems/amethyst`, `#c:storage_blocks/copper` for Moondrill Cannon).
