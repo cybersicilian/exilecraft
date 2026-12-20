@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.skills.SkillsGameTest.foe;
 import static com.cybersicilian.exile_core.skills.SkillsGameTest.gains;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
@@ -419,15 +420,22 @@ public final class NicheSkillsGameTest {
 
     @GameTest(template = "empty")
     public static void aNightAwakeTrainsInsomnia(GameTestHelper helper) {
-        long was = helper.getLevel().getDayTime();
-        long day = was / 24_000L;
+        var level = helper.getLevel();
         gains(helper, "nk_awake", skill("insomnia"), 1, p -> {
-            NicheTicks.second(p);                                     // the tally learns today
-            helper.getLevel().setDayTime(day * 24_000L + 18_000L);   // midnight, awake
-            NicheTicks.second(p);
-            helper.getLevel().setDayTime((day + 1) * 24_000L + 100L);   // dawn
-            NicheTicks.second(p);
-            helper.getLevel().setDayTime(was);
+            long was = level.getDayTime();
+            try {
+                var here = p.blockPosition();
+                helper.assertTrue(LocalSky.bringNight(level, here), "a night at the test site");
+                long night = LocalSky.localDayAt(level, here);
+                long midnight = LocalSky.solarTickOfDayAt(level, here);
+                helper.assertTrue(midnight >= 17000 && midnight < 19000, "local midnight was " + midnight);
+                NicheTicks.second(p);
+                level.setDayTime(level.getDayTime() + LocalSky.ticksToMorningAt(level, here) + 100);
+                helper.assertTrue(LocalSky.localDayAt(level, here) == night + 1, "next local dawn");
+                NicheTicks.second(p);
+            } finally {
+                level.setDayTime(was);
+            }
         });
     }
 

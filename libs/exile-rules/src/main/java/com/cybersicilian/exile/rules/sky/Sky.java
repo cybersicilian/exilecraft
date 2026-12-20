@@ -134,6 +134,12 @@ public final class Sky {
         return c.sunSwing() * m.sunDeclination() + Math.toRadians(c.sunLean()) * Math.sin(p.latitude());
     }
 
+    /** Local mean solar clock. Midnight is independent of how far below the horizon the sun gets. */
+    public static long solarTickOfDay(Moment m, double latitude, double longitude) {
+        Place p = place(m.calibration(), Math.toRadians(latitude), Math.toRadians(longitude));
+        return Math.floorMod(Math.round(m.dayTime() + DAY * p.longitude() / TAU), (long) DAY);
+    }
+
     /** The sun's hour angle (radians) at a place. */
     private static double hour(Moment m, Place p) {
         return TAU * hourAngle(m.dayTime() + DAY * p.longitude() / TAU, Math.cos(p.latitude()));

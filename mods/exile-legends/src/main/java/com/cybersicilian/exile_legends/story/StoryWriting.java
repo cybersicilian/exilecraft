@@ -56,13 +56,13 @@ final class StoryWriting {
         if (asks.isEmpty()) return;
         asks.sort(Comparator.comparingDouble(Ask::far));
         List<Ask> backlog = asks.stream().filter(a -> data.catchUp(a.questline())).toList();
-        if (!backlog.isEmpty()) {
-            asks.removeIf(a -> data.catchUp(a.questline()));
-            catchUp(server, data, backlog);
+        if (!backlog.isEmpty()) asks.removeIf(a -> data.catchUp(a.questline()));
+        if (!asks.isEmpty()) {
+            // Start the nearest active request before offering the remaining capacity to the backlog.
+            asking = server;
+            next(server, asks, 0, 0);
         }
-        if (asks.isEmpty()) return;
-        asking = server;
-        next(server, asks, 0, 0);
+        if (!backlog.isEmpty()) catchUp(server, data, backlog);
     }
 
     private static void catchUp(MinecraftServer server, StoryData data, List<Ask> backlog) {

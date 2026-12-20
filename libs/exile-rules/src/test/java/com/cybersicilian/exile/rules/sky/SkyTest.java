@@ -29,6 +29,19 @@ class SkyTest {
     }
 
     @Test
+    void localMidnightDoesNotRequireTheSunToReachTheNadir() {
+        for (double latitude : new double[]{-60, 0, 60}) {
+            for (double longitude : new double[]{-90, 0, 90, 180}) {
+                double t = 18000 - 24000 * longitude / 360;
+                for (double season : new double[]{SPRING, SPRING + 20}) {
+                    assertEquals(18000, Sky.solarTickOfDay(Sky.at(PLAIN, t, season), latitude, longitude));
+                    assertEquals(0, Sky.solarTickOfDay(Sky.at(PLAIN, t + 6000, season), latitude, longitude));
+                }
+            }
+        }
+    }
+
+    @Test
     void vanillasCurveIsKeptExactly() {
         assertEquals(0, Sky.vanillaTimeOfDay(6000), EPS);
         assertEquals(0.5, Sky.vanillaTimeOfDay(18000), EPS);

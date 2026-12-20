@@ -152,14 +152,54 @@ class ScribeTest {
         assertEquals(1, budget.usedInWorld());
     }
 
-    @Test
-    void checkCapacityAppliesOnlyToNewDistinctDrafts() {
-        ClaimJudge one = new ClaimJudge() {
+    private static ClaimJudge oneCheck() {
+        return new ClaimJudge() {
             @Override public int checksRemaining() { return 1; }
             @Override public CompletableFuture<List<Verdict>> judge(Sheet sheet, Piece piece) {
                 return YES.judge(sheet, piece);
             }
         };
+    }
+
+    @Test
+    void pendingDraftReservesTheLastCheckAcrossBatchesAndUrgentCalls() {
+        var gate = new CompletableFuture<Map<String, Optional<Piece>>>();
+        var money = budget(6, 6);
+        var store = Answers.inMemory();
+        var s = scribe(new Fake(TRUE), oneCheck(), money, store);
+        var a = new Scribe.Request(SHEET, "a", TEMPLATE);
+        var b = new Scribe.Request(SHEET, "b", TEMPLATE);
+        var waiting = s.writeLater(List.of(a), work -> gate, true);
+        var other = s.writeLater(List.of(b), work -> { throw new AssertionError("second paid batch"); }, true);
+        assertEquals(Source.TEMPLATE_OFF, other.getFirst().join().source());
+        assertEquals(Source.TEMPLATE_OFF, s.write(SHEET, "urgent", TEMPLATE).join().source());
+        assertTrue(store.get(Requests.hash("claude-opus-5-5", SHEET, "b")).isEmpty());
+        assertEquals(1, money.usedInWorld());
+        gate.completeExceptionally(new IllegalStateException());
+        assertEquals(Source.TEMPLATE_OFF, waiting.getFirst().join().source());
+        assertEquals(Source.WRITTEN, s.write(SHEET, "urgent", TEMPLATE).join().source());
+        assertEquals(2, money.usedInWorld());
+    }
+
+    @Test
+    void failedWriterAndRejectedFactsReleaseTheirCheckBeforeRetry() {
+        var money = budget(4, 4);
+        var fake = new Fake(INVENTED_DATE, TRUE);
+        Writer throwsOnce = (sheet, brief, notes) -> {
+            if (brief.equals("throw")) throw new IllegalStateException();
+            if (brief.equals("fail")) return CompletableFuture.failedFuture(new IllegalStateException());
+            return fake.write(sheet, brief, notes);
+        };
+        var s = scribe(throwsOnce, oneCheck(), money, Answers.inMemory());
+        assertEquals(Source.TEMPLATE_OFF, s.write(SHEET, "throw", TEMPLATE).join().source());
+        assertEquals(Source.TEMPLATE_OFF, s.write(SHEET, "fail", TEMPLATE).join().source());
+        assertEquals(Source.REWRITTEN, s.write(SHEET, "retry", TEMPLATE).join().source());
+        assertEquals(4, money.usedInWorld());
+    }
+
+    @Test
+    void checkCapacityAppliesOnlyToNewDistinctDrafts() {
+        ClaimJudge one = oneCheck();
         Answers store = Answers.inMemory();
         Budget budget = budget(5, 5);
         var a = new Scribe.Request(SHEET, "a", TEMPLATE);

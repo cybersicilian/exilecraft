@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile_core.skills.passive.OddJobs;
+import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -63,6 +64,7 @@ public final class NicheTicks {
         float yRot, xRot;
         int stillFor;
         long day = -1;
+        long localDay = Long.MIN_VALUE;
         final Map<ResourceLocation, Double> sums = new HashMap<>();
 
         /** Adds {@code amount} to {@code act}; pays once per {@code every}, keeping the rest. */
@@ -148,14 +150,21 @@ public final class NicheTicks {
         if (p.level().dimension() != Level.OVERWORLD) return;
         long time = p.level().getDayTime();
         long day = time / DAY;
-        long tod = time % DAY;
+        long local = LocalSky.localDayAt(p.level(), p.blockPosition());
+        long tod = LocalSky.solarTickOfDayAt(p.level(), p.blockPosition());
         var memo = NicheActs.memo(p);
-        if (tod >= MIDNIGHT_FROM && tod < MIDNIGHT_TO && !p.isSleeping()) memo.putLong(AWAKE, day + 1);
-        if (t.day >= 0 && day > t.day) {   // dawn since the last second
-            boolean sleepless = memo.getLong(AWAKE) == t.day + 1 && memo.getLong(SLEPT) != t.day + 1;
+        if (tod >= MIDNIGHT_FROM && tod < MIDNIGHT_TO && !p.isSleeping()
+                && LocalSky.isNightAt(p.level(), p.blockPosition())) memo.putLong(AWAKE, local + 1);
+        if (t.localDay != Long.MIN_VALUE && local > t.localDay) {
+            boolean sleepless = local == t.localDay + 1 && memo.contains(AWAKE) && memo.getLong(AWAKE) == local
+                    && (!memo.contains(SLEPT) || memo.getLong(SLEPT) != local);
             int streak = sleepless ? memo.getInt(STREAK) + 1 : 0;
             memo.putInt(STREAK, streak);
             if (sleepless) ActXpTable.award(p, INSOMNIA, null, streak);
+        }
+        // Crossing a longitude twice must not pay for the same dawn twice. Implants stay on world days.
+        t.localDay = Math.max(t.localDay, local);
+        if (t.day >= 0 && day > t.day) {
             int implants = com.cybersicilian.exile_core.implant.Implants.count(p);   // Cybernetics: a credit per implant
             if (implants > 0) ActXpTable.award(p, NicheActs.IMPLANTS, null, implants);
         }

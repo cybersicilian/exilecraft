@@ -354,7 +354,7 @@ public final class NicheActs {
             if (real(p) && p.isSleepingLongEnough()) {
                 pay(p, SLEEP, null, 0);
                 OddJobs.slept(p);
-                memo(p).putLong(NicheTicks.SLEPT, level.getDayTime() / 24_000L + 1);
+                memo(p).putLong(NicheTicks.SLEPT, LocalSky.localDayAt(level, p.blockPosition()) + 1);
                 p.getSleepingPos().ifPresent(bed -> {
                     guest(p, bed);
                     if (level.getBlockState(bed).is(BEDROLLS)) campOut(p, level, bed);

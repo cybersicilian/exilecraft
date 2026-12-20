@@ -66,7 +66,6 @@ public final class Scribe {
         Map<String, CompletableFuture<Optional<Piece>>> drafts = new LinkedHashMap<>();
         Map<String, CompletableFuture<Written>> writing = new LinkedHashMap<>();
         List<CompletableFuture<Written>> results = new ArrayList<>();
-        int available = judge.checksRemaining();
         for (Request request : requests) {
             String hash = Requests.hash(model, request.sheet(), request.brief());
             Optional<String> stored = answers.get(hash);
@@ -78,14 +77,14 @@ public final class Scribe {
             if (shared != null) {
                 results.add(shared.thenApply(result -> result.template()
                         ? new Written(request.template(), result.source(), result.rejected()) : result));
-            } else if (pending.size() >= available || !budget.tryTake()) {
+            } else if (!admit()) {
                 results.add(done(request.template(), Source.TEMPLATE_OFF, List.of()));
             } else {
                 CompletableFuture<Optional<Piece>> draft = new CompletableFuture<>();
                 if (reserveTemplates) reserved.put(hash, request.template());
                 drafts.put(hash, draft);
                 pending.put(hash, new BatchWriter.Request(hash, request.sheet(), request.brief()));
-                CompletableFuture<Written> written = draft.thenCompose(piece -> check(request.sheet(), piece))
+                CompletableFuture<Written> written = checked(request.sheet(), draft)
                         .thenCompose(first -> finish(hash, request.sheet(), request.brief(), request.template(), first))
                         .exceptionally(e -> new Written(request.template(), Source.TEMPLATE_OFF, List.of()));
                 writing.put(hash, written);
@@ -122,8 +121,41 @@ public final class Scribe {
     }
 
     private CompletableFuture<Try> attempt(Sheet sheet, String brief, String notes) {
-        if (writer == Writer.NONE || judge.checksRemaining() <= 0 || !budget.tryTake()) return CompletableFuture.completedFuture(new Try(true, "", List.of()));
-        return writer.write(sheet, brief, notes).thenCompose(answer -> check(sheet, answer));
+        if (writer == Writer.NONE || !admit()) return off();
+        try {
+            return checked(sheet, writer.write(sheet, brief, notes));
+        } catch (RuntimeException unavailable) {
+            release();
+            return off();
+        }
+    }
+
+    // All paths on a world share this scribe. Allow for drafts still awaiting a check, even across batches.
+    private int awaitingCheck;
+
+    private synchronized boolean admit() {
+        if (awaitingCheck >= judge.checksRemaining() || !budget.tryTake()) return false;
+        awaitingCheck++;
+        return true;
+    }
+
+    private synchronized void release() {
+        awaitingCheck--;
+    }
+
+    private static CompletableFuture<Try> off() {
+        return CompletableFuture.completedFuture(new Try(true, "", List.of()));
+    }
+
+    private CompletableFuture<Try> checked(Sheet sheet, CompletableFuture<Optional<Piece>> draft) {
+        return draft.handle((piece, error) -> {
+            try {
+                return error == null ? check(sheet, piece) : off();
+            } finally {
+                // Jev debits synchronously at submission. A rejected draft can now use its slot to rewrite.
+                release();
+            }
+        }).thenCompose(result -> result);
     }
 
     private CompletableFuture<Try> check(Sheet sheet, Optional<Piece> answer) {

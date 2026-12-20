@@ -347,6 +347,16 @@ public final class LocalSky {
         return Double.isNaN(t) ? Math.floorMod(level.getDayTime(), (long) DAY) : Sky.vanillaTickOfDay(t);
     }
 
+    /** Mean solar time for rules keyed to local midnight, as distinct from the sun's height. */
+    public static long solarTickOfDayAt(Level level, BlockPos pos) {
+        if (!local(level)) return Math.floorMod(level.getDayTime(), (long) DAY);
+        Cache c = cache(level);
+        synchronized (c) {
+            double[] at = place(c, ChunkPos.asLong(pos), pos.getX(), pos.getZ());
+            return Sky.solarTickOfDay(c.moment, at[0], at[1]);
+        }
+    }
+
     /**
      * The local day this block is in: the world's day count, turning at the local sunrise ({@link #tickOfDayAt} 0)
      * rather than the world clock's, so a once-a-morning rule fires once a local day wherever it stands.
