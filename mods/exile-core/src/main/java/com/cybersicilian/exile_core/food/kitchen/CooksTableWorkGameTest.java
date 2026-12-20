@@ -56,7 +56,7 @@ public final class CooksTableWorkGameTest {
                 List.of(), 0, 2, 0, 0.0, List.of(), 0, 0, Map.of()));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "cooks_table")
     public static void aTownspersonCooksFromCrateToCrate(GameTestHelper helper) {
         dish();
         ServerLevel level = helper.getLevel();
@@ -100,7 +100,7 @@ public final class CooksTableWorkGameTest {
      * Jobs band, and each cooks for its whole time there (the time the table kept alone), so both are done in one
      * dish's time plus the courier's walk, never sooner.
      */
-    @GameTest(template = "empty", timeoutTicks = 800)
+    @GameTest(template = "empty", timeoutTicks = 800, batch = "cooks_table")
     public static void twoDishesCookAtTheirOwnPotsInFullTime(GameTestHelper helper) {
         WorkshopRecipes.Recipe r = potDish();
         helper.setBlock(TABLE, ExileFood.COOKS_TABLE.get().defaultBlockState());
@@ -142,7 +142,7 @@ public final class CooksTableWorkGameTest {
      * one Jobs row showing both work stages; the two share the dish's whole time (never less), and it is served in that
      * time plus the courier's three legs.
      */
-    @GameTest(template = "empty", timeoutTicks = 800)
+    @GameTest(template = "empty", timeoutTicks = 800, batch = "cooks_table")
     public static void aPrepThenPotDishRunsBothStagesInItsWholeTime(GameTestHelper helper) {
         WorkshopRecipes.Recipe r = new WorkshopRecipes.Recipe("kitchen",
                 ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "test/prepped_kelp"), Items.DRIED_KELP, 1, List.of(),
@@ -178,7 +178,7 @@ public final class CooksTableWorkGameTest {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "cooks_table")
     public static void aResearchGatedDishWaitsForItsPattern(GameTestHelper helper) {
         ResourceLocation pattern = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "test/secret_honey_" + System.nanoTime());
         WorkshopRecipes.Recipe r = new WorkshopRecipes.Recipe("kitchen",

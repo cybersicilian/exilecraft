@@ -119,7 +119,9 @@ public final class SeedPacketGameTest {
         if (!(h.getLevel().getBlockEntity(h.absolutePos(post.above())) instanceof PinnedPackets.Pin pin)) { h.fail("no pin block entity"); return; }
         pin.set(packet(h, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 2), gold())));
         CropGenomicsGameTest.ripe(h, crop, Blocks.WHEAT, swift());
-        h.destroyBlock(crop);
+        // Break it with drops: the replant is queued from the crop-harvest loot modifier, which
+        // GameTestHelper.destroyBlock (drops=false) never runs.
+        h.getLevel().destroyBlock(h.absolutePos(crop), true);
         h.runAfterDelay(2, () -> {
             h.assertBlockPresent(Blocks.WHEAT, crop);
             Optional<Genome> g = PlantedGenes.get(h.getLevel(), h.absolutePos(crop));
@@ -140,7 +142,9 @@ public final class SeedPacketGameTest {
         pin.set(packet(h, CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 1), gold())));
         pin.vault(true);
         CropGenomicsGameTest.ripe(h, crop, Blocks.WHEAT, swift());
-        h.destroyBlock(crop);
+        // Break it with drops: the replant is queued from the crop-harvest loot modifier, which
+        // GameTestHelper.destroyBlock (drops=false) never runs.
+        h.getLevel().destroyBlock(h.absolutePos(crop), true);
         h.runAfterDelay(2, () -> {
             h.assertBlockPresent(Blocks.WHEAT, crop);
             Optional<Genome> g = PlantedGenes.get(h.getLevel(), h.absolutePos(crop));

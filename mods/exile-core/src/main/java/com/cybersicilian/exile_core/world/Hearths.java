@@ -32,7 +32,9 @@ import java.util.List;
  * blocks tall above the stove's own level. A stove set against a brick or stone wall already has one.
  *
  * <p>Unformed, using it does nothing but puff dust where the breast is missing (no text; docs/diegetic-feedback.md).
- * Breaking a breast block puts out the stoves it served. The built kiln and the bloomery were multiblocks already, and the
+ * Breaking a breast block puts out the stoves it served, and a mouth whose hearth is not whole neither ticks nor stays lit
+ * ({@link #canTick}, called for every ticking block entity), so a hopper, a dispenser or a breast knocked out by a piston
+ * or an explosion cannot run one unformed either. The built kiln and the bloomery were multiblocks already, and the
  * pit kiln lights only lined on every side but its top (PitKilnBlock.lined).
  */
 public final class Hearths {
@@ -54,7 +56,24 @@ public final class Hearths {
 
     /** Whether the mouth at {@code pos} stands in a formed hearth. */
     public static boolean formed(LevelAccessor level, BlockPos pos) {
-        return gaps(level, pos).isEmpty();
+        return formed(level, pos, level.getBlockState(pos));
+    }
+
+    // Tickers only need a yes/no answer. Stop at the first missing stone, without a gaps list.
+    private static boolean formed(LevelAccessor level, BlockPos pos, BlockState state) {
+        if (state.hasProperty(HorizontalDirectionalBlock.FACING))
+            return breast(level, pos, state.getValue(HorizontalDirectionalBlock.FACING).getOpposite());
+        for (Direction back : Direction.Plane.HORIZONTAL) if (breast(level, pos, back)) return true;
+        return false;
+    }
+
+    private static boolean breast(LevelAccessor level, BlockPos pos, Direction back) {
+        BlockPos.MutableBlockPos at = pos.mutable().move(back);
+        for (int up = 0; up <= FLUE; up++) {
+            if (!level.getBlockState(at).is(MASONRY)) return false;
+            at.move(Direction.UP);
+        }
+        return true;
     }
 
     /**
@@ -77,6 +96,18 @@ public final class Hearths {
             if (best == null || missing.size() < best.size()) best = missing;
         }
         return best == null ? List.of() : best;
+    }
+
+    /**
+     * Whether the block entity at {@code pos} may tick: anything but an unformed hearth mouth. An unformed lit mouth is put
+     * out. Called from the block-entity tick ({@code BlockEntityTickSkyMixin}); the tag test comes first, so other block
+     * entities pay one lookup.
+     */
+    public static boolean canTick(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide || !state.is(MOUTHS) || formed(level, pos, state)) return true;
+        if (state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT))
+            level.setBlock(pos, state.setValue(BlockStateProperties.LIT, false), Block.UPDATE_ALL);
+        return false;
     }
 
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {
