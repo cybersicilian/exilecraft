@@ -9,6 +9,7 @@
 
 pub mod dawn;
 pub mod far;
+pub mod famine;
 pub mod feeder;
 pub mod keeping;
 pub mod life;
