@@ -24,7 +24,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from atmosphere import dust, plain  # noqa: E402
-from biomegen import NS, ROOT, i  # noqa: E402
+from biomegen import NS, ROOT, feature_conditions, i  # noqa: E402
 from ringtable import LOCAL, VEGETAL, mix, one, span  # noqa: E402
 
 REPO = HERE.parents[2]
@@ -66,8 +66,10 @@ def surface_files(subdir: str, name: str, rarity: int, biome: str, step: int,
     full_id = i(fid)
     base = ROOT / f"data/{NS}"
     return {
-        base / f"worldgen/configured_feature/{fid}.json": {"type": f"{NS}:landform", "config": cfg},
+        base / f"worldgen/configured_feature/{fid}.json": {
+            **feature_conditions(cfg, mod),"type": f"{NS}:landform", "config": cfg},
         base / f"worldgen/placed_feature/{fid}.json": {
+            **feature_conditions(cfg, mod),
             "feature": full_id,
             "placement": [
                 {"type": "minecraft:rarity_filter", "chance": rarity},
@@ -96,8 +98,10 @@ def cave_files(subdir: str, name: str, rarity: int, biome: str, mod: str, **conf
     full_id = i(fid)
     base = ROOT / f"data/{NS}"
     return {
-        base / f"worldgen/configured_feature/{fid}.json": {"type": f"{NS}:landform", "config": cfg},
+        base / f"worldgen/configured_feature/{fid}.json": {
+            **feature_conditions(cfg, mod),"type": f"{NS}:landform", "config": cfg},
         base / f"worldgen/placed_feature/{fid}.json": {
+            **feature_conditions(cfg, mod),
             "feature": full_id,
             "placement": [
                 {"type": "minecraft:rarity_filter", "chance": rarity},

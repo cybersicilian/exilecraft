@@ -17,6 +17,13 @@ JARS = ["~/Library/Application Support/minecraft/versions/1.21.1/1.21.1.jar",
         "~/.minecraft/versions/1.21.1/1.21.1.jar"]
 
 
+def feature_conditions(cfg, *mods):
+    """Registry entries referring to optional blocks must be gated along with their placements."""
+    data = json.dumps(cfg)
+    refs = [{"type": "neoforge:mod_loaded", "modid": mod} for mod in mods if f'"{mod}:' in data]
+    return {"neoforge:conditions": refs} if refs else {}
+
+
 def w(path, obj):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
