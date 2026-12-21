@@ -129,3 +129,6 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 
 **Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Beryl and zircon lab recipes and zirconium rod cladding are wired; thorium lab ring requirements corrected. Specific Apotheosis gem matching is implemented but Java is uncompiled and the roads are not tested in game. Verify tags, recipe visibility, gem matching and both thorium sources in a pack session; keep #2782 open until verified.
+
+
+**Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Prompts and registrations added; draft shell was denied, so models and concept sheets remain to generate and verify in client. Existing creature asset check passes; Java uncompiled.

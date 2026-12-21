@@ -73,7 +73,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Recipes and gem matching wired; Java uncompiled and game verification remains. [Details](docs/handoff/current-state-archive.md).
 
-**Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Prompts and registrations added; draft shell was denied, so models and concept sheets remain to generate and verify in client. Existing creature asset check passes; Java uncompiled.
+**Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Models, concept sheets and client verification remain. [Details](docs/handoff/current-state-archive.md).
 
 **Strikefields [#3299](https://github.com/cybersicilian/exilecraft/issues/3299) (12/20):** Storm gating and Weather2 configuration added; integration and in-game verification remain. [Details](docs/handoff/current-state-archive.md).
 
