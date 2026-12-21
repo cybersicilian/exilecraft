@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Research [#3258](https://github.com/cybersicilian/exilecraft/issues/3258) (12/20):** Nine capstones and generated technologies verified. Ian must decide gates beyond patterns; bosses remain mandatory.
+**Research [#3258](https://github.com/cybersicilian/exilecraft/issues/3258):** Nine capstones verified; Ian to decide gates beyond patterns. Bosses remain mandatory.
 
 **Tolling Ring [#2646](https://github.com/cybersicilian/exilecraft/issues/2646) (12/20):** Chain, clip, sprites and sounds wired; compilation and in-game verification remain.
 
