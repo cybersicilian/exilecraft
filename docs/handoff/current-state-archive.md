@@ -206,3 +206,5 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 **Loaded-edge fog [#3588](https://github.com/cybersicilian/exilecraft/issues/3588) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
 **Commission windows [#3622](https://github.com/cybersicilian/exilecraft/issues/3622) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
+
+**Annal daemon [#3189](https://github.com/cybersicilian/exilecraft/issues/3189) (12/20):** Batch tail frames now recover all rows or none after a torn write; legacy single-row frames remain readable, but older readers need the updated format. Store and daemon Rust tests pass. The existing Unix-gated TCP, owner token, range streaming and Java client are partial U2 pieces; native rules, signed deeds, non-Unix TCP, in-process fallback, game-managed sidecar and the under-5-ms game round trip remain open.
