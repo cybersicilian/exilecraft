@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 17:27 MST, by me: Fixed portable geometry and feeder tests; rules and module Cargo suites pass Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 17:36 MST, by codex-mcp-client: Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Dissonance [#3646](https://github.com/cybersicilian/exilecraft/issues/3646) (12/20):** Seal speed-up, salt wash, shardglass clusters and Gravebell placement are wired in source. Fixed spread chance overflow and restored the temporary Seal flag in the follow-up GameTest. Java remains uncompiled and the GameTests and in-world checks remain unrun; #3646 tracks compilation, gameplay checks and rate tuning.
 
 **Realm trade [#1920](https://github.com/cybersicilian/exilecraft/issues/1920) (2026-12-20):** Live Rust module far-town trade and focused tests exist, and full rules Cargo (including nine golden histories) and module Cargo pass. History SyntheticTowns does not run trade or carry its ledger; implement Java/Rust history parity and golden coverage before closing #1920. Portability guard fixed; #3645 closed.
 
@@ -243,11 +245,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 17:36 MST** · codex-mcp-client · `ej/20261220-173401-4ab017` at `0cddff2`, no commits · `h-5fab83` — Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. **Next:** Compile affected mods and run Dissonance GameTests, then complete Ian's biome and interaction checks and tune the spread rate under #3646. **Decided:** Existing source wires the four feature paths; gameplay verification is tracked separately rather than represented as completed. **Issues:** opened #3646; closed #3296.
 - **2026-12-20 17:27 MST** · me · `ej/20261220-155919-cc8f13` at `744aa8e`, no commits · `h-0eedca` — Fixed portable geometry and feeder tests; rules and module Cargo suites pass **Next:** Implement #1920 trade in Java and Rust SyntheticTowns history and verify golden parity; current trade only runs in the live module ledger. **Decided:** Use libm hypot for portable geometry and ordered maps in test helpers. **Issues:** closed #3645.
-- **2026-12-20 17:19 MST** · me · `ej/20261220-171628-fe429e` at `d98623e`, no commits · `h-b895f2` — Anchor existing delve story contents to set-piece role glyphs **Next:** Keep #3241 open: verify delves and Haunts in game, test traversal and implement missing role, whole-delve and world-once semantics. **Decided:** Set-piece glyphs relocate only compatible contents already in the plan; regenerate hall dressing around the new positions.
-- **2026-12-20 17:11 MST** · codex-mcp-client · `ej/20261220-170857-02ed70` at `6ce5ec1`, no commits · `h-e55152` — Draw SCP crab, pest and power leech texture atlases **Next:** Review all five appearances in a client at game scale; #3281 remains open because game-slot process inspection is denied in sandbox. **Decided:** Keep a reproducible pixel-art generator and use existing model UV layouts.
-- **2026-12-20 17:10 MST** · me · `ej/20261220-170820-357bfd` at `6ce5ec1`, no commits · `h-311332` — Prevent realm letter events being skipped without a chronicle teller and refresh the local order view **Next:** Keep #2310 open: compile and exercise actual map-table click through a forged-claim war and season-event plot delivery and reply; inspect offline delivery and local/module turn behavior. **Decided:** Realm gameplay letters and seasonal order clearing do not depend on chronicle availability; invalidate the cached view when orders change.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 17:19 MST** · me · `h-b895f2` — Anchor existing delve story contents to set-piece role glyphs **Next:** Keep #3241 open: verify delves and Haunts in game, test traversal and implement missing role, whole-delve and world-once semantics.
+- **2026-12-20 17:11 MST** · codex-mcp-client · `h-e55152` — Draw SCP crab, pest and power leech texture atlases **Next:** Review all five appearances in a client at game scale; #3281 remains open because game-slot process inspection is denied in sandbox.
+- **2026-12-20 17:10 MST** · me · `h-311332` — Prevent realm letter events being skipped without a chronicle teller and refresh the local order view **Next:** Keep #2310 open: compile and exercise actual map-table click through a forged-claim war and season-event plot delivery and reply; inspect offline delivery and local/module turn behavior.
 - **2026-12-20 17:03 MST** · me · `h-aab1af` — Audited #2288 and corrected command crater seeding to use the placed structure centre. **Next:** Keep #2288 open: compile and run Starwake GameTests and command-placed crater in game; verify overwrite, gamerule and Harmonizer, and inspect alien textures.
 - **2026-12-20 17:01 MST** · codex-mcp-client · `h-8551bd` — Installed and tested wave 9 through bf30ea225. **Next:** Trace server waits and chunk loading under comparable load in #3573.
 - **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
@@ -258,7 +261,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 16:09 MST** · me · `h-f04283` — Existing #1920 trade passes six focused tests, nine goldens and module cargo test; rules cargo fails portability guard #3645 **Next:** Fix #3645 and rerun full rules cargo test before closing #1920 **Issues:** opened #3645.
 - **2026-12-20 16:00 MST** · codex-mcp-client · `h-b9ad6d` — Wave 8 restored Claude work, guarded pending responses, reduced selected tick and rendering work, and installed fg27-test-all through 9e7a702d0. **Next:** Build and retest new and existing Delve plots (#3636).
 - **2026-12-20 09:52 MST** · me · `h-d93826` — Audited existing player-house diplomacy for #1919; directory access works **Next:** Implement NPC proposals, reply deeds, tribute orders and Java/Rust parity; add LIVE fixture and run golden and cargo tests
-- **2026-12-20 09:51 MST** · codex-mcp-client · `h-4b75e9` — Recorded decisions for every #3629 art audit row and current scanner results. **Next:** Implement and verify outfit generation, role mapping, actual ware stacks, icons, Aviari palette, web and sprite sheets; investigate two missing-model reports.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

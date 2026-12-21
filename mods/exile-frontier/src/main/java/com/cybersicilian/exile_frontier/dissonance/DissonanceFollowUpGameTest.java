@@ -35,12 +35,17 @@ public final class DissonanceFollowUpGameTest {
         ServerLevel level = h.getLevel();
         int base = level.getGameRules().getInt(SourGround.SPREAD);
         boolean wasBroken = SourSpread.sealBroken(level);
-        int expectedBefore = wasBroken ? Math.min(100, base * SourSpread.SEAL_MULT) : base;
+        int expectedBefore = base <= 0 ? 0 : wasBroken
+                ? (int) Math.min(100L, (long) base * SourSpread.SEAL_MULT) : Math.min(100, base);
         h.assertTrue(SourSpread.effectiveChance(level) == expectedBefore, "unexpected base spread chance");
         if (!wasBroken) {
             FoundryData.get(level.getServer()).setFlag(SourSpread.SEAL_FLAG);
-            h.assertTrue(SourSpread.effectiveChance(level) == Math.min(100, base * SourSpread.SEAL_MULT),
-                    "spread should multiply by SEAL_MULT after the Seal breaks");
+            try {
+                h.assertTrue(SourSpread.effectiveChance(level) == (int) Math.min(100L, (long) base * SourSpread.SEAL_MULT),
+                        "spread should multiply by SEAL_MULT after the Seal breaks");
+            } finally {
+                FoundryData.get(level.getServer()).clearFlag(SourSpread.SEAL_FLAG);
+            }
         }
         h.succeed();
     }
