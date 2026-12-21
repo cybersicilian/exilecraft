@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Windmill [#2700](https://github.com/cybersicilian/exilecraft/issues/2700) (12/20):** Existing forming trigger, speed upgrades and GameTest inspected. The test checks the speed registry, skips successfully without Create, and does not prove bearing output; compilation, actual GameTest and client verification remain. The build queue could not create its cache directory in this sandbox. The mill-specific sound and town worldgen remain open; LTAB lists `big_windmill` in its plains structure set but town placement and appearance are unverified. See [windmills](docs/windmills.md).
+
 **Gorse [#3266](https://github.com/cybersicilian/exilecraft/issues/3266) (12/20):** Existing shrub, worldgen, harvesting, sprites, dye and fuel data inspected; fixed generator to preserve the shipped item models. Static resource checks pass. Java remains uncompiled and new-world placement, harvesting, dye and kiln use need in-game verification; keep #3266 open.
 
 **Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing find and polish integration inspected; gameplay verification remains open.
@@ -83,7 +85,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Hollowed oath [#3308](https://github.com/cybersicilian/exilecraft/issues/3308):** Distance guard added; generated hall bounds and in-game verification remain. See [current state detail](docs/handoff/current-state-archive.md).
 
-**Regional animals [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) (12/20):** Existing climate regrowth rules, persistent regional store, natural spawn gate, Bestiary abundance and registered GameTests are present. Newly player-bred offspring are marked as livestock and no longer thin wild populations; older livestock lack that marker. Java is uncompiled and GameTests unrun: game-slot process inspection was denied in this sandbox. Verify breeding exclusion and the actual spawn event, run the existing rules tests and GameTests, and decide how to handle pre-existing livestock before closing #3341.
+**Regional animals [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) (12/20):** Livestock exclusion added; compilation, GameTests and older livestock remain open. See [current state detail](docs/handoff/current-state-archive.md).
 
 **Mob variants [#2182](https://github.com/cybersicilian/exilecraft/issues/2182) (12/20):** See [current state detail](docs/handoff/current-state-archive.md); implementation and verification remain open.
 

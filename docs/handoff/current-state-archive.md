@@ -49,3 +49,6 @@
 
 
 **Long Noon #3300 (12/20):** Existing biome spawns, Belfry, dust recipes, outfit and generic repair verb are present; Act 10 pacing reports 234 rows. Overlapping players no longer multiply sunlight scan output. The quarter-rate helper has no production callers, the scan injects FE rather than routing the existing laser mirrors and sinks, and the Mirror Raider has no base-targeting behavior. Complete and verify those under [#3300](https://github.com/cybersicilian/exilecraft/issues/3300); Java is uncompiled and runtime checks are unrun.
+
+
+**Regional animals [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) (12/20):** Existing climate regrowth rules, persistent regional store, natural spawn gate, Bestiary abundance and registered GameTests are present. Newly player-bred offspring are marked as livestock and no longer thin wild populations; older livestock lack that marker. Java is uncompiled and GameTests unrun: game-slot process inspection was denied in this sandbox. Verify breeding exclusion and the actual spawn event, run the existing rules tests and GameTests, and decide how to handle pre-existing livestock before closing #3341.
