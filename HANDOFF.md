@@ -73,7 +73,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Tepui endemics [#3275](https://github.com/cybersicilian/exilecraft/issues/3275) (12/20):** Removed Blooming Nature’s two original jungle Bird of Paradise features; the existing tepui cap placement, herbarium and alchemy entries remain. JSON and upstream feature IDs checked; newly generated worlds and collecting/alchemy gameplay remain unverified. Flutter placement and overworld spawn removal also need runtime verification. Keep #3275 open.
 
-
 **Realm trade [#1920](https://github.com/cybersicilian/exilecraft/issues/1920) (2026-12-20):** Live Rust module far-town trade and focused tests exist, and full rules Cargo (including nine golden histories) and module Cargo pass. History SyntheticTowns does not run trade or carry its ledger; implement Java/Rust history parity and golden coverage before closing #1920. Portability guard fixed; #3645 closed.
 
 **Set pieces [#3241](https://github.com/cybersicilian/exilecraft/issues/3241) (12/20):** Role anchoring improved; focused Java check passed. Game verification and remaining semantics are open; see [current state detail](docs/handoff/current-state-archive.md).
@@ -268,8 +267,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
 - **2026-12-20 16:45 MST** · me · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341
 - **2026-12-20 16:42 MST** · me · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md
-- **2026-12-20 16:39 MST** · me · `h-6b830a` — Added isolated hunger and famine timing rules for #2239; live integration remains **Next:** Wire individual feeding and persistence, specialist and spouse priority, migration, famine shocks and relief, deaths and Chronicle; verify seeded end-to-end scenario.
-- **2026-12-20 16:23 MST** · me · `h-4c453a` — Audited #2182 and fixed Starwake priority and night Starborn souring target **Next:** Implement requested Resonant mote item and drop; run spawn, trait, shardling and invasion GameTests when game-slot process inspection works; retain #2182 open
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
