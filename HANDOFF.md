@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 21:10 MST, by me: Wire beryllium and zirconium element roads and repair thorium lab requirements Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 21:15 MST, by me: Investigate generated town quay integration Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Generated quays [#3507](https://github.com/cybersicilian/exilecraft/issues/3507) (12/20):** Investigation only; placement and late sea-lane integration remain. [Details](docs/handoff/wayworks-2026-12.md).
 
 **Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Beryl and zircon lab recipes and zirconium rod cladding are wired; thorium lab ring requirements corrected. Specific Apotheosis gem matching is implemented but Java is uncompiled and the roads are not tested in game. Verify tags, recipe visibility, gem matching and both thorium sources in a pack session; keep #2782 open until verified.
 
@@ -285,11 +287,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 21:15 MST** · me · `h-96abaa` — Investigate generated town quay integration **Next:** Keep #3507 open: implement coastal and late sea-lane quay placement and verify feature, room, and BARGE behavior
+- **2026-12-20 21:15 MST** · me · `h-2b3c45` — Add amp eel organ drop for Keel Widow **Next:** Keep #3508 open: build lure, Drowned Bank, swell and full fight, assets and verify trial and generation; replace organ placeholder icon
 - **2026-12-20 21:10 MST** · me · `h-00a4a4` — Wire beryllium and zirconium element roads and repair thorium lab requirements **Next:** Keep #2782 open: verify pack tags, recipe visibility, gem ingredient and thorium sources in game; Java uncompiled
 - **2026-12-20 21:08 MST** · codex-mcp-client · `h-0f9237` — Generate sky critter prompts and register remodels ahead of their assets. **Next:** Keep #2785 open: draft both concept sheets and model files where nested Codex shell works; generate assets and verify client and bestiary.
 - **2026-12-20 20:35 MST** · me · `h-9afd9f` — Gate Strikefields strikes on storms and enable Weather2 in the Reach **Next:** Keep #3299 open: connect machine rate and native storm bolts, verify dimensions, grounding and gameplay
 - **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
 - **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
 - **2026-12-20 20:14 MST** · me · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed
@@ -299,8 +303,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 19:53 MST** · codex-mcp-client · `h-0dd81c` — Wave 10 local 56e14d3a5, 7d5b6f3ff, 91fcd6b78, 713d178fc. **Next:** Keep #3573 open for matched entity and CPU scheduling traces and missing tiger prey.
 - **2026-12-20 19:33 MST** · me · `h-805d5e` — Add dedicated Wyrmling and bead serpent models and registered summon types **Next:** Keep #3355 open: compile, inspect both models and animations in game, and verify late tracking, reload and vanilla mobs; game-slot process inspection was denied.
 - **2026-12-20 19:21 MST** · me · `h-6989d0` — Investigated framed town roof generation and existing pack-side conversion **Next:** Keep #3492 open: implement shared Wayworks shaped cells and template NBT in its own authorized checkout, regenerate library, check rewrite preservation, and compare a fresh-world town with the live h…
-- **2026-12-20 19:13 MST** · codex-mcp-client · `h-9d8391` — Repainted Mossback cog brass and replaced plinth cube with open frame; verified existing projectile assets and sound references. **Next:** Keep #2648 open: synchronize and render fitted parts and crank motion; implement shrine tile and scorching, mound art, align scoop cog finish, and verify in game.
-- **2026-12-20 19:01 MST** · codex-mcp-client · `h-d459af` — Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. **Next:** In-game visual inspection remains unperformed; the deterministic skin generator check passes.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
