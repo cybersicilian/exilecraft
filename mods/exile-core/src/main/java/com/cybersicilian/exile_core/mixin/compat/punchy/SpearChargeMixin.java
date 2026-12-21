@@ -35,11 +35,15 @@ abstract class SpearChargeMixin {
     @Inject(method = "hasCustomSpearChargeAnimation(Lnet/minecraft/world/item/ItemStack;)Z",
             at = @At("HEAD"), cancellable = true, require = 0)
     private static void exile$charge(ItemStack stack, CallbackInfoReturnable<Boolean> result) {
-        var specific = ToolTuning.getCustomAnimationWithoutDefaults(stack);
-        var defaults = ToolTuningAccessor.exile$defaults();
-        if (specific == null || specific.isEmpty()) result.setReturnValue(exile$hasCharge(defaults));
-        else if (defaults == null || defaults.isEmpty()) result.setReturnValue(exile$hasCharge(specific));
-        else if (!exile$hasCharge(specific) && !exile$hasCharge(defaults)) result.setReturnValue(false);
-        else result.setReturnValue(exile$hasCharge(ToolTuningAccessor.exile$merge(specific, defaults)));
+        result.setReturnValue(exile$hasMergedCharge(ToolTuning.getCustomAnimationWithoutDefaults(stack),
+                ToolTuningAccessor.exile$defaults()));
+    }
+
+    @Unique
+    private static boolean exile$hasMergedCharge(List<CustomAnimationEntry> specific, List<CustomAnimationEntry> defaults) {
+        if (specific == null || specific.isEmpty()) return exile$hasCharge(defaults);
+        if (defaults == null || defaults.isEmpty()) return exile$hasCharge(specific);
+        if (!exile$hasCharge(specific) && !exile$hasCharge(defaults)) return false;
+        return exile$hasCharge(ToolTuningAccessor.exile$merge(specific, defaults));
     }
 }

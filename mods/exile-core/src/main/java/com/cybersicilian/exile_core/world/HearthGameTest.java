@@ -46,10 +46,20 @@ public final class HearthGameTest {
         }
         List<String> faults = new ArrayList<>();
         BlockPos at = helper.absolutePos(MOUTH);
+        helper.assertTrue(Hearths.canTick(helper.getLevel(), at, Blocks.CHEST.defaultBlockState()), "ordinary ticker");
         for (Block mouth : mouths) {
             clear(helper);
             helper.setBlock(MOUTH, facing(mouth.defaultBlockState()));
             String id = BuiltInRegistries.BLOCK.getKey(mouth).toString();
+            BlockState state = helper.getLevel().getBlockState(at);
+            if (Hearths.canTick(helper.getLevel(), at, state)) faults.add(id + " ticked without a breast");
+            if (faced(mouth)) {
+                BlockPos cold = new BlockPos(-24_000_001, 64, 0);
+                BlockState west = state.setValue(HorizontalDirectionalBlock.FACING, Direction.WEST);
+                if (Hearths.canTick(helper.getLevel(), cold, west)) faults.add(id + " ticked beside a cold chunk");
+                helper.assertTrue(helper.getLevel().getChunkSource().getChunkNow(-1_500_000, 0) == null,
+                        "a ticking hearth loaded its neighbour");
+            }
             List<BlockPos> gaps = Hearths.gaps(helper.getLevel(), at);
             if (gaps.size() != Hearths.FLUE + 1) faults.add(id + " alone lacks " + gaps.size() + " breast cells");
             if (faced(mouth) && !gaps.contains(helper.absolutePos(MOUTH.relative(FRONT.getOpposite()))))
@@ -63,6 +73,12 @@ public final class HearthGameTest {
             if (Hearths.formed(helper.getLevel(), at)) faults.add(id + " formed with a breast of planks");
             breast(helper, FRONT.getOpposite(), Blocks.BRICKS);
             if (!Hearths.formed(helper.getLevel(), at)) faults.add(id + " didn't form with a brick breast behind it");
+            if (!Hearths.canTick(helper.getLevel(), at, state)) faults.add(id + " formed but did not tick");
+            BlockPos middle = MOUTH.relative(FRONT.getOpposite()).above();
+            helper.setBlock(middle, Blocks.AIR);
+            if (Hearths.canTick(helper.getLevel(), at, state)) faults.add(id + " ignored a broken flue");
+            helper.setBlock(middle, Blocks.BRICKS);
+            if (!Hearths.canTick(helper.getLevel(), at, state)) faults.add(id + " ignored a repaired flue");
             helper.setBlock(MOUTH.relative(FRONT.getOpposite()).above(Hearths.FLUE), Blocks.COBBLESTONE_WALL);
             if (!Hearths.formed(helper.getLevel(), at)) faults.add(id + " didn't take a wall as its flue's top");
         }
