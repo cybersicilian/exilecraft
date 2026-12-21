@@ -13,7 +13,7 @@
   "up_probability": 2,
   "lowest_branch_height": 1,
   "growth_rate": 0.6,
-  "growth_logic_kit": "dynamictrees:conifer",
+  "growth_logic_kit": "exile_core:wind_flagged",
   "preferred_climate": "cold",
   "climate_tolerance": 0.8,
   "acceptable_soils": [
