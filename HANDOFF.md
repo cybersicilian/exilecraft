@@ -66,7 +66,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Crop readout [#3309](https://github.com/cybersicilian/exilecraft/issues/3309):** Jade and Ledger implemented; GameTest strengthened. Compile and live checks remain.
 
-**Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Deep-floor checks added; pure boundaries pass. Java uncompiled; spawning, capture, visuals and egg need client checks. Game-slot inspection denied. The living catch is the trophy.
+**Wayworks households [#3494](https://github.com/cybersicilian/exilecraft/issues/3494) (12/20):** Shipped-town bed pairs checked offline; three inhabited worlds, reload counts and visual checks remain blocked by game-slot process inspection. [Counts and next steps](docs/handoff/wayworks-2026-12.md).
+
+**Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Floor checks pass pure tests; Java uncompiled. Client must check spawns, capture, model, animation and egg. Slot inspection denied. Living catch is the trophy.
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635):** Core hooks need integration and client verification.
 
@@ -84,9 +86,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
-**Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563) (12/20):** Reproducibility remains open; fallback has 156 towns, live plans depend on local inputs. [Findings](docs/handoff/wayworks-2026-12.md).
+**Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563):** Reproducibility remains open. [Findings](docs/handoff/wayworks-2026-12.md).
 
-**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010):** Phase timing added; uncompiled and untested in a fresh world. [Details](docs/handoff/world-startup-3010.md).
+**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Timing added, Java uncompiled; fresh-world timing and parity remain. [Details](docs/handoff/world-startup-3010.md).
 
 **Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566) (12/20):** Hive floor has a separate Act 7 seam, accepting starsteel, adamant and tier-8 heads; the Undergarden retains iron. An epoch 10 replay upgrades existing hive mantle seams. JSON parsed; Java compilation, GameTests and live migration remain unverified.
 
@@ -334,6 +336,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:26 MST** · me · `h-20f95e` — Investigated existing lab replay implementation and outstanding #3257 acceptance test **Next:** Implement and run a sequenced-assembly kit-line GameTest with real chunk unload and input exhaustion; game-slot process inspection was denied in this sandbox.
 - **2026-12-20 22:24 MST** · me (after codex-mcp-client) · `h-2de160` — Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations **Next:** Keep #2646 open for compilation and in-game visual and sound verification, including chain motion and stroke timing.
 - **2026-12-20 22:21 MST** · me · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified.
+- **2026-12-20 22:20 MST** · me · `h-12d213` — Make Annal batch recovery all-or-nothing (#3189) **Next:** Finish native rules and signed deed batches, non-Unix TCP, JVM fallback and game sidecar; test the real game turn under 5 ms; keep #3189 open.
+- **2026-12-20 22:15 MST** · me · `h-618791` — Show persistent figures and pointer labels for #2949 instrument rows **Next:** Keep #2949 open: verify pointer access and HUD layering, all nine readings and packet delivery in game; compile and run GameTests when authorized.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -122,7 +122,7 @@ plain, and the trench has the odd living spark.
 
 Creatures of Alex's Caves and Alex's Mobs join by biome modifiers that load only with the mod. The Abyssal Chasm
 still generates in the overworld's caves; closing it there, so the Fathom is these creatures' only home, is a call
-for Ian (#3617).
+by Ian; removal is tracked in #3682.
 
 **Places** (all on the sea floor; `/locate structure exile_wilderness:<id>` in the Fathom).
 
@@ -240,6 +240,33 @@ and how the Holds take that is the deep's story: one party wants the door shut, 
 fire, and the Drift does not care. The Director (`docs/exile-ai.md`) plays the throne's quarrel as it plays any
 crisis: nobody essential, plots fairly warned, and the player's side chosen by what they do.
 
+## Follow-up work (2026-12-20)
+
+The first wave above is built but has not been seen in a client. The remaining work from #3617 is tracked separately; these links describe work still to do, not finished features.
+
+| Piece | Issue |
+|---|---|
+| Hold shell and lamp polyp blocks, art and growth | [#3674](https://github.com/cybersicilian/exilecraft/issues/3674) |
+| Sea towns, water-breathing residents and one Throne Hold | [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) |
+| Shelled people | [#3676](https://github.com/cybersicilian/exilecraft/issues/3676) |
+| Drift beast houses | [#3677](https://github.com/cybersicilian/exilecraft/issues/3677) |
+| Tread caravans and Via Romana roads | [#3678](https://github.com/cybersicilian/exilecraft/issues/3678) |
+| Fighting pit | [#3679](https://github.com/cybersicilian/exilecraft/issues/3679) |
+| Deepsong town tongue | [#3680](https://github.com/cybersicilian/exilecraft/issues/3680) |
+| Verify Alex's Caves and Alex's Mobs spawns at depth | [#3681](https://github.com/cybersicilian/exilecraft/issues/3681) |
+| Close the overworld Abyssal Chasm | [#3682](https://github.com/cybersicilian/exilecraft/issues/3682) |
+| Own creatures, including midnight beasts and pack crab | [#3624](https://github.com/cybersicilian/exilecraft/issues/3624); individual creature issues linked there as picked up |
+| Great nautilus hull | [#3683](https://github.com/cybersicilian/exilecraft/issues/3683) |
+| Aquamirae anglerfish spawn rules and integration | [#3684](https://github.com/cybersicilian/exilecraft/issues/3684) |
+| Dead Hold and Warren signature finds; shell and chitin materials | [#3685](https://github.com/cybersicilian/exilecraft/issues/3685) |
+| Deep-line catch tables by zone | [#3686](https://github.com/cybersicilian/exilecraft/issues/3686) |
+| Biome sound beds | [#3687](https://github.com/cybersicilian/exilecraft/issues/3687) |
+| Exile-lens tour | [#3688](https://github.com/cybersicilian/exilecraft/issues/3688) |
+| Pressure bands and hull ratings | [#3689](https://github.com/cybersicilian/exilecraft/issues/3689) |
+| Stage graph and progression ledger | [#3690](https://github.com/cybersicilian/exilecraft/issues/3690) |
+| Assess basin share in play before tuning | [#3691](https://github.com/cybersicilian/exilecraft/issues/3691) |
+| Generator column height reports water, not floor | [#3692](https://github.com/cybersicilian/exilecraft/issues/3692) |
+
 ## What it costs
 
 | Piece | Size | Note |
@@ -299,4 +326,4 @@ with the top of the water (mean y 11 and y -39 in two worlds, where the floor wa
 3,583 open chunk middles only 220 were judged to stand in a floor zone. A place in the Fathom now stands at its
 chunk's middle on the drawn floor (`LandmarkStructure`). After the fix the nearest Tread Waystation was 720 blocks
 from a trench's deepest point and the nearest Leviathan Fall 493. Why the generator's column read is wrong there is
-still open (#3617); anything else that asks the Fathom for a height gets the same wrong answer.
+still open (#3692); anything else that asks the Fathom for a height gets the same wrong answer.
