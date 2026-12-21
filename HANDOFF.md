@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 19:01 MST, by codex-mcp-client: Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 19:13 MST, by codex-mcp-client: Repainted Mossback cog brass and replaced plinth cube with open frame; verified existing projectile assets and sound references. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Mossback [#2648](https://github.com/cybersicilian/exilecraft/issues/2648) (12/20):** Cog brass and plinth frame added; fitted parts, animation, tile, scorching, mound and in-game checks remain. Scoop cogs remain wood. Sound assets already exist.
 
 **Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** The Wallwright and Hollowed defector have distinct generated wide and slim outfit parts, registered in the look kit. `python3 tools/skins/build.py --check` passes; in-game appearance has not been checked.
 
@@ -269,11 +271,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 19:13 MST** · codex-mcp-client · `ej/20261220-190814-9ce2a6` at `5c00d77`, no commits · `h-9d8391` — Repainted Mossback cog brass and replaced plinth cube with open frame; verified existing projectile assets and sound references. **Next:** Keep #2648 open: synchronize and render fitted parts and crank motion; implement shrine tile and scorching, mound art, align scoop cog finish, and verify in game. **Decided:** Preserved existing projectile rigs and bespoke sound assets; their absence in the task description was stale.
 - **2026-12-20 19:01 MST** · codex-mcp-client · `ej/20261220-185844-40df8e` at `ebe2bf8`, no commits · `h-d459af` — Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. **Next:** In-game visual inspection remains unperformed; the deterministic skin generator check passes. **Decided:** Used the existing skin UV and garment kit: a mason's apron for the Wallwright and a belted military coat for the defector.
-- **2026-12-20 18:59 MST** · me · `ej/20261220-185648-ccfa52` at `ebe2bf8`, no commits · `h-eeae5e` — Correct Starforge GameTest station ingredient assumption **Next:** Keep #2987 open; run the Starforge GameTest through the game slot when process inspection and machine load permit, then resolve failures. **Decided:** A trophy part may also be a station recipe ingredient; verify transfer and fuel gating rather than forbidding ordinary laying.
-- **2026-12-20 18:45 MST** · me · `ej/20261220-184104-c80394` at `b847a4e`, no commits · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game. **Decided:** Resolved existing ledger globs from the pinned jar index while preserving other namespaces.
-- **2026-12-20 18:41 MST** · me · `h-22fb2c` — Audited #2982 prerequisites; filesystem accessible, Hush listener and husk implementations absent **Next:** Keep #2982 open until #557 supplies Hush listeners and husks; implement the Act 6 damper, original block art and four-block loudest-search GameTest, then verify in game.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 18:59 MST** · me · `h-eeae5e` — Correct Starforge GameTest station ingredient assumption **Next:** Keep #2987 open; run the Starforge GameTest through the game slot when process inspection and machine load permit, then resolve failures.
+- **2026-12-20 18:45 MST** · me · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game.
+- **2026-12-20 18:41 MST** · me · `h-22fb2c` — Audited #2982 prerequisites; filesystem accessible, Hush listener and husk implementations absent **Next:** Keep #2982 open until #557 supplies Hush listeners and husks; implement the Act 6 damper, original block art and four-block loudest-search GameTest, then verify in game.
 - **2026-12-20 18:40 MST** · me · `h-3b1f2c` — Harden existing #2949 instrument readings **Next:** Keep #2949 open: implement visible figures and hover labels; verify reading semantics, packet delivery, overlay suppression and all nine items in game; compile and run GameTests when authorized.
 - **2026-12-20 18:32 MST** · me · `h-81a286` — Audited existing #2530 slice 8 implementation and pack deuterium wiring **Next:** Keep #2530 open: verify real Oritech beam delivery and CelesTech fuel paths, Act 8/9 gating and ledger, and benchmark the 112-radius thermonuclear crater against slice 5 limits.
 - **2026-12-20 18:11 MST** · me · `h-2f6350` — Audit capital migration lookup and runtime prerequisites #3551 **Next:** Keep #3551 open: replay a pre-history saved start on old and upgraded builds, verify locate and seat duplicate, then implement and test a world-aware guard if needed.
@@ -284,7 +287,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 17:56 MST** · me · `h-e148f6` — Correct Annal event sample duration and skipped-step accounting; 261891 of 449618 steps skipped **Next:** Keep #3186 open: implement exact part-speed acceleration and a sub-second bottlenecked year benchmark.
 - **2026-12-20 17:51 MST** · me · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel.
 - **2026-12-20 17:48 MST** · me · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game.
-- **2026-12-20 17:46 MST** · me · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
