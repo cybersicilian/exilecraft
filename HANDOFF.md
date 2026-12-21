@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 17:44 MST, by me: Align database room make eligibility and clear removed keeping rules Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 17:48 MST, by me: Inspect existing Outwash rock flour source and gem polish integration Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing item, Outwash gravel shovel find, ledger row and polish recipes are wired. Static inspection confirms the wheel uses gem dust made from rock flour; the find and recipes remain unverified in game. Keep #3271 open for gameplay verification.
 
 **Room verbs [#3305](https://github.com/cybersicilian/exilecraft/issues/3305) (12/20):** Database rules and snapshot updated; Rust checks pass, Java and live database verification remain. Worker eligibility needs reconciliation for unread deaths and moves. See [current state detail](docs/handoff/current-state-archive.md).
 
@@ -249,11 +251,14 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 17:48 MST** · me · `ej/20261220-174713-473258` at `e4eed5e`, no commits · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game. **Decided:** Rock flour feeds the existing gem-dust lapidary step through its established conversion recipes.
+- **2026-12-20 17:46 MST** · me · `ej/20261220-174442-859a39` at `2690724`, no commits · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior. **Decided:** Record biome-wide matching block drops and the existing grout-free seared brick yield accurately.
+- **2026-12-20 17:44 MST** · me · `ej/20261220-174304-cecc80` at `54b4fa8`, no commits · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game. **Decided:** Retain existing implementation; source and generated data already satisfy the requested placement and refinery contract.
 - **2026-12-20 17:44 MST** · me · `ej/20261220-174055-79cd55` at `54b4fa8`, no commits · `h-00db17` — Align database room make eligibility and clear removed keeping rules **Next:** Keep #3305 open: compile Java, verify a live database push and step, and resolve aggregate worker eligibility across unread deaths and moves. **Decided:** Reuse local RoomVerbs worker eligibility in the pushed make snapshot; accept older snapshots without worker counts.
-- **2026-12-20 17:43 MST** · me · `ej/20261220-174136-b1080b` at `54b4fa8`, no commits · `h-7dc710` — Remove upstream jungle Bird of Paradise generation for Tepui endemism **Next:** Keep #3275 open; verify new-world tepui cap placement, collecting and alchemy, and Flutter spawn removal in game. **Decided:** Remove the two original Blooming Nature placed features globally in overworld removal phase; retain existing cap placement and herbarium and alchemy entries.
-- **2026-12-20 17:36 MST** · codex-mcp-client · `ej/20261220-173401-4ab017` at `0cddff2`, no commits · `h-5fab83` — Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. **Next:** Compile affected mods and run Dissonance GameTests, then complete Ian's biome and interaction checks and tune the spread rate under #3646. **Decided:** Existing source wires the four feature paths; gameplay verification is tracked separately rather than represented as completed. **Issues:** opened #3646; closed #3296.
-- **2026-12-20 17:27 MST** · me · `h-0eedca` — Fixed portable geometry and feeder tests; rules and module Cargo suites pass **Next:** Implement #1920 trade in Java and Rust SyntheticTowns history and verify golden parity; current trade only runs in the live module ledger. **Issues:** closed #3645.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 17:43 MST** · me · `h-7dc710` — Remove upstream jungle Bird of Paradise generation for Tepui endemism **Next:** Keep #3275 open; verify new-world tepui cap placement, collecting and alchemy, and Flutter spawn removal in game.
+- **2026-12-20 17:36 MST** · codex-mcp-client · `h-5fab83` — Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. **Next:** Compile affected mods and run Dissonance GameTests, then complete Ian's biome and interaction checks and tune the spread rate under #3646. **Issues:** opened #3646; closed #3296.
+- **2026-12-20 17:27 MST** · me · `h-0eedca` — Fixed portable geometry and feeder tests; rules and module Cargo suites pass **Next:** Implement #1920 trade in Java and Rust SyntheticTowns history and verify golden parity; current trade only runs in the live module ledger. **Issues:** closed #3645.
 - **2026-12-20 17:19 MST** · me · `h-b895f2` — Anchor existing delve story contents to set-piece role glyphs **Next:** Keep #3241 open: verify delves and Haunts in game, test traversal and implement missing role, whole-delve and world-once semantics.
 - **2026-12-20 17:11 MST** · codex-mcp-client · `h-e55152` — Draw SCP crab, pest and power leech texture atlases **Next:** Review all five appearances in a client at game scale; #3281 remains open because game-slot process inspection is denied in sandbox.
 - **2026-12-20 17:10 MST** · me · `h-311332` — Prevent realm letter events being skipped without a chronicle teller and refresh the local order view **Next:** Keep #2310 open: compile and exercise actual map-table click through a forged-claim war and season-event plot delivery and reply; inspect offline delivery and local/module turn behavior.
@@ -262,9 +267,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
 - **2026-12-20 16:45 MST** · me · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341
 - **2026-12-20 16:42 MST** · me · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md
-- **2026-12-20 16:39 MST** · me · `h-6b830a` — Added isolated hunger and famine timing rules for #2239; live integration remains **Next:** Wire individual feeding and persistence, specialist and spouse priority, migration, famine shocks and relief, deaths and Chronicle; verify seeded end-to-end scenario.
-- **2026-12-20 16:23 MST** · me · `h-4c453a` — Audited #2182 and fixed Starwake priority and night Starborn souring target **Next:** Implement requested Resonant mote item and drop; run spawn, trait, shardling and invasion GameTests when game-slot process inspection works; retain #2182 open
-- **2026-12-20 16:09 MST** · me · `h-f04283` — Existing #1920 trade passes six focused tests, nine goldens and module cargo test; rules cargo fails portability guard #3645 **Next:** Fix #3645 and rerun full rules cargo test before closing #1920 **Issues:** opened #3645.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
