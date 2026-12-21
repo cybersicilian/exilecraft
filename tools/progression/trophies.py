@@ -79,6 +79,8 @@ TROPHIES = [
       "Gob's hoard-gold, hammered to an edge", "tconstruct:magnetic", "3a2a08", "c8961e", "ffe27a"),
     T("terramity:trial_guardian", 5, G, CRYS, "guardians_eye", "Guardian's Eye", "The Trial Guardian's eye, shut for good",
       "exile_tinkers:unstable", "140a1e", "6a2a6e", "e08adf", ("blood",)),
+    T("terramity:super_sniffer", 5, R, LIMBP, "sniffer_bloom", "Sniffer Bloom", "A charged bloom from the Super Sniffer", "exile_tinkers:displace", "244321", "659447", "c8e68b"),
+    T("terramity:ultra_sniffer", 7, M, PLATE, "ultra_sniffer_fur", "Ultra Sniffer Fur", "The Ultra Sniffer's storm-charged fur", "exile_tinkers:immovable", "32204b", "8252a1", "e4b5ef"),
     T("exile_frontier:slag_regent", 5, M, "tconstruct:broad_axe_head", "slag_maw", "Slag Maw", "The Regent's jaw, still glowing",
       "tconstruct:scorching", "2a1008", "a8401a", "ffb050"),
     T("exile_frontier:gale_orrery", 5, R, LIMBP, "gale_brass", "Gale Brass", "A gimbal arm of the Gale Orrery",
