@@ -101,7 +101,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Strikefields [#3299](https://github.com/cybersicilian/exilecraft/issues/3299) (12/20):** Storm gating and Weather2 configuration added; integration and in-game verification remain. [Details](docs/handoff/current-state-archive.md).
 
-
 **Cloud underside [#3491](https://github.com/cybersicilian/exilecraft/issues/3491) (12/20):** Geometry changes need build and visual verification; [details](docs/handoff/current-state-archive.md).
 
 **Thrummother visuals [#2659](https://github.com/cybersicilian/exilecraft/issues/2659) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
@@ -191,7 +190,6 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 **Structures by place (12/19):** Offline checks passed; code-built structures remain under [#3632](https://github.com/cybersicilian/exilecraft/issues/3632). Details: [handoff archive](docs/handoff/structures-by-place-2026-12-19.md).
 
 **December 17–18** — Town jobs, commissions, specialists, fishing, the Fathom, Welkin cities, relations and flags are described in [the December 17–19 archive](docs/handoff/current-state-2026-12-17.md). Start with [#3613](https://github.com/cybersicilian/exilecraft/issues/3613) and [#3618](https://github.com/cybersicilian/exilecraft/issues/3618) for towns, [#3589](https://github.com/cybersicilian/exilecraft/issues/3589) for cities and [#3617](https://github.com/cybersicilian/exilecraft/issues/3617) for the sea.
-
 
 ## Triage
 
@@ -313,8 +311,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 21:58 MST** · codex-mcp-client · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available.
 - **2026-12-20 21:57 MST** · me · `ej/20261220-215604-a26aa7` at `c6a2489`, no commits · `h-b51eb8` — Route #3641 stabilizer GameTest plate use through formed-machine dispatch and assert return position; prerequisites already fail when absent. **Next:** Keep #3641 open: build and run Frontier GameTests with game-slot access; verify the round trip and address any compile or runtime failures. **Decided:** Use FormService.use to exercise formed part lookup and behavior dispatch, and retain explicit prerequisite assertions.
 - **2026-12-20 21:50 MST** · codex-mcp-client · `ej/20261220-214823-61dc5e` at `9fc6b04`, no commits · `h-d82100` — Partially implement #3592: sky import appetites and dock discovery marks, including backfill of existing docked towns. **Next:** Keep #3592 open: implement sky commodity exports, flyer kit and usable roost islets, working airship berths and water; compile and verify discovery and market in game. **Decided:** Reuse site traits and WayIn; retain homes on the main isles. No sky exports claimed until real commodities and supply exist.
-- **2026-12-20 21:50 MST** · codex-mcp-client · `h-9d49a6` — Investigate planner-free commission library and record actual template footprint (#3620) **Next:** Keep #3620 open: generate library, fit measured footprints, persist Dressing substitutions, and verify a planner-free commission in game.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 21:50 MST** · codex-mcp-client · `h-9d49a6` — Investigate planner-free commission library and record actual template footprint (#3620) **Next:** Keep #3620 open: generate library, fit measured footprints, persist Dressing substitutions, and verify a planner-free commission in game.
 - **2026-12-20 21:50 MST** · me · `h-0d1267` — Select current client level for DH loaded-edge coverage (#3588) **Next:** Keep #3588 open: compile and check client-only DH responses and fog on multiplayer, Nether and Welkin; test Lantern and DH combinations, fast flight and reopening.
 - **2026-12-20 21:48 MST** · codex-mcp-client · `h-16e02e` — Use local weather outlook for oarfish and attempt #3559 verification; rain guard passes. **Next:** Keep #3559 open: run requested Gradle tests and compiles, fresh-world tower/keep and saved choice checks, and all pack weather checks where build and game slots are accessible.
 - **2026-12-20 21:46 MST** · codex-mcp-client · `h-1a6728` — Select period glass panes for commissioned buildings (#3622) **Next:** Keep #3622 open for Java compilation and in-game commission bill verification.
@@ -325,8 +323,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 21:34 MST** · codex-mcp-client · `h-3728bf` — Correct affix act gating and Charged conductive armour detection (#3373) **Next:** Keep #3373 open: compile and verify multi-trait icons and telegraphs, and Charged against metal and nonmetal armour in game.
 - **2026-12-20 21:28 MST** · me · `h-76ab9e` — Add campfire burning of glasswort into soda ash (#3350) **Next:** Keep #3350 open for full installed-mod reuse audit and in-game verification of Salt Marsh generation, campfire and glass recipe.
 - **2026-12-20 21:21 MST** · me · `h-54f5ef` — List rare creatures per act in the content census **Next:** Keep #3521 open: implement rare budget and party scaling, look-at marker, act spawn packs and reader; verify spawn composition in GameTest.
-
-- **2026-12-20 21:21 MST** · me · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
