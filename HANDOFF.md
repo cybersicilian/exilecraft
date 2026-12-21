@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 17:10 MST, by me: Prevent realm letter events being skipped without a chronicle teller and refresh the local order view Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 17:19 MST, by me: Anchor existing delve story contents to set-piece role glyphs Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,7 +65,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Artefact summon art [#3355](https://github.com/cybersicilian/exilecraft/issues/3355) (12/20):** Audit only; both still use vanilla bodies. `Act8Verbs.wyrmling` creates a Phantom and `Act10Verbs.WyrmBead` creates an Endermite. `Brought` stores ownership in a server-side weak map and persistent data; neither supplies a client-synchronized summon kind. Implement persistent, client-synchronized identity (including late tracking and reload), the two animated models and textures, then verify ordinary vanilla mobs retain their renderers and both summons render in game.
+**Artefact summon art [#3355](https://github.com/cybersicilian/exilecraft/issues/3355) (12/20):** Audit only; both still use vanilla bodies. See [current state detail](docs/handoff/current-state-archive.md).
+
+**Set pieces [#3241](https://github.com/cybersicilian/exilecraft/issues/3241) (12/20):** Role anchoring improved; focused Java check passed. Game verification and remaining semantics are open; see [current state detail](docs/handoff/current-state-archive.md).
 
 - [#2310](https://github.com/cybersicilian/exilecraft/issues/2310): existing map folio and signed letters submit realm orders. Letter events now run even without a chronicle teller, and the cached local view is invalidated when orders change. Still uncompiled and unverified in game: exercise actual table click through forged-claim war and season-event delivery through letter reply; the existing GameTest calls submission and delivery directly and does not prove either end-to-end outcome. Check offline recipients and local versus module turn behavior.
 
@@ -77,9 +79,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Art audit #3629 (12/20):** See [current state detail](docs/handoff/current-state-archive.md); implementation remains at [#3629](https://github.com/cybersicilian/exilecraft/issues/3629).
 
-**Realm trade [#1919](https://github.com/cybersicilian/exilecraft/issues/1919) (12/20):** Checkout readable; #1849 closed. Existing player orders and gift deeds cover part; NPC proposals and letters are missing. Implement Java/Rust parity and LIVE fixture; run golden and cargo tests. No implementation completed.
+**Realm trade [#1919](https://github.com/cybersicilian/exilecraft/issues/1919) (12/20):** See [current state detail](docs/handoff/current-state-archive.md).
 
-**War engines #1913 (12/20):** Bombard and Command gun crew implementations and registered GameTests already exist. The bombard test starts within range and checks a guard flag and a shell, not the approach or guard placement; the Command test uses a stand-in gun, and crewing recognizes artillery rather than vehicles. Actual Superb Warfare firing and vehicle sorties remain unverified or unimplemented. Game slot status could not inspect processes in this sandbox, so no GameTests were run. Continue [#1913](https://github.com/cybersicilian/exilecraft/issues/1913).
+**War engines [#1913](https://github.com/cybersicilian/exilecraft/issues/1913) (12/20):** See [current state detail](docs/handoff/current-state-archive.md).
 - **#1910 on-screen realm siege:** Existing integration and culture files were audited; siege events now reach the handler without the chronicle teller, and faded sieges report a defender hold with a distinct deed per invasion run. Uncompiled and GameTest unrun. The existing GameTest calls `raiseAt` directly and manually copies IDs, so it does not prove the event-to-outcome path. Pending sieges can miss their only handover while another raid is active; wave timing can finish before two nights. Complete and verify these under [#1910](https://github.com/cybersicilian/exilecraft/issues/1910).
 
 **Hollowing #3244 (12/20):** A tagged Haunt Heart is now placed in a clear spot in newly generated Haunt heart rooms when Exile Tinkers is present; the surface lantern no longer triggers Hollowing. JSON and diff checks passed; Java was not compiled and no game was run. The existing implementation is incomplete: its overcap scales every positive item attribute rather than rerolling only the chosen affix past cap; sealing only guards some pack stations, not every Apotheosis or other modification route; and the GameTest is not registered. Verify heart placement and interaction in a Haunt, implement and test those missing guarantees, and keep [#3244](https://github.com/cybersicilian/exilecraft/issues/3244) open.
@@ -241,11 +243,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 17:19 MST** · me · `ej/20261220-171628-fe429e` at `d98623e`, no commits · `h-b895f2` — Anchor existing delve story contents to set-piece role glyphs **Next:** Keep #3241 open: verify delves and Haunts in game, test traversal and implement missing role, whole-delve and world-once semantics. **Decided:** Set-piece glyphs relocate only compatible contents already in the plan; regenerate hall dressing around the new positions.
+- **2026-12-20 17:11 MST** · codex-mcp-client · `ej/20261220-170857-02ed70` at `6ce5ec1`, no commits · `h-e55152` — Draw SCP crab, pest and power leech texture atlases **Next:** Review all five appearances in a client at game scale; #3281 remains open because game-slot process inspection is denied in sandbox. **Decided:** Keep a reproducible pixel-art generator and use existing model UV layouts.
 - **2026-12-20 17:10 MST** · me · `ej/20261220-170820-357bfd` at `6ce5ec1`, no commits · `h-311332` — Prevent realm letter events being skipped without a chronicle teller and refresh the local order view **Next:** Keep #2310 open: compile and exercise actual map-table click through a forged-claim war and season-event plot delivery and reply; inspect offline delivery and local/module turn behavior. **Decided:** Realm gameplay letters and seasonal order clearing do not depend on chronicle availability; invalidate the cached view when orders change.
 - **2026-12-20 17:03 MST** · me · `h-aab1af` — Audited #2288 and corrected command crater seeding to use the placed structure centre. **Next:** Keep #2288 open: compile and run Starwake GameTests and command-placed crater in game; verify overwrite, gamerule and Harmonizer, and inspect alien textures.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 17:01 MST** · codex-mcp-client · `h-8551bd` — Installed and tested wave 9 through bf30ea225. **Next:** Trace server waits and chunk loading under comparable load in #3573.
 - **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 16:45 MST** · me · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341
 - **2026-12-20 16:42 MST** · me · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md
 - **2026-12-20 16:39 MST** · me · `h-6b830a` — Added isolated hunger and famine timing rules for #2239; live integration remains **Next:** Wire individual feeding and persistence, specialist and spouse priority, migration, famine shocks and relief, deaths and Chronicle; verify seeded end-to-end scenario.
@@ -255,8 +259,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 09:52 MST** · me · `h-d93826` — Audited existing player-house diplomacy for #1919; directory access works **Next:** Implement NPC proposals, reply deeds, tribute orders and Java/Rust parity; add LIVE fixture and run golden and cargo tests
 - **2026-12-20 09:51 MST** · codex-mcp-client · `h-4b75e9` — Recorded decisions for every #3629 art audit row and current scanner results. **Next:** Implement and verify outfit generation, role mapping, actual ware stacks, icons, Aviari palette, web and sprite sheets; investigate two missing-model reports.
 - **2026-12-20 09:35 MST** · me · `h-467b0d` — Audited existing #1913 bombard and gun crew implementation; game slot process inspection denied **Next:** Run BombardGameTest and GunCrewGameTest through game slots; verify real Superb Warfare artillery and implement vehicle sorties; test bombard movement and shield placement.
-- **2026-12-20 09:34 MST** · me · `h-8d86a8` — Audit #1910 siege path; deliver events independent of teller and report faded sieges with unique run deeds **Next:** Complete pending siege retry and two-night pacing; exercise real SiegeRaised-to-outcome GameTest and off-screen behavior.
-- **2026-12-20 09:16 MST** · me · `h-aef369` — Recovered pure Java court and council rules for #1927; seven court tests and seven historical goldens pass **Next:** Finish player rulings, court days and live council integration for both database-clock and local seasons; add LIVE council golden and run requested Gradle build.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -164,8 +164,8 @@ public final class DelveBuilder {
 
     /**
      * Lays one hand-drawn set piece (#3241) into its room using {@link DelvePalette}. Reserved doorway, entrance and
-     * plan-content cells are never blocked, and content role glyphs ({@code g h l b t ? @}) stay clear floor cells so
-     * the plan's own history owns every grave, hoard, telling and beast (lore rule 4).
+     * plan-content cells are never blocked. Role glyphs identify positions for existing plan contents; they do not
+     * create contents (lore rule 4).
      */
     private void setPiece(com.cybersicilian.exile.rules.story.delve.SetPiece.Placement p) {
         List<List<String>> layers = p.layers();
