@@ -66,3 +66,6 @@
 
 
 **Windmill [#2700](https://github.com/cybersicilian/exilecraft/issues/2700) (12/20):** Existing forming trigger, speed upgrades and GameTest inspected. The test checks the speed registry, skips successfully without Create, and does not prove bearing output; compilation, actual GameTest and client verification remain. The build queue could not create its cache directory in this sandbox. The mill-specific sound and town worldgen remain open; LTAB lists `big_windmill` in its plains structure set but town placement and appearance are unverified. See [windmills](docs/windmills.md).
+
+
+**Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** Fix 9f461a893 passed both tests in the packaged runner. The module-specific `:exile-genomics:runGameTestServer` remains unverified: sandbox denied Gradle cache and game-slot process access. Run with the game-slot guard; keep #3525 open.

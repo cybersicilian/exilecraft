@@ -67,7 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Capital migration [#3551](https://github.com/cybersicilian/exilecraft/issues/3551) (12/20):** Static audit only; live replay and duplicate prevention remain. [Details](docs/handoff/current-state-archive.md).
 
-**Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** Fix 9f461a893 passed both tests in the packaged runner. The module-specific `:exile-genomics:runGameTestServer` remains unverified: sandbox denied Gradle cache and game-slot process access. Run with the game-slot guard; keep #3525 open.
+**Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** Module GameTest remains unverified. [Details](docs/handoff/current-state-archive.md).
 
 **Annal epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163) (12/20):** Implementation is underway; factory integration, parity and performance gates remain open. See the [Annal hand-off](docs/handoff/annal/README.md).
 
