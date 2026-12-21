@@ -59,30 +59,31 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `docs/inspiration/`: idea and mod waves that wait for Ian's verdicts before they move into the design document (2026-11-29: 11 game ideas and about 30 mods checked against Modrinth, #274).
 - `tools/diegetics/`: test-only data pack, one creative `/function diegetics:<name>` per hand-worked station group (its README lists them); installed in `fg27-test-all`.
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
-- `tools/globe/`: a 3D cutaway globe of the layered world, which is also the reference implementation for generating on the sphere (published at https://claude.ai/artifact/BRTMUD33KUadDoFV4zAWBU). `tools/globe/preview.sh` serves it; `node tools/globe/stats.mjs <seed>` prints generation stats; its README maps each module to the pack class it mirrors.
+- `tools/globe/`: reference globe; see its README.
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
-- Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
 
 **Reach sprites [#3639](https://github.com/cybersicilian/exilecraft/issues/3639) (12/20):** The three current item PNGs match the committed `standins_07` draft and `item_drafts.py` fitting exactly. Ore and translucent rift remain from the original Reach art; their draft and generator have not been located. Screen capture reports a locked display, and game-slot status cannot inspect processes in this sandbox. Visual style review in-game for all five and block provenance or redraw remain open.
 
+**Rift stabilizer [#3641](https://github.com/cybersicilian/exilecraft/issues/3641) (12/20):** GameTest uses formed-machine dispatch and checks the return position; missing prerequisites already fail. Build and GameTest are blocked by sandbox access to the build queue and Gradle wrapper; round trip remains unverified.
+
 - #3592: Sky towns now receive a `site:sky` market basket for stone, ore and timber (including existing recorded docks); structure discovery marks the dock gate through `WayIn`. Uncompiled and not booted. Exports, flyer kit and usable perches, berths, water and verification remain open; see `docs/sky-cities.md`.
 
 **Weather [#3559](https://github.com/cybersicilian/exilecraft/issues/3559) (12/20):** Oarfish uses local storm outlook; rain guard passes. Build, fresh-world Wayworks and pack weather checks remain open.
 
-**Loaded-edge fog [#3588](https://github.com/cybersicilian/exilecraft/issues/3588) (12/20):** DH coverage selects the loaded wrapper for the current client level in multiplayer and every dimension; unavailable coverage stays unknown. DH 3.4.1 bytecode supports this lookup. Java is uncompiled and live client-only repository responses and fog behavior remain unverified; check server, Nether and Welkin, shader and DH combinations, fast flight and reopening.
-**Commission windows [#3622](https://github.com/cybersicilian/exilecraft/issues/3622) (12/20):** Dressing selects stocked period panes with a wall-family preference and the Wayworks helper replaces plain pane cells in commissioned templates. Eight generated farmhouse templates across four traditions and two pane choices passed a decoded-cell check; Java remains uncompiled and in-game billing needs verification.
+**Loaded-edge fog [#3588](https://github.com/cybersicilian/exilecraft/issues/3588) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
+**Commission windows [#3622](https://github.com/cybersicilian/exilecraft/issues/3622) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
 
 **Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Landmark guards added; Vent Field guards, compilation and placement audit remain. [Details](docs/handoff/current-state-archive.md).
 
 **Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** Target selection fixed; pure rules tested. Java compilation and in-game verification remain; [details](docs/handoff/current-state-archive.md).
 
-**Provocations [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20):** Threshold checks pass; warning precedes spawns, hunting counters are per species, and only player kills provoke. Java integration is uncompiled; grove warden, species-specific predators, hive/jelly, machine integration and spawns need implementation or in-game verification.
+**Provocations [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
 
 **Mob affixes [#3373](https://github.com/cybersicilian/exilecraft/issues/3373) (12/20):** Act gating and metal targeting fixed; data checks pass. Java uncompiled; multi-trait tells and Charged need game verification.
 
-**Glasswort [#3350](https://github.com/cybersicilian/exilecraft/issues/3350) (12/20):** Added campfire burning to ChemLib soda ash; existing marsh placement, lab route and glass flux are linked. Data checks pass. Installed-mod reuse audit and in-game placement and recipe verification remain; no game was launched.
+**Glasswort [#3350](https://github.com/cybersicilian/exilecraft/issues/3350) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
 
 **Mob scaling [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) (12/20):** Runtime work remains; [details](docs/handoff/mob-scaling-2026-12.md).
 
@@ -104,7 +105,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Thrummother visuals [#2659](https://github.com/cybersicilian/exilecraft/issues/2659) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
-**Skill Ponder [#3238](https://github.com/cybersicilian/exilecraft/issues/3238) (12/20):** All 163 skills have generated scenes and `--untold` reports zero. Corrected the Notice Board card scene and regenerated the stale Mining skill scene; both Ponder generator checks pass. Skill-page playback still needs an in-game check; no client was launched. Keep #3238 open.
+**Skill Ponder [#3238](https://github.com/cybersicilian/exilecraft/issues/3238) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
 **Fantasy atlas [#3207](https://github.com/cybersicilian/exilecraft/issues/3207) (12/20):** Border fix unbuilt; bundle integration and game check remain. [Details](docs/handoff/current-state-archive.md).
 
 **Sea creatures [#3624](https://github.com/cybersicilian/exilecraft/issues/3624) (12/20):** Individual creature issues and client checks remain open. [Details](docs/handoff/current-state-archive.md).
@@ -189,6 +190,7 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 **Structures by place (12/19):** Offline checks passed; code-built structures remain under [#3632](https://github.com/cybersicilian/exilecraft/issues/3632). Details: [handoff archive](docs/handoff/structures-by-place-2026-12-19.md).
 
 **December 17–18** — Town jobs, commissions, specialists, fishing, the Fathom, Welkin cities, relations and flags are described in [the December 17–19 archive](docs/handoff/current-state-2026-12-17.md). Start with [#3613](https://github.com/cybersicilian/exilecraft/issues/3613) and [#3618](https://github.com/cybersicilian/exilecraft/issues/3618) for towns, [#3589](https://github.com/cybersicilian/exilecraft/issues/3589) for cities and [#3617](https://github.com/cybersicilian/exilecraft/issues/3617) for the sea.
+
 
 ## Triage
 
@@ -307,8 +309,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-20 21:58 MST** · codex-mcp-client · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available.
-- **2026-12-20 21:57 MST** · me · `h-b51eb8` — Route #3641 stabilizer GameTest plate use through formed-machine dispatch and assert return position; prerequisites already fail when absent. **Next:** Keep #3641 open: build and run Frontier GameTests with game-slot access; verify the round trip and address any compile or runtime failures.
-- **2026-12-20 21:50 MST** · codex-mcp-client · `h-d82100` — Partially implement #3592: sky import appetites and dock discovery marks, including backfill of existing docked towns. **Next:** Keep #3592 open: implement sky commodity exports, flyer kit and usable roost islets, working airship berths and water; compile and verify discovery and market in game.
+- **2026-12-20 21:57 MST** · me · `ej/20261220-215604-a26aa7` at `c6a2489`, no commits · `h-b51eb8` — Route #3641 stabilizer GameTest plate use through formed-machine dispatch and assert return position; prerequisites already fail when absent. **Next:** Keep #3641 open: build and run Frontier GameTests with game-slot access; verify the round trip and address any compile or runtime failures. **Decided:** Use FormService.use to exercise formed part lookup and behavior dispatch, and retain explicit prerequisite assertions.
+- **2026-12-20 21:50 MST** · codex-mcp-client · `ej/20261220-214823-61dc5e` at `9fc6b04`, no commits · `h-d82100` — Partially implement #3592: sky import appetites and dock discovery marks, including backfill of existing docked towns. **Next:** Keep #3592 open: implement sky commodity exports, flyer kit and usable roost islets, working airship berths and water; compile and verify discovery and market in game. **Decided:** Reuse site traits and WayIn; retain homes on the main isles. No sky exports claimed until real commodities and supply exist.
 - **2026-12-20 21:50 MST** · codex-mcp-client · `h-9d49a6` — Investigate planner-free commission library and record actual template footprint (#3620) **Next:** Keep #3620 open: generate library, fit measured footprints, persist Dressing substitutions, and verify a planner-free commission in game.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 21:50 MST** · me · `h-0d1267` — Select current client level for DH loaded-edge coverage (#3588) **Next:** Keep #3588 open: compile and check client-only DH responses and fog on multiplayer, Nether and Welkin; test Lantern and DH combinations, fast flight and reopening.
@@ -317,6 +319,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 21:45 MST** · codex-mcp-client · `h-a2a611` — Guard selected seabed landmark sites and vanilla monument starts against open abyss columns (#3610). **Next:** Keep #3610 open: guard overworld Vent Field smoker, floor and sulphide mound features without disabling Fathom placements; compile and boot, then audit seabed placement heights.
 - **2026-12-20 21:40 MST** · codex-mcp-client · `h-7d25ae` — Fix seasonal giant target selection to use invasion-eligible towns; verify existing pure rules tests and bestiary data (#3381). **Next:** Keep #3381 open for requested later build, WinterGiant GameTest and in-game verification, including watched-town range and target selection.
 - **2026-12-20 21:38 MST** · me · `h-5bc676` — Add standalone check for shipped provocation thresholds (#3375) **Next:** Keep #3375 open: replace placeholder mobs with a grove warden and species-specific predators; implement hive and jelly; verify machine, spawn and in-game behavior.
+- **2026-12-20 21:34 MST** · me · `h-661282` — Prevent skipped warnings and isolate hunting provocations by species (#3375) **Next:** Keep #3375 open: implement species-appropriate predators and actual grove warden and hive/jelly behavior; compile and verify machine and spawn integration in game.
+- **2026-12-20 21:34 MST** · codex-mcp-client · `h-3728bf` — Correct affix act gating and Charged conductive armour detection (#3373) **Next:** Keep #3373 open: compile and verify multi-trait icons and telegraphs, and Charged against metal and nonmetal armour in game.
+- **2026-12-20 21:28 MST** · me · `h-76ab9e` — Add campfire burning of glasswort into soda ash (#3350) **Next:** Keep #3350 open for full installed-mod reuse audit and in-game verification of Salt Marsh generation, campfire and glass recipe.
+- **2026-12-20 21:21 MST** · me · `h-54f5ef` — List rare creatures per act in the content census **Next:** Keep #3521 open: implement rare budget and party scaling, look-at marker, act spawn packs and reader; verify spawn composition in GameTest.
+- **2026-12-20 21:21 MST** · me · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
