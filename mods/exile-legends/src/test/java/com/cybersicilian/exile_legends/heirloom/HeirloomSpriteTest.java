@@ -31,6 +31,8 @@ class HeirloomSpriteTest {
         List<ArtSlot> slots = recipe.get().layers().stream().map(ArtRecipe.Layer::slot).toList();
         assertEquals(ArtSlot.WEAR, slots.get(slots.size() - 1));
         assertTrue(HeirloomSprite.recipeOf(List.of()).isEmpty());
+        assertTrue(HeirloomSprite.recipeOf(List.of("crown/band/silver", "crown/unknown/x")).isEmpty());
+        assertTrue(HeirloomSprite.recipeOf(List.of("crown/band/Invalid")).isEmpty());
         assertTrue(HeirloomSprite.formOf(List.of()).isEmpty());
     }
 

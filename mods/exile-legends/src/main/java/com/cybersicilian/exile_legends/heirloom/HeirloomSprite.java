@@ -36,17 +36,17 @@ public final class HeirloomSprite {
 
     private HeirloomSprite() {}
 
-    /** Builds an {@link ArtRecipe} from part library ids, skipping any malformed id safely. */
+    /** Builds a complete recipe, rejecting malformed ids instead of rendering a partial item. */
     public static Optional<ArtRecipe> recipeOf(List<String> ids) {
         if (ids == null || ids.isEmpty()) return Optional.empty();
         List<ArtRecipe.Layer> layers = new ArrayList<>(ids.size());
         for (String id : ids) {
-            if (id == null || id.isBlank()) continue;
+            if (id == null || !id.matches("[a-z0-9_.-]+/[a-z0-9_.-]+/[a-z0-9_.-]+")) return Optional.empty();
             try {
                 ArtSlot slot = ArtLibrary.slot(id);
                 layers.add(new ArtRecipe.Layer(slot, id));
             } catch (IllegalArgumentException ignored) {
-                // Unknown or malformed part id: skip rather than crash rendering.
+                return Optional.empty();
             }
         }
         return layers.isEmpty() ? Optional.empty() : Optional.of(new ArtRecipe(layers));
