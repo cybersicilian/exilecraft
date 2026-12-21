@@ -358,7 +358,7 @@ final class Act8Verbs {
 
     /** Wyrmling Horn: a wyrmling comes for a while; it, or null. */
     static Phantom wyrmling(Player p) {
-        Phantom w = EntityType.PHANTOM.create(p.level());
+        Phantom w = com.cybersicilian.exile_tinkers.artefact.summon.Summons.WYRMLING.get().create(p.level());
         if (w == null) return null;
         w.setPhantomSize(0);
         w.moveTo(p.getX(), p.getY() + 2.5, p.getZ(), p.getYRot(), 0);
