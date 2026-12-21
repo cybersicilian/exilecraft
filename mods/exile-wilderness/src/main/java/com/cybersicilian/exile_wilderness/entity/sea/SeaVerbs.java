@@ -269,7 +269,7 @@ final class SeaVerbs {
             }
             case SEA_CUCUMBER -> {
                 // Works the ooze: now and then a pellet of clean clay. Keeps with its herd.
-                if (beat % 2400 == 0 && c.onGround()) {
+                if (beat % 2400 == 0 && c.onGround() && c.isInWater()) {
                     BlockState under = level.getBlockState(here.below());
                     if (under.is(Blocks.CLAY) || under.is(Blocks.GRAVEL) || under.is(BlockTags.DIRT) || under.is(BlockTags.SAND)) {
                         c.spawnAtLocation(Items.CLAY_BALL);
