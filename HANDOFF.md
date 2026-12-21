@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 22:41 MST, by me: Constrain Snailfish to deep water near the trench floor (#3672) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 23:01 MST, by me: Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Deep-floor spawn and wander checks added; pure boundaries pass. Java uncompiled; natural spawning, capture, model, animation and egg need client checks. Game-slot process inspection was denied. The living catch is the trophy; no unique drop.
+**Crop readout [#3309](https://github.com/cybersicilian/exilecraft/issues/3309):** Jade and Ledger implemented; GameTest strengthened. Compile and live checks remain.
+
+**Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Deep-floor checks added; pure boundaries pass. Java uncompiled; spawning, capture, visuals and egg need client checks. Game-slot inspection denied. The living catch is the trophy.
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635):** Core hooks need integration and client verification.
 
@@ -84,7 +86,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563) (12/20):** Reproducibility remains open; fallback has 156 towns, live plans depend on local inputs. [Findings](docs/handoff/wayworks-2026-12.md).
 
-**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Added survey and history phase timing to locate the current bottleneck; this does not reduce startup time. Java is uncompiled and no fresh-world timing or history parity check was run. The target and next checks are in [the startup handoff](docs/handoff/world-startup-3010.md).
+**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010):** Phase timing added; uncompiled and untested in a fresh world. [Details](docs/handoff/world-startup-3010.md).
 
 **Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566) (12/20):** Hive floor has a separate Act 7 seam, accepting starsteel, adamant and tier-8 heads; the Undergarden retains iron. An epoch 10 replay upgrades existing hive mantle seams. JSON parsed; Java compilation, GameTests and live migration remain unverified.
 
@@ -316,22 +318,22 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-20 22:41 MST** · me · `ej/20261220-223907-966cb5` at `cdd8ac0`, no commits · `h-155647` — Constrain Snailfish to deep water near the trench floor (#3672) **Next:** Compile and run a game-slot client: verify natural spawning, critter-net capture, model, animation and spawn egg; keep #3672 open until verified. **Decided:** Use an eight-block water-connected floor check and retain the existing below -900 depth gate; a living catch is the trophy, so no special drop was added.
-- **2026-12-20 22:33 MST** · me · `ej/20261220-223122-c71264` at `0ede09b`, no commits · `h-43b84b` — Add Core dialogue hooks for post-open transitions and answer fee icons (#3635) **Next:** Integrate with h-0c167e: SpecialistTalk overrides afterOpen for shop/verb/errand and answerIcons for verb destination using TownTalk.verb and Verb.button icons; regenerate stale Frontier language, compile and verify client flows. **Decided:** Keep existing act before Talk.open for Caretaker compatibility; introduce a separate post-open hook.
-- **2026-12-20 22:30 MST** · me · `ej/20261220-222936-03e8b7` at `959682f`, no commits · `h-241a97` — Reject incomplete heirloom sprite recipes (#3286) **Next:** Compile client and verify crown in inventory, hand and ground against artparts.py preview once parts library #3285 is available. **Decided:** Use the form icon when any recipe layer is missing or malformed; preserve ArtSprite library fallbacks.
-- **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
+- **2026-12-20 23:01 MST** · me · `ej/20261220-224144-fbaf5b` `cdd8ac0`→`392381c` (2 commits) · `h-1532f1` — Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). **Next:** Keep #3309 open: compile, run FieldWaterGameTest and LedgerHereGameTest, and verify rice and desert crop Jade and Ledger in client. **Decided:** Use actual requested crop IDs and fail missing registry entries instead of silently skipping desert coverage.
+- **2026-12-20 23:01 MST** · me · `ej/20261220-225753-b85924` at `02f10ec`, no commits · `h-702908` — Wired Super and Ultra Sniffer ledger, bestiary, taxonomy, trophy data and side-boss fairness notes (#3544). **Next:** Keep #3544 open: reconcile existing trophy generator drift and matrix audit failures; bosses progression output excludes mob rows by design. Client combat and balance verification remains #3545. **Decided:** Used Act 5 and 7 bands and reusable Displace and Immovable traits; preserved existing trophy overrides instead of deleting them during regeneration.
+- **2026-12-20 22:54 MST** · codex-mcp-client · `ej/20261220-225220-20d30f` at `1b9de97`, no commits · `h-809c43` — Strengthened shipped Wayworks household bed-pair checks and recorded offline counts for #3494. **Next:** Keep #3494 open: restore working history, run three fresh worlds including seed 27, inspect founding and reload counts and capture door, lock, furniture and find evidence; coordinate #3492 and #3493. Game-slot status refused process inspection in this sandbox. **Decided:** Count only physically adjacent matching head and foot as a template bed; offline counts do not establish household occupancy.
+- **2026-12-20 22:52 MST** · me · `ej/20261220-225148-e39a23` at `1b9de97`, no commits · `h-d2222d` — Recorded Gearwork Heart as the ingredient that enables alloying via the existing Keeper’s Crucible recipe (#3510). **Next:** No remaining work for #3510. **Decided:** Kept Ian’s Q7 recipe: Heart plus Cold Crucible makes the alloying crucible.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 22:49 MST** · me · `h-8eb195` — Split #3617 Fathom follow-ups into issues and indexed them in docs/fathom.md. **Next:** Implement and verify linked follow-ups; #3624 tracks own creatures. **Issues:** opened #3674, #3675, #3676, #3677, #3678, #3679, #3680, #3681, #3682, #3683, #3684, #3685, #3686, #3687, #3688, #3689, #3690, #3691, #3692; closed #3617.
+- **2026-12-20 22:48 MST** · me · `h-a4e584` — Strengthen stockpile theft acceptance assertions (#3338); reviewed existing implementation and prior test failures **Next:** Keep #3338 open: compile and run both YardTheftGameTest stockpile cases; earlier runs failed in yard setup before exercising theft.
+- **2026-12-20 22:42 MST** · codex-mcp-client · `h-ee28b6` — Updated #3673 horizon probe for sector sweeps; offline Wayworks fit suite passes. **Next:** No remaining work for the probe.
+- **2026-12-20 22:41 MST** · me · `h-155647` — Constrain Snailfish to deep water near the trench floor (#3672) **Next:** Compile and run a game-slot client: verify natural spawning, critter-net capture, model, animation and spawn egg; keep #3672 open until verified.
+- **2026-12-20 22:33 MST** · me · `h-43b84b` — Add Core dialogue hooks for post-open transitions and answer fee icons (#3635) **Next:** Integrate with h-0c167e: SpecialistTalk overrides afterOpen for shop/verb/errand and answerIcons for verb destination using TownTalk.verb and Verb.button icons; regenerate stale Frontier language, co…
+- **2026-12-20 22:30 MST** · me · `h-241a97` — Reject incomplete heirloom sprite recipes (#3286) **Next:** Compile client and verify crown in inventory, hand and ground against artparts.py preview once parts library #3285 is available.
+- **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
 - **2026-12-20 22:27 MST** · codex-mcp-client · `h-72a94f` — Regenerated research technologies against the current ledger and verified all nine act capstones (#3258). **Next:** Ian to decide whether capstones gate anything beyond patterns; never permit research to skip a boss.
 - **2026-12-20 22:26 MST** · me · `h-20f95e` — Investigated existing lab replay implementation and outstanding #3257 acceptance test **Next:** Implement and run a sequenced-assembly kit-line GameTest with real chunk unload and input exhaustion; game-slot process inspection was denied in this sandbox.
 - **2026-12-20 22:24 MST** · me (after codex-mcp-client) · `h-2de160` — Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations **Next:** Keep #2646 open for compilation and in-game visual and sound verification, including chain motion and stroke timing.
 - **2026-12-20 22:21 MST** · me · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified.
-- **2026-12-20 22:20 MST** · me · `h-12d213` — Make Annal batch recovery all-or-nothing (#3189) **Next:** Finish native rules and signed deed batches, non-Unix TCP, JVM fallback and game sidecar; test the real game turn under 5 ms; keep #3189 open.
-- **2026-12-20 22:15 MST** · me · `h-618791` — Show persistent figures and pointer labels for #2949 instrument rows **Next:** Keep #2949 open: verify pointer access and HUD layering, all nine readings and packet delivery in game; compile and run GameTests when authorized.
-- **2026-12-20 22:12 MST** · me · `h-d12ac1` — Investigated existing shared structure spacing for #3561; fresh seed 27 survey remains unverified. **Next:** Keep #3561 open: validate actual generated bounding boxes and ranks (including reported pairs and the two prior residual overlaps), then run a fresh seed 27 survey through the game slot; consider cab…
-- **2026-12-20 22:11 MST** · me · `h-e644da` — Investigated Wayworks helper reproducibility (#3563); no pin implemented **Next:** Keep #3563 open: implement an immutable helper or enforce a complete world fingerprint, cover legacy worlds and missing helpers, then verify generation and reload.
-- **2026-12-20 22:08 MST** · codex-mcp-client · `h-a45db0` — Add phase timings for new-world survey and history (#3010); document remaining performance and parity work. **Next:** Keep #3010 open: compile when requested, capture a fresh-world startup on Ian's Mac, profile the dominant phase, optimize, and verify sub-minute join and same-seed history parity.
-- **2026-12-20 22:06 MST** · me · `h-a78e02` — Add an Act 7 hive seam and tier-7 Tinkers head gate (#3566). **Next:** Keep #3566 open: compile and run the tier and globe GameTests, verify refusal and existing-world replay in game.
-- **2026-12-20 22:02 MST** · codex-mcp-client · `h-024431` — Add Deepsong and Between sound-derived parity fixtures and refresh stale generated fixtures (#3586). **Next:** Keep #3586 open: run the requested Gradle tests and compilation with access to the shared build queue, then inspect low/high comprehension notes, held reading, books and signs in game through the gam…
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
