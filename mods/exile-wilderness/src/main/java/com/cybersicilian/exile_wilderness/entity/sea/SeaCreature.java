@@ -227,7 +227,12 @@ public class SeaCreature extends PathfinderMob {
             if (horizontalCollision && onGround()) jumpFromGround();
         }
         setDeltaMovement(v);
-        if (v.x * v.x + v.z * v.z > 1.0E-5) {
+        if (kind == Kind.SEA_CUCUMBER && wet) {
+            Vec3 flow = level.getFluidState(blockPosition()).getFlow(level, blockPosition());
+            float yaw = (float) SeaCucumberBearing.yaw(flow.x, flow.z);
+            setYRot(getYRot() + Mth.wrapDegrees(yaw - getYRot()) * 0.2F);
+            yBodyRot = yHeadRot = getYRot();
+        } else if (v.x * v.x + v.z * v.z > 1.0E-5) {
             float yaw = (float) (Mth.atan2(v.z, v.x) * Mth.RAD_TO_DEG) - 90.0F;
             setYRot(getYRot() + Mth.wrapDegrees(yaw - getYRot()) * 0.2F);
             yBodyRot = yHeadRot = getYRot();

@@ -65,6 +65,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 - [#3667](https://github.com/cybersicilian/exilecraft/issues/3667): Vampire Squid escape has a brief visible cloak pose and reload visibility fix; compile, GameTest, natural Fathom spawn and client appearance/behavior inspection remain unverified. Escape uses a random nearby water target.
+**Sea cucumber [#3669](https://github.com/cybersicilian/exilecraft/issues/3669):** Current-facing and submerged clay gating added; six standalone bearing cases and generated spawn data checked. Gradle queue access denied; Java integration, natural spawning, herd behavior and client model, animation and egg remain unverified. Still ocean water uses a northward placeholder bearing.
 
 **Pack Crab [#3670](https://github.com/cybersicilian/exilecraft/issues/3670):** Its self-steering now follows a lead holder; a GameTest covers cargo persistence and speed. Generated roster and skins match sources. Java remains uncompiled: Gradle wrapper lock was denied by the sandbox. Run the GameTest and verify natural spawning, lead, cargo, model, animation and egg in a client; style checker needs SciPy.
 
