@@ -175,8 +175,7 @@ public final class RoomVerbs {
     private static void make(Settlement s, CommodityRegistry goods, Open o, Map<String, Double> made) {
         RoomCatalog.Unlock u = o.unlock();
         if (goods.get(u.good()).isEmpty() || Settlement.REAL_WORK.test(s, u.trade())) return;
-        long workers = s.people.stream().filter(p -> u.trade().equals(p.profession) && !p.isChild(s.day)
-                && !p.employed() && !Absences.away(s, p)).count();
+        long workers = makeWorkers(s, u.trade());
         double amount = Math.min(workers, (long) o.rooms() * Settlement.WORKERS_PER_ROOM) * u.amount();
         for (Map.Entry<String, Double> in : u.from().entrySet()) {
             if (in.getValue() > 0) amount = Math.min(amount, Math.max(0, s.market.stock(in.getKey())) / in.getValue());
@@ -185,5 +184,11 @@ public final class RoomVerbs {
         for (Map.Entry<String, Double> in : u.from().entrySet()) s.market.addStock(in.getKey(), -amount * in.getValue());
         s.market.addStock(u.good(), amount);
         made.merge(u.good(), amount, Double::sum);
+    }
+
+    /** Workers available for a room's make verb, including those without a normal workplace seat. */
+    public static long makeWorkers(Settlement s, String trade) {
+        return s.people.stream().filter(p -> trade.equals(p.profession) && !p.isChild(s.day)
+                && !p.employed() && !Absences.away(s, p)).count();
     }
 }

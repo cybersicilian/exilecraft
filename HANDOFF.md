@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 17:44 MST, by me: Verified existing tar pit generation data and crude oil refinery contract Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 17:44 MST, by me: Align database room make eligibility and clear removed keeping rules Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -67,9 +67,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Tar pits [#3273](https://github.com/cybersicilian/exilecraft/issues/3273) (12/20):** Existing named bowl, Outlands placement, Oritech crude and ledger entries were checked against their generated data and refinery tag; generator reproduces the checked-in files. New-world generation and appearance remain unverified in game; keep #3273 open until checked.
 
-**Dissonance [#3646](https://github.com/cybersicilian/exilecraft/issues/3646) (12/20):** Seal, salt wash, shardglass and Gravebell are wired; spread overflow and the GameTest Seal flag were fixed. Compile, run GameTests and check gameplay and rates under #3646.
+**Room verbs [#3305](https://github.com/cybersicilian/exilecraft/issues/3305) (12/20):** Database rules and snapshot updated; Rust checks pass, Java and live database verification remain. Worker eligibility needs reconciliation for unread deaths and moves. See [current state detail](docs/handoff/current-state-archive.md).
 
 **Tepui endemics [#3275](https://github.com/cybersicilian/exilecraft/issues/3275) (12/20):** Removed Blooming Nature’s two original jungle Bird of Paradise features; the existing tepui cap placement, herbarium and alchemy entries remain. JSON and upstream feature IDs checked; newly generated worlds and collecting/alchemy gameplay remain unverified. Flutter placement and overworld spawn removal also need runtime verification. Keep #3275 open.
+
 
 **Realm trade [#1920](https://github.com/cybersicilian/exilecraft/issues/1920) (2026-12-20):** Live Rust module far-town trade and focused tests exist, and full rules Cargo (including nine golden histories) and module Cargo pass. History SyntheticTowns does not run trade or carry its ledger; implement Java/Rust history parity and golden coverage before closing #1920. Portability guard fixed; #3645 closed.
 
@@ -94,9 +95,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Valkyrie Queen [#731](https://github.com/cybersicilian/exilecraft/issues/731) (12/20):** Challenge-order wrap fixed and focused Java check passed. Slice uncompiled and unbooted; complete the [Queen plan](docs/bosses/aether-side-bosses.md), ParryWindow GameTest and four-player check at #632.
 
-**Long Noon #3300 (12/20):** Existing biome spawns, Belfry, dust recipes, outfit and generic repair verb are present; Act 10 pacing reports 234 rows. Overlapping players no longer multiply sunlight scan output. The quarter-rate helper has no production callers, the scan injects FE rather than routing the existing laser mirrors and sinks, and the Mirror Raider has no base-targeting behavior. Complete and verify those under [#3300](https://github.com/cybersicilian/exilecraft/issues/3300); Java is uncompiled and runtime checks are unrun.
+**Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300) (12/20):** Implementation and gameplay verification remain; see [current state detail](docs/handoff/current-state-archive.md).
 
-**Stillwork #3302 (12/20):** The biome spawns, Tensium ore and drone loot, Great Dial and Horologist repair definition exist; Act 10 has 234 pacing rows. The rule only scans nearby vanilla furnaces and is incomplete for off-rule machines; the shaft-wound spring is absent, and the gear raider has no shaft-targeting behavior. Deduplicated overlapping player furnace scans. Java is uncompiled and gameplay unverified; continue [#3302](https://github.com/cybersicilian/exilecraft/issues/3302).
+**Stillwork [#3302](https://github.com/cybersicilian/exilecraft/issues/3302) (12/20):** Implementation and gameplay verification remain; see [current state detail](docs/handoff/current-state-archive.md).
 
 **Sand-swimmer #2183 (12/20):** Reload test passed; remaining runtime and model work is in [current state detail](docs/handoff/current-state-archive.md).
 
@@ -250,9 +251,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-20 17:44 MST** · me · `ej/20261220-174304-cecc80` at `54b4fa8`, no commits · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game. **Decided:** Retain existing implementation; source and generated data already satisfy the requested placement and refinery contract.
-- **2026-12-20 17:44 MST** · me · `h-00db17` — Align database room make eligibility and clear removed keeping rules **Next:** Keep #3305 open: compile Java, verify a live database push and step, and resolve aggregate worker eligibility across unread deaths and moves.
-- **2026-12-20 17:43 MST** · me · `h-7dc710` — Remove upstream jungle Bird of Paradise generation for Tepui endemism **Next:** Keep #3275 open; verify new-world tepui cap placement, collecting and alchemy, and Flutter spawn removal in game.
-- **2026-12-20 17:36 MST** · codex-mcp-client · `h-5fab83` — Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. **Next:** Compile affected mods and run Dissonance GameTests, then complete Ian's biome and interaction checks and tune the spread rate under #3646. **Issues:** opened #3646; closed #3296.
+- **2026-12-20 17:44 MST** · me · `ej/20261220-174055-79cd55` at `54b4fa8`, no commits · `h-00db17` — Align database room make eligibility and clear removed keeping rules **Next:** Keep #3305 open: compile Java, verify a live database push and step, and resolve aggregate worker eligibility across unread deaths and moves. **Decided:** Reuse local RoomVerbs worker eligibility in the pushed make snapshot; accept older snapshots without worker counts.
+- **2026-12-20 17:43 MST** · me · `ej/20261220-174136-b1080b` at `54b4fa8`, no commits · `h-7dc710` — Remove upstream jungle Bird of Paradise generation for Tepui endemism **Next:** Keep #3275 open; verify new-world tepui cap placement, collecting and alchemy, and Flutter spawn removal in game. **Decided:** Remove the two original Blooming Nature placed features globally in overworld removal phase; retain existing cap placement and herbarium and alchemy entries.
+- **2026-12-20 17:36 MST** · codex-mcp-client · `ej/20261220-173401-4ab017` at `0cddff2`, no commits · `h-5fab83` — Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. **Next:** Compile affected mods and run Dissonance GameTests, then complete Ian's biome and interaction checks and tune the spread rate under #3646. **Decided:** Existing source wires the four feature paths; gameplay verification is tracked separately rather than represented as completed. **Issues:** opened #3646; closed #3296.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 17:27 MST** · me · `h-0eedca` — Fixed portable geometry and feeder tests; rules and module Cargo suites pass **Next:** Implement #1920 trade in Java and Rust SyntheticTowns history and verify golden parity; current trade only runs in the live module ledger. **Issues:** closed #3645.
 - **2026-12-20 17:19 MST** · me · `h-b895f2` — Anchor existing delve story contents to set-piece role glyphs **Next:** Keep #3241 open: verify delves and Haunts in game, test traversal and implement missing role, whole-delve and world-once semantics.

@@ -163,6 +163,7 @@ class RoomVerbsTest {
         assertEquals("miner", make.get("trade").getAsString());
         assertEquals("gems", make.get("good").getAsString());
         assertEquals(1, make.get("rooms").getAsInt());
+        assertEquals(3, make.get("workers").getAsLong());
         assertEquals(0.05, make.get("amount").getAsDouble(), 1e-9);
         assertEquals(1.0, make.getAsJsonObject("from").get("ore").getAsDouble(), 1e-9);
     }

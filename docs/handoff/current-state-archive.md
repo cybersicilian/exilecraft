@@ -40,3 +40,12 @@
 
 
 **Hollowing #3244 (12/20):** A tagged Haunt Heart is now placed in a clear spot in newly generated Haunt heart rooms when Exile Tinkers is present; the surface lantern no longer triggers Hollowing. JSON and diff checks passed; Java was not compiled and no game was run. The existing implementation is incomplete: its overcap scales every positive item attribute rather than rerolling only the chosen affix past cap; sealing only guards some pack stations, not every Apotheosis or other modification route; and the GameTest is not registered. Verify heart placement and interaction in a Haunt, implement and test those missing guarantees, and keep [#3244](https://github.com/cybersicilian/exilecraft/issues/3244) open.
+
+
+**Room verbs [#3305](https://github.com/cybersicilian/exilecraft/issues/3305) (12/20):** Existing snapshot and database rules carry keep, yield, make and coin. The snapshot now counts workers eligible for room make using the local rule; the Rust day clears removed keeping factors. The 24 focused Rust life tests pass and the database module compiles (its unit suite has zero tests). Java is uncompiled and a live push/step remains unverified. Worker eligibility is an aggregate from the last game snapshot, bounded by database residents; pending database deaths or migrations can temporarily make it inaccurate until the game catches up. Keep #3305 open for end-to-end verification and resolving that limitation.
+
+
+**Stillwork #3302 (12/20):** The biome spawns, Tensium ore and drone loot, Great Dial and Horologist repair definition exist; Act 10 has 234 pacing rows. The rule only scans nearby vanilla furnaces and is incomplete for off-rule machines; the shaft-wound spring is absent, and the gear raider has no shaft-targeting behavior. Deduplicated overlapping player furnace scans. Java is uncompiled and gameplay unverified; continue [#3302](https://github.com/cybersicilian/exilecraft/issues/3302).
+
+
+**Long Noon #3300 (12/20):** Existing biome spawns, Belfry, dust recipes, outfit and generic repair verb are present; Act 10 pacing reports 234 rows. Overlapping players no longer multiply sunlight scan output. The quarter-rate helper has no production callers, the scan injects FE rather than routing the existing laser mirrors and sinks, and the Mirror Raider has no base-targeting behavior. Complete and verify those under [#3300](https://github.com/cybersicilian/exilecraft/issues/3300); Java is uncompiled and runtime checks are unrun.
