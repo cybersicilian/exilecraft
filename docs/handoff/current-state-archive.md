@@ -37,3 +37,6 @@
 
 
 - [#2310](https://github.com/cybersicilian/exilecraft/issues/2310): existing map folio and signed letters submit realm orders. Letter events now run even without a chronicle teller, and the cached local view is invalidated when orders change. Still uncompiled and unverified in game: exercise actual table click through forged-claim war and season-event delivery through letter reply; the existing GameTest calls submission and delivery directly and does not prove either end-to-end outcome. Check offline recipients and local versus module turn behavior.
+
+
+**Hollowing #3244 (12/20):** A tagged Haunt Heart is now placed in a clear spot in newly generated Haunt heart rooms when Exile Tinkers is present; the surface lantern no longer triggers Hollowing. JSON and diff checks passed; Java was not compiled and no game was run. The existing implementation is incomplete: its overcap scales every positive item attribute rather than rerolling only the chosen affix past cap; sealing only guards some pack stations, not every Apotheosis or other modification route; and the GameTest is not registered. Verify heart placement and interaction in a Haunt, implement and test those missing guarantees, and keep [#3244](https://github.com/cybersicilian/exilecraft/issues/3244) open.
