@@ -94,8 +94,7 @@ needed the generator patched in two places (its bedrock, and the lava it pours u
 instead, still in midnight water, where neither patch is needed: over a basin the overworld's floor simply falls away
 to y -62, out of sight, and you cross 36 blocks above it. The shared band is therefore -48 to 16, not -64 to -17.
 
-**Not built yet:** the shared band's building mirror (`SkyBand`), vehicles crossing with a ship, the zones' sound
-beds, pressure bands and hull ratings (the Deep's rule runs on unchanged, which is far too harsh at depth), and the
+**Not built yet:** the shared band's building mirror (`SkyBand`), vehicles crossing with a ship, pressure bands and hull ratings (the Deep's rule runs on unchanged, which is far too harsh at depth), and the
 living Holds: towns, the Drift, the Tread's caravans, the shelled people (#3617). Sea-floor landmarks of the overworld
 don't yet refuse a basin (#3610).
 
@@ -149,6 +148,13 @@ Dimstair). The bestiary's Abyssal Chasm entries now list the Fathom's zones as h
 
 **Stand-ins.** Hold shell is calcite and smooth quartz, lamp polyps are froglights, and the Deep Ones' stone falls
 back to blackstone without Alex's Caves. Their own blocks, with the growing-on-a-frame verb, are #3617.
+
+### Sound beds (2026-12-21, #3687)
+
+All three Fathom biomes are named in AmbientSounds’ ocean region by `tools/soundbeds.py` (under
+`mods/exile-wilderness`), without assigning ocean world-generation tags. The existing underwater and deep-ocean
+regions provide the shared water bed and occasional whale calls when their conditions match. Client listening and
+biome transitions remain unverified: the game-slot guard could not inspect processes in this sandbox.
 
 ### Pressure implementation investigation (2026-12-21, #3689)
 
