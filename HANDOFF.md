@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 17:48 MST, by me: Inspect existing Outwash rock flour source and gem polish integration Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 17:51 MST, by me: Verify gorse integration and preserve item sprites during regeneration Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,7 +65,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing item, Outwash gravel shovel find, ledger row and polish recipes are wired. Static inspection confirms the wheel uses gem dust made from rock flour; the find and recipes remain unverified in game. Keep #3271 open for gameplay verification.
+**Gorse [#3266](https://github.com/cybersicilian/exilecraft/issues/3266) (12/20):** Existing shrub, worldgen, harvesting, sprites, dye and fuel data inspected; fixed generator to preserve the shipped item models. Static resource checks pass. Java remains uncompiled and new-world placement, harvesting, dye and kiln use need in-game verification; keep #3266 open.
+
+**Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing find and polish integration inspected; gameplay verification remains open.
 
 **Tar pits [#3273](https://github.com/cybersicilian/exilecraft/issues/3273) (12/20):** Existing named bowl, Outlands placement, Oritech crude and ledger entries were checked against their generated data and refinery tag; generator reproduces the checked-in files. New-world generation and appearance remain unverified in game; keep #3273 open until checked.
 
@@ -251,11 +253,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 17:51 MST** · me · `ej/20261220-175003-386f0e` at `7e0ba2c`, no commits · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel. **Decided:** Gorse uses existing kiln kindling and short 240-tick fuel; the kiln retains its normal energy and firing requirements.
 - **2026-12-20 17:48 MST** · me · `ej/20261220-174713-473258` at `e4eed5e`, no commits · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game. **Decided:** Rock flour feeds the existing gem-dust lapidary step through its established conversion recipes.
 - **2026-12-20 17:46 MST** · me · `ej/20261220-174442-859a39` at `2690724`, no commits · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior. **Decided:** Record biome-wide matching block drops and the existing grout-free seared brick yield accurately.
-- **2026-12-20 17:44 MST** · me · `ej/20261220-174304-cecc80` at `54b4fa8`, no commits · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game. **Decided:** Retain existing implementation; source and generated data already satisfy the requested placement and refinery contract.
-- **2026-12-20 17:44 MST** · me · `ej/20261220-174055-79cd55` at `54b4fa8`, no commits · `h-00db17` — Align database room make eligibility and clear removed keeping rules **Next:** Keep #3305 open: compile Java, verify a live database push and step, and resolve aggregate worker eligibility across unread deaths and moves. **Decided:** Reuse local RoomVerbs worker eligibility in the pushed make snapshot; accept older snapshots without worker counts.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 17:44 MST** · me · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game.
+- **2026-12-20 17:44 MST** · me · `h-00db17` — Align database room make eligibility and clear removed keeping rules **Next:** Keep #3305 open: compile Java, verify a live database push and step, and resolve aggregate worker eligibility across unread deaths and moves.
 - **2026-12-20 17:43 MST** · me · `h-7dc710` — Remove upstream jungle Bird of Paradise generation for Tepui endemism **Next:** Keep #3275 open; verify new-world tepui cap placement, collecting and alchemy, and Flutter spawn removal in game.
 - **2026-12-20 17:36 MST** · codex-mcp-client · `h-5fab83` — Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. **Next:** Compile affected mods and run Dissonance GameTests, then complete Ian's biome and interaction checks and tune the spread rate under #3646. **Issues:** opened #3646; closed #3296.
 - **2026-12-20 17:27 MST** · me · `h-0eedca` — Fixed portable geometry and feeder tests; rules and module Cargo suites pass **Next:** Implement #1920 trade in Java and Rust SyntheticTowns history and verify golden parity; current trade only runs in the live module ledger. **Issues:** closed #3645.
@@ -266,7 +269,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 17:01 MST** · codex-mcp-client · `h-8551bd` — Installed and tested wave 9 through bf30ea225. **Next:** Trace server waits and chunk loading under comparable load in #3573.
 - **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
 - **2026-12-20 16:45 MST** · me · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341
-- **2026-12-20 16:42 MST** · me · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
