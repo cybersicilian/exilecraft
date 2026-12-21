@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 18:11 MST, by me: Audit capital migration lookup and runtime prerequisites #3551 Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 18:32 MST, by me: Audited existing #2530 slice 8 implementation and pack deuterium wiring Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -263,11 +263,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 18:32 MST** · me · `ej/20261220-183005-429192` at `ba20f95`, no commits · `h-81a286` — Audited existing #2530 slice 8 implementation and pack deuterium wiring **Next:** Keep #2530 open: verify real Oritech beam delivery and CelesTech fuel paths, Act 8/9 gating and ledger, and benchmark the 112-radius thermonuclear crater against slice 5 limits. **Decided:** CelesTech deuterium is supplied through the progression datapack c:deuterium fluid tag; existing GameTests call receiver methods directly and the crater benchmark covers radius 48 only.
 - **2026-12-20 18:11 MST** · me · `ej/20261220-180958-419c5e` at `705430d`, no commits · `h-2f6350` — Audit capital migration lookup and runtime prerequisites #3551 **Next:** Keep #3551 open: replay a pre-history saved start on old and upgraded builds, verify locate and seat duplicate, then implement and test a world-aware guard if needed. **Decided:** Do not add a saved-start check to placement without a safe world-aware access design; placement receives only generator state.
 - **2026-12-20 18:10 MST** · me · `ej/20261220-180926-40eaf9` at `705430d`, no commits · `h-38b12a` — Audit existing seed packet test fix and attempt module GameTest **Next:** Keep #3525 open; run :exile-genomics:runGameTestServer with the game-slot guard in an environment with Gradle cache and process access, and verify both pinned-packet tests. **Decided:** Retain the existing drop-enabled breaks; packaged runner evidence does not establish the requested module-specific run.
-- **2026-12-20 18:07 MST** · me · `ej/20261220-180526-802a22` `c1f2383`→`70cdc16` (1 commit) · `h-6ad61e` — Audit existing windmill work and clarify remaining verification **Next:** Keep #2700 open: build with the shared queue, run a Create-loaded GameTest that asserts bearing output, check client rendering and goggles, implement the mill sound and town worldgen. **Decided:** Speed upgrades and forming trigger already implemented; the registry-only GameTest is not evidence of bearing output.
-- **2026-12-20 18:05 MST** · me · `ej/20261220-180315-2c3b0a` at `c1f2383`, no commits · `h-51a4e0` — Recheck Annal U1 kernel tests and renew stale T1 law receipt **Next:** Keep #3165 open: measure full world-size re-roll including restored root; obtain K9–K16 acceptance and freeze the waist; #3184 remains open. **Decided:** Report the small in-memory branch timing separately from the unmeasured world-size end-to-end gate; receipt verifies fold_snoc only.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 18:07 MST** · me · `h-6ad61e` — Audit existing windmill work and clarify remaining verification **Next:** Keep #2700 open: build with the shared queue, run a Create-loaded GameTest that asserts bearing output, check client rendering and goggles, implement the mill sound and town worldgen.
+- **2026-12-20 18:05 MST** · me · `h-51a4e0` — Recheck Annal U1 kernel tests and renew stale T1 law receipt **Next:** Keep #3165 open: measure full world-size re-roll including restored root; obtain K9–K16 acceptance and freeze the waist; #3184 remains open.
 - **2026-12-20 18:05 MST** · codex-mcp-client · `h-ad1377` — Correct stale Annal epic and factory roadmap status against existing implementation and issues. **Next:** Continue phase acceptance work under #3163: U1 #3165, U3 integration and recorded parity #3167/#3185, and bottleneck performance #3186.
 - **2026-12-20 17:56 MST** · me · `h-e148f6` — Correct Annal event sample duration and skipped-step accounting; 261891 of 449618 steps skipped **Next:** Keep #3186 open: implement exact part-speed acceleration and a sub-second bottlenecked year benchmark.
 - **2026-12-20 17:51 MST** · me · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel.
@@ -278,7 +279,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 17:43 MST** · me · `h-7dc710` — Remove upstream jungle Bird of Paradise generation for Tepui endemism **Next:** Keep #3275 open; verify new-world tepui cap placement, collecting and alchemy, and Flutter spawn removal in game.
 - **2026-12-20 17:36 MST** · codex-mcp-client · `h-5fab83` — Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. **Next:** Compile affected mods and run Dissonance GameTests, then complete Ian's biome and interaction checks and tune the spread rate under #3646. **Issues:** opened #3646; closed #3296.
 - **2026-12-20 17:27 MST** · me · `h-0eedca` — Fixed portable geometry and feeder tests; rules and module Cargo suites pass **Next:** Implement #1920 trade in Java and Rust SyntheticTowns history and verify golden parity; current trade only runs in the live module ledger. **Issues:** closed #3645.
-- **2026-12-20 17:19 MST** · me · `h-b895f2` — Anchor existing delve story contents to set-piece role glyphs **Next:** Keep #3241 open: verify delves and Haunts in game, test traversal and implement missing role, whole-delve and world-once semantics.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
