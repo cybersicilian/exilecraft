@@ -120,7 +120,7 @@ public class DreadLichEntity extends PartedBoss implements GeoEntity {
     /** Level 48, an Act 6 side boss. His attack damage is Wail of Names, the unit his other blows are weighed in. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 2600.0)
+                .add(Attributes.MAX_HEALTH, 8000.0)
                 .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.ATTACK_DAMAGE, 16.0)

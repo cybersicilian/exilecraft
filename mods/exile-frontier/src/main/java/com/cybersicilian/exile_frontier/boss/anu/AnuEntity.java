@@ -123,7 +123,7 @@ public class AnuEntity extends PartedBoss implements GeoEntity {
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 2400.0)
+                .add(Attributes.MAX_HEALTH, 5200.0)
                 .add(Attributes.ARMOR, 8.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.ATTACK_DAMAGE, 14.0)

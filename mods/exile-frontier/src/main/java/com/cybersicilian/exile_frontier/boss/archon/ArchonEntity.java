@@ -109,7 +109,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
     /** The Afterlight's last fight, level 100. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 5000.0)
+                .add(Attributes.MAX_HEALTH, 40500.0)
                 .add(Attributes.ARMOR, 18.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)

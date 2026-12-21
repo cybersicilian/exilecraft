@@ -123,7 +123,7 @@ public class DreadQueenEntity extends PartedBoss implements GeoEntity {
     /** Level 50, an Act 6 side boss. Her attack damage is Throne's Reach (20%), the unit her other blows are weighed in. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 2800.0)
+                .add(Attributes.MAX_HEALTH, 8000.0)
                 .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.ATTACK_DAMAGE, 18.0)
