@@ -287,11 +287,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 21:15 MST** · me · `h-96abaa` — Investigate generated town quay integration **Next:** Keep #3507 open: implement coastal and late sea-lane quay placement and verify feature, room, and BARGE behavior
 - **2026-12-20 21:15 MST** · me · `h-2b3c45` — Add amp eel organ drop for Keel Widow **Next:** Keep #3508 open: build lure, Drowned Bank, swell and full fight, assets and verify trial and generation; replace organ placeholder icon
 - **2026-12-20 21:10 MST** · me · `h-00a4a4` — Wire beryllium and zirconium element roads and repair thorium lab requirements **Next:** Keep #2782 open: verify pack tags, recipe visibility, gem ingredient and thorium sources in game; Java uncompiled
 - **2026-12-20 21:08 MST** · codex-mcp-client · `h-0f9237` — Generate sky critter prompts and register remodels ahead of their assets. **Next:** Keep #2785 open: draft both concept sheets and model files where nested Codex shell works; generate assets and verify client and bestiary.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 20:35 MST** · me · `h-9afd9f` — Gate Strikefields strikes on storms and enable Weather2 in the Reach **Next:** Keep #3299 open: connect machine rate and native storm bolts, verify dimensions, grounding and gameplay
 - **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
 - **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
