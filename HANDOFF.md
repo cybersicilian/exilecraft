@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Artefact summon art [#3355](https://github.com/cybersicilian/exilecraft/issues/3355) (12/20):** Audit only; both still use vanilla bodies. `Act8Verbs.wyrmling` creates a Phantom and `Act10Verbs.WyrmBead` creates an Endermite. `Brought` stores ownership in a server-side weak map and persistent data; neither supplies a client-synchronized summon kind. Implement persistent, client-synchronized identity (including late tracking and reload), the two animated models and textures, then verify ordinary vanilla mobs retain their renderers and both summons render in game.
+
 - [#2310](https://github.com/cybersicilian/exilecraft/issues/2310): existing map folio and signed letters submit realm orders. Letter events now run even without a chronicle teller, and the cached local view is invalidated when orders change. Still uncompiled and unverified in game: exercise actual table click through forged-claim war and season-event delivery through letter reply; the existing GameTest calls submission and delivery directly and does not prove either end-to-end outcome. Check offline recipients and local versus module turn behavior.
 
 **Hollowed oath [#3308](https://github.com/cybersicilian/exilecraft/issues/3308) (12/20):** Existing oath and title adapter paths were audited. The defector must now be near both player and member; a regression GameTest was added. The bargain test bypasses the real place check, whose blackstone heuristic admits other citadel rooms. Use generated sigil-hall room bounds and test actual interactions, including the Vigil titled beat. Java is uncompiled and GameTests unrun; #3308 remains open.
