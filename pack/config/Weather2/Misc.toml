@@ -53,13 +53,13 @@
 	# Range: -1.7976931348623157E308 ~ 1.7976931348623157E308
 	sirenActivateDistance = 256.0
 	#-
-	Dimension_List_Weather = "minecraft:overworld"
+	Dimension_List_Weather = "minecraft:overworld,exile_frontier:strikefields"
 	#-
-	Dimension_List_Clouds = "minecraft:overworld"
+	Dimension_List_Clouds = "minecraft:overworld,exile_frontier:strikefields"
 	#-
-	Dimension_List_Storms = "minecraft:overworld"
+	Dimension_List_Storms = "minecraft:overworld,exile_frontier:strikefields"
 	#-
-	Dimension_List_WindEffects = "minecraft:overworld"
+	Dimension_List_WindEffects = "minecraft:overworld,exile_frontier:strikefields"
 	#-
 	blockBreakingInvokesCancellableEvent = true
 	#Server and client side, Locks down the mod to only do wind, leaves, foliage shader if on, etc. No weather systems, turns overcast mode on
