@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 21:34 MST, by me: Prevent skipped warnings and isolate hunting provocations by species (#3375) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 21:38 MST, by me: Add standalone check for shipped provocation thresholds (#3375) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Provocations [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20):** A standalone check exercises the shipped threshold rows. Grove warden, species-specific predators and hive/jelly remain to implement; machine integration and spawns need game verification.
 
 **Provocation spawns [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20):** Existing implementation now guarantees a warning before a spawn even for a large increment and isolates hunting counters by species; only player kills provoke. Pure rule compiled and exercised independently. Java integration is uncompiled; existing generic predator/guardian placeholders, jelly and hive behavior need review and in-game verification before closing the issue.
 
@@ -294,11 +296,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 21:38 MST** · me · `ej/20261220-213646-59f01c` `d85b688`→`3d03a2a` (3 commits) · `h-5bc676` — Add standalone check for shipped provocation thresholds (#3375) **Next:** Keep #3375 open: replace placeholder mobs with a grove warden and species-specific predators; implement hive and jelly; verify machine, spawn and in-game behavior. **Decided:** Check the shipped JSON rows against the pure rule without Gradle; do not present placeholder encounters as complete.
 - **2026-12-20 21:34 MST** · me · `ej/20261220-213323-a8add2` `db76027`→`b8653c2` (1 commit) · `h-661282` — Prevent skipped warnings and isolate hunting provocations by species (#3375) **Next:** Keep #3375 open: implement species-appropriate predators and actual grove warden and hive/jelly behavior; compile and verify machine and spawn integration in game. **Decided:** A threshold-crossing action always warns first; counters for hunting are per species and only player kills provoke.
 - **2026-12-20 21:34 MST** · codex-mcp-client · `ej/20261220-213141-0048eb` `db76027`→`83af821` (1 commit) · `h-3728bf` — Correct affix act gating and Charged conductive armour detection (#3373) **Next:** Keep #3373 open: compile and verify multi-trait icons and telegraphs, and Charged against metal and nonmetal armour in game. **Decided:** Reuse weather conductivity and Tinkers material detector for Charged; never unlock closed rows by fallback.
 - **2026-12-20 21:28 MST** · me · `ej/20261220-212631-454460` at `a8c2375`, no commits · `h-76ab9e` — Add campfire burning of glasswort into soda ash (#3350) **Next:** Keep #3350 open for full installed-mod reuse audit and in-game verification of Salt Marsh generation, campfire and glass recipe. **Decided:** Reuse ChemLib sodium carbonate and existing glass batch; keep existing heated-tub route and add direct campfire burning.
-- **2026-12-20 21:21 MST** · me · `ej/20261220-211932-819ce1` at `633ef16`, no commits · `h-54f5ef` — List rare creatures per act in the content census **Next:** Keep #3521 open: implement rare budget and party scaling, look-at marker, act spawn packs and reader; verify spawn composition in GameTest. **Decided:** Use bestiary rare flags and act spans for the census; retain generated rare index separately from act pack definitions.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 21:21 MST** · me · `h-54f5ef` — List rare creatures per act in the content census **Next:** Keep #3521 open: implement rare budget and party scaling, look-at marker, act spawn packs and reader; verify spawn composition in GameTest.
 - **2026-12-20 21:21 MST** · me · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game.
 - **2026-12-20 21:20 MST** · codex-mcp-client · `h-0d31d5` — Route Cybernetics Interface remote use through the existing server gesture packet (#3554). **Next:** Keep #3554 open: compile and verify a crouched, empty-handed implanted player with Interface can use a terminal five blocks away; check missing perk, implant and blocked line of sight.
 - **2026-12-20 21:16 MST** · me · `h-59629a` — Attempt power leech play check (#3533); game-slot process inspection denied **Next:** Keep #3533 open: run charged Oritech machine scenario where game-slot process inspection works, and verify seek, latch, effects, drain, release and retaliation.
@@ -309,7 +312,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 20:35 MST** · me · `h-9afd9f` — Gate Strikefields strikes on storms and enable Weather2 in the Reach **Next:** Keep #3299 open: connect machine rate and native storm bolts, verify dimensions, grounding and gameplay
 - **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
 - **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
-- **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
