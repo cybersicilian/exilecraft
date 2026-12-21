@@ -210,10 +210,11 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 **Annal daemon [#3189](https://github.com/cybersicilian/exilecraft/issues/3189) (12/20):** Batch tail frames now recover all rows or none after a torn write; legacy single-row frames remain readable, but older readers need the updated format. Store and daemon Rust tests pass. The existing Unix-gated TCP, owner token, range streaming and Java client are partial U2 pieces; native rules, signed deeds, non-Unix TCP, in-process fallback, game-managed sidecar and the under-5-ms game round trip remain open.
 
 
+**Fishing progression [#3608](https://github.com/cybersicilian/exilecraft/issues/3608) (12/20):** Regenerated the progression ledger and added level-one Fishing XP for all five made bait recipes. The progression check and regeneration verification pass; in-game XP was not tested.
+
 **Instrument HUD [#2949](https://github.com/cybersicilian/exilecraft/issues/2949) (12/20):** Existing nine synced gauges and overlay suppression were audited; creature tally switching and packet detail lengths were hardened. Figures now draw persistently beside rows, and names appear on pointer hover or Alt. Hover availability while playing, layout, reading fidelity, compilation, GameTests and live display remain unverified; keep #2949 open.
 
 **Starforge transfer [#2987](https://github.com/cybersicilian/exilecraft/issues/2987) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
-
 
 **Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** The Wallwright and Hollowed defector have distinct generated wide and slim outfit parts, registered in the look kit. `python3 tools/skins/build.py --check` passes; in-game appearance has not been checked.
 

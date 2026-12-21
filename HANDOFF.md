@@ -68,14 +68,14 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Tolling Ring [#2646](https://github.com/cybersicilian/exilecraft/issues/2646) (12/20):** Chain, clip, sprites and sounds wired; compilation and in-game verification remain.
 
-**Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
+**Lab replay [#3257](https://github.com/cybersicilian/exilecraft/issues/3257) (12/20):** Existing implementation and tests need the requested sequenced-assembly, actual-unload GameTest. Game-slot process inspection was denied; nothing ran. See [details](docs/handoff/lab-replay-3257.md).
 
-
-**Fishing progression [#3608](https://github.com/cybersicilian/exilecraft/issues/3608) (12/20):** Regenerated the progression ledger and added level-one Fishing XP for all five made bait recipes. The progression check and regeneration verification pass; in-game XP was not tested.
+**Fishing progression [#3608](https://github.com/cybersicilian/exilecraft/issues/3608) (12/20):** Progression regenerated; checks pass, in-game XP untested. [Details](docs/handoff/current-state-archive.md).
 **Annal daemon [#3189](https://github.com/cybersicilian/exilecraft/issues/3189) (12/20):** Recovery fixed; U2 work remains. [Details](docs/handoff/current-state-archive.md).
 
-**Instrument HUD [#2949](https://github.com/cybersicilian/exilecraft/issues/2949) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
-**Fossils [#2531](https://github.com/cybersicilian/exilecraft/issues/2531) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
+**Instrument HUD [#2949](https://github.com/cybersicilian/exilecraft/issues/2949) (12/20):** UI and sync changes need compilation and live verification. [Details](docs/handoff/current-state-archive.md).
+
+**Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
 **Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563) (12/20):** Investigated reproducibility; no pin implemented. The compiled fallback contains 156 towns, but a local checkout, dependencies and host mods still affect future live plans. [Findings and next checks](docs/handoff/wayworks-2026-12.md).
 
@@ -316,8 +316,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:27 MST** · codex-mcp-client · `ej/20261220-222637-4bbb85` at `8e584e9`, no commits · `h-72a94f` — Regenerated research technologies against the current ledger and verified all nine act capstones (#3258). **Next:** Ian to decide whether capstones gate anything beyond patterns; never permit research to skip a boss. Keep #3258 open for that decision. **Decided:** Retain existing pattern-only unlocks pending Ian's decision.
 - **2026-12-20 22:26 MST** · me · `ej/20261220-222412-c3a6e6` at `c7cbd5c`, no commits · `h-20f95e` — Investigated existing lab replay implementation and outstanding #3257 acceptance test **Next:** Implement and run a sequenced-assembly kit-line GameTest with real chunk unload and input exhaustion; game-slot process inspection was denied in this sandbox. **Decided:** Keep #3257 open: existing press and hopper test with simulated unload is not the requested end-to-end proof.
 - **2026-12-20 22:24 MST** · me (after codex-mcp-client) · `ej/20261220-190608-ab3821` at `5c00d77`, no commits · `h-2de160` — Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations **Next:** Keep #2646 open for compilation and in-game visual and sound verification, including chain motion and stroke timing. **Decided:** Reuse existing toll and Hush events for each stroke; deploy rigid links while the existing client tenor drop unfolds them.
+- **2026-12-20 22:21 MST** · me · `ej/20261220-221938-a6c3a4` at `77ada37`, no commits · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified. **Decided:** Made bait uses a separate level-one Fishing rule with 3 XP per craft; preserve level-30 lure rules. Represent the Lich lieutenants as a mechanic so the shared baron entity retains its Act 5 row.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-20 22:21 MST** · me · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified.
 - **2026-12-20 22:20 MST** · me · `h-12d213` — Make Annal batch recovery all-or-nothing (#3189) **Next:** Finish native rules and signed deed batches, non-Unix TCP, JVM fallback and game sidecar; test the real game turn under 5 ms; keep #3189 open.
 - **2026-12-20 22:15 MST** · me · `h-618791` — Show persistent figures and pointer labels for #2949 instrument rows **Next:** Keep #2949 open: verify pointer access and HUD layering, all nine readings and packet delivery in game; compile and run GameTests when authorized.
 - **2026-12-20 22:12 MST** · me · `h-d12ac1` — Investigated existing shared structure spacing for #3561; fresh seed 27 survey remains unverified. **Next:** Keep #3561 open: validate actual generated bounding boxes and ranks (including reported pairs and the two prior residual overlaps), then run a fresh seed 27 survey through the game slot; consider cab…
