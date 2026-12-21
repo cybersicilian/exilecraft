@@ -150,3 +150,10 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 **Provocation spawns [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20):** Existing implementation now guarantees a warning before a spawn even for a large increment and isolates hunting counters by species; only player kills provoke. Pure rule compiled and exercised independently. Java integration is uncompiled; existing generic predator/guardian placeholders, jelly and hive behavior need review and in-game verification before closing the issue.
 
+
+
+**Cloud underside [#3491](https://github.com/cybersicilian/exilecraft/issues/3491) (12/20):** Interpolated mountain distances and added smooth variation to the outer closure fade while preserving the closed core. Java and the new regression test are unbuilt; the game-slot guard could not inspect processes, so the required y~70 mountain screenshot and visual acceptance remain open.
+**Olsyippius templates [#3480](https://github.com/cybersicilian/exilecraft/issues/3480) (12/20):** Investigated placement and recorded the four pieces’ coordinates and integration constraints in `docs/places/olsyippius.md`. All four designs, templates, placement changes and in-game checks remain open; quarter templates are not currently placed by `Capitals.lay`.
+
+
+**Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** Existing seasonal giant, bestiary and rules tests are present. Target selection now considers only towns eligible for an invasion, preventing an unwatched larger town from blocking a watched one. Three pure rules tests passed with a standalone Java harness; Legends integration is uncompiled and its GameTest and in-game encounter remain unverified. Invasions require a player within 128 blocks, despite the giant rules' 512-block selection range; assess that constraint in the game check.
