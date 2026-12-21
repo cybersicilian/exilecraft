@@ -116,30 +116,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Cuttlefish [#3660](https://github.com/cybersicilian/exilecraft/issues/3660):** Camouflage samples the first non-water, non-air block down to the world floor instead of only five blocks; a GameTest covers deep sampling and changing substrate. Generated roster and skins pass checks, and both intended biome modifiers list it. Compilation, GameTest, natural spawning and client inspection remain open: sandbox denied the build queue and game-slot process inspection. Map colour is a single uniform tint, not a texture or pattern; no special drop was specified.
 
-
-
-
-
-
-
 - [#3667](https://github.com/cybersicilian/exilecraft/issues/3667): Vampire Squid escape has a brief visible cloak pose and reload visibility fix; compile, GameTest, natural Fathom spawn and client appearance/behavior inspection remain unverified. Escape uses a random nearby water target.
 
-
-
-
-
-
-
 Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
-
-
-
-
-
-
-
-
-
 
 Further work and its latest recorded status are in the [2026-12-20 status archive](docs/handoff/current-state-2026-12-20.md) and the linked issues.
 
@@ -264,8 +243,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 15:13 MST** · me · `ej/20261221-151004-b89096` at `4418f36`, no commits · `h-e087ba` — Add generated rope cradle to both pen float states (#3506); texture art remains open **Next:** Redraw all eleven sea farming textures and visually inspect the float and textures in game. **Decided:** Reuse Exile Core fish-pot rope texture for the cradle; keep the existing fed and unfed cask tops.
 - **2026-12-21 14:19 MST** · me (after codex-mcp-client) · `main` `8adadcd`→`1dc732f` (50 commits) · `h-ac7197` — Expose Lorelog answers through the game child and preserve fallen-seat shells when the portal destination is unavailable (#3208, #1421) **Next:** Wire a data-defined quest and Unknown status; compile and verify fallen seats, Chronicle and succession in a fresh world; complete client art review #3628. Slot guard cannot inspect processes in this sandbox. **Decided:** Query only schema-known typed events and carry the complete log horizon separately; legacy history documents are not exposed as typed facts.
 - **2026-12-21 10:52 MST** · me · `ej/20261221-105117-6ce5f2` at `bcf8179`, no commits · `h-c5c64b` — Checked ocean wave 2 tide formulas and identified sandbox blockers (#3505) **Next:** Add and run requested GameTests, compile Core Commons Wilderness, and inspect tides in a client; harvest XP remains absent.
-- **2026-12-21 08:26 MST** · codex-mcp-client · `ej/20261221-082512-4135ab` at `1ba6142`, no commits · `h-000570` — Investigated Hold shell and lamp polyp integration (#3674); documented existing growth and landmark constraints. **Next:** Implement frame-grown shell and fed polyps with assets, acquisition and tests; verify growth, placement and landmarks in a client through the game slot. **Decided:** Keep existing sea-farm behavior intact; generated polyps must support both submerged and dry landmark placement.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-21 08:26 MST** · codex-mcp-client · `h-000570` — Investigated Hold shell and lamp polyp integration (#3674); documented existing growth and landmark constraints. **Next:** Implement frame-grown shell and fed polyps with assets, acquisition and tests; verify growth, placement and landmarks in a client through the game slot.
 - **2026-12-21 08:10 MST** · codex-mcp-client · `h-07f376` — Investigated Tread caravan and sea-floor road integration; recorded constraints and outstanding work (#3678). **Next:** Implement connected floor routes, Via Romana charting, floor-capable caravans and passage; verify generated routes and movement in game.
 - **2026-12-21 08:08 MST** · me · `h-86938d` — Assign Deepsong to new Fathom towns and give coast-born speakers partial comprehension (#3680) **Next:** Keep #3680 open: compile and run town GameTest, then verify speech and coast-born comprehension in a Fathom town.
 - **2026-12-21 07:38 MST** · me · `h-42596b` — Inspected existing Welkin sky settlements and validated sky worldgen JSON (#3589). **Next:** Keep #3589 open: run a client tour, verify Aviari Commons founding and clearance in generated terrain through the game slot.
@@ -276,7 +255,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 07:15 MST** · me · `h-36882e` — Investigated Fathom height survey and identified an additional solid-fill column mismatch (#3692). **Next:** Compare base columns and all heightmaps to structure-free generated blocks at noise stage with cache on and off; fix proven discrepancies and verify affected structure starts.
 - **2026-12-21 07:15 MST** · codex-mcp-client · `h-66ce0a` — Scrubbed eleven Fossils Legacy and Vampirism loot tables; cut-loot audit is clear (#3693). **Next:** Keep #3693 open: boot the pack through the game slot and verify representative loot tables load and roll useful loot without cut items.
 - **2026-12-21 07:14 MST** · codex-mcp-client · `h-fe3c70` — Fixed hole audit registry context for item components and Tinkers material selectors; added regression checks. **Next:** Other existing hole audit findings remain tracked by #3498.
-- **2026-12-21 07:12 MST** · codex-mcp-client · `h-eeda6c` — Recorded implementation-backed purpose verbs for Kobeko, Magpie and Former Self (#3695), and corrected Kobeko equipment description. **Next:** No remaining ledger work for #3695; verify full audit if its jar scan cannot finish.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
