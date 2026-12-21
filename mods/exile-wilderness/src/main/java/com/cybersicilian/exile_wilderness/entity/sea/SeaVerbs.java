@@ -189,7 +189,9 @@ final class SeaVerbs {
                 // Rides the surface; its threads sting whatever swims under it.
                 if (beat % 10 == 0) {
                     AABB threads = new AABB(c.getX() - 0.6, c.getY() - THREADS, c.getZ() - 0.6, c.getX() + 0.6, c.getY(), c.getZ() + 0.6);
-                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, threads, e -> !(e instanceof SeaCreature))) {
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, threads,
+                            e -> e != c && (!(e instanceof SeaCreature sea) || sea.kind != Kind.MAN_O_WAR)
+                                    && level.getFluidState(e.blockPosition()).is(FluidTags.WATER))) {
                         e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), c);
                         e.hurt(c.damageSources().mobAttack(c), 1);
                     }
