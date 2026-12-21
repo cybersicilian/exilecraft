@@ -29,6 +29,11 @@ public final class FantasyPlate {
 
     private FantasyPlate() {}
 
+    /** Cell size for a grid aligned down to its step, including the alignment loss at its near edge. */
+    public static int borderStep(int span) {
+        return Math.max(32, (int) ((Math.max(0L, (long) span) + MAX_BORDER_SIDE - 2) / (MAX_BORDER_SIDE - 1)));
+    }
+
     /** A simplified stream polyline: flat {@code [x0, z0, w0, x1, z1, w1, ...]} where {@code w} is width class 1..6. */
     public record StreamLine(int[] xzw, int maxWidth) {
         public int points() {
