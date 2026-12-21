@@ -65,6 +65,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Generated quays [#3507](https://github.com/cybersicilian/exilecraft/issues/3507) (12/20):** Investigation only; placement and late sea-lane integration remain. [Details](docs/handoff/wayworks-2026-12.md).
 **Keel Widow [#3508](https://github.com/cybersicilian/exilecraft/issues/3508) (12/20):** Eel organ drop added, uncompiled, with placeholder icon. Lure, bank, encounter and verification remain; see `docs/bosses/32-keel-widow.md`.
 
 **Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Beryl and zircon lab recipes and zirconium rod cladding are wired; thorium lab ring requirements corrected. Specific Apotheosis gem matching is implemented but Java is uncompiled and the roads are not tested in game. Verify tags, recipe visibility, gem matching and both thorium sources in a pack session; keep #2782 open until verified.
