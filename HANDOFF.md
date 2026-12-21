@@ -64,13 +64,15 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550) (12/20):** Avenue extensions descend to adjacent water in new generation; Java uncompiled. Verify a newly generated seed 314 Starwatch and Settler from saved blocks or in game; existing generated chunks are not retrofitted.
+**Windspar [#3540](https://github.com/cybersicilian/exilecraft/issues/3540) (12/20):** Eastward crown kit added; JSON parses, Java uncompiled. Gradle wrapper lock denied. Run both requested Dynamic Trees GameTests and inspect summit crowns; confirm prevailing wind direction.
+
+**Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550) (12/20):** Avenue edges descend to water in new chunks; Java uncompiled. Inspect fresh seed 314 Starwatch and Settler.
 
 **Wayworks households [#3494](https://github.com/cybersicilian/exilecraft/issues/3494):** [Status and verification](docs/handoff/capital-water-3550.md).
 
 **Crop readout [#3309](https://github.com/cybersicilian/exilecraft/issues/3309):** Jade and Ledger implemented; GameTest strengthened. Compile and live checks remain.
 
-**Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Floor checks pass pure tests; Java uncompiled. Client must check spawns, capture, model, animation and egg. Slot inspection denied. Living catch is the trophy.
+**Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Floor tests pass; Java uncompiled. Client check spawns, capture, model, animation and egg; slot inspection denied. Living catch is the trophy.
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635):** Core hooks need integration and client verification.
 
@@ -323,9 +325,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-20 23:09 MST** · me · `ej/20261220-230849-414317` at `213c56f`, no commits · `h-c480ca` — Checked #3502 seabed siting in source; client launch blocked by sandbox before Gradle started **Next:** Keep #3502 open: run the client with writable Gradle caches and working game-slot process inspection; inspect six freshly generated landmarks and Drowned Resonator guardians underwater. **Decided:** Retain the existing seabed height selection; source inspection cannot establish in-world placement or spawning.
-- **2026-12-20 23:09 MST** · me · `ej/20261220-230603-fb44d8` at `24b324c`, no commits · `h-a18fb2` — Implemented windspar wind-flagged Dynamic Trees growth kit for #3540; JSON parses, Java and runtime remain unverified. **Next:** Keep #3540 open: compile and run StaticTreesGameTest and TreeTonicsGameTest with Dynamic Trees, then inspect summit crowns and confirm prevailing wind direction. **Decided:** Use a consistent eastward prevailing wind pending a stable Welkin wind direction; do not sample transient weather during growth.
+- **2026-12-20 23:09 MST** · me · `h-a18fb2` — Added windspar wind-flagged growth (#3540); JSON parses. **Next:** Compile, run Dynamic Trees GameTests and inspect crowns. **Decided:** Eastward wind until a stable prevailing direction exists.
 - **2026-12-20 23:07 MST** · me · `ej/20261220-230544-cdaaad` at `24b324c`, no commits · `h-80ff68` — Investigated #3338 verification; Gradle wrapper lock denied by sandbox before compilation **Next:** Keep #3338 open: run :exile-commons:runGameTestServer with game-slot on a host with writable Gradle and slot caches; fix yard fixture or theft assertions if they fail. **Decided:** Existing implementation and revised tests remain unverified; do not claim acceptance until both stockpile GameTests pass.
-- **2026-12-20 23:02 MST** · me · `h-908f10` — Added waterline landings at capital avenue edges for #3550. **Next:** Keep #3550 open: compile and generate seed 314 anew, then inspect Starwatch and Settler gate access from saved world or in game; existing chunks do not retrofit.
+- **2026-12-20 23:02 MST** · me · `ej/20261220-230015-e20e66` at `02f10ec`, no commits · `h-908f10` — Added waterline landings at capital avenue edges for #3550. **Next:** Keep #3550 open: compile and generate seed 314 anew, then inspect Starwatch and Settler gate access from saved world or in game; existing chunks do not retrofit. **Decided:** Extend avenues locally within the skirt to preserve landmark placement and old-save locations.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 23:01 MST** · codex-mcp-client · `h-5bbed9` — Wired Deep and Void dishes into Act 6 and Act 8 kitchen research patterns (#3500); research generator check passes. **Next:** Implement Moon and Reach dishes, icons and GameTests; confirm jaw damage type; regenerate progression with complete pack index and compile and play-test.
 - **2026-12-20 23:01 MST** · me · `h-1532f1` — Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). **Next:** Keep #3309 open: compile, run FieldWaterGameTest and LedgerHereGameTest, and verify rice and desert crop Jade and Ledger in client.
