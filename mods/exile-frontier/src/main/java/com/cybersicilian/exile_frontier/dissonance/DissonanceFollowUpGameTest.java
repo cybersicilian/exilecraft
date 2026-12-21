@@ -8,6 +8,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -46,6 +48,38 @@ public final class DissonanceFollowUpGameTest {
             } finally {
                 FoundryData.get(level.getServer()).clearFlag(SourSpread.SEAL_FLAG);
             }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "sour_throat")
+    public static void aThroatJoinsOnlyReachableCaves(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos mouth = h.absolutePos(new BlockPos(2, 8, 2));
+        int x = mouth.getX(), y = mouth.getY(), z = mouth.getZ();
+        BoundingBox box = new BoundingBox(x, y - 6, z, x, y, z);
+        BlockState[] original = new BlockState[7];
+        for (int i = 0; i <= 6; i++) original[i] = level.getBlockState(mouth.below(i));
+        SourThroat.Lining stone = (a, b, c, down) -> Blocks.STONE.defaultBlockState();
+        SourThroat.Own outside = (a, b, c) -> false;
+        try {
+            for (int i = 0; i <= 6; i++) {
+                level.setBlock(mouth.below(i), (i == 0 || i >= 4 ? Blocks.AIR : Blocks.STONE).defaultBlockState(), 2);
+            }
+            h.assertFalse(SourThroat.open(level, box, x, y, z, -2, 6, 17L, (a, b, c) -> true, stone),
+                    "a rift cannot count itself as a cave");
+            for (var barrier : java.util.List.of(Blocks.BEDROCK, Blocks.PACKED_MUD, Blocks.WATER)) {
+                level.setBlock(mouth.below(2), barrier.defaultBlockState(), 2);
+                h.assertFalse(SourThroat.open(level, box, x, y, z, -2, 6, 17L, outside, stone), "protected barrier");
+                h.assertTrue(level.getBlockState(mouth.below(2)).is(barrier)
+                        && level.getBlockState(mouth.below()).is(Blocks.STONE)
+                        && level.getBlockState(mouth.below(3)).is(Blocks.STONE), "no partial bore");
+            }
+            level.setBlock(mouth.below(2), Blocks.STONE.defaultBlockState(), 2);
+            h.assertTrue(SourThroat.open(level, box, x, y, z, -2, 6, 17L, outside, stone), "joined a dry cave");
+            for (int i = 0; i <= 6; i++) h.assertTrue(level.getBlockState(mouth.below(i)).isAir(), "open at " + i);
+        } finally {
+            for (int i = 0; i <= 6; i++) level.setBlock(mouth.below(i), original[i], 2);
         }
         h.succeed();
     }
