@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 18:45 MST, by me: Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 19:01 MST, by codex-mcp-client: Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** The Wallwright and Hollowed defector have distinct generated wide and slim outfit parts, registered in the look kit. `python3 tools/skins/build.py --check` passes; in-game appearance has not been checked.
 
 **Fossils [#2531](https://github.com/cybersicilian/exilecraft/issues/2531) (12/20):** Naming passes on pinned jar; cut globs expanded and dig-site fossils added. Acquisition cuts, generation and in-game checks remain; see [detail](docs/handoff/current-state-archive.md).
 
@@ -265,11 +267,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-20 18:45 MST** · me · `ej/20261220-184104-c80394` at `b847a4e`, no commits · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game. **Decided:** Resolved existing ledger globs from the pinned jar index while preserving other namespaces.
-- **2026-12-20 18:41 MST** · me · `ej/20261220-183945-282e29` at `b847a4e`, no commits · `h-22fb2c` — Audited #2982 prerequisites; filesystem accessible, Hush listener and husk implementations absent **Next:** Keep #2982 open until #557 supplies Hush listeners and husks; implement the Act 6 damper, original block art and four-block loudest-search GameTest, then verify in game. **Decided:** Honor the recorded decision in DESIGN-CALLS to wait for #557 rather than introduce a stand-in drop.
-- **2026-12-20 18:40 MST** · me · `ej/20261220-183730-4a0979` `b847a4e`→`840db0c` (1 commit) · `h-3b1f2c` — Harden existing #2949 instrument readings **Next:** Keep #2949 open: implement visible figures and hover labels; verify reading semantics, packet delivery, overlay suppression and all nine items in game; compile and run GameTests when authorized. **Decided:** Bound network details and keep kill tallies specific to each creature.
-- **2026-12-20 18:32 MST** · me · `ej/20261220-183005-429192` at `ba20f95`, no commits · `h-81a286` — Audited existing #2530 slice 8 implementation and pack deuterium wiring **Next:** Keep #2530 open: verify real Oritech beam delivery and CelesTech fuel paths, Act 8/9 gating and ledger, and benchmark the 112-radius thermonuclear crater against slice 5 limits. **Decided:** CelesTech deuterium is supplied through the progression datapack c:deuterium fluid tag; existing GameTests call receiver methods directly and the crater benchmark covers radius 48 only.
+- **2026-12-20 19:01 MST** · codex-mcp-client · `ej/20261220-185844-40df8e` at `ebe2bf8`, no commits · `h-d459af` — Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. **Next:** In-game visual inspection remains unperformed; the deterministic skin generator check passes. **Decided:** Used the existing skin UV and garment kit: a mason's apron for the Wallwright and a belted military coat for the defector.
+- **2026-12-20 18:59 MST** · me · `ej/20261220-185648-ccfa52` at `ebe2bf8`, no commits · `h-eeae5e` — Correct Starforge GameTest station ingredient assumption **Next:** Keep #2987 open; run the Starforge GameTest through the game slot when process inspection and machine load permit, then resolve failures. **Decided:** A trophy part may also be a station recipe ingredient; verify transfer and fuel gating rather than forbidding ordinary laying.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 18:45 MST** · me · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game.
+- **2026-12-20 18:41 MST** · me · `h-22fb2c` — Audited #2982 prerequisites; filesystem accessible, Hush listener and husk implementations absent **Next:** Keep #2982 open until #557 supplies Hush listeners and husks; implement the Act 6 damper, original block art and four-block loudest-search GameTest, then verify in game.
+- **2026-12-20 18:40 MST** · me · `h-3b1f2c` — Harden existing #2949 instrument readings **Next:** Keep #2949 open: implement visible figures and hover labels; verify reading semantics, packet delivery, overlay suppression and all nine items in game; compile and run GameTests when authorized.
+- **2026-12-20 18:32 MST** · me · `h-81a286` — Audited existing #2530 slice 8 implementation and pack deuterium wiring **Next:** Keep #2530 open: verify real Oritech beam delivery and CelesTech fuel paths, Act 8/9 gating and ledger, and benchmark the 112-radius thermonuclear crater against slice 5 limits.
 - **2026-12-20 18:11 MST** · me · `h-2f6350` — Audit capital migration lookup and runtime prerequisites #3551 **Next:** Keep #3551 open: replay a pre-history saved start on old and upgraded builds, verify locate and seat duplicate, then implement and test a world-aware guard if needed.
 - **2026-12-20 18:10 MST** · me · `h-38b12a` — Audit existing seed packet test fix and attempt module GameTest **Next:** Keep #3525 open; run :exile-genomics:runGameTestServer with the game-slot guard in an environment with Gradle cache and process access, and verify both pinned-packet tests.
 - **2026-12-20 18:07 MST** · me · `h-6ad61e` — Audit existing windmill work and clarify remaining verification **Next:** Keep #2700 open: build with the shared queue, run a Create-loaded GameTest that asserts bearing output, check client rendering and goggles, implement the mill sound and town worldgen.
@@ -279,8 +283,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 17:51 MST** · me · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel.
 - **2026-12-20 17:48 MST** · me · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game.
 - **2026-12-20 17:46 MST** · me · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior.
-- **2026-12-20 17:44 MST** · me · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game.
-- **2026-12-20 17:44 MST** · me · `h-00db17` — Align database room make eligibility and clear removed keeping rules **Next:** Keep #3305 open: compile Java, verify a live database push and step, and resolve aggregate worker eligibility across unread deaths and moves.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

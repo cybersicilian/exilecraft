@@ -457,6 +457,27 @@ def hexer(L: Layer, s: int):
     boots(L, "soot", s + 3, height=3)
 
 
+def wallwright(L: Layer, s: int):
+    """A captive mason's sturdy apron, patched knees and iron-fastened belt."""
+    trousers(L, "brown", s, knees=True)
+    shirt(L, "slate", s + 1, sleeves="rolled", collar="round")
+    apron(L, "ochre", s + 2, top=3, to=9, pocket=True)
+    belt(L, "dark_leather", row=8, pouches="leather", buckle="iron")
+    boots(L, "dark_leather", s + 3, height=5)
+    grime(L, s + 4, amount=6)
+
+
+def hollowed_defector(L: Layer, s: int):
+    """A former Hollowed soldier's worn, belted military coat."""
+    trousers(L, "soot", s, knees=True)
+    shirt(L, "slate", s + 1, sleeves="long", collar="open")
+    coat(L, "moss", s + 2, skirts=7, trim="iron")
+    strap(L, "dark_leather", bag="iron")
+    belt(L, "dark_leather", row=8, pouches="leather", buckle="iron")
+    gloves(L, "dark_leather", s + 3, rows=3)
+    boots(L, "soot", s + 4, height=5)
+
+
 def sapper(L: Layer, s: int):
     """A quilted blasting jacket, scorched."""
     trousers(L, "oat", s, knees=True)
@@ -555,4 +576,4 @@ SPECIALISTS = {"mender": mender, "mechanist": mechanist, "peddler": shopkeeper, 
                "archivist": archivist, "builder": master_builder, "angler": angler, "arcanist": arcanist,
                "gunsmith": gunsmith, "herbalist": herbalist, "hexer": hexer, "sapper": sapper, "zoologist": zoologist,
                "lineman": lineman, "lens_grinder": lens_grinder, "glassblower": kiln_glassblower,
-               "horologist": horologist}
+               "horologist": horologist, "wallwright": wallwright, "hollowed_defector": hollowed_defector}
