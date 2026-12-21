@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Annal epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163) (12/20):** The original “nothing built” status is obsolete. The roadmap and U3 triage now distinguish landed factory records from remaining integration and #3186 performance work. The phase gates, including U1 kernel checks and U3 Java parity, remain open; see [Annal hand-off](docs/handoff/annal/README.md). No builds run for this documentation correction.
+
 **Gorse [#3266](https://github.com/cybersicilian/exilecraft/issues/3266) (12/20):** Existing shrub, worldgen, harvesting, sprites, dye and fuel data inspected; fixed generator to preserve the shipped item models. Static resource checks pass. Java remains uncompiled and new-world placement, harvesting, dye and kiln use need in-game verification; keep #3266 open.
 
 **Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing find and polish integration inspected; gameplay verification remains open.
