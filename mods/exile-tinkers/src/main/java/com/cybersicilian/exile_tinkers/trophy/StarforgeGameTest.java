@@ -3,7 +3,6 @@ package com.cybersicilian.exile_tinkers.trophy;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_tinkers.registry.TinkersItems;
-import com.cybersicilian.exile_tinkers.vise.StationWork;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import com.cybersicilian.exile_tinkers.vise.ViseBlockEntity;
 import java.util.List;
@@ -61,15 +60,13 @@ public final class StarforgeGameTest {
         helper.assertFalse(rangedTrophy.isEmpty(), "Gale Brass bow limb trophy builds");
         helper.assertFalse(magicTrophy.isEmpty(), "Choir Prism focus crystal trophy builds");
 
-        // Plain vise refuses laying a cross-archetype trophy part that has no slot on a sword. The focus crystal is the
-        // part asked with: a bow limb of any material is an ingredient of Tinkers' Throwing (rerun pass 4, 2026-12-14:
-        // "taken by StationWork, station recipes [tconstruct:tools/modifiers/ability/throwing (input 0), ..."), and the
-        // vise lays any station recipe's ingredient (#2559), so the Gale Brass limb lies on a plain vise as a bow limb,
-        // not as a trophy. No station recipe lists a focus crystal.
+        // A trophy can also be a normal station recipe ingredient, so laying it alone does not prove a transfer.
+        // Check the station's gate directly; the successful strike below exercises the actual transfer path.
         helper.assertTrue(vise.clamp(smith, sword), "vise clamps the sword");
-        helper.assertFalse(vise.lay(smith, magicTrophy.copy()), "plain vise does not accept cross-archetype trophy; taken by "
-                + Vise.fitter(vise.clamped(), magicTrophy).map(f -> f.getClass().getSimpleName()).orElse("no fitter")
-                + ", station recipes " + StationWork.takers(vise.clamped(), magicTrophy));
+        helper.assertFalse(vise.lit(), "a plain vise cannot perform Starforge work");
+
+        assertUnreadyViseDoesNotTransfer(helper, smith, new BlockPos(3, 1, 1), false, magicTrophy);
+        assertUnreadyViseDoesNotTransfer(helper, smith, new BlockPos(5, 1, 1), true, magicTrophy);
 
         // Upgrade the vise with the Archon's Starforge Plate.
         ItemStack plate = new ItemStack(TinkersItems.STARFORGE_PLATE.get());
@@ -79,9 +76,6 @@ public final class StarforgeGameTest {
 
         // The Starforge takes all three Echo Cores, one from each Echo, before it lifts anything (#3454).
         helper.assertFalse(vise.lit(), "a Starforge with no Echo Core works");
-        helper.assertFalse(vise.lay(smith, magicTrophy.copy()), "a Starforge with no Echo Core took a trophy; taken by "
-                + Vise.fitter(vise.clamped(), magicTrophy).map(f -> f.getClass().getSimpleName()).orElse("no fitter")
-                + ", station recipes " + StationWork.takers(vise.clamped(), magicTrophy));
         ItemStack fall = new ItemStack(TinkersItems.ECHO_CORE_FALL.get());
         helper.assertTrue(vise.setCore(smith, fall) && fall.isEmpty(), "the Fall's core is set and spent");
         helper.assertFalse(vise.setCore(smith, new ItemStack(TinkersItems.ECHO_CORE_FALL.get())), "it took a second core of the Fall");
@@ -189,6 +183,25 @@ public final class StarforgeGameTest {
         helper.assertTrue(ToolStack.from(woken).getPersistentData().getInt(LineageTool.LINEAGE) == 2,
                 "each echo passes the turn to the next keeper");
         helper.succeed();
+    }
+
+    private static void assertUnreadyViseDoesNotTransfer(GameTestHelper helper, ServerPlayer smith, BlockPos at,
+                                                        boolean withPlate, ItemStack trophy) {
+        helper.setBlock(at, Vise.VISE.get());
+        ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
+        if (withPlate) {
+            helper.assertTrue(vise.setStarforge(smith, new ItemStack(TinkersItems.STARFORGE_PLATE.get())),
+                    "plate upgrades the second vise");
+        }
+        helper.assertTrue(vise.clamp(smith, buildWoodenSword(helper)), "unready vise clamps a sword");
+        smith.getInventory().add(new ItemStack(TinkersItems.ECHO_GLASS.get()));
+        int fuel = countItem(smith, TinkersItems.ECHO_GLASS.get());
+        if (vise.lay(smith, trophy.copy())) {
+            vise.strike(smith); // A normal station recipe may accept the part independently of the Starforge.
+        }
+        helper.assertFalse(StarforgeTransfer.isStarforged(vise.clamped()), "unready vise did not transfer a trophy");
+        helper.assertTrue(countItem(smith, TinkersItems.ECHO_GLASS.get()) == fuel, "unready vise did not spend Echo Glass");
+        smith.getInventory().clearContent();
     }
 
     private static ItemStack buildWoodenSword(GameTestHelper helper) {

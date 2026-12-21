@@ -34,6 +34,12 @@ public final class CloudCover {
         return 1 - DeckRules.closed(blocks, reach, reach + THIN_OUT);
     }
 
+    /** Vary only the outer fade: the guaranteed closed region remains intact around the mountain. */
+    public static float lent(float blocks, float reach, double x, double z) {
+        float billows = (float) noise(x / FINE, z / FINE, 0x5EED4L);
+        return lent(Math.max(reach, blocks - billows * THIN_OUT), reach);
+    }
+
     /**
      * Blocks of closed cloud round a chunk whose ground reaches the layer, for a camera whose fog ends at {@code far}
      * in open air. Under the layer, a line from the eye to a point at the overworld's top {@code d} blocks away crosses

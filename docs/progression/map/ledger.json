@@ -20100,7 +20100,7 @@
 ["materials","chemlib:potassium_carbonate","","item",1,"no recipe makes it in this pack","hide","","","","exile_core Chemist's Chart entry (#34)"],
 ["materials","chemlib:potassium_carbonate_dust","","item",0,"Leaching tub: wood ash in water over a fire (Chemist's lab)","keep","chemistry","1","exile_core:leaching_tub","exile_core Chemist's Chart entry (#34)"],
 ["materials","chemlib:sodium_carbonate","","item",1,"no recipe makes it in this pack","hide","","","","exile_core Chemist's Chart entry (#34)"],
-["materials","chemlib:sodium_carbonate_dust","","item",0,"Leaching tub: glasswort burned/leached in water over a fire (Chemist's lab; #3350)","keep","chemistry","1","exile_core:leaching_tub","exile_core Chemist's Chart entry (#34)"],
+["materials","chemlib:sodium_carbonate_dust","","item",0,"Campfire: burn glasswort; or leach it over heat in the Chemist's tub (#3350)","keep","chemistry","1","exile_core:leaching_tub","exile_core Chemist's Chart entry (#34)"],
 ["materials","chemlib:potassium_hydroxide","","item",1,"no recipe makes it in this pack","hide","","","","chemlib:potassium_hydroxide_dust"],
 ["materials","chemlib:potassium_hydroxide_dust","","item",0,"Leaching tub: potash and slaked lime in water (Chemist's lab)","keep","chemistry","1","exile_core:leaching_tub",""],
 ["materials","chemlib:potassium_nitrate","","item",1,"no recipe makes it in this pack","hide","","","","chemlib:potassium_nitrate_dust"],

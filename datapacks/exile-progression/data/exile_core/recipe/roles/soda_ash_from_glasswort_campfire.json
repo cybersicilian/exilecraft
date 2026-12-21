@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "exile_wilderness"},
+    {"type": "neoforge:mod_loaded", "modid": "chemlib"}
+  ],
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "ingredient": {"item": "exile_wilderness:glasswort"},
+  "result": {"id": "chemlib:sodium_carbonate_dust"},
+  "experience": 0.0,
+  "cookingtime": 600
+}

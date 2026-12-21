@@ -10034,10 +10034,6 @@
       "required": false
     },
     {
-      "id": "chemlib:beryllium_ingot",
-      "required": false
-    },
-    {
       "id": "chemlib:beryllium_metal_block",
       "required": false
     },
@@ -12587,10 +12583,6 @@
     },
     {
       "id": "chemlib:zirconium_dust",
-      "required": false
-    },
-    {
-      "id": "chemlib:zirconium_ingot",
       "required": false
     },
     {

@@ -166,8 +166,7 @@ fog or people; slabs, fences and lanterns are drawn as full blocks.
 
 - Compile, boot and tour them: the counts, the clearances and the isle's look are first guesses (#3589).
 - More peoples who fly (#3590). Sky towns in the other layers (#3591).
-- Growth that raises a new isle and bridge for a new building; perches the Aviari use (they are scenery today), a flyers' own building style, the sky market (`site:sky`), working airship berths, the town's water, and
-  the map and Ledger marks at the dock ([#3592](https://github.com/cybersicilian/exilecraft/issues/3592)).
+- [#3592](https://github.com/cybersicilian/exilecraft/issues/3592): `site:sky` now adds stone, ore and timber needs, including for existing towns with a recorded dock. Discovery asks for the dock gate through `WayIn` (map and Ledger); this needs an in-game check. The market still needs its cloudcloth, sunmelon and starheath supply and pricing: these are not yet Commons commodities. Growth raising new isles and bridges, usable perches and roost islets, a flyers' building kit, working airship berths and a water source remain to be built. The existing ledges and roost spires are scenery.
 
 ## Where the code is
 

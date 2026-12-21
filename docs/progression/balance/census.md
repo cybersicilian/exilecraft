@@ -27,6 +27,20 @@ Short marked held is a shortfall kept on purpose (`hostile_presence_held_by_act`
 | 9 | 271 | 0 | 264 | 32 | 0 | 8 |  | goety 34, minecraft 27, alexscaves 20, exile_frontier 20, alexsmobs 18 |
 | 10 | 22 | 18 (held) | 8 | 22 | 0 | 7 |  | exile_frontier 21, exile_legends 1 |
 
+### Rare creatures by act
+
+- Act 0: exile_frontier:gloamhound
+- Act 1: exile_frontier:gloamhound, exile_frontier:reedmare
+- Act 2: exile_frontier:cairn_warden, exile_frontier:gloamhound, exile_frontier:reedmare
+- Act 3: exile_frontier:cairn_warden, exile_frontier:gloamhound, exile_frontier:reedmare, exile_frontier:rime_mother
+- Act 4: exile_frontier:cairn_warden, exile_frontier:drop_hammer, exile_frontier:rime_mother
+- Act 5: exile_frontier:drop_hammer, exile_frontier:fire_eater, exile_frontier:rime_mother
+- Act 6: exile_frontier:drop_hammer, exile_frontier:fire_eater
+- Act 7: exile_frontier:fire_eater
+- Act 8: none
+- Act 9: none
+- Act 10: none
+
 Held: Act 10, 18 short: the Act 9-10 roster cap (DESIGN-CALLS, Ian 2026-12-14) holds the Reaches at their built forms until #2660's models exist.
 
 ## Weapons and armour (target: 1 new weapon and 1 new armour material an act on the road; 3 Artefacts per archetype)

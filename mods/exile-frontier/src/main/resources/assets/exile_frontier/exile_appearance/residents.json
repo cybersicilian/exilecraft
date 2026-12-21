@@ -254,6 +254,36 @@
    "species": [
     "townsfolk"
    ]
+  },
+  {
+   "id": "wallwright",
+   "name": "Wallwright",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/wallwright.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/wallwright_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "hollowed_defector",
+   "name": "Hollowed defector",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/hollowed_defector.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/hollowed_defector_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
   }
  ]
 }

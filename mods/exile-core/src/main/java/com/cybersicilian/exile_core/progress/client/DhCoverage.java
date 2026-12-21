@@ -5,11 +5,10 @@ import com.seibel.distanthorizons.api.interfaces.world.IDhApiLevelWrapper;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.level.Level;
 
 /**
  * Asks Distant Horizons which far terrain it holds round the camera ({@link HorizonCover}), for {@link FogCover}.
- * Limited to the single-player Overworld; elsewhere nothing is known and the view stays open. The DH data API can
+ * Selects the DH wrapper for the current client level, including multiplayer and other dimensions. The data API can
  * wait for disk, so never call it from the render or tick thread. One outstanding read batch, no queue. Only loaded
  * when DH is.
  */
@@ -27,29 +26,36 @@ final class DhCoverage {
     static int[] tick(Minecraft mc, int lod) {
         long now = Util.getMillis();
         var pos = mc.level == null ? null : mc.gameRenderer.getMainCamera().getBlockPosition();
-        // A new world or a teleport: nothing is known there, so every sector starts closed.
+        // A new world or a teleport: coverage is unknown until DH answers.
         if (mc.level != level || pos == null || Math.abs(pos.getX() - x) > 128 || Math.abs(pos.getZ() - z) > 128) {
             level = mc.level;
             coverage = new HorizonCover();
             next = 0;
-            sectors = HorizonCover.closed();
+            sectors = null;
         }
-        if (pos == null || mc.level.dimension() != Level.OVERWORLD || !mc.hasSingleplayerServer()
-                || lod <= mc.gameRenderer.getRenderDistance() || DhApi.Delayed.terrainRepo == null
+        if (pos == null || lod <= mc.gameRenderer.getRenderDistance() || DhApi.Delayed.terrainRepo == null
                 || DhApi.Delayed.worldProxy == null) return null;
         x = pos.getX();
         z = pos.getZ();
         if ((pending != null && !pending.isDone()) || now < next) return sectors;
         next = now + 1000;
-        IDhApiLevelWrapper wrapper;
+        IDhApiLevelWrapper found = null;
         try {
-            wrapper = DhApi.Delayed.worldProxy.getSinglePlayerLevel();
+            for (IDhApiLevelWrapper candidate : DhApi.Delayed.worldProxy.getAllLoadedLevelWrappers()) {
+                if (candidate.getWrappedMcObject() == level) {
+                    found = candidate;
+                    break;
+                }
+            }
         } catch (IllegalStateException transitioning) {
-            return sectors;
+            sectors = null;
+            return null;
         }
-        if (wrapper == null) return sectors;
-        Object wrapped = wrapper.getWrappedMcObject();
-        if (wrapped != level && (!(wrapped instanceof Level world) || world.dimension() != Level.OVERWORLD)) return sectors;
+        if (found == null) {
+            sectors = null;
+            return null;
+        }
+        IDhApiLevelWrapper wrapper = found;
         var repo = DhApi.Delayed.terrainRepo;
         HorizonCover current = coverage;
         int[] previous = sectors;
@@ -71,9 +77,9 @@ final class DhCoverage {
         pending.whenCompleteAsync((result, error) -> {
             // A slow disk read can finish after a teleport or a settings change.
             // Never apply its sectors to the replacement view.
-            if (error != null || current != coverage || mc.level != level
+            if (current != coverage || mc.level != level
                     || view != (int) mc.gameRenderer.getRenderDistance() || lod != ActFogDh.lodBlocks()) return;
-            sectors = result;
+            sectors = error == null ? result : null;
         }, mc);
         return sectors;
     }

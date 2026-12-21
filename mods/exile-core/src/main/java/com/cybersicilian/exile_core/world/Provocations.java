@@ -149,8 +149,8 @@ public final class Provocations extends SimpleJsonResourceReloadListener {
         return record(level, pos, "felling", 1, actAt(actor, 1), actor);
     }
 
-    public static Step onHunt(ServerLevel level, BlockPos pos, @Nullable Entity actor) {
-        return record(level, pos, "over_hunting", 1, actAt(actor, 1), actor);
+    public static Step onHunt(ServerLevel level, BlockPos pos, ResourceLocation species, @Nullable Entity actor) {
+        return record(level, pos, "over_hunting", "over_hunting/" + species, 1, actAt(actor, 1), actor);
     }
 
     public static Step onDeepDrill(ServerLevel level, BlockPos pos) {
@@ -158,10 +158,14 @@ public final class Provocations extends SimpleJsonResourceReloadListener {
     }
 
     public static Step record(ServerLevel level, BlockPos pos, String rowId, int amount, int act, @Nullable Entity actor) {
+        return record(level, pos, rowId, rowId, amount, act, actor);
+    }
+
+    private static Step record(ServerLevel level, BlockPos pos, String rowId, String counterId, int amount, int act, @Nullable Entity actor) {
         Row row = INSTANCE.row(rowId);
         if (row == null) return new Step(Outcome.QUIET, new Row(rowId, 1, 1, 2, 0, "", List.of(), 1, ""), 0);
         Data data = Data.get(level);
-        Step step = data.tracker.record(AnimalPopulationData.region(pos), row, amount, act, level.getGameTime());
+        Step step = data.tracker.record(AnimalPopulationData.region(pos), row, counterId, amount, act, level.getGameTime());
         data.setDirty();
         if (step.outcome() == Outcome.WARN) telegraph(level, pos, row);
         else if (step.outcome() == Outcome.SPAWN) wake(level, pos, row, actor);

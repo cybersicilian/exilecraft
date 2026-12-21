@@ -12,6 +12,7 @@
       "climate:cold": {"fuel": {"need": 0.2}, "hides": {"need": 0.03}, "cloth": {"need": 0.03}},
       "climate:hot": {"drink": {"want": 0.1}, "salt": {"need": 0.05}},
 
+      "site:sky": {"stone": {"need": 0.2}, "ore": {"need": 0.1}, "timber": {"need": 0.2}},
       "site:cavern": {"grain": {"need": 0.2}, "meat": {"need": 0.1}, "timber": {"need": 0.2}, "cloth": {"need": 0.03}, "fuel": {"need": 0.2}},
 
       "trade:miner": {"drink": {"want": 0.1}, "meat": {"need": 0.1}},
