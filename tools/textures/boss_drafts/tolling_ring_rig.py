@@ -144,6 +144,9 @@ def ring_model() -> dict:
         bones.append(bone(name + "_clapper", name, (x, 21, z), p["clapper"]))
         bones.append(bone(name + "_glow", name, (x, 22, z), p["glow"]))
     bones.append(bone("tenor", "ring", (0, 37, 0), link((0, 33.5, 0), 7, 4, "x") + link((0, 28, 0), 7, 4, "z")))
+    for i in range(2, 6):
+        y = 33.5 - 5.5 * (i - 2)
+        bones.append(bone(f"link_{i}", "ring", (0, y, 0), link((0, y, 0), 7, 4, "x" if i % 2 == 0 else "z")))
     bones.append(bone("tenor_bell", "tenor", (0, 25, 0), [
         cube((0, 23, 0), (4, 4, 2)), cube((0, 19.5, 0), (8, 3, 8)), cube((0, 15.5, 0), (12, 5, 12)),
         cube((0, 12.5, 0), (14, 1, 14)), cube((0, 9.5, 0), (16, 7, 16)),
@@ -182,6 +185,8 @@ def materials() -> dict:
            "tenor": {"material": "blackened_iron"},
            "tenor_bell": {"material": "bellbronze", "finish": ["verdigris", "filigree"]},
            "tenor_clapper": {"material": "blackened_iron"}}
+    for i in range(2, 6):
+        out[f"link_{i}"] = {"material": "blackened_iron"}
     # The frame carries Resonance as the bells do (#2088): glowing forks in the iron, and a lit strip under every bar.
     for i in range(4):
         out[f"spoke_{i}"] = {"material": "iron", "finish": ["rust", "lightning"]}
@@ -366,7 +371,12 @@ def ring_choreo() -> dict:
         {"t": 1.0, "ease": "in_cubic", "pose": {**all_bells(42), "tenor": [16, 0, 0], "root": {"position": [0, -2, 0]}}},
         {"t": 1.3, "ease": "out", "pose": {**all_bells(-10), "tenor": [-6, 0, 0], "root": {"position": [0, 0.5, 0]}}},
         {"t": 1.6, "ease": "in_out", "pose": {}}]}
-    clips = {"idle": sampled(16.0, 0.2, ring_idle, True), "toll": toll,
+    # The server moves the body to its anchor; this small lift marks the start while the tenor drops in model code.
+    last_hour = {"length": 1.5, "loop": False, "keys": [
+        {"t": 0.0, "pose": {}},
+        {"t": 0.5, "ease": "out", "pose": {"root": {"position": [0, 3, 0]}}},
+        {"t": 1.5, "ease": "in_out", "pose": {}}]}
+    clips = {"last_hour": last_hour, "idle": sampled(16.0, 0.2, ring_idle, True), "toll": toll,
              "death": sampled(DEATH_LENGTH, 0.05, ring_death, "hold"),
              "drop": sampled(DROP_LENGTH, 0.05, ring_drop, False),
              "swoop": sampled(SWOOP_LENGTH, 0.05, ring_swoop, False),

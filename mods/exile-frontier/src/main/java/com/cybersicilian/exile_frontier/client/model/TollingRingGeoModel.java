@@ -91,9 +91,16 @@ public class TollingRingGeoModel extends DefaultedEntityGeoModel<TollingRingEnti
                 b.setRotZ(b.getRotZ() + 0.07F * Mth.cos(t * 3.3F));
             });
         }
-        // The Last Hour (#2592): the tenor drops on its chain, its lip in reach; links 2 to 5 are the model's still to come.
+        // The rigid extra links unfold from the hub as the tenor falls; reset shared bones for every Ring.
         float drop = ring.tenorDrop(state.getPartialTick());
-        if (drop > 0.0F) getBone("tenor").ifPresent(b -> b.setPosY(-TENOR_DROP * drop));
+        getBone("tenor").ifPresent(b -> b.setPosY(-TENOR_DROP * drop));
+        for (int i = 2; i <= 5; i++) {
+            final int link = i;
+            getBone("link_" + i).ifPresent(b -> {
+                b.setHidden(ring.hourState() == 0);
+                b.setPosY((1.0F - drop) * 5.5F * (link - 2));
+            });
+        }
         float since = (t % BEAT) / BEAT;
         swell = (1.0F - since) * (1.0F - since);
         float scale = 1.0F + 0.3F * swell;
