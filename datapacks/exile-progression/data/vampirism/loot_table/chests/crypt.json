@@ -67,16 +67,6 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_normal",
-          "weight": 30
-        },
-        {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 20
-        },
-        {
           "type": "minecraft:empty",
           "weight": 200
         }
@@ -181,16 +171,6 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_normal",
-          "weight": 30
-        },
-        {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 20
-        },
-        {
           "type": "minecraft:empty",
           "weight": 200
         }
@@ -294,16 +274,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_normal",
-          "weight": 30
-        },
-        {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 20
-        },
         {
           "type": "minecraft:empty",
           "weight": 200
@@ -443,16 +413,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_normal",
-          "weight": 30
-        },
-        {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 20
-        },
         {
           "type": "minecraft:empty",
           "weight": 200
@@ -615,16 +575,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_normal",
-          "weight": 30
-        },
-        {
-          "type": "minecraft:item",
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 20
-        },
         {
           "type": "minecraft:empty",
           "weight": 200

@@ -226,6 +226,20 @@ read 0.72 and 0.92 ms, with `none` at 7 and 9 us: the machine was faster, not th
 About two thirds of those fifty are idle, so a second test (batch `crowd_busy`, line `BUSY`) gives the same fifty fields,
 woodlots, pastures and roads; 28 of them are then at work or on the way to it.
 
+The budget only measures time inside townsperson entity ticks, after a 600-tick warm-up; it is not total server tick
+cost or a client frame-time measurement. The test logs a single end-of-run task snapshot, but does not assert that most
+folk are working throughout the measurement. `WAITING_FOR_MATERIALS`, `OUTPUT_FULL` and `UNPAID` are not productive
+work even though they are not `Task.free()`. Before treating the budget as met, sample task states throughout the
+measurement in a town with sustained supplies, mines and building sites, and report productive work separately from
+waiting and leisure. Then profile a generated 50-person town in the full pack while playing nearby; inspect server tick
+and client frame-time stalls as well as the NPC CPU share.
+
+**Founding decision (#3584):** Keep ordinary hubs' ten-person cap for now: their design is a small starting settlement
+that grows, and their initial population is also constrained by beds in the placed blueprints. Raising the cap alone
+cannot guarantee a larger or functioning town. Cavern floor rooms add their own settlers after that cap, so ten is not a
+universal hub maximum. Wayworks uses a separate 50-person cap and one settler per template bed; no generated town above
+24 has yet been observed. Verify its actual beds, employment and frame/tick profile before changing starting sizes.
+
 | 2026-12-17, the busy town | 50 folk, a tick | A farmer | A shepherd | Machine (`none`) |
 |---|---|---|---|---|
 | A fresh path every tick for whoever can't arrive | 11.79 ms | 381 us | 694 us | 35 us |

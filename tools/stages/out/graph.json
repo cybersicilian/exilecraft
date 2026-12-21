@@ -671,7 +671,7 @@
    "exists": false,
    "hidden": false,
    "title": "Orbit",
-   "description": "Fly a rocket up to deep space, carrying air: a hermetic seal implant, an oxygen tank on Tinkers armour, or a clearbreath draught.",
+   "description": "Fly a rocket up to deep space, carrying air: a hermetic seal implant, an oxygen tank on forged armour, or a clearbreath draught.",
    "pillar": "explore",
    "criteria": [
     "Reach orbit"
@@ -861,7 +861,7 @@
    "exists": false,
    "hidden": false,
    "title": "A Room in a Cell",
-   "description": "Make a spatial storage cell and place a Spatial IO Port. The network can store a whole room in the cell.",
+   "description": "Make a spatial storage cell and place a Spatial IO Port. The port lifts a whole room out of the world and sets it down in your Cyberspace, beside your store, where you can jack in and walk through it.",
    "pillar": "store",
    "criteria": [
     "A spatial storage cell",
@@ -3610,7 +3610,7 @@
    "exists": false,
    "hidden": false,
    "title": "A bank terminal",
-   "description": "Place a Bank Terminal. Coins in an account can't be stolen, and the terminal shows how many you have.",
+   "description": "Place a Bank Terminal. Beads in an account can't be stolen, and the terminal shows how many you have.",
    "pillar": "",
    "criteria": [
     "Place a bank terminal"
@@ -3644,7 +3644,7 @@
    "exists": false,
    "hidden": false,
    "title": "The depositor",
-   "description": "Place a Brass Depositor in a wall. Coins paid into it are counted into an account.",
+   "description": "Place a Brass Depositor in a wall. Beads paid into it are counted into an account.",
    "pillar": "",
    "criteria": [
     "Place a brass depositor"
@@ -8641,10 +8641,10 @@
    "exists": false,
    "hidden": false,
    "title": "The Monument",
-   "description": "Find an ocean monument and kill its three Elder Guardians. Kills by friends within 48 blocks count.",
+   "description": "Find an ocean monument and kill one of its Elder Guardians. Kills by friends within 48 blocks count.",
    "pillar": "fight",
    "criteria": [
-    "Kill 3 Elder Guardians"
+    "Kill an Elder Guardian"
    ],
    "parent": "exile_frontier:first_spark/root",
    "after": [
@@ -11101,6 +11101,42 @@
    ]
   },
   {
+   "id": "exile_frontier:foundry_keeper/crucible",
+   "tab": "foundry_keeper",
+   "tabTitle": "The Foundry Keeper",
+   "node": "crucible",
+   "act": 4,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Crucible Kindled",
+   "description": "The Keeper leaves its crucible cold. Set the Gearwork Heart in it at a bench and it is the Keeper's Crucible.",
+   "pillar": "fight",
+   "criteria": [
+    "The Keeper's Crucible"
+   ],
+   "parent": "exile_frontier:foundry_keeper/keeper",
+   "after": [],
+   "stage": "/function exile_stage:foundry_keeper/crucible",
+   "commands": [
+    "# The Crucible Kindled (exile_frontier:foundry_keeper/crucible), act 4",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s only exile_frontier:foundry_keeper/root",
+    "advancement grant @s until exile_frontier:foundry_keeper/keeper",
+    "exile trial skill all 22",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Crucible Kindled\"}]"
+   ]
+  },
+  {
    "id": "exile_frontier:foundry_keeper/void",
    "tab": "foundry_keeper",
    "tabTitle": "The Foundry Keeper",
@@ -11443,7 +11479,7 @@
    "exists": false,
    "hidden": false,
    "title": "Cloggrum",
-   "description": "Mine cloggrum ore in the Undergarden's stone and smelt it: the layer's iron, for its buckets, shields and Tinkers parts.",
+   "description": "Mine cloggrum ore in the Undergarden's stone and smelt it: the layer's iron, for its buckets, shields and tool parts.",
    "pillar": "make",
    "criteria": [
     "A cloggrum ingot"
@@ -15134,10 +15170,11 @@
    "exists": false,
    "hidden": false,
    "title": "Apex",
-   "description": "Hunting 99: every furred animal you kill gives its pelt.",
+   "description": "Reach Hunting 99 and hunt a furred animal.",
    "pillar": "",
    "criteria": [
-    "Hunting 99"
+    "Hunting 99",
+    "Hunt a furred animal"
    ],
    "parent": "exile_core:hunting/sign",
    "after": [],
@@ -15562,10 +15599,11 @@
    "exists": false,
    "hidden": false,
    "title": "Drover",
-   "description": "Husbandry 90: a herd that follows you, fed and bred over a whole life of keeping animals.",
+   "description": "Reach Husbandry 90 and breed livestock over a life of keeping animals.",
    "pillar": "",
    "criteria": [
-    "Husbandry 90"
+    "Husbandry 90",
+    "Breed livestock"
    ],
    "parent": "exile_core:husbandry/loupe",
    "after": [],
@@ -19818,7 +19856,7 @@
    "description": "In the Dissonance, follow the sour chiming down into a heart hollow and mine its Discord Heart with a pickaxe. The third heart you break calls the Splinter Matriarch. A heart you set down calls no one.",
    "pillar": "explore",
    "criteria": [
-    "Three Discord Hearts"
+    "A Discord Heart"
    ],
    "parent": "exile_frontier:shards_and_steam/root",
    "after": [],
@@ -19912,7 +19950,7 @@
     "give @s irons_spellbooks:iron_spell_book 1",
     "give @s irons_spellbooks:frostward_ring 1",
     "give @s tconstruct:crossbow 1",
-    "give @s exile_frontier:discord_heart 3",
+    "give @s exile_frontier:discord_heart 1",
     "exile boss splinter_matriarch trial",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Splinter Matriarch\"}]"
    ]
@@ -20264,7 +20302,7 @@
    "exists": false,
    "hidden": false,
    "title": "Scorchsteel",
-   "description": "The Keeper drops its crucible and scorchsteel. Pick both up where it fell.",
+   "description": "The Keeper leaves its cold crucible and scorchsteel. Set the Gearwork Heart in the crucible at a bench, and pick up the scorchsteel where it fell.",
    "pillar": "fight",
    "criteria": [
     "The Keeper's Crucible",
@@ -20346,7 +20384,7 @@
    "exists": false,
    "hidden": false,
    "title": "A hotter foundry",
-   "description": "Build a Tinkers' foundry: a Foundry Controller in a ring of scorched brick. It melts what the smeltery can't and alloys the Nether's metals.",
+   "description": "Build a foundry: a Foundry Controller in a ring of scorched brick. It melts what the smeltery can't and alloys the Nether's metals.",
    "pillar": "make",
    "criteria": [
     "Place a foundry controller"
@@ -21446,7 +21484,7 @@
    "exists": false,
    "hidden": false,
    "title": "Ironwood and steeleaf",
-   "description": "Twilight's first metals: ironwood is smelted from liveroot and iron, steeleaf picked in its woods. Both become Tinkers materials.",
+   "description": "Twilight's first metals: ironwood is smelted from liveroot and iron, steeleaf picked in its woods. Both become tool materials.",
    "pillar": "make",
    "criteria": [
     "Ironwood or steeleaf"
@@ -21523,7 +21561,7 @@
    "exists": false,
    "hidden": false,
    "title": "Knightmetal",
-   "description": "Armour shards from the Knight Phantoms' stronghold cast into knightmetal: a Tinkers head that hits harder against armour.",
+   "description": "Armour shards from the Knight Phantoms' stronghold cast into knightmetal: a tool head that hits harder against armour.",
    "pillar": "fight",
    "criteria": [
     "A knightmetal ingot"
@@ -21639,7 +21677,7 @@
    "exists": false,
    "hidden": false,
    "title": "Fiery metal",
-   "description": "Fiery blood or tears and iron make a fiery ingot: a Tinkers material that sets what it hits alight.",
+   "description": "Fiery blood or tears and iron make a fiery ingot: a tool material that sets what it hits alight.",
    "pillar": "make",
    "criteria": [
     "A fiery ingot"
@@ -22329,10 +22367,11 @@
    "exists": false,
    "hidden": false,
    "title": "Maker's mark",
-   "description": "Smithing 99: a part you forge has a chance to come out a masterwork.",
+   "description": "Reach Smithing 99 and quench a forged part.",
    "pillar": "",
    "criteria": [
-    "Smithing 99"
+    "Smithing 99",
+    "Quench a forged part"
    ],
    "parent": "exile_core:smithing/trip_hammer",
    "after": [],
@@ -22577,10 +22616,10 @@
    "exists": false,
    "hidden": false,
    "title": "The blood cauldron",
-   "description": "Place a Blood Cauldron. It takes what the Dead King left behind.",
+   "description": "Make a Blood Cauldron: cook a living thing in a cauldron over a lit campfire. It takes what the Dead King left behind.",
    "pillar": "",
    "criteria": [
-    "Place a blood cauldron"
+    "See a blood cauldron"
    ],
    "parent": "exile_core:spellcraft/rare_ink",
    "after": [
@@ -23155,7 +23194,7 @@
    "exists": false,
    "hidden": false,
    "title": "Crushed Ore",
-   "description": "Crushing wheels break raw ore into crushed ore that yields more metal. They are built at a mechanical crafter, which needs electron tubes of polished rose quartz.",
+   "description": "Crushing wheels break raw ore into crushed ore that yields more metal. They are built at a mechanical crafter (brass casing, an electron tube of glass pane, copper wire and iron sheet), so they come after brass.",
    "pillar": "make",
    "criteria": [
     "Crushed raw ore"
@@ -24169,7 +24208,7 @@
    "description": "Pour iron parts in the smeltery or forge them on an Iron Anvil, then assemble a pick, axe or shovel at the anvil. An iron head breaks what copper can't.",
    "pillar": "make",
    "criteria": [
-    "An iron Tinkers tool"
+    "An iron tool from the tool station"
    ],
    "parent": "exile_frontier:tolling_ring/smeltery",
    "after": [],
@@ -24200,7 +24239,7 @@
    "description": "Cast or forge an iron blade and assemble a sword, cleaver or dagger at the anvil. Iron holds an edge copper loses.",
    "pillar": "fight",
    "criteria": [
-    "An iron Tinkers weapon"
+    "An iron weapon from the tool station"
    ],
    "parent": "exile_frontier:tolling_ring/iron_tool",
    "after": [],
@@ -25094,6 +25133,7 @@
     "advancement grant @s only exile_frontier:warden/root",
     "advancement grant @s until exile_frontier:warden/warden_falls",
     "exile trial skill all 38",
+    "give @s deeperdarker:heart_of_the_deep 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Delver's charts\"}]"
    ]
   },
@@ -25193,10 +25233,11 @@
    "exists": false,
    "hidden": false,
    "title": "The Warden",
-   "description": "Set the Sculk Tuning Bell at the heart of an ancient city and ring it. The Warden comes up blind and hunts by sound, so go quiet or throw it a louder noise. Kill it.",
+   "description": "Set the Sculk Tuning Bell at the heart of an ancient city and ring it. The Warden comes up blind and hunts by sound, so go quiet or throw it a louder noise. Kill it and take its Heart of the Deep.",
    "pillar": "fight",
    "criteria": [
-    "Kill the Warden"
+    "Kill the Warden",
+    "Its Heart of the Deep"
    ],
    "parent": "exile_frontier:warden/deep_dark",
    "after": [
@@ -25598,6 +25639,7 @@
     "advancement grant @s only exile_frontier:warden/root",
     "advancement grant @s until exile_frontier:warden/warden_falls",
     "exile trial skill all 38",
+    "give @s deeperdarker:heart_of_the_deep 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Twilight's far zones\"}]"
    ]
   },
@@ -27968,6 +28010,102 @@
     "commands": [
      "function exile_stage:act/5"
     ]
+   },
+   {
+    "node": "fathom_tread_waystation",
+    "act": 5,
+    "route": "side",
+    "boss": false,
+    "title": "Find the Tread Waystation",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "built",
+    "issues": [
+     3690
+    ],
+    "description": "A shell dome with an air pocket, bed, stores and way-lamps on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+    "commands": [
+     "execute in exile_wilderness:fathom run locate structure exile_wilderness:tread_waystation"
+    ]
+   },
+   {
+    "node": "fathom_lamp_garden",
+    "act": 5,
+    "route": "side",
+    "boss": false,
+    "title": "Find the Lamp Garden",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "built",
+    "issues": [
+     3690
+    ],
+    "description": "Rows of lamps and a tender’s basket on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+    "commands": [
+     "execute in exile_wilderness:fathom run locate structure exile_wilderness:lamp_garden"
+    ]
+   },
+   {
+    "node": "fathom_dead_hold",
+    "act": 5,
+    "route": "side",
+    "boss": false,
+    "title": "Find the Dead Hold",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "built",
+    "issues": [
+     3690
+    ],
+    "description": "Flooded shell chambers and stores guarded on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+    "commands": [
+     "execute in exile_wilderness:fathom run locate structure exile_wilderness:dead_hold"
+    ]
+   },
+   {
+    "node": "fathom_deep_one_warren",
+    "act": 5,
+    "route": "side",
+    "boss": false,
+    "title": "Find the Deep One Warren",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "built",
+    "issues": [
+     3690
+    ],
+    "description": "A pillared pit and altar in the hadal trench, held by Deep Ones. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+    "commands": [
+     "execute in exile_wilderness:fathom run locate structure exile_wilderness:deep_one_warren"
+    ]
+   },
+   {
+    "node": "fathom_leviathan_fall",
+    "act": 5,
+    "route": "side",
+    "boss": false,
+    "title": "Find the Leviathan Fall",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "built",
+    "issues": [
+     3690
+    ],
+    "description": "The bones and remains of a fallen leviathan on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+    "commands": [
+     "execute in exile_wilderness:fathom run locate structure exile_wilderness:leviathan_fall"
+    ]
+   },
+   {
+    "node": "fathom_long_fall_wreck",
+    "act": 5,
+    "route": "side",
+    "boss": false,
+    "title": "Find the Long-Fallen Barge",
+    "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+    "status": "built",
+    "issues": [
+     3690
+    ],
+    "description": "A surface barge and its cargo on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+    "commands": [
+     "execute in exile_wilderness:fathom run locate structure exile_wilderness:long_fall_wreck"
+    ]
    }
   ],
   "gaps": [
@@ -28595,7 +28733,7 @@
    },
    {
     "id": "smeltery",
-    "title": "The Tinkers smeltery",
+    "title": "The smeltery",
     "ways": [
      {
       "ref": "tolling_ring/smeltery"
@@ -28625,7 +28763,7 @@
    },
    {
     "id": "iron_tool",
-    "title": "An iron Tinkers tool from the tool station",
+    "title": "An iron tool from the tool station",
     "ways": [
      {
       "ref": "tolling_ring/iron_tool"
@@ -28683,18 +28821,6 @@
     ]
    },
    {
-    "id": "crush",
-    "title": "Crush ore for more metal",
-    "ways": [
-     {
-      "ref": "tolling_ring/crushing"
-     }
-    ],
-    "needs": [
-     "1/press"
-    ]
-   },
-   {
     "id": "brass",
     "title": "Brass (signature)",
     "ways": [
@@ -28703,7 +28829,6 @@
      }
     ],
     "needs": [
-     "1/crush",
      "1/zinc",
      "1/press"
     ],
@@ -29050,6 +29175,19 @@
     ],
     "needs": [
      "2/precision"
+    ]
+   },
+   {
+    "id": "crush",
+    "title": "Crush ore for more metal",
+    "ways": [
+     {
+      "ref": "tolling_ring/crushing"
+     }
+    ],
+    "needs": [
+     "2/crafter",
+     "1/wire"
     ]
    },
    {
@@ -29520,10 +29658,13 @@
    },
    {
     "id": "monument",
-    "title": "The Monument",
+    "title": "An ocean feat",
     "ways": [
      {
       "ref": "first_spark/monument"
+     },
+     {
+      "ref": "first_spark/frozen_sea"
      }
     ],
     "needs": [
@@ -29586,7 +29727,7 @@
    },
    {
     "id": "forge",
-    "title": "A hotter Tinkers forge",
+    "title": "A hotter forge",
     "ways": [
      {
       "ref": "smithing/foundry"
@@ -29979,7 +30120,7 @@
    },
    {
     "id": "foundry",
-    "title": "Tinkers foundry",
+    "title": "The foundry",
     "ways": [
      {
       "ref": "slag_regent/foundry"

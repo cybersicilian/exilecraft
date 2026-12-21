@@ -62,30 +62,6 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "damage": {
-                "type": "minecraft:uniform",
-                "max": 0.99,
-                "min": 0.6
-              },
-              "function": "minecraft:set_damage"
-            },
-            {
-              "charge": {
-                "type": "minecraft:uniform",
-                "max": 2000.0,
-                "min": 500.0
-              },
-              "function": "vampirism:set_item_blood_charge"
-            }
-          ],
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 21
-        },
-        {
           "type": "minecraft:empty",
           "weight": 60
         }
@@ -184,30 +160,6 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "damage": {
-                "type": "minecraft:uniform",
-                "max": 0.99,
-                "min": 0.6
-              },
-              "function": "minecraft:set_damage"
-            },
-            {
-              "charge": {
-                "type": "minecraft:uniform",
-                "max": 2000.0,
-                "min": 500.0
-              },
-              "function": "vampirism:set_item_blood_charge"
-            }
-          ],
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 21
-        },
-        {
           "type": "minecraft:empty",
           "weight": 60
         }
@@ -305,30 +257,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "damage": {
-                "type": "minecraft:uniform",
-                "max": 0.99,
-                "min": 0.6
-              },
-              "function": "minecraft:set_damage"
-            },
-            {
-              "charge": {
-                "type": "minecraft:uniform",
-                "max": 2000.0,
-                "min": 500.0
-              },
-              "function": "vampirism:set_item_blood_charge"
-            }
-          ],
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 21
-        },
         {
           "type": "minecraft:empty",
           "weight": 60
@@ -463,30 +391,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "damage": {
-                "type": "minecraft:uniform",
-                "max": 0.99,
-                "min": 0.6
-              },
-              "function": "minecraft:set_damage"
-            },
-            {
-              "charge": {
-                "type": "minecraft:uniform",
-                "max": 2000.0,
-                "min": 500.0
-              },
-              "function": "vampirism:set_item_blood_charge"
-            }
-          ],
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 21
-        },
         {
           "type": "minecraft:empty",
           "weight": 60
@@ -644,30 +548,6 @@
     {
       "bonus_rolls": 0.0,
       "entries": [
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "damage": {
-                "type": "minecraft:uniform",
-                "max": 0.99,
-                "min": 0.6
-              },
-              "function": "minecraft:set_damage"
-            },
-            {
-              "charge": {
-                "type": "minecraft:uniform",
-                "max": 2000.0,
-                "min": 500.0
-              },
-              "function": "vampirism:set_item_blood_charge"
-            }
-          ],
-          "name": "vampirism:heart_seeker_enhanced",
-          "weight": 21
-        },
         {
           "type": "minecraft:empty",
           "weight": 60

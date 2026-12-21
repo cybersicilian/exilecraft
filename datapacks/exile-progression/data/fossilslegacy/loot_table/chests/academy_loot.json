@@ -1,0 +1,111 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:fossil",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:triceratops_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:velociraptor_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:tyrannosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:futabasaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:mosasaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:stegosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:dilophosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:brachiosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:carnotaurus_dna"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:cryolophosaurus_dna"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:therizinosaurus_dna"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:pachycephalosaurus_dna"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:compsognathus_dna"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 10.0,
+        "min": 1.0
+      }
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water"
+            }
+          ],
+          "name": "minecraft:potion"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:awkward"
+            }
+          ],
+          "name": "minecraft:potion"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 1.0,
+        "min": 0.0
+      }
+    }
+  ],
+  "random_sequence": "fossilslegacy:chests/academy_loot"
+}

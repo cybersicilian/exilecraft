@@ -36,12 +36,6 @@
     {
       "item": "exile_core:lure",
       "copper": 50
-    },
-    {
-      "item": "exile_core:hunt_banner",
-      "copper": 300,
-      "after": "boss/splinter_matriarch",
-      "per_day": 1
     }
   ],
   "likes": [

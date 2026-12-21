@@ -48,6 +48,9 @@ BEDS: dict[str, list[str]] = {
     "mesa": [W + "saltcrust_flats", W + "titans_rest"],
     # Wind and the desert's cicadas over the dunes.
     "desert": [W + "stormglass_erg"],
+    # The deep ocean bed (including underwater whale calls) follows all three Fathom zones.
+    # They deliberately do not carry is_ocean: that tag would also invite overworld structures.
+    "ocean": [W + "fathom", W + "abyssal_plain", W + "hadal_trench"],
     # Surf and gulls on the small islands' shores.
     "beach": [S + "sandy_island", S + "dodo_island", S + "tide_pool", S + "volcanic_island"],
     # The jungle's insects and birds in the ant gardens.

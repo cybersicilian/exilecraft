@@ -66,6 +66,13 @@ public final class TownTongues {
     public static Optional<Tongue> homeTongue(ServerLevel level, SettlementData.Town town) {
         Settlement s = town.settlement;
         if (s.homeTongue == null || s.homeTongue.isEmpty() || Tongues.get(s.homeTongue).isEmpty()) {
+            // Fathom Holds have their own tongue; leave the six surface regions unchanged.
+            if (level.dimension().location().equals(ResourceLocation.fromNamespaceAndPath("exile_wilderness", "fathom"))
+                    && Tongues.get("deepsong").isPresent()) {
+                s.homeTongue = "deepsong";
+                SettlementData.get(level.getServer()).setDirty();
+                return Tongues.get(s.homeTongue);
+            }
             List<String> ids = TownTongue.regional(Tongues.all().values());
             if (ids.isEmpty()) return Optional.empty();
             long seed = level.getServer().overworld().getSeed();
