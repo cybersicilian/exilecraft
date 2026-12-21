@@ -132,3 +132,6 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 
 **Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Prompts and registrations added; draft shell was denied, so models and concept sheets remain to generate and verify in client. Existing creature asset check passes; Java uncompiled.
+
+
+**Fantasy atlas [#3207](https://github.com/cybersicilian/exilecraft/issues/3207) (12/20):** The existing Ledger map repaints carried map sheets and syncs live overlays; it does not read the shared atlas or world-map export. Fixed border-grid coverage at the far edge and added a regression test. The feature still needs shared-bundle integration and an in-game check; game-slot process inspection was denied, and this change was not compiled.
