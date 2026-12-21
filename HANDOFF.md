@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Provocation spawns [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20):** Existing implementation now guarantees a warning before a spawn even for a large increment and isolates hunting counters by species; only player kills provoke. Pure rule compiled and exercised independently. Java integration is uncompiled; existing generic predator/guardian placeholders, jelly and hive behavior need review and in-game verification before closing the issue.
+
 **Glasswort [#3350](https://github.com/cybersicilian/exilecraft/issues/3350) (12/20):** Added campfire burning to ChemLib soda ash; existing marsh placement, lab route and glass flux are linked. Data checks pass. Installed-mod reuse audit and in-game placement and recipe verification remain; no game was launched.
 
 **Mob scaling [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) (12/20):** Census now lists rare bestiary entities per act. Runtime rare budgets, party scaling, look-at marking, spawn-pack reader and Act 0–5 data remain, as does the requested GameTest. `spawn_packs/rare.json` is a generated rare index, not an act pack; the yardstick uses `health_solo` and `big_raw_damage` for mid-boss windows.
