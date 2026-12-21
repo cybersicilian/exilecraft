@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 20:21 MST, by me: Document Olsyippius template placement constraints Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 20:26 MST, by codex-mcp-client: Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -278,11 +278,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-20 20:21 MST** · me · `ej/20261220-201824-1eda95` at `065abb6`, no commits · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open **Decided:** Preserve procedural spire and its stair and lift; designed door is a local replacement
-- **2026-12-20 20:14 MST** · me · `ej/20261220-201226-903775` at `c6abfce`, no commits · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed **Decided:** Reuse existing hand-pixeled heat-bee frames for the ball shell; existing synced tint, particle and pipe icons already satisfy their implementation portions
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
+- **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
+- **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
+- **2026-12-20 20:14 MST** · me · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed
 - **2026-12-20 20:09 MST** · me · `h-2ac1f4` — Refresh skill Ponder generation and align Notice Board scene **Next:** Keep #3238 open for in-game skill-page playback verification; all 163 skills have scenes and generator checks pass.
 - **2026-12-20 20:05 MST** · me · `h-083b67` — Fix fantasy atlas border grid coverage and audit existing Ledger implementation **Next:** Keep #3207 open: integrate atlas.json or world-map export and verify the Ledger map in game; game-slot process inspection was denied
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 20:03 MST** · me (after codex-mcp-client) · `h-bf7b40` — Tracked each of the 25 approved sea creature drafts in its own completion issue and indexed them in ocean notes **Next:** Complete individual creature issues; verify third-party natural spawns and sea fullness in a client when game-slot process inspection works; keep #3624 open **Issues:** opened #3648, #3649, #3650, #3651, #3652, #3653, #3654, #3655, #3656, #3657, #3658, #3659, #3660, #3661, #3662, #3663, #3664, #3665, #3666, #3667, #3668, #3669, #3670, #3671, #3672.
 - **2026-12-20 19:53 MST** · codex-mcp-client · `h-0dd81c` — Wave 10 local 56e14d3a5, 7d5b6f3ff, 91fcd6b78, 713d178fc. **Next:** Keep #3573 open for matched entity and CPU scheduling traces and missing tiger prey.
 - **2026-12-20 19:33 MST** · me · `h-805d5e` — Add dedicated Wyrmling and bead serpent models and registered summon types **Next:** Keep #3355 open: compile, inspect both models and animations in game, and verify late tracking, reload and vanilla mobs; game-slot process inspection was denied.
@@ -292,8 +294,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 18:59 MST** · me · `h-eeae5e` — Correct Starforge GameTest station ingredient assumption **Next:** Keep #2987 open; run the Starforge GameTest through the game slot when process inspection and machine load permit, then resolve failures.
 - **2026-12-20 18:45 MST** · me · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game.
 - **2026-12-20 18:41 MST** · me · `h-22fb2c` — Audited #2982 prerequisites; filesystem accessible, Hush listener and husk implementations absent **Next:** Keep #2982 open until #557 supplies Hush listeners and husks; implement the Act 6 damper, original block art and four-block loudest-search GameTest, then verify in game.
-- **2026-12-20 18:40 MST** · me · `h-3b1f2c` — Harden existing #2949 instrument readings **Next:** Keep #2949 open: implement visible figures and hover labels; verify reading semantics, packet delivery, overlay suppression and all nine items in game; compile and run GameTests when authorized.
-- **2026-12-20 18:32 MST** · me · `h-81a286` — Audited existing #2530 slice 8 implementation and pack deuterium wiring **Next:** Keep #2530 open: verify real Oritech beam delivery and CelesTech fuel paths, Act 8/9 gating and ledger, and benchmark the 112-radius thermonuclear crater against slice 5 limits.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
