@@ -306,11 +306,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 21:58 MST** · codex-mcp-client · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available.
 - **2026-12-20 21:57 MST** · me · `h-b51eb8` — Route #3641 stabilizer GameTest plate use through formed-machine dispatch and assert return position; prerequisites already fail when absent. **Next:** Keep #3641 open: build and run Frontier GameTests with game-slot access; verify the round trip and address any compile or runtime failures.
 - **2026-12-20 21:50 MST** · codex-mcp-client · `h-d82100` — Partially implement #3592: sky import appetites and dock discovery marks, including backfill of existing docked towns. **Next:** Keep #3592 open: implement sky commodity exports, flyer kit and usable roost islets, working airship berths and water; compile and verify discovery and market in game.
 - **2026-12-20 21:50 MST** · codex-mcp-client · `h-9d49a6` — Investigate planner-free commission library and record actual template footprint (#3620) **Next:** Keep #3620 open: generate library, fit measured footprints, persist Dressing substitutions, and verify a planner-free commission in game.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 21:50 MST** · me · `h-0d1267` — Select current client level for DH loaded-edge coverage (#3588) **Next:** Keep #3588 open: compile and check client-only DH responses and fog on multiplayer, Nether and Welkin; test Lantern and DH combinations, fast flight and reopening.
 - **2026-12-20 21:48 MST** · codex-mcp-client · `h-16e02e` — Use local weather outlook for oarfish and attempt #3559 verification; rain guard passes. **Next:** Keep #3559 open: run requested Gradle tests and compiles, fresh-world tower/keep and saved choice checks, and all pack weather checks where build and game slots are accessible.
 - **2026-12-20 21:46 MST** · codex-mcp-client · `h-1a6728` — Select period glass panes for commissioned buildings (#3622) **Next:** Keep #3622 open for Java compilation and in-game commission bill verification.
