@@ -89,20 +89,22 @@ public final class StarfallLanding {
 
     /**
      * Places a Starfall crater structure centered near {@code at}, if AE2's crater structure is loaded. Used by
-     * {@code /exile starwake crater} (#2288). Returns whether a structure was placed.
+     * {@code /exile starwake crater} (#2288). Returns the placed structure’s surface centre, or null if none was placed.
      */
-    public static boolean placeAt(ServerLevel level, net.minecraft.core.BlockPos at) {
+    public static @Nullable net.minecraft.core.BlockPos placeAt(ServerLevel level, net.minecraft.core.BlockPos at) {
         @Nullable Structure crater = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CRATER);
-        if (crater == null) return false;
+        if (crater == null) return null;
         ChunkPos chunk = new ChunkPos(at);
         RandomSource random = level.getRandom();
         for (int i = 0; i < TRIES; i++) {
             StructureStart start = start(level, crater, chunk, random.nextLong());
             if (!start.isValid()) continue;
             place(level, start, false);
-            return true;
+            var center = start.getBoundingBox().getCenter();
+            int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, center.getX(), center.getZ());
+            return new net.minecraft.core.BlockPos(center.getX(), y, center.getZ());
         }
-        return false;
+        return null;
     }
 
     /** The crater's start in {@code chunk}, from a seed of its own so it is a new crater, not a worldgen one. */

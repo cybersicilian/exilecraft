@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 17:01 MST, by codex-mcp-client: Installed and tested wave 9 through bf30ea225. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 17:03 MST, by me: Audited #2288 and corrected command crater seeding to use the placed structure centre. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -237,9 +237,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-20 17:01 MST** · codex-mcp-client · `main` `dc8fdf8`→`a308918` (17 commits) · `h-8551bd` — Installed and tested wave 9 through bf30ea225. The realm stayed LIVE at season 1201. FPS rose from 30.99 to 44.56 with lower host load. Integrated tick p95 worsened from 68.74 to 82.62 ms. Both sides agreed on 55,386 recipes. Recovered Claude hearth logic and Dissonance models. Focused server checks passed 35/36 including the Delve dial reload. **Next:** Trace server waits and chunk loading under comparable load in #3573. Rebuild the greenhouse test c25d5c0be in the next pass under #3636. Check Dissonance terrain #3496 and multi-seed shrine placement #3644. **Decided:** Kept cave scans out until profiled. Preserved collision checks and normal shrine frequency after zero viable plans at full frequency. Retained the simulation configuration and recorded two LIVE reads without forcing a turn.
-- **2026-12-20 16:55 MST** · me · `ej/20261220-165334-e89ac0` at `c25d5c0`, no commits · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308 **Decided:** Require defector proximity to both player and Hollowed member; existing blackstone heuristic does not identify the hall.
+- **2026-12-20 17:03 MST** · me · `ej/20261220-170224-b82968` at `93681d7`, no commits · `h-aab1af` — Audited #2288 and corrected command crater seeding to use the placed structure centre. **Next:** Keep #2288 open: compile and run Starwake GameTests and command-placed crater in game; verify overwrite, gamerule and Harmonizer, and inspect alien textures. **Decided:** Seed around the actual AE2 structure centre, matching live Starfall placement; preserve fallback crater behavior.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 17:01 MST** · codex-mcp-client · `h-8551bd` — Installed and tested wave 9 through bf30ea225. **Next:** Trace server waits and chunk loading under comparable load in #3573.
+- **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
 - **2026-12-20 16:45 MST** · me · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341
 - **2026-12-20 16:42 MST** · me · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md
 - **2026-12-20 16:39 MST** · me · `h-6b830a` — Added isolated hunger and famine timing rules for #2239; live integration remains **Next:** Wire individual feeding and persistence, specialist and spouse priority, migration, famine shocks and relief, deaths and Chronicle; verify seeded end-to-end scenario.
@@ -252,7 +253,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 09:34 MST** · me · `h-8d86a8` — Audit #1910 siege path; deliver events independent of teller and report faded sieges with unique run deeds **Next:** Complete pending siege retry and two-night pacing; exercise real SiegeRaised-to-outcome GameTest and off-screen behavior.
 - **2026-12-20 09:16 MST** · me · `h-aef369` — Recovered pure Java court and council rules for #1927; seven court tests and seven historical goldens pass **Next:** Finish player rulings, court days and live council integration for both database-clock and local seasons; add LIVE council golden and run requested Gradle build.
 - **2026-12-20 09:15 MST** · me · `h-714f39` — Placed Hollowing heart in generated Haunts and removed lantern interaction (#3244). **Next:** Complete affix-specific overcap, enforce sealing across modification paths, register tests and verify in a Haunt; #3244 remains open.
-- **2026-12-20 09:04 MST** · me · `h-5ec1ae` — Fixed challenge-order wrap on simultaneous departure and arrival for #731 **Next:** Complete the Queen mechanics and presentation, compile, run ParryWindow GameTests and four-player in-world check under #731 and #632.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
