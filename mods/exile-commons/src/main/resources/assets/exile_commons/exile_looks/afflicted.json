@@ -1,5 +1,5 @@
 {
- "_comment": "Vampirism's people as folk (#3059, VampirismFolkRenderer): vampires in dark coats and cravats, their elders in tall hats; hunters in broad hats, long coats and bandoliers, their elders in tricorns. Existing look-kit garments, tinted; drawn hats and cloaks of their own are still to come.",
+ "_comment": "Vampirism's people as folk (#3059, VampirismFolkRenderer): vampires wear cravats; bespoke hunter hats and capes and vampire cloaks remain tracked in #3478.",
  "roles": {
   "vampire": {
    "outfits": [
@@ -31,14 +31,11 @@
     ],
     "neck": [
      {
-      "shape": "exile_core:clothes/scarf",
+      "shape": "exile_core:clothes/cravat",
       "layers": [
        {
-        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "texture": "exile_core:textures/entity/clothes/cravat.png",
         "tint": "#6e1823"
-       },
-       {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ]
      }
@@ -103,14 +100,11 @@
     ],
     "neck": [
      {
-      "shape": "exile_core:clothes/scarf",
+      "shape": "exile_core:clothes/cravat",
       "layers": [
        {
-        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "texture": "exile_core:textures/entity/clothes/cravat.png",
         "tint": "#d8d0c4"
-       },
-       {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ]
      }
