@@ -23,7 +23,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -224,20 +223,7 @@ final class SeaVerbs {
                     }
                 }
             }
-            case CLEANER_SHRIMP -> {
-                // Large fish come to its station, wait, and leave healed.
-                if (beat % 100 == 0) {
-                    for (LivingEntity fish : level.getEntitiesOfClass(LivingEntity.class, c.getBoundingBox().inflate(16),
-                            e -> e != c && e.isInWater() && e.getBbWidth() >= 0.9F && !(e instanceof Player))) {
-                        if (fish instanceof SeaCreature big) big.target = here.above();
-                        else if (fish instanceof PathfinderMob mob) mob.getNavigation().moveTo(c.getX(), c.getY() + 1, c.getZ(), 1.0);
-                        if (fish.distanceToSqr(c) < 9 && fish.getHealth() < fish.getMaxHealth()) {
-                            fish.heal(2);
-                            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, fish.getX(), fish.getY() + 0.5, fish.getZ(), 4, 0.4, 0.3, 0.4, 0);
-                        }
-                    }
-                }
-            }
+            case CLEANER_SHRIMP -> CleaningStation.tick(c, level);
             case HORSESHOE_CRAB -> {
                 // Spring tides: on the nights of the full and the new moon it walks up the beach to spawn.
                 boolean spring = HorseshoeShore.spawningNight(level.isNight(), level.getMoonPhase());

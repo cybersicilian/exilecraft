@@ -207,6 +207,8 @@ public class SeaCreature extends PathfinderMob {
         setNoGravity(floats && wet);
         if (cooldown > 0) cooldown--;
         BlockPos want = SeaVerbs.tick(this, level);
+        BlockPos cleaning = CleaningStation.destination(this, level);
+        if (cleaning != null) want = cleaning;
         // This mob steers itself instead of using navigation, so vanilla's leash navigation cannot guide it.
         if (kind == Kind.PACK_CRAB && getLeashHolder() != null) {
             want = distanceToSqr(getLeashHolder()) > 4 ? getLeashHolder().blockPosition() : blockPosition();
