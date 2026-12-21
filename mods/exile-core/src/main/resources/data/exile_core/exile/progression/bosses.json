@@ -625,7 +625,7 @@
     {
       "id": "exile_frontier:gearwork_heart",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "exile_frontier:gibbet",
