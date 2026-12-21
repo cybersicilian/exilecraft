@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 21:28 MST, by me: Add campfire burning of glasswort into soda ash (#3350) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 21:34 MST, by me: Prevent skipped warnings and isolate hunting provocations by species (#3375) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -158,10 +158,7 @@ Annal U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165): kerne
 
 **Act 10 Reaches (12/19):** See [current state detail](docs/handoff/current-state-archive.md) for open verification and art issues.
 
-**December 20, 19:52 MST · fg27-test-all.** Wave 10 through 713d178fc installed. 3,476 tests passed, five skipped. Verified all 23 dedicated and 22 client jars. New World reported [#3634](https://github.com/cybersicilian/exilecraft/issues/3634) LIVE season 1202, economy clock, 108 lands and 703 sites. Ledger, save and exit passed. No forced turn or publish. Logs under Dec 19 sum work/w10. See [earlier runs](docs/handoff/current-state-archive.md).
-
-- [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) First run compared with baseline. New World improved from 26.25 to 29.41 FPS and frame p99 from 87.84 to 79.97 ms. Integrated TPS fell from 17.76 to 13.77. Ticks over 100 ms rose from 160 to 391. This remains a server regression. A repeat with fewer late entities reached 37.62 FPS and 18.98 TPS. Tiger lost all five prey links on reload. All 55,386 active recipes matched byte for byte between the updated installed client and the fresh packaged server. The incorrect oritech:plastic_blockblockinv remained absent and tfmg:crafting/materials/plastic_sheet produced nine oritech sheets. Both ecology exports retained the same 1,408 rows. See [#3638](https://github.com/cybersicilian/exilecraft/issues/3638) for reload variance.
-- [#3636](https://github.com/cybersicilian/exilecraft/issues/3636) 41 of 43 checks passed on the fresh packaged server. Greenhouse formation, watering, lighting and sealing passed. Frost and fed hydroponic growth failed. Six fixed or movable Delve pointers retained arrows and zero drop chance after unloading and reloading both chunks. Restored inventory-only fur [#3310](https://github.com/cybersicilian/exilecraft/issues/3310) and Slider projectile deflection [#732](https://github.com/cybersicilian/exilecraft/issues/732). [#3496](https://github.com/cybersicilian/exilecraft/issues/3496) 91fcd6b78 restored Claude 6193d36d79a terrain and cave work. All 10 Lens views completed on full-pack seed 2027. Five sampled chasm floor points have connected air routes down at least 18 blocks. Biome edges, ordinary rifts and generation cost remain open.
+**December 20 wave 10 checks:** See [current state detail](docs/handoff/current-state-archive.md); #3573 and #3636 remain open.
 
 **Surveyor model #3162:** See [the detailed handoff](docs/handoff/surveyor-3162.md); client verification, sounds and crew remain open.
 
@@ -295,11 +292,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 21:34 MST** · me · `ej/20261220-213323-a8add2` `db76027`→`b8653c2` (1 commit) · `h-661282` — Prevent skipped warnings and isolate hunting provocations by species (#3375) **Next:** Keep #3375 open: implement species-appropriate predators and actual grove warden and hive/jelly behavior; compile and verify machine and spawn integration in game. **Decided:** A threshold-crossing action always warns first; counters for hunting are per species and only player kills provoke.
+- **2026-12-20 21:34 MST** · codex-mcp-client · `ej/20261220-213141-0048eb` `db76027`→`83af821` (1 commit) · `h-3728bf` — Correct affix act gating and Charged conductive armour detection (#3373) **Next:** Keep #3373 open: compile and verify multi-trait icons and telegraphs, and Charged against metal and nonmetal armour in game. **Decided:** Reuse weather conductivity and Tinkers material detector for Charged; never unlock closed rows by fallback.
 - **2026-12-20 21:28 MST** · me · `ej/20261220-212631-454460` at `a8c2375`, no commits · `h-76ab9e` — Add campfire burning of glasswort into soda ash (#3350) **Next:** Keep #3350 open for full installed-mod reuse audit and in-game verification of Salt Marsh generation, campfire and glass recipe. **Decided:** Reuse ChemLib sodium carbonate and existing glass batch; keep existing heated-tub route and add direct campfire burning.
 - **2026-12-20 21:21 MST** · me · `ej/20261220-211932-819ce1` at `633ef16`, no commits · `h-54f5ef` — List rare creatures per act in the content census **Next:** Keep #3521 open: implement rare budget and party scaling, look-at marker, act spawn packs and reader; verify spawn composition in GameTest. **Decided:** Use bestiary rare flags and act spans for the census; retain generated rare index separately from act pack definitions.
-- **2026-12-20 21:21 MST** · me · `ej/20261220-211835-ad3b99` at `633ef16`, no commits · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game. **Decided:** Preserve the existing nodule and mat families; general deep-ocean and Fathom terrain do not establish biome-specific Trench depth.
-- **2026-12-20 21:20 MST** · codex-mcp-client · `h-0d31d5` — Route Cybernetics Interface remote use through the existing server gesture packet (#3554). **Next:** Keep #3554 open: compile and verify a crouched, empty-handed implanted player with Interface can use a terminal five blocks away; check missing perk, implant and blocked line of sight.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 21:21 MST** · me · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game.
+- **2026-12-20 21:20 MST** · codex-mcp-client · `h-0d31d5` — Route Cybernetics Interface remote use through the existing server gesture packet (#3554). **Next:** Keep #3554 open: compile and verify a crouched, empty-handed implanted player with Interface can use a terminal five blocks away; check missing perk, implant and blocked line of sight.
 - **2026-12-20 21:16 MST** · me · `h-59629a` — Attempt power leech play check (#3533); game-slot process inspection denied **Next:** Keep #3533 open: run charged Oritech machine scenario where game-slot process inspection works, and verify seek, latch, effects, drain, release and retaliation.
 - **2026-12-20 21:15 MST** · me · `h-96abaa` — Investigate generated town quay integration **Next:** Keep #3507 open: implement coastal and late sea-lane quay placement and verify feature, room, and BARGE behavior
 - **2026-12-20 21:15 MST** · me · `h-2b3c45` — Add amp eel organ drop for Keel Widow **Next:** Keep #3508 open: build lure, Drowned Bank, swell and full fight, assets and verify trial and generation; replace organ placeholder icon
@@ -309,8 +308,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
 - **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
 - **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
-- **2026-12-20 20:14 MST** · me · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed
-- **2026-12-20 20:09 MST** · me · `h-2ac1f4` — Refresh skill Ponder generation and align Notice Board scene **Next:** Keep #3238 open for in-game skill-page playback verification; all 163 skills have scenes and generator checks pass.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
