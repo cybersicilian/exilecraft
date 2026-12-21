@@ -124,7 +124,7 @@ public final class HeirloomRenderer extends BlockEntityWithoutLevelRenderer {
         if (recipe.isPresent()) {
             ArtSprite.Sprite sprite = ArtSprite.compose(recipe.get(), HeirloomRenderer::loadPart);
             int[] argb = sprite.argb();
-            if (HeirloomSprite.hasOpaque(argb)) {
+            if (sprite.whole() && HeirloomSprite.hasOpaque(argb)) {
                 NativeImage img = new NativeImage(ArtSprite.SIZE, ArtSprite.SIZE, true);
                 for (int y = 0; y < ArtSprite.SIZE; y++) {
                     for (int x = 0; x < ArtSprite.SIZE; x++) {

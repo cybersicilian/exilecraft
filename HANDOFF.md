@@ -66,12 +66,12 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635) (12/20):** Core hooks added; h-0c167e must integrate and verify them in a client.
 
+**Heirloom sprites [#3286](https://github.com/cybersicilian/exilecraft/issues/3286) (12/20):** Existing item and renderer use the parts recipe; incomplete or malformed recipes now fall back to the form icon. Pure helper compiles; client compilation, real parts and inventory/hand/ground visual checks remain.
 **Town Salepoints [#3283](https://github.com/cybersicilian/exilecraft/issues/3283) (12/20):** Unsafe purchase and hint hooks disabled; buffer holds customer offers. Implement real owner-stock purchases and verify in game; Java uncompiled.
 
 **Research [#3258](https://github.com/cybersicilian/exilecraft/issues/3258):** Nine capstones verified; Ian to decide gates beyond patterns. Bosses remain mandatory.
 
 **Tolling Ring [#2646](https://github.com/cybersicilian/exilecraft/issues/2646) (12/20):** Chain, clip, sprites and sounds wired; compilation and in-game verification remain.
-
 
 **Fishing progression [#3608](https://github.com/cybersicilian/exilecraft/issues/3608) (12/20):** Progression regenerated; checks pass, in-game XP untested. [Details](docs/handoff/current-state-archive.md).
 **Annal daemon [#3189](https://github.com/cybersicilian/exilecraft/issues/3189) (12/20):** Recovery fixed; U2 work remains. [Details](docs/handoff/current-state-archive.md).
@@ -86,7 +86,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566) (12/20):** Hive floor has a separate Act 7 seam, accepting starsteel, adamant and tier-8 heads; the Undergarden retains iron. An epoch 10 replay upgrades existing hive mantle seams. JSON parsed; Java compilation, GameTests and live migration remain unverified.
 
-**Recent work (12/20):** Notice-board scripts, Reach sprites, rift stabilizer, sky towns, weather, loaded-edge fog and commission windows: [details](docs/handoff/current-state-archive.md).
+**Recent work (12/20):** [Details](docs/handoff/current-state-archive.md).
 
 **Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Landmark guards added; Vent Field guards, compilation and placement audit remain. [Details](docs/handoff/current-state-archive.md).
 
@@ -332,6 +332,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:06 MST** · me · `h-a78e02` — Add an Act 7 hive seam and tier-7 Tinkers head gate (#3566). **Next:** Keep #3566 open: compile and run the tier and globe GameTests, verify refusal and existing-world replay in game.
 - **2026-12-20 22:02 MST** · codex-mcp-client · `h-024431` — Add Deepsong and Between sound-derived parity fixtures and refresh stale generated fixtures (#3586). **Next:** Keep #3586 open: run the requested Gradle tests and compilation with access to the shared build queue, then inspect low/high comprehension notes, held reading, books and signs in game through the gam…
 - **2026-12-20 21:58 MST** · codex-mcp-client · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available.
+- **2026-12-20 21:57 MST** · me · `h-b51eb8` — Route #3641 stabilizer GameTest plate use through formed-machine dispatch and assert return position; prerequisites already fail when absent. **Next:** Keep #3641 open: build and run Frontier GameTests with game-slot access; verify the round trip and address any compile or runtime failures.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
