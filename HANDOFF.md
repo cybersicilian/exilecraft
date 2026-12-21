@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 22:44 MST, by me: Record Dynamic Trees verification blockers (#3497) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 22:44 MST: Dynamic Trees verification blockers (#3497); horizon probe updated (#3673). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -141,46 +141,7 @@ Annal U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165): kerne
 
 **Gorse [#3266](https://github.com/cybersicilian/exilecraft/issues/3266) (12/20):** Static checks pass; compilation and game verification remain. [Details](docs/handoff/current-state-archive.md).
 
-**Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing find and polish integration inspected; gameplay verification remains open.
-
-**Tar pits [#3273](https://github.com/cybersicilian/exilecraft/issues/3273) (12/20):** Implementation and verification remain open; see [current state detail](docs/handoff/current-state-archive.md).
-
-**Room verbs [#3305](https://github.com/cybersicilian/exilecraft/issues/3305) (12/20):** Database rules and snapshot updated; Rust checks pass, Java and live database verification remain. Worker eligibility needs reconciliation for unread deaths and moves. See [current state detail](docs/handoff/current-state-archive.md).
-
-**Tepui endemics [#3275](https://github.com/cybersicilian/exilecraft/issues/3275) (12/20):** Implementation and verification remain open; see [current state detail](docs/handoff/current-state-archive.md).
-
-**Realm trade [#1920](https://github.com/cybersicilian/exilecraft/issues/1920) (12/20):** Live trade and tests pass; history parity remains open. See [current state detail](docs/handoff/current-state-archive.md).
-
-**Set pieces [#3241](https://github.com/cybersicilian/exilecraft/issues/3241) (12/20):** Role anchoring improved; focused Java check passed. Game verification and remaining semantics are open; see [current state detail](docs/handoff/current-state-archive.md).
-
-- [#2310](https://github.com/cybersicilian/exilecraft/issues/2310): Realm letter delivery fixed; compile and verify in game. See [current state detail](docs/handoff/current-state-archive.md).
-
-**Hollowed oath [#3308](https://github.com/cybersicilian/exilecraft/issues/3308):** Distance guard added; generated hall bounds and in-game verification remain. See [current state detail](docs/handoff/current-state-archive.md).
-
-**Regional animals [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) (12/20):** Livestock exclusion added; compilation, GameTests and older livestock remain open. See [current state detail](docs/handoff/current-state-archive.md).
-
-**Mob variants [#2182](https://github.com/cybersicilian/exilecraft/issues/2182) (12/20):** See [current state detail](docs/handoff/current-state-archive.md); implementation and verification remain open.
-
-**Art audit #3629 (12/20):** See [current state detail](docs/handoff/current-state-archive.md); implementation remains at [#3629](https://github.com/cybersicilian/exilecraft/issues/3629).
-
-**Realm trade [#1919](https://github.com/cybersicilian/exilecraft/issues/1919) (12/20):** See [current state detail](docs/handoff/current-state-archive.md).
-
-**War engines [#1913](https://github.com/cybersicilian/exilecraft/issues/1913) (12/20):** See [current state detail](docs/handoff/current-state-archive.md).
-**Realm siege [#1910](https://github.com/cybersicilian/exilecraft/issues/1910)** (12/20): Implementation and verification remain open; see [current state detail](docs/handoff/current-state-archive.md).
-
-**Hollowing [#3244](https://github.com/cybersicilian/exilecraft/issues/3244) (12/20):** Heart placement added; compilation, gameplay and missing guarantees remain open. See [current state detail](docs/handoff/current-state-archive.md).
-
-**Valkyrie Queen [#731](https://github.com/cybersicilian/exilecraft/issues/731) (12/20):** Challenge-order wrap fixed and focused Java check passed. Slice uncompiled and unbooted; complete the [Queen plan](docs/bosses/aether-side-bosses.md), ParryWindow GameTest and four-player check at #632.
-
-**Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300) (12/20):** Implementation and gameplay verification remain; see [current state detail](docs/handoff/current-state-archive.md).
-
-**Stillwork [#3302](https://github.com/cybersicilian/exilecraft/issues/3302) (12/20):** Implementation and gameplay verification remain; see [current state detail](docs/handoff/current-state-archive.md).
-
-**Sand-swimmer #2183 (12/20):** Reload test passed; remaining runtime and model work is in [current state detail](docs/handoff/current-state-archive.md).
-
-**Sintering furnace #3294 (12/19):** Existing 6c7e4f02a adds the formed Act 9 furnace and marks the age built; its carbide cycle has not been compiled or run in-game. Explicitly remove the old CelesTech arc-furnace recipe ID alongside Superb Warfare blasting so another data source cannot restore it. `python3 tools/progression/ages.py --check` passes; #3294 remains open for runtime verification.
-
-**Act 10 Reaches (12/19):** See [current state detail](docs/handoff/current-state-archive.md) for open verification and art issues.
+Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
 
 **Wave 9 (12/20):** Installed and tested baseline; preserve the existing save and economy link. Server performance and remaining packaged checks are open under [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) and [#3636](https://github.com/cybersicilian/exilecraft/issues/3636). [Full evidence and gotchas](docs/handoff/wave9-2026-12-20.md).
 
@@ -318,11 +279,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 22:42 MST** · codex-mcp-client · `ej/20261220-224028-e2e19e` at `cdd8ac0`, no commits · `h-ee28b6` — Updated #3673 horizon probe for sector sweeps; offline Wayworks fit suite passes. **Next:** No remaining work for the probe. **Decided:** Exercise missing first and later bands, facing, open and unknown data, read budget and retained unread sectors.
 - **2026-12-20 22:41 MST** · me · `ej/20261220-223907-966cb5` at `cdd8ac0`, no commits · `h-155647` — Constrain Snailfish to deep water near the trench floor (#3672) **Next:** Compile and run a game-slot client: verify natural spawning, critter-net capture, model, animation and spawn egg; keep #3672 open until verified. **Decided:** Use an eight-block water-connected floor check and retain the existing below -900 depth gate; a living catch is the trophy, so no special drop was added.
 - **2026-12-20 22:33 MST** · me · `ej/20261220-223122-c71264` at `0ede09b`, no commits · `h-43b84b` — Add Core dialogue hooks for post-open transitions and answer fee icons (#3635) **Next:** Integrate with h-0c167e: SpecialistTalk overrides afterOpen for shop/verb/errand and answerIcons for verb destination using TownTalk.verb and Verb.button icons; regenerate stale Frontier language, compile and verify client flows. **Decided:** Keep existing act before Talk.open for Caretaker compatibility; introduce a separate post-open hook.
 - **2026-12-20 22:30 MST** · me · `ej/20261220-222936-03e8b7` at `959682f`, no commits · `h-241a97` — Reject incomplete heirloom sprite recipes (#3286) **Next:** Compile client and verify crown in inventory, hand and ground against artparts.py preview once parts library #3285 is available. **Decided:** Use the form icon when any recipe layer is missing or malformed; preserve ArtSprite library fallbacks.
-- **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
 - **2026-12-20 22:27 MST** · codex-mcp-client · `h-72a94f` — Regenerated research technologies against the current ledger and verified all nine act capstones (#3258). **Next:** Ian to decide whether capstones gate anything beyond patterns; never permit research to skip a boss.
 - **2026-12-20 22:26 MST** · me · `h-20f95e` — Investigated existing lab replay implementation and outstanding #3257 acceptance test **Next:** Implement and run a sequenced-assembly kit-line GameTest with real chunk unload and input exhaustion; game-slot process inspection was denied in this sandbox.
 - **2026-12-20 22:24 MST** · me (after codex-mcp-client) · `h-2de160` — Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations **Next:** Keep #2646 open for compilation and in-game visual and sound verification, including chain motion and stroke timing.
@@ -333,7 +295,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:11 MST** · me · `h-e644da` — Investigated Wayworks helper reproducibility (#3563); no pin implemented **Next:** Keep #3563 open: implement an immutable helper or enforce a complete world fingerprint, cover legacy worlds and missing helpers, then verify generation and reload.
 - **2026-12-20 22:08 MST** · codex-mcp-client · `h-a45db0` — Add phase timings for new-world survey and history (#3010); document remaining performance and parity work. **Next:** Keep #3010 open: compile when requested, capture a fresh-world startup on Ian's Mac, profile the dominant phase, optimize, and verify sub-minute join and same-seed history parity.
 - **2026-12-20 22:06 MST** · me · `h-a78e02` — Add an Act 7 hive seam and tier-7 Tinkers head gate (#3566). **Next:** Keep #3566 open: compile and run the tier and globe GameTests, verify refusal and existing-world replay in game.
-- **2026-12-20 22:02 MST** · codex-mcp-client · `h-024431` — Add Deepsong and Between sound-derived parity fixtures and refresh stale generated fixtures (#3586). **Next:** Keep #3586 open: run the requested Gradle tests and compilation with access to the shared build queue, then inspect low/high comprehension notes, held reading, books and signs in game through the gam…
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
