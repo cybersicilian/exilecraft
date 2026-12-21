@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 18:05 MST, by codex-mcp-client: Correct stale Annal epic and factory roadmap status against existing implementation and issues. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 18:05 MST, by me: Recheck Annal U1 kernel tests and renew stale T1 law receipt Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,9 +65,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Annal epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163) (12/20):** The original “nothing built” status is obsolete. The roadmap and U3 triage now distinguish landed factory records from remaining integration and #3186 performance work. The phase gates, including U1 kernel checks and U3 Java parity, remain open; see [Annal hand-off](docs/handoff/annal/README.md). No builds run for this documentation correction.
+**Annal epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163) (12/20):** Implementation is underway; factory integration, parity and performance gates remain open. See the [Annal hand-off](docs/handoff/annal/README.md).
 
-**Gorse [#3266](https://github.com/cybersicilian/exilecraft/issues/3266) (12/20):** Existing shrub, worldgen, harvesting, sprites, dye and fuel data inspected; fixed generator to preserve the shipped item models. Static resource checks pass. Java remains uncompiled and new-world placement, harvesting, dye and kiln use need in-game verification; keep #3266 open.
+Annal U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165): kernel tests and renewed receipt pass; world-size rollback timing, law acceptance and waist freeze remain. [Evidence](docs/handoff/annal/README/01-pick-it-up-cold-six-steps.md).
+
+**Gorse [#3266](https://github.com/cybersicilian/exilecraft/issues/3266) (12/20):** Static checks pass; compilation and game verification remain. [Details](docs/handoff/current-state-archive.md).
 
 **Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing find and polish integration inspected; gameplay verification remains open.
 
@@ -128,7 +130,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **December 19 checks:** See [dedicated and integrated checks](docs/handoff/dedicated-checks-2026-12-19.md); #3633 closed and #3573 remains open.
 
-- [#3627](https://github.com/cybersicilian/exilecraft/issues/3627) closed. After 8d979d6fd, both fresh seed 3589 jar-only runs saved 590 pieces in the Wind Shrine at chunk -287,-329. ba4024aae skips recursive shrine assembly when surveying natural heights. The same two wonder sites took 1.51s to find, down from 155s. First working command moved from 311s to 165s. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) On the installed seed, a fresh isolated world with the standard parent grid and full frequency still produced zero plans in 142 candidates. The usual frequency produced zero in 61. Increasing frequency alone is insufficient. No worldgen change shipped. Goety skips C and E on the previous trial because their stairs would intersect tower roofs. Compare nonempty planned expansions against saved starts.
+- [#3627](https://github.com/cybersicilian/exilecraft/issues/3627) closed; seed-3589 placement evidence is in [current state detail](docs/handoff/current-state-archive.md).
 - a4bd293a2 repairs 21 rejected boss loot tables ([#1484](https://github.com/cybersicilian/exilecraft/issues/1484)). Item names use encoded JSON strings. Painting and disc each have a pool. The generator check passed and non-trophy drops are unchanged.
 - 9239890f1 completes country rock and shape fallback ([#3632](https://github.com/cybersicilian/exilecraft/issues/3632)). 39ea1d85e restores Tinkers wear and ff869f034 selects an ingot with known makeup. 556f3add5 corrects the Ars turret tile, shade expiry, quarry condition and globe expectation. With Tide 2.1.1, all three [#3607](https://github.com/cybersicilian/exilecraft/issues/3607) checks passed twice after a9fd84fc1 and the [#3606](https://github.com/cybersicilian/exilecraft/issues/3606) baited-line test passed above and below ground. Both closed. The 84 pre-existing worktree paths belong to other sessions.
 
@@ -255,11 +257,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 18:05 MST** · me · `ej/20261220-180315-2c3b0a` at `c1f2383`, no commits · `h-51a4e0` — Recheck Annal U1 kernel tests and renew stale T1 law receipt **Next:** Keep #3165 open: measure full world-size re-roll including restored root; obtain K9–K16 acceptance and freeze the waist; #3184 remains open. **Decided:** Report the small in-memory branch timing separately from the unmeasured world-size end-to-end gate; receipt verifies fold_snoc only.
 - **2026-12-20 18:05 MST** · codex-mcp-client · `ej/20261220-180343-6e60bd` `c1f2383`→`9235015` (1 commit) · `h-ad1377` — Correct stale Annal epic and factory roadmap status against existing implementation and issues. **Next:** Continue phase acceptance work under #3163: U1 #3165, U3 integration and recorded parity #3167/#3185, and bottleneck performance #3186. No Cargo or Gradle builds without Ian's word. **Decided:** Preserve migration gates and keep the epic open; corrected sample count is not the bottleneck benchmark.
 - **2026-12-20 17:56 MST** · me · `ej/20261220-175418-7eff13` at `a03da0f`, no commits · `h-e148f6` — Correct Annal event sample duration and skipped-step accounting; 261891 of 449618 steps skipped **Next:** Keep #3186 open: implement exact part-speed acceleration and a sub-second bottlenecked year benchmark. **Decided:** Measure samples from their initial time and require more than half of actual full steps skipped.
-- **2026-12-20 17:51 MST** · me · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel.
-- **2026-12-20 17:48 MST** · me · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game.
+- **2026-12-20 17:51 MST** · me · `ej/20261220-175003-386f0e` at `7e0ba2c`, no commits · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel. **Decided:** Gorse uses existing kiln kindling and short 240-tick fuel; the kiln retains its normal energy and firing requirements.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 17:48 MST** · me · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game.
 - **2026-12-20 17:46 MST** · me · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior.
 - **2026-12-20 17:44 MST** · me · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game.
 - **2026-12-20 17:44 MST** · me · `h-00db17` — Align database room make eligibility and clear removed keeping rules **Next:** Keep #3305 open: compile Java, verify a live database push and step, and resolve aggregate worker eligibility across unread deaths and moves.
@@ -270,7 +273,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 17:11 MST** · codex-mcp-client · `h-e55152` — Draw SCP crab, pest and power leech texture atlases **Next:** Review all five appearances in a client at game scale; #3281 remains open because game-slot process inspection is denied in sandbox.
 - **2026-12-20 17:10 MST** · me · `h-311332` — Prevent realm letter events being skipped without a chronicle teller and refresh the local order view **Next:** Keep #2310 open: compile and exercise actual map-table click through a forged-claim war and season-event plot delivery and reply; inspect offline delivery and local/module turn behavior.
 - **2026-12-20 17:03 MST** · me · `h-aab1af` — Audited #2288 and corrected command crater seeding to use the placed structure centre. **Next:** Keep #2288 open: compile and run Starwake GameTests and command-placed crater in game; verify overwrite, gamerule and Harmonizer, and inspect alien textures.
-- **2026-12-20 17:01 MST** · codex-mcp-client · `h-8551bd` — Installed and tested wave 9 through bf30ea225. **Next:** Trace server waits and chunk loading under comparable load in #3573.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
