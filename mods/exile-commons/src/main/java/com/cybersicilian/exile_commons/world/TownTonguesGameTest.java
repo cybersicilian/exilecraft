@@ -36,6 +36,24 @@ public final class TownTonguesGameTest {
     private TownTonguesGameTest() {}
 
     @GameTest(template = "empty", batch = "town_tongues")
+    public static void fathomTownUsesDeepsong(GameTestHelper helper) {
+        var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_wilderness", "fathom"));
+        ServerLevel fathom = helper.getLevel().getServer().getLevel(key);
+        if (fathom == null) { helper.fail("Fathom dimension is not loaded"); return; }
+        SettlementData data = SettlementData.get(fathom.getServer());
+        SettlementData.Town town = data.found(fathom, helper.absolutePos(new BlockPos(2, 2, 2)), "Deep Hold");
+        try {
+            helper.assertTrue(TownTongues.homeTongue(fathom, town).map(Tongue::id).orElse("").equals("deepsong"),
+                    "a new Fathom town should speak Deepsong");
+            Townsperson resident = new Townsperson(UUID.randomUUID(), null);
+            TownTongues.ensurePerson(fathom, town, resident);
+            helper.assertTrue(resident.birthTongue.equals("deepsong"), "resident should inherit the town tongue");
+            helper.succeed();
+        } finally { data.forget(town.settlement.id); }
+    }
+
+    @GameTest(template = "empty", batch = "town_tongues")
     public static void comprehensionFallsWithDistanceAndRisesWithFluency(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         SettlementData data = SettlementData.get(level.getServer());
