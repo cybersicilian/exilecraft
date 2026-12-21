@@ -168,3 +168,5 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 
 **Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Selected overworld seabed landmark sites reject open abyss columns and floors below y -44; vanilla monument starts reject open abyss columns. Java is uncompiled. Vent Field smoker, floor and sulphide mound features still need an overworld-only abyss guard; preserve Fathom smokers. Boot and placement audit remain blocked because game-slot cannot inspect processes in this sandbox.
+
+**Twilight map cuts [#3512](https://github.com/cybersicilian/exilecraft/issues/3512) (12/20):** Ledger check passes; atlas play checks and map decisions remain. [Details](docs/handoff/current-state-archive.md).

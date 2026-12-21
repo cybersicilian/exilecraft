@@ -2,9 +2,9 @@
  "script": {
   "name": "Varr",
   "kind": "alphabet",
-  "kind_why": "24% of syllables have clusters",
+  "kind_why": "18% of syllables have clusters",
   "style": "round",
-  "style_why": "36% of consonants are hisses (typical 25%): brushed",
+  "style_why": "34% of consonants are hisses (typical 25%): brushed",
   "cell": 12,
   "weight": 1,
   "base": 10,
@@ -86,12 +86,16 @@
     "char": "U+0061"
    },
    {
+    "key": "r",
+    "char": "U+0072"
+   },
+   {
     "key": "n",
     "char": "U+006E"
    },
    {
-    "key": "r",
-    "char": "U+0072"
+    "key": "d",
+    "char": "U+0064"
    },
    {
     "key": "e",
@@ -102,8 +106,12 @@
     "char": "U+0068"
    },
    {
-    "key": "d",
-    "char": "U+0064"
+    "key": "t",
+    "char": "U+0074"
+   },
+   {
+    "key": "th",
+    "char": "U+E000"
    },
    {
     "key": "i",
@@ -114,12 +122,8 @@
     "char": "U+0073"
    },
    {
-    "key": "t",
-    "char": "U+0074"
-   },
-   {
-    "key": "th",
-    "char": "U+E000"
+    "key": "u",
+    "char": "U+0075"
    },
    {
     "key": "v",
@@ -140,10 +144,6 @@
    {
     "key": "m",
     "char": "U+006D"
-   },
-   {
-    "key": "u",
-    "char": "U+0075"
    },
    {
     "key": "z",
@@ -265,6 +265,14 @@
  },
  "cases": [
   [
+   "ado",
+   "ado"
+  ],
+  [
+   "atur",
+   "at"
+  ],
+  [
    "dar",
    "dar"
   ],
@@ -305,6 +313,10 @@
    "ona"
   ],
   [
+   "oth",
+   "o"
+  ],
+  [
    "ozh",
    "ozh"
   ],
@@ -323,6 +335,62 @@
   [
    "vel",
    "vel"
+  ],
+  [
+   "adoek",
+   "ado"
+  ],
+  [
+   "adoos",
+   "ado"
+  ],
+  [
+   "adoim",
+   "ado"
+  ],
+  [
+   "adoir",
+   "ado"
+  ],
+  [
+   "adoum",
+   "ado"
+  ],
+  [
+   "adour",
+   "ado"
+  ],
+  [
+   "adoan",
+   "ado"
+  ],
+  [
+   "aturek",
+   "at"
+  ],
+  [
+   "aturos",
+   "at"
+  ],
+  [
+   "aturim",
+   "at"
+  ],
+  [
+   "aturir",
+   "at"
+  ],
+  [
+   "aturum",
+   "at"
+  ],
+  [
+   "aturur",
+   "at"
+  ],
+  [
+   "aturan",
+   "at"
   ],
   [
    "darek",
@@ -605,6 +673,34 @@
    "ona"
   ],
   [
+   "othek",
+   "o"
+  ],
+  [
+   "othos",
+   "o"
+  ],
+  [
+   "othim",
+   "o"
+  ],
+  [
+   "othir",
+   "o"
+  ],
+  [
+   "othum",
+   "o"
+  ],
+  [
+   "othur",
+   "o"
+  ],
+  [
+   "othan",
+   "o"
+  ],
+  [
    "ozhek",
    "ozh"
   ],
@@ -807,6 +903,30 @@
   [
    "Ona ta hrein snoran.",
    "ona ta hrein snor."
+  ],
+  [
+   "Aturu har dareka?",
+   "aturu har dareka?"
+  ],
+  [
+   "Oth dovu dareka?",
+   "o dovu dareka?"
+  ],
+  [
+   "Othu hrein veleke?",
+   "ou hrein veleke?"
+  ],
+  [
+   "Aturu hari darosan?",
+   "aturu hari dar?"
+  ],
+  [
+   "Ado har snoreka?",
+   "ado har snoreka?"
+  ],
+  [
+   "Har deseka hrein snoreke dovu dareka.",
+   "har deseka hrein snoreke dovu dareka."
   ],
   [
    "0",

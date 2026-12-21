@@ -2,9 +2,9 @@
  "script": {
   "name": "Hesk",
   "kind": "alphabet",
-  "kind_why": "13% of syllables have clusters",
+  "kind_why": "10% of syllables have clusters",
   "style": "round",
-  "style_why": "32% of consonants are hisses (typical 25%): brushed",
+  "style_why": "35% of consonants are hisses (typical 25%): brushed",
   "cell": 12,
   "weight": 1,
   "base": 10,
@@ -92,52 +92,44 @@
     "char": "U+006C"
    },
    {
-    "key": "n",
-    "char": "U+006E"
-   },
-   {
     "key": "s",
     "char": "U+0073"
    },
    {
-    "key": "u",
-    "char": "U+0075"
-   },
-   {
-    "key": "h",
-    "char": "U+0068"
-   },
-   {
-    "key": "i",
-    "char": "U+0069"
-   },
-   {
-    "key": "k",
-    "char": "U+006B"
+    "key": "n",
+    "char": "U+006E"
    },
    {
     "key": "o",
     "char": "U+006F"
    },
    {
-    "key": "r",
-    "char": "U+0072"
-   },
-   {
     "key": "t",
     "char": "U+0074"
+   },
+   {
+    "key": "i",
+    "char": "U+0069"
+   },
+   {
+    "key": "u",
+    "char": "U+0075"
    },
    {
     "key": "v",
     "char": "U+0076"
    },
    {
-    "key": "m",
-    "char": "U+006D"
+    "key": "h",
+    "char": "U+0068"
    },
    {
-    "key": "b",
-    "char": "U+0062"
+    "key": "k",
+    "char": "U+006B"
+   },
+   {
+    "key": "r",
+    "char": "U+0072"
    },
    {
     "key": "d",
@@ -146,6 +138,14 @@
    {
     "key": "f",
     "char": "U+0066"
+   },
+   {
+    "key": "m",
+    "char": "U+006D"
+   },
+   {
+    "key": "b",
+    "char": "U+0062"
    },
    {
     "key": "g",
@@ -299,6 +299,10 @@
    "fel"
   ],
   [
+   "fot",
+   "fot"
+  ],
+  [
    "gel",
    "gel"
   ],
@@ -339,6 +343,14 @@
    "nen"
   ],
   [
+   "sadai",
+   "sadai"
+  ],
+  [
+   "sanel",
+   "sanel"
+  ],
+  [
    "sav",
    "sav"
   ],
@@ -357,6 +369,10 @@
   [
    "tor",
    "tor"
+  ],
+  [
+   "tov",
+   "tov"
   ],
   [
    "ul",
@@ -541,6 +557,50 @@
   [
    "felka",
    "fel"
+  ],
+  [
+   "fotde",
+   "fot"
+  ],
+  [
+   "fotra",
+   "fot"
+  ],
+  [
+   "fotek",
+   "fot"
+  ],
+  [
+   "fotad",
+   "fot"
+  ],
+  [
+   "fotta",
+   "fot"
+  ],
+  [
+   "fotsu",
+   "fot"
+  ],
+  [
+   "fotmi",
+   "fot"
+  ],
+  [
+   "fotti",
+   "fot"
+  ],
+  [
+   "fotru",
+   "fot"
+  ],
+  [
+   "fotwa",
+   "fot"
+  ],
+  [
+   "fotka",
+   "fot"
   ],
   [
    "gelde",
@@ -983,6 +1043,94 @@
    "nen"
   ],
   [
+   "sadaide",
+   "sadai"
+  ],
+  [
+   "sadaira",
+   "sadai"
+  ],
+  [
+   "sadaiek",
+   "sadai"
+  ],
+  [
+   "sadaiad",
+   "sadai"
+  ],
+  [
+   "sadaita",
+   "sadai"
+  ],
+  [
+   "sadaisu",
+   "sadai"
+  ],
+  [
+   "sadaimi",
+   "sadai"
+  ],
+  [
+   "sadaiti",
+   "sadai"
+  ],
+  [
+   "sadairu",
+   "sadai"
+  ],
+  [
+   "sadaiwa",
+   "sadai"
+  ],
+  [
+   "sadaika",
+   "sadai"
+  ],
+  [
+   "sanelde",
+   "sanel"
+  ],
+  [
+   "sanelra",
+   "sanel"
+  ],
+  [
+   "sanelek",
+   "sanel"
+  ],
+  [
+   "sanelad",
+   "sanel"
+  ],
+  [
+   "sanelta",
+   "sanel"
+  ],
+  [
+   "sanelsu",
+   "sanel"
+  ],
+  [
+   "sanelmi",
+   "sanel"
+  ],
+  [
+   "sanelti",
+   "sanel"
+  ],
+  [
+   "sanelru",
+   "sanel"
+  ],
+  [
+   "sanelwa",
+   "sanel"
+  ],
+  [
+   "sanelka",
+   "sanel"
+  ],
+  [
    "savde",
    "sav"
   ],
@@ -1203,6 +1351,50 @@
    "tor"
   ],
   [
+   "tovde",
+   "tov"
+  ],
+  [
+   "tovra",
+   "tov"
+  ],
+  [
+   "tovek",
+   "tov"
+  ],
+  [
+   "tovad",
+   "tov"
+  ],
+  [
+   "tovta",
+   "tov"
+  ],
+  [
+   "tovsu",
+   "tov"
+  ],
+  [
+   "tovmi",
+   "tov"
+  ],
+  [
+   "tovti",
+   "tov"
+  ],
+  [
+   "tovru",
+   "tov"
+  ],
+  [
+   "tovwa",
+   "tov"
+  ],
+  [
+   "tovka",
+   "tov"
+  ],
+  [
    "ulde",
    "ul"
   ],
@@ -1381,6 +1573,62 @@
   [
    "Tu toradi gel meskde sav hav durno makta.",
    "tu toradi gel mesk sav hav durno mak."
+  ],
+  [
+   "Tor sanelo makta?",
+   "tor sanelo mak?"
+  ],
+  [
+   "Tov mesko makta?",
+   "tov mesko mak?"
+  ],
+  [
+   "Sav tovo hulta?",
+   "sav tovo hul?"
+  ],
+  [
+   "Torek sanelo maksuru?",
+   "tor sanelo mak?"
+  ],
+  [
+   "Tor sadai nenta?",
+   "tor sadai nen?"
+  ],
+  [
+   "Mesko maktane tor nenta.",
+   "mesko maktane tor nen."
+  ],
+  [
+   "Mesko maktarune torek nentaru.",
+   "mesko maktarune tor nen."
+  ],
+  [
+   "Tor sav maktane mesko hulta.",
+   "tor sav maktane mesko hul."
+  ],
+  [
+   "Tor maktane mesk gel hen.",
+   "tor maktane mesk gel hen."
+  ],
+  [
+   "Sav nentane toro hulta.",
+   "sav nentane toro hul."
+  ],
+  [
+   "Gel henne sav nenta.",
+   "gel henne sav nen."
+  ],
+  [
+   "Mesko maktane tor nentane savo hulta.",
+   "mesko maktane tor nentane savo hul."
+  ],
+  [
+   "Fotta sav nentane tor mesko makta.",
+   "fot sav nentane tor mesko mak."
+  ],
+  [
+   "Sav fotta mesk gel henne toro hulta.",
+   "sav fot mesk gel henne toro hul."
   ],
   [
    "0",

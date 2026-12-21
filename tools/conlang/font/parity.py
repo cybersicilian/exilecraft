@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,6 +21,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "adapters")]
 from phonotactics import KINDS  # noqa: E402
 from script import load, options, slim  # noqa: E402
 from structures import build  # noqa: E402
+from tongue_scripts import spec_text  # noqa: E402
 
 ROOT = HERE.parents[2]
 OUT = ROOT / "libs/exile-rules/src/test/resources/names/scripts"
@@ -52,6 +54,13 @@ def fixture(spec, s) -> dict:
 
 def all_fixtures() -> dict[str, dict]:
     out = {}
+    # Use the same sound-derived specification and options as the installed tongue scripts.
+    for tongue in ("deepsong", "between"):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / f"{tongue}.txt"
+            path.write_text(spec_text(tongue), encoding="utf-8")
+            spec = load(str(path))
+            out[tongue] = fixture(spec, build(spec, options(spec, [])))
     for arg in ["urun"] + sorted(str(p) for p in EXAMPLES.glob("*.txt")):
         spec = load(arg)
         s = build(spec, options(spec, []))
