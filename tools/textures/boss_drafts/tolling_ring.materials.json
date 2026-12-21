@@ -36,6 +36,18 @@
  "tenor_clapper": {
   "material": "blackened_iron"
  },
+ "link_2": {
+  "material": "blackened_iron"
+ },
+ "link_3": {
+  "material": "blackened_iron"
+ },
+ "link_4": {
+  "material": "blackened_iron"
+ },
+ "link_5": {
+  "material": "blackened_iron"
+ },
  "spoke_0": {
   "material": "iron",
   "finish": [

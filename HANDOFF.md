@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 19:01 MST, by codex-mcp-client: Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 22:24 MST, by me: Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Tolling Ring [#2646](https://github.com/cybersicilian/exilecraft/issues/2646) (12/20):** Shipped rigid chain links, opening Last Hour clip and event wiring, plus distinct line and star sprites. Five Ring-specific sound files are registered. Asset checks pass; Java compilation and in-game visual and audio verification remain, so keep the issue open.
 
 **Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** The Wallwright and Hollowed defector have distinct generated wide and slim outfit parts, registered in the look kit. `python3 tools/skins/build.py --check` passes; in-game appearance has not been checked.
 
@@ -269,22 +271,17 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-20 19:01 MST** · codex-mcp-client · `ej/20261220-185844-40df8e` at `ebe2bf8`, no commits · `h-d459af` — Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. **Next:** In-game visual inspection remains unperformed; the deterministic skin generator check passes. **Decided:** Used the existing skin UV and garment kit: a mason's apron for the Wallwright and a belted military coat for the defector.
-- **2026-12-20 18:59 MST** · me · `ej/20261220-185648-ccfa52` at `ebe2bf8`, no commits · `h-eeae5e` — Correct Starforge GameTest station ingredient assumption **Next:** Keep #2987 open; run the Starforge GameTest through the game slot when process inspection and machine load permit, then resolve failures. **Decided:** A trophy part may also be a station recipe ingredient; verify transfer and fuel gating rather than forbidding ordinary laying.
-- **2026-12-20 18:45 MST** · me · `ej/20261220-184104-c80394` at `b847a4e`, no commits · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game. **Decided:** Resolved existing ledger globs from the pinned jar index while preserving other namespaces.
-- **2026-12-20 18:41 MST** · me · `h-22fb2c` — Audited #2982 prerequisites; filesystem accessible, Hush listener and husk implementations absent **Next:** Keep #2982 open until #557 supplies Hush listeners and husks; implement the Act 6 damper, original block art and four-block loudest-search GameTest, then verify in game.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-20 18:40 MST** · me · `h-3b1f2c` — Harden existing #2949 instrument readings **Next:** Keep #2949 open: implement visible figures and hover labels; verify reading semantics, packet delivery, overlay suppression and all nine items in game; compile and run GameTests when authorized.
-- **2026-12-20 18:32 MST** · me · `h-81a286` — Audited existing #2530 slice 8 implementation and pack deuterium wiring **Next:** Keep #2530 open: verify real Oritech beam delivery and CelesTech fuel paths, Act 8/9 gating and ledger, and benchmark the 112-radius thermonuclear crater against slice 5 limits.
-- **2026-12-20 18:11 MST** · me · `h-2f6350` — Audit capital migration lookup and runtime prerequisites #3551 **Next:** Keep #3551 open: replay a pre-history saved start on old and upgraded builds, verify locate and seat duplicate, then implement and test a world-aware guard if needed.
-- **2026-12-20 18:10 MST** · me · `h-38b12a` — Audit existing seed packet test fix and attempt module GameTest **Next:** Keep #3525 open; run :exile-genomics:runGameTestServer with the game-slot guard in an environment with Gradle cache and process access, and verify both pinned-packet tests.
-- **2026-12-20 18:07 MST** · me · `h-6ad61e` — Audit existing windmill work and clarify remaining verification **Next:** Keep #2700 open: build with the shared queue, run a Create-loaded GameTest that asserts bearing output, check client rendering and goggles, implement the mill sound and town worldgen.
-- **2026-12-20 18:05 MST** · me · `h-51a4e0` — Recheck Annal U1 kernel tests and renew stale T1 law receipt **Next:** Keep #3165 open: measure full world-size re-roll including restored root; obtain K9–K16 acceptance and freeze the waist; #3184 remains open.
-- **2026-12-20 18:05 MST** · codex-mcp-client · `h-ad1377` — Correct stale Annal epic and factory roadmap status against existing implementation and issues. **Next:** Continue phase acceptance work under #3163: U1 #3165, U3 integration and recorded parity #3167/#3185, and bottleneck performance #3186.
-- **2026-12-20 17:56 MST** · me · `h-e148f6` — Correct Annal event sample duration and skipped-step accounting; 261891 of 449618 steps skipped **Next:** Keep #3186 open: implement exact part-speed acceleration and a sub-second bottlenecked year benchmark.
-- **2026-12-20 17:51 MST** · me · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel.
-- **2026-12-20 17:48 MST** · me · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game.
-- **2026-12-20 17:46 MST** · me · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior.
+- **2026-12-20 22:24 MST** · me (after codex-mcp-client) · `h-2de160` — Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations **Next:** Keep #2646 open for compilation and in-game visual and sound verification, including chain motion and stroke timing.
+- **2026-12-20 22:21 MST** · me · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified.
+- **2026-12-20 22:20 MST** · me · `h-12d213` — Make Annal batch recovery all-or-nothing (#3189) **Next:** Finish native rules and signed deed batches, non-Unix TCP, JVM fallback and game sidecar; test the real game turn under 5 ms; keep #3189 open.
+- **2026-12-20 22:15 MST** · me · `h-618791` — Show persistent figures and pointer labels for #2949 instrument rows **Next:** Keep #2949 open: verify pointer access and HUD layering, all nine readings and packet delivery in game; compile and run GameTests when authorized.
+- **2026-12-20 22:12 MST** · me · `h-d12ac1` — Investigated existing shared structure spacing for #3561; fresh seed 27 survey remains unverified. **Next:** Keep #3561 open: validate actual generated bounding boxes and ranks (including reported pairs and the two prior residual overlaps), then run a fresh seed 27 survey through the game slot; consider cab…
+- **2026-12-20 22:11 MST** · me · `h-e644da` — Investigated Wayworks helper reproducibility (#3563); no pin implemented **Next:** Keep #3563 open: implement an immutable helper or enforce a complete world fingerprint, cover legacy worlds and missing helpers, then verify generation and reload.
+- **2026-12-20 22:08 MST** · codex-mcp-client · `h-a45db0` — Add phase timings for new-world survey and history (#3010); document remaining performance and parity work. **Next:** Keep #3010 open: compile when requested, capture a fresh-world startup on Ian's Mac, profile the dominant phase, optimize, and verify sub-minute join and same-seed history parity.
+- **2026-12-20 22:06 MST** · me · `h-a78e02` — Add an Act 7 hive seam and tier-7 Tinkers head gate (#3566). **Next:** Keep #3566 open: compile and run the tier and globe GameTests, verify refusal and existing-world replay in game.
+- **2026-12-20 22:02 MST** · codex-mcp-client · `h-024431` — Add Deepsong and Between sound-derived parity fixtures and refresh stale generated fixtures (#3586). **Next:** Keep #3586 open: run the requested Gradle tests and compilation with access to the shared build queue, then inspect low/high comprehension notes, held reading, books and signs in game through the gam…
+- **2026-12-20 21:58 MST** · codex-mcp-client · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

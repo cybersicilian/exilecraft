@@ -373,6 +373,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         }
         if (id == TollingRingLastHour.EVENT) {
             lastHour.began(tickCount);
+            triggerAnim("action", "last_hour");
             return;
         }
         if (id == SUMMON_EVENT) {
@@ -619,6 +620,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         controllers.add(new WorldClockController<>(this, "move", 6, state -> state.setAndContinue(IDLE)));
         AnimationController<TollingRingEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         action.triggerableAnim("toll", RawAnimation.begin().thenPlay("animation.tolling_ring.toll"));
+        action.triggerableAnim("last_hour", RawAnimation.begin().thenPlay("animation.tolling_ring.last_hour"));
         action.triggerableAnim("summon", RawAnimation.begin().thenPlay("animation.tolling_ring.summon"));
         for (int phase = 2; phase <= TollingRingBells.PHASES; phase++) {
             action.triggerableAnim("break_" + phase, RawAnimation.begin().thenPlay("animation.tolling_ring.break_" + phase));
