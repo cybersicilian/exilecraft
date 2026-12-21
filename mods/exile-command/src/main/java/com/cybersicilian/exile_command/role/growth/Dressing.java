@@ -55,7 +55,7 @@ public final class Dressing {
     }
 
     /** The dress as the planner reads it: one {@code role=block} for each part whose block the game has; "" for the tradition's own. */
-    public static String roles(Commission.Dress d) {
+    public static String roles(Commission.Dress d, Map<ResourceLocation, Long> stock) {
         Map<String, String> roles = new LinkedHashMap<>();
         if (!d.frame().isEmpty()) {
             String log = has(d.frame() + "_log") ? d.frame() + "_log" : d.frame() + "_stem";
@@ -77,6 +77,23 @@ public final class Dressing {
                 put(roles, d.wall() + "_planks", "wall");
             }
         }
+        String preferred = d.wall().contains("stone_bricks") ? "chipped:square_leaded_glass_pane"
+                : d.wall().contains("deepslate") ? "chipped:small_diamond_leaded_glass_pane"
+                : d.wall().contains("sandstone") ? "chipped:raster_leaded_glass_pane"
+                : d.wall().equals("minecraft:bricks") ? "chipped:large_diamond_leaded_glass_pane"
+                : "exile_wilderness:crude_glass_pane";
+        List<String> panes = new ArrayList<>(List.of(preferred, "exile_wilderness:crude_glass_pane",
+                "exile_wilderness:crystal_glass_pane", "chipped:square_leaded_glass_pane",
+                "minecraft:white_stained_glass_pane"));
+        stock.keySet().stream().map(ResourceLocation::toString).sorted()
+                .filter(id -> id.startsWith("minecraft:") && id.endsWith("_stained_glass_pane")
+                        || id.startsWith("chipped:") && id.endsWith("_leaded_glass_pane"))
+                .filter(id -> !panes.contains(id)).forEach(panes::add);
+        String pane = panes.stream().filter(Dressing::has)
+                .filter(id -> stock.getOrDefault(ResourceLocation.parse(id), 0L) > 0)
+                .findFirst().orElseGet(() -> panes.stream().filter(Dressing::has).findFirst()
+                        .orElse("exile_wilderness:crude_glass_pane"));
+        roles.put("pane", pane);
         StringBuilder out = new StringBuilder();
         roles.forEach((role, block) -> out.append(out.isEmpty() ? "" : ",").append(role).append('=').append(block));
         return out.toString();
