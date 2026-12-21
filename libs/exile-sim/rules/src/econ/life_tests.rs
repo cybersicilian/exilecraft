@@ -277,12 +277,24 @@ fn a_granary_keeps_grain_longer_in_the_database() {
 }
 
 #[test]
+fn removing_keeping_rooms_restores_normal_spoilage() {
+    let mut w = world(vec![place(town(0, 0, &[("grain", 100.0)]), vec![])]);
+    w.goods[0].spoil = 0.2;
+    w.places[0].room_verbs.keep.insert("grain".into(), 0.25);
+    advance(&mut w, DAY_TICKS);
+    let kept = w.places[0].town.stock("grain");
+    w.places[0].room_verbs.keep.clear();
+    advance(&mut w, 2 * DAY_TICKS);
+    assert!((w.places[0].town.stock("grain") - kept * 0.8).abs() < 1e-9);
+}
+
+#[test]
 fn room_verbs_apply_yield_make_and_coin_from_snapshot_json() {
     let json = r#"{
         "keep": { "grain": 0.25, "*": 0.01 },
         "yield": { "farmer": 1.5 },
         "make": [
-            { "trade": "miner", "good": "gems", "rooms": 1, "amount": 0.05, "from": { "ore": 1.0 } }
+            { "trade": "miner", "good": "gems", "rooms": 1, "workers": 1, "amount": 0.05, "from": { "ore": 1.0 } }
         ],
         "coin": 12
     }"#;
@@ -310,11 +322,11 @@ fn room_verbs_apply_yield_make_and_coin_from_snapshot_json() {
         "yield 1.5 scales farmer output: {boosted_made} vs {base_made}",
     );
     assert!(
-        (boosted.places[0].town.stock("gems") - 0.1).abs() < 1e-9,
-        "one stamp mill seats two of the three miners (2 * 0.05 = 0.1 gems)",
+        (boosted.places[0].town.stock("gems") - 0.05).abs() < 1e-9,
+        "only one miner is available for room work",
     );
     assert!(
-        (boosted.places[0].town.stock("ore") - 9.9).abs() < 1e-9,
+        (boosted.places[0].town.stock("ore") - 9.95).abs() < 1e-9,
         "crushed from the town's ore",
     );
     assert!(
