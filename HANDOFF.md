@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536):** Seawater salt pans yield bittern residue; the heated tub makes magnesium chloride, and the powered heated cell splits it into magnesium and chlorine. Magnesium reduces titanium in the ilmenite batch, returning chloride. Lab and pan GameTests added but Java was not compiled or run under the no-build policy; run with ChemLib to verify the full chain. Bittern currently reuses the sea salt icon. Progression build reports six pre-existing invalid `code` mechanisms in depths.csv. Keep #3536 open until tested.
+
 **Boss health [#3517](https://github.com/cybersicilian/exilecraft/issues/3517):** Raised 20 Frontier entity health values and included 11 previously omitted bosses; all 28 yardstick entries are in their act windows. Yardstick includes a modeled summoner estimate, not a playtest. The Ender Dragon uses a vanilla entity and the three Echoes override entity health by variant; add their actual fight health paths to the budget and bring them onto the road. Java was not compiled and fights were not tested. Keep #3517 open.
 
 **Sea farming art [#3506](https://github.com/cybersicilian/exilecraft/issues/3506) (12/21):** The pen float models now add a rope cradle using Exile Core’s fish-pot rope texture, with both fed states generated from `gen_sea_farming.py`; JSON and bounds checked. The eleven requested textures remain stand-ins and the float has not been inspected in game. Redraw the full set and review at 16 px and in a client before closing.

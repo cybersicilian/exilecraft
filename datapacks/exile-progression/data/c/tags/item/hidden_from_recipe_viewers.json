@@ -13078,10 +13078,6 @@
       "required": false
     },
     {
-      "id": "chemlib:magnesium",
-      "required": false
-    },
-    {
       "id": "chemlib:magnesium_carbonate",
       "required": false
     },
@@ -13091,10 +13087,6 @@
     },
     {
       "id": "chemlib:magnesium_chloride",
-      "required": false
-    },
-    {
-      "id": "chemlib:magnesium_chloride_dust",
       "required": false
     },
     {

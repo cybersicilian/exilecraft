@@ -790,7 +790,7 @@
   }
  },
  "exile_core:lab/titanium_from_ilmenite": {
-  "_note": "Carbochlorination of ilmenite in the retort yielding reduced titanium and iron oxide slag (#3363).",
+  "_note": "Carbochlorination of ilmenite followed by magnesium reduction (Kroll process); magnesium chloride is returned for electrolysis (#3536).",
   "result": {
    "item": "chemlib:titanium_ingot",
    "count": 2
@@ -803,6 +803,10 @@
    {
     "item": "minecraft:bucket",
     "count": 1
+   },
+   {
+    "item": "chemlib:magnesium_chloride_dust",
+    "count": 2
    }
   ],
   "ingredients": [
@@ -815,6 +819,10 @@
    },
    {
     "item": "minecraft:charcoal"
+   },
+   {
+    "item": "chemlib:magnesium",
+    "count": 2
    }
   ],
   "needs": [
