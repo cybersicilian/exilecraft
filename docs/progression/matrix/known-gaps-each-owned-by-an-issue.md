@@ -45,6 +45,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | exile_core | satiscraftory | 9 | `#c:screws` |
 | pamhc2foodextended | alexsmobs | 9 | `#c:crops/banana`, `#c:fruits/banana` |
 | create | satiscraftory | 8 | `#c:screws` |
+| exile_tinkers | quark | 8 | `quark:black_corundum_cluster`, `quark:blue_corundum_cluster`, `quark:green_corundum_cluster`, `quark:indigo_corundum_cluster` |
 | exile_core | ars_nouveau | 8 | `ars_nouveau:air_essence`, `ars_nouveau:archwood_planks`, `ars_nouveau:glyph_dispel`, `ars_nouveau:green_archwood_log` |
 | create | garnished | 7 | `garnished:nut_slab`, `garnished:sepia_slab`, `garnished:torrid_blend` |
 | not_enough_glyphs | exile_core | 7 | `exile_core:timer_1s` |

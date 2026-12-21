@@ -155,6 +155,8 @@ tasks.register('sodiumFrapi', Copy) {
 }
 
 dependencies {
+    // Compile the optional growth kit against the pack-pinned DT API; it is never bundled.
+    compileOnly 'maven.modrinth:vdjF5PL5:G4uJ0UA0'
     // The writer's Claude adapter (exile-rules' ClaudeHttpWriter, on the JDK's HTTP client; no SDK, #1656) is in this
     // jar but is installed only by Exile Writer (mods/exile-writer), the host-only jar (#3465; Ian, 2026-12-13).
 

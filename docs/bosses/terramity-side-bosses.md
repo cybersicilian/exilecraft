@@ -1,4 +1,4 @@
-# Terramity's side bosses: Gob and the Trial Guardian (#668, #3264)
+# Terramity's side bosses: Gob, Trial Guardian and the Sniffers (#668, #3264, #3544)
 
 Two fights came in with the trimmed Terramity port (`mods/terramity`, slices S4 and S5). Both are optional side
 bosses: off the main ladder, no tier core, never a gate (`mods/terramity/FORK.md` § "Decisions for the bosses"). This
@@ -9,7 +9,7 @@ in the port's specs, read from the 0.9.8 classes (`mods/terramity/specs/gnomes.m
 Written 2026-12-13 from the specs and the ported classes. The port is unbooted, so every number below is the mod's
 own and untuned.
 
-## Shared rules for both
+## Shared rules for Gob and the Guardian
 
 - **Rule 1 (ours, not borrowed) and rule 7 (vanilla-style models) have one standing exception:** these are Aurukel's
   fights and GeckoLib models, ported with permission (FORK.md). Everything else in the brief applies.
@@ -72,3 +72,21 @@ own and untuned.
   Guardian, *the Sealed Warden*.
 - **Trophy traits:** Magnetic and Unstable are agent defaults (DESIGN-CALLS § "Terramity wiring (#3264"); Unstable is
   also the Echo of the Chord's.
+
+## Super Sniffer (Act 5)
+
+- **Verb and set piece.** Read the gathering storm and leave its path: a lightning-struck sniffer transforms, then at low health in phase two gathers a Spirit Bomb overhead. The fight is optional and opens no gate.
+- **Arena and phases.** Real lightning on a vanilla sniffer summons it wherever it stands. There is no dedicated arena or leash. Its first defeat starts a transformation into phase two; the bomb is used once below one-third health. Both phases have 550 base health before scaling. An open space leaves room to read and escape its attacks.
+- **Attacks and counterplay.** Stomp and slam have audible wind-ups and expanding ground waves: move away or jump them. A dash announces itself before contact; move across its path. The uppercut and phase-two teleport slam have animations and sounds before impact; keep moving and leave the landing area. The beam charges audibly before firing; move out of its line. Detailed timings are in `mods/terramity/specs/sniffers.md` § 2; client readability remains unverified (#3545).
+- **Spirit Bomb fairness.** After its long gathering and launch, it pulses for 30 damage every four ticks over roughly two seconds within 15 blocks, once per victim per pulse. Leave the whole moving danger area early; remaining inside can still chain hits despite the port removing the upstream multiple hits per pulse. It carves one radius-8 crater on landing if mobGriefing is enabled. Its effective visual boundary, escape time and repeated damage need playtesting; no grace or 35% cap is established.
+- **Drops.** 10–16 topaz beads, a gold roll, and a Sniffer Bloom bow limb with Displace for eligible ranged fighters. No tier core.
+- **Brief gaps.** Arena protection, multiplayer scaling, Resonance modes, finisher, named attack damage and six unique spoils are not established; do not treat this account as proof of compliance. The client and balance check remains #3545.
+
+## Ultra Sniffer (Act 7)
+
+- **Verb and set piece.** Escape the fast expanding ground rings: real lightning striking a phase-two Super at or below one-tenth health calls the Ultra above it. Its transformations and rapid shockwaves make the encounter a second, optional event, not a gate.
+- **Arena and phases.** It inherits the open location of the summon and has no dedicated leash or sealed arena. Each phase has 900 base health before scaling. Phase two adds its faster and more elaborate patterns; see `mods/terramity/specs/sniffers.md` § 3 for timings.
+- **Attacks and counterplay.** Stomp and slam sound and animate before shockwaves spread; move out or jump the ring. Dash, uppercut, teleport slam, beams and rapid strikes have their own animations and sound cues; move across a charge, clear the landing and avoid the beam line. Whether the cues and hitboxes are readable and combinations leave an exit needs the client playtest (#3545).
+- **Fairness against the brief.** Shockwaves deal 125–130 base damage and rapid strikes 90; their share of on-band health must be measured after scaling and mitigation. They are not demonstrated to meet the 35% single-hit cap, and repeated strikes can reset invulnerability frames. A safe tell alone does not cure a possible one-shot or chain: tune damage and add a grace window before claiming compliance. The existing playtest #3545 must measure both solo and group outcomes.
+- **Drops.** 6–10 sapphire beads and an Ultra Sniffer Fur plate with Immovable for eligible melee fighters. No tier core.
+- **Brief gaps.** The same arena, multiplayer scaling, Resonance, finisher, named damage and spoils gaps apply. Check one, four and eight players and target the Act 7 three-to-five-minute fight before tuning is accepted.

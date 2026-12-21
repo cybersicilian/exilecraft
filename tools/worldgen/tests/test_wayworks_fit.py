@@ -79,6 +79,15 @@ class FitTest(unittest.TestCase):
                 feet = [(x,y,z) for x,y,z,b,s in cells if b.endswith('_bed') and s['part']=='foot']
                 heads = [(x,y,z) for x,y,z,b,s in cells if b.endswith('_bed') and s['part']=='head']
                 self.assertEqual(len(feet), len(heads), path)
+                beds = {(x,y,z): (b,s) for x,y,z,b,s in cells if b.endswith('_bed')}
+                offsets = {'north': (0,-1), 'south': (0,1), 'east': (1,0), 'west': (-1,0)}
+                for x,y,z in feet:
+                    name, state = beds[x,y,z]
+                    dx,dz = offsets[state['facing']]
+                    head = beds.get((x+dx,y,z+dz))
+                    self.assertIsNotNone(head, (path, (x,y,z)))
+                    self.assertEqual((name, 'head', state['facing']),
+                                     (head[0], head[1]['part'], head[1]['facing']), (path, (x,y,z)))
                 self.assertTrue(minimum <= len(feet) <= 24, path)
                 self.assertFalse(any(b in ('minecraft:chest','minecraft:barrel') for x,y,z,b,s in cells), path)
                 doors = {(x,y,z):(b,s) for x,y,z,b,s in cells if b.endswith('_door')}

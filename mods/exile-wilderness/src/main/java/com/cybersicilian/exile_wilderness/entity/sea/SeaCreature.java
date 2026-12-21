@@ -207,6 +207,12 @@ public class SeaCreature extends PathfinderMob {
         setNoGravity(floats && wet);
         if (cooldown > 0) cooldown--;
         BlockPos want = SeaVerbs.tick(this, level);
+        BlockPos cleaning = CleaningStation.destination(this, level);
+        if (cleaning != null) want = cleaning;
+        // This mob steers itself instead of using navigation, so vanilla's leash navigation cannot guide it.
+        if (kind == Kind.PACK_CRAB && getLeashHolder() != null) {
+            want = distanceToSqr(getLeashHolder()) > 4 ? getLeashHolder().blockPosition() : blockPosition();
+        }
         if (want != null) {
             target = want;
         } else if (target == null || target.distToCenterSqr(position()) < 1.5 || random.nextInt(kind.patience) == 0 || !fits(level, target)) {
@@ -223,7 +229,12 @@ public class SeaCreature extends PathfinderMob {
             if (horizontalCollision && onGround()) jumpFromGround();
         }
         setDeltaMovement(v);
-        if (v.x * v.x + v.z * v.z > 1.0E-5) {
+        if (kind == Kind.SEA_CUCUMBER && wet) {
+            Vec3 flow = level.getFluidState(blockPosition()).getFlow(level, blockPosition());
+            float yaw = (float) SeaCucumberBearing.yaw(flow.x, flow.z);
+            setYRot(getYRot() + Mth.wrapDegrees(yaw - getYRot()) * 0.2F);
+            yBodyRot = yHeadRot = getYRot();
+        } else if (v.x * v.x + v.z * v.z > 1.0E-5) {
             float yaw = (float) (Mth.atan2(v.z, v.x) * Mth.RAD_TO_DEG) - 90.0F;
             setYRot(getYRot() + Mth.wrapDegrees(yaw - getYRot()) * 0.2F);
             yBodyRot = yHeadRot = getYRot();
@@ -251,7 +262,9 @@ public class SeaCreature extends PathfinderMob {
         int w = kind.wander, r = kind.rise;
         for (int i = 0; i < 6; i++) {
             BlockPos p = from.offset(random.nextInt(2 * w + 1) - w, r == 0 ? 0 : random.nextInt(2 * r + 1) - r, random.nextInt(2 * w + 1) - w);
-            if (fits(level, p) && (!bottomDweller || SeaVerbs.snailfishHabitat(level, p))) return p;
+            if (fits(level, p) && (!bottomDweller || SeaVerbs.snailfishHabitat(level, p))
+                    && (kind != Kind.YETI_CRAB || (level.getFluidState(p).is(FluidTags.WATER)
+                    && SeaVerbs.hotNear(level, p, 6)))) return p;
         }
         return blockPosition();
     }
@@ -299,8 +312,11 @@ public class SeaCreature extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        // Escape state is transient; vanilla persists invisibility but not our cooldown.
+        if (kind == Kind.VAMPIRE_SQUID) setInvisible(false);
         home = NbtUtils.readBlockPos(tag, "Home").orElse(null);
         memory = tag.getLong("Memory");
+        if (kind == Kind.HERMIT_CRAB) flag(LOADED, memory > 0);
         if (pack != null && tag.contains("Pack", Tag.TAG_LIST)) pack.fromTag(tag.getList("Pack", Tag.TAG_COMPOUND), registryAccess());
     }
 
@@ -318,7 +334,8 @@ public class SeaCreature extends PathfinderMob {
     /** The surface sea's creatures come and go with the player, as fish do; a beast with a load, a lead or a home stays. */
     @Override
     public boolean removeWhenFarAway(double distance) {
-        return kind.move != Move.SHORE && kind != Kind.PACK_CRAB && !isLeashed() && !hasCustomName();
+        return kind.move != Move.SHORE && kind != Kind.PACK_CRAB
+                && !(kind == Kind.GULPER_EEL && memory > 0) && !isLeashed() && !hasCustomName();
     }
 
     @Override

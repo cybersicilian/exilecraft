@@ -51,8 +51,12 @@ final class Weather2Sky implements Sky.Source {
     public Vec3 wind(Level level, BlockPos pos) {
         WeatherManagerServer wm = manager(level);
         if (wm == null || wm.getWindManager() == null) return Vec3.ZERO;
-        Vec3 f = wm.getWindManager().getWindForce(pos);
-        return f == null ? Vec3.ZERO : new Vec3(f.x, 0, f.z);
+        // Positional speed samples distant terrain and can synchronously generate chunks on the server tick (#3448).
+        // Use Weather2's global/gust/event speed and the same angle convention as getWindForce instead.
+        var wind = wm.getWindManager();
+        double speed = wind.getWindSpeed();
+        double angle = Math.toRadians(wind.getWindAngle(null));
+        return new Vec3(-Math.sin(angle) * speed, 0, Math.cos(angle) * speed);
     }
 
     /** WS&amp;T keeps a wind on the client as well, gusts and storms in it. */

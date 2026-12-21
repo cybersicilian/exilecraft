@@ -3329,5 +3329,9 @@
   "modifier.exile_tinkers.chime.description": "A crack hangs a bell on the foe; when it rings, 3 seconds on, all your summons strike it at once.",
   "modifier.exile_tinkers.angling": "Angling",
   "modifier.exile_tinkers.angling.flavor": "Better rod, better fish",
-  "modifier.exile_tinkers.angling.description": "The rod's first part sets Fishing power: 4 for each material tier past the first."
+  "modifier.exile_tinkers.angling.description": "The rod's first part sets Fishing power: 4 for each material tier past the first.",
+  "material.exile_tinkers.sniffer_bloom": "Sniffer Bloom",
+  "material.exile_tinkers.sniffer_bloom.flavor": "A charged bloom from the Super Sniffer",
+  "material.exile_tinkers.ultra_sniffer_fur": "Ultra Sniffer Fur",
+  "material.exile_tinkers.ultra_sniffer_fur.flavor": "The Ultra Sniffer's storm-charged fur"
 }

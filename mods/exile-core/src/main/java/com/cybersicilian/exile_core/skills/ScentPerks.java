@@ -53,7 +53,7 @@ public final class ScentPerks {
             e.modifyVisibility(0);
             return;
         }
-        if (downwindOf(p, game.position()) && ExileSkills.has(p, WIND_SENSE)) e.modifyVisibility(SCENTLESS);
+        if (ExileSkills.has(p, WIND_SENSE) && downwindOf(p, game.position())) e.modifyVisibility(SCENTLESS);
     }
 
     /** Whether the wind blows from {@code game} to {@code p}, strong enough to carry scent. */
@@ -77,7 +77,7 @@ public final class ScentPerks {
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % WISP_EVERY != 0 || !NicheActs.real(p)) return;
         ServerLevel level = p.serverLevel();
-        if (!level.canSeeSky(p.blockPosition().above()) || !ExileSkills.has(p, WIND_SENSE)) return;
+        if (!ExileSkills.has(p, WIND_SENSE) || !level.canSeeSky(p.blockPosition().above())) return;
         Vec3 wind = Sky.wind(level, p.blockPosition());
         Vec3 flat = new Vec3(wind.x, 0, wind.z);
         if (flat.length() < CALM) return;

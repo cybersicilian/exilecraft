@@ -17845,3 +17845,7 @@ These are design decisions, not claims that the art or wiring has shipped. Keep 
    - `gypsum`: inspect the self-reference separately before changing it; a model pointing to its own texture is not by itself proof of a stand-in. Keep its current art if it is original and legible, otherwise draw gypsum.
 
    On this checkout `python3 tools/textures/missing_art.py` reports 39 stand-in rows, not the audit's 41, and also reports `glassed_seed` and `krummholz_seed` as having no model. Investigate those two model reports and correct real missing models alongside the sheets. Do not mark the sheet work complete from these decisions alone: fit and inspect the sprites at 16 px, run the scanner again, and account for every remaining report.
+
+## Escapement collision exceptions (#3547, 2026-12-20)
+
+The lock clips intentionally cross the anchors behind the hood into the wheel. The lock and the floor-solved `kneel_*`, `hobble_*`, `brace_*`, and `crutch_*` clips remain collision todos: the floor solve prevents the automatic unclip pass from safely changing those poses. This defers their reported overlaps for manual review; it does not establish that every overlap is visually acceptable. Other Escapement clips remain errors and must be reposed.
