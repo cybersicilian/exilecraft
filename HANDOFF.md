@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-21 07:25 MST, by me: Added all three Fathom biomes to AmbientSounds ocean region and generated the stack (#3687). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-21 07:30 MST, by me: Disabled overworld Abyssal Chasm biome placement and retained existing biome data (#3682); verified pack hashes and Fathom modifier entries. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**Overworld Abyssal Chasm [#3682](https://github.com/cybersicilian/exilecraft/issues/3682):** Disabled its Alex’s Caves biome placement and removed its explicit ring-pass entry; retained the biome for existing chunks. Pack hashes and Fathom spawn modifier data checked. New-world generation, existing-world reload and natural Fathom spawns remain unverified: game-slot process inspection was denied in this sandbox. Keep #3682 open; spawn verification also belongs to #3681.
 
 **Fathom sound beds [#3687](https://github.com/cybersicilian/exilecraft/issues/3687):** All three biomes are added to AmbientSounds’ ocean region, with generated resources checked. Client listening and transitions remain open: the game-slot guard could not inspect processes in this sandbox.
 
@@ -240,11 +242,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-21 07:30 MST** · me · `ej/20261221-072855-c428f6` at `cca78f4`, no commits · `h-711507` — Disabled overworld Abyssal Chasm biome placement and retained existing biome data (#3682); verified pack hashes and Fathom modifier entries. **Next:** Keep #3682 open: test new-world generation and existing-world reload; observe Fathom natural spawns with #3681 through the game slot. **Decided:** Use the mod biome-generation disable flag; retain biome registry and existing chunks. Ring-pass classification alone cannot disable cave placement.
 - **2026-12-21 07:25 MST** · me · `ej/20261221-072307-a3975f` at `6d30f86`, no commits · `h-e3d0eb` — Added all three Fathom biomes to AmbientSounds ocean region and generated the stack (#3687). **Next:** Verify ambience and transitions in a client through the game slot; keep #3687 open. **Decided:** Reuse the existing ocean and underwater beds without ocean world-generation tags.
 - **2026-12-21 07:21 MST** · codex-mcp-client · `ej/20261221-071912-ec7658` at `d55b5d2`, no commits · `h-506bca` — Added six Fathom sea-floor places to the stage graph and progression ledger, regenerated maps and locate functions, and checked their structure and biome references (#3690). **Next:** Pressure bands and hull ratings remain in #3689; other in-game Fathom follow-ups remain tracked in docs/fathom.md. **Decided:** Act 5 is a map placement only; the places have no boss flag gate and depth, air and pressure remain soft constraints.
 - **2026-12-21 07:20 MST** · me · `ej/20261221-071938-708302` at `d55b5d2`, no commits · `h-ae42dc` — Investigated Fathom pressure and found exposure disappears at the seam (#3689). **Next:** Implement a continuous pressure curve and rated hulls; verify exposure, protection, seam and vehicles in game. **Decided:** Do not add Fathom biomes to the unchanged Deep rule: its ten-block bands are too harsh and vehicle immunity has no depth limit.
-- **2026-12-21 07:15 MST** · me · `ej/20261221-071403-9fdea8` at `82b3428`, no commits · `h-36882e` — Investigated Fathom height survey and identified an additional solid-fill column mismatch (#3692). **Next:** Compare base columns and all heightmaps to structure-free generated blocks at noise stage with cache on and off; fix proven discrepancies and verify affected structure starts. Keep #3692 open. **Decided:** Preserve the landmark workaround until generated-block evidence establishes the correct contract.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-21 07:15 MST** · me · `h-36882e` — Investigated Fathom height survey and identified an additional solid-fill column mismatch (#3692). **Next:** Compare base columns and all heightmaps to structure-free generated blocks at noise stage with cache on and off; fix proven discrepancies and verify affected structure starts.
 - **2026-12-21 07:15 MST** · codex-mcp-client · `h-66ce0a` — Scrubbed eleven Fossils Legacy and Vampirism loot tables; cut-loot audit is clear (#3693). **Next:** Keep #3693 open: boot the pack through the game slot and verify representative loot tables load and roll useful loot without cut items.
 - **2026-12-21 07:14 MST** · codex-mcp-client · `h-fe3c70` — Fixed hole audit registry context for item components and Tinkers material selectors; added regression checks. **Next:** Other existing hole audit findings remain tracked by #3498.
 - **2026-12-21 07:12 MST** · codex-mcp-client · `h-eeda6c` — Recorded implementation-backed purpose verbs for Kobeko, Magpie and Former Self (#3695), and corrected Kobeko equipment description. **Next:** No remaining ledger work for #3695; verify full audit if its jar scan cannot finish.
@@ -255,7 +258,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 23:56 MST** · me · `h-138a13` — Improve Beluga boat target and add destination GameTest (#3649) **Next:** Keep #3649 open: compile and run BelugaGameTest, verify natural spawning and inspect model, animation, egg, boat following and singing in a client; game-slot process inspection denied.
 - **2026-12-20 23:51 MST** · me · `h-5e5e5f` — Correct Leafy Sea Dragon kelp shelter and add behavior GameTest (#3651) **Next:** Keep #3651 open: compile and run LeafySeaDragonGameTest, observe natural spawning in kelp forest and inspect model, animation, egg and behavior in client.
 - **2026-12-20 23:50 MST** · me · `h-1d1df3` — Guard humpback breaches against overhead obstacles and add behavior GameTest (#3654); check generated spawn entries **Next:** Keep #3654 open: compile and run HumpbackWhaleGameTest, observe natural seasonal spawning in all three waters, and inspect model, animation, egg and behavior in a client; game-slot process inspection…
-- **2026-12-20 23:46 MST** · me · `h-ab0b7c` — Avoid Weather2 positional terrain sampling for Sky wind and gate Wind Sense visibility first (#3448) **Next:** Compile and profile settlement layout; repeat seed 27 market reload and clean quit at render 7/simulation 5 with and without Wind Sense.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

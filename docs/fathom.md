@@ -119,9 +119,10 @@ plain, and the trench has the odd living spark.
 | **Fauna** | Lanternfish schools, sea pigs, tripod fish, gossamer worms, blobfish, glow squid | Tripod fish, gossamer worms, a few glow squid | Lanternfish, gossamer worms, glow squid, frilled sharks, a rare giant squid |
 | **Mobs** | What a dead hold keeps: its mine guardian, a guardian in a side chamber | Deep Ones, their knights and mages, and the **Hullbreaker** in its own water | A Hullbreaker, rarely, far from the trench |
 
-Creatures of Alex's Caves and Alex's Mobs join by biome modifiers that load only with the mod. The Abyssal Chasm
-still generates in the overworld's caves; closing it there, so the Fathom is these creatures' only home, is a call
-by Ian; removal is tracked in #3682.
+Creatures of Alex's Caves and Alex's Mobs join by biome modifiers that load only with the mod. The pack disables
+new Abyssal Chasm placement through Alex's Caves' biome-generation config (#3682), while retaining the biome
+registry and existing chunks. Fathom spawn modifiers are present; natural spawning and new-world generation still
+need in-game verification (#3681 and #3682).
 
 **Places** (all on the sea floor; `/locate structure exile_wilderness:<id>` in the Fathom).
 
