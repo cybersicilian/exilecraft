@@ -241,15 +241,15 @@ final class SeaVerbs {
             }
             case HORSESHOE_CRAB -> {
                 // Spring tides: on the nights of the full and the new moon it walks up the beach to spawn.
-                boolean spring = level.isNight() && level.getMoonPhase() % 4 == 0;
+                boolean spring = HorseshoeShore.spawningNight(level.isNight(), level.getMoonPhase());
                 if (spring && c.isInWater() && beat % 40 == 0) {
                     for (int i = 0; i < 10; i++) {
                         BlockPos p = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                                 here.offset(c.getRandom().nextInt(33) - 16, 0, c.getRandom().nextInt(33) - 16));
-                        if (!level.getFluidState(p.below()).is(FluidTags.WATER)) return p;
+                        if (HorseshoeShore.isBeach(level, p)) return p;
                     }
                 }
-                if (spring && !c.isInWater() && beat % 200 == 0) {
+                if (spring && !c.isInWater() && HorseshoeShore.isBeach(level, here) && beat % 200 == 0) {
                     level.sendParticles(ParticleTypes.EGG_CRACK, c.getX(), c.getY() + 0.1, c.getZ(), 6, 0.3, 0.05, 0.3, 0);
                 }
             }
