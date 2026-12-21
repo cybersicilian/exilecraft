@@ -107,40 +107,40 @@ fn next<K: Ord + Clone>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::collections::HashMap;
+    use std::collections::BTreeMap;
 
-    fn dist<'a>(at: &'a HashMap<&'static str, (f64, f64)>) -> impl Fn(&&'static str, &&'static str) -> f64 + 'a {
-        move |a, b| (at[a].0 - at[b].0).hypot(at[a].1 - at[b].1)
+    fn dist<'a>(at: &'a BTreeMap<&'static str, (f64, f64)>) -> impl Fn(&&'static str, &&'static str) -> f64 + 'a {
+        move |a, b| libm::hypot(at[a].0 - at[b].0, at[a].1 - at[b].1)
     }
 
-    fn parents(f: Vec<(&'static str, &'static str)>) -> HashMap<&'static str, &'static str> {
+    fn parents(f: Vec<(&'static str, &'static str)>) -> BTreeMap<&'static str, &'static str> {
         let n = f.len();
-        let m: HashMap<_, _> = f.into_iter().collect();
+        let m: BTreeMap<_, _> = f.into_iter().collect();
         assert_eq!(m.len(), n, "each place feeds once");
         m
     }
 
     #[test]
     fn towns_along_a_road_chain_to_the_capital() {
-        let at = HashMap::from([("seat", (0.0, 0.0)), ("near", (300.0, 0.0)), ("mid", (600.0, 20.0)), ("far", (900.0, -20.0))]);
+        let at = BTreeMap::from([("seat", (0.0, 0.0)), ("near", (300.0, 0.0)), ("mid", (600.0, 20.0)), ("far", (900.0, -20.0))]);
         let g = Group::of("seat", vec!["seat", "near", "mid", "far"]);
         let p = parents(feeds(&g, &dist(&at)).unwrap());
-        assert_eq!(p, HashMap::from([("near", "seat"), ("mid", "near"), ("far", "mid")]));
+        assert_eq!(p, BTreeMap::from([("near", "seat"), ("mid", "near"), ("far", "mid")]));
     }
 
     #[test]
     fn a_lone_place_goes_straight_and_ties_go_by_id() {
-        let at = HashMap::from([("seat", (0.0, 0.0)), ("east", (1000.0, 0.0)), ("north", (0.0, 900.0))]);
+        let at = BTreeMap::from([("seat", (0.0, 0.0)), ("east", (1000.0, 0.0)), ("north", (0.0, 900.0))]);
         let p = parents(feeds(&Group::of("seat", vec!["seat", "east", "north"]), &dist(&at)).unwrap());
         assert_eq!((p["east"], p["north"]), ("seat", "seat"));
-        let at = HashMap::from([("seat", (0.0, 0.0)), ("a", (500.0, 100.0)), ("b", (500.0, -100.0))]);
+        let at = BTreeMap::from([("seat", (0.0, 0.0)), ("a", (500.0, 100.0)), ("b", (500.0, -100.0))]);
         let p = parents(feeds(&Group::of("seat", vec!["seat", "a", "b"]), &dist(&at)).unwrap());
-        assert_eq!(p, HashMap::from([("a", "seat"), ("b", "a")]));
+        assert_eq!(p, BTreeMap::from([("a", "seat"), ("b", "a")]));
     }
 
     #[test]
     fn baronies_feed_their_seats_and_seats_the_capital() {
-        let at = HashMap::from([
+        let at = BTreeMap::from([
             ("crown", (0.0, 0.0)), ("west-seat", (-1000.0, 0.0)), ("west-farm", (-1300.0, 50.0)),
             ("far-seat", (-2000.0, 0.0)), ("far-croft", (-2200.0, 0.0)), ("east-seat", (1000.0, 0.0)),
         ]);

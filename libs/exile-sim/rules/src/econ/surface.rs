@@ -31,7 +31,7 @@ impl Surface {
     /// The true distance between two map points: the great circle on a globe.
     pub fn distance(self, ax: f64, az: f64, bx: f64, bz: f64) -> f64 {
         match self {
-            Surface::Flat => (bx - ax).hypot(bz - az),
+            Surface::Flat => libm::hypot(bx - ax, bz - az),
             Surface::Globe { radius } => {
                 let a = to_sphere(ax, az, radius);
                 let b = to_sphere(bx, bz, radius);
@@ -48,11 +48,11 @@ impl Surface {
     /// The true length of a short map step (`dx`, `dz`) taken at (`x`, `z`).
     pub fn step(self, x: f64, z: f64, dx: f64, dz: f64) -> f64 {
         match self {
-            Surface::Flat => dx.hypot(dz),
+            Surface::Flat => libm::hypot(dx, dz),
             Surface::Globe { radius } => {
-                let r = x.hypot(z);
+                let r = libm::hypot(x, z);
                 if r < 1e-6 {
-                    return dx.hypot(dz);
+                    return libm::hypot(dx, dz);
                 }
                 let (ux, uz) = (x / r, z / r);
                 let k = area_scale(r, radius);
