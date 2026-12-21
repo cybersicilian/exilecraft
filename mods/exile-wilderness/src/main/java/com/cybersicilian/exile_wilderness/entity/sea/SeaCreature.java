@@ -322,7 +322,8 @@ public class SeaCreature extends PathfinderMob {
     /** The surface sea's creatures come and go with the player, as fish do; a beast with a load, a lead or a home stays. */
     @Override
     public boolean removeWhenFarAway(double distance) {
-        return kind.move != Move.SHORE && kind != Kind.PACK_CRAB && !isLeashed() && !hasCustomName();
+        return kind.move != Move.SHORE && kind != Kind.PACK_CRAB
+                && !(kind == Kind.GULPER_EEL && memory > 0) && !isLeashed() && !hasCustomName();
     }
 
     @Override
