@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Purpose verbs [#3695](https://github.com/cybersicilian/exilecraft/issues/3695):** Recorded implementation-backed jobs for Kobeko, Magpie and Former Self; Kobeko’s row follows the technical-entity wildcard so the audit sees it. The Kobeko menu holds equipment, not general cargo.
+
 **Cut loot [#3693](https://github.com/cybersicilian/exilecraft/issues/3693):** Applied existing gear and ledger loot scrub passes to eleven Fossils Legacy and Vampirism tables; the hole audit now reports no cut-loot. Pools retain entries and gear scrub tests pass. In-game loot loading and rolls remain unverified: game-slot process inspection was denied in this sandbox. Keep #3693 open.
 
 **Progression reconciliation [#3697](https://github.com/cybersicilian/exilecraft/issues/3697):** Regenerated 17 stale bestiary mob spans and folded three recipe removal overrides into their existing namespace rules. Both progression checks and the shared recipe-rule cases pass; no build or game boot was run for these data-only changes.
@@ -246,6 +248,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 23:39 MST** · codex-mcp-client · `h-34a4db` — Bound Moray ambush to swimmers near its home and added behavior GameTest (#3659); checked generated reef spawn data. **Next:** Keep #3659 open: compile and run MorayGameTest, observe natural reef spawning, and inspect model, animation, egg and behavior in client.
 - **2026-12-20 23:38 MST** · codex-mcp-client · `h-0677b6` — Extended cuttlefish substrate colour sampling and added behavior GameTest (#3660); generated assets checked. **Next:** Keep #3660 open: compile and run CuttlefishGameTest; verify natural spawns in barrier reef and shoals and inspect model, animation, egg and colour changes in client.
 - **2026-12-20 23:37 MST** · me · `h-441553` — Added Cleaner Shrimp station queue and behavior GameTest (#3661) **Next:** Keep #3661 open: compile and run CleanerShrimpGameTest; verify natural reef spawning and inspect model, animation, egg and behavior in client; evaluate third-party and healthy fish participation.
+- **2026-12-20 23:35 MST** · me · `h-9dd201` — Investigated Fathom fishing prerequisites (#3686) **Next:** Implement a seam-aware deep line, exact-zone selection and zone catches; compile and verify each zone and progression.
+- **2026-12-20 23:30 MST** · codex-mcp-client · `h-52cc85` — Added Whale Shark fin and krill behavior GameTest; checked intended spawn entries (#3662). **Next:** Keep #3662 open: compile and run WhaleSharkGameTest, observe natural spawns in all three waters, and inspect model, animation, egg and fin carry in a client.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
