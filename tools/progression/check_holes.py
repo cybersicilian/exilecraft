@@ -86,7 +86,10 @@ def main(argv):
                 if not fluid and isinstance(v, str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", v):
                     (out_ids if key in ("result", "results", "output", "outputs") else in_ids).append((v, "item"))
             for k, v in o.items():
-                if k in NOT_ITEM_KEYS:
+                # Stack components describe the item, not additional recipe items. A Tinkers material
+                # ingredient's material selector similarly addresses the material registry; its match
+                # remains an ordinary item ingredient and must still be checked.
+                if k in NOT_ITEM_KEYS or k == "components" or (k == "material" and o.get("type") == "tconstruct:material"):
                     continue
                 scan(v, rid, out_ids, in_ids, k if k in ("result", "results", "output", "outputs", "key", "ingredients", "ingredient") else key,
                      fluid or k in FLUID_KEYS)

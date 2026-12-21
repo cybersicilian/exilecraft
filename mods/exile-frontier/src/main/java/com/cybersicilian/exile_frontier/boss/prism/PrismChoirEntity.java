@@ -101,7 +101,7 @@ public class PrismChoirEntity extends PartedBoss implements GeoEntity {
     /** Level 90 in the 85-95 band; the plan's 3600 before Exile Core's level scaling and the group formula. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 3600.0)
+                .add(Attributes.MAX_HEALTH, 40500.0)
                 .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

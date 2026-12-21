@@ -163,8 +163,7 @@ final class SeaVerbs {
                     level.playSound(null, c, SoundEvents.DOLPHIN_PLAY, SoundSource.NEUTRAL, 1.2F, 1.6F);
                     level.sendParticles(ParticleTypes.NOTE, c.getX(), c.getY() + 1, c.getZ(), 3, 0.5, 0.3, 0.5, 0);
                 }
-                List<Boat> boats = level.getEntitiesOfClass(Boat.class, c.getBoundingBox().inflate(16), b -> b.getFirstPassenger() instanceof Player);
-                if (!boats.isEmpty()) return boats.get(0).blockPosition().below(2);
+                return belugaBoatTarget(c, level);
             }
             case WALRUS -> {
                 LivingEntity foe = c.getTarget();
@@ -346,6 +345,25 @@ final class SeaVerbs {
             return null;
         }
         return swarm.blockPosition();
+    }
+
+    /** Follow the nearest player-crewed boat only when its underwater destination is clear. */
+    @Nullable
+    static BlockPos belugaBoatTarget(SeaCreature c, ServerLevel level) {
+        return level.getEntitiesOfClass(Boat.class, c.getBoundingBox().inflate(16), b ->
+                b.isAlive() && b.getFirstPassenger() instanceof Player && belugaBoatWater(level, b.blockPosition()) != null)
+                .stream().min(java.util.Comparator.comparingDouble(c::distanceToSqr))
+                .map(b -> belugaBoatWater(level, b.blockPosition())).orElse(null);
+    }
+
+    @Nullable
+    static BlockPos belugaBoatWater(LevelReader level, BlockPos boat) {
+        for (int depth = 2; depth >= 1; depth--) {
+            BlockPos p = boat.below(depth);
+            if (level.getFluidState(p).is(FluidTags.WATER)
+                    && level.getBlockState(p).getCollisionShape(level, p).isEmpty()) return p;
+        }
+        return null;
     }
 
     /** Something built within three chunks: a structure's start is recorded there. Reads loaded chunks only. */

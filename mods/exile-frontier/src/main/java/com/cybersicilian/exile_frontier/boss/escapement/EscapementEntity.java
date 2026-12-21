@@ -142,7 +142,7 @@ public class EscapementEntity extends PartedBoss implements GeoEntity {
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 5200.0)
+                .add(Attributes.MAX_HEALTH, 40500.0)
                 .add(Attributes.ARMOR, 14.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0)

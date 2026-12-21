@@ -124,7 +124,7 @@ public class IronHarrierEntity extends PartedBoss implements GeoEntity, BossLoot
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 3800.0)
+                .add(Attributes.MAX_HEALTH, 27000.0)
                 .add(Attributes.ARMOR, 18.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0)

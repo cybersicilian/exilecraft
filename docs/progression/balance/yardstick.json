@@ -3010,35 +3010,35 @@
     {
       "boss": "Selenarch",
       "act": 9,
-      "health": 4500.0,
+      "health": 27000.0,
       "window": [
         26746,
         53492
       ],
-      "share_of_low": 0.17,
-      "verdict": "low"
+      "share_of_low": 1.01,
+      "verdict": "ok"
     },
     {
       "boss": "VohrYmTerat",
       "act": 9,
-      "health": 4100.0,
+      "health": 27000.0,
       "window": [
         26746,
         53492
       ],
-      "share_of_low": 0.15,
-      "verdict": "low"
+      "share_of_low": 1.01,
+      "verdict": "ok"
     },
     {
       "boss": "Kaplan",
       "act": 10,
-      "health": 4850.0,
+      "health": 40500.0,
       "window": [
         40368,
         80735
       ],
-      "share_of_low": 0.12,
-      "verdict": "low"
+      "share_of_low": 1.0,
+      "verdict": "ok"
     },
     {
       "boss": "WardenFight",
@@ -3063,70 +3063,191 @@
       "verdict": "ok"
     },
     {
+      "boss": "SapperLeviathan",
+      "act": 9,
+      "health": 27000.0,
+      "window": [
+        26746,
+        53492
+      ],
+      "share_of_low": 1.01,
+      "verdict": "ok"
+    },
+    {
+      "boss": "CraneForeman",
+      "act": 9,
+      "health": 27000.0,
+      "window": [
+        26746,
+        53492
+      ],
+      "share_of_low": 1.01,
+      "verdict": "ok"
+    },
+    {
+      "boss": "IronHarrier",
+      "act": 9,
+      "health": 27000.0,
+      "window": [
+        26746,
+        53492
+      ],
+      "share_of_low": 1.01,
+      "verdict": "ok"
+    },
+    {
+      "boss": "Escapement",
+      "act": 10,
+      "health": 40500.0,
+      "window": [
+        40368,
+        80735
+      ],
+      "share_of_low": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "boss": "CrucibleWyrm",
+      "act": 10,
+      "health": 40500.0,
+      "window": [
+        40368,
+        80735
+      ],
+      "share_of_low": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "boss": "ArcTyrant",
+      "act": 10,
+      "health": 40500.0,
+      "window": [
+        40368,
+        80735
+      ],
+      "share_of_low": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "boss": "PrismChoir",
+      "act": 10,
+      "health": 40500.0,
+      "window": [
+        40368,
+        80735
+      ],
+      "share_of_low": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "boss": "HollowStar",
+      "act": 10,
+      "health": 40500.0,
+      "window": [
+        40368,
+        80735
+      ],
+      "share_of_low": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "boss": "Archon",
+      "act": 10,
+      "health": 40500.0,
+      "window": [
+        40368,
+        80735
+      ],
+      "share_of_low": 1.0,
+      "verdict": "ok"
+    },
+    {
       "boss": "OozeRegent (side)",
       "act": 1,
-      "health": 900.0,
+      "health": 1000.0,
       "window": [
         993,
         1986
       ],
-      "share_of_low": 0.91,
-      "verdict": "low"
+      "share_of_low": 1.01,
+      "verdict": "ok"
     },
     {
       "boss": "Thrummother (side)",
       "act": 2,
-      "health": 1050.0,
+      "health": 1500.0,
       "window": [
         1499,
         2998
       ],
-      "share_of_low": 0.7,
-      "verdict": "low"
+      "share_of_low": 1.0,
+      "verdict": "ok"
     },
     {
       "boss": "Anu (side)",
       "act": 5,
-      "health": 2400.0,
+      "health": 5200.0,
       "window": [
         5154,
         10308
       ],
-      "share_of_low": 0.47,
-      "verdict": "low"
+      "share_of_low": 1.01,
+      "verdict": "ok"
     },
     {
       "boss": "DreadLich (side)",
       "act": 6,
-      "health": 2600.0,
+      "health": 8000.0,
       "window": [
         7779,
         15558
       ],
-      "share_of_low": 0.33,
-      "verdict": "low"
+      "share_of_low": 1.03,
+      "verdict": "ok"
     },
     {
       "boss": "DreadQueen (side)",
       "act": 6,
-      "health": 2800.0,
+      "health": 8000.0,
       "window": [
         7779,
         15558
       ],
-      "share_of_low": 0.36,
-      "verdict": "low"
+      "share_of_low": 1.03,
+      "verdict": "ok"
     },
     {
       "boss": "Hundredcar (side)",
       "act": 7,
-      "health": 2600.0,
+      "health": 12000.0,
       "window": [
         11741,
         23482
       ],
-      "share_of_low": 0.22,
-      "verdict": "low"
+      "share_of_low": 1.02,
+      "verdict": "ok"
+    },
+    {
+      "boss": "GleamConsort (side)",
+      "act": 9,
+      "health": 27000.0,
+      "window": [
+        26746,
+        53492
+      ],
+      "share_of_low": 1.01,
+      "verdict": "ok"
+    },
+    {
+      "boss": "ConcordEngine (side)",
+      "act": 9,
+      "health": 27000.0,
+      "window": [
+        26746,
+        53492
+      ],
+      "share_of_low": 1.01,
+      "verdict": "ok"
     }
   ]
 }
