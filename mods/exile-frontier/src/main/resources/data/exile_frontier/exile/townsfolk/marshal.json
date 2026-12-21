@@ -21,10 +21,6 @@
   "goods": [],
   "wares": [
     {
-      "item": "exile_core:dart_trap",
-      "copper": 120
-    },
-    {
       "item": "exile_legends:camp_banner",
       "copper": 150
     },
