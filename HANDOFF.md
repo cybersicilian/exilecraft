@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 17:51 MST, by me: Verify gorse integration and preserve item sprites during regeneration Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 17:56 MST, by me: Correct Annal event sample duration and skipped-step accounting; 261891 of 449618 steps skipped Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -253,11 +253,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 17:56 MST** · me · `ej/20261220-175418-7eff13` at `a03da0f`, no commits · `h-e148f6` — Correct Annal event sample duration and skipped-step accounting; 261891 of 449618 steps skipped **Next:** Keep #3186 open: implement exact part-speed acceleration and a sub-second bottlenecked year benchmark. **Decided:** Measure samples from their initial time and require more than half of actual full steps skipped.
 - **2026-12-20 17:51 MST** · me · `ej/20261220-175003-386f0e` at `7e0ba2c`, no commits · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel. **Decided:** Gorse uses existing kiln kindling and short 240-tick fuel; the kiln retains its normal energy and firing requirements.
 - **2026-12-20 17:48 MST** · me · `ej/20261220-174713-473258` at `e4eed5e`, no commits · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game. **Decided:** Rock flour feeds the existing gem-dust lapidary step through its established conversion recipes.
-- **2026-12-20 17:46 MST** · me · `ej/20261220-174442-859a39` at `2690724`, no commits · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior. **Decided:** Record biome-wide matching block drops and the existing grout-free seared brick yield accurately.
-- **2026-12-20 17:44 MST** · me · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 17:46 MST** · me · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior.
+- **2026-12-20 17:44 MST** · me · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game.
 - **2026-12-20 17:44 MST** · me · `h-00db17` — Align database room make eligibility and clear removed keeping rules **Next:** Keep #3305 open: compile Java, verify a live database push and step, and resolve aggregate worker eligibility across unread deaths and moves.
 - **2026-12-20 17:43 MST** · me · `h-7dc710` — Remove upstream jungle Bird of Paradise generation for Tepui endemism **Next:** Keep #3275 open; verify new-world tepui cap placement, collecting and alchemy, and Flutter spawn removal in game.
 - **2026-12-20 17:36 MST** · codex-mcp-client · `h-5fab83` — Audited Dissonance follow-ups, fixed spread chance overflow and restored the GameTest Seal flag. **Next:** Compile affected mods and run Dissonance GameTests, then complete Ian's biome and interaction checks and tune the spread rate under #3646. **Issues:** opened #3646; closed #3296.
@@ -268,7 +269,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 17:03 MST** · me · `h-aab1af` — Audited #2288 and corrected command crater seeding to use the placed structure centre. **Next:** Keep #2288 open: compile and run Starwake GameTests and command-placed crater in game; verify overwrite, gamerule and Harmonizer, and inspect alien textures.
 - **2026-12-20 17:01 MST** · codex-mcp-client · `h-8551bd` — Installed and tested wave 9 through bf30ea225. **Next:** Trace server waits and chunk loading under comparable load in #3573.
 - **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
-- **2026-12-20 16:45 MST** · me · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

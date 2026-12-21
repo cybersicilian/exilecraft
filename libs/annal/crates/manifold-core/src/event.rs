@@ -161,18 +161,19 @@ mod tests {
     fn events_land_where_measured_steps_do() {
         let (mut steps, mut skipped) = (0u64, 0u64);
         for seed in 0..600u64 {
-            let to = 1 + Stream::new(0xE7E7, seed).below(0, 30_000);
             let mut measured = sample::line(seed);
+            let duration = 1 + Stream::new(0xE7E7, seed).below(0, 30_000);
+            let to = measured.time + duration;
             measured.check().unwrap();
             let mut jumped = measured.clone();
             measured.advance(to);
             skipped += jumped.advance_by_events(to);
-            steps += to / 20;
+            steps += duration / 20;
             assert_eq!(jumped, measured, "seed {seed}, to tick {to}");
             measured.check().unwrap();
         }
         println!("skipped {skipped} of {steps} measured steps");
-        assert!(skipped > 0);
+        assert!(skipped > steps / 2, "skipped {skipped} of {steps} measured steps");
     }
 
     /// What the fine window costs a line: seven real days are 604,800 measured steps.
