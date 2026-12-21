@@ -324,8 +324,7 @@ impl<D: Dir> Log<D> {
 
     /// Appends several events with one write and one wait for the disk, and returns the first one's sequence
     /// number. A later draft may name an earlier one of the batch as a cause. Nothing is acknowledged unless all of
-    /// it is written; after a crash the log may hold the batch's first rows without its last, so a batch that must
-    /// stand or fall together ends with a row saying it is whole.
+    /// it is written; recovery keeps either the whole batch or none of it after a torn write.
     pub fn append_batch(&mut self, drafts: Vec<Draft>) -> Res<u64> {
         self.usable()?;
         let first = self.next_seq;
@@ -343,7 +342,7 @@ impl<D: Dir> Log<D> {
         }
         let bytes = crate::limits::payload_bytes(&rows);
         crate::limits::fits_segment(self.hot.len() + rows.len(), self.hot_bytes + bytes, TAIL_FULL)?;
-        let frames: Vec<u8> = rows.iter().flat_map(tail::frame).collect();
+        let frames = tail::batch_frame(&rows);
         let wrote = self.dir.append(&tail_file(&self.manifest.current), &frames);
         self.guard(wrote)?;
         self.next_seq += rows.len() as u64;
