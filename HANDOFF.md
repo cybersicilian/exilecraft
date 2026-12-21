@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 21:28 MST, by me: Add campfire burning of glasswort into soda ash (#3350) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 21:34 MST, by codex-mcp-client: Correct affix act gating and Charged conductive armour detection (#3373) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,11 +65,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Mob affixes [#3373](https://github.com/cybersicilian/exilecraft/issues/3373) (12/20):** Existing variant data, rolls, icon and trait pages were inspected. Closed-row act gating no longer falls back to locked traits; Charged now tests conductive armour, including Tinkers material parts. Data coverage check passes; Java and tests are uncompiled. Verify multi-trait icon/telegraphs and charged armour in game before closing.
+**Mob affixes [#3373](https://github.com/cybersicilian/exilecraft/issues/3373) (12/20):** Act gating and metal targeting fixed; data checks pass. Java uncompiled; multi-trait tells and Charged need game verification.
 
 **Glasswort [#3350](https://github.com/cybersicilian/exilecraft/issues/3350) (12/20):** Added campfire burning to ChemLib soda ash; existing marsh placement, lab route and glass flux are linked. Data checks pass. Installed-mod reuse audit and in-game placement and recipe verification remain; no game was launched.
 
-**Mob scaling [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) (12/20):** Census now lists rare bestiary entities per act. Runtime rare budgets, party scaling, look-at marking, spawn-pack reader and Act 0–5 data remain, as does the requested GameTest. `spawn_packs/rare.json` is a generated rare index, not an act pack; the yardstick uses `health_solo` and `big_raw_damage` for mid-boss windows.
+**Mob scaling [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) (12/20):** Runtime work remains; [details](docs/handoff/mob-scaling-2026-12.md).
 
 **Cybernetics Interface [#3554](https://github.com/cybersicilian/exilecraft/issues/3554) (12/20):** Remote use now shares the empty-hand gesture packet and checks its conditions on the server. Java is uncompiled; game-slot process inspection was denied, so verify an implanted player with Interface can use a terminal five blocks away and check the negative cases before closing the issue.
 
@@ -295,11 +295,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 21:34 MST** · codex-mcp-client · `ej/20261220-213141-0048eb` `db76027`→`83af821` (1 commit) · `h-3728bf` — Correct affix act gating and Charged conductive armour detection (#3373) **Next:** Keep #3373 open: compile and verify multi-trait icons and telegraphs, and Charged against metal and nonmetal armour in game. **Decided:** Reuse weather conductivity and Tinkers material detector for Charged; never unlock closed rows by fallback.
 - **2026-12-20 21:28 MST** · me · `ej/20261220-212631-454460` at `a8c2375`, no commits · `h-76ab9e` — Add campfire burning of glasswort into soda ash (#3350) **Next:** Keep #3350 open for full installed-mod reuse audit and in-game verification of Salt Marsh generation, campfire and glass recipe. **Decided:** Reuse ChemLib sodium carbonate and existing glass batch; keep existing heated-tub route and add direct campfire burning.
 - **2026-12-20 21:21 MST** · me · `ej/20261220-211932-819ce1` at `633ef16`, no commits · `h-54f5ef` — List rare creatures per act in the content census **Next:** Keep #3521 open: implement rare budget and party scaling, look-at marker, act spawn packs and reader; verify spawn composition in GameTest. **Decided:** Use bestiary rare flags and act spans for the census; retain generated rare index separately from act pack definitions.
-- **2026-12-20 21:21 MST** · me · `ej/20261220-211835-ad3b99` at `633ef16`, no commits · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game. **Decided:** Preserve the existing nodule and mat families; general deep-ocean and Fathom terrain do not establish biome-specific Trench depth.
-- **2026-12-20 21:20 MST** · codex-mcp-client · `h-0d31d5` — Route Cybernetics Interface remote use through the existing server gesture packet (#3554). **Next:** Keep #3554 open: compile and verify a crouched, empty-handed implanted player with Interface can use a terminal five blocks away; check missing perk, implant and blocked line of sight.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 21:21 MST** · me · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game.
+- **2026-12-20 21:20 MST** · codex-mcp-client · `h-0d31d5` — Route Cybernetics Interface remote use through the existing server gesture packet (#3554). **Next:** Keep #3554 open: compile and verify a crouched, empty-handed implanted player with Interface can use a terminal five blocks away; check missing perk, implant and blocked line of sight.
 - **2026-12-20 21:16 MST** · me · `h-59629a` — Attempt power leech play check (#3533); game-slot process inspection denied **Next:** Keep #3533 open: run charged Oritech machine scenario where game-slot process inspection works, and verify seek, latch, effects, drain, release and retaliation.
 - **2026-12-20 21:15 MST** · me · `h-96abaa` — Investigate generated town quay integration **Next:** Keep #3507 open: implement coastal and late sea-lane quay placement and verify feature, room, and BARGE behavior
 - **2026-12-20 21:15 MST** · me · `h-2b3c45` — Add amp eel organ drop for Keel Widow **Next:** Keep #3508 open: build lure, Drowned Bank, swell and full fight, assets and verify trial and generation; replace organ placeholder icon
@@ -310,7 +311,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
 - **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
 - **2026-12-20 20:14 MST** · me · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed
-- **2026-12-20 20:09 MST** · me · `h-2ac1f4` — Refresh skill Ponder generation and align Notice Board scene **Next:** Keep #3238 open for in-game skill-page playback verification; all 163 skills have scenes and generator checks pass.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
