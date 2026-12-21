@@ -126,3 +126,6 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 
 **Twilight map cuts [#3512](https://github.com/cybersicilian/exilecraft/issues/3512) (12/20):** The Twilight ledger generator now reproduces its 661-row CSV, preserving later decisions in `ledger_overrides.json`; its `--check` passes. Map cuts and loot replacements remain gated on the atlas play checks (#2489/#3450); #1790 remains unchecked, and the Labyrinth layer and map focus still need decisions. Keep #3512 open.
+
+
+**Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Beryl and zircon lab recipes and zirconium rod cladding are wired; thorium lab ring requirements corrected. Specific Apotheosis gem matching is implemented but Java is uncompiled and the roads are not tested in game. Verify tags, recipe visibility, gem matching and both thorium sources in a pack session; keep #2782 open until verified.
