@@ -88,7 +88,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Valkyrie Queen [#731](https://github.com/cybersicilian/exilecraft/issues/731) (12/20):** Challenge-order wrap fixed and focused Java check passed. Slice uncompiled and unbooted; complete the [Queen plan](docs/bosses/aether-side-bosses.md), ParryWindow GameTest and four-player check at #632.
 
-**Long Noon #3300 (12/20):** Existing biome spawns, Belfry, dust recipes, outfit and generic repair verb are present; Act 10 pacing reports 234 rows. Overlapping players no longer multiply sunlight scan output. The quarter-rate helper has no production callers, the scan injects FE rather than routing the existing laser mirrors and sinks, and the Mirror Raider has no base-targeting behavior. Complete and verify those under [#3300](https://github.com/cybersicilian/exilecraft/issues/3300); Java is uncompiled and runtime checks are unrun.
+**Long Noon [#3300](https://github.com/cybersicilian/exilecraft/issues/3300):** See [current state detail](docs/handoff/current-state-archive.md).
 
 **Stillwork #3302 (12/20):** The biome spawns, Tensium ore and drone loot, Great Dial and Horologist repair definition exist; Act 10 has 234 pacing rows. The rule only scans nearby vanilla furnaces and is incomplete for off-rule machines; the shaft-wound spring is absent, and the gear raider has no shaft-targeting behavior. Deduplicated overlapping player furnace scans. Java is uncompiled and gameplay unverified; continue [#3302](https://github.com/cybersicilian/exilecraft/issues/3302).
 
@@ -98,7 +98,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Act 10 Reaches (12/19):** See [current state detail](docs/handoff/current-state-archive.md) for open verification and art issues.
 
-**December 20, 17:01 MST · fg27-test-all.** Installed wave 9 packages through bf30ea225. The baseline and updated New World reported [#3634](https://github.com/cybersicilian/exilecraft/issues/3634) LIVE season 1201, economy clock, 108 lands, 703 sites and price 0.80. Opened Self, returned, saved and exited. No forced turn or publish. Hashes, launch logs and recordings are under work/w9 in the Dec 19 sum workspace. Subsequent concurrent commits and test-only c25d5c0be are outside this build.
+**December 20 client and economy check:** See [current state detail](docs/handoff/current-state-archive.md).
 
 - Preserve the existing save and economy link. The original link with f730b8b66 and 2fff21ec4 took 80 seconds and generated 1,939 Chronicle entries. Last pass one manual turn moved 1200 to 1201. cfe42e5d4 separates queued turns from the acknowledged season. Use the launcher's bundled Microsoft Java 21, an awake display, pack/tools/client-launch.py and the game slot. If GLFW reports no primary monitor, check display sleep. No account sign-in is needed for offline Tester. The old CLI profile failed an admin request. Do not replace the save with the pre-link backup.
 - Rolling buildMods and rules passed in 13m57s with 3,475 passes and five skips in five suites. Verified 23 dedicated and 22 installed client jars. Six changed. [#3638](https://github.com/cybersicilian/exilecraft/issues/3638) The installed client and dedicated server agreed on all 55,386 active recipe IDs. The plastic conflict and both missing model warnings disappeared. Four other tag conflicts remain.

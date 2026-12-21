@@ -31,3 +31,9 @@
 
 
 **War engines #1913 (12/20):** Bombard and Command gun crew implementations and registered GameTests already exist. The bombard test starts within range and checks a guard flag and a shell, not the approach or guard placement; the Command test uses a stand-in gun, and crewing recognizes artillery rather than vehicles. Actual Superb Warfare firing and vehicle sorties remain unverified or unimplemented. Game slot status could not inspect processes in this sandbox, so no GameTests were run. Continue [#1913](https://github.com/cybersicilian/exilecraft/issues/1913).
+
+
+**December 20, 17:01 MST · fg27-test-all.** Installed wave 9 packages through bf30ea225. The baseline and updated New World reported [#3634](https://github.com/cybersicilian/exilecraft/issues/3634) LIVE season 1201, economy clock, 108 lands, 703 sites and price 0.80. Opened Self, returned, saved and exited. No forced turn or publish. Hashes, launch logs and recordings are under work/w9 in the Dec 19 sum workspace. Subsequent concurrent commits and test-only c25d5c0be are outside this build.
+
+
+**Long Noon #3300 (12/20):** Existing biome spawns, Belfry, dust recipes, outfit and generic repair verb are present; Act 10 pacing reports 234 rows. Overlapping players no longer multiply sunlight scan output. The quarter-rate helper has no production callers, the scan injects FE rather than routing the existing laser mirrors and sinks, and the Mirror Raider has no base-targeting behavior. Complete and verify those under [#3300](https://github.com/cybersicilian/exilecraft/issues/3300); Java is uncompiled and runtime checks are unrun.
