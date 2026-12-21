@@ -70,7 +70,7 @@ public final class RestPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(RestPerks::onEat);
         NeoForge.EVENT_BUS.addListener(RestPerks::onFall);
-        NeoForge.EVENT_BUS.addListener(RestPerks::onTick);
+        ServerPerkTicks.add(RestPerks::onTick);
         NeoForge.EVENT_BUS.addListener(RestPerks::onBed);
         NeoForge.EVENT_BUS.addListener(RestPerks::onWake);
         NeoForge.EVENT_BUS.addListener(RestPerks::onScent);

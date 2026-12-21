@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.GrowRoom.Place;
 import com.cybersicilian.exile.rules.GrowRoom.Spec;
 import com.cybersicilian.exile.rules.GrowRoom.Test;
 import com.cybersicilian.exile.rules.GrowRoom.Verdict;
+import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -209,7 +210,11 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
                 cache.put(key, c);
                 return c;
             }
-            RoomSummary room = RoomSummaries.around(level, pos);
+            // This cache only serves pass/fail and the first missing test. An open field
+            // fails light or sealing before filtration, without inspecting its furniture.
+            var scan = RoomSummaries.roomAround(level, pos, RoomScan.DEFAULT_MAX_VOLUME);
+            boolean needsRoom = needs.contains(Test.LIT) || needs.contains(Test.SEALED);
+            RoomSummary room = scan == null || (!scan.enclosed() && needsRoom) ? null : RoomSummaries.of(level, scan);
             Verdict v = GrowRoom.judge(room, needs, spec, CleanRooms.INSTANCE.spec());
             c = new Cached(now, v, room != null && room.climate().enclosed());
             cache.put(key, c);

@@ -70,8 +70,10 @@ public final class Layouts {
                 DelveLayout base = l.get();
                 List<SetPiece.Placement> pieces = SetPieces.match(d, base.rooms(), library, worldSeed, depth, activeOmens);
                 if (pieces.isEmpty()) return base;
+                List<Thing> things = SetPieces.anchorContents(d, base, pieces);
+                Halls.Dress halls = Halls.dress(d, seed, base.rooms(), base.corridors(), things, base.entrance());
                 return new DelveLayout(base.site(), base.entrance(), base.rooms(), base.corridors(),
-                        base.things(), base.halls(), pieces);
+                        things, halls, pieces);
             }
         }
         throw new IllegalStateException("a delve too big for its plot: " + d.site() + ", " + d.rooms().size()

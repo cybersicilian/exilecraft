@@ -158,6 +158,7 @@ final class RealmSeasons {
 
     private static void told(MinecraftServer server, SimService.Season s) {
         // Deliver gameplay events even when the chronicle teller cannot be constructed yet.
+        RealmLetters.onSeason(server, s);   // signed plot warnings & forged-claim letters (#2310)
         for (RealmEvent e : s.events()) {
             if (e instanceof RealmEvent.SiegeRaised r) {
                 com.cybersicilian.exile_legends.raids.siege.RealmSieges.raised(server, r, s.after());
@@ -192,7 +193,6 @@ final class RealmSeasons {
             }
         }
         RealmBeastRaids.onSeason(server, s.turn());   // on-screen beast raids on player-near towns (#1694)
-        RealmLetters.onSeason(server, s);   // signed plot warnings & forged-claim letters (#2310)
         RealmTithes.onSeason(server, s);   // a player's seat whose tithe fell short: Tax Evasion (#1501)
         RealmStory.season(server, s);   // the story's ledger takes the season in, and the director's pass runs (#1660, #3135)
         com.cybersicilian.exile_legends.story.SkaldPlay.onSeason(server, s.turn());   // Skald's `season.turn` triggers (#1722)

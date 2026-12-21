@@ -31,7 +31,7 @@ public final class BodyPerks {
     private BodyPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(BodyPerks::onTick);
+        ServerPerkTicks.add(BodyPerks::onTick);
         NeoForge.EVENT_BUS.addListener(BodyPerks::onEffect);
     }
 

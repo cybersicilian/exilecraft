@@ -2,6 +2,30 @@
   "_comment": "Mob variants (#2182, #3373, #3425; docs/progression/terraria/enemies.md): Dissonant, Starborn, and Apothic share one act-keyed affix table (Variants.Trait / AffixTable): burning & venomous open at Act 1, charged at Act 3, bulwark at Act 4, shielding & rallying at Act 5, hushed at Act 6, siphoning at Act 7, frenzy & displacing at Act 8.",
   "rules": [
     {
+      "variant": "starborn",
+      "blocks": "#exile_core:starwake_ground",
+      "biomes": "#exile_core:is_starwake",
+      "flag": "killed/minecraft:ender_dragon",
+      "traits": [
+        "shard_shot",
+        "souring_bolt",
+        "climb",
+        "burning",
+        "venomous",
+        "charged",
+        "bulwark",
+        "shielding",
+        "rallying",
+        "hushed",
+        "siphoning",
+        "frenzy",
+        "displacing"
+      ],
+      "band_up": 1,
+      "glow": true,
+      "sours_to": "exile_frontier:starwake_loam"
+    },
+    {
       "variant": "dissonant",
       "blocks": "#exile_core:dissonant_ground",
       "biomes": "#exile_core:is_dissonance",
@@ -28,30 +52,6 @@
     },
     {
       "variant": "starborn",
-      "blocks": "#exile_core:starwake_ground",
-      "biomes": "#exile_core:is_starwake",
-      "flag": "killed/minecraft:ender_dragon",
-      "traits": [
-        "shard_shot",
-        "souring_bolt",
-        "climb",
-        "burning",
-        "venomous",
-        "charged",
-        "bulwark",
-        "shielding",
-        "rallying",
-        "hushed",
-        "siphoning",
-        "frenzy",
-        "displacing"
-      ],
-      "band_up": 1,
-      "glow": true,
-      "sours_to": "exile_frontier:starwake_loam"
-    },
-    {
-      "variant": "starborn",
       "flag": "killed/minecraft:ender_dragon",
       "night": true,
       "traits": [
@@ -70,7 +70,8 @@
         "displacing"
       ],
       "band_up": 1,
-      "glow": true
+      "glow": true,
+      "sours_to": "exile_frontier:starwake_loam"
     },
     {
       "variant": "apothic",

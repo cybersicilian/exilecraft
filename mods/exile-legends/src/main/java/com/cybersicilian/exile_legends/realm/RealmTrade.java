@@ -46,6 +46,11 @@ public final class RealmTrade {
 
     private RealmTrade() {}
 
+    /** The cached view includes player orders, which can change between simulation seasons. */
+    static void ordersChanged() {
+        index = null;
+    }
+
     static void init() {
         SimEvents.register(new SimEvents.Listener() {
             @Override

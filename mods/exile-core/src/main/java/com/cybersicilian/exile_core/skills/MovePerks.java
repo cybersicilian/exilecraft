@@ -63,7 +63,7 @@ public final class MovePerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, MovePerks::onFall);   // before Soft Target takes the fall
-        NeoForge.EVENT_BUS.addListener(MovePerks::onTick);
+        ServerPerkTicks.add(MovePerks::onTick);
         NeoForge.EVENT_BUS.addListener(MovePerks::onToss);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> GAIT.remove(e.getEntity().getUUID()));
     }

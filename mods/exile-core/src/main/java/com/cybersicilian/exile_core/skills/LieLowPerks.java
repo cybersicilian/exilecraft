@@ -40,7 +40,7 @@ public final class LieLowPerks {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(LieLowPerks::onTarget);
-        NeoForge.EVENT_BUS.addListener(LieLowPerks::onTick);
+        ServerPerkTicks.add(LieLowPerks::onTick);
         NeoForge.EVENT_BUS.addListener(LieLowPerks::onHit);
         NeoForge.EVENT_BUS.addListener(LieLowPerks::onJump);
     }

@@ -211,6 +211,11 @@ public final class CoreFactionGameTest {
         defector.setUUID(defectorRecord.id);
         defector.moveTo(h.absolutePos(new BlockPos(3, 2, 3)).getCenter());
         h.getLevel().addFreshEntity(defector);
+        escorted.moveTo(defector.getX() + 20, defector.getY(), defector.getZ());
+        if (CoreFactionHooks.defectorNear(h.getLevel(), escorted, pillager)) {
+            h.fail("a defector beside the member but far from the player should not escort them"); return;
+        }
+        escorted.moveTo(h.absolutePos(new BlockPos(3, 2, 2)).getCenter());
         escorted.setShiftKeyDown(true);
         escorted.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         escorted.interactOn(pillager, InteractionHand.MAIN_HAND);
@@ -243,7 +248,7 @@ public final class CoreFactionGameTest {
                 h.getLevel(), bargainer, people, hollowed, evoker, totem, !citadel);
         if (!Optional.of(CoreFaction.Oath.BARGAIN).equals(bargainWay)
                 || !CoreFactionHooks.swear(bargainer, hollowed, bargainWay.get())) {
-            h.fail("bargain at the Hollow Spire sigil hall should swear BARGAIN oath"); return;
+            h.fail("bargain with the place check disabled should swear BARGAIN oath"); return;
         }
 
         // 4. Order-line adapter: completing a titled beat raises core rank via CoreFactionHooks.title.

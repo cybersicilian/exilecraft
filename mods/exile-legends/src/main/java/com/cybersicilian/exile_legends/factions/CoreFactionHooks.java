@@ -300,7 +300,7 @@ public final class CoreFactionHooks {
         for (TownspersonEntity e : level.getEntitiesOfClass(TownspersonEntity.class,
                 member.getBoundingBox().inflate(DEFECTOR_RANGE), LivingEntity::isAlive)) {
             if (e.distanceToSqr(player) > DEFECTOR_RANGE * DEFECTOR_RANGE
-                    && e.distanceToSqr(member) > DEFECTOR_RANGE * DEFECTOR_RANGE) continue;
+                    || e.distanceToSqr(member) > DEFECTOR_RANGE * DEFECTOR_RANGE) continue;
             if (Towns.find(server, e.getUUID())
                     .map(f -> DEFECTOR_SPECIALIST.equals(f.person().specialist)).orElse(false)) {
                 return true;

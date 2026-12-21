@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "exile_frontier:block/hive_crust"
-    }
+    "": [
+      {
+        "model": "exile_frontier:block/hive_crust"
+      },
+      {
+        "model": "exile_frontier:block/hive_crust_1"
+      },
+      {
+        "model": "exile_frontier:block/hive_crust_2"
+      },
+      {
+        "model": "exile_frontier:block/hive_crust_3"
+      }
+    ]
   }
 }

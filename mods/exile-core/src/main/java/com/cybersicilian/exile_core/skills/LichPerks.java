@@ -71,7 +71,7 @@ public final class LichPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(LichPerks::onHurt);
         NeoForge.EVENT_BUS.addListener(LichPerks::onKill);
-        NeoForge.EVENT_BUS.addListener(LichPerks::onTick);
+        ServerPerkTicks.add(LichPerks::onTick);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, LichPerks::onStrike);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, LichPerks::onBlowTaken);
         Servants.onFall(LichPerks::fell);

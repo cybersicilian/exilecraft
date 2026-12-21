@@ -41,7 +41,7 @@ public final class ResiliencePerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ResiliencePerks::onHurt);
         NeoForge.EVENT_BUS.addListener(ResiliencePerks::onEffect);
-        NeoForge.EVENT_BUS.addListener(ResiliencePerks::onTick);
+        ServerPerkTicks.add(ResiliencePerks::onTick);
     }
 
     /** Grit: whether a hit must leave this one's eating, drinking or bandaging alone. */
