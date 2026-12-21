@@ -40,6 +40,9 @@
       "held": null,
       "spanning": 25,
       "bosses": 0,
+      "rares": [
+        "exile_frontier:gloamhound"
+      ],
       "roles": {
         "common": 11,
         "swarm": 6,
@@ -66,6 +69,10 @@
       "held": null,
       "spanning": 67,
       "bosses": 2,
+      "rares": [
+        "exile_frontier:gloamhound",
+        "exile_frontier:reedmare"
+      ],
       "roles": {
         "common": 36,
         "skirmisher": 16,
@@ -93,6 +100,11 @@
       "held": null,
       "spanning": 107,
       "bosses": 5,
+      "rares": [
+        "exile_frontier:cairn_warden",
+        "exile_frontier:gloamhound",
+        "exile_frontier:reedmare"
+      ],
       "roles": {
         "common": 62,
         "swarm": 8,
@@ -119,6 +131,12 @@
       "held": null,
       "spanning": 182,
       "bosses": 9,
+      "rares": [
+        "exile_frontier:cairn_warden",
+        "exile_frontier:gloamhound",
+        "exile_frontier:reedmare",
+        "exile_frontier:rime_mother"
+      ],
       "roles": {
         "bruiser": 21,
         "common": 107,
@@ -145,6 +163,11 @@
       "held": null,
       "spanning": 195,
       "bosses": 10,
+      "rares": [
+        "exile_frontier:cairn_warden",
+        "exile_frontier:drop_hammer",
+        "exile_frontier:rime_mother"
+      ],
       "roles": {
         "bruiser": 21,
         "common": 135,
@@ -171,6 +194,11 @@
       "held": null,
       "spanning": 249,
       "bosses": 26,
+      "rares": [
+        "exile_frontier:drop_hammer",
+        "exile_frontier:fire_eater",
+        "exile_frontier:rime_mother"
+      ],
       "roles": {
         "skirmisher": 85,
         "bruiser": 28,
@@ -198,6 +226,10 @@
       "held": null,
       "spanning": 259,
       "bosses": 18,
+      "rares": [
+        "exile_frontier:drop_hammer",
+        "exile_frontier:fire_eater"
+      ],
       "roles": {
         "bruiser": 27,
         "common": 160,
@@ -224,6 +256,9 @@
       "held": null,
       "spanning": 263,
       "bosses": 10,
+      "rares": [
+        "exile_frontier:fire_eater"
+      ],
       "roles": {
         "common": 157,
         "bruiser": 28,
@@ -250,6 +285,7 @@
       "held": null,
       "spanning": 265,
       "bosses": 10,
+      "rares": [],
       "roles": {
         "bruiser": 22,
         "skirmisher": 85,
@@ -276,6 +312,7 @@
       "held": null,
       "spanning": 264,
       "bosses": 8,
+      "rares": [],
       "roles": {
         "bruiser": 22,
         "skirmisher": 80,
@@ -302,6 +339,7 @@
       "held": "the Act 9-10 roster cap (DESIGN-CALLS, Ian 2026-12-14) holds the Reaches at their built forms until #2660's models exist",
       "spanning": 8,
       "bosses": 7,
+      "rares": [],
       "roles": {
         "skirmisher": 6,
         "common": 9,
