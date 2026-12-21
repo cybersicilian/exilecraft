@@ -200,7 +200,6 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 **December 17–18** — Town jobs, commissions, specialists, fishing, the Fathom, Welkin cities, relations and flags are described in [the December 17–19 archive](docs/handoff/current-state-2026-12-17.md). Start with [#3613](https://github.com/cybersicilian/exilecraft/issues/3613) and [#3618](https://github.com/cybersicilian/exilecraft/issues/3618) for towns, [#3589](https://github.com/cybersicilian/exilecraft/issues/3589) for cities and [#3617](https://github.com/cybersicilian/exilecraft/issues/3617) for the sea.
 
-
 ## Triage
 
 - Agents, M, [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) — Repeat on a quieter Mac with matched saves, measure scheduling gaps, then isolate nearby-player mob caps, tag lookup and the late entity spike.
