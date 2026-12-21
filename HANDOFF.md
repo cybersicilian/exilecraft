@@ -85,11 +85,11 @@ Annal U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165): kerne
 
 **Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing find and polish integration inspected; gameplay verification remains open.
 
-**Tar pits [#3273](https://github.com/cybersicilian/exilecraft/issues/3273) (12/20):** Existing named bowl, Outlands placement, Oritech crude and ledger entries were checked against their generated data and refinery tag; generator reproduces the checked-in files. New-world generation and appearance remain unverified in game; keep #3273 open until checked.
+**Tar pits [#3273](https://github.com/cybersicilian/exilecraft/issues/3273) (12/20):** Implementation and verification remain open; see [current state detail](docs/handoff/current-state-archive.md).
 
 **Room verbs [#3305](https://github.com/cybersicilian/exilecraft/issues/3305) (12/20):** Database rules and snapshot updated; Rust checks pass, Java and live database verification remain. Worker eligibility needs reconciliation for unread deaths and moves. See [current state detail](docs/handoff/current-state-archive.md).
 
-**Tepui endemics [#3275](https://github.com/cybersicilian/exilecraft/issues/3275) (12/20):** Removed Blooming Nature’s two original jungle Bird of Paradise features; the existing tepui cap placement, herbarium and alchemy entries remain. JSON and upstream feature IDs checked; newly generated worlds and collecting/alchemy gameplay remain unverified. Flutter placement and overworld spawn removal also need runtime verification. Keep #3275 open.
+**Tepui endemics [#3275](https://github.com/cybersicilian/exilecraft/issues/3275) (12/20):** Implementation and verification remain open; see [current state detail](docs/handoff/current-state-archive.md).
 
 **Realm trade [#1920](https://github.com/cybersicilian/exilecraft/issues/1920) (12/20):** Live trade and tests pass; history parity remains open. See [current state detail](docs/handoff/current-state-archive.md).
 
@@ -108,7 +108,7 @@ Annal U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165): kerne
 **Realm trade [#1919](https://github.com/cybersicilian/exilecraft/issues/1919) (12/20):** See [current state detail](docs/handoff/current-state-archive.md).
 
 **War engines [#1913](https://github.com/cybersicilian/exilecraft/issues/1913) (12/20):** See [current state detail](docs/handoff/current-state-archive.md).
-- **#1910 on-screen realm siege:** Existing integration and culture files were audited; siege events now reach the handler without the chronicle teller, and faded sieges report a defender hold with a distinct deed per invasion run. Uncompiled and GameTest unrun. The existing GameTest calls `raiseAt` directly and manually copies IDs, so it does not prove the event-to-outcome path. Pending sieges can miss their only handover while another raid is active; wave timing can finish before two nights. Complete and verify these under [#1910](https://github.com/cybersicilian/exilecraft/issues/1910).
+**Realm siege [#1910](https://github.com/cybersicilian/exilecraft/issues/1910)** (12/20): Implementation and verification remain open; see [current state detail](docs/handoff/current-state-archive.md).
 
 **Hollowing [#3244](https://github.com/cybersicilian/exilecraft/issues/3244) (12/20):** Heart placement added; compilation, gameplay and missing guarantees remain open. See [current state detail](docs/handoff/current-state-archive.md).
 
@@ -273,8 +273,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 18:59 MST** · me · `ej/20261220-185648-ccfa52` at `ebe2bf8`, no commits · `h-eeae5e` — Correct Starforge GameTest station ingredient assumption **Next:** Keep #2987 open; run the Starforge GameTest through the game slot when process inspection and machine load permit, then resolve failures. **Decided:** A trophy part may also be a station recipe ingredient; verify transfer and fuel gating rather than forbidding ordinary laying.
 - **2026-12-20 18:45 MST** · me · `ej/20261220-184104-c80394` at `b847a4e`, no commits · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game. **Decided:** Resolved existing ledger globs from the pinned jar index while preserving other namespaces.
 - **2026-12-20 18:41 MST** · me · `h-22fb2c` — Audited #2982 prerequisites; filesystem accessible, Hush listener and husk implementations absent **Next:** Keep #2982 open until #557 supplies Hush listeners and husks; implement the Act 6 damper, original block art and four-block loudest-search GameTest, then verify in game.
-- **2026-12-20 18:40 MST** · me · `h-3b1f2c` — Harden existing #2949 instrument readings **Next:** Keep #2949 open: implement visible figures and hover labels; verify reading semantics, packet delivery, overlay suppression and all nine items in game; compile and run GameTests when authorized.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 18:40 MST** · me · `h-3b1f2c` — Harden existing #2949 instrument readings **Next:** Keep #2949 open: implement visible figures and hover labels; verify reading semantics, packet delivery, overlay suppression and all nine items in game; compile and run GameTests when authorized.
 - **2026-12-20 18:32 MST** · me · `h-81a286` — Audited existing #2530 slice 8 implementation and pack deuterium wiring **Next:** Keep #2530 open: verify real Oritech beam delivery and CelesTech fuel paths, Act 8/9 gating and ledger, and benchmark the 112-radius thermonuclear crater against slice 5 limits.
 - **2026-12-20 18:11 MST** · me · `h-2f6350` — Audit capital migration lookup and runtime prerequisites #3551 **Next:** Keep #3551 open: replay a pre-history saved start on old and upgraded builds, verify locate and seat duplicate, then implement and test a world-aware guard if needed.
 - **2026-12-20 18:10 MST** · me · `h-38b12a` — Audit existing seed packet test fix and attempt module GameTest **Next:** Keep #3525 open; run :exile-genomics:runGameTestServer with the game-slot guard in an environment with Gradle cache and process access, and verify both pinned-packet tests.
@@ -285,7 +285,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 17:51 MST** · me · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel.
 - **2026-12-20 17:48 MST** · me · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game.
 - **2026-12-20 17:46 MST** · me · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior.
-- **2026-12-20 17:44 MST** · me · `h-d95162` — Verified existing tar pit generation data and crude oil refinery contract **Next:** Keep #3273 open; inspect new-world tar pits in the Obsidian Flows and neighbouring Outlands in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
