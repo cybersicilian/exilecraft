@@ -82,7 +82,21 @@ final class SeaVerbs {
         if (!(level instanceof net.minecraft.world.level.ServerLevelAccessor a) || !LocalSeasons.local(a.getLevel())) return true;
         boolean summer = LocalSeasons.at(a.getLevel(), pos).season() == Season.SUMMER;
         boolean cold = level.getBiome(pos).is(ExileWilderness.id("kelp_forest"));
+        return humpbackSeasonAllows(summer, cold);
+    }
+
+    static boolean humpbackSeasonAllows(boolean summer, boolean cold) {
         return summer == cold;
+    }
+
+    /** A water column reaching unobstructed air within four blocks. */
+    static boolean breachClear(LevelReader level, BlockPos pos) {
+        for (int dy = 1; dy <= 4; dy++) {
+            BlockPos above = pos.above(dy);
+            if (level.getBlockState(above).isAir()) return true;
+            if (!level.getFluidState(above).is(FluidTags.WATER)) return false;
+        }
+        return false;
     }
 
     /** Generated smokers have a magma tip up to seven blocks above their floor. */
@@ -177,7 +191,7 @@ final class SeaVerbs {
             }
             case HUMPBACK_WHALE -> {
                 // Breaches: at the surface, now and then, it throws itself clear.
-                if (beat % 600 == 0 && c.isInWater() && !level.getFluidState(here.above(4)).is(FluidTags.WATER)) {
+                if (beat % 600 == 0 && c.isInWater() && breachClear(level, here)) {
                     c.setDeltaMovement(c.getDeltaMovement().add(c.getLookAngle().x * 0.6, 1.1, c.getLookAngle().z * 0.6));
                     level.playSound(null, c, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 2.0F, 0.6F);
                 }
