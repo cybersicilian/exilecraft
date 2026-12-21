@@ -9,7 +9,6 @@ import com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -87,13 +86,10 @@ final class SeaVerbs {
         return summer == cold;
     }
 
-    /** A vent or magma within {@code reach}: where the yeti crab farms. */
+    /** Generated smokers have a magma tip up to seven blocks above their floor. */
     static boolean hotNear(LevelReader level, BlockPos pos, int reach) {
-        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-reach, -3, -reach), pos.offset(reach, 3, reach))) {
-            BlockState s = level.getBlockState(p);
-            if (s.is(Blocks.MAGMA_BLOCK) || s.is(Blocks.LAVA)) return true;
-            String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
-            if (path.contains("vent") || path.contains("smoker") && !path.equals("smoker")) return true;
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-reach, -3, -reach), pos.offset(reach, 7, reach))) {
+            if (level.getBlockState(p).is(Blocks.MAGMA_BLOCK)) return true;
         }
         return false;
     }
