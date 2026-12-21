@@ -73,7 +73,8 @@ public final class WinterGiants {
         String overworldId = Level.OVERWORLD.location().toString();
 
         List<TownCandidate> candidates = new ArrayList<>();
-        for (SettlementData.Town t : SettlementData.get(server).towns()) {
+        // Select only towns the invasion system can actually herald, or a larger unwatched town can starve a nearer one.
+        for (SettlementData.Town t : InvasionManager.eligibleTowns(server, SeasonalGiants.INVASION_ID)) {
             if (!overworldId.equals(t.dimension)) continue;
             double lat = LocalSeasons.latitude(overworld, t.center.getX() + 0.5, t.center.getZ() + 0.5);
             candidates.add(new TownCandidate(t.settlement.id, t.center.getX() + 0.5, t.center.getZ() + 0.5,
