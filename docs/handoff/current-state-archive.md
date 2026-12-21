@@ -120,3 +120,9 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 
 **Starforge transfer [#2987](https://github.com/cybersicilian/exilecraft/issues/2987) (12/20):** Corrected the GameTest’s assumption that trophy parts cannot also be ordinary station ingredients; it checks unready vises do not transfer or spend fuel, then exercises transfer and repeat refusal. GameTest remains unrun: game-slot process inspection returned an error and machine load exceeded 100. Keep #2987 open for a slot-guarded run and fixes for any failures.
+
+
+**Strikefields [#3299](https://github.com/cybersicilian/exilecraft/issues/3299) (12/20):** Weather2 is configured for the Reach and scheduled strikes now require a thunder-capable storm overhead; rod search checks every column and compares rod height with exposed players. Existing hall, fauna, Fulgurium and Lineman repair wiring need in-game verification. The quarter-rate multiplier still has no machine callers; native Weather2 bolts do not yet target conductors or charge capacitors, and the scheduled strike is still separate from those bolts. Verify Weather2 dimension-list parsing, grounding and multiplayer behavior; complete the rate integration before closing #3299. Act 10 pacing reports 234 rows. Java was not compiled or booted. Pack config checks also report a pre-existing Distant Horizons generatorPlan mismatch.
+
+
+**Twilight map cuts [#3512](https://github.com/cybersicilian/exilecraft/issues/3512) (12/20):** The Twilight ledger generator now reproduces its 661-row CSV, preserving later decisions in `ledger_overrides.json`; its `--check` passes. Map cuts and loot replacements remain gated on the atlas play checks (#2489/#3450); #1790 remains unchecked, and the Labyrinth layer and map focus still need decisions. Keep #3512 open.

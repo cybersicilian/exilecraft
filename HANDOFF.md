@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 20:35 MST, by me: Gate Strikefields strikes on storms and enable Weather2 in the Reach Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 21:08 MST, by codex-mcp-client: Generate sky critter prompts and register remodels ahead of their assets. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -67,9 +67,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Generated the skyjelly and sky moth prompts and registered both remodels; missing model assets make registration skip them, retaining the placeholder. The requested draft script's nested Codex shell failed with `sandbox_apply: Operation not permitted`; no concept sheets or models were produced. Run the draft pipeline in an environment where its nested shell works, generate assets, and verify the jelly glow, moth animation and bestiary sketches in a client. Existing creature assets pass `python3 tools/textures/creatures.py --check`; Java was not compiled.
 
-**Strikefields [#3299](https://github.com/cybersicilian/exilecraft/issues/3299) (12/20):** Weather2 is configured for the Reach and scheduled strikes now require a thunder-capable storm overhead; rod search checks every column and compares rod height with exposed players. Existing hall, fauna, Fulgurium and Lineman repair wiring need in-game verification. The quarter-rate multiplier still has no machine callers; native Weather2 bolts do not yet target conductors or charge capacitors, and the scheduled strike is still separate from those bolts. Verify Weather2 dimension-list parsing, grounding and multiplayer behavior; complete the rate integration before closing #3299. Act 10 pacing reports 234 rows. Java was not compiled or booted. Pack config checks also report a pre-existing Distant Horizons generatorPlan mismatch.
+**Strikefields [#3299](https://github.com/cybersicilian/exilecraft/issues/3299) (12/20):** Storm gating and Weather2 configuration added; integration and in-game verification remain. [Details](docs/handoff/current-state-archive.md).
 
-**Twilight map cuts [#3512](https://github.com/cybersicilian/exilecraft/issues/3512) (12/20):** The Twilight ledger generator now reproduces its 661-row CSV, preserving later decisions in `ledger_overrides.json`; its `--check` passes. Map cuts and loot replacements remain gated on the atlas play checks (#2489/#3450); #1790 remains unchecked, and the Labyrinth layer and map focus still need decisions. Keep #3512 open.
+**Twilight map cuts [#3512](https://github.com/cybersicilian/exilecraft/issues/3512) (12/20):** Ledger check passes; atlas play checks and map decisions remain. [Details](docs/handoff/current-state-archive.md).
 
 **Cloud underside [#3491](https://github.com/cybersicilian/exilecraft/issues/3491) (12/20):** Interpolated mountain distances and added smooth variation to the outer closure fade while preserving the closed core. Java and the new regression test are unbuilt; the game-slot guard could not inspect processes, so the required y~70 mountain screenshot and visual acceptance remain open.
 **Olsyippius templates [#3480](https://github.com/cybersicilian/exilecraft/issues/3480) (12/20):** Investigated placement and recorded the four pieces’ coordinates and integration constraints in `docs/places/olsyippius.md`. All four designs, templates, placement changes and in-game checks remain open; quarter templates are not currently placed by `Capitals.lay`.
@@ -283,11 +283,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 21:08 MST** · codex-mcp-client · `h-0f9237` — Generate sky critter prompts and register remodels ahead of their assets. **Next:** Keep #2785 open: draft both concept sheets and model files where nested Codex shell works; generate assets and verify client and bestiary.
 - **2026-12-20 20:35 MST** · me · `h-9afd9f` — Gate Strikefields strikes on storms and enable Weather2 in the Reach **Next:** Keep #3299 open: connect machine rate and native storm bolts, verify dimensions, grounding and gameplay
 - **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
 - **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
 - **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 20:14 MST** · me · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed
 - **2026-12-20 20:09 MST** · me · `h-2ac1f4` — Refresh skill Ponder generation and align Notice Board scene **Next:** Keep #3238 open for in-game skill-page playback verification; all 163 skills have scenes and generator checks pass.
 - **2026-12-20 20:05 MST** · me · `h-083b67` — Fix fantasy atlas border grid coverage and audit existing Ledger implementation **Next:** Keep #3207 open: integrate atlas.json or world-map export and verify the Ledger map in game; game-slot process inspection was denied
@@ -298,7 +299,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 19:13 MST** · codex-mcp-client · `h-9d8391` — Repainted Mossback cog brass and replaced plinth cube with open frame; verified existing projectile assets and sound references. **Next:** Keep #2648 open: synchronize and render fitted parts and crank motion; implement shrine tile and scorching, mound art, align scoop cog finish, and verify in game.
 - **2026-12-20 19:01 MST** · codex-mcp-client · `h-d459af` — Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. **Next:** In-game visual inspection remains unperformed; the deterministic skin generator check passes.
 - **2026-12-20 18:59 MST** · me · `h-eeae5e` — Correct Starforge GameTest station ingredient assumption **Next:** Keep #2987 open; run the Starforge GameTest through the game slot when process inspection and machine load permit, then resolve failures.
-- **2026-12-20 18:45 MST** · me · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
