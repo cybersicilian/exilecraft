@@ -88,14 +88,20 @@ final class DelveHalls {
         if (!level.getBlockState(at).isAir()) level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         ItemFrame frame = new ItemFrame(level, at, face);
         // CutGear empties vanilla arrows on join. These pointers must never supply Act 5 ammunition.
-        frame.setItem(new ItemStack(DefenseRegistry.PITCH_ARROW.get()), false);
-        frame.setRotation(bearing);
         frame.setInvulnerable(true);
-        CompoundTag tag = frame.saveWithoutId(new CompoundTag());
+        pointer(frame, bearing, carved);
+        level.addFreshEntity(frame);
+    }
+
+    /** Use the frame's load path so a repair during entity join never updates comparators or loads neighbours. */
+    static void pointer(ItemFrame frame, int bearing, boolean carved) {
+        CompoundTag tag = new CompoundTag();
+        frame.addAdditionalSaveData(tag);
+        tag.put("Item", new ItemStack(DefenseRegistry.PITCH_ARROW.get()).save(frame.registryAccess()));
+        tag.putByte("ItemRotation", (byte) bearing);
         tag.putFloat("ItemDropChance", 0.0F);
         tag.putBoolean("Fixed", carved);
-        frame.load(tag);
-        level.addFreshEntity(frame);
+        frame.readAdditionalSaveData(tag);
     }
 
     /** A niche: masonry at its back, a skull lying in it, looking out into the passage. */

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.greenhouse;
 
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.gametest.TestMultiblocks;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
@@ -16,10 +17,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
@@ -66,6 +65,7 @@ public final class HydroponicGameTest {
         MultiblockPattern p = pattern.get();
         MultiblockPattern.Bounds b = p.bounds(0);
         BlockPos controller = h.absolutePos(new BlockPos(1 - b.minX(), 1 - b.minY(), 1 - b.minZ()));
+        var player = MockPlayers.join(h, "glass_tray");
         try {
             TestMultiblocks.build(level, p, controller);
             int floor = p.cells(0).stream().filter(c -> TestMultiblocks.isOpen(p.keys().get(c.key()))).mapToInt(MultiblockPattern.Cell::dy).min().orElse(0);
@@ -81,7 +81,6 @@ public final class HydroponicGameTest {
             level.setBlockAndUpdate(crop, wheat);
 
             BlockPos glass = controller.offset(0, 1, 0);   // the pane above the stove
-            Player player = h.makeMockPlayer(GameType.SURVIVAL);
             h.assertTrue(FormService.strike(level, glass, player, hammer.get()) == FormService.Outcome.FORMED, "the greenhouse didn't form");
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the stove");
 
@@ -111,6 +110,7 @@ public final class HydroponicGameTest {
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the glass unforms the house");
             h.succeed();
         } finally {
+            MockPlayers.leave(player);
             for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),
                     controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
             h.killAllEntitiesOfClass(ItemEntity.class);

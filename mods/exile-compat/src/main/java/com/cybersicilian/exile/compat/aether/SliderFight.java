@@ -10,7 +10,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -32,8 +31,8 @@ import net.neoforged.neoforge.common.ItemAbilities;
  *       The jar's back-off and up-or-down goals come off: phase 1 slides the floor's grid only.</li>
  *   <li><b>The seam rule</b> owns the damage check, which in the jar takes anything that digs like a pickaxe on any
  *       face: during the tell and the slide, and for {@link #SEAM_HOLD} ticks after it stops, the seam is lit on the
- *       trailing face. A pick ({@code pickaxe_dig} or {@code #aether:slider_damaging_items}, or a thrown
- *       {@code #aether:slider_damaging_projectiles}) on the seam bites and cracks that face; anything else clangs off
+ *       trailing face. A held pick ({@code pickaxe_dig} or {@code #aether:slider_damaging_items}) on the seam bites
+ *       and cracks that face; projectiles and anything else clang off
  *       with a spark and a ring (no chat line), as do picks from above or from outside the room.</li>
  *   <li><b>Flinch.</b> {@link #CRACKS} cracks on a face and it judders still for {@link #FLINCH} ticks, in which a pick
  *       on any side face bites at x{@link #FLINCH_TAKEN}; then that face's cracks reset.</li>
@@ -47,8 +46,6 @@ public final class SliderFight {
     static final double LANE_WIDTH = 3, LANE_FAR = 64;
     private static final TagKey<Item> PICKS =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("aether", "slider_damaging_items"));
-    private static final TagKey<EntityType<?>> THROWN_PICKS = TagKey.create(Registries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath("aether", "slider_damaging_projectiles"));
 
     /** One Slider's fight. */
     static final class Fight {
@@ -82,14 +79,11 @@ public final class SliderFight {
         boolean fighting = body(s).exile_compat$fighting();
         Entity direct = src.getDirectEntity();
         if (direct instanceof Projectile p) {
-            if (!p.getType().is(THROWN_PICKS)) {
-                p.setDeltaMovement(p.getDeltaMovement().scale(-0.3));
-                SliderCues.clang(level, s, p.position());
-                return true;
-            }
-            return fighting && !bites(level, s, p.position(), p.getOwner());
+            p.setDeltaMovement(p.getDeltaMovement().scale(-0.3));
+            SliderCues.clang(level, s, p.position());
+            return true;
         }
-        if (!(direct instanceof LivingEntity attacker)) return false;
+        if (!(direct instanceof LivingEntity attacker)) return true;
         if (!pick(attacker.getMainHandItem())) {
             SliderCues.clang(level, s, attacker.position());
             return true;

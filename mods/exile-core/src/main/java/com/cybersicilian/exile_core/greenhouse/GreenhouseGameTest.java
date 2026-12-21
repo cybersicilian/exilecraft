@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import com.cybersicilian.exile.rules.multiblock.form.FormSearch;
 import com.cybersicilian.exile.rules.multiblock.form.FormSpec;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.MultiblockService;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
@@ -25,10 +26,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -74,8 +73,9 @@ public final class GreenhouseGameTest {
         BlockPos stove = h.absolutePos(STOVE);
         BlockPos from = h.absolutePos(new BlockPos(-6, -4, -6)), to = h.absolutePos(new BlockPos(16, 10, 16));
         Holder<Biome> before = level.getBiome(stove);
-        FillBiomeCommand.fill(level, from, to, level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.FROZEN_PEAKS));
+        var player = MockPlayers.join(h, "glass_frost");
         try {
+            FillBiomeCommand.fill(level, from, to, level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.FROZEN_PEAKS));
             build(level, pattern, stove);
             BlockPos inside = stove.offset(1, 0, -2), outside = stove.offset(9, 0, -2);
             BlockState wheat = plant(level, inside);
@@ -93,7 +93,6 @@ public final class GreenhouseGameTest {
             h.assertTrue(Greenhouses.climate(level, outside).isEmpty(), "outside reads the open air");
             h.assertTrue(grows(level, inside, wheat) == 0, "a cold stove lets the frost stop the wheat inside");
 
-            Player player = h.makeMockPlayer(GameType.SURVIVAL);
             ItemStack coal = new ItemStack(Items.COAL, 4);
             behaviour.use(machine, GreenhouseBehaviour.STOVE, player, InteractionHand.MAIN_HAND, coal,
                     new BlockHitResult(Vec3.atCenterOf(stove), Direction.SOUTH, stove, false));
@@ -107,6 +106,7 @@ public final class GreenhouseGameTest {
             h.assertTrue(level.getBlockState(inside).is(Blocks.WHEAT), "the crops stay when it unforms");
             h.succeed();
         } finally {
+            MockPlayers.leave(player);
             for (BlockPos p : BlockPos.betweenClosed(stove.offset(-2, -1, -5), stove.offset(10, 3, 1))) level.removeBlock(p, false);
             FillBiomeCommand.fill(level, from, to, before);
         }

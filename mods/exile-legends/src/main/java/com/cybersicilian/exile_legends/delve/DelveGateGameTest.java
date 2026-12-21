@@ -64,12 +64,14 @@ public final class DelveGateGameTest {
             Optional<ItemFrame> frame = DelveGate.frame(interior, origin, dial);
             h.assertTrue(frame.isPresent(), "a dial hangs at " + dial);
             assertPointer(h, frame.get(), false, 0);
+            legacy(h, frame.get(), origin, gate, false, 0);
             dials.add(frame.get());
         }
         for (int i = 0; i < gate.clue().size(); i++) {
             Optional<ItemFrame> sign = DelveGate.frame(interior, origin, gate.clue().get(i));
             h.assertTrue(sign.isPresent(), "a sign is carved at " + gate.clue().get(i));
             assertPointer(h, sign.get(), true, gate.answer().get(i));
+            legacy(h, sign.get(), origin, gate, true, gate.answer().get(i));
         }
 
         h.assertFalse(DelveGate.check(interior, origin, gate), "untouched dials open nothing");
@@ -86,6 +88,21 @@ public final class DelveGateGameTest {
         h.assertTrue(interior.getBlockState(foot).isAir(), "the doorway is clear");
         h.assertFalse(DelveGate.check(interior, origin, gate), "an open gate does not open again");
         h.succeed();
+    }
+
+    private static void legacy(GameTestHelper h, ItemFrame frame, BlockPos origin, Halls.Gate gate,
+                               boolean fixed, int bearing) {
+        var id = frame.getUUID();
+        frame.setItem(net.minecraft.world.item.ItemStack.EMPTY, false);
+        frame.setRotation(0);
+        frame.setInvulnerable(false);
+        h.assertFalse(DelveGate.repair(frame, origin, gate), "leave ordinary frames alone");
+        frame.setInvulnerable(true);
+        h.assertFalse(DelveGate.repair(frame, origin.above(32), gate), "require the saved gate position");
+        h.assertTrue(DelveGate.repair(frame, origin, gate), "restore the empty pointer");
+        h.assertTrue(id.equals(frame.getUUID()), "the same frame remains");
+        h.assertFalse(DelveGate.repair(frame, origin, gate), "never replace an existing item");
+        assertPointer(h, frame, fixed, bearing);
     }
 
     private static void assertPointer(GameTestHelper h, ItemFrame frame, boolean carved, int bearing) {

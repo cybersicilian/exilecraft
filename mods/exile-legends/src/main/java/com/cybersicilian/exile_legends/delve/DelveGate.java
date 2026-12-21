@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile.rules.story.delve.Halls;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,6 +14,7 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
@@ -55,6 +57,38 @@ final class DelveGate {
             }
         });
         NeoForge.EVENT_BUS.addListener(DelveGate::broke);
+        NeoForge.EVENT_BUS.addListener(DelveGate::loaded);
+    }
+
+    /** Older plots lost their vanilla arrows on join. Only recover existing frames in a current, built layout. */
+    private static void loaded(EntityJoinLevelEvent e) {
+        if (!(e.getEntity() instanceof ItemFrame frame) || !e.loadedFromDisk() || !frame.getItem().isEmpty()
+                || !(e.getLevel() instanceof ServerLevel level) || !DelvePlots.inside(level)) return;
+        OptionalInt at = DelvePlots.siteAt(level, frame.getPos());
+        if (at.isEmpty()) return;
+        int site = at.getAsInt();
+        MinecraftServer server = level.getServer();
+        DelveData data = DelveData.get(server);
+        if (!data.built(site) || data.behind(site).isPresent()) return;
+        DelvePlots.layout(server, site).flatMap(l -> l.halls().gate()).ifPresent(gate ->
+                DelvePlots.origin(server, site).ifPresent(origin -> repair(frame, origin, gate)));
+    }
+
+    static boolean repair(ItemFrame frame, BlockPos origin, Halls.Gate gate) {
+        if (frame.getType() != net.minecraft.world.entity.EntityType.ITEM_FRAME
+                || !frame.isInvulnerable() || !frame.getItem().isEmpty()) return false;
+        CompoundTag tag = new CompoundTag();
+        frame.addAdditionalSaveData(tag);
+        boolean fixed = tag.getBoolean("Fixed");
+        List<Halls.Dial> positions = fixed ? gate.clue() : gate.dials();
+        for (int i = 0; i < positions.size(); i++) {
+            Halls.Dial dial = positions.get(i);
+            if (frame.getPos().equals(at(origin, dial.at())) && frame.getDirection() == DelveHalls.dir(dial.dx(), dial.dz())) {
+                DelveHalls.pointer(frame, fixed ? gate.answer().get(i) : frame.getRotation(), fixed);
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Looks at the gate of every delve someone stands in. */
