@@ -201,8 +201,8 @@ PEOPLE: dict[str, Person] = {
     "netmender": Person(True, "rosy", "blue", ("shag", "silver"), {"hide": "weathered"}, dress="angler"),
     # the invasions' two (#557) and the Cinder Host's freed captive (#2996), who has no hair
     "wallwright": Person(False, "brown", "grey", ("cropped", "grey"),
-                         {"beard": "mutton_chops", "scar": "cheek", "face": "broad_nose"}, dress="master_builder"),
-    "hollowed_defector": Person(False, "fair", "black", ("slicked", "grey"), {"face": "hollow", "scar": "brow"}, dress="hexer"),
+                         {"beard": "mutton_chops", "scar": "cheek", "face": "broad_nose"}),
+    "hollowed_defector": Person(False, "fair", "black", ("slicked", "grey"), {"face": "hollow", "scar": "brow"}),
     "piglin_prisoner": Person(False, "bristle", "red", None,
                               {"ears": "pig", "face": "snout", "hide": "bristles", "scar": "burn"}, dress="refugee"),
     # Act 10 Reach residents (#3299, #3300, #3301, #3302)

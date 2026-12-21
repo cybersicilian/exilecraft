@@ -5,6 +5,10 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
+import java.util.function.UnaryOperator;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -41,6 +45,34 @@ public final class GlobeSpreadPlacement extends RandomSpreadStructurePlacement {
 
     private final Spread spread;
 
+    /** Optional per-world preference inside a random spread cell. Only accepted rolls can move. */
+    private record Preference(long seed, UnaryOperator<ChunkPos> pick, ConcurrentMap<Long, ChunkPos> cells) {}
+    private volatile Preference preference;
+
+    public int gridSalt() {
+        return salt();
+    }
+
+    public void prefer(long seed, UnaryOperator<ChunkPos> pick) {
+        preference = new Preference(seed, pick, new ConcurrentHashMap<>());
+    }
+
+    @Override
+    public ChunkPos getPotentialStructureChunk(long seed, int x, int z) {
+        ChunkPos roll = super.getPotentialStructureChunk(seed, x, z);
+        Preference current = preference;
+        if (current == null || current.seed() != seed || !kept(roll.x, roll.z, seed)) return roll;
+        ChunkPos answer = current.cells().get(roll.toLong());
+        if (answer != null) return answer;
+        return current.cells().computeIfAbsent(roll.toLong(), key -> {
+            ChunkPos choice = current.pick().apply(roll);
+            int dx = choice.x - Math.floorDiv(roll.x, spacing()) * spacing();
+            int dz = choice.z - Math.floorDiv(roll.z, spacing()) * spacing();
+            int width = spacing() - separation();
+            return dx >= 0 && dz >= 0 && dx < width && dz < width ? choice : roll;
+        });
+    }
+
     @SuppressWarnings("deprecation")
     GlobeSpreadPlacement(Vec3i locateOffset, FrequencyReductionMethod method, float frequency, int salt,
                          Optional<ExclusionZone> exclusion, Spread spread) {
@@ -51,6 +83,16 @@ public final class GlobeSpreadPlacement extends RandomSpreadStructurePlacement {
     /** Vanilla's frequency, then the globe's keep: the chunk stays with probability k at its middle. */
     @Override
     public boolean applyAdditionalChunkRestrictions(int x, int z, long seed) {
+        Preference current = preference;
+        if (current != null && current.seed() == seed) {
+            // Keep frequency and globe thinning on the original roll, including when queried by locate.
+            ChunkPos roll = super.getPotentialStructureChunk(seed, x, z);
+            return kept(roll.x, roll.z, seed);
+        }
+        return kept(x, z, seed);
+    }
+
+    private boolean kept(int x, int z, long seed) {
         return super.applyAdditionalChunkRestrictions(x, z, seed)
                 && GlobeDensity.keep(seed, salt(), x, z, Globes.radius(spread.globe()));
     }

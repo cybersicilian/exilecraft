@@ -5,7 +5,6 @@ import com.cybersicilian.exile_core.forms.Vampire;
 import com.cybersicilian.exile_core.forms.Werewolf;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -23,7 +22,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
@@ -46,9 +44,8 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  *   <li><b>Hunter's Coat</b> ({@link #BITE_PROOF}): bite-proof — blocks carrier-bite infections ({@link Forms#biteProof})
  *       and Vampirism/Werewolves catching effects ({@code vampirism:sanguinare}, {@code werewolves:lupus_sanguinem}),
  *       and softens vampire/werewolf melee blows.</li>
- *   <li><b>Fur prefabs in beast form</b> ({@link #BEAST_FORM_ARMOR}): fur prefabs stay worn when Werewolves transforms
- *       a player into beast form, via data tags and a transformation-window restore fallback if Werewolves un-equips
- *       them into the inventory or onto the ground.</li>
+ *   <li><b>Fur prefabs in beast form</b> ({@link #BEAST_FORM_ARMOR}): inventory restore fallback; the pinned
+ *       Werewolves version swaps per-form inventories and still needs direct integration (#3310).</li>
  * </ul>
  */
 public final class AfflictionGear {
@@ -226,7 +223,7 @@ public final class AfflictionGear {
         }
     }
 
-    /** Re-equips any tracked fur prefab piece that Werewolves stripped into inventory or dropped on transformation. */
+    /** Re-equips tracked fur found in the player inventory; never takes another player's dropped items. */
     public static void restoreStrippedFur(ServerPlayer player, Map<EquipmentSlot, ItemStack> expected) {
         for (Map.Entry<EquipmentSlot, ItemStack> entry : expected.entrySet()) {
             EquipmentSlot slot = entry.getKey();
@@ -234,24 +231,13 @@ public final class AfflictionGear {
             ItemStack want = entry.getValue();
             if (!want.is(BEAST_FORM_ARMOR)) continue;
             // 1. Check main inventory where Werewolves moves stripped armor.
-            boolean restored = false;
             for (int i = 0; i < player.getInventory().items.size(); i++) {
                 ItemStack inv = player.getInventory().items.get(i);
                 if (ItemStack.isSameItemSameComponents(inv, want)) {
                     player.setItemSlot(slot, inv.copy());
                     player.getInventory().items.set(i, ItemStack.EMPTY);
-                    restored = true;
                     break;
                 }
-            }
-            if (restored) continue;
-            // 2. Check nearby dropped item entities (if inventory was full on transform).
-            List<ItemEntity> drops = player.serverLevel().getEntitiesOfClass(ItemEntity.class,
-                    player.getBoundingBox().inflate(4.0), e -> ItemStack.isSameItemSameComponents(e.getItem(), want));
-            if (!drops.isEmpty()) {
-                ItemEntity drop = drops.get(0);
-                player.setItemSlot(slot, drop.getItem().copy());
-                drop.discard();
             }
         }
     }

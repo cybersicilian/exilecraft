@@ -5,8 +5,10 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
@@ -19,10 +21,14 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Every furnace is a multiblock, even the basic ones (Ian, 2026-12-12, #3438; docs/plans/graded-storage-and-hearths.md
@@ -49,7 +55,16 @@ public final class Hearths {
     /** Breast blocks above the mouth's level: the flue. */
     public static final int FLUE = 2;
 
+    // Only tag membership survives a tick. A piston can remove or restore the chimney at any time.
+    private static volatile Set<Block> tickMouths;
+
     public static void init() {
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent e) -> {
+            if (e.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) return;
+            Set<Block> mouths = Collections.newSetFromMap(new IdentityHashMap<>());
+            BuiltInRegistries.BLOCK.getTagOrEmpty(MOUTHS).forEach(h -> mouths.add(h.value()));
+            tickMouths = mouths;
+        });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, Hearths::onUse);
         NeoForge.EVENT_BUS.addListener(Hearths::onBreak);
     }
@@ -68,7 +83,10 @@ public final class Hearths {
     }
 
     private static boolean breast(LevelAccessor level, BlockPos pos, Direction back) {
-        BlockPos.MutableBlockPos at = pos.mutable().move(back);
+        return breast(level, pos.mutable().move(back));
+    }
+
+    private static boolean breast(net.minecraft.world.level.BlockGetter level, BlockPos.MutableBlockPos at) {
         for (int up = 0; up <= FLUE; up++) {
             if (!level.getBlockState(at).is(MASONRY)) return false;
             at.move(Direction.UP);
@@ -104,7 +122,24 @@ public final class Hearths {
      * entities pay one lookup.
      */
     public static boolean canTick(Level level, BlockPos pos, BlockState state) {
-        if (level.isClientSide || !state.is(MOUTHS) || formed(level, pos, state)) return true;
+        if (level.isClientSide) return true;
+        Set<Block> mouths = tickMouths;
+        if (mouths == null ? !state.is(MOUTHS) : !mouths.contains(state.getBlock())) return true;
+        if (level instanceof ServerLevel server) {
+            // A ticking mouth can face a cold chunk. Defer it without loading terrain or extinguishing it.
+            Direction facing = state.hasProperty(HorizontalDirectionalBlock.FACING)
+                    ? state.getValue(HorizontalDirectionalBlock.FACING) : null;
+            boolean unknown = false;
+            BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+            for (Direction back : Direction.Plane.HORIZONTAL) {
+                if (facing != null && back != facing.getOpposite()) continue;
+                at.set(pos).move(back);
+                var chunk = server.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4);
+                if (chunk == null) unknown = true;
+                else if (breast(chunk, at)) return true;
+            }
+            if (unknown) return false;
+        } else if (formed(level, pos, state)) return true;
         if (state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT))
             level.setBlock(pos, state.setValue(BlockStateProperties.LIT, false), Block.UPDATE_ALL);
         return false;

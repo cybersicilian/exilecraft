@@ -234,18 +234,15 @@ w(f"data/{NS}/loot_table/blocks/peat.json", {"type": "minecraft:block", "random_
      "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 merge_tag("block", "minecraft:mineable/shovel", [i("peat")])
 
-# Gorse (#3266): cross-model shrub (block/gorse texture from tools/textures/designs_rings.py); item sprites for sprig
-# and faggot are stand-ins awaiting ChatGPT drafts (#3315).
+# Gorse (#3266): cross-model shrub (block/gorse texture from tools/textures/designs_rings.py).
 w(f"assets/{NS}/models/block/gorse.json", {
     "parent": "minecraft:block/cross", "textures": {"cross": f"{NS}:block/gorse"}, "render_type": "minecraft:cutout"})
 w(f"assets/{NS}/blockstates/gorse.json", {"variants": {"": {"model": f"{NS}:block/gorse"}}})
 w(f"assets/{NS}/models/item/gorse.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/gorse"}})
 w(f"assets/{NS}/models/item/gorse_sprig.json", {
-    "_comment": "Stand-in until ChatGPT item draft (#3315).",
-    "parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/gorse"}})
+    "parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/gorse_sprig"}})
 w(f"assets/{NS}/models/item/gorse_faggot.json", {
-    "_comment": "Stand-in until ChatGPT item draft (#3315).",
-    "parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/wheat"}})
+    "parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/gorse_faggot"}})
 w(f"data/{NS}/loot_table/blocks/gorse.json", {
     "type": "minecraft:block", "random_sequence": f"{NS}:blocks/gorse",
     "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": [{
