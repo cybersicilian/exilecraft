@@ -11,6 +11,8 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -30,10 +32,14 @@ public final class AmpEels {
             () -> EntityType.Builder.of(AmpEelEntity::new, MobCategory.WATER_CREATURE)
                     .sized(0.9F, 0.5F).clientTrackingRange(8).build(ExileFrontier.MOD_ID + ":amp_eel"));
 
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileFrontier.MOD_ID);
+    public static final DeferredItem<Item> ORGAN = ITEMS.registerSimpleItem("amp_eel_organ", new Item.Properties());
+
     private AmpEels() {}
 
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
+        ITEMS.register(modBus);
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(AMP_EEL.get(), AmpEelEntity.attributes().build()));
         modBus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(AMP_EEL.get(),
                 SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, AmpEels::canSpawn,

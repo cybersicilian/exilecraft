@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Keel Widow [#3508](https://github.com/cybersicilian/exilecraft/issues/3508) (12/20):** Eel organ drop added, uncompiled, with placeholder icon. Lure, bank, encounter and verification remain; see `docs/bosses/32-keel-widow.md`.
+
 **Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Beryl and zircon lab recipes and zirconium rod cladding are wired; thorium lab ring requirements corrected. Specific Apotheosis gem matching is implemented but Java is uncompiled and the roads are not tested in game. Verify tags, recipe visibility, gem matching and both thorium sources in a pack session; keep #2782 open until verified.
 
 **Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Prompts and registrations added; draft shell was denied, so models and concept sheets remain to generate and verify in client. Existing creature asset check passes; Java uncompiled.
@@ -94,8 +96,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **Starforge transfer [#2987](https://github.com/cybersicilian/exilecraft/issues/2987) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
 **Fossils [#2531](https://github.com/cybersicilian/exilecraft/issues/2531) (12/20):** Naming passes on pinned jar; cut globs expanded and dig-site fossils added. Acquisition cuts, generation and in-game checks remain; see [detail](docs/handoff/current-state-archive.md).
-
-**Capital migration [#3551](https://github.com/cybersicilian/exilecraft/issues/3551) (12/20):** Static audit only; live replay and duplicate prevention remain. [Details](docs/handoff/current-state-archive.md).
 
 **Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** Module GameTest remains unverified. [Details](docs/handoff/current-state-archive.md).
 
@@ -287,7 +287,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-20 21:16 MST** · me · `ej/20261220-211516-e063b1` at `28597dd`, no commits · `h-59629a` — Attempt power leech play check (#3533); game-slot process inspection denied **Next:** Keep #3533 open: run charged Oritech machine scenario where game-slot process inspection works, and verify seek, latch, effects, drain, release and retaliation. **Decided:** Did not bypass the game-slot guard; direct-feed GameTest does not establish in-world behavior.
 - **2026-12-20 21:15 MST** · me · `ej/20261220-211403-33df85` at `28597dd`, no commits · `h-96abaa` — Investigate generated town quay integration **Next:** Keep #3507 open: implement coastal and late sea-lane quay placement and verify feature, room, and BARGE behavior **Decided:** Sea-lane classification occurs after world generation; generation-time coast detection alone cannot cover all requested towns.
-- **2026-12-20 21:15 MST** · me · `h-2b3c45` — Add amp eel organ drop for Keel Widow **Next:** Keep #3508 open: build lure, Drowned Bank, swell and full fight, assets and verify trial and generation; replace organ placeholder icon
+- **2026-12-20 21:15 MST** · me · `ej/20261220-211320-84fb22` at `28597dd`, no commits · `h-2b3c45` — Add amp eel organ drop for Keel Widow **Next:** Keep #3508 open: build lure, Drowned Bank, swell and full fight, assets and verify trial and generation; replace organ placeholder icon **Decided:** Organ drop is an independent 25 percent pool preserving existing eel loot; temporary vanilla icon until sprite art is made
 - **2026-12-20 21:10 MST** · me · `h-00a4a4` — Wire beryllium and zirconium element roads and repair thorium lab requirements **Next:** Keep #2782 open: verify pack tags, recipe visibility, gem ingredient and thorium sources in game; Java uncompiled
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 21:08 MST** · codex-mcp-client · `h-0f9237` — Generate sky critter prompts and register remodels ahead of their assets. **Next:** Keep #2785 open: draft both concept sheets and model files where nested Codex shell works; generate assets and verify client and bestiary.
@@ -297,10 +297,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
 - **2026-12-20 20:14 MST** · me · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed
 - **2026-12-20 20:09 MST** · me · `h-2ac1f4` — Refresh skill Ponder generation and align Notice Board scene **Next:** Keep #3238 open for in-game skill-page playback verification; all 163 skills have scenes and generator checks pass.
-- **2026-12-20 20:05 MST** · me · `h-083b67` — Fix fantasy atlas border grid coverage and audit existing Ledger implementation **Next:** Keep #3207 open: integrate atlas.json or world-map export and verify the Ledger map in game; game-slot process inspection was denied
-- **2026-12-20 20:03 MST** · me (after codex-mcp-client) · `h-bf7b40` — Tracked each of the 25 approved sea creature drafts in its own completion issue and indexed them in ocean notes **Next:** Complete individual creature issues; verify third-party natural spawns and sea fullness in a client when game-slot process inspection works; keep #3624 open **Issues:** opened #3648, #3649, #3650, #3651, #3652, #3653, #3654, #3655, #3656, #3657, #3658, #3659, #3660, #3661, #3662, #3663, #3664, #3665, #3666, #3667, #3668, #3669, #3670, #3671, #3672.
-- **2026-12-20 19:53 MST** · codex-mcp-client · `h-0dd81c` — Wave 10 local 56e14d3a5, 7d5b6f3ff, 91fcd6b78, 713d178fc. **Next:** Keep #3573 open for matched entity and CPU scheduling traces and missing tiger prey.
-- **2026-12-20 19:33 MST** · me · `h-805d5e` — Add dedicated Wyrmling and bead serpent models and registered summon types **Next:** Keep #3355 open: compile, inspect both models and animations in game, and verify late tracking, reload and vanilla mobs; game-slot process inspection was denied.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
