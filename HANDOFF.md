@@ -273,11 +273,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 19:21 MST** · me · `h-6989d0` — Investigated framed town roof generation and existing pack-side conversion **Next:** Keep #3492 open: implement shared Wayworks shaped cells and template NBT in its own authorized checkout, regenerate library, check rewrite preservation, and compare a fresh-world town with the live h…
 - **2026-12-20 19:13 MST** · codex-mcp-client · `h-9d8391` — Repainted Mossback cog brass and replaced plinth cube with open frame; verified existing projectile assets and sound references. **Next:** Keep #2648 open: synchronize and render fitted parts and crank motion; implement shrine tile and scorching, mound art, align scoop cog finish, and verify in game.
 - **2026-12-20 19:01 MST** · codex-mcp-client · `h-d459af` — Added distinct look-kit outfits for Wallwright and Hollowed defector with generated wide and slim textures and updated resident registrations. **Next:** In-game visual inspection remains unperformed; the deterministic skin generator check passes.
 - **2026-12-20 18:59 MST** · me · `h-eeae5e` — Correct Starforge GameTest station ingredient assumption **Next:** Keep #2987 open; run the Starforge GameTest through the game slot when process inspection and machine load permit, then resolve failures.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 18:45 MST** · me · `h-1578ba` — Expand Fossils Legacy cut globs and add dig-site fossils; verify pinned jar naming coverage **Next:** Keep #2531 open: remove ancient gear artifact drops and audit acquisition, Anu summon, woods, loot generation and worldgen; verify in game.
 - **2026-12-20 18:41 MST** · me · `h-22fb2c` — Audited #2982 prerequisites; filesystem accessible, Hush listener and husk implementations absent **Next:** Keep #2982 open until #557 supplies Hush listeners and husks; implement the Act 6 damper, original block art and four-block loudest-search GameTest, then verify in game.
 - **2026-12-20 18:40 MST** · me · `h-3b1f2c` — Harden existing #2949 instrument readings **Next:** Keep #2949 open: implement visible figures and hover labels; verify reading semantics, packet delivery, overlay suppression and all nine items in game; compile and run GameTests when authorized.
