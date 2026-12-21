@@ -69,6 +69,14 @@ class AffixTableTest {
     }
 
     @Test
+    void aRowWithOnlyLaterAffixesStaysClosedUntilItsAct() {
+        List<Entry> entries = List.of(Entry.of(Affix.CHARGED), new Entry(Affix.BURNING, 5));
+        assertTrue(AffixTable.filterByAct(entries, 1).isEmpty());
+        assertEquals(List.of(Affix.CHARGED), AffixTable.filterByAct(entries, 3));
+        assertEquals(List.of(Affix.CHARGED, Affix.BURNING), AffixTable.filterByAct(entries, 5));
+    }
+
+    @Test
     void rollRespectsActGatesAndBandUpScalesCorrectly() {
         Row dissonant = new Row("dissonant", List.of(
                 Entry.of(Affix.SHARD_SHOT), Entry.of(Affix.SPLIT), Entry.of(Affix.BURNING), Entry.of(Affix.CHARGED)),

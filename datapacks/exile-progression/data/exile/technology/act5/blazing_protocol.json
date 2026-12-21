@@ -1,6 +1,7 @@
 {
   "_comment": "Act 5 capstone (blazing_protocol, #3258): Act 5's Space Elevator batch: high-heat rail networks \u2014 railway casings, stations and timetables become world-wide patterns. Written by gen_research.py from research.json.",
   "prerequisites": [
+    "exile:act5/accessories",
     "exile:act5/aether",
     "exile:act5/create_core",
     "exile:act5/factory_sim",

@@ -102,14 +102,204 @@
       "change": "keep"
     },
     {
+      "id": "apotheosis:gems/agate_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/agate_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/alexandrite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/alexandrite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amazonite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amazonite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amber_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amber_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amethyst_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/amethyst_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/ammolite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/ammolite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/aquamarine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/aquamarine_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/autunite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/autunite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/aventurine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/aventurine_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/black_opal_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/black_opal_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/black_star_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/black_star_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/blood",
       "act": 3,
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/bloodstone_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/bloodstone_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/carnelian_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/carnelian_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/cast_time",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "apotheosis:gems/cats_eye_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/cats_eye_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/celestine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/celestine_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/charoite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/charoite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/chrysocolla_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/chrysocolla_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/chrysoprase_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/chrysoprase_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/citrine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/citrine_rough",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "apotheosis:gems/cooldown",
@@ -182,6 +372,36 @@
       "change": "keep"
     },
     {
+      "id": "apotheosis:gems/demantoid_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/demantoid_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/diamond_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/diamond_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/emerald_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/emerald_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/ender",
       "act": 3,
       "change": "hook"
@@ -197,6 +417,86 @@
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/fire_agate_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fire_agate_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fire_opal_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fire_opal_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fluorite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fluorite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fulgurite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/fulgurite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/garnet_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/garnet_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/green_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/green_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/heliodor_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/heliodor_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/hematite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/hematite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/holy",
       "act": 3,
       "change": "hook"
@@ -207,9 +507,99 @@
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/indigo_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/indigo_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/intelligent",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "apotheosis:gems/iolite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/iolite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jade_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jade_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jasper_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jasper_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jet_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/jet_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/kunzite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/kunzite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/kyanite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/kyanite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/labradorite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/labradorite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/lapis_lazuli_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/lapis_lazuli_rough",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "apotheosis:gems/lightning",
@@ -217,9 +607,109 @@
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/lonsdaleite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/lonsdaleite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/malachite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/malachite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moissanite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moissanite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moldavite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moldavite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moonstone_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moonstone_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/morganite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/morganite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moss_agate_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/moss_agate_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/nature",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "apotheosis:gems/obsidian_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/obsidian_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/onyx_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/onyx_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/opal_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/opal_rough",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "apotheosis:gems/overworld/earth",
@@ -237,14 +727,289 @@
       "change": "keep"
     },
     {
+      "id": "apotheosis:gems/padparadscha_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/padparadscha_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/painite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/painite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/pearl_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/pearl_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/peridot_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/peridot_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/purpurite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/purpurite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/pyrite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/pyrite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/red_beryl_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/red_beryl_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rhodochrosite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rhodochrosite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rhodonite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rhodonite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rock_crystal_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rock_crystal_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rose_quartz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rose_quartz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/ruby_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/ruby_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rutilated_quartz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/rutilated_quartz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/selenite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/selenite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/smoky_quartz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/smoky_quartz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/snow_quartz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/snow_quartz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/agate",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/amethyst",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/aventurine",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/bloodstone",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/chrysoprase",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/citrine",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/jasper",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/onyx",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/rock_crystal",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/rose_quartz",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/rutilated_quartz",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/smoky_quartz",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spell/snow_quartz",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/spell_resist",
       "act": 3,
       "change": "hook"
     },
     {
+      "id": "apotheosis:gems/spessartine_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spessartine_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spinel_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/spinel_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/summoning",
       "act": 3,
       "change": "hook"
+    },
+    {
+      "id": "apotheosis:gems/sunstone_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/sunstone_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tanzanite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tanzanite_rough",
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "apotheosis:gems/the_end/endersurge",
@@ -272,6 +1037,56 @@
       "change": "keep"
     },
     {
+      "id": "apotheosis:gems/tigers_eye_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tigers_eye_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/topaz_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/topaz_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tourmaline_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tourmaline_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tsavorite_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/tsavorite_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/turquoise_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/turquoise_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "apotheosis:gems/twilight/forest",
       "act": 5,
       "change": "keep"
@@ -279,6 +1094,46 @@
     {
       "id": "apotheosis:gems/twilight/queen",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/violet_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/violet_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/white_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/white_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/yellow_sapphire_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/yellow_sapphire_rough",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/zircon_cut",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "apotheosis:gems/zircon_rough",
+      "act": 2,
       "change": "keep"
     },
     {
@@ -970,7 +1825,37 @@
       "change": "hide"
     },
     {
+      "id": "celestisynth:lunar_stone_armor_bonus",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:lunar_stone_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:lunar_stone_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:lunar_stone_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:lunar_stone_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "celestisynth:no_more_celestial_workbench",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:passive_notice",
       "act": 0,
       "change": "hide"
     },
@@ -983,6 +1868,46 @@
       "id": "celestisynth:rainfall_serenity",
       "act": 7,
       "change": "hide"
+    },
+    {
+      "id": "celestisynth:scroll_notice",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:shift_notice",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:skill_notice",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:solar_crystal_armor_bonus",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "celestisynth:solar_crystal_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:solar_crystal_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:solar_crystal_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "celestisynth:solar_crystal_leggings",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestisynth:solaris",
@@ -1833,7 +2758,22 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:clothes/ankle_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/apron",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/archers_glove",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/arm_wraps",
       "act": 0,
       "change": "keep"
     },
@@ -1843,7 +2783,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bandana",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/bandolier",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bangles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bead_necklace",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/belt",
       "act": 0,
       "change": "keep"
     },
@@ -1853,7 +2813,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bicorne",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/blindfold",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/blouse",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bonnet",
       "act": 0,
       "change": "keep"
     },
@@ -1863,12 +2838,67 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/bow_tie",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bowler",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bracers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/breeches",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/buckled_shoes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cardigan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cassock",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chain",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chain_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chaperon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/chaps",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/choker",
       "act": 0,
       "change": "keep"
     },
@@ -1883,7 +2913,57 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/coif",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/coin_purse",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/coronet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/corset",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/corset_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cravat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/deerstalker",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/doublet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/dress",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/duster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/earrings",
       "act": 0,
       "change": "keep"
     },
@@ -1898,7 +2978,42 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/feathered_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fez",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fingerless_gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/flat_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/flower_crown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/foot_wraps",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fox_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/frock_coat",
       "act": 0,
       "change": "keep"
     },
@@ -1908,7 +3023,67 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/fur_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_collar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_leggings",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/fur_mantle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gambeson",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/goggles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/gown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/greatcoat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hair_bow",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/half_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hand_wraps",
       "act": 0,
       "change": "keep"
     },
@@ -1923,7 +3098,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/hip_scarf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hobnail_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/hood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hose",
       "act": 0,
       "change": "keep"
     },
@@ -1943,7 +3133,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/key_ring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/kilt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/lab_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/lace_cuffs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/laurel",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/layered_skirt",
       "act": 0,
       "change": "keep"
     },
@@ -1953,7 +3168,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/leggings",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/locket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/loincloth",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/long_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/long_gloves",
       "act": 0,
       "change": "keep"
     },
@@ -1963,7 +3198,112 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/mittens",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/moccasins",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/monocle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/neckerchief",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/nightcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/nose_ring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/obi",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/oilskin_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/overalls",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/patched_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pattens",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pendant",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/plague_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pleated_skirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pointed_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pointed_shoes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/poncho",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/porcelain_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/pouch_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/powder_horn",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/riding_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/rings",
       "act": 0,
       "change": "keep"
     },
@@ -1973,7 +3313,37 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/rope_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/round_shades",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/ruff",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/sandals",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sarong",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sash",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/satchel",
       "act": 0,
       "change": "keep"
     },
@@ -1984,6 +3354,11 @@
     },
     {
       "id": "exile_core:clothes/shawl",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/shell_necklace",
       "act": 0,
       "change": "keep"
     },
@@ -2003,7 +3378,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/shorts",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/skull_mask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/skullcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sleeveless_tunic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/slippers",
       "act": 0,
       "change": "keep"
     },
@@ -2013,12 +3408,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/spats",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/spectacles",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/straw_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/straw_sandals",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/striped_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sweater",
       "act": 0,
       "change": "keep"
     },
@@ -2038,6 +3453,26 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/tool_belt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/tooth_necklace",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/toque",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/torc",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/tricorn",
       "act": 0,
       "change": "keep"
@@ -2049,6 +3484,21 @@
     },
     {
       "id": "exile_core:clothes/tunic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/turban",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/veil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wading_boots",
       "act": 0,
       "change": "keep"
     },
@@ -2068,7 +3518,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/wool_socks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/work_gloves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clothes/work_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wrap_robe",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wrap_skirt",
       "act": 0,
       "change": "keep"
     },
@@ -6037,6 +7507,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:molten_prismium_bucket",
+      "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_prismium_fluid",
+      "act": 10,
+      "change": "keep"
+    },
+    {
       "id": "exile_tinkers:molten_prometheum_bucket",
       "act": 9,
       "change": "keep"
@@ -6135,6 +7615,16 @@
     {
       "id": "exile_tinkers:molten_titanium_fluid",
       "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_verdigris_alloy_bucket",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_verdigris_alloy_fluid",
+      "act": 3,
       "change": "keep"
     },
     {

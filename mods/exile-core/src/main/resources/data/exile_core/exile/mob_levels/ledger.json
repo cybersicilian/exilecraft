@@ -618,6 +618,20 @@
       ]
     },
     {
+      "entity": "terramity:super_sniffer",
+      "levels": [
+        360,
+        450
+      ]
+    },
+    {
+      "entity": "terramity:ultra_sniffer",
+      "levels": [
+        550,
+        650
+      ]
+    },
+    {
       "entity": "aquamirae:golden_moth",
       "levels": [
         200,

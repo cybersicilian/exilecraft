@@ -32,6 +32,14 @@ public final class GlobeGameTest {
     private GlobeGameTest() {
     }
 
+    @GameTest(template = "empty")
+    public static void eachFloorKeepsItsOwnTier(GameTestHelper helper) {
+        helper.assertTrue(GlobeLayers.floorSeam(GlobeLayers.HIVE) == SeamBlocks.HIVE_SEAM.get(), "hive uses its own seam");
+        helper.assertTrue(GlobeLayers.floorSeam(GlobeLayers.UNDERGARDEN) == SeamBlocks.MANTLE_SEAM.get(), "Undergarden keeps mantle seam");
+        helper.assertTrue(SeamBlocks.MANTLE_SEAM.get().defaultBlockState().is(net.minecraft.tags.BlockTags.NEEDS_IRON_TOOL), "mantle still needs iron");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 400)
     public static void theCoreHasSeamsNotBedrock(GameTestHelper helper) {
         ServerLevel core = helper.getLevel().getServer().getLevel(GlobeLayers.CORE);

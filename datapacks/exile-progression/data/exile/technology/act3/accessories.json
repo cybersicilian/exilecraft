@@ -1,0 +1,28 @@
+{
+  "_comment": "Act 3 accessories (#1145): its 9 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act2/accessories"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:gearwork_kit"
+    },
+    {
+      "item": "exile_core:shardglass_kit"
+    }
+  ],
+  "count": 33,
+  "time": 15,
+  "unlocks": [
+    "exile_core:challenge_gorget",
+    "exile_core:duskmoth_wings",
+    "exile_core:fallclimbers_fins",
+    "exile_core:flank_bracer",
+    "exile_core:kettle_pack",
+    "exile_core:listeners_earring",
+    "exile_core:menders_cap",
+    "exile_core:samara_wings",
+    "exile_core:silk_line"
+  ],
+  "order": 300
+}

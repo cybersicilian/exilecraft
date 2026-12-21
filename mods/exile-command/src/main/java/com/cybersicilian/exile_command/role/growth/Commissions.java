@@ -108,7 +108,8 @@ public final class Commissions {
             return new Outcome(player, stood ? Reply.RAISED : Reply.NO_GROUND, kind, pick.get().trade());
         }
         TownBuilds.Town builds = TownBuilds.get(level).town(town.id());
-        String dress = Dressing.roles(Commission.dress(Dressing.families(TownGrowth.stores(level, builds, town.hall()))));
+        Map<ResourceLocation, Long> stock = TownGrowth.stores(level, builds, town.hall());
+        String dress = Dressing.roles(Commission.dress(Dressing.families(stock)), stock);
         String tradition = WayworksTowns.tradition(level, town.hall().getX(), town.hall().getZ());
         long seed = WayworksTowns.seed(level.getSeed(), cx, cz);
         Pending p = new Pending(town.id(), player, cx, cz, turns, pick.get(), size.get()[0], size.get()[1], tradition, seed, dress, level.getGameTime());

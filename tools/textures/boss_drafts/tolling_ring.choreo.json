@@ -49,6 +49,34 @@
   }
  },
  "clips": {
+  "last_hour": {
+   "length": 1.5,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.5,
+     "ease": "out",
+     "pose": {
+      "root": {
+       "position": [
+        0,
+        3,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ]
+  },
   "idle": {
    "length": 16.0,
    "loop": true,

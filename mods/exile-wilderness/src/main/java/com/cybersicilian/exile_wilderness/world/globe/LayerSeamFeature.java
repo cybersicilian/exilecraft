@@ -54,7 +54,9 @@ public final class LayerSeamFeature extends Feature<NoneFeatureConfiguration> {
         boolean changed = false;
         for (int y = from; y <= to; y++) {
             at.set(x, y, z);
-            if (level.getBlockState(at).is(Blocks.BEDROCK)) {
+            if (level.getBlockState(at).is(Blocks.BEDROCK)
+                    || (seam == com.cybersicilian.exile_wilderness.block.SeamBlocks.HIVE_SEAM.get()
+                    && level.getBlockState(at).is(com.cybersicilian.exile_wilderness.block.SeamBlocks.MANTLE_SEAM.get()))) {
                 level.setBlock(at, seam.defaultBlockState(), Block.UPDATE_CLIENTS);
                 changed = true;
             }

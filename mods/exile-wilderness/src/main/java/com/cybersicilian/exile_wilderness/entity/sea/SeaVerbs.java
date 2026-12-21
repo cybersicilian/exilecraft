@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_wilderness.entity.sea;
 
 import com.cybersicilian.exile.rules.calendar.Season;
+import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile_core.sky.LocalSeasons;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind;
 import java.util.List;
@@ -55,21 +57,25 @@ final class SeaVerbs {
     private static final long DAY = 24000;
     /** How far below itself a man o' war's threads sting. */
     static final int THREADS = 5;
-    /** The Fathom's depth below which the snailfish lives. */
-    static final int HADAL_BOTTOM = -900;
-
     private SeaVerbs() {
     }
 
     /** The kind's own rule for a spot to be born at, past "it is water". */
     static boolean spawns(Kind kind, LevelReader level, BlockPos pos) {
         return switch (kind) {
-            case SNAILFISH -> pos.getY() < HADAL_BOTTOM;
+            case SNAILFISH -> snailfishHabitat(level, pos);
             case YETI_CRAB -> hotNear(level, pos, 6);
             case MAN_O_WAR -> !level.getFluidState(pos.above(2)).is(FluidTags.WATER);
             case HUMPBACK_WHALE -> humpbackSeason(level, pos);
             default -> true;
         };
+    }
+
+    /** Deep water no more than eight blocks over a solid floor, with no air gap. */
+    static boolean snailfishHabitat(LevelReader level, BlockPos pos) {
+        return BottomHabitat.contains(pos.getY(),
+                d -> level.getFluidState(pos.below(d)).is(FluidTags.WATER),
+                d -> level.getBlockState(pos.below(d)).isSolid());
     }
 
     /** Cold water in summer, the open sea the rest of the year; anywhere, in a world without local seasons. */
@@ -256,8 +262,9 @@ final class SeaVerbs {
             }
             case OARFISH -> {
                 // Rises before a storm above.
-                var weather = level.getServer().getWorldData().overworldData();
-                boolean brewing = level.isThundering() || !weather.isRaining() && weather.getRainTime() < 6000;
+                var weather = Sky.outlook(level, here);
+                boolean brewing = weather.thundering()
+                        || weather.next() == Forecast.Change.STORM && weather.inTicks() < 6000;
                 if (brewing && level.getFluidState(here.above(3)).is(FluidTags.WATER)) return here.above(8);
             }
             case SEA_CUCUMBER -> {
@@ -407,9 +414,10 @@ final class SeaVerbs {
     /** A gulper that swallowed lures still has them: a length of line and a hook's iron for each. */
     static void died(SeaCreature c, ServerLevel level) {
         if (c.kind == Kind.GULPER_EEL) {
-            for (long i = 0; i < Math.min(c.memory, 8); i++) {
-                c.spawnAtLocation(Items.STRING);
-                c.spawnAtLocation(Items.IRON_NUGGET);
+            for (long remaining = c.memory; remaining > 0; remaining -= 64) {
+                int count = (int) Math.min(remaining, 64);
+                c.spawnAtLocation(new ItemStack(Items.STRING, count));
+                c.spawnAtLocation(new ItemStack(Items.IRON_NUGGET, count));
             }
         }
     }

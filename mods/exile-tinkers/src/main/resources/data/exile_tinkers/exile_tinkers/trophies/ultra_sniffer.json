@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terramity"
+    }
+  ],
+  "boss": "terramity:ultra_sniffer",
+  "part": "tconstruct:large_plate",
+  "material": "exile_tinkers:ultra_sniffer_fur",
+  "trait": "exile_tinkers:immovable",
+  "archetype": "melee",
+  "rung": 7
+}

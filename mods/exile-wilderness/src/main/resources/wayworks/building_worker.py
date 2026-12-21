@@ -110,6 +110,9 @@ class Commissioned(Raised):
         low = [min(p[i] for p in self.f.c.cells) for i in range(3)]
         cells = {(x-low[0], y-low[1], z-low[2]): s for (x, y, z), s in self.f.c.cells.items()}
         fit(cells, self.trade)
+        pane = self.window_pane
+        cells = {pos: (pane, props) if block == 'minecraft:glass_pane' else (block, props)
+                 for pos, (block, props) in cells.items()}
         return encode([max(p[i] for p in cells)+1 for i in range(3)], cells)
 
 
@@ -128,6 +131,9 @@ def building(net, trade, style, width, depth, seed, dress):
     plan = boxed(net, rng, trade, form, 2 if trade in HOMES else 0)
     kit = TownKit(net, style, rng, family, family['wall'], (stem(family['pitch']), stem(family['ridge'])))
     home = Commissioned(net, kit, rng, trade, Frame(Canvas(), (0, 0), (0, -1)), form, plan)
+    home.window_pane = dress.get('pane', 'exile_wilderness:crude_glass_pane')
+    if home.window_pane == 'minecraft:glass_pane':
+        home.window_pane = 'exile_wilderness:crude_glass_pane'
     home.build()
     return home.template()
 

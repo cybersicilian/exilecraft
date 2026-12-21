@@ -1505,6 +1505,142 @@
       "station": "exile:workbench"
     },
     {
+      "id": "create_abyss:abyss_ceiling",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:abyssal_cuttlefish_spawn_egg",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:amphistium_spawn_egg",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:burning_sand",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:burning_wood",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:cookiecutter_shark_spawn_egg",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:creepvine_seed",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:deepslate_geothermal_vent",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:foam_rock_geothermal_vent",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:geothermal_vent",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:isopod_spawn_egg",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:magma",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:magmatic_snail_spawn_egg",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:music_disc_seafoam",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:music_disc_snells_window",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:pelican_eel_spawn_egg",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_abyss:submarine_liana",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "create_bb:l_0100",
       "act": 5,
       "change": "keep"
@@ -1660,6 +1796,246 @@
       "change": "keep"
     },
     {
+      "id": "create_high_seas:anchor",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:black_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:blue_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:boat_engine",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:brown_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:buoy",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:cyan_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:gray_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:green_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:light_blue_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:light_gray_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:lime_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:magenta_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:music_disc_hidden_between_fluent_waters",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:oar_of_boat",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:orange_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:pink_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:purple_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:red_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:rudder",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:seaglide",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:seaglide/fan_1",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:seaglide/fan_2",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:seaglide/fan_3",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:seaglide/fan_4",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:seaglide/fan_5",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:seaglide/fan_6",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:white_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:wind_vane",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_high_seas:yellow_sail",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "create_hypertube:coghweel_hole",
       "act": 3,
       "change": "hide"
@@ -1757,14 +2133,334 @@
       "change": "cut"
     },
     {
+      "id": "create_submarine:arresting_hook",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:ballast_tank",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:ballast_vent",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:barometer",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "create_submarine:burning_wood",
       "act": 6,
       "change": "hide"
     },
     {
+      "id": "create_submarine:command_sub",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:copper_pressurizer",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:creative_oxygenator",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:decompression_chamber",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:diving_chestplate",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:diving_leggings",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:electrolyzer",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:floater",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:glass_pressurizer",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:industrial_alarm",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:iron_pressurizer",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:oxygen_bucket",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:oxygene_diffuser",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "create_submarine:phycological_membrane",
       "act": 6,
       "change": "hide"
+    },
+    {
+      "id": "create_submarine:pressure_goggles",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:pulley",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:pump_controller",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:rockcutting_wheel",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:rudder",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:sonar",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:steel_cable",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_propeller",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_base",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_base_model",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_base_model_crystal",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_crystal",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_topcore_1",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_topcore_1_crystal",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_topcore_2",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_topcore_2_crystal",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_topcore_3",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_topcore_3_crystal",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_topcore_4",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:submarine_staff_topcore_4_crystal",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:underwater_mine",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "create_submarine:water_thruster",
+      "act": 6,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "create_train_parts:andesite_sliding_window",
@@ -4257,6 +4953,662 @@
       "id": "exile_commons:road_tamper",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_compat:bronze_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:bronze_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:bronze_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:cast_iron_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:cast_iron_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:cast_iron_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:gold_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:gold_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:gold_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:iron_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:iron_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:iron_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:lead_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:lead_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:lead_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:silver_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:silver_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:silver_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:steel_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:steel_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:steel_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:tin_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:tin_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:tin_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:track_aether_skyroot",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_arolla_pine",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_aspen",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_baobab",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_bayberry",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_cactus",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_charred",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_chestnut",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_chorus",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_cinnamon",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_coconut",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_corrupt_chorus",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_cottonwood",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_crystal_wood",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_cypress",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_date_palm",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_dreamwood",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_durian",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_ebony",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_echo",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_fan_palm",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_fig",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_fir",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_goety_rotten",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_grongle",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_guava",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_haunted",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_hawthorn",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_larch",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_livingwood",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_lychee",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_mango",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_mangosteen",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_maple",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_marsh",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_meadow_pine",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_nut",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_olive",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_palm",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_pawpaw",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_peach",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_pear",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_pewen",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_redwood",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_sepia",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_smogstem",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_spawn_rotten",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_starfruit",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_swamp_cypress",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_swamp_oak",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_thornwood",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_wigglewood",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_willow",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_windspar",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:track_windswept",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "exile_compat:zinc_bogie_steps",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:zinc_grab_rails",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_compat:zinc_pilot",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:arrow_turret",

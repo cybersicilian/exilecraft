@@ -26,7 +26,7 @@ public final class SeamRefusal {
     }
 
     static boolean seam(BlockState state) {
-        return state.is(SeamBlocks.MANTLE_SEAM.get()) || state.is(SeamBlocks.CORE_SEAM.get());
+        return state.is(SeamBlocks.HIVE_SEAM.get()) || state.is(SeamBlocks.MANTLE_SEAM.get()) || state.is(SeamBlocks.CORE_SEAM.get());
     }
 
     /** True when this player may wear through this seam: creative, or holding a pick that harvests it. */

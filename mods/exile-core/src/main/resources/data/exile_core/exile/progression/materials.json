@@ -1267,7 +1267,10 @@
     {
       "id": "chemlib:beryllium_ingot",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 45,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:beryllium_metal_block",
@@ -5074,7 +5077,10 @@
     {
       "id": "chemlib:zirconium_ingot",
       "act": 8,
-      "change": "keep"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 45,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:zirconium_metal_block",

@@ -139,6 +139,7 @@ public final class SettlementFounding {
         if (isle != null) {   // a sky town: its dock is its gate, its folk the peoples who fly (#3589)
             if (isle.docked()) town.dock = isle.gate();
             CommonsTowns.people(level, id.get(), SkyPeoples.weights(first.settlement), SkyPeoples.lead());
+            CommonsTowns.sky(level, id.get());
         }
         if (town.layout == null && !first.layout.isEmpty()) town.layout = ResourceLocation.tryParse(first.layout);
         if (chamber == null && isle == null && town.layout != null) {   // its folk are the peoples who build in its style (#3339)

@@ -54,6 +54,38 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_wilderness:crude_glass",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:roasting_hearth"
+    },
+    {
+      "id": "exile_wilderness:crude_glass_pane",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_wilderness:crystal_glass",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "create:mechanical_mixer"
+    },
+    {
+      "id": "exile_wilderness:crystal_glass_pane",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:workbench"
+    },
+    {
       "id": "minecraft:absorption",
       "act": 0,
       "change": "keep"

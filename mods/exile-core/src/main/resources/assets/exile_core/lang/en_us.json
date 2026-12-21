@@ -11275,5 +11275,7 @@
   "item.exile_core.stride_air_soles": "Stride-Air Soles",
   "item.exile_core.stride_air_soles.desc": "Walk off a ledge and you keep walking on air for a second and a half. Jump or sneak to drop",
   "item.exile_core.mourners_mask": "Mourner's Mask",
-  "item.exile_core.mourners_mask.desc": "A foe you kill rises to fight beside you for 20 seconds. One at a time; champions and bosses stay dead"
+  "item.exile_core.mourners_mask.desc": "A foe you kill rises to fight beside you for 20 seconds. One at a time; champions and bosses stay dead",
+  "exile_core.bestiary.terramity.super_sniffer.behaviour": "Real lightning calls it from a sniffer. Watch its wind-ups and leave the Spirit Bomb’s wide path.",
+  "exile_core.bestiary.terramity.ultra_sniffer.behaviour": "Real lightning strikes a phase-two Super near defeat to call it. Read its slams and move clear of the expanding shockwaves."
 }
