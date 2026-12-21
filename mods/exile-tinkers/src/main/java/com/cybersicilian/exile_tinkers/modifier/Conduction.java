@@ -32,6 +32,7 @@ public final class Conduction {
 
     public static void register() {
         SkyHooks.conductors(Conduction::metalPieces);
+        SkyHooks.conductiveItems(Conduction::conducts);
         SkyHooks.rods(Conduction::carriesRod);
     }
 

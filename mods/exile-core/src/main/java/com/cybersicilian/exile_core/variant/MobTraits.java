@@ -12,6 +12,7 @@ import java.util.OptionalInt;
 import java.util.Random;
 import java.util.WeakHashMap;
 import java.util.stream.StreamSupport;
+import com.cybersicilian.exile_core.world.weather.SkyHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -258,7 +259,7 @@ public final class MobTraits {
         } else if (t % 80 == 0) {
             LivingEntity target = m.getTarget();
             if (target != null && target.isAlive() && m.distanceTo(target) <= 6.0 && m.hasLineOfSight(target)
-                    && StreamSupport.stream(target.getArmorSlots().spliterator(), false).anyMatch(s -> !s.isEmpty())) {
+                    && StreamSupport.stream(target.getArmorSlots().spliterator(), false).anyMatch(SkyHooks::conductive)) {
                 target.hurt(level.damageSources().lightningBolt(), 2.0F);
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + target.getBbHeight() * 0.5,
                         target.getZ(), 12, 0.3, 0.4, 0.3, 0.1);

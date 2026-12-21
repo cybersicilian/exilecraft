@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Mob affixes [#3373](https://github.com/cybersicilian/exilecraft/issues/3373) (12/20):** Existing variant data, rolls, icon and trait pages were inspected. Closed-row act gating no longer falls back to locked traits; Charged now tests conductive armour, including Tinkers material parts. Data coverage check passes; Java and tests are uncompiled. Verify multi-trait icon/telegraphs and charged armour in game before closing.
+
 **Glasswort [#3350](https://github.com/cybersicilian/exilecraft/issues/3350) (12/20):** Added campfire burning to ChemLib soda ash; existing marsh placement, lab route and glass flux are linked. Data checks pass. Installed-mod reuse audit and in-game placement and recipe verification remain; no game was launched.
 
 **Mob scaling [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) (12/20):** Census now lists rare bestiary entities per act. Runtime rare budgets, party scaling, look-at marking, spawn-pack reader and Act 0–5 data remain, as does the requested GameTest. `spawn_packs/rare.json` is a generated rare index, not an act pack; the yardstick uses `health_solo` and `big_raw_damage` for mid-boss windows.
