@@ -196,7 +196,10 @@ public final class YardTheftGameTest {
                 return;
             }
             var reports = Law.pending(level, witness.id, com.cybersicilian.exile_core.character.Characters.id(thief));
-            if (town.settlement.safety >= safetyBefore || reports.isEmpty()) {
+            boolean theft = reports.stream().anyMatch(report ->
+                    report.crime().kind() == com.cybersicilian.exile.rules.crime.CrimeKind.THEFT
+                            && report.crime().victim().equals(java.util.Optional.of(town.settlement.id)));
+            if (town.settlement.safety >= safetyBefore || !theft) {
                 h.fail("witnessed take from town yard must report THEFT and reduce safety: safety " + safetyBefore + " to "
                         + town.settlement.safety + ", " + reports.size() + " reports by the witness, who "
                         + (Theft.seen(level, thief, false).contains(witness.id) ? "sees" : "does not see") + " the thief (witness in the level: "
@@ -242,7 +245,8 @@ public final class YardTheftGameTest {
                     .filter(s -> s.is(net.minecraft.world.item.Items.COBBLESTONE))
                     .findFirst()
                     .orElse(net.minecraft.world.item.ItemStack.EMPTY);
-            if (taken.isEmpty() || Law.stolen(taken) || town.settlement.safety != safetyBefore) {
+            if (taken.isEmpty() || Law.stolen(taken) || town.settlement.safety != safetyBefore
+                    || !Law.pendingAgainst(level, com.cybersicilian.exile_core.character.Characters.id(owner)).isEmpty()) {
                 h.fail("taking from player's own stockpile must never mark item or count as theft: in hand " + taken
                         + ", marked " + (!taken.isEmpty() && Law.stolen(taken)) + ", safety " + safetyBefore + " to "
                         + town.settlement.safety + ", the break " + (broke ? "went through" : "was refused")

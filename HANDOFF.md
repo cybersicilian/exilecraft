@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 22:42 MST, by codex-mcp-client: Updated #3673 horizon probe for sector sweeps; offline Wayworks fit suite passes. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 22:48 MST, by me: Strengthen stockpile theft acceptance assertions (#3338); reviewed existing implementation and prior test failures Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -316,11 +316,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 22:48 MST** · me · `ej/20261220-224632-9ba145` at `d68f4ba`, no commits · `h-a4e584` — Strengthen stockpile theft acceptance assertions (#3338); reviewed existing implementation and prior test failures **Next:** Keep #3338 open: compile and run both YardTheftGameTest stockpile cases; earlier runs failed in yard setup before exercising theft. **Decided:** Assert THEFT against the town and no pending report for the owner; retain existing implementation pending runtime verification.
 - **2026-12-20 22:42 MST** · codex-mcp-client · `ej/20261220-224028-e2e19e` at `cdd8ac0`, no commits · `h-ee28b6` — Updated #3673 horizon probe for sector sweeps; offline Wayworks fit suite passes. **Next:** No remaining work for the probe. **Decided:** Exercise missing first and later bands, facing, open and unknown data, read budget and retained unread sectors.
 - **2026-12-20 22:41 MST** · me · `ej/20261220-223907-966cb5` at `cdd8ac0`, no commits · `h-155647` — Constrain Snailfish to deep water near the trench floor (#3672) **Next:** Compile and run a game-slot client: verify natural spawning, critter-net capture, model, animation and spawn egg; keep #3672 open until verified. **Decided:** Use an eight-block water-connected floor check and retain the existing below -900 depth gate; a living catch is the trophy, so no special drop was added.
-- **2026-12-20 22:33 MST** · me · `ej/20261220-223122-c71264` at `0ede09b`, no commits · `h-43b84b` — Add Core dialogue hooks for post-open transitions and answer fee icons (#3635) **Next:** Integrate with h-0c167e: SpecialistTalk overrides afterOpen for shop/verb/errand and answerIcons for verb destination using TownTalk.verb and Verb.button icons; regenerate stale Frontier language, compile and verify client flows. **Decided:** Keep existing act before Talk.open for Caretaker compatibility; introduce a separate post-open hook.
-- **2026-12-20 22:30 MST** · me · `ej/20261220-222936-03e8b7` at `959682f`, no commits · `h-241a97` — Reject incomplete heirloom sprite recipes (#3286) **Next:** Compile client and verify crown in inventory, hand and ground against artparts.py preview once parts library #3285 is available. **Decided:** Use the form icon when any recipe layer is missing or malformed; preserve ArtSprite library fallbacks.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 22:33 MST** · me · `h-43b84b` — Add Core dialogue hooks for post-open transitions and answer fee icons (#3635) **Next:** Integrate with h-0c167e: SpecialistTalk overrides afterOpen for shop/verb/errand and answerIcons for verb destination using TownTalk.verb and Verb.button icons; regenerate stale Frontier language, co…
+- **2026-12-20 22:30 MST** · me · `h-241a97` — Reject incomplete heirloom sprite recipes (#3286) **Next:** Compile client and verify crown in inventory, hand and ground against artparts.py preview once parts library #3285 is available.
 - **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
 - **2026-12-20 22:27 MST** · codex-mcp-client · `h-72a94f` — Regenerated research technologies against the current ledger and verified all nine act capstones (#3258). **Next:** Ian to decide whether capstones gate anything beyond patterns; never permit research to skip a boss.
 - **2026-12-20 22:26 MST** · me · `h-20f95e` — Investigated existing lab replay implementation and outstanding #3257 acceptance test **Next:** Implement and run a sequenced-assembly kit-line GameTest with real chunk unload and input exhaustion; game-slot process inspection was denied in this sandbox.
@@ -331,7 +332,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:12 MST** · me · `h-d12ac1` — Investigated existing shared structure spacing for #3561; fresh seed 27 survey remains unverified. **Next:** Keep #3561 open: validate actual generated bounding boxes and ranks (including reported pairs and the two prior residual overlaps), then run a fresh seed 27 survey through the game slot; consider cab…
 - **2026-12-20 22:11 MST** · me · `h-e644da` — Investigated Wayworks helper reproducibility (#3563); no pin implemented **Next:** Keep #3563 open: implement an immutable helper or enforce a complete world fingerprint, cover legacy worlds and missing helpers, then verify generation and reload.
 - **2026-12-20 22:08 MST** · codex-mcp-client · `h-a45db0` — Add phase timings for new-world survey and history (#3010); document remaining performance and parity work. **Next:** Keep #3010 open: compile when requested, capture a fresh-world startup on Ian's Mac, profile the dominant phase, optimize, and verify sub-minute join and same-seed history parity.
-- **2026-12-20 22:06 MST** · me · `h-a78e02` — Add an Act 7 hive seam and tier-7 Tinkers head gate (#3566). **Next:** Keep #3566 open: compile and run the tier and globe GameTests, verify refusal and existing-world replay in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
