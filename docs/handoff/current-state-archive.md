@@ -182,3 +182,13 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 **Glasswort [#3350](https://github.com/cybersicilian/exilecraft/issues/3350) (12/20):** Added campfire burning to ChemLib soda ash; existing marsh placement, lab route and glass flux are linked. Data checks pass. Installed-mod reuse audit and in-game placement and recipe verification remain; no game was launched.
 
 **Skill Ponder [#3238](https://github.com/cybersicilian/exilecraft/issues/3238) (12/20):** All 163 skills have generated scenes and `--untold` reports zero. Corrected the Notice Board card scene and regenerated the stale Mining skill scene; both Ponder generator checks pass. Skill-page playback still needs an in-game check; no client was launched. Keep #3238 open.
+
+## December 20 additional current state
+
+**Notice-board scripts [#3586](https://github.com/cybersicilian/exilecraft/issues/3586) (12/20):** Sound-derived Deepsong and Between parity fixtures added and generated fixtures refreshed; generator freshness checks pass. Requested Gradle tests and compilation cannot enter the shared build queue in this sandbox; the game slot cannot inspect processes, so the in-game figure, reading, book and sign checks remain.
+
+**Reach sprites [#3639](https://github.com/cybersicilian/exilecraft/issues/3639) (12/20):** The three current item PNGs match the committed `standins_07` draft and `item_drafts.py` fitting exactly. Ore and translucent rift remain from the original Reach art; their draft and generator have not been located. Screen capture reports a locked display, and game-slot status cannot inspect processes in this sandbox. Visual style review in-game for all five and block provenance or redraw remain open.
+
+**Rift stabilizer [#3641](https://github.com/cybersicilian/exilecraft/issues/3641) (12/20):** GameTest uses formed-machine dispatch and checks the return position; missing prerequisites already fail. Build and GameTest are blocked by sandbox access to the build queue and Gradle wrapper; round trip remains unverified.
+
+**Weather [#3559](https://github.com/cybersicilian/exilecraft/issues/3559) (12/20):** Oarfish uses local storm outlook; rain guard passes. Build, fresh-world Wayworks and pack weather checks remain open.
