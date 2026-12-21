@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-21 10:52 MST, by me: Checked ocean wave 2 tide formulas and identified sandbox blockers (#3505) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-21 15:13 MST, by me: Add generated rope cradle to both pen float states (#3506); texture art remains open Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**Sea farming art [#3506](https://github.com/cybersicilian/exilecraft/issues/3506) (12/21):** The pen float models now add a rope cradle using Exile Core’s fish-pot rope texture, with both fed states generated from `gen_sea_farming.py`; JSON and bounds checked. The eleven requested textures remain stand-ins and the float has not been inspected in game. Redraw the full set and review at 16 px and in a client before closing.
 
 **Dynamic Trees third pass [#3497](https://github.com/cybersicilian/exilecraft/issues/3497) (12/20):** Welkin static-tree generator and eight orphan features were removed in 441b4cbca. Frontier's three sour blockstates exist in source, but this worktree has no refreshed pack run; `dt_species.py --check` reports 172 stale files and missing pack-run resources. Core build was retried on 12/21 and remains blocked by sandbox denial creating the rolling build queue under `~/.cache/exile-build-slots`; game-slot status still cannot inspect processes. Compile, full-pack GameTest, Lens tours, sapling and soil checks, visual decisions and playtest tuning remain open; retain GlassedTreeFeature until its replacement is accepted.
 
@@ -256,11 +258,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-21 15:13 MST** · me · `ej/20261221-151004-b89096` at `4418f36`, no commits · `h-e087ba` — Add generated rope cradle to both pen float states (#3506); texture art remains open **Next:** Redraw all eleven sea farming textures and visually inspect the float and textures in game. **Decided:** Reuse Exile Core fish-pot rope texture for the cradle; keep the existing fed and unfed cask tops.
+- **2026-12-21 14:19 MST** · me (after codex-mcp-client) · `main` `8adadcd`→`1dc732f` (50 commits) · `h-ac7197` — Expose Lorelog answers through the game child and preserve fallen-seat shells when the portal destination is unavailable (#3208, #1421) **Next:** Wire a data-defined quest and Unknown status; compile and verify fallen seats, Chronicle and succession in a fresh world; complete client art review #3628. Slot guard cannot inspect processes in this sandbox. **Decided:** Query only schema-known typed events and carry the complete log horizon separately; legacy history documents are not exposed as typed facts.
 - **2026-12-21 10:52 MST** · me · `ej/20261221-105117-6ce5f2` at `bcf8179`, no commits · `h-c5c64b` — Checked ocean wave 2 tide formulas and identified sandbox blockers (#3505) **Next:** Add and run requested GameTests, compile Core Commons Wilderness, and inspect tides in a client; harvest XP remains absent.
 - **2026-12-21 08:26 MST** · codex-mcp-client · `ej/20261221-082512-4135ab` at `1ba6142`, no commits · `h-000570` — Investigated Hold shell and lamp polyp integration (#3674); documented existing growth and landmark constraints. **Next:** Implement frame-grown shell and fed polyps with assets, acquisition and tests; verify growth, placement and landmarks in a client through the game slot. **Decided:** Keep existing sea-farm behavior intact; generated polyps must support both submerged and dry landmark placement.
-- **2026-12-21 08:10 MST** · codex-mcp-client · `ej/20261221-080827-ac1899` at `98364a6`, no commits · `h-07f376` — Investigated Tread caravan and sea-floor road integration; recorded constraints and outstanding work (#3678). **Next:** Implement connected floor routes, Via Romana charting, floor-capable caravans and passage; verify generated routes and movement in game. Keep #3678 open. **Decided:** Existing land road and cart paths cannot be reused unchanged underwater; no unverified implementation was claimed.
-- **2026-12-21 08:08 MST** · me · `ej/20261221-080552-bbf0b9` at `98364a6`, no commits · `h-86938d` — Assign Deepsong to new Fathom towns and give coast-born speakers partial comprehension (#3680) **Next:** Keep #3680 open: compile and run town GameTest, then verify speech and coast-born comprehension in a Fathom town. **Decided:** Keep Deepsong outside the six surface regional tongues; preserve existing saved town tongues.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-21 08:10 MST** · codex-mcp-client · `h-07f376` — Investigated Tread caravan and sea-floor road integration; recorded constraints and outstanding work (#3678). **Next:** Implement connected floor routes, Via Romana charting, floor-capable caravans and passage; verify generated routes and movement in game.
+- **2026-12-21 08:08 MST** · me · `h-86938d` — Assign Deepsong to new Fathom towns and give coast-born speakers partial comprehension (#3680) **Next:** Keep #3680 open: compile and run town GameTest, then verify speech and coast-born comprehension in a Fathom town.
 - **2026-12-21 07:38 MST** · me · `h-42596b` — Inspected existing Welkin sky settlements and validated sky worldgen JSON (#3589). **Next:** Keep #3589 open: run a client tour, verify Aviari Commons founding and clearance in generated terrain through the game slot.
 - **2026-12-21 07:30 MST** · me · `h-711507` — Disabled overworld Abyssal Chasm biome placement and retained existing biome data (#3682); verified pack hashes and Fathom modifier entries. **Next:** Keep #3682 open: test new-world generation and existing-world reload; observe Fathom natural spawns with #3681 through the game slot.
 - **2026-12-21 07:25 MST** · me · `h-e3d0eb` — Added all three Fathom biomes to AmbientSounds ocean region and generated the stack (#3687). **Next:** Verify ambience and transitions in a client through the game slot; keep #3687 open.
@@ -270,8 +274,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 07:15 MST** · codex-mcp-client · `h-66ce0a` — Scrubbed eleven Fossils Legacy and Vampirism loot tables; cut-loot audit is clear (#3693). **Next:** Keep #3693 open: boot the pack through the game slot and verify representative loot tables load and roll useful loot without cut items.
 - **2026-12-21 07:14 MST** · codex-mcp-client · `h-fe3c70` — Fixed hole audit registry context for item components and Tinkers material selectors; added regression checks. **Next:** Other existing hole audit findings remain tracked by #3498.
 - **2026-12-21 07:12 MST** · codex-mcp-client · `h-eeda6c` — Recorded implementation-backed purpose verbs for Kobeko, Magpie and Former Self (#3695), and corrected Kobeko equipment description. **Next:** No remaining ledger work for #3695; verify full audit if its jar scan cannot finish.
-- **2026-12-21 07:07 MST** · codex-mcp-client · `h-65008b` — Regenerated 17 stale mob spans and folded three recipe removals; both checks and shared recipe rule tests pass. **Next:** No further work for #3697; data changes were not boot tested.
-- **2026-12-21 07:02 MST** · codex-mcp-client · `h-2328ce` — Correct specialist wares against progression ledger and audit original roster (#3611). **Next:** Keep #3611 open: verify registry resolution, member-initiated move and Census display, and playtest all specialist arrivals, looks, shops and verbs in a booted pack.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
