@@ -66,6 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 **Skill Ponder [#3238](https://github.com/cybersicilian/exilecraft/issues/3238) (12/20):** All 163 skills have generated scenes and `--untold` reports zero. Corrected the Notice Board card scene and regenerated the stale Mining skill scene; both Ponder generator checks pass. Skill-page playback still needs an in-game check; no client was launched. Keep #3238 open.
+**Fantasy atlas [#3207](https://github.com/cybersicilian/exilecraft/issues/3207) (12/20):** The existing Ledger map repaints carried map sheets and syncs live overlays; it does not read the shared atlas or world-map export. Fixed border-grid coverage at the far edge and added a regression test. The feature still needs shared-bundle integration and an in-game check; game-slot process inspection was denied, and this change was not compiled.
 
 **Sea creatures #3624 (12/20):** Ian approved all 25; first-draft entities and spawn eggs exist. The sea generator's `--check` passes for 109 files. Each creature has an individual completion issue [#3648–#3672](docs/oceans.md#sea-creatures-of-our-own-2026-12-18) for its unfinished job and verification. Client checks of third-party natural spawns and sea fullness remain outstanding under #3624; art and eggs are tracked in #3628. Game-slot status could not inspect processes in this environment, so no client was launched. Keep [#3624](https://github.com/cybersicilian/exilecraft/issues/3624) open.
 
