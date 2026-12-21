@@ -2,6 +2,10 @@
   "entity": "exile_wilderness:gulper_eel",
   "kind": "monster",
   "act": 5,
+  "acts": [
+    5,
+    9
+  ],
   "level": 65,
   "habitat": [
     "exile_wilderness:hadal_trench",
