@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 23:16 MST, by me: Gulper eel keeps all swallowed hook recoveries and does not distance-despawn while carrying them; spawn entries checked in data, runtime blocked by Gradle sandbox Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 23:17 MST, by codex-mcp-client: Pack Crab self-steering now follows its lead; added cargo save and speed GameTest (#3670) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**Pack Crab [#3670](https://github.com/cybersicilian/exilecraft/issues/3670):** Its self-steering now follows a lead holder; a GameTest covers cargo persistence and speed. Generated roster and skins match sources. Java remains uncompiled: Gradle wrapper lock was denied by the sandbox. Run the GameTest and verify natural spawning, lead, cargo, model, animation and egg in a client; style checker needs SciPy.
 
 **Escapement [#3547](https://github.com/cybersicilian/exilecraft/issues/3547):** 112 collision errors remain; 135 skipped-clip overlaps are documented todos.
 
@@ -188,11 +190,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 23:17 MST** · codex-mcp-client · `ej/20261220-231523-dcca7e` at `f8cdf1b`, no commits · `h-972c94` — Pack Crab self-steering now follows its lead; added cargo save and speed GameTest (#3670) **Next:** Keep #3670 open: compile and run PackCrabGameTest, verify natural abyssal plain spawning and inspect lead, cargo, model, animation and egg in client; style checker needs SciPy. **Decided:** Reuse the existing 18-slot pack and occupied-slot speed scaling; steer directly toward the leash holder because this mob bypasses navigation.
 - **2026-12-20 23:16 MST** · me · `ej/20261220-231459-873081` at `f8cdf1b`, no commits · `h-becc75` — Gulper eel keeps all swallowed hook recoveries and does not distance-despawn while carrying them; spawn entries checked in data, runtime blocked by Gradle sandbox **Next:** Keep #3671 open: add behavior coverage, compile, verify natural spawning and inspect model, animation, egg and fishing behavior in client; assess fishing-mod item data **Decided:** Vanilla fishing hooks are represented by string and iron nuggets because their lure, hook and float are not separate item stacks.
 - **2026-12-20 23:13 MST** · me · `ej/20261220-231212-5430dc` at `f8ebf1c`, no commits · `h-32876c` — Archived older status entries to restore handoff size headroom (#3593). **Next:** Continue open work through linked issues; #3589 remains open. **Decided:** Preserve historical status in a dated archive while keeping current triage concise. **Issues:** closed #3593.
 - **2026-12-20 23:12 MST** · local-agent-mode-eng-journal · `main` `b98f091`→`f8ebf1c` (50 commits) · `h-115f17` — Welkin sky cities: settlement sky site and Aviari work recorded under #3589 **Next:** Continue remaining implementation and verification under #3589. **Decided:** Preserve the existing Welkin sky city design and issue as the source of follow-up.
-- **2026-12-20 23:10 MST** · me · `ej/20261220-230909-045824` at `213c56f`, no commits · `h-10b67f` — Separated Escapement skipped-clip collision findings into documented todos for #3547 **Next:** Keep #3547 open: repose the 112 remaining collision pairs and manually review the 135 skipped-clip todos. **Decided:** Lock and floor-solved clips are deferred as visible todos, not silently ignored; all other collisions still fail.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 23:10 MST** · me · `h-10b67f` — Separated Escapement skipped-clip collision findings into documented todos for #3547 **Next:** Keep #3547 open: repose the 112 remaining collision pairs and manually review the 135 skipped-clip todos.
 - **2026-12-20 23:09 MST** · me · `h-c480ca` — Checked #3502 seabed siting in source; client launch blocked by sandbox before Gradle started **Next:** Keep #3502 open: run the client with writable Gradle caches and working game-slot process inspection; inspect six freshly generated landmarks and Drowned Resonator guardians underwater.
 - **2026-12-20 23:09 MST** · me · `h-a18fb2` — Implemented windspar wind-flagged Dynamic Trees growth kit for #3540; JSON parses, Java and runtime remain unverified. **Next:** Keep #3540 open: compile and run StaticTreesGameTest and TreeTonicsGameTest with Dynamic Trees, then inspect summit crowns and confirm prevailing wind direction.
 - **2026-12-20 23:07 MST** · me · `h-80ff68` — Investigated #3338 verification; Gradle wrapper lock denied by sandbox before compilation **Next:** Keep #3338 open: run :exile-commons:runGameTestServer with game-slot on a host with writable Gradle and slot caches; fix yard fixture or theft assertions if they fail.
@@ -203,7 +206,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:54 MST** · codex-mcp-client · `h-809c43` — Strengthened shipped Wayworks household bed-pair checks and recorded offline counts for #3494. **Next:** Keep #3494 open: restore working history, run three fresh worlds including seed 27, inspect founding and reload counts and capture door, lock, furniture and find evidence; coordinate #3492 and #3493.
 - **2026-12-20 22:52 MST** · me · `h-d2222d` — Recorded Gearwork Heart as the ingredient that enables alloying via the existing Keeper’s Crucible recipe (#3510). **Next:** No remaining work for #3510.
 - **2026-12-20 22:49 MST** · me · `h-8eb195` — Split #3617 Fathom follow-ups into issues and indexed them in docs/fathom.md. **Next:** Implement and verify linked follow-ups; #3624 tracks own creatures. **Issues:** opened #3674, #3675, #3676, #3677, #3678, #3679, #3680, #3681, #3682, #3683, #3684, #3685, #3686, #3687, #3688, #3689, #3690, #3691, #3692; closed #3617.
-- **2026-12-20 22:48 MST** · me · `h-a4e584` — Strengthen stockpile theft acceptance assertions (#3338); reviewed existing implementation and prior test failures **Next:** Keep #3338 open: compile and run both YardTheftGameTest stockpile cases; earlier runs failed in yard setup before exercising theft.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
