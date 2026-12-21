@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 22:49 MST, by me: Split #3617 Fathom follow-ups into issues and indexed them in docs/fathom.md. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 22:54 MST, by codex-mcp-client: Strengthened shipped Wayworks household bed-pair checks and recorded offline counts for #3494. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Wayworks households [#3494](https://github.com/cybersicilian/exilecraft/issues/3494) (12/20):** Shipped-town bed pairs checked offline; three inhabited worlds, reload counts and visual checks remain blocked by game-slot process inspection. [Counts and next steps](docs/handoff/wayworks-2026-12.md).
+
 **Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Floor checks pass pure tests; Java uncompiled. Client must check spawns, capture, model, animation and egg. Slot inspection denied. Living catch is the trophy.
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635):** Core hooks need integration and client verification.
@@ -82,9 +84,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
-**Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563) (12/20):** Reproducibility remains open; fallback has 156 towns, live plans depend on local inputs. [Findings](docs/handoff/wayworks-2026-12.md).
+**Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563):** Reproducibility remains open. [Findings](docs/handoff/wayworks-2026-12.md).
 
-**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Added survey and history phase timing to locate the current bottleneck; this does not reduce startup time. Java is uncompiled and no fresh-world timing or history parity check was run. The target and next checks are in [the startup handoff](docs/handoff/world-startup-3010.md).
+**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Timing added, Java uncompiled; fresh-world timing and parity remain. [Details](docs/handoff/world-startup-3010.md).
 
 **Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566) (12/20):** Hive floor has a separate Act 7 seam, accepting starsteel, adamant and tier-8 heads; the Undergarden retains iron. An epoch 10 replay upgrades existing hive mantle seams. JSON parsed; Java compilation, GameTests and live migration remain unverified.
 
@@ -316,11 +318,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 22:54 MST** · codex-mcp-client · `ej/20261220-225220-20d30f` at `1b9de97`, no commits · `h-809c43` — Strengthened shipped Wayworks household bed-pair checks and recorded offline counts for #3494. **Next:** Keep #3494 open: restore working history, run three fresh worlds including seed 27, inspect founding and reload counts and capture door, lock, furniture and find evidence; coordinate #3492 and #3493. Game-slot status refused process inspection in this sandbox. **Decided:** Count only physically adjacent matching head and foot as a template bed; offline counts do not establish household occupancy.
+- **2026-12-20 22:52 MST** · me · `ej/20261220-225148-e39a23` at `1b9de97`, no commits · `h-d2222d` — Recorded Gearwork Heart as the ingredient that enables alloying via the existing Keeper’s Crucible recipe (#3510). **Next:** No remaining work for #3510. **Decided:** Kept Ian’s Q7 recipe: Heart plus Cold Crucible makes the alloying crucible.
 - **2026-12-20 22:49 MST** · me · `ej/20261220-224702-07afbd` at `d68f4ba`, no commits · `h-8eb195` — Split #3617 Fathom follow-ups into issues and indexed them in docs/fathom.md. **Next:** Implement and verify linked follow-ups; #3624 tracks own creatures. **Decided:** Keep basin tuning conditional on play assessment; track the generator height defect separately. **Issues:** opened #3674, #3675, #3676, #3677, #3678, #3679, #3680, #3681, #3682, #3683, #3684, #3685, #3686, #3687, #3688, #3689, #3690, #3691, #3692; closed #3617.
 - **2026-12-20 22:48 MST** · me · `ej/20261220-224632-9ba145` at `d68f4ba`, no commits · `h-a4e584` — Strengthen stockpile theft acceptance assertions (#3338); reviewed existing implementation and prior test failures **Next:** Keep #3338 open: compile and run both YardTheftGameTest stockpile cases; earlier runs failed in yard setup before exercising theft. **Decided:** Assert THEFT against the town and no pending report for the owner; retain existing implementation pending runtime verification.
-- **2026-12-20 22:42 MST** · codex-mcp-client · `ej/20261220-224028-e2e19e` at `cdd8ac0`, no commits · `h-ee28b6` — Updated #3673 horizon probe for sector sweeps; offline Wayworks fit suite passes. **Next:** No remaining work for the probe. **Decided:** Exercise missing first and later bands, facing, open and unknown data, read budget and retained unread sectors.
-- **2026-12-20 22:41 MST** · me · `ej/20261220-223907-966cb5` at `cdd8ac0`, no commits · `h-155647` — Constrain Snailfish to deep water near the trench floor (#3672) **Next:** Compile and run a game-slot client: verify natural spawning, critter-net capture, model, animation and spawn egg; keep #3672 open until verified. **Decided:** Use an eight-block water-connected floor check and retain the existing below -900 depth gate; a living catch is the trophy, so no special drop was added.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 22:42 MST** · codex-mcp-client · `h-ee28b6` — Updated #3673 horizon probe for sector sweeps; offline Wayworks fit suite passes. **Next:** No remaining work for the probe.
+- **2026-12-20 22:41 MST** · me · `h-155647` — Constrain Snailfish to deep water near the trench floor (#3672) **Next:** Compile and run a game-slot client: verify natural spawning, critter-net capture, model, animation and spawn egg; keep #3672 open until verified.
 - **2026-12-20 22:33 MST** · me · `h-43b84b` — Add Core dialogue hooks for post-open transitions and answer fee icons (#3635) **Next:** Integrate with h-0c167e: SpecialistTalk overrides afterOpen for shop/verb/errand and answerIcons for verb destination using TownTalk.verb and Verb.button icons; regenerate stale Frontier language, co…
 - **2026-12-20 22:30 MST** · me · `h-241a97` — Reject incomplete heirloom sprite recipes (#3286) **Next:** Compile client and verify crown in inventory, hand and ground against artparts.py preview once parts library #3285 is available.
 - **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
@@ -330,8 +334,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:21 MST** · me · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified.
 - **2026-12-20 22:20 MST** · me · `h-12d213` — Make Annal batch recovery all-or-nothing (#3189) **Next:** Finish native rules and signed deed batches, non-Unix TCP, JVM fallback and game sidecar; test the real game turn under 5 ms; keep #3189 open.
 - **2026-12-20 22:15 MST** · me · `h-618791` — Show persistent figures and pointer labels for #2949 instrument rows **Next:** Keep #2949 open: verify pointer access and HUD layering, all nine readings and packet delivery in game; compile and run GameTests when authorized.
-- **2026-12-20 22:12 MST** · me · `h-d12ac1` — Investigated existing shared structure spacing for #3561; fresh seed 27 survey remains unverified. **Next:** Keep #3561 open: validate actual generated bounding boxes and ranks (including reported pairs and the two prior residual overlaps), then run a fresh seed 27 survey through the game slot; consider cab…
-- **2026-12-20 22:11 MST** · me · `h-e644da` — Investigated Wayworks helper reproducibility (#3563); no pin implemented **Next:** Keep #3563 open: implement an immutable helper or enforce a complete world fingerprint, cover legacy worlds and missing helpers, then verify generation and reload.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
