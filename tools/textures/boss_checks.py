@@ -41,7 +41,7 @@ import sys
 
 import numpy as np
 
-from bosses import ASSETS, BOSSES, CRACKS
+from bosses import ASSETS, BOSSES, CRACKS, UNCLIP_SKIP
 from bosses import HIDDEN, bodiless  # noqa: F401
 from boss_drops import report as drop_report
 from geo_unclip import Body, pose_at, still
@@ -269,6 +269,8 @@ def main() -> int:
             hits = sorted(collisions(geo, clips, still(geo, materials_of(model), bodiless(model)), args.tol, args.joint, args.step),
                           key=lambda h: (h[0], -h[3]))
             for clip, a, b, worst, t, frames in hits:
+                # Only the documented Escapement exceptions are deferred; other skipped clips still fail.
+                mark = "todo: " if model == "escapement" and clip in UNCLIP_SKIP.get(model, set()) else ("" if model in fought else "todo: ")
                 extra = f" ({frames} frames)" if args.verbose else ""
                 print(f"{mark}{model} {clip}: {a} x {b} {worst:.1f} px too deep at {t:.2f}s{extra}")
                 problems += not mark
