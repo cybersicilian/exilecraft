@@ -1,0 +1,12 @@
+{
+  "skill": "fishing",
+  "level": 1,
+  "xp": 3,
+  "recipes": [
+    "exile_core:dough_ball",
+    "exile_core:cut_bait",
+    "exile_core:glow_bait",
+    "exile_core:cloud_fly",
+    "exile_core:prize_bait"
+  ]
+}

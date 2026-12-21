@@ -8113,6 +8113,16 @@
       "change": "keep"
     },
     {
+      "id": "dynamictrees:rooty_burnt_dirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dynamictrees:rooty_burnt_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "dynamictrees:rooty_clay",
       "act": 0,
       "change": "keep"
@@ -8198,6 +8208,11 @@
       "change": "keep"
     },
     {
+      "id": "dynamictrees:rooty_recovering_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "dynamictrees:rooty_red_sand",
       "act": 0,
       "change": "keep"
@@ -8214,6 +8229,16 @@
     },
     {
       "id": "dynamictrees:rooty_sand",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dynamictrees:rooty_smoldering_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "dynamictrees:rooty_smoldering_grass_start",
       "act": 0,
       "change": "keep"
     },
@@ -8565,6 +8590,21 @@
       "level": 1
     },
     {
+      "id": "exile_core:apricot_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:apricot_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:apricot_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:arborix_egg",
       "act": 0,
       "change": "keep"
@@ -8603,6 +8643,21 @@
       "change": "keep",
       "skill": "curating",
       "level": 1
+    },
+    {
+      "id": "exile_core:ash_willow_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:ash_willow_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ash_willow_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:aspen_branch",
@@ -8831,6 +8886,21 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:breadfruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:breadfruit_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:breadfruit_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:cactus_specimen_case",
       "act": 0,
       "change": "keep",
@@ -8838,9 +8908,49 @@
       "level": 1
     },
     {
+      "id": "exile_core:calamites_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:calamites_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:calamites_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:candlenut_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:candlenut_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:candlenut_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:canopy_branch",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_core:canopy_brown_mushroom_cap",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_brown_mushroom_cap_center",
+      "act": 4,
+      "change": "keep"
     },
     {
       "id": "exile_core:canopy_brown_mushroom_sapling",
@@ -8856,6 +8966,16 @@
     {
       "id": "exile_core:canopy_leaves",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_red_mushroom_cap",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_red_mushroom_cap_center",
+      "act": 4,
       "change": "keep"
     },
     {
@@ -9048,6 +9168,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:cork_oak_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:cork_oak_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cork_oak_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:cork_oak_seed",
       "act": 3,
       "change": "keep"
@@ -9229,6 +9364,16 @@
       "act": 4,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:dragonfruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dragonfruit_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:dreadwood_specimen_case",
@@ -9513,17 +9658,12 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:goety_pine_branch",
+      "id": "exile_core:glassed_branch",
       "act": 0,
       "change": "hide"
     },
     {
-      "id": "exile_core:goety_pine_leaves",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:goety_pine_sapling",
+      "id": "exile_core:glassed_sapling",
       "act": 0,
       "change": "keep"
     },
@@ -9570,6 +9710,36 @@
       "act": 5,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:gooseberry_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:gooseberry_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:gooseberry_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:grapefruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:grapefruit_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:grapefruit_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:gravebell",
@@ -9672,6 +9842,26 @@
       "change": "keep",
       "skill": "curating",
       "level": 1
+    },
+    {
+      "id": "exile_core:guava_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:guava_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:guava_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:guava_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:guava_specimen_case",
@@ -9799,6 +9989,21 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:jackfruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:jackfruit_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:jackfruit_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:jungle_specimen_case",
       "act": 1,
       "change": "keep",
@@ -9817,6 +10022,11 @@
     },
     {
       "id": "exile_core:kiwi_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:krummholz_sapling",
       "act": 0,
       "change": "keep"
     },
@@ -9889,6 +10099,36 @@
       "act": 1,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:lepidodendron_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:lepidodendron_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:lepidodendron_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:lime_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:lime_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:lime_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:livingwood_specimen_case",
@@ -10226,6 +10466,41 @@
       "level": 1
     },
     {
+      "id": "exile_core:nutmeg_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:nutmeg_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:nutmeg_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:olive_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:olive_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:olive_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:olive_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:olive_specimen_case",
       "act": 0,
       "change": "keep",
@@ -10264,6 +10539,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:overgrown_willow_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:overgrown_willow_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:overgrown_willow_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:palm_branch",
       "act": 0,
       "change": "hide"
@@ -10290,6 +10580,41 @@
       "change": "keep",
       "skill": "curating",
       "level": 1
+    },
+    {
+      "id": "exile_core:papaya_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:papaya_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:papaya_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:pawpaw_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pawpaw_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:pawpaw_specimen_case",
@@ -10433,6 +10758,21 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:plum_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:plum_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:plum_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:puff_mushroom_branch",
       "act": 0,
       "change": "hide"
@@ -10527,6 +10867,21 @@
       "change": "keep",
       "skill": "farming",
       "level": 1
+    },
+    {
+      "id": "exile_core:rambutan_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rambutan_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rambutan_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:red_archwood_branch",
@@ -10659,6 +11014,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rooty_dry_healthy_sculk",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_earth_earth_slime_grass",
       "act": 0,
       "change": "keep"
@@ -10734,6 +11094,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rooty_healthy_sculk",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_ichor_earth_slime_grass",
       "act": 0,
       "change": "keep"
@@ -10764,6 +11129,26 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rooty_sift_bright_coral_growth",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sift_coral_growth",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sift_coral_soil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_siftslate_growth",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_sky_earth_slime_grass",
       "act": 0,
       "change": "keep"
@@ -10790,6 +11175,16 @@
     },
     {
       "id": "exile_core:rooty_sky_vanilla_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sour_soil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sour_turf",
       "act": 0,
       "change": "keep"
     },
@@ -10898,6 +11293,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:sigillaria_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:sigillaria_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:sigillaria_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:sky_slime_leaves",
       "act": 0,
       "change": "keep"
@@ -10986,6 +11396,21 @@
       "level": 1
     },
     {
+      "id": "exile_core:soursop_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:soursop_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:soursop_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:spawn_rotten_specimen_case",
       "act": 0,
       "change": "keep",
@@ -11011,6 +11436,26 @@
       "change": "keep",
       "skill": "curating",
       "level": 1
+    },
+    {
+      "id": "exile_core:starfruit_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:starfruit_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:starfruit_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:starfruit_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:starfruit_specimen_case",
@@ -11040,6 +11485,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_ash_willow_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_aspen_branch",
       "act": 0,
       "change": "hide"
@@ -11065,6 +11515,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_calamites_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_canopy_branch",
       "act": 0,
       "change": "hide"
@@ -11081,6 +11536,11 @@
     },
     {
       "id": "exile_core:stripped_coconut_palm_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_cork_oak_branch",
       "act": 0,
       "change": "hide"
     },
@@ -11140,11 +11600,6 @@
       "change": "hide"
     },
     {
-      "id": "exile_core:stripped_goety_pine_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
       "id": "exile_core:stripped_golden_oak_branch",
       "act": 0,
       "change": "hide"
@@ -11165,12 +11620,22 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_guava_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_hawthorn_branch",
       "act": 0,
       "change": "hide"
     },
     {
       "id": "exile_core:stripped_larch_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_lepidodendron_branch",
       "act": 0,
       "change": "hide"
     },
@@ -11210,7 +11675,22 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_olive_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_overgrown_willow_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_palm_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_pawpaw_branch",
       "act": 0,
       "change": "hide"
     },
@@ -11250,6 +11730,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_sigillaria_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_skyroot_branch",
       "act": 0,
       "change": "hide"
@@ -11261,6 +11746,11 @@
     },
     {
       "id": "exile_core:stripped_smogstem_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_starfruit_branch",
       "act": 0,
       "change": "hide"
     },
@@ -11363,6 +11853,21 @@
       "change": "keep",
       "skill": "curating",
       "level": 1
+    },
+    {
+      "id": "exile_core:tamarind_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:tamarind_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:tamarind_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:tconstruct_skyroot_specimen_case",
@@ -11591,6 +12096,11 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_guava_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_guava_seed",
       "act": 0,
       "change": "keep",
@@ -11641,10 +12151,20 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_olive_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_olive_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_pawpaw_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:wild_pawpaw_seed",
@@ -11673,6 +12193,11 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_starfruit_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:wild_starfruit_seed",
@@ -12014,6 +12539,30 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:chiseled_larvikite",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:chiseled_marble",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:chiseled_petrified_wood",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
       "id": "exile_wilderness:cloudcloth",
       "act": 2,
       "change": "keep"
@@ -12034,6 +12583,102 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:cobbled_larvikite",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_larvikite_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_larvikite_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_larvikite_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_marble",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_marble_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_marble_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_marble_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_petrified_wood",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_petrified_wood_slab",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_petrified_wood_stairs",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cobbled_petrified_wood_wall",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
       "id": "exile_wilderness:coppice_stool",
       "act": 0,
       "change": "keep"
@@ -12047,6 +12692,54 @@
       "id": "exile_wilderness:cork",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:cracked_larvikite_bricks",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cracked_marble_bricks",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cracked_petrified_wood_bricks",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cut_larvikite",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cut_marble",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:cut_petrified_wood",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
     },
     {
       "id": "exile_wilderness:death_cap",
@@ -12591,12 +13284,71 @@
     {
       "id": "exile_wilderness:larvikite",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_brick_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_brick_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_brick_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_bricks",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_chair",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_chandelier",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
     },
     {
       "id": "exile_wilderness:larvikite_core",
       "act": 2,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:larvikite_couch",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
     },
     {
       "id": "exile_wilderness:larvikite_elemental_spawn_egg",
@@ -12607,6 +13359,94 @@
       "id": "exile_wilderness:larvikite_golem_spawn_egg",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_wilderness:larvikite_lamp",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_pedestal",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_pillar",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_sconce",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_shingles",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_table",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_tile_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_tile_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_tile_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_tiles",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:larvikite_vase",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
     },
     {
       "id": "exile_wilderness:latex",
@@ -12893,7 +13733,154 @@
     {
       "id": "exile_wilderness:marble",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_amphora",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_brazier",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_brick_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_brick_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_brick_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_bricks",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_chair",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_chandelier",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_kline",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_pillar",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_plinth",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_sconce",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_shingles",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_table",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_tile_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_tile_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_tile_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:marble_tiles",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
     },
     {
       "id": "exile_wilderness:mirage_lily",
@@ -12904,6 +13891,30 @@
       "id": "exile_wilderness:mistreed",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mossy_larvikite_bricks",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_marble_bricks",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:mossy_petrified_wood_bricks",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
     },
     {
       "id": "exile_wilderness:native_copper",
@@ -13324,6 +14335,86 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:petrified_wood_brick_slab",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_brick_stairs",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_brick_wall",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_bricks",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_pillar",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_shingles",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_tile_slab",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_tile_stairs",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_tile_wall",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:petrified_wood_tiles",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
       "id": "exile_wilderness:pine_resin",
       "act": 1,
       "change": "keep"
@@ -13366,6 +14457,102 @@
       "change": "keep",
       "skill": "construction",
       "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_larvikite",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_larvikite_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_larvikite_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_larvikite_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_marble",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_marble_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_marble_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_marble_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_petrified_wood",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_petrified_wood_slab",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_petrified_wood_stairs",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:polished_petrified_wood_wall",
+      "act": 7,
+      "change": "keep",
+      "skill": "construction",
+      "level": 46,
       "station": "exile:masonry_table"
     },
     {
@@ -13621,7 +14808,10 @@
     {
       "id": "exile_wilderness:schiller_larvikite",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
     },
     {
       "id": "exile_wilderness:sea_fan",
@@ -13913,6 +15103,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:stripped_windspar_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_windspar_wood",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:sulphur_shelf",
       "act": 1,
       "change": "keep"
@@ -14001,6 +15201,41 @@
       "level": 1
     },
     {
+      "id": "exile_wilderness:windspar_boat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_button",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_chest_boat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_door",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_fence",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_fence_gate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_hanging_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:windspar_leaves",
       "act": 3,
       "change": "keep"
@@ -14012,6 +15247,46 @@
     },
     {
       "id": "exile_wilderness:windspar_planks",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_pressure_plate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_slab",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_stairs",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_trapdoor",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_wall_hanging_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_wall_sign",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:windspar_wood",
       "act": 3,
       "change": "keep"
     },

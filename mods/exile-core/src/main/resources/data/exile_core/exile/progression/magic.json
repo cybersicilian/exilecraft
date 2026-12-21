@@ -202,12 +202,14 @@
     {
       "id": "exile_core:echo_focus",
       "act": 6,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:electrum_focus",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:focus_lens",
@@ -220,7 +222,8 @@
     {
       "id": "exile_core:jade_focus",
       "act": 5,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:lore_book",
@@ -230,22 +233,26 @@
     {
       "id": "exile_core:resonium_focus",
       "act": 3,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:rogdorium_focus",
       "act": 4,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:starglass_focus",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:starsteel_focus",
       "act": 7,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "guideme:guide",
