@@ -1,3 +1,6 @@
+between.json
+cant.json
+deepsong.json
 hesk.json
 hill_tazhri.json
 kesh.json
@@ -23,3 +26,4 @@ urun_logographic.json
 urun_logosyllabic.json
 varr.json
 vessan.json
+vigil.json

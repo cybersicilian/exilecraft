@@ -204,6 +204,8 @@ public final class VariantGameTest {
     public static void actKeyedAffixTableOpensAndIconsWork(GameTestHelper helper) {
         Arena.whenLoaded(helper, LO, HI, () -> {
             VariantRules.Rule apothic = rule("apothic");
+            helper.assertTrue(Variants.forAct(List.of(Variants.Trait.CHARGED), 1).isEmpty(),
+                    "a row with only later traits stays closed");
             helper.assertTrue(apothic.traitsForAct(1).contains(Variants.Trait.BURNING), "Act 1 opens burning");
             helper.assertTrue(apothic.traitsForAct(1).contains(Variants.Trait.VENOMOUS), "Act 1 opens venomous");
             helper.assertFalse(apothic.traitsForAct(1).contains(Variants.Trait.CHARGED), "Act 1 excludes charged");

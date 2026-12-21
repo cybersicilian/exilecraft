@@ -320,6 +320,13 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:casting_glove",
+      "act": 2,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
+    },
+    {
       "id": "exile_core:cavebat_wings",
       "act": 4,
       "change": "keep",
@@ -350,6 +357,14 @@
       "skill": "engineering",
       "level": 20,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:combo/anglers_kit",
+      "act": 4,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "exile_core:dancers_charm",
@@ -534,6 +549,20 @@
       "skill": "tailoring",
       "level": 30,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:tackle_belt",
+      "act": 1,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
+    },
+    {
+      "id": "exile_core:tandem_rig",
+      "act": 4,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
     },
     {
       "id": "exile_core:trackers_nosegay",

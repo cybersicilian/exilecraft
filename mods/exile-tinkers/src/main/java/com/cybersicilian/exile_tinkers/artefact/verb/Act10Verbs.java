@@ -219,7 +219,7 @@ final class Act10Verbs {
                 had.setTarget(target);
                 return;
             }
-            Endermite bead = EntityType.ENDERMITE.create(attacker.level());
+            Endermite bead = com.cybersicilian.exile_tinkers.artefact.summon.Summons.BEAD_SERPENT.get().create(attacker.level());
             if (bead == null) return;
             bead.moveTo(target.getX(), target.getY(), target.getZ(), attacker.getYRot(), 0);
             Brought.add(bead, attacker, BEAD_TICKS);

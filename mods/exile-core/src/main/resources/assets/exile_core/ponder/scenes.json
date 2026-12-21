@@ -721,8 +721,10 @@
     "notice_board": {
       "family": "town", "skill": "bounty_hunting", "title": "Notice Board", "card": "exile_legends.hint.process.notice_board", "components": ["exile_legends:notice_board"], "plate": 5, "ground": ["minecraft:oak_planks"],
       "beats": [
-        {"show": [{"id": "exile_legends:notice_board", "at": [2, 1, 2]}], "item": "minecraft:paper", "focus": [2, 1, 2], "say": "Use it to pin the town's asks on it."},
-        {"item": "minecraft:emerald", "focus": [2, 1, 2], "say": "Pick an ask to take it on; sneak-pick it to hand in what you carry for it."}
+        {"show": [{"id": "exile_legends:notice_board", "at": [2, 1, 2]}], "item": "minecraft:paper", "focus": [2, 1, 2], "say": "Each sheet is something the town wants or wants known."},
+        {"focus": [2, 1, 2], "say": "Point at one to read it and use it to take it on."},
+        {"item": "minecraft:paper", "focus": [2, 1, 2], "say": "Use it again with the goods on you to hand them in."},
+        {"focus": [2, 1, 2], "say": "The wheel turns the pages."}
       ]
     },
     "display_case": {

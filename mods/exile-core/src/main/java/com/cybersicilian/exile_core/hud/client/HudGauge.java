@@ -30,7 +30,7 @@ public interface HudGauge {
 
     /**
      * What a gauge shows this frame. {@code colour} is the bar's; {@code glyph} names a secondary row; optional
-     * {@code detail} appends a short synced figure beside the row's name when words are shown (Alt or first seen, #2949).
+     * {@code detail} shows a short synced figure beside the row and its name on hover (#2949).
      */
     record Reading(float fraction, int colour, HudGlyph glyph, Signal signal, @Nullable String detail) {
         public Reading {

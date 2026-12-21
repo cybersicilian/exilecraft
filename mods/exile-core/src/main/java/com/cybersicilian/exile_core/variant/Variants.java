@@ -21,38 +21,38 @@ public final class Variants {
     /** The shared table: each trait one verb the fight answers, opening from its act. */
     public enum Trait {
         /** Fires a shard at its target from range before it closes (the swooper's verb). */
-        SHARD_SHOT(1),
+        SHARD_SHOT,
         /** Dies into two of its rule's {@code split_into} (the splitter's verb). */
-        SPLIT(1),
+        SPLIT,
         /** Fires a resonance bolt that sours the block it strikes into its rule's {@code sours_to} (the caster's verb). */
-        SOURING_BOLT(1),
+        SOURING_BOLT,
         /** Climbs any face after its target, as a spider does (the wall crawler's verb). */
-        CLIMB(1),
+        CLIMB,
         /** Gathers flame and sets nearby targets alight (Act 1+, #3373). */
-        BURNING(1),
+        BURNING,
         /** Inflicts poison on hits and drips venom spores (Act 1+, #3425). */
-        VENOMOUS(1),
+        VENOMOUS,
         /** Builds static charge and arcs lightning to metal-armoured targets (Act 3+, #3373). */
-        CHARGED(3),
+        CHARGED,
         /** Hardens hide against incoming blows and holds its ground (Act 4+, #3425). */
-        BULWARK(4),
+        BULWARK,
         /** Raises a ward over allied monsters nearby (Act 5+, #3373). */
-        SHIELDING(5),
+        SHIELDING,
         /** Rallies nearby packmates with swiftness and strength (Act 5+, #3425). */
-        RALLYING(5),
+        RALLYING,
         /** Moves without sound and shrouds itself in sculk motes (Act 6+, #3373). */
-        HUSHED(6),
+        HUSHED,
         /** Drains health from targets on hit to heal itself (Act 7+, #3425). */
-        SIPHONING(7),
+        SIPHONING,
         /** Turns when hurt: below half health it quickens and hits harder, once (Act 8+ Starborn's temple-guard trick). */
-        FRENZY(8),
+        FRENZY,
         /** Blinks near distant targets in a violet flash (Act 8+, #3425). */
-        DISPLACING(8);
+        DISPLACING;
 
         private final int minAct;
 
-        Trait(int minAct) {
-            this.minAct = minAct;
+        Trait() {
+            this.minAct = AffixTable.Affix.valueOf(name()).minAct();
         }
 
         public String id() {
@@ -80,7 +80,7 @@ public final class Variants {
         List<Trait> open = table.stream()
                 .filter(t -> effective >= minActs.getOrDefault(t, t.minAct()))
                 .toList();
-        return open.isEmpty() ? List.copyOf(table) : open;
+        return open;
     }
 
     /** {@code count} distinct traits from the act-filtered subset of {@code table}, in a random order. */

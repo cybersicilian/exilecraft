@@ -59,9 +59,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `docs/inspiration/`: idea and mod waves that wait for Ian's verdicts before they move into the design document (2026-11-29: 11 game ideas and about 30 mods checked against Modrinth, #274).
 - `tools/diegetics/`: test-only data pack, one creative `/function diegetics:<name>` per hand-worked station group (its README lists them); installed in `fg27-test-all`.
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
-- `tools/globe/`: a 3D cutaway globe of the layered world, which is also the reference implementation for generating on the sphere (published at https://claude.ai/artifact/BRTMUD33KUadDoFV4zAWBU). `tools/globe/preview.sh` serves it; `node tools/globe/stats.mjs <seed>` prints generation stats; its README maps each module to the pack class it mirrors.
+- `tools/globe/`: reference globe; see its README.
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
-- Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
 
@@ -69,11 +68,61 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** The Wallwright and Hollowed defector have distinct generated wide and slim outfit parts, registered in the look kit. `python3 tools/skins/build.py --check` passes; in-game appearance has not been checked.
 
-**Starforge transfer [#2987](https://github.com/cybersicilian/exilecraft/issues/2987) (12/20):** Corrected the GameTest’s assumption that trophy parts cannot also be ordinary station ingredients; it checks unready vises do not transfer or spend fuel, then exercises transfer and repeat refusal. GameTest remains unrun: game-slot process inspection returned an error and machine load exceeded 100. Keep #2987 open for a slot-guarded run and fixes for any failures.
 
+**Fishing progression [#3608](https://github.com/cybersicilian/exilecraft/issues/3608) (12/20):** Regenerated the progression ledger and added level-one Fishing XP for all five made bait recipes. The progression check and regeneration verification pass; in-game XP was not tested.
+**Annal daemon [#3189](https://github.com/cybersicilian/exilecraft/issues/3189) (12/20):** Recovery fixed; U2 work remains. [Details](docs/handoff/current-state-archive.md).
+
+**Instrument HUD [#2949](https://github.com/cybersicilian/exilecraft/issues/2949) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 **Fossils [#2531](https://github.com/cybersicilian/exilecraft/issues/2531) (12/20):** Naming passes on pinned jar; cut globs expanded and dig-site fossils added. Acquisition cuts, generation and in-game checks remain; see [detail](docs/handoff/current-state-archive.md).
 
-**Capital migration [#3551](https://github.com/cybersicilian/exilecraft/issues/3551) (12/20):** Static audit only; live replay and duplicate prevention remain. [Details](docs/handoff/current-state-archive.md).
+**Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563) (12/20):** Investigated reproducibility; no pin implemented. The compiled fallback contains 156 towns, but a local checkout, dependencies and host mods still affect future live plans. [Findings and next checks](docs/handoff/wayworks-2026-12.md).
+
+**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Added survey and history phase timing to locate the current bottleneck; this does not reduce startup time. Java is uncompiled and no fresh-world timing or history parity check was run. The target and next checks are in [the startup handoff](docs/handoff/world-startup-3010.md).
+
+**Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566) (12/20):** Hive floor has a separate Act 7 seam, accepting starsteel, adamant and tier-8 heads; the Undergarden retains iron. An epoch 10 replay upgrades existing hive mantle seams. JSON parsed; Java compilation, GameTests and live migration remain unverified.
+
+**Recent work (12/20):** Notice-board scripts, Reach sprites, rift stabilizer, sky towns, weather, loaded-edge fog and commission windows: [details](docs/handoff/current-state-archive.md).
+
+**Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Landmark guards added; Vent Field guards, compilation and placement audit remain. [Details](docs/handoff/current-state-archive.md).
+
+**Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** Target selection fixed; pure rules tested. Java compilation and in-game verification remain; [details](docs/handoff/current-state-archive.md).
+
+**Provocations [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
+
+**Mob affixes [#3373](https://github.com/cybersicilian/exilecraft/issues/3373) (12/20):** Act gating and metal targeting fixed; data checks pass. Java uncompiled; multi-trait tells and Charged need game verification.
+
+**Glasswort [#3350](https://github.com/cybersicilian/exilecraft/issues/3350) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
+
+**Mob scaling [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) (12/20):** Runtime work remains; [details](docs/handoff/mob-scaling-2026-12.md).
+
+**Cybernetics Interface [#3554](https://github.com/cybersicilian/exilecraft/issues/3554) (12/20):** Details and remaining verification: [current-state archive](docs/handoff/current-state-archive.md).
+
+**Generated quays [#3507](https://github.com/cybersicilian/exilecraft/issues/3507) (12/20):** Investigation only; placement and late sea-lane integration remain. [Details](docs/handoff/wayworks-2026-12.md).
+
+**Keel Widow [#3508](https://github.com/cybersicilian/exilecraft/issues/3508) (12/20):** Organ drop uncompiled; lure, bank, encounter, icon and verification remain. See `docs/bosses/32-keel-widow.md`.
+
+**Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Recipes and gem matching wired; Java uncompiled and game verification remains. [Details](docs/handoff/current-state-archive.md).
+
+**Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Models, concept sheets and client verification remain. [Details](docs/handoff/current-state-archive.md).
+
+**Strikefields [#3299](https://github.com/cybersicilian/exilecraft/issues/3299) (12/20):** Storm gating and Weather2 configuration added; integration and in-game verification remain. [Details](docs/handoff/current-state-archive.md).
+
+**Cloud underside [#3491](https://github.com/cybersicilian/exilecraft/issues/3491) (12/20):** Geometry changes need build and visual verification; [details](docs/handoff/current-state-archive.md).
+
+**Thrummother visuals [#2659](https://github.com/cybersicilian/exilecraft/issues/2659) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
+
+**Skill Ponder [#3238](https://github.com/cybersicilian/exilecraft/issues/3238) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
+**Fantasy atlas [#3207](https://github.com/cybersicilian/exilecraft/issues/3207) (12/20):** Border fix unbuilt; bundle integration and game check remain. [Details](docs/handoff/current-state-archive.md).
+
+**Sea creatures [#3624](https://github.com/cybersicilian/exilecraft/issues/3624) (12/20):** Individual creature issues and client checks remain open. [Details](docs/handoff/current-state-archive.md).
+
+**Artefact summon art [#3355](https://github.com/cybersicilian/exilecraft/issues/3355) (12/20):** Dedicated summon entity types, animated models and textures are implemented but uncompiled and unverified in game; the game-slot process inspection was denied. See [current state detail](docs/handoff/current-state-archive.md).
+
+**Framed town roofs [#3492](https://github.com/cybersicilian/exilecraft/issues/3492) (12/20):** Investigation only; generator and live-world verification remain. [Details](docs/handoff/wayworks-2026-12.md).
+
+**Mossback [#2648](https://github.com/cybersicilian/exilecraft/issues/2648) (12/20):** Cog brass and plinth frame added; fitted parts, animation, tile, scorching, mound and in-game checks remain. Scoop cogs remain wood. Sound assets already exist.
+
+**Starforge transfer [#2987](https://github.com/cybersicilian/exilecraft/issues/2987) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
 **Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** Module GameTest remains unverified. [Details](docs/handoff/current-state-archive.md).
 
@@ -126,27 +175,17 @@ Annal U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165): kerne
 
 **Act 10 Reaches (12/19):** See [current state detail](docs/handoff/current-state-archive.md) for open verification and art issues.
 
-**December 20 playtest:** See [current state detail](docs/handoff/current-state-archive.md).
+**Wave 9 (12/20):** Installed and tested baseline; preserve the existing save and economy link. Server performance and remaining packaged checks are open under [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) and [#3636](https://github.com/cybersicilian/exilecraft/issues/3636). [Full evidence and gotchas](docs/handoff/wave9-2026-12-20.md).
 
-- Preserve the existing save and economy link. The original link with f730b8b66 and 2fff21ec4 took 80 seconds and generated 1,939 Chronicle entries. Last pass one manual turn moved 1200 to 1201. cfe42e5d4 separates queued turns from the acknowledged season. Use the launcher's bundled Microsoft Java 21, an awake display, pack/tools/client-launch.py and the game slot. If GLFW reports no primary monitor, check display sleep. No account sign-in is needed for offline Tester. The old CLI profile failed an admin request. Do not replace the save with the pre-link backup.
-- Rolling buildMods and rules passed in 13m57s with 3,475 passes and five skips in five suites. Verified 23 dedicated and 22 installed client jars. Six changed. [#3638](https://github.com/cybersicilian/exilecraft/issues/3638) The installed client and dedicated server agreed on all 55,386 active recipe IDs. The plastic conflict and both missing model warnings disappeared. Four other tag conflicts remain.
-- **Packaged checks.** Wave 9 recovered Claude’s hearth automation guard, real crop-drop tests and Cook’s Table test isolation in 9f461a893 and the Dissonance visual changes in bd8d7d1e3. The focused packaged run passed 35 of 36 checks. Only the greenhouse formation fixture failed. New Delve dials and clues survived save, unload and reload. The gate rejected wrong settings and opened on the correct answer. After reloading both chunks, three movable and three fixed pointers retained their items and zero drop chance. Existing empty plots still need review. c25d5c0be replaces the client-config-dependent mock in GreenhouseLadderGameTest. Retest on the next build.
-- **Profile.** [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) The fixed New World view improved from 30.99 to 44.56 FPS and from 50.47 to 37.08 ms p95 per frame. Integrated TPS fell from 19.60 to 19.36 and p95 tick time rose from 68.74 to 82.62 ms. Host load was lower and more entities were loaded. The server regression remains open.
-- [#3643](https://github.com/cybersicilian/exilecraft/issues/3643) closed for the original delivery check. Repeat reliability remains under [#3613](https://github.com/cybersicilian/exilecraft/issues/3613) and [#3636](https://github.com/cybersicilian/exilecraft/issues/3636). The middle run reached a harness cap with 54 results after a kill dropped strips and hooves without beef. The final run fetched a bow, delivered beef, left a pair and passed the three other hunt cases. Check the drop list alongside the crate under Async.
-- [#3636](https://github.com/cybersicilian/exilecraft/issues/3636) recovery. Claude changes restored in 9f461a893 and bd8d7d1e3 include the stove tick guard and Dissonance variants. [#3496](https://github.com/cybersicilian/exilecraft/issues/3496) terrain and cave generation remain outside this build. [#3463](https://github.com/cybersicilian/exilecraft/issues/3463) 6b42d663e shares live requests, isolates cancellation and rejects stale quest completions. 19 Scribe and 18 HTTP fixture tests passed. No provider calls. [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) still needs 62 modifier sprites. [#1454](https://github.com/cybersicilian/exilecraft/issues/1454) plans consume cores and the skill bridge exists. Individual activations remain unverified.
-
-- [#3312](https://github.com/cybersicilian/exilecraft/issues/3312) closed for the reload criterion. fb2b8f4b9 fixed all 28 crystal recipe inputs. The two integrated and two dedicated loads had no matching modifier, Endless or retired lore errors. Both dedicated logs were also clean of the old leaf, laser, quarry and Prometheum errors. The corrected models reached the client title without the five loader errors. All test processes exited and the temporary probe jar was removed. Other work merged after the build, including the Act 10 Reach changes, so the installed jars only attest to the tested revisions.
-- [#3553](https://github.com/cybersicilian/exilecraft/issues/3553) closed. d7ef67192 drops stale reclaimed unload retries and probes command readiness. d2a2f4e8f avoids waiting on unloaded crystal neighbors. f912fa241 reads only ready stores on the server thread. Standard Async Survey pass 2 on the s27 copy stopped in 7.01, 4.73 and 4.31 seconds. All saved, all exit 0. Changed blocks persisted across both restarts. The first pass skipped 1,460 stale retries and drained to zero. [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) covers remaining play stalls and re-profiling.
-- The installed module matched local WASM. A disposable reconstruction at ff9b5356c matched all 25 live table definitions. With deletion disabled, the upgrade retained test worlds, ledgers, seasons and economy IDs. The matching live plan required a client disconnect for the rebuilt my_worlds view. History replay matched 33,027 events. The scheduler turned season 1207 without a player (e7518d228). All 18 simulation client tests passed against the local server with installed and freshly compiled clients. [#3534](https://github.com/cybersicilian/exilecraft/issues/3534) closed after testing all 16 Java terrain feature kinds through turn 1201 and the Rust parity check. The hosted schema matches all 33 tables and 26 reducers.
-- Focused Java checks passed, including 21 story and writing tests and 27 sky tests. All 971 advancement nodes, 10,963 part sprites and 11,372 datapack JSON files passed their respective checks. Composite returned #1164, #1569 and #1662 to review via work-state after receipt checks. Retain the evidence on those cards and preserve the old worktrees.
+**December 20 wave 10 checks:** See [current state detail](docs/handoff/current-state-archive.md); #3573 and #3636 remain open.
 
 **Surveyor model #3162:** See [the detailed handoff](docs/handoff/surveyor-3162.md); client verification, sounds and crew remain open.
 
 **December 19 checks:** See [dedicated and integrated checks](docs/handoff/dedicated-checks-2026-12-19.md); #3633 closed and #3573 remains open.
 
-- [#3627](https://github.com/cybersicilian/exilecraft/issues/3627) closed; seed-3589 placement evidence is in [current state detail](docs/handoff/current-state-archive.md).
+- [#3627](https://github.com/cybersicilian/exilecraft/issues/3627) closed; seed-3589 placement evidence is in [current state detail](docs/handoff/current-state-archive.md). [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) 713d178fc produced a locatable 583-piece Wind Shrine in a fresh four-pack world on seed 3589. The installed seed still yielded no plans in 61 eligible rolls.
 - a4bd293a2 repairs 21 rejected boss loot tables ([#1484](https://github.com/cybersicilian/exilecraft/issues/1484)). Item names use encoded JSON strings. Painting and disc each have a pool. The generator check passed and non-trophy drops are unchanged.
-- 9239890f1 completes country rock and shape fallback ([#3632](https://github.com/cybersicilian/exilecraft/issues/3632)). 39ea1d85e restores Tinkers wear and ff869f034 selects an ingot with known makeup. 556f3add5 corrects the Ars turret tile, shade expiry, quarry condition and globe expectation. With Tide 2.1.1, all three [#3607](https://github.com/cybersicilian/exilecraft/issues/3607) checks passed twice after a9fd84fc1 and the [#3606](https://github.com/cybersicilian/exilecraft/issues/3606) baited-line test passed above and below ground. Both closed. The 84 pre-existing worktree paths belong to other sessions.
+- Earlier December 19 checks: see [current state detail](docs/handoff/current-state-archive.md).
 
 Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](docs/handoff/current-state-2026-12-13-merge.md), [Dec 14](docs/handoff/current-state-2026-12-14.md) [Dec 15, closed work](docs/handoff/current-state-2026-12-15.md) and [Dec 15, implants, SCP, town growth, far terrain, vehicles, Wayworks survey, perks](docs/handoff/current-state-2026-12-15-more.md) first. Older paragraphs, more triage and the rest of the open work, moved out whole on 2026-12-18 to keep this file in its limit: [docs/handoff/overflow-2026-12-18.md](docs/handoff/overflow-2026-12-18.md).
 
@@ -158,12 +197,12 @@ Read prior states [Dec 12](docs/handoff/current-state-2026-12-12.md), [Dec 13](d
 
 ## Triage
 
-- Agents, M, [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) — Trace thread waits and scheduling for slow integrated ticks, measure chunk loading and the hearth guard, then repeat at matched load and check a positive custom spear charge.
-- Agents, M, [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) — Evaluate mountain-aware candidate selection with linked expansions and normal locate queries on multiple seeds.
+- Agents, M, [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) — Repeat on a quieter Mac with matched saves, measure scheduling gaps, then isolate nearby-player mob caps, tag lookup and the late entity spike.
+- Agents, M, [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) — Rank by the projected shrine start and recheck the installed seed with the original spread, links and biome gates.
 - Agents, S, [#1484](https://github.com/cybersicilian/exilecraft/issues/1484) — All 21 boss tables loaded. Check painting, disc and comparator on each first kill and the repeat table on refight.
-- Agents, M, [#3636](https://github.com/cybersicilian/exilecraft/issues/3636) — Retest the server-backed greenhouse fixture, check legacy empty Delve plots and verify natural digs, spell hits and gravity.
+- Agents, M, [#3636](https://github.com/cybersicilian/exilecraft/issues/3636) — Resolve the frost and fed-tray checks, then verify natural digs, spell hits and gravity.
 - Agents, M, [#3463](https://github.com/cybersicilian/exilecraft/issues/3463) — Verify host batch results and recovery against a live provider when authorized.
-- Agents, M, [#3638](https://github.com/cybersicilian/exilecraft/issues/3638) — Repeat the plastic recipe check across fresh reloads and continue the remaining pack audit.
+- Agents, M, [#3638](https://github.com/cybersicilian/exilecraft/issues/3638) — Trace the 17 intermittent Create Dragons Plus polishing IDs and continue the remaining pack audit.
 - Blocked, S, [#3637](https://github.com/cybersicilian/exilecraft/issues/3637) — Verify the older 504/1200 generation on its own next connection or with an authorized owner read.
 
 - Human (Ian, one client): [#3618](https://github.com/cybersicilian/exilecraft/issues/3618) and [#3613](https://github.com/cybersicilian/exilecraft/issues/3613) (S) · outline a smithy from the post, read its bill on the Works tab, watch a craftsperson at the bench, and try the Jobs tab (O); done when each reads right or its fault is filed.
@@ -220,7 +259,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 - `tools/game-slot/game-slot.sh status` is not a status command: any argument is a label, so it queues for the slot and launches nothing. See holders with `pgrep -f "unix_args.txt nogui"`. A server hung in `stop` (#3553) survives SIGTERM (only `run.sh` dies) and holds the slot until killed.
 
-- **Running exile-rules tests without Gradle (2026-12-13):** `javac -d OUT -cp JUNIT $(find libs/exile-rules/src/main/java libs/exile-rules/src/test/java -name '*.java')` takes about 7 s; copy `src/test/resources` into OUT, then run the JUnit 5.11.3 launcher jars from `~/.gradle/caches/modules-2` from `libs/exile-rules` (tests find pack data at `../../mods/...`). On d4f4023 the whole suite had 2346 tests and 29 failures after #3288's fixes, all tracked: #3474, #3475, #3476, #3479.
+- Running exile-rules tests without Gradle: see [gotchas](docs/handoff/gotchas.md).
 
 - **The content index in `pack-run` is stale (7 Dec; [#3070](https://github.com/cybersicilian/exilecraft/issues/3070)).** It lacks Vampirism, Burnt, Electrodynamics, Pam's HC2 crops and others, and has no `missing.txt`. So `tools/progression/build.py --write` drops thousands of their progression entries and hidden ids. Until `tools/progression/index_pack.sh` reruns, `--check` lists 27 stale index-dependent outputs on main. Don't land a `--write`: keep its index-free outputs (cuts.md, map/) and patch your own rows into the rest.
 - Default Options writes the pack's keys (`pack/config/defaultoptions/keybindings.txt`) only on an instance's first start: an older instance keeps the mods' defaults, and on 2026-12-11 H still opened Accessories and cut the how-to hold short. The how-to key now claims H in the world (exile_keys/pack.json); applying the plan to old instances is #3319.
@@ -247,6 +286,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- December 20, 19:52 MST · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573). Buffer timings until exit and compare thread CPU to elapsed time alongside JFR. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644). Keep the original grid and thinning for the parent and all eight expansions. [#3636](https://github.com/cybersicilian/exilecraft/issues/3636). Only refill empty frames that match the saved plot, position, role and orientation.
 - December 20, 17:01 MST · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573). Record local entity counts, weather and host load beside frame and tick CPU. [#3496](https://github.com/cybersicilian/exilecraft/issues/3496). Recover the visual variants separately so deeper terrain sampling can be profiled before adoption. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644). Keep standard frequency after 0/142 at full frequency. Optional expansions must still clear collision checks.
 - December 20, 16:00 MST · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573). Retain the same scene and options and report thread CPU alongside elapsed frame time. Keep startup and loaded gameplay separate. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) Diagnostic placement changes stay in disposable worlds until verified across seeds.
 - December 20, 08:29 MST · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573), [#3636](https://github.com/cybersicilian/exilecraft/issues/3636). Use loaded section palettes and preserve closest-block tie order. Keep server CPU and elapsed ticks separate. Local solar midnight uses longitude with a darkness check because elevation alone misses seasonal nights. Gate impossible shrine chunks before Goety samples terrain. Preserve the active world link and keep provider calls off during tests.
@@ -271,17 +311,22 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 22:24 MST** · me (after codex-mcp-client) · `h-2de160` — Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations **Next:** Keep #2646 open for compilation and in-game visual and sound verification, including chain motion and stroke timing.
-- **2026-12-20 22:21 MST** · me · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified.
-- **2026-12-20 22:20 MST** · me · `h-12d213` — Make Annal batch recovery all-or-nothing (#3189) **Next:** Finish native rules and signed deed batches, non-Unix TCP, JVM fallback and game sidecar; test the real game turn under 5 ms; keep #3189 open.
-- **2026-12-20 22:15 MST** · me · `h-618791` — Show persistent figures and pointer labels for #2949 instrument rows **Next:** Keep #2949 open: verify pointer access and HUD layering, all nine readings and packet delivery in game; compile and run GameTests when authorized.
+- **2026-12-20 22:21 MST** · me · `ej/20261220-221938-a6c3a4` at `77ada37`, no commits · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified. **Decided:** Made bait uses a separate level-one Fishing rule with 3 XP per craft; preserve level-30 lure rules. Represent the Lich lieutenants as a mechanic so the shared baron entity retains its Act 5 row.
+- **2026-12-20 22:20 MST** · me · `ej/20261220-221740-d536e5` at `77ada37`, no commits · `h-12d213` — Make Annal batch recovery all-or-nothing (#3189) **Next:** Finish native rules and signed deed batches, non-Unix TCP, JVM fallback and game sidecar; test the real game turn under 5 ms; keep #3189 open. **Decided:** Use a tagged batch envelope in the WAL; retain legacy row-frame reads and document that older readers cannot consume batches.
+- **2026-12-20 22:15 MST** · me · `ej/20261220-183730-4a0979` at `cc8fc5f`, no commits · `h-618791` — Show persistent figures and pointer labels for #2949 instrument rows **Next:** Keep #2949 open: verify pointer access and HUD layering, all nine readings and packet delivery in game; compile and run GameTests when authorized. **Decided:** Display synced details continuously; show names when pointer is over a row or Alt is held.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 22:12 MST** · me · `h-d12ac1` — Investigated existing shared structure spacing for #3561; fresh seed 27 survey remains unverified. **Next:** Keep #3561 open: validate actual generated bounding boxes and ranks (including reported pairs and the two prior residual overlaps), then run a fresh seed 27 survey through the game slot; consider cab…
 - **2026-12-20 22:11 MST** · me · `h-e644da` — Investigated Wayworks helper reproducibility (#3563); no pin implemented **Next:** Keep #3563 open: implement an immutable helper or enforce a complete world fingerprint, cover legacy worlds and missing helpers, then verify generation and reload.
 - **2026-12-20 22:08 MST** · codex-mcp-client · `h-a45db0` — Add phase timings for new-world survey and history (#3010); document remaining performance and parity work. **Next:** Keep #3010 open: compile when requested, capture a fresh-world startup on Ian's Mac, profile the dominant phase, optimize, and verify sub-minute join and same-seed history parity.
 - **2026-12-20 22:06 MST** · me · `h-a78e02` — Add an Act 7 hive seam and tier-7 Tinkers head gate (#3566). **Next:** Keep #3566 open: compile and run the tier and globe GameTests, verify refusal and existing-world replay in game.
 - **2026-12-20 22:02 MST** · codex-mcp-client · `h-024431` — Add Deepsong and Between sound-derived parity fixtures and refresh stale generated fixtures (#3586). **Next:** Keep #3586 open: run the requested Gradle tests and compilation with access to the shared build queue, then inspect low/high comprehension notes, held reading, books and signs in game through the gam…
 - **2026-12-20 21:58 MST** · codex-mcp-client · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available.
+- **2026-12-20 21:57 MST** · me · `h-b51eb8` — Route #3641 stabilizer GameTest plate use through formed-machine dispatch and assert return position; prerequisites already fail when absent. **Next:** Keep #3641 open: build and run Frontier GameTests with game-slot access; verify the round trip and address any compile or runtime failures.
+- **2026-12-20 21:50 MST** · codex-mcp-client · `h-d82100` — Partially implement #3592: sky import appetites and dock discovery marks, including backfill of existing docked towns. **Next:** Keep #3592 open: implement sky commodity exports, flyer kit and usable roost islets, working airship berths and water; compile and verify discovery and market in game.
+- **2026-12-20 21:50 MST** · codex-mcp-client · `h-9d49a6` — Investigate planner-free commission library and record actual template footprint (#3620) **Next:** Keep #3620 open: generate library, fit measured footprints, persist Dressing substitutions, and verify a planner-free commission in game.
+- **2026-12-20 21:50 MST** · me · `h-0d1267` — Select current client level for DH loaded-edge coverage (#3588) **Next:** Keep #3588 open: compile and check client-only DH responses and fog on multiplayer, Nether and Welkin; test Lantern and DH combinations, fast flight and reopening.
+- **2026-12-20 21:48 MST** · codex-mcp-client · `h-16e02e` — Use local weather outlook for oarfish and attempt #3559 verification; rain guard passes. **Next:** Keep #3559 open: run requested Gradle tests and compiles, fresh-world tower/keep and saved choice checks, and all pack weather checks where build and game slots are accessible.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

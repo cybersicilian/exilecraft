@@ -45,7 +45,7 @@ public final class MossbackRegistry {
     /** The heart plinth: shrine work, unbreakable, no drop; its item is for builders in creative. */
     public static final DeferredBlock<MossbackPlinthBlock> MOSSBACK_PLINTH = BLOCKS.registerBlock("mossback_plinth",
             MossbackPlinthBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM)
-                    .strength(-1.0F, 3_600_000.0F).noLootTable().sound(SoundType.COPPER).lightLevel(s -> 4)
+                    .strength(-1.0F, 3_600_000.0F).noLootTable().sound(SoundType.COPPER).noOcclusion().lightLevel(s -> 4)
                     .pushReaction(PushReaction.BLOCK));
     /** Hollow's arch walls: grown cogvine in a solid tangle, up for the fight and gone when it ends (no item, no drop). */
     public static final DeferredBlock<Block> MOSSBACK_VINE_WALL = BLOCKS.registerSimpleBlock("mossback_vine_wall",

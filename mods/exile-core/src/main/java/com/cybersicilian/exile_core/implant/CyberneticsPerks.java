@@ -62,7 +62,6 @@ public final class CyberneticsPerks {
         NeoForge.EVENT_BUS.addListener(CyberneticsPerks::onTick);
         NeoForge.EVENT_BUS.addListener(CyberneticsPerks::onIncoming);
         NeoForge.EVENT_BUS.addListener(CyberneticsPerks::onTouchTerminal);
-        NeoForge.EVENT_BUS.addListener(CyberneticsPerks::onRemoteInterface);
     }
 
     /** Whether {@code p}'s implants are currently shock-hardened against limb-damage attenuation. */
@@ -161,9 +160,9 @@ public final class CyberneticsPerks {
     }
 
     /** Interface: sneak-use an empty hand in the air to open/touch a terminal within 8 blocks remotely. */
-    private static void onRemoteInterface(PlayerInteractEvent.RightClickEmpty e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND
-                || !p.isShiftKeyDown() || !NicheActs.real(p) || Implants.count(p) <= 0
+    public static void remote(ServerPlayer p) {
+        if (!p.isAlive() || p.isSpectator() || !p.isSecondaryUseActive() || !p.getMainHandItem().isEmpty()
+                || !NicheActs.real(p) || Implants.count(p) <= 0
                 || !ExileSkills.has(p, INTERFACE)) return;
         Vec3 eye = p.getEyePosition();
         BlockHitResult hit = p.level().clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(INTERFACE_REACH)),

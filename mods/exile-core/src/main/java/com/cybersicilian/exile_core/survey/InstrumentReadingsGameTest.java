@@ -83,6 +83,10 @@ public final class InstrumentReadingsGameTest {
         if (BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("terra_curio:tally_counter"))) {
             helper.assertTrue(snap.has(Meter.TALLY_COUNTER), "tally_counter should enable TALLY_COUNTER");
             helper.assertTrue(snap.of(Meter.TALLY_COUNTER).detail().contains("x1"), "tally counter should count zombie kill");
+            InstrumentReadings.recordKill(p, EntityType.ZOMBIE);
+            InstrumentReadings.recordKill(p, EntityType.SKELETON);
+            helper.assertTrue(InstrumentReadings.sample(p).of(Meter.TALLY_COUNTER).detail().contains("x1"),
+                    "a different creature must start with its own tally");
         }
         helper.succeed();
     }

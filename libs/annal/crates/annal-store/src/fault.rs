@@ -198,10 +198,9 @@ mod tests {
         }
     }
 
-    /// Batches under crashes: what is acknowledged survives whole, and of the batch the crash caught, only its
-    /// first rows can remain, in order.
+    /// Batches under crashes: acknowledged batches survive, and the caught batch is whole or absent.
     #[test]
-    fn a_crashed_batch_leaves_at_most_its_first_rows() {
+    fn a_crashed_batch_is_all_or_nothing() {
         use crate::log::Draft;
         for case in 0..3000u64 {
             let s = Stream::new(0xBA7C4, case);
@@ -226,7 +225,7 @@ mod tests {
             drop(log);
             let got: Vec<u32> = Log::open(disk.borrow().clone()).unwrap().rows().unwrap().iter().map(|r| r.kind).collect();
             let all: Vec<u32> = acked.iter().chain(&caught).copied().collect();
-            assert!(got.len() >= acked.len() && got[..] == all[..got.len()], "case {case}: holds {} rows, acknowledged {}", got.len(), acked.len());
+            assert!((got == acked || got == all), "case {case}: holds {} rows, acknowledged {}", got.len(), acked.len());
         }
     }
 

@@ -1,8 +1,8 @@
 {
  "script": {
   "name": "Lirenna",
-  "kind": "abjad",
-  "kind_why": "5 vowels, 33% of letters vowels",
+  "kind": "alphabet",
+  "kind_why": "30% of syllables have clusters",
   "style": "angular",
   "style_why": "35% of consonants are stops (typical 30%): cut",
   "cell": 8,
@@ -41,7 +41,7 @@
    }
   ],
   "affixes": {
-   "-it": "U+E401"
+   "-it": "U+E400"
   },
   "bands": {
    "tip": 0,
@@ -70,12 +70,20 @@
   },
   "units": [
    {
-    "key": "d",
-    "char": "U+0064"
+    "key": "e",
+    "char": "U+0065"
    },
    {
     "key": "l",
     "char": "U+006C"
+   },
+   {
+    "key": "a",
+    "char": "U+0061"
+   },
+   {
+    "key": "d",
+    "char": "U+0064"
    },
    {
     "key": "r",
@@ -86,12 +94,20 @@
     "char": "U+0076"
    },
    {
+    "key": "o",
+    "char": "U+006F"
+   },
+   {
     "key": "s",
     "char": "U+0073"
    },
    {
     "key": "c",
     "char": "U+0063"
+   },
+   {
+    "key": "i",
+    "char": "U+0069"
    },
    {
     "key": "m",
@@ -118,8 +134,12 @@
     "char": "U+0066"
    },
    {
-    "key": "·",
-    "char": "U+E400"
+    "key": "k",
+    "char": "U+006B"
+   },
+   {
+    "key": "u",
+    "char": "U+0075"
    },
    {
     "key": "0",
@@ -207,230 +227,286 @@
    },
    {
     "key": "-it",
-    "char": "U+E401"
+    "char": "U+E400"
    }
   ]
  },
  "cases": [
   [
    "de",
-   "d"
+   "de"
   ],
   [
    "dic",
-   "dc"
+   "dic"
   ],
   [
    "dom",
-   "dm"
+   "dom"
   ],
   [
    "dorm",
-   "drm"
+   "dorm"
   ],
   [
    "el",
-   "l"
+   "el"
   ],
   [
    "ela",
-   "l"
+   "ela"
+  ],
+  [
+   "elav",
+   "elav"
   ],
   [
    "en",
-   "n"
+   "en"
   ],
   [
    "fac",
-   "fc"
+   "fac"
   ],
   [
    "gladd",
-   "gldd"
+   "gladd"
   ],
   [
    "grand",
-   "grnd"
+   "grand"
+  ],
+  [
+   "kel",
+   "kel"
   ],
   [
    "lass",
-   "lss"
+   "lass"
   ],
   [
    "mult",
-   "mlt"
+   "mult"
   ],
   [
    "reine",
-   "rn"
+   "reine"
   ],
   [
    "rev",
-   "rv"
+   "rev"
   ],
   [
    "sab",
-   "sb"
+   "sab"
   ],
   [
    "sal",
-   "sl"
+   "sal"
   ],
   [
    "torr",
-   "trr"
+   "torr"
   ],
   [
    "trov",
-   "trv"
+   "trov"
   ],
   [
    "vac",
-   "vc"
+   "vac"
   ],
   [
    "vell",
-   "vll"
+   "vell"
   ],
   [
    "vid",
-   "vd"
+   "vid"
   ],
   [
    "deit",
-   "d"
+   "de"
   ],
   [
    "dicit",
-   "dc"
+   "dic"
   ],
   [
    "domit",
-   "dm"
+   "dom"
   ],
   [
    "dormit",
-   "drm"
+   "dorm"
   ],
   [
    "elit",
-   "l"
+   "el"
   ],
   [
    "elait",
-   "l"
+   "ela"
+  ],
+  [
+   "elavit",
+   "elav"
   ],
   [
    "enit",
-   "n"
+   "en"
   ],
   [
    "facit",
-   "fc"
+   "fac"
   ],
   [
    "gladdit",
-   "gldd"
+   "gladd"
   ],
   [
    "grandit",
-   "grnd"
+   "grand"
+  ],
+  [
+   "kelit",
+   "kel"
   ],
   [
    "lassit",
-   "lss"
+   "lass"
   ],
   [
    "multit",
-   "mlt"
+   "mult"
   ],
   [
    "reineit",
-   "rn"
+   "reine"
   ],
   [
    "revit",
-   "rv"
+   "rev"
   ],
   [
    "sabit",
-   "sb"
+   "sab"
   ],
   [
    "salit",
-   "sl"
+   "sal"
   ],
   [
    "torrit",
-   "trr"
+   "torr"
   ],
   [
    "trovit",
-   "trv"
+   "trov"
   ],
   [
    "vacit",
-   "vc"
+   "vac"
   ],
   [
    "vellit",
-   "vll"
+   "vell"
   ],
   [
    "vidit",
-   "vd"
+   "vid"
   ],
   [
    "Lo rev facit sa sal.",
-   "l rv fc s sl."
+   "lo rev fac sa sal."
   ],
   [
    "Sa reine facit nia sal granda.",
-   "s rn fc n sl grnd."
+   "sa reine fac nia sal granda."
   ],
   [
    "Lo rev vello vidit multa reines.",
-   "l rv vll vd mlt rns."
+   "lo rev vello vid multa reines."
   ],
   [
    "Sa reine es vella.",
-   "s rn s vll."
+   "sa reine es vella."
   ],
   [
    "Lo dom era vello.",
-   "l dm r vll."
+   "lo dom era vello."
   ],
   [
    "Ela era granda.",
-   "l r grnd."
+   "ela era granda."
   ],
   [
    "Lo rev vidit lo gladd de sa reine.",
-   "l rv vd l gldd d s rn."
+   "lo rev vid lo gladd de sa reine."
   ],
   [
    "Du reines vidit sa torr vella.",
-   "d rns vd s trr vll."
+   "du reines vid sa torr vella."
   ],
   [
    "Nia reine granda facit lo dom vello.",
-   "n rn grnd fc l dm vll."
+   "nia reine granda fac lo dom vello."
   ],
   [
    "Lo rev dicit ke sa reine dormit.",
-   "l rv dc k s rn drm."
+   "lo rev dic ke sa reine dorm."
   ],
   [
    "Lo rev sabit ke sa sal era vella.",
-   "l rv sb k s sl r vll."
+   "lo rev sab ke sa sal era vella."
   ],
   [
    "Lo rev lassit sa reine vella.",
-   "l rv lss s rn vll."
+   "lo rev lass sa reine vella."
   ],
   [
    "Sa reine trovit lo dom vaco.",
-   "s rn trv l dm vc."
+   "sa reine trov lo dom vaco."
+  ],
+  [
+   "Lo rev ki facit sa sal dormit.",
+   "lo rev ki fac sa sal dorm."
+  ],
+  [
+   "Lo rev vidit sa sal ki sa reine facit.",
+   "lo rev vid sa sal ki sa reine fac."
+  ],
+  [
+   "Sa sal ki lo rev facit era vella.",
+   "sa sal ki lo rev fac era vella."
+  ],
+  [
+   "Lo rev vidit sa reine ki era vella.",
+   "lo rev vid sa reine ki era vella."
+  ],
+  [
+   "Sa reines ki facit lo dom vidit lo rev.",
+   "sa reines ki fac lo dom vid lo rev."
+  ],
+  [
+   "Elav lo rev facit?",
+   "elav lo rev fac?"
+  ],
+  [
+   "Kel facit sa sal?",
+   "kel fac sa sal?"
+  ],
+  [
+   "Sa reine ki era vella dormit.",
+   "sa reine ki era vella dorm."
+  ],
+  [
+   "Lo rev ki facit sa sal vidit sa reine ki dormit.",
+   "lo rev ki fac sa sal vid sa reine ki dorm."
+  ],
+  [
+   "Lo rev ki dicit ke sa reine dormit facit sa sal.",
+   "lo rev ki dic ke sa reine dorm fac sa sal."
   ],
   [
    "0",
@@ -466,7 +542,7 @@
   ],
   [
    "Year 59, the 3rd!",
-   "yr 59, th 3rd!"
+   "year 59, the 3rd!"
   ],
   [
    "(q x) - 'zz'",

@@ -39,13 +39,24 @@ public final class DeckFootprint {
     record Distances(int version, int centreX, int centreZ, int half, float[] chunks) {
         /** Never more than the true distance from (x, z) to the nearest block of a tall chunk; +inf if none is near. */
         float blocks(double x, double z) {
-            int i = (int) Math.floor(x / 16) - centreX + half;
-            int j = (int) Math.floor(z / 16) - centreZ + half;
+            // Distances are at chunk centres. Interpolate rather than stepping at each chunk boundary;
+            // subtract a chunk diagonal to retain the conservative closure around a mountain.
+            double gx = x / 16 - 0.5;
+            double gz = z / 16 - 0.5;
+            int i = (int) Math.floor(gx) - centreX + half;
+            int j = (int) Math.floor(gz) - centreZ + half;
             int size = 2 * half + 1;
-            if (i < 0 || j < 0 || i >= size || j >= size) {
+            if (i < 0 || j < 0 || i + 1 >= size || j + 1 >= size) {
                 return Float.POSITIVE_INFINITY;
             }
-            return CloudCover.blocksApart(chunks[i * size + j]);
+            float a = chunks[i * size + j], b = chunks[(i + 1) * size + j];
+            float c = chunks[i * size + j + 1], d = chunks[(i + 1) * size + j + 1];
+            if (!Float.isFinite(a) || !Float.isFinite(b) || !Float.isFinite(c) || !Float.isFinite(d)) {
+                return Float.POSITIVE_INFINITY;
+            }
+            double fx = gx - Math.floor(gx), fz = gz - Math.floor(gz);
+            double near = (a * (1 - fx) + b * fx) * (1 - fz) + (c * (1 - fx) + d * fx) * fz;
+            return Math.max(0f, CloudCover.blocksApart((float) near) - 23f);
         }
     }
 

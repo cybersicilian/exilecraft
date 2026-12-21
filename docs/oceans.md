@@ -221,9 +221,18 @@ their own spawn pool (the one axolotls use), so the shallows cannot starve the d
 | Gulper Eel | *Eurypharynx pelecanoides* | `hadal_trench`, `fathom` | Comes to a fishing line and swallows the whole lure, hook and float. What it swallowed is in it when it dies. |
 | Snailfish | *Pseudoliparis swirei* | `hadal_trench` | The deepest fish there is. It lives only near the very bottom of the trenches: to hold one is to have been there. |
 
+**Individual follow-ups.** These first drafts still need their jobs and appearance verified; each issue owns its creature's completion:
+
+- [Narwhal #3648](https://github.com/cybersicilian/exilecraft/issues/3648), [beluga #3649](https://github.com/cybersicilian/exilecraft/issues/3649), [walrus #3650](https://github.com/cybersicilian/exilecraft/issues/3650), [leafy sea dragon #3651](https://github.com/cybersicilian/exilecraft/issues/3651), [wolf eel #3652](https://github.com/cybersicilian/exilecraft/issues/3652).
+- [Basking shark #3653](https://github.com/cybersicilian/exilecraft/issues/3653), [humpback whale #3654](https://github.com/cybersicilian/exilecraft/issues/3654), [krill swarm #3655](https://github.com/cybersicilian/exilecraft/issues/3655), [man o' war #3656](https://github.com/cybersicilian/exilecraft/issues/3656), [Sargassum frogfish #3657](https://github.com/cybersicilian/exilecraft/issues/3657).
+- [Lionfish #3658](https://github.com/cybersicilian/exilecraft/issues/3658), [moray #3659](https://github.com/cybersicilian/exilecraft/issues/3659), [cuttlefish #3660](https://github.com/cybersicilian/exilecraft/issues/3660), [cleaner shrimp #3661](https://github.com/cybersicilian/exilecraft/issues/3661), [whale shark #3662](https://github.com/cybersicilian/exilecraft/issues/3662).
+- [Horseshoe crab #3663](https://github.com/cybersicilian/exilecraft/issues/3663), [hermit crab #3664](https://github.com/cybersicilian/exilecraft/issues/3664), [yeti crab #3665](https://github.com/cybersicilian/exilecraft/issues/3665), [siphonophore #3666](https://github.com/cybersicilian/exilecraft/issues/3666), [vampire squid #3667](https://github.com/cybersicilian/exilecraft/issues/3667).
+- [Oarfish #3668](https://github.com/cybersicilian/exilecraft/issues/3668), [sea cucumber #3669](https://github.com/cybersicilian/exilecraft/issues/3669), [pack crab #3670](https://github.com/cybersicilian/exilecraft/issues/3670), [gulper eel #3671](https://github.com/cybersicilian/exilecraft/issues/3671), [snailfish #3672](https://github.com/cybersicilian/exilecraft/issues/3672).
+
 **Where it stands.** Built, and on a server all twenty-five were summoned in the Fathom and ticked for forty seconds with no errors (23 still stood; the krill swarm and a sea cucumber did not, in a crowd of 25 at one spot that included three krill eaters). Not yet seen in a client, so the models and skins are first drafts
 (boxes and colour ramps) and the paces are untested guesses. No GameTest yet. Simplifications worth knowing: the
 humpback's migration is a spawn rule by local season, not a journey; the horseshoe crab's spawning is a walk up the
 beach with no eggs laid; the hermit crab takes only a nautilus shell; the beluga sings at any structure within three
-chunks, not only wrecks; the gulper keeps a swallowed lure as string and iron. None has a spawn egg or its own drops
-yet. The creature remodel pipeline (docs/creatures.md) can draw over any of them.
+chunks, not only wrecks; the gulper keeps a swallowed lure as string and iron. Spawn eggs are registered for all 25,
+but need client verification (#3628); creature-specific drops remain unfinished (#3624). The creature remodel pipeline
+(docs/creatures.md) can draw over any of them.

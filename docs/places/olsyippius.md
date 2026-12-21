@@ -85,3 +85,27 @@ can fix or force. The stairs always go: the climb on foot is long, never blocked
   its toll ledger.
 - Rumours in every coastal town carry what the lifts are doing (running, stopped, seized).
 - The sky dock is where the Welkin's summit cairns' parties set off from.
+
+## Template integration notes (#3480)
+
+The existing concept and elevation in `tools/structures/models/olsyippius/` describe the whole city, not finished
+building templates. The art pass still needs four designed pieces, their source models and block previews, and their
+NBTs. Use the vanilla `tools/structures/palettes/olsyippius.json` palette and the workflow in
+`docs/structures-from-models.md`.
+
+- The spire door must join the existing south entrance at `BASE` (y 104) without closing the spiral stair or the
+  lift passages. The spire itself remains procedural across the overworld/Welkin overlap; do not replace the whole
+  190-block spire with a template. The quarter's existing `spire` template field reserves its 31×31 plot but
+  `Capitals.lay` does not place quarter templates.
+- The customs house occupies x 6–14, z 72–80 at quay y 68, with its entrance on the west. Preserve access and
+  the existing ledger and loot deliberately when replacing the builder; do not reintroduce a gate toll.
+- The four lighthouses are centred at (±54, ±54) on the quay. Replace the column builder with a template placed at
+  each centre, retaining a visible light and checking the template's footprint against the quay and ramps.
+- The council hall is a planned 13×9 plot, rotated to its street-facing side. `CapitalTemplates` handles this for
+  capital starts, but `Capitals.lay` explicitly omits quarter templates and `Olsyippius.findGenerationPoint` does
+  not add them. Wire the quarter's planned template pieces after its procedural chunk pieces, with the correct
+  origin and floor height; verify all rotations and that city terrain does not overwrite them.
+
+The harbour and spire use chunk-clipped procedural pieces; a replacement must also place each template safely across
+chunk boundaries and respect generation order. Check the four designs in game, including the entrance, interiors,
+lighting, loot, and all chunk seams. None of these templates or placement changes has been implemented yet.

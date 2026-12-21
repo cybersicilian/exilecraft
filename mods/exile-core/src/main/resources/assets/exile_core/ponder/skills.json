@@ -729,7 +729,7 @@
       "family": "skills", "title": "Mining", "components": ["exile_core:spalling_stone", "exile_core:rocker_box", "exile_core:crank_stamp_mill"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
         {"show": [{"id": "exile_core:spalling_stone[facing=south]", "at": [1, 1, 1]}], "focus": [1, 1, 1], "say": "Spalling Stone", "item": "minecraft:raw_iron"},
-        {"show": [{"id": "exile_core:rocker_box[facing=south]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Rocker Box", "item": "exile_core:rocker_box"},
+        {"show": [{"id": "exile_core:rocker_box[facing=south]", "at": [3, 1, 1]}], "focus": [3, 1, 1], "say": "Rocker Box", "item": "create:crushed_raw_iron"},
         {"show": [{"id": "exile_core:crank_stamp_mill[facing=south,loaded=false]", "at": [1, 1, 3]}], "focus": [1, 1, 3], "say": "Crank Stamp Mill", "item": "minecraft:raw_iron"},
         {"focus": [2, 1, 2], "say": "Mining grows with breaking ore and stone by hand, and prospecting."}
       ]

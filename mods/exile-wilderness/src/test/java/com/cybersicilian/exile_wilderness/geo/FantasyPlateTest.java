@@ -89,6 +89,18 @@ class FantasyPlateTest {
     }
 
     @Test
+    void borderGridCoversTheFarEdgeAfterAlignment() {
+        for (int span : new int[] {256, 1600, 4096, 32768}) {
+            int step = FantasyPlate.borderStep(span);
+            for (int start : new int[] {-32767, -1, 0, 1, 32767}) {
+                int origin = Math.floorDiv(start, step) * step;
+                assertTrue(origin <= start);
+                assertTrue((long) origin + (long) step * FantasyPlate.MAX_BORDER_SIDE >= (long) start + span);
+            }
+        }
+    }
+
+    @Test
     void seatKindMatchesFantasyMapPopulationThresholds() {
         assertEquals(SeatKind.CITY, SeatKind.forPeople(700));
         assertEquals(SeatKind.TOWN, SeatKind.forPeople(400));

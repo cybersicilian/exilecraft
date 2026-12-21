@@ -12976,8 +12976,9 @@ star chart: "the Starfall craters, the Reaches' entrances once found"):
   Tinkers' Enderference. 2a, 3a: Mirror Bow and Bounce, Magnetise and the Vibration Bow, Count Staff and Deadeye,
   Regolith Dome and the Frostmaw field all stay; their texts already name different jobs. 4a: Unplate, Disarm and
   Sunder; Shared Stone and Lifeline; Caged Star and Storm of Blades stay, each text already says its own line.
-  5a: all six temporary summons stay, on their stand-ins (Wyrmling as a Phantom, the Wyrm Bead serpent as an
-  Endermite) until their own models are drawn (art issue filed).
+  5a: all six temporary summons stay. The Wyrmling and Wyrm Bead serpent now have dedicated registered types,
+  animated models and textures while retaining Phantom and Endermite behavior; compilation and in-game visual
+  verification remain open under [#3355](https://github.com/cybersicilian/exilecraft/issues/3355).
 - **Who owns folk lives, family, the reeve, relief and the dead (#2325): the Rust sim core, once ported.** Annal
   decision 17 already leans: the Rust rules and the economy database are the authority and the Java realm rules
   retire. Until each hook's port lands with its Java parity fixture, Exile Legends' Java (`folk/`, `family/`,

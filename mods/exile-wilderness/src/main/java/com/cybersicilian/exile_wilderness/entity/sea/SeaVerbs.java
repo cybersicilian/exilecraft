@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_wilderness.entity.sea;
 
 import com.cybersicilian.exile.rules.calendar.Season;
+import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile_core.sky.LocalSeasons;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind;
 import java.util.List;
@@ -256,8 +258,9 @@ final class SeaVerbs {
             }
             case OARFISH -> {
                 // Rises before a storm above.
-                var weather = level.getServer().getWorldData().overworldData();
-                boolean brewing = level.isThundering() || !weather.isRaining() && weather.getRainTime() < 6000;
+                var weather = Sky.outlook(level, here);
+                boolean brewing = weather.thundering()
+                        || weather.next() == Forecast.Change.STORM && weather.inTicks() < 6000;
                 if (brewing && level.getFluidState(here.above(3)).is(FluidTags.WATER)) return here.above(8);
             }
             case SEA_CUCUMBER -> {

@@ -231,8 +231,8 @@ The ways between the overworld and the underground are the two poles and the Out
   Undergarden's floor onto the Nether's roof, and the Nether's floor onto the Core's roof, wherever a player digs
   through. Going down at (x, z) comes out at (x/2, z/2) in the layer below. Going up
   through a roof at (x, z) comes out at (2x, 2z) in the layer above.
-- **Soft gates, no flags.** The bottom of each floor is a seam rock that takes that layer's pick: Act 4 for the
-  hive's and the Undergarden's floors and endgame for the Nether's floor. The wrong pick (or a hand) doesn't wear
+- **Soft gates, no flags.** The bottom of each floor is a seam rock that takes that layer's pick: Act 7 for the hive's floor, Act 4 for the
+  Undergarden's floor and endgame for the Nether's floor. The wrong pick (or a hand) doesn't wear
   through at all (Ian's Q4, 2026-12-16): no break speed, a break cancelled with the wrong-tool mark (`SeamRefusal`).
   Before, it only dropped nothing and was slow. The gate is still the tool and its tags, never a flag.
 
@@ -244,7 +244,7 @@ The ways between the overworld and the underground are the two poles and the Out
   underground only at the poles and the burrows, and the hive's floor opens one way. It runs from the biome
   modifier `layer_seams` (tag `#exile_wilderness:has_layer_seams`, which takes the overworld's biomes for the hive,
   whose biomes they are), and the world updates `globe_seams` and `hive_burrows` replay it into land generated
-  before them. Mantle seam: `needs_iron_tool` (Act 4). Core seam:
+  before them. Hive seam: starsteel, adamant or a tier-8 Tinkers head (Act 7); it shares mantle seam art. Mantle seam: `needs_iron_tool` (Act 4). Core seam:
   `needs_diamond_tool` and `#exile_tinkers:needs_tier_8_tool` (Enderite, Act 8). A wrong pick mines them slowly
   with no drops, as Exile Tinkers' tier 8 does: a soft gate.
 - **Roof height.** The roof's top is read from the generator's noise settings, not the dimension type, because

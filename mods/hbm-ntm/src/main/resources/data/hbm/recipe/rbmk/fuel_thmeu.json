@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "S",
+    "Z",
     "U",
     "S"
   ],
@@ -12,6 +12,9 @@
     },
     "U": {
       "tag": "c:ingots/thorium"
+    },
+    "Z": {
+      "tag": "c:ingots/zirconium"
     }
   },
   "result": {

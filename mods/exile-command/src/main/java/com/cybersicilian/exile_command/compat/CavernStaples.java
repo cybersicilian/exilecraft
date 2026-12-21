@@ -76,6 +76,7 @@ public final class CavernStaples {
         for (ServerLevel level : server.getAllLevels()) {
             for (Map.Entry<UUID, TownBuilds.Town> e : TownBuilds.get(level).towns().entrySet()) {
                 TownBuilds.Town t = e.getValue();
+                if (t.dock != null) CommonsTowns.sky(level, e.getKey());
                 if (t.cavernSite == 0 && t.mouth == null && t.lamps.isEmpty()) continue;
                 if (CommonsTowns.cavern(level, e.getKey(), t.cavernSite)) changed++;
             }

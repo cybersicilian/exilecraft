@@ -1002,14 +1002,63 @@
       "change": "hide"
     },
     {
+      "id": "errand:fish_for_the_table",
+      "act": 1,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
+    },
+    {
+      "id": "exile_core:box_trap",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cloud_fly",
+      "act": 3,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
+    },
+    {
       "id": "exile_core:creel",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_core:cut_bait",
+      "act": 0,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
+    },
+    {
+      "id": "exile_core:dough_ball",
+      "act": 0,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
+    },
+    {
+      "id": "exile_core:fish_pot",
+      "act": 0,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
+    },
+    {
       "id": "exile_core:fish_weir",
       "act": 2,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:glow_bait",
+      "act": 1,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
     },
     {
       "id": "exile_core:lure",
@@ -1018,6 +1067,13 @@
       "skill": "fishing",
       "level": 30,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:prize_bait",
+      "act": 5,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 1
     },
     {
       "id": "exile_core:rod_holder",

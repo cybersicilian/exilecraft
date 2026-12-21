@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.reach;
 
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,7 +45,6 @@ public final class StrikefieldsRule {
     public static final int STRIKE_FE = 50_000;
     private static final int TICK_INTERVAL = 120;
     private static final int ROD_SCAN = 24;
-    private static final int COVER_RADIUS = 12;
 
     private StrikefieldsRule() {}
 
@@ -78,13 +78,16 @@ public final class StrikefieldsRule {
 
         for (ServerPlayer player : level.players()) {
             if (player.isSpectator()) continue;
-            BlockPos rod = tallestRodNear(level, player.blockPosition(), ROD_SCAN);
-            if (rod != null) {
+            BlockPos at = player.blockPosition();
+            boolean thunder = Sky.source(level).storms(level, at, 0).stream()
+                    .anyMatch(storm -> storm.kind().soaks() && storm.covers(player.getX(), player.getZ()));
+            if (!thunder) continue;
+            BlockPos rod = tallestRodNear(level, at, ROD_SCAN);
+            if (rod != null && (rod.getY() >= player.getEyeY() || !level.canSeeSky(at))) {
                 strikeRod(level, rod);
                 continue;
             }
             // No lightning rod in range: hazard seeks an exposed player as tallest conductor
-            BlockPos at = player.blockPosition();
             if (!level.canSeeSky(at)) continue;
             if (player.isCreative() || isGrounded(player)) {
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(),
@@ -134,8 +137,8 @@ public final class StrikefieldsRule {
     private static BlockPos tallestRodNear(ServerLevel level, BlockPos center, int radius) {
         BlockPos best = null;
         int bestY = Integer.MIN_VALUE;
-        for (int dx = -radius; dx <= radius; dx += 2) {
-            for (int dz = -radius; dz <= radius; dz += 2) {
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
                 BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
                         center.offset(dx, 0, dz)).below();
                 if (!level.getBlockState(top).is(Blocks.LIGHTNING_ROD)) continue;
@@ -143,15 +146,6 @@ public final class StrikefieldsRule {
                     bestY = top.getY();
                     best = top.immutable();
                 }
-            }
-        }
-        if (best != null) return best;
-        // Exact scan inside COVER_RADIUS so single-block rods are never missed by the stride
-        for (BlockPos p : BlockPos.betweenClosed(center.offset(-COVER_RADIUS, -2, -COVER_RADIUS),
-                center.offset(COVER_RADIUS, 12, COVER_RADIUS))) {
-            if (level.getBlockState(p).is(Blocks.LIGHTNING_ROD) && p.getY() > bestY) {
-                bestY = p.getY();
-                best = p.immutable();
             }
         }
         return best;
