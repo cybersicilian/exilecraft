@@ -150,6 +150,12 @@ Dimstair). The bestiary's Abyssal Chasm entries now list the Fathom's zones as h
 **Stand-ins.** Hold shell is calcite and smooth quartz, lamp polyps are froglights, and the Deep Ones' stone falls
 back to blackstone without Alex's Caves. Their own blocks, with the growing-on-a-frame verb, are #3617.
 
+### Pressure implementation investigation (2026-12-21, #3689)
+
+The existing Deep sources match `#exile_core:exposure/the_deep`, which contains deep-ocean biomes and Alex's Caves' Abyssal Chasm, but none of the Fathom's three biomes. Pressure and the depth-meter band therefore drop to zero after crossing into the Fathom. Adding those biomes to the tag unchanged is not a fix: its ten-block bands reach over 100 at the bottom, while `sealed_vehicles` exempts a matching direct vehicle at every depth. Fathom sea level remains 63, and crossing keeps Y: the downward seam at y < -20 is already about 84 blocks deep, so any wider-band curve must preserve the existing dose and breath squeeze across the seam in both directions. Light doubles both through a second source. Air at the head, water breathing and oxygen bonus have distinct effects; preserve them when implementing the new curve. The seam moves the root entity and its riders through `changeDimension`; rated hull protection and rider continuity still need actual vehicle tests.
+
+No pressure or hull behavior has been changed yet. Design and implement a continuous depth curve and explicit, data-driven hull limits, then test the seam, lit and dark water, breathing and protection, air pockets, rated and unrated vehicles, and riders in game. The game-slot guard could not inspect processes in this sandbox and refused its status check; no game was launched.
+
 ## What is down there
 
 Lean pieces on systems the pack already has. Each zone is a biome by depth, so its water colour, sound bed, spawns

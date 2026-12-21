@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Fathom places [#3690](https://github.com/cybersicilian/exilecraft/issues/3690):** Six sea-floor structures have stage graph entries and progression ledger rows. The act 5 placement is organizational; depth, air and pressure are soft access constraints, not a boss flag. Generated maps and locate functions pass static checks; pressure bands and hull ratings remain under #3689, and in-game verification remains in the Fathom follow-up issues.
 
+**Fathom pressure [#3689](https://github.com/cybersicilian/exilecraft/issues/3689):** Investigation found the Deep biome tag excludes all Fathom biomes, so exposure and sounding drop to zero across the seam; its existing vehicle tag has no depth rating. No behavior changed. Implement a continuous curve and rated hulls, and verify protection, seam and vehicle behavior in game; game-slot status was refused because process inspection is unavailable in this sandbox. Details in `docs/fathom.md`.
+
 **Hole audit [#3694](https://github.com/cybersicilian/exilecraft/issues/3694):** Item-stack components and Tinkers material selectors no longer produce item-registry false positives; their actual item matches and ordinary item tags remain checked. Representative Python tests pass, and the full audit no longer reports reach foci or anvil_metals. Other audit findings remain under #3498.
 
 **Purpose verbs [#3695](https://github.com/cybersicilian/exilecraft/issues/3695):** Recorded implementation-backed jobs for Kobeko, Magpie and Former Self; Kobeko’s row follows the technical-entity wildcard so the audit sees it. The Kobeko menu holds equipment, not general cargo.
