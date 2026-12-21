@@ -1,6 +1,7 @@
 {
   "_comment": "Act 2 capstone (steam_survey, #3258): Act 2's Space Elevator batch: scales Shardglass and brass production to unlock steam engine, mechanical crafter, arm and speed controller patterns. Written by gen_research.py from research.json.",
   "prerequisites": [
+    "exile:act2/accessories",
     "exile:act2/create_core",
     "exile:act2/decor",
     "exile:act2/explosives",

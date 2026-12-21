@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 1 workshop (#1145): its 9 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 workshop (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
@@ -13,11 +13,12 @@
     "create_integrated_farming:roost",
     "exile_core:cauldron",
     "exile_core:red_signal_wire",
+    "exile_core:starglass_focus",
     "immersive_weathering:plate_iron",
     "irons_spellbooks:brazier",
     "neovitae:guide_book",
     "species:cranktrap",
     "twilightforest:iron_ladder"
   ],
-  "order": 128
+  "order": 129
 }

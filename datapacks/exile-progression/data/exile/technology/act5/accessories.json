@@ -1,0 +1,25 @@
+{
+  "_comment": "Act 5 accessories (#1145): its 6 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act4/accessories"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 52,
+  "time": 25,
+  "unlocks": [
+    "exile_core:aegis_phylactery",
+    "exile_core:blast_boots",
+    "exile_core:bloodletters_cuff",
+    "exile_core:cinder_wings",
+    "exile_core:powder_harness",
+    "exile_core:sinew_sling"
+  ],
+  "order": 500
+}
