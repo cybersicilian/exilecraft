@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Mob scaling [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) (12/20):** Census now lists rare bestiary entities per act. Runtime rare budgets, party scaling, look-at marking, spawn-pack reader and Act 0–5 data remain, as does the requested GameTest. `spawn_packs/rare.json` is a generated rare index, not an act pack; the yardstick uses `health_solo` and `big_raw_damage` for mid-boss windows.
 
+**Generated quays [#3507](https://github.com/cybersicilian/exilecraft/issues/3507) (12/20):** Investigation only; placement and late sea-lane integration remain. [Details](docs/handoff/wayworks-2026-12.md).
+
 **Keel Widow [#3508](https://github.com/cybersicilian/exilecraft/issues/3508) (12/20):** Organ drop uncompiled; lure, bank, encounter, icon and verification remain. See `docs/bosses/32-keel-widow.md`.
 
 **Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Recipes and gem matching wired; Java uncompiled and game verification remains. [Details](docs/handoff/current-state-archive.md).
