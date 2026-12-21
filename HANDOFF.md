@@ -71,7 +71,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Tolling Ring [#2646](https://github.com/cybersicilian/exilecraft/issues/2646) (12/20):** Chain, clip, sprites and sounds wired; compilation and in-game verification remain.
 
-
 **Fishing progression [#3608](https://github.com/cybersicilian/exilecraft/issues/3608) (12/20):** Progression regenerated; checks pass, in-game XP untested. [Details](docs/handoff/current-state-archive.md).
 **Annal daemon [#3189](https://github.com/cybersicilian/exilecraft/issues/3189) (12/20):** Recovery fixed; U2 work remains. [Details](docs/handoff/current-state-archive.md).
 
@@ -331,7 +330,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:02 MST** · codex-mcp-client · `h-024431` — Add Deepsong and Between sound-derived parity fixtures and refresh stale generated fixtures (#3586). **Next:** Keep #3586 open: run the requested Gradle tests and compilation with access to the shared build queue, then inspect low/high comprehension notes, held reading, books and signs in game through the gam…
 - **2026-12-20 21:58 MST** · codex-mcp-client · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available.
 - **2026-12-20 21:57 MST** · me · `h-b51eb8` — Route #3641 stabilizer GameTest plate use through formed-machine dispatch and assert return position; prerequisites already fail when absent. **Next:** Keep #3641 open: build and run Frontier GameTests with game-slot access; verify the round trip and address any compile or runtime failures.
-- **2026-12-20 21:50 MST** · codex-mcp-client · `h-d82100` — Partially implement #3592: sky import appetites and dock discovery marks, including backfill of existing docked towns. **Next:** Keep #3592 open: implement sky commodity exports, flyer kit and usable roost islets, working airship berths and water; compile and verify discovery and market in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
