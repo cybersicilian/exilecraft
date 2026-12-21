@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 22:08 MST, by codex-mcp-client: Add phase timings for new-world survey and history (#3010); document remaining performance and parity work. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 22:11 MST, by me: Investigated Wayworks helper reproducibility (#3563); no pin implemented Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563) (12/20):** Investigated reproducibility; no pin implemented. The compiled fallback contains 156 towns, but a local checkout, dependencies and host mods still affect future live plans. [Findings and next checks](docs/handoff/wayworks-2026-12.md).
 
 **New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Added survey and history phase timing to locate the current bottleneck; this does not reduce startup time. Java is uncompiled and no fresh-world timing or history parity check was run. The target and next checks are in [the startup handoff](docs/handoff/world-startup-3010.md).
 
@@ -311,11 +313,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 22:11 MST** · me · `ej/20261220-221023-541e9c` at `bffcf2d`, no commits · `h-e644da` — Investigated Wayworks helper reproducibility (#3563); no pin implemented **Next:** Keep #3563 open: implement an immutable helper or enforce a complete world fingerprint, cover legacy worlds and missing helpers, then verify generation and reload. **Decided:** A checkout commit alone cannot identify dirty source, Python dependencies, the shipped worker or host mod inputs.
 - **2026-12-20 22:08 MST** · codex-mcp-client · `ej/20261220-220628-c73217` at `e410497`, no commits · `h-a45db0` — Add phase timings for new-world survey and history (#3010); document remaining performance and parity work. **Next:** Keep #3010 open: compile when requested, capture a fresh-world startup on Ian's Mac, profile the dominant phase, optimize, and verify sub-minute join and same-seed history parity. **Decided:** Retain the existing complete pre-spawn history because world generation depends on it; timings alone do not speed startup.
-- **2026-12-20 22:06 MST** · me · `ej/20261220-220447-815977` at `e410497`, no commits · `h-a78e02` — Add an Act 7 hive seam and tier-7 Tinkers head gate (#3566). **Next:** Keep #3566 open: compile and run the tier and globe GameTests, verify refusal and existing-world replay in game. **Decided:** Use Act 7 starsteel and adamant plus tier-8 heads; reuse mantle art for the same seam rock.
-- **2026-12-20 22:02 MST** · codex-mcp-client · `ej/20261220-220043-63e0bf` at `45008df`, no commits · `h-024431` — Add Deepsong and Between sound-derived parity fixtures and refresh stale generated fixtures (#3586). **Next:** Keep #3586 open: run the requested Gradle tests and compilation with access to the shared build queue, then inspect low/high comprehension notes, held reading, books and signs in game through the game slot. **Decided:** Generate fixtures from the same tongue specifications as the installed scripts; refresh all existing stale fixtures so parity --check remains meaningful.
-- **2026-12-20 21:58 MST** · codex-mcp-client · `ej/20261220-215647-d55546` at `c6a2489`, no commits · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available. **Decided:** Do not assert visual approval from source PNGs; rift is a translucent model requiring contextual review.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 22:06 MST** · me · `h-a78e02` — Add an Act 7 hive seam and tier-7 Tinkers head gate (#3566). **Next:** Keep #3566 open: compile and run the tier and globe GameTests, verify refusal and existing-world replay in game.
+- **2026-12-20 22:02 MST** · codex-mcp-client · `h-024431` — Add Deepsong and Between sound-derived parity fixtures and refresh stale generated fixtures (#3586). **Next:** Keep #3586 open: run the requested Gradle tests and compilation with access to the shared build queue, then inspect low/high comprehension notes, held reading, books and signs in game through the gam…
+- **2026-12-20 21:58 MST** · codex-mcp-client · `h-7113d4` — Audit Reach sprite provenance and fitting for #3639; all three item textures exactly match their existing committed draft and fitter. **Next:** Keep #3639 open: recover or redraw ore and rift with source provenance, review all five at 16 px in-game against their applicable guides when the display and game slot are available.
 - **2026-12-20 21:57 MST** · me · `h-b51eb8` — Route #3641 stabilizer GameTest plate use through formed-machine dispatch and assert return position; prerequisites already fail when absent. **Next:** Keep #3641 open: build and run Frontier GameTests with game-slot access; verify the round trip and address any compile or runtime failures.
 - **2026-12-20 21:50 MST** · codex-mcp-client · `h-d82100` — Partially implement #3592: sky import appetites and dock discovery marks, including backfill of existing docked towns. **Next:** Keep #3592 open: implement sky commodity exports, flyer kit and usable roost islets, working airship berths and water; compile and verify discovery and market in game.
 - **2026-12-20 21:50 MST** · codex-mcp-client · `h-9d49a6` — Investigate planner-free commission library and record actual template footprint (#3620) **Next:** Keep #3620 open: generate library, fit measured footprints, persist Dressing substitutions, and verify a planner-free commission in game.
@@ -326,7 +329,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 21:40 MST** · codex-mcp-client · `h-7d25ae` — Fix seasonal giant target selection to use invasion-eligible towns; verify existing pure rules tests and bestiary data (#3381). **Next:** Keep #3381 open for requested later build, WinterGiant GameTest and in-game verification, including watched-town range and target selection.
 - **2026-12-20 21:38 MST** · me · `h-5bc676` — Add standalone check for shipped provocation thresholds (#3375) **Next:** Keep #3375 open: replace placeholder mobs with a grove warden and species-specific predators; implement hive and jelly; verify machine, spawn and in-game behavior.
 - **2026-12-20 21:34 MST** · me · `h-661282` — Prevent skipped warnings and isolate hunting provocations by species (#3375) **Next:** Keep #3375 open: implement species-appropriate predators and actual grove warden and hive/jelly behavior; compile and verify machine and spawn integration in game.
-- **2026-12-20 21:34 MST** · codex-mcp-client · `h-3728bf` — Correct affix act gating and Charged conductive armour detection (#3373) **Next:** Keep #3373 open: compile and verify multi-trait icons and telegraphs, and Charged against metal and nonmetal armour in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
