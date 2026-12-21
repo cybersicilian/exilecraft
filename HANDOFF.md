@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 18:07 MST, by me: Audit existing windmill work and clarify remaining verification Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 18:10 MST, by me: Audit existing seed packet test fix and attempt module GameTest Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** The drop-enabled crop breaks are present in 9f461a893; the prior packaged GameTest runner passed both pinned-packet tests. The required module-specific `:exile-genomics:runGameTestServer` remains unverified: this sandbox denied the Gradle wrapper lock in `~/.gradle`, and the game-slot status could not inspect processes. Run through the game-slot guard in an environment with access; keep #3525 open.
 
 **Windmill [#2700](https://github.com/cybersicilian/exilecraft/issues/2700) (12/20):** Existing forming trigger, speed upgrades and GameTest inspected. The test checks the speed registry, skips successfully without Create, and does not prove bearing output; compilation, actual GameTest and client verification remain. The build queue could not create its cache directory in this sandbox. The mill-specific sound and town worldgen remain open; LTAB lists `big_windmill` in its plains structure set but town placement and appearance are unverified. See [windmills](docs/windmills.md).
 
@@ -257,11 +259,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 18:10 MST** · me · `ej/20261220-180926-40eaf9` at `705430d`, no commits · `h-38b12a` — Audit existing seed packet test fix and attempt module GameTest **Next:** Keep #3525 open; run :exile-genomics:runGameTestServer with the game-slot guard in an environment with Gradle cache and process access, and verify both pinned-packet tests. **Decided:** Retain the existing drop-enabled breaks; packaged runner evidence does not establish the requested module-specific run.
 - **2026-12-20 18:07 MST** · me · `ej/20261220-180526-802a22` `c1f2383`→`70cdc16` (1 commit) · `h-6ad61e` — Audit existing windmill work and clarify remaining verification **Next:** Keep #2700 open: build with the shared queue, run a Create-loaded GameTest that asserts bearing output, check client rendering and goggles, implement the mill sound and town worldgen. **Decided:** Speed upgrades and forming trigger already implemented; the registry-only GameTest is not evidence of bearing output.
 - **2026-12-20 18:05 MST** · me · `ej/20261220-180315-2c3b0a` at `c1f2383`, no commits · `h-51a4e0` — Recheck Annal U1 kernel tests and renew stale T1 law receipt **Next:** Keep #3165 open: measure full world-size re-roll including restored root; obtain K9–K16 acceptance and freeze the waist; #3184 remains open. **Decided:** Report the small in-memory branch timing separately from the unmeasured world-size end-to-end gate; receipt verifies fold_snoc only.
-- **2026-12-20 18:05 MST** · codex-mcp-client · `ej/20261220-180343-6e60bd` `c1f2383`→`9235015` (1 commit) · `h-ad1377` — Correct stale Annal epic and factory roadmap status against existing implementation and issues. **Next:** Continue phase acceptance work under #3163: U1 #3165, U3 integration and recorded parity #3167/#3185, and bottleneck performance #3186. No Cargo or Gradle builds without Ian's word. **Decided:** Preserve migration gates and keep the epic open; corrected sample count is not the bottleneck benchmark.
-- **2026-12-20 17:56 MST** · me · `ej/20261220-175418-7eff13` at `a03da0f`, no commits · `h-e148f6` — Correct Annal event sample duration and skipped-step accounting; 261891 of 449618 steps skipped **Next:** Keep #3186 open: implement exact part-speed acceleration and a sub-second bottlenecked year benchmark. **Decided:** Measure samples from their initial time and require more than half of actual full steps skipped.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 18:05 MST** · codex-mcp-client · `h-ad1377` — Correct stale Annal epic and factory roadmap status against existing implementation and issues. **Next:** Continue phase acceptance work under #3163: U1 #3165, U3 integration and recorded parity #3167/#3185, and bottleneck performance #3186.
+- **2026-12-20 17:56 MST** · me · `h-e148f6` — Correct Annal event sample duration and skipped-step accounting; 261891 of 449618 steps skipped **Next:** Keep #3186 open: implement exact part-speed acceleration and a sub-second bottlenecked year benchmark.
 - **2026-12-20 17:51 MST** · me · `h-0ade43` — Verify gorse integration and preserve item sprites during regeneration **Next:** Keep #3266 open for compilation and new-world gameplay verification of placement, drops, dye and kiln fuel.
 - **2026-12-20 17:48 MST** · me · `h-319119` — Inspect existing Outwash rock flour source and gem polish integration **Next:** Keep #3271 open: verify gravel find, polish recipes and lapidary use in game.
 - **2026-12-20 17:46 MST** · me · `h-605481` — Document and inspect existing termite clay refractory integration **Next:** Keep #3274 open; verify mound drops, firing and kiln fuel reduction in game, including placed-block behavior.
@@ -272,7 +275,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 17:27 MST** · me · `h-0eedca` — Fixed portable geometry and feeder tests; rules and module Cargo suites pass **Next:** Implement #1920 trade in Java and Rust SyntheticTowns history and verify golden parity; current trade only runs in the live module ledger. **Issues:** closed #3645.
 - **2026-12-20 17:19 MST** · me · `h-b895f2` — Anchor existing delve story contents to set-piece role glyphs **Next:** Keep #3241 open: verify delves and Haunts in game, test traversal and implement missing role, whole-delve and world-once semantics.
 - **2026-12-20 17:11 MST** · codex-mcp-client · `h-e55152` — Draw SCP crab, pest and power leech texture atlases **Next:** Review all five appearances in a client at game scale; #3281 remains open because game-slot process inspection is denied in sandbox.
-- **2026-12-20 17:10 MST** · me · `h-311332` — Prevent realm letter events being skipped without a chronicle teller and refresh the local order view **Next:** Keep #2310 open: compile and exercise actual map-table click through a forged-claim war and season-event plot delivery and reply; inspect offline delivery and local/module turn behavior.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
