@@ -10,6 +10,7 @@ import com.cybersicilian.exile_wilderness.city.Terraces;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -71,6 +72,9 @@ final class CityGround {
                 byte v = g.get(x, z);
                 double out = s.dist(x, z) - s.wallRadius();
                 if (v == CityGrid.OUTSIDE) {
+                    if (skirt && landing(c, g, gr, x, z, top[k], surf[k], dirt, stone)) {
+                        continue;
+                    }
                     if (skirt && out <= CapitalStructure.SKIRT + (s.radius() - s.wallRadius()) && Math.max(Math.abs(x), Math.abs(z)) <= reach) {
                         skirt(c, x, z, top[k], surf[k], cover[k], Math.min(1.0, out / (CapitalStructure.SKIRT + 2.0)), dirt);
                     }
@@ -137,6 +141,29 @@ final class CityGround {
             }
             c.set(x, want, z, skin);
         }
+    }
+
+    /** Extend an avenue over adjacent water, descending one block per column to the water line. */
+    private static boolean landing(CityCanvas c, CityGrid g, Map<String, String> ground, int x, int z,
+                                   int top, int surf, BlockState dirt, BlockState stone) {
+        int r = g.r;
+        int distance = Math.max(Math.abs(x), Math.abs(z)) - r;
+        if (distance < 1 || distance > CapitalStructure.SKIRT || surf > 0 || surf - 1 < -1 - CapitalStructure.SKIRT) {
+            return false;
+        }
+        int edgeX = Math.clamp(x, -r, r);
+        int edgeZ = Math.clamp(z, -r, r);
+        if (g.get(edgeX, edgeZ) != CityGrid.AVENUE || g.height(edgeX, edgeZ) != 0
+                || !c.get(x, surf - 1, z).getFluidState().is(FluidTags.WATER)) {
+            return false;
+        }
+        int height = Math.max(surf - 1, -1 - distance);
+        for (int y = height + 1; y < surf; y++) c.set(x, y, z, CityCanvas.AIR);
+        for (int y = height - 1; y > top && y >= -FILL; y--) {
+            c.set(x, y, z, y < height - 3 ? stone : dirt);
+        }
+        c.set(x, height, z, CityCanvas.vary(ground.get("approach"), x, z, Blocks.DIRT_PATH.defaultBlockState()));
+        return true;
     }
 
     /** A little grass and the odd flower on open ground; the same tufts whichever chunk draws them. */
