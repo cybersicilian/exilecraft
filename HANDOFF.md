@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 17:03 MST, by me: Audited #2288 and corrected command crater seeding to use the placed structure centre. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 17:10 MST, by me: Prevent realm letter events being skipped without a chronicle teller and refresh the local order view Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+- [#2310](https://github.com/cybersicilian/exilecraft/issues/2310): existing map folio and signed letters submit realm orders. Letter events now run even without a chronicle teller, and the cached local view is invalidated when orders change. Still uncompiled and unverified in game: exercise actual table click through forged-claim war and season-event delivery through letter reply; the existing GameTest calls submission and delivery directly and does not prove either end-to-end outcome. Check offline recipients and local versus module turn behavior.
 
 **Hollowed oath [#3308](https://github.com/cybersicilian/exilecraft/issues/3308) (12/20):** Existing oath and title adapter paths were audited. The defector must now be near both player and member; a regression GameTest was added. The bargain test bypasses the real place check, whose blackstone heuristic admits other citadel rooms. Use generated sigil-hall room bounds and test actual interactions, including the Vigil titled beat. Java is uncompiled and GameTests unrun; #3308 remains open.
 
@@ -237,11 +239,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-20 17:03 MST** · me · `ej/20261220-170224-b82968` at `93681d7`, no commits · `h-aab1af` — Audited #2288 and corrected command crater seeding to use the placed structure centre. **Next:** Keep #2288 open: compile and run Starwake GameTests and command-placed crater in game; verify overwrite, gamerule and Harmonizer, and inspect alien textures. **Decided:** Seed around the actual AE2 structure centre, matching live Starfall placement; preserve fallback crater behavior.
+- **2026-12-20 17:10 MST** · me · `ej/20261220-170820-357bfd` at `6ce5ec1`, no commits · `h-311332` — Prevent realm letter events being skipped without a chronicle teller and refresh the local order view **Next:** Keep #2310 open: compile and exercise actual map-table click through a forged-claim war and season-event plot delivery and reply; inspect offline delivery and local/module turn behavior. **Decided:** Realm gameplay letters and seasonal order clearing do not depend on chronicle availability; invalidate the cached view when orders change.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 17:03 MST** · me · `h-aab1af` — Audited #2288 and corrected command crater seeding to use the placed structure centre. **Next:** Keep #2288 open: compile and run Starwake GameTests and command-placed crater in game; verify overwrite, gamerule and Harmonizer, and inspect alien textures.
 - **2026-12-20 17:01 MST** · codex-mcp-client · `h-8551bd` — Installed and tested wave 9 through bf30ea225. **Next:** Trace server waits and chunk loading under comparable load in #3573.
 - **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
 - **2026-12-20 16:45 MST** · me · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 16:42 MST** · me · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md
 - **2026-12-20 16:39 MST** · me · `h-6b830a` — Added isolated hunger and famine timing rules for #2239; live integration remains **Next:** Wire individual feeding and persistence, specialist and spouse priority, migration, famine shocks and relief, deaths and Chronicle; verify seeded end-to-end scenario.
 - **2026-12-20 16:23 MST** · me · `h-4c453a` — Audited #2182 and fixed Starwake priority and night Starborn souring target **Next:** Implement requested Resonant mote item and drop; run spawn, trait, shardling and invasion GameTests when game-slot process inspection works; retain #2182 open
@@ -252,7 +255,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 09:35 MST** · me · `h-467b0d` — Audited existing #1913 bombard and gun crew implementation; game slot process inspection denied **Next:** Run BombardGameTest and GunCrewGameTest through game slots; verify real Superb Warfare artillery and implement vehicle sorties; test bombard movement and shield placement.
 - **2026-12-20 09:34 MST** · me · `h-8d86a8` — Audit #1910 siege path; deliver events independent of teller and report faded sieges with unique run deeds **Next:** Complete pending siege retry and two-night pacing; exercise real SiegeRaised-to-outcome GameTest and off-screen behavior.
 - **2026-12-20 09:16 MST** · me · `h-aef369` — Recovered pure Java court and council rules for #1927; seven court tests and seven historical goldens pass **Next:** Finish player rulings, court days and live council integration for both database-clock and local seasons; add LIVE council golden and run requested Gradle build.
-- **2026-12-20 09:15 MST** · me · `h-714f39` — Placed Hollowing heart in generated Haunts and removed lantern interaction (#3244). **Next:** Complete affix-specific overcap, enforce sealing across modification paths, register tests and verify in a Haunt; #3244 remains open.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
