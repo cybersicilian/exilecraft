@@ -150,6 +150,23 @@ Dimstair). The bestiary's Abyssal Chasm entries now list the Fathom's zones as h
 **Stand-ins.** Hold shell is calcite and smooth quartz, lamp polyps are froglights, and the Deep Ones' stone falls
 back to blackstone without Alex's Caves. Their own blocks, with the growing-on-a-frame verb, are #3617.
 
+### Shell and polyp implementation notes (#3674, 2026-12-21)
+
+No new blocks or art have been implemented. `SeaLineBlock` is a vertical hanging crop: it requires support above,
+increments age in place under tagged salt water, and harvests back to age zero. It does not grow a solid wall along
+a planned frame. Its salt-water biome tag currently contains ocean and beach tags, not the Fathom biomes; adding a
+Fathom crop requires explicitly supporting those waters without accidentally changing oyster or kelp behavior.
+Design a frame and seed path that grows one solid, air-holding shell block at a time, and a polyp grown on shell with
+feeding and brightness; preserve the existing sea farms. Define acquisition and drops so the loop is playable.
+
+`FathomLandmarks` uses calcite, smooth quartz and dead coral in shell palettes, pearlescent and verdant froglights for
+lamps, sea pickles for young polyps and dead bubble coral for dark ones. Lamps occur both underwater and in the dry
+waystation dome, so generated states must be valid in both environments. Replace the relevant stand-ins with suitable
+living and dead states without changing the intentionally holed dead hold. Block faces follow
+`tools/textures/README.md`; item sprites follow `docs/sprite-style.md`. Add growth and placement coverage, then inspect
+both blocks and their generated landmarks in a client. On 2026-12-21 `tools/game-slot/game-slot.sh status` refused
+process inspection in this sandbox; no client was launched.
+
 ### Sound beds (2026-12-21, #3687)
 
 All three Fathom biomes are named in AmbientSounds’ ocean region by `tools/soundbeds.py` (under
