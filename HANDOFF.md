@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 21:40 MST, by codex-mcp-client: Fix seasonal giant target selection to use invasion-eligible towns; verify existing pure rules tests and bestiary data (#3381). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 21:48 MST, by codex-mcp-client: Use local weather outlook for oarfish and attempt #3559 verification; rain guard passes. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+- [#3559](https://github.com/cybersicilian/exilecraft/issues/3559): the rain guard passes after moving oarfish storm sensing to the local outlook. The requested Gradle build could not start because the sandbox denied the rolling queue's cache directory; game-slot process inspection was also denied. Build, fresh-world Wayworks and pack weather checks remain open; see the issue comment for the exact checks.
 
 **Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** Existing seasonal giant, bestiary and rules tests are present. Target selection now considers only towns eligible for an invasion, preventing an unwatched larger town from blocking a watched one. Three pure rules tests passed with a standalone Java harness; Legends integration is uncompiled and its GameTest and in-game encounter remain unverified. Invasions require a player within 128 blocks, despite the giant rules' 512-block selection range; assess that constraint in the game check.
 
@@ -298,11 +300,14 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-20 21:40 MST** · codex-mcp-client · `ej/20261220-213839-ba31b5` at `3d03a2a`, no commits · `h-7d25ae` — Fix seasonal giant target selection to use invasion-eligible towns; verify existing pure rules tests and bestiary data (#3381). **Next:** Keep #3381 open for requested later build, WinterGiant GameTest and in-game verification, including watched-town range and target selection. **Decided:** Reuse invasion eligibility before selecting the largest target, so an unwatched town cannot prevent an eligible one from being heralded.
-- **2026-12-20 21:38 MST** · me · `ej/20261220-213646-59f01c` `d85b688`→`3d03a2a` (3 commits) · `h-5bc676` — Add standalone check for shipped provocation thresholds (#3375) **Next:** Keep #3375 open: replace placeholder mobs with a grove warden and species-specific predators; implement hive and jelly; verify machine, spawn and in-game behavior. **Decided:** Check the shipped JSON rows against the pure rule without Gradle; do not present placeholder encounters as complete.
-- **2026-12-20 21:34 MST** · me · `ej/20261220-213323-a8add2` `db76027`→`b8653c2` (1 commit) · `h-661282` — Prevent skipped warnings and isolate hunting provocations by species (#3375) **Next:** Keep #3375 open: implement species-appropriate predators and actual grove warden and hive/jelly behavior; compile and verify machine and spawn integration in game. **Decided:** A threshold-crossing action always warns first; counters for hunting are per species and only player kills provoke.
-- **2026-12-20 21:34 MST** · codex-mcp-client · `ej/20261220-213141-0048eb` `db76027`→`83af821` (1 commit) · `h-3728bf` — Correct affix act gating and Charged conductive armour detection (#3373) **Next:** Keep #3373 open: compile and verify multi-trait icons and telegraphs, and Charged against metal and nonmetal armour in game. **Decided:** Reuse weather conductivity and Tinkers material detector for Charged; never unlock closed rows by fallback.
+- **2026-12-20 21:48 MST** · codex-mcp-client · `ej/20261220-214535-3b19b9` at `e60333e`, no commits · `h-16e02e` — Use local weather outlook for oarfish and attempt #3559 verification; rain guard passes. **Next:** Keep #3559 open: run requested Gradle tests and compiles, fresh-world tower/keep and saved choice checks, and all pack weather checks where build and game slots are accessible. **Decided:** Use the same local Sky.outlook forecast as the weather radio for the oarfish storm sense.
+- **2026-12-20 21:46 MST** · codex-mcp-client · `ej/20261220-214504-5a6fcf` at `e60333e`, no commits · `h-1a6728` — Select period glass panes for commissioned buildings (#3622) **Next:** Keep #3622 open for Java compilation and in-game commission bill verification. **Decided:** Prefer wall-matched stocked period panes, falling back to a registered period pane; replace plain window cells at template output.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 21:45 MST** · codex-mcp-client · `h-a2a611` — Guard selected seabed landmark sites and vanilla monument starts against open abyss columns (#3610). **Next:** Keep #3610 open: guard overworld Vent Field smoker, floor and sulphide mound features without disabling Fathom placements; compile and boot, then audit seabed placement heights.
+- **2026-12-20 21:40 MST** · codex-mcp-client · `h-7d25ae` — Fix seasonal giant target selection to use invasion-eligible towns; verify existing pure rules tests and bestiary data (#3381). **Next:** Keep #3381 open for requested later build, WinterGiant GameTest and in-game verification, including watched-town range and target selection.
+- **2026-12-20 21:38 MST** · me · `h-5bc676` — Add standalone check for shipped provocation thresholds (#3375) **Next:** Keep #3375 open: replace placeholder mobs with a grove warden and species-specific predators; implement hive and jelly; verify machine, spawn and in-game behavior.
+- **2026-12-20 21:34 MST** · me · `h-661282` — Prevent skipped warnings and isolate hunting provocations by species (#3375) **Next:** Keep #3375 open: implement species-appropriate predators and actual grove warden and hive/jelly behavior; compile and verify machine and spawn integration in game.
+- **2026-12-20 21:34 MST** · codex-mcp-client · `h-3728bf` — Correct affix act gating and Charged conductive armour detection (#3373) **Next:** Keep #3373 open: compile and verify multi-trait icons and telegraphs, and Charged against metal and nonmetal armour in game.
 - **2026-12-20 21:28 MST** · me · `h-76ab9e` — Add campfire burning of glasswort into soda ash (#3350) **Next:** Keep #3350 open for full installed-mod reuse audit and in-game verification of Salt Marsh generation, campfire and glass recipe.
 - **2026-12-20 21:21 MST** · me · `h-54f5ef` — List rare creatures per act in the content census **Next:** Keep #3521 open: implement rare budget and party scaling, look-at marker, act spawn packs and reader; verify spawn composition in GameTest.
 - **2026-12-20 21:21 MST** · me · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game.
@@ -311,9 +316,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 21:15 MST** · me · `h-96abaa` — Investigate generated town quay integration **Next:** Keep #3507 open: implement coastal and late sea-lane quay placement and verify feature, room, and BARGE behavior
 - **2026-12-20 21:15 MST** · me · `h-2b3c45` — Add amp eel organ drop for Keel Widow **Next:** Keep #3508 open: build lure, Drowned Bank, swell and full fight, assets and verify trial and generation; replace organ placeholder icon
 - **2026-12-20 21:10 MST** · me · `h-00a4a4` — Wire beryllium and zirconium element roads and repair thorium lab requirements **Next:** Keep #2782 open: verify pack tags, recipe visibility, gem ingredient and thorium sources in game; Java uncompiled
-- **2026-12-20 21:08 MST** · codex-mcp-client · `h-0f9237` — Generate sky critter prompts and register remodels ahead of their assets. **Next:** Keep #2785 open: draft both concept sheets and model files where nested Codex shell works; generate assets and verify client and bestiary.
-- **2026-12-20 20:35 MST** · me · `h-9afd9f` — Gate Strikefields strikes on storms and enable Weather2 in the Reach **Next:** Keep #3299 open: connect machine rate and native storm bolts, verify dimensions, grounding and gameplay
-- **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
