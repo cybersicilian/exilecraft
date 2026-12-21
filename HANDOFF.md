@@ -69,7 +69,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Annal epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163) (12/20):** Implementation is underway; factory integration, parity and performance gates remain open. See the [Annal hand-off](docs/handoff/annal/README.md).
 
-**Windmill [#2700](https://github.com/cybersicilian/exilecraft/issues/2700) (12/20):** Existing forming trigger, speed upgrades and GameTest inspected. The test checks the speed registry, skips successfully without Create, and does not prove bearing output; compilation, actual GameTest and client verification remain. The build queue could not create its cache directory in this sandbox. The mill-specific sound and town worldgen remain open; LTAB lists `big_windmill` in its plains structure set but town placement and appearance are unverified. See [windmills](docs/windmills.md).
+**Windmill [#2700](https://github.com/cybersicilian/exilecraft/issues/2700) (12/20):** Verification and remaining sound and worldgen work are open. [Details](docs/handoff/current-state-archive.md).
 
 Annal U1 [#3165](https://github.com/cybersicilian/exilecraft/issues/3165): kernel tests and renewed receipt pass; world-size rollback timing, law acceptance and waist freeze remain. [Evidence](docs/handoff/annal/README/01-pick-it-up-cold-six-steps.md).
 

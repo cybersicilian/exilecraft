@@ -63,3 +63,6 @@
 
 
 **Capital migration [#3551](https://github.com/cybersicilian/exilecraft/issues/3551) (12/20):** Static audit only: `lookup` includes the steered original ring chunk after current positions, and `/locate` sorts candidates by distance; placement still uses current history and has no saved-world access. Settler, Starwatch and Hollowed sets name seats; Adherent currently does not. No pre-history replay or duplicate prevention verified. This worktree has no pack server or built mod artifacts, and game-slot status cannot inspect processes. Replay a saved pre-history start with a matching old build, then upgrade, locate from both sides and visit the seat; design a world-aware saved-start guard and test fresh worlds and restart behavior. Keep #3551 open.
+
+
+**Windmill [#2700](https://github.com/cybersicilian/exilecraft/issues/2700) (12/20):** Existing forming trigger, speed upgrades and GameTest inspected. The test checks the speed registry, skips successfully without Create, and does not prove bearing output; compilation, actual GameTest and client verification remain. The build queue could not create its cache directory in this sandbox. The mill-specific sound and town worldgen remain open; LTAB lists `big_windmill` in its plains structure set but town placement and appearance are unverified. See [windmills](docs/windmills.md).
