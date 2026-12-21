@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 8 workshop (#1145): its 10 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 8 workshop (#1145): its 12 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act7/workshop"
   ],
@@ -19,6 +19,8 @@
     "apotheosis:ender_gem_case",
     "create_connected:fan_ending_catalyst_dragon_head",
     "dndesires:dragon_breathing_sail",
+    "exile_core:chorus_brittle",
+    "exile_core:chorus_dumplings",
     "exile_core:star_chart",
     "exile_core:void_anchor",
     "minecraft:shulker_box",
