@@ -176,6 +176,8 @@ at 5 and water ambient at 20 a player; raising the sea's caps is an open call. C
 
 ## Sea creatures of our own (2026-12-18)
 
+Sea cucumbers face against flowing water; still ocean source water has no simulated current, so they share a northward bearing as a placeholder. Clay pellets require a submerged animal on clay, gravel, dirt or sand; the seabed is not consumed (#3669). Runtime and client checks remain open.
+
 Ian, 2026-12-18, of the list of twenty-five in #3624: "build everything".
 
 Twenty-five creatures for the waters and jobs no mod in the pack fills, each with one thing it does. They are one
