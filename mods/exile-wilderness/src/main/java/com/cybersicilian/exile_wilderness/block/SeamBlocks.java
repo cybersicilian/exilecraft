@@ -11,12 +11,15 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 /**
  * The seams between the globe's layers (docs/globe.md, #1574): what stands where bedrock would at a floor or roof that
  * opens onto another layer. They drop nothing and take the layer's pick (block tags), so the gate is the tool, never a
- * flag. The mantle seam lies under the hive (the biter world) and between the Undergarden and the Nether (iron tier,
+ * flag. The hive seam takes Act 7 heads; mantle seam lies between the Undergarden and the Nether (iron tier,
  * Act 4); the core seam lies between the Nether and the Core and under the Core's floor (the Act 8 tier, Enderite).
  * The burrow's mouth is the other way between layers: the Outlands' nests that lead down into the hive.
  */
 public final class SeamBlocks {
     public static final DeferredBlock<Block> MANTLE_SEAM = WildBlocks.BLOCKS.register("mantle_seam",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE).strength(25f, 1200f)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> HIVE_SEAM = WildBlocks.BLOCKS.register("hive_seam",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE).strength(25f, 1200f)
                     .requiresCorrectToolForDrops()));
     public static final DeferredBlock<Block> CORE_SEAM = WildBlocks.BLOCKS.register("core_seam",

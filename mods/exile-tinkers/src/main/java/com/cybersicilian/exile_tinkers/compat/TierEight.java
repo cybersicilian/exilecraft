@@ -22,6 +22,9 @@ public final class TierEight {
     public static final TagKey<Block> BLOCKS = TagKey.create(Registries.BLOCK, ExileTinkers.id("needs_tier_8_tool"));
     public static final TagKey<IMaterial> HEADS = MaterialManager.getTag(ExileTinkers.id("tier_8_heads"));
 
+    public static final TagKey<Block> TIER_SEVEN_BLOCKS = TagKey.create(Registries.BLOCK, ExileTinkers.id("needs_tier_7_tool"));
+    public static final TagKey<IMaterial> TIER_SEVEN_HEADS = MaterialManager.getTag(ExileTinkers.id("tier_7_heads"));
+
     private TierEight() {
     }
 
@@ -31,7 +34,8 @@ public final class TierEight {
 
     /** True when a tool may harvest the block: any tool for a block outside the tier, a tier-8 head for one inside. */
     public static boolean canHarvest(BlockState state, ItemStack tool) {
-        return !state.is(BLOCKS) || HeadMaterials.anyHeadIn(tool, HEADS);
+        return (!state.is(BLOCKS) || HeadMaterials.anyHeadIn(tool, HEADS))
+                && (!state.is(TIER_SEVEN_BLOCKS) || HeadMaterials.anyHeadIn(tool, TIER_SEVEN_HEADS));
     }
 
     private static void onHarvestCheck(PlayerEvent.HarvestCheck event) {
