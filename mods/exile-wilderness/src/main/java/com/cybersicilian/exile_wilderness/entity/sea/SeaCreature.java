@@ -260,7 +260,9 @@ public class SeaCreature extends PathfinderMob {
         int w = kind.wander, r = kind.rise;
         for (int i = 0; i < 6; i++) {
             BlockPos p = from.offset(random.nextInt(2 * w + 1) - w, r == 0 ? 0 : random.nextInt(2 * r + 1) - r, random.nextInt(2 * w + 1) - w);
-            if (fits(level, p) && (!bottomDweller || SeaVerbs.snailfishHabitat(level, p))) return p;
+            if (fits(level, p) && (!bottomDweller || SeaVerbs.snailfishHabitat(level, p))
+                    && (kind != Kind.YETI_CRAB || (level.getFluidState(p).is(FluidTags.WATER)
+                    && SeaVerbs.hotNear(level, p, 6)))) return p;
         }
         return blockPosition();
     }
