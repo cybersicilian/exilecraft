@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 23:01 MST, by codex-mcp-client: Wired Deep and Void dishes into Act 6 and Act 8 kitchen research patterns (#3500); research generator check passes. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 23:01 MST, by me: Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,14 +64,15 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Wayworks households [#3494](https://github.com/cybersicilian/exilecraft/issues/3494):** Offline bed checks pass; live checks blocked. [Details](docs/handoff/wayworks-2026-12.md).
+**Crop readout [#3309](https://github.com/cybersicilian/exilecraft/issues/3309):** Jade and Ledger implemented; GameTest strengthened. Compile and live checks remain.
+
 
 **Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Floor checks pass pure tests; Java uncompiled. Client must check spawns, capture, model, animation and egg. Slot inspection denied. Living catch is the trophy.
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635):** Core hooks need integration and client verification.
 
 **Heirloom sprites [#3286](https://github.com/cybersicilian/exilecraft/issues/3286):** Parts recipes and fallback added; client compilation, real parts and visual checks remain.
-**Town Salepoints [#3283](https://github.com/cybersicilian/exilecraft/issues/3283) (12/20):** Unsafe purchase and hint hooks disabled; buffer holds customer offers. Implement real owner-stock purchases and verify in game; Java uncompiled.
+**Town Salepoints [#3283](https://github.com/cybersicilian/exilecraft/issues/3283):** Purchases need implementation and verification. [Details](docs/handoff/current-state-archive.md).
 
 **Research [#3258](https://github.com/cybersicilian/exilecraft/issues/3258):** Nine capstones verified; Ian to decide gates; bosses mandatory.
 
@@ -88,7 +89,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Timing added, Java uncompiled; fresh-world timing and parity remain. [Details](docs/handoff/world-startup-3010.md).
 
-**Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566) (12/20):** Hive floor has a separate Act 7 seam, accepting starsteel, adamant and tier-8 heads; the Undergarden retains iron. An epoch 10 replay upgrades existing hive mantle seams. JSON parsed; Java compilation, GameTests and live migration remain unverified.
+**Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566):** Migration and verification remain. [Details](docs/handoff/current-state-archive.md).
 
 **Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Landmark guards added; Vent Field guards, compilation and placement audit remain. [Details](docs/handoff/current-state-archive.md).
 
@@ -321,7 +322,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 23:01 MST** · codex-mcp-client · `ej/20261220-225956-2eb7a5` at `02f10ec`, no commits · `h-5bbed9` — Wired Deep and Void dishes into Act 6 and Act 8 kitchen research patterns (#3500); research generator check passes. **Next:** Implement Moon and Reach dishes, icons and GameTests; confirm jaw damage type; regenerate progression with complete pack index and compile and play-test. **Decided:** Follow later recorded Ian calls: Jaw Walk and Light Bones replace original card effects; no Act 7 table.
 - **2026-12-20 23:01 MST** · me · `ej/20261220-224144-fbaf5b` `cdd8ac0`→`392381c` (2 commits) · `h-1532f1` — Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). **Next:** Keep #3309 open: compile, run FieldWaterGameTest and LedgerHereGameTest, and verify rice and desert crop Jade and Ledger in client. **Decided:** Use actual requested crop IDs and fail missing registry entries instead of silently skipping desert coverage.
 - **2026-12-20 23:01 MST** · me · `ej/20261220-225753-b85924` at `02f10ec`, no commits · `h-702908` — Wired Super and Ultra Sniffer ledger, bestiary, taxonomy, trophy data and side-boss fairness notes (#3544). **Next:** Keep #3544 open: reconcile existing trophy generator drift and matrix audit failures; bosses progression output excludes mob rows by design. Client combat and balance verification remains #3545. **Decided:** Used Act 5 and 7 bands and reusable Displace and Immovable traits; preserved existing trophy overrides instead of deleting them during regeneration.
-- **2026-12-20 22:54 MST** · codex-mcp-client · `h-809c43` — Strengthened shipped Wayworks household bed-pair checks and recorded offline counts for #3494. **Next:** Keep #3494 open: restore working history, run three fresh worlds including seed 27, inspect founding and reload counts and capture door, lock, furniture and find evidence; coordinate #3492 and #3493.
+- **2026-12-20 22:54 MST** · codex-mcp-client · `ej/20261220-225220-20d30f` at `1b9de97`, no commits · `h-809c43` — Strengthened shipped Wayworks household bed-pair checks and recorded offline counts for #3494. **Next:** Keep #3494 open: restore working history, run three fresh worlds including seed 27, inspect founding and reload counts and capture door, lock, furniture and find evidence; coordinate #3492 and #3493. Game-slot status refused process inspection in this sandbox. **Decided:** Count only physically adjacent matching head and foot as a template bed; offline counts do not establish household occupancy.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 22:52 MST** · me · `h-d2222d` — Recorded Gearwork Heart as the ingredient that enables alloying via the existing Keeper’s Crucible recipe (#3510). **Next:** No remaining work for #3510.
 - **2026-12-20 22:49 MST** · me · `h-8eb195` — Split #3617 Fathom follow-ups into issues and indexed them in docs/fathom.md. **Next:** Implement and verify linked follow-ups; #3624 tracks own creatures. **Issues:** opened #3674, #3675, #3676, #3677, #3678, #3679, #3680, #3681, #3682, #3683, #3684, #3685, #3686, #3687, #3688, #3689, #3690, #3691, #3692; closed #3617.
