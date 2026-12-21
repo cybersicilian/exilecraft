@@ -73,8 +73,7 @@ public final class AffixTable {
     /** The affixes from {@code entries} open at {@code act} (an un-leveled Act 0 target still sees Act 1 entries). */
     public static List<Affix> filterByAct(List<Entry> entries, int act) {
         int effective = Math.max(1, act);
-        List<Affix> open = entries.stream().filter(e -> e.opensAt(effective)).map(Entry::affix).toList();
-        return open.isEmpty() ? entries.stream().map(Entry::affix).toList() : open;
+        return entries.stream().filter(e -> e.opensAt(effective)).map(Entry::affix).toList();
     }
 
     /** Picks up to {@code count} distinct elements from {@code pool} in random order. */

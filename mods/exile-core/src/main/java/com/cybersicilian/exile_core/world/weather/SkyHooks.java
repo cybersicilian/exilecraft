@@ -39,6 +39,7 @@ public final class SkyHooks {
     public static final TagKey<Item> CONDUCTIVE = TagKey.create(Registries.ITEM, id("weather/conductive"));
 
     private static final List<ToIntFunction<ServerPlayer>> CONDUCTORS = new CopyOnWriteArrayList<>();
+    private static final List<Predicate<net.minecraft.world.item.ItemStack>> CONDUCTIVE_ITEMS = new CopyOnWriteArrayList<>();
     private static final List<Predicate<ServerPlayer>> RODS = new CopyOnWriteArrayList<>();
 
     private SkyHooks() {}
@@ -47,6 +48,14 @@ public final class SkyHooks {
 
     /** Metal pieces no item tag can see (Tinkers gear by its materials): added to the tagged count. */
     public static void conductors(ToIntFunction<ServerPlayer> count) { CONDUCTORS.add(count); }
+
+    /** Registers material-aware conductive gear, including armour whose item ID is shared by many materials. */
+    public static void conductiveItems(Predicate<net.minecraft.world.item.ItemStack> test) { CONDUCTIVE_ITEMS.add(test); }
+
+    /** Whether this individual item conducts, including material-aware gear. */
+    public static boolean conductive(net.minecraft.world.item.ItemStack stack) {
+        return stack.is(CONDUCTIVE) || CONDUCTIVE_ITEMS.stream().anyMatch(test -> test.test(stack));
+    }
 
     /** Something carried that draws lightning on purpose (a copper rod modifier). */
     public static void rods(Predicate<ServerPlayer> carries) { RODS.add(carries); }
