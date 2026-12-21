@@ -126,3 +126,5 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 
 **Twilight map cuts [#3512](https://github.com/cybersicilian/exilecraft/issues/3512) (12/20):** The Twilight ledger generator now reproduces its 661-row CSV, preserving later decisions in `ledger_overrides.json`; its `--check` passes. Map cuts and loot replacements remain gated on the atlas play checks (#2489/#3450); #1790 remains unchecked, and the Labyrinth layer and map focus still need decisions. Keep #3512 open.
+
+- 9239890f1 completes country rock and shape fallback ([#3632](https://github.com/cybersicilian/exilecraft/issues/3632)). 39ea1d85e restores Tinkers wear and ff869f034 selects an ingot with known makeup. 556f3add5 corrects the Ars turret tile, shade expiry, quarry condition and globe expectation. With Tide 2.1.1, all three [#3607](https://github.com/cybersicilian/exilecraft/issues/3607) checks passed twice after a9fd84fc1 and the [#3606](https://github.com/cybersicilian/exilecraft/issues/3606) baited-line test passed above and below ground. Both closed. The 84 pre-existing worktree paths belong to other sessions.
