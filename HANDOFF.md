@@ -66,14 +66,14 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Tolling Ring [#2646](https://github.com/cybersicilian/exilecraft/issues/2646) (12/20):** Shipped rigid chain links, opening Last Hour clip and event wiring, plus distinct line and star sprites. Five Ring-specific sound files are registered. Asset checks pass; Java compilation and in-game visual and audio verification remain, so keep the issue open.
 
-**Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** The Wallwright and Hollowed defector have distinct generated wide and slim outfit parts, registered in the look kit. `python3 tools/skins/build.py --check` passes; in-game appearance has not been checked.
+**Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
 
 **Fishing progression [#3608](https://github.com/cybersicilian/exilecraft/issues/3608) (12/20):** Regenerated the progression ledger and added level-one Fishing XP for all five made bait recipes. The progression check and regeneration verification pass; in-game XP was not tested.
 **Annal daemon [#3189](https://github.com/cybersicilian/exilecraft/issues/3189) (12/20):** Recovery fixed; U2 work remains. [Details](docs/handoff/current-state-archive.md).
 
 **Instrument HUD [#2949](https://github.com/cybersicilian/exilecraft/issues/2949) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
-**Fossils [#2531](https://github.com/cybersicilian/exilecraft/issues/2531) (12/20):** Naming passes on pinned jar; cut globs expanded and dig-site fossils added. Acquisition cuts, generation and in-game checks remain; see [detail](docs/handoff/current-state-archive.md).
+**Fossils [#2531](https://github.com/cybersicilian/exilecraft/issues/2531) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
 **Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563) (12/20):** Investigated reproducibility; no pin implemented. The compiled fallback contains 156 towns, but a local checkout, dependencies and host mods still affect future live plans. [Findings and next checks](docs/handoff/wayworks-2026-12.md).
 
