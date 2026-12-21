@@ -90,13 +90,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563):** Reproducibility remains open. [Findings](docs/handoff/wayworks-2026-12.md).
 
-**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Timing added, Java uncompiled; fresh-world timing and parity remain. [Details](docs/handoff/world-startup-3010.md).
+**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** [Status](docs/handoff/capital-water-3550.md).
 
 **Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566):** Migration and verification remain. [Details](docs/handoff/current-state-archive.md).
 
-**Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Landmark guards added; Vent Field guards, compilation and placement audit remain. [Details](docs/handoff/current-state-archive.md).
+**Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** [Status](docs/handoff/capital-water-3550.md).
 
-**Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** Target selection fixed; pure rules tested. Java compilation and in-game verification remain; [details](docs/handoff/current-state-archive.md).
+**Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** [Status](docs/handoff/capital-water-3550.md).
 
 **Provocations [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
 
@@ -338,8 +338,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
 - **2026-12-20 22:27 MST** · codex-mcp-client · `h-72a94f` — Regenerated research technologies against the current ledger and verified all nine act capstones (#3258). **Next:** Ian to decide whether capstones gate anything beyond patterns; never permit research to skip a boss.
 - **2026-12-20 22:26 MST** · me · `h-20f95e` — Investigated existing lab replay implementation and outstanding #3257 acceptance test **Next:** Implement and run a sequenced-assembly kit-line GameTest with real chunk unload and input exhaustion; game-slot process inspection was denied in this sandbox.
-- **2026-12-20 22:24 MST** · me (after codex-mcp-client) · `h-2de160` — Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations **Next:** Keep #2646 open for compilation and in-game visual and sound verification, including chain motion and stroke timing.
-- **2026-12-20 22:21 MST** · me · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
