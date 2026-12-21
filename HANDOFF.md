@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 20:05 MST, by me: Fix fantasy atlas border grid coverage and audit existing Ledger implementation Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 20:05 MST, by me: Fixed fantasy atlas border coverage and tracked sea creature completion issues. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 **Fantasy atlas [#3207](https://github.com/cybersicilian/exilecraft/issues/3207) (12/20):** The existing Ledger map repaints carried map sheets and syncs live overlays; it does not read the shared atlas or world-map export. Fixed border-grid coverage at the far edge and added a regression test. The feature still needs shared-bundle integration and an in-game check; game-slot process inspection was denied, and this change was not compiled.
+
+**Sea creatures #3624 (12/20):** Ian approved all 25; first-draft entities and spawn eggs exist. The sea generator's `--check` passes for 109 files. Each creature has an individual completion issue [#3648–#3672](docs/oceans.md#sea-creatures-of-our-own-2026-12-18) for its unfinished job and verification. Client checks of third-party natural spawns and sea fullness remain outstanding under #3624; art and eggs are tracked in #3628. Game-slot status could not inspect processes in this environment, so no client was launched. Keep [#3624](https://github.com/cybersicilian/exilecraft/issues/3624) open.
 
 **Artefact summon art [#3355](https://github.com/cybersicilian/exilecraft/issues/3355) (12/20):** Dedicated summon entity types, animated models and textures are implemented but uncompiled and unverified in game; the game-slot process inspection was denied. See [current state detail](docs/handoff/current-state-archive.md).
 
