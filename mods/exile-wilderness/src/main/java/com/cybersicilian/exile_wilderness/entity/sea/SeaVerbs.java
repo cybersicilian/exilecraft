@@ -64,6 +64,7 @@ final class SeaVerbs {
     static boolean spawns(Kind kind, LevelReader level, BlockPos pos) {
         return switch (kind) {
             case SNAILFISH -> snailfishHabitat(level, pos);
+            case OARFISH -> OarfishDepth.deep(d -> level.getFluidState(pos.above(d)).is(FluidTags.WATER));
             case YETI_CRAB -> hotNear(level, pos, 6);
             case MAN_O_WAR -> !level.getFluidState(pos.above(2)).is(FluidTags.WATER);
             case HUMPBACK_WHALE -> humpbackSeason(level, pos);
@@ -262,11 +263,11 @@ final class SeaVerbs {
                 if (near != null && !near.isSpectator() && !c.flag(SeaCreature.HIDDEN)) return vanish(c, level);
             }
             case OARFISH -> {
-                // Rises before a storm above.
                 var weather = Sky.outlook(level, here);
-                boolean brewing = weather.thundering()
-                        || weather.next() == Forecast.Change.STORM && weather.inTicks() < 6000;
-                if (brewing && level.getFluidState(here.above(3)).is(FluidTags.WATER)) return here.above(8);
+                boolean storm = OarfishDepth.storm(weather.thundering(), weather.next() == Forecast.Change.STORM,
+                        weather.inTicks());
+                int dy = OarfishDepth.direction(storm, d -> level.getFluidState(here.above(d)).is(FluidTags.WATER));
+                if (dy != Integer.MIN_VALUE) return here.above(dy);
             }
             case SEA_CUCUMBER -> {
                 // Works the ooze: now and then a pellet of clean clay. Keeps with its herd.
