@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 22:41 MST, by me: Constrain Snailfish to deep water near the trench floor (#3672) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 22:44 MST, by me: Record Dynamic Trees verification blockers (#3497) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
