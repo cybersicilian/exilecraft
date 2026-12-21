@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 23:02 MST, by me: Added waterline landings at capital avenue edges for #3550. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 23:09 MST, by me: Implemented windspar wind-flagged Dynamic Trees growth kit for #3540; JSON parses, Java and runtime remain unverified. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,13 +64,15 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550) (12/20):** Avenue extensions descend to adjacent water in new generation; Java uncompiled. Verify a newly generated seed 314 Starwatch and Settler from saved blocks or in game; existing generated chunks are not retrofitted.
+**Windspar [#3540](https://github.com/cybersicilian/exilecraft/issues/3540) (12/20):** Eastward crown kit added; JSON parses, Java uncompiled. Gradle wrapper lock denied. Run both requested Dynamic Trees GameTests and inspect summit crowns; confirm prevailing wind direction.
+
+**Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550) (12/20):** Avenue edges descend to water in new chunks; Java uncompiled. Inspect fresh seed 314 Starwatch and Settler.
 
 **Wayworks households [#3494](https://github.com/cybersicilian/exilecraft/issues/3494):** [Status and verification](docs/handoff/capital-water-3550.md).
 
 **Crop readout [#3309](https://github.com/cybersicilian/exilecraft/issues/3309):** Jade and Ledger implemented; GameTest strengthened. Compile and live checks remain.
 
-**Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Floor checks pass pure tests; Java uncompiled. Client must check spawns, capture, model, animation and egg. Slot inspection denied. Living catch is the trophy.
+**Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Floor tests pass; Java uncompiled. Client check spawns, capture, model, animation and egg; slot inspection denied. Living catch is the trophy.
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635):** Core hooks need integration and client verification.
 
@@ -322,11 +324,13 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 23:09 MST** · me · `ej/20261220-230603-fb44d8` at `24b324c`, no commits · `h-a18fb2` — Implemented windspar wind-flagged Dynamic Trees growth kit for #3540; JSON parses, Java and runtime remain unverified. **Next:** Keep #3540 open: compile and run StaticTreesGameTest and TreeTonicsGameTest with Dynamic Trees, then inspect summit crowns and confirm prevailing wind direction. **Decided:** Use a consistent eastward prevailing wind pending a stable Welkin wind direction; do not sample transient weather during growth.
+- **2026-12-20 23:07 MST** · me · `ej/20261220-230544-cdaaad` at `24b324c`, no commits · `h-80ff68` — Investigated #3338 verification; Gradle wrapper lock denied by sandbox before compilation **Next:** Keep #3338 open: run :exile-commons:runGameTestServer with game-slot on a host with writable Gradle and slot caches; fix yard fixture or theft assertions if they fail. **Decided:** Existing implementation and revised tests remain unverified; do not claim acceptance until both stockpile GameTests pass.
 - **2026-12-20 23:02 MST** · me · `ej/20261220-230015-e20e66` at `02f10ec`, no commits · `h-908f10` — Added waterline landings at capital avenue edges for #3550. **Next:** Keep #3550 open: compile and generate seed 314 anew, then inspect Starwatch and Settler gate access from saved world or in game; existing chunks do not retrofit. **Decided:** Extend avenues locally within the skirt to preserve landmark placement and old-save locations.
-- **2026-12-20 23:01 MST** · codex-mcp-client · `ej/20261220-225956-2eb7a5` at `02f10ec`, no commits · `h-5bbed9` — Wired Deep and Void dishes into Act 6 and Act 8 kitchen research patterns (#3500); research generator check passes. **Next:** Implement Moon and Reach dishes, icons and GameTests; confirm jaw damage type; regenerate progression with complete pack index and compile and play-test. **Decided:** Follow later recorded Ian calls: Jaw Walk and Light Bones replace original card effects; no Act 7 table.
-- **2026-12-20 23:01 MST** · me · `ej/20261220-224144-fbaf5b` `cdd8ac0`→`392381c` (2 commits) · `h-1532f1` — Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). **Next:** Keep #3309 open: compile, run FieldWaterGameTest and LedgerHereGameTest, and verify rice and desert crop Jade and Ledger in client. **Decided:** Use actual requested crop IDs and fail missing registry entries instead of silently skipping desert coverage.
-- **2026-12-20 23:01 MST** · me · `ej/20261220-225753-b85924` at `02f10ec`, no commits · `h-702908` — Wired Super and Ultra Sniffer ledger, bestiary, taxonomy, trophy data and side-boss fairness notes (#3544). **Next:** Keep #3544 open: reconcile existing trophy generator drift and matrix audit failures; bosses progression output excludes mob rows by design. Client combat and balance verification remains #3545. **Decided:** Used Act 5 and 7 bands and reusable Displace and Immovable traits; preserved existing trophy overrides instead of deleting them during regeneration.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 23:01 MST** · codex-mcp-client · `h-5bbed9` — Wired Deep and Void dishes into Act 6 and Act 8 kitchen research patterns (#3500); research generator check passes. **Next:** Implement Moon and Reach dishes, icons and GameTests; confirm jaw damage type; regenerate progression with complete pack index and compile and play-test.
+- **2026-12-20 23:01 MST** · me · `h-1532f1` — Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). **Next:** Keep #3309 open: compile, run FieldWaterGameTest and LedgerHereGameTest, and verify rice and desert crop Jade and Ledger in client.
+- **2026-12-20 23:01 MST** · me · `h-702908` — Wired Super and Ultra Sniffer ledger, bestiary, taxonomy, trophy data and side-boss fairness notes (#3544). **Next:** Keep #3544 open: reconcile existing trophy generator drift and matrix audit failures; bosses progression output excludes mob rows by design.
 - **2026-12-20 22:54 MST** · codex-mcp-client · `h-809c43` — Strengthened shipped Wayworks household bed-pair checks and recorded offline counts for #3494. **Next:** Keep #3494 open: restore working history, run three fresh worlds including seed 27, inspect founding and reload counts and capture door, lock, furniture and find evidence; coordinate #3492 and #3493.
 - **2026-12-20 22:52 MST** · me · `h-d2222d` — Recorded Gearwork Heart as the ingredient that enables alloying via the existing Keeper’s Crucible recipe (#3510). **Next:** No remaining work for #3510.
 - **2026-12-20 22:49 MST** · me · `h-8eb195` — Split #3617 Fathom follow-ups into issues and indexed them in docs/fathom.md. **Next:** Implement and verify linked follow-ups; #3624 tracks own creatures. **Issues:** opened #3674, #3675, #3676, #3677, #3678, #3679, #3680, #3681, #3682, #3683, #3684, #3685, #3686, #3687, #3688, #3689, #3690, #3691, #3692; closed #3617.
@@ -336,8 +340,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:33 MST** · me · `h-43b84b` — Add Core dialogue hooks for post-open transitions and answer fee icons (#3635) **Next:** Integrate with h-0c167e: SpecialistTalk overrides afterOpen for shop/verb/errand and answerIcons for verb destination using TownTalk.verb and Verb.button icons; regenerate stale Frontier language, co…
 - **2026-12-20 22:30 MST** · me · `h-241a97` — Reject incomplete heirloom sprite recipes (#3286) **Next:** Compile client and verify crown in inventory, hand and ground against artparts.py preview once parts library #3285 is available.
 - **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
-- **2026-12-20 22:27 MST** · codex-mcp-client · `h-72a94f` — Regenerated research technologies against the current ledger and verified all nine act capstones (#3258). **Next:** Ian to decide whether capstones gate anything beyond patterns; never permit research to skip a boss.
-- **2026-12-20 22:26 MST** · me · `h-20f95e` — Investigated existing lab replay implementation and outstanding #3257 acceptance test **Next:** Implement and run a sequenced-assembly kit-line GameTest with real chunk unload and input exhaustion; game-slot process inspection was denied in this sandbox.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

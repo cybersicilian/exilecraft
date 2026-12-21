@@ -24,6 +24,8 @@ final class DynamicTreesAddon {
             Class.forName("com.dtteam.dynamictrees.registry.NeoForgeRegistryHandler")
                     .getMethod("setup", String.class, IEventBus.class)
                     .invoke(null, ExileCore.MODID, modBus);
+            Class.forName("com.cybersicilian.exile_core.compat.WindFlaggedLogic")
+                    .getMethod("setup", IEventBus.class).invoke(null, modBus);
         } catch (ReflectiveOperationException | LinkageError e) {
             ExileCore.LOGGER.error("Dynamic Trees is loaded but its registry handler is not where 1.7.2 keeps it; "
                     + "Exile Core's tree species will not register", e);
