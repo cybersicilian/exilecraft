@@ -167,16 +167,36 @@ def read_log(folder, branch=None):
         while r.left():
             try:
                 body = r.blob()
+                batch = not body
+                if batch:
+                    body = r.blob()
                 tag = r.take(4)
                 if blake3 and blake3(body).digest()[:4] != tag:
                     break
-                inner = Reader(body)
-                one = row(inner)
-                inner.done()
+                pending = []
+                if batch:
+                    frames = Reader(body)
+                    while frames.left():
+                        item = frames.blob()
+                        if not item:
+                            raise Bad("empty or nested batch")
+                        item_tag = frames.take(4)
+                        if blake3 and blake3(item).digest()[:4] != item_tag:
+                            raise Bad("bad row tag")
+                        inner = Reader(item)
+                        pending.append(row(inner))
+                        inner.done()
+                    if not pending:
+                        raise Bad("empty batch")
+                else:
+                    inner = Reader(body)
+                    pending.append(row(inner))
+                    inner.done()
             except Bad:
                 break
-            if one["seq"] == len(rows):
-                rows.append(one)
+            for one in pending:
+                if one["seq"] == len(rows):
+                    rows.append(one)
     return rows, head, segments
 
 
