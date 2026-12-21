@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 23:09 MST, by me: Checked #3502 seabed siting in source; client launch blocked by sandbox before Gradle started Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 23:10 MST, by me: Separated Escapement skipped-clip collision findings into documented todos for #3547 Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,9 +64,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Windspar [#3540](https://github.com/cybersicilian/exilecraft/issues/3540) (12/20):** Eastward crown kit added; JSON parses, Java uncompiled. Gradle wrapper lock denied. Run both requested Dynamic Trees GameTests and inspect summit crowns; confirm prevailing wind direction.
+**Escapement [#3547](https://github.com/cybersicilian/exilecraft/issues/3547):** 112 collision errors remain; 135 skipped-clip overlaps are documented todos.
 
-**Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550) (12/20):** Avenue edges descend to water in new chunks; Java uncompiled. Inspect fresh seed 314 Starwatch and Settler.
+**Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550):** New avenue extensions reach water; Java uncompiled. Verify seed 314 Starwatch and Settler in newly generated chunks.
+
+**Windspar [#3540](https://github.com/cybersicilian/exilecraft/issues/3540) (12/20):** Eastward crown kit added; JSON parses, Java uncompiled. Gradle wrapper lock denied. Run both requested Dynamic Trees GameTests and inspect summit crowns; confirm prevailing wind direction.
 
 **Wayworks households [#3494](https://github.com/cybersicilian/exilecraft/issues/3494):** [Status and verification](docs/handoff/capital-water-3550.md).
 
@@ -86,21 +88,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **Fishing progression [#3608](https://github.com/cybersicilian/exilecraft/issues/3608) (12/20):** Progression regenerated; checks pass, in-game XP untested. [Details](docs/handoff/current-state-archive.md).
 **Annal daemon [#3189](https://github.com/cybersicilian/exilecraft/issues/3189) (12/20):** Recovery fixed; U2 work remains. [Details](docs/handoff/current-state-archive.md).
 
-**Instrument HUD [#2949](https://github.com/cybersicilian/exilecraft/issues/2949) (12/20):** UI and sync changes need compilation and live verification. [Details](docs/handoff/current-state-archive.md).
-
-**Resident outfits [#2995](https://github.com/cybersicilian/exilecraft/issues/2995) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
-
-**Wayworks helper [#3563](https://github.com/cybersicilian/exilecraft/issues/3563):** Reproducibility remains open. [Findings](docs/handoff/wayworks-2026-12.md).
-
-**New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** [Status](docs/handoff/capital-water-3550.md).
-
-**Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566):** Migration and verification remain. [Details](docs/handoff/current-state-archive.md).
-
-**Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** [Status](docs/handoff/capital-water-3550.md).
-
-**Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** [Status](docs/handoff/capital-water-3550.md).
-
-**Provocations [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
+**Additional open work:** Instrument HUD, resident outfits, Wayworks helper, startup, hive seam, abyss siting, Winter Giant and provocations: [status and issues](docs/handoff/status-2026-12-20.md).
 
 **Mob affixes [#3373](https://github.com/cybersicilian/exilecraft/issues/3373) (12/20):** Act gating and metal targeting fixed; data checks pass. Java uncompiled; multi-trait tells and Charged need game verification.
 
@@ -129,7 +117,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Sea creatures [#3624](https://github.com/cybersicilian/exilecraft/issues/3624) (12/20):** Individual creature issues and client checks remain open. [Details](docs/handoff/current-state-archive.md).
 
-**Artefact summon art [#3355](https://github.com/cybersicilian/exilecraft/issues/3355) (12/20):** Dedicated summon entity types, animated models and textures are implemented but uncompiled and unverified in game; the game-slot process inspection was denied. See [current state detail](docs/handoff/current-state-archive.md).
+**Artefact summon art [#3355](https://github.com/cybersicilian/exilecraft/issues/3355):** Entities, models and textures uncompiled and unverified; game-slot inspection denied. [Details](docs/handoff/current-state-archive.md).
 
 **Framed town roofs [#3492](https://github.com/cybersicilian/exilecraft/issues/3492) (12/20):** Investigation only; generator and live-world verification remain. [Details](docs/handoff/wayworks-2026-12.md).
 
@@ -324,11 +312,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 23:10 MST** · me · `ej/20261220-230909-045824` at `213c56f`, no commits · `h-10b67f` — Separated Escapement skipped-clip collision findings into documented todos for #3547 **Next:** Keep #3547 open: repose the 112 remaining collision pairs and manually review the 135 skipped-clip todos. **Decided:** Lock and floor-solved clips are deferred as visible todos, not silently ignored; all other collisions still fail.
 - **2026-12-20 23:09 MST** · me · `ej/20261220-230849-414317` at `213c56f`, no commits · `h-c480ca` — Checked #3502 seabed siting in source; client launch blocked by sandbox before Gradle started **Next:** Keep #3502 open: run the client with writable Gradle caches and working game-slot process inspection; inspect six freshly generated landmarks and Drowned Resonator guardians underwater. **Decided:** Retain the existing seabed height selection; source inspection cannot establish in-world placement or spawning.
-- **2026-12-20 23:09 MST** · me · `h-a18fb2` — Added windspar wind-flagged growth (#3540); JSON parses. **Next:** Compile, run Dynamic Trees GameTests and inspect crowns. **Decided:** Eastward wind until a stable prevailing direction exists.
-- **2026-12-20 23:07 MST** · me · `ej/20261220-230544-cdaaad` at `24b324c`, no commits · `h-80ff68` — Investigated #3338 verification; Gradle wrapper lock denied by sandbox before compilation **Next:** Keep #3338 open: run :exile-commons:runGameTestServer with game-slot on a host with writable Gradle and slot caches; fix yard fixture or theft assertions if they fail. **Decided:** Existing implementation and revised tests remain unverified; do not claim acceptance until both stockpile GameTests pass.
-- **2026-12-20 23:02 MST** · me · `ej/20261220-230015-e20e66` at `02f10ec`, no commits · `h-908f10` — Added waterline landings at capital avenue edges for #3550. **Next:** Keep #3550 open: compile and generate seed 314 anew, then inspect Starwatch and Settler gate access from saved world or in game; existing chunks do not retrofit. **Decided:** Extend avenues locally within the skirt to preserve landmark placement and old-save locations.
+- **2026-12-20 23:09 MST** · me · `ej/20261220-230603-fb44d8` at `24b324c`, no commits · `h-a18fb2` — Implemented windspar wind-flagged Dynamic Trees growth kit for #3540; JSON parses, Java and runtime remain unverified. **Next:** Keep #3540 open: compile and run StaticTreesGameTest and TreeTonicsGameTest with Dynamic Trees, then inspect summit crowns and confirm prevailing wind direction. **Decided:** Use a consistent eastward prevailing wind pending a stable Welkin wind direction; do not sample transient weather during growth.
+- **2026-12-20 23:07 MST** · me · `h-80ff68` — Investigated #3338 verification; Gradle wrapper lock denied by sandbox before compilation **Next:** Keep #3338 open: run :exile-commons:runGameTestServer with game-slot on a host with writable Gradle and slot caches; fix yard fixture or theft assertions if they fail.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 23:02 MST** · me · `h-908f10` — Added waterline landings at capital avenue edges for #3550. **Next:** Keep #3550 open: compile and generate seed 314 anew, then inspect Starwatch and Settler gate access from saved world or in game; existing chunks do not retrofit.
 - **2026-12-20 23:01 MST** · codex-mcp-client · `h-5bbed9` — Wired Deep and Void dishes into Act 6 and Act 8 kitchen research patterns (#3500); research generator check passes. **Next:** Implement Moon and Reach dishes, icons and GameTests; confirm jaw damage type; regenerate progression with complete pack index and compile and play-test.
 - **2026-12-20 23:01 MST** · me · `h-1532f1` — Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). **Next:** Keep #3309 open: compile, run FieldWaterGameTest and LedgerHereGameTest, and verify rice and desert crop Jade and Ledger in client.
 - **2026-12-20 23:01 MST** · me · `h-702908` — Wired Super and Ultra Sniffer ledger, bestiary, taxonomy, trophy data and side-boss fairness notes (#3544). **Next:** Keep #3544 open: reconcile existing trophy generator drift and matrix audit failures; bosses progression output excludes mob rows by design.
@@ -339,7 +328,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:42 MST** · codex-mcp-client · `h-ee28b6` — Updated #3673 horizon probe for sector sweeps; offline Wayworks fit suite passes. **Next:** No remaining work for the probe.
 - **2026-12-20 22:41 MST** · me · `h-155647` — Constrain Snailfish to deep water near the trench floor (#3672) **Next:** Compile and run a game-slot client: verify natural spawning, critter-net capture, model, animation and spawn egg; keep #3672 open until verified.
 - **2026-12-20 22:33 MST** · me · `h-43b84b` — Add Core dialogue hooks for post-open transitions and answer fee icons (#3635) **Next:** Integrate with h-0c167e: SpecialistTalk overrides afterOpen for shop/verb/errand and answerIcons for verb destination using TownTalk.verb and Verb.button icons; regenerate stale Frontier language, co…
-- **2026-12-20 22:30 MST** · me · `h-241a97` — Reject incomplete heirloom sprite recipes (#3286) **Next:** Compile client and verify crown in inventory, hand and ground against artparts.py preview once parts library #3285 is available.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
