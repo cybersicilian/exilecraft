@@ -174,7 +174,7 @@ and catch table come from the biome as everywhere else.
 - **Places.** The Trench whale cache and the Vent Field's smokers move down with their biomes. The landmark kit
   (`SeaLandmarks`, marker floats, the keeper's log) already knows how to stand a thing on a sea floor and mark it from
   above; a float over a trench is the tell that the Fathom is under you.
-- **Fishing.** Tide's sounding gauge already reads depth: deep lines catch from the zone's table.
+- **Fishing (planned, #3686).** Tide's depth meter reads the angler's depth; it does not lower a line. Tide's hook bobs at the local fluid surface and is discarded beyond about 35 blocks from its owner. A deep line and its cross-dimension behavior therefore still need an implementation before zone catches can be fished from the surface. Tide's `found_in` condition also accepts a nearby biome, so zone-exclusive catches need an exact-biome condition or equivalent. No zone catch tables have been added yet.
 - **A boss of the bottom** is not in this proposal. The Hullbreaker fills the seat until one is wanted.
 
 ## The peoples of the deep
