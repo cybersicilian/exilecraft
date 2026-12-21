@@ -314,6 +314,7 @@ public class SeaCreature extends PathfinderMob {
         if (kind == Kind.VAMPIRE_SQUID) setInvisible(false);
         home = NbtUtils.readBlockPos(tag, "Home").orElse(null);
         memory = tag.getLong("Memory");
+        if (kind == Kind.HERMIT_CRAB) flag(LOADED, memory > 0);
         if (pack != null && tag.contains("Pack", Tag.TAG_LIST)) pack.fromTag(tag.getList("Pack", Tag.TAG_COMPOUND), registryAccess());
     }
 
