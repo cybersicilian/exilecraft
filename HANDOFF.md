@@ -213,7 +213,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 23:02 MST** · me · `h-908f10` — Added waterline landings at capital avenue edges for #3550. **Next:** Keep #3550 open: compile and generate seed 314 anew, then inspect Starwatch and Settler gate access from saved world or in game; existing chunks do not retrofit.
 - **2026-12-20 23:01 MST** · codex-mcp-client · `h-5bbed9` — Wired Deep and Void dishes into Act 6 and Act 8 kitchen research patterns (#3500); research generator check passes. **Next:** Implement Moon and Reach dishes, icons and GameTests; confirm jaw damage type; regenerate progression with complete pack index and compile and play-test.
 - **2026-12-20 23:01 MST** · me · `h-1532f1` — Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). **Next:** Keep #3309 open: compile, run FieldWaterGameTest and LedgerHereGameTest, and verify rice and desert crop Jade and Ledger in client.
-- **2026-12-20 23:01 MST** · me · `h-702908` — Wired Super and Ultra Sniffer ledger, bestiary, taxonomy, trophy data and side-boss fairness notes (#3544). **Next:** Keep #3544 open: reconcile existing trophy generator drift and matrix audit failures; bosses progression output excludes mob rows by design.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
