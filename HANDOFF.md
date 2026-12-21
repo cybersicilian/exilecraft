@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 23:30 MST, by codex-mcp-client: Added Whale Shark fin and krill behavior GameTest; checked intended spawn entries (#3662). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 23:35 MST, by me: Investigated Fathom fishing prerequisites (#3686) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**Fathom fishing [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Investigation found no deep-line implementation: Tide hooks float and expire beyond ~35 blocks; the depth meter reads the player, and Tide biome matching also accepts a nearby biome. Zone catch tables and a reachable, seam-aware deep-line mechanism remain to be designed and verified; see `docs/fathom.md`.
 
 **Whale Shark [#3662](https://github.com/cybersicilian/exilecraft/issues/3662):** Added GameTest coverage for empty-hand fin holding and krill pursuit and eating. Spawn data lists all three intended waters. Compilation, GameTest, natural spawning and client inspection remain unverified: sandbox denied build queue access and game-slot process inspection. No special drop was specified.
 
@@ -204,11 +206,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 23:35 MST** · me · `ej/20261220-233354-272406` at `e43156f`, no commits · `h-9dd201` — Investigated Fathom fishing prerequisites (#3686) **Next:** Implement a seam-aware deep line, exact-zone selection and zone catches; compile and verify each zone and progression. Tide hooks float and expire beyond about 35 blocks; its gauge reads the player, and found_in also matches nearby biomes. **Decided:** Do not add unreachable or biome-leaking catch tables as if deep lines existed.
 - **2026-12-20 23:30 MST** · codex-mcp-client · `ej/20261220-232844-5bb7a8` at `740369e`, no commits · `h-52cc85` — Added Whale Shark fin and krill behavior GameTest; checked intended spawn entries (#3662). **Next:** Keep #3662 open: compile and run WhaleSharkGameTest, observe natural spawns in all three waters, and inspect model, animation, egg and fin carry in a client. Sandbox denied build queue and game-slot process inspection. **Decided:** Existing fin and krill behavior retained; no special drop specified. Spawn entries alone do not prove natural spawning.
 - **2026-12-20 23:28 MST** · me · `ej/20261220-232654-37aa8a` at `a9a2ee9`, no commits · `h-449c80` — Horseshoe crab spring-tide shore targets constrained to beach; GameTest added (#3663) **Next:** Keep #3663 open: compile and run HorseshoeCrabGameTest; verify natural spawning in both waters and inspect model, animation, egg and behavior in a client. Game-slot process inspection and rolling build queue are denied in sandbox. **Decided:** Spawning remains a particle-only representation without laid eggs; no bespoke drop selected. Shore targets require exposed sand adjacent to water, avoiding inland spawning displays.
 - **2026-12-20 23:28 MST** · me · `ej/20261220-232626-0f7299` at `a9a2ee9`, no commits · `h-b4d590` — Hermit Crab shell state is synchronized and restored; added trade GameTest (#3664) **Next:** Keep #3664 open: compile and run HermitCrabGameTest, verify natural spawning in three waters and inspect model, shell, animation, egg and trade in client; game-slot process inspection denied in sandbox. **Decided:** Use a 20 percent larger existing shell after trade as a visible placeholder for shared art review; retain existing once-per-game-day trade and gift table.
-- **2026-12-20 23:26 MST** · me · `ej/20261220-232437-3c1a6b` at `8806b4d`, no commits · `h-e534d1` — Yeti Crab spawn and wandering constrained to generated smoker heat; GameTest added (#3665) **Next:** Keep #3665 open: compile and run YetiCrabGameTest, verify natural spawns in all three waters and inspect model, animation, egg and behavior in client; sandbox denied build queue and game-slot process inspection. **Decided:** Magma represents live heat, including generated tall smoker tips; removed vent leaves crab stationary rather than despawning. No unique drop added without a demonstrated role.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-20 23:26 MST** · me · `h-e534d1` — Yeti Crab spawn and wandering constrained to generated smoker heat; GameTest added (#3665) **Next:** Keep #3665 open: compile and run YetiCrabGameTest, verify natural spawns in all three waters and inspect model, animation, egg and behavior in client; sandbox denied build queue and game-slot process…
 - **2026-12-20 23:22 MST** · codex-mcp-client · `h-41d70c` — Vampire Squid cloak pose, damage trigger and reload visibility fix; added GameTest (#3667) **Next:** Keep #3667 open: compile and run VampireSquidGameTest, verify natural Fathom spawning and inspect cloak, model, animation, egg and escape in client; Gradle wrapper lock denied by sandbox.
 - **2026-12-20 23:20 MST** · me · `h-d42629` — Oarfish seeks deep water and rises through connected water ahead of storms; pure rule checks pass **Next:** Keep #3668 open: compile, run OarfishDepthTest, verify natural spawning in all three waters and inspect model, animation, egg and weather behavior in client; sandbox denied build queue and game-slot…
 - **2026-12-20 23:18 MST** · me · `h-504f8e` — Sea cucumber faces flowing water and produces clay only while submerged; standalone bearing and generated spawn data checked **Next:** Keep #3669 open: run Gradle behavior test, verify natural abyssal spawning and inspect herd, pellets, model, animation and egg in client; game-slot process inspection and build queue denied in sandbox
@@ -219,7 +222,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 23:10 MST** · me · `h-10b67f` — Separated Escapement skipped-clip collision findings into documented todos for #3547 **Next:** Keep #3547 open: repose the 112 remaining collision pairs and manually review the 135 skipped-clip todos.
 - **2026-12-20 23:09 MST** · me · `h-c480ca` — Checked #3502 seabed siting in source; client launch blocked by sandbox before Gradle started **Next:** Keep #3502 open: run the client with writable Gradle caches and working game-slot process inspection; inspect six freshly generated landmarks and Drowned Resonator guardians underwater.
 - **2026-12-20 23:09 MST** · me · `h-a18fb2` — Implemented windspar wind-flagged Dynamic Trees growth kit for #3540; JSON parses, Java and runtime remain unverified. **Next:** Keep #3540 open: compile and run StaticTreesGameTest and TreeTonicsGameTest with Dynamic Trees, then inspect summit crowns and confirm prevailing wind direction.
-- **2026-12-20 23:07 MST** · me · `h-80ff68` — Investigated #3338 verification; Gradle wrapper lock denied by sandbox before compilation **Next:** Keep #3338 open: run :exile-commons:runGameTestServer with game-slot on a host with writable Gradle and slot caches; fix yard fixture or theft assertions if they fail.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
