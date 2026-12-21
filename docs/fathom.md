@@ -340,3 +340,11 @@ with the top of the water (mean y 11 and y -39 in two worlds, where the floor wa
 chunk's middle on the drawn floor (`LandmarkStructure`). After the fix the nearest Tread Waystation was 720 blocks
 from a trench's deepest point and the nearest Leviathan Fall 493. Why the generator's column read is wrong there is
 still open (#3692); anything else that asks the Fathom for a height gets the same wrong answer.
+
+### Tread road and caravan implementation notes (#3678, 2026-12-21)
+
+The waystation generates four nearby way-lamps (`FathomLandmarks.treadWaystation`); they are not connected routes. Existing `RoadWorks` plans town links with generator heights, treats open water as a sea lane, and paves at `MOTION_BLOCKING_NO_LEAVES` with surface bridges. It cannot be used unchanged on the floor. The Fathom generator's base height problem is tracked in #3692; floor routing must use a reliable floor source and check the actual generated terrain.
+
+`ViaRomanaRoads` is the existing adapter for charting connected, per-level path nodes. `CaravanRoads` materializes economy-database town-to-town caravans only, with a carter and a land cart; `RoadsManager.spawn` uses the water-surface heightmap. Pack crabs already exist as floor-moving, leashable cargo creatures (`SeaCreature.Kind.PACK_CRAB`); their cargo persistence and speed have a GameTest, but that test does not establish caravan navigation. No Tread-specific route, trader, passage, or road connection was implemented in this investigation.
+
+To finish #3678: connect generated waystations and appropriate holds, vents and fields with persisted floor routes and lamps, chart those routes through the Via Romana adapter, and integrate floor-capable caravans and hired passage with the existing travel and economy systems where applicable. Account for loaded chunks, terrain changes, navigation and save/reload; do not pave through structures or replace existing land-road behavior. Verify a generated network, Via Romana chart, caravan movement and player passage in the Fathom, including reload and more than one route. The game-slot status command refused process inspection in this sandbox on 2026-12-21, so no game was started and none of these behaviors was verified.
