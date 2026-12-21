@@ -73,7 +73,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Hollowed oath [#3308](https://github.com/cybersicilian/exilecraft/issues/3308) (12/20):** Existing oath and title adapter paths were audited. The defector must now be near both player and member; a regression GameTest was added. The bargain test bypasses the real place check, whose blackstone heuristic admits other citadel rooms. Use generated sigil-hall room bounds and test actual interactions, including the Vigil titled beat. Java is uncompiled and GameTests unrun; #3308 remains open.
 
-**Regional animals [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) (12/20):** Existing climate regrowth rules, persistent regional store, natural spawn gate, Bestiary abundance and registered GameTests are present. Newly player-bred offspring are marked as livestock and no longer thin wild populations; older livestock lack that marker. Java is uncompiled and GameTests unrun: game-slot process inspection was denied in this sandbox. Verify breeding exclusion and the actual spawn event, run the existing rules tests and GameTests, and decide how to handle pre-existing livestock before closing #3341.
+**Regional animals [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) (12/20):** Breeding exclusion added; verification and older livestock remain open. See [current state detail](docs/handoff/current-state-archive.md).
 
 **Mob variants [#2182](https://github.com/cybersicilian/exilecraft/issues/2182) (12/20):** See [current state detail](docs/handoff/current-state-archive.md); implementation and verification remain open.
 
