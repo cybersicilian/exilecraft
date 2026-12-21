@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-21 08:26 MST, by codex-mcp-client: Investigated Hold shell and lamp polyp integration (#3674); documented existing growth and landmark constraints. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-21 10:52 MST, by me: Checked ocean wave 2 tide formulas and identified sandbox blockers (#3505) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**Ocean wave 2 [#3505](https://github.com/cybersicilian/exilecraft/issues/3505):** Directory is readable. A standalone check of the actual `Tides` formulas passed all eight moon phases and periodicity with Minecraft types stubbed; this is not a game test. Compilation was denied access to the rolling build queue under `~/.cache/exile-build-slots`, and the game-slot guard could not inspect processes. No client or GameTest ran. Add the requested sea farming and barge GameTests, compile Core, Commons and Wilderness, run them and inspect flooding and appearance in game. Harvest XP remains absent.
 
 **Hold shell and lamp polyps [#3674](https://github.com/cybersicilian/exilecraft/issues/3674):** Inspected sea farming and landmark stand-ins; no blocks or art were implemented. The existing line is a hanging crop, not a solid frame-growing wall, and its biome tag excludes the Fathom. See `docs/fathom.md` for integration constraints and verification steps. Game-slot status refused process inspection in this sandbox; no client was launched.
 
@@ -250,11 +252,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-21 10:52 MST** · me · `ej/20261221-105117-6ce5f2` at `bcf8179`, no commits · `h-c5c64b` — Checked ocean wave 2 tide formulas and identified sandbox blockers (#3505) **Next:** Add and run requested GameTests, compile Core Commons Wilderness, and inspect tides in a client; harvest XP remains absent.
 - **2026-12-21 08:26 MST** · codex-mcp-client · `ej/20261221-082512-4135ab` at `1ba6142`, no commits · `h-000570` — Investigated Hold shell and lamp polyp integration (#3674); documented existing growth and landmark constraints. **Next:** Implement frame-grown shell and fed polyps with assets, acquisition and tests; verify growth, placement and landmarks in a client through the game slot. **Decided:** Keep existing sea-farm behavior intact; generated polyps must support both submerged and dry landmark placement.
 - **2026-12-21 08:10 MST** · codex-mcp-client · `ej/20261221-080827-ac1899` at `98364a6`, no commits · `h-07f376` — Investigated Tread caravan and sea-floor road integration; recorded constraints and outstanding work (#3678). **Next:** Implement connected floor routes, Via Romana charting, floor-capable caravans and passage; verify generated routes and movement in game. Keep #3678 open. **Decided:** Existing land road and cart paths cannot be reused unchanged underwater; no unverified implementation was claimed.
 - **2026-12-21 08:08 MST** · me · `ej/20261221-080552-bbf0b9` at `98364a6`, no commits · `h-86938d` — Assign Deepsong to new Fathom towns and give coast-born speakers partial comprehension (#3680) **Next:** Keep #3680 open: compile and run town GameTest, then verify speech and coast-born comprehension in a Fathom town. **Decided:** Keep Deepsong outside the six surface regional tongues; preserve existing saved town tongues.
-- **2026-12-21 07:38 MST** · me · `ej/20261221-073525-8bcdda` at `2608710`, no commits · `h-42596b` — Inspected existing Welkin sky settlements and validated sky worldgen JSON (#3589). **Next:** Keep #3589 open: run a client tour, verify Aviari Commons founding and clearance in generated terrain through the game slot. **Decided:** Retain the existing implementation; client verification is still required.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-21 07:38 MST** · me · `h-42596b` — Inspected existing Welkin sky settlements and validated sky worldgen JSON (#3589). **Next:** Keep #3589 open: run a client tour, verify Aviari Commons founding and clearance in generated terrain through the game slot.
 - **2026-12-21 07:30 MST** · me · `h-711507` — Disabled overworld Abyssal Chasm biome placement and retained existing biome data (#3682); verified pack hashes and Fathom modifier entries. **Next:** Keep #3682 open: test new-world generation and existing-world reload; observe Fathom natural spawns with #3681 through the game slot.
 - **2026-12-21 07:25 MST** · me · `h-e3d0eb` — Added all three Fathom biomes to AmbientSounds ocean region and generated the stack (#3687). **Next:** Verify ambience and transitions in a client through the game slot; keep #3687 open.
 - **2026-12-21 07:21 MST** · codex-mcp-client · `h-506bca` — Added six Fathom sea-floor places to the stage graph and progression ledger, regenerated maps and locate functions, and checked their structure and biome references (#3690). **Next:** Pressure bands and hull ratings remain in #3689; other in-game Fathom follow-ups remain tracked in docs/fathom.md.
@@ -265,7 +268,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 07:12 MST** · codex-mcp-client · `h-eeda6c` — Recorded implementation-backed purpose verbs for Kobeko, Magpie and Former Self (#3695), and corrected Kobeko equipment description. **Next:** No remaining ledger work for #3695; verify full audit if its jar scan cannot finish.
 - **2026-12-21 07:07 MST** · codex-mcp-client · `h-65008b` — Regenerated 17 stale mob spans and folded three recipe removals; both checks and shared recipe rule tests pass. **Next:** No further work for #3697; data changes were not boot tested.
 - **2026-12-21 07:02 MST** · codex-mcp-client · `h-2328ce` — Correct specialist wares against progression ledger and audit original roster (#3611). **Next:** Keep #3611 open: verify registry resolution, member-initiated move and Census display, and playtest all specialist arrivals, looks, shops and verbs in a booted pack.
-- **2026-12-21 07:00 MST** · me · `h-87e6f9` — Extend Gloom Skink and Stonewasp cave habitats and add Deep Dark for Knocker family (#3574) **Next:** Keep #3574 open: observe Knocker in a cave and Frontier and vanilla mobs at night on Terralith ground; game-slot process inspection was denied.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
