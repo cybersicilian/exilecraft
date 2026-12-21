@@ -1,0 +1,406 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:hand_axe",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:rose_gold"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:kama",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:rose_gold"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:pickaxe",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:rose_gold"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:mattock",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:rose_gold"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:rose_gold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:sword",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:rose_gold"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:hand_axe",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:cobalt"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:kama",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:cobalt"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:pickaxe",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:cobalt"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:mattock",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:cobalt"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:cobalt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:sword",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:cobalt"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:hand_axe",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:kama",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:pickaxe",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:mattock",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:sword",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:longbow",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow"
+        }
+      ],
+      "functions": [
+        {
+          "function": "minecraft:set_potion",
+          "id": "minecraft:harming"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 10.0,
+        "min": 3.0
+      }
+    }
+  ],
+  "random_sequence": "fossilslegacy:chests/weapon_shop_loot"
+}
