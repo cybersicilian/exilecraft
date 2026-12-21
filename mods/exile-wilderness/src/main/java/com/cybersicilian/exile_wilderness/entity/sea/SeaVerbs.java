@@ -414,9 +414,10 @@ final class SeaVerbs {
     /** A gulper that swallowed lures still has them: a length of line and a hook's iron for each. */
     static void died(SeaCreature c, ServerLevel level) {
         if (c.kind == Kind.GULPER_EEL) {
-            for (long i = 0; i < Math.min(c.memory, 8); i++) {
-                c.spawnAtLocation(Items.STRING);
-                c.spawnAtLocation(Items.IRON_NUGGET);
+            for (long remaining = c.memory; remaining > 0; remaining -= 64) {
+                int count = (int) Math.min(remaining, 64);
+                c.spawnAtLocation(new ItemStack(Items.STRING, count));
+                c.spawnAtLocation(new ItemStack(Items.IRON_NUGGET, count));
             }
         }
     }
