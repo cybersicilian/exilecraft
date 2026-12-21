@@ -15,11 +15,10 @@ import net.minecraft.util.Mth;
 
 /**
  * A heat ball's shell (#2651, #2652): a translucent, full-bright orange sphere of bees round its victim's middle that
- * swells and fades on the swarm's beat; the ball's own heat particles stay its loose bees. The texture is the curtain's placeholder bee speckle, scrolled so the shell churns,
- * until the ball's own art (#2659).
+ * swells and fades on the swarm's beat; the ball's own heat particles stay its loose bees. Its shell uses a texture made from her heat-bee sprites; it turns as the swarm churns.
  */
 public class ThrumHeatBallRenderer extends EntityRenderer<ThrumHeatBallEntity> {
-    private static final ResourceLocation TEXTURE = ExileFrontier.id("textures/entity/thrum_curtain.png");
+    private static final ResourceLocation TEXTURE = ExileFrontier.id("textures/entity/thrum_heat_ball.png");
     /** The shell's colour and alpha range: deep orange, half to two-thirds opaque. */
     private static final int RGB = 0xFF7A2A, ALPHA_LOW = 0x70, ALPHA_HIGH = 0xA8;
     /** Rings and segments of the sphere, the beat in ticks, and how far it swells (of its radius). */
@@ -52,9 +51,9 @@ public class ThrumHeatBallRenderer extends EntityRenderer<ThrumHeatBallEntity> {
         for (int ring = 0; ring < RINGS; ring++) {
             float b0 = Mth.PI * ring / RINGS, b1 = Mth.PI * (ring + 1) / RINGS;
             for (int seg = 0; seg < SEGMENTS; seg++) {
-                float a0 = Mth.TWO_PI * seg / SEGMENTS, a1 = Mth.TWO_PI * (seg + 1) / SEGMENTS;
-                float u0 = (float) seg / SEGMENTS * 2.0F + churn, u1 = (float) (seg + 1) / SEGMENTS * 2.0F + churn;
-                float v0 = (float) ring / RINGS + churn, v1 = (float) (ring + 1) / RINGS + churn;
+                float a0 = Mth.TWO_PI * seg / SEGMENTS + churn, a1 = Mth.TWO_PI * (seg + 1) / SEGMENTS + churn;
+                float u0 = (float) seg / SEGMENTS, u1 = (float) (seg + 1) / SEGMENTS;
+                float v0 = (float) ring / RINGS, v1 = (float) (ring + 1) / RINGS;
                 vertex(vc, at, radius, a0, b0, u0, v0, colour);
                 vertex(vc, at, radius, a0, b1, u0, v1, colour);
                 vertex(vc, at, radius, a1, b1, u1, v1, colour);
