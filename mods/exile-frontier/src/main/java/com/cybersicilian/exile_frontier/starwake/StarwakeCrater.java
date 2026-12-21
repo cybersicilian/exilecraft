@@ -60,9 +60,11 @@ public final class StarwakeCrater {
     public static int place(ServerLevel level, BlockPos center) {
         int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, center.getX(), center.getZ());
         BlockPos surface = new BlockPos(center.getX(), Math.max(level.getMinBuildHeight() + 4, surfaceY), center.getZ());
-        boolean placedStructure = StarfallLanding.placeAt(level, surface);
-        if (!placedStructure) {
+        BlockPos structureCenter = StarfallLanding.placeAt(level, surface);
+        if (structureCenter == null) {
             carveBowl(level, surface, 5);
+        } else {
+            surface = structureCenter;
         }
         int seeded = seed(level, surface, DEFAULT_RADIUS);
         level.playSound(null, surface, SoundEvents.BELL_RESONATE, SoundSource.AMBIENT, 2.0F, 0.45F);

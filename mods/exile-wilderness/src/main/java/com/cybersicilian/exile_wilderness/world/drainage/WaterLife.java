@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -69,6 +70,7 @@ public final class WaterLife extends SimpleJsonResourceReloadListener {
                 || level.dimension() != Level.OVERWORLD) {
             return;
         }
+        if (!level.getFluidState(e.getPos()).is(FluidTags.WATER)) return;
         Holder<Biome> here = level.getBiome(e.getPos());
         for (TagKey<Biome> tag : t.skip()) {
             if (here.is(tag)) return;

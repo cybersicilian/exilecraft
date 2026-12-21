@@ -12976,8 +12976,9 @@ star chart: "the Starfall craters, the Reaches' entrances once found"):
   Tinkers' Enderference. 2a, 3a: Mirror Bow and Bounce, Magnetise and the Vibration Bow, Count Staff and Deadeye,
   Regolith Dome and the Frostmaw field all stay; their texts already name different jobs. 4a: Unplate, Disarm and
   Sunder; Shared Stone and Lifeline; Caged Star and Storm of Blades stay, each text already says its own line.
-  5a: all six temporary summons stay, on their stand-ins (Wyrmling as a Phantom, the Wyrm Bead serpent as an
-  Endermite) until their own models are drawn (art issue filed).
+  5a: all six temporary summons stay. The Wyrmling and Wyrm Bead serpent now have dedicated registered types,
+  animated models and textures while retaining Phantom and Endermite behavior; compilation and in-game visual
+  verification remain open under [#3355](https://github.com/cybersicilian/exilecraft/issues/3355).
 - **Who owns folk lives, family, the reeve, relief and the dead (#2325): the Rust sim core, once ported.** Annal
   decision 17 already leans: the Rust rules and the economy database are the authority and the Java realm rules
   retire. Until each hook's port lands with its Java parity fixture, Exile Legends' Java (`folk/`, `family/`,
@@ -17823,3 +17824,24 @@ seventeenth, the worn flask, already was (#1176). Each keeps to one verb. Defaul
   staff's category counts gems held in either hand, so a stat gem's bonus (and a school gem's) applies while the
   staff is held, where an accessory's would only count worn.
 - **Swap by prying.** Changing the bolt is pry-and-set at the vise; Gemcutting's Swap Setting makes it one blow.
+
+## Sky towns and specialist art audit (#3629, 2026-12-20)
+
+These are design decisions, not claims that the art or wiring has shipped. Keep #3629 open for the implementation and verification below. Until then the existing looks remain temporary. Follow `docs/sprite-style.md` for item icons, `tools/textures/README.md` for blocks, and the skin UV layout for outfits.
+
+1. **Specialists should be recognizable by their work.** Give aeronaut (flight harness), apothecary (medicine apron), barber (barber's smock), beekeeper (veil), chirurgeon (surgical apron), chronicler (scribe's mantle), clothier (tailor's measuring tape), fossil hunter (field satchel), marshal (officer's coat), photographer (camera harness), potter (clay apron), prospector (ore satchel), sexton (gravekeeper's coat), shipwright (shipbuilder's apron), stablemaster (riding coat), and trapper (trap kit) their own outfits. Brewer, cook, and dyer should use their existing corresponding trade outfits. Preserve all 19 people and their individual features in `tools/skins/folk.py` before regenerating `residents.json`; a regeneration must not drop them. Verify the generated file retains every resident and its intended outfit.
+2. **Body and facial hair are independent.** Keep barber and apothecary slim and bearded; `slim` selects a body shape, not a ban on facial hair. Preserve both attributes in the generator.
+3. **Two trade looks.** Give the preserver a preserving apron and the lamplighter a lamp-tending coat as distinct townsfolk outfit roles. Add them to the generator and generated role mapping together; check they are selectable for the corresponding jobs.
+4. **Wares must resolve to actual item stacks.** Keep the intended crock, urn and snare as useful physical objects, and supply their block items if absent. Hunt and camp banners are currently named/customized banner stacks rather than items registered under those IDs; sell the appropriate constructed stack if the wares system can represent it, otherwise remove those invalid ware entries until it can. Do not silently substitute an unrelated item. Verify every offered stack resolves and retains its intended behavior. The source defines the crock and snare blocks and the find block family; block registration alone does not establish an item registration.
+5. **Jobs and Works.** Give each job a recognizable held tool and task its own readable icon where a suitable existing pack item does not already express the action. Reuse a real pack tool when it does; do not create duplicate functional tools solely for appearance. Vanilla tools may remain when they are the actual tool used, rather than as unrelated symbols. Check every displayed job and task at native UI scale.
+6. **Aviari architecture.** Make a cohesive Aviari block palette, beginning with light structural stone, featherlike cladding and woven windbreaks, with matching stairs/slabs where the buildings use them. Apply it to the sky-city and Welkin Aviari generators together; retain vanilla fallbacks for worlds without the owning mod. Treat materials as building pieces, not new progression gates. Inspect generated cities and standalone buildings in game.
+7. **Other reused art.** Draw a distinct spun-web texture that reads as spun silk; keep the alarm bell's shared Command Post materials as an intentional shared material palette (the bell already has its own model). `route_slip.png` is an orphan because RouteSlip constructs a named stack; use its sprite only if the item representation can actually select it, otherwise leave it unused and do not claim it is visible. Verify the web and bell in game and the slip in inventory when wired.
+8. **Stand-in sheet decisions.** Draw distinct, readable art for the current scanner's item rows, grouped by subject so each sheet is reviewed as a set:
+   - Food: `bloom_berry_tart`, `chorus_brittle`, `chorus_dumplings`, `lamplit_chowder`.
+   - Devices: `cyberspace_store`, `neural_jack`, `fulgurium_fuse_plate`, `winding_key`, `shackle_post`.
+   - Court and grave goods: `castellans_signet`, `confessors_signet`, `cupbearers_signet`, `seal_of_the_seneschal`, `consorts_prism`, `cracked_seal`, `seal_shard`, `glazed_crown`, `seneschals_crown`, `sextons_hood`, `sextons_register`, `register_shut`, `gravewax`, `tithebone`.
+   - Star and creature materials and equipment: `crucible_harness`, `seal_harness`, `dragon_membrane`, `dreadvelvet`, `star_glaze`, `starborn_plate`, `starfire_lure`, `warden_carapace`, `gloamroot`.
+   - Three Starwatch charts and their three echo cores: `starwatch_chart_chord`, `starwatch_chart_fall`, `starwatch_chart_voice`, `echo_core_chord`, `echo_core_fall`, `echo_core_voice`; distinguish each member as well as the two families.
+   - `gypsum`: inspect the self-reference separately before changing it; a model pointing to its own texture is not by itself proof of a stand-in. Keep its current art if it is original and legible, otherwise draw gypsum.
+
+   On this checkout `python3 tools/textures/missing_art.py` reports 39 stand-in rows, not the audit's 41, and also reports `glassed_seed` and `krummholz_seed` as having no model. Investigate those two model reports and correct real missing models alongside the sheets. Do not mark the sheet work complete from these decisions alone: fit and inspect the sprites at 16 px, run the scanner again, and account for every remaining report.

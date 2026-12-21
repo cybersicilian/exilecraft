@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
@@ -19,9 +20,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
@@ -62,6 +61,8 @@ public final class GreenhouseLadderGameTest {
         MultiblockPattern p = pattern.get();
         MultiblockPattern.Bounds b = p.bounds(0);
         BlockPos controller = h.absolutePos(new BlockPos(1 - b.minX(), 1 - b.minY(), 1 - b.minZ()));
+        // A plain mock Player initializes Parcool's client input on the dedicated server.
+        var player = MockPlayers.join(h, "glass_strike");
         try {
             build(level, p, controller);
             List<MultiblockPattern.Cell> open = p.cells(0).stream().filter(c -> isOpen(p.keys().get(c.key()))).toList();
@@ -81,7 +82,6 @@ public final class GreenhouseLadderGameTest {
             level.setBlockAndUpdate(crop, Blocks.WHEAT.defaultBlockState());
 
             BlockPos pane = controller.offset(0, 1, 0);   // the pane above the stove
-            Player player = h.makeMockPlayer(GameType.SURVIVAL);
             h.assertTrue(FormService.strike(level, pane, player, hammer.get()) == FormService.Outcome.FORMED, "the greenhouse didn't form");
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the stove");
 
@@ -116,6 +116,7 @@ public final class GreenhouseLadderGameTest {
             h.assertTrue(level.getBlockState(crop).is(Blocks.WHEAT), "the crops stay");
             h.succeed();
         } finally {
+            MockPlayers.leave(player);
             for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),
                     controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
             h.killAllEntitiesOfClass(ItemEntity.class);

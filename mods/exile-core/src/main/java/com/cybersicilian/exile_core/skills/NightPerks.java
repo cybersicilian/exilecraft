@@ -48,7 +48,7 @@ public final class NightPerks {
         NeoForge.EVENT_BUS.addListener(NightPerks::onTarget);
         NeoForge.EVENT_BUS.addListener(NightPerks::onHit);
         NeoForge.EVENT_BUS.addListener(NightPerks::onDrops);
-        NeoForge.EVENT_BUS.addListener(NightPerks::onTick);
+        ServerPerkTicks.add(NightPerks::onTick);
     }
 
     static boolean cold(ServerPlayer p) {

@@ -120,13 +120,13 @@
       ],
       "icon": "exile_core:cauldron",
       "title": "The blood cauldron",
-      "description": "Place a Blood Cauldron. It takes what the Dead King left behind.",
+      "description": "Make a Blood Cauldron: cook a living thing in a cauldron over a lit campfire. It takes what the Dead King left behind.",
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "place",
+          "trigger": "look",
           "match": "irons_spellbooks:blood_cauldron",
-          "say": "Place a blood cauldron"
+          "say": "See a blood cauldron"
         }
       ]
     },

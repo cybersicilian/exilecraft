@@ -142,7 +142,7 @@ werewolves,werewolves:silver_chestplate,Silver Chestplate,item,-,Gear rule,,,,cu
 werewolves,werewolves:silver_leggings,Silver Leggings,item,-,Gear rule,,,,cut,datapack,Tinkers armour (gear family),
 werewolves,werewolves:silver_boots,Silver Boots,item,-,Gear rule,,,,cut,datapack,Tinkers armour (gear family),
 werewolves,werewolves:crossbow_arrow_silver_bolt,Silver Bolt,item,-,Gear rule,,,,cut,datapack,Tinkers bolts with silver oil,
-werewolves,werewolves:*pelt_*,Pelt armour (12) and pelt hats,item,-,Gear rule,,,,cut,datapack,exile_tinkers:fur_chestplate,"fur prefabs stay worn in beast form (#exile_tinkers:beast_form_armor + werewolves tags + AfflictionGear restore, #3310)"
+werewolves,werewolves:*pelt_*,Pelt armour (12) and pelt hats,item,-,Gear rule,,,,cut,datapack,exile_tinkers:fur_chestplate,"fur prefabs intended to stay worn in beast form; pinned Werewolves swaps per-form armor inventories so integration remains open (#3310)"
 werewolves,werewolves:white_pelt_upgrade_smithing_template,Smithing Template,item,-,Not offered,,,,cut,datapack,exile_tinkers:fur_chestplate,
 werewolves,werewolves:*pelt,Pelts,item,2,Werewolves' drop,,,,retag,datapack,,joins #exile_tinkers:furs (fur prefabs)
 werewolves,werewolves:liver,Liver,item,2,Werewolves' and lycanthropes' drop,,,,loot,datapack,,the rite's reagent; villager inject off

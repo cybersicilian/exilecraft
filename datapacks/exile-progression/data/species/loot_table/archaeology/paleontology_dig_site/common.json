@@ -81,6 +81,11 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:bone_meal"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fossilslegacy:fossil",
+          "weight": 2
         }
       ],
       "conditions": [

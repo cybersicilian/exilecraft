@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.character.Appearance;
+import com.cybersicilian.exile.rules.look.Build;
 import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.character.CharacterData;
@@ -118,7 +119,18 @@ public final class SleeperSkins {
         return LAYERS.computeIfAbsent(look, LookKitLoader.current()::layers);
     }
 
+    private record BodyKey(String species, Appearance look) {}
+    private static final Map<BodyKey, Build> BUILDS = new HashMap<>();
+
+    /** All model layers share the same immutable dimensions until the look or kit changes. */
+    static Build build(String species, Appearance look) {
+        if (!RenderSystem.isOnRenderThread()) return LookKitLoader.current().build(species, look);
+        if (BUILDS.size() >= MOST) BUILDS.clear();
+        return BUILDS.computeIfAbsent(new BodyKey(species, look), k -> LookKitLoader.current().build(k.species(), k.look()));
+    }
+
     static void clear() {
+        BUILDS.clear();
         LAYERS.clear();
         SHAPES.clear();
         Figure.forgetPortraits();

@@ -52,8 +52,9 @@ class WrittenFactsTest {
             assertEquals(2, requests.size());
             assertTrue(requests.getFirst().brief().contains("near"));
             assertTrue(requests.getLast().brief().contains("far"));
-            return List.of(CompletableFuture.completedFuture(new Written(checked, Source.WRITTEN, List.of())),
-                    CompletableFuture.completedFuture(new Written(TEMPLATE, Source.TEMPLATE_OFF, List.of())));
+            var cancelled = new CompletableFuture<Written>();
+            cancelled.cancel(false);
+            return List.of(CompletableFuture.completedFuture(new Written(checked, Source.WRITTEN, List.of())), cancelled);
         }, f -> f == near ? 1 : f == far ? 100 : Double.POSITIVE_INFINITY).join();
         assertEquals(List.of(TEMPLATE, TEMPLATE, checked), result.minor().stream().map(m -> m.said().text()).toList());
     }

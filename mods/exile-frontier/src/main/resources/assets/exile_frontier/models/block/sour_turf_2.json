@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "exile_frontier:block/sour_turf_top_2",
+    "side": "exile_frontier:block/sour_turf_side",
+    "bottom": "exile_frontier:block/sour_soil_2",
+    "particle": "exile_frontier:block/sour_soil"
+  }
+}

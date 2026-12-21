@@ -808,7 +808,11 @@
     "springheel_draught": {
       "kind": "draught",
       "seconds": 300,
-      "mob_effect": "minecraft:jump_boost",
+      "attribute": {
+        "id": "minecraft:generic.jump_strength",
+        "amount": 0.1,
+        "operation": "add_value"
+      },
       "act": 1,
       "ingredients": [
         "rabbit_foot",

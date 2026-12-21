@@ -107,6 +107,8 @@ public final class BestiaryNature {
         private final Map<ResourceLocation, BestiaryEntry> pages = new LinkedHashMap<>(BestiaryBook.all());
         private final Iterator<ResourceLocation> toMake = List.copyOf(pages.keySet()).iterator();
         private Iterator<Map.Entry<String, LivingEntity>> toRead;
+        // Populated only after body creation finishes. Goal predicates still run for each hunter.
+        private final Map<Class<?>, List<Map.Entry<String, LivingEntity>>> candidates = new HashMap<>();
         private final Map<String, LivingEntity> bodies = new LinkedHashMap<>();
         private final Map<String, List<String>> traitsOf = new HashMap<>(), foodsOf = new HashMap<>();
         private final Map<String, Set<String>> hunts = new HashMap<>(), flees = new HashMap<>();
@@ -210,14 +212,17 @@ public final class BestiaryNature {
 
         private void chosen(String id, Class<? extends LivingEntity> kind, Predicate<LivingEntity> which, Map<String, Set<String>> into) {
             if (kind == null) return;
-            bodies.forEach((other, body) -> {
-                if (!kind.isInstance(body)) return;
+            var matches = candidates.computeIfAbsent(kind, type -> bodies.entrySet().stream()
+                    .filter(e -> type.isInstance(e.getValue())).toList());
+            for (var match : matches) {
+                String other = match.getKey();
+                LivingEntity body = match.getValue();
                 try {
                     if (which == null || which.test(body)) into.computeIfAbsent(id, k -> new TreeSet<>()).add(other);
                 } catch (RuntimeException x) {
                     // A choice that needs a living world to make: left out.
                 }
-            });
+            }
         }
 
         /** An entity id or {@code #tag} a page lists; only creatures with a page, and people, count. */

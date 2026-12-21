@@ -140,6 +140,7 @@ public final class RealmOrders {
         String deedId = "order:" + turn + ":" + house.v() + ":" + kind.name().toLowerCase(Locale.ROOT) + ":" + target;
         ExileServices.sim().deed(deedId, order);
         LOCAL.computeIfAbsent(house, k -> new CopyOnWriteArrayList<>()).add(order);
+        RealmTrade.ordersChanged();
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.9F, 0.85F);
         Cue.done(player.serverLevel(), player.blockPosition());
         return Optional.of(order);
@@ -211,6 +212,7 @@ public final class RealmOrders {
     /** Clears locally queued orders once a season has turned. */
     static void clearTurn() {
         LOCAL.clear();
+        RealmTrade.ordersChanged();
     }
 
     /**

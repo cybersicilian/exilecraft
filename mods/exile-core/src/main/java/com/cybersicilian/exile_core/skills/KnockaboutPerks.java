@@ -57,7 +57,7 @@ public final class KnockaboutPerks {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(KnockaboutPerks::onHit);
         NeoForge.EVENT_BUS.addListener(KnockaboutPerks::onBreakSpeed);
-        NeoForge.EVENT_BUS.addListener(KnockaboutPerks::onTick);
+        ServerPerkTicks.add(KnockaboutPerks::onTick);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, KnockaboutPerks::onTaken);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> HEXES.remove(e.getEntity().getUUID()));
     }

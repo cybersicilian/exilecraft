@@ -84,7 +84,9 @@
     "c:chromatic_compounds",
     "c:salts"
   ],
-  "ignored_tags": [],
+  "ignored_tags": [
+    "c:ingots/plastic"
+  ],
   "ignored_items": [
     "oritech:biosteel_ingot",
     "oritech:biosteel_block",

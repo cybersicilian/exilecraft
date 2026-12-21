@@ -154,6 +154,7 @@
     "avaritia.MachineHandMixin"
   ],
   "client": [
+    "weathering.LeafPileTexturesMixin",
     "astikor.client.SupplyCartPileMixin",
     "astikor.client.HandCartPileMixin",
     "pack.client.StorageScreenBandMixin",
@@ -197,6 +198,8 @@
     "jei.farmersdelight.CuttingToolIngredientMixin",
     "accessories.client.AccessoryDyeMixin",
     "punchy.MappedModelBonesMixin",
+    "punchy.ToolTuningAccessor",
+    "punchy.SpearChargeMixin",
     "werewolves.client.BeastCoatMixin",
     "supplementaries.client.FlagBlockTileRendererMixin"
   ],

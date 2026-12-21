@@ -22,6 +22,16 @@ class DietScanTest {
     }
 
     @Test
+    void temptationsKeepTheirOrderAndStopAtTheFirstMatch() {
+        List<Integer> calls = new ArrayList<>();
+        var scan = new DietScan<>(List.of(1, 2, 3, 4), x -> x == 1, null, List.of(
+                x -> { calls.add(x); return x == 2; },
+                x -> { calls.add(-x); return x == 3; }));
+        assertEquals(List.of(1, 2, 3), scan.finish());
+        assertEquals(List.of(2, 3, -3, 4, -4), calls);
+    }
+
+    @Test
     void finishingAtOnceFindsEverythingInOrder() {
         DietScan<Integer> scan = new DietScan<>(THINGS, EATS, null, List.of(COMES_TO));
         assertEquals(plain(), scan.finish());

@@ -163,16 +163,18 @@ final class Trap {
             signal = powered;
             be.setChanged();
         }
+        // Sample wiring above on every required tick. A pending tell ignores subsequent edges.
+        if (spot != null ? now - toldAt < Turrets.TRAP_TELL : !triggered && !beat) return;
         Direction face = Turned.facing(be.getBlockState());
         Vec3 muzzle = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(face.getNormal()).scale(0.7));
         if (launcher.muzzle(level, pos) == null) return;
         Turrets.Profile p = launcher.profile();
         if (spot != null) {
-            if (now - toldAt >= Turrets.TRAP_TELL) shoot(be, level, pos, launcher, muzzle, p, now);
+            shoot(be, level, pos, launcher, muzzle, p, now);
             return;
         }
         if (!Turrets.ready(now, shotAt, p.interval())) return;
-        if (!triggered && !beat) return;   // a tomb holds many traps
+        if (!triggered && !inRange(level, muzzle, p.range())) return;
         if (!hasRound(level, pos, launcher)) return;
         Player target = target(level, muzzle, face, p.range(), triggered ? Turrets.TRAP_FRONT : Turrets.TRAP_CONE);
         Vec3 at = target != null ? target.getBoundingBox().getCenter()
@@ -195,6 +197,15 @@ final class Trap {
         if (round.isEmpty()) return;
         be.setChanged();
         if (!launcher.fire(level, pos, muzzle, null, aim, round)) stock(round);
+    }
+
+    /** Skip inventory scans in deserted tombs. The actual target query still decides ties and sight. */
+    private static boolean inRange(ServerLevel level, Vec3 muzzle, double range) {
+        for (Player player : level.players()) {
+            if (player.isAlive() && !player.isSpectator() && !player.isCreative()
+                    && player.getBoundingBox().getCenter().distanceToSqr(muzzle) <= range * range) return true;
+        }
+        return false;
     }
 
     /** The nearest player, not in creative or spectating, within {@code range}, in sight and within {@code cone} of the face. */

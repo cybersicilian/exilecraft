@@ -60,7 +60,7 @@ public final class SpeciesBody {
         if (e == drawing && e != null) return drawn;
         if (!(e instanceof AbstractClientPlayer p) || !p.hasData(Characters.DATA.get())) return Build.HUMAN;
         var d = p.getData(Characters.DATA);
-        return LookKitLoader.current().build(d.species(), d.look());
+        return SleeperSkins.build(d.species(), d.look());
     }
 
     /** Puts a model posed as a human's in a build: after the pose, before the overlays copy their parts. */

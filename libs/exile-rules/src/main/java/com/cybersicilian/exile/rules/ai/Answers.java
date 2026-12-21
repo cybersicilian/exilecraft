@@ -14,6 +14,9 @@ public interface Answers {
 
     void put(String hash, String text);
 
+    /** Persistent stores may save a fallback while this paid request is unfinished. */
+    default void pending(String hash, String template, java.util.concurrent.CompletableFuture<?> result) {}
+
     /** A store in memory, for tests and for a world that can't save. */
     static Answers inMemory() {
         Map<String, String> kept = new ConcurrentHashMap<>();

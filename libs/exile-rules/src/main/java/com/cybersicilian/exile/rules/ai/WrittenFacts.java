@@ -50,7 +50,8 @@ public final class WrittenFacts {
                 .map(f -> Map.entry(f, distance.applyAsDouble(f))).filter(e -> Double.isFinite(e.getValue()))
                 .sorted(Map.Entry.comparingByValue()).map(Map.Entry::getKey).toList();
         var requests = facts.stream().map(f -> new Scribe.Request(sheet(f, names), brief(f), f.said().text())).toList();
-        var results = submit.apply(requests);
+        // A cancelled draft should leave just its own fact in the original wording.
+        var results = submit.apply(requests).stream().map(f -> f.exceptionally(error -> null)).toList();
         if (results.size() != facts.size()) return CompletableFuture.completedFuture(plan);
         var answers = new java.util.IdentityHashMap<StoryFact, CompletableFuture<Scribe.Written>>();
         for (int i = 0; i < facts.size(); i++) answers.put(facts.get(i), results.get(i));

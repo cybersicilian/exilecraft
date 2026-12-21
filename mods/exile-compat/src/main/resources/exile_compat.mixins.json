@@ -5,6 +5,7 @@
   "plugin": "com.cybersicilian.exile.compat.CompatMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "alexsmobs.NoPupfishSearchMixin",
     "thesift.SingerBarterMixin",
     "SableIdlePhysicsMixin",
     "benches.BenchBlockMixin",
@@ -86,6 +87,7 @@
     "snowundertrees.SnowBatchMixin",
     "snowundertrees.SnowMeltBatchMixin",
     "enhancedcelestials.LunarEventMemoMixin",
+    "ae2.ChunkStateLookupMixin",
     "enhancedcelestials.ForecastLookupMixin",
     "enhancedcelestials.SpawnMultiplierMemoMixin",
     "witherreincarnated.AvoidEntityGoalAccess",
@@ -107,6 +109,7 @@
     "thesift.SiftUpdateNotifierMixin",
     "seamless.LeaveScreenshotMixin",
     "pause.PauseSaveDelayMixin",
+    "electricity.PortInfoHudMixin",
     "electricity.BlockTextureSamplerMixin",
     "electricity.BlockTextureSamplerAccess",
     "cosmonautics.StarPlasmaMixin",
@@ -132,7 +135,6 @@
     "minetorio.KitTabsMixin",
     "minetorio.CircuitWireAnchorMixin",
     "curios.PredicateKeyCacheMixin",
-    "alexsmobs.NoPupfishSearchMixin",
     "critters.GrapplingHookSilkMixin",
     "terracurio.InfoHudOverlayMixin"
   ],

@@ -218,6 +218,8 @@ pub struct RoomMake {
     pub trade: String,
     pub good: String,
     pub rooms: i32,
+    /// Available workers in the game; absent in older snapshots.
+    pub workers: Option<i64>,
     pub amount: f64,
     pub from: BTreeMap<String, f64>,
 }
@@ -450,9 +452,7 @@ pub fn advance(w: &mut World, to: i64) -> Report {
 fn dawn(w: &mut World, t: i64, r: &mut Report) {
     r.dawns.push(t.div_euclid(DAY_TICKS));
     for p in &mut w.places {
-        if !p.room_verbs.keep.is_empty() {
-            p.town.spoil_factors = p.room_verbs.keep.clone();
-        }
+        p.town.spoil_factors = p.room_verbs.keep.clone();
         p.town.harvest(&w.goods);
         room_work(p, &w.goods);
         (p.spent, p.alms, p.wages) = (0, 0, 0);
@@ -490,7 +490,8 @@ fn room_work(p: &mut Place, goods: &[Good]) {
         if !goods.iter().any(|g| g.id == m.good) || m.rooms <= 0 || m.amount <= 0.0 {
             continue;
         }
-        let workers = p.people.iter().filter(|q| !q.child && q.trade == m.trade).count() as i64;
+        let residents = p.people.iter().filter(|q| !q.child && q.trade == m.trade).count() as i64;
+        let workers = m.workers.unwrap_or(residents).clamp(0, residents);
         let seats = i64::from(m.rooms) * WORKERS_PER_ROOM;
         let mut amount = (workers.min(seats) as f64) * m.amount;
         for (in_good, &in_per) in &m.from {

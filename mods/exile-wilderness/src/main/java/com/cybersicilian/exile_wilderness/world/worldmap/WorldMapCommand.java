@@ -104,7 +104,7 @@ public final class WorldMapCommand {
         // The overworld carries the globe: its underground, the layers below, and the sites on it. Quick keeps the sites
         // and drops the underground and the layers below, which take most of the time.
         boolean globe = level.dimension() == Level.OVERWORLD;
-        WorldMapVolume volume = globe && !quick ? new WorldMapVolume(source, 2 * step, radius, 8, 32, biomes) : null;
+        WorldMapVolume volume = globe && !quick ? new WorldMapVolume(source, 2 * step, radius, 8, 8, biomes) : null;
         WorldMapPlaces places = globe ? new WorldMapPlaces(level.getChunkSource().getGeneratorState(), source, radius,
                 level.registryAccess(), server.getStructureManager()) : null;
         List<RegionTowns.Founded> towns = globe ? RegionTowns.founded(server).stream()

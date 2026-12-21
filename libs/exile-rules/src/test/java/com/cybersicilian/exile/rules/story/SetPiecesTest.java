@@ -146,4 +146,26 @@ class SetPiecesTest {
         assertFalse(wet.pieces().isEmpty());
         assertTrue(wet.pieces().stream().anyMatch(x -> x.pieceName().equals("flooded_basins")));
     }
+    @Test
+    void roleGlyphsRelocateOnlyExistingMatchingContents() {
+        Delve.Room room = new Delve.Room(0, Delve.Room.Kind.STORY, 0, Delve.Room.Size.MEDIUM,
+                List.of(new Delve.Content.Telling(List.of(7L))));
+        Delve delve = new Delve(new Ref.SiteRef(new Ids.SiteId(42)), Site.Kind.TOMB, Delve.Shell.CRYPT,
+                new Ids.CultureId("hollowed"), Delve.Decay.OLD, 40, new ActBand(2, 4), List.of(room), List.of());
+        DelveLayout base = Layouts.lay(delve, 999L);
+        DelveLayout.Box box = base.rooms().get(0);
+        int x = box.min().x(), z = box.min().z(), y = box.min().y();
+        DelveLayout.Cell target = new DelveLayout.Cell(x, y, z);
+        // Keep the fixture independent of where the entrance and original telling happen to land.
+        while (target.equals(base.entrance()) || target.equals(base.things().get(0).at())) {
+            target = new DelveLayout.Cell(++x, y, z);
+        }
+        SetPiece.Placement piece = new SetPiece.Placement("roles", 0, x, y, z, 0, false,
+                List.of(List.of("tg")));
+        List<DelveLayout.Thing> anchored = SetPieces.anchorContents(delve, base, List.of(piece));
+        assertEquals(1, anchored.size(), "a grave glyph cannot invent a grave");
+        assertEquals(target, anchored.get(0).at());
+        assertEquals(base.things().get(0).index(), anchored.get(0).index());
+    }
+
 }

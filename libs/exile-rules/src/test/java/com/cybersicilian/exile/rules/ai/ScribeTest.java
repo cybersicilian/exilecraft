@@ -36,6 +36,72 @@ class ScribeTest {
     private static final ClaimJudge UNSURE = (s, p) -> CompletableFuture.completedFuture(
             p.claims().stream().map(c -> new Verdict(Stance.SUPPORTS, 0.6)).toList());
 
+    @Test
+    void callerCancellationDoesNotAbandonAnAlreadyPaidCheck() {
+        var draft = new CompletableFuture<Optional<Piece>>();
+        var pending = new ArrayList<CompletableFuture<?>>();
+        Answers answers = new Answers() {
+            final Answers kept = Answers.inMemory();
+            public Optional<String> get(String hash) { return kept.get(hash); }
+            public void put(String hash, String text) { kept.put(hash, text); }
+            public void pending(String hash, String template, CompletableFuture<?> result) {
+                assertEquals(TEMPLATE, template);
+                pending.add(result);
+            }
+        };
+        var s = scribe((sheet, brief, notes) -> draft, YES, budget(1, 1), answers);
+        var caller = s.write(SHEET, "one line", TEMPLATE);
+        caller.cancel(false);
+        assertEquals(1, pending.size());
+        assertFalse(pending.getFirst().isDone());
+        assertEquals(Source.TEMPLATE_OFF, s.write(SHEET, "over budget", TEMPLATE).join().source());
+        draft.complete(Optional.of(TRUE));
+        assertTrue(pending.getFirst().isDone());
+        assertEquals(TRUE.text(), s.write(SHEET, "one line", TEMPLATE).join().text());
+        assertEquals(1, pending.size());
+    }
+
+    @Test
+    void cancelledBatchOwnerCannotCancelOtherReadersOrTheCheck() {
+        var gate = new CompletableFuture<Map<String, Optional<Piece>>>();
+        var money = budget(6, 6);
+        var store = Answers.inMemory();
+        var s = scribe(new Fake(), YES, money, store);
+        var a = new Scribe.Request(SHEET, "same", TEMPLATE);
+        var batch = s.writeLater(List.of(a, a), work -> gate, true);
+        assertTrue(batch.getFirst().cancel(false));
+        var ordinary = s.write(SHEET, "same", "other");
+        var later = s.writeLater(List.of(a), work -> { throw new AssertionError("second batch"); }).getFirst();
+        assertFalse(ordinary.isDone(), "a live reader waits for the checked text");
+        assertEquals(Source.STORED, scribe(new Fake(), YES, money, store).write(SHEET, "same", TEMPLATE).join().source());
+        gate.complete(Map.of(Requests.hash("claude-opus-5-5", SHEET, "same"), Optional.of(TRUE)));
+        for (var reader : List.of(batch.getLast(), ordinary, later)) {
+            assertEquals(Source.WRITTEN, reader.join().source());
+            assertEquals(TRUE.text(), reader.join().text());
+        }
+        assertEquals(TRUE.text(), s.write(SHEET, "same", TEMPLATE).join().text());
+        assertEquals(1, money.usedInWorld());
+    }
+
+    @Test
+    void overlappingOrdinaryCallsShareTheDebitButNotTheFallbackAndCanRetry() {
+        var gate = new CompletableFuture<Optional<Piece>>();
+        var money = budget(4, 4);
+        var s = scribe((sheet, brief, notes) -> money.usedInWorld() == 1
+                ? gate : CompletableFuture.completedFuture(Optional.of(TRUE)), YES, money, Answers.inMemory());
+        var owner = s.write(SHEET, "same", "first");
+        var other = s.write(SHEET, "same", "second");
+        var batch = s.writeLater(List.of(new Scribe.Request(SHEET, "same", "third")),
+                work -> { throw new AssertionError("unexpected batch"); }).getFirst();
+        assertEquals(1, money.usedInWorld());
+        owner.cancel(false);
+        gate.complete(Optional.empty());
+        assertEquals("second", other.join().text());
+        assertEquals("third", batch.join().text());
+        assertEquals(Source.WRITTEN, s.write(SHEET, "same", TEMPLATE).join().source());
+        assertEquals(2, money.usedInWorld());
+    }
+
     /** A writer that hands out its pieces in order and keeps the notes it was given. */
     private static final class Fake implements Writer {
         final List<Piece> pieces;

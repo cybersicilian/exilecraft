@@ -40,7 +40,7 @@ public final class RecoveryPerks {
     private RecoveryPerks() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(RecoveryPerks::onTick);
+        ServerPerkTicks.add(RecoveryPerks::onTick);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RecoveryPerks::onHurt);
     }
 

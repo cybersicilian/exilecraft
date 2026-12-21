@@ -8,13 +8,14 @@ import com.cybersicilian.exile.rules.story.delve.Delve;
 import com.cybersicilian.exile.rules.story.delve.DelveLayout;
 import com.cybersicilian.exile.rules.story.delve.Halls;
 import com.cybersicilian.exile.rules.story.delve.Layouts;
+import com.cybersicilian.exile_core.defense.DefenseRegistry;
 import com.cybersicilian.exile_legends.ExileLegends;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.decoration.ItemFrame;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -62,13 +63,15 @@ public final class DelveGateGameTest {
         for (Halls.Dial dial : gate.dials()) {
             Optional<ItemFrame> frame = DelveGate.frame(interior, origin, dial);
             h.assertTrue(frame.isPresent(), "a dial hangs at " + dial);
-            h.assertTrue(frame.get().getItem().is(Items.ARROW) && frame.get().getRotation() == 0, "an arrow at bearing 0");
+            assertPointer(h, frame.get(), false, 0);
+            legacy(h, frame.get(), origin, gate, false, 0);
             dials.add(frame.get());
         }
         for (int i = 0; i < gate.clue().size(); i++) {
             Optional<ItemFrame> sign = DelveGate.frame(interior, origin, gate.clue().get(i));
             h.assertTrue(sign.isPresent(), "a sign is carved at " + gate.clue().get(i));
-            h.assertTrue(sign.get().getRotation() == gate.answer().get(i), "showing the answer's bearing " + i);
+            assertPointer(h, sign.get(), true, gate.answer().get(i));
+            legacy(h, sign.get(), origin, gate, true, gate.answer().get(i));
         }
 
         h.assertFalse(DelveGate.check(interior, origin, gate), "untouched dials open nothing");
@@ -85,6 +88,30 @@ public final class DelveGateGameTest {
         h.assertTrue(interior.getBlockState(foot).isAir(), "the doorway is clear");
         h.assertFalse(DelveGate.check(interior, origin, gate), "an open gate does not open again");
         h.succeed();
+    }
+
+    private static void legacy(GameTestHelper h, ItemFrame frame, BlockPos origin, Halls.Gate gate,
+                               boolean fixed, int bearing) {
+        var id = frame.getUUID();
+        frame.setItem(net.minecraft.world.item.ItemStack.EMPTY, false);
+        frame.setRotation(0);
+        frame.setInvulnerable(false);
+        h.assertFalse(DelveGate.repair(frame, origin, gate), "leave ordinary frames alone");
+        frame.setInvulnerable(true);
+        h.assertFalse(DelveGate.repair(frame, origin.above(32), gate), "require the saved gate position");
+        h.assertTrue(DelveGate.repair(frame, origin, gate), "restore the empty pointer");
+        h.assertTrue(id.equals(frame.getUUID()), "the same frame remains");
+        h.assertFalse(DelveGate.repair(frame, origin, gate), "never replace an existing item");
+        assertPointer(h, frame, fixed, bearing);
+    }
+
+    private static void assertPointer(GameTestHelper h, ItemFrame frame, boolean carved, int bearing) {
+        h.assertTrue(frame.getItem().is(DefenseRegistry.PITCH_ARROW.get()), "arrow still visible at " + frame.getPos());
+        h.assertTrue(frame.getRotation() == bearing, "bearing " + bearing + " at " + frame.getPos());
+        CompoundTag saved = frame.saveWithoutId(new CompoundTag());
+        h.assertTrue(saved.getBoolean("Fixed") == carved, "only the clue is fixed");
+        h.assertTrue(saved.contains("ItemDropChance") && saved.getFloat("ItemDropChance") == 0.0F,
+                "the pointer drops no ammunition");
     }
 
     /** A tomb: a threshold, a quiet burial room below it, and a hoard below that. Nobody rises here. */

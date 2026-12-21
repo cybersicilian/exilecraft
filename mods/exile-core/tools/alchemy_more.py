@@ -87,7 +87,7 @@ def add(eff, ing):
     eff("earthing_draught", D, 3, ["quicklime", "chime_lily"], "Earthing draught",
         "Working Resonance machines builds no Resonance sickness", seconds=480, custom=True)
     eff("springheel_draught", D, 1, ["rabbit_foot", "deer_sinew"], "Springheel draught", "Jump higher",
-        seconds=300, mob_effect="minecraft:jump_boost")
+        seconds=300, attribute=att("minecraft:generic.jump_strength", 0.1))
     eff("goatstep_draught", D, 1, ["goat_horn", "deer_sinew"], "Goatstep draught", "Step up full blocks without jumping",
         seconds=300, attribute=att("minecraft:generic.step_height", 0.6))
     eff("surefoot_draught", D, 1, ["deer_sinew", "bone_ash"], "Surefoot draught",

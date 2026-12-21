@@ -4,7 +4,8 @@ Ian, 2026-12-10: filed the Ten Point Data white paper *Annal: A Layered Worldbui
 Internal, Plan v1.0) and said "Yes, file it". The paper is [papers/annal-layered-worldbuilding-engine.pdf](papers/annal-layered-worldbuilding-engine.pdf);
 this page is its index in the repo. Where they differ, the paper wins.
 
-Status: **a plan, nothing built.** Epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163). It
+Status: **implementation in progress; the phase acceptance gates remain open.** The original roadmap and its
+issue descriptions predate substantial implementation; see the master hand-off for current progress and outstanding checks. Epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163). It
 **replaces SpacetimeDB** ([spacetime.md](spacetime.md), [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)):
 the SpacetimeDB work stays live until the cut-over (U4) passes its check, then it is deleted. Sizes, runtimes and
 costs in the paper are design targets, not measurements.

@@ -1,7 +1,66 @@
 {
   "variants": {
-    "": {
-      "model": "exile_frontier:block/sour_turf"
-    }
+    "": [
+      {
+        "model": "exile_frontier:block/sour_turf"
+      },
+      {
+        "model": "exile_frontier:block/sour_turf",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_turf",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_turf",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_1"
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_1",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_1",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_1",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_2"
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_2",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_2",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_2",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_3"
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_3",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_3",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_turf_3",
+        "y": 270
+      }
+    ]
   }
 }

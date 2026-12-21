@@ -91,6 +91,51 @@ public final class SetPieces {
         return List.copyOf(placed);
     }
 
+    /** Move existing history contents onto compatible role glyphs; glyphs never create contents. */
+    public static List<DelveLayout.Thing> anchorContents(Delve delve, DelveLayout base, List<Placement> pieces) {
+        List<DelveLayout.Thing> result = new ArrayList<>(base.things());
+        Set<DelveLayout.Cell> occupied = new HashSet<>();
+        occupied.add(base.entrance());
+        for (DelveLayout.Thing thing : result) occupied.add(thing.at());
+        for (DelveLayout.Corridor corridor : base.corridors()) {
+            for (DelveLayout.Cell cell : corridor.path()) {
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
+                    occupied.add(new DelveLayout.Cell(cell.x() + dx, cell.y(), cell.z() + dz));
+            }
+        }
+        for (Placement piece : pieces) {
+            Delve.Room room = delve.room(piece.room()).orElseThrow();
+            Set<Integer> assigned = new HashSet<>();
+            List<String> rows = piece.layers().get(0);
+            for (int z = 0; z < rows.size(); z++) for (int x = 0; x < rows.get(z).length(); x++) {
+                char glyph = rows.get(z).charAt(x);
+                DelveLayout.Cell at = new DelveLayout.Cell(piece.x0() + x, piece.y0(), piece.z0() + z);
+                if (occupied.contains(at)) continue;
+                for (int i = 0; i < result.size(); i++) {
+                    DelveLayout.Thing thing = result.get(i);
+                    if (thing.room() != room.id() || assigned.contains(thing.index())
+                            || !roleMatches(glyph, room.contents().get(thing.index()))) continue;
+                    occupied.remove(thing.at());
+                    occupied.add(at);
+                    result.set(i, new DelveLayout.Thing(thing.room(), thing.index(), at));
+                    assigned.add(thing.index());
+                    break;
+                }
+            }
+        }
+        return List.copyOf(result);
+    }
+
+    private static boolean roleMatches(char glyph, Delve.Content content) {
+        return switch (glyph) {
+            case 'g' -> content instanceof Delve.Content.Grave;
+            case 'h' -> content instanceof Delve.Content.Lost;
+            case 'b' -> content instanceof Delve.Content.Lair;
+            case 't' -> content instanceof Delve.Content.Telling;
+            default -> false;
+        };
+    }
+
     /** Applies rotation, optional horizontal mirror, and all {@code vary:} rules deterministically. */
     public static List<List<String>> transform(SetPiece piece, int rotation, boolean mirrored, long seed) {
         int layersCount = piece.height();

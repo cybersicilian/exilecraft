@@ -434,6 +434,10 @@ public enum CompatPatch {
     FAR_ANIMAL_BEAT("FarAnimalBeatMixin", null),
     /** The level's lunar forecast looked up once a tick ({@code enhancedcelestials.ForecastLookupMixin}). */
     LUNAR_FORECAST_LOOKUP("ForecastLookupMixin", null, Mods.ENHANCED_CELESTIALS),
+    /** Keep AE2's live chunk state for the current level and tick. */
+    AE2_CHUNK_STATE("ChunkStateLookupMixin", null, "ae2"),
+    /** Reject ordinary blocks before the per-frame port search asks for block entities. */
+    ELECTRICITY_PORT_LOOKUP("PortInfoHudMixin", null, Mods.ADVANCED_ELECTRICITY),
     /** Serene Seasons' melting walks the chunks every 8th tick, with 8 times the rolls ({@code sereneseasons}). */
     SERENE_MELT_BEAT("MeltBeatMixin", null, Mods.SERENE_SEASONS),
     /** Compact Every Compat benches on disposable saves while the migration and renderer qualify (#2867). */

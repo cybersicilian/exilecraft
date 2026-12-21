@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.story.Questline;
 import com.cybersicilian.exile.rules.story.Role;
 import com.cybersicilian.exile.rules.story.StoryWorld;
 import com.cybersicilian.exile.rules.story.facts.LedgerNames;
+import com.cybersicilian.exile_core.api.AiService;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.realm.RealmStory;
@@ -60,7 +61,7 @@ final class StoryWriting {
         if (!asks.isEmpty()) {
             // Start the nearest active request before offering the remaining capacity to the backlog.
             asking = server;
-            next(server, asks, 0, 0);
+            next(server, ExileServices.ai(), data, asks, 0, 0);
         }
         if (!backlog.isEmpty()) catchUp(server, data, backlog);
     }
@@ -76,28 +77,35 @@ final class StoryWriting {
             results.get(i).whenComplete((answer, error) -> server.execute(() -> {
                 if (data.pendingHooks.get(q.id()) != a) return;
                 data.pendingHooks.remove(q.id());
-                if (error != null || answer == null || !server.isRunning() || service != ExileServices.ai()
-                        || data.questline(q.id()).filter(q::equals).isEmpty()) return;
-                WrittenQuestlines.answer(q, a.template(), answer)
-                        .filter(t -> RealmStory.world(server).filter(world ->
-                                a.template().equals(StoryText.hookTemplate(server, world, q).getString())).isPresent())
-                        .ifPresent(data::written);
+                if (error == null && answer != null && current(server, service, data, a)) {
+                    WrittenQuestlines.answer(q, a.template(), answer).ifPresent(data::written);
+                }
             }));
         }
     }
 
-    private static void next(MinecraftServer server, List<Ask> asks, int at, int kept) {
-        if (at >= asks.size() || !server.isRunning() || !ExileServices.ai().on()) {
-            if (asking == server) asking = null;
-            if (kept > 0) ExileLegends.LOG.info("The writer wrote {} of {} questline hooks", kept, at);
+    private static boolean current(MinecraftServer server, AiService service, StoryData data, Ask ask) {
+        var quest = ask.questline();
+        return server.isRunning() && service == ExileServices.ai()
+                && data.questline(quest.id()).filter(quest::equals).isPresent()
+                && RealmStory.world(server).filter(world ->
+                        ask.template().equals(StoryText.hookTemplate(server, world, quest).getString())).isPresent();
+    }
+
+    private static void next(MinecraftServer server, AiService service, StoryData data, List<Ask> asks, int at, int kept) {
+        while (at < asks.size() && server.isRunning() && service == ExileServices.ai() && service.on()) {
+            Ask a = asks.get(at++);
+            if (!current(server, service, data, a)) continue;
+            int nextIndex = at;
+            WrittenQuestlines.write(service::write, a.questline(), a.sheet(), a.template())
+                    .whenComplete((text, ex) -> server.execute(() -> {
+                        boolean keep = ex == null && text.isPresent() && current(server, service, data, a);
+                        if (keep) data.written(text.get());
+                        next(server, service, data, asks, nextIndex, kept + (keep ? 1 : 0));
+                    }));
             return;
         }
-        Ask a = asks.get(at);
-        WrittenQuestlines.write((sheet, brief, template) -> ExileServices.ai().write(sheet, brief, template),
-                a.questline(), a.sheet(), a.template()).whenComplete((text, ex) -> server.execute(() -> {
-                    Optional<WrittenQuestlines.Text> t = ex == null ? text : Optional.empty();
-                    t.ifPresent(StoryData.get(server)::written);
-                    next(server, asks, at + 1, kept + (t.isPresent() ? 1 : 0));
-                }));
+        if (asking == server) asking = null;
+        if (kept > 0) ExileLegends.LOG.info("The writer wrote {} of {} questline hooks", kept, at);
     }
 }

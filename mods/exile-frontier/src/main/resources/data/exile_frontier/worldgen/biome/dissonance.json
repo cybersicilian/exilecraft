@@ -12,8 +12,8 @@
     "fog_color": 9273256,
     "water_color": 3812181,
     "water_fog_color": 2366262,
-    "grass_color": 7314012,
-    "foliage_color": 6060622,
+    "grass_color": 8090768,
+    "foliage_color": 6972292,
     "particle": {
       "options": {
         "type": "minecraft:dust",

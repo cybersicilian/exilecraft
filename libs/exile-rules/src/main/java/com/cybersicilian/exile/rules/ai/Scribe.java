@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 
 /**
  * One written piece, start to finish (docs/exile-ai.md rules 2, 4 and 5; #1656): read the store; else spend the
@@ -20,6 +22,7 @@ public final class Scribe {
     private final ClaimJudge judge;
     private final Budget budget;
     private final Answers answers;
+    private final Map<String, CompletableFuture<Written>> writing = new ConcurrentHashMap<>();
 
     public Scribe(String model, Writer writer, ClaimJudge judge, Budget budget, Answers answers) {
         this.model = model;
@@ -45,10 +48,36 @@ public final class Scribe {
     /** The text for this sheet and brief; {@code template} is what stands when nothing better passes the check. */
     public CompletableFuture<Written> write(Sheet sheet, String brief, String template) {
         String hash = Requests.hash(model, sheet, brief);
-        Optional<String> stored = answers.get(hash);
-        if (stored.isPresent()) return CompletableFuture.completedFuture(new Written(stored.get(), Source.STORED, List.of()));
-        return attempt(sheet, brief, "").thenCompose(first -> finish(hash, sheet, brief, template, first))
-                .exceptionally(e -> new Written(template, Source.TEMPLATE_OFF, List.of()));
+        return share(hash, template, () -> {
+            var result = attempt(sheet, brief, "").thenCompose(first -> finish(hash, sheet, brief, template, first))
+                    .exceptionally(e -> new Written(template, Source.TEMPLATE_OFF, List.of()));
+            if (!result.isDone()) answers.pending(hash, template, result);
+            return result;
+        });
+    }
+
+    /** Claim before spending. A live check takes precedence over its saved restart fallback.
+     * Only dependent futures escape, so cancellation never stops another reader or the check. */
+    private CompletableFuture<Written> share(String hash, String template, Supplier<CompletableFuture<Written>> start) {
+        var owner = new CompletableFuture<Written>();
+        var existing = writing.putIfAbsent(hash, owner);
+        if (existing != null) {
+            return existing.thenApply(w -> w.template() ? new Written(template, w.source(), w.rejected()) : w);
+        }
+        try {
+            Optional<String> stored = answers.get(hash);
+            var work = stored.isPresent() ? done(stored.get(), Source.STORED, List.of()) : start.get();
+            work.whenComplete((value, failure) -> {
+                writing.remove(hash, owner);
+                if (failure == null) owner.complete(value);
+                else owner.completeExceptionally(failure);
+            });
+        } catch (RuntimeException failure) {
+            writing.remove(hash, owner);
+            owner.completeExceptionally(failure);
+            throw failure;
+        }
+        return owner.copy();
     }
 
     /** One request for a batch. Results preserve input order, including duplicate requests. */
@@ -64,32 +93,19 @@ public final class Scribe {
         Map<String, String> reserved = new LinkedHashMap<>();
         Map<String, BatchWriter.Request> pending = new LinkedHashMap<>();
         Map<String, CompletableFuture<Optional<Piece>>> drafts = new LinkedHashMap<>();
-        Map<String, CompletableFuture<Written>> writing = new LinkedHashMap<>();
         List<CompletableFuture<Written>> results = new ArrayList<>();
         for (Request request : requests) {
             String hash = Requests.hash(model, request.sheet(), request.brief());
-            Optional<String> stored = answers.get(hash);
-            if (stored.isPresent()) {
-                results.add(done(stored.get(), Source.STORED, List.of()));
-                continue;
-            }
-            CompletableFuture<Written> shared = writing.get(hash);
-            if (shared != null) {
-                results.add(shared.thenApply(result -> result.template()
-                        ? new Written(request.template(), result.source(), result.rejected()) : result));
-            } else if (!admit()) {
-                results.add(done(request.template(), Source.TEMPLATE_OFF, List.of()));
-            } else {
+            results.add(share(hash, request.template(), () -> {
+                if (!admit()) return done(request.template(), Source.TEMPLATE_OFF, List.of());
                 CompletableFuture<Optional<Piece>> draft = new CompletableFuture<>();
                 if (reserveTemplates) reserved.put(hash, request.template());
                 drafts.put(hash, draft);
                 pending.put(hash, new BatchWriter.Request(hash, request.sheet(), request.brief()));
-                CompletableFuture<Written> written = checked(request.sheet(), draft)
+                return checked(request.sheet(), draft)
                         .thenCompose(first -> finish(hash, request.sheet(), request.brief(), request.template(), first))
                         .exceptionally(e -> new Written(request.template(), Source.TEMPLATE_OFF, List.of()));
-                writing.put(hash, written);
-                results.add(written);
-            }
+            }));
         }
         // Reserve the fallback before a billable submission. A saved world must not submit the
         // same draft again if it closes during polling. Passing prose replaces this in keep().

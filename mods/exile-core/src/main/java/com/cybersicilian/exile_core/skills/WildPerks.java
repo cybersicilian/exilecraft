@@ -61,7 +61,7 @@ public final class WildPerks {
         NeoForge.EVENT_BUS.addListener(WildPerks::onHit);
         NeoForge.EVENT_BUS.addListener(WildPerks::onDrink);
         NeoForge.EVENT_BUS.addListener(WildPerks::onTarget);
-        NeoForge.EVENT_BUS.addListener(WildPerks::onTick);
+        ServerPerkTicks.add(WildPerks::onTick);
         NeoForge.EVENT_BUS.addListener(WildPerks::onImpact);
     }
 

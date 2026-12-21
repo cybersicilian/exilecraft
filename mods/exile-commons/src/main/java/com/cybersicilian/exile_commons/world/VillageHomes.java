@@ -135,6 +135,8 @@ public final class VillageHomes {
         }
     }
 
+    private record Candidate(ChunkPos chunk, List<Holder<Structure>> options, double distance) {}
+
     private static List<Site> find(ServerLevel level) {
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         List<HolderSet<Structure>> sets = new ArrayList<>();
@@ -143,7 +145,7 @@ public final class VillageHomes {
         }
         if (sets.isEmpty()) return List.of();
         BlockPos hall = level.getSharedSpawnPos();
-        Map<Long, BlockPos> starts = new LinkedHashMap<>();
+        List<Candidate> starts = new ArrayList<>();
         for (HolderSet<Structure> set : sets) {
             placed(level, set, hall, starts);
         }
@@ -152,23 +154,23 @@ public final class VillageHomes {
         SettlementData.get(level.getServer()).towns().forEach(t -> taken.add(t.settlement.name));
         List<Site> out = new ArrayList<>();
         // The nearest few only: a world offers three homes a species, and every site is a name and a save entry.
-        List<Map.Entry<Long, BlockPos>> nearest = starts.entrySet().stream()
-                .sorted(java.util.Comparator.comparingDouble((Map.Entry<Long, BlockPos> e) -> {
-                    ChunkPos c = new ChunkPos(e.getKey());
-                    return Math.hypot(c.getMiddleBlockX() - hall.getX(), c.getMiddleBlockZ() - hall.getZ());
-                }))
-                .limit(MOST)
-                .toList();
-        for (Map.Entry<Long, BlockPos> e : nearest) {
-            BlockPos at = new ChunkPos(e.getKey()).getMiddleBlockPosition(level.getSeaLevel());
+        // Stable sort before querying noise. Try duplicate cells until the first successful placement.
+        starts.sort(java.util.Comparator.comparingDouble(Candidate::distance));
+        var accepted = new java.util.HashSet<Long>();
+        for (Candidate candidate : starts) {
+            ChunkPos cell = candidate.chunk();
+            if (accepted.contains(cell.toLong()) || standing(level, cell, candidate.options()).isEmpty()) continue;
+            accepted.add(cell.toLong());
+            BlockPos at = cell.getMiddleBlockPosition(level.getSeaLevel());
             // Not PlaceNamer: the place namer finds a village's middle by its structure pieces, which builds the chunks'
             // structure starts around it. For 337 sites that filled the heap on 11 Dec 2026 and froze the creation
             // screen. The name is only the world's town-name pick; the town founded here adopts it (adopt).
             String name = com.cybersicilian.exile_commons.town.TownNames.pick(
                     com.cybersicilian.exile_core.naming.PeopleNames.peoples(), seed ^ at.asLong(), taken);
             taken.add(name);
-            List<Folk.Share> folk = Folk.mix(Folk.seed(seed, e.getKey()), TownFolk.CULTURE, CharacterTable.species().values());
+            List<Folk.Share> folk = Folk.mix(Folk.seed(seed, cell.toLong()), TownFolk.CULTURE, CharacterTable.species().values());
             out.add(new Site(at.getX(), at.getZ(), name, folk));
+            if (out.size() == MOST) break;
         }
         return out;
     }
@@ -183,7 +185,7 @@ public final class VillageHomes {
      * machine. So a charted village can still be one the generator gives up on; a town founded near it adopts it
      * ({@link #adopt}). Other placement kinds are left out.
      */
-    private static void placed(ServerLevel level, HolderSet<Structure> set, BlockPos hall, Map<Long, BlockPos> starts) {
+    private static void placed(ServerLevel level, HolderSet<Structure> set, BlockPos hall, List<Candidate> starts) {
         ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
         int hx = SectionPos.blockToSectionCoord(hall.getX()), hz = SectionPos.blockToSectionCoord(hall.getZ());
         int reach = SectionPos.blockToSectionCoord(RADIUS);
@@ -208,8 +210,9 @@ public final class VillageHomes {
             }
             for (ChunkPos c : cells) {
                 long dx = c.x - hx, dz = c.z - hz;
-                if (dx * dx + dz * dz > (long) reach * reach || starts.containsKey(c.toLong())) continue;
-                standing(level, c, e.getValue()).ifPresent(at -> starts.put(c.toLong(), at));
+                if (dx * dx + dz * dz > (long) reach * reach) continue;
+                starts.add(new Candidate(c, e.getValue(),
+                        Math.hypot(c.getMiddleBlockX() - hall.getX(), c.getMiddleBlockZ() - hall.getZ())));
             }
         }
     }

@@ -710,7 +710,8 @@ def convert(row, eff, entry, world, biomes, starts):
 
 
 # These sets have dependent placements which derive candidate positions from the original grid.
-# Goety's seven wings search within 12 chunks of the unmodified parent grid (#3644).
+# Goety 3.2.3 has eight optional wing slots. Stairs that collide with the parent are skipped.
+# Expansion placements reconstruct the original parent grid within 12 chunks (#3644).
 GRID_LINKED = {"goety:wind_shrine"}
 
 

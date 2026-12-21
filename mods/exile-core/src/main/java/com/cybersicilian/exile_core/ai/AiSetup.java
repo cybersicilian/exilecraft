@@ -170,7 +170,9 @@ public final class AiSetup {
         Scribe scribe = new Scribe(MODEL.get(), charged, claimJudge, budget, store);
         ExileServices.installAi(new AiService() {
             @Override public CompletableFuture<Scribe.Written> write(Sheet sheet, String brief, String template) {
-                return scribe.write(sheet, brief, template).whenComplete((w, err) -> store.setDirty());
+                var result = scribe.write(sheet, brief, template);
+                result.whenComplete((w, err) -> server.execute(store::setDirty));
+                return result.copy();
             }
 
             @Override public List<CompletableFuture<Scribe.Written>> writeLater(List<Scribe.Request> requests) {

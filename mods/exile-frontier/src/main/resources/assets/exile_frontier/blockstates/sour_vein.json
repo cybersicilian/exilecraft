@@ -1,7 +1,66 @@
 {
   "variants": {
-    "": {
-      "model": "exile_frontier:block/sour_vein"
-    }
+    "": [
+      {
+        "model": "exile_frontier:block/sour_vein"
+      },
+      {
+        "model": "exile_frontier:block/sour_vein",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_vein",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_vein",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_1"
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_1",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_1",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_1",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_2"
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_2",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_2",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_2",
+        "y": 270
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_3"
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_3",
+        "y": 90
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_3",
+        "y": 180
+      },
+      {
+        "model": "exile_frontier:block/sour_vein_3",
+        "y": 270
+      }
+    ]
   }
 }
