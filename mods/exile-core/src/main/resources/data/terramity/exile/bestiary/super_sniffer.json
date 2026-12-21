@@ -1,0 +1,11 @@
+{
+  "entity": "terramity:super_sniffer",
+  "kind": "boss",
+  "act": 5,
+  "level": 450,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.terramity.super_sniffer",
+  "behaviour": "exile_core.bestiary.terramity.super_sniffer.behaviour"
+}

@@ -14180,7 +14180,7 @@
     {
      "to": "terramity:side_bosses",
      "via": "material",
-     "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic) and a focus crystal of the Guardian's Eye (Unstable, blood)"
+     "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic), a focus crystal of the Guardian's Eye (Unstable, blood), a Sniffer Bloom bow limb (Displace) and an Ultra Sniffer Fur plate (Immovable)"
     },
     {
      "to": "exile_tinkers:bridge",
@@ -24526,10 +24526,10 @@
    "family": "decor",
    "mod": "terramity",
    "modName": "Terramity (our trimmed port)",
-   "name": "Gob at the Court of Gnomes and the Trial Guardian in the Trial Spire",
+   "name": "Gob, the Trial Guardian and the two lightning-called Sniffers",
    "pillar": "fight",
    "act": 3,
-   "role": "Two optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Each drops coins and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
+   "role": "Four optional fights off the main ladder, never a gate: cave gnomes sell the red hat that calls Gob, King of Gnomes (Act 3), and a spire key opens the padlock that wakes the Trial Guardian at the top of a Trial Spire (Act 5). Real lightning calls the Super Sniffer (Act 5) from a sniffer and the Ultra Sniffer (Act 7) from a near-defeated phase-two Super. Each drops coins and a Tinkers trophy part of its own material with one trait (#3264; docs/bosses/terramity-side-bosses.md).",
    "gap": "",
    "takes": [
     {
@@ -24542,7 +24542,7 @@
     {
      "from": "tconstruct:tools",
      "via": "material",
-     "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic) and a focus crystal of the Guardian's Eye (Unstable, blood)",
+     "what": "the trophy parts: a broad blade of Gnome King's Gold (Magnetic), a focus crystal of the Guardian's Eye (Unstable, blood), a Sniffer Bloom bow limb (Displace) and an Ultra Sniffer Fur plate (Immovable)",
      "known": true,
      "optional": false
     }
@@ -33562,10 +33562,10 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 27027,
+   "rows": 27029,
    "byChange": {
-    "keep": 13875,
-    "loot": 523,
+    "keep": 13876,
+    "loot": 525,
     "cut": 5629,
     "hide": 2652,
     "merge": 1233,
@@ -33573,7 +33573,7 @@
     "recipe": 1759,
     "config": 100,
     "gate": 923,
-    "hook": 91,
+    "hook": 90,
     "worldgen": 190
    },
    "byActChange": {
@@ -33617,7 +33617,7 @@
      "retag": 1
     },
     "5": {
-     "loot": 84,
+     "loot": 85,
      "keep": 915,
      "hide": 184,
      "retag": 3,
@@ -33659,7 +33659,7 @@
      "worldgen": 28
     },
     "3": {
-     "keep": 1347,
+     "keep": 1348,
      "merge": 72,
      "recipe": 183,
      "gate": 116,
@@ -33667,7 +33667,7 @@
      "loot": 36,
      "cut": 8,
      "worldgen": 22,
-     "hook": 16,
+     "hook": 15,
      "config": 10,
      "retag": 10
     },
@@ -33686,7 +33686,7 @@
     },
     "7": {
      "keep": 513,
-     "loot": 35,
+     "loot": 36,
      "hide": 137,
      "recipe": 102,
      "worldgen": 5,
@@ -33769,7 +33769,7 @@
      "8": 4
     },
     "bosses": {
-     "5": 133,
+     "5": 134,
      "0": 124,
      "3": 121,
      "1": 121,
@@ -33777,7 +33777,7 @@
      "4": 57,
      "8": 52,
      "2": 90,
-     "7": 35,
+     "7": 36,
      "9": 48,
      "10": 60
     },
