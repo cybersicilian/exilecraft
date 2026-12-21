@@ -303,6 +303,8 @@ public class SeaCreature extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        // Escape state is transient; vanilla persists invisibility but not our cooldown.
+        if (kind == Kind.VAMPIRE_SQUID) setInvisible(false);
         home = NbtUtils.readBlockPos(tag, "Home").orElse(null);
         memory = tag.getLong("Memory");
         if (pack != null && tag.contains("Pack", Tag.TAG_LIST)) pack.fromTag(tag.getList("Pack", Tag.TAG_COMPOUND), registryAccess());

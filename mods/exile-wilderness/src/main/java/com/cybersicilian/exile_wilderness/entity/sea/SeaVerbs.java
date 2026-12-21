@@ -253,6 +253,7 @@ final class SeaVerbs {
                 }
             }
             case VAMPIRE_SQUID -> {
+                if (c.flag(SeaCreature.HIDDEN) && c.cooldown == 90) c.setInvisible(true);
                 if (c.flag(SeaCreature.HIDDEN) && c.cooldown == 0) {
                     c.flag(SeaCreature.HIDDEN, false);
                     c.setInvisible(false);
@@ -336,7 +337,7 @@ final class SeaVerbs {
         level.sendParticles(ParticleTypes.GLOW, c.getX(), c.getY() + 0.3, c.getZ(), 30, 0.6, 0.6, 0.6, 0.05);
         level.playSound(null, c, SoundEvents.GLOW_SQUID_SQUIRT, SoundSource.NEUTRAL, 1.0F, 1.2F);
         c.flag(SeaCreature.HIDDEN, true);
-        c.setInvisible(true);
+        // Leave the cloak visible for half a second before disappearing.
         c.cooldown = 100;
         BlockPos away = c.wander(level);
         c.setDeltaMovement(c.getDeltaMovement().add((away.getX() - c.getX()) * 0.08, 0.1, (away.getZ() - c.getZ()) * 0.08));
@@ -344,6 +345,9 @@ final class SeaVerbs {
     }
 
     static void struck(SeaCreature c, DamageSource source) {
+        if (c.kind == Kind.VAMPIRE_SQUID && c.level() instanceof ServerLevel level && !c.flag(SeaCreature.HIDDEN)) {
+            c.target = vanish(c, level);
+        }
         if (!(source.getEntity() instanceof LivingEntity by)) return;
         switch (c.kind) {
             case WALRUS -> {
@@ -354,9 +358,6 @@ final class SeaVerbs {
             }
             case LIONFISH -> {
                 if (source.getDirectEntity() == by && by.getMainHandItem().isEmpty()) by.addEffect(new MobEffectInstance(MobEffects.POISON, 140, 1), c);
-            }
-            case VAMPIRE_SQUID -> {
-                if (c.level() instanceof ServerLevel level && !c.flag(SeaCreature.HIDDEN)) c.target = vanish(c, level);
             }
             default -> {
             }
