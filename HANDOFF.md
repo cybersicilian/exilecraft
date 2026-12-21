@@ -97,7 +97,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Fossils [#2531](https://github.com/cybersicilian/exilecraft/issues/2531) (12/20):** Naming passes on pinned jar; cut globs expanded and dig-site fossils added. Acquisition cuts, generation and in-game checks remain; see [detail](docs/handoff/current-state-archive.md).
 
-
 **Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** Module GameTest remains unverified. [Details](docs/handoff/current-state-archive.md).
 
 **Annal epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163) (12/20):** Implementation is underway; factory integration, parity and performance gates remain open. See the [Annal hand-off](docs/handoff/annal/README.md).
@@ -287,10 +286,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-20 21:15 MST** · me · `ej/20261220-211320-84fb22` at `28597dd`, no commits · `h-2b3c45` — Add amp eel organ drop for Keel Widow **Next:** Keep #3508 open: build lure, Drowned Bank, swell and full fight, assets and verify trial and generation; replace organ placeholder icon **Decided:** Organ drop is an independent 25 percent pool preserving existing eel loot; temporary vanilla icon until sprite art is made
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 21:10 MST** · me · `h-00a4a4` — Wire beryllium and zirconium element roads and repair thorium lab requirements **Next:** Keep #2782 open: verify pack tags, recipe visibility, gem ingredient and thorium sources in game; Java uncompiled
 - **2026-12-20 21:08 MST** · codex-mcp-client · `h-0f9237` — Generate sky critter prompts and register remodels ahead of their assets. **Next:** Keep #2785 open: draft both concept sheets and model files where nested Codex shell works; generate assets and verify client and bestiary.
 - **2026-12-20 20:35 MST** · me · `h-9afd9f` — Gate Strikefields strikes on storms and enable Weather2 in the Reach **Next:** Keep #3299 open: connect machine rate and native storm bolts, verify dimensions, grounding and gameplay
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
 - **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
 - **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
