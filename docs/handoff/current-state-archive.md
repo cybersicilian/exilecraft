@@ -49,3 +49,8 @@
 
 
 **Long Noon #3300 (12/20):** Existing biome spawns, Belfry, dust recipes, outfit and generic repair verb are present; Act 10 pacing reports 234 rows. Overlapping players no longer multiply sunlight scan output. The quarter-rate helper has no production callers, the scan injects FE rather than routing the existing laser mirrors and sinks, and the Mirror Raider has no base-targeting behavior. Complete and verify those under [#3300](https://github.com/cybersicilian/exilecraft/issues/3300); Java is uncompiled and runtime checks are unrun.
+
+
+**Gorse [#3266](https://github.com/cybersicilian/exilecraft/issues/3266) (12/20):** Existing shrub, worldgen, harvesting, sprites, dye and fuel data inspected; fixed generator to preserve the shipped item models. Static resource checks pass. Java remains uncompiled and new-world placement, harvesting, dye and kiln use need in-game verification; keep #3266 open.
+
+- [#3627](https://github.com/cybersicilian/exilecraft/issues/3627) closed. After 8d979d6fd, both fresh seed 3589 jar-only runs saved 590 pieces in the Wind Shrine at chunk -287,-329. ba4024aae skips recursive shrine assembly when surveying natural heights. The same two wonder sites took 1.51s to find, down from 155s. First working command moved from 311s to 165s. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) On the installed seed, a fresh isolated world with the standard parent grid and full frequency still produced zero plans in 142 candidates. The usual frequency produced zero in 61. Increasing frequency alone is insufficient. No worldgen change shipped. Goety skips C and E on the previous trial because their stairs would intersect tower roofs. Compare nonempty planned expansions against saved starts.
