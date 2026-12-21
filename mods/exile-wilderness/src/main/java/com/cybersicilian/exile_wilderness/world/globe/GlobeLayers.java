@@ -57,7 +57,7 @@ public final class GlobeLayers {
     }
 
     static final List<Layer> LAYERS = List.of(
-            new Layer(HIVE, new Floor(UNDERGARDEN, 0.5, false, SeamBlocks.MANTLE_SEAM, true),
+            new Layer(HIVE, new Floor(UNDERGARDEN, 0.5, false, SeamBlocks.HIVE_SEAM, true),
                     Blocks.DEEPSLATE::defaultBlockState),
             new Layer(UNDERGARDEN, new Floor(Level.NETHER, 0.5, false, SeamBlocks.MANTLE_SEAM),
                     () -> block("undergarden:depthrock", Blocks.DEEPSLATE)),
