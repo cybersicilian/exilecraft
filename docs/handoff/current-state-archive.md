@@ -69,3 +69,11 @@
 
 
 **Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** Fix 9f461a893 passed both tests in the packaged runner. The module-specific `:exile-genomics:runGameTestServer` remains unverified: sandbox denied Gradle cache and game-slot process access. Run with the game-slot guard; keep #3525 open.
+
+
+## Fossils slice #2531 (2026-12-20)
+
+Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass naming coverage; 21 bestiary pages are current. Expanded Legacy ledger globs into hidden tag and recipe cuts using a jar index; Species common dig-site loot now includes fossils. Upstream fossil ore still drops ancient gear artifacts: audit all acquisition and Anu summon paths, woods, worldgen and brushing integration; regenerate loot through its source and verify in game. `gen_systema.py --check` reports unrelated missing `exile_frontier:hundredcar`; progression generator reports pre-existing bosses ledger errors. No game boot.
+
+
+**December 20, 17:01 MST · fg27-test-all.** Installed wave 9 packages through bf30ea225. The baseline and updated New World reported [#3634](https://github.com/cybersicilian/exilecraft/issues/3634) LIVE season 1201, economy clock, 108 lands, 703 sites and price 0.80. Opened Self, returned, saved and exited. No forced turn or publish. Hashes, launch logs and recordings are under work/w9 in the Dec 19 sum workspace. Subsequent concurrent commits and test-only c25d5c0be are outside this build.
