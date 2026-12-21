@@ -12,7 +12,8 @@ It also prints the rings' land that no mob of ours lives on, which is a report a
 
     python3 tools/progression/check_mob_habitats.py [--index DIR]
 
-Needs the content index for the pack's biomes (rings.load_index_biomes). Exits 1 on a fault.
+Needs the content index for the pack's biomes (rings.load_index_biomes). This checks registered biomes and
+named placement rules, not actual biome occurrence at a given Y or natural spawn success. Exits 1 on a fault.
 """
 import argparse, glob, json, os, re, sys
 
