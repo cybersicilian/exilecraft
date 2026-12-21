@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "S",
+    "Z",
     "U",
     "S"
   ],
@@ -12,6 +12,9 @@
     },
     "U": {
       "item": "hbm:reactor_grade_uranium"
+    },
+    "Z": {
+      "tag": "c:ingots/zirconium"
     }
   },
   "result": {

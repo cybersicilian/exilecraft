@@ -24,7 +24,7 @@ chemlib,recipe:chemlib:smelting/alumina_from_hydroxide,Alumina from aluminium hy
 create,recipe:create:splashing/immersiveengineering/crushed_raw_nickel,Washing crushed nickel,recipe,7,Encased fan through water: 9 nickel nuggets and a 1 in 4 chromium oxide,create:encased_fan,,,recipe,datapack,,#1527: chromite rides with nickel ore; the Oritech water and acid centrifuge recipes for nickel clumps give one too
 chemlib,chemlib:radon,,item,8,collected from uranium's decay at Act 8 (Alex's Caves radon lamps hold it),,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): the uranium act; no item of its own
 chemlib,chemlib:technetium,,item,9,made only in a reactor: CelesTech's technetium rod (Act 9),,,,hide,datapack,celestech:technetium_rod,"Isolation act decided (#371): synthetic, the rod is its one form"
-chemlib,chemlib:beryllium,,item,9,reduced from emerald (beryl) at Act 9 beside aluminium,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): held by emerald; isolated at Act 9; no item of its own
+chemlib,chemlib:beryllium,,item,8,isolated from beryl at the Chemist's lab,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Beryllium ingot supplies reflectors and sources (#2782)
 chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lithium_dust,,item,5,"Boiled out of brine in the evaporation tower (Act 5, a dust every four buckets, #2341); crushed from spodumene (Act 8, Create crushing wheels or CelesTech), the bulk source",,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_ingot,,item,5,"Smelted from lithium dust (brine from Act 5, spodumene at Act 8)",,,,keep,none,,canonical form (Almost Unified)
@@ -1033,3 +1033,5 @@ exile_core,exile_core:cast_iron_door,Cast Iron Door,block,1,"Six cast iron ingot
 exile_core,exile_core:cast_iron_trapdoor,Cast Iron Trapdoor,block,1,"Six cast iron sheets, two trapdoors",exile:workbench,construction,5,keep,none,,Metal family decor (#1826): tools/textures/metal_family.py
 exile_core,exile_core:cast_iron_lantern,Cast Iron Lantern,block,1,Eight cast iron nuggets about a torch,exile:workbench,construction,5,keep,none,,Metal family decor (#1826): tools/textures/metal_family.py
 exile_core,exile_core:raw_tin_block,Block of Cassiterite,block,1,"Nine cassiterite dust pressed in a basin (Mechanical Press, Act 1); broken back to nine by hand",create:mechanical_press,,,keep,none,,"The metal's raw block (full ore set, Ian 2026-12-13, #1826): tools/textures/metal_family.py"
+chemlib,chemlib:beryllium_ingot,Beryllium Ingot,item,8,Beryl crystal reduced at the lab,exile_core:lab,chemistry,45,keep,none,,Neutron reflectors and sources (#2782)
+chemlib,chemlib:zirconium_ingot,Zirconium Ingot,item,8,Zircon gem reduced at the lab,exile_core:lab,chemistry,45,keep,none,,RBMK fuel rod cladding (#2782)

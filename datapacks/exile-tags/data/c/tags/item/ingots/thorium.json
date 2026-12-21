@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:thorium_ingot",
+      "required": false
+    }
+  ]
+}
