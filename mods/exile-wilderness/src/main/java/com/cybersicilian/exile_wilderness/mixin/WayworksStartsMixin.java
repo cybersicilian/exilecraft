@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.mixin;
 
 import com.cybersicilian.exile_wilderness.world.wayworks.StructureStarts;
+import com.cybersicilian.exile_wilderness.world.sea.SeaDeeps;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.util.List;
@@ -21,6 +22,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Replace only the registry traversal. Keep other injections on createStructures
  * and the game's single-entry callback (references, biome vetoes, persistence). */
@@ -31,6 +34,17 @@ public abstract class WayworksStartsMixin {
     @Shadow private boolean tryGenerateStructure(StructureSelectionEntry entry, StructureManager manager,
             RegistryAccess access, RandomState random, StructureTemplateManager templates, long seed,
             ChunkAccess chunk, ChunkPos at, SectionPos section) { throw new AssertionError(); }
+
+    /** Vanilla monuments use their own structure type, outside LandmarkStructure's seabed guard. */
+    @Inject(method="tryGenerateStructure", at=@At("HEAD"), cancellable=true)
+    private void wayworks$avoidAbyss(StructureSelectionEntry entry, StructureManager manager,
+            RegistryAccess access, RandomState random, StructureTemplateManager templates, long seed,
+            ChunkAccess chunk, ChunkPos at, SectionPos section, CallbackInfoReturnable<Boolean> result) {
+        if (entry.structure().unwrapKey().map(key -> key.location().toString().equals("minecraft:monument")).orElse(false)
+                && SeaDeeps.share(at.getMiddleBlockX(), at.getMiddleBlockZ()) > 0) {
+            result.setReturnValue(false);
+        }
+    }
 
     @WrapOperation(method="createStructures", at=@At(value="INVOKE",
             target="Ljava/util/List;forEach(Ljava/util/function/Consumer;)V"))
