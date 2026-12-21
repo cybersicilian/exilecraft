@@ -281,11 +281,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 20:35 MST** · me · `h-9afd9f` — Gate Strikefields strikes on storms and enable Weather2 in the Reach **Next:** Keep #3299 open: connect machine rate and native storm bolts, verify dimensions, grounding and gameplay
 - **2026-12-20 20:26 MST** · codex-mcp-client · `h-cca381` — Synchronize Twilight ledger generator with 661 checked-in rows, preserving subsequent decisions. **Next:** Keep #3512 open until atlas play checks pass; then resolve Labyrinth and focus, cut items and replace loot.
 - **2026-12-20 20:23 MST** · me · `h-e5bad8` — Smooth mountain cloud closure distance and vary its fade **Next:** Keep #3491 open: compile and capture a daytime screenshot around y 70 under a mountain reaching the deck; verify no square windows and a soft edge
 - **2026-12-20 20:21 MST** · me · `h-c8bbf1` — Document Olsyippius template placement constraints **Next:** Complete four designs and templates, wire chunk-safe placement and verify in game; keep #3480 open
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 20:14 MST** · me · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed
 - **2026-12-20 20:09 MST** · me · `h-2ac1f4` — Refresh skill Ponder generation and align Notice Board scene **Next:** Keep #3238 open for in-game skill-page playback verification; all 163 skills have scenes and generator checks pass.
 - **2026-12-20 20:05 MST** · me · `h-083b67` — Fix fantasy atlas border grid coverage and audit existing Ledger implementation **Next:** Keep #3207 open: integrate atlas.json or world-map export and verify the Ledger map in game; game-slot process inspection was denied
