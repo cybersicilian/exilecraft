@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-20 21:20 MST, by codex-mcp-client: Route Cybernetics Interface remote use through the existing server gesture packet (#3554). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-20 21:21 MST, by me: List rare creatures per act in the content census Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,15 +65,17 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Mob scaling [#3521](https://github.com/cybersicilian/exilecraft/issues/3521) (12/20):** Census now lists rare bestiary entities per act. Runtime rare budgets, party scaling, look-at marking, spawn-pack reader and Act 0–5 data remain, as does the requested GameTest. `spawn_packs/rare.json` is a generated rare index, not an act pack; the yardstick uses `health_solo` and `big_raw_damage` for mid-boss windows.
+
 **Cybernetics Interface [#3554](https://github.com/cybersicilian/exilecraft/issues/3554) (12/20):** Remote use now shares the empty-hand gesture packet and checks its conditions on the server. Java is uncompiled; game-slot process inspection was denied, so verify an implanted player with Interface can use a terminal five blocks away and check the negative cases before closing the issue.
 
 **Generated quays [#3507](https://github.com/cybersicilian/exilecraft/issues/3507) (12/20):** Investigation only; placement and late sea-lane integration remain. [Details](docs/handoff/wayworks-2026-12.md).
 
-**Keel Widow [#3508](https://github.com/cybersicilian/exilecraft/issues/3508) (12/20):** Eel organ drop added, uncompiled, with placeholder icon. Lure, bank, encounter and verification remain; see `docs/bosses/32-keel-widow.md`.
+**Keel Widow [#3508](https://github.com/cybersicilian/exilecraft/issues/3508) (12/20):** Organ drop uncompiled; lure, bank, encounter, icon and verification remain. See `docs/bosses/32-keel-widow.md`.
 
-**Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Beryl and zircon lab recipes and zirconium rod cladding are wired; thorium lab ring requirements corrected. Specific Apotheosis gem matching is implemented but Java is uncompiled and the roads are not tested in game. Verify tags, recipe visibility, gem matching and both thorium sources in a pack session; keep #2782 open until verified.
+**Element roads [#2782](https://github.com/cybersicilian/exilecraft/issues/2782) (12/20):** Recipes and gem matching wired; Java uncompiled and game verification remains. [Details](docs/handoff/current-state-archive.md).
 
-**Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Prompts and registrations added; draft shell was denied, so models and concept sheets remain to generate and verify in client. Existing creature asset check passes; Java uncompiled.
+**Sky critter art [#2785](https://github.com/cybersicilian/exilecraft/issues/2785) (12/20):** Models, concept sheets and client verification remain. [Details](docs/handoff/current-state-archive.md).
 
 **Strikefields [#3299](https://github.com/cybersicilian/exilecraft/issues/3299) (12/20):** Storm gating and Weather2 configuration added; integration and in-game verification remain. [Details](docs/handoff/current-state-archive.md).
 
@@ -85,7 +87,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **Thrummother visuals [#2659](https://github.com/cybersicilian/exilecraft/issues/2659) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
 **Skill Ponder [#3238](https://github.com/cybersicilian/exilecraft/issues/3238) (12/20):** All 163 skills have generated scenes and `--untold` reports zero. Corrected the Notice Board card scene and regenerated the stale Mining skill scene; both Ponder generator checks pass. Skill-page playback still needs an in-game check; no client was launched. Keep #3238 open.
-**Fantasy atlas [#3207](https://github.com/cybersicilian/exilecraft/issues/3207) (12/20):** The existing Ledger map repaints carried map sheets and syncs live overlays; it does not read the shared atlas or world-map export. Fixed border-grid coverage at the far edge and added a regression test. The feature still needs shared-bundle integration and an in-game check; game-slot process inspection was denied, and this change was not compiled.
+**Fantasy atlas [#3207](https://github.com/cybersicilian/exilecraft/issues/3207) (12/20):** Border fix unbuilt; bundle integration and game check remain. [Details](docs/handoff/current-state-archive.md).
 
 **Sea creatures [#3624](https://github.com/cybersicilian/exilecraft/issues/3624) (12/20):** Individual creature issues and client checks remain open. [Details](docs/handoff/current-state-archive.md).
 
@@ -289,6 +291,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-20 21:21 MST** · me · `ej/20261220-211932-819ce1` at `633ef16`, no commits · `h-54f5ef` — List rare creatures per act in the content census **Next:** Keep #3521 open: implement rare budget and party scaling, look-at marker, act spawn packs and reader; verify spawn composition in GameTest. **Decided:** Use bestiary rare flags and act spans for the census; retain generated rare index separately from act pack definitions.
+- **2026-12-20 21:21 MST** · me · `h-bad805` — Verify existing sea blocks and require a pickaxe for manganese nodules **Next:** Keep #3349 open: implement a smooth overworld Trench biome depth offset compatible with ring slot sharing and Fathom; compile and verify placement and uses in game.
 - **2026-12-20 21:20 MST** · codex-mcp-client · `ej/20261220-211911-d3c1f8` at `633ef16`, no commits · `h-0d31d5` — Route Cybernetics Interface remote use through the existing server gesture packet (#3554). **Next:** Keep #3554 open: compile and verify a crouched, empty-handed implanted player with Interface can use a terminal five blocks away; check missing perk, implant and blocked line of sight. **Decided:** Reuse the existing bare crouch-use packet and validate player state on the server. Game-slot process inspection was denied, preventing runtime test.
 - **2026-12-20 21:16 MST** · me · `ej/20261220-211516-e063b1` at `28597dd`, no commits · `h-59629a` — Attempt power leech play check (#3533); game-slot process inspection denied **Next:** Keep #3533 open: run charged Oritech machine scenario where game-slot process inspection works, and verify seek, latch, effects, drain, release and retaliation. **Decided:** Did not bypass the game-slot guard; direct-feed GameTest does not establish in-world behavior.
 - **2026-12-20 21:15 MST** · me · `h-96abaa` — Investigate generated town quay integration **Next:** Keep #3507 open: implement coastal and late sea-lane quay placement and verify feature, room, and BARGE behavior
@@ -303,9 +307,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 20:14 MST** · me · `h-6a6a4d` — Give heat ball a dedicated bee shell and add Piping ledger row **Next:** Keep #2659 open: compile and verify tint, shell and sprites in game; regenerate ledger after existing validation errors are fixed
 - **2026-12-20 20:09 MST** · me · `h-2ac1f4` — Refresh skill Ponder generation and align Notice Board scene **Next:** Keep #3238 open for in-game skill-page playback verification; all 163 skills have scenes and generator checks pass.
 - **2026-12-20 20:05 MST** · me · `h-083b67` — Fix fantasy atlas border grid coverage and audit existing Ledger implementation **Next:** Keep #3207 open: integrate atlas.json or world-map export and verify the Ledger map in game; game-slot process inspection was denied
-- **2026-12-20 20:03 MST** · me (after codex-mcp-client) · `h-bf7b40` — Tracked each of the 25 approved sea creature drafts in its own completion issue and indexed them in ocean notes **Next:** Complete individual creature issues; verify third-party natural spawns and sea fullness in a client when game-slot process inspection works; keep #3624 open **Issues:** opened #3648, #3649, #3650, #3651, #3652, #3653, #3654, #3655, #3656, #3657, #3658, #3659, #3660, #3661, #3662, #3663, #3664, #3665, #3666, #3667, #3668, #3669, #3670, #3671, #3672.
-- **2026-12-20 19:53 MST** · codex-mcp-client · `h-0dd81c` — Wave 10 local 56e14d3a5, 7d5b6f3ff, 91fcd6b78, 713d178fc. **Next:** Keep #3573 open for matched entity and CPU scheduling traces and missing tiger prey.
-- **2026-12-20 19:33 MST** · me · `h-805d5e` — Add dedicated Wyrmling and bead serpent models and registered summon types **Next:** Keep #3355 open: compile, inspect both models and animations in game, and verify late tracking, reload and vanilla mobs; game-slot process inspection was denied.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
