@@ -67,12 +67,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Realm trade [#1920](https://github.com/cybersicilian/exilecraft/issues/1920) (2026-12-20):** Live Rust module far-town trade and focused tests exist, and full rules Cargo (including nine golden histories) and module Cargo pass. History SyntheticTowns does not run trade or carry its ledger; implement Java/Rust history parity and golden coverage before closing #1920. Portability guard fixed; #3645 closed.
 
-**Art audit #3629 (12/20):** Decisions recorded in `docs/progression/DESIGN-CALLS.md`; implementation remains at [#3629](https://github.com/cybersicilian/exilecraft/issues/3629). Scanner: 39 stand-ins, two no-model reports.
 **Set pieces [#3241](https://github.com/cybersicilian/exilecraft/issues/3241) (12/20):** Role anchoring improved; focused Java check passed. Game verification and remaining semantics are open; see [current state detail](docs/handoff/current-state-archive.md).
 
-- [#2310](https://github.com/cybersicilian/exilecraft/issues/2310): existing map folio and signed letters submit realm orders. Letter events now run even without a chronicle teller, and the cached local view is invalidated when orders change. Still uncompiled and unverified in game: exercise actual table click through forged-claim war and season-event delivery through letter reply; the existing GameTest calls submission and delivery directly and does not prove either end-to-end outcome. Check offline recipients and local versus module turn behavior.
+- [#2310](https://github.com/cybersicilian/exilecraft/issues/2310): Realm letter delivery fixed; compile and verify in game. See [current state detail](docs/handoff/current-state-archive.md).
 
-**Hollowed oath [#3308](https://github.com/cybersicilian/exilecraft/issues/3308) (12/20):** Existing oath and title adapter paths were audited. The defector must now be near both player and member; a regression GameTest was added. The bargain test bypasses the real place check, whose blackstone heuristic admits other citadel rooms. Use generated sigil-hall room bounds and test actual interactions, including the Vigil titled beat. Java is uncompiled and GameTests unrun; #3308 remains open.
+**Hollowed oath [#3308](https://github.com/cybersicilian/exilecraft/issues/3308):** Distance guard added; generated hall bounds and in-game verification remain. See [current state detail](docs/handoff/current-state-archive.md).
 
 **Regional animals [#3341](https://github.com/cybersicilian/exilecraft/issues/3341) (12/20):** Existing climate regrowth rules, persistent regional store, natural spawn gate, Bestiary abundance and registered GameTests are present. Newly player-bred offspring are marked as livestock and no longer thin wild populations; older livestock lack that marker. Java is uncompiled and GameTests unrun: game-slot process inspection was denied in this sandbox. Verify breeding exclusion and the actual spawn event, run the existing rules tests and GameTests, and decide how to handle pre-existing livestock before closing #3341.
 
@@ -260,7 +259,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 16:00 MST** · codex-mcp-client · `h-b9ad6d` — Wave 8 restored Claude work, guarded pending responses, reduced selected tick and rendering work, and installed fg27-test-all through 9e7a702d0. **Next:** Build and retest new and existing Delve plots (#3636).
 - **2026-12-20 09:52 MST** · me · `h-d93826` — Audited existing player-house diplomacy for #1919; directory access works **Next:** Implement NPC proposals, reply deeds, tribute orders and Java/Rust parity; add LIVE fixture and run golden and cargo tests
 - **2026-12-20 09:51 MST** · codex-mcp-client · `h-4b75e9` — Recorded decisions for every #3629 art audit row and current scanner results. **Next:** Implement and verify outfit generation, role mapping, actual ware stacks, icons, Aviari palette, web and sprite sheets; investigate two missing-model reports.
-- **2026-12-20 09:35 MST** · me · `h-467b0d` — Audited existing #1913 bombard and gun crew implementation; game slot process inspection denied **Next:** Run BombardGameTest and GunCrewGameTest through game slots; verify real Superb Warfare artillery and implement vehicle sorties; test bombard movement and shield placement.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
