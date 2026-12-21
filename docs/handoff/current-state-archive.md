@@ -159,3 +159,12 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 
 **Cybernetics Interface [#3554](https://github.com/cybersicilian/exilecraft/issues/3554) (12/20):** Remote use now shares the empty-hand gesture packet and checks its conditions on the server. Java is uncompiled; game-slot process inspection was denied, so verify an implanted player with Interface can use a terminal five blocks away and check the negative cases before closing the issue.
+
+**Cloud underside [#3491](https://github.com/cybersicilian/exilecraft/issues/3491) (12/20):** Interpolated mountain distances and added smooth variation to the outer closure fade while preserving the closed core. Java and the new regression test are unbuilt; the game-slot guard could not inspect processes, so the required y~70 mountain screenshot and visual acceptance remain open.
+**Olsyippius templates [#3480](https://github.com/cybersicilian/exilecraft/issues/3480) (12/20):** Investigated placement and recorded the four pieces’ coordinates and integration constraints in `docs/places/olsyippius.md`. All four designs, templates, placement changes and in-game checks remain open; quarter templates are not currently placed by `Capitals.lay`.
+
+
+
+
+
+**Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Selected overworld seabed landmark sites reject open abyss columns and floors below y -44; vanilla monument starts reject open abyss columns. Java is uncompiled. Vent Field smoker, floor and sulphide mound features still need an overworld-only abyss guard; preserve Fathom smokers. Boot and placement audit remain blocked because game-slot cannot inspect processes in this sandbox.

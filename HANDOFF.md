@@ -66,13 +66,17 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 - #3592: Sky towns now receive a `site:sky` market basket for stone, ore and timber (including existing recorded docks); structure discovery marks the dock gate through `WayIn`. Uncompiled and not booted. Exports, flyer kit and usable perches, berths, water and verification remain open; see `docs/sky-cities.md`.
+
+**Weather [#3559](https://github.com/cybersicilian/exilecraft/issues/3559) (12/20):** Oarfish uses local storm outlook; rain guard passes. Build, fresh-world Wayworks and pack weather checks remain open.
+
+**Loaded-edge fog [#3588](https://github.com/cybersicilian/exilecraft/issues/3588) (12/20):** DH coverage selects the loaded wrapper for the current client level in multiplayer and every dimension; unavailable coverage stays unknown. DH 3.4.1 bytecode supports this lookup. Java is uncompiled and live client-only repository responses and fog behavior remain unverified; check server, Nether and Welkin, shader and DH combinations, fast flight and reopening.
 **Commission windows [#3622](https://github.com/cybersicilian/exilecraft/issues/3622) (12/20):** Dressing selects stocked period panes with a wall-family preference and the Wayworks helper replaces plain pane cells in commissioned templates. Eight generated farmhouse templates across four traditions and two pane choices passed a decoded-cell check; Java remains uncompiled and in-game billing needs verification.
 
-**Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Selected overworld seabed landmark sites reject open abyss columns and floors below y -44; vanilla monument starts reject open abyss columns. Java is uncompiled. Vent Field smoker, floor and sulphide mound features still need an overworld-only abyss guard; preserve Fathom smokers. Boot and placement audit remain blocked because game-slot cannot inspect processes in this sandbox.
+**Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Landmark guards added; Vent Field guards, compilation and placement audit remain. [Details](docs/handoff/current-state-archive.md).
 
-**Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** Details and remaining verification: [current-state archive](docs/handoff/current-state-archive.md).
+**Winter Giant [#3381](https://github.com/cybersicilian/exilecraft/issues/3381) (12/20):** Target selection fixed; pure rules tested. Java compilation and in-game verification remain; [details](docs/handoff/current-state-archive.md).
 
-**Provocations [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20):** Details and remaining verification: [current-state archive](docs/handoff/current-state-archive.md).
+**Provocations [#3375](https://github.com/cybersicilian/exilecraft/issues/3375) (12/20):** Threshold checks pass; warning precedes spawns, hunting counters are per species, and only player kills provoke. Java integration is uncompiled; grove warden, species-specific predators, hive/jelly, machine integration and spawns need implementation or in-game verification.
 
 **Mob affixes [#3373](https://github.com/cybersicilian/exilecraft/issues/3373) (12/20):** Act gating and metal targeting fixed; data checks pass. Java uncompiled; multi-trait tells and Charged need game verification.
 
@@ -94,8 +98,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Twilight map cuts [#3512](https://github.com/cybersicilian/exilecraft/issues/3512) (12/20):** Ledger check passes; atlas play checks and map decisions remain. [Details](docs/handoff/current-state-archive.md).
 
-**Cloud underside [#3491](https://github.com/cybersicilian/exilecraft/issues/3491) (12/20):** Interpolated mountain distances and added smooth variation to the outer closure fade while preserving the closed core. Java and the new regression test are unbuilt; the game-slot guard could not inspect processes, so the required y~70 mountain screenshot and visual acceptance remain open.
-**Olsyippius templates [#3480](https://github.com/cybersicilian/exilecraft/issues/3480) (12/20):** Investigated placement and recorded the four pieces’ coordinates and integration constraints in `docs/places/olsyippius.md`. All four designs, templates, placement changes and in-game checks remain open; quarter templates are not currently placed by `Capitals.lay`.
+**Cloud underside [#3491](https://github.com/cybersicilian/exilecraft/issues/3491) (12/20):** Geometry changes need build and visual verification; [details](docs/handoff/current-state-archive.md).
 
 **Thrummother visuals [#2659](https://github.com/cybersicilian/exilecraft/issues/2659) (12/20):** Verification remains open. [Details](docs/handoff/current-state-archive.md).
 
@@ -303,7 +306,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-20 21:50 MST** · codex-mcp-client · `h-d82100` — Partially implement #3592: sky import appetites and dock discovery marks, including backfill of existing docked towns. **Next:** Keep #3592 open: implement sky commodity exports, flyer kit and usable roost islets, working airship berths and water; compile and verify discovery and market in game.
 - **2026-12-20 21:50 MST** · codex-mcp-client · `h-9d49a6` — Investigate planner-free commission library and record actual template footprint (#3620) **Next:** Keep #3620 open: generate library, fit measured footprints, persist Dressing substitutions, and verify a planner-free commission in game.
-- **2026-12-20 21:50 MST** · me · `h-0d1267` — Select current client level for DH loaded-edge coverage (#3588) **Next:** Keep #3588 open: compile and check client-only DH responses and fog on multiplayer, Nether and Welkin; test Lantern and DH combinations, fast flight and reopening.
+- **2026-12-20 21:50 MST** · me · `ej/20261220-214757-15d0cc` at `9fc6b04`, no commits · `h-0d1267` — Select current client level for DH loaded-edge coverage (#3588) **Next:** Keep #3588 open: compile and check client-only DH responses and fog on multiplayer, Nether and Welkin; test Lantern and DH combinations, fast flight and reopening. **Decided:** Match loaded DH wrappers by client-level identity and leave missing wrappers and errors unknown.
 - **2026-12-20 21:48 MST** · codex-mcp-client · `ej/20261220-214535-3b19b9` at `e60333e`, no commits · `h-16e02e` — Use local weather outlook for oarfish and attempt #3559 verification; rain guard passes. **Next:** Keep #3559 open: run requested Gradle tests and compiles, fresh-world tower/keep and saved choice checks, and all pack weather checks where build and game slots are accessible. **Decided:** Use the same local Sky.outlook forecast as the weather radio for the oarfish storm sense.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-20 21:46 MST** · codex-mcp-client · `h-1a6728` — Select period glass panes for commissioned buildings (#3622) **Next:** Keep #3622 open for Java compilation and in-game commission bill verification.
