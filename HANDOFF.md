@@ -65,6 +65,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 **Yeti Crab [#3665](https://github.com/cybersicilian/exilecraft/issues/3665):** Natural spawn heat check and wandering now use nearby magma; tall smoker tips are included. GameTest added but unrun; compile, natural spawns and client inspection remain open because sandbox denied build queue and game-slot process inspection. Magma is a proxy for a live vent; a crab whose vent is removed remains in place rather than despawning.
+- [#3667](https://github.com/cybersicilian/exilecraft/issues/3667): Vampire Squid escape has a brief visible cloak pose and reload visibility fix; compile, GameTest, natural Fathom spawn and client appearance/behavior inspection remain unverified. Escape uses a random nearby water target.
 
 **Oarfish [#3668](https://github.com/cybersicilian/exilecraft/issues/3668):** Depth and storm movement implemented; standalone rules and spawn entries checked. Compile, natural spawns and client inspection remain open; sandbox denied build queue and game-slot process inspection.
 
@@ -212,6 +213,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 23:02 MST** · me · `h-908f10` — Added waterline landings at capital avenue edges for #3550. **Next:** Keep #3550 open: compile and generate seed 314 anew, then inspect Starwatch and Settler gate access from saved world or in game; existing chunks do not retrofit.
 - **2026-12-20 23:01 MST** · codex-mcp-client · `h-5bbed9` — Wired Deep and Void dishes into Act 6 and Act 8 kitchen research patterns (#3500); research generator check passes. **Next:** Implement Moon and Reach dishes, icons and GameTests; confirm jaw damage type; regenerate progression with complete pack index and compile and play-test.
 - **2026-12-20 23:01 MST** · me · `h-1532f1` — Strengthened crop climate readout GameTest to require rice and dragonfruit and check their bands (#3309). **Next:** Keep #3309 open: compile, run FieldWaterGameTest and LedgerHereGameTest, and verify rice and desert crop Jade and Ledger in client.
+- **2026-12-20 23:01 MST** · me · `h-702908` — Wired Super and Ultra Sniffer ledger, bestiary, taxonomy, trophy data and side-boss fairness notes (#3544). **Next:** Keep #3544 open: reconcile existing trophy generator drift and matrix audit failures; bosses progression output excludes mob rows by design.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
