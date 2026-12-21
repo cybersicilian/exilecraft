@@ -389,6 +389,7 @@ final class SeaVerbs {
                         long day = level.getGameTime() / DAY + 1;
                         if (c.memory == day) return InteractionResult.CONSUME;
                         c.memory = day;
+                        c.flag(SeaCreature.LOADED, true);
                         held.consume(1, player);
                         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, c.position())
                                 .withParameter(LootContextParams.THIS_ENTITY, c).create(LootContextParamSets.GIFT);
