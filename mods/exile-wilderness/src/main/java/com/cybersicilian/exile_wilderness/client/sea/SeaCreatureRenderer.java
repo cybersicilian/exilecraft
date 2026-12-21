@@ -81,6 +81,10 @@ public final class SeaCreatureRenderer extends MobRenderer<SeaCreature, SeaCreat
         public void setupAnim(SeaCreature c, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
             root.getAllParts().forEach(ModelPart::resetPose);
             tint = c.tint();
+            if (c.kind == SeaCreature.Kind.HERMIT_CRAB) {
+                ModelPart shell = root.getChild("body").getChild("shell");
+                shell.xScale = shell.yScale = shell.zScale = c.flag(SeaCreature.LOADED) ? 1.2F : 1.0F;
+            }
             if (c.kind == SeaCreature.Kind.VAMPIRE_SQUID && c.flag(SeaCreature.HIDDEN)) {
                 ModelPart body = root.getChild("body");
                 body.getChild("web_top").xRot += 2.2F;
