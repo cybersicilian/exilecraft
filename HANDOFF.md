@@ -67,11 +67,12 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Rock flour [#3271](https://github.com/cybersicilian/exilecraft/issues/3271) (12/20):** Existing item, Outwash gravel shovel find, ledger row and polish recipes are wired. Static inspection confirms the wheel uses gem dust made from rock flour; the find and recipes remain unverified in game. Keep #3271 open for gameplay verification.
 
+**Tar pits [#3273](https://github.com/cybersicilian/exilecraft/issues/3273) (12/20):** Existing named bowl, Outlands placement, Oritech crude and ledger entries were checked against their generated data and refinery tag; generator reproduces the checked-in files. New-world generation and appearance remain unverified in game; keep #3273 open until checked.
+
 **Room verbs [#3305](https://github.com/cybersicilian/exilecraft/issues/3305) (12/20):** Database rules and snapshot updated; Rust checks pass, Java and live database verification remain. Worker eligibility needs reconciliation for unread deaths and moves. See [current state detail](docs/handoff/current-state-archive.md).
 
 **Tepui endemics [#3275](https://github.com/cybersicilian/exilecraft/issues/3275) (12/20):** Removed Blooming Nature’s two original jungle Bird of Paradise features; the existing tepui cap placement, herbarium and alchemy entries remain. JSON and upstream feature IDs checked; newly generated worlds and collecting/alchemy gameplay remain unverified. Flutter placement and overworld spawn removal also need runtime verification. Keep #3275 open.
 
-**Dissonance [#3646](https://github.com/cybersicilian/exilecraft/issues/3646) (12/20):** Seal speed-up, salt wash, shardglass clusters and Gravebell placement are wired in source. Fixed spread chance overflow and restored the temporary Seal flag in the follow-up GameTest. Java remains uncompiled and the GameTests and in-world checks remain unrun; #3646 tracks compilation, gameplay checks and rate tuning.
 
 **Realm trade [#1920](https://github.com/cybersicilian/exilecraft/issues/1920) (2026-12-20):** Live Rust module far-town trade and focused tests exist, and full rules Cargo (including nine golden histories) and module Cargo pass. History SyntheticTowns does not run trade or carry its ledger; implement Java/Rust history parity and golden coverage before closing #1920. Portability guard fixed; #3645 closed.
 
@@ -267,6 +268,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 16:55 MST** · me · `h-be5861` — Audited Hollowed oath paths and corrected defector escort distance **Next:** Implement generated sigil hall location and verify all three oath interactions and an in-game titled beat in GameTests; see #3308
 - **2026-12-20 16:45 MST** · me · `h-7d101e` — Audited existing regional animal populations and excluded newly bred livestock from wild kills **Next:** Verify breeding exclusion, actual spawn gate, rules and GameTests; resolve legacy livestock classification before closing #3341
 - **2026-12-20 16:42 MST** · me · `h-f30872` — Investigated #2240 campaign season contracts; implementation remains open **Next:** Implement persistent army losses and food debits in Java and Rust, including live and synthetic towns, then regenerate and verify golden histories; see docs/plans/campaign-season-2240.md
+- **2026-12-20 16:39 MST** · me · `h-6b830a` — Added isolated hunger and famine timing rules for #2239; live integration remains **Next:** Wire individual feeding and persistence, specialist and spouse priority, migration, famine shocks and relief, deaths and Chronicle; verify seeded end-to-end scenario.
+- **2026-12-20 16:23 MST** · me · `h-4c453a` — Audited #2182 and fixed Starwake priority and night Starborn souring target **Next:** Implement requested Resonant mote item and drop; run spawn, trait, shardling and invasion GameTests when game-slot process inspection works; retain #2182 open
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
