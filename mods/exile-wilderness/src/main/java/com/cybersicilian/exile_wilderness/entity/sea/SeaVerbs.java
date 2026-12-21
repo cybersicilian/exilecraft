@@ -57,21 +57,25 @@ final class SeaVerbs {
     private static final long DAY = 24000;
     /** How far below itself a man o' war's threads sting. */
     static final int THREADS = 5;
-    /** The Fathom's depth below which the snailfish lives. */
-    static final int HADAL_BOTTOM = -900;
-
     private SeaVerbs() {
     }
 
     /** The kind's own rule for a spot to be born at, past "it is water". */
     static boolean spawns(Kind kind, LevelReader level, BlockPos pos) {
         return switch (kind) {
-            case SNAILFISH -> pos.getY() < HADAL_BOTTOM;
+            case SNAILFISH -> snailfishHabitat(level, pos);
             case YETI_CRAB -> hotNear(level, pos, 6);
             case MAN_O_WAR -> !level.getFluidState(pos.above(2)).is(FluidTags.WATER);
             case HUMPBACK_WHALE -> humpbackSeason(level, pos);
             default -> true;
         };
+    }
+
+    /** Deep water no more than eight blocks over a solid floor, with no air gap. */
+    static boolean snailfishHabitat(LevelReader level, BlockPos pos) {
+        return BottomHabitat.contains(pos.getY(),
+                d -> level.getFluidState(pos.below(d)).is(FluidTags.WATER),
+                d -> level.getBlockState(pos.below(d)).isSolid());
     }
 
     /** Cold water in summer, the open sea the rest of the year; anywhere, in a world without local seasons. */
