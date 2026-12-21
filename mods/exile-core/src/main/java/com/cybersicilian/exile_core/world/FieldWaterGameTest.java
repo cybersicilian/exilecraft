@@ -170,11 +170,16 @@ public final class FieldWaterGameTest {
     public static void cropBandReadoutShowsOutOfBandWateredAndDroughtHardy(GameTestHelper h) {
         for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
         h.setBlock(SOIL, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 0));
-        // cocoa is in hot-humid (warm/hot, damp), the same warmth+wetness span as paddy rice, and is always registered
-        BlockState dampCrop = Blocks.COCOA.defaultBlockState();
+        var rice = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("farmersdelight", "rice"));
+        if (rice.isEmpty()) {
+            h.fail("Farmers Delight rice is missing; cannot verify the paddy readout");
+            return;
+        }
+        BlockState dampCrop = rice.get().defaultBlockState();
         inBiome(h, Biomes.PLAINS, () -> {
             CropBands.Readout dry = CropBands.readout(h.getLevel(), h.absolutePos(CROP), dampCrop);
-            if (dry == null || dry.inBand() || dry.growthPct() != 50 || !dry.waterHelps()) {
+            if (dry == null || !dry.band().id().equals("paddy") || dry.inBand() || dry.growthPct() != 50 || !dry.waterHelps()) {
                 h.fail("Expected out-of-band 50% with waterHelps on dry plains, got " + dry);
                 return;
             }
@@ -186,14 +191,16 @@ public final class FieldWaterGameTest {
         });
         var desertBlock = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "dragonfruit_fruit"));
-        if (desertBlock.isPresent()) {
-            inBiome(h, Biomes.DESERT, () -> {
+        if (desertBlock.isEmpty()) {
+            h.fail("Dragonfruit crop is missing; cannot verify the desert readout");
+            return;
+        }
+        inBiome(h, Biomes.DESERT, () -> {
                 CropBands.Readout d = CropBands.readout(h.getLevel(), h.absolutePos(CROP), desertBlock.get().defaultBlockState());
-                if (d == null || !d.droughtHardy() || !d.inBand()) {
+                if (d == null || !d.band().id().equals("desert") || !d.droughtHardy() || !d.inBand()) {
                     h.fail("Expected in-band drought-hardy readout in desert, got " + d);
                 }
-            });
-        }
+        });
         h.succeed();
     }
 }

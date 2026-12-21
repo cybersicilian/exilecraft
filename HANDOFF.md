@@ -68,12 +68,14 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Wayworks households [#3494](https://github.com/cybersicilian/exilecraft/issues/3494):** [Status and verification](docs/handoff/capital-water-3550.md).
 
+**Crop readout [#3309](https://github.com/cybersicilian/exilecraft/issues/3309):** Jade and Ledger implemented; GameTest strengthened. Compile and live checks remain.
+
 **Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Floor checks pass pure tests; Java uncompiled. Client must check spawns, capture, model, animation and egg. Slot inspection denied. Living catch is the trophy.
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635):** Core hooks need integration and client verification.
 
 **Heirloom sprites [#3286](https://github.com/cybersicilian/exilecraft/issues/3286):** Parts recipes and fallback added; client compilation, real parts and visual checks remain.
-**Town Salepoints [#3283](https://github.com/cybersicilian/exilecraft/issues/3283) (12/20):** Unsafe purchase and hint hooks disabled; buffer holds customer offers. Implement real owner-stock purchases and verify in game; Java uncompiled.
+**Town Salepoints [#3283](https://github.com/cybersicilian/exilecraft/issues/3283):** Purchases need implementation and verification. [Details](docs/handoff/current-state-archive.md).
 
 **Research [#3258](https://github.com/cybersicilian/exilecraft/issues/3258):** Nine capstones verified; Ian to decide gates; bosses mandatory.
 
@@ -90,7 +92,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **New-world startup [#3010](https://github.com/cybersicilian/exilecraft/issues/3010) (12/20):** Timing added, Java uncompiled; fresh-world timing and parity remain. [Details](docs/handoff/world-startup-3010.md).
 
-**Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566):** [Status and verification](docs/handoff/capital-water-3550.md).
+**Hive seam [#3566](https://github.com/cybersicilian/exilecraft/issues/3566):** Migration and verification remain. [Details](docs/handoff/current-state-archive.md).
 
 **Abyss seabed siting [#3610](https://github.com/cybersicilian/exilecraft/issues/3610) (12/20):** Landmark guards added; Vent Field guards, compilation and placement audit remain. [Details](docs/handoff/current-state-archive.md).
 
@@ -336,6 +338,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-20 22:29 MST** · me · `h-ea2eaa` — Disable incorrect Salepoint town purchase hooks (#3283) **Next:** Implement town purchases against actual owner stock, test real inventory and offline notifications; compile and run GameTest.
 - **2026-12-20 22:27 MST** · codex-mcp-client · `h-72a94f` — Regenerated research technologies against the current ledger and verified all nine act capstones (#3258). **Next:** Ian to decide whether capstones gate anything beyond patterns; never permit research to skip a boss.
 - **2026-12-20 22:26 MST** · me · `h-20f95e` — Investigated existing lab replay implementation and outstanding #3257 acceptance test **Next:** Implement and run a sequenced-assembly kit-line GameTest with real chunk unload and input exhaustion; game-slot process inspection was denied in this sandbox.
+- **2026-12-20 22:24 MST** · me (after codex-mcp-client) · `h-2de160` — Bake and wire Tolling Ring Last Hour links, clip and particle sprites (#2646); verify existing dedicated sound registrations **Next:** Keep #2646 open for compilation and in-game visual and sound verification, including chain motion and stroke timing.
+- **2026-12-20 22:21 MST** · me · `h-e579fb` — Regenerate fishing progression and train Fishing when making bait (#3608) **Next:** No remaining work on the stated acceptance criteria; in-game XP remains unverified.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
