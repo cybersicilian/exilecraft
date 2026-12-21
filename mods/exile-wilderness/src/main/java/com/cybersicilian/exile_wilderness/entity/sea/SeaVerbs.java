@@ -8,6 +8,7 @@ import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -93,6 +94,36 @@ final class SeaVerbs {
         return false;
     }
 
+    static boolean besideKelp(LevelReader level, BlockPos pos) {
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            BlockState state = level.getBlockState(pos.relative(direction));
+            if (state.is(Blocks.KELP) || state.is(Blocks.KELP_PLANT)) return true;
+        }
+        return false;
+    }
+
+    @Nullable
+    static BlockPos kelpShelter(LevelReader level, BlockPos here) {
+        BlockPos best = null;
+        double distance = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(here.offset(-6, -2, -6), here.offset(6, 2, 6))) {
+            BlockState state = level.getBlockState(p);
+            if (!state.is(Blocks.KELP) && !state.is(Blocks.KELP_PLANT)) continue;
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockPos candidate = p.relative(direction);
+                BlockState space = level.getBlockState(candidate);
+                if (!level.getFluidState(candidate).is(FluidTags.WATER) || space.is(Blocks.KELP)
+                        || space.is(Blocks.KELP_PLANT) || !space.getCollisionShape(level, candidate).isEmpty()) continue;
+                double d = candidate.distSqr(here);
+                if (d < distance) {
+                    best = candidate.immutable();
+                    distance = d;
+                }
+            }
+        }
+        return best;
+    }
+
     /** The kind's verb, this tick. Returns where it should head, or null to wander as it pleases. */
     @Nullable
     static BlockPos tick(SeaCreature c, ServerLevel level) {
@@ -137,14 +168,9 @@ final class SeaVerbs {
                 }
             }
             case LEAFY_SEA_DRAGON -> {
-                // Finds kelp and holds still beside it.
-                if (beat % 80 == 0 && !level.getBlockState(here.north()).is(Blocks.KELP_PLANT)) {
-                    for (int i = 0; i < 12; i++) {
-                        BlockPos p = here.offset(c.getRandom().nextInt(13) - 6, c.getRandom().nextInt(5) - 2, c.getRandom().nextInt(13) - 6);
-                        if (level.getBlockState(p).is(Blocks.KELP_PLANT) || level.getBlockState(p).is(Blocks.KELP)) return p.south();
-                    }
-                }
-                if (level.getBlockState(here.north()).is(Blocks.KELP_PLANT)) return here;
+                // Stay beside either part of a kelp stalk; otherwise periodically seek a wet neighbour.
+                if (besideKelp(level, here)) return here;
+                if (beat % 80 == 0) return kelpShelter(level, here);
             }
             case WOLF_EEL -> {
                 // Never leaves the den; a hand within reach of it is bitten.
