@@ -152,14 +152,17 @@ final class SeaVerbs {
                 if (near != null && !near.isCreative() && !near.isSpectator()) c.bite(near, 2.2, 60);
             }
             case MORAY -> {
-                // Lunges from its hole at a passing swimmer, bites once, draws back.
-                Player near = c.home == null ? null : level.getNearestPlayer(c.home.getX() + 0.5, c.home.getY() + 0.5, c.home.getZ() + 0.5, 5, true);
+                // The saved home is a den anchor, not a generated physical hole.
+                Player near = c.home == null ? null : level.getEntitiesOfClass(Player.class,
+                        new AABB(c.home).inflate(5), p -> p.isAlive() && p.isInWater()
+                                && !p.isCreative() && !p.isSpectator()
+                                && c.home.distToCenterSqr(p.position()) <= 25).stream()
+                        .min(java.util.Comparator.comparingDouble(c::distanceToSqr)).orElse(null);
                 c.flag(SeaCreature.OPEN, near != null || beat % 80 < 30);
                 if (near != null && c.cooldown == 0) {
-                    c.bite(near, 1.8, 80);
-                    return near.blockPosition();
+                    if (!c.bite(near, 1.8, 80)) return near.blockPosition();
                 }
-                if (c.cooldown > 0) return c.home;
+                return c.home;
             }
             case BASKING_SHARK -> {
                 c.flag(SeaCreature.OPEN, true);
