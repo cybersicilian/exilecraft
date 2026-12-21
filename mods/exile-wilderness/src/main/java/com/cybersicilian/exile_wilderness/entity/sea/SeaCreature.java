@@ -247,10 +247,11 @@ public class SeaCreature extends PathfinderMob {
     /** A spot near here (near home, for a kind that keeps one) the kind can be at; here itself if a few tries find none. */
     BlockPos wander(Level level) {
         BlockPos from = kind.homebound() && home != null ? home : blockPosition();
+        boolean bottomDweller = kind == Kind.SNAILFISH && SeaVerbs.snailfishHabitat(level, blockPosition());
         int w = kind.wander, r = kind.rise;
         for (int i = 0; i < 6; i++) {
             BlockPos p = from.offset(random.nextInt(2 * w + 1) - w, r == 0 ? 0 : random.nextInt(2 * r + 1) - r, random.nextInt(2 * w + 1) - w);
-            if (fits(level, p)) return p;
+            if (fits(level, p) && (!bottomDweller || SeaVerbs.snailfishHabitat(level, p))) return p;
         }
         return blockPosition();
     }
