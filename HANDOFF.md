@@ -65,7 +65,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** The drop-enabled crop breaks are present in 9f461a893; the prior packaged GameTest runner passed both pinned-packet tests. The required module-specific `:exile-genomics:runGameTestServer` remains unverified: this sandbox denied the Gradle wrapper lock in `~/.gradle`, and the game-slot status could not inspect processes. Run through the game-slot guard in an environment with access; keep #3525 open.
+**Seed packet tests [#3525](https://github.com/cybersicilian/exilecraft/issues/3525) (12/20):** Fix 9f461a893 passed both tests in the packaged runner. The module-specific `:exile-genomics:runGameTestServer` remains unverified: sandbox denied Gradle cache and game-slot process access. Run with the game-slot guard; keep #3525 open.
+
+**Annal epic [#3163](https://github.com/cybersicilian/exilecraft/issues/3163) (12/20):** Implementation is underway; factory integration, parity and performance gates remain open. See the [Annal hand-off](docs/handoff/annal/README.md).
 
 **Windmill [#2700](https://github.com/cybersicilian/exilecraft/issues/2700) (12/20):** Existing forming trigger, speed upgrades and GameTest inspected. The test checks the speed registry, skips successfully without Create, and does not prove bearing output; compilation, actual GameTest and client verification remain. The build queue could not create its cache directory in this sandbox. The mill-specific sound and town worldgen remain open; LTAB lists `big_windmill` in its plains structure set but town placement and appearance are unverified. See [windmills](docs/windmills.md).
 
