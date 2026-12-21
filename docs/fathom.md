@@ -339,3 +339,23 @@ with the top of the water (mean y 11 and y -39 in two worlds, where the floor wa
 chunk's middle on the drawn floor (`LandmarkStructure`). After the fix the nearest Tread Waystation was 720 blocks
 from a trench's deepest point and the nearest Leviathan Fall 493. Why the generator's column read is wrong there is
 still open (#3692); anything else that asks the Fathom for a height gets the same wrong answer.
+
+### Third-party spawn verification inventory (#3681, 2026-12-21)
+
+The generated `neoforge:add_spawns` modifiers name the following creatures. An entry is only a biome spawn-list addition: it does not establish that the native placement predicate permits a spawn, or that one occurs naturally. None of the predicates or natural spawns below has yet been verified. The pack pins Alex's Caves Continued 1.1.3 and Alex's Mobs Continued 2.3.0 (NeoForge 1.21.1); inspect those exact versions, including spawn placement registration and inherited predicates.
+
+| Creature | Configured Fathom biomes | Predicate / client evidence |
+|---|---|---|
+| Alex's Caves lanternfish | midnight water, abyssal plain | Not inspected / not observed |
+| Alex's Caves tripodfish | abyssal plain, hadal trench | Not inspected / not observed |
+| Alex's Caves sea pig | abyssal plain | Not inspected / not observed |
+| Alex's Caves gossamer worm | midnight water, abyssal plain, hadal trench | Not inspected / not observed |
+| Alex's Caves hullbreaker | midnight water, hadal trench | Not inspected / not observed |
+| Alex's Caves deep one | hadal trench | Not inspected / not observed |
+| Alex's Caves deep one knight | hadal trench | Not inspected / not observed |
+| Alex's Caves deep one mage | hadal trench | Not inspected / not observed |
+| Alex's Mobs frilled shark | midnight water | Not inspected / not observed |
+| Alex's Mobs giant squid | midnight water | Not inspected / not observed |
+| Alex's Mobs blobfish | abyssal plain | Not inspected / not observed |
+
+The 2026-12-21 attempt could not run a client: `tools/game-slot/game-slot.sh status` refused because it could not inspect running processes. The exact mod jars were not in this worktree or its Gradle cache, and a download attempt did not finish. Resume by inspecting the pinned jars or matching source, recording each predicate and placement type here, then fixing proven incompatible checks and observing each creature's natural spawn in its configured zone and depth through the game slot. Include coordinates, biome, Y, conditions and evidence; a summoned mob does not prove natural spawning. The separate heightmap discrepancy remains tracked in #3692 and may affect spawn attempts.
