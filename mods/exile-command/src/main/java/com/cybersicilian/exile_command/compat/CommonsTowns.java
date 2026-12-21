@@ -212,6 +212,14 @@ public final class CommonsTowns {
         return added;
     }
 
+    /** Mark a sky town for its market basket; safe to repeat for existing towns. */
+    public static boolean sky(ServerLevel level, UUID town) {
+        SettlementData data = SettlementData.get(level.getServer());
+        boolean added = data.town(town).map(t -> t.settlement.features.add(Settlement.SKY)).orElse(false);
+        if (added) data.setDirty();
+        return added;
+    }
+
     /** Tells a town's books how many lamps it keeps (#2758): its lamplighters are drafted for them. Not saved. */
     public static void lamps(ServerLevel level, UUID town, int lamps) {
         SettlementData.get(level.getServer()).town(town).ifPresent(t -> t.settlement.lamps = lamps);

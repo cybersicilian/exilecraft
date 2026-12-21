@@ -60,7 +60,7 @@ public final class Settlement {
      * {@code site:cavern} trait (its appetites basket), it lets bunks and takes freed Runehands. Any {@code site:} feature
      * is a trait of the town's folk ({@code TownWants.traits}); {@code cavern:} features say what its site scored.
      */
-    public static final String CAVERN = "site:cavern";
+    public static final String CAVERN = "site:cavern", SKY = "site:sky";
     /**
      * 0 to 100, raised by won raids, lowered by lost ones, crimes, disasters and deaths in town; it settles back toward
      * {@link #SAFETY_BASE} a little each day ({@link #settleSafety}). Guards add on top ({@link #safetyWithGuards}).

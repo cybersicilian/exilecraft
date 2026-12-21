@@ -25,6 +25,11 @@ public final class CavernWayIn {
                 return Optional.of(new WayIn.Entry(cp.gate(), Math.max(0, cp.top - cp.floor)));
             }
         }
+        for (StructurePiece p : start.getPieces()) {
+            if (p instanceof SkyIslePiece isle && isle.docked()) {
+                return Optional.of(new WayIn.Entry(isle.gate(), 0));
+            }
+        }
         return Optional.empty();
     }
 }
