@@ -206,4 +206,3 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 **Loaded-edge fog [#3588](https://github.com/cybersicilian/exilecraft/issues/3588) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
 **Commission windows [#3622](https://github.com/cybersicilian/exilecraft/issues/3622) (12/20): Work and verification remain open; [details](docs/handoff/current-state-archive.md).
-
