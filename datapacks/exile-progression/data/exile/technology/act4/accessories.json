@@ -1,0 +1,23 @@
+{
+  "_comment": "Act 4 accessories (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act3/accessories"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:foundry_kit"
+    },
+    {
+      "item": "exile_core:gearwork_kit"
+    }
+  ],
+  "count": 41,
+  "time": 20,
+  "unlocks": [
+    "exile_core:barbed_grapnel",
+    "exile_core:cavebat_wings",
+    "exile_core:coil_spring_greaves",
+    "exile_core:spinneret_belt"
+  ],
+  "order": 400
+}
