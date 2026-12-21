@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Twilight map cuts [#3512](https://github.com/cybersicilian/exilecraft/issues/3512) (12/20):** The Twilight ledger generator now reproduces its 661-row CSV, preserving later decisions in `ledger_overrides.json`; its `--check` passes. Map cuts and loot replacements remain gated on the atlas play checks (#2489/#3450); #1790 remains unchecked, and the Labyrinth layer and map focus still need decisions. Keep #3512 open.
+
 **Olsyippius templates [#3480](https://github.com/cybersicilian/exilecraft/issues/3480) (12/20):** Investigated placement and recorded the four pieces’ coordinates and integration constraints in `docs/places/olsyippius.md`. All four designs, templates, placement changes and in-game checks remain open; quarter templates are not currently placed by `Capitals.lay`.
 
 **Thrummother visuals [#2659](https://github.com/cybersicilian/exilecraft/issues/2659) (12/20):** Added a dedicated heat-bee shell texture and Piping gear ledger row. Synced heat tint, heat particles, pipe and modifier sprites, and heat-ball sound already exist. Particle-set check passes; ledger generator has two pre-existing errors and stale outputs. Java was not compiled and appearance was not checked in game; keep #2659 open for compilation, client verification, and ledger regeneration.

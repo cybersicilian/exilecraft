@@ -1,0 +1,374 @@
+{
+  "rows": {
+    "twilightforest:mangrove_chest": {
+      "replaced_by": "exile_core:mangrove_chest",
+      "notes": "Merged into vanilla mangrove's pack chest; recipes off; the block drops exile_core:mangrove_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:mangrove_trapped_chest": {
+      "replaced_by": "exile_core:mangrove_chest",
+      "notes": "Merged into vanilla mangrove's pack chest; recipes off; the block drops exile_core:mangrove_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:twilight_oak_chest": {
+      "replaced_by": "exile_core:twilight_oak_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:twilight_oak_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:twilight_oak_trapped_chest": {
+      "replaced_by": "exile_core:twilight_oak_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:twilight_oak_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:canopy_chest": {
+      "replaced_by": "exile_core:canopy_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:canopy_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:canopy_trapped_chest": {
+      "replaced_by": "exile_core:canopy_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:canopy_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:dark_chest": {
+      "replaced_by": "exile_core:dark_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:dark_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:dark_trapped_chest": {
+      "replaced_by": "exile_core:dark_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:dark_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:time_chest": {
+      "replaced_by": "exile_core:time_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:time_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:time_trapped_chest": {
+      "replaced_by": "exile_core:time_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:time_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:transformation_chest": {
+      "replaced_by": "exile_core:transformation_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:transformation_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:transformation_trapped_chest": {
+      "replaced_by": "exile_core:transformation_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:transformation_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:mining_chest": {
+      "replaced_by": "exile_core:mining_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:mining_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:mining_trapped_chest": {
+      "replaced_by": "exile_core:mining_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:mining_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:sorting_chest": {
+      "replaced_by": "exile_core:sorting_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:sorting_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:sorting_trapped_chest": {
+      "replaced_by": "exile_core:sorting_chest",
+      "notes": "Merged into its wood's pack chest; recipes off; the block drops exile_core:sorting_chest. #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "twilightforest:cinder_furnace": {
+      "act": "-",
+      "gate": "Retired: a single-block furnace; kilns fire and the Blast Furnace smelts (#3438)",
+      "change": "cut",
+      "mechanism": "datapack",
+      "replaced_by": "exile_core:kiln_hatch",
+      "notes": "Ian 2026-12-12: \"furnaces should be a multiblock, even basic ones\"; docs/plans/graded-storage-and-hearths.md s3. In #exile_core:retired_furnaces: a placed one never lights (world/RetiredStations). Was: logs burned by the Lamp of Cinders, a furnace on the fuel table"
+    },
+    "twilightforest:magic_map": {
+      "notes": "Maps are one system, the Ledger's drawn map. Stays until it lands; then cut, and the focus becomes a map ingredient. Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws) The drawn map and its layers are built; seeing them draw is on the play-check lists #2489 (#1789's line) and #3450 (#1790's line)."
+    },
+    "twilightforest:filled_magic_map": {
+      "notes": "Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws) The drawn map and its layers are built; seeing them draw is on the play-check lists #2489 (#1789's line) and #3450 (#1790's line)."
+    },
+    "twilightforest:magic_map_focus": {
+      "notes": "Raven feather, torchberries, glowstone. Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws) The drawn map and its layers are built; seeing them draw is on the play-check lists #2489 (#1789's line) and #3450 (#1790's line)."
+    },
+    "twilightforest:maze_map": {
+      "notes": "Shows the Labyrinth; becomes a Ledger map layer. Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws) The drawn map and its layers are built; seeing them draw is on the play-check lists #2489 (#1789's line) and #3450 (#1790's line)."
+    },
+    "twilightforest:filled_maze_map": {
+      "notes": "Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws) The drawn map and its layers are built; seeing them draw is on the play-check lists #2489 (#1789's line) and #3450 (#1790's line)."
+    },
+    "twilightforest:maze_map_focus": {
+      "notes": "Minotaur drop. Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws) The drawn map and its layers are built; seeing them draw is on the play-check lists #2489 (#1789's line) and #3450 (#1790's line)."
+    },
+    "twilightforest:ore_map": {
+      "notes": "Maze map plus diamond, gold and iron blocks. Tracked: #1789. The ore layer is #1790. It is built, not compiled; play check #3450."
+    },
+    "twilightforest:filled_ore_map": {
+      "notes": "Tracked: #1789. The ore layer is #1790. It is built, not compiled; play check #3450."
+    },
+    "twilightforest:ore_meter*": {
+      "notes": "Counts ores around you; the survey tools take the job. Hollow hill loot. Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws) The drawn map and its layers are built; seeing them draw is on the play-check lists #2489 (#1789's line) and #3450 (#1790's line)."
+    },
+    "twilightforest:travellers_belt": {
+      "act": "-",
+      "gate": "Not obtainable (cut)",
+      "station": "",
+      "skill": "",
+      "level": "",
+      "change": "cut",
+      "mechanism": "datapack",
+      "replaced_by": "hotbar swap: none (a convenience no act needs)",
+      "notes": "Folded (twilight call 4, #961): a Curios accessory whose TF modifiers each repeat a verb another pack system owns (rule 1), so the item and its recipes (equipment/travellers_*, add_modifier_to_travellers_gear/*) are cut by output. Its verbs live on where replaced_by says"
+    },
+    "twilightforest:travellers_boots": {
+      "act": "-",
+      "gate": "Not obtainable (cut)",
+      "station": "",
+      "skill": "",
+      "level": "",
+      "change": "cut",
+      "mechanism": "datapack",
+      "replaced_by": "water walk: Neo Vitae's frost sigil; fall bounce: Tinkers' slime boots; straight-ahead and unrestrained footing: ParCool",
+      "notes": "Folded (twilight call 4, #961): a Curios accessory whose TF modifiers each repeat a verb another pack system owns (rule 1), so the item and its recipes (equipment/travellers_*, add_modifier_to_travellers_gear/*) are cut by output. Its verbs live on where replaced_by says"
+    },
+    "twilightforest:travellers_gloves": {
+      "act": "-",
+      "gate": "Not obtainable (cut)",
+      "station": "",
+      "skill": "",
+      "level": "",
+      "change": "cut",
+      "mechanism": "datapack",
+      "replaced_by": "cosmetic only: the look kit's clothes (docs/characters.md)",
+      "notes": "Folded (twilight call 4, #961): a Curios accessory whose TF modifiers each repeat a verb another pack system owns (rule 1), so the item and its recipes (equipment/travellers_*, add_modifier_to_travellers_gear/*) are cut by output. Its verbs live on where replaced_by says"
+    },
+    "twilightforest:travellers_goggles": {
+      "act": "-",
+      "gate": "Not obtainable (cut)",
+      "station": "",
+      "skill": "",
+      "level": "",
+      "change": "cut",
+      "mechanism": "datapack",
+      "replaced_by": "zoom: the spyglass; night and insomnia: night-vision brews (Exile Core flasks) and beds; breathing and mining under water: draughts and Tinkers modifiers",
+      "notes": "Folded (twilight call 4, #961): a Curios accessory whose TF modifiers each repeat a verb another pack system owns (rule 1), so the item and its recipes (equipment/travellers_*, add_modifier_to_travellers_gear/*) are cut by output. Its verbs live on where replaced_by says"
+    },
+    "twilightforest:travellers_vest": {
+      "act": "-",
+      "gate": "Not obtainable (cut)",
+      "station": "",
+      "skill": "",
+      "level": "",
+      "change": "cut",
+      "mechanism": "datapack",
+      "replaced_by": "haste and stealth: Exile Core flasks and the Stealth skill; projectile dodge: the roll (Dodging); hunger: Exile Core's calories",
+      "notes": "Folded (twilight call 4, #961): a Curios accessory whose TF modifiers each repeat a verb another pack system owns (rule 1), so the item and its recipes (equipment/travellers_*, add_modifier_to_travellers_gear/*) are cut by output. Its verbs live on where replaced_by says"
+    },
+    "twilightforest:travellers_wings": {
+      "act": "-",
+      "gate": "Not obtainable (cut)",
+      "station": "",
+      "skill": "",
+      "level": "",
+      "change": "cut",
+      "mechanism": "datapack",
+      "replaced_by": "glide: the Paraglider; double jump: Botania's Cirrus Amulet; side step: the roll and ParCool; moving while drawing: Archery perks",
+      "notes": "Folded (twilight call 4, #961): a Curios accessory whose TF modifiers each repeat a verb another pack system owns (rule 1), so the item and its recipes (equipment/travellers_*, add_modifier_to_travellers_gear/*) are cut by output. Its verbs live on where replaced_by says"
+    },
+    "mechanic:twilightforest:traveller_modifiers": {
+      "act": "-",
+      "gate": "Not obtainable (cut)",
+      "change": "cut",
+      "mechanism": "datapack",
+      "replaced_by": "the pack systems named on the travellers_* rows",
+      "notes": "Folded with the traveller's gear (twilight call 4, #961): every add_modifier_to_travellers_gear recipe goes with the gear it outputs (ledger_cuts remove_outputs)"
+    },
+    "mob:twilightforest:bighorn_sheep": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:boar": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:deer": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:dwarf_rabbit": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:squirrel": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:tiny_bird": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:raven": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:hostile_wolf": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:skeleton_druid": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:redcap": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:redcap_sapper": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:kobold": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:swarm_spider": {
+      "gate": "Twilight Forest: portal opens once the Foundry Keeper is slain (Scorchsteel tossed into a flower-ringed pool); the ziggurat: the Crawling Things from floor 4 (Act 4)",
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:hedge_spider": {
+      "gate": "Twilight Forest: portal opens once the Foundry Keeper is slain (Scorchsteel tossed into a flower-ringed pool); the ziggurat: the Crawling Things from floor 4 (Act 4)",
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:king_spider": {
+      "gate": "Twilight Forest: portal opens once the Foundry Keeper is slain (Scorchsteel tossed into a flower-ringed pool); the ziggurat: the Crawling Things from floor 9 (Act 5)",
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:wraith": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:rising_zombie": {
+      "notes": "verb: rolls the zombie's table (rotten flesh, the kitchen's dog food, #1237); Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:quest_ram": {
+      "notes": "Level band 22-30. Bestiary page (#362). Reward emerald and diamond blocks now beads by worth."
+    },
+    "mob:twilightforest:helmet_crab": {
+      "notes": "Level band 22-30. Bestiary page (#362). Armor shard drop removed (knightmetal stays a stronghold material)."
+    },
+    "mob:twilightforest:death_tome": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:adherent": {
+      "notes": "verb: drops ink sacs (#1237): alchemy's ink and Create's milling; Level band 22-30. No natural spawn in TF 4.8, so no bestiary page."
+    },
+    "mob:twilightforest:lich_minion": {
+      "notes": "Level band 22-30. Bestiary page (#362)."
+    },
+    "mob:twilightforest:mist_wolf": {
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:mosquito_swarm": {
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:minotaur": {
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:maze_slime": {
+      "gate": "TF Act 5 zones (swamp, fire swamp, dark forest): Lich slain (twilightforest:progress_lich); the ziggurat: the Slime Pits from floor 7 (Act 5)",
+      "notes": "Level band 30-38. Bestiary page (#362). Charm drop removed."
+    },
+    "mob:twilightforest:fire_beetle": {
+      "gate": "TF Act 5 zones (swamp, fire swamp, dark forest): Lich slain (twilightforest:progress_lich); the ziggurat: the Crawling Things from floor 7 (Act 5)",
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:pinch_beetle": {
+      "gate": "TF Act 5 zones (swamp, fire swamp, dark forest): Lich slain (twilightforest:progress_lich); the ziggurat: the Crawling Things from floor 7 (Act 5)",
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:slime_beetle": {
+      "gate": "TF Act 5 zones (swamp, fire swamp, dark forest): Lich slain (twilightforest:progress_lich); the ziggurat: the Slime Pits from floor 7 (Act 5)",
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:blockchain_goblin": {
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:lower_goblin_knight": {
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:upper_goblin_knight": {
+      "notes": "Level band 30-38. Bestiary page (#362)."
+    },
+    "mob:twilightforest:towerwood_borer": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:carminite_golem": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:carminite_ghastguard": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:carminite_ghastling": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:carminite_broodling": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:yeti": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:winter_wolf": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:penguin": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:snow_guardian": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:ice_crystal": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:stable_ice_core": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:unstable_ice_core": {
+      "notes": "Level band 38-46. Bestiary page (#362)."
+    },
+    "mob:twilightforest:troll": {
+      "notes": "Level band 46-55. Bestiary page (#362)."
+    },
+    "mob:twilightforest:giant_miner": {
+      "notes": "Level band 46-55. Bestiary page (#362). Giant pickaxe drop now a giant cobblestone."
+    },
+    "mob:twilightforest:armored_giant": {
+      "notes": "Level band 46-55. Bestiary page (#362). Giant sword drop now giant obsidian."
+    },
+    "mob:twilightforest:harbinger_cube": {
+      "notes": "Level band 46-55. No natural spawn in TF 4.8, so no bestiary page."
+    },
+    "mob:twilightforest:roving_cube": {
+      "notes": "Level band 46-55. No natural spawn in TF 4.8, so no bestiary page."
+    },
+    "recipe:twilightforest:wood/*chest": {
+      "replaced_by": "#c:chests/wooden",
+      "notes": "Wave 3: the 16 TF wood chest and trapped chest recipes; #3437: the pack's chest per wood replaces minecraft:chest and the trapped chest (a tripwire hook rigs a pack chest)"
+    },
+    "recipe:twilightforest:add_modifier_to_travellers_gear/travellers_boots/water_walk_modifier": {
+      "act": "-",
+      "gate": "Not obtainable (cut)",
+      "change": "cut",
+      "replaced_by": "Neo Vitae's frost sigil (water walking)",
+      "notes": "Went with the traveller's gear (#961); its slime-ball override is removed"
+    }
+  },
+  "append": [
+    {
+      "mod": "twilightforest",
+      "item": "twilightforest:blackberry",
+      "name": "Blackberry",
+      "kind": "item",
+      "act": "4",
+      "gate": "None: the Twilight blackberry bush gives HC2's blackberry",
+      "station": "",
+      "skill": "farming",
+      "level": "22",
+      "change": "merge",
+      "mechanism": "datapack",
+      "replaced_by": "pamhc2crops:blackberryitem",
+      "notes": "Rule 1 (#2494), as the blueberry (#1403): the bush's berry table gives pamhc2crops:blackberryitem"
+    },
+    {
+      "mod": "twilightforest",
+      "item": "twilightforest:raspberry",
+      "name": "Raspberry",
+      "kind": "item",
+      "act": "4",
+      "gate": "None: the Twilight raspberry bush gives HC2's raspberry",
+      "station": "",
+      "skill": "farming",
+      "level": "22",
+      "change": "merge",
+      "mechanism": "datapack",
+      "replaced_by": "pamhc2crops:raspberryitem",
+      "notes": "Rule 1 (#2494), as the blueberry (#1403): the bush's berry table gives pamhc2crops:raspberryitem"
+    }
+  ]
+}

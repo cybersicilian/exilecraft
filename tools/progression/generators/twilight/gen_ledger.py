@@ -12,7 +12,7 @@ from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 from ledger_rows import emit, render  # noqa: E402
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
 import hook_issues  # noqa: E402
-import json, os, sys
+import csv, io, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 OUT = os.path.join(ROOT, "docs/progression/ledger/twilight.csv")
@@ -453,4 +453,15 @@ R(T + "cube_talisman", 4, "hide", gate="Nothing gives it (twilightforest:wip)", 
   notes="Work in progress in Twilight Forest 4.8 (tagged twilightforest:wip): nothing makes, drops or uses it (purpose audit, #1135)")
 
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
-sys.exit(emit(OUT, hook_issues.tag_text(render(COLS, rows), OUT), f"twilight/gen_ledger.py ({len(rows)} rows)"))
+# Later ledger decisions are kept as explicit field overrides, applied after the shared hook tagging.
+# An unknown item is an error: do not silently lose a decision when the base rows change.
+tagged = list(csv.DictReader(io.StringIO(hook_issues.tag_text(render(COLS, rows), OUT))))
+overrides = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ledger_overrides.json")))
+remaining = dict(overrides["rows"])
+for row in tagged:
+    if row["item"] in remaining:
+        row.update(remaining.pop(row["item"]))
+if remaining:
+    sys.exit("Twilight ledger overrides refer to missing rows: " + ", ".join(remaining))
+tagged.extend(overrides["append"])
+sys.exit(emit(OUT, render(COLS, tagged, eol="\n"), f"twilight/gen_ledger.py ({len(tagged)} rows)"))
