@@ -211,8 +211,8 @@ final class SeaVerbs {
             case CUTTLEFISH -> {
                 // Wears the colour of what lies under it.
                 if (beat % 10 == 0) {
-                    for (int dy = 1; dy <= 5; dy++) {
-                        BlockPos down = here.below(dy);
+                    for (int y = here.getY() - 1; y >= level.getMinBuildHeight(); y--) {
+                        BlockPos down = new BlockPos(here.getX(), y, here.getZ());
                         BlockState s = level.getBlockState(down);
                         if (!s.getFluidState().is(FluidTags.WATER) && !s.isAir()) {
                             c.tint(s.getMapColor(level, down).col);
