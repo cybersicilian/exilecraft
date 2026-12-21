@@ -620,6 +620,102 @@
    "commands": [
     "function exile_stage:act/5"
    ]
+  },
+  {
+   "node": "fathom_tread_waystation",
+   "act": 5,
+   "route": "side",
+   "boss": false,
+   "title": "Find the Tread Waystation",
+   "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+   "status": "built",
+   "issues": [
+    3690
+   ],
+   "description": "A shell dome with an air pocket, bed, stores and way-lamps on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+   "commands": [
+    "execute in exile_wilderness:fathom run locate structure exile_wilderness:tread_waystation"
+   ]
+  },
+  {
+   "node": "fathom_lamp_garden",
+   "act": 5,
+   "route": "side",
+   "boss": false,
+   "title": "Find the Lamp Garden",
+   "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+   "status": "built",
+   "issues": [
+    3690
+   ],
+   "description": "Rows of lamps and a tender’s basket on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+   "commands": [
+    "execute in exile_wilderness:fathom run locate structure exile_wilderness:lamp_garden"
+   ]
+  },
+  {
+   "node": "fathom_dead_hold",
+   "act": 5,
+   "route": "side",
+   "boss": false,
+   "title": "Find the Dead Hold",
+   "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+   "status": "built",
+   "issues": [
+    3690
+   ],
+   "description": "Flooded shell chambers and stores guarded on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+   "commands": [
+    "execute in exile_wilderness:fathom run locate structure exile_wilderness:dead_hold"
+   ]
+  },
+  {
+   "node": "fathom_deep_one_warren",
+   "act": 5,
+   "route": "side",
+   "boss": false,
+   "title": "Find the Deep One Warren",
+   "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+   "status": "built",
+   "issues": [
+    3690
+   ],
+   "description": "A pillared pit and altar in the hadal trench, held by Deep Ones. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+   "commands": [
+    "execute in exile_wilderness:fathom run locate structure exile_wilderness:deep_one_warren"
+   ]
+  },
+  {
+   "node": "fathom_leviathan_fall",
+   "act": 5,
+   "route": "side",
+   "boss": false,
+   "title": "Find the Leviathan Fall",
+   "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+   "status": "built",
+   "issues": [
+    3690
+   ],
+   "description": "The bones and remains of a fallen leviathan on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+   "commands": [
+    "execute in exile_wilderness:fathom run locate structure exile_wilderness:leviathan_fall"
+   ]
+  },
+  {
+   "node": "fathom_long_fall_wreck",
+   "act": 5,
+   "route": "side",
+   "boss": false,
+   "title": "Find the Long-Fallen Barge",
+   "after": "exile_frontier:shards_and_steam/heart_of_the_sea",
+   "status": "built",
+   "issues": [
+    3690
+   ],
+   "description": "A surface barge and its cargo on the abyssal plain. Reach it by sinking into the Fathom; air and pressure are the soft gate, with pressure bands and hull ratings still planned (#3689). No boss flag gates entry.",
+   "commands": [
+    "execute in exile_wilderness:fathom run locate structure exile_wilderness:long_fall_wreck"
+   ]
   }
  ],
  "gaps": [

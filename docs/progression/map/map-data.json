@@ -33562,7 +33562,7 @@
    "mods": 265
   },
   "ledger": {
-   "rows": 27031,
+   "rows": 27037,
    "byChange": {
     "keep": 13878,
     "loot": 525,
@@ -33574,7 +33574,7 @@
     "config": 100,
     "gate": 923,
     "hook": 90,
-    "worldgen": 190
+    "worldgen": 196
    },
    "byActChange": {
     "1": {
@@ -33625,7 +33625,7 @@
      "config": 14,
      "merge": 52,
      "gate": 78,
-     "worldgen": 26,
+     "worldgen": 32,
      "cut": 1,
      "hook": 9
     },
@@ -33842,7 +33842,7 @@
     "depths": {
      "3": 59,
      "4": 75,
-     "5": 87,
+     "5": 93,
      "0": 12,
      "6": 72,
      "2": 61,
