@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Weapon and mob play-check [#3515](https://github.com/cybersicilian/exilecraft/issues/3515) (12/20):** Sandbox denied shared build queue state creation and game-slot process inspection, so no build, GameTests, client checks, balance dump or timed fights ran. `python3 tools/progression/mob_budgets.py --check` fails because gulper eel, lionfish, man-o-war, moray and wolf eel lack roles. Boss health constants match 1500/2300/3450; silver, bronze, steel and manyullyn head data read 2.5/3.0/3.5/4.0. Resume in an environment permitted to use the shared queues, assign the missing roles and verify all #3515 criteria.
+
 **Set pieces [#3241](https://github.com/cybersicilian/exilecraft/issues/3241) (12/20):** Role anchoring improved; focused Java check passed. Game verification and remaining semantics are open; see [current state detail](docs/handoff/current-state-archive.md).
 
 - [#2310](https://github.com/cybersicilian/exilecraft/issues/2310): existing map folio and signed letters submit realm orders. Letter events now run even without a chronicle teller, and the cached local view is invalidated when orders change. Still uncompiled and unverified in game: exercise actual table click through forged-claim war and season-event delivery through letter reply; the existing GameTest calls submission and delivery directly and does not prove either end-to-end outcome. Check offline recipients and local versus module turn behavior.
