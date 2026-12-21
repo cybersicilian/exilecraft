@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Dynamic Trees third pass [#3497](https://github.com/cybersicilian/exilecraft/issues/3497) (12/20):** Welkin static-tree generator and eight orphan features were removed in 441b4cbca. Frontier's three sour blockstates exist in source, but this worktree has no refreshed pack run; `dt_species.py --check` reports 172 stale files and missing pack-run resources. Core build was blocked by sandbox denial creating the rolling build queue under `~/.cache/exile-build-slots`; game-slot status could not inspect processes. Compile, full-pack GameTest, Lens tours, sapling and soil checks, visual decisions and playtest tuning remain open; retain GlassedTreeFeature until its replacement is accepted.
+
 **Snailfish [#3672](https://github.com/cybersicilian/exilecraft/issues/3672) (12/20):** Deep-floor spawn and wander checks added; pure boundaries pass. Java uncompiled; natural spawning, capture, model, animation and egg need client checks. Game-slot process inspection was denied. The living catch is the trophy; no unique drop.
 
 **Specialist dialogue [#3635](https://github.com/cybersicilian/exilecraft/issues/3635):** Core hooks need integration and client verification.
