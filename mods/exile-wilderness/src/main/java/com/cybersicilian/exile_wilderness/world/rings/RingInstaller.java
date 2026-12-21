@@ -75,6 +75,7 @@ public final class RingInstaller {
         STAGE.begin();
         try {
             install(level);
+            ShrineSite.link(level);
         } finally {
             STAGE.end();
         }
