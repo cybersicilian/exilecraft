@@ -126,7 +126,7 @@ public final class FarmersPot {
     }
 
     /**
-     * Loads {@code ingredients} into the pot's top slots (1..6) and {@code container} (if any) into its side container
+     * Loads {@code ingredients} into the pot's top slots (0..5) and {@code container} (if any) into its side container
      * slot, exactly as a hand/hopper does. Returns true when every item landed cleanly.
      */
     public static boolean load(ServerLevel level, BlockPos pos, List<ItemStack> ingredients, ItemStack container) {
