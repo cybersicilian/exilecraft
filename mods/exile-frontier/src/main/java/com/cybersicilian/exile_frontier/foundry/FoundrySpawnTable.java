@@ -48,11 +48,12 @@ public final class FoundrySpawnTable extends SimpleJsonResourceReloadListener {
      * One roster line. {@code hand} is an item the mob carries in its main hand, in plain sight, and always drops: the
      * Foundry's key carriers hold a Cast Key (#56).
      */
-    record Entry(ResourceLocation entity, int weight, Optional<ResourceLocation> hand) {
+    record Entry(ResourceLocation entity, int weight, Optional<ResourceLocation> hand, int group) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("entity").forGetter(Entry::entity),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 1).forGetter(Entry::weight),
-                ResourceLocation.CODEC.optionalFieldOf("hand").forGetter(Entry::hand)
+                ResourceLocation.CODEC.optionalFieldOf("hand").forGetter(Entry::hand),
+                ExtraCodecs.intRange(1, 5).optionalFieldOf("group", 1).forGetter(Entry::group)
         ).apply(i, Entry::new));
 
         EntityType<?> type() {

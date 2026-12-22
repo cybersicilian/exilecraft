@@ -58,17 +58,17 @@ public final class FoundrySpawns {
             int near = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32.0),
                     m -> m.getTags().contains(TAG)).size();
             if (near < CAP) {
-                trySpawn(level, player, at, town, false);
+                trySpawn(level, player, at, town, false, CAP - near);
             }
             int life = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32.0),
                     m -> m.getTags().contains(DWELLER_TAG)).size();
             if (life < DWELLER_CAP) {
-                trySpawn(level, player, at, town, true);
+                trySpawn(level, player, at, town, true, DWELLER_CAP - life);
             }
         }
     }
 
-    private static void trySpawn(ServerLevel level, ServerPlayer player, BlockPos at, FoundryData town, boolean dweller) {
+    private static void trySpawn(ServerLevel level, ServerPlayer player, BlockPos at, FoundryData town, boolean dweller, int capacity) {
         int keeperFloor = town.keeperPos().getY() - 1;
         boolean deep = at.getY() <= keeperFloor + 2;
         for (int attempt = 0; attempt < 10; attempt++) {
@@ -103,10 +103,25 @@ public final class FoundrySpawns {
             if (entry == null) {
                 return;
             }
-            Entity mob = entry.type().spawn(level, p, MobSpawnType.STRUCTURE);
-            if (mob != null) {
-                mob.addTag(dweller ? DWELLER_TAG : TAG);
-                entry.arm(mob);
+            // A group is one roster roll, bounded by the same local population cap. Do not
+            // turn a swarm into a lone mob just because the area is nearly full.
+            if (entry.group() > 1 && capacity < 2) {
+                return;
+            }
+            int count = Math.min(entry.group(), capacity);
+            for (int member = 0; member < count; member++) {
+                BlockPos spawn = member == 0 ? p : p.offset(level.random.nextInt(5) - 2, 0,
+                        level.random.nextInt(5) - 2);
+                if (!level.getBlockState(spawn).isAir() || !level.getBlockState(spawn.above()).isAir()
+                        || !level.getBlockState(spawn.below()).isSolidRender(level, spawn.below())
+                        || seen(level, player, spawn)) {
+                    continue;
+                }
+                Entity mob = entry.type().spawn(level, spawn, MobSpawnType.STRUCTURE);
+                if (mob != null) {
+                    mob.addTag(dweller ? DWELLER_TAG : TAG);
+                    entry.arm(mob);
+                }
             }
             return;
         }
