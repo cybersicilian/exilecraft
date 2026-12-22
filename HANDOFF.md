@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-21 17:06 MST, by me: Inspect pinned Fathom third-party spawn predicate methods (#3681) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-21 17:15 MST, by me: Add Narwhal pod cohesion and surface-only ice breaking (#3648) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648):** Separated pod members now follow an older-id neighbour and the ice-breaking verb only opens a surface with air above; `NarwhalGameTest` covers both but has not run. Ice-shelf spawn data specifies groups of 2–4. Ordinary replacement water can refreeze, so the promised lasting hole is still missing. Implement persistence without changing ordinary water, compile and run the GameTest, then observe natural spawning, fishability, model, animation, egg and behavior in a client. Game-slot process inspection was denied in this sandbox. No special drop was specified or added.
 
 **Third-party Fathom spawns [#3681](https://github.com/cybersicilian/exilecraft/issues/3681):** Inventoried all 11 configured creatures and inspected several native predicate methods in `docs/fathom.md` using SHA-512 verified pinned jars. Placement registration, inherited checks and natural spawning remain unverified; the game-slot guard cannot inspect processes. Complete inspection and collect client evidence per creature.
 **Landmark ledger [#3696](https://github.com/cybersicilian/exilecraft/issues/3696):** Reconciled all 40 original audit IDs: 24 Exile landmarks and Wayworks sites, 13 Sift portals, the Muster Yard and two Fossils monuments. Rows record existing roles or deliberate scenery; the progression map is regenerated. Exact-ID coverage and map freshness pass. This is a ledger reconciliation, not an in-game validation; existing play checks for Wayworks (#3562), wonders (#2265, #2267) and the Muster Yard (#3450) remain open.
@@ -242,11 +244,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-21 17:15 MST** · me · `ej/20261221-171236-df6f0d` at `8a8795c`, no commits · `h-2df35e` — Add Narwhal pod cohesion and surface-only ice breaking (#3648) **Next:** Implement lasting fishable holes; compile, run NarwhalGameTest, and verify spawning and visuals in a client; game-slot process inspection denied. **Decided:** No special drop specified; avoid inventing one. Ice-breaking remains ordinary water and may refreeze.
 - **2026-12-21 17:06 MST** · me (after codex-mcp-client) · `ej/20261221-072950-e6cc47` `cca78f4`→`21d9052` (1 commit) · `h-e596bd` — Inspect pinned Fathom third-party spawn predicate methods (#3681) **Next:** Complete registration and inherited predicate inspection, fix proven incompatibilities, and observe all eleven natural spawns in a client; game-slot process inspection is denied. **Decided:** Recorded bytecode findings as partial evidence, without claiming placement or natural spawn verification.
 - **2026-12-21 16:55 MST** · me (after codex-mcp-client) · `ej/20261221-070636-cf4715` `01cab97`→`64c5400` (1 commit) · `h-c409e0` — Reconcile all 40 original landmark audit IDs and regenerate progression map (#3696) **Next:** Existing in-game checks remain under #3562, #2265, #2267 and #3450. **Decided:** Record nature and geology as deliberate scenery; describe existing roles without promising unverified rewards.
 - **2026-12-21 15:40 MST** · me · `ej/20261221-153757-6a4f14` at `d0f4bb7`, no commits · `h-99738a` — Check existing Wayworks site life and strengthen template checks (#3562) **Next:** Verify live helper and world placement, tower chest height, biome loot rolls and empty-site behavior; keep #3562 open. **Decided:** Retain existing intentional abandoned sites pending runtime and design verification.
-- **2026-12-21 15:16 MST** · me · `ej/20261221-151328-e66cd0` at `4418f36`, no commits · `h-eb0eee` — Raise Frontier boss health to road windows and add summoner estimates (#3517) **Next:** Cover Ender Dragon and each Echo health path; compile and test solo and summoner fights; keep #3517 open. **Decided:** Use the low end of each act road window for initial solo health; summoner figures are estimates, not playtests.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-21 15:16 MST** · me · `h-eb0eee` — Raise Frontier boss health to road windows and add summoner estimates (#3517) **Next:** Cover Ender Dragon and each Echo health path; compile and test solo and summoner fights; keep #3517 open.
 - **2026-12-21 15:13 MST** · me · `h-e087ba` — Add generated rope cradle to both pen float states (#3506); texture art remains open **Next:** Redraw all eleven sea farming textures and visually inspect the float and textures in game.
 - **2026-12-21 14:19 MST** · me (after codex-mcp-client) · `h-ac7197` — Expose Lorelog answers through the game child and preserve fallen-seat shells when the portal destination is unavailable (#3208, #1421) **Next:** Wire a data-defined quest and Unknown status; compile and verify fallen seats, Chronicle and succession in a fresh world; complete client art review #3628.
 - **2026-12-21 10:52 MST** · me · `h-c5c64b` — Checked ocean wave 2 tide formulas and identified sandbox blockers (#3505) **Next:** Add and run requested GameTests, compile Core Commons Wilderness, and inspect tides in a client; harvest XP remains absent.
@@ -257,7 +260,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 07:30 MST** · me · `h-711507` — Disabled overworld Abyssal Chasm biome placement and retained existing biome data (#3682); verified pack hashes and Fathom modifier entries. **Next:** Keep #3682 open: test new-world generation and existing-world reload; observe Fathom natural spawns with #3681 through the game slot.
 - **2026-12-21 07:25 MST** · me · `h-e3d0eb` — Added all three Fathom biomes to AmbientSounds ocean region and generated the stack (#3687). **Next:** Verify ambience and transitions in a client through the game slot; keep #3687 open.
 - **2026-12-21 07:21 MST** · codex-mcp-client · `h-506bca` — Added six Fathom sea-floor places to the stage graph and progression ledger, regenerated maps and locate functions, and checked their structure and biome references (#3690). **Next:** Pressure bands and hull ratings remain in #3689; other in-game Fathom follow-ups remain tracked in docs/fathom.md.
-- **2026-12-21 07:20 MST** · me · `h-ae42dc` — Investigated Fathom pressure and found exposure disappears at the seam (#3689). **Next:** Implement a continuous pressure curve and rated hulls; verify exposure, protection, seam and vehicles in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
