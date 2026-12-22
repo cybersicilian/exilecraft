@@ -358,4 +358,18 @@ The generated `neoforge:add_spawns` modifiers name the following creatures. An e
 | Alex's Mobs giant squid | midnight water | Not inspected / not observed |
 | Alex's Mobs blobfish | abyssal plain | Not inspected / not observed |
 
-The 2026-12-21 attempt could not run a client: `tools/game-slot/game-slot.sh status` refused because it could not inspect running processes. The exact mod jars were not in this worktree or its Gradle cache, and a download attempt did not finish. Resume by inspecting the pinned jars or matching source, recording each predicate and placement type here, then fixing proven incompatible checks and observing each creature's natural spawn in its configured zone and depth through the game slot. Include coordinates, biome, Y, conditions and evidence; a summoned mob does not prove natural spawning. The separate heightmap discrepancy remains tracked in #3692 and may affect spawn attempts.
+**Bytecode inspection, 2026-12-21:** Both pinned jars were downloaded and their SHA-512 hashes matched the pack manifests. `javap -c -p` on the named entity classes shows the following *methods*, not yet their registered placement types or all inherited checks. With Fathom sea level 63, the absolute limits below follow from those methods. No natural spawn has been observed.
+
+| Native method | Conditions found in the pinned jar |
+| --- | --- |
+| Lanternfish `checkLanternfishSpawnRules` | Water and Y < 33. |
+| Tripodfish `checkTripodfishSpawnRules` | Water, Y < 33, and a 1/2 random roll. |
+| Sea pig `checkSeaPigSpawnRules` | Water and Y < 38. |
+| Gossamer worm `checkGossamerWormSpawnRules` | Water, Y < 38, and a 1/3 random roll. |
+| Hullbreaker `checkHullbreakerSpawnRules` | Water and Y < 38. |
+| Deep one base `checkDeepOneSpawnRules` | Water below and at spawn, non-peaceful, monster darkness, Y < -17, and a 1/110 random roll (spawners have an exception for water at the spawn position). Registration for each variant remains to be checked. |
+| Frilled shark `canFrilledSharkSpawn` | Water at and above the spawn position (except spawners); `checkSpawnRules` also invokes its configured spawn roll. |
+| Giant squid `canGiantSquidSpawn` | Water at and above the spawn position (except spawners); `checkSpawnRules` also invokes its configured spawn roll. |
+| Blobfish `checkSpawnRules` | Invokes its configured spawn roll; placement and inherited predicates remain unchecked. |
+
+These method-level observations do not establish compatibility or natural spawning. Inspect registration and inherited predicates for all eleven, then address confirmed incompatibilities. The game-slot status still refuses because it cannot inspect running processes, preventing a permitted client launch in this environment. Observe each natural spawn in its configured zone with coordinates, biome, Y, conditions and evidence; a summoned mob does not prove natural spawning. The separate heightmap discrepancy remains tracked in #3692 and may affect spawn attempts.
