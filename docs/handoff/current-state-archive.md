@@ -225,3 +225,30 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 
 
 **Town Salepoints [#3283](https://github.com/cybersicilian/exilecraft/issues/3283) (12/20):** Unsafe purchase and hint hooks disabled; buffer holds customer offers. Implement real owner-stock purchases and verify in game; Java uncompiled.
+
+
+### Current state carried forward from merge 2026-12-21
+
+**Cleaner Shrimp [#3661](https://github.com/cybersicilian/exilecraft/issues/3661):** Added an injured native large-swimmer station queue and a GameTest; reef spawn modifier checked statically. Queue order uses entity ID, and third-party fish and healthy fish do not join; no special drop was specified. Compile, run the GameTest, verify natural reef spawning, and inspect model, animation, egg and behavior in a client. Sandbox denied build queue access and game-slot process inspection.
+
+**Fathom fishing [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Investigation found no deep-line implementation: Tide hooks float and expire beyond ~35 blocks; the depth meter reads the player, and Tide biome matching also accepts a nearby biome. Zone catch tables and a reachable, seam-aware deep-line mechanism remain to be designed and verified; see `docs/fathom.md`.
+
+**Whale Shark [#3662](https://github.com/cybersicilian/exilecraft/issues/3662):** Added GameTest coverage for empty-hand fin holding and krill pursuit and eating. Spawn data lists all three intended waters. Compilation, GameTest, natural spawning and client inspection remain unverified: sandbox denied build queue access and game-slot process inspection. No special drop was specified.
+
+**Horseshoe Crab [#3663](https://github.com/cybersicilian/exilecraft/issues/3663):** Spring-tide shore targets and spawning particles now require exposed sand beside water; GameTest added and generated roster/skins checked. Game slot cannot inspect processes and build queue access is denied in the sandbox: compile, GameTest, natural spawns and client inspection remain open. No eggs are laid; no special drop was selected.
+
+**Hermit Crab [#3664](https://github.com/cybersicilian/exilecraft/issues/3664):** Shell trade now synchronizes and restores a larger shell; GameTest added. Spawn modifiers and gift table checked statically. Compile and run the GameTest, verify natural spawning in all three waters, and inspect shell, model, animation and egg in a client; game-slot process inspection is denied in the sandbox. The larger existing shell is a placeholder for art review #3628.
+
+**Yeti Crab [#3665](https://github.com/cybersicilian/exilecraft/issues/3665):** Natural spawn heat check and wandering now use nearby magma; tall smoker tips are included. GameTest added but unrun; compile, natural spawns and client inspection remain open because sandbox denied build queue and game-slot process inspection. Magma is a proxy for a live vent; a crab whose vent is removed remains in place rather than despawning.
+
+**Oarfish [#3668](https://github.com/cybersicilian/exilecraft/issues/3668):** Depth and storm movement implemented; standalone rules and spawn entries checked. Compile, natural spawns and client inspection remain open; sandbox denied build queue and game-slot process inspection.
+
+**Sea cucumber [#3669](https://github.com/cybersicilian/exilecraft/issues/3669):** Current-facing and submerged clay gating added; six standalone bearing cases and generated spawn data checked. Gradle queue access denied; Java integration, natural spawning, herd behavior and client model, animation and egg remain unverified. Still ocean water uses a northward placeholder bearing.
+
+**Pack Crab [#3670](https://github.com/cybersicilian/exilecraft/issues/3670):** Its self-steering now follows a lead holder; a GameTest covers cargo persistence and speed. Generated roster and skins match sources. Java remains uncompiled: Gradle wrapper lock was denied by the sandbox. Run the GameTest and verify natural spawning, lead, cargo, model, animation and egg in a client; style checker needs SciPy.
+
+**Escapement [#3547](https://github.com/cybersicilian/exilecraft/issues/3547):** 112 collision errors remain; 135 skipped-clip overlaps are documented todos.
+
+**Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550):** New avenue extensions reach water; Java uncompiled. Verify seed 314 Starwatch and Settler in newly generated chunks.
+
+**Windspar [#3540](https://github.com/cybersicilian/exilecraft/issues/3540) (12/20):** Eastward crown kit added; JSON parses, Java uncompiled. Gradle wrapper lock denied. Run both requested Dynamic Trees GameTests and inspect summit crowns; confirm prevailing wind direction.

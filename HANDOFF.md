@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-21 17:21 MST, by me: Generate afflicted folk capotain, cape and cloak and wire all roles Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-21 17:15 MST, by me: Add Narwhal pod cohesion and surface-only ice breaking (#3648) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,10 +64,19 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Afflicted garments [#3478](https://github.com/cybersicilian/exilecraft/issues/3478):** Generated role-only hunter capotain and shoulder cape and vampire high-collared cloak, and wired both hunter and vampire roles; the existing cravat serves both vampires. Skin generation check and resource references pass. Client appearance remains unverified because the game-slot guard cannot inspect processes in this sandbox. Vanity items need fitted icons and review; keep #3478 open.
+**Afflicted garments [#3478](https://github.com/cybersicilian/exilecraft/issues/3478):** Role-only hunter capotain and shoulder cape and vampire high-collared cloak are generated and wired; both vampires use the existing cravat. Skin generation and resource references pass. Client appearance remains unverified because the game-slot guard cannot inspect processes. Vanity items need fitted icons and review; keep #3478 open.
 
+**Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648):** Separated pod members now follow an older-id neighbour and the ice-breaking verb only opens a surface with air above; `NarwhalGameTest` covers both but has not run. Ice-shelf spawn data specifies groups of 2–4. Ordinary replacement water can refreeze, so the promised lasting hole is still missing. Implement persistence without changing ordinary water, compile and run the GameTest, then observe natural spawning, fishability, model, animation, egg and behavior in a client. Game-slot process inspection was denied in this sandbox. No special drop was specified or added.
 
-**Beluga [#3649](https://github.com/cybersicilian/exilecraft/issues/3649):** Tests and client verification remain open; see [handoff details](docs/handoff/beluga-3649.md).
+**Third-party Fathom spawns [#3681](https://github.com/cybersicilian/exilecraft/issues/3681):** Inventoried all 11 configured creatures and inspected several native predicate methods in `docs/fathom.md` using SHA-512 verified pinned jars. Placement registration, inherited checks and natural spawning remain unverified; the game-slot guard cannot inspect processes. Complete inspection and collect client evidence per creature.
+**Landmark ledger [#3696](https://github.com/cybersicilian/exilecraft/issues/3696):** Reconciled all 40 original audit IDs: 24 Exile landmarks and Wayworks sites, 13 Sift portals, the Muster Yard and two Fossils monuments. Rows record existing roles or deliberate scenery; the progression map is regenerated. Exact-ID coverage and map freshness pass. This is a ledger reconciliation, not an in-game validation; existing play checks for Wayworks (#3562), wonders (#2265, #2267) and the Muster Yard (#3450) remain open.
+
+**Boss health [#3517](https://github.com/cybersicilian/exilecraft/issues/3517):** Raised 20 Frontier entity health values and included 11 previously omitted bosses; all 28 yardstick entries are in their act windows. Yardstick includes a modeled summoner estimate, not a playtest. The Ender Dragon uses a vanilla entity and the three Echoes override entity health by variant; add their actual fight health paths to the budget and bring them onto the road. Java was not compiled and fights were not tested. Keep #3517 open.
+
+**Sea farming art [#3506](https://github.com/cybersicilian/exilecraft/issues/3506) (12/21):** The pen float models now add a rope cradle using Exile Core’s fish-pot rope texture, with both fed states generated from `gen_sea_farming.py`; JSON and bounds checked. The eleven requested textures remain stand-ins and the float has not been inspected in game. Redraw the full set and review at 16 px and in a client before closing.
+
+**Dynamic Trees third pass [#3497](https://github.com/cybersicilian/exilecraft/issues/3497) (12/20):** Welkin static-tree generator and eight orphan features were removed in 441b4cbca. Frontier's three sour blockstates exist in source, but this worktree has no refreshed pack run; `dt_species.py --check` reports 172 stale files and missing pack-run resources. Core build was retried on 12/21 and remains blocked by sandbox denial creating the rolling build queue under `~/.cache/exile-build-slots`; game-slot status still cannot inspect processes. Compile, full-pack GameTest, Lens tours, sapling and soil checks, visual decisions and playtest tuning remain open; retain GlassedTreeFeature until its replacement is accepted.
+
 
 **Ocean wave 2 [#3505](https://github.com/cybersicilian/exilecraft/issues/3505):** Directory is readable. A standalone check of the actual `Tides` formulas passed all eight moon phases and periodicity with Minecraft types stubbed; this is not a game test. Compilation was denied access to the rolling build queue under `~/.cache/exile-build-slots`, and the game-slot guard could not inspect processes. No client or GameTest ran. Add the requested sea farming and barge GameTests, compile Core, Commons and Wilderness, run them and inspect flooding and appearance in game. Harvest XP remains absent.
 
@@ -113,34 +122,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Cuttlefish [#3660](https://github.com/cybersicilian/exilecraft/issues/3660):** Camouflage samples the first non-water, non-air block down to the world floor instead of only five blocks; a GameTest covers deep sampling and changing substrate. Generated roster and skins pass checks, and both intended biome modifiers list it. Compilation, GameTest, natural spawning and client inspection remain open: sandbox denied the build queue and game-slot process inspection. Map colour is a single uniform tint, not a texture or pattern; no special drop was specified.
 
-**Cleaner Shrimp [#3661](https://github.com/cybersicilian/exilecraft/issues/3661):** Added an injured native large-swimmer station queue and a GameTest; reef spawn modifier checked statically. Queue order uses entity ID, and third-party fish and healthy fish do not join; no special drop was specified. Compile, run the GameTest, verify natural reef spawning, and inspect model, animation, egg and behavior in a client. Sandbox denied build queue access and game-slot process inspection.
-
-**Fathom fishing [#3686](https://github.com/cybersicilian/exilecraft/issues/3686):** Investigation found no deep-line implementation: Tide hooks float and expire beyond ~35 blocks; the depth meter reads the player, and Tide biome matching also accepts a nearby biome. Zone catch tables and a reachable, seam-aware deep-line mechanism remain to be designed and verified; see `docs/fathom.md`.
-
-**Whale Shark [#3662](https://github.com/cybersicilian/exilecraft/issues/3662):** Added GameTest coverage for empty-hand fin holding and krill pursuit and eating. Spawn data lists all three intended waters. Compilation, GameTest, natural spawning and client inspection remain unverified: sandbox denied build queue access and game-slot process inspection. No special drop was specified.
-
-**Horseshoe Crab [#3663](https://github.com/cybersicilian/exilecraft/issues/3663):** Spring-tide shore targets and spawning particles now require exposed sand beside water; GameTest added and generated roster/skins checked. Game slot cannot inspect processes and build queue access is denied in the sandbox: compile, GameTest, natural spawns and client inspection remain open. No eggs are laid; no special drop was selected.
-
-**Hermit Crab [#3664](https://github.com/cybersicilian/exilecraft/issues/3664):** Shell trade now synchronizes and restores a larger shell; GameTest added. Spawn modifiers and gift table checked statically. Compile and run the GameTest, verify natural spawning in all three waters, and inspect shell, model, animation and egg in a client; game-slot process inspection is denied in the sandbox. The larger existing shell is a placeholder for art review #3628.
-
-**Yeti Crab [#3665](https://github.com/cybersicilian/exilecraft/issues/3665):** Natural spawn heat check and wandering now use nearby magma; tall smoker tips are included. GameTest added but unrun; compile, natural spawns and client inspection remain open because sandbox denied build queue and game-slot process inspection. Magma is a proxy for a live vent; a crab whose vent is removed remains in place rather than despawning.
-
 - [#3667](https://github.com/cybersicilian/exilecraft/issues/3667): Vampire Squid escape has a brief visible cloak pose and reload visibility fix; compile, GameTest, natural Fathom spawn and client appearance/behavior inspection remain unverified. Escape uses a random nearby water target.
 
-**Oarfish [#3668](https://github.com/cybersicilian/exilecraft/issues/3668):** Depth and storm movement implemented; standalone rules and spawn entries checked. Compile, natural spawns and client inspection remain open; sandbox denied build queue and game-slot process inspection.
-
-**Sea cucumber [#3669](https://github.com/cybersicilian/exilecraft/issues/3669):** Current-facing and submerged clay gating added; six standalone bearing cases and generated spawn data checked. Gradle queue access denied; Java integration, natural spawning, herd behavior and client model, animation and egg remain unverified. Still ocean water uses a northward placeholder bearing.
-
-**Pack Crab [#3670](https://github.com/cybersicilian/exilecraft/issues/3670):** Its self-steering now follows a lead holder; a GameTest covers cargo persistence and speed. Generated roster and skins match sources. Java remains uncompiled: Gradle wrapper lock was denied by the sandbox. Run the GameTest and verify natural spawning, lead, cargo, model, animation and egg in a client; style checker needs SciPy.
-
-**Escapement [#3547](https://github.com/cybersicilian/exilecraft/issues/3547):** 112 collision errors remain; 135 skipped-clip overlaps are documented todos.
-
-**Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550):** New avenue extensions reach water; Java uncompiled. Verify seed 314 Starwatch and Settler in newly generated chunks.
-
-**Windspar [#3540](https://github.com/cybersicilian/exilecraft/issues/3540) (12/20):** Eastward crown kit added; JSON parses, Java uncompiled. Gradle wrapper lock denied. Run both requested Dynamic Trees GameTests and inspect summit crowns; confirm prevailing wind direction.
+Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
 
 Further work and its latest recorded status are in the [2026-12-20 status archive](docs/handoff/current-state-2026-12-20.md) and the linked issues.
 
+Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 ## Triage
 
 - Agents, M, [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) — Repeat on a quieter Mac with matched saves, measure scheduling gaps, then isolate nearby-player mob caps, tag lookup and the late entity spike.
@@ -257,12 +245,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-21 17:21 MST** · me (after codex-mcp-client) · `ej/20261221-124050-2c345e` `1dc732f`→`80a6960` (2 commits) · `h-47c53b` — Generate afflicted folk capotain, cape and cloak and wire all roles **Next:** Inspect hunter and vampire in a client; review geometry and fit icons for Vanity; keep #3478 open **Decided:** Keep new pieces folk-only until proper Vanity icons are drawn; reuse existing cravat
 - **2026-12-21 17:15 MST** · me · `ej/20261221-171236-df6f0d` at `8a8795c`, no commits · `h-2df35e` — Add Narwhal pod cohesion and surface-only ice breaking (#3648) **Next:** Implement lasting fishable holes; compile, run NarwhalGameTest, and verify spawning and visuals in a client; game-slot process inspection denied. **Decided:** No special drop specified; avoid inventing one. Ice-breaking remains ordinary water and may refreeze.
 - **2026-12-21 17:06 MST** · me (after codex-mcp-client) · `ej/20261221-072950-e6cc47` `cca78f4`→`21d9052` (1 commit) · `h-e596bd` — Inspect pinned Fathom third-party spawn predicate methods (#3681) **Next:** Complete registration and inherited predicate inspection, fix proven incompatibilities, and observe all eleven natural spawns in a client; game-slot process inspection is denied. **Decided:** Recorded bytecode findings as partial evidence, without claiming placement or natural spawn verification.
 - **2026-12-21 16:55 MST** · me (after codex-mcp-client) · `ej/20261221-070636-cf4715` `01cab97`→`64c5400` (1 commit) · `h-c409e0` — Reconcile all 40 original landmark audit IDs and regenerate progression map (#3696) **Next:** Existing in-game checks remain under #3562, #2265, #2267 and #3450. **Decided:** Record nature and geology as deliberate scenery; describe existing roles without promising unverified rewards.
+- **2026-12-21 15:40 MST** · me · `ej/20261221-153757-6a4f14` at `d0f4bb7`, no commits · `h-99738a` — Check existing Wayworks site life and strengthen template checks (#3562) **Next:** Verify live helper and world placement, tower chest height, biome loot rolls and empty-site behavior; keep #3562 open. **Decided:** Retain existing intentional abandoned sites pending runtime and design verification.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-21 15:40 MST** · me · `h-99738a` — Check existing Wayworks site life and strengthen template checks (#3562) **Next:** Verify live helper and world placement, tower chest height, biome loot rolls and empty-site behavior; keep #3562 open.
 - **2026-12-21 15:16 MST** · me · `h-eb0eee` — Raise Frontier boss health to road windows and add summoner estimates (#3517) **Next:** Cover Ender Dragon and each Echo health path; compile and test solo and summoner fights; keep #3517 open.
 - **2026-12-21 15:13 MST** · me · `h-e087ba` — Add generated rope cradle to both pen float states (#3506); texture art remains open **Next:** Redraw all eleven sea farming textures and visually inspect the float and textures in game.
 - **2026-12-21 14:19 MST** · me (after codex-mcp-client) · `h-ac7197` — Expose Lorelog answers through the game child and preserve fallen-seat shells when the portal destination is unavailable (#3208, #1421) **Next:** Wire a data-defined quest and Unknown status; compile and verify fallen seats, Chronicle and succession in a fresh world; complete client art review #3628.
@@ -273,6 +260,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 07:38 MST** · me · `h-42596b` — Inspected existing Welkin sky settlements and validated sky worldgen JSON (#3589). **Next:** Keep #3589 open: run a client tour, verify Aviari Commons founding and clearance in generated terrain through the game slot.
 - **2026-12-21 07:30 MST** · me · `h-711507` — Disabled overworld Abyssal Chasm biome placement and retained existing biome data (#3682); verified pack hashes and Fathom modifier entries. **Next:** Keep #3682 open: test new-world generation and existing-world reload; observe Fathom natural spawns with #3681 through the game slot.
 - **2026-12-21 07:25 MST** · me · `h-e3d0eb` — Added all three Fathom biomes to AmbientSounds ocean region and generated the stack (#3687). **Next:** Verify ambience and transitions in a client through the game slot; keep #3687 open.
+- **2026-12-21 07:21 MST** · codex-mcp-client · `h-506bca` — Added six Fathom sea-floor places to the stage graph and progression ledger, regenerated maps and locate functions, and checked their structure and biome references (#3690). **Next:** Pressure bands and hull ratings remain in #3689; other in-game Fathom follow-ups remain tracked in docs/fathom.md.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
