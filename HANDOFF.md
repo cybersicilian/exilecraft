@@ -65,10 +65,18 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 **Lighthouse [#3503](https://github.com/cybersicilian/exilecraft/issues/3503):** The lamp room now holds an Exile Core Focus Lens in an item frame on a copper post. This is uncompiled and untested in game; verify structure generation, frame support and taking the lens. The herald now also sends particle beams from the nearest loaded, burning Lighthouse within 128 blocks and clear sight of the town toward the same landing points, until the wave begins. Compile and verify visibility, unloaded chunks, lifecycle and frame generation/support/removal in game; #3503 remains open pending verification.
+**Afflicted garments [#3478](https://github.com/cybersicilian/exilecraft/issues/3478):** Role-only hunter capotain and shoulder cape and vampire high-collared cloak are generated and wired; both vampires use the existing cravat. Skin generation and resource references pass. Client appearance remains unverified because the game-slot guard cannot inspect processes. Vanity items need fitted icons and review; keep #3478 open.
+
+**Narwhal [#3648](https://github.com/cybersicilian/exilecraft/issues/3648):** Separated pod members now follow an older-id neighbour and the ice-breaking verb only opens a surface with air above; `NarwhalGameTest` covers both but has not run. Ice-shelf spawn data specifies groups of 2–4. Ordinary replacement water can refreeze, so the promised lasting hole is still missing. Implement persistence without changing ordinary water, compile and run the GameTest, then observe natural spawning, fishability, model, animation, egg and behavior in a client. Game-slot process inspection was denied in this sandbox. No special drop was specified or added.
+
+**Third-party Fathom spawns [#3681](https://github.com/cybersicilian/exilecraft/issues/3681):** Inventoried all 11 configured creatures and inspected several native predicate methods in `docs/fathom.md` using SHA-512 verified pinned jars. Placement registration, inherited checks and natural spawning remain unverified; the game-slot guard cannot inspect processes. Complete inspection and collect client evidence per creature.
+**Landmark ledger [#3696](https://github.com/cybersicilian/exilecraft/issues/3696):** Reconciled all 40 original audit IDs: 24 Exile landmarks and Wayworks sites, 13 Sift portals, the Muster Yard and two Fossils monuments. Rows record existing roles or deliberate scenery; the progression map is regenerated. Exact-ID coverage and map freshness pass. This is a ledger reconciliation, not an in-game validation; existing play checks for Wayworks (#3562), wonders (#2265, #2267) and the Muster Yard (#3450) remain open.
+
+**Boss health [#3517](https://github.com/cybersicilian/exilecraft/issues/3517):** Raised 20 Frontier entity health values and included 11 previously omitted bosses; all 28 yardstick entries are in their act windows. Yardstick includes a modeled summoner estimate, not a playtest. The Ender Dragon uses a vanilla entity and the three Echoes override entity health by variant; add their actual fight health paths to the budget and bring them onto the road. Java was not compiled and fights were not tested. Keep #3517 open.
+
+**Sea farming art [#3506](https://github.com/cybersicilian/exilecraft/issues/3506) (12/21):** The pen float models now add a rope cradle using Exile Core’s fish-pot rope texture, with both fed states generated from `gen_sea_farming.py`; JSON and bounds checked. The eleven requested textures remain stand-ins and the float has not been inspected in game. Redraw the full set and review at 16 px and in a client before closing.
 
 **Dynamic Trees third pass [#3497](https://github.com/cybersicilian/exilecraft/issues/3497) (12/20):** Welkin static-tree generator and eight orphan features were removed in 441b4cbca. Frontier's three sour blockstates exist in source, but this worktree has no refreshed pack run; `dt_species.py --check` reports 172 stale files and missing pack-run resources. Core build was retried on 12/21 and remains blocked by sandbox denial creating the rolling build queue under `~/.cache/exile-build-slots`; game-slot status still cannot inspect processes. Compile, full-pack GameTest, Lens tours, sapling and soil checks, visual decisions and playtest tuning remain open; retain GlassedTreeFeature until its replacement is accepted.
-
-**Beluga [#3649](https://github.com/cybersicilian/exilecraft/issues/3649):** Boat pursuit chooses the nearest player-crewed boat with a clear wet destination; destination GameTest added but unrun. Both intended biome modifiers and generated art checked statically. Compile and run BelugaGameTest, verify natural spawning and inspect model, animation, egg, boat following and singing in a client; game-slot process inspection was denied in this sandbox. Singing still uses any recorded structure start in loaded chunks within three chunks, rather than identifying sea-floor wrecks specifically; no special drop was specified.
 
 **Ocean wave 2 [#3505](https://github.com/cybersicilian/exilecraft/issues/3505):** Directory is readable. A standalone check of the actual `Tides` formulas passed all eight moon phases and periodicity with Minecraft types stubbed; this is not a game test. Compilation was denied access to the rolling build queue under `~/.cache/exile-build-slots`, and the game-slot guard could not inspect processes. No client or GameTest ran. Add the requested sea farming and barge GameTests, compile Core, Commons and Wilderness, run them and inspect flooding and appearance in game. Harvest XP remains absent.
 
@@ -114,30 +122,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Cuttlefish [#3660](https://github.com/cybersicilian/exilecraft/issues/3660):** Camouflage samples the first non-water, non-air block down to the world floor instead of only five blocks; a GameTest covers deep sampling and changing substrate. Generated roster and skins pass checks, and both intended biome modifiers list it. Compilation, GameTest, natural spawning and client inspection remain open: sandbox denied the build queue and game-slot process inspection. Map colour is a single uniform tint, not a texture or pattern; no special drop was specified.
 
-
-
-
-
-
-
 - [#3667](https://github.com/cybersicilian/exilecraft/issues/3667): Vampire Squid escape has a brief visible cloak pose and reload visibility fix; compile, GameTest, natural Fathom spawn and client appearance/behavior inspection remain unverified. Escape uses a random nearby water target.
 
-
-
-
-
-
-
 Further open work and recent verification: [20 December current-state overflow](docs/handoff/current-state-2026-12-20-overflow.md).
-
-
-
-
-
-
-
-
-
 
 Further work and its latest recorded status are in the [2026-12-20 status archive](docs/handoff/current-state-2026-12-20.md) and the linked issues.
 

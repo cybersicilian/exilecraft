@@ -120,7 +120,7 @@ public class SelenarchEntity extends PartedBoss implements GeoEntity {
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 4500.0)
+                .add(Attributes.MAX_HEALTH, 27000.0)
                 .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0)

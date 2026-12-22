@@ -126,7 +126,7 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 4100.0)
+                .add(Attributes.MAX_HEALTH, 27000.0)
                 .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0)

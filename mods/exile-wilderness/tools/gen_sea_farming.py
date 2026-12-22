@@ -68,10 +68,18 @@ for line in ("oyster_rope", "kelp_line"):
 for fed, top in (("false", "minecraft:block/barrel_top"), ("true", "minecraft:block/barrel_top_open")):
     w(f"{A}/models/block/pen_float{'_fed' if fed == 'true' else ''}.json", {
         "textures": {"particle": "minecraft:block/barrel_side", "side": "minecraft:block/barrel_side", "top": top,
-                     "bottom": "minecraft:block/barrel_bottom"},
+                     "bottom": "minecraft:block/barrel_bottom", "rope": "exile_core:block/fish_pot_rope"},
         "elements": [{"from": [2, 0, 2], "to": [14, 8, 14], "faces": {
             "up": {"texture": "#top", "uv": [2, 2, 14, 14]}, "down": {"texture": "#bottom", "uv": [2, 2, 14, 14]},
-            **{side: {"texture": "#side", "uv": [2, 4, 14, 12]} for side in ("north", "south", "east", "west")}}}]})
+            **{side: {"texture": "#side", "uv": [2, 4, 14, 12]} for side in ("north", "south", "east", "west")}}}] + [
+                {"from": start, "to": end, "faces": {face: {"texture": "#rope"} for face in
+                 ("up", "down", "north", "south", "east", "west")}}
+                for start, end in (([1, 0, 4], [15, 1, 5]), ([1, 0, 11], [15, 1, 12]),
+                                   ([1, 0, 4], [2, 9, 5]), ([14, 0, 4], [15, 9, 5]),
+                                   ([1, 0, 11], [2, 9, 12]), ([14, 0, 11], [15, 9, 12]),
+                                   ([4, 0, 1], [5, 1, 15]), ([11, 0, 1], [12, 1, 15]),
+                                   ([4, 0, 1], [5, 9, 2]), ([4, 0, 14], [5, 9, 15]),
+                                   ([11, 0, 1], [12, 9, 2]), ([11, 0, 14], [12, 9, 15]))]})
 w(f"{A}/blockstates/pen_float.json", {"variants": {"fed=false": {"model": f"{NS}:block/pen_float"},
                                                   "fed=true": {"model": f"{NS}:block/pen_float_fed"}}})
 w(f"{A}/models/item/pen_float.json", {"parent": f"{NS}:block/pen_float"})
