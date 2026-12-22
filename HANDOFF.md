@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-21 17:28 MST, by me: Implemented bittern-derived magnesium chloride, cell split and titanium reduction (#3536); static datapack check passes Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-22 13:55 MST, by me: Investigated #2314 data attribution and build queue blocker; documented implementation constraints Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**Person opinion [#2314](https://github.com/cybersicilian/exilecraft/issues/2314):** Not implemented. The plan records attribution constraints and the build queue sandbox denial; resume with access to the queue, focused tests and regenerated Java/Rust history goldens.
 
 **Magnesium [#3536](https://github.com/cybersicilian/exilecraft/issues/3536):** Salt pans yield bittern; a heated tub makes magnesium chloride, then the heated, powered cell splits it into magnesium and chlorine. Magnesium reduces titanium, returning chloride. Lab and pan GameTests are unrun and Java uncompiled; run with ChemLib. Bittern reuses the sea salt icon. The progression check reports six existing invalid `code` mechanisms in depths.csv. Keep #3536 open.
 
@@ -248,11 +250,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-22 13:55 MST** · me · `ej/20261222-135252-bb88aa` at `9bd3a5e`, no commits · `h-385dd4` — Investigated #2314 data attribution and build queue blocker; documented implementation constraints **Next:** Implement and test directional opinion in Java and Rust, then regenerate history goldens through the build queue; #2314 remains open. **Decided:** Existing deed strings do not identify a beneficiary or victim; grudges do not identify a perpetrator, so do not invent personal attribution or reveal secret plots.
 - **2026-12-21 17:28 MST** · me (after codex-mcp-client) · `ej/20261221-152505-115211` `d0f4bb7`→`11de554` (13 commits) · `h-e73cfe` — Implemented bittern-derived magnesium chloride, cell split and titanium reduction (#3536); static datapack check passes **Next:** Run LabGameTest and SaltPanGameTest with ChemLib when game-slot process inspection works; Java remains uncompiled and #3536 remains open. **Decided:** Use magnesium as the titanium Kroll reductant and recycle chloride; preserve chemistry rather than deriving magnesium from sodium chloride.
 - **2026-12-21 17:27 MST** · me (after codex-mcp-client) · `ej/20261221-150824-2eaee8` `4418f36`→`556ca3a` (2 commits) · `h-611f36` — Add removable lighthouse focus lens and visible lighthouse landing signals (#3503) **Next:** Compile and verify lens generation and removal, sight checks, signals and wave lifecycle in game; issue #3503 remains open. **Decided:** Use the existing Focus Lens; a lit loaded lighthouse within 128 blocks and clear sight signals the existing landing points without loading chunks.
 - **2026-12-21 17:21 MST** · me (after codex-mcp-client) · `ej/20261221-124050-2c345e` `1dc732f`→`80a6960` (2 commits) · `h-47c53b` — Generate afflicted folk capotain, cape and cloak and wire all roles **Next:** Inspect hunter and vampire in a client; review geometry and fit icons for Vanity; keep #3478 open **Decided:** Keep new pieces folk-only until proper Vanity icons are drawn; reuse existing cravat
-- **2026-12-21 17:15 MST** · me · `ej/20261221-171236-df6f0d` at `8a8795c`, no commits · `h-2df35e` — Add Narwhal pod cohesion and surface-only ice breaking (#3648) **Next:** Implement lasting fishable holes; compile, run NarwhalGameTest, and verify spawning and visuals in a client; game-slot process inspection denied. **Decided:** No special drop specified; avoid inventing one. Ice-breaking remains ordinary water and may refreeze.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-21 17:15 MST** · me · `h-2df35e` — Add Narwhal pod cohesion and surface-only ice breaking (#3648) **Next:** Implement lasting fishable holes; compile, run NarwhalGameTest, and verify spawning and visuals in a client; game-slot process inspection denied.
 - **2026-12-21 17:06 MST** · me (after codex-mcp-client) · `h-e596bd` — Inspect pinned Fathom third-party spawn predicate methods (#3681) **Next:** Complete registration and inherited predicate inspection, fix proven incompatibilities, and observe all eleven natural spawns in a client; game-slot process inspection is denied.
 - **2026-12-21 16:55 MST** · me (after codex-mcp-client) · `h-c409e0` — Reconcile all 40 original landmark audit IDs and regenerate progression map (#3696) **Next:** Existing in-game checks remain under #3562, #2265, #2267 and #3450.
 - **2026-12-21 15:40 MST** · me · `h-99738a` — Check existing Wayworks site life and strengthen template checks (#3562) **Next:** Verify live helper and world placement, tower chest height, biome loot rolls and empty-site behavior; keep #3562 open.
@@ -263,7 +266,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 08:26 MST** · codex-mcp-client · `h-000570` — Investigated Hold shell and lamp polyp integration (#3674); documented existing growth and landmark constraints. **Next:** Implement frame-grown shell and fed polyps with assets, acquisition and tests; verify growth, placement and landmarks in a client through the game slot.
 - **2026-12-21 08:10 MST** · codex-mcp-client · `h-07f376` — Investigated Tread caravan and sea-floor road integration; recorded constraints and outstanding work (#3678). **Next:** Implement connected floor routes, Via Romana charting, floor-capable caravans and passage; verify generated routes and movement in game.
 - **2026-12-21 08:08 MST** · me · `h-86938d` — Assign Deepsong to new Fathom towns and give coast-born speakers partial comprehension (#3680) **Next:** Keep #3680 open: compile and run town GameTest, then verify speech and coast-born comprehension in a Fathom town.
-- **2026-12-21 07:38 MST** · me · `h-42596b` — Inspected existing Welkin sky settlements and validated sky worldgen JSON (#3589). **Next:** Keep #3589 open: run a client tour, verify Aviari Commons founding and clearance in generated terrain through the game slot.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
