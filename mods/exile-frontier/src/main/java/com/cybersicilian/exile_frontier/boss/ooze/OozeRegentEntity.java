@@ -135,7 +135,7 @@ public class OozeRegentEntity extends PartedBoss implements GeoEntity, BossLoot.
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 900.0)
+                .add(Attributes.MAX_HEALTH, 1000.0)
                 .add(Attributes.ARMOR, 2.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

@@ -119,9 +119,10 @@ plain, and the trench has the odd living spark.
 | **Fauna** | Lanternfish schools, sea pigs, tripod fish, gossamer worms, blobfish, glow squid | Tripod fish, gossamer worms, a few glow squid | Lanternfish, gossamer worms, glow squid, frilled sharks, a rare giant squid |
 | **Mobs** | What a dead hold keeps: its mine guardian, a guardian in a side chamber | Deep Ones, their knights and mages, and the **Hullbreaker** in its own water | A Hullbreaker, rarely, far from the trench |
 
-Creatures of Alex's Caves and Alex's Mobs join by biome modifiers that load only with the mod. The Abyssal Chasm
-still generates in the overworld's caves; closing it there, so the Fathom is these creatures' only home, is a call
-by Ian; removal is tracked in #3682.
+Creatures of Alex's Caves and Alex's Mobs join by biome modifiers that load only with the mod. The pack disables
+new Abyssal Chasm placement through Alex's Caves' biome-generation config (#3682), while retaining the biome
+registry and existing chunks. Fathom spawn modifiers are present; natural spawning and new-world generation still
+need in-game verification (#3681 and #3682).
 
 **Places** (all on the sea floor; `/locate structure exile_wilderness:<id>` in the Fathom).
 
@@ -148,6 +149,23 @@ Dimstair). The bestiary's Abyssal Chasm entries now list the Fathom's zones as h
 
 **Stand-ins.** Hold shell is calcite and smooth quartz, lamp polyps are froglights, and the Deep Ones' stone falls
 back to blackstone without Alex's Caves. Their own blocks, with the growing-on-a-frame verb, are #3617.
+
+### Shell and polyp implementation notes (#3674, 2026-12-21)
+
+No new blocks or art have been implemented. `SeaLineBlock` is a vertical hanging crop: it requires support above,
+increments age in place under tagged salt water, and harvests back to age zero. It does not grow a solid wall along
+a planned frame. Its salt-water biome tag currently contains ocean and beach tags, not the Fathom biomes; adding a
+Fathom crop requires explicitly supporting those waters without accidentally changing oyster or kelp behavior.
+Design a frame and seed path that grows one solid, air-holding shell block at a time, and a polyp grown on shell with
+feeding and brightness; preserve the existing sea farms. Define acquisition and drops so the loop is playable.
+
+`FathomLandmarks` uses calcite, smooth quartz and dead coral in shell palettes, pearlescent and verdant froglights for
+lamps, sea pickles for young polyps and dead bubble coral for dark ones. Lamps occur both underwater and in the dry
+waystation dome, so generated states must be valid in both environments. Replace the relevant stand-ins with suitable
+living and dead states without changing the intentionally holed dead hold. Block faces follow
+`tools/textures/README.md`; item sprites follow `docs/sprite-style.md`. Add growth and placement coverage, then inspect
+both blocks and their generated landmarks in a client. On 2026-12-21 `tools/game-slot/game-slot.sh status` refused
+process inspection in this sandbox; no client was launched.
 
 ### Sound beds (2026-12-21, #3687)
 
@@ -342,21 +360,21 @@ still open (#3692); anything else that asks the Fathom for a height gets the sam
 
 ### Third-party spawn verification inventory (#3681, 2026-12-21)
 
-The generated `neoforge:add_spawns` modifiers name the following creatures. An entry is only a biome spawn-list addition: it does not establish that the native placement predicate permits a spawn, or that one occurs naturally. None of the predicates or natural spawns below has yet been verified. The pack pins Alex's Caves Continued 1.1.3 and Alex's Mobs Continued 2.3.0 (NeoForge 1.21.1); inspect those exact versions, including spawn placement registration and inherited predicates.
+The generated `neoforge:add_spawns` modifiers name the following creatures. An entry is only a biome spawn-list addition: it does not establish that the native placement predicate permits a spawn, or that one occurs naturally. Method-level findings are recorded below; full predicates and natural spawns remain unverified. The pack pins Alex's Caves Continued 1.1.3 and Alex's Mobs Continued 2.3.0 (NeoForge 1.21.1); inspect those exact versions, including spawn placement registration and inherited predicates.
 
 | Creature | Configured Fathom biomes | Predicate / client evidence |
 |---|---|---|
-| Alex's Caves lanternfish | midnight water, abyssal plain | Not inspected / not observed |
-| Alex's Caves tripodfish | abyssal plain, hadal trench | Not inspected / not observed |
-| Alex's Caves sea pig | abyssal plain | Not inspected / not observed |
-| Alex's Caves gossamer worm | midnight water, abyssal plain, hadal trench | Not inspected / not observed |
-| Alex's Caves hullbreaker | midnight water, hadal trench | Not inspected / not observed |
-| Alex's Caves deep one | hadal trench | Not inspected / not observed |
-| Alex's Caves deep one knight | hadal trench | Not inspected / not observed |
-| Alex's Caves deep one mage | hadal trench | Not inspected / not observed |
-| Alex's Mobs frilled shark | midnight water | Not inspected / not observed |
-| Alex's Mobs giant squid | midnight water | Not inspected / not observed |
-| Alex's Mobs blobfish | abyssal plain | Not inspected / not observed |
+| Alex's Caves lanternfish | midnight water, abyssal plain | See method findings below / not observed |
+| Alex's Caves tripodfish | abyssal plain, hadal trench | See method findings below / not observed |
+| Alex's Caves sea pig | abyssal plain | See method findings below / not observed |
+| Alex's Caves gossamer worm | midnight water, abyssal plain, hadal trench | See method findings below / not observed |
+| Alex's Caves hullbreaker | midnight water, hadal trench | See method findings below / not observed |
+| Alex's Caves deep one | hadal trench | See method findings below / not observed |
+| Alex's Caves deep one knight | hadal trench | See method findings below / not observed |
+| Alex's Caves deep one mage | hadal trench | See method findings below / not observed |
+| Alex's Mobs frilled shark | midnight water | See method findings below / not observed |
+| Alex's Mobs giant squid | midnight water | See method findings below / not observed |
+| Alex's Mobs blobfish | abyssal plain | See method findings below / not observed |
 
 **Bytecode inspection, 2026-12-21:** Both pinned jars were downloaded and their SHA-512 hashes matched the pack manifests. `javap -c -p` on the named entity classes shows the following *methods*, not yet their registered placement types or all inherited checks. With Fathom sea level 63, the absolute limits below follow from those methods. No natural spawn has been observed.
 
@@ -373,3 +391,10 @@ The generated `neoforge:add_spawns` modifiers name the following creatures. An e
 | Blobfish `checkSpawnRules` | Invokes its configured spawn roll; placement and inherited predicates remain unchecked. |
 
 These method-level observations do not establish compatibility or natural spawning. Inspect registration and inherited predicates for all eleven, then address confirmed incompatibilities. The game-slot status still refuses because it cannot inspect running processes, preventing a permitted client launch in this environment. Observe each natural spawn in its configured zone with coordinates, biome, Y, conditions and evidence; a summoned mob does not prove natural spawning. The separate heightmap discrepancy remains tracked in #3692 and may affect spawn attempts.
+### Tread road and caravan implementation notes (#3678, 2026-12-21)
+
+The waystation generates four nearby way-lamps (`FathomLandmarks.treadWaystation`); they are not connected routes. Existing `RoadWorks` plans town links with generator heights, treats open water as a sea lane, and paves at `MOTION_BLOCKING_NO_LEAVES` with surface bridges. It cannot be used unchanged on the floor. The Fathom generator's base height problem is tracked in #3692; floor routing must use a reliable floor source and check the actual generated terrain.
+
+`ViaRomanaRoads` is the existing adapter for charting connected, per-level path nodes. `CaravanRoads` materializes economy-database town-to-town caravans only, with a carter and a land cart; `RoadsManager.spawn` uses the water-surface heightmap. Pack crabs already exist as floor-moving, leashable cargo creatures (`SeaCreature.Kind.PACK_CRAB`); their cargo persistence and speed have a GameTest, but that test does not establish caravan navigation. No Tread-specific route, trader, passage, or road connection was implemented in this investigation.
+
+To finish #3678: connect generated waystations and appropriate holds, vents and fields with persisted floor routes and lamps, chart those routes through the Via Romana adapter, and integrate floor-capable caravans and hired passage with the existing travel and economy systems where applicable. Account for loaded chunks, terrain changes, navigation and save/reload; do not pave through structures or replace existing land-road behavior. Verify a generated network, Via Romana chart, caravan movement and player passage in the Fathom, including reload and more than one route. The game-slot status command refused process inspection in this sandbox on 2026-12-21, so no game was started and none of these behaviors was verified.

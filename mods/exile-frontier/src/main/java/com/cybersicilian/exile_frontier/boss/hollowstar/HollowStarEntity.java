@@ -116,7 +116,7 @@ public class HollowStarEntity extends PartedBoss implements GeoEntity, com.cyber
     /** The Act 9 finale's band; the plan's hoard of 40 spills stands as health until slice 2 counts stars. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 4800.0)
+                .add(Attributes.MAX_HEALTH, 40500.0)
                 .add(Attributes.ARMOR, 16.0)
                 .add(Attributes.FOLLOW_RANGE, 96.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

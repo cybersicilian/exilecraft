@@ -126,7 +126,7 @@ public class SapperLeviathanEntity extends PartedBoss implements GeoEntity, Boss
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 4200.0)
+                .add(Attributes.MAX_HEALTH, 27000.0)
                 .add(Attributes.ARMOR, 20.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 56.0)

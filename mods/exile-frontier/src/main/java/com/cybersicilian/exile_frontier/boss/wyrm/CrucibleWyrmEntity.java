@@ -122,7 +122,7 @@ public class CrucibleWyrmEntity extends PartedBoss implements GeoEntity, Walkabl
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 5600.0)
+                .add(Attributes.MAX_HEALTH, 40500.0)
                 .add(Attributes.ARMOR, 10.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 56.0)

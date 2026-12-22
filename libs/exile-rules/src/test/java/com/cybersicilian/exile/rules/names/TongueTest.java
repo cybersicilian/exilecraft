@@ -73,6 +73,13 @@ class TongueTest {
     }
 
     @Test
+    void deepsongAndTidetongueAreMutualKinOutsideSurfaceTownPool() {
+        assertTrue(TONGUES.get("deepsong").kin().contains("tide"));
+        assertTrue(TONGUES.get("tide").kin().contains("deepsong"));
+        assertFalse(TONGUES.get("deepsong").towns());
+    }
+
+    @Test
     void aWordIsAlwaysTheSameAndSayable() {
         for (Tongue t : TONGUES.values()) {
             for (String w : List.of("water", "stone", "chief", "remember", "go", "settlement", "gold")) {

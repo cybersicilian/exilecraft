@@ -19,7 +19,7 @@ culture (docs/naming.md) or the tongue's own `sounds`.
 | the Order's Cant (`cant`) | written by the order's artificers | Automari, Lithari | Vigil |
 | Hollowtongue (`hollowed`) | pillagers, vindicators, evokers, the Hollowed's other casters | Illager | Cinderspeech |
 | Warren (`warren`) | kobolds | Kobold | the Order's Cant |
-| Deepsong (`deepsong`) | Deep Ones | Deep One | |
+| Deepsong (`deepsong`) | Deep Ones and Fathom towns | Deep One | Tidetongue |
 | Umvuthi (`umvuthi`) | the Umvuthana | Umvuthana | |
 | Cinderspeech (`cinder`) | piglins and brutes | Piglin, Ignari, Ifriti, Infernari, Draconi | Hollowtongue |
 | Between-speech (`between`) | endermen, spirits | Endling | |
@@ -36,7 +36,7 @@ culture (docs/naming.md) or the tongue's own `sounds`.
 Fifteen is too many to meet all at once, so a town's home tongue is one of six regional ones, those whose file has
 `"towns": true`: Hedgespeech, Fellspeech, Tidetongue, Reedspeech, Rootsong and Gloaming (`TownTongue.regional`; with
 none marked, every tongue). The other nine are heard only from their own peoples and read on their own pages. A town
-that already has a home tongue keeps it. `TongueTest` checks the six.
+that already has a home tongue keeps it. Newly assigned Fathom towns use Deepsong instead; coast-born Tidetongue speakers understand at least half of it, even without Cognates (#3680). `TongueTest` checks the six.
 
 ### Born to it: every species' starting tongues (Ian, 2026-12-11)
 

@@ -5,7 +5,9 @@
   "species": [
     "deep_one"
   ],
-  "kin": [],
+  "kin": [
+    "tide"
+  ],
   "sounds": {
     "kind": "phonetic",
     "onsets": {

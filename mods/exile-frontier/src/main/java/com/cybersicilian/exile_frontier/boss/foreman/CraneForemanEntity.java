@@ -120,7 +120,7 @@ public class CraneForemanEntity extends PartedBoss implements GeoEntity, BossLoo
     /** Act 9, level 82, flat numbers until a playtest. Its attack damage is the Ram's (40%), the unit its blows weigh in. */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 4400.0)
+                .add(Attributes.MAX_HEALTH, 27000.0)
                 .add(Attributes.ARMOR, 20.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 10.0)
                 .add(Attributes.FOLLOW_RANGE, 56.0)

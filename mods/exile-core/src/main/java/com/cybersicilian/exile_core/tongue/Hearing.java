@@ -79,7 +79,12 @@ public final class Hearing {
         if (born(p, t)) return 1;
         TongueStudy study = p.getData(STUDY);
         double learned = Fluency.study(study.points(t.id()), study.kin(t), ExileSkills.has(p, "linguistics.cognates"));
-        return Fluency.known(level(p), ExileSkills.bonus(p, "linguistics.ear"), learned);
+        double known = Fluency.known(level(p), ExileSkills.bonus(p, "linguistics.ear"), learned);
+        // The coast peoples understand their ancestral deep tongue even before studying Cognates (#3680).
+        if (t.id().equals("deepsong") && Tongues.get("tide").filter(coast -> born(p, coast)).isPresent()) {
+            known = Math.max(known, 0.5);
+        }
+        return known;
     }
 
     /** What they know, what an earring in their ear makes out, or what an interpreter beside them does. */

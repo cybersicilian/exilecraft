@@ -104,7 +104,7 @@ public class ThrummotherEntity extends PartedBoss implements GeoEntity {
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1050.0)
+                .add(Attributes.MAX_HEALTH, 1500.0)
                 .add(Attributes.ARMOR, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
