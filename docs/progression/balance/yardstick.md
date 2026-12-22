@@ -74,17 +74,43 @@ the boss's trial, not a verdict: weak spots, part breaks and modifiers raise rea
 | FoundryKeeper | 4 | 3450 | 3415-6830 | 1.01 | ok | 3415-6830 |
 | SlagRegent | 5 | 5400 | 5154-10308 | 1.05 | ok | 5154-10308 |
 | GaleOrrery | 5 | 5200 | 5154-10308 | 1.01 | ok | 5154-10308 |
-| Selenarch | 9 | 4500 | 26746-53492 | 0.17 | low | 26746-53492 |
-| VohrYmTerat | 9 | 4100 | 26746-53492 | 0.15 | low | 26746-53492 |
-| Kaplan | 10 | 4850 | 40368-80735 | 0.12 | low | 40368-80735 |
+| Selenarch | 9 | 27000 | 26746-53492 | 1.01 | ok | 26746-53492 |
+| VohrYmTerat | 9 | 27000 | 26746-53492 | 1.01 | ok | 26746-53492 |
+| Kaplan | 10 | 40500 | 40368-80735 | 1.00 | ok | 40368-80735 |
 | WardenFight | 6 | 8000 | 7779-15558 | 1.03 | ok | 7779-15558 |
 | WitherTithe | 7 | 12000 | 11741-23482 | 1.02 | ok | 11741-23482 |
-| OozeRegent (side) | 1 | 900 | 993-1986 | 0.91 | low | 993-1986 |
-| Thrummother (side) | 2 | 1050 | 1499-2998 | 0.70 | low | 1499-2998 |
-| Anu (side) | 5 | 2400 | 5154-10308 | 0.47 | low | 5154-10308 |
-| DreadLich (side) | 6 | 2600 | 7779-15558 | 0.33 | low | 7779-15558 |
-| DreadQueen (side) | 6 | 2800 | 7779-15558 | 0.36 | low | 7779-15558 |
-| Hundredcar (side) | 7 | 2600 | 11741-23482 | 0.22 | low | 11741-23482 |
+| SapperLeviathan | 9 | 27000 | 26746-53492 | 1.01 | ok | 26746-53492 |
+| CraneForeman | 9 | 27000 | 26746-53492 | 1.01 | ok | 26746-53492 |
+| IronHarrier | 9 | 27000 | 26746-53492 | 1.01 | ok | 26746-53492 |
+| Escapement | 10 | 40500 | 40368-80735 | 1.00 | ok | 40368-80735 |
+| CrucibleWyrm | 10 | 40500 | 40368-80735 | 1.00 | ok | 40368-80735 |
+| ArcTyrant | 10 | 40500 | 40368-80735 | 1.00 | ok | 40368-80735 |
+| PrismChoir | 10 | 40500 | 40368-80735 | 1.00 | ok | 40368-80735 |
+| HollowStar | 10 | 40500 | 40368-80735 | 1.00 | ok | 40368-80735 |
+| Archon | 10 | 40500 | 40368-80735 | 1.00 | ok | 40368-80735 |
+| OozeRegent (side) | 1 | 1000 | 993-1986 | 1.01 | ok | 993-1986 |
+| Thrummother (side) | 2 | 1500 | 1499-2998 | 1.00 | ok | 1499-2998 |
+| Anu (side) | 5 | 5200 | 5154-10308 | 1.01 | ok | 5154-10308 |
+| DreadLich (side) | 6 | 8000 | 7779-15558 | 1.03 | ok | 7779-15558 |
+| DreadQueen (side) | 6 | 8000 | 7779-15558 | 1.03 | ok | 7779-15558 |
+| Hundredcar (side) | 7 | 12000 | 11741-23482 | 1.02 | ok | 11741-23482 |
+| GleamConsort (side) | 9 | 27000 | 26746-53492 | 1.01 | ok | 26746-53492 |
+| ConcordEngine (side) | 9 | 27000 | 26746-53492 | 1.01 | ok | 26746-53492 |
+
+## Summoner estimate
+
+At each act's low-end boss health, using the best modeled class plus its usual constructs,
+both at the boss window's 40% uptime. This is arithmetic, not a fight test: golem access,
+survival, weak points and boss damage reductions can change the result.
+
+| Act | Constructs DPS | All-in DPS / road | Estimated seconds |
+|---|---|---|---|
+| 5 | 16.1 | 60.8 / 41.0 | 212 |
+| 6 | 20.3 | 82.1 / 55.3 | 237 |
+| 7 | 37.0 | 110.0 / 74.7 | 267 |
+| 8 | 102.2 | 200.5 / 100.8 | 221 |
+| 9 | 159.4 | 301.0 / 136.1 | 222 |
+| 10 | 165.4 | 315.0 / 183.8 | 320 |
 
 Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21.
 

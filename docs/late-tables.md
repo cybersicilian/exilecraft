@@ -44,8 +44,7 @@ To check against the jar: Jaw Walk matches a damage type in the `deeperdarker` n
 (the way Thorn Walk matches modded thorns); confirm the sculk jaw's damage type id in Deeper and Darker's jar.
 
 Not done: a GameTest (eat a Deep Table dish, take a jaw's bite, expect none; eat a Void Table dish, let Levitation
-run out, expect Slow Falling); the kitchen research patterns (`pattern` on the recipes and `gen_research.py`, which
-needs the jar index); the icons.
+run out, expect Slow Falling); the icons. The four kitchen research patterns are wired into Act 6 and Act 8 workshop technologies; `gen_research.py --check` passes. Full progression regeneration still needs a complete installed pack index.
 
 ## Ian's calls (2026-12-14, answered on the dashboard)
 

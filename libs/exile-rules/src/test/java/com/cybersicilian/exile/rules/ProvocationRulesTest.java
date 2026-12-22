@@ -51,4 +51,13 @@ class ProvocationRulesTest {
         assertEquals(Outcome.WARN, tracker.record(5L, DEEP_DRILLING, 8, 6, 120L).outcome());
         assertEquals(Outcome.SPAWN, tracker.record(5L, DEEP_DRILLING, 4, 6, 140L).outcome());
     }
+    @Test
+    void largeStepsWarnFirstAndSpeciesHaveIndependentCounters() {
+        Tracker tracker = new Tracker();
+        assertEquals(Outcome.WARN, tracker.record(1, OVER_HUNTING, "sheep", 100, 1, 0).outcome());
+        assertEquals(Outcome.QUIET, tracker.record(1, OVER_HUNTING, "cow", 1, 1, 1).outcome());
+        assertEquals(Outcome.SPAWN, tracker.record(1, OVER_HUNTING, "sheep", 1, 1, 2).outcome());
+        assertEquals(1, tracker.count(1, "cow"));
+    }
+
 }

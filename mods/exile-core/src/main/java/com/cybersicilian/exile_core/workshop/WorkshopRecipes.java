@@ -43,9 +43,17 @@ public final class WorkshopRecipes extends SimpleJsonResourceReloadListener {
     public static final WorkshopRecipes WORKSHOPS = new WorkshopRecipes("exile/workshop_recipes", null);
 
     /** {@code item} or {@code tag} is set (the other null), so a recipe viewer can show what goes in. */
-    public record Ingredient(String label, Predicate<ItemStack> test, int count, @Nullable Item item, @Nullable TagKey<Item> tag) {
+    public record Ingredient(String label, Predicate<ItemStack> test, int count, @Nullable Item item, @Nullable TagKey<Item> tag, @Nullable String gem) {
+        public Ingredient(String label, Predicate<ItemStack> test, int count, @Nullable Item item, @Nullable TagKey<Item> tag) {
+            this(label, test, count, item, tag, null);
+        }
         /** What a ghost of this ingredient shows: the item, or the tag's first member once tags are bound. */
         public Supplier<ItemStack> icon() {
+            if (gem != null) return () -> {
+                ItemStack stack = com.cybersicilian.exile_core.bestiary.GemStacks.stack(gem, "normal");
+                stack.setCount(count);
+                return stack;
+            };
             if (item != null) return () -> new ItemStack(item, count);
             return () -> BuiltInRegistries.ITEM.getTag(tag).flatMap(set -> set.stream().findFirst())
                     .map(h -> new ItemStack(h, count)).orElse(ItemStack.EMPTY);
@@ -181,6 +189,13 @@ public final class WorkshopRecipes extends SimpleJsonResourceReloadListener {
     @Nullable
     private static Ingredient ingredient(JsonObject i) {
         int count = GsonHelper.getAsInt(i, "count", 1);
+        if (i.has("gem")) {
+            String gem = ResourceLocation.parse(GsonHelper.getAsString(i, "gem")).toString();
+            ResourceLocation gemItem = ResourceLocation.parse("apotheosis:gem");
+            if (!BuiltInRegistries.ITEM.containsKey(gemItem)) return null;
+            return new Ingredient(gem, s -> com.cybersicilian.exile_core.bestiary.GemStacks.gem(s)
+                    .filter(gem::equals).isPresent(), count, BuiltInRegistries.ITEM.get(gemItem), null, gem);
+        }
         if (i.has("tag")) {
             TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(GsonHelper.getAsString(i, "tag")));
             return new Ingredient("#" + tag.location(), s -> s.is(tag), count, null, tag);

@@ -229,7 +229,7 @@ public final class FantasyOverlaySync {
         Regions regions = geo.regions();
         int span = Math.max(x1 - x0, z1 - z0);
         int side = FantasyPlate.MAX_BORDER_SIDE;
-        int step = Math.max(32, Mth.positiveCeilDiv(span, side));
+        int step = FantasyPlate.borderStep(span);
         int ox = Math.floorDiv(x0, step) * step;
         int oz = Math.floorDiv(z0, step) * step;
         byte[] ids = new byte[side * side];

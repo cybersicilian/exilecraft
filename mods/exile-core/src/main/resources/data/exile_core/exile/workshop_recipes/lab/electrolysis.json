@@ -62,5 +62,69 @@
     "calories": 5,
     "first_xp": 40,
     "xp": 5
+  },
+  "exile_core:lab/magnesium_chloride_from_bittern": {
+    "_note": "Bittern residue is treated with quicklime, then hydrochloric acid; the combined tub batch yields magnesium chloride.",
+    "result": {
+      "item": "chemlib:magnesium_chloride_dust",
+      "count": 1
+    },
+    "byproducts": [
+      {
+        "item": "minecraft:bucket",
+        "count": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "exile_core:bittern_residue"
+      },
+      {
+        "item": "chemlib:calcium_oxide_dust"
+      },
+      {
+        "item": "chemlib:hydrochloric_acid_bucket"
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 40,
+    "calories": 5,
+    "first_xp": 40,
+    "xp": 5
+  },
+  "exile_core:lab/electrolyse_molten_magnesium_chloride": {
+    "_note": "Molten magnesium chloride splits into magnesium metal and chlorine.",
+    "result": {
+      "item": "chemlib:magnesium",
+      "count": 1
+    },
+    "byproducts": [
+      {
+        "item": "chemlib:chlorine_bucket",
+        "count": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "chemlib:magnesium_chloride_dust"
+      },
+      {
+        "item": "minecraft:bucket"
+      }
+    ],
+    "needs": [
+      "electrolysis",
+      "heat",
+      "power"
+    ],
+    "ring": 3,
+    "seconds": 40,
+    "calories": 5,
+    "first_xp": 40,
+    "xp": 5
   }
 }

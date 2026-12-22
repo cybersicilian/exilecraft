@@ -646,7 +646,7 @@
    "tub",
    "heat"
   ],
-  "ring": 8,
+  "ring": 5,
   "seconds": 60,
   "calories": 20,
   "first_xp": 80,
@@ -680,7 +680,71 @@
    "retort",
    "heat"
   ],
-  "ring": 8,
+  "ring": 5,
+  "seconds": 60,
+  "calories": 25,
+  "first_xp": 80,
+  "xp": 10,
+  "smoke": 2,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke",
+   "chemistry.double_distil": "one_more"
+  }
+ },
+ "exile_core:lab/beryllium_from_beryl": {
+  "_note": "Beryl crystal reduced to beryllium for neutron reflectors and sources (#2782).",
+  "result": {
+   "item": "chemlib:beryllium_ingot",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "item": "exile_core:beryl_crystal"
+   },
+   {
+    "item": "chemlib:calcium_oxide_dust"
+   },
+   {
+    "item": "minecraft:charcoal"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 5,
+  "seconds": 60,
+  "calories": 25,
+  "first_xp": 80,
+  "xp": 10,
+  "smoke": 2,
+  "perks": {
+   "chemistry.draught_hood": "half_smoke",
+   "chemistry.double_distil": "one_more"
+  }
+ },
+ "exile_core:lab/zirconium_from_zircon": {
+  "_note": "Zircon reduced to zirconium for fuel-rod cladding (#2782).",
+  "result": {
+   "item": "chemlib:zirconium_ingot",
+   "count": 1
+  },
+  "ingredients": [
+   {
+    "gem": "apotheosis:the_nether/molten_breach"
+   },
+   {
+    "item": "chemlib:calcium_oxide_dust"
+   },
+   {
+    "item": "minecraft:charcoal"
+   }
+  ],
+  "needs": [
+   "retort",
+   "heat"
+  ],
+  "ring": 5,
   "seconds": 60,
   "calories": 25,
   "first_xp": 80,
@@ -726,7 +790,7 @@
   }
  },
  "exile_core:lab/titanium_from_ilmenite": {
-  "_note": "Carbochlorination of ilmenite in the retort yielding reduced titanium and iron oxide slag (#3363).",
+  "_note": "Carbochlorination of ilmenite followed by magnesium reduction (Kroll process); magnesium chloride is returned for electrolysis (#3536).",
   "result": {
    "item": "chemlib:titanium_ingot",
    "count": 2
@@ -739,6 +803,10 @@
    {
     "item": "minecraft:bucket",
     "count": 1
+   },
+   {
+    "item": "chemlib:magnesium_chloride_dust",
+    "count": 2
    }
   ],
   "ingredients": [
@@ -751,6 +819,10 @@
    },
    {
     "item": "minecraft:charcoal"
+   },
+   {
+    "item": "chemlib:magnesium",
+    "count": 2
    }
   ],
   "needs": [

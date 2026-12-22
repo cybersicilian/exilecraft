@@ -26,6 +26,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import org.jetbrains.annotations.Nullable;
@@ -62,6 +63,12 @@ public final class Dialogues {
 
         /** Does what a node asks for on entering it. */
         default void act(ServerPlayer player, String action) {}
+
+        /** Runs after the node's talk box is sent, for actions that replace it with another screen. */
+        default void afterOpen(ServerPlayer player, String action) {}
+
+        /** Items displayed on an answer leading to the given node, such as a service fee. */
+        default List<ItemStack> answerIcons(ServerPlayer player, String destination) { return List.of(); }
 
         /** The speaker's own voice for the box and its farewell; null murmurs. */
         @Nullable
@@ -131,8 +138,10 @@ public final class Dialogues {
         s.actions().forEach(a -> host.act(player, a));
         List<Talk.Option> options = s.offers().stream()
                 .map(o -> new Talk.Option(node + SEP + o.index(), CharacterTags.labelByFacts(player,   // [Soldier] ...
-                        o.choice().gate().all(), Component.translatable(o.choice().key())))).toList();
+                        o.choice().gate().all(), Component.translatable(o.choice().key())),
+                        host.answerIcons(player, o.choice().to()))).toList();
         Talk.open(player, speaker, line(player, s.line(), host), options, host.voice());
+        s.actions().forEach(a -> host.afterOpen(player, a));
         return true;
     }
 

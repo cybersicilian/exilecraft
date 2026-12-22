@@ -25,8 +25,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * to the HUD plate, on the right under the mount's. The first wave (compass, watch, depth meter) reads client state and
  * keeps its exact figures on the F3 roll; the nine second-wave instruments (Tide's fish finder, climate gauge, weather
  * radio and lunar calendar; Terra Curio's stopwatch, metal detector, Strike Tally, Naturalist's Lens and tally counter)
- * sync their readings from the server ({@link InstrumentReadings}) and show their figures on the row's label when words
- * are held (Alt). Tide's own text lines are dropped via {@code #tide:gauged} (Tide FORK.md change 18) and Terra
+ * sync their readings from the server ({@link InstrumentReadings}) and show their figures beside the row, with names on hover. Tide's own text lines are dropped via {@code #tide:gauged} (Tide FORK.md change 18) and Terra
  * Curio's overlay is silenced by {@code exile-compat}'s {@code InfoHudOverlayMixin}.
  */
 public final class InstrumentGauges {

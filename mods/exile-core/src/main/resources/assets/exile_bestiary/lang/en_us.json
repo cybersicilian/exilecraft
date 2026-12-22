@@ -4839,5 +4839,7 @@
   "exile_bestiary.trait.siphoning": "Sanguine Leech",
   "exile_bestiary.trait.siphoning.meaning": "Draws life from every landed blow to mend its wounds.",
   "exile_bestiary.trait.displacing": "Phase Shift",
-  "exile_bestiary.trait.displacing.meaning": "Folds distance in a purple flash to close on its quarry."
+  "exile_bestiary.trait.displacing.meaning": "Folds distance in a purple flash to close on its quarry.",
+  "exile_bestiary.account.terramity.super_sniffer": "A sniffer changed by lightning into a towering, storm-lit fighter. Its fall is a transformation, and its final gathering draws the air toward a falling bomb.",
+  "exile_bestiary.account.terramity.ultra_sniffer": "Lightning catches the transformed Super Sniffer at the edge of defeat, calling a still fiercer storm."
 }

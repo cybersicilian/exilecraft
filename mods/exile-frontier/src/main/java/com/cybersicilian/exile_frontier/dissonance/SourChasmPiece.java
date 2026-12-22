@@ -37,6 +37,12 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * </ul>
  * Water and lava are never let in: a hollow block beside a fluid is lined instead of cut.
  *
+ * <p><b>It goes on down</b> (Ian, 2026-12-14: the chasms "don't connect to lower levels"). The shape is drawn from the
+ * seed alone, so by itself it met a cave only by luck. Once a chunk's share is carved, {@link #throats} looks at the
+ * ground that is really there and bores a {@link SourThroat} to the nearest cave from five points along the chasm's
+ * floor, from every thirty blocks of artery and from each brood chamber, so the chasm, its arteries and the caves
+ * under and beside them are one system a player can walk.
+ *
  * <p>The chambers are where the biters come from ({@link Brood}; Ian, 2026-12-12: "it is from the dissonance the
  * biters should originate"): a nest of MineTorio's biter spawners in every chamber past the Wake, so the Dissonance's
  * own chasms are the first place a player meets biters, deep underground and by choice (acts are soft gates); the
@@ -165,6 +171,41 @@ public final class SourChasmPiece extends StructurePiece {
             }
         }
         broods(level, s, chunkBox);
+        throats(level, s, spheres, in, chunkBox);
+    }
+
+    /**
+     * Joins this chunk's share of the chasm to the caves round it: from the floor of the slot, from along the
+     * arteries and from the chambers. Each throat keeps to this chunk's columns.
+     */
+    private void throats(WorldGenLevel level, ChasmShape s, List<double[]> spheres, Hollow in, BoundingBox chunkBox) {
+        BoundingBox box = new BoundingBox(chunkBox.minX(), minY + 1, chunkBox.minZ(), chunkBox.maxX(), s.surface,
+                chunkBox.maxZ());
+        SourThroat.Lining lin = (x, y, z, down) -> lining(s, spheres, x, y, z);
+        SourThroat.Own own = in::at;
+        for (int k = -2; k <= 2; k++) {
+            double t = s.halfLength * 0.3 * k, side = s.sideAt(t, 1);
+            int x = Mth.floor(s.cx + s.ax * t + s.nx * side), z = Mth.floor(s.cz + s.az * t + s.nz * side);
+            if (x < box.minX() || x > box.maxX() || z < box.minZ() || z > box.maxZ()) continue;
+            int y = s.surface - (int) s.depthAt(t) + 1;
+            SourThroat.open(level, box, x, y, z, -2, 44, seed ^ (k * 0x9E3779B97F4A7C15L), own, lin);
+        }
+        int a = 0;
+        for (ChasmShape.Artery artery : s.arteries) {
+            a++;
+            double[][] nodes = artery.nodes();
+            for (int i = 10; i < nodes.length; i += 20) {  // nodes are 1.5 blocks apart: one try every thirty blocks
+                int x = Mth.floor(nodes[i][0]), z = Mth.floor(nodes[i][2]);
+                if (x < box.minX() || x > box.maxX() || z < box.minZ() || z > box.maxZ()) continue;
+                SourThroat.open(level, box, x, Mth.floor(nodes[i][1] - nodes[i][3]) + 1, z, 5, 22,
+                        seed ^ (a * 31L + i) * 0x2545F4914F6CDD1DL, own, lin);
+            }
+            if (brood == Brood.BURROW) continue;  // the chamber floor is the entrance to the hive
+            int x = Mth.floor(artery.chamberX()), z = Mth.floor(artery.chamberZ());
+            if (x < box.minX() || x > box.maxX() || z < box.minZ() || z > box.maxZ()) continue;
+            SourThroat.open(level, box, x, Mth.floor(artery.chamberY() - artery.chamberRadius() / 1.5) + 1, z, 5, 30,
+                    seed ^ a * 0x632BE59BD9B4E019L, own, lin);
+        }
     }
 
     @FunctionalInterface
@@ -191,8 +232,8 @@ public final class SourChasmPiece extends StructurePiece {
         BlockState stone = SourGround.SOUR_STONE.get().defaultBlockState();
         BlockState vein = SourVeins.SOUR_VEIN.get().defaultBlockState();
         BlockState crust = SourVeins.HIVE_CRUST.get().defaultBlockState();
-        if (share < 0.3) return stone;
-        if (share < 0.5) return r.nextDouble() < (share - 0.3) / 0.2 ? vein : stone;  // amethyst bleeding into ruby
+        if (share < 0.18) return stone;
+        if (share < 0.55) return r.nextDouble() < (share - 0.18) / 0.37 ? vein : stone;  // amethyst bleeding into ruby
         if (share <= 1.0) return vein;
         if (share < ChasmShape.CHAMBER_SHARE - 0.15) {                                  // ruby giving way to the hive
             double hive = (share - 1.0) / (ChasmShape.CHAMBER_SHARE - 1.15);

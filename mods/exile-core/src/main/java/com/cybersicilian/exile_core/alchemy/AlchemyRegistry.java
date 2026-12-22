@@ -108,6 +108,7 @@ public final class AlchemyRegistry {
 
     /** Salts (Materials tab chemistry); placeholders until the chemistry thread adds the real ones. */
     public static final DeferredItem<Item> SEA_SALT = ITEMS.registerSimpleItem("sea_salt");
+    public static final DeferredItem<Item> BITTERN_RESIDUE = ITEMS.registerSimpleItem("bittern_residue");
     public static final DeferredItem<Item> ROCK_SALT = ITEMS.registerSimpleItem("rock_salt");
     // Saltpeter is ChemLib's potassium nitrate (#c:dusts/saltpeter, the Chemist's lab nitre bed): one item per compound (#1651)
     public static final DeferredItem<Item> ALUM = ITEMS.registerSimpleItem("alum");

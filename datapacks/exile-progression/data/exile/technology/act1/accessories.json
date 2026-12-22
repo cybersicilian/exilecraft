@@ -1,15 +1,18 @@
 {
-  "_comment": "Act 1 accessories (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 1 accessories (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [],
   "ingredients": [
     {
       "item": "exile_core:brass_kit"
     }
   ],
-  "count": 11,
+  "count": 12,
   "time": 5,
   "unlocks": [
     "exile_core:fletchers_satchel",
+    "exile_core:hearth_pebble",
+    "exile_core:hemp_grapnel",
+    "exile_core:pitchers_mitt",
     "terra_curio:dps_meter",
     "terra_curio:ice_skates",
     "terra_curio:stopwatch"

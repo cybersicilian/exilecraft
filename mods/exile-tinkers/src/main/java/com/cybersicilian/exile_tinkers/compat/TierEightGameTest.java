@@ -66,6 +66,31 @@ public final class TierEightGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void actSevenHeadsMeetTheHiveTier(GameTestHelper helper) {
+        ItemStack lower = pick(helper, "tconstruct:manyullyn");
+        helper.assertFalse(HeadMaterials.anyHeadIn(lower, TierEight.TIER_SEVEN_HEADS), "manyullyn is below Act 7");
+        helper.assertTrue(HeadMaterials.anyHeadIn(pick(helper, "exile_tinkers:starsteel"), TierEight.TIER_SEVEN_HEADS), "starsteel is Act 7");
+        helper.assertTrue(HeadMaterials.anyHeadIn(pick(helper, "exile_tinkers:enderite"), TierEight.TIER_SEVEN_HEADS), "Act 8 also clears Act 7");
+        Block hive = BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("exile_wilderness:hive_seam"));
+        if (hive != Blocks.AIR) {
+            BlockState state = hive.defaultBlockState();
+            helper.assertFalse(TierEight.canHarvest(state, lower), "hive seam refuses manyullyn");
+            helper.assertTrue(TierEight.canHarvest(state, pick(helper, "exile_tinkers:starsteel")), "hive seam takes starsteel");
+            BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 0));
+            helper.setBlock(new BlockPos(1, 1, 0), hive);
+            TestPlayers.TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(pos), "tier7_test");
+            player.setItemInHand(InteractionHand.MAIN_HAND, lower);
+            boolean lowerHarvest = player.hasCorrectToolForDrops(state, helper.getLevel(), pos);
+            player.setItemInHand(InteractionHand.MAIN_HAND, pick(helper, "exile_tinkers:starsteel"));
+            boolean higherHarvest = player.hasCorrectToolForDrops(state, helper.getLevel(), pos);
+            TestPlayers.remove(player);
+            helper.assertFalse(lowerHarvest, "harvest event refuses the lower pick");
+            helper.assertTrue(higherHarvest, "harvest event accepts the Act 7 pick");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack pick(GameTestHelper helper, String head) {
         return FightVerbsGameTest.build(helper, "tconstruct:pickaxe", head, "tconstruct:wood", "tconstruct:wood");
     }

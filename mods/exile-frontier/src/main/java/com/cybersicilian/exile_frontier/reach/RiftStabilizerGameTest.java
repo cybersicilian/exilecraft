@@ -102,7 +102,7 @@ public final class RiftStabilizerGameTest {
             TestEnd.then(h, () -> overworld.getServer().getPlayerList().remove(player));
             player.teleportTo(overworld, plateAbs.getX() + 0.5, plateAbs.getY() + 1.0, plateAbs.getZ() + 0.5, 0F, 0F);
             BlockHitResult plateHit = new BlockHitResult(Vec3.atCenterOf(plateAbs), Direction.UP, plateAbs, false);
-            RiftStabilizer.INSTANCE.use(master, RiftStabilizer.PLATE, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, plateHit);
+            FormService.use(overworld, plateAbs, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, plateHit);
             h.assertTrue(player.level().dimension().equals(Reach.LONG_NOON.dimension),
                     "using the charged plate sends the player to exile_frontier:long_noon, was " + player.level().dimension().location());
             h.assertTrue(BeamCharge.get(master) == 0L, "one crossing spent CROSS_FE from the port");
@@ -113,6 +113,7 @@ public final class RiftStabilizerGameTest {
             NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, lodestone, lodeHit));
             h.assertTrue(player.level().dimension().equals(overworld.dimension()),
                     "using the landing lodestone sends the player back home, was " + player.level().dimension().location());
+            h.assertTrue(player.blockPosition().equals(plateAbs.above()), "the return restores the departure position");
             h.succeed();
         } finally {
             h.setBlock(controllerRel, Blocks.AIR);

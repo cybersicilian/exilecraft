@@ -182,7 +182,7 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
     /** Act 7's side boss, fought at level 52; flat numbers until a playtest. Its attack damage is the Breach's (22%). */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 2600.0)
+                .add(Attributes.MAX_HEALTH, 12000.0)
                 .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 96.0)

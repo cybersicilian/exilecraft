@@ -42,6 +42,7 @@ final class RealmSurveyor implements LandSurveyor {
             try {
                 // Ore bodies, cave mouths, vents and structure starts (#1674), read now that the plan stands.
                 java.util.List<com.cybersicilian.exile_wilderness.geo.SeedSource> sources = SeedSources.of(level, geo);
+                long sourcesReady = System.nanoTime();
                 LandSurvey survey = RealmLands.survey(geo, radius, pool, new RealmLands.Progress() {
                     @Override
                     public void found(int done, int total) {
@@ -62,6 +63,8 @@ final class RealmSurveyor implements LandSurveyor {
                 long mid = swept.get() == 0 ? end : swept.get();
                 ExileWilderness.LOGGER.info("Land survey: {} lands within {} blocks; the sweep {} s, reading the regions {} s",
                         survey.lands().size(), radius, seconds(mid - began), seconds(end - mid));
+                ExileWilderness.LOGGER.info("Land survey: seed-source setup {} s; sweep and ordered region construction {} s",
+                        seconds(sourcesReady - began), seconds(mid - sourcesReady));
                 return survey;
             } finally {
                 pool.shutdown();

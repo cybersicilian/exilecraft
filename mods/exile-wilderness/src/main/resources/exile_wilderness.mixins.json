@@ -28,6 +28,7 @@
     "SkyBandMixin",
     "FluidPickerAccessor",
     "RandomStateAccessor",
+    "WindSpreadAccessor",
     "ServerLevelLightningInvoker",
     "TrapPistonHeadMixin",
     "SkyCullChunkMixin",

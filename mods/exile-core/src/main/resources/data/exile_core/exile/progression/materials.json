@@ -1226,7 +1226,7 @@
     },
     {
       "id": "chemlib:beryllium",
-      "act": 9,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -1266,8 +1266,11 @@
     },
     {
       "id": "chemlib:beryllium_ingot",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 45,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:beryllium_metal_block",
@@ -2963,7 +2966,10 @@
     {
       "id": "chemlib:magnesium",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:magnesium_carbonate",
@@ -2982,8 +2988,11 @@
     },
     {
       "id": "chemlib:magnesium_chloride_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 3,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "chemlib:magnesium_dust",
@@ -5073,8 +5082,11 @@
     },
     {
       "id": "chemlib:zirconium_ingot",
-      "act": 0,
-      "change": "hide"
+      "act": 8,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 45,
+      "station": "exile_core:lab"
     },
     {
       "id": "chemlib:zirconium_metal_block",

@@ -49,7 +49,9 @@ public record Remodel(ResourceLocation entity, String model, float shadow, Strin
             of("naturalist:hedgehog", 0.3F, "brown", "unhide", "hide", "rollAir", "rollGround", "sit", "walk",
                     "idleEvent", "idle").once("unhide", "idleEvent").hold("hide"),
             of("naturalist:lizard", 0.3F, "green", "sit", "walk", "idle").show("tail", "hasTail"),
-            of("naturalist:lizard_tail", 0.15F, "green", "flop", "idle"));
+            of("naturalist:lizard_tail", 0.15F, "green", "flop", "idle"),
+            of("exile_wilderness:skyjelly", 0.0F, "skyjelly", "lift", "idle").glow("always"),
+            of("exile_wilderness:sky_moth", 0.1F, "sky_moth", "idle"));
 
     /** A row for {@code mod:id}, its model named after the id. */
     public static Remodel of(String id, float shadow, String fallback, String... clips) {

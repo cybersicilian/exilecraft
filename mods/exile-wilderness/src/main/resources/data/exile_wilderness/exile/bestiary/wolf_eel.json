@@ -2,6 +2,10 @@
   "entity": "exile_wilderness:wolf_eel",
   "kind": "monster",
   "act": 1,
+  "acts": [
+    1,
+    9
+  ],
   "level": 25,
   "habitat": [
     "exile_wilderness:kelp_forest"

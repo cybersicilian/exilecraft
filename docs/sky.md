@@ -198,7 +198,8 @@ Serene Seasons) gives a `LocalSeason`: `month`, `season`, `dayOfYear`, `hemisphe
   turning never waits for an answer); vanilla's fog, DH's own fog and Exile Lantern (uniform `exileFogFar`: blocks,
   measured level, 0 while open) all draw it. Before this, Exile Lantern closed its fog at DH's distance whether or not
   DH had land there, and the edge without shaders was dropped on every turn of the head. DH's land is asked only in
-  the single-player overworld; elsewhere with DH drawing, the view stays open.
+  the current client level in any dimension, including multiplayer; unavailable DH data leaves the view open.
+  Multiplayer and dimension behavior still need an in-game check (#3588).
 - **A rainbow** stands 42° round the point opposite the local sun for about four and a half minutes after rain stops over
   you, while the sun is up and under 42°. The server tells a client when rain starts and stops (`RainSync`), because
   storms are local.

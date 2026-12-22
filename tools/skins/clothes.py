@@ -16,6 +16,7 @@ from PIL import Image
 
 import clothes_art as A
 import clothes_fit
+from clothes_afflicted import GARMENTS
 from clothes_art_body import CHEST, FEET, LEGS_
 from clothes_art_face import FACE, NECK
 from clothes_art_hands import HANDS, WAIST
@@ -157,6 +158,16 @@ def clothes() -> dict[Path, bytes]:
     js(CORE.parents[1] / "exile_core/clothes.json", {
         "_comment": "Exile Core's clothes, in the order they are offered (tools/skins/clothes.py; vanity/Clothes.java).",
         "clothes": table})
+
+    # Folk-only garments have no inventory icon or recipe; they still use the same shape and texture pipeline.
+    for ident, (place, draw) in GARMENTS.items():
+        layer, shape = Layer(), None
+        shape = Shape(layer, FREE[place])
+        draw(layer, shape, SEED + 9000)
+        shapes[ident] = shape_json(shape, shape)
+        for kind, img in zip(KINDS, _split(layer)):
+            if img.getbbox():
+                out[CORE / f"textures/entity/clothes/{ident}{kind}.png"] = png(img)
 
     out[CORE / "exile_shapes/clothes.json"] = shapes_file({f"clothes/{i}": sh for i, sh in shapes.items()})
 

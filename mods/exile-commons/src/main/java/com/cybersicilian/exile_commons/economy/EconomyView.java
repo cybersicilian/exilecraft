@@ -274,6 +274,7 @@ public final class EconomyView {
                     m.addProperty("trade", u.trade());
                     m.addProperty("good", u.good());
                     m.addProperty("rooms", o.rooms());
+                    m.addProperty("workers", RoomVerbs.makeWorkers(s, u.trade()));
                     m.addProperty("amount", round(u.amount(), 4));
                     JsonObject from = new JsonObject();
                     new TreeMap<>(u.from()).forEach((g, n) -> from.addProperty(g, round(n, 4)));

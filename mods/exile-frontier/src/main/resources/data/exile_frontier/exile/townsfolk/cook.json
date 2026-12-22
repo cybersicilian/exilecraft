@@ -20,7 +20,7 @@
   "goods": [],
   "wares": [
     {
-      "item": "exile_core:sea_salt",
+      "item": "chemlib:sodium_chloride_dust",
       "count": 4,
       "copper": 16
     },

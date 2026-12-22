@@ -78,6 +78,8 @@ def mobs(pages, targets):
         rows.append({"act": act, "hostile": len(here), "target": floor, "short": max(0, floor - len(here)),
                      "held": held.get(act) if len(here) < floor else None,
                      "spanning": sum(1 for p in here if len(span(p)) > 1), "bosses": bosses.get(act, 0),
+                     "rares": sorted(entity for entity, page in pages.items()
+                                     if page.get("rare") is True and act in span(page)),
                      "roles": dict(roles), "missing_roles": [r for r in targets["hostile_roles"] if r not in roles],
                      "native": sum(n for ns, n in sources.items() if ns.startswith("exile")),
                      "planned": len(plan.get(act, [])), "planned_roles": sorted({f["role"] for f in plan.get(act, [])}),
@@ -192,6 +194,8 @@ def table(data):
         missing = ", ".join(r["missing_roles"]) if "unrecorded" not in r["roles"] else "not recorded yet"
         src = ", ".join(f"{k} {v}" for k, v in r["sources"].items()) or "none"
         lines.append(f"| {r['act']} | {r['hostile']} | {r['short']}{' (held)' if r['held'] else ''} | {r['spanning']} | {r['native']} | {r['planned']} | {r['bosses']} | {missing} | {src} |")
+    lines += ["", "### Rare creatures by act", ""]
+    lines += [f"- Act {r['act']}: {', '.join(r['rares']) or 'none'}" for r in data["mobs"]]
     held = [r for r in data["mobs"] if r["held"]]
     if held:
         lines += [""] + [f"Held: Act {r['act']}, {r['short']} short: {r['held']}." for r in held]

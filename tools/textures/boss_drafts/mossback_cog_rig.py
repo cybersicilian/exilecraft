@@ -4,7 +4,7 @@ the scoop and flings (docs/bosses § Mossback Engine). Its own projectile, never
 
     python3 tools/textures/boss_drafts/mossback_cog_rig.py
 
-The same Create cogwheel as the rig's ``cog_a``/``cog_b``, at a block across: a wooden wheel of two crossed squares
+The same Create cogwheel as the rig's ``cog_a``/``cog_b``, at a block across: a brass wheel of two crossed squares
 with eight teeth round its rim, an andesite hub and axle stub through it, and moss caught between three of its teeth
 (phase 1 drags it up out of the mound). It flies upright, edge on to its line, and spins about its axle (x) a full turn
 every half second. ``bosses.py`` paints it from the Engine's materials plus these.
@@ -35,7 +35,7 @@ def model() -> list[dict]:
             bone("cog_moss", "cog_spin", moss)]
 
 
-MATERIALS = {"cog_wheel": {"material": "wood"},
+MATERIALS = {"cog_wheel": {"material": "brass"},
              "cog_hub": {"material": "andesite"},
              "cog_moss": {"material": "foliage", "cracks": "none"}}
 

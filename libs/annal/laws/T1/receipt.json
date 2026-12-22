@@ -18,8 +18,8 @@
   "sources": [
     {
       "path": "LAWS.curve",
-      "sha256": "de2760766ca3fa9e4384609196065c33f8f1454db036fa5d59c5ff5e55a9e87f",
-      "bytes": 3492
+      "sha256": "452c073e0f9f6aacc9af40b4c8be8798bef08ce12cfd39a82b9282d078a46aa9",
+      "bytes": 3689
     },
     {
       "path": "model.curve",

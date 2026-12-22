@@ -46,7 +46,7 @@ public final class SourSpread {
     public static int effectiveChance(ServerLevel level) {
         int base = level.getGameRules().getInt(SourGround.SPREAD);
         if (base <= 0) return 0;
-        return sealBroken(level) ? Math.min(100, base * SEAL_MULT) : Math.min(100, base);
+        return sealBroken(level) ? (int) Math.min(100L, (long) base * SEAL_MULT) : Math.min(100, base);
     }
 
     /** One random tick of the sour block at {@code from}. Returns whether it soured a neighbour. */

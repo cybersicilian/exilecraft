@@ -18,6 +18,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -83,9 +84,22 @@ public final class AfflictionGearGameTest {
                 new MaterialNBT(List.of(mat("tconstruct:leather"), mat("tconstruct:leather"))));
         h.assertTrue(fur.is(AfflictionGear.BEAST_FORM_ARMOR), "fur_chestplate carries #exile_tinkers:beast_form_armor");
         ServerPlayer wolf = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "wolf-fur-test"));
-        wolf.getInventory().items.set(0, fur.copy());
         Map<EquipmentSlot, ItemStack> expected = new EnumMap<>(EquipmentSlot.class);
         expected.put(EquipmentSlot.CHEST, fur.copy());
+        var at = h.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        wolf.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        ItemEntity dropped = new ItemEntity(h.getLevel(), wolf.getX(), wolf.getY(), wolf.getZ(), fur.copy());
+        dropped.setPickUpDelay(100);
+        dropped.setTarget(hunter.getUUID());
+        h.assertTrue(h.getLevel().addFreshEntity(dropped), "placed another player's matching armour");
+        try {
+            AfflictionGear.restoreStrippedFur(wolf, expected);
+            h.assertTrue(wolf.getItemBySlot(EquipmentSlot.CHEST).isEmpty() && dropped.isAlive()
+                    && ItemStack.isSameItemSameComponents(dropped.getItem(), fur), "another player's drop stays put");
+        } finally {
+            dropped.discard();
+        }
+        wolf.getInventory().items.set(0, fur.copy());
         AfflictionGear.restoreStrippedFur(wolf, expected);
         h.assertTrue(wolf.getItemBySlot(EquipmentSlot.CHEST).is(furChestItem),
                 "stripped fur_chestplate re-equips in beast form");

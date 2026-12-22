@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.work.Step;
@@ -57,6 +58,7 @@ public final class SaltPanBlock extends Block implements Tell.Source {
     public static final IntegerProperty WATER = IntegerProperty.create("water", 0, CampRules.PAN_WATER);
     public static final IntegerProperty SALT = IntegerProperty.create("salt", 0, CampRules.PAN_SALT_MAX);
     public static final BooleanProperty SEAWATER = BooleanProperty.create("seawater");
+    public static final BooleanProperty BITTERN = BooleanProperty.create("bittern");
     /** Biomes whose water is seawater. */
     public static final TagKey<Biome> SALT_WATER =
             TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "salt_water"));
@@ -67,7 +69,7 @@ public final class SaltPanBlock extends Block implements Tell.Source {
 
     public SaltPanBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(WATER, 0).setValue(SALT, 0).setValue(SEAWATER, false));
+        registerDefaultState(stateDefinition.any().setValue(WATER, 0).setValue(SALT, 0).setValue(SEAWATER, false).setValue(BITTERN, false));
     }
 
     @Override
@@ -75,7 +77,7 @@ public final class SaltPanBlock extends Block implements Tell.Source {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(WATER, SALT, SEAWATER);
+        builder.add(WATER, SALT, SEAWATER, BITTERN);
     }
 
     @Override
@@ -104,7 +106,8 @@ public final class SaltPanBlock extends Block implements Tell.Source {
         BlockState next = state.setValue(WATER, water);
         if (water == 0) {
             int salt = CampRules.saltPerPan(state.getValue(SEAWATER), random.nextDouble());
-            next = next.setValue(SALT, CampRules.addSalt(state.getValue(SALT), salt)).setValue(SEAWATER, false);
+            next = next.setValue(SALT, CampRules.addSalt(state.getValue(SALT), salt))
+                    .setValue(BITTERN, state.getValue(BITTERN) || state.getValue(SEAWATER)).setValue(SEAWATER, false);
         }
         level.setBlock(pos, next, Block.UPDATE_ALL);
     }
@@ -147,10 +150,14 @@ public final class SaltPanBlock extends Block implements Tell.Source {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         int salt = state.getValue(SALT);
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (salt > 0) {
+        if (salt > 0 && state.getValue(WATER) == 0) {
+            if (state.getValue(BITTERN)) {
+                ItemStack bittern = new ItemStack(AlchemyRegistry.BITTERN_RESIDUE.get());
+                if (!player.getInventory().add(bittern)) Block.popResource(level, pos.above(), bittern);
+            }
             ItemStack out = new ItemStack(saltItem(), salt);
             if (!player.getInventory().add(out)) Block.popResource(level, pos.above(), out);
-            level.setBlock(pos, state.setValue(SALT, 0), Block.UPDATE_ALL);
+            level.setBlock(pos, state.setValue(SALT, 0).setValue(BITTERN, false), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.6f, 1.4f);
         } else {
             // the water in the pan is drawn at its level; a dry pan asks for a bucket
@@ -167,6 +174,7 @@ public final class SaltPanBlock extends Block implements Tell.Source {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && state.getValue(SALT) > 0 && !level.isClientSide()) {
             Block.popResource(level, pos, new ItemStack(saltItem(), state.getValue(SALT)));
+            if (state.getValue(BITTERN)) Block.popResource(level, pos, new ItemStack(AlchemyRegistry.BITTERN_RESIDUE.get()));
         }
         super.onRemove(state, level, pos, newState, moved);
     }

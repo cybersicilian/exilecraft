@@ -36,6 +36,8 @@
     "exclude": ["manifold:lab"],
     "kitchen_unlocks": {
       "1": ["autumnity:cooked_turkey", "autumnity:foul_soup", "autumnity:pumpkin_bread", "minecraft:cake", "minecraft:cookie", "minecraft:pumpkin_pie"],
+      "6": ["exile_core:lamplit_chowder", "exile_core:bloom_berry_tart"],
+      "8": ["exile_core:chorus_dumplings", "exile_core:chorus_brittle"],
       "9": ["exile_core:space_ration"]
     },
     "count": {"per_act": 10, "items_per_unit": 4, "max": 400},

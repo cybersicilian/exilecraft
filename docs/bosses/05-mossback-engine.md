@@ -410,7 +410,7 @@ crowd.
 
 | Drop | First kill | Repeat kill |
 | --- | --- | --- |
-| **Gearwork Heart** (core; heads Act 4's tab, and goes into the Foundry Keeper's Cold Crucible to make the Keeper's Crucible: Ian's Q7, 2026-12-16, #3567. Its old job, opening first electricity, is stale: electricity is Act 3's work before the fight, #1326) | One for each player present at the wake who is still in range | 1 in 3, one per kill |
+| **Gearwork Heart** (core; heads Act 4's tab, and is crafted with the Foundry Keeper's Cold Crucible into the Keeper's Crucible, enabling Tinkers alloying: Ian's Q7, 2026-12-16, #3567. Its old job, opening first electricity, is stale: electricity is Act 3's work before the fight, #1326) | One for each player present at the wake who is still in range | 1 in 3, one per kill |
 | **Verdigris scrapings** (raw verdigris; mixed with copper in a Create mixer into Verdigris alloy, the Tinkers head, binding and armor material, "Grows back durability in sunlight", act 3; see Open questions) | 8-12 | 4-6 |
 | **Mossback plating** (trophy part: Tinkers chestplate plating, moss-grown look, Verdigris alloy stats) | 1 | 1 in 10 |
 | Apotheosis gems | 1 uncommon, 20% chance of a rare | 1 common, 10% chance of an uncommon |

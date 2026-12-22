@@ -70,7 +70,12 @@ public final class ProvocationRules {
          * clears the counter and begins cooldown), else {@link Outcome#QUIET}.
          */
         public Step record(long regionKey, Row row, int amount, int act, long tick) {
-            Key key = new Key(regionKey, row.id());
+            return record(regionKey, row, row.id(), amount, act, tick);
+        }
+
+        /** A distinct counter key permits independent populations under the same rule. */
+        public Step record(long regionKey, Row row, String counterId, int amount, int act, long tick) {
+            Key key = new Key(regionKey, counterId);
             int before = counts.getOrDefault(key, 0);
             if (amount <= 0 || act < row.minAct()) {
                 return new Step(Outcome.QUIET, row, before);
@@ -79,16 +84,17 @@ public final class ProvocationRules {
             if (last != Long.MIN_VALUE && tick - last < row.cooldownTicks()) {
                 return new Step(Outcome.QUIET, row, before);
             }
-            int after = before + amount;
+            int after = (int) Math.min(Integer.MAX_VALUE, (long) before + amount);
+            if (before < row.warnAt() && after >= row.warnAt()) {
+                counts.put(key, Math.min(after, row.spawnAt() - 1));
+                return new Step(Outcome.WARN, row, counts.get(key));
+            }
             if (before < row.spawnAt() && after >= row.spawnAt()) {
                 counts.remove(key);
                 lastSpawns.put(key, tick);
                 return new Step(Outcome.SPAWN, row, row.spawnAt());
             }
             counts.put(key, after);
-            if (before < row.warnAt() && after >= row.warnAt()) {
-                return new Step(Outcome.WARN, row, after);
-            }
             return new Step(Outcome.QUIET, row, after);
         }
     }

@@ -1,0 +1,23 @@
+{
+  "_comment": "Act 6 accessories (#1145): its 4 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act5/accessories"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:echo_kit"
+    },
+    {
+      "item": "exile_core:foundry_kit"
+    }
+  ],
+  "count": 61,
+  "time": 30,
+  "unlocks": [
+    "exile_core:mourners_mask",
+    "exile_core:petrel_wings",
+    "exile_core:reel_winch",
+    "exile_core:stride_air_soles"
+  ],
+  "order": 600
+}

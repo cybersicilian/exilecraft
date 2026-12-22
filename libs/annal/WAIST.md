@@ -55,8 +55,10 @@ Nesting is at most 64 deep.
 - **`seg-<first_seq as 16 hex digits>-<first 16 hex digits of id>`**: one sealed segment. Its id is the hash of its
   bytes.
 - **`tail-<branch>.wal`**: that branch's rows not yet sealed. Each frame is: varint length, the row's bytes, the tag
-  of the row's bytes. Reading stops at the first frame that is cut short or does not match its tag; rows already in
-  a segment are ignored.
+  of the row's bytes. A zero length instead marks a batch: it is followed by a varint length, a body containing
+  complete ordinary row frames, and the tag of that entire body. Batches are nonempty and cannot nest. Recovery
+  accepts all of a batch or none. Reading stops at the first frame that is cut short or does not match its tag;
+  rows already in a segment are ignored. Older readers cannot read batch frames and must be upgraded before use.
 - **`c-<id as 64 hex digits>`**: one chunk of a snapshot (below). Its id is the hash of its bytes.
 
 A row of kind 4294967295 is a culled row: compaction kept its place and time and dropped its roles, causes and

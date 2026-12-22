@@ -20,6 +20,21 @@
           "weight": 2
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:amp_eel_organ"
+        }
+      ]
     }
   ]
 }

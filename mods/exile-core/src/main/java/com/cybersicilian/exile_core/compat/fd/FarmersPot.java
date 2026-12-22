@@ -30,7 +30,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * Farmer's Delight's cooking pot for the kitchen hub (#3132; docs/process-command-centers.md § The kitchen): discovers
@@ -46,6 +45,7 @@ public final class FarmersPot {
     private static final String RECIPE_CLASS = "vectorwing.farmersdelight.common.crafting.CookingPotRecipe";
     private static final String POT_BE_CLASS = "vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity";
     private static final int DEFAULT_COOK_TICKS = 200;
+    private static final int INGREDIENT_SLOTS = 6, CONTAINER_SLOT = 7, OUTPUT_SLOT = 8;
 
     private static volatile boolean handlesResolved;
     @Nullable private static MethodHandle outputContainer;
@@ -126,21 +126,22 @@ public final class FarmersPot {
     }
 
     /**
-     * Loads {@code ingredients} into the pot's top slots (1..6) and {@code container} (if any) into its side container
+     * Loads {@code ingredients} into the pot's top slots (0..5) and {@code container} (if any) into its side container
      * slot, exactly as a hand/hopper does. Returns true when every item landed cleanly.
      */
     public static boolean load(ServerLevel level, BlockPos pos, List<ItemStack> ingredients, ItemStack container) {
         if (!isEmpty(level, pos)) return false;
         IItemHandler top = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
         if (top == null) return false;
-        for (ItemStack s : ingredients) {
-            if (s.isEmpty()) continue;
-            if (!ItemHandlerHelper.insertItem(top, s.copy(), false).isEmpty()) return false;
-        }
-        if (!container.isEmpty()) {
-            IItemHandler side = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.NORTH);
-            if (side == null || !ItemHandlerHelper.insertItem(side, container.copy(), false).isEmpty()) return false;
-        }
+        IItemHandler side = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.NORTH);
+        if (ingredients.size() > INGREDIENT_SLOTS || top.getSlots() < INGREDIENT_SLOTS
+                || (!container.isEmpty() && (side == null || side.getSlots() <= CONTAINER_SLOT))) return false;
+        // Each recipe ingredient occupies a separate slot, including repeated identical items.
+        for (int i = 0; i < ingredients.size(); i++)
+            if (!top.insertItem(i, ingredients.get(i).copy(), true).isEmpty()) return false;
+        if (!container.isEmpty() && !side.insertItem(CONTAINER_SLOT, container.copy(), true).isEmpty()) return false;
+        for (int i = 0; i < ingredients.size(); i++) top.insertItem(i, ingredients.get(i).copy(), false);
+        if (!container.isEmpty()) side.insertItem(CONTAINER_SLOT, container.copy(), false);
         return true;
     }
 
@@ -190,11 +191,7 @@ public final class FarmersPot {
     private static ItemStack peekOutput(ServerLevel level, BlockPos pos) {
         IItemHandler out = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.DOWN);
         if (out == null) return ItemStack.EMPTY;
-        for (int i = 0; i < out.getSlots(); i++) {
-            ItemStack s = out.getStackInSlot(i);
-            if (!s.isEmpty()) return s;
-        }
-        return ItemStack.EMPTY;
+        return out.getSlots() > OUTPUT_SLOT ? out.getStackInSlot(OUTPUT_SLOT) : ItemStack.EMPTY;
     }
 
     @Nullable

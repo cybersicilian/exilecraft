@@ -106,6 +106,7 @@
   "block.exile_core.cooks_table": "Cook's Table",
   "item.exile_core.rot": "Rot",
   "item.exile_core.note": "Folded Note",
+  "item.exile_core.bittern_residue": "Bittern Residue",
   "block.exile_core.salt_pan": "Salt Pan",
   "item.exile_core.bow_drill": "Bow Drill",
   "item.exile_core.ash_flatbread": "Ash Flatbread",
@@ -8413,8 +8414,10 @@
   "exile_core.ponder.census_board.text_1": "Use it in a town to pin up a face for everyone who lives there.",
   "exile_core.ponder.census_board.text_2": "Point at one to read their work and what is on their mind.",
   "exile_core.ponder.notice_board.header": "Notice Board",
-  "exile_core.ponder.notice_board.text_1": "Use it to pin the town's asks on it.",
-  "exile_core.ponder.notice_board.text_2": "Pick an ask to take it on; sneak-pick it to hand in what you carry for it.",
+  "exile_core.ponder.notice_board.text_1": "Each sheet is something the town wants or wants known.",
+  "exile_core.ponder.notice_board.text_2": "Point at one to read it and use it to take it on.",
+  "exile_core.ponder.notice_board.text_3": "Use it again with the goods on you to hand them in.",
+  "exile_core.ponder.notice_board.text_4": "The wheel turns the pages.",
   "exile_core.ponder.display_case.header": "Display Case",
   "exile_core.ponder.display_case.text_1": "Use an item on the empty case to set it inside.",
   "exile_core.ponder.display_case.text_2": "Use it with an empty hand to take it back out.",
@@ -11273,5 +11276,7 @@
   "item.exile_core.stride_air_soles": "Stride-Air Soles",
   "item.exile_core.stride_air_soles.desc": "Walk off a ledge and you keep walking on air for a second and a half. Jump or sneak to drop",
   "item.exile_core.mourners_mask": "Mourner's Mask",
-  "item.exile_core.mourners_mask.desc": "A foe you kill rises to fight beside you for 20 seconds. One at a time; champions and bosses stay dead"
+  "item.exile_core.mourners_mask.desc": "A foe you kill rises to fight beside you for 20 seconds. One at a time; champions and bosses stay dead",
+  "exile_core.bestiary.terramity.super_sniffer.behaviour": "Real lightning calls it from a sniffer. Watch its wind-ups and leave the Spirit Bomb’s wide path.",
+  "exile_core.bestiary.terramity.ultra_sniffer.behaviour": "Real lightning strikes a phase-two Super near defeat to call it. Read its slams and move clear of the expanding shockwaves."
 }

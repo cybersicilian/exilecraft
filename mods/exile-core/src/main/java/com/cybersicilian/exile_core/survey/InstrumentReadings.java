@@ -213,9 +213,10 @@ public final class InstrumentReadings {
     /** Records a kill by {@code player} for the Tally Counter. */
     public static void recordKill(ServerPlayer player, EntityType<?> type) {
         Tracker t = TRACKERS.computeIfAbsent(player.getUUID(), k -> new Tracker());
+        boolean sameType = t.lastKill == type;
         t.lastKill = type;
         int stat = player.getStats().getValue(Stats.ENTITY_KILLED.get(type));
-        t.lastKillCount = Math.max(stat, t.lastKillCount + 1);
+        t.lastKillCount = Math.max(stat + 1, sameType ? t.lastKillCount + 1 : 1);
     }
 
     private static void pruneHits(Tracker t, long now) {
@@ -249,7 +250,8 @@ public final class InstrumentReadings {
             if ((carried & m.bit()) == 0) continue;
             Reading r = read(player, m);
             fractions[m.ordinal()] = Mth.clamp(r.fraction(), 0f, 1f);
-            details[m.ordinal()] = r.detail();
+            String detail = r.detail();
+            details[m.ordinal()] = detail.length() <= 64 ? detail : detail.substring(0, detail.offsetByCodePoints(0, Math.min(63, detail.codePointCount(0, detail.length())))) + "…";
             if (r.alert()) alert |= m.bit();
         }
         return new Snapshot(carried, alert, fractions, details);

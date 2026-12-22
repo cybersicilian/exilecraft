@@ -50,5 +50,9 @@ by shafts, to a millstone at its foot or a shaft under the floor.
 
 Tracked in [#2700](https://github.com/cybersicilian/exilecraft/issues/2700): the mill's own working sound
 (`exile_core:machine.windmill`, never a vanilla stand-in); worldgen mills in towns (Millenaire/LTAB `big_windmill`).
-Done: `power/wind/WindMillGameTest` forms the mill from the file and checks the windshaft's speed and the sweep; the
-Landfall node fires on forming; speed upgrades.
+Implemented, awaiting compilation and runtime verification: the Landfall node fires on forming and speed upgrades apply.
+`power/wind/WindMillGameTest` builds from the definition and checks the speed registry and sweep, but it skips with a
+success when Create is unavailable and does not check the bearing's actual generated speed or goggles. Run with Create
+loaded, assert the bearing itself generates and stops, and verify the client rendering and goggles in game. The existing
+LTAB plains structure set includes `big_windmill`, but its appearance and association with towns are unverified; it
+does not establish that a formed mill generates there. The working sound and town integration remain to be implemented.

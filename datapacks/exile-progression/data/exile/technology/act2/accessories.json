@@ -1,0 +1,25 @@
+{
+  "_comment": "Act 2 accessories (#1145): its 6 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "prerequisites": [
+    "exile:act1/accessories"
+  ],
+  "ingredients": [
+    {
+      "item": "exile_core:shardglass_kit"
+    },
+    {
+      "item": "exile_core:brass_kit"
+    }
+  ],
+  "count": 22,
+  "time": 10,
+  "unlocks": [
+    "exile_core:dancers_charm",
+    "exile_core:hobnail_stompers",
+    "exile_core:knife_bandolier",
+    "exile_core:trackers_nosegay",
+    "exile_core:waxwing_pinions",
+    "exile_core:weighted_pommel"
+  ],
+  "order": 200
+}

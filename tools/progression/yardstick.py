@@ -346,6 +346,18 @@ def table(data):
         aim = span(data["target"][b["act"]]["budgets"]["boss"]["health_solo"], "{:.0f}")
         lines.append(f"| {b['boss']} | {b['act']} | {b['health']:g} | {span(b['window'], '{:.0f}')} | "
                      f"{b['share_of_low']:.2f} | {b['verdict']} | {aim} |" if b["health"] else f"| {b['boss']} | {b['act']} | not found | | | | {aim} |")
+    lines += ["", "## Summoner estimate", "",
+              "At each act's low-end boss health, using the best modeled class plus its usual constructs,",
+              "both at the boss window's 40% uptime. This is arithmetic, not a fight test: golem access,",
+              "survival, weak points and boss damage reductions can change the result.", "",
+              "| Act | Constructs DPS | All-in DPS / road | Estimated seconds |",
+              "|---|---|---|---|"]
+    for r, t in zip(data["acts"], data["target"]):
+        if r["act"] < 5:
+            continue
+        hp = t["budgets"]["boss"]["health_solo"][0]
+        dps = t["dps_all_in"]
+        lines.append(f"| {r['act']} | {r['owed']['summoning']['dps']:.1f} | {dps:.1f} / {t['dps']:.1f} | {hp / (dps * 0.4):.0f} |")
     lines += ["", "Vanilla for comparison: a zombie has 20 health and hits for 3 (Normal); an iron golem 100 and 7-21."]
     lines += owed_table(data) + ["", "## Not counted yet", ""] + [f"- {o}" for o in data["still_owed"]]
     return "\n".join(lines) + "\n"

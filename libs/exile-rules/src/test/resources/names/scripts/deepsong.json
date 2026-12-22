@@ -1,0 +1,1067 @@
+{
+ "script": {
+  "name": "Deepsong",
+  "kind": "block",
+  "kind_why": "set by # script.kind",
+  "style": "round",
+  "style_why": "set by # script.style",
+  "cell": 16,
+  "weight": 1,
+  "base": 8,
+  "direction": "ltr",
+  "font": "exile_core:script/deepsong",
+  "digraphs": [
+   "lh",
+   "ph",
+   "th",
+   "ng",
+   "gl",
+   "bl"
+  ],
+  "inherent_vowel": "o",
+  "vowels": [
+   "a",
+   "o",
+   "u"
+  ],
+  "signs": true,
+  "figures": [
+   "U+0030",
+   "U+0031",
+   "U+0032",
+   "U+0033",
+   "U+0034",
+   "U+0035",
+   "U+0036",
+   "U+0037"
+  ],
+  "minecraft": [
+   {
+    "font": "exile_core:script/deepsong",
+    "height": 16,
+    "ascent": 15,
+    "use": "inscriptions: signs, banners, stones (1:1 pixels)"
+   },
+   {
+    "font": "exile_core:script/deepsong_line",
+    "height": 8,
+    "ascent": 8,
+    "use": "lines of text: chat, books, tooltips"
+   }
+  ],
+  "affixes": {},
+  "bands": {
+   "tip": 0,
+   "lab": 2,
+   "back": 4
+  },
+  "marks": {
+   "stop": "hook",
+   "nasal": "tick",
+   "fric": "fall",
+   "sib": "pocket",
+   "liquid": "bar"
+  },
+  "vowel_form": "ring",
+  "glyph": {
+   "cell": [
+    11,
+    16
+   ],
+   "top": 0,
+   "baseline": 14,
+   "ascent": 15,
+   "space": 5,
+   "advance": "rightmost ink column + 2",
+   "bitmap": "rows from the cell's top, '#' ink, '.' none"
+  },
+  "units": [
+   {
+    "key": "o",
+    "char": "U+006F"
+   },
+   {
+    "key": "a",
+    "char": "U+0061"
+   },
+   {
+    "key": "l",
+    "char": "U+006C"
+   },
+   {
+    "key": "u",
+    "char": "U+0075"
+   },
+   {
+    "key": "m",
+    "char": "U+006D"
+   },
+   {
+    "key": "n",
+    "char": "U+006E"
+   },
+   {
+    "key": "th",
+    "char": "U+E000"
+   },
+   {
+    "key": "g",
+    "char": "U+0067"
+   },
+   {
+    "key": "ng",
+    "char": "U+E001"
+   },
+   {
+    "key": "bl",
+    "char": "U+E002"
+   },
+   {
+    "key": "gl",
+    "char": "U+E003"
+   },
+   {
+    "key": "h",
+    "char": "U+0068"
+   },
+   {
+    "key": "lh",
+    "char": "U+E004"
+   },
+   {
+    "key": "ph",
+    "char": "U+E005"
+   },
+   {
+    "key": "v",
+    "char": "U+0076"
+   },
+   {
+    "key": "w",
+    "char": "U+0077"
+   },
+   {
+    "key": "0",
+    "char": "U+0030"
+   },
+   {
+    "key": "1",
+    "char": "U+0031"
+   },
+   {
+    "key": "2",
+    "char": "U+0032"
+   },
+   {
+    "key": "3",
+    "char": "U+0033"
+   },
+   {
+    "key": "4",
+    "char": "U+0034"
+   },
+   {
+    "key": "5",
+    "char": "U+0035"
+   },
+   {
+    "key": "6",
+    "char": "U+0036"
+   },
+   {
+    "key": "7",
+    "char": "U+0037"
+   },
+   {
+    "key": ".",
+    "char": "U+002E"
+   },
+   {
+    "key": ",",
+    "char": "U+002C"
+   },
+   {
+    "key": ":",
+    "char": "U+003A"
+   },
+   {
+    "key": ";",
+    "char": "U+003B"
+   },
+   {
+    "key": "!",
+    "char": "U+0021"
+   },
+   {
+    "key": "?",
+    "char": "U+003F"
+   },
+   {
+    "key": "-",
+    "char": "U+002D"
+   },
+   {
+    "key": "'",
+    "char": "U+0027"
+   },
+   {
+    "key": "\"",
+    "char": "U+0022"
+   },
+   {
+    "key": "(",
+    "char": "U+0028"
+   },
+   {
+    "key": ")",
+    "char": "U+0029"
+   },
+   {
+    "key": "|o|",
+    "char": "U+E400"
+   },
+   {
+    "key": "|a|l",
+    "char": "U+E401"
+   },
+   {
+    "key": "|o|l",
+    "char": "U+E402"
+   },
+   {
+    "key": "|u|",
+    "char": "U+E403"
+   },
+   {
+    "key": "|a|",
+    "char": "U+E404"
+   },
+   {
+    "key": "|a|m",
+    "char": "U+E405"
+   },
+   {
+    "key": "|a|n",
+    "char": "U+E406"
+   },
+   {
+    "key": "|a|ng",
+    "char": "U+E407"
+   },
+   {
+    "key": "|a|th",
+    "char": "U+E408"
+   },
+   {
+    "key": "|o|th",
+    "char": "U+E409"
+   },
+   {
+    "key": "|o|m",
+    "char": "U+E40A"
+   },
+   {
+    "key": "lh|o|",
+    "char": "U+E40B"
+   },
+   {
+    "key": "m|o|",
+    "char": "U+E40C"
+   },
+   {
+    "key": "th|o|",
+    "char": "U+E40D"
+   },
+   {
+    "key": "|u|l",
+    "char": "U+E40E"
+   },
+   {
+    "key": "bl|o|",
+    "char": "U+E40F"
+   },
+   {
+    "key": "gl|o|",
+    "char": "U+E410"
+   },
+   {
+    "key": "h|o|",
+    "char": "U+E411"
+   },
+   {
+    "key": "l|o|",
+    "char": "U+E412"
+   },
+   {
+    "key": "n|o|",
+    "char": "U+E413"
+   },
+   {
+    "key": "ph|o|",
+    "char": "U+E414"
+   },
+   {
+    "key": "v|o|",
+    "char": "U+E415"
+   },
+   {
+    "key": "w|o|",
+    "char": "U+E416"
+   },
+   {
+    "key": "|o|n",
+    "char": "U+E417"
+   },
+   {
+    "key": "|o|ng",
+    "char": "U+E418"
+   },
+   {
+    "key": "bl|a|l",
+    "char": "U+E419"
+   },
+   {
+    "key": "bl|o|th",
+    "char": "U+E41A"
+   },
+   {
+    "key": "bl|u|",
+    "char": "U+E41B"
+   },
+   {
+    "key": "bl|u|ng",
+    "char": "U+E41C"
+   },
+   {
+    "key": "gl|a|ng",
+    "char": "U+E41D"
+   },
+   {
+    "key": "gl|o|l",
+    "char": "U+E41E"
+   },
+   {
+    "key": "gl|u|",
+    "char": "U+E41F"
+   },
+   {
+    "key": "gl|u|n",
+    "char": "U+E420"
+   },
+   {
+    "key": "h|a|l",
+    "char": "U+E421"
+   },
+   {
+    "key": "h|o|th",
+    "char": "U+E422"
+   },
+   {
+    "key": "h|u|",
+    "char": "U+E423"
+   },
+   {
+    "key": "h|u|ng",
+    "char": "U+E424"
+   },
+   {
+    "key": "lh|a|l",
+    "char": "U+E425"
+   },
+   {
+    "key": "lh|u|",
+    "char": "U+E426"
+   },
+   {
+    "key": "lh|u|l",
+    "char": "U+E427"
+   },
+   {
+    "key": "l|a|n",
+    "char": "U+E428"
+   },
+   {
+    "key": "l|o|m",
+    "char": "U+E429"
+   },
+   {
+    "key": "l|u|",
+    "char": "U+E42A"
+   },
+   {
+    "key": "l|u|l",
+    "char": "U+E42B"
+   },
+   {
+    "key": "m|a|l",
+    "char": "U+E42C"
+   },
+   {
+    "key": "m|u|",
+    "char": "U+E42D"
+   },
+   {
+    "key": "m|u|l",
+    "char": "U+E42E"
+   },
+   {
+    "key": "n|a|l",
+    "char": "U+E42F"
+   },
+   {
+    "key": "n|o|th",
+    "char": "U+E430"
+   },
+   {
+    "key": "n|u|",
+    "char": "U+E431"
+   },
+   {
+    "key": "n|u|ng",
+    "char": "U+E432"
+   },
+   {
+    "key": "ph|a|n",
+    "char": "U+E433"
+   },
+   {
+    "key": "ph|o|m",
+    "char": "U+E434"
+   },
+   {
+    "key": "ph|u|",
+    "char": "U+E435"
+   },
+   {
+    "key": "ph|u|l",
+    "char": "U+E436"
+   },
+   {
+    "key": "th|a|l",
+    "char": "U+E437"
+   },
+   {
+    "key": "th|u|",
+    "char": "U+E438"
+   },
+   {
+    "key": "th|u|l",
+    "char": "U+E439"
+   },
+   {
+    "key": "v|a|ng",
+    "char": "U+E43A"
+   },
+   {
+    "key": "v|o|l",
+    "char": "U+E43B"
+   },
+   {
+    "key": "v|u|",
+    "char": "U+E43C"
+   },
+   {
+    "key": "v|u|n",
+    "char": "U+E43D"
+   },
+   {
+    "key": "w|a|n",
+    "char": "U+E43E"
+   },
+   {
+    "key": "w|o|m",
+    "char": "U+E43F"
+   },
+   {
+    "key": "w|u|",
+    "char": "U+E440"
+   },
+   {
+    "key": "w|u|l",
+    "char": "U+E441"
+   },
+   {
+    "key": "|u|m",
+    "char": "U+E442"
+   },
+   {
+    "key": "|u|n",
+    "char": "U+E443"
+   },
+   {
+    "key": "|u|ng",
+    "char": "U+E444"
+   },
+   {
+    "key": "|u|th",
+    "char": "U+E445"
+   },
+   {
+    "key": "bl|a|",
+    "char": "U+E446"
+   },
+   {
+    "key": "gl|a|",
+    "char": "U+E447"
+   },
+   {
+    "key": "g|a|",
+    "char": "U+E448"
+   },
+   {
+    "key": "g|o|",
+    "char": "U+E449"
+   },
+   {
+    "key": "g|u|",
+    "char": "U+E44A"
+   },
+   {
+    "key": "h|a|",
+    "char": "U+E44B"
+   },
+   {
+    "key": "lh|a|",
+    "char": "U+E44C"
+   },
+   {
+    "key": "l|a|",
+    "char": "U+E44D"
+   },
+   {
+    "key": "m|a|",
+    "char": "U+E44E"
+   },
+   {
+    "key": "ng|a|",
+    "char": "U+E44F"
+   },
+   {
+    "key": "ng|o|",
+    "char": "U+E450"
+   },
+   {
+    "key": "ng|u|",
+    "char": "U+E451"
+   },
+   {
+    "key": "n|a|",
+    "char": "U+E452"
+   },
+   {
+    "key": "ph|a|",
+    "char": "U+E453"
+   },
+   {
+    "key": "th|a|",
+    "char": "U+E454"
+   },
+   {
+    "key": "v|a|",
+    "char": "U+E455"
+   },
+   {
+    "key": "w|a|",
+    "char": "U+E456"
+   }
+  ]
+ },
+ "cases": [
+  [
+   "a",
+   ""
+  ],
+  [
+   "al",
+   ""
+  ],
+  [
+   "alg",
+   "g"
+  ],
+  [
+   "alm",
+   "m"
+  ],
+  [
+   "am",
+   ""
+  ],
+  [
+   "an",
+   ""
+  ],
+  [
+   "ang",
+   ""
+  ],
+  [
+   "ath",
+   ""
+  ],
+  [
+   "blalg",
+   "g"
+  ],
+  [
+   "bloa",
+   ""
+  ],
+  [
+   "bloolm",
+   "m"
+  ],
+  [
+   "bloth",
+   ""
+  ],
+  [
+   "blual",
+   ""
+  ],
+  [
+   "blung",
+   ""
+  ],
+  [
+   "glang",
+   ""
+  ],
+  [
+   "gloath",
+   ""
+  ],
+  [
+   "glolm",
+   "m"
+  ],
+  [
+   "gloom",
+   ""
+  ],
+  [
+   "glualg",
+   "g"
+  ],
+  [
+   "glun",
+   ""
+  ],
+  [
+   "halg",
+   "g"
+  ],
+  [
+   "hoa",
+   ""
+  ],
+  [
+   "hoolm",
+   "m"
+  ],
+  [
+   "hoth",
+   ""
+  ],
+  [
+   "hual",
+   ""
+  ],
+  [
+   "hung",
+   ""
+  ],
+  [
+   "lan",
+   ""
+  ],
+  [
+   "lhal",
+   ""
+  ],
+  [
+   "lho",
+   ""
+  ],
+  [
+   "lhoam",
+   ""
+  ],
+  [
+   "lhooth",
+   ""
+  ],
+  [
+   "lhuan",
+   ""
+  ],
+  [
+   "lhulg",
+   "g"
+  ],
+  [
+   "loalm",
+   "m"
+  ],
+  [
+   "lom",
+   ""
+  ],
+  [
+   "loo",
+   ""
+  ],
+  [
+   "luang",
+   ""
+  ],
+  [
+   "lul",
+   ""
+  ],
+  [
+   "mal",
+   ""
+  ],
+  [
+   "mo",
+   ""
+  ],
+  [
+   "moam",
+   ""
+  ],
+  [
+   "mooth",
+   ""
+  ],
+  [
+   "muan",
+   ""
+  ],
+  [
+   "mulg",
+   "g"
+  ],
+  [
+   "nalg",
+   "g"
+  ],
+  [
+   "noa",
+   ""
+  ],
+  [
+   "noolm",
+   "m"
+  ],
+  [
+   "noth",
+   ""
+  ],
+  [
+   "nual",
+   ""
+  ],
+  [
+   "nung",
+   ""
+  ],
+  [
+   "o",
+   ""
+  ],
+  [
+   "oa",
+   ""
+  ],
+  [
+   "oal",
+   ""
+  ],
+  [
+   "oalg",
+   "g"
+  ],
+  [
+   "oalm",
+   "m"
+  ],
+  [
+   "oam",
+   ""
+  ],
+  [
+   "oan",
+   ""
+  ],
+  [
+   "oang",
+   ""
+  ],
+  [
+   "oath",
+   ""
+  ],
+  [
+   "ol",
+   ""
+  ],
+  [
+   "olg",
+   "g"
+  ],
+  [
+   "olm",
+   "m"
+  ],
+  [
+   "om",
+   ""
+  ],
+  [
+   "on",
+   ""
+  ],
+  [
+   "ong",
+   ""
+  ],
+  [
+   "oo",
+   ""
+  ],
+  [
+   "ool",
+   ""
+  ],
+  [
+   "oolg",
+   "g"
+  ],
+  [
+   "oolm",
+   "m"
+  ],
+  [
+   "oom",
+   ""
+  ],
+  [
+   "oon",
+   ""
+  ],
+  [
+   "oong",
+   ""
+  ],
+  [
+   "ooth",
+   ""
+  ],
+  [
+   "oth",
+   ""
+  ],
+  [
+   "phan",
+   ""
+  ],
+  [
+   "phoalm",
+   "m"
+  ],
+  [
+   "phom",
+   ""
+  ],
+  [
+   "phoo",
+   ""
+  ],
+  [
+   "phuang",
+   ""
+  ],
+  [
+   "phul",
+   ""
+  ],
+  [
+   "thal",
+   ""
+  ],
+  [
+   "tho",
+   ""
+  ],
+  [
+   "thoam",
+   ""
+  ],
+  [
+   "thooth",
+   ""
+  ],
+  [
+   "thuan",
+   ""
+  ],
+  [
+   "thulg",
+   "g"
+  ],
+  [
+   "u",
+   ""
+  ],
+  [
+   "ua",
+   ""
+  ],
+  [
+   "ual",
+   ""
+  ],
+  [
+   "ualg",
+   "g"
+  ],
+  [
+   "ualm",
+   "m"
+  ],
+  [
+   "uam",
+   ""
+  ],
+  [
+   "uan",
+   ""
+  ],
+  [
+   "uang",
+   ""
+  ],
+  [
+   "uath",
+   ""
+  ],
+  [
+   "ul",
+   ""
+  ],
+  [
+   "ulg",
+   "g"
+  ],
+  [
+   "ulm",
+   "m"
+  ],
+  [
+   "um",
+   ""
+  ],
+  [
+   "un",
+   ""
+  ],
+  [
+   "ung",
+   ""
+  ],
+  [
+   "uth",
+   ""
+  ],
+  [
+   "vang",
+   ""
+  ],
+  [
+   "voath",
+   ""
+  ],
+  [
+   "volm",
+   "m"
+  ],
+  [
+   "voom",
+   ""
+  ],
+  [
+   "vualg",
+   "g"
+  ],
+  [
+   "vun",
+   ""
+  ],
+  [
+   "wan",
+   ""
+  ],
+  [
+   "woalm",
+   "m"
+  ],
+  [
+   "wom",
+   ""
+  ],
+  [
+   "woo",
+   ""
+  ],
+  [
+   "wuang",
+   ""
+  ],
+  [
+   "wul",
+   ""
+  ],
+  [
+   "0",
+   "0"
+  ],
+  [
+   "7",
+   "7"
+  ],
+  [
+   "12",
+   "14"
+  ],
+  [
+   "19",
+   "23"
+  ],
+  [
+   "20",
+   "24"
+  ],
+  [
+   "144",
+   "220"
+  ],
+  [
+   "399",
+   "617"
+  ],
+  [
+   "2026",
+   "3752"
+  ],
+  [
+   "Year 59, the 3rd!",
+   "year 73, e 3rd!"
+  ],
+  [
+   "(q x) - 'zz'",
+   "(q x) - 'zz'"
+  ]
+ ]
+}

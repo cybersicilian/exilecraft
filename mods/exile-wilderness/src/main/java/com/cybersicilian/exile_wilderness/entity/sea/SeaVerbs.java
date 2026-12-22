@@ -1,13 +1,15 @@
 package com.cybersicilian.exile_wilderness.entity.sea;
 
 import com.cybersicilian.exile.rules.calendar.Season;
+import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile_core.sky.LocalSeasons;
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.entity.sea.SeaCreature.Kind;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +24,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -55,16 +56,14 @@ final class SeaVerbs {
     private static final long DAY = 24000;
     /** How far below itself a man o' war's threads sting. */
     static final int THREADS = 5;
-    /** The Fathom's depth below which the snailfish lives. */
-    static final int HADAL_BOTTOM = -900;
-
     private SeaVerbs() {
     }
 
     /** The kind's own rule for a spot to be born at, past "it is water". */
     static boolean spawns(Kind kind, LevelReader level, BlockPos pos) {
         return switch (kind) {
-            case SNAILFISH -> pos.getY() < HADAL_BOTTOM;
+            case SNAILFISH -> snailfishHabitat(level, pos);
+            case OARFISH -> OarfishDepth.deep(d -> level.getFluidState(pos.above(d)).is(FluidTags.WATER));
             case YETI_CRAB -> hotNear(level, pos, 6);
             case MAN_O_WAR -> !level.getFluidState(pos.above(2)).is(FluidTags.WATER);
             case HUMPBACK_WHALE -> humpbackSeason(level, pos);
@@ -72,23 +71,71 @@ final class SeaVerbs {
         };
     }
 
+    /** Deep water no more than eight blocks over a solid floor, with no air gap. */
+    static boolean snailfishHabitat(LevelReader level, BlockPos pos) {
+        return BottomHabitat.contains(pos.getY(),
+                d -> level.getFluidState(pos.below(d)).is(FluidTags.WATER),
+                d -> level.getBlockState(pos.below(d)).isSolid());
+    }
+
     /** Cold water in summer, the open sea the rest of the year; anywhere, in a world without local seasons. */
     private static boolean humpbackSeason(LevelReader level, BlockPos pos) {
         if (!(level instanceof net.minecraft.world.level.ServerLevelAccessor a) || !LocalSeasons.local(a.getLevel())) return true;
         boolean summer = LocalSeasons.at(a.getLevel(), pos).season() == Season.SUMMER;
         boolean cold = level.getBiome(pos).is(ExileWilderness.id("kelp_forest"));
+        return humpbackSeasonAllows(summer, cold);
+    }
+
+    static boolean humpbackSeasonAllows(boolean summer, boolean cold) {
         return summer == cold;
     }
 
-    /** A vent or magma within {@code reach}: where the yeti crab farms. */
-    static boolean hotNear(LevelReader level, BlockPos pos, int reach) {
-        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-reach, -3, -reach), pos.offset(reach, 3, reach))) {
-            BlockState s = level.getBlockState(p);
-            if (s.is(Blocks.MAGMA_BLOCK) || s.is(Blocks.LAVA)) return true;
-            String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
-            if (path.contains("vent") || path.contains("smoker") && !path.equals("smoker")) return true;
+    /** A water column reaching unobstructed air within four blocks. */
+    static boolean breachClear(LevelReader level, BlockPos pos) {
+        for (int dy = 1; dy <= 4; dy++) {
+            BlockPos above = pos.above(dy);
+            if (level.getBlockState(above).isAir()) return true;
+            if (!level.getFluidState(above).is(FluidTags.WATER)) return false;
         }
         return false;
+    }
+
+    /** Generated smokers have a magma tip up to seven blocks above their floor. */
+    static boolean hotNear(LevelReader level, BlockPos pos, int reach) {
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-reach, -3, -reach), pos.offset(reach, 7, reach))) {
+            if (level.getBlockState(p).is(Blocks.MAGMA_BLOCK)) return true;
+        }
+        return false;
+    }
+
+    static boolean besideKelp(LevelReader level, BlockPos pos) {
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            BlockState state = level.getBlockState(pos.relative(direction));
+            if (state.is(Blocks.KELP) || state.is(Blocks.KELP_PLANT)) return true;
+        }
+        return false;
+    }
+
+    @Nullable
+    static BlockPos kelpShelter(LevelReader level, BlockPos here) {
+        BlockPos best = null;
+        double distance = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(here.offset(-6, -2, -6), here.offset(6, 2, 6))) {
+            BlockState state = level.getBlockState(p);
+            if (!state.is(Blocks.KELP) && !state.is(Blocks.KELP_PLANT)) continue;
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockPos candidate = p.relative(direction);
+                BlockState space = level.getBlockState(candidate);
+                if (!level.getFluidState(candidate).is(FluidTags.WATER) || space.is(Blocks.KELP)
+                        || space.is(Blocks.KELP_PLANT) || !space.getCollisionShape(level, candidate).isEmpty()) continue;
+                double d = candidate.distSqr(here);
+                if (d < distance) {
+                    best = candidate.immutable();
+                    distance = d;
+                }
+            }
+        }
+        return best;
     }
 
     /** The kind's verb, this tick. Returns where it should head, or null to wander as it pleases. */
@@ -98,26 +145,28 @@ final class SeaVerbs {
         BlockPos here = c.blockPosition();
         switch (c.kind) {
             case NARWHAL -> {
-                // Breaks the ice over its head for a breathing hole; the hole is open water to fish at.
+                // Only open a surface: embedded ice or a roof would not make a fishable hole.
                 if (beat % 200 == 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(level, c)) {
                     for (int dy = 1; dy <= 5; dy++) {
                         BlockPos up = here.above(dy);
                         if (level.getBlockState(up).is(BlockTags.ICE)) {
-                            level.levelEvent(2001, up, net.minecraft.world.level.block.Block.getId(level.getBlockState(up)));
-                            level.setBlockAndUpdate(up, Blocks.WATER.defaultBlockState());
+                            if (level.getBlockState(up.above()).isAir()) {
+                                level.levelEvent(2001, up, net.minecraft.world.level.block.Block.getId(level.getBlockState(up)));
+                                level.setBlockAndUpdate(up, Blocks.WATER.defaultBlockState());
+                            }
                             break;
                         }
                         if (!level.getFluidState(up).is(FluidTags.WATER)) break;
                     }
                 }
+                return narwhalPodTarget(c);
             }
             case BELUGA -> {
                 if (beat % 100 == 0 && builtNear(level, here)) {
                     level.playSound(null, c, SoundEvents.DOLPHIN_PLAY, SoundSource.NEUTRAL, 1.2F, 1.6F);
                     level.sendParticles(ParticleTypes.NOTE, c.getX(), c.getY() + 1, c.getZ(), 3, 0.5, 0.3, 0.5, 0);
                 }
-                List<Boat> boats = level.getEntitiesOfClass(Boat.class, c.getBoundingBox().inflate(16), b -> b.getFirstPassenger() instanceof Player);
-                if (!boats.isEmpty()) return boats.get(0).blockPosition().below(2);
+                return belugaBoatTarget(c, level);
             }
             case WALRUS -> {
                 LivingEntity foe = c.getTarget();
@@ -135,14 +184,9 @@ final class SeaVerbs {
                 }
             }
             case LEAFY_SEA_DRAGON -> {
-                // Finds kelp and holds still beside it.
-                if (beat % 80 == 0 && !level.getBlockState(here.north()).is(Blocks.KELP_PLANT)) {
-                    for (int i = 0; i < 12; i++) {
-                        BlockPos p = here.offset(c.getRandom().nextInt(13) - 6, c.getRandom().nextInt(5) - 2, c.getRandom().nextInt(13) - 6);
-                        if (level.getBlockState(p).is(Blocks.KELP_PLANT) || level.getBlockState(p).is(Blocks.KELP)) return p.south();
-                    }
-                }
-                if (level.getBlockState(here.north()).is(Blocks.KELP_PLANT)) return here;
+                // Stay beside either part of a kelp stalk; otherwise periodically seek a wet neighbour.
+                if (besideKelp(level, here)) return here;
+                if (beat % 80 == 0) return kelpShelter(level, here);
             }
             case WOLF_EEL -> {
                 // Never leaves the den; a hand within reach of it is bitten.
@@ -150,14 +194,17 @@ final class SeaVerbs {
                 if (near != null && !near.isCreative() && !near.isSpectator()) c.bite(near, 2.2, 60);
             }
             case MORAY -> {
-                // Lunges from its hole at a passing swimmer, bites once, draws back.
-                Player near = c.home == null ? null : level.getNearestPlayer(c.home.getX() + 0.5, c.home.getY() + 0.5, c.home.getZ() + 0.5, 5, true);
+                // The saved home is a den anchor, not a generated physical hole.
+                Player near = c.home == null ? null : level.getEntitiesOfClass(Player.class,
+                        new AABB(c.home).inflate(5), p -> p.isAlive() && p.isInWater()
+                                && !p.isCreative() && !p.isSpectator()
+                                && c.home.distToCenterSqr(p.position()) <= 25).stream()
+                        .min(java.util.Comparator.comparingDouble(c::distanceToSqr)).orElse(null);
                 c.flag(SeaCreature.OPEN, near != null || beat % 80 < 30);
                 if (near != null && c.cooldown == 0) {
-                    c.bite(near, 1.8, 80);
-                    return near.blockPosition();
+                    if (!c.bite(near, 1.8, 80)) return near.blockPosition();
                 }
-                if (c.cooldown > 0) return c.home;
+                return c.home;
             }
             case BASKING_SHARK -> {
                 c.flag(SeaCreature.OPEN, true);
@@ -172,7 +219,7 @@ final class SeaVerbs {
             }
             case HUMPBACK_WHALE -> {
                 // Breaches: at the surface, now and then, it throws itself clear.
-                if (beat % 600 == 0 && c.isInWater() && !level.getFluidState(here.above(4)).is(FluidTags.WATER)) {
+                if (beat % 600 == 0 && c.isInWater() && breachClear(level, here)) {
                     c.setDeltaMovement(c.getDeltaMovement().add(c.getLookAngle().x * 0.6, 1.1, c.getLookAngle().z * 0.6));
                     level.playSound(null, c, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 2.0F, 0.6F);
                 }
@@ -187,7 +234,9 @@ final class SeaVerbs {
                 // Rides the surface; its threads sting whatever swims under it.
                 if (beat % 10 == 0) {
                     AABB threads = new AABB(c.getX() - 0.6, c.getY() - THREADS, c.getZ() - 0.6, c.getX() + 0.6, c.getY(), c.getZ() + 0.6);
-                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, threads, e -> !(e instanceof SeaCreature))) {
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, threads,
+                            e -> e != c && (!(e instanceof SeaCreature sea) || sea.kind != Kind.MAN_O_WAR)
+                                    && level.getFluidState(e.blockPosition()).is(FluidTags.WATER))) {
                         e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), c);
                         e.hurt(c.damageSources().mobAttack(c), 1);
                     }
@@ -208,8 +257,8 @@ final class SeaVerbs {
             case CUTTLEFISH -> {
                 // Wears the colour of what lies under it.
                 if (beat % 10 == 0) {
-                    for (int dy = 1; dy <= 5; dy++) {
-                        BlockPos down = here.below(dy);
+                    for (int y = here.getY() - 1; y >= level.getMinBuildHeight(); y--) {
+                        BlockPos down = new BlockPos(here.getX(), y, here.getZ());
                         BlockState s = level.getBlockState(down);
                         if (!s.getFluidState().is(FluidTags.WATER) && !s.isAir()) {
                             c.tint(s.getMapColor(level, down).col);
@@ -218,35 +267,23 @@ final class SeaVerbs {
                     }
                 }
             }
-            case CLEANER_SHRIMP -> {
-                // Large fish come to its station, wait, and leave healed.
-                if (beat % 100 == 0) {
-                    for (LivingEntity fish : level.getEntitiesOfClass(LivingEntity.class, c.getBoundingBox().inflate(16),
-                            e -> e != c && e.isInWater() && e.getBbWidth() >= 0.9F && !(e instanceof Player))) {
-                        if (fish instanceof SeaCreature big) big.target = here.above();
-                        else if (fish instanceof PathfinderMob mob) mob.getNavigation().moveTo(c.getX(), c.getY() + 1, c.getZ(), 1.0);
-                        if (fish.distanceToSqr(c) < 9 && fish.getHealth() < fish.getMaxHealth()) {
-                            fish.heal(2);
-                            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, fish.getX(), fish.getY() + 0.5, fish.getZ(), 4, 0.4, 0.3, 0.4, 0);
-                        }
-                    }
-                }
-            }
+            case CLEANER_SHRIMP -> CleaningStation.tick(c, level);
             case HORSESHOE_CRAB -> {
                 // Spring tides: on the nights of the full and the new moon it walks up the beach to spawn.
-                boolean spring = level.isNight() && level.getMoonPhase() % 4 == 0;
+                boolean spring = HorseshoeShore.spawningNight(level.isNight(), level.getMoonPhase());
                 if (spring && c.isInWater() && beat % 40 == 0) {
                     for (int i = 0; i < 10; i++) {
                         BlockPos p = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                                 here.offset(c.getRandom().nextInt(33) - 16, 0, c.getRandom().nextInt(33) - 16));
-                        if (!level.getFluidState(p.below()).is(FluidTags.WATER)) return p;
+                        if (HorseshoeShore.isBeach(level, p)) return p;
                     }
                 }
-                if (spring && !c.isInWater() && beat % 200 == 0) {
+                if (spring && !c.isInWater() && HorseshoeShore.isBeach(level, here) && beat % 200 == 0) {
                     level.sendParticles(ParticleTypes.EGG_CRACK, c.getX(), c.getY() + 0.1, c.getZ(), 6, 0.3, 0.05, 0.3, 0);
                 }
             }
             case VAMPIRE_SQUID -> {
+                if (c.flag(SeaCreature.HIDDEN) && c.cooldown == 90) c.setInvisible(true);
                 if (c.flag(SeaCreature.HIDDEN) && c.cooldown == 0) {
                     c.flag(SeaCreature.HIDDEN, false);
                     c.setInvisible(false);
@@ -255,14 +292,15 @@ final class SeaVerbs {
                 if (near != null && !near.isSpectator() && !c.flag(SeaCreature.HIDDEN)) return vanish(c, level);
             }
             case OARFISH -> {
-                // Rises before a storm above.
-                var weather = level.getServer().getWorldData().overworldData();
-                boolean brewing = level.isThundering() || !weather.isRaining() && weather.getRainTime() < 6000;
-                if (brewing && level.getFluidState(here.above(3)).is(FluidTags.WATER)) return here.above(8);
+                var weather = Sky.outlook(level, here);
+                boolean storm = OarfishDepth.storm(weather.thundering(), weather.next() == Forecast.Change.STORM,
+                        weather.inTicks());
+                int dy = OarfishDepth.direction(storm, d -> level.getFluidState(here.above(d)).is(FluidTags.WATER));
+                if (dy != Integer.MIN_VALUE) return here.above(dy);
             }
             case SEA_CUCUMBER -> {
                 // Works the ooze: now and then a pellet of clean clay. Keeps with its herd.
-                if (beat % 2400 == 0 && c.onGround()) {
+                if (beat % 2400 == 0 && c.onGround() && c.isInWater()) {
                     BlockState under = level.getBlockState(here.below());
                     if (under.is(Blocks.CLAY) || under.is(Blocks.GRAVEL) || under.is(BlockTags.DIRT) || under.is(BlockTags.SAND)) {
                         c.spawnAtLocation(Items.CLAY_BALL);
@@ -296,6 +334,16 @@ final class SeaVerbs {
         return null;
     }
 
+    /** A separated pod member follows an older-id neighbour; close animals keep their own wander. */
+    @Nullable
+    static BlockPos narwhalPodTarget(SeaCreature c) {
+        return c.kin(16).stream()
+                .filter(other -> other.isAlive() && other.getId() < c.getId()
+                        && c.distanceToSqr(other) > 36 && c.fits(c.level(), other.blockPosition()))
+                .min(java.util.Comparator.comparingInt(SeaCreature::getId))
+                .map(SeaCreature::blockPosition).orElse(null);
+    }
+
     /** A whale or great shark heading for a krill swarm, and eating it on arrival. */
     @Nullable
     private static BlockPos krill(SeaCreature c, ServerLevel level, int beat) {
@@ -310,6 +358,25 @@ final class SeaVerbs {
             return null;
         }
         return swarm.blockPosition();
+    }
+
+    /** Follow the nearest player-crewed boat only when its underwater destination is clear. */
+    @Nullable
+    static BlockPos belugaBoatTarget(SeaCreature c, ServerLevel level) {
+        return level.getEntitiesOfClass(Boat.class, c.getBoundingBox().inflate(16), b ->
+                b.isAlive() && b.getFirstPassenger() instanceof Player && belugaBoatWater(level, b.blockPosition()) != null)
+                .stream().min(java.util.Comparator.comparingDouble(c::distanceToSqr))
+                .map(b -> belugaBoatWater(level, b.blockPosition())).orElse(null);
+    }
+
+    @Nullable
+    static BlockPos belugaBoatWater(LevelReader level, BlockPos boat) {
+        for (int depth = 2; depth >= 1; depth--) {
+            BlockPos p = boat.below(depth);
+            if (level.getFluidState(p).is(FluidTags.WATER)
+                    && level.getBlockState(p).getCollisionShape(level, p).isEmpty()) return p;
+        }
+        return null;
     }
 
     /** Something built within three chunks: a structure's start is recorded there. Reads loaded chunks only. */
@@ -329,7 +396,7 @@ final class SeaVerbs {
         level.sendParticles(ParticleTypes.GLOW, c.getX(), c.getY() + 0.3, c.getZ(), 30, 0.6, 0.6, 0.6, 0.05);
         level.playSound(null, c, SoundEvents.GLOW_SQUID_SQUIRT, SoundSource.NEUTRAL, 1.0F, 1.2F);
         c.flag(SeaCreature.HIDDEN, true);
-        c.setInvisible(true);
+        // Leave the cloak visible for half a second before disappearing.
         c.cooldown = 100;
         BlockPos away = c.wander(level);
         c.setDeltaMovement(c.getDeltaMovement().add((away.getX() - c.getX()) * 0.08, 0.1, (away.getZ() - c.getZ()) * 0.08));
@@ -337,6 +404,9 @@ final class SeaVerbs {
     }
 
     static void struck(SeaCreature c, DamageSource source) {
+        if (c.kind == Kind.VAMPIRE_SQUID && c.level() instanceof ServerLevel level && !c.flag(SeaCreature.HIDDEN)) {
+            c.target = vanish(c, level);
+        }
         if (!(source.getEntity() instanceof LivingEntity by)) return;
         switch (c.kind) {
             case WALRUS -> {
@@ -347,9 +417,6 @@ final class SeaVerbs {
             }
             case LIONFISH -> {
                 if (source.getDirectEntity() == by && by.getMainHandItem().isEmpty()) by.addEffect(new MobEffectInstance(MobEffects.POISON, 140, 1), c);
-            }
-            case VAMPIRE_SQUID -> {
-                if (c.level() instanceof ServerLevel level && !c.flag(SeaCreature.HIDDEN)) c.target = vanish(c, level);
             }
             default -> {
             }
@@ -380,6 +447,7 @@ final class SeaVerbs {
                         long day = level.getGameTime() / DAY + 1;
                         if (c.memory == day) return InteractionResult.CONSUME;
                         c.memory = day;
+                        c.flag(SeaCreature.LOADED, true);
                         held.consume(1, player);
                         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, c.position())
                                 .withParameter(LootContextParams.THIS_ENTITY, c).create(LootContextParamSets.GIFT);
@@ -407,9 +475,10 @@ final class SeaVerbs {
     /** A gulper that swallowed lures still has them: a length of line and a hook's iron for each. */
     static void died(SeaCreature c, ServerLevel level) {
         if (c.kind == Kind.GULPER_EEL) {
-            for (long i = 0; i < Math.min(c.memory, 8); i++) {
-                c.spawnAtLocation(Items.STRING);
-                c.spawnAtLocation(Items.IRON_NUGGET);
+            for (long remaining = c.memory; remaining > 0; remaining -= 64) {
+                int count = (int) Math.min(remaining, 64);
+                c.spawnAtLocation(new ItemStack(Items.STRING, count));
+                c.spawnAtLocation(new ItemStack(Items.IRON_NUGGET, count));
             }
         }
     }

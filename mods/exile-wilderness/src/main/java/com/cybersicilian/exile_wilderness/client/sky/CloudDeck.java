@@ -197,7 +197,7 @@ public final class CloudDeck {
         int half = mc.options.getEffectiveRenderDistance() + 2 + Mth.ceil((reach + CloudCover.THIN_OUT) / 16f);
         DeckFootprint.Distances near = DeckFootprint.distances(SectionPos.blockToSectionCoord(cam.x),
                 SectionPos.blockToSectionCoord(cam.z), half);
-        return (x, z) -> Math.max(CloudCover.broken(x, z, drift), CloudCover.lent(near.blocks(x, z), reach));
+        return (x, z) -> Math.max(CloudCover.broken(x, z, drift), CloudCover.lent(near.blocks(x, z), reach, x, z));
     }
 
     private static BufferBuilder begin() {

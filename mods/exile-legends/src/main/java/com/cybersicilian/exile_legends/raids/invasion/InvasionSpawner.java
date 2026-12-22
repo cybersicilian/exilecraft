@@ -98,11 +98,15 @@ public final class InvasionSpawner {
     /**
      * The Wreckers' herald (#1295): from the herald till they come, a light burns at night over every landing point,
      * seen from the town (long-distance particles to each watcher), so the town knows which shore they come to and
-     * sees a boom close its stretch. A stand-in for the lit Lighthouse landmark until worldgen builds one.
+     * sees a boom close its stretch. A visible Lighthouse also shines toward those same points.
      */
     static void shoreLights(ServerLevel level, BlockPos center, List<ServerPlayer> watchers) {
         if (watchers.isEmpty()) return;
-        for (BlockPos p : landings(level, center)) {
+        List<BlockPos> points = landings(level, center);
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_wilderness")) {
+            LighthouseSignal.find(level, center).ifPresent(lamp -> LighthouseSignal.shine(level, lamp, points, watchers));
+        }
+        for (BlockPos p : points) {
             for (ServerPlayer w : watchers) {
                 level.sendParticles(w, ParticleTypes.END_ROD, true, p.getX() + 0.5, p.getY() + 3, p.getZ() + 0.5, 8, 0.1, 2, 0.1, 0.01);
                 level.sendParticles(w, ParticleTypes.FLAME, true, p.getX() + 0.5, p.getY() + 5.5, p.getZ() + 0.5, 4, 0.15, 0.1, 0.15, 0.005);

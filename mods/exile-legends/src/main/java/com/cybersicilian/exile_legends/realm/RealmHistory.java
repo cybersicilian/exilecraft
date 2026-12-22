@@ -96,9 +96,11 @@ final class RealmHistory {
         SimService.Spec spec = Prehistory.spec(server.overworld().getSeed(), survey, RealmPeoples.INSTANCE.peoples(),
                 PeopleNames.peoples(), ages.get());
         STAGE.share(LANDS_TO, YEARS_TO);
+        long simulationBegan = System.nanoTime();
         ExileServices.sim().make(spec);
         if (!await(server, () -> ExileServices.sim().records().isPresent() && ExileServices.sim().status().state() == SimService.State.LIVE,
                 () -> {}, true)) return;
+        long simulationDone = System.nanoTime();
 
         RealmState records = ExileServices.sim().records().orElseThrow();
         Prehistory.Teller teller = new Prehistory.Teller(spec, records.sites(), survey, ages.get(), Reckonings.FALL);
@@ -118,6 +120,7 @@ final class RealmHistory {
                 events.addAll(s.events());
             });
         }
+        long seasonsDone = System.nanoTime();
         String overworld = Level.OVERWORLD.location().toString();
         int sea = server.overworld().getSeaLevel();
         for (Prehistory.Line l : told) {
@@ -131,8 +134,15 @@ final class RealmHistory {
         data.cards(teller.cards());
         data.profiles(teller.profiles());
         RealmLore.flesh(server, spec, world, names, ages.get(), survey);   // story facts, off the server thread (#1658)
+        long recorded = System.nanoTime();
         ExileLegends.LOG.info("The world's history: {} lands, {} seasons, {} lines in the Chronicle, {} sites", survey.lands().size(),
                 spec.turns(), told.size(), records.sites().size());
+        ExileLegends.LOG.info("The world's history: simulation {} s, seasons read and told {} s, Chronicle and lore setup {} s",
+                seconds(simulationDone - simulationBegan), seconds(seasonsDone - simulationDone), seconds(recorded - seasonsDone));
+    }
+
+    private static String seconds(long nanos) {
+        return String.format(Locale.ROOT, "%.1f", nanos / 1e9);
     }
 
     /** The Chronicle's lines by the site they happened at, dated as the Chronicle dates them (#1634). */

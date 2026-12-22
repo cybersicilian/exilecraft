@@ -94,8 +94,7 @@ needed the generator patched in two places (its bedrock, and the lava it pours u
 instead, still in midnight water, where neither patch is needed: over a basin the overworld's floor simply falls away
 to y -62, out of sight, and you cross 36 blocks above it. The shared band is therefore -48 to 16, not -64 to -17.
 
-**Not built yet:** the shared band's building mirror (`SkyBand`), vehicles crossing with a ship, the zones' sound
-beds, pressure bands and hull ratings (the Deep's rule runs on unchanged, which is far too harsh at depth), and the
+**Not built yet:** the shared band's building mirror (`SkyBand`), vehicles crossing with a ship, pressure bands and hull ratings (the Deep's rule runs on unchanged, which is far too harsh at depth), and the
 living Holds: towns, the Drift, the Tread's caravans, the shelled people (#3617). Sea-floor landmarks of the overworld
 don't yet refuse a basin (#3610).
 
@@ -120,9 +119,10 @@ plain, and the trench has the odd living spark.
 | **Fauna** | Lanternfish schools, sea pigs, tripod fish, gossamer worms, blobfish, glow squid | Tripod fish, gossamer worms, a few glow squid | Lanternfish, gossamer worms, glow squid, frilled sharks, a rare giant squid |
 | **Mobs** | What a dead hold keeps: its mine guardian, a guardian in a side chamber | Deep Ones, their knights and mages, and the **Hullbreaker** in its own water | A Hullbreaker, rarely, far from the trench |
 
-Creatures of Alex's Caves and Alex's Mobs join by biome modifiers that load only with the mod. The Abyssal Chasm
-still generates in the overworld's caves; closing it there, so the Fathom is these creatures' only home, is a call
-for Ian (#3617).
+Creatures of Alex's Caves and Alex's Mobs join by biome modifiers that load only with the mod. The pack disables
+new Abyssal Chasm placement through Alex's Caves' biome-generation config (#3682), while retaining the biome
+registry and existing chunks. Fathom spawn modifiers are present; natural spawning and new-world generation still
+need in-game verification (#3681 and #3682).
 
 **Places** (all on the sea floor; `/locate structure exile_wilderness:<id>` in the Fathom).
 
@@ -150,6 +150,36 @@ Dimstair). The bestiary's Abyssal Chasm entries now list the Fathom's zones as h
 **Stand-ins.** Hold shell is calcite and smooth quartz, lamp polyps are froglights, and the Deep Ones' stone falls
 back to blackstone without Alex's Caves. Their own blocks, with the growing-on-a-frame verb, are #3617.
 
+### Shell and polyp implementation notes (#3674, 2026-12-21)
+
+No new blocks or art have been implemented. `SeaLineBlock` is a vertical hanging crop: it requires support above,
+increments age in place under tagged salt water, and harvests back to age zero. It does not grow a solid wall along
+a planned frame. Its salt-water biome tag currently contains ocean and beach tags, not the Fathom biomes; adding a
+Fathom crop requires explicitly supporting those waters without accidentally changing oyster or kelp behavior.
+Design a frame and seed path that grows one solid, air-holding shell block at a time, and a polyp grown on shell with
+feeding and brightness; preserve the existing sea farms. Define acquisition and drops so the loop is playable.
+
+`FathomLandmarks` uses calcite, smooth quartz and dead coral in shell palettes, pearlescent and verdant froglights for
+lamps, sea pickles for young polyps and dead bubble coral for dark ones. Lamps occur both underwater and in the dry
+waystation dome, so generated states must be valid in both environments. Replace the relevant stand-ins with suitable
+living and dead states without changing the intentionally holed dead hold. Block faces follow
+`tools/textures/README.md`; item sprites follow `docs/sprite-style.md`. Add growth and placement coverage, then inspect
+both blocks and their generated landmarks in a client. On 2026-12-21 `tools/game-slot/game-slot.sh status` refused
+process inspection in this sandbox; no client was launched.
+
+### Sound beds (2026-12-21, #3687)
+
+All three Fathom biomes are named in AmbientSounds’ ocean region by `tools/soundbeds.py` (under
+`mods/exile-wilderness`), without assigning ocean world-generation tags. The existing underwater and deep-ocean
+regions provide the shared water bed and occasional whale calls when their conditions match. Client listening and
+biome transitions remain unverified: the game-slot guard could not inspect processes in this sandbox.
+
+### Pressure implementation investigation (2026-12-21, #3689)
+
+The existing Deep sources match `#exile_core:exposure/the_deep`, which contains deep-ocean biomes and Alex's Caves' Abyssal Chasm, but none of the Fathom's three biomes. Pressure and the depth-meter band therefore drop to zero after crossing into the Fathom. Adding those biomes to the tag unchanged is not a fix: its ten-block bands reach over 100 at the bottom, while `sealed_vehicles` exempts a matching direct vehicle at every depth. Fathom sea level remains 63, and crossing keeps Y: the downward seam at y < -20 is already about 84 blocks deep, so any wider-band curve must preserve the existing dose and breath squeeze across the seam in both directions. Light doubles both through a second source. Air at the head, water breathing and oxygen bonus have distinct effects; preserve them when implementing the new curve. The seam moves the root entity and its riders through `changeDimension`; rated hull protection and rider continuity still need actual vehicle tests.
+
+No pressure or hull behavior has been changed yet. Design and implement a continuous depth curve and explicit, data-driven hull limits, then test the seam, lit and dark water, breathing and protection, air pockets, rated and unrated vehicles, and riders in game. The game-slot guard could not inspect processes in this sandbox and refused its status check; no game was launched.
+
 ## What is down there
 
 Lean pieces on systems the pack already has. Each zone is a biome by depth, so its water colour, sound bed, spawns
@@ -174,7 +204,7 @@ and catch table come from the biome as everywhere else.
 - **Places.** The Trench whale cache and the Vent Field's smokers move down with their biomes. The landmark kit
   (`SeaLandmarks`, marker floats, the keeper's log) already knows how to stand a thing on a sea floor and mark it from
   above; a float over a trench is the tell that the Fathom is under you.
-- **Fishing.** Tide's sounding gauge already reads depth: deep lines catch from the zone's table.
+- **Fishing (planned, #3686).** Tide's depth meter reads the angler's depth; it does not lower a line. Tide's hook bobs at the local fluid surface and is discarded beyond about 35 blocks from its owner. A deep line and its cross-dimension behavior therefore still need an implementation before zone catches can be fished from the surface. Tide's `found_in` condition also accepts a nearby biome, so zone-exclusive catches need an exact-biome condition or equivalent. No zone catch tables have been added yet.
 - **A boss of the bottom** is not in this proposal. The Hullbreaker fills the seat until one is wanted.
 
 ## The peoples of the deep
@@ -240,6 +270,33 @@ and how the Holds take that is the deep's story: one party wants the door shut, 
 fire, and the Drift does not care. The Director (`docs/exile-ai.md`) plays the throne's quarrel as it plays any
 crisis: nobody essential, plots fairly warned, and the player's side chosen by what they do.
 
+## Follow-up work (2026-12-20)
+
+The first wave above is built but has not been seen in a client. The remaining work from #3617 is tracked separately; these links describe work still to do, not finished features.
+
+| Piece | Issue |
+|---|---|
+| Hold shell and lamp polyp blocks, art and growth | [#3674](https://github.com/cybersicilian/exilecraft/issues/3674) |
+| Sea towns, water-breathing residents and one Throne Hold | [#3675](https://github.com/cybersicilian/exilecraft/issues/3675) |
+| Shelled people | [#3676](https://github.com/cybersicilian/exilecraft/issues/3676) |
+| Drift beast houses | [#3677](https://github.com/cybersicilian/exilecraft/issues/3677) |
+| Tread caravans and Via Romana roads | [#3678](https://github.com/cybersicilian/exilecraft/issues/3678) |
+| Fighting pit | [#3679](https://github.com/cybersicilian/exilecraft/issues/3679) |
+| Deepsong town tongue | [#3680](https://github.com/cybersicilian/exilecraft/issues/3680) |
+| Verify Alex's Caves and Alex's Mobs spawns at depth | [#3681](https://github.com/cybersicilian/exilecraft/issues/3681) |
+| Close the overworld Abyssal Chasm | [#3682](https://github.com/cybersicilian/exilecraft/issues/3682) |
+| Own creatures, including midnight beasts and pack crab | [#3624](https://github.com/cybersicilian/exilecraft/issues/3624); individual creature issues linked there as picked up |
+| Great nautilus hull | [#3683](https://github.com/cybersicilian/exilecraft/issues/3683) |
+| Aquamirae anglerfish spawn rules and integration | [#3684](https://github.com/cybersicilian/exilecraft/issues/3684) |
+| Dead Hold and Warren signature finds; shell and chitin materials | [#3685](https://github.com/cybersicilian/exilecraft/issues/3685) |
+| Deep-line catch tables by zone | [#3686](https://github.com/cybersicilian/exilecraft/issues/3686) |
+| Biome sound beds | [#3687](https://github.com/cybersicilian/exilecraft/issues/3687) |
+| Exile-lens tour | [#3688](https://github.com/cybersicilian/exilecraft/issues/3688) |
+| Pressure bands and hull ratings | [#3689](https://github.com/cybersicilian/exilecraft/issues/3689) |
+| Stage graph and progression ledger | [#3690](https://github.com/cybersicilian/exilecraft/issues/3690) |
+| Assess basin share in play before tuning | [#3691](https://github.com/cybersicilian/exilecraft/issues/3691) |
+| Generator column height reports water, not floor | [#3692](https://github.com/cybersicilian/exilecraft/issues/3692) |
+
 ## What it costs
 
 | Piece | Size | Note |
@@ -299,4 +356,45 @@ with the top of the water (mean y 11 and y -39 in two worlds, where the floor wa
 3,583 open chunk middles only 220 were judged to stand in a floor zone. A place in the Fathom now stands at its
 chunk's middle on the drawn floor (`LandmarkStructure`). After the fix the nearest Tread Waystation was 720 blocks
 from a trench's deepest point and the nearest Leviathan Fall 493. Why the generator's column read is wrong there is
-still open (#3617); anything else that asks the Fathom for a height gets the same wrong answer.
+still open (#3692); anything else that asks the Fathom for a height gets the same wrong answer.
+
+### Third-party spawn verification inventory (#3681, 2026-12-21)
+
+The generated `neoforge:add_spawns` modifiers name the following creatures. An entry is only a biome spawn-list addition: it does not establish that the native placement predicate permits a spawn, or that one occurs naturally. Method-level findings are recorded below; full predicates and natural spawns remain unverified. The pack pins Alex's Caves Continued 1.1.3 and Alex's Mobs Continued 2.3.0 (NeoForge 1.21.1); inspect those exact versions, including spawn placement registration and inherited predicates.
+
+| Creature | Configured Fathom biomes | Predicate / client evidence |
+|---|---|---|
+| Alex's Caves lanternfish | midnight water, abyssal plain | See method findings below / not observed |
+| Alex's Caves tripodfish | abyssal plain, hadal trench | See method findings below / not observed |
+| Alex's Caves sea pig | abyssal plain | See method findings below / not observed |
+| Alex's Caves gossamer worm | midnight water, abyssal plain, hadal trench | See method findings below / not observed |
+| Alex's Caves hullbreaker | midnight water, hadal trench | See method findings below / not observed |
+| Alex's Caves deep one | hadal trench | See method findings below / not observed |
+| Alex's Caves deep one knight | hadal trench | See method findings below / not observed |
+| Alex's Caves deep one mage | hadal trench | See method findings below / not observed |
+| Alex's Mobs frilled shark | midnight water | See method findings below / not observed |
+| Alex's Mobs giant squid | midnight water | See method findings below / not observed |
+| Alex's Mobs blobfish | abyssal plain | See method findings below / not observed |
+
+**Bytecode inspection, 2026-12-21:** Both pinned jars were downloaded and their SHA-512 hashes matched the pack manifests. `javap -c -p` on the named entity classes shows the following *methods*, not yet their registered placement types or all inherited checks. With Fathom sea level 63, the absolute limits below follow from those methods. No natural spawn has been observed.
+
+| Native method | Conditions found in the pinned jar |
+| --- | --- |
+| Lanternfish `checkLanternfishSpawnRules` | Water and Y < 33. |
+| Tripodfish `checkTripodfishSpawnRules` | Water, Y < 33, and a 1/2 random roll. |
+| Sea pig `checkSeaPigSpawnRules` | Water and Y < 38. |
+| Gossamer worm `checkGossamerWormSpawnRules` | Water, Y < 38, and a 1/3 random roll. |
+| Hullbreaker `checkHullbreakerSpawnRules` | Water and Y < 38. |
+| Deep one base `checkDeepOneSpawnRules` | Water below and at spawn, non-peaceful, monster darkness, Y < -17, and a 1/110 random roll (spawners have an exception for water at the spawn position). Registration for each variant remains to be checked. |
+| Frilled shark `canFrilledSharkSpawn` | Water at and above the spawn position (except spawners); `checkSpawnRules` also invokes its configured spawn roll. |
+| Giant squid `canGiantSquidSpawn` | Water at and above the spawn position (except spawners); `checkSpawnRules` also invokes its configured spawn roll. |
+| Blobfish `checkSpawnRules` | Invokes its configured spawn roll; placement and inherited predicates remain unchecked. |
+
+These method-level observations do not establish compatibility or natural spawning. Inspect registration and inherited predicates for all eleven, then address confirmed incompatibilities. The game-slot status still refuses because it cannot inspect running processes, preventing a permitted client launch in this environment. Observe each natural spawn in its configured zone with coordinates, biome, Y, conditions and evidence; a summoned mob does not prove natural spawning. The separate heightmap discrepancy remains tracked in #3692 and may affect spawn attempts.
+### Tread road and caravan implementation notes (#3678, 2026-12-21)
+
+The waystation generates four nearby way-lamps (`FathomLandmarks.treadWaystation`); they are not connected routes. Existing `RoadWorks` plans town links with generator heights, treats open water as a sea lane, and paves at `MOTION_BLOCKING_NO_LEAVES` with surface bridges. It cannot be used unchanged on the floor. The Fathom generator's base height problem is tracked in #3692; floor routing must use a reliable floor source and check the actual generated terrain.
+
+`ViaRomanaRoads` is the existing adapter for charting connected, per-level path nodes. `CaravanRoads` materializes economy-database town-to-town caravans only, with a carter and a land cart; `RoadsManager.spawn` uses the water-surface heightmap. Pack crabs already exist as floor-moving, leashable cargo creatures (`SeaCreature.Kind.PACK_CRAB`); their cargo persistence and speed have a GameTest, but that test does not establish caravan navigation. No Tread-specific route, trader, passage, or road connection was implemented in this investigation.
+
+To finish #3678: connect generated waystations and appropriate holds, vents and fields with persisted floor routes and lamps, chart those routes through the Via Romana adapter, and integrate floor-capable caravans and hired passage with the existing travel and economy systems where applicable. Account for loaded chunks, terrain changes, navigation and save/reload; do not pave through structures or replace existing land-road behavior. Verify a generated network, Via Romana chart, caravan movement and player passage in the Fathom, including reload and more than one route. The game-slot status command refused process inspection in this sandbox on 2026-12-21, so no game was started and none of these behaviors was verified.

@@ -122,7 +122,7 @@ one verb (below, [#3612](https://github.com/cybersicilian/exilecraft/issues/3612
 | Potter | someone holds clay or a brick | kiln house | clay forming, pit kiln | unfired crock, jar, pot and flower pot; fired crock and storage jar after the Tolling Ring |
 | Cook | someone holds spice mix or a clay cooking pot | dining room | kitchen by hand, food variety | sea salt, spice mix, pepper cutting, cooking pot; pickling crock after the Ring |
 | Stablemaster | someone holds a saddle, lead or hay bale | stable | husbandry, haulage | hay, lead, saddle, wheelbarrow; name tag after the Ring |
-| Trapper | someone holds a pelt, raw hide or snare | hunting lodge | hunting, bait | cut bait, rat trap, snare, lure; hunt banner after the Splinter Matriarch |
+| Trapper | someone holds a pelt, raw hide or snare | hunting lodge | hunting, bait | cut bait, rat trap, snare, lure |
 | Beekeeper | someone holds honeycomb or honey | apiary | bee breeding (Exile Genomics) | comb, honey, candles, bee box |
 | Dyer | someone holds a dye | weaving room | dyes | red, blue, yellow, black, white dye; alum; wearable dye |
 | Clothier | someone holds a cloak, spinning wheel or sewing table | weaving room | clothes, vanity slots | string, wool, cloak, spinning wheel, sewing table |
@@ -131,7 +131,7 @@ one verb (below, [#3612](https://github.com/cybersicilian/exilecraft/issues/3612
 | Shipwright | someone holds a boat or sextant | quay house | seas, finding your way on the globe | boat, chest boat, brass compass; star chart and sextant after the Ring |
 | Chronicler | someone holds a chronicle or a book and quill | archive | history, letters, notices | ink, parchment, book, notice board, seal kit |
 | Sexton | someone holds a headstone, coffin or bone | chapel | funerals, graves, shades | candles, headstone, coffin |
-| Marshal | someone holds a spotter's glass, alarm bell or camp banner | command post | invasions and command, defences | dart trap, camp banner, alarm bell, spotter's glass; arrow turret after the Matriarch; musket turret after the Keeper |
+| Marshal | someone holds a spotter's glass, alarm bell or camp banner | command post | invasions and command, defences | camp banner, alarm bell, spotter's glass; arrow turret after the Matriarch; musket turret after the Keeper |
 | Chirurgeon | someone holds an implant frame or mirror | clean room | implants | bandages, splint, implant mirror; implant frame after the Keeper |
 | Aeronaut | the Gale Orrery falls | bedroom | climbing, the sky | cloudcloth, hemp grapnel, barbed grapnel |
 

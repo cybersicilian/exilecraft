@@ -24,7 +24,6 @@ monsterexpansion,structure:monsterexpansion:rhyza_structure,Rhyza anchor,structu
 monsterexpansion,monsterexpansion:rhyza_tail,Rhyza Tail,item,8,Sever the tail of a Rhyza,,,,keep,none,,prefab material (#1470)
 monsterexpansion,mob:monsterexpansion:*_part,Monster body parts,mob,2,Technical part entities,,,,keep,none,,
 monsterexpansion,mob:monsterexpansion:*_tail,Severed tails (entities),mob,2,Technical: the tail as it falls,,,,keep,none,,
-monsterexpansion,mob:monsterexpansion:kobeko,Kobeko,mob,1,Tame one in the Wake and Settling biomes; a hunting companion with a pack and its own armor,,,,keep,none,,Fits Collecting and critters; its inventory menu is its pack (rule 4 reason: a pack animal)
 monsterexpansion,mob:monsterexpansion:arborix,Arborix,mob,2,Wild in the Settling ring; tame and saddle; jump and call keys,,,,keep,none,,"A running, leaping bird mount: a new road beside horses (rule 13)"
 monsterexpansion,mob:monsterexpansion:sound_mine,Sound mine,mob,2,Technical: the Horn of the Shattercry's mine,,,,keep,none,,
 monsterexpansion,monsterexpansion:skrythe_fang,Skrythe Fang,item,2,Carve or break it from its monster,,,,keep,none,,prefab material (#1470)
@@ -72,6 +71,7 @@ monsterexpansion,monsterexpansion:kobeko_diamond_*,Diamond Kobeko armor,item,4,C
 monsterexpansion,monsterexpansion:kobeko_netherite_*,Netherite Kobeko armor,item,5,Crafted,,,,keep,none,,pet armor (rule 6 is player gear)
 monsterexpansion,monsterexpansion:arborix_*_cosmetic_*,Arborix cosmetics,item,2,Found or crafted,,,,keep,none,,
 monsterexpansion,mob:monsterexpansion:*,"Monster attack entities (orbs, globs, mines, markers, shockwaves, flash arrows)",mob,2,Technical: thrown by monsters and weapons,,,,keep,none,,
+monsterexpansion,mob:monsterexpansion:kobeko,Kobeko,mob,1,Tame one in the Wake and Settling biomes; a hunting companion with its own gear,,,,keep,none,,verb: tamed companion follows and fights alongside its owner with equipped gear; its inventory menu holds that gear
 monsterexpansion,monsterexpansion:*,Monster Expansion (anything not listed),item,2,Settling ring,,,,keep,none,,catch-all
 monsterexpansion,monsterexpansion:horn_of_the_shattercry,Horn Of The Shattercry,item,2,Not crafted: the prefab replaces it,,,,hide,datapack,exile_tinkers:horn_of_the_shattercry,"Prefab (#1470, built): Tinkers parts and the monster's parts on the assembly bench; it lends its use to this item, so the verb is still upstream's code (plants sound mines); monsterexpansion:wielded_as/horn_of_the_shattercry"
 monsterexpansion,monsterexpansion:charcraw,Charcraw,item,3,Not crafted: the prefab replaces it,,,,hide,datapack,exile_tinkers:charcraw,"Prefab (#1470, built): Tinkers parts and the monster's parts on the assembly bench; it lends its use to this item, so the verb is still upstream's code (fire burst); monsterexpansion:wielded_as/charcraw"

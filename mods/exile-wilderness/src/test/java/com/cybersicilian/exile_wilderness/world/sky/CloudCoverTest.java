@@ -45,6 +45,22 @@ class CloudCoverTest {
     }
 
     @Test
+    void mountainBillowsPreserveClosureAndFadeSmoothly() {
+        float reach = CloudCover.reach(192);
+        float min = 1f, max = 0f;
+        for (int x = -500; x < 500; x++) {
+            assertEquals(1f, CloudCover.lent(reach, reach, x, 77));
+            assertEquals(0f, CloudCover.lent(reach + 2 * CloudCover.THIN_OUT, reach, x, 77));
+            float a = CloudCover.lent(reach + CloudCover.THIN_OUT, reach, x, 77);
+            float b = CloudCover.lent(reach + CloudCover.THIN_OUT, reach, x + 1, 77);
+            assertTrue(Math.abs(a - b) < 0.1f);
+            min = Math.min(min, a);
+            max = Math.max(max, a);
+        }
+        assertTrue(max - min > 0.1f, "the fade edge varies with position");
+    }
+
+    @Test
     void theReachHidesWhereTheOverworldStopsFromUnderTheLayer() {
         for (float far : new float[] {64, 192, 512}) {
             float reach = CloudCover.reach(far);
