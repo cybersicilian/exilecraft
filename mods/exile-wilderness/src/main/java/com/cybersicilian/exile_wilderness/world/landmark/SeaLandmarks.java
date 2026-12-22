@@ -4,11 +4,15 @@ import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.PeriodGlass;
 import com.cybersicilian.exile_wilderness.block.SeaBlocks;
 import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
+import com.cybersicilian.exile_core.spellcraft.Scan;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -355,6 +359,13 @@ final class SeaLandmarks {
         }
         pl.set(0, 13, 0, Blocks.HAY_BLOCK.defaultBlockState());
         pl.set(0, 14, 0, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.SIGNAL_FIRE, true));
+        // The keeper's removable focusing lens hangs on the inside face of a lamp-room post.
+        BlockPos lensPos = pl.world(0, 15, -1);
+        if (pl.inside(lensPos)) {
+            ItemFrame lens = new ItemFrame(pl.level.getLevel(), lensPos, pl.turn(Direction.EAST));
+            lens.setItem(new ItemStack(Scan.FOCUS_LENS.get()));
+            pl.level.addFreshEntity(lens);
+        }
         Ruin.fill(pl, -2, 16, -2, 2, 16, 2, Blocks.WEATHERED_CUT_COPPER_SLAB.defaultBlockState());
         Ruin.fill(pl, -1, 16, -1, 1, 16, 1, Blocks.WEATHERED_CUT_COPPER.defaultBlockState());
         pl.set(0, 17, 0, Blocks.LIGHTNING_ROD.defaultBlockState());

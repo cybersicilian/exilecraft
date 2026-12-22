@@ -145,18 +145,21 @@ final class SeaVerbs {
         BlockPos here = c.blockPosition();
         switch (c.kind) {
             case NARWHAL -> {
-                // Breaks the ice over its head for a breathing hole; the hole is open water to fish at.
+                // Only open a surface: embedded ice or a roof would not make a fishable hole.
                 if (beat % 200 == 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(level, c)) {
                     for (int dy = 1; dy <= 5; dy++) {
                         BlockPos up = here.above(dy);
                         if (level.getBlockState(up).is(BlockTags.ICE)) {
-                            level.levelEvent(2001, up, net.minecraft.world.level.block.Block.getId(level.getBlockState(up)));
-                            level.setBlockAndUpdate(up, Blocks.WATER.defaultBlockState());
+                            if (level.getBlockState(up.above()).isAir()) {
+                                level.levelEvent(2001, up, net.minecraft.world.level.block.Block.getId(level.getBlockState(up)));
+                                level.setBlockAndUpdate(up, Blocks.WATER.defaultBlockState());
+                            }
                             break;
                         }
                         if (!level.getFluidState(up).is(FluidTags.WATER)) break;
                     }
                 }
+                return narwhalPodTarget(c);
             }
             case BELUGA -> {
                 if (beat % 100 == 0 && builtNear(level, here)) {
@@ -329,6 +332,16 @@ final class SeaVerbs {
             }
         }
         return null;
+    }
+
+    /** A separated pod member follows an older-id neighbour; close animals keep their own wander. */
+    @Nullable
+    static BlockPos narwhalPodTarget(SeaCreature c) {
+        return c.kin(16).stream()
+                .filter(other -> other.isAlive() && other.getId() < c.getId()
+                        && c.distanceToSqr(other) > 36 && c.fits(c.level(), other.blockPosition()))
+                .min(java.util.Comparator.comparingInt(SeaCreature::getId))
+                .map(SeaCreature::blockPosition).orElse(null);
     }
 
     /** A whale or great shark heading for a krill swarm, and eating it on arrival. */

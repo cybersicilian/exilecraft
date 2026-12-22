@@ -4,7 +4,7 @@ chemlib,chemlib:hydrogen,,item,3,no recipe makes it in this pack,,,,hide,datapac
 chemlib,chemlib:hydrogen_bucket,,item,3,"Electrolysis cell at the Chemist's lab on the Act 3 wire (#2294)",exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"The Electric Age's process (docs/progression/ages.md); CelesTech's PEM electrolyzer is the Act 8 tier"
 chemlib,chemlib:helium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:helium_bucket,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
-chemlib,chemlib:magnesium,,item,3,electrolysis of molten salt beside sodium and chlorine (Act 3),,,,hide,datapack,exile_core Chemist's Chart entry (#34),"Isolation act decided (#371): in rock, leaves and obsidian from Act 0, isolated at Act 3; no item of its own"
+chemlib,chemlib:magnesium,,item,3,molten magnesium chloride electrolysis from seawater bittern (#3536),exile_core:electrolysis_cell,chemistry,15,keep,datapack,,"Verb: reduce titanium chloride in the Kroll process; chloride returns to the cell"
 chemlib,chemlib:neon,,item,7,air separation beside nitrogen (Act 7),,,,hide,datapack,exile_core Chemist's Chart entry (#34),"Isolation act decided (#371): neon tubes hold it from Act 1, the gas is separated at Act 7; no item of its own"
 chemlib,chemlib:argon,,item,8,CelesTech's air intake and gas centrifuge (Act 8),,,,hide,datapack,celestech:argon,Isolation act decided (#371): CelesTech's argon is the one argon (materials Wave 3b)
 chemlib,chemlib:chromium,,item,7,its oxide washed out of nickel ore at Act 7,,,,hide,datapack,exile_core Chemist's Chart entry (#34),"Isolation act decided (#371), moved from Act 8 to Act 7 (Ian 2026-12-01, #1527: an earlier chromium for lasers): chromium oxide from nickel ore's chromite is its canonical form; no metal item of its own"
@@ -1035,3 +1035,5 @@ exile_core,exile_core:cast_iron_lantern,Cast Iron Lantern,block,1,Eight cast iro
 exile_core,exile_core:raw_tin_block,Block of Cassiterite,block,1,"Nine cassiterite dust pressed in a basin (Mechanical Press, Act 1); broken back to nine by hand",create:mechanical_press,,,keep,none,,"The metal's raw block (full ore set, Ian 2026-12-13, #1826): tools/textures/metal_family.py"
 chemlib,chemlib:beryllium_ingot,Beryllium Ingot,item,8,Beryl crystal reduced at the lab,exile_core:lab,chemistry,45,keep,none,,Neutron reflectors and sources (#2782)
 chemlib,chemlib:zirconium_ingot,Zirconium Ingot,item,8,Zircon gem reduced at the lab,exile_core:lab,chemistry,45,keep,none,,RBMK fuel rod cladding (#2782)
+
+chemlib,chemlib:magnesium_chloride_dust,,item,3,bittern residue treated with quicklime and hydrochloric acid (#3536),exile_core:leaching_tub,chemistry,15,keep,datapack,,Feed for molten chloride electrolysis

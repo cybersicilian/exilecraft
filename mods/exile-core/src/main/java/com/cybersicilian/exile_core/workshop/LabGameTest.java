@@ -58,6 +58,43 @@ public final class LabGameTest {
         batch(helper, Workshops.ELECTROLYSIS_CELL.get().defaultBlockState(), "electrolysis", () -> wire(helper));
     }
 
+    @GameTest(template = "empty", timeoutTicks = 1400)
+    public static void moltenMagnesiumChlorideSplits(GameTestHelper helper) {
+        Optional<WorkshopRecipes.Recipe> pick = WorkshopRecipes.WORKSHOPS.all("lab").stream()
+                .filter(r -> r.id().toString().equals("exile_core:lab/electrolyse_molten_magnesium_chloride"))
+                .findFirst();
+        if (!net.neoforged.fml.ModList.get().isLoaded("chemlib")) {
+            ExileCore.LOGGER.info("LabGameTest: magnesium split requires -PwithChemLib");
+            helper.succeed();
+            return;
+        }
+        helper.assertTrue(pick.isPresent(), "magnesium chloride split must load with ChemLib");
+        WorkshopRecipes.Recipe r = pick.orElseThrow();
+        helper.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(r.output()).toString().equals("chemlib:magnesium")
+                && r.byproducts().size() == 1
+                && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(r.byproducts().get(0).item()).toString().equals("chemlib:chlorine_bucket"),
+                "split yields magnesium and chlorine");
+        helper.assertTrue(r.needs().containsAll(List.of("electrolysis", "heat", "power")), "split requires cell, heat and power");
+        helper.setBlock(TABLE, Workshops.CHEMISTS_BENCH.get().defaultBlockState());
+        helper.setBlock(APPLIANCE, Workshops.ELECTROLYSIS_CELL.get().defaultBlockState());
+        helper.setBlock(FIRE, Blocks.CAMPFIRE.defaultBlockState());
+        helper.onEachTick(() -> wire(helper));
+        wire(helper);
+        ServerPlayer chemist = MockPlayers.join(helper, "magnesium_split");
+        for (WorkshopRecipes.Ingredient i : r.ingredients()) chemist.getInventory().add(i.icon().get());
+        WorkshopTableBlockEntity lab = table(helper);
+        lab.choose(r.id());
+        lab.make(chemist);
+        helper.succeedWhen(() -> {
+            ApplianceBlockEntity cell = appliance(helper, APPLIANCE);
+            var products = cell.shownDone();
+            helper.assertTrue(products.stream().anyMatch(s -> s.is(r.output())), "cell holds magnesium");
+            helper.assertTrue(r.byproducts().size() == 1 && products.stream().anyMatch(s -> s.is(r.byproducts().get(0).item())),
+                    "cell holds chlorine");
+            MockPlayers.leave(chemist);
+        });
+    }
+
     @GameTest(template = "empty")
     public static void cellNeedsTheWire(GameTestHelper helper) {
         helper.setBlock(TABLE, Workshops.CHEMISTS_BENCH.get().defaultBlockState());

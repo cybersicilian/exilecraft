@@ -929,6 +929,10 @@
    "role": "skirmisher",
    "why": "behaviour: \"fires\""
   },
+  "exile_wilderness:gulper_eel": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
   "exile_wilderness:hoplite": {
    "role": "skirmisher",
    "why": "behaviour: \"at range\""
@@ -940,6 +944,22 @@
   "exile_wilderness:larvikite_golem": {
    "role": "bruiser",
    "why": "behaviour: \"massive\""
+  },
+  "exile_wilderness:lionfish": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_wilderness:man_o_war": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_wilderness:moray": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
+  },
+  "exile_wilderness:wolf_eel": {
+   "role": "common",
+   "why": "behaviour: no swarm, bruiser or skirmisher word"
   },
   "fossilslegacy:failuresaurus": {
    "role": "common",

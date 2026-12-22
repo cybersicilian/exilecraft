@@ -308,12 +308,12 @@ final class Dish {
                 return job.at(ProcessJob.Kind.COLLECT);
             }
         }
+        job.syncLeft(clock.ticksLeft(cookTotal()));
         if (!clock.heated()) {
             job.stop("cold");
             return false;
         }
         job.resume();
-        job.syncLeft(clock.ticksLeft(cookTotal()));
         if (level.getGameTime() % 20 == 0) {
             level.sendParticles(ParticleTypes.SMOKE, station.getX() + 0.5, station.getY() + 1.05, station.getZ() + 0.5,
                     2, 0.2, 0.05, 0.2, 0.01);

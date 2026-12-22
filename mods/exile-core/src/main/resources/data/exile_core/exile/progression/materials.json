@@ -2966,7 +2966,10 @@
     {
       "id": "chemlib:magnesium",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:magnesium_carbonate",
@@ -2985,8 +2988,11 @@
     },
     {
       "id": "chemlib:magnesium_chloride_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 3,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "chemlib:magnesium_dust",

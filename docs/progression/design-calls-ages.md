@@ -31,3 +31,5 @@ Status on 2026-12-05 (`ages.md`): eight ages **exist** (material and process bot
 (bronze built, its electrolysis cell [#2294](https://github.com/cybersicilian/exilecraft/issues/2294) not), Acts 9 and 10 are **missing** (#1080; #448, #52). The checks
 pass: `check_ladder.py` (0 problems, ages included) and `pacing.py report`.
 
+
+**A4a — magnesium feed (#3536):** Seawater salt pans leave bittern residue; a heated tub treats it with quicklime and hydrochloric acid to make magnesium chloride. The Act 3 powered, heated cell splits that chloride into magnesium and chlorine. Magnesium reduces titanium chloride in the existing ilmenite batch, returning magnesium chloride. Plain salt never supplies magnesium.

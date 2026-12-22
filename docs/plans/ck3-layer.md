@@ -114,6 +114,12 @@ C1 unlocks everything in play; C3 and C5 are what make a player house a peer of 
   FABRICATE has (`Claims.forgeable`/`forge`, shared). It rewrites every golden: write them again with
   `EXILE_GOLDEN=write` and run `cargo test` (landed uncompiled under the no-build rule).
 
+## C6 implementation notes (2026-12-22, #2314)
+
+The repository is readable and Ian's decision above authorizes implementation. `Person.deeds` stores only public deed names (`beast`, `siege`, `contested`, `plot`), without a beneficiary or victim; it cannot establish that one person helped or harmed another. A grudge names its holder and opposing houses, an optional wronged person, and an event cause, but no individual perpetrator. A derived calculation must not attribute a deed or grudge to an invented person, nor expose an undiscovered plot. Design and test explicit attribution and directional regard before using it in plots, matchmaking and factions; keep Java and Rust behavior identical.
+
+The required rolling Gradle runner failed before launching because the sandbox denied creation of `~/.cache/exile-build-slots/rolling/e0952b1711db`. The Java history fixtures must be regenerated through the permitted build queue and the Rust golden tests checked against them; the existing `RealmHistoryTest` checks variety. No opinion implementation or rewritten golden was landed. Resume #2314 with build-slot access, add focused decision tests, then run the Java history/golden tests and Rust parity suite.
+
 ## Ian's calls (2026-12-05, by card)
 
 Also in [design-calls-realms.md](../progression/design-calls-realms.md).

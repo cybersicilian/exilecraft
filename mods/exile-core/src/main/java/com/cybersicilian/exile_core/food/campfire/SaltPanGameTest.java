@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.food.campfire;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.gametest.Arena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -71,6 +72,8 @@ public final class SaltPanGameTest {
                 helper.fail("scraping should give " + CampRules.SEAWATER_SALT + " salt, got " + p.getInventory().countItem(salt));
                 return;
             }
+            helper.assertTrue(p.getInventory().countItem(AlchemyRegistry.BITTERN_RESIDUE.get()) == 1
+                    && !helper.getBlockState(pan).getValue(SaltPanBlock.BITTERN), "seawater yields one bittern residue and clears it");
             helper.succeed();
         } finally {
             MockPlayers.leave(p);

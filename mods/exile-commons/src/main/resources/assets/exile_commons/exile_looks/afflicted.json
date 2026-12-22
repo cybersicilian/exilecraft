@@ -1,5 +1,5 @@
 {
- "_comment": "Vampirism's people as folk (#3059, VampirismFolkRenderer): vampires in dark coats and cravats, their elders in tall hats; hunters in broad hats, long coats and bandoliers, their elders in tricorns. Existing look-kit garments, tinted; drawn hats and cloaks of their own are still to come.",
+ "_comment": "Vampirism folk wear role garments drawn by tools/skins/clothes_afflicted.py (#3478).",
  "roles": {
   "vampire": {
    "outfits": [
@@ -31,14 +31,11 @@
     ],
     "neck": [
      {
-      "shape": "exile_core:clothes/scarf",
+      "shape": "exile_core:clothes/cravat",
       "layers": [
        {
-        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "texture": "exile_core:textures/entity/clothes/cravat.png",
         "tint": "#6e1823"
-       },
-       {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ]
      }
@@ -53,6 +50,17 @@
        },
        {
         "texture": "exile_core:textures/entity/clothes/tall_boots_trim.png"
+       }
+      ]
+     }
+    ],
+    "waist": [
+     {
+      "shape": "exile_core:clothes/vampire_cloak",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/vampire_cloak.png",
+        "tint": "#261b22"
        }
       ]
      }
@@ -103,14 +111,11 @@
     ],
     "neck": [
      {
-      "shape": "exile_core:clothes/scarf",
+      "shape": "exile_core:clothes/cravat",
       "layers": [
        {
-        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "texture": "exile_core:textures/entity/clothes/cravat.png",
         "tint": "#d8d0c4"
-       },
-       {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ]
      }
@@ -128,6 +133,17 @@
        }
       ]
      }
+    ],
+    "waist": [
+     {
+      "shape": "exile_core:clothes/vampire_cloak",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/vampire_cloak.png",
+        "tint": "#481a29"
+       }
+      ]
+     }
     ]
    }
   },
@@ -140,21 +156,21 @@
    "wears": {
     "head": [
      {
-      "shape": "exile_core:clothes/wide_brim",
-      "covers": true,
+      "shape": "exile_core:clothes/hunter_capotain",
       "layers": [
        {
-        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "texture": "exile_core:textures/entity/clothes/hunter_capotain.png",
         "tint": "#3a2c24"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "texture": "exile_core:textures/entity/clothes/hunter_capotain_second.png",
         "tint": "#1e1a18"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+        "texture": "exile_core:textures/entity/clothes/hunter_capotain_trim.png"
        }
-      ]
+      ],
+      "covers": true
      }
     ],
     "chest": [
@@ -175,11 +191,11 @@
     ],
     "waist": [
      {
-      "shape": "exile_core:clothes/bandolier",
+      "shape": "exile_core:clothes/hunter_cape",
       "layers": [
        {
-        "texture": "exile_core:textures/entity/clothes/bandolier_trim.png",
-        "slim": "exile_core:textures/entity/clothes/bandolier_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/hunter_cape.png",
+        "tint": "#4a4038"
        }
       ]
      }
@@ -209,17 +225,21 @@
    "wears": {
     "head": [
      {
-      "shape": "exile_core:clothes/tricorn",
-      "covers": true,
+      "shape": "exile_core:clothes/hunter_capotain",
       "layers": [
        {
-        "texture": "exile_core:textures/entity/clothes/tricorn.png",
-        "tint": "#2c2826"
+        "texture": "exile_core:textures/entity/clothes/hunter_capotain.png",
+        "tint": "#3a2c24"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/tricorn_trim.png"
+        "texture": "exile_core:textures/entity/clothes/hunter_capotain_second.png",
+        "tint": "#1e1a18"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/hunter_capotain_trim.png"
        }
-      ]
+      ],
+      "covers": true
      }
     ],
     "chest": [
@@ -240,11 +260,11 @@
     ],
     "waist": [
      {
-      "shape": "exile_core:clothes/bandolier",
+      "shape": "exile_core:clothes/hunter_cape",
       "layers": [
        {
-        "texture": "exile_core:textures/entity/clothes/bandolier_trim.png",
-        "slim": "exile_core:textures/entity/clothes/bandolier_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/hunter_cape.png",
+        "tint": "#2e3430"
        }
       ]
      }
