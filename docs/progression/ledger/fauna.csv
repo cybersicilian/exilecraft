@@ -853,8 +853,8 @@ fossilslegacy,structure:fossilslegacy:weapon_shop,Ruined Weapon Shop,structure,3
 fossilslegacy,structure:fossilslegacy:machu_picchu,Mountain Terraces (Machu Picchu),structure,3,Frontier ring out; stands as a ruin,,,,keep,core-hook,,Same (#2531); Legacy degrades it already
 fossilslegacy,structure:fossilslegacy:mayan_city,Mayan City,structure,3,Frontier ring out; stands as a ruin,,,,keep,core-hook,,"Same (#2531); with the small temple, the one 'Mayan temple' of the seven"
 fossilslegacy,structure:fossilslegacy:small_mayan_temple,Small Mayan Temple,structure,3,Frontier ring out; stands as a ruin,,,,keep,core-hook,,Same (#2531)
-fossilslegacy,structure:fossilslegacy:moai,Moai,structure,3,Frontier ring out; stands as a ruin,,,,keep,core-hook,,Same (#2531)
-fossilslegacy,structure:fossilslegacy:totem_pole,Totem Pole,structure,3,Frontier ring out; stands as a ruin,,,,keep,core-hook,,Same (#2531)
+fossilslegacy,structure:fossilslegacy:moai,Moai,structure,3,Frontier ring out; stands as a ruin,,,,keep,core-hook,,"verb: mark the landscape as a weathered monument; deliberate scenery with no invented reward (#2531, #3696)"
+fossilslegacy,structure:fossilslegacy:totem_pole,Totem Pole,structure,3,Frontier ring out; stands as a ruin,,,,keep,core-hook,,"verb: mark the landscape as a weathered monument; deliberate scenery with no invented reward (#2531, #3696)"
 fossilslegacy,mob:fossilslegacy:ankylosaurus,Ankylosaurus,mob,4,"Revived from its fossil: analysed, cultured and hatched or born; no wild spawns",,,,keep,none,,keep: armoured grazer that shrugs off blows; Systema in tools/bestiary/species.csv (#2531)
 fossilslegacy,mob:fossilslegacy:brachiosaurus,Brachiosaurus,mob,5,"Revived from its fossil: analysed, cultured and hatched or born; no wild spawns",,,,keep,none,,"keep: the tallest grazer, browses treetops; Systema in tools/bestiary/species.csv (#2531)"
 fossilslegacy,mob:fossilslegacy:carnotaurus,Carnotaurus,mob,4,"Revived from its fossil: analysed, cultured and hatched or born; no wild spawns",,,,keep,none,,keep: horned sprinting predator; Systema in tools/bestiary/species.csv (#2531)

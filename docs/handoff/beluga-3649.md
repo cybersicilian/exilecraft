@@ -1,0 +1,3 @@
+# Beluga #3649 handoff
+
+**Beluga [#3649](https://github.com/cybersicilian/exilecraft/issues/3649):** Boat pursuit chooses the nearest player-crewed boat with a clear wet destination; destination GameTest added but unrun. Both intended biome modifiers and generated art checked statically. Compile and run BelugaGameTest, verify natural spawning and inspect model, animation, egg, boat following and singing in a client; game-slot process inspection was denied in this sandbox. Singing still uses any recorded structure start in loaded chunks within three chunks, rather than identifying sea-floor wrecks specifically; no special drop was specified.
