@@ -25,6 +25,14 @@ def feats_in(path):
     return [f for f in items if isinstance(f, dict) and "id" in f]
 
 
+def active_feats(data):
+    """SkillTable.FeatList loads every non-deferred feat, including level-up-only knacks."""
+    for path in sorted((data / "feats").rglob("*.json")):
+        for feat in feats_in(path):
+            if "deferred" not in feat:
+                yield feat
+
+
 def count():
     """(perks, feats, knacks) in the data."""
     perks = sum(len(b.get("nodes", [])) for f in sorted((DATA / "skills").glob("*.json"))

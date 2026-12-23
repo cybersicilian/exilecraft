@@ -269,8 +269,10 @@ traits!)". So:
   (marked), those taken (click to drop), and a dotted slot for each still free (click to turn to the Traits page).
 
 The groups are `exile/characters/trait_groups.json` (Body, Senses, Moving, Combat, Stealth, Beasts, Daily life), shared by
-boons and flaws so each row sets a group's gains against its costs; `check_traits.py` fails on a boon or acting flaw in no
-group or in two.
+boons and flaws so each row sets a group's gains against its costs. Every active feat in `exile/feats/` except a knack
+is a creation boon, including entries in `written.json` without `deferred`. Each needs one group and its own
+`perk/<id>` sprite. Run `python3 tools/skills/check_traits.py` and `python3 tools/skills/skill_icons.py --check`
+to check group membership and the shipped art.
 
 ### Boxes
 
@@ -500,7 +502,7 @@ A background is Crawl's: **a starting kit plus a skill head start**, and one boo
 card: all twelve of the first new ones; 2 Dec: "more unique and interesting boons and penalties … same with races and
 classes"; 4 Dec: twelve more, in two new groups, for the odd skills). Forty-three, in eight groups, kept by hand in `exile/backgrounds/landfall.json`. The kit is handed over when the sheet
 is signed, and the boon with it (`BackgroundPick`; characters made before backgrounds had boons get theirs at login). The
-Unremembered draws its two skills and two boons at random and is handed another background's kit. Each of the 42 boons
+Unremembered draws its two skills and two boons at random and is handed another background's kit. Each of the 42 class boons in `feats.json`
 belongs to one background. The sheet calls these **classes** (above).
 
 | Group | Background | Head start | Kit | Boon | Flaw |

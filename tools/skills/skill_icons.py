@@ -30,6 +30,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from check_pool import active_feats
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/textures"))
 from icon_drafts import Grid, redrawn  # noqa: E402
@@ -157,9 +159,8 @@ def wanted() -> dict[str, str]:
         for branch in d["branches"]:
             for n in branch["nodes"]:
                 need(f"{s} {n['id']}", f"perk/{s}/{n['id']}")
-    for name in ("feats", "knacks"):   # knacks fill a level-up's empty slots and sit in the same Feats row
-        for f in json.loads((DATA / f"feats/{name}.json").read_text(encoding="utf-8"))["feats"]:
-            need(f"{BOONS} {f['id']}", f"perk/{f['id']}")
+    for f in active_feats(DATA):  # boons and knacks share the Growth page's Feats row
+        need(f"{BOONS} {f['id']}", f"perk/{f['id']}")
     for f in json.loads((DATA / "characters/flaws.json").read_text(encoding="utf-8"))["flaws"]:
         need(f"flaws {f['id']}", f"flaw/{f['id']}")
     for b in json.loads((DATA / "backgrounds/landfall.json").read_text(encoding="utf-8"))["backgrounds"]:

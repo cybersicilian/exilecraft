@@ -10,6 +10,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from check_pool import active_feats
 from player_text import NOT_FOR_PLAYERS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -89,6 +90,10 @@ def trait_groups(need, feats, flaws):
         need(set(g.get("flaws", [])) <= set(flaws), f"trait group {g['id']}: unknown flaw {sorted(set(g.get('flaws', [])) - set(flaws))}")
         seen.update(g.get("boons", []) + g.get("flaws", []))
     shown = set(feats) | {fid for fid, f in flaws.items() if f.get("effects")}
+    sprites = CORE / "resources/assets/exile_core/textures/gui/sprites"
+    for fid in sorted(shown):
+        kind = "perk" if fid in feats else "flaw"
+        need((sprites / kind / f"{fid}.png").is_file(), f"{fid}: missing {kind} sprite")
     need(not shown - set(seen), f"in no trait group: {sorted(shown - set(seen))}")
     need(all(n == 1 for n in seen.values()), f"in two trait groups: {sorted(k for k, n in seen.items() if n > 1)}")
 
@@ -100,7 +105,14 @@ def main():
         if not ok:
             wrong.append(what)
 
-    feats = {f["id"]: f for f in load("feats/feats.json")["feats"]}
+    # Only the original class boons pair off with backgrounds. CharacterNet sends every active non-knack.
+    class_boons = {f["id"] for f in load("feats/feats.json")["feats"]}
+    feats = {}
+    for feat in active_feats(DATA):
+        if not feat.get("knack"):
+            fid = feat["id"]
+            need(fid not in feats, f"duplicate boon: {fid}")
+            feats[fid] = feat
     levers = load("characters/feats.json")["feats"]
     flaws = {f["id"]: f for f in load("characters/flaws.json")["flaws"]}
     species = {s["id"]: s for s in load("characters/species.json")["species"]}
@@ -111,13 +123,7 @@ def main():
 
     for fid, f in feats.items():
         need(fid in levers or f'"{fid}"' in java, f"boon {fid}: nothing carries it out")
-    # Feats written for the pool (#2232) come into play at level-ups when their "deferred" is dropped (#3461); their
-    # levers sit beside the boons', and each must be carried out just as a boon's is.
-    pool = {f["id"]: f for f in load("feats/written.json")["feats"] if "deferred" not in f}
-    for fid in pool:
-        need(fid not in feats, f"feat {fid}: both a boon and written for the pool")
-        need(fid in levers or f'"{fid}"' in java, f"feat {fid}: in play, but nothing carries it out")
-    need(set(levers) <= set(feats) | set(pool), f"levers for no feat in play: {sorted(set(levers) - set(feats) - set(pool))}")
+    need(set(levers) <= set(feats), f"levers for no feat in play: {sorted(set(levers) - set(feats))}")
 
     for fid, f in flaws.items():
         need(f.get("effects"), f"flaw {fid}: does nothing")
@@ -132,7 +138,7 @@ def main():
     for bid, b in backgrounds.items():
         need(set(b.get("head_start", [])) <= skills, f"background {bid}: unknown skill")
         need((bid in DRAWS) == (not b.get("boon")), f"background {bid}: boon")
-        need(not b.get("boon") or b["boon"] in feats, f"background {bid}: unknown boon {b.get('boon')}")
+        need(not b.get("boon") or b["boon"] in class_boons and b["boon"] in feats, f"background {bid}: unknown boon {b.get('boon')}")
         f = flaws.get(b["flaw"])
         need(f, f"background {bid}: unknown flaw {b['flaw']}")
         need(f and b["flaw_text"] == f"{f['name']}. {f['text']}", f"background {bid}: flaw_text isn't the flaw's")
@@ -142,8 +148,8 @@ def main():
         need(not set(o["head_start"]) & class_skills, f"origin {oid}: a class already starts {sorted(set(o['head_start']) & class_skills)}")
         need(o.get("keepsake") and o.get("keepsake_text"), f"origin {oid}: no keepsake")
     owners = Counter(b["boon"] for b in backgrounds.values() if b.get("boon"))
-    need(set(owners) == set(feats) and max(owners.values()) == 1, f"boons and backgrounds don't pair off: "
-         f"{sorted(set(feats) - set(owners))} unowned, {sorted(k for k, n in owners.items() if n > 1)} shared")
+    need(set(owners) == class_boons and max(owners.values()) == 1, f"boons and backgrounds don't pair off: "
+         f"{sorted(class_boons - set(owners))} unowned, {sorted(k for k, n in owners.items() if n > 1)} shared")
 
     for kind, table, keys in (("boon", feats, ("text",)), ("flaw", flaws, ("text",)), ("background", backgrounds, ("kit_text",)),
                               ("species", species, ("text", "verb_text", "price_text")), ("origin", origins, ("text", "keepsake_text"))):

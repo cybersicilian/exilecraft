@@ -116,5 +116,43 @@
    "perk/unwithering",
    null
   ]
+ },
+ "written": {
+  "grid": [
+   6,
+   5
+  ],
+  "cells": [
+   "perk/moon_calf",
+   "perk/sun_dial",
+   "perk/water_witch",
+   "perk/weather_hair",
+   "perk/dreamless",
+   "perk/second_stomach",
+   "perk/bone_cracker",
+   "perk/chewer",
+   "perk/tongue_click",
+   "perk/purr",
+   "perk/hiss",
+   "perk/growl",
+   "perk/cluck",
+   "perk/bleat",
+   "perk/pig_caller",
+   "perk/dolphin_friend",
+   "perk/strider_friend",
+   "perk/egg_finder",
+   "perk/dismount_roll",
+   "perk/mason_s_ear",
+   "perk/rust_nose",
+   "perk/gold_itch",
+   "perk/coal_finger",
+   "perk/finder_s_eye",
+   "perk/death_watch",
+   "perk/frost_beard",
+   "perk/bee_beard",
+   "perk/honey_hand",
+   "perk/silk_hand",
+   "perk/nest_finder"
+  ]
  }
 }
