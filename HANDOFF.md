@@ -273,10 +273,10 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-23 12:41 MST** · me · `ej/20261223-123934-45976b` at `94f2a87`, no commits · `h-fe168a` — Clarified the top face and required spacing in the #3699 Ledger text; regenerated localization and checked it. **Next:** Issue #3699 remains open: a Survival playthrough must compare plain and sneak-use and confirm loop, storage and keep credit; static-only scope did not run the game. **Decided:** Name the top face and leave a ground block between posts, as required by the placement and rectangle handlers.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-23 12:32 MST** · me · `h-9619a0` — Corrected #3699 Stockpile Ledger instructions and regenerated localization; generator check passes. **Next:** Survival comparison and credit verification remain for #3699; static-only scope did not run the game.
 - **2026-12-23 12:32 MST** · me · `h-904e34` — Clarified Act 0 alternate-route prerequisites and added model regression checks for #3700. **Next:** Run an alternate route in Survival; inspect Ledger and Wayfinder at the stall, verify actual milling or windmill production and Act 1 opening.
 - **2026-12-23 12:13 MST** · codex-mcp-client · `h-373e8a` — Rebuilt Exile Core (63 tests passed) and installed the 468 sprites and trait groups from 8086a14ed and 19678654c in fg27-test-all. **Next:** Ready for normal play.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-23 11:46 MST** · codex-mcp-client · `h-b35b91` — Filled all 438 missing skill and Growth icons. **Next:** No Gradle build or client run for this art change. **Issues:** closed #3701.
 - **2026-12-23 11:18 MST** · codex-mcp-client · `h-3ff189` — Grouped 30 active written boons and supplied their sprites. **Next:** Check Traits in the next requested game build. **Issues:** opened #3701.
 - **2026-12-23 10:51 MST** · codex-mcp-client · `h-33756b` — Reduced repeated spawn lookups for #3573. **Next:** Verify mob caps with moving players and profile matched saves.
