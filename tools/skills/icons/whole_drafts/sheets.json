@@ -154,5 +154,31 @@
    "perk/silk_hand",
    "perk/nest_finder"
   ]
+ },
+ "growth": {
+  "grid": [
+   6,
+   3
+  ],
+  "cells": [
+   "perk/werewolf/share_the_kill",
+   "perk/werewolf/shake_dry",
+   "perk/werewolf/paw_the_earth",
+   "bonus/plundering/slow_full_sack",
+   "perk/mole_s_breath",
+   "perk/elbow_room",
+   "perk/soft_nose",
+   "perk/dragonproof",
+   "perk/showman_s_skin",
+   "perk/hearth_hands",
+   "perk/bad_sleeper",
+   "perk/gustproof",
+   "perk/deep_lungs",
+   "perk/clean_blood",
+   "perk/high_step",
+   "perk/pearl_diver",
+   "perk/rooted",
+   "perk/quenched"
+  ]
  }
 }
