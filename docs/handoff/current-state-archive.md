@@ -257,3 +257,5 @@ Pinned 1.4.9 jar SHA-512 verified; 25 spawn-egg creatures and tree parts pass na
 **Capital water landings [#3550](https://github.com/cybersicilian/exilecraft/issues/3550):** New avenue extensions reach water; Java uncompiled. Verify seed 314 Starwatch and Settler in newly generated chunks.
 
 **Windspar [#3540](https://github.com/cybersicilian/exilecraft/issues/3540) (12/20):** Eastward crown kit added; JSON parses, Java uncompiled. Gradle wrapper lock denied. Run both requested Dynamic Trees GameTests and inspect summit crowns; confirm prevailing wind direction.
+
+**Purpose verbs [#3695](https://github.com/cybersicilian/exilecraft/issues/3695):** Recorded implementation-backed jobs for Kobeko, Magpie and Former Self; Kobeko’s row follows the technical-entity wildcard so the audit sees it. The Kobeko menu holds equipment, not general cargo.

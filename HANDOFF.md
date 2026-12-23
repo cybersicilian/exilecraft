@@ -119,8 +119,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Hole audit [#3694](https://github.com/cybersicilian/exilecraft/issues/3694):** Item-stack components and Tinkers material selectors no longer produce item-registry false positives; their actual item matches and ordinary item tags remain checked. Representative Python tests pass, and the full audit no longer reports reach foci or anvil_metals. Other audit findings remain under #3498.
 
-**Purpose verbs [#3695](https://github.com/cybersicilian/exilecraft/issues/3695):** Recorded implementation-backed jobs for Kobeko, Magpie and Former Self; Kobeko’s row follows the technical-entity wildcard so the audit sees it. The Kobeko menu holds equipment, not general cargo.
-
 **Cut loot [#3693](https://github.com/cybersicilian/exilecraft/issues/3693):** Applied existing gear and ledger loot scrub passes to eleven Fossils Legacy and Vampirism tables; the hole audit now reports no cut-loot. Pools retain entries and gear scrub tests pass. In-game loot loading and rolls remain unverified: game-slot process inspection was denied in this sandbox. Keep #3693 open.
 
 **Progression reconciliation [#3697](https://github.com/cybersicilian/exilecraft/issues/3697):** Regenerated 17 stale bestiary mob spans and folded three recipe removal overrides into their existing namespace rules. Both progression checks and the shared recipe-rule cases pass; no build or game boot was run for these data-only changes.
@@ -276,11 +274,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-23 12:13 MST** · codex-mcp-client · `h-373e8a` — Rebuilt Exile Core (63 tests passed) and installed the 468 sprites and trait groups from 8086a14ed and 19678654c in fg27-test-all. **Next:** Ready for normal play.
 - **2026-12-23 11:46 MST** · codex-mcp-client · `h-b35b91` — Filled all 438 missing skill and Growth icons. **Next:** No Gradle build or client run for this art change. **Issues:** closed #3701.
 - **2026-12-23 11:18 MST** · codex-mcp-client · `h-3ff189` — Grouped 30 active written boons and supplied their sprites. **Next:** Check Traits in the next requested game build. **Issues:** opened #3701.
 - **2026-12-23 10:51 MST** · codex-mcp-client · `h-33756b` — Reduced repeated spawn lookups for #3573. **Next:** Verify mob caps with moving players and profile matched saves.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-23 10:42 MST** · codex-mcp-client · `h-5daacc` — Checked the installed Landfall advancement graph and created the launch playtest sheet. **Next:** Run #3337 blind on the release candidate. **Issues:** opened #3699, #3700.
 - **2026-12-23 09:59 MST** · codex-mcp-client · `h-f29a57` — Bind new rollback records to verified bytes. **Issues:** opened #3698; closed #3698.
 - **2026-12-22 15:43 MST** · me (after codex-mcp-client) · `h-4af977` — Assigned five missing sea creature roles and regenerated mob budgets; static check passes **Next:** Run requested build, GameTests, client sword and balance checks, and timed boss fights with access to shared queues; #3515 remains open
