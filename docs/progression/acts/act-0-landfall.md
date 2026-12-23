@@ -4,8 +4,7 @@ The core steps through Act 0 as advancement nodes, ending on the act's **capston
 Act 1. Sources: `tools/advancements/tabs/landfall.json` (72 nodes: 47 guide nodes and 25 core-route nodes, see
 [Now: the core route](#now-the-core-route-2026-12-11)), the first hour
 ([act0-first-hour.md](../../act0-first-hour.md)), the Act 0 ladder row of every pillar ([ladder.md](../ladder.md)).
-Advancements are record only (rule 12, [advancements.md](../advancements.md)): no node gates anything; the required
-nodes decide when the player's act turns.
+Advancements record progress (rule 12, [advancements.md](../advancements.md)); their dependencies control credit and the required route nodes decide when the player's act turns.
 
 ## The rule: an act ends on its boss
 
@@ -17,7 +16,7 @@ act's tab. So the Tolling Ring fight ends **Act 1**, and Act 2 opens on its Bell
 driving a millstone (challenge frame, the low bell). It is the bridge to Act 1, whose press and mixer run off the same
 shafts.
 
-## Shape
+## Historical shape (before the core route)
 
 | Beat | Job | Target time | Required | Optional |
 | --- | --- | --- | --- | --- |
@@ -30,9 +29,9 @@ shafts.
 
 Target times are pacing goals, not measurements (#164).
 
-## In game: a sequence
+## Historical guide sequence
 
-The tab is `sequence: true` ([advancements.md](../advancements.md)): every node waits on its parent, so the tree fills
+Before the core route, the tab was described as `sequence: true` ([advancements.md](../advancements.md)): every node waits on its parent, so the tree fills
 in strictly in order, and anything done early completes the moment its parent does. Each stage has a head node; the
 stage's tasks hang from the head and stack in one column; the next head hangs from the stage's last task and waits on
 all of them. On the Ledger's Advancements page (key L) the columns read left to right:
@@ -76,7 +75,8 @@ flowchart LR
   charcoal --> clay{{Clay}}
   charcoal --> copper{{Copper}}
   copper --> turning((The wheel turns))
-  turning ==> act1([Act 1 opens])
+  turning --> flour_or_windmill[Flour or windmill]
+  flour_or_windmill ==> act1([Act 1 opens])
 
   first_night -.-> first_kill[It stopped moving]:::side
   first_night -.-> bandage[Patched up]:::side
@@ -139,6 +139,14 @@ each route step points at one or more of them as its ways. The "Req" column belo
 | 24 | wheel (challenge, the act's signature: siting) | turning |
 | 25 | flour | flour, windmill |
 
+A route alternative earns that route step, but does not waive later guide prerequisites. Fire credit still needs
+**A Hafted Knife** and **A Bound Axe** after a spear; Charcoal needs **The Hunt** and **Glowing Petals** as well as
+Stockpile, Home, Eat Well, Something Growing and Inlay the Stump, even after foraging or fishing. The Wheel Turns
+needs **Paraglider** even after Traveler's Gear. Its credit checks placement of a wheel and millstone, not that they
+actually turn; make flour or form a windmill for the final route step. Act 1 opens only after all 25 required route
+steps, including Flour or Windmill. The Ledger checklist shows the guide dependencies; the Wayfinder model names the
+remaining guide in the isolated cases above. Player discovery and production still need a Survival check (#3700).
+
 Guide nodes added since the table below was written: `samples` (Ore Samples: break a green-flecked loose stone over a
 copper vein, #792), `alloy` (Andesite Alloy and its casing), `gearbox`, `belt`, `depot` (Create's first logistics,
 after the wheel), `mattock` (the pack has no shovels; a mattock digs) and `blood_moon` (live through a red moon).
@@ -190,7 +198,7 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | flour | turning | | task | no | wheat flour |
 | windmill | turning | | task | no | place a windmill bearing, the first step of a tower mill (docs/windmills.md) |
 
-22 required, 19 optional: every stage has at least one (#1331). Acts 0-3 got a node in every pillar on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` counts surviving a blood moon (`exile_core:event_survived`).
+The preceding required/optional counts describe the original design, not the current 25-step route (#1331). Acts 0-3 got a node in every pillar on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` counts surviving a blood moon (`exile_core:event_survived`).
 
 ## Made guiding (2026-12-02)
 

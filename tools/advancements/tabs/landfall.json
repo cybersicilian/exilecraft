@@ -323,7 +323,7 @@
       "frame": "goal",
       "icon": "exile_core:bow_drill",
       "title": "Fire",
-      "description": "Make a Bow Drill (2 sticks, 1 cordage) and a Campfire (2 sticks over 2 logs). Place the campfire and hold use on it with the bow drill to light it.",
+      "description": "Make a bow drill and campfire; hold use on the campfire with the drill to light it. Fire credit also needs A Hafted Knife and A Bound Axe, even if a spear satisfied your first tool.",
       "criteria": [
         {
           "kind": "have",
@@ -577,7 +577,7 @@
       "frame": "goal",
       "icon": "minecraft:charcoal",
       "title": "Charcoal",
-      "description": "Stack logs and cover every face with dirt or stone except the top of the top log. Light that face with a bow drill. Half a day later, break the piles for charcoal.",
+      "description": "Cover stacked logs with dirt or stone except the top face; light it with a bow drill. Credit also needs Stockpile, Home, Hunt, Eat Well, Something Growing, Glowing Petals and Inlay the Stump.",
       "criteria": [
         {
           "kind": "hint",
@@ -686,7 +686,7 @@
       "required": true,
       "icon": "create:water_wheel",
       "title": "The Wheel Turns",
-      "description": "2 andesite and 2 copper nuggets make andesite alloy; alloy makes shafts. Set a Water Wheel (8 planks round a shaft) in flowing water and run a shaft to a Millstone.",
+      "description": "Set a water wheel in flowing water and run a shaft to a millstone. Credit also needs Clay, Copper and Paraglider; Traveler’s Gear alone does not complete Paraglider.",
       "criteria": [
         {
           "kind": "have",

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Act 0 alternatives [#3700](https://github.com/cybersicilian/exilecraft/issues/3700):** Guide descriptions and the act map now name later guide dependencies after alternate route credit; full-pack model regression checks cover the reported blockers and both final alternatives. Survival discovery, actual production and Act 1 opening remain unverified: the game-slot guard could not inspect processes in this sandbox.
+
 #3701 · fg27-test-all installed. Verified 2,971 icons and 92 grouped traits.
 
 #3573 · Spawn lookup passed offline. Boot pending.
