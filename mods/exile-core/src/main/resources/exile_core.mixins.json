@@ -164,6 +164,7 @@
     "world.TemplateMarkerRewriteMixin",
     "world.EntitySectionsAccess",
     "world.EntityStorageAccess",
+    "world.LocalMobCapMixin",
     "paint.ChunkBlockChangePaintMixin",
     "paint.PistonPaintMixin",
     "paint.FallingBlockPaintMixin",

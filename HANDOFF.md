@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-23 10:42 MST, by codex-mcp-client: Checked the installed Landfall advancement graph and created the launch playtest sheet. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-23 10:51 MST, by codex-mcp-client: Reduced repeated spawn lookups for #3573. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+#3573 · Spawn lookup passed offline. Boot pending.
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
@@ -150,7 +152,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 - Agents, S, [#3699](https://github.com/cybersicilian/exilecraft/issues/3699) — Teach plain use for posts and verify against whittling.
 - Agents, M, [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) — Verify alternate routes reveal their later requirements.
 
-- Agents, M, [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) — Repeat on a quieter Mac with matched saves, measure scheduling gaps, then isolate nearby-player mob caps, tag lookup and the late entity spike.
+- Agents, M, [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) — Check LocalMobCapMixin applies and mob limits hold across moving players. Compare matched saves and entity counts for tick CPU, scheduling gaps, tag lookups and the late entity spike.
 - Agents, M, [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) — Rank by the projected shrine start and recheck the installed seed with the original spread, links and biome gates.
 - Agents, S, [#1484](https://github.com/cybersicilian/exilecraft/issues/1484) — All 21 boss tables loaded. Check painting, disc and comparator on each first kill and the repeat table on refight.
 - Agents, M, [#3636](https://github.com/cybersicilian/exilecraft/issues/3636) — Resolve the frost and fed-tray checks, then verify natural digs, spell hits and gravity.
@@ -241,6 +243,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+**2026-12-23 · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573)**. Core's LocalMobCapMixin reuses the last nearby-player list within a single spawn calculation and skips an intermediate table resize on larger scans. Local javac and tools/perf/SpawnLookupBench passed. In three JVMs the synthetic radius-8, five-category scan made 356 vs 1,145 map calls and used 21–29% less CPU. Smaller one-category scans cost up to 0.56 µs extra. No pack build or in-game measurement yet.
+
 - 2026-12-23 · #3698. A remount can change the device number. Allow this only after reading the same file and matching its saved digest. Keep old markers unchanged and require exact legacy identity with readable gzip before rotation.
 
 - December 20, 19:52 MST · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573). Buffer timings until exit and compare thread CPU to elapsed time alongside JFR. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644). Keep the original grid and thinning for the parent and all eight expansions. [#3636](https://github.com/cybersicilian/exilecraft/issues/3636). Only refill empty frames that match the saved plot, position, role and orientation.
@@ -269,6 +273,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-23 10:51 MST** · codex-mcp-client · `h-33756b` — Reduced repeated spawn lookups for #3573. **Next:** Verify mob caps with moving players and profile matched saves.
 - **2026-12-23 10:42 MST** · codex-mcp-client · `h-5daacc` — Checked the installed Landfall advancement graph and created the launch playtest sheet. **Next:** Run #3337 blind on the release candidate. **Issues:** opened #3699, #3700.
 - **2026-12-23 09:59 MST** · codex-mcp-client · `h-f29a57` — Bind new rollback records to verified bytes. **Issues:** opened #3698; closed #3698.
 - **2026-12-22 15:43 MST** · me (after codex-mcp-client) · `h-4af977` — Assigned five missing sea creature roles and regenerated mob budgets; static check passes **Next:** Run requested build, GameTests, client sword and balance checks, and timed boss fights with access to shared queues; #3515 remains open
@@ -278,12 +283,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 17:28 MST** · me (after codex-mcp-client) · `h-e73cfe` — Implemented bittern-derived magnesium chloride, cell split and titanium reduction (#3536); static datapack check passes **Next:** Run LabGameTest and SaltPanGameTest with ChemLib when game-slot process inspection works; Java remains uncompiled and #3536 remains open.
 - **2026-12-21 17:27 MST** · me (after codex-mcp-client) · `h-611f36` — Add removable lighthouse focus lens and visible lighthouse landing signals (#3503) **Next:** Compile and verify lens generation and removal, sight checks, signals and wave lifecycle in game; issue #3503 remains open.
 - **2026-12-21 17:21 MST** · me (after codex-mcp-client) · `h-47c53b` — Generate afflicted folk capotain, cape and cloak and wire all roles **Next:** Inspect hunter and vampire in a client; review geometry and fit icons for Vanity; keep #3478 open
-- **2026-12-21 17:15 MST** · me · `h-2df35e` — Add Narwhal pod cohesion and surface-only ice breaking (#3648) **Next:** Implement lasting fishable holes; compile, run NarwhalGameTest, and verify spawning and visuals in a client; game-slot process inspection denied.
-- **2026-12-21 17:06 MST** · me (after codex-mcp-client) · `h-e596bd` — Inspect pinned Fathom third-party spawn predicate methods (#3681) **Next:** Complete registration and inherited predicate inspection, fix proven incompatibilities, and observe all eleven natural spawns in a client; game-slot process inspection is denied.
-- **2026-12-21 16:55 MST** · me (after codex-mcp-client) · `h-c409e0` — Reconcile all 40 original landmark audit IDs and regenerate progression map (#3696) **Next:** Existing in-game checks remain under #3562, #2265, #2267 and #3450.
-- **2026-12-21 15:40 MST** · me · `h-99738a` — Check existing Wayworks site life and strengthen template checks (#3562) **Next:** Verify live helper and world placement, tower chest height, biome loot rolls and empty-site behavior; keep #3562 open.
-- **2026-12-21 15:16 MST** · me · `h-eb0eee` — Raise Frontier boss health to road windows and add summoner estimates (#3517) **Next:** Cover Ender Dragon and each Echo health path; compile and test solo and summoner fights; keep #3517 open.
-- **2026-12-21 15:13 MST** · me · `h-e087ba` — Add generated rope cradle to both pen float states (#3506); texture art remains open **Next:** Redraw all eleven sea farming textures and visually inspect the float and textures in game.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
