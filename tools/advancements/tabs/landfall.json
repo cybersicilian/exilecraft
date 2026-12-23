@@ -351,7 +351,7 @@
       "frame": "goal",
       "icon": "exile_core:basket",
       "title": "A Stockpile",
-      "description": "Use sticks on sturdy ground without sneaking to plant 4 posts in a level rectangle, spaced apart. Use cordage on each post in order and return to the first to close the loop. Place a basket or crate inside.",
+      "description": "Use sticks atop sturdy ground without sneaking to plant 4 posts in a level rectangle, leaving a block between posts. Use cordage on each post in order, then the first to close the loop. Place a basket or crate inside.",
       "criteria": [
         {
           "kind": "hint",

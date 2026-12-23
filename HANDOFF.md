@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-23 12:32 MST, by me: Corrected #3699 Stockpile instructions and clarified #3700 Act 0 alternatives; static checks pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-23 12:41 MST, by me: Clarified the top face and required spacing in the #3699 Ledger text; regenerated localization and checked it. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -272,11 +272,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-23 12:41 MST** · me · `ej/20261223-123934-45976b` at `94f2a87`, no commits · `h-fe168a` — Clarified the top face and required spacing in the #3699 Ledger text; regenerated localization and checked it. **Next:** Issue #3699 remains open: a Survival playthrough must compare plain and sneak-use and confirm loop, storage and keep credit; static-only scope did not run the game. **Decided:** Name the top face and leave a ground block between posts, as required by the placement and rectangle handlers.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-23 12:32 MST** · me · `h-9619a0` — Corrected #3699 Stockpile Ledger instructions and regenerated localization; generator check passes. **Next:** Survival comparison and credit verification remain for #3699; static-only scope did not run the game.
-- **2026-12-23 12:32 MST** · me · `ej/20261223-122906-ebc958` `756627c`→`9e337aa` (2 commits) · `h-904e34` — Clarified Act 0 alternate-route prerequisites and added model regression checks for #3700. **Next:** Run an alternate route in Survival; inspect Ledger and Wayfinder at the stall, verify actual milling or windmill production and Act 1 opening. **Decided:** Kept existing prerequisites; route alternatives grant local credit, not exemptions from later guide dependencies.
+- **2026-12-23 12:32 MST** · me · `h-904e34` — Clarified Act 0 alternate-route prerequisites and added model regression checks for #3700. **Next:** Run an alternate route in Survival; inspect Ledger and Wayfinder at the stall, verify actual milling or windmill production and Act 1 opening.
 - **2026-12-23 12:13 MST** · codex-mcp-client · `h-373e8a` — Rebuilt Exile Core (63 tests passed) and installed the 468 sprites and trait groups from 8086a14ed and 19678654c in fg27-test-all. **Next:** Ready for normal play.
 - **2026-12-23 11:46 MST** · codex-mcp-client · `h-b35b91` — Filled all 438 missing skill and Growth icons. **Next:** No Gradle build or client run for this art change. **Issues:** closed #3701.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-23 11:18 MST** · codex-mcp-client · `h-3ff189` — Grouped 30 active written boons and supplied their sprites. **Next:** Check Traits in the next requested game build. **Issues:** opened #3701.
 - **2026-12-23 10:51 MST** · codex-mcp-client · `h-33756b` — Reduced repeated spawn lookups for #3573. **Next:** Verify mob caps with moving players and profile matched saves.
 - **2026-12-23 10:42 MST** · codex-mcp-client · `h-5daacc` — Checked the installed Landfall advancement graph and created the launch playtest sheet. **Next:** Run #3337 blind on the release candidate. **Issues:** opened #3699, #3700.
@@ -287,7 +288,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-22 13:55 MST** · me · `h-385dd4` — Investigated #2314 data attribution and build queue blocker; documented implementation constraints **Next:** Implement and test directional opinion in Java and Rust, then regenerate history goldens through the build queue; #2314 remains open.
 - **2026-12-21 17:28 MST** · me (after codex-mcp-client) · `h-e73cfe` — Implemented bittern-derived magnesium chloride, cell split and titanium reduction (#3536); static datapack check passes **Next:** Run LabGameTest and SaltPanGameTest with ChemLib when game-slot process inspection works; Java remains uncompiled and #3536 remains open.
 - **2026-12-21 17:27 MST** · me (after codex-mcp-client) · `h-611f36` — Add removable lighthouse focus lens and visible lighthouse landing signals (#3503) **Next:** Compile and verify lens generation and removal, sight checks, signals and wave lifecycle in game; issue #3503 remains open.
-- **2026-12-21 17:21 MST** · me (after codex-mcp-client) · `h-47c53b` — Generate afflicted folk capotain, cape and cloak and wire all roles **Next:** Inspect hunter and vampire in a client; review geometry and fit icons for Vanity; keep #3478 open
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

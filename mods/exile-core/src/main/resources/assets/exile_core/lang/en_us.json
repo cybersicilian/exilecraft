@@ -10509,7 +10509,7 @@
   "betteradvancements.criterion.exile_core:landfall/fire.c1": "Place a campfire",
   "betteradvancements.criterion.exile_core:landfall/fire.after": "After: Cordage, A Hafted Knife, A Bound Axe",
   "exile_core.adv.landfall.keep": "A Stockpile",
-  "exile_core.adv.landfall.keep.desc": "Use sticks on sturdy ground without sneaking to plant 4 posts in a level rectangle, spaced apart. Use cordage on each post in order and return to the first to close the loop. Place a basket or crate inside.",
+  "exile_core.adv.landfall.keep.desc": "Use sticks atop sturdy ground without sneaking to plant 4 posts in a level rectangle, leaving a block between posts. Use cordage on each post in order, then the first to close the loop. Place a basket or crate inside.",
   "betteradvancements.criterion.exile_core:landfall/keep.c0": "Rope off a stockpile",
   "betteradvancements.criterion.exile_core:landfall/keep.c1": "Place a basket, crate or crock",
   "betteradvancements.criterion.exile_core:landfall/keep.after": "After: Fire",
