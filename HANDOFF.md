@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-23 12:32 MST, by me: Corrected #3699 Stockpile Ledger instructions and regenerated localization; generator check passes. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-23 12:32 MST, by me: Corrected #3699 Stockpile instructions and clarified #3700 Act 0 alternatives; static checks pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**Act 0 alternatives [#3700](https://github.com/cybersicilian/exilecraft/issues/3700):** Guide descriptions and the act map now name later guide dependencies after alternate route credit; full-pack model regression checks cover the reported blockers and both final alternatives. Survival discovery, actual production and Act 1 opening remain unverified: the game-slot guard could not inspect processes in this sandbox.
+
 #3701 · fg27-test-all installed. Verified 2,971 icons and 92 grouped traits.
 
 #3573 · Spawn lookup passed offline. Boot pending.
@@ -117,13 +119,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Hole audit [#3694](https://github.com/cybersicilian/exilecraft/issues/3694):** Item-stack components and Tinkers material selectors no longer produce item-registry false positives; their actual item matches and ordinary item tags remain checked. Representative Python tests pass, and the full audit no longer reports reach foci or anvil_metals. Other audit findings remain under #3498.
 
-**Purpose verbs [#3695](https://github.com/cybersicilian/exilecraft/issues/3695):** Recorded implementation-backed jobs for Kobeko, Magpie and Former Self; Kobeko’s row follows the technical-entity wildcard so the audit sees it. The Kobeko menu holds equipment, not general cargo.
-
 **Cut loot [#3693](https://github.com/cybersicilian/exilecraft/issues/3693):** Applied existing gear and ledger loot scrub passes to eleven Fossils Legacy and Vampirism tables; the hole audit now reports no cut-loot. Pools retain entries and gear scrub tests pass. In-game loot loading and rolls remain unverified: game-slot process inspection was denied in this sandbox. Keep #3693 open.
 
 **Progression reconciliation [#3697](https://github.com/cybersicilian/exilecraft/issues/3697):** Regenerated 17 stale bestiary mob spans and folded three recipe removal overrides into their existing namespace rules. Both progression checks and the shared recipe-rule cases pass; no build or game boot was run for these data-only changes.
-
-**Specialist relocation [#3611](https://github.com/cybersicilian/exilecraft/issues/3611):** Corrected three wares against the progression ledger: Cook sells ChemLib salt, and Trapper’s nonexistent hunt-banner item and Marshal’s world-only dart trap are removed. The 15 original definitions parse and none of their wares occur in the recipe-viewer hidden tag. The existing relocation GameTest covers ledger movement, but not a member invoking the packet or the Census Board display. A 2026-12-18 issue comment reports both builds and 86 Commons GameTests passed; this turn’s build was denied access to the rolling queue, and game-slot process inspection was denied. Booted pack verification, all ware registry resolution, and arrival/appearance/shop checks remain open. Aeronaut uses the Gale Orrery flag and a bedroom, not a held item.
 
 **December 21, 2026 · [#3574](https://github.com/cybersicilian/exilecraft/issues/3574).** Gloom Skink and Stonewasp habitats now include Quark glimmering weald and seven Terralith cave biomes; the Knocker family also includes Deep Dark. The existing habitat audit reports 54 modifier mobs and zero registered-biome faults, but does not prove biome occurrence at a particular Y or natural spawning. Still needed: observe a Knocker in a cave and Frontier mobs among vanilla mobs at night on Terralith ground. Game-slot status was refused because process inspection is unavailable in this sandbox; no game was launched.
 
@@ -275,7 +273,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-23 12:32 MST** · me · `h-9619a0` — Corrected #3699 Stockpile Ledger instructions and regenerated localization; generator check passes. **Next:** Survival comparison and credit verification remain for #3699; static-only scope did not run the game.
-- **2026-12-23 12:32 MST** · me · `h-904e34` — Clarified Act 0 alternate-route prerequisites and added model regression checks for #3700. **Next:** Run an alternate route in Survival; inspect Ledger and Wayfinder at the stall, verify actual milling or windmill production and Act 1 opening.
+- **2026-12-23 12:32 MST** · me · `ej/20261223-122906-ebc958` `756627c`→`9e337aa` (2 commits) · `h-904e34` — Clarified Act 0 alternate-route prerequisites and added model regression checks for #3700. **Next:** Run an alternate route in Survival; inspect Ledger and Wayfinder at the stall, verify actual milling or windmill production and Act 1 opening. **Decided:** Kept existing prerequisites; route alternatives grant local credit, not exemptions from later guide dependencies.
 - **2026-12-23 12:13 MST** · codex-mcp-client · `h-373e8a` — Rebuilt Exile Core (63 tests passed) and installed the 468 sprites and trait groups from 8086a14ed and 19678654c in fg27-test-all. **Next:** Ready for normal play.
 - **2026-12-23 11:46 MST** · codex-mcp-client · `h-b35b91` — Filled all 438 missing skill and Growth icons. **Next:** No Gradle build or client run for this art change. **Issues:** closed #3701.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
@@ -285,6 +283,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-23 09:59 MST** · codex-mcp-client · `h-f29a57` — Bind new rollback records to verified bytes. **Issues:** opened #3698; closed #3698.
 - **2026-12-22 15:43 MST** · me (after codex-mcp-client) · `h-4af977` — Assigned five missing sea creature roles and regenerated mob budgets; static check passes **Next:** Run requested build, GameTests, client sword and balance checks, and timed boss fights with access to shared queues; #3515 remains open
 - **2026-12-22 15:42 MST** · me · `h-540460` — Attempted requested #3549 build and checked game-slot availability; sandbox blocks both guards **Next:** Run python3 tools/game-slot/build.py :exile-core:build with access to the shared build queue; then run the exile_form GameTests and inspect all five machines in one slotted client, saving screenshots…
+- **2026-12-22 13:57 MST** · codex-mcp-client · `h-f63c62` — Correct FD pot slot loading, output detection and cold-clock synchronization; extend kitchen GameTest (#3132). **Next:** Keep #3132 open: handle multi-serving recipe container quantities and collection, then compile and run FarmersPotHubGameTest with and without Farmer's Delight.
+- **2026-12-22 13:55 MST** · me · `h-385dd4` — Investigated #2314 data attribution and build queue blocker; documented implementation constraints **Next:** Implement and test directional opinion in Java and Rust, then regenerate history goldens through the build queue; #2314 remains open.
+- **2026-12-21 17:28 MST** · me (after codex-mcp-client) · `h-e73cfe` — Implemented bittern-derived magnesium chloride, cell split and titanium reduction (#3536); static datapack check passes **Next:** Run LabGameTest and SaltPanGameTest with ChemLib when game-slot process inspection works; Java remains uncompiled and #3536 remains open.
+- **2026-12-21 17:27 MST** · me (after codex-mcp-client) · `h-611f36` — Add removable lighthouse focus lens and visible lighthouse landing signals (#3503) **Next:** Compile and verify lens generation and removal, sight checks, signals and wave lifecycle in game; issue #3503 remains open.
+- **2026-12-21 17:21 MST** · me (after codex-mcp-client) · `h-47c53b` — Generate afflicted folk capotain, cape and cloak and wire all roles **Next:** Inspect hunter and vampire in a client; review geometry and fit icons for Vanity; keep #3478 open
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
