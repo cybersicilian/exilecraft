@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-22 15:43 MST, by me: Assigned five missing sea creature roles and regenerated mob budgets; static check passes Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-23 09:59 MST, by codex-mcp-client: Bind new rollback records to verified bytes. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2026-12-23 · [#3698](https://github.com/cybersicilian/exilecraft/issues/3698)**. The test-profile installer now binds each successful rollback to its filename, file identity and SHA-256. Keep changed, failed, pinned and ambiguous archives. Nine Python tests cover rotation and the installer in a temporary profile. No live install or Gradle build.
 
 **Weapon and mob play-check [#3515](https://github.com/cybersicilian/exilecraft/issues/3515) (12/20):** On 12/22, assigned the five missing sea creatures the common role using the existing behaviour-based seeder and regenerated runtime budgets; `python3 tools/progression/mob_budgets.py --check` passes (472 roles). Sandbox still denies shared build queue state creation and game-slot process inspection, so no build, GameTests, client checks, balance dump or timed fights ran. Boss health constants match 1500/2300/3450; silver, bronze, steel and manyullyn head data read 2.5/3.0/3.5/4.0. Resume in an environment permitted to use the shared queues, verify all remaining #3515 criteria.
 
@@ -231,6 +233,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-23 · #3698. A remount can change the device number. Allow this only after reading the same file and matching its saved digest. Keep old markers unchanged and require exact legacy identity with readable gzip before rotation.
+
 - December 20, 19:52 MST · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573). Buffer timings until exit and compare thread CPU to elapsed time alongside JFR. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644). Keep the original grid and thinning for the parent and all eight expansions. [#3636](https://github.com/cybersicilian/exilecraft/issues/3636). Only refill empty frames that match the saved plot, position, role and orientation.
 - December 20, 17:01 MST · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573). Record local entity counts, weather and host load beside frame and tick CPU. [#3496](https://github.com/cybersicilian/exilecraft/issues/3496). Recover the visual variants separately so deeper terrain sampling can be profiled before adoption. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644). Keep standard frequency after 0/142 at full frequency. Optional expansions must still clear collision checks.
 - December 20, 16:00 MST · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573). Retain the same scene and options and report thread CPU alongside elapsed frame time. Keep startup and loaded gameplay separate. [#3644](https://github.com/cybersicilian/exilecraft/issues/3644) Diagnostic placement changes stay in disposable worlds until verified across seeds.
@@ -256,11 +260,12 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-23 09:59 MST** · codex-mcp-client · `main` at `9d8de96`, no commits · `h-f29a57` — Bind new rollback records to verified bytes. Nine isolated tests passed. **Decided:** Keep ambiguous legacy records, pins and failed installs. **Issues:** opened #3698; closed #3698.
 - **2026-12-22 15:43 MST** · me (after codex-mcp-client) · `ej/20261220-172335-6e76e8` `8adadcd`→`13caa4f` (2 commits) · `h-4af977` — Assigned five missing sea creature roles and regenerated mob budgets; static check passes **Next:** Run requested build, GameTests, client sword and balance checks, and timed boss fights with access to shared queues; #3515 remains open **Decided:** Used existing behaviour-based role seeder; all five default to common
 - **2026-12-22 15:42 MST** · me · `ej/20261222-154125-9a5d2f` at `b713bb7`, no commits · `h-540460` — Attempted requested #3549 build and checked game-slot availability; sandbox blocks both guards **Next:** Run python3 tools/game-slot/build.py :exile-core:build with access to the shared build queue; then run the exile_form GameTests and inspect all five machines in one slotted client, saving screenshots and recording face cost. Issue #3549 remains open. **Decided:** Do not bypass the shared build queue or game-slot process guard.
 - **2026-12-22 13:57 MST** · codex-mcp-client · `ej/20261222-135350-46f69b` at `9bd3a5e`, no commits · `h-f63c62` — Correct FD pot slot loading, output detection and cold-clock synchronization; extend kitchen GameTest (#3132). **Next:** Keep #3132 open: handle multi-serving recipe container quantities and collection, then compile and run FarmersPotHubGameTest with and without Farmer's Delight. **Decided:** Track FD's actual cooling decay while cold; preserve a separate ingredient slot for each recipe ingredient.
-- **2026-12-22 13:55 MST** · me · `ej/20261222-135252-bb88aa` at `9bd3a5e`, no commits · `h-385dd4` — Investigated #2314 data attribution and build queue blocker; documented implementation constraints **Next:** Implement and test directional opinion in Java and Rust, then regenerate history goldens through the build queue; #2314 remains open. **Decided:** Existing deed strings do not identify a beneficiary or victim; grudges do not identify a perpetrator, so do not invent personal attribution or reveal secret plots.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-22 13:55 MST** · me · `h-385dd4` — Investigated #2314 data attribution and build queue blocker; documented implementation constraints **Next:** Implement and test directional opinion in Java and Rust, then regenerate history goldens through the build queue; #2314 remains open.
 - **2026-12-21 17:28 MST** · me (after codex-mcp-client) · `h-e73cfe` — Implemented bittern-derived magnesium chloride, cell split and titanium reduction (#3536); static datapack check passes **Next:** Run LabGameTest and SaltPanGameTest with ChemLib when game-slot process inspection works; Java remains uncompiled and #3536 remains open.
 - **2026-12-21 17:27 MST** · me (after codex-mcp-client) · `h-611f36` — Add removable lighthouse focus lens and visible lighthouse landing signals (#3503) **Next:** Compile and verify lens generation and removal, sight checks, signals and wave lifecycle in game; issue #3503 remains open.
 - **2026-12-21 17:21 MST** · me (after codex-mcp-client) · `h-47c53b` — Generate afflicted folk capotain, cape and cloak and wire all roles **Next:** Inspect hunter and vampire in a client; review geometry and fit icons for Vanity; keep #3478 open
@@ -271,7 +276,6 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-21 15:16 MST** · me · `h-eb0eee` — Raise Frontier boss health to road windows and add summoner estimates (#3517) **Next:** Cover Ender Dragon and each Echo health path; compile and test solo and summoner fights; keep #3517 open.
 - **2026-12-21 15:13 MST** · me · `h-e087ba` — Add generated rope cradle to both pen float states (#3506); texture art remains open **Next:** Redraw all eleven sea farming textures and visually inspect the float and textures in game.
 - **2026-12-21 14:19 MST** · me (after codex-mcp-client) · `h-ac7197` — Expose Lorelog answers through the game child and preserve fallen-seat shells when the portal destination is unavailable (#3208, #1421) **Next:** Wire a data-defined quest and Unknown status; compile and verify fallen seats, Chronicle and succession in a fresh world; complete client art review #3628.
-- **2026-12-21 10:52 MST** · me · `h-c5c64b` — Checked ocean wave 2 tide formulas and identified sandbox blockers (#3505) **Next:** Add and run requested GameTests, compile Core Commons Wilderness, and inspect tides in a client; harvest XP remains absent.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

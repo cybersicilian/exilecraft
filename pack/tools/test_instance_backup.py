@@ -82,3 +82,106 @@ class BackupTests(unittest.TestCase):
         self.assertEqual(len(list(self.backups.glob("*.ok"))), 2)
         self.assertIn("fake", (self.game / "VERSION.txt").read_text())
         self.assertEqual((self.game / "saves/test").read_text(), "original")
+
+    def change_recorded_device(self, archive):
+        marker = archive.with_suffix(".ok")
+        values = marker.read_text().split()
+        self.assertEqual(values[0], "v2")
+        values[2] = str(int(values[2]) + 1)
+        marker.write_text(" ".join(values) + "\n")
+
+    def test_device_change_requires_content_proof(self):
+        from unittest.mock import patch
+        import instance_backup as manager
+        point = self.run_at(1, 1)
+        self.change_recorded_device(point)
+        with patch.object(manager, "_digest", wraps=manager._digest) as digest:
+            self.run_at(1, 2)
+            self.assertIn(point, [call.args[0] for call in digest.call_args_list])
+        self.assertTrue(point.is_file())
+        self.run_at(1, 3)
+        self.assertFalse(point.exists())
+        self.assertFalse(point.with_suffix(".ok").exists())
+
+    def test_old_marker_keeps_its_device_requirement(self):
+        from instance_backup import identity
+        point = self.run_at(1, 1)
+        matched = self.run_at(1, 2)
+        fields = identity(point).split()
+        fields[0] = str(int(fields[0]) + 1)
+        point.with_suffix(".ok").write_text(" ".join(fields) + "\n")
+        matched.with_suffix(".ok").write_text(identity(matched))
+        self.run_at(1, 3)
+        self.run_at(1, 4)
+        self.assertTrue(point.is_file())
+        self.assertTrue(point.with_suffix(".ok").is_file())
+        self.assertFalse(matched.exists())
+
+    def test_legacy_marker_cannot_retire_empty_or_broken_archive(self):
+        from instance_backup import identity
+        points = []
+        for i, data in enumerate((b"", b"broken gzip")):
+            path = self.run_at(1, i)
+            path.write_bytes(data)
+            path.with_suffix(".ok").write_text(identity(path))
+            points.append(path)
+        self.run_at(1, 2)
+        self.run_at(1, 3)
+        for path in points:
+            self.assertTrue(path.is_file() and path.with_suffix(".ok").is_file())
+
+    def test_restored_size_and_time_are_insufficient(self):
+        point = self.run_at(1, 1)
+        marker = point.with_suffix(".ok")
+        saved = point.stat()
+        data = bytearray(point.read_bytes())
+        data[50] ^= 1
+        point.write_bytes(data)
+        os.utime(point, ns=(saved.st_atime_ns, saved.st_mtime_ns))
+        # Even matching metadata must not substitute for the original archive digest.
+        fields = marker.read_text().split()
+        fields[-2] = str(point.stat().st_ctime_ns)
+        marker.write_text(" ".join(fields) + "\n")
+        self.run_at(1, 2)
+        self.run_at(1, 3)
+        self.assertTrue(point.is_file() and marker.is_file())
+        self.change_recorded_device(point)
+        self.run_at(1, 4)
+        self.assertTrue(point.is_file())
+        marker.unlink()
+        marker.symlink_to(self.game / "config/test")
+        self.run_at(1, 5)
+        self.assertTrue(point.is_file() and marker.is_symlink())
+
+    def test_archive_symlink_and_pin_added_during_digest(self):
+        from unittest.mock import patch
+        import instance_backup as manager
+        first = self.run_at(1, 0)
+        first.unlink()
+        first.symlink_to(self.game / "saves/test")
+        old = self.run_at(1, 1)
+        self.run_at(1, 2)
+        original = manager._digest
+
+        def arriving_pin(path, stamp):
+            result = original(path, stamp)
+            if path == old:
+                Path(str(old) + ".keep").touch()
+            return result
+
+        with patch.object(manager, "_digest", side_effect=arriving_pin):
+            self.run_at(1, 3)
+        self.assertTrue(first.is_symlink())
+        self.assertTrue(old.is_file())
+        self.assertTrue(Path(str(old) + ".keep").is_file())
+        self.assertEqual((self.game / "saves/test").read_text(), "original")
+
+    def test_archive_changed_during_install_gets_no_success_marker(self):
+        def replace_archive(*_):
+            point, = self.backups.glob("*.tgz")
+            point.write_bytes(b"changed")
+
+        with self.assertRaises(RuntimeError):
+            self.run_at(2, 0, replace_archive)
+        self.assertEqual(len(list(self.backups.glob("*.tgz"))), 1)
+        self.assertFalse(list(self.backups.glob("*.ok")))
