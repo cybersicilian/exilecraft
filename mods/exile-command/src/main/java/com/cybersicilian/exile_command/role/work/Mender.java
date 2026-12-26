@@ -7,6 +7,7 @@ import com.cybersicilian.exile_command.role.DamageLedger;
 import com.cybersicilian.exile_command.role.GapBook;
 import com.cybersicilian.exile_command.role.PlanBook;
 import com.cybersicilian.exile_command.role.Task;
+import com.cybersicilian.exile_command.role.growth.ConstructionSupply;
 import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -66,6 +67,7 @@ public final class Mender extends Work {
     /** The store it is walking to for the block; null once it has the block in hand, or needs none. */
     private BlockPos store;
     private ItemStack carried = ItemStack.EMPTY;
+    private boolean construction;
     private boolean lacking;
     /** The store its armful came from, and how many more blocks of it this trip is good for. */
     private BlockPos source;
@@ -91,6 +93,11 @@ public final class Mender extends Work {
         int searches = 0;
         for (GapBook.Gap d : from.within(mob.blockPosition(), RANGE)) {
             if (!workable(level, from, d)) continue;
+            if (from instanceof PlanBook && ConstructionSupply.available(level, d)) {
+                take(level, from, d);
+                construction = true;
+                return true;
+            }
             if (d.cost() != Items.AIR) {
                 Long lacked = lackedAt.get(d.cost());
                 if (lacked != null && level.getGameTime() - lacked < LACK_RETRY) {
@@ -187,6 +194,7 @@ public final class Mender extends Work {
 
     /** The job is over, done or not: its gap is anybody's again. */
     private void drop() {
+        construction = false;
         if (job != null) TAKEN.remove(net.minecraft.core.GlobalPos.of(mob.level().dimension(), job.pos()), self);
         job = null;
     }
@@ -251,7 +259,13 @@ public final class Mender extends Work {
             drop();
             return false;
         }
-        boolean set = place(level, job);
+        boolean set = construction ? ConstructionSupply.build(level, job, () -> place(level, job)) : place(level, job);
+        if (construction && !set) {
+            // A robot, another builder, or a replaced plan won the race. Leave a live plan available to be retried.
+            CoreRepairs.release(level, job.pos());
+            drop();
+            return false;
+        }
         BlockState s = job.state();
         if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
             book.at(job.pos().above()).ifPresent(o -> place(level, o));
@@ -282,7 +296,7 @@ public final class Mender extends Work {
         boolean open = now.canBeReplaced() || DamageLedger.burnt(now) && !DamageLedger.stillBurning(now); // char is cleared away (#3068)
         if (open) {
             BlockState set = joined(level, d.pos(), d.mended());
-            level.setBlock(d.pos(), set, 3); // and its neighbours join it in turn
+            if (!level.setBlock(d.pos(), set, 3)) return false; // leave the plan on a failed write
             SoundType sound = set.getSoundType(level, d.pos(), mob);
             level.playSound(null, d.pos(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
             mob.swing(InteractionHand.MAIN_HAND);

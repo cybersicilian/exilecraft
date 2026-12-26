@@ -67,6 +67,8 @@ public final class TownBuilds extends SavedData {
         public final int stage;
         public int cursor;
         public final Set<Long> outstanding = new HashSet<>();
+        // Position and plan tick disambiguate a wait for somebody else's piece from a job issued here.
+        final Map<Long, Long> issued = new HashMap<>();
         /** Steps that could not be planned (the spot taken by something the builder may not move). */
         public int skipped;
         /**
@@ -119,6 +121,7 @@ public final class TownBuilds extends SavedData {
         public long seen = -1;
         public int owed;
         public final Map<ResourceLocation, Long> tally = new HashMap<>();
+        final ConstructionSupply supply = new ConstructionSupply();
         @Nullable public VillageGrowth.Pending awayPick;
         /** With Annal deciding ({@link AnnalGrowth}): the steps it laid for {@link #awayPick}, given to its work when sited. */
         public int awayDue;
@@ -237,6 +240,7 @@ public final class TownBuilds extends SavedData {
             c.putInt("next", t.nextId);
             if (t.seen >= 0) c.putLong("seen", t.seen);
             if (t.owed > 0) c.putInt("owed", t.owed);
+            c.put("building_goods", t.supply.save());
             if (!t.tally.isEmpty()) {
                 CompoundTag tally = new CompoundTag();
                 t.tally.forEach((item, n) -> tally.putLong(item.toString(), n));
@@ -301,6 +305,7 @@ public final class TownBuilds extends SavedData {
             t.nextId = c.getInt("next");
             t.seen = c.contains("seen") ? c.getLong("seen") : -1;
             t.owed = c.getInt("owed");
+            t.supply.read(c.getCompound("building_goods"));
             CompoundTag tally = c.getCompound("tally");
             for (String k : tally.getAllKeys()) {
                 ResourceLocation item = ResourceLocation.tryParse(k);
@@ -347,7 +352,7 @@ public final class TownBuilds extends SavedData {
         return b;
     }
 
-    private static CompoundTag saveWork(Work w) {
+    static CompoundTag saveWork(Work w) {
         CompoundTag wt = new CompoundTag();
         wt.putString("site", w.site);
         wt.putInt("stage", w.stage);
@@ -356,11 +361,16 @@ public final class TownBuilds extends SavedData {
         wt.putInt("skipped", w.skipped);
         wt.putBoolean("grounded", w.grounded);
         wt.put("outstanding", new LongArrayTag(w.outstanding.stream().mapToLong(Long::longValue).toArray()));
+        CompoundTag issued = new CompoundTag();
+        w.issued.forEach((pos, tick) -> {
+            if (w.outstanding.contains(pos)) issued.putLong(pos.toString(), tick);
+        });
+        if (!issued.isEmpty()) wt.put("issued", issued);
         if (!w.scaffold.isEmpty()) wt.put("scaffold", new LongArrayTag(w.scaffold.stream().mapToLong(Long::longValue).toArray()));
         return wt;
     }
 
-    private static Work loadWork(CompoundTag w) {
+    static Work loadWork(CompoundTag w) {
         Work work = new Work(w.getString("site"), w.getInt("stage"));
         work.cursor = w.getInt("cursor");
         work.due = w.getInt("due");
@@ -368,6 +378,10 @@ public final class TownBuilds extends SavedData {
         // A work saved before ground work (#2519) that had begun its steps stands on its ground already.
         work.grounded = w.contains("grounded") ? w.getBoolean("grounded") : work.cursor > 0;
         for (long p : w.getLongArray("outstanding")) work.outstanding.add(p);
+        CompoundTag issued = w.getCompound("issued");
+        for (Long p : work.outstanding) {
+            if (issued.contains(p.toString())) work.issued.put(p, issued.getLong(p.toString()));
+        }
         for (long p : w.getLongArray("scaffold")) work.scaffold.add(p);
         return work;
     }

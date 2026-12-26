@@ -41,7 +41,7 @@ public final class TownGrowth {
     /** How often works go forward, and how often a town chooses (ticks). */
     static final int WORK_EVERY = 20, GROW_EVERY = 200;
     /** How far round the hall growth counts the town's stores. */
-    public static final int STORES = 64;
+    public static final int STORES = VillageGrowth.STORE_RADIUS;
 
     private TownGrowth() {
     }
@@ -235,6 +235,12 @@ public final class TownGrowth {
      * buildings' store points beyond that (#2519), each counted once.
      */
     static Map<ResourceLocation, Long> stores(ServerLevel level, TownBuilds.Town t, BlockPos hall) {
+        Map<ResourceLocation, Long> stock = physicalStores(level, t, hall);
+        t.supply.includeIn(stock);
+        return stock;
+    }
+
+    static Map<ResourceLocation, Long> physicalStores(ServerLevel level, TownBuilds.Town t, BlockPos hall) {
         Map<ResourceLocation, Long> out = new HashMap<>(CoreStores.contents(level, hall, STORES));
         java.util.Set<Long> seen = new java.util.HashSet<>();
         for (SitePoints.At p : SitePoints.of(t, SitePoints.STORES)) {
@@ -298,6 +304,15 @@ public final class TownGrowth {
      * dressing among them, #2791) still owe and its stores don't hold. A hook for the errand lane (Asks, #2279) to ask for building goods; nothing here posts it.
      */
     public static Map<Item, Integer> wanted(ServerLevel level, UUID town, BlockPos hall) {
+        return wanted(level, town, hall, false);
+    }
+
+    /** The subsets only diverge for work a paid unit cannot satisfy, such as a player plan at the same address. */
+    public static Map<Item, Integer> funded(ServerLevel level, UUID town, BlockPos hall) {
+        return wanted(level, town, hall, true);
+    }
+
+    private static Map<Item, Integer> wanted(ServerLevel level, UUID town, BlockPos hall, boolean board) {
         Optional<TownBuilds.Town> t = TownBuilds.get(level).existing(town);
         if (t.isEmpty()) return Map.of();
         Map<ResourceLocation, Long> stock = stores(level, t.get(), hall);
@@ -313,6 +328,15 @@ public final class TownGrowth {
                     java.util.Set.of(), java.util.Set.of(), java.util.Set.of(), java.util.Set.of());
             lacking(level, s, stock, claims).forEach((item, n) -> out.merge(item, n, Integer::sum));
         }
+        ConstructionSupply.outside(com.cybersicilian.exile_command.role.PlanBook.get(level), t.get()).forEach((item, foreign) -> {
+            int shortBy = out.getOrDefault(item, 0);
+            long physical = stock.getOrDefault(BuiltInRegistries.ITEM.getKey(item), 0L) - t.get().supply.count(item);
+            int n = board ? Math.max(0, shortBy - foreign) : Math.max(shortBy, (int) Math.max(0, foreign - physical));
+            if (n > 0) out.put(item, n);
+            else out.remove(item);
+        });
+        out.remove(net.minecraft.world.item.Items.BARRIER);
+        out.remove(net.minecraft.world.item.Items.AIR);
         return out;
     }
 }

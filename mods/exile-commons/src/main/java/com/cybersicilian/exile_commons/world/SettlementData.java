@@ -78,6 +78,8 @@ public final class SettlementData extends SavedData {
         @javax.annotation.Nullable public UUID pet;
         /** Where each trader's shop stands ({@link ShopFronts}). Saved. */
         public final Map<UUID, ShopFronts.Front> shops = new HashMap<>();
+        // Normally empty. A store accepted less back than its own withdrawal simulation promised.
+        CarryTransfer.Returning returning;
         /** When each trader last looked for a place to put a shop, in game time. Not saved. */
         final Map<UUID, Long> shopLooked = new HashMap<>();
         /** The districts painted from the Command Post (#2442). */
@@ -493,6 +495,7 @@ public final class SettlementData extends SavedData {
         if (t.capital) tag.putBoolean("capital", true);
         if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
         if (!t.shops.isEmpty()) tag.put("shops", ShopFronts.save(t.shops));
+        if (t.returning != null) tag.put("shipmentReturn", t.returning.save());
         if (t.charteredBy != null) tag.putUUID("charteredBy", t.charteredBy);
         if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
         tag.putLong("treasury", s.market.treasury());
@@ -620,6 +623,7 @@ public final class SettlementData extends SavedData {
         t.capital = tag.getBoolean("capital");
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
         ShopFronts.load(ShopFronts.read(tag), t.shops);
+        if (tag.contains("shipmentReturn")) t.returning = CarryTransfer.Returning.load(tag.getCompound("shipmentReturn"));
         if (tag.hasUUID("charteredBy")) t.charteredBy = tag.getUUID("charteredBy");
         if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
         CompoundTag accounts = tag.getCompound("accounts");

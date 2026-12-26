@@ -77,6 +77,11 @@ public final class PackAnimalGameTest {
                 helper.fail("Stacking 5 cobblestone back left " + left + " outside, packs hold " + donkey.getInventory().getItem(1));
                 return;
             }
+            for (boolean simulate : new boolean[] {true, false}) {
+                ItemStack offered = new ItemStack(Items.STICK, 3);
+                helper.assertTrue(StockpileService.INSTANCE.putFixedNear(helper.getLevel(), at, 1, offered, simulate)
+                                .getCount() == 3, "a public delivery went back into a seller's pack");
+            }
             donkey.setTamed(false);
             if (StockpileService.INSTANCE.contentsNear(helper.getLevel(), at, 4).containsKey(COBBLE)) {
                 helper.fail("An untamed animal's packs were read");

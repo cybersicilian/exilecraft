@@ -36,6 +36,21 @@ public final class PostersGameTest {
     private PostersGameTest() {}
 
     @GameTest(template = "empty")
+    public static void aCrouchedReadDoesNotCommitGoods(GameTestHelper h) {
+        for (boolean old : new boolean[] {false, true}) {
+            h.assertTrue(NoticePayloads.transfer("errand|id|route", false, false, old), "shipment use loads goods");
+            h.assertFalse(NoticePayloads.transfer("errand|id|route", false, true, old), "inspection withdrew cargo");
+            h.assertTrue(NoticePayloads.transfer("build|id", true, false, old), "sale of a funded load");
+            h.assertFalse(NoticePayloads.transfer("build|id", false, false, old), "cannot sell an unavailable lot");
+            h.assertFalse(NoticePayloads.transfer("build|id", true, true, old), "inspection sold goods");
+            h.assertTrue(NoticePayloads.transfer("errand|ordinary", false, true, old) == old,
+                    "a normal errand lost its existing action");
+        }
+        h.succeed();
+    }
+
+
+    @GameTest(template = "empty")
     public static void aClearedPosterPaysFromTheTreasuryAndARetainerFollows(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         MinecraftServer server = level.getServer();

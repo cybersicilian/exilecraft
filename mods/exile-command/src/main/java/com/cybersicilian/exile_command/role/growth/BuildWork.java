@@ -57,6 +57,7 @@ final class BuildWork {
     static boolean advance(ServerLevel level, TownBuilds.Work work, List<StageSteps.Step> steps) {
         PlanBook plans = PlanBook.get(level);
         work.outstanding.removeIf(p -> plans.at(BlockPos.of(p)).isEmpty());
+        work.issued.keySet().retainAll(work.outstanding);
         int looked = 0;
         while (work.cursor < steps.size() && looked++ < PER_PASS && work.outstanding.size() < WINDOW) {
             StageSteps.Step step = steps.get(work.cursor);
@@ -96,6 +97,7 @@ final class BuildWork {
         }
         if (plans.planPiece(level, pos, want)) {
             work.outstanding.add(pos.asLong());
+            plans.at(pos).ifPresent(gap -> work.issued.put(pos.asLong(), gap.time()));
             return true;
         }
         if (plans.size() >= PlanBook.CAP) return false;

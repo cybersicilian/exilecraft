@@ -39,13 +39,44 @@ public final class Errands extends SavedData {
      * from (null when brought from anywhere), the giver's name as the player met them, and what lapsing costs. The
      * quest tracker shows promises from this alone (#2683), so the giver need not be loaded.
      */
-    public record Promise(Ask ask, UUID from, UUID to, String name, int penalty, List<String> onFailed) {
+    public record Promise(Ask ask, UUID from, UUID to, String name, int penalty, List<String> onFailed,
+                          Parcel parcel) {
+        /** Old saves and promises which do not involve a physical consignment. */
+        public Promise(Ask ask, UUID from, UUID to, String name, int penalty, List<String> onFailed) {
+            this(ask, from, to, name, penalty, onFailed, null);
+        }
+
         public UUID giver() {
             return ask.giver();
         }
 
         public long due() {
             return ask.due();
+        }
+    }
+
+    /** The immutable terms handed to the carrier. Only ordinary unmodified items can enter a parcel. */
+    public record Parcel(String item, String dimension, long destination, long pay, int regard, List<String> onDone) {
+        public Parcel {
+            onDone = List.copyOf(onDone);
+        }
+
+        CompoundTag save() {
+            CompoundTag tag = new CompoundTag();
+            tag.putString("item", item);
+            tag.putString("dimension", dimension);
+            tag.putLong("destination", destination);
+            tag.putLong("pay", pay);
+            tag.putInt("regard", regard);
+            tag.put("earned", strings(onDone));
+            return tag;
+        }
+
+        static Parcel read(CompoundTag tag) {
+            List<String> earned = new ArrayList<>();
+            for (Tag s : tag.getList("earned", Tag.TAG_STRING)) earned.add(s.getAsString());
+            return new Parcel(tag.getString("item"), tag.getString("dimension"), tag.getLong("destination"),
+                    Math.max(0L, tag.getLong("pay")), tag.getInt("regard"), earned);
         }
     }
 
@@ -72,14 +103,53 @@ public final class Errands extends SavedData {
     }
 
     /** The errands {@code who} has promised and not yet met or let lapse, by ask id (some may be past due). */
+    /** Aggregate live shipments without disclosing the other carriers. Recount after a partial receipt or lapse. */
+    public int incoming(UUID town, long day, java.util.function.Predicate<String> accepts) {
+        long units = 0;
+        for (var jobs : promised.values()) for (Promise p : jobs.values()) {
+            if (p.to() == null || !town.equals(p.from()) || !p.ask().stands(day) || !accepts.test(p.ask().want())) continue;
+            units += p.ask().remaining();
+            if (units >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
+        }
+        return (int) units;
+    }
+
+    /** Count only the outstanding pieces, in either direction along the selected link. */
+    public int travelling(UUID a, UUID b, long day) {
+        long n = 0;
+        for (var jobs : promised.values()) for (Promise p : jobs.values()) {
+            if (p.to() == null || !p.ask().stands(day)) continue;
+            if ((a.equals(p.ask().town()) && b.equals(p.from())) || (b.equals(p.ask().town()) && a.equals(p.from())))
+                n += p.ask().remaining();
+            if (n >= Integer.MAX_VALUE) return Integer.MAX_VALUE;
+        }
+        return (int) n;
+    }
+
+    /** Do not underwrite another load from copper promised to a carrier. This is a limit, not an escrow. */
+    public long unpledged(UUID town, UUID person, long day, long copper) {
+        long free = Math.max(0L, copper);
+        for (var jobs : promised.values()) for (Promise p : jobs.values()) {
+            if (p.parcel() == null || !person.equals(p.to()) || !town.equals(p.from()) || !p.ask().stands(day)) continue;
+            free -= Math.min(free, Math.max(0L, p.parcel().pay()));
+            if (free == 0) break;
+        }
+        return free;
+    }
+
     public Map<String, Promise> promises(UUID who) {
         return Map.copyOf(promised.getOrDefault(who, Map.of()));
     }
 
     /** The player takes an errand on from {@code giverName}: it now costs regard if it lapses. */
     public void promise(UUID who, Errand e, String giverName) {
+        promise(who, e, giverName, null);
+    }
+
+    public void promise(UUID who, Errand e, String giverName, Parcel parcel) {
+        if (met(who, e.ask().id()) || promised(who, e.ask().id())) return;
         promised.computeIfAbsent(who, k -> new HashMap<>()).put(e.ask().id(),
-                new Promise(e.ask(), e.from(), e.to(), giverName, e.penalty(), e.onFailed()));
+                new Promise(e.ask(), e.from(), e.to(), giverName, e.penalty(), e.onFailed(), parcel));
         setDirty();
     }
 
@@ -88,11 +158,16 @@ public final class Errands extends SavedData {
      * holds no such promise.
      */
     public boolean count(UUID who, String askId, int n) {
+        return count(who, askId, n, null);
+    }
+
+    /** Preserve old promises on load. Only a first partial hand-in can attach a quote to a legacy carry. */
+    public boolean count(UUID who, String askId, int n, Parcel terms) {
         Promise p = promised.getOrDefault(who, Map.of()).get(askId);
         if (p == null || n <= 0 || p.ask().met()) return false;
         Ask a = p.ask();
         promised.get(who).put(askId, new Promise(a.withDone(Math.min(a.amount(), a.done() + n)), p.from(), p.to(), p.name(),
-                p.penalty(), p.onFailed()));
+                p.penalty(), p.onFailed(), p.parcel() != null ? p.parcel() : terms));
         setDirty();
         return true;
     }
@@ -208,7 +283,8 @@ public final class Errands extends SavedData {
                         q.getInt("done"), q.getLong("due"), q.getInt("stars"));
                 pm.put(id, new Promise(ask, q.hasUUID("from") ? q.getUUID("from") : null,
                         q.hasUUID("to") ? q.getUUID("to") : null, q.getString("name"),
-                        q.getInt("penalty"), failed));
+                        q.getInt("penalty"), failed,
+                        q.contains("parcel") ? Parcel.read(q.getCompound("parcel")) : null));
             }
             if (!pm.isEmpty()) e.promised.put(who, pm);
         }
@@ -242,6 +318,7 @@ public final class Errands extends SavedData {
                 if (q.from() != null) t.putUUID("from", q.from());
                 if (q.to() != null) t.putUUID("to", q.to());
                 t.putString("name", q.name());
+                if (q.parcel() != null) t.put("parcel", q.parcel().save());
                 p.put(id, t);
             });
             c.put("promised", p);

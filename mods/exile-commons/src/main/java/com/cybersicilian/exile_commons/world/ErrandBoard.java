@@ -29,6 +29,10 @@ import net.minecraft.world.item.ItemStack;
 public final class ErrandBoard {
     /** The id prefix of an errand's card on the board. */
     public static final String PREFIX = "errand|";
+
+    public static boolean shipment(String id) {
+        return id.startsWith(PREFIX) && id.indexOf('|', PREFIX.length()) >= 0;
+    }
     /** The most errand cards one board shows, so the reeve's asks and bounties keep their room. */
     public static final int MOST = 12;
     /** The most notes that ask for the same good, pest or place. */
@@ -62,8 +66,8 @@ public final class ErrandBoard {
         for (Found f : shown) {
             Errand x = f.errand();
             MutableComponent words = TownTongues.dressBoard(player, town, TownErrands.describe(player, x));
-            out.add(new Posting(PREFIX + x.ask().id(), x, f.name(), FolkFace.of(player.serverLevel(), town, f.person()).stack(),
-                    TownErrands.icon(x.ask()), TownErrands.ready(player, x.ask()), taken.contains(f),
+            out.add(new Posting(PREFIX + CarryTransfer.selection(x), x, f.name(), FolkFace.of(player.serverLevel(), town, f.person()).stack(),
+                    TownErrands.icon(x.ask()), x.to() == null && TownErrands.ready(player, x.ask()), taken.contains(f),
                     TownTongues.dressTitle(player, town, wanted(x)),
                     TownTongues.dressCount(player, town, x.ask().remaining()), words));
         }
@@ -94,10 +98,14 @@ public final class ErrandBoard {
         UUID who = Characters.id(player);
         for (Found f : found(player, town)) {
             Errand x = f.errand();
-            if (!x.ask().id().equals(askId)) continue;
-            if (book.promised(who, askId)) return false;
+            if (!CarryTransfer.selection(x).equals(askId)) continue;
+            if (book.met(who, x.ask().id()) || book.promised(who, x.ask().id())) return false;
+            if (x.to() != null) {
+                CarryTransfer.Result result = CarryTransfer.accept(player, town, x, f.name().getString());
+                player.displayClientMessage(result.words(), true);
+                return result == CarryTransfer.Result.ISSUED;
+            }
             book.promise(who, x, f.name().getString());
-            if (x.to() != null) TownCarries.handOver(player, town, x);
             return true;
         }
         return false;

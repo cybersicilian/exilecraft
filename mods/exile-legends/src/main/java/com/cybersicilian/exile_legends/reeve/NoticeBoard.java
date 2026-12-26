@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.reeve;
 
 import com.cybersicilian.exile.rules.ask.Spread;
+import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.law.watch.WantedNotices;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.BuildAsks;
@@ -78,10 +79,12 @@ public final class NoticeBoard {
         } else if (id.startsWith(LairAsks.PREFIX)) {
             LairAsks.pick(level, pos, player, town, id, false);
         } else if (id.startsWith(ErrandBoard.PREFIX)) {   // promised here, handed in to the giver, who pays
+            if (!deliver && ErrandBoard.shipment(id)) return; // a review never withdraws the cargo
             if (ErrandBoard.take(player, town, id)) Cue.took(level, pos);
             else Cue.no(player, pos, Why.MISSING);
-        } else if (id.startsWith(BuildAsks.PREFIX)) {   // building goods: handed straight into the town's stores, paid for
-            if (BuildAsks.deliver(player, town, id)) Cue.took(level, pos);
+        } else if (id.startsWith(BuildAsks.PREFIX)) {   // construction goods stay with the builders
+            if (!deliver) return; // A crouched read only refreshes the board through pick().
+            if (BuildAsks.deliver(player, town, id, deliver)) Cue.took(level, pos);
             else Cue.no(player, pos, Why.MISSING);
         } else if (id.startsWith(Undertakings.BOARD)) {   // an undertaking taken up (#1660)
             if (Undertakings.pick(player, id)) Cue.took(level, pos);
@@ -170,6 +173,8 @@ public final class NoticeBoard {
     /** A townsperson's note: goods on a slip, a pest on a poster with its portrait. Handed in to whoever wrote it. */
     private static Poster errand(ErrandBoard.Posting p) {
         Component hint = p.taken() ? Component.translatable("exile_commons.errand.board_taken", p.giver()) : hint(false, false);
+        if (p.errand().to() != null) hint = Component.translatableWithFallback(
+                "exile_legends.poster.hint.shipment", "Use to collect cargo. Crouch to review.");
         return new Poster(p.id(), p.fight() ? Poster.Kind.HUNT : Poster.Kind.ERRAND, p.wanted(), p.words(),
                 p.giver(), hint, p.icon().copyWithCount(1), p.face(), ErrandBoard.quarry(p.errand()), p.errand().ask().remaining(),
                 p.errand().pay(), p.errand().stars(), p.taken(), p.ready(), p.tally());
@@ -177,10 +182,13 @@ public final class NoticeBoard {
 
     private static Poster build(SettlementData.Town town, BuildAsks.Posting p) {
         Component what = p.icon().getHoverName();
+        Component action = p.ready()
+                ? Component.translatable("exile_legends.poster.hint.sell_load", p.handIn(), Coins.format(p.lot().payment(p.handIn())))
+                : Component.translatable("exile_legends.poster.hint." + (p.onHand() == 0 ? "bring_plain" : "no_trade"));
         return new Poster(p.id(), Poster.Kind.BUILD, what,
-                Component.translatable("exile_legends.poster.build", town.settlement.name, p.remaining(), what), Component.empty(),
-                Component.translatable("exile_legends.poster.hint." + (p.ready() ? "hand_in" : "bring")), p.icon(), ItemStack.EMPTY,
-                "", p.remaining(), p.each() * p.remaining(), 0, false, p.ready());
+                Component.translatable("exile_legends.poster.build", town.settlement.name, p.remaining(), what,
+                        Coins.format(p.each())), Component.empty(), action, p.icon(), ItemStack.EMPTY,
+                "", p.remaining(), p.lot().payment(p.remaining()), 0, false, p.ready());
     }
 
     /** The asks {@code player} took on at a board and that still stand, for the quest tracker (#2683), bounties last. */

@@ -39,6 +39,7 @@ final class ErrandRewards {
 
     /** Hands an errand in for {@code player}; empty when it can't be now (goods short, no room, heads not taken). */
     static Optional<Paid> handIn(ServerPlayer player, TownspersonEntity giver, Errand e) {
+        if (e.to() != null) return Optional.empty(); // Only a named recipient can accept a consignment.
         ServerLevel level = player.serverLevel();
         Optional<SettlementData.Town> town = giver.talkTown(level);
         Optional<Townsperson> person = town.flatMap(t -> t.settlement.person(giver.getUUID()));

@@ -123,7 +123,7 @@ public final class BuildCrafts {
         Map<Item, Integer> wanted = TownGrowth.wanted(level, town.id(), town.hall());
         if (wanted.isEmpty()) return quiet(town, now);
         TownBuilds.Town builds = TownBuilds.get(level).town(town.id());
-        Map<ResourceLocation, Long> stock = TownGrowth.stores(level, builds, town.hall());
+        Map<ResourceLocation, Long> stock = TownGrowth.physicalStores(level, builds, town.hall());
         Map<String, Integer> lacking = new HashMap<>();
         Map<String, Commission.Recipe> recipes = new HashMap<>();
         wanted.forEach((item, n) -> lacking.put(BuiltInRegistries.ITEM.getKey(item).toString(), n));

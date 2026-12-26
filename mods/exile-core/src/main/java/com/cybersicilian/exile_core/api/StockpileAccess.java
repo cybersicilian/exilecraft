@@ -34,6 +34,25 @@ public interface StockpileAccess {
         return take(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius), filter, amount, simulate);
     }
 
+    /**
+     * Transfer into fixed local storage, excluding personal yards, packs, portable contents and remote stores.
+     * Implementations without the distinction decline the transfer and return all items.
+     */
+    default ItemStack putFixedNear(Level level, BlockPos center, int radius, ItemStack stack, boolean simulate) {
+        return stack;
+    }
+
+    /** Removable plain goods in fixed public stores, by exact item. Does not mix variants or enumerate packs. */
+    default Map<net.minecraft.world.item.Item, Integer> fixedAvailable(Level level, BlockPos center, int radius) {
+        return Map.of();
+    }
+
+    /** Match putFixedNear. A provider that cannot exclude remote or private stores supplies nothing. */
+    default ItemStack takeFixedNear(Level level, BlockPos center, int radius, Predicate<ItemStack> filter,
+                                    int amount, boolean simulate) {
+        return ItemStack.EMPTY;
+    }
+
     default ItemStack putNear(Level level, BlockPos center, int radius, ItemStack stack, boolean simulate) {
         return put(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius), stack, simulate);
     }

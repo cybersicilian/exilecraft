@@ -207,8 +207,15 @@ public record Errand(Ask ask, UUID from, UUID to, long pay, int regard, int pena
     public static Optional<Errand> compileCarry(Template t, Shortage s, UUID giver, UUID town, UUID toTown, UUID toPerson,
                                                 double travel, long purse, long today, Set<String> tags, int regardOfGiver,
                                                 Stars.Table stars) {
-        if (t.to() != Binding.PERSON || toTown == null || toPerson == null || !t.open(tags, regardOfGiver)) return Optional.empty();
-        int units = units(t, s);
+        return compileCarry(t, s, giver, town, toTown, toPerson, travel, purse, today, tags, regardOfGiver, stars, units(t, s));
+    }
+
+    /** A measured shortage may be smaller or larger than the default days of use. Price exactly those units. */
+    public static Optional<Errand> compileCarry(Template t, Shortage s, UUID giver, UUID town, UUID toTown, UUID toPerson,
+                                                double travel, long purse, long today, Set<String> tags, int regardOfGiver,
+                                                Stars.Table stars, int units) {
+        if (t.to() != Binding.PERSON || toTown == null || toPerson == null || !t.open(tags, regardOfGiver)
+                || units <= 0 || s.unitCopper() < 0 || s.unitCopper() > Long.MAX_VALUE / units) return Optional.empty();
         long worth = units * s.unitCopper();
         Errand e = make(t, s.good(), units, worth, Math.round(worth * t.payShare()), giver, town, toTown, travel, purse,
                 today, stars);

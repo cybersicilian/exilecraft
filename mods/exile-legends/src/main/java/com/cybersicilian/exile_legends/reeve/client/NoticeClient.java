@@ -101,7 +101,9 @@ public final class NoticeClient {
         if (spot != null) {
             Poster p = board.posters().get(spot.index());
             // carrying what it asks hands it in; crouching instead only takes it on
-            if (!p.id().isEmpty()) PacketDistributor.sendToServer(new NoticePayloads.Pick(foot, p.id(), p.ready() != player.isSecondaryUseActive()));
+            boolean secondary = player.isSecondaryUseActive();
+            boolean deliver = NoticePayloads.transfer(p.id(), p.ready(), secondary, p.ready() != secondary);
+            if (!p.id().isEmpty()) PacketDistributor.sendToServer(new NoticePayloads.Pick(foot, p.id(), deliver));
         } else if (!player.getMainHandItem().isEmpty()) {
             PacketDistributor.sendToServer(new NoticePayloads.Pick(foot, "", false));
         } else {

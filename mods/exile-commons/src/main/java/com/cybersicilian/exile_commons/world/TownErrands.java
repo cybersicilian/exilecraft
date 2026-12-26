@@ -65,6 +65,8 @@ public final class TownErrands {
 
             @Override
             public boolean canHandIn(ServerPlayer player, Ask ask) {
+                if (Errands.templates(player.server).stream().anyMatch(t -> t.to() == Errand.Binding.PERSON
+                        && ask.id().startsWith(t.id() + ":"))) return false;
                 return switch (ask.kind()) {
                     case DELIVERY, ERRAND -> TownErrands.held(player, ask.want()) >= ask.remaining();
                     case HUNT, CLEAR -> Errands.get(player.server).progress(Characters.id(player), ask.id()) >= ask.amount();
@@ -75,18 +77,16 @@ public final class TownErrands {
             @Override
             public boolean handIn(ServerPlayer player, Entity giver, Ask ask) {
                 MARKED.clear();
-                return errand(player, giver).filter(e -> e.ask().id().equals(ask.id()))
+                return errand(player, giver).filter(e -> e.to() == null && e.ask().equals(ask))
                         .flatMap(e -> ErrandRewards.handIn(player, (TownspersonEntity) giver, e)).isPresent();
             }
 
             @Override
             public void take(ServerPlayer player, Entity giver, Ask ask) {
                 MARKED.clear();
-                errand(player, giver).filter(e -> e.ask().id().equals(ask.id())).ifPresent(e -> {
+                // Generic marks have no quote. The board and conversation bind the exact destination before issuing.
+                errand(player, giver).filter(e -> e.to() == null && e.ask().equals(ask)).ifPresent(e -> {
                     Errands.get(player.server).promise(Characters.id(player), e, giver.getName().getString());
-                    if (e.to() != null && giver instanceof TownspersonEntity t) {
-                        t.talkTown(player.serverLevel()).ifPresent(home -> TownCarries.handOver(player, home, e));
-                    }
                 });
             }
 
@@ -129,7 +129,8 @@ public final class TownErrands {
         for (Errands.Promise p : Errands.get(player.server).promises(Characters.id(player)).values()) {
             Ask a = p.ask();
             if (a.want().isEmpty() || a.due() < today) continue;   // saved before the tracker, or lapsed and not yet charged
-            out.add(new Asks.Held(a, Component.literal(p.name()), (p.to() != null ? carryTo(player, p) : where(player, a.town(), p.from())), icon(a), ready(player, a)));
+            out.add(new Asks.Held(a, Component.literal(p.name()), (p.to() != null ? carryTo(player, p) : where(player, a.town(), p.from())), icon(a),
+                    p.to() == null ? ready(player, a) : CarryTransfer.ready(player, p)));
         }
         return out;
     }
@@ -219,7 +220,8 @@ public final class TownErrands {
             }
             if (out.isEmpty() || book.met(who, out.get().ask().id())) continue;
             Errand job = out.get();
-            if (job.stars() >= Errand.LEAD_STARS) {
+            if (job.to() != null && book.promised(who, job.ask().id())) continue;
+            if (job.to() == null && job.stars() >= Errand.LEAD_STARS) {
                 job = job.withLead(Places.lead(player.server, s.id, home.dimension, home.center).orElse(null));
             }
             int done = book.progress(who, job.ask().id());   // a hunt's heads or a clear so far
@@ -273,6 +275,10 @@ public final class TownErrands {
     /** Talk option ids: the errand's button, and taking it on from its offer. */
     static final String ERRAND = "errand", TAKE = "errand_take";
 
+    private record Seen(UUID giver, String selection, int tick) {}
+    private static final java.util.Map<UUID, Seen> OFFERS = new java.util.HashMap<>();
+    private static final int OFFER_TICKS = 1200;
+
     /**
      * The errand's talk button: Errand, or Hand in when the player can meet it now, with its stars; the thing wanted and
      * the pay as icons.
@@ -283,7 +289,7 @@ public final class TownErrands {
             return Optional.of(new Talk.Option(ERRAND, Component.translatable("exile_commons.talk.errand_hand_in")
                     .append(" ").append(stars(carried.stars())), List.of(icon(carried))));
         }
-        return errand(player, e).map(x -> new Talk.Option(ERRAND, Component.translatable(ready(player, x.ask())
+        return errand(player, e).map(x -> new Talk.Option(ERRAND, Component.translatable(x.to() == null && ready(player, x.ask())
                         ? "exile_commons.talk.errand_hand_in" : "exile_commons.talk.errand")
                 .append(" ").append(stars(x.stars())), icons(x)));
     }
@@ -306,9 +312,20 @@ public final class TownErrands {
 
     /** Errand pressed: hand it in when the player can meet it, else say what is wanted and offer to take it on. */
     static void press(ServerPlayer player, TownspersonEntity e) {
-        for (var c : TownCarries.to(player, e.getUUID())) {
-            boolean in = TownCarries.handIn(player, e, c.getValue());
-            TownTalk.say(player, e, Component.translatable(in ? "exile_commons.errand.carried" : "exile_commons.errand.carry_short"));
+        OFFERS.remove(Characters.id(player));
+        var shipments = TownCarries.to(player, e.getUUID());
+        if (!shipments.isEmpty()) {
+            CarryTransfer.Result refusal = null;
+            for (var c : shipments) {
+                CarryTransfer.Result result = CarryTransfer.handIn(player, e, c.getValue());
+                if (result == CarryTransfer.Result.RECEIVED || result == CarryTransfer.Result.PART) {
+                    MARKED.clear();
+                    TownTalk.say(player, e, result.words());
+                    return;
+                }
+                if (refusal == null) refusal = result;
+            }
+            TownTalk.say(player, e, refusal.words());
             return;
         }
         Optional<Errand> found = errand(player, e);
@@ -317,7 +334,7 @@ public final class TownErrands {
             return;
         }
         Errand x = found.get();
-        if (ready(player, x.ask())) {
+        if (x.to() == null && ready(player, x.ask())) {
             Optional<ErrandRewards.Paid> paid = ErrandRewards.handIn(player, e, x);
             MutableComponent said = paid.<MutableComponent>map(TownErrands::thanks)
                     .orElse(Component.translatable("exile_commons.errand.no_room"));
@@ -331,17 +348,38 @@ public final class TownErrands {
         }
         boolean promised = Errands.get(player.server).promised(Characters.id(player), x.ask().id());
         MutableComponent line = stars(x.stars()).append(" ").append(describe(player, x));
-        if (x.gift() > 0) line.append(" ").append(Component.translatable("exile_commons.errand.gift_offered"));
+        if (x.to() == null && x.gift() > 0) line.append(" ").append(Component.translatable("exile_commons.errand.gift_offered"));
         if (x.lead() != null) line.append(" ").append(Component.translatable("exile_commons.errand.lead_offered"));
         if (promised) line.append(" ").append(Component.translatable("exile_commons.errand.promised"));
+        if (!promised) {
+            if (OFFERS.size() >= 4096) OFFERS.clear();
+            OFFERS.put(Characters.id(player), new Seen(e.getUUID(), CarryTransfer.selection(x), player.server.getTickCount()));
+        }
         TownTalk.say(player, e, line, promised ? List.of()
                 : List.of(new Talk.Option(TAKE, Component.translatable("exile_commons.talk.errand_take"), icons(x))));
     }
 
     /** Take pressed: the player promises the errand (a lapse now costs regard). */
     static void take(ServerPlayer player, TownspersonEntity e) {
+        UUID me = Characters.id(player);
+        Seen seen = OFFERS.remove(me);
+        MARKED.clear();
+        int now = player.server.getTickCount();
+        Errand x = errand(player, e).orElse(null);
+        if (seen == null || !seen.giver().equals(e.getUUID()) || now < seen.tick() || now - seen.tick() > OFFER_TICKS
+                || x == null || !seen.selection().equals(CarryTransfer.selection(x))) {
+            TownTalk.say(player, e, CarryTransfer.Result.CLOSED.words());
+            return;
+        }
+        if (x.to() != null) {
+            CarryTransfer.Result result = CarryTransfer.accept(player, e.talkTown(player.serverLevel()).orElse(null),
+                    x, e.getName().getString());
+            TownTalk.say(player, e, result.words());
+            return;
+        }
         Asks.take(player, e);
-        TownTalk.say(player, e, Component.translatable("exile_commons.errand.taken"));
+        TownTalk.say(player, e, Errands.get(player.server).promised(me, x.ask().id())
+                ? Component.translatable("exile_commons.errand.taken") : CarryTransfer.Result.CLOSED.words());
     }
 
     /** The giver's thanks, naming the gift when there was one. */
@@ -380,7 +418,10 @@ public final class TownErrands {
         Component town = x.from() == null ? Component.empty() : SettlementData.get(player.server).town(x.from())
                 .filter(t -> t.settlement.name != null).<Component>map(t -> Component.literal(t.settlement.name)).orElse(Component.empty());
         Component to = x.to() == null || x.from() == null ? Component.empty() : TownCarries.name(player.server, x.to(), x.from());
-        return Component.translatable(formKey(a), a.remaining(), what, days, town, to);
+        MutableComponent request = Component.translatable(formKey(a), a.remaining(), what, days, town, to);
+        if (x.to() != null) request.append(" ").append(Component.translatableWithFallback(
+                "exile_commons.errand.shipment.pay", "On delivery: %s copper.", x.pay()));
+        return request;
     }
 
     /** A CLEAR errand's place as the giver names it, with which way it lies and how far ("Hrolf's camp, north, 900"). */

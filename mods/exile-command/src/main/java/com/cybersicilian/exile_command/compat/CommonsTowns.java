@@ -120,7 +120,10 @@ public final class CommonsTowns {
      */
     public static void installBuildAsks() {
         com.cybersicilian.exile_commons.world.BuildAsks.wanted = (level, town) ->
-                com.cybersicilian.exile_command.role.growth.TownGrowth.wanted(level, town.settlement.id, town.center);
+                com.cybersicilian.exile_command.role.growth.TownGrowth.funded(level, town.settlement.id, town.center);
+        com.cybersicilian.exile_commons.world.BuildAsks.receive = (level, town, item, amount, simulate) ->
+                com.cybersicilian.exile_command.role.growth.ConstructionSupply.receive(
+                        level, town.settlement.id, town.center, item, amount, simulate);
     }
 
     /** The work points of the buildings raised by the town whose ground {@code at} is on (#2519); empty in no town. */

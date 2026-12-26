@@ -218,10 +218,20 @@ final class AwayGrowth {
                     takeDown(level, town.hall(), pos);
                 }
                 Item cost = step.cost();
-                if (cost != Items.AIR && CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(cost), 1).isEmpty()) {
-                    break; // the stores lack it: the menders wait for it as they always do
+                if (cost != Items.AIR && t.supply.count(cost) > 0) {
+                    if (!ConstructionSupply.spend(level, t, cost, () -> level.setBlock(pos, want, Block.UPDATE_ALL))) break;
+                } else {
+                    ItemStack drawn = cost == Items.AIR ? ItemStack.EMPTY
+                            : CoreStores.take(level, town.hall(), TownGrowth.STORES, s -> s.is(cost), 1);
+                    if (cost != Items.AIR && drawn.isEmpty()) break;
+                    if (!level.setBlock(pos, want, Block.UPDATE_ALL)) {
+                        if (!drawn.isEmpty()) {
+                            ItemStack rest = CoreStores.put(level, town.hall(), TownGrowth.STORES, drawn);
+                            if (!rest.isEmpty()) Block.popResource(level, town.hall(), rest);
+                        }
+                        break;
+                    }
                 }
-                level.setBlock(pos, want, Block.UPDATE_ALL);
             }
             w.cursor++;
             spend(left, true);

@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.api.StockpileAccess;
 import java.util.ArrayList;
 import java.util.HashSet;
+import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -76,9 +77,9 @@ public final class StockpileService implements StockpileAccess {
             p.take(t);
             if (p.count() == 0) level.setBlock(bp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         } else if (t < h.count()) {
-            level.setBlock(bp, s.setValue(BlockStateProperties.SLAB_TYPE, SlabType.BOTTOM), Block.UPDATE_ALL);
-        } else {
-            level.setBlock(bp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            if (!level.setBlock(bp, s.setValue(BlockStateProperties.SLAB_TYPE, SlabType.BOTTOM), Block.UPDATE_ALL)) return 0;
+        } else if (!level.setBlock(bp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL)) {
+            return 0;
         }
         return t;
     }
@@ -191,14 +192,41 @@ public final class StockpileService implements StockpileAccess {
         return out;
     }
 
+    /** The right chest's capability includes both halves. Never ask for it before checking the second half. */
+    static boolean withinPublicStore(Level level, BlockPos pos, BlockPos min, BlockPos max) {
+        if (!publicCell(level, pos, min, max)) return false;
+        BlockState state = level.getBlockState(pos);
+        if (!state.hasProperty(BlockStateProperties.CHEST_TYPE)) return true;
+        ChestType type = state.getValue(BlockStateProperties.CHEST_TYPE);
+        if (type == ChestType.SINGLE) return true;
+        if (type != ChestType.RIGHT || !(state.getBlock() instanceof net.minecraft.world.level.block.ChestBlock)) return false;
+        BlockPos other = pos.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state));
+        if (!publicCell(level, other, min, max)) return false;
+        BlockState partner = level.getBlockState(other);
+        return partner.is(state.getBlock()) && partner.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT
+                && partner.getValue(BlockStateProperties.HORIZONTAL_FACING) == state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+    }
+
+    private static boolean publicCell(Level level, BlockPos p, BlockPos min, BlockPos max) {
+        return p.getX() >= min.getX() && p.getX() <= max.getX() && p.getY() >= min.getY() && p.getY() <= max.getY()
+                && p.getZ() >= min.getZ() && p.getZ() <= max.getZ() && LoadedBlockGrid.ready(level, p)
+                && !(level.getBlockEntity(p) instanceof RemoteStore) && INSTANCE.stockpileOwner(level, p).isEmpty();
+    }
+
     private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max) {
+        return containers(level, min, max, false);
+    }
+
+    private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max, boolean fixedOnly) {
         List<IItemHandler> out = new ArrayList<>();
         // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
         // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
         for (BlockPos p : blockEntitiesIn(level, min, max)) {
+            if (fixedOnly && !withinPublicStore(level, p, min, max)) continue;
             IItemHandler h = container(level, p);
             if (h != null) out.add(h);
         }
+        if (fixedOnly) return out;
         out.addAll(PackAnimals.handlers(level, min, max));
         // Parts pouches lying in them are stores too, so crafting draws the screws out of a pouch in a chest.
         return com.cybersicilian.exile_core.storage.pouch.Pouches.withPouches(out);
@@ -241,6 +269,50 @@ public final class StockpileService implements StockpileAccess {
 
     @Override
     public ItemStack take(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter, int amount, boolean simulate) {
+        return take(level, min, max, filter, amount, simulate, false);
+    }
+
+    @Override
+    public Map<Item, Integer> fixedAvailable(Level level, BlockPos center, int radius) {
+        if (radius < 0 || !(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return Map.of();
+        BlockPos a = center.offset(-radius, -radius, -radius), b = center.offset(radius, radius, radius);
+        Map<Item, Integer> out = new LinkedHashMap<>();
+        StockpileData data = StockpileData.get(server);
+        for (Stockpiles.Area area : areas(level, a, b)) {
+            if (data.owner(area) != null) continue;
+            for (Pos cell : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
+                BlockPos at = StockpileData.block(cell);
+                if (!LoadedBlockGrid.ready(level, at)) continue;
+                Held held = held(level, at, level.getBlockState(at));
+                if (held != null) addPlain(out, held.item(), held.count());
+            }
+        }
+        for (IItemHandler h : containers(level, a, b, true)) {
+            for (int slot = 0; slot < h.getSlots(); slot++) {
+                ItemStack at = h.getStackInSlot(slot);
+                if (at.isEmpty() || !ItemStack.isSameItemSameComponents(at, new ItemStack(at.getItem()))) continue;
+                ItemStack free = h.extractItem(slot, at.getCount(), true);
+                if (!free.isEmpty() && ItemStack.isSameItemSameComponents(at, free))
+                    addPlain(out, free.getItem(), Math.min(at.getCount(), free.getCount()));
+            }
+        }
+        return Map.copyOf(out);
+    }
+
+    private static void addPlain(Map<Item, Integer> out, Item item, int count) {
+        if (count > 0) out.merge(item, count, (a, b) -> (int) Math.min(Integer.MAX_VALUE, (long) a + b));
+    }
+
+    @Override
+    public ItemStack takeFixedNear(Level level, BlockPos center, int radius, Predicate<ItemStack> filter,
+                                   int amount, boolean simulate) {
+        if (radius < 0 || !(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return ItemStack.EMPTY;
+        return take(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius),
+                filter, amount, simulate, true);
+    }
+
+    private ItemStack take(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter, int amount,
+                            boolean simulate, boolean fixedOnly) {
         if (level.isClientSide() || amount <= 0) return ItemStack.EMPTY;
         BlockPos a = lo(min, max), b = hi(min, max);
         ItemStack kind = null;   // the first match fixes what is taken
@@ -248,10 +320,11 @@ public final class StockpileService implements StockpileAccess {
 
         // Blocks first, from the top layer down.
         for (Stockpiles.Area area : areas(level, a, b)) {
+            if (fixedOnly && StockpileData.get((ServerLevel) level).owner(area) != null) continue;
             List<Pos> cells = area.cellsIn(StockpileData.pos(a), StockpileData.pos(b));
             for (int i = cells.size() - 1; i >= 0 && count < amount; i--) {
                 BlockPos bp = StockpileData.block(cells.get(i));
-                if (!level.isLoaded(bp)) continue;
+                if (fixedOnly ? !LoadedBlockGrid.ready(level, bp) : !level.isLoaded(bp)) continue;
                 BlockState s = level.getBlockState(bp);
                 Held h = held(level, bp, s);
                 if (h == null) continue;
@@ -268,7 +341,7 @@ public final class StockpileService implements StockpileAccess {
         }
 
         // Then items from the containers.
-        for (IItemHandler h : containers(level, a, b)) {
+        for (IItemHandler h : containers(level, a, b, fixedOnly)) {
             for (int i = 0; i < h.getSlots() && count < amount; i++) {
                 ItemStack st = h.getStackInSlot(i);
                 if (st.isEmpty()) continue;
@@ -367,6 +440,17 @@ public final class StockpileService implements StockpileAccess {
 
     @Override
     public ItemStack put(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate) {
+        return put(level, min, max, stack, simulate, false);
+    }
+
+    @Override
+    public ItemStack putFixedNear(Level level, BlockPos center, int radius, ItemStack stack, boolean simulate) {
+        if (radius < 0 || !(level instanceof ServerLevel server) || !server.getServer().isSameThread()) return stack;
+        return put(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius),
+                stack, simulate, true);
+    }
+
+    private ItemStack put(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate, boolean fixedOnly) {
         if (level.isClientSide() || stack.isEmpty()) return stack;
         BlockPos a = lo(min, max), b = hi(min, max);
         ItemStack left = stack.copy();
@@ -377,41 +461,54 @@ public final class StockpileService implements StockpileAccess {
             BlockState place = bi.getBlock().defaultBlockState();
             // Top up what is already there: piles of this block, and single blocks of it (which become piles).
             for (Stockpiles.Area area : areas(level, a, b)) {
+                if (fixedOnly && data.owner(area) != null) continue;
                 int per = data.perCell(area);
                 for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
                     if (left.isEmpty() || per < 2) break;
                     BlockPos bp = StockpileData.block(p);
-                    if (!level.isLoaded(bp)) continue;
+                    if (fixedOnly ? !LoadedBlockGrid.ready(level, bp) : !level.isLoaded(bp)) continue;
                     BlockState s = level.getBlockState(bp);
                     Held h = held(level, bp, s);
                     if (h == null || h.item() != item || h.count() >= per) continue;
                     boolean pile = s.is(StockpileRegistry.PILE.get());
                     if (!pile && (!s.is(bi.getBlock()) || h.count() != 1)) continue;   // a double slab stays as it is
                     int add = Math.min(per - h.count(), left.getCount());
+                    if (!simulate) {
+                        if (!pile && !level.setBlock(bp, StockpileRegistry.PILE.get().defaultBlockState(), Block.UPDATE_ALL)) continue;
+                        if (!(level.getBlockEntity(bp) instanceof StockpilePileBlockEntity pb)) {
+                            if (!pile && level.getBlockState(bp).is(StockpileRegistry.PILE.get())) {
+                                level.setBlock(bp, s, Block.UPDATE_ALL);
+                            }
+                            continue;
+                        }
+                        pb.set(item, h.count() + add);
+                        add = Math.min(add, Math.max(0, pb.count() - h.count()));
+                    }
                     left.shrink(add);
-                    if (simulate) continue;
-                    if (!pile) level.setBlock(bp, StockpileRegistry.PILE.get().defaultBlockState(), Block.UPDATE_ALL);
-                    if (level.getBlockEntity(bp) instanceof StockpilePileBlockEntity pb) pb.set(item, h.count() + add);
                 }
             }
             // Then new cells, lowest first, resting on the floor or on a block.
             Set<BlockPos> filled = new HashSet<>();
             for (Stockpiles.Area area : areas(level, a, b)) {
+                if (fixedOnly && data.owner(area) != null) continue;
                 for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
                     if (left.isEmpty()) break;
                     BlockPos bp = StockpileData.block(p);
-                    if (!level.isLoaded(bp) || !level.getBlockState(bp).canBeReplaced()) continue;
+                    if (fixedOnly ? !LoadedBlockGrid.ready(level, bp) : !level.isLoaded(bp)) continue;
+                    if (!level.getBlockState(bp).canBeReplaced()) continue;
                     BlockPos below = bp.below();
                     boolean resting = p.y() == area.y() || filled.contains(below) || !level.getBlockState(below).isAir();
                     if (!resting || !place.canSurvive(level, bp)) continue;
+                    if (!simulate && !level.setBlock(bp, place, Block.UPDATE_ALL)) continue;
                     filled.add(bp);
                     left.shrink(1);
-                    if (!simulate) level.setBlock(bp, place, Block.UPDATE_ALL);
                 }
             }
         }
 
-        for (IItemHandler h : containers(level, a, b)) {
+        // Do not turn the last few planks into chest inventory when every physical yard is full.
+        if (left.isEmpty() || fixedOnly && StorageRules.refusedInItemStorage(left)) return left;
+        for (IItemHandler h : containers(level, a, b, fixedOnly)) {
             if (left.isEmpty()) break;
             left = ItemHandlerHelper.insertItemStacked(h, left, simulate);
         }

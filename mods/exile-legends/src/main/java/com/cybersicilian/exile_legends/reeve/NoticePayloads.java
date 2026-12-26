@@ -19,6 +19,13 @@ import net.minecraft.world.item.ItemStack;
 public final class NoticePayloads {
     private NoticePayloads() {}
 
+    /** Both notice views use the same explicit handover. Sneak-use inspects an order or a physical shipment. */
+    public static boolean transfer(String id, boolean ready, boolean secondary, boolean otherwise) {
+        if (id.startsWith(com.cybersicilian.exile_commons.world.BuildAsks.PREFIX)) return ready && !secondary;
+        if (com.cybersicilian.exile_commons.world.ErrandBoard.shipment(id)) return !secondary;
+        return otherwise;
+    }
+
     /** The most rows one board carries. */
     public static final int MOST = 60;
 

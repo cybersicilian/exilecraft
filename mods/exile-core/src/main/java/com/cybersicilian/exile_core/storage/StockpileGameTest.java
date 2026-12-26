@@ -64,6 +64,32 @@ public final class StockpileGameTest {
         if (a.maxX() - a.minX() + 1 != 4 || a.maxZ() - a.minZ() + 1 != 3 || a.height() != 2) {
             throw new GameTestAssertException("expected a 4x3 stockpile 2 high, got " + a);
         }
+        BlockPos cell = new BlockPos(a.minX(), a.y(), a.minZ());
+        var stores = StockpileService.INSTANCE;
+        var data = StockpileData.get(h.getLevel());
+        data.setOwner(a, p.getUUID());
+        ItemStack log = new ItemStack(Items.OAK_LOG);
+        for (boolean simulate : new boolean[] {true, false}) {
+            h.assertTrue(!stores.putFixedNear(h.getLevel(), cell, 0, log, simulate).isEmpty(),
+                    "public delivery into a privately roped yard");
+        }
+        data.setOwner(a, null);
+        h.assertTrue(stores.putFixedNear(h.getLevel(), cell, 0, log, true).isEmpty(),
+                "a free public yard could not store a log");
+        h.assertTrue(stores.putFixedNear(h.getLevel(), cell, 0, log, false).isEmpty(), "public log was refused");
+        h.assertTrue(stores.fixedAvailable(h.getLevel(), cell, 0).getOrDefault(Items.OAK_LOG, 0) == 1,
+                "one visible public unit");
+        data.setOwner(a, p.getUUID());
+        for (boolean simulate : new boolean[] {true, false}) {
+            h.assertTrue(stores.fixedAvailable(h.getLevel(), cell, 0).isEmpty(), "private goods reached a quote");
+            h.assertTrue(stores.takeFixedNear(h.getLevel(), cell, 0, s -> s.is(Items.OAK_LOG), 1, simulate).isEmpty(),
+                    "private log reached a public carrier");
+        }
+        data.setOwner(a, null);
+        h.assertTrue(stores.takeFixedNear(h.getLevel(), cell, 0, s -> s.is(Items.OAK_LOG), 1, false).getCount() == 1,
+                "public log was not issued once");
+        h.assertTrue(stores.takeFixedNear(h.getLevel(), cell, 0, s -> true, 1, false).isEmpty(), "log issued twice");
+        data.setOwner(a, p.getUUID());
         // Shears on a post cut both its ropes; the stockpile dissolves and their cordage (2 + 1) drops.
         hold(p, new ItemStack(Items.SHEARS));
         use(h, p, CORNERS.get(0));

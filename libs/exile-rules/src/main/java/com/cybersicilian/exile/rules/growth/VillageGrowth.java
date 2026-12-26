@@ -23,6 +23,9 @@ import java.util.random.RandomGenerator;
  * Minecraft types; the adapter is Exile Command's {@code role/growth/TownGrowth}.
  */
 public final class VillageGrowth {
+    /** Common deliveries and project accounting use the same cube about the hall, on all three axes. */
+    public static final int STORE_RADIUS = 64;
+
     /** How long a town with nothing to build waits before looking again (ticks). */
     public static final long NO_PROJECTS_WAIT = 600;
     /** A failed placement cools its blueprint for this long, a struck-out one for a day. */

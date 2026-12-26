@@ -108,7 +108,7 @@ public final class Commissions {
             return new Outcome(player, stood ? Reply.RAISED : Reply.NO_GROUND, kind, pick.get().trade());
         }
         TownBuilds.Town builds = TownBuilds.get(level).town(town.id());
-        Map<ResourceLocation, Long> stock = TownGrowth.stores(level, builds, town.hall());
+        Map<ResourceLocation, Long> stock = TownGrowth.physicalStores(level, builds, town.hall());
         String dress = Dressing.roles(Commission.dress(Dressing.families(stock)), stock);
         String tradition = WayworksTowns.tradition(level, town.hall().getX(), town.hall().getZ());
         long seed = WayworksTowns.seed(level.getSeed(), cx, cz);
