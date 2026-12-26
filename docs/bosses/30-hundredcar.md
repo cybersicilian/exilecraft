@@ -9,8 +9,13 @@ on the surface and burns out, taking its share of the bar with it. A length long
 cutter out and becomes a second train. So the group cuts it near the tail, where its amber lamps burn, and never in
 the middle.
 
+**Read the cut (#3078).** Aim below the raised post on a surfaced joint. A crossbar means fewer than twelve cars
+trail it. A plain shaft leaves enough cars for another head. A hit rattles high or low respectively. A clang means
+the joint was shut at impact. The post follows the last server tick that had a live coupling box. It cannot promise
+a hit after the train moves. The older amber lamps still show which part of the train to follow.
+
 **Lever (a condition, #1130):** a coupling can be broken only while it is **bent open**: the two cars it joins meet at
-30° or more, and the pins show on the outside of the bend. The train bends where its head bent, so every coupling
+10° or more, or the train is in the Coil. A raised iron post marks an exposed joint. The train bends where its head bent, so every coupling
 opens in turn as it passes a breach crest, a dive hole or a hard turn. Anything that deals damage to an open coupling
 counts, whatever the source: a blade, an arrow, a spell, a laser beam bent by mirrors, a cannon shell, a servant or a
 turret. It never asks who struck.
@@ -92,7 +97,7 @@ player and not inside solid ground; the rest are positions. Cars inside opaque g
 **Built (2026-12-13, not compiled):** the buffer and the cut rules as pure code with unit tests, in
 `libs/exile-rules` `boss/TrainPath` (the head's path resampled every quarter block; `car`, `coupling`, `facing`,
 `bend`, `splitAfter`) and `boss/TrainRules` (a piece under 12 cars stalls, a longer one turns out; the amber stretch;
-a coupling stands open past a 10° bend, or anywhere in the Coil; pins at 3% of the bar, not growing past four
+a coupling opens at a bend of at least 10° or anywhere in the Coil, pins at 3% of the bar, not growing past four
 players; burnout at 1% a car, 1.25% alone; the Coil's ring from the train's own length and its head path,
 `TrainRules.Coil`). The entity reads both; nothing in the mod calls them yet.
 

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.power.lumen;
 
 import com.cybersicilian.exile.rules.belt.Lumen;
+import com.cybersicilian.exile_core.power.beam.BeamOptics;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.HashMap;
@@ -8,14 +9,8 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
@@ -31,9 +26,6 @@ import org.jetbrains.annotations.Nullable;
  * through them; a creature is moved across them to the next open cell.
  */
 public final class LumenPath {
-    /** Oritech's mirrors; the Laser Mirror turns the beam out of its FACING (or its switched face while powered). */
-    static final TagKey<Block> MIRRORS = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("oritech", "laser_mirrors"));
-
     private final BlockPos lens;
     private final List<BlockPos> cells;
     private final BitSet solid;
@@ -78,14 +70,14 @@ public final class LumenPath {
             BlockPos next = at.relative(dir);
             if (!level.isLoaded(next)) break;
             BlockState s = level.getBlockState(next);
-            boolean mirror = s.is(MIRRORS);
+            boolean mirror = s.is(BeamOptics.MIRRORS);
             if (!mirror && !passes(level, next, s)) return new LumenPath(lens, cells, solid, next.immutable(), dir.getOpposite());
             if (!s.getCollisionShape(level, next).isEmpty()) solid.set(cells.size());
             cells.add(next.immutable());
             left--;
             at = next;
             if (mirror) {
-                Direction out = mirrorOut(s);
+                Direction out = BeamOptics.face(s);
                 if (out == null || out == dir.getOpposite() || ++turns > Lumen.MAX_TURNS) break;
                 dir = out;
                 left = Lumen.afterTurn(left);
@@ -97,15 +89,6 @@ public final class LumenPath {
     /** Light passes air, glass, panes and anything a creature walks through (grass, torches, water). */
     private static boolean passes(Level level, BlockPos at, BlockState s) {
         return s.isAir() || s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES) || s.getCollisionShape(level, at).isEmpty();
-    }
-
-    /** The side a mirror sends the lumen out of: its switched face while powered (#1346), else its FACING. */
-    private static @Nullable Direction mirrorOut(BlockState s) {
-        if (s.getBlock().getStateDefinition().getProperty("switched") instanceof DirectionProperty switched
-                && s.getOptionalValue(BlockStateProperties.POWERED).orElse(false)) {
-            return s.getValue(switched);
-        }
-        return s.getOptionalValue(BlockStateProperties.FACING).orElse(null);
     }
 
     public List<BlockPos> cells() {

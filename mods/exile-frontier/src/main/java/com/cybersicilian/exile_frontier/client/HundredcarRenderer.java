@@ -12,12 +12,14 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -46,8 +48,11 @@ public class HundredcarRenderer extends BossGeoRenderer<HundredcarEntity> {
     private static final float LID_TIP = 1.24F, LID_OPEN = 1.9F;
     private static final int TURN_OUT_TICKS = 30, STALL_TICKS = 24, BURN_TICKS = 40;
 
+    private final BlockRenderDispatcher blocks;
+
     public HundredcarRenderer(EntityRendererProvider.Context context) {
         super(context, new HundredcarGeoModel(), 0.0F);
+        blocks = context.getBlockRenderDispatcher();
     }
 
     /** The head pitches about its middle: it climbs out of a breach and dives nose first. */
@@ -80,7 +85,7 @@ public class HundredcarRenderer extends BossGeoRenderer<HundredcarEntity> {
                 Vec3 at = piece.car(n);
                 if (at.distanceToSqr(eye) > FAR * FAR) continue;
                 BlockPos in = BlockPos.containing(at.x, at.y + 0.9, at.z);
-                if (level.getBlockState(in).isSolidRender(level, in)) continue; // swimming: only its crest shows
+                if (!clear(level, in)) continue; // swimming: only its crest shows
                 Vec3 facing = piece.facing(n);
                 if (facing == null) facing = new Vec3(0.0, 0.0, 1.0);
                 drive(car, piece, n, from == 0 && n == 0, partial);
@@ -96,11 +101,46 @@ public class HundredcarRenderer extends BossGeoRenderer<HundredcarEntity> {
                 glow(car, piece, n);
                 draw(car, head, pose, buffers, RenderType.entityTranslucentEmissive(CAR_GLOW), partial, LightTexture.FULL_BRIGHT);
                 pose.popPose();
+                if (n > 0 && piece.open(n - 1)) {
+                    pin(level, pose, buffers, origin, piece.car(n - 1), at, turn, piece.amber(n - 1));
+                }
             }
         }
         car.getBone("car_lens_l").ifPresent(b -> b.setHidden(false));
         car.getBone("car_lens_r").ifPresent(b -> b.setHidden(false));
         car.getBone("car_lamp").ifPresent(b -> b.setHidden(false));
+    }
+
+    private static boolean clear(Level level, BlockPos sample) {
+        return !level.isOutsideBuildHeight(sample) && level.hasChunkAt(sample)
+                && !level.getBlockState(sample).isSolidRender(level, sample);
+    }
+
+    /** A single post at the hit box. A short rear gets a cross head visible from either side or end. */
+    private void pin(Level level, PoseStack pose, MultiBufferSource buffers, Vec3 origin, Vec3 a, Vec3 b,
+            float turn, boolean shortRear) {
+        Vec3 at = a.add(b).scale(0.5);
+        BlockPos top = BlockPos.containing(at.add(0, 1.52, 0));
+        if (!clear(level, BlockPos.containing(a.add(0, 0.9, 0))) || !clear(level, BlockPos.containing(at))
+                || !clear(level, BlockPos.containing(at.add(0, 0.9, 0))) || !clear(level, top)) return;
+        int light = LevelRenderer.getLightColor(level, top);
+        pose.pushPose();
+        pose.translate(at.x - origin.x, at.y - origin.y, at.z - origin.z);
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F - turn));
+        iron(pose, buffers, light, 0.57F, 0.16F, shortRear ? 0.80F : 0.95F, 0.16F);
+        if (shortRear) {
+            iron(pose, buffers, light, 1.37F, 0.82F, 0.15F, 0.18F);
+            iron(pose, buffers, light, 1.38F, 0.18F, 0.13F, 0.82F);
+        }
+        pose.popPose();
+    }
+
+    private void iron(PoseStack pose, MultiBufferSource buffers, int light, float lift, float x, float y, float z) {
+        pose.pushPose();
+        pose.translate(-x / 2, lift, -z / 2);
+        pose.scale(x, y, z);
+        blocks.renderSingleBlock(Blocks.IRON_BLOCK.defaultBlockState(), pose, buffers, light, OverlayTexture.NO_OVERLAY);
+        pose.popPose();
     }
 
     private void draw(BakedGeoModel car, HundredcarEntity head, PoseStack pose, MultiBufferSource buffers, RenderType type,

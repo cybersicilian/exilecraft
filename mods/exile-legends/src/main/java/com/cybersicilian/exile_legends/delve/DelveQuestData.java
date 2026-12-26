@@ -42,6 +42,8 @@ public final class DelveQuestData extends SavedData {
         public final String kinHouse;
         public final long startedDay;
 
+        // Retain the original site summary for saves and quest inspection. It never proves who read a line.
+        final DelveReadings readings = new DelveReadings();
         boolean thresholdSeen;
         boolean storySeen;
         boolean burialSeen;
@@ -131,6 +133,7 @@ public final class DelveQuestData extends SavedData {
             t.putInt("prizeArtifact", q.prizeArtifact);
             t.putString("kinHouse", q.kinHouse);
             t.putLong("startedDay", q.startedDay);
+            t.put("readings", q.readings.save());
             t.putBoolean("thresholdSeen", q.thresholdSeen);
             t.putBoolean("storySeen", q.storySeen);
             t.putBoolean("burialSeen", q.burialSeen);
@@ -143,7 +146,7 @@ public final class DelveQuestData extends SavedData {
         return tag;
     }
 
-    private static DelveQuestData load(CompoundTag tag, HolderLookup.Provider registries) {
+    static DelveQuestData load(CompoundTag tag, HolderLookup.Provider registries) {
         DelveQuestData data = new DelveQuestData();
         for (Tag raw : tag.getList("quests", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) raw;
@@ -163,6 +166,7 @@ public final class DelveQuestData extends SavedData {
                     t.getInt("prizeArtifact"),
                     t.getString("kinHouse"),
                     t.getLong("startedDay"));
+            q.readings.load(t.getList("readings", Tag.TAG_COMPOUND)); // absent on old sites
             q.thresholdSeen = t.getBoolean("thresholdSeen");
             q.storySeen = t.getBoolean("storySeen");
             q.burialSeen = t.getBoolean("burialSeen");

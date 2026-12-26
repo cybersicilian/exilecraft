@@ -47,6 +47,17 @@ public enum Reach {
         return Optional.empty();
     }
 
+    /** A single destination for travel or field work. Conflicting data tags never choose by enum order. */
+    static Optional<Reach> single(BlockState rift) {
+        Reach result = null;
+        for (Reach reach : values()) {
+            if (!rift.is(reach.rifts)) continue;
+            if (result != null) return Optional.empty();
+            result = reach;
+        }
+        return Optional.ofNullable(result);
+    }
+
     /** The Reach a rift block leads to, if it is a rift. */
     public static Optional<Reach> behind(BlockState rift) {
         for (Reach r : values()) if (rift.is(r.rifts)) return Optional.of(r);

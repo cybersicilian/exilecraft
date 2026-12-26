@@ -19,6 +19,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -84,6 +86,48 @@ public final class DelveQuestGameTest {
         h.assertTrue(qPlunder.road() == Road.PLUNDER && qPlunder.deed().equals(Optional.of(Deed.Kind.SITE_PLUNDERED)),
                 "plunder road records SITE_PLUNDERED");
         forget.run();
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theSecondReaderFindsHistoryButNotASecondDeed(GameTestHelper h) {
+        UUID a = UUID.randomUUID(), b = UUID.randomUUID();
+        DelveQuestData saved = new DelveQuestData();
+        Quest q = saved.put(new Quest(SITE_REST, 0, 1, 2, 3, "The Ford", "Ulf", "the flood",
+                "The quay fell", "Hrolf", Restless.Wrath.UNEASY, -1, "", 4));
+        h.assertTrue(q.readings.enter(a, q, 1, false) == DelveReadings.STORY, "first account");
+        h.assertTrue(q.readings.enter(a, q, 1, true) == 0, "one account on returning");
+        h.assertTrue(q.readings.enter(b, q, 1, false) == DelveReadings.STORY, "the other reader");
+        h.assertTrue(q.readings.enter(b, q, 2, true) == (DelveReadings.BURIAL | DelveReadings.KIN), "kin first");
+        h.assertTrue(q.readings.enter(a, q, 2, false) == DelveReadings.BURIAL, "no hint from another reader");
+        h.assertTrue(q.readings.enter(a, q, 2, true) == DelveReadings.KIN, "newly eligible, only the hint");
+        // A traveller can pass the burial room after a kill but before the party has reached the hoard.
+        UUID third = UUID.randomUUID();
+        q.deadSlain = true;
+        h.assertTrue(q.readings.enter(third, q, 2, true) == DelveReadings.PENDING, "interim silence, never a kin offer");
+        Quest pending = DelveQuestData.load(saved.save(new CompoundTag(), h.getLevel().registryAccess()),
+                h.getLevel().registryAccess()).of(SITE_REST).orElseThrow();
+        h.assertTrue(pending.readings.enter(third, pending, 2, true) == 0, "interim visit survives reload");
+        pending.road = Road.PLUNDER;
+        pending.deed = Deed.Kind.SITE_PLUNDERED;
+        h.assertTrue(pending.readings.enter(third, pending, 2, true) == DelveReadings.AFTER, "learn the actual outcome");
+        h.assertTrue(pending.readings.enter(third, pending, 2, true) == 0, "outcome shown once");
+        q.deadSlain = false;
+        q.storySeen = true;
+        q.road = Road.REST;
+        q.deed = Deed.Kind.DEAD_LAID;
+        var registries = h.getLevel().registryAccess();
+        CompoundTag snapshot = saved.save(new CompoundTag(), registries);
+        Quest restored = DelveQuestData.load(snapshot, registries).of(SITE_REST).orElseThrow();
+        h.assertTrue(restored.readings.enter(b, restored, 1, false) == 0, "reading survived reload");
+        h.assertTrue(restored.readings.enter(b, restored, 2, true) == DelveReadings.AFTER, "no call to the dead");
+        h.assertTrue(restored.readings.enter(b, restored, 2, true) == 0, "one farewell");
+        snapshot.getList("quests", Tag.TAG_COMPOUND).getCompound(0).remove("readings");
+        Quest legacy = DelveQuestData.load(snapshot, registries).of(SITE_REST).orElseThrow();
+        h.assertTrue(legacy.storySeen() && legacy.readings.enter(a, legacy, 1, false) == DelveReadings.STORY,
+                "a legacy summary does not speak on the reader's behalf");
+        h.assertTrue(legacy.readings.enter(a, legacy, 2, true) == DelveReadings.AFTER && !legacy.open()
+                && legacy.deed().equals(Optional.of(Deed.Kind.DEAD_LAID)), "no second settlement");
         h.succeed();
     }
 

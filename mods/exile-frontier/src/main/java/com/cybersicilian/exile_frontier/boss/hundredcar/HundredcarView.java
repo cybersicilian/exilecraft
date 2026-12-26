@@ -50,6 +50,7 @@ public final class HundredcarView {
         public int deepFrom;
         /** Cars whose lenses charge or fire, and whose hopper lids tip. */
         public BitSet lens = new BitSet(), lids = new BitSet();
+        private BitSet pins = new BitSet();
 
         PieceView(int id, TrainPath path) {
             this.id = id;
@@ -79,7 +80,8 @@ public final class HundredcarView {
 
         /** Whether the coupling behind car {@code n} stands open. */
         public boolean open(int n) {
-            return n < path.couplings() && TrainRules.open(path.bend(n), coiled);
+            return n >= 0 && n < path.couplings() && n + 1 < deepFrom && pins.get(n)
+                    && doing != TrainSet.Doing.BURNS && doing != TrainSet.Doing.CRAWLS;
         }
     }
 
@@ -94,6 +96,20 @@ public final class HundredcarView {
     /** The head is gone from this client: its train is forgotten. */
     public static void forget(int boss) {
         TRAINS.remove(boss);
+    }
+
+    // A car lid occupies bit 0..99. Older readers only ask about those car indices.
+    // Mark an authoritative tick at 100, then send the open coupling indices at 101..199.
+    // At most 25 bytes in the same 64-byte field. Never guess a pin from the rounded client path.
+    private static final int PIN_START = TrainRules.WHOLE + 1;
+
+    static byte[] indicators(BitSet lids, BitSet pins) {
+        BitSet result = lids.get(0, TrainRules.WHOLE);
+        result.set(TrainRules.WHOLE);
+        for (int n = pins.nextSetBit(0); n >= 0 && n < TrainRules.WHOLE - 1; n = pins.nextSetBit(n + 1)) {
+            result.set(PIN_START + n);
+        }
+        return result.toByteArray();
     }
 
     /** One piece in a {@link Sync}: where its head is, and its whole layout when {@code points} is not empty. */
@@ -191,7 +207,11 @@ public final class HundredcarView {
             view.coiled = s.coiled;
             view.deepFrom = s.deepFrom;
             view.lens = BitSet.valueOf(s.lens);
-            view.lids = BitSet.valueOf(s.lids);
+            BitSet marks = BitSet.valueOf(s.lids);
+            int cars = Math.min(view.cars(), TrainRules.WHOLE);
+            view.lids = marks.get(0, cars);
+            view.pins = marks.get(TrainRules.WHOLE)
+                    ? marks.get(PIN_START, PIN_START + Math.max(0, cars - 1)) : new BitSet();
         }
         train.keySet().retainAll(seen);
     }

@@ -35,4 +35,19 @@ final class FrontierCompat {
     static void registerDisjoint() {
         com.cybersicilian.exile_frontier.boss.parts.Disjoint.registerTool(com.cybersicilian.exile_tinkers.modifier.Disjoint::on);
     }
+
+
+    static void registerHollowFittings() {
+        com.cybersicilian.exile_frontier.boss.hollowstar.HollowGear.registerFittings(
+                com.cybersicilian.exile_tinkers.modifier.HollowFittings::soles,
+                com.cybersicilian.exile_tinkers.modifier.HollowFittings::lined);
+    }
+
+    static boolean springBoots(net.minecraft.world.entity.player.Player player) {
+        return com.cybersicilian.exile_frontier.boss.hollowstar.HollowGear.tensium(player);
+    }
+
+    static boolean heatLining(net.minecraft.world.entity.player.Player player) {
+        return com.cybersicilian.exile_frontier.boss.hollowstar.HollowGear.lined(player);
+    }
 }

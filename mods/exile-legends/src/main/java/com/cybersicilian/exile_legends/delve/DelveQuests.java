@@ -10,10 +10,12 @@ import com.cybersicilian.exile.rules.story.delve.Restless;
 import com.cybersicilian.exile.rules.story.delve.Rising;
 import com.cybersicilian.exile.rules.story.facts.SiteAccount;
 import com.cybersicilian.exile_core.character.CharacterTags;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.delve.DelveQuestData.Quest;
 import com.cybersicilian.exile_legends.delve.DelveQuestData.Road;
 import com.cybersicilian.exile_legends.realm.RealmData;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -64,16 +66,15 @@ public final class DelveQuests {
 
     /** Called when a player enters a delve plot (by mouth or portal): casts and starts its quest if not yet cast. */
     public static void onEnter(ServerLevel interior, int site, ServerPlayer player) {
+        if (!eligible(interior, player)) return;
         MinecraftServer server = interior.getServer();
         Optional<DelvePlanned> planned = DelveData.get(server).delve(site);
         Optional<DelveLayout> layout = DelvePlots.layout(server, site);
         if (planned.isEmpty() || layout.isEmpty()) return;
         Quest q = start(interior, planned.get(), layout.get(), player);
-        if (q.open()) {
-            DelvePlots.at(interior, player.blockPosition()).ifPresent(in -> {
-                if (in.site() == site) stepRoom(interior, player, q, in.room());
-            });
-        }
+        DelvePlots.at(interior, player.blockPosition()).ifPresent(in -> {
+            if (in.site() == site) stepRoom(interior, player, q, in.room());
+        });
     }
 
     /**
@@ -145,7 +146,7 @@ public final class DelveQuests {
             }
         }
         for (ServerPlayer player : interior.players()) {
-            if (player.isSpectator()) continue;
+            if (!eligible(interior, player)) continue;
             Optional<DelvePlots.InRoom> in = DelvePlots.at(interior, player.blockPosition());
             if (in.isEmpty()) continue;
             int site = in.get().site();
@@ -153,38 +154,49 @@ public final class DelveQuests {
             Optional<DelveLayout> layout = DelvePlots.layout(server, site);
             if (planned.isEmpty() || layout.isEmpty()) continue;
             Quest q = start(interior, planned.get(), layout.get(), player);
-            if (!q.open()) continue;
             stepRoom(interior, player, q, in.get().room());
         }
     }
 
-    /** Advances room-anchored beats and plunder completion when {@code player} stands in {@code room}. */
-    static void stepRoom(ServerLevel interior, ServerPlayer player, Quest q, int room) {
-        if (!q.open()) return;
-        DelveQuestData data = DelveQuestData.get(interior.getServer());
+    private static boolean eligible(ServerLevel level, ServerPlayer player) {
+        return player.level() == level && player.isAlive() && !player.isSpectator();
+    }
 
-        if (!q.thresholdSeen && room == q.thresholdRoom) {
-            q.thresholdSeen = true;
-            data.markChanged();
-            Cue.read(player, List.of(Component.translatable("exile_legends.delve.scar.scene", q.siteName, q.scarLine)));
-        }
-        if (!q.storySeen && room == q.storyRoom) {
-            q.storySeen = true;
-            data.markChanged();
-            Cue.read(player, List.of(Component.translatable("exile_legends.delve.story.told", q.keeper, q.storyLine)));
-        }
-        if (!q.burialSeen && room == q.burialRoom) {
-            q.burialSeen = true;
-            data.markChanged();
-            String key = "exile_legends.delve.risen.wrath." + q.wrath.name().toLowerCase(Locale.ROOT);
-            if (CharacterTags.test(player, KINSHIP_GATE)) {
-                Cue.read(player, List.of(
-                        Component.translatable(key, q.deadName, q.scarLine),
-                        Component.translatable("exile_legends.delve.risen.kinship", q.deadName)));
-            } else {
-                Cue.read(player, List.of(Component.translatable(key, q.deadName, q.scarLine)));
+    /** Individual readings survive both roads. Only an open site can settle. */
+    static void stepRoom(ServerLevel interior, ServerPlayer player, Quest q, int room) {
+        if (!eligible(interior, player)) return;
+        boolean kin = room == q.burialRoom && q.open() && !q.deadSlain && CharacterTags.test(player, KINSHIP_GATE);
+        int fresh = q.readings.enter(Characters.id(player), q, room, kin);
+        if (fresh != 0) {
+            List<Component> lines = new ArrayList<>();
+            if ((fresh & DelveReadings.SCAR) != 0) {
+                if (q.open()) q.thresholdSeen = true;
+                lines.add(Component.translatable("exile_legends.delve.scar.scene", q.siteName, q.scarLine));
             }
+            if ((fresh & DelveReadings.STORY) != 0) {
+                if (q.open()) q.storySeen = true;
+                lines.add(Component.translatable("exile_legends.delve.story.told", q.keeper, q.storyLine));
+            }
+            if ((fresh & DelveReadings.BURIAL) != 0) {
+                q.burialSeen = true;
+                String key = "exile_legends.delve.risen.wrath." + q.wrath.name().toLowerCase(Locale.ROOT);
+                lines.add(Component.translatable(key, q.deadName, q.scarLine));
+            }
+            if ((fresh & DelveReadings.KIN) != 0) {
+                lines.add(Component.translatable("exile_legends.delve.risen.kinship", q.deadName));
+            }
+            if ((fresh & (DelveReadings.AFTER | DelveReadings.PENDING)) != 0) {
+                String key = switch (q.road()) {
+                    case REST -> "exile_legends.delve.after.rest";
+                    case PLUNDER -> "exile_legends.delve.after.plunder";
+                    case LAPSED, OPEN -> "exile_legends.delve.after.memory";
+                };
+                lines.add(Component.translatable(key, q.deadName, q.scarLine));
+            }
+            DelveQuestData.get(interior.getServer()).markChanged();
+            Cue.read(player, lines);
         }
+        if (!q.open()) return;
         if (q.deadSlain && (!q.hasPrize() || room == q.hoardRoom)) {
             plunder(interior, player, q.site);
         }
@@ -197,7 +209,8 @@ public final class DelveQuests {
     private static void onInteract(PlayerInteractEvent.EntityInteract event) {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (!(player.level() instanceof ServerLevel interior) || !DelvePlots.inside(interior)) return;
+        if (!(player.level() instanceof ServerLevel interior) || !DelvePlots.inside(interior)
+                || !eligible(interior, player)) return;
         CompoundTag data = event.getTarget().getPersistentData();
         if (!data.contains(DelveRising.TAG, Tag.TAG_INT_ARRAY)) return;
         int[] a = data.getIntArray(DelveRising.TAG);
@@ -213,6 +226,7 @@ public final class DelveQuests {
 
     /** Completes road {@code rest}: pacifies risen mobs of {@code site}, marks rooms laid, records {@link Deed.Kind#DEAD_LAID}. */
     public static boolean layToRest(ServerLevel interior, ServerPlayer player, int site) {
+        if (!eligible(interior, player)) return false;
         MinecraftServer server = interior.getServer();
         DelveQuestData data = DelveQuestData.get(server);
         Optional<Quest> found = data.of(site);
@@ -272,6 +286,7 @@ public final class DelveQuests {
 
     /** Completes road {@code plunder}: records {@link Deed.Kind#SITE_PLUNDERED} once the dead are slain and hoard taken. */
     public static boolean plunder(ServerLevel interior, ServerPlayer player, int site) {
+        if (!eligible(interior, player)) return false;
         MinecraftServer server = interior.getServer();
         DelveQuestData data = DelveQuestData.get(server);
         Optional<Quest> found = data.of(site);

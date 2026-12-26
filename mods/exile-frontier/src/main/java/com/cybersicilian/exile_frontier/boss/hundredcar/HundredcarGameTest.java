@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.boss.TrainSet;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import java.util.BitSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -68,6 +69,35 @@ public final class HundredcarGameTest {
         }
         HundredcarView.accept(new HundredcarView.Sync(boss, List.of()));
         helper.assertTrue(HundredcarView.of(boss).isEmpty(), "a piece left out of the sync stayed");
+        HundredcarView.forget(boss);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "hundredcar_pins")
+    public static void aRaisedPinComesFromTheLatestServerTick(GameTestHelper helper) {
+        int boss = -3079;
+        TrainPath path = new TrainPath(TrainRules.WHOLE);
+        path.lay(new TrainPath.Point(0, 64, 0), 1, 0, 0);
+        BitSet lids = new BitSet(), pins = new BitSet();
+        lids.set(99);
+        pins.set(87);
+        pins.set(88);
+        pins.set(98);
+        pins.set(99); // invalid coupling, must be dropped
+        byte[] tell = HundredcarView.indicators(lids, pins);
+        helper.assertTrue(tell.length == 25 && lids.length() == 100, "flags spilled into the old lids");
+        for (int i = 0; i < 6; i++) {
+            TrainSet.Doing state = i == 2 ? TrainSet.Doing.CRAWLS : i == 3 ? TrainSet.Doing.BURNS : TrainSet.Doing.RUNS;
+            byte[] marks = i == 1 ? lids.toByteArray() : i == 5 ? HundredcarView.indicators(lids, new BitSet()) : tell;
+            HundredcarView.accept(new HundredcarView.Sync(boss, List.of(new HundredcarView.PieceState(7, path.cars(),
+                    (byte) state.ordinal(), i == 1, i == 4 ? 89 : 100, 0, 64, 0,
+                    i == 0 ? HundredcarView.PieceState.layout(path) : new float[0], new byte[0], marks))));
+            HundredcarView.PieceView v = HundredcarView.of(boss).iterator().next();
+            helper.assertTrue(v.lids.equals(lids) && !v.open(-1) && !v.open(99), "lid or end index " + i);
+            helper.assertTrue(!v.amber(87) && v.amber(88), "twelve behind vs eleven");
+            helper.assertTrue(v.open(87) == (i == 0 || i == 4), "dry coupling " + i);
+            helper.assertTrue(v.open(88) == (i == 0) && v.open(98) == (i == 0), "buried or stale coupling " + i);
+        }
         HundredcarView.forget(boss);
         helper.succeed();
     }

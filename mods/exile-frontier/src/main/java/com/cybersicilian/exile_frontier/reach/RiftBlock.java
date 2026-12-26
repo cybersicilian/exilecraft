@@ -1,15 +1,20 @@
 package com.cybersicilian.exile_frontier.reach;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -31,7 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * whose tag {@code #exile_frontier:rifts/<reach>} holds the block. It has no body (nothing collides with it) and cannot
  * be broken. While open, each random tick it <b>spills</b> its matter onto the natural ground round it
  * ({@link #spill}), sounds the Draw (in the End; the overworld's is {@link BrokenWorldGravity}'s); the ground's drift round it is {@link BrokenWorldGravity}'s (#2379). It closes
- * when <b>sealed</b> (an item in {@code #exile_frontier:rift_seals} used on it, a stand-in for each act's own verb) or on
+ * when <b>sealed</b> (a deliberate field answer or an item in {@code #exile_frontier:rift_seals}) or on
  * its own; either way its matter round it turns to inert <b>scar</b> ({@link #close}).
  *
  * <p>An Act 10 rift ({@link #BRIEF} false) closes on its own {@link #CLOSE_CHANCE} a random tick (about an hour),
@@ -56,7 +61,7 @@ public class RiftBlock extends Block {
     static final int SPILL_DEPTH = 8;
     /** What the matter spills onto: natural ground only, so a base's built blocks stay whole. */
     public static final TagKey<Block> SPILLABLE = TagKey.create(Registries.BLOCK, ExileFrontier.id("rift_spillable"));
-    /** What seals a rift (the act's verb, a stand-in until each act's is settled). */
+    /** Portable alternative to the local field answer. */
     public static final TagKey<Item> SEALS = TagKey.create(Registries.ITEM, ExileFrontier.id("rift_seals"));
     private static final VoxelShape SHAPE = Block.box(5, 0, 5, 11, 16, 11);
 
@@ -83,7 +88,8 @@ public class RiftBlock extends Block {
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         boolean brief = state.getValue(BRIEF);
-        if (brief ? random.nextInt(BRIEF_CLOSE_CHANCE) == 0 : !anchored(level, pos) && random.nextInt(CLOSE_CHANCE) == 0) {
+        if (!rimLoaded(level, pos)) return;
+        if (random.nextInt(brief ? BRIEF_CLOSE_CHANCE : CLOSE_CHANCE) == 0 && (brief || !anchored(level, pos))) {
             close(level, pos);
             return;
         }
@@ -98,10 +104,37 @@ public class RiftBlock extends Block {
             InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(SEALS)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level instanceof ServerLevel server) {
+            if (player.isSpectator() || !player.mayBuild() || !state.equals(server.getBlockState(pos))) {
+                return ItemInteractionResult.CONSUME;
+            }
+            var way = RiftAnswer.way(server, pos, state);
+            if (way == RiftAnswer.Way.WAIT || way == RiftAnswer.Way.HELD) {
+                player.displayClientMessage(new RiftAnswer.Reading(way, false).direction(), true);
+                return ItemInteractionResult.CONSUME;
+            }
             stack.consume(1, player);
             close(server, pos);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+            BlockHitResult hit) {
+        if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty() || player.isSpectator()) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
+            if (!state.equals(server.getBlockState(pos))) return InteractionResult.CONSUME;
+            RiftAnswer.Reading answer = RiftAnswer.inspect(server, pos, state, sp);
+            if (answer.ready() && player.isShiftKeyDown() && player.mayBuild()) {
+                close(server, pos);
+                sp.displayClientMessage(Component.translatable("exile_frontier.rift.sealed"), true);
+            } else {
+                sp.displayClientMessage(answer.direction(), true);
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     /**
@@ -114,6 +147,7 @@ public class RiftBlock extends Block {
             int dx = random.nextInt(SPILL * 2 + 1) - SPILL, dz = random.nextInt(SPILL * 2 + 1) - SPILL;
             BlockPos.MutableBlockPos p = rift.mutable().move(dx, 2, dz);
             for (int d = 0; d < SPILL_DEPTH + 2; d++, p.move(0, -1, 0)) {
+                if (!LoadedBlockGrid.ready(level, p)) break;
                 BlockState s = level.getBlockState(p);
                 if (s.isAir()) continue;
                 if (s.is(SPILLABLE) && level.getBlockState(p.above()).isAir()) level.setBlockAndUpdate(p, matter);
@@ -128,16 +162,28 @@ public class RiftBlock extends Block {
         RiftFinds.closed(level, pos);
         BlockState scar = RiftRegistry.RIFT_SCAR.get().defaultBlockState();
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-SPILL, -SPILL_DEPTH, -SPILL), pos.offset(SPILL, 2, SPILL))) {
-            if (level.getBlockState(p).is(RiftRegistry.RIFT_MATTER.get())) level.setBlockAndUpdate(p, scar);
+            if (LoadedBlockGrid.ready(level, p) && level.getBlockState(p).is(RiftRegistry.RIFT_MATTER.get())) {
+                level.setBlockAndUpdate(p, scar);
+            }
         }
         level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.BLOCKS, 1.0f, 0.6f);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 32, 0.3, 0.6, 0.3, 0.05);
     }
 
-    /** Whether a crying-obsidian anchor stands near enough to hold the rift open. */
+    /** A complete loaded footprint before closing. Never load a neighbour just to look for an anchor or spill. */
+    static boolean rimLoaded(Level level, BlockPos pos) {
+        return LoadedBlockGrid.readyAround(level, pos, Math.max(ANCHOR_REACH, SPILL));
+    }
+
+    /** A formed anchor still holds its rift. Forming replaced its block, but retained the original material. */
     static boolean anchored(Level level, BlockPos pos) {
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-ANCHOR_REACH, -ANCHOR_REACH, -ANCHOR_REACH), pos.offset(ANCHOR_REACH, ANCHOR_REACH, ANCHOR_REACH))) {
-            if (level.getBlockState(p).is(Blocks.CRYING_OBSIDIAN)) return true;
+            if (!LoadedBlockGrid.ready(level, p)) continue;
+            BlockState state = level.getBlockState(p);
+            if (state.is(Blocks.CRYING_OBSIDIAN)
+                    || FormedParts.isFormed(state) && FormedParts.originalState(level, p).is(Blocks.CRYING_OBSIDIAN)) {
+                return true;
+            }
         }
         return false;
     }

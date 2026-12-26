@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.world.LoadedBlockGrid;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -22,6 +23,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -42,8 +44,6 @@ public final class RiftStabilizer implements FormedBehaviour {
     static final long CROSS_FE = 1_200L * LaserPower.LASER_FE_PER_TICK;
     /** The charge the port holds: ten crossings. */
     static final long CHARGE_FE = 10 * CROSS_FE;
-    /** How far round the controller the window is looked for (the frame is 7 wide and 6 high). */
-    static final int SCAN = 6, SCAN_DOWN = 5;
     static final String HINT = "exile_frontier:rift_stabilizer";
     static final RiftStabilizer INSTANCE = new RiftStabilizer();
 
@@ -64,12 +64,15 @@ public final class RiftStabilizer implements FormedBehaviour {
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         if (!PLATE.equals(part) || hand != InteractionHand.MAIN_HAND) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level) || !(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
-        ExileHints.fire(sp, HINT, "formed");
+        if (sp.isSpectator()) return ItemInteractionResult.CONSUME;
         Optional<Reach> reach = rift(m, level);
         if (reach.isEmpty()) {
             Cue.no(sp, hit.getBlockPos(), Why.MISSING);
+            sp.displayClientMessage(Component.translatable("exile_frontier.rift.need_window"), true);
             return ItemInteractionResult.CONSUME;
         }
+        // A real crossing is held even before the first beam charge arrives.
+        ExileHints.fire(sp, HINT, "formed");
         if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CROSS_FE)) {
             Cue.no(sp, m.controllerPos(), Why.EMPTY);
             return ItemInteractionResult.CONSUME;
@@ -78,14 +81,25 @@ public final class RiftStabilizer implements FormedBehaviour {
         return ItemInteractionResult.CONSUME;
     }
 
-    /** The Reach behind the rift in the window, if one stands there. */
+    /**
+     * The loaded, rotated window must contain one stable opening and otherwise air. A pocket elsewhere in
+     * the machine or across the wall cannot divert a crossing. Do not guess when a data pack names two Reaches.
+     */
     static Optional<Reach> rift(FormedMachine m, ServerLevel level) {
-        BlockPos c = m.controllerPos();
-        for (BlockPos p : BlockPos.betweenClosed(c.offset(-SCAN, -SCAN_DOWN, -SCAN), c.offset(SCAN, 0, SCAN))) {
-            Optional<Reach> r = Reach.behind(level.getBlockState(p));
-            if (r.isPresent()) return r;
+        Reach found = null;
+        for (var cell : m.layout().kept()) {
+            if (cell.key() != 'W') continue;
+            BlockPos pos = m.worldPos(cell);
+            if (!LoadedBlockGrid.ready(level, pos)) return Optional.empty();
+            BlockState state = level.getBlockState(pos);
+            if (state.isAir()) continue;
+            if (found != null || state.hasProperty(RiftBlock.BRIEF) && state.getValue(RiftBlock.BRIEF)) {
+                return Optional.empty();
+            }
+            found = Reach.single(state).orElse(null);
+            if (found == null) return Optional.empty();
         }
-        return Optional.empty();
+        return Optional.ofNullable(found);
     }
 
     /** At rest the plate and port read the charge, as crossings left. */

@@ -382,12 +382,13 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
             return true;
         }
         boolean coil = coiling(piece);
-        if (box.index() >= piece.path().couplings() || !set.open(piece, box.index(), coil) || piece.doing() == Doing.BURNS) {
+        if (!exposed(piece, box.index(), coil)) {
             HundredcarRig.sound(level, at, HundredcarRig.S_CLANG, 1.0F, 1.5F);
             level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 3, 0.2, 0.2, 0.2, 0.05); // no damage
             return false;
         }
         sparks(level, at, 8);
+        HundredcarRig.sound(level, at, HundredcarRig.S_CLATTER, 0.8F, set.amber(piece, box.index()) ? 1.75F : 0.75F);
         // the pins are a breakable part: a Disjoint tool (Drawsteel) strikes them half again as hard
         events(level, set.hitPins(piece, box.index(), share * Disjoint.on(source), TrainRules.PIN_SHARE, coil));
         return true;
@@ -1187,6 +1188,22 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
         box.setPos(at.x, at.y - box.getBbHeight() / 2.0, at.z);
     }
 
+    private boolean exposed(Piece piece, int n, boolean coil) {
+        return piece.doing() != Doing.BURNS && piece.doing() != Doing.CRAWLS && set.open(piece, n, coil);
+    }
+
+    /** Only announce a hittable box on the surface. A rendered head has no box on its first coupling. */
+    private BitSet exposedPins(ServerLevel level, Piece piece, int id, boolean coil, int deepFrom, boolean stalled) {
+        BitSet pins = new BitSet();
+        if (stalled || rising() || boxes.isEmpty() || !isAlive()) return pins;
+        for (int n = piece == lead ? 1 : 0; n + 1 < deepFrom; n++) {
+            HundredcarCarEntity box = boxes.get(key(id, n, true));
+            if (box == null || box.isRemoved() || level.getEntity(box.getId()) != box) continue;
+            if (exposed(piece, n, coil)) pins.set(n);
+        }
+        return pins;
+    }
+
     private static byte[] bits(BitSet set) {
         return set.isEmpty() ? new byte[0] : set.toByteArray();
     }
@@ -1204,9 +1221,12 @@ public class HundredcarEntity extends PartedBoss implements GeoEntity, BossLoot.
             for (Cast c : casts) if (c.piece == piece) lids.set(c.car);
             boolean whole = relaid.remove(piece) || (tickCount + id * 7) % HundredcarView.RELAY == 0;
             int deepFrom = set.deepTail() && piece.runs() && !surfaced(piece) ? Math.max(0, piece.cars() - TrainSet.DEEP_CARS) : piece.cars();
+            boolean coil = coiling(piece);
+            BitSet pins = exposedPins(level, piece, id, coil, deepFrom, stalled);
             states.add(new HundredcarView.PieceState(id, piece.cars(), (byte) (stalled ? Doing.STALLS : piece.doing()).ordinal(),
-                    coiling(piece), deepFrom, head.x(), head.y(), head.z(),
-                    whole ? HundredcarView.PieceState.layout(piece.path()) : new float[0], bits(lens), bits(lids)));
+                    coil, deepFrom, head.x(), head.y(), head.z(),
+                    whole ? HundredcarView.PieceState.layout(piece.path()) : new float[0], bits(lens),
+                    HundredcarView.indicators(lids, pins)));
         }
         PacketDistributor.sendToPlayersTrackingEntity(this, new HundredcarView.Sync(getId(), states));
     }

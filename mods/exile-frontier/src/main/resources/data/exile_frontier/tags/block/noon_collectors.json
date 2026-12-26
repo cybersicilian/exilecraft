@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:beacon",
+    "minecraft:end_rod",
+    { "id": "#oritech:laser_mirrors", "required": false }
+  ]
+}

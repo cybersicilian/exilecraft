@@ -1,18 +1,23 @@
 package com.cybersicilian.exile_core.world;
 
+import com.cybersicilian.exile.rules.wild.GrazerTrack;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.common.NeoForge;
@@ -30,8 +35,6 @@ public final class SaltLicks {
     /** What a lick is made of: rock salt in the ground (the lick's pale calcite) or a placed salt block. */
     public static final TagKey<Block> LICK = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "salt_lick"));
     public static final int REACH = 24;
-    /** Day-time windows (ticks of the 24000-tick day): dawn from 22500 round to 1000, dusk from 11500 to 13500. */
-    static final int DAWN_FROM = 22500, DAWN_TO = 1000, DUSK_FROM = 11500, DUSK_TO = 13500;
     /** How long a grazer stays at the lick once there, and how rarely an idle one looks (1 in N ticks). */
     static final int STAY_TICKS = 400, LOOK_CHANCE = 120;
 
@@ -39,6 +42,7 @@ public final class SaltLicks {
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(SaltLicks::onJoin);
+        LickTracks.init();
     }
 
     private static void onJoin(EntityJoinLevelEvent e) {
@@ -49,20 +53,28 @@ public final class SaltLicks {
 
     /** Whether {@code dayTime} falls at dawn or dusk. */
     public static boolean atDawnOrDusk(long dayTime) {
-        long t = Math.floorMod(dayTime, 24000L);
-        return t >= DAWN_FROM || t <= DAWN_TO || (t >= DUSK_FROM && t <= DUSK_TO);
+        return GrazerTrack.Window.at(dayTime) != GrazerTrack.Window.CLOSED;
     }
 
-    /** The nearest lick on the ground round {@code from}, reading the top block of every other column; or null. */
+    /** Explicit lookups get the nearest loaded surface site. Mob lookups rotate a quarter of the grid each time. */
     @Nullable
     public static BlockPos findLick(Level level, BlockPos from) {
+        return findLick(level, from, -1);
+    }
+
+    @Nullable
+    static BlockPos findLick(Level level, BlockPos from, int sample) {
+        int stride = sample < 0 ? 1 : 2;
+        int offsetX = sample < 0 ? 0 : (sample & 1);
+        int offsetZ = sample < 0 ? 0 : ((sample >>> 1) & 1);
         BlockPos best = null;
         double bestD = Double.MAX_VALUE;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int dx = -REACH; dx <= REACH; dx += 2) {
-            for (int dz = -REACH; dz <= REACH; dz += 2) {
+        for (int dx = -REACH + offsetX; dx <= REACH; dx += stride) {
+            for (int dz = -REACH + offsetZ; dz <= REACH; dz += stride) {
+                if (dx * dx + dz * dz >= bestD) continue;
                 int x = from.getX() + dx, z = from.getZ() + dz;
-                if (!level.hasChunk(x >> 4, z >> 4)) continue;
+                if (!LoadedBlockGrid.ready(level, x, z)) continue;
                 p.set(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
                 double d = dx * dx + dz * dz;
                 if (d < bestD && level.getBlockState(p).is(LICK)) {
@@ -74,44 +86,68 @@ public final class SaltLicks {
         return best;
     }
 
+    /** Feet on the same level or on the salt itself, with an unobstructed view to its top. */
+    static boolean reached(PathfinderMob animal, BlockPos pos) {
+        double dy = animal.getY() - pos.getY();
+        if (dy < -0.125 || dy > 1.25 || !pos.closerToCenterThan(animal.position(), 1.95)) return false;
+        Level level = animal.level();
+        if (!LoadedBlockGrid.readyAround(level, pos, 2) || !level.getBlockState(pos).is(LICK)) return false;
+        Vec3 target = Vec3.atCenterOf(pos).add(0, 0.56, 0);
+        return level.clip(new ClipContext(animal.getEyePosition(), target,
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, animal)).getType() == HitResult.Type.MISS;
+    }
+
+    static boolean wild(PathfinderMob mob) {
+        if (mob.isLeashed() || mob.isVehicle() || mob.isPassenger()) return false;
+        if (mob instanceof OwnableEntity owned && owned.getOwnerUUID() != null) return false;
+        return !(mob instanceof AbstractHorse horse && horse.isTamed()) && AnimalPopulations.isTracked(mob);
+    }
+
     /** Walk to a lick at dawn or dusk and stay there a while. */
     static final class GoToLick extends Goal {
         private final PathfinderMob mob;
         @Nullable private BlockPos lick;
         private int stay;
+        private int sample;
+        private GrazerTrack.From from = GrazerTrack.From.HERE;
+        private boolean arrived;
 
         GoToLick(PathfinderMob mob) {
             this.mob = mob;
             setFlags(EnumSet.of(Flag.MOVE));
         }
 
-        private boolean wild() {
-            if (mob.isLeashed() || mob.isVehicle() || mob.isPassenger()) return false;
-            if (mob instanceof OwnableEntity owned && owned.getOwnerUUID() != null) return false;
-            return !(mob instanceof AbstractHorse horse && horse.isTamed());
-        }
-
         @Override
         public boolean canUse() {
-            if (mob.getRandom().nextInt(LOOK_CHANCE) != 0 || !wild() || !atDawnOrDusk(mob.level().getDayTime())) return false;
-            lick = findLick(mob.level(), mob.blockPosition());
-            return lick != null && !lick.closerToCenterThan(mob.position(), 2.5);
+            if (mob.getRandom().nextInt(LOOK_CHANCE) != 0 || !wild(mob) || !atDawnOrDusk(mob.level().getDayTime())) return false;
+            lick = findLick(mob.level(), mob.blockPosition(), sample);
+            sample = (sample + 1) & 3;
+            return lick != null && !reached(mob, lick);
         }
 
         @Override
         public boolean canContinueToUse() {
-            return lick != null && stay < STAY_TICKS && wild() && mob.level().getBlockState(lick).is(LICK);
+            return lick != null && stay < STAY_TICKS && wild(mob)
+                    && LoadedBlockGrid.ready(mob.level(), lick) && mob.level().getBlockState(lick).is(LICK);
         }
 
         @Override
         public void start() {
             stay = 0;
+            arrived = false;
+            BlockPos origin = mob.blockPosition();
+            from = GrazerTrack.From.offset(origin.getX() - lick.getX(), origin.getZ() - lick.getZ());
             mob.getNavigation().moveTo(lick.getX() + 0.5, lick.getY() + 1, lick.getZ() + 0.5, 1.0);
         }
 
         @Override
         public void tick() {
-            if (lick.closerToCenterThan(mob.position(), 2.5)) {
+            if (arrived || reached(mob, lick)) {
+                // A failed path also increments stay. Only physical arrival can leave sign.
+                if (!arrived && wild(mob) && mob.level() instanceof ServerLevel level) {
+                    arrived = true;
+                    LickTracks.visit(level, lick, mob, from);
+                }
                 stay++;
                 mob.getNavigation().stop();
                 mob.getLookControl().setLookAt(lick.getX() + 0.5, lick.getY() + 0.5, lick.getZ() + 0.5);

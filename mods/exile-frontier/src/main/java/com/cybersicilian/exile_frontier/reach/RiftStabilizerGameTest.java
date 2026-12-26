@@ -42,12 +42,29 @@ public final class RiftStabilizerGameTest {
 
     private RiftStabilizerGameTest() {}
 
+    private static void refused(GameTestHelper h, FormedMasterBlockEntity master, ServerLevel level,
+            ServerPlayer player, BlockPos plate, BlockHitResult hit, String cause) {
+        h.assertTrue(RiftStabilizer.rift(master, level).isEmpty(), "selected " + cause);
+        FormService.use(level, plate, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+        h.assertTrue(player.level() == level && BeamCharge.get(master) == RiftStabilizer.CROSS_FE,
+                "crossed or spent charge for " + cause);
+    }
+
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "rift_stabilizer", timeoutTicks = 120)
     public static void aStabilizerRoundALongNoonRiftSendsAndReturnsAPlayer(GameTestHelper h) {
+        roundTrip(h, 0);
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "rift_stabilizer_rotated", timeoutTicks = 120)
+    public static void aTurnedOpeningHasTheSameRules(GameTestHelper h) {
+        roundTrip(h, 1);
+    }
+
+    private static void roundTrip(GameTestHelper h, int turns) {
         Optional<MultiblockDefinition> defOpt = MultiblockTable.INSTANCE.get(RiftStabilizer.ID);
         h.assertTrue(defOpt.isPresent(), "rift stabilizer definition must be loaded");
         MultiblockPattern pattern = defOpt.get().pattern();
-        MultiblockPattern.Bounds b = pattern.bounds(0);
+        MultiblockPattern.Bounds b = pattern.bounds(turns);
         BlockPos controllerRel = new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ());
         Block frame = BuiltInRegistries.BLOCK.getOptional(INDUSTRIAL_IRON).orElse(Blocks.IRON_BLOCK);
         BlockPos plateRel = null;
@@ -55,7 +72,7 @@ public final class RiftStabilizerGameTest {
         try {
             // Place controller (P) and every pattern cell; keep W cells air except one long_noon_rift in the window.
             h.setBlock(controllerRel, frame);
-            for (MultiblockPattern.Cell c : pattern.cells(0)) {
+            for (MultiblockPattern.Cell c : pattern.cells(turns)) {
                 BlockPos at = controllerRel.offset(c.dx(), c.dy(), c.dz());
                 switch (c.key()) {
                     case 'F', 'P' -> h.setBlock(at, frame);
@@ -90,6 +107,13 @@ public final class RiftStabilizerGameTest {
             h.assertTrue(RiftStabilizer.rift(master, overworld).equals(Optional.of(Reach.LONG_NOON)),
                     "stabilizer sees the Long Noon rift in its window");
 
+            BlockPos window = h.absolutePos(riftRel);
+            h.assertTrue(RiftBlock.anchored(overworld, window), "formed anchors lost their original material");
+            var openings = master.layout().kept().stream().filter(c -> c.key() == 'W').map(master::worldPos).toList();
+            h.assertTrue(openings.size() == 12 && openings.contains(window), "rotated retained window");
+            BlockPos spare = openings.stream().filter(p -> !p.equals(window)).findFirst().orElseThrow();
+            BlockPos decoy = controllerAbs.below();
+            h.assertTrue(!openings.contains(decoy) && overworld.isEmptyBlock(decoy), "decoy must be outside the window");
             long filled = BeamCharge.fill(master, RiftStabilizer.CROSS_FE, RiftStabilizer.CHARGE_FE);
             h.assertTrue(filled == RiftStabilizer.CROSS_FE && BeamCharge.covers(master, RiftStabilizer.CROSS_FE),
                     "beam charge covers one crossing");
@@ -97,11 +121,29 @@ public final class RiftStabilizerGameTest {
             ServerLevel longNoon = overworld.getServer().getLevel(Reach.LONG_NOON.dimension);
             h.assertTrue(longNoon != null, "Long Noon dimension must be loaded");
 
-            ServerPlayer player = h.makeMockServerPlayerInLevel();
-            // Vanilla's mock player stays logged in when the test ends: take them out, or later tests' bosses play to them.
-            TestEnd.then(h, () -> overworld.getServer().getPlayerList().remove(player));
+            ServerPlayer player = com.cybersicilian.exile_core.api.MockPlayers.join(h, "rift_crossing");
+            TestEnd.then(h, () -> com.cybersicilian.exile_core.api.MockPlayers.leave(player));
             player.teleportTo(overworld, plateAbs.getX() + 0.5, plateAbs.getY() + 1.0, plateAbs.getZ() + 0.5, 0F, 0F);
             BlockHitResult plateHit = new BlockHitResult(Vec3.atCenterOf(plateAbs), Direction.UP, plateAbs, false);
+            var full = ReachRegistry.rift(Reach.LONG_NOON).defaultBlockState();
+            var other = ReachRegistry.rift(Reach.STILLWORK).defaultBlockState();
+            h.assertTrue(RiftAnswer.way(overworld, window, full) == RiftAnswer.Way.HELD,
+                    "a valid formed door can be field-sealed");
+            overworld.setBlockAndUpdate(decoy, other);
+            h.assertTrue(RiftStabilizer.rift(master, overworld).equals(Optional.of(Reach.LONG_NOON)),
+                    "nearby opening diverted the trip");
+            overworld.setBlockAndUpdate(window, Blocks.AIR.defaultBlockState());
+            refused(h, master, overworld, player, plateAbs, plateHit, "out-of-frame decoy");
+            overworld.setBlockAndUpdate(window, full.setValue(RiftBlock.BRIEF, true));
+            refused(h, master, overworld, player, plateAbs, plateHit, "brief opening");
+            overworld.setBlockAndUpdate(window, full);
+            overworld.setBlockAndUpdate(spare, other);
+            refused(h, master, overworld, player, plateAbs, plateHit, "two destinations");
+            overworld.setBlockAndUpdate(spare, full);
+            refused(h, master, overworld, player, plateAbs, plateHit, "two openings into one Reach");
+            overworld.setBlockAndUpdate(spare, Blocks.AIR.defaultBlockState());
+            overworld.setBlockAndUpdate(decoy, Blocks.AIR.defaultBlockState());
+
             FormService.use(overworld, plateAbs, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, plateHit);
             h.assertTrue(player.level().dimension().equals(Reach.LONG_NOON.dimension),
                     "using the charged plate sends the player to exile_frontier:long_noon, was " + player.level().dimension().location());

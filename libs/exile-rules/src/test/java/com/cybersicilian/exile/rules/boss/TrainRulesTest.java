@@ -10,6 +10,14 @@ import org.junit.jupiter.api.Test;
 /** #3078: cut it short. A piece under twelve cars burns out; a longer one turns out a new head. */
 class TrainRulesTest {
     @Test
+    void aBendOrACoilExposesThePins() {
+        assertFalse(TrainRules.open(Math.nextDown(10.0), false));
+        assertTrue(TrainRules.open(10.0, false));
+        assertTrue(TrainRules.open(0.0, true));
+        assertFalse(TrainRules.open(0.0, false));
+    }
+
+    @Test
     void anAmberCutIsAlwaysABurnout() {
         for (int c = 0; c < 99; c++) {
             Cut cut = TrainRules.cut(100, c);

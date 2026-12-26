@@ -1,0 +1,173 @@
+package com.cybersicilian.exile_core.world;
+
+import com.cybersicilian.exile.rules.wild.GrazerTrack;
+import com.cybersicilian.exile.rules.wild.GrazerTrack.From;
+import com.cybersicilian.exile.rules.wild.GrazerTrack.Window;
+import java.util.LinkedHashMap;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+
+/**
+ * Last hoofprints at a salt lick. No animal identifiers, live bearings or periodic searches. Reads and arrivals
+ * touch just one entry. A busy level keeps the last 512 sites in visit order, and signs go cold after two days.
+ */
+final class LickTracks extends SavedData {
+    static final int MAX_SITES = 512;
+    static final String KEY = "exile_core.tracks.";
+    private static final Factory<LickTracks> FACTORY = new Factory<>(LickTracks::new, LickTracks::load);
+    private final LinkedHashMap<Long, Sign> signs = new LinkedHashMap<>();
+
+    record Sign(ResourceLocation species, GrazerTrack track) {}
+
+    static void init() {
+        NeoForge.EVENT_BUS.addListener(LickTracks::inspect);
+        NeoForge.EVENT_BUS.addListener(LickTracks::tooltip);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LickTracks::onBreak);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LickTracks::onPlace);
+    }
+
+    static LickTracks get(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(FACTORY, "exile_core_lick_tracks");
+    }
+
+    private static void onBreak(BlockEvent.BreakEvent e) {
+        if (e.getLevel() instanceof ServerLevel level && e.getState().is(SaltLicks.LICK)) {
+            get(level).forget(e.getPos().asLong());
+        }
+    }
+
+    private static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (e.getLevel() instanceof ServerLevel level && e.getPlacedBlock().is(SaltLicks.LICK)) {
+            get(level).forget(e.getPos().asLong());
+        }
+    }
+
+    private static void tooltip(ItemTooltipEvent e) {
+        if (e.getEntity() != null && e.getItemStack().getItem() instanceof BlockItem item
+                && item.getBlock().defaultBlockState().is(SaltLicks.LICK)) {
+            e.getToolTip().add(Component.translatable(KEY + "tip").withStyle(ChatFormatting.GRAY));
+        }
+    }
+
+    static void visit(ServerLevel level, BlockPos pos, PathfinderMob animal, From from) {
+        if (get(level).recordVisit(level, pos, animal, from, level.getDayTime())) {
+            level.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5,
+                    3, 0.24, 0.03, 0.24, 0.01);
+        }
+    }
+
+    boolean recordVisit(ServerLevel level, BlockPos pos, PathfinderMob animal, From from, long when) {
+        if (animal.level() != level || !animal.getType().is(SaltLicks.GRAZERS) || !SaltLicks.wild(animal)
+                || !SaltLicks.atDawnOrDusk(when) || !SaltLicks.reached(animal, pos)) return false;
+        ResourceLocation species = BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType());
+        return remember(pos.asLong(), new Sign(species, new GrazerTrack(when, from)));
+    }
+
+    private static void inspect(PlayerInteractEvent.RightClickBlock e) {
+        var player = e.getEntity();
+        if (e.getHand() != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || player.isSpectator()
+                || !player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()
+                || !LoadedBlockGrid.ready(e.getLevel(), e.getPos()) || !e.getLevel().getBlockState(e.getPos()).is(SaltLicks.LICK)) return;
+        if (e.getLevel() instanceof ServerLevel level) {
+            player.displayClientMessage(get(level).read(level, e.getPos()), true);
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide()));
+    }
+
+    private Component read(ServerLevel level, BlockPos pos) {
+        long now = level.getDayTime();
+        Sign sign = find(pos.asLong(), now);
+        if (sign == null) return Component.translatable(KEY + "none");
+        var type = BuiltInRegistries.ENTITY_TYPE.getOptional(sign.species());
+        if (type.isEmpty() || !type.get().is(SaltLicks.GRAZERS)) {
+            forget(pos.asLong());
+            return Component.translatable(KEY + "none");
+        }
+        GrazerTrack track = sign.track();
+        var population = AnimalPopulations.abundance(level, pos, sign.species());
+        return Component.translatable(KEY + (now - track.when() < GrazerTrack.DAY ? "fresh" : "old"),
+                type.get().getDescription(), Component.translatable(KEY + "from." + track.from().id()),
+                Component.translatable(KEY + (Window.at(track.when()) == Window.DAWN ? "dawn" : "dusk")),
+                Component.translatable("exile_core.ledger.bestiary.abundance." + population.id()));
+    }
+
+    boolean remember(long site, Sign sign) {
+        if (sign.equals(signs.get(site))) return false;
+        put(site, sign);
+        setDirty();
+        return true;
+    }
+
+    private void put(long site, Sign sign) {
+        signs.remove(site);
+        signs.put(site, sign);
+        if (signs.size() > MAX_SITES) signs.pollFirstEntry();
+    }
+
+    private void forget(long site) {
+        if (signs.remove(site) != null) setDirty();
+    }
+
+    @Nullable Sign find(long site, long now) {
+        Sign sign = signs.get(site);
+        if (sign != null && !sign.track().readable(now)) {
+            forget(site);
+            return null;
+        }
+        return sign;
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        ListTag entries = new ListTag();
+        signs.forEach((site, sign) -> {
+            CompoundTag row = new CompoundTag();
+            row.putLong("site", site);
+            row.putLong("when", sign.track().when());
+            row.putString("species", sign.species().toString());
+            row.putString("from", sign.track().from().id());
+            entries.add(row);
+        });
+        tag.put("visits", entries);
+        return tag;
+    }
+
+    static LickTracks load(CompoundTag tag, HolderLookup.Provider registries) {
+        LickTracks data = new LickTracks();
+        ListTag entries = tag.getList("visits", Tag.TAG_COMPOUND);
+        for (int i = Math.max(0, entries.size() - MAX_SITES); i < entries.size(); i++) {
+            CompoundTag row = entries.getCompound(i);
+            if (!row.contains("site", Tag.TAG_LONG) || !row.contains("when", Tag.TAG_LONG)) continue;
+            ResourceLocation species = ResourceLocation.tryParse(row.getString("species"));
+            long when = row.getLong("when");
+            if (species == null || !SaltLicks.atDawnOrDusk(when)) continue;
+            for (From from : From.values()) {
+                if (!from.id().equals(row.getString("from"))) continue;
+                data.put(row.getLong("site"), new Sign(species, new GrazerTrack(when, from)));
+                break;
+            }
+        }
+        return data;
+    }
+}

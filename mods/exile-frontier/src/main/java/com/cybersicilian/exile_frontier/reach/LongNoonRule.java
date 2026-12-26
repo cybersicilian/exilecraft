@@ -1,17 +1,20 @@
 package com.cybersicilian.exile_frontier.reach;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.world.LoadedBlockGrid;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -23,7 +26,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * The Long Noon's rule (#3300; docs/progression/acts/act-10-reaches.md § The four):
  * <ul>
  *   <li><b>Rule (soft):</b> power travels only as light — wire and off-rule power run at {@link #OFF_RULE_RATE} (1/4)
- *       in the Long Noon, never refused. Overhead fixed-noon light caught on mirrors, beacons, glass lenses or end rods
+ *       in the Long Noon, never refused. Overhead fixed-noon light caught on tagged collectors (mirrors, beacons and end rods)
  *       delivers {@link #NOON_BEAM_FE} directly to adjacent or beam-aligned capacitors and machines
  *       ({@code Capabilities.EnergyStorage.BLOCK}).</li>
  *   <li><b>Hazard:</b> none.</li>
@@ -37,7 +40,7 @@ public final class LongNoonRule {
     public static final int NOON_BEAM_FE = 40_000;
     private static final int TICK_INTERVAL = 40;
     private static final int SCAN_RADIUS = 16;
-    private static final int BEAM_RANGE = 16;
+    private static final TagKey<Block> COLLECTORS = TagKey.create(Registries.BLOCK, ExileFrontier.id("noon_collectors"));
 
     private LongNoonRule() {}
 
@@ -59,8 +62,7 @@ public final class LongNoonRule {
             for (BlockPos p : BlockPos.betweenClosed(
                     center.offset(-SCAN_RADIUS, -4, -SCAN_RADIUS),
                     center.offset(SCAN_RADIUS, 8, SCAN_RADIUS))) {
-                BlockState st = level.getBlockState(p);
-                if (!isMirror(st) || !level.canSeeSky(p.above())) continue;
+                if (!LoadedBlockGrid.ready(level, p) || !isMirror(level.getBlockState(p))) continue;
                 BlockPos mirror = p.immutable();
                 if (visited.add(mirror)) deliverNoonBeam(level, mirror);
             }
@@ -69,52 +71,40 @@ public final class LongNoonRule {
 
     /** Sends overhead noon light from {@code mirror} into adjacent or horizontally beam-aligned FE receivers. */
     public static int deliverNoonBeam(ServerLevel level, BlockPos mirror) {
-        int delivered = 0;
-        // Direct adjacent receivers (e.g., beam sink or capacitor directly touching the mirror)
-        for (Direction dir : Direction.values()) {
-            BlockPos target = mirror.relative(dir);
-            delivered += pushFe(level, target, dir.getOpposite(), NOON_BEAM_FE - delivered);
-            if (delivered >= NOON_BEAM_FE) break;
-        }
-        // Horizontal optical line-of-sight beams up to BEAM_RANGE blocks to the first receiver
-        if (delivered < NOON_BEAM_FE) {
-            for (Direction dir : Direction.Plane.HORIZONTAL) {
-                for (int step = 1; step <= BEAM_RANGE && delivered < NOON_BEAM_FE; step++) {
-                    BlockPos cursor = mirror.relative(dir, step);
-                    BlockState st = level.getBlockState(cursor);
-                    if (st.isAir() || isMirror(st)) continue;
-                    int sent = pushFe(level, cursor, dir.getOpposite(), NOON_BEAM_FE - delivered);
-                    if (sent > 0) {
-                        delivered += sent;
-                        level.sendParticles(ParticleTypes.END_ROD,
-                                cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5,
-                                6, 0.2, 0.2, 0.2, 0.01);
-                    }
-                    break;
-                }
-            }
-        }
-        if (delivered > 0) {
-            level.sendParticles(ParticleTypes.END_ROD,
-                    mirror.getX() + 0.5, mirror.getY() + 0.9, mirror.getZ() + 0.5,
-                    4, 0.15, 0.2, 0.15, 0.01);
-        }
+        if (!LoadedBlockGrid.ready(level, mirror) || !level.canSeeSky(mirror.above())) return 0;
+        Set<IEnergyStorage> served = Collections.newSetFromMap(new IdentityHashMap<>());
+        int delivered = NoonBeam.route(mirror, at -> LoadedBlockGrid.ready(level, at) ? level.getBlockState(at) : null,
+                (at, face, budget) -> pushFe(level, at, face, budget, served));
+        if (delivered > 0) glint(level, mirror);
         return delivered;
     }
 
-    private static int pushFe(ServerLevel level, BlockPos target, Direction face, int budget) {
-        if (budget <= 0) return 0;
-        IEnergyStorage store = level.getCapability(Capabilities.EnergyStorage.BLOCK, target, face);
-        if (store == null) store = level.getCapability(Capabilities.EnergyStorage.BLOCK, target, null);
-        return (store != null && store.canReceive()) ? store.receiveEnergy(budget, false) : 0;
+    private static void glint(ServerLevel level, BlockPos pos) {
+        level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5,
+                4, 0.15, 0.2, 0.15, 0.01);
     }
 
-    /** True for optical reflectors/mirrors that catch the Long Noon's sun: Prism mirrors, beacons, end rods, tinted/clear glass. */
+    private static int pushFe(ServerLevel level, BlockPos target, Direction face, int budget, Set<IEnergyStorage> served) {
+        if (budget <= 0 || !LoadedBlockGrid.ready(level, target)) return 0;
+        IEnergyStorage store = level.getCapability(Capabilities.EnergyStorage.BLOCK, target, face);
+        if (store == null) {
+            // A missing port may be a deliberate face rule. Only fall back for a wholly unsided device.
+            for (Direction side : Direction.values()) {
+                if (side != face && level.getCapability(Capabilities.EnergyStorage.BLOCK, target, side) != null) return 0;
+            }
+            store = level.getCapability(Capabilities.EnergyStorage.BLOCK, target, null);
+        }
+        if (store == null || !store.canReceive() || served.contains(store)) return 0;
+        int sent = Math.clamp(store.receiveEnergy(budget, false), 0, budget);
+        if (sent > 0) {
+            served.add(store);
+            glint(level, target);
+        }
+        return sent;
+    }
+
+    /** The pack decides what collects a pulse. Ordinary prismarine and unrelated machinery are opaque. */
     public static boolean isMirror(BlockState state) {
-        if (state.is(Blocks.BEACON) || state.is(Blocks.END_ROD)) return true;
-        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        if (id == null) return false;
-        String path = id.getPath();
-        return path.contains("mirror") || path.contains("prism") || path.contains("laser");
+        return state.is(COLLECTORS);
     }
 }

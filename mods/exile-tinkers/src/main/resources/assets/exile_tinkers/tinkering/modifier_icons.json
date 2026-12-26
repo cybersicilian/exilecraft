@@ -480,5 +480,7 @@
   ],
   "exile_tinkers:grounding_band": "exile_tinkers:gui/modifiers/lead_lined",
   "exile_tinkers:hushcall": "exile_tinkers:gui/modifiers/hush",
-  "exile_tinkers:drag_under": "exile_tinkers:gui/modifiers/undertow"
+  "exile_tinkers:drag_under": "exile_tinkers:gui/modifiers/undertow",
+  "exile_tinkers:tensium_soles": "exile_tinkers:gui/modifiers/anchor",
+  "exile_tinkers:pyrrhium_lining": "exile_tinkers:gui/modifiers/heatsink"
 }

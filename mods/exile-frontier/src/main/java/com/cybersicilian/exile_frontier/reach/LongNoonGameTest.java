@@ -1,7 +1,18 @@
 package com.cybersicilian.exile_frontier.reach;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_core.power.beam.BeamOptics;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -51,6 +62,87 @@ public final class LongNoonGameTest {
         h.assertTrue(ReachFauna.PRISM_GRAZER.get().create(level) != null, "Prism Grazer spawns");
         h.assertTrue(ReachFauna.GLINT_HUNTER.get().create(level) != null, "Glint Hunter spawns");
         h.assertTrue(ReachFauna.MIRROR_RAIDER.get().create(level) != null, "Mirror Raider spawns");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void noonPulseCannotDuplicateOrJumpADarkCell(GameTestHelper h) {
+        BlockPos at = BlockPos.ZERO;
+        Map<BlockPos, BlockState> path = new HashMap<>();
+        BlockState solid = Blocks.STONE.defaultBlockState();
+        path.put(at, Blocks.PRISMARINE.defaultBlockState());
+        h.assertTrue(NoonBeam.route(at, path::get, (pos, face, fe) -> fe) == 0, "a similar name does not collect light");
+        path.put(at, Blocks.BEACON.defaultBlockState());
+        path.put(at.east(), solid);
+        path.put(at.west(16), solid);
+        path.put(at.south(17), solid);
+        path.put(at.north(3), solid);
+        for (int i = 1; i <= 16; i++) path.put(at.south(i), Blocks.AIR.defaultBlockState());
+        for (int i = 1; i < 16; i++) path.put(at.west(i), Blocks.AIR.defaultBlockState());
+        path.put(at.north(), Blocks.WATER.defaultBlockState()); // Second cell deliberately absent.
+        Set<BlockPos> served = new HashSet<>();
+        int sent = NoonBeam.route(at, path::get, (pos, face, fe) -> {
+            h.assertTrue(served.add(pos), "a partial adjacent sink cannot receive again along its ray");
+            if (pos.equals(at.east())) {
+                h.assertTrue(face == Direction.WEST && fe == LongNoonRule.NOON_BEAM_FE, "local sink goes first");
+                return 17;
+            }
+            h.assertTrue(pos.equals(at.west(16)) && face == Direction.EAST, "within range and continuous");
+            h.assertTrue(fe == LongNoonRule.NOON_BEAM_FE - 17, "only the unspent light can travel");
+            return 11;
+        });
+        h.assertTrue(sent == 28 && served.size() == 2, "a pulse is counted once even when part remains");
+        path.put(at.west(7), solid);
+        sent = NoonBeam.route(at, path::get, (pos, face, fe) -> pos.equals(at.west(16)) ? fe : 0);
+        h.assertTrue(sent == 0, "an opaque block stops even when it accepts no energy");
+        h.assertTrue(NoonBeam.route(at, path::get, (pos, face, fe) -> Integer.MAX_VALUE)
+                == LongNoonRule.NOON_BEAM_FE, "a bad reply cannot increase the accounted energy");
+        h.assertTrue(NoonBeam.route(at, path::get, (pos, face, fe) -> -1) == 0, "a negative reply cannot mint energy");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void noonMirrorHasOneSelectableFace(GameTestHelper h) {
+        var mirror = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("oritech", "laser_mirror"));
+        if (mirror.isEmpty()) {
+            h.succeed(); // Core-only fixtures still cover the beacon and rod.
+            return;
+        }
+        BlockState state = mirror.get().defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST);
+        h.assertTrue(state.is(BeamOptics.MIRRORS) && LongNoonRule.isMirror(state), "the pack's mirror is a collector");
+        DirectionProperty switched = (DirectionProperty) mirror.get().getStateDefinition().getProperty("switched");
+        BlockPos at = BlockPos.ZERO;
+        Map<BlockPos, BlockState> path = new HashMap<>();
+        path.put(at, state.setValue(switched, Direction.SOUTH).setValue(BlockStateProperties.POWERED, false));
+        path.put(at.east(), Blocks.STONE.defaultBlockState());
+        path.put(at.south(), Blocks.STONE.defaultBlockState());
+        NoonBeam.Receiver route = (pos, face, fe) -> pos.equals(at.east()) ? 1 : 2;
+        h.assertTrue(NoonBeam.route(at, path::get, route) == 1, "only the normal face shines");
+        path.put(at, path.get(at).setValue(BlockStateProperties.POWERED, true));
+        h.assertTrue(NoonBeam.route(at, path::get, route) == 2, "power switches the target");
+        path.put(at.south(), state);
+        path.put(at.south().east(), state.setValue(BlockStateProperties.FACING, Direction.NORTH));
+        path.put(at.east(), state.setValue(BlockStateProperties.FACING, Direction.WEST));
+        h.assertTrue(NoonBeam.route(at, path::get, route) == 0, "a closed path cannot receive its own light");
+
+        path.clear();
+        path.put(at, Blocks.BEACON.defaultBlockState());
+        path.put(at.east(), Blocks.STONE.defaultBlockState());
+        path.put(at.north(), state);
+        path.put(at.north().east(), state.setValue(BlockStateProperties.FACING, Direction.SOUTH));
+        Set<Direction> ports = new HashSet<>();
+        int around = NoonBeam.route(at, path::get, (pos, face, fe) -> {
+            h.assertTrue(pos.equals(at.east()) && ports.add(face), "try only each reachable face once");
+            return face == Direction.NORTH ? 19 : 0;
+        });
+        h.assertTrue(around == 19 && ports.equals(Set.of(Direction.WEST, Direction.NORTH)),
+                "a closed west port leaves the mirrored north port available");
+        ports.clear();
+        int direct = NoonBeam.route(at, path::get, (pos, face, fe) -> {
+            ports.add(face);
+            return 7;
+        });
+        h.assertTrue(direct == 7 && ports.equals(Set.of(Direction.WEST)), "a partial receipt closes every other port");
         h.succeed();
     }
 }

@@ -6,7 +6,13 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.Direction;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -50,6 +56,56 @@ public final class RiftGameTest {
         helper.assertTrue(RiftCatchUp.owed(RiftEruptions.CHANCE_IN * 2L, random) == 2, "two chances' time isn't two rifts");
         helper.assertTrue(RiftCatchUp.owed(60L * 24 * 30, random) == RiftCatchUp.MOST, "a month away passes the cap");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "rift_answers")
+    public static void readTheRimThenChooseHowToSeal(GameTestHelper h) {
+        var player = MockPlayers.join(h, "rift_walker");
+        var level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(5, 3, 5));
+        try {
+            player.getInventory().clearContent();
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            player.moveTo(at.getX() + 1.5, at.getY(), at.getZ() + 0.5, 0, 0);
+            var hit = new BlockHitResult(Vec3.atCenterOf(at), Direction.EAST, at, false);
+            RiftBlock block = (RiftBlock) ReachRegistry.rift(Reach.GLASSMELT);
+            var state = block.defaultBlockState();
+            level.setBlockAndUpdate(at, state);
+            level.setBlockAndUpdate(at.west(), Blocks.ICE.defaultBlockState());
+            h.assertTrue(RiftAnswer.inspect(level, at, state, player).ready(), "ice did not cool the edge");
+            player.setShiftKeyDown(false);
+            block.useWithoutItem(state, level, at, player, hit);
+            h.assertTrue(level.getBlockState(at).is(block), "inspection sealed without a gesture");
+            player.setShiftKeyDown(true);
+            level.setBlockAndUpdate(at.north(), Blocks.CRYING_OBSIDIAN.defaultBlockState());
+            ItemStack shard = new ItemStack(Items.ECHO_SHARD);
+            block.useItemOn(shard, state, level, at, player, InteractionHand.MAIN_HAND, hit);
+            block.useWithoutItem(state, level, at, player, hit);
+            h.assertTrue(level.getBlockState(at).is(block) && shard.getCount() == 1, "sealed an anchored door");
+            level.setBlockAndUpdate(at.north(), Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(at.west(), Blocks.AIR.defaultBlockState());
+            block.useWithoutItem(state, level, at, player, hit);
+            h.assertTrue(level.getBlockState(at).is(block), "used a stale cold reading");
+            level.setBlockAndUpdate(at.west(), Blocks.PACKED_ICE.defaultBlockState());
+            block.useWithoutItem(state, level, at, player, hit);
+            h.assertTrue(level.getBlockState(at).isAir(), "deliberate cold seal did not close");
+            level.setBlockAndUpdate(at.west(), Blocks.WHITE_WOOL.defaultBlockState());
+            h.assertFalse(RiftAnswer.muffled(level, at), "one side muffled the split");
+            level.setBlockAndUpdate(at.east(), Blocks.WHITE_WOOL.defaultBlockState());
+            h.assertTrue(RiftAnswer.muffled(level, at), "opposite wool did not muffle the split");
+            var brief = state.setValue(RiftBlock.BRIEF, true);
+            level.setBlockAndUpdate(at, brief);
+            level.setBlockAndUpdate(at.below(), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, false));
+            h.assertFalse(RiftAnswer.inspect(level, at, brief, player).ready(), "unlit fire counted");
+            level.setBlockAndUpdate(at.below(), Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
+            h.assertTrue(RiftAnswer.inspect(level, at, brief, player).ready(), "a lit campfire did not settle the rim");
+            block.useItemOn(shard, brief, level, at, player, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(level.getBlockState(at).isAir() && shard.isEmpty(), "the portable alternative failed");
+            h.assertFalse(RiftBlock.rimLoaded(level, new BlockPos(-24_000_000, 80, 0)), "distant ground was loaded");
+            h.succeed();
+        } finally {
+            MockPlayers.leave(player);
+        }
     }
 
     private static int count(ServerLevel level, BlockPos rift, net.minecraft.world.level.block.Block block) {

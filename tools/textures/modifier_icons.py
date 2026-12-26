@@ -34,7 +34,8 @@ ASSETS = ROOT / "mods/exile-tinkers/src/main/resources/assets" / NS
 SPRITES = ASSETS / "textures/gui/modifiers"
 TABLE = ASSETS / "tinkering/modifier_icons.json"
 # Use the related modifier's sprite until the dedicated artwork lands (#1733).
-FALLBACK = {"grounding_band": "lead_lined", "hushcall": "hush", "drag_under": "undertow"}
+FALLBACK = {"grounding_band": "lead_lined", "hushcall": "hush", "drag_under": "undertow",
+            "tensium_soles": "anchor", "pyrrhium_lining": "heatsink"}
 RAMPS: dict[str, list[str]] = json.loads((ROOT / "tools/textures/palette.json").read_text())["ramps"]
 INK = "140c07"
 N = 16
@@ -134,7 +135,10 @@ def outputs() -> dict[Path, bytes]:
 def problems() -> list[str]:
     named, found = modifiers(), []
     whole = drafted()
-    found += [f"{k}: no icon" for k in sorted(named - set(ICONS) - whole)]
+    # An explicitly shared sprite is usable only if the target has real art.
+    direct = set(ICONS) | whole
+    shared = {key for key, source in FALLBACK.items() if source in direct}
+    found += [f"{k}: no icon" for k in sorted(named - direct - shared)]
     found += [f"{k}: drawn, but no modifier has that name" for k in sorted((set(ICONS) | whole) - named)]
     seen: dict[bytes, str] = {}
     for k, v in (ICONS | TRAITS).items():
