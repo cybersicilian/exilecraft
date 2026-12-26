@@ -220,6 +220,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    per job holds: EMI is the one recipe viewer the player sees, and JEI is a plugin source, not a second viewer.
    Applied: no new mod, nothing to settle with Ian. The Horse Crank keeps its own verb among rotation sources: power
    with no water, wind or fuel, from a fed draft animal on a laid path (Act 1).
+9. **Where to ferment (#700, 26 Dec 2026).** Keep the two existing choices. The basin lid at Act 2 lets a small
+   farm spend one potato and one bone meal for 200 mB. The bulk machine at Act 3 makes 400 mB for that same pair.
+   Both recipes specify 400 ticks. Holding the machine fixed, compare shipping potatoes home with taking bone meal
+   to the outpost and bringing back ethanol. Include an outpost without bone meal. Count journeys and gross fuel
+   separately from delivered power. Run `python3 tools/progression/route_costs.py` against the pinned client jar.
 
 ## decor
 

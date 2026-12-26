@@ -12,6 +12,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
@@ -66,11 +68,13 @@ final class WakeGrove {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int x = at.getX() - reach; x <= at.getX() + reach; x++) {
             for (int z = at.getZ() - reach; z <= at.getZ() + reach; z++) {
+                if (onRoad(at, x, z)) continue;
                 int top = surface(level, x, z);
                 for (int y = top; y >= top - 40 && y > level.getMinBuildHeight(); y--) {
                     BlockState s = level.getBlockState(p.set(x, y, z));
                     if (isFibre(s)) {
                         grass++;
+                        break; // One distinct harvest per column.
                     } else if (s.is(BlockTags.LOGS) && isSoil(level.getBlockState(p.set(x, y - 1, z)))) {
                         trees++;
                         break;
@@ -88,7 +92,42 @@ final class WakeGrove {
         return level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING, x & 15, z & 15) + 1;
     }
 
-    private static boolean isFibre(BlockState s) {
+    private static boolean onRoad(BlockPos door, int x, int z) {
+        int row = z - door.getZ() + WakeLibrary.SOUTH;
+        return Math.abs(x - door.getX()) <= WakeRoad.VERGE && row >= WakeRoad.START && row <= WakeRoad.END;
+    }
+
+    /**
+     * One final pass during the initial Foundry build, after earthworks, stairs and lodge. Never run on return.
+     * No regrading, uprooting or drops. Try existing turf close to the door first and leave occupied ground alone.
+     * The survey measures harvestable columns. It cannot promise that every route to them will be walkable.
+     */
+    static Survey afterBuilding(ServerLevel level, BlockPos door) {
+        Survey initial = survey(level, door, REACH);
+        int missing = MIN_GRASS - initial.grass();
+        if (missing <= 0) return initial;
+        BlockState grass = Blocks.SHORT_GRASS.defaultBlockState();
+        plants:
+        for (int r = 1; r <= REACH; r++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = 1; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), dz) != r) continue;
+                    int x = door.getX() + dx, z = door.getZ() + dz;
+                    if (onRoad(door, x, z)) continue;
+                    BlockPos at = new BlockPos(x, surface(level, x, z), z);
+                    if (Math.abs(at.getY() - door.getY()) > 4 || !level.getBlockState(at).isAir()
+                            || !level.getBlockState(at.above()).isAir() || !level.getBlockState(at.below()).is(Blocks.GRASS_BLOCK)
+                            || !grass.canSurvive(level, at)) continue;
+                    if (level.setBlock(at, grass, Block.UPDATE_CLIENTS) && --missing == 0) break plants;
+                }
+            }
+        }
+        return survey(level, door, REACH);
+    }
+
+    static boolean isFibre(BlockState s) {
+        if (s.getOptionalValue(BlockStateProperties.DOUBLE_BLOCK_HALF).orElse(DoubleBlockHalf.LOWER)
+                == DoubleBlockHalf.UPPER) return false;
         return s.is(FIBRE) || s.is(Blocks.SHORT_GRASS) || s.is(Blocks.TALL_GRASS) || s.is(Blocks.FERN)
                 || s.is(Blocks.LARGE_FERN);
     }

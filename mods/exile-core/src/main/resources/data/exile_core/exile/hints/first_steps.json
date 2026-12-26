@@ -11,7 +11,8 @@
     "match": "exile_tinkers:plant_fibre",
     "text": "exile_core.hint.first_plant_fibre",
     "delay": 10,
-    "order": 1
+    "order": 1,
+    "tooltip": true
   },
   "first_knap_stone": {
     "trigger": "pickup",

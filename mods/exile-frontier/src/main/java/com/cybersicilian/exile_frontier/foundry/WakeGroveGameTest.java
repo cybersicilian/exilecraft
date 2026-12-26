@@ -46,6 +46,34 @@ public final class WakeGroveGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void bareRoadDoesNotCountAndNothingIsOverwritten(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos door = door(level, h.absolutePos(BlockPos.ZERO).offset(0, 0, 600));
+        int first = WakeRoad.START - WakeLibrary.SOUTH;
+        for (int i = 0; i < 12; i++) {
+            level.setBlock(door.offset(i % 5 - 2, 0, first + i / 5), Blocks.SHORT_GRASS.defaultBlockState(),
+                    Block.UPDATE_CLIENTS);
+        }
+        h.assertTrue(WakeGrove.survey(level, door, WakeGrove.REACH).grass() == 0, "counted a soon-cleared road");
+        for (int i = 0; i < 12; i++) {
+            level.setBlock(door.offset(i % 5 - 2, 0, first + i / 5), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        var upper = Blocks.TALL_GRASS.defaultBlockState().setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER);
+        h.assertFalse(WakeGrove.isFibre(upper), "an upper half became a second trial");
+        BlockPos post = door.offset(3, 0, first);
+        level.setBlock(post, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(post.east(), Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
+        var repaired = WakeGrove.afterBuilding(level, door);
+        h.assertTrue(repaired.grass() == WakeGrove.MIN_GRASS, "wrong amount of conditional planting: " + repaired);
+        h.assertTrue(level.getBlockState(post).is(Blocks.STONE) && level.getBlockState(post.east()).is(Blocks.WATER),
+                "replaced a structure or water");
+        h.assertTrue(level.isEmptyBlock(door.south(first)), "planted in the road");
+        h.succeed();
+    }
+
     private static BlockPos door(ServerLevel level, BlockPos near) {
         return new BlockPos(near.getX(), WakeGrove.surface(level, near.getX(), near.getZ()), near.getZ());
     }

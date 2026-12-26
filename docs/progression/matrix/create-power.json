@@ -70,14 +70,14 @@
       "name": "Create: Diesel Generators",
       "subsystems": {
         "fuels": {"name": "Fermented fuels: ethanol, plant oil, biodiesel; wood chips; canister", "pillar": "make", "act": 1,
-          "role": "Liquid fuel from the farm: ferment crops to ethanol under a basin lid, press plant oil and mix the two into biodiesel (Act 1), and carry it in the one portable canister; at Act 7 biodiesel is the refinery's renewable feed.",
+          "role": "Press seeds for plant oil in Act 1. In Act 2 ferment a crop with bone meal under a basin lid for ethanol, then mix it with plant oil for biodiesel. The canister carries all three. Biodiesel feeds the refinery in Act 7.",
           "takes": [
             {"from": "minecraft:farming", "via": "material", "what": "crops to ferment and seeds to press"},
             {"from": "create:kinetics", "via": "part", "what": "andesite alloy in the basin lid", "items": ["create:andesite_alloy", "createdieselgenerators:basin_lid"]},
             {"from": "garnished:nuts", "via": "part", "what": "peanuts pressed into plant oil (a second input from Act 3; seeds give it at Act 1)"}
           ]},
         "burner": {"name": "Liquid-fuel burner, bulk fermenter", "pillar": "power", "act": 3,
-          "role": "The one liquid-fuel heater (Act 3): it burns ethanol, plant oil or biodiesel to heat a basin or boiler.",
+          "role": "Burn ethanol, plant oil or biodiesel to heat a basin or boiler. The bulk fermenter doubles the ethanol yield for the same crop, bone meal and 400 recipe ticks.",
           "takes": [
             {"from": "create:burner", "via": "part", "what": "an empty blaze burner in the liquid burner", "items": ["create:empty_blaze_burner", "createdieselgenerators:burner"]},
             {"from": "createdieselgenerators:fuels", "via": "fluid", "what": "ethanol, plant oil, biodiesel"},
