@@ -2,14 +2,16 @@
 
 [GTNH's installation guide](https://wiki.gtnewhorizons.com/wiki/Installing_and_Migrating#Updating) recommends Prism and migrating to a fresh instance. Exilecraft automates that workflow for Prism and the official Minecraft Java launcher. Keep the private pack and its forks within the group.
 
-## Friends-only delivery
+## Launcher access
 
-For the private service use the [Cloudflare operator guide](delivery/README.md). Give players the launcher and the generated delivery.json. Sign in with Microsoft once per session, then select Stable, Beta or Nightly. Choose **Mark good** after testing a version to keep a **Roll back** target. A local preview with no private endpoint has sign-in disabled and supports the original Local / URL workflow. Keep the existing .mrpack out of the player download when enforcing private access.
+Open the player ZIP and extract it before starting. The packaged JAR automatically checks Nightly on first use. Anyone with a copy can install and update. There is no Exilecraft login or separate configuration file. Minecraft or Prism handles game sign-in as usual. Keep the launcher within the group because a copy carries the same read access. Choose **Mark good** after playtesting to retain a **Roll back** target.
+
+See the [Cloudflare operator guide](delivery/README.md) for publishing and rotating shared access. A plain development build can still use local archives and separately configured identity modes.
 
 ## Play
 
 1. Open Prism or the Minecraft Launcher once and sign in. For the official launcher, run Java Edition 1.21.1 once. Close Minecraft and its launcher before installing. The pack uses Java 21 with an 8 GB heap. Allow at least 16 GB of system memory and enough free disk for both versions and the worlds you copy.
-2. Keep the release folder together. Open **Exilecraft.command** on macOS, **Exilecraft.bat** on Windows or run `java -jar Exilecraft.jar` on Linux. The scripts look for Minecraft's Java runtime and fall back to a system Java 21+. The launcher uses the group's adjacent release.json on first start. **Release…** also accepts a trusted private HTTPS release.json URL or a local .mrpack.
+2. Keep the release folder together. Open **Exilecraft.command** on macOS, **Exilecraft.bat** on Windows or run `java -jar Exilecraft.jar` on Linux. The scripts look for Minecraft's Java runtime and fall back to a system Java 21+. A local preview without bundled access can open an adjacent release.json. **Release…** also accepts a trusted private HTTPS release.json URL or a local .mrpack.
 3. Choose **Install Exilecraft**. The detected launcher appears in the first selector. **Locate…** accepts a custom data folder containing prismlauncher.cfg or launcher_profiles.json. Prism manages its own loader. If required, the official launcher path offers a verified NeoForge 21.1.267 client installation. Official launcher profiles are backed up before editing.
 4. **Play** opens the selected Prism instance. **Open Minecraft** opens the official launcher, where you select the named Exilecraft installation and press Play. Accounts, licensing and sign-in stay in Minecraft or Prism. Neither the CurseForge app nor a CurseForge API key is required.
 

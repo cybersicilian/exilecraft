@@ -7,6 +7,7 @@ import java.net.http.*;
 import java.nio.file.*;
 import java.time.Duration;
 import java.util.*;
+import java.util.concurrent.*;
 import static exile.Release.*;
 
 /** Auth is bound to a local origin, never to a URL supplied by a release or a dependency. */
@@ -17,29 +18,58 @@ final class Delivery {
     int receivedFiles;
     private final URI origin;
     final Microsoft login;
+    private final String readKey;
+    final String initialChannel;
+
+    static Delivery bundled() throws IOException {
+        var in=Delivery.class.getResourceAsStream("/launcher-access.json");
+        return in==null ? null : new Delivery(parse(in,4096),true);
+    }
+
+    boolean shared() { return readKey!=null; }
+    boolean ready() { return shared() || login.signedIn(); }
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(12))
             .followRedirects(HttpClient.Redirect.NEVER).build();
 
     Delivery(Path settings) throws IOException {
-        var data = parse(Files.newInputStream(settings), 4096);
+        this(parse(Files.newInputStream(settings),4096),false);
+    }
+
+    private Delivery(JsonObject data, boolean embedded) throws IOException {
         origin = URI.create(data.get("endpoint").getAsString());
 
         if (!"https".equals(origin.getScheme()) || origin.getHost()==null || origin.getUserInfo()!=null ||
                 origin.getRawQuery()!=null || origin.getRawFragment()!=null ||
                 !Set.of("","/").contains(origin.getPath()))
             throw new IOException("Check the private HTTPS endpoint in delivery.json");
-        login=new Microsoft(client, origin, data);
+        if (embedded) {
+            initialChannel=data.get("channel").getAsString();
+            readKey=data.get("read").getAsString();
+            if (!"launcher".equals(data.get("mode").getAsString()) || !CHANNELS.contains(initialChannel)
+                    || !readKey.matches("[a-zA-Z0-9_-]{64}"))
+                throw new IOException("Invalid launcher package. Get a fresh copy.");
+            login=null;
+        } else {
+            initialChannel="stable";
+            readKey=null;
+            login=new Microsoft(client, origin, data);
+        }
     }
 
     private InputStream request(String path, List<String> hashes) throws IOException {
         var req = HttpRequest.newBuilder(origin.resolve("/v1/" + path)).timeout(Duration.ofMinutes(2))
-                .header("Authorization","Bearer " + login.token()).header("User-Agent","Exilecraft/2");
+                .header("Authorization","Bearer " + (shared() ? readKey : login.token())).header("User-Agent","Exilecraft/2");
         if (hashes != null) req.POST(HttpRequest.BodyPublishers.ofString(JSON.toJson(hashes)));
         try {
             var result = client.send(req.build(),HttpResponse.BodyHandlers.ofInputStream());
             if (result.statusCode()==200) return result.body();
             result.body().close();
-            if (result.statusCode()==401 || result.statusCode()==403) login.clear();
+            if (result.statusCode()==401 || result.statusCode()==403) {
+                if (shared()) throw new IOException("This launcher has been retired. Get a new copy from the group.");
+                login.clear();
+            }
+            if (result.statusCode()==404 && path.startsWith("channels/"))
+                throw new IOException("No build on this channel yet. Choose another release channel.");
             throw new IOException("Private delivery HTTP " + result.statusCode() + " for " + path);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -111,21 +141,46 @@ final class Delivery {
         }
         pack.dependencies(json);
         var batch = new ArrayList<String>();
-        int completed = 0;
+        var groups = new ArrayDeque<List<String>>();
         for (String h : pending.keySet()) {
-            if (sizes.get(h)>65536) {
-                fetch(pack,List.of(h),pending,sizes,false);
-                completed++;
-            } else {
+            if (sizes.get(h)>65536) groups.add(List.of(h));
+            else {
                 batch.add(h);
-                if (batch.size()<32) continue;
-                fetch(pack,batch,pending,sizes,true);
-                completed+=batch.size();
-                batch.clear();
+                if (batch.size()==32) {
+                    groups.add(List.copyOf(batch));
+                    batch.clear();
+                }
             }
-            pack.status.accept("Receiving changed files   " + completed + " / " + pending.size());
         }
-        if (!batch.isEmpty()) fetch(pack,batch,pending,sizes,true);
+        if (!batch.isEmpty()) groups.add(List.copyOf(batch));
+        // Bound outstanding requests. Join every writer before the staging directory can be removed.
+        try (var pool = Executors.newFixedThreadPool(6)) {
+            var done = new ExecutorCompletionService<Integer>(pool);
+            int active=0, completed=0;
+            try {
+                while (active>0 || !groups.isEmpty()) {
+                    while (active<6 && !groups.isEmpty()) {
+                        var group=groups.remove();
+                        done.submit(() -> {
+                            fetch(pack,group,pending,sizes,sizes.get(group.getFirst())<=65536);
+                            return group.size();
+                        });
+                        active++;
+                    }
+                    completed+=done.take().get();
+                    active--;
+                    pack.status.accept("Receiving changed files   " + completed + " / " + pending.size());
+                }
+            } catch (ExecutionException e) {
+                pool.shutdownNow();
+                if (e.getCause() instanceof IOException cause) throw cause;
+                throw new IOException("Download failed",e.getCause());
+            } catch (InterruptedException e) {
+                pool.shutdownNow();
+                Thread.currentThread().interrupt();
+                throw new InterruptedIOException("Transfer interrupted");
+            }
+        }
         if (!Files.isRegularFile(next.resolve(".minecraft/mods/exile_core.jar")))
             throw new IOException("Incomplete client release");
     }
@@ -141,9 +196,11 @@ final class Delivery {
                 else write(in,dest,size);
                 if (Files.size(dest)!=size || !sha(dest,"SHA-256").equals(h))
                     throw new IOException("Verification failed for " + dest.getFileName());
-                receivedBytes += size;
-                receivedFiles++;
-                pack.cache(dest,h);
+                synchronized (this) {
+                    pack.cache(dest,h);
+                    receivedBytes += size;
+                    receivedFiles++;
+                }
                 for (int i=1; i<copies.size(); i++) Files.copy(dest,copies.get(i));
             }
             if (small && in.read()!=-1) throw new IOException("Unexpected data in file batch");

@@ -1,17 +1,18 @@
 # Private Exilecraft releases
 
-This is the operator kit. Run commands from this directory. Keep it separate from the player download. No production identity, secret, bucket or domain is bundled. Private delivery uses the small launcher and a public configuration file. Never post the full local preview, mod archive, forks, operator folder or build URLs publicly.
+This is the operator kit. Run commands from this directory. Keep it separate from the player download. No production identity, secret, bucket or domain is bundled. The distributed JAR includes a copyable read-only key. Keep the player ZIP within the group. Never post the full local preview, mod archive, forks, operator folder or build URLs publicly.
 
 ## Owner setup
 
-Only Ian Caltabiano's personal Gmail Cloudflare account is authorized. Never use TPD. Use Python 3.11+, requests 2.32+, Node 22+ and the pinned tools in package.json. Install with `npm install` and `python3 -m pip install 'requests>=2.32,<3'` in a virtual environment. Sign into Wrangler with the personal login. Verify the email and account ID against the personal Cloudflare dashboard. Use a private directory outside the checkout to keep owner.json and operator-secrets.json safe. Set OWNER to the absolute path to owner.json. Replace all four values.
+Only Ian Caltabiano's personal Gmail Cloudflare account is authorized. Never use TPD. Use Python 3.11+, requests 2.32+, Node 22+ and the pinned tools in package.json. Install with `npm install` and `python3 -m pip install 'requests>=2.32,<3'` in a virtual environment. Sign into Wrangler with the personal login. Verify the email and account ID against the personal Cloudflare dashboard. Use a private directory outside the checkout to keep owner.json and operator-secrets.json safe. Set OWNER to the absolute path to owner.json. Set the verified owner and choose the initial channel.
 
 ```json
 {
   "email": "personal-address@gmail.com",
   "account_id": "personal Cloudflare account ID, 32 lowercase hex characters",
-  "client": "Microsoft application client ID as a lowercase GUID",
-  "mode": "microsoft"
+  "client": null,
+  "mode": "launcher",
+  "channel": "nightly"
 }
 ```
 
@@ -21,7 +22,21 @@ If OAuth omits the verification flag, the CLI also requires an unsuspended user 
 
 Before Microsoft registration, set `mode` to `"locked"` and `client` to JSON `null` for a publisher-only deployment. Sign-in and friend administration are disabled and no player configuration is generated. Set the real client ID and appropriate identity mode and redeploy to enable sign-in. Rebuild the player distribution with the resulting delivery.json.
 
-## Microsoft application
+## Distribute launcher access
+
+The launcher mode authorizes possession. A copied JAR or extracted key works until rotation. There is no individual tracking, ownership check or per-person revocation for downloads. Normal game authentication remains with Minecraft or Prism. The Worker refuses management and identity endpoints for launcher users. Channel, file, batch and manifest reads require the shared key. The private bucket and publishing keys stay separate.
+
+Use an existing published channel. For a new installation deploy in locked mode and publish the first build before choosing launcher mode. From the repository root, with OWNER set to the private owner.json, run
+
+```sh
+python3 -B launcher/delivery/cloud.py --owner "$OWNER" deploy
+python3 -B launcher/build.py --out dist/player --launcher-access "$(dirname "$OWNER")/launcher-access.json"
+java -jar dist/player/Exilecraft.jar --check
+```
+
+Distribute only the resulting JAR and the two start scripts. Do not put the operator directory in the ZIP. To invalidate all copies, move launcher-read.key to an operator-only backup, deploy again, rebuild and distribute a fresh JAR. To suspend all downloads immediately deploy locked mode. Downloaded files remain on player machines.
+
+## Optional Microsoft application
 
 Use a personal-account Microsoft Entra **public desktop client** named Exilecraft. Register the desktop loopback redirect `http://localhost`, enable public client flow and use the consumers tenant. There is no client secret. The desktop uses the system browser, a random port on loopback, a separate random state and S256 PKCE. The Worker redeems each code directly with Microsoft and never accepts a client-supplied player ID. No Microsoft credentials, tokens or game account files are read from an existing launcher.
 
@@ -29,7 +44,7 @@ Use a personal-account Microsoft Entra **public desktop client** named Exilecraf
 - **minecraft** requires an approved [Minecraft Services AppID](https://aka.ms/mce-reviewappid). Microsoft's form requests EULA and usage guideline acknowledgement, a contact matching Azure, app and tenant IDs, site and justification. Reviews are weekly. Request XboxLive.signin. The Worker exchanges through Xbox user authentication, XSTS and Minecraft Services, checks a Java entitlement and fetches the authenticated profile's permanent UUID. A denied, expired, missing or Bedrock-only entitlement cannot switch to Microsoft-only access.
 - Switching modes requires an explicit redeploy and updated delivery.json. Allowlists are separate. Existing sessions in the other mode cannot access files. Do not auto-enroll or assume the same ID across modes. Review [Microsoft's PKCE guide](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow) and [loopback redirect rules](https://learn.microsoft.com/en-us/entra/identity-platform/reply-url).
 
-## Deploy and admit friends
+## Deploy with individual Microsoft or Minecraft accounts
 
 ```sh
 python3 cloud.py --owner "$OWNER" check
@@ -43,7 +58,7 @@ python3 cloud.py --owner "$OWNER" revoke-microsoft VERIFIED_GRAPH_ID
 
 Use only the add command for the configured mode. The admin endpoint resolves a Java name to a UUID at admission. Revoke using the stable ID from list, even after a rename. D1 stores approved IDs, labels and digests of short-lived session tokens. An empty list denies everyone. Revoking deletes existing sessions. A separate administrator secret grants list management. A publishing credential handles releases. Keep these server and operator secrets out of the launcher. The operator CLI creates them on first deployment. Protect the files and rotate compromised keys before reuse.
 
-Distribute only the launcher scripts and JAR with the generated **delivery.json** next to the JAR or in the player's ~/.exilecraft. This file contains only the HTTPS endpoint, client ID and mode. Players use **Sign in with Microsoft** and select Stable, Beta or Nightly. One four-hour Exilecraft session stays in memory while the launcher is open. **Sign out** removes it from D1 and clears local memory. The browser's Microsoft SSO session is separate. Closing the launcher drops the local token. Network failures during sign-out leave the server record valid until expiry or revocation.
+For identity-based modes, distribute only the launcher scripts and JAR with the generated **delivery.json** next to the JAR or in the player's ~/.exilecraft. This file contains only the HTTPS endpoint, client ID and mode. Players use **Sign in with Microsoft** and select Stable, Beta or Nightly. One four-hour Exilecraft session stays in memory while the launcher is open. **Sign out** removes it from D1 and clears local memory. The browser's Microsoft SSO session is separate. Closing the launcher drops the local token. Network failures during sign-out leave the server record valid until expiry or revocation.
 
 ## Publish, verify and roll back
 

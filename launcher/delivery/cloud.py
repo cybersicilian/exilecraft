@@ -36,7 +36,7 @@ def check_owner(pin, user, account, memberships=()):
     if (user.get("email","").lower()!=email or not confirmed or user.get("suspended")
             or account.get("id")!=account_id or account.get("name","").lower() not in names):
         raise PermissionError("Cloudflare identity, personal account name or account ID mismatch")
-    if pin["mode"]=="locked" and pin["client"] is None:
+    if pin["mode"] in ("locked","launcher") and pin["client"] is None:
         return
     if (pin["mode"] not in ("minecraft","microsoft") or not isinstance(pin["client"],str)
             or str(UUID(pin["client"]))!=pin["client"]):
@@ -116,6 +116,18 @@ def config(pin, database):
                 r2_buckets=[dict(binding="PACK",bucket_name=BUCKET)])
 
 
+def launcher_access(keys):
+    # A copyable, read-only capability. Never distribute the operator secret file.
+    path=keys.with_name("launcher-read.key")
+    if not path.exists():
+        with path.open("x") as f:
+            f.write(secrets.token_urlsafe(48))
+    token=path.read_text().strip()
+    if not re.fullmatch("[a-zA-Z0-9_-]{64}",token) or token in json.loads(keys.read_text()).values():
+        raise ValueError("Invalid launcher read key")
+    return token
+
+
 def deploy(pin,api,keys):
     ensure_private(api,True)
     data=api("/d1/database?name="+DATABASE)
@@ -140,7 +152,11 @@ def deploy(pin,api,keys):
         for file in ("worker.mjs","friends.mjs"):
             shutil.copy(ROOT/file,folder/file)
         (folder/"wrangler.json").write_bytes(encode(config(pin,uuid)))
-        wrangler(["deploy","--config","wrangler.json","--secrets-file",str(keys.resolve())],pin["account_id"],folder)
+        bundle=keys.resolve()
+        if pin["mode"]=="launcher":
+            bundle=folder/"bindings.json"
+            bundle.write_bytes(encode(json.loads(keys.read_text()) | {"LAUNCHER_READ":launcher_access(keys)}))
+        wrangler(["deploy","--config","wrangler.json","--secrets-file",str(bundle)],pin["account_id"],folder)
 
 
 def commands():
@@ -195,6 +211,16 @@ def main():
     if args.verb=="deploy":
         if pin["mode"]=="locked":
             print("Private publisher ready. Player access locked pending registration.")
+            return
+        if pin["mode"]=="launcher":
+            first=pin.get("channel","stable")
+            token=launcher_access(keys)
+            reader=Publisher(endpoint,token)
+            if not reader.pointer(first)["manifest"]:
+                raise RuntimeError("Publish the initial channel before packaging the launcher")
+            (home/"launcher-access.json").write_bytes(encode(dict(
+                endpoint=endpoint,mode="launcher",channel=first,read=token)))
+            print("Launcher read access checked for",first)
             return
         (home/"delivery.json").write_bytes(encode(dict(endpoint=endpoint,client=pin["client"],mode=pin["mode"])))
         return

@@ -23,6 +23,7 @@ class CloudGuard(unittest.TestCase):
         user={"email":pin["email"],"suspended":False}
         member={"status":"accepted","account":account}
         check_owner(pin,user,account,[member])
+        check_owner(pin|{"mode":"launcher"},user,account,[member])
         self.assertEqual(config(pin,"local")["vars"]["MS_CLIENT_ID"],"")
         for bad in [[],[member|{"status":"pending"}],[member|{"account":account|{"id":"b"*32}}]]:
             with self.assertRaises(PermissionError):

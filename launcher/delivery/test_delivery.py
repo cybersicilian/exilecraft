@@ -23,7 +23,8 @@ def worker(path,mode):
     admin,write = secrets.token_urlsafe(32),secrets.token_urlsafe(32)
     client = "00000000-aaaa-aaaa-aaaa-000000000000"
     cfg = path/"local.json"
-    cfg.write_bytes(encode(dict(cert=str(cert),key=str(key),admin=admin,write=write,client=client,mode=mode)))
+    read=secrets.token_urlsafe(48)
+    cfg.write_bytes(encode(dict(read=read,cert=str(cert),key=str(key),admin=admin,write=write,client=client,mode=mode)))
     with subprocess.Popen(["node","local.mjs",cfg],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as p:
         try:
             url = p.stdout.readline().strip()
@@ -31,6 +32,15 @@ def worker(path,mode):
             (path/"delivery.json").write_bytes(encode(dict(endpoint=url,client=client,mode=mode)))
             publisher = Publisher(url,write,str(cert))
             control = Publisher(url,admin,str(cert))
+            if mode=="launcher":
+                reader=Publisher(url,read,str(cert))
+                assert reader.session.get(reader.endpoint+"auth/config").status_code==403
+                assert reader.session.get(reader.endpoint+"admin/list").status_code==403
+                assert reader.session.put(reader.endpoint+"channels/nightly",data=b"{}").status_code==403
+                assert reader.session.post(reader.endpoint+"upload",data=b"x").status_code==404
+                assert reader.session.get(reader.endpoint+"channels/nightly",headers={"Authorization":"Bearer "+read[::-1]}).status_code==401
+                yield publisher,reader
+                return
             def exchange(code):
                 return control.session.post(control.endpoint+"auth/exchange",json=dict(
                     code=code,port=12345,verifier="v"*43,uuid="a"*32,username="Example"),headers={"Authorization":""})
@@ -150,6 +160,9 @@ def check(tmp, admin, player, classes):
 
 
 if __name__=="__main__":
+    with TemporaryDirectory() as folder, worker(Path(folder),"launcher") as clients:
+        check(Path(folder),*clients,None)
+        print("PASS possession grants reads only, wrong key, admin and publishing denied")
     with TemporaryDirectory() as folder, worker(Path(folder),"microsoft"):
         pass
     with TemporaryDirectory() as folder, worker(Path(folder),"minecraft") as clients:

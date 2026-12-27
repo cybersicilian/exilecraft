@@ -5,3 +5,5 @@ node_modules/
 owner.json
 operator-secrets.json
 delivery.json
+launcher-read.key
+launcher-access.json

@@ -40,12 +40,19 @@ async function batch(request, bucket, missing) {
     const found = await Promise.all(ids.map(h => bucket.head("files/" + h)));
     return data(ids.filter((_, i) => !found[i]));
   }
+  // Consume each body before releasing its connection. Promise.all preserves frame order.
   const buffers = [];
-  for (const h of ids) {
+  async function read(h) {
     const file = await bucket.get("files/" + h);
     if (!file) return response(404);
     if (file.size > SMALL) return response(413);
-    buffers.push(await file.arrayBuffer());
+    return file.arrayBuffer();
+  }
+  for (let i=0;i<ids.length;i+=5) {
+    const group=await Promise.all(ids.slice(i,i+5).map(read));
+    const error=group.find(part=>part instanceof Response);
+    if (error) return error;
+    buffers.push(...group);
   }
   return response(200, new Blob(buffers));
 }
@@ -87,13 +94,15 @@ export default {
     if (url.protocol !== "https:" || url.search) return response(400);
     const [,version,kind,id,...rest] = url.pathname.split("/");
     if (version !== "v1" || rest.length) return response(404);
+    const shared = env.IDENTITY_MODE === "launcher";
     if (kind === "auth" || kind === "admin") {
+      if (shared) return response(403);
       try { return await identity(request,env,kind+"/"+id); }
       catch { return response(400); }
     }
     if (admin && ((kind==="files" && request.method==="GET") || kind==="batch")) return response(403);
     if (!admin) {
-      try { if (!await authorized(env,auth)) return response(401); }
+      try { if (!(shared ? secret(auth,env.LAUNCHER_READ) : await authorized(env,auth))) return response(401); }
       catch { return response(503); }
     }
     const bucket = env.PACK;

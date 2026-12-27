@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -31,7 +32,7 @@ def gson(temp):
     return jar
 
 
-def build(temp, out, tests, https, delivery):
+def build(temp, out, tests, https, delivery, access=None):
     classes = temp / "classes"
     classes.mkdir()
     with zipfile.ZipFile(gson(temp)) as lib:
@@ -54,6 +55,14 @@ def build(temp, out, tests, https, delivery):
     if delivery:
         import sys
         subprocess.run([sys.executable, "-B", ROOT / "delivery/test_delivery.py", classes, *tests[1:]], check=True)
+    if access:
+        data=json.loads(access.read_text())
+        if (set(data)!={"mode","endpoint","channel","read"} or data["mode"]!="launcher"
+                or data["channel"] not in ("stable","beta","nightly")
+                or not re.fullmatch(r"https://[a-z0-9.-]+",data["endpoint"])
+                or not re.fullmatch("[a-zA-Z0-9_-]{64}",data["read"])):
+            raise ValueError("Expected launcher-only configuration")
+        (classes/"launcher-access.json").write_text(json.dumps(data))
     for test in (classes / "exile").glob("Check*.class"):
         test.unlink()
     subprocess.run(["jar", "--create", "--file", temp / "Exilecraft.jar",
@@ -89,6 +98,7 @@ def release(pack, label, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT.parent / "dist/launcher")
+    parser.add_argument("--launcher-access",type=Path,help="Embed read-only launcher-access.json")
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--https", action="store_true", help="Exercise private HTTPS uploads on loopback")
     parser.add_argument("--delivery", action="store_true", help="Use local Miniflare R2 over HTTPS")
@@ -102,6 +112,6 @@ if __name__ == "__main__":
     if args.smoke:
         tests.extend([args.smoke.resolve(), args.reuse.resolve() if args.reuse else ""])
     with tempfile.TemporaryDirectory(dir=args.out) as folder:
-        build(Path(folder), args.out, tests, args.https, args.delivery)
+        build(Path(folder), args.out, tests, args.https, args.delivery, args.launcher_access)
     if args.pack:
         release(args.pack, args.label, args.out)

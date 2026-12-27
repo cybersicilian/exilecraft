@@ -88,6 +88,7 @@ public final class Launcher {
     }
 
     private Delivery remote() throws IOException {
+        if (remote!=null) return remote;
         if (!Files.isRegularFile(deliveryConfig))
             throw new IOException("Private delivery needs " + deliveryConfig + "\nUse Local / URL for the bundled pack.");
         if (remote==null) remote=new Delivery(deliveryConfig);
@@ -162,20 +163,25 @@ public final class Launcher {
         } catch (IOException e) { message("Installed. Could not save preferences."); }
     }
 
-    Launcher(List<Target> found, String channel, Reports diagnostics) {
+    private boolean bundled() { return remote!=null && remote.shared(); }
+
+    Launcher(List<Target> found, String channel, Reports diagnostics, Delivery embedded, boolean explicitSource) {
+        remote=embedded;
         this.diagnostics = diagnostics;
         layout();
         for (var target : found) targets.addItem(target);
         targets.setPrototypeDisplayValue(new Target(Path.of("Minecraft data folder"), null));
         builds.setPrototypeDisplayValue(new Installed(Path.of("."), "Exilecraft release", ""));
         source.setColumns(24);
-        int initial = Files.isRegularFile(deliveryConfig) ? 1 : 0;
-        if (initial==1 && Files.isRegularFile(SETTINGS.resolveSibling("channel"))) {
+        int initial = bundled() ? 1+Delivery.CHANNELS.indexOf(remote.initialChannel) :
+                Files.isRegularFile(deliveryConfig) ? 1 : 0;
+        if (initial>0 && Files.isRegularFile(SETTINGS.resolveSibling("channel"))) {
             try {
                 int saved = Integer.parseInt(Files.readString(SETTINGS.resolveSibling("channel")));
-                if (saved>=0 && saved<channels.getItemCount()) initial=saved;
+                if ((saved>0 || saved==0 && !channel.isBlank()) && saved<channels.getItemCount()) initial=saved;
             } catch (IOException | NumberFormatException ignored) { }
         }
+        if (explicitSource) initial=0;
         channels.setSelectedIndex(initial);
         source.setText(channel);
         source.setCaretPosition(0);
@@ -225,7 +231,8 @@ public final class Launcher {
             run(() -> { Desktop.getDesktop().open(game.toFile()); return true; }, ok -> message(game.toString()));
         });
         refresh();
-        if (initial!=0) message("Sign in with Microsoft for private releases.");
+        if (initial!=0 && bundled()) check();
+        else if (initial!=0) message("Sign in with Microsoft for private releases.");
         else if (!channel.isBlank()) check();
     }
 
@@ -253,7 +260,9 @@ public final class Launcher {
     }
     private void sync() {
         for (var control : controls) control.setEnabled(!busy);
-        boolean authenticated = remote!=null && remote.login.signedIn();
+        boolean authenticated = remote!=null && !bundled() && remote.login.signedIn();
+        account.setVisible(!bundled() && Files.isRegularFile(deliveryConfig));
+        access.setVisible(!bundled());
         account.setEnabled((!busy || signingIn) && Files.isRegularFile(deliveryConfig));
         account.setToolTipText(Files.isRegularFile(deliveryConfig) ? "Microsoft personal accounts" : "No private server configured");
         account.setText(signingIn ? "Cancel sign-in" : authenticated ? "Sign out" : "Sign in with Microsoft");
@@ -305,18 +314,17 @@ public final class Launcher {
         release = null;
         message("Checking release …");
         int index = channels.getSelectedIndex();
-        if (index!=0 && (remote==null || !remote.login.signedIn())) {
+        if (index!=0 && (remote==null || !remote.ready())) {
             sync();
             message(Files.isRegularFile(deliveryConfig) ? "Sign in with Microsoft for private releases." : "Private releases need delivery.json. Use Local / URL for this preview.");
             return;
         }
         run(() -> {
             if (index==0) return Release.read(value);
-            if (!Files.isRegularFile(deliveryConfig)) throw new IOException("Private delivery needs " + deliveryConfig +
-                    "\nChoose Local / URL to use the bundled preview.");
             return remote().check(Delivery.CHANNELS.get(index-1));
         }, result -> {
-            if (Files.isRegularFile(deliveryConfig)) try {
+            if (bundled() || Files.isRegularFile(deliveryConfig)) try {
+                Files.createDirectories(SETTINGS.getParent());
                 Files.writeString(SETTINGS.resolveSibling("channel"), Integer.toString(index));
             } catch (IOException ignored) { message("Could not save channel."); }
             release = result;
@@ -393,6 +401,12 @@ public final class Launcher {
             for (var target : Target.detect()) System.out.println(target + "  ready=" + target.ready() + "  " + list(target));
             return;
         }
+        Delivery embedded=Delivery.bundled();
+        if (args.length>0 && args[0].equals("--check")) {
+            if (embedded==null) throw new IOException("This launcher has no bundled delivery configuration.");
+            System.out.println(embedded.check(args.length>1 ? args[1] : embedded.initialChannel).title());
+            return;
+        }
         Path here = Path.of(Launcher.class.getProtectionDomain().getCodeSource().getLocation().toURI()).getParent();
         Path channel = here.resolve("release.json");
         if (!Files.isRegularFile(deliveryConfig) && Files.isRegularFile(here.resolve("delivery.json")))
@@ -404,7 +418,7 @@ public final class Launcher {
         SwingUtilities.invokeLater(() -> {
             var found = Target.detect();
             String saved = preferences(found, source);
-            var ui = new Launcher(found, args.length > 0 ? source : saved, log);
+            var ui = new Launcher(found, args.length > 0 ? source : saved, log, embedded, args.length>0);
             var frame = new JFrame("Exilecraft");
             frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
             frame.addWindowListener(new java.awt.event.WindowAdapter() {
