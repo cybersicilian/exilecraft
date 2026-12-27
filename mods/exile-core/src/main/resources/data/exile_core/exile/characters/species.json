@@ -212,6 +212,17 @@
       "effects": {"verbs": ["eight_arms", "bare_chest", "bare_legs", "bare_feet"]}
     },
     {
+      "id": "crustfolk", "name": "Carcini", "culture": "holdfolk",
+      "text": "Crab and lobster kin of the deep Holds and the Tread.",
+      "verb": "Armoured shell", "verb_text": "Your shell lends armour, and you breathe underwater.",
+      "price": "Heavy", "price_text": "Your great body moves slowly.",
+      "recommended": ["sellsword", "pit_fighter", "fisher", "smith_s_apprentice"],
+      "effects": {"verbs": ["deep_gills"], "attributes": [
+        {"attribute": "minecraft:generic.scale", "amount": 0.3, "operation": "add_value"},
+        {"attribute": "minecraft:generic.armor", "amount": 3, "operation": "add_value"},
+        {"attribute": "minecraft:generic.movement_speed", "amount": -0.2, "operation": "add_multiplied_total"}]}
+    },
+    {
       "id": "myrmid", "name": "Formici", "culture": "artificer",
       "text": "Six-limbed, shelled people of the hives.",
       "verb": "Mandibles", "verb_text": "Your bare hands dig like a stone pick and shovel, like iron from level 15 and diamond from level 35.",
