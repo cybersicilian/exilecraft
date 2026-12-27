@@ -77,9 +77,21 @@ class Expedition(unittest.TestCase):
         method = routes.split('boolean putBetween(BlockPos a, BlockPos b,', 1)[1].split('String key = key(a, b);', 1)[0]
         self.assertNotRegex(method, r'BlockPos\s+[ab]\s*=')
 
+    def test_roads_chart_and_caravan_registration(self):
+        base = 'mods/exile-legends/src/main/java/com/cybersicilian/exile_legends/roads/'
+        entry = read(base + 'RoadsInit.java')
+        for hook in ('TreadCharts::onLevelTick', 'TreadCaravans::onLevelTick'):
+            self.assertEqual(entry.count(hook), 1, hook)
+        required(read(base + 'TreadCharts.java'), 'ledger.built(road)', 'chartedBetween', 'network.chart(')
+        required(read(base + 'TreadCaravans.java'), 'ServerLevel', 'Fathom.LEVEL', 'ledger.built(road)',
+                 'ledger.hasCaravan(road)', 'UUID.nameUUIDFromBytes', 'level.addFreshEntity(trader)',
+                 'ledger.markCaravan(road)')
+
     def test_catches_and_growth_existing_suites(self):
         for script in ('tools/fathom/test_hold_growth.py', 'tools/fathom/test_hold_assets.py',
-                       'tools/fishing/check_fathom_catches.py', 'tools/tests/test_hold_site_offline.py'):
+                       'tools/fishing/check_fathom_catches.py', 'tools/fishing/check_deep_line.py',
+                       'tools/tests/test_hold_site_offline.py',
+                       'tools/tests/test_sea_hold_integration.py'):
             with self.subTest(script=script):
                 result = subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
