@@ -41,3 +41,9 @@ class PowerTermsTest(unittest.TestCase):
             for value in entries.values():
                 self.assertEqual(power_terms.prose(value), value)
 
+    def test_english_fallback_in_translated_manual(self):
+        source = "ativado com redstone\r\nRequires a redstone signal.\r\n"
+        expected = "ativado com energia\r\nRequires power.\r\n"
+        path = "assets/alexscaves/books/pt_br/abyssal_chasm/utilities.txt"
+        self.assertEqual(power_terms.book(path, source, power_words.rewrite), expected)
+        self.assertEqual(power_terms.book(path, expected, power_words.rewrite), expected)
