@@ -3,7 +3,12 @@ package com.cybersicilian.exile_core.world;
 import com.cybersicilian.exile.rules.wild.GrazerTrack;
 import com.cybersicilian.exile.rules.wild.GrazerTrack.From;
 import com.cybersicilian.exile.rules.wild.GrazerTrack.Window;
+import com.cybersicilian.exile.rules.wild.RegionalPopulations.Abundance;
+import com.cybersicilian.exile_core.storage.InventoryLock;
 import java.util.LinkedHashMap;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -37,7 +42,13 @@ final class LickTracks extends SavedData {
     private static final Factory<LickTracks> FACTORY = new Factory<>(LickTracks::new, LickTracks::load);
     private final LinkedHashMap<Long, Sign> signs = new LinkedHashMap<>();
 
-    record Sign(ResourceLocation species, GrazerTrack track) {}
+    // The calendar dates evidence. Only elapsed game ticks end a rest, even through sleep or /time.
+    private final LinkedHashMap<Herd, Long> rests = new LinkedHashMap<>();
+    private record Herd(long region, ResourceLocation species) {}
+    record Sign(ResourceLocation species, GrazerTrack track, boolean used) {
+        Sign(ResourceLocation species, GrazerTrack track) { this(species, track, false); }
+        Sign spent() { return new Sign(species, track, true); }
+    }
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(LickTracks::inspect);
@@ -66,6 +77,7 @@ final class LickTracks extends SavedData {
         if (e.getEntity() != null && e.getItemStack().getItem() instanceof BlockItem item
                 && item.getBlock().defaultBlockState().is(SaltLicks.LICK)) {
             e.getToolTip().add(Component.translatable(KEY + "tip").withStyle(ChatFormatting.GRAY));
+            e.getToolTip().add(Component.translatable(KEY + "rest.tip").withStyle(ChatFormatting.GRAY));
         }
     }
 
@@ -80,16 +92,23 @@ final class LickTracks extends SavedData {
         if (animal.level() != level || !animal.getType().is(SaltLicks.GRAZERS) || !SaltLicks.wild(animal)
                 || !SaltLicks.atDawnOrDusk(when) || !SaltLicks.reached(animal, pos)) return false;
         ResourceLocation species = BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType());
+        if (resting(pos, species, level.getGameTime())) return false;
         return remember(pos.asLong(), new Sign(species, new GrazerTrack(when, from)));
     }
 
     private static void inspect(PlayerInteractEvent.RightClickBlock e) {
         var player = e.getEntity();
+        boolean offering = player.getMainHandItem().is(Items.WHEAT);
         if (e.getHand() != InteractionHand.MAIN_HAND || !player.isShiftKeyDown() || player.isSpectator()
-                || !player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()
+                || (!offering && !player.getMainHandItem().isEmpty()) || !player.getOffhandItem().isEmpty()
                 || !LoadedBlockGrid.ready(e.getLevel(), e.getPos()) || !e.getLevel().getBlockState(e.getPos()).is(SaltLicks.LICK)) return;
         if (e.getLevel() instanceof ServerLevel level) {
-            player.displayClientMessage(get(level).read(level, e.getPos()), true);
+            LickTracks data = get(level);
+            if (offering && player instanceof ServerPlayer who) {
+                player.displayClientMessage(data.offer(level, e.getPos(), who), true);
+            } else {
+                player.displayClientMessage(data.read(level, e.getPos()), true);
+            }
         }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide()));
@@ -106,14 +125,75 @@ final class LickTracks extends SavedData {
         }
         GrazerTrack track = sign.track();
         var population = AnimalPopulations.abundance(level, pos, sign.species());
-        return Component.translatable(KEY + (now - track.when() < GrazerTrack.DAY ? "fresh" : "old"),
+        var message = Component.translatable(KEY + (now - track.when() < GrazerTrack.DAY ? "fresh" : "old"),
                 type.get().getDescription(), Component.translatable(KEY + "from." + track.from().id()),
                 Component.translatable(KEY + (Window.at(track.when()) == Window.DAWN ? "dawn" : "dusk")),
                 Component.translatable("exile_core.ledger.bestiary.abundance." + population.id()));
+        if (resting(pos, sign.species(), level.getGameTime()))
+            return message.append(Component.translatable(KEY + "rest.active"));
+        if (canRest(sign, population, now)) message.append(Component.translatable(KEY + "rest.hint"));
+        return message;
+    }
+
+    Component offer(ServerLevel level, BlockPos pos, ServerPlayer who) {
+        if (!LoadedBlockGrid.ready(level, pos) || !level.getBlockState(pos).is(SaltLicks.LICK)
+                || who.level() != level || !who.isAlive() || who.isSpectator() || who.isCreative()
+                || !who.getAbilities().mayBuild || who instanceof FakePlayer
+                || !who.getMainHandItem().is(Items.WHEAT) || !who.getOffhandItem().isEmpty()
+                || InventoryLock.isLocked(who, who.getInventory().selected)) return Component.translatable(KEY + "rest.hand");
+        long day = level.getDayTime(), ticks = level.getGameTime();
+        Sign sign = find(pos.asLong(), day);
+        if (sign == null) return Component.translatable(KEY + "none");
+        var type = BuiltInRegistries.ENTITY_TYPE.getOptional(sign.species());
+        if (type.isEmpty() || !type.get().is(SaltLicks.GRAZERS)) return Component.translatable(KEY + "none");
+        if (resting(pos, sign.species(), ticks)) return Component.translatable(KEY + "rest.already");
+        var population = AnimalPopulations.abundance(level, pos, sign.species());
+        if (!begin(pos, population, day, ticks)) return Component.translatable(KEY + "rest.declined");
+        who.getMainHandItem().shrink(1);
+        who.getInventory().setChanged();
+        who.containerMenu.broadcastChanges();
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.15, pos.getZ() + 0.5,
+                5, 0.32, 0.04, 0.32, 0.01);
+        return Component.translatable(KEY + "rest.start", type.get().getDescription());
+    }
+
+    private static boolean canRest(Sign sign, Abundance abundance, long day) {
+        return !sign.used() && sign.track().readable(day) && day - sign.track().when() < GrazerTrack.DAY
+                && (abundance == Abundance.THINNING || abundance == Abundance.SCARCE);
+    }
+
+    private static boolean live(long start, long ticks) {
+        return start >= 0 && ticks >= start && ticks - start < GrazerTrack.DAY;
+    }
+
+    boolean resting(BlockPos pos, ResourceLocation species, long ticks) {
+        Herd herd = new Herd(AnimalPopulationData.region(pos), species);
+        Long start = rests.get(herd);
+        if (start == null) return false;
+        if (live(start, ticks)) return true;
+        rests.remove(herd);
+        setDirty();
+        return false;
+    }
+
+    boolean begin(BlockPos pos, Abundance abundance, long day, long ticks) {
+        Sign sign = find(pos.asLong(), day);
+        if (ticks < 0 || sign == null || !canRest(sign, abundance, day)) return false;
+        Herd herd = new Herd(AnimalPopulationData.region(pos), sign.species());
+        if (rests.entrySet().removeIf(entry -> !live(entry.getValue(), ticks))) setDirty();
+        if (rests.size() >= MAX_SITES || rests.containsKey(herd)) return false;
+        rests.put(herd, ticks);
+        // One decision covers the whole grazing ground. Spending the evidence keeps frozen dates and
+        // adjacent calcite blocks from selling the same pause again. The original bearing and time survive.
+        signs.replaceAll((site, seen) -> seen.species().equals(herd.species())
+                && AnimalPopulationData.region(BlockPos.of(site)) == herd.region() ? seen.spent() : seen);
+        setDirty();
+        return true;
     }
 
     boolean remember(long site, Sign sign) {
-        if (sign.equals(signs.get(site))) return false;
+        Sign old = signs.get(site);
+        if (old != null && old.species().equals(sign.species()) && old.track().equals(sign.track())) return false;
         put(site, sign);
         setDirty();
         return true;
@@ -147,9 +227,19 @@ final class LickTracks extends SavedData {
             row.putLong("when", sign.track().when());
             row.putString("species", sign.species().toString());
             row.putString("from", sign.track().from().id());
+            if (sign.used()) row.putBoolean("used", true);
             entries.add(row);
         });
         tag.put("visits", entries);
+        ListTag pauses = new ListTag();
+        rests.forEach((herd, start) -> {
+            CompoundTag row = new CompoundTag();
+            row.putLong("region", herd.region());
+            row.putString("species", herd.species().toString());
+            row.putLong("start", start);
+            pauses.add(row);
+        });
+        tag.put("rests", pauses);
         return tag;
     }
 
@@ -164,9 +254,17 @@ final class LickTracks extends SavedData {
             if (species == null || !SaltLicks.atDawnOrDusk(when)) continue;
             for (From from : From.values()) {
                 if (!from.id().equals(row.getString("from"))) continue;
-                data.put(row.getLong("site"), new Sign(species, new GrazerTrack(when, from)));
+                data.put(row.getLong("site"), new Sign(species, new GrazerTrack(when, from), row.getBoolean("used")));
                 break;
             }
+        }
+        ListTag pauses = tag.getList("rests", Tag.TAG_COMPOUND);
+        for (int i = 0; i < Math.min(pauses.size(), MAX_SITES); i++) {
+            CompoundTag row = pauses.getCompound(i);
+            if (!row.contains("region", Tag.TAG_LONG) || !row.contains("start", Tag.TAG_LONG)) continue;
+            ResourceLocation type = ResourceLocation.tryParse(row.getString("species"));
+            long start = row.getLong("start");
+            if (type != null && start >= 0) data.rests.putIfAbsent(new Herd(row.getLong("region"), type), start);
         }
         return data;
     }

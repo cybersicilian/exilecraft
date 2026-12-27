@@ -64,6 +64,13 @@ public final class SaltLicks {
 
     @Nullable
     static BlockPos findLick(Level level, BlockPos from, int sample) {
+        return findLick(level, from, sample, pos -> true);
+    }
+
+    /** Apply eligibility before choosing a nearest candidate. A rested lick across a boundary must not
+     * hide a farther, open one with the same scan parity. The predicate may not retain the mutable position. */
+    @Nullable
+    static BlockPos findLick(Level level, BlockPos from, int sample, java.util.function.Predicate<BlockPos> eligible) {
         int stride = sample < 0 ? 1 : 2;
         int offsetX = sample < 0 ? 0 : (sample & 1);
         int offsetZ = sample < 0 ? 0 : ((sample >>> 1) & 1);
@@ -77,7 +84,7 @@ public final class SaltLicks {
                 if (!LoadedBlockGrid.ready(level, x, z)) continue;
                 p.set(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
                 double d = dx * dx + dz * dz;
-                if (d < bestD && level.getBlockState(p).is(LICK)) {
+                if (d < bestD && level.getBlockState(p).is(LICK) && eligible.test(p)) {
                     best = p.immutable();
                     bestD = d;
                 }
@@ -120,14 +127,23 @@ public final class SaltLicks {
         @Override
         public boolean canUse() {
             if (mob.getRandom().nextInt(LOOK_CHANCE) != 0 || !wild(mob) || !atDawnOrDusk(mob.level().getDayTime())) return false;
-            lick = findLick(mob.level(), mob.blockPosition(), sample);
+            if (!(mob.level() instanceof ServerLevel level)) return false;
+            LickTracks data = LickTracks.get(level);
+            ResourceLocation species = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+            long now = level.getGameTime();
+            lick = findLick(level, mob.blockPosition(), sample, pos -> !data.resting(pos, species, now));
             sample = (sample + 1) & 3;
             return lick != null && !reached(mob, lick);
         }
 
+        private boolean resting() {
+            return lick != null && mob.level() instanceof ServerLevel level && LickTracks.get(level).resting(lick,
+                    net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()), level.getGameTime());
+        }
+
         @Override
         public boolean canContinueToUse() {
-            return lick != null && stay < STAY_TICKS && wild(mob)
+            return lick != null && stay < STAY_TICKS && wild(mob) && !resting()
                     && LoadedBlockGrid.ready(mob.level(), lick) && mob.level().getBlockState(lick).is(LICK);
         }
 
@@ -142,6 +158,11 @@ public final class SaltLicks {
 
         @Override
         public void tick() {
+            if (lick == null || resting()) {
+                mob.getNavigation().stop();
+                lick = null;
+                return;
+            }
             if (arrived || reached(mob, lick)) {
                 // A failed path also increments stay. Only physical arrival can leave sign.
                 if (!arrived && wild(mob) && mob.level() instanceof ServerLevel level) {
@@ -159,6 +180,7 @@ public final class SaltLicks {
 
         @Override
         public void stop() {
+            if (resting()) mob.getNavigation().stop();
             lick = null;
             stay = 0;
         }
