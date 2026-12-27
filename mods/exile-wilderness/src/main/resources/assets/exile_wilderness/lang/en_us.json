@@ -1156,5 +1156,6 @@
   "item.exile_wilderness.deep_line.lost": "The line pulled free.",
   "item.exile_wilderness.deep_line.wait": "Give the fish a moment to bite.",
   "item.exile_wilderness.deep_line.empty": "Nothing took the bait.",
-  "item.exile_wilderness.deep_line.caught": "The line brought up a catch."
+  "item.exile_wilderness.deep_line.caught": "The line brought up a catch.",
+  "item.exile_wilderness.warren_chitin": "Warren Chitin"
 }

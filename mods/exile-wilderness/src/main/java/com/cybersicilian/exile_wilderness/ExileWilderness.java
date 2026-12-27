@@ -48,6 +48,7 @@ public final class ExileWilderness {
         // Other mods' monotone masonry ruins weather as they are placed (#3434).
         com.cybersicilian.exile_wilderness.world.motif.Weathering.register();
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
+        com.cybersicilian.exile_wilderness.fathom.WarrenFinds.bootstrap(); // Warren salvage (#3685)
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.SeaBlocks.bootstrap(); // the sea and coast biomes' blocks (#1667)
