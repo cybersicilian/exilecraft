@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_earlywindow;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import net.neoforged.fml.earlydisplay.RenderElement;
 import net.neoforged.fml.earlydisplay.SimpleBufferBuilder;
@@ -33,6 +38,9 @@ final class ExileScene {
     private static final int INDETERMINATE_MS = 1600;
     private static final long GB = 1L << 30;
 
+    private final List<String> discoveries = readDiscoveries();
+    private long discoverySince;
+    private int discoveryIndex = -1;
     private final Text text;
     private final String versions;
     private final LogoAnimation logo;
@@ -146,8 +154,48 @@ final class ExileScene {
         bb.draw();
     }
 
+    // No mod classes or config files are available to the startup service.
+    private static List<String> readDiscoveries() {
+        try (InputStream in = ExileScene.class.getResourceAsStream("/exile_earlywindow/loading_discoveries.txt")) {
+            if (in == null) return List.of();
+            var lines = new ArrayList<>(new String(in.readAllBytes(), StandardCharsets.UTF_8)
+                    .lines().map(String::strip).filter(s -> !s.isEmpty()).distinct().toList());
+            Collections.shuffle(lines);
+            return lines;
+        } catch (IOException e) {
+            LOGGER.warn("Could not load startup discoveries", e);
+            return List.of();
+        }
+    }
+
+    private void discovery(SimpleBufferBuilder bb, RenderElement.DisplayContext ctx, Painter.Fade fade) {
+        if (discoveries.isEmpty()) return;
+        long now = System.nanoTime();
+        if (discoveryIndex < 0 || now - discoverySince >= 12_000_000_000L) {
+            discoveryIndex = (discoveryIndex + 1) % discoveries.size();
+            discoverySince = now;
+        }
+        int centre = ctx.scaledWidth() / 2;
+        int width = ctx.scaledWidth() - u(ctx, 48);
+        int top = u(ctx, 364);
+        int bottom = ctx.scaledHeight() - u(ctx, 26) - text.height();
+        String clue = discoveries.get(discoveryIndex);
+        int split = text.width(clue) <= width ? -1 : clue.lastIndexOf(' ', clue.length() / 2);
+        int h = split < 0 ? text.height() : 2 * text.height() + u(ctx, 3);
+        if (bottom - top < h || width <= 0) return;
+        int y = (top + bottom - h) / 2;
+        int alpha = fade.of(245);
+        if (split < 0) {
+            text.centred(bb, ctx, centre, y, clue, width, PARCHMENT, alpha);
+        } else {
+            text.centred(bb, ctx, centre, y, clue.substring(0, split), width, PARCHMENT, alpha);
+            text.centred(bb, ctx, centre, y + text.height() + u(ctx, 3), clue.substring(split + 1), width, PARCHMENT, alpha);
+        }
+    }
+
     // Memory in use, bottom right; the versions, bottom left. Small and dim, out of the way of the bars.
     private void footer(SimpleBufferBuilder bb, RenderElement.DisplayContext ctx, Painter.Fade fade) {
+        discovery(bb, ctx, fade);
         int margin = u(ctx, 10);
         int base = ctx.scaledHeight() - margin;
         text.draw(bb, ctx, margin, base - text.height(), versions, DIM, fade.of(200));

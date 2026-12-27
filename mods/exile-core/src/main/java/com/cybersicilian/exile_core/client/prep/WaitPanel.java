@@ -40,6 +40,7 @@ public final class WaitPanel {
         int h = height(titleH, detail != null);
         int y = LoadPanel.top(height, h);
         LoadPanel.frame(g, x, y, w, h);
+        LoadingDiscoveries.draw(g, font, x, w, y, height, true);
         int cy = y + PAD;
 
         if (wrapped.isEmpty()) {

@@ -69,3 +69,15 @@ credited to a historian of that world named by the Peoples (the same one per ent
 it quotes the last world played. Before any world, or with fewer than six learned lines, the canon lines in
 `assets/exile_core/lore/loading_canon.txt` fill the file; they keep to what everyone knows at the Wake (no act spoilers).
 Lines are sent at login and every five minutes once something new is learned.
+
+### Discovering other systems while loading
+
+The early window and the world, terrain and connection panels share short public clues in
+`assets/exile_core/lore/loading_discoveries.txt`. Keep each line self-contained, plain ASCII for the startup
+font, and short enough to read in 12 seconds. Early Window copies the file into its own jar at resource
+processing time because it starts before Core. Each renderer shuffles once and walks the whole list before
+repeating. Consecutive in-game screens share one reading interval. The clue sits above the wait panel to
+leave Cancel clear, or below the world preparation panel. It disappears if there is too little room.
+
+These clues describe things anyone can try. Leave character history to FancyMenu's historian slot. Reading
+a loading clue never marks the corresponding one-time hint in `exile/hints/system_trails.json` as seen.
