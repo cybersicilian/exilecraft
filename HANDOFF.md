@@ -301,11 +301,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 11:21 MST** · codex-mcp-client · `h-e71bb7` — Hosted the player ZIP on the verified personal Worker. **Next:** Use share to replace the ZIP.
 - **2026-12-27 11:17 MST** · codex-mcp-client · `h-122caf` — Private Alpha a451986a24ee passed both probes and Mac Minecraft status through game-only SSH. **Next:** Keep #3707 open for signed-in play, provider backup coverage, off-host restore and a real two-release rehearsal with disposable data.
 - **2026-12-27 11:06 MST** · codex-mcp-client · `h-0d8dc6` — Deployed launcher-only read access on personal Cloudflare (#3706). **Next:** Test a second approved build with players before promoting stable (#3706) and complete signed-in game acceptance (#3703).
 - **2026-12-27 11:05 MST** · codex-mcp-client · `h-23af9c` — Private alpha 44f91ba79 built locally. **Next:** #3337 and #3700 need a signed-in pair through alternate paths and rejoin.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-27 10:42 MST** · codex-mcp-client · `h-0bb6c0` — Activated personal Cloudflare R2, deployed the locked private Worker and D1, recovered an interrupted BC27 upload and verified nightly rollback and forged/anonymous denial (#3706). **Next:** Ian stopped Azure signup.
 <!-- /composite:deltas -->
 
