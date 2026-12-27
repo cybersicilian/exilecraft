@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 14:20 MST, by codex-mcp-client: Automated website build numbers and changelog (#3706). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 14:40 MST, by codex-mcp-client: Replaced file totals with player-facing gameplay notes (#3706). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -98,7 +98,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched 519f4b07aedc at 14:30 MST, reconfirmed at 14:31 and reopened 14:36 on Java 1.21.1. Live SHA not in status. Previous be4cc69ad377. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
-**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) has /downloads, /requirements, /wiki and /changelog. Keep /download for bookmarks. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. GitHub Pages builds the [map](https://cybersicilian.github.io/exilecraft/advancements.html) and hubs from Ledger IDs.
+**2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Player site](https://mc.iancaltabiano.com/) has /downloads, /requirements, /wiki and /changelog. Keep /download for bookmarks. Public packs need gameplay notes in changes.json or --note. [Deploy](launcher/delivery/README.md) page.mjs with the Worker. GitHub Pages builds the [map](https://cybersicilian.github.io/exilecraft/advancements.html) and hubs from Ledger IDs.
 
 **2026-12-27 · [#3703](https://github.com/cybersicilian/exilecraft/issues/3703)** · [Launcher](launcher/README.md) 1.1.2 build 103 signed and live. Verified public ZIP, 1.1.1 and Apple silicon 1.1.0 upgrades, offline startup, cache repair and Nightly 0.1.0-alpha.20261227. Native wrappers unchanged. Release and prior signed ZIP retained in 2026-12-27/for/work/release. Roll forward with a higher build if needed. Include pack_version.py in future operator kits. No OS publisher signatures. Receiver offline.
 
@@ -312,9 +312,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 14:40 MST** · codex-mcp-client · `h-222f98` — Replaced file totals with player-facing gameplay notes (#3706). **Next:** Supply a matching launcher/changes.json entry or --note per player-visible change.
 - **2026-12-27 14:20 MST** · codex-mcp-client · `h-a1b2c2` — Automated website build numbers and changelog (#3706). **Next:** Use current launcher/delivery for releases.
 - **2026-12-27 14:13 MST** · codex-mcp-client · `h-8e148e` — Bound both NeoForge splitter modes to 1 MiB before compression and exclude unwritten tail bytes (#3708). **Next:** On next requested paired release verify running SHA, check server Splitting lines for packet ID and confirm signed-in world entry, disconnect and rejoin.
-- **2026-12-27 14:08 MST** · codex-mcp-client · `h-ac541d` — Published download page requirements and changelog (#3706). **Next:** Keep the dated website notes in downloads.mjs current with each release.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

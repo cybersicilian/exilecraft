@@ -77,7 +77,7 @@ async function upload(request, bucket) {
   return response(204);
 }
 
-async function setChannel(request, bucket, key, paired) {
+async function setChannel(request, bucket, key, paired, publishedSite) {
   const {manifest, expected, host, expectedHost, versionId, publicNotes} = await parse(request);
   if (!HASH.test(manifest) || !(expected === null || HASH.test(expected))) return response(400);
   if (!await bucket.head("manifests/" + manifest)) return response(404);
@@ -95,6 +95,7 @@ async function setChannel(request, bucket, key, paired) {
   } else if (host || old.host) return response(409);
   else if (manifest===expected) return response(204);
   next.site=await packRelease(bucket,key,old,current?.uploaded,next,publicNotes);
+  if (!next.site && publishedSite) return response(422);
   const result = await bucket.put(key, JSON.stringify(next), {
     onlyIf: current ? {etagMatches:current.etag} : {etagDoesNotMatch:"*"}, storageClass:"Standard"
   });
@@ -194,7 +195,7 @@ export default {
         return object ? response(200,object.body) : response(404);
       }
       if (!admin || method !== "PUT") return response(403);
-      if (kind === "channels") return await setChannel(request,bucket,key,id==="nightly" && !!env.SERVER_READ);
+      if (kind === "channels") return await setChannel(request,bucket,key,id==="nightly" && !!env.SERVER_READ,shared && !!env.PUBLIC_HOST);
       if (kind === "manifests") await immutable(bucket,key,id,await bytesOf(request,16<<20));
       else {
         // R2 validates the checksum while streaming, before committing the object.

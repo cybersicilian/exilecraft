@@ -16,7 +16,7 @@ from uuid import UUID
 from zipfile import ZipFile
 
 import requests
-from publish import bundle, Publisher, CHANNELS, encode
+from publish import bundle, Publisher, CHANNELS, encode, release_items
 
 ROOT = Path(__file__).resolve().parent
 NAME = "exilecraft-friends"
@@ -334,10 +334,14 @@ def main():
             raise ValueError("Sharing requires launcher mode")
         return share(pub,endpoint,home,args.file)
     if args.verb=="publish":
-        pub.public_notes=args.note
         with ZipFile(args.file) as z:
             paired=args.channel=="nightly" and pin.get("server_channel")=="nightly"
-            print(pub.publish(z,bundle(z,args.label),args.channel,paired=paired))
+            build=bundle(z,args.label)
+            pub.public_notes=args.note
+            history=ROOT.parent/"changes.json"
+            if not args.note and history.is_file():
+                pub.public_notes=release_items(json.loads(history.read_text()),json.loads(build.body)["versionId"],build.digest)
+            print(pub.publish(z,build,args.channel,paired=paired))
         return
     if args.verb=="rollback":
         print(pub.rollback(args.channel))

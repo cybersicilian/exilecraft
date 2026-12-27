@@ -31,6 +31,22 @@ function channelName(key) {
   const name=key.slice("channels/".length);
   return name[0].toUpperCase()+name.slice(1);
 }
+// Repair already-published entries by immutable manifest, including .3 from the old publisher.
+const joinFix="e46986dbba294f501465b60e4cbef11bbeb79147bd5f64252b14b5b889edb06c";
+const knownPacks=new Map([[opening.id,opening.items],[december.id,december.items],
+  [joinFix,["Exilecraft now sends world data in smaller pieces when you join a server. This addresses a problem that could disconnect you before the world loaded."]]]);
+const restored="Restored this release.";
+// Strip the previous publishers' automatic bookkeeping, even in mixed histories.
+const bookkeeping=[
+  /^(?:First release with|(?:Updated from .+?\. )?This release contains) [\d,]+ pack files?\.?$/i,
+  /^(?:Added|Updated|Removed) [\d,]+ (?:mods?|(?:resource|shader) packs?|(?:[a-z ]+ )?files?)(?:, [\d,]+ [a-z ]+)*\.?$/i,
+  /^(?:The client files are unchanged|Pack published|First release on this channel|Updated from [\w .·-]+)\.?$/i
+];
+function gameplay(id,items) {
+  const clean=items.map(t=>t.trim()).filter(t=>!bookkeeping.some(pattern=>pattern.test(t)));
+  if (clean.some(t=>t!==restored)) return clean;
+  return [...clean,...(knownPacks.get(id) ?? [])];
+}
 function packHistory(key,ptr,day) {
   if (!ptr?.manifest) return [];
   if (ptr.site?.[0]?.id===ptr.manifest) return ptr.site;
@@ -44,28 +60,37 @@ function packHistory(key,ptr,day) {
 }
 
 export async function packRelease(bucket,key,old,uploaded,next,items) {
-  // Older publishers can still switch a channel without passing either field.
-  if (!validVersion(next.versionId) || !items?.length) {
+  if (!validVersion(next.versionId)) {
     const manifest=await (await bucket.get("manifests/"+next.manifest)).json();
     if (validVersion(manifest.versionId)) next.versionId=manifest.versionId;
-    if (!items?.length && manifest.files && manifest.overrides) {
-      const count=manifest.files.length+manifest.overrides.length;
-      const from=old.manifest && validVersion(old.versionId) ? "Updated from "+old.versionId+". " : "";
-      items=[from+"This release contains "+count.toLocaleString("en-US")+" pack files."];
-    }
   }
   const day=date(new Date());
   const previous=packHistory(key,old,uploaded ? date(uploaded) : day);
-  const saved=previous.find(e=>e.id===next.manifest);
-  const prior=previous.filter(e=>e.id!==next.manifest);
+  // A dedicated-server-only update can have exactly the same client manifest.
+  if (previous.length && old.host) previous[0]={...previous[0],archive:old.host.sha256};
+  const saved=previous.find(e=>e.id===next.manifest && e.archive===next.host?.sha256);
+  const prior=previous.filter(e=>e!==saved);
   const name=channelName(key);
   const title=validVersion(next.versionId) ? name+" · "+next.versionId : saved?.title ?? name;
-  const changes=notes(items ?? []);
-  const current={id:next.manifest,day,title,items:changes.length ? changes :
-    [previous.length ? "Updated from "+previous[0].title+"." : "First release on this channel."]};
-  if (saved && old.manifest!==next.manifest) {
-    current.items=["Restored this release.",...saved.items.filter(t=>t!=="Restored this release.")];
+  let changes=gameplay(next.manifest,notes(items ?? [])).filter(t=>t!==restored);
+  if (saved) {
+    const original=gameplay(saved.id,saved.items).filter(t=>t!==restored);
+    if (original.length) changes=original;
+    if (changes.length) changes.unshift(restored);
   }
+  // Promotions reuse the exact published manifest's notes, never a similar title.
+  if (!changes.length && !saved && !next.host) {
+    for (const other of ["channels/nightly","channels/beta","channels/stable"]) {
+      if (other===key) continue;
+      const file=await bucket.get(other);
+      if (!file) continue;
+      const entry=packHistory(other,await file.json(),date(file.uploaded)).find(e=>e.id===next.manifest);
+      if (entry) changes=gameplay(entry.id,entry.items).filter(t=>t!==restored);
+      if (changes.length) break;
+    }
+  }
+  if (!changes.length) return null;
+  const current={id:next.manifest,archive:next.host?.sha256,day,title,items:changes};
   return [current,...prior].slice(0,10);
 }
 
@@ -121,13 +146,8 @@ async function channelHistory(bucket,channel) {
 }
 const escapeText = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const dateLabel=new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
-// The .3 publisher supplied only a file count. Describe the change for that exact
-// archive (#3708) without editing stored history or overriding new release notes.
-const splitPackets="e46986dbba294f501465b60e4cbef11bbeb79147bd5f64252b14b5b889edb06c";
 function render({id,title,day,items}) {
-  if (id===splitPackets) items=items.map(item=>item==="This release contains 14,047 pack files."
-    ? "When you join a server, Exilecraft splits large messages into smaller packets to stay within Minecraft’s size limit."
-    : item);
+  if (id) items=gameplay(id,items);
   const kind=title.startsWith("Launcher")?"launcher":"pack";
   return `<article class="${kind}"><time datetime="${day}">${dateLabel.format(new Date(day))}</time>
     <h3>${escapeText(title)}</h3><ul>${items.map(t=>"<li>"+escapeText(t)+"</li>").join("")}</ul></article>`;

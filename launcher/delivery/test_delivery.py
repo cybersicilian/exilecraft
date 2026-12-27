@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from cloud import launcher_notes
-from publish import Publisher, bundle, encode, CHANNELS
+from publish import Publisher, bundle, encode, CHANNELS, release_items
 
 ROOT = Path(__file__).resolve().parent
 
@@ -191,7 +191,10 @@ def upload(publisher, path, label, channel, extra=b"old", body=b"x"*70000):
         z.writestr("overrides/config/zero",b"")
         z.writestr("server-overrides/mods/exile_writer.jar",b"skip")
     with ZipFile(f) as z:
-        outcome = publisher.publish(z,bundle(z,label),channel)
+        build=bundle(z,label)
+        publisher.public_notes=[f"Find the new camp near gate {label}."]
+        outcome = publisher.publish(z,build,channel)
+        publisher.public_notes=[]
     print(outcome,flush=True)
     return outcome
 
@@ -221,11 +224,22 @@ def check(tmp, admin, player, classes):
         return anon.session.get(endpoint+"/download").text
     public=page()
     if 'id="changelog"' in public:
-        # Simulate the original publisher, which sent only a digest and predecessor.
+        # A new release without gameplay notes cannot displace the one on the site.
+        candidate=json.loads(admin.call("GET","manifests/"+nightly["manifest"]))
+        candidate.update(versionId="0.4.0",release="internal label")
+        raw=encode(candidate)
+        digest=hashlib.sha256(raw).hexdigest()
+        admin.call("PUT","manifests/"+digest,raw)
+        for bad in ([],["This release contains 14,047 pack files."],["Updated 2 configuration files."],
+                    ["Added 1 mod, 2 resource packs.","Removed 1 other file."]):
+            body=encode(dict(manifest=digest,expected=beta["manifest"],publicNotes=bad))
+            assert admin.session.put(admin.endpoint+"channels/beta",data=body).status_code==422
+        assert page()==public and admin.pointer("beta")["manifest"]==beta["manifest"]
+        # An older publisher can promote an exact known release without duplicating the notes.
         admin.call("PUT","channels/beta",encode(dict(manifest=base["manifest"],expected=beta["manifest"])))
-        assert "Beta · 0.1.0" in page().split("<details>")[0] and "contains 5 pack files" in page()
+        assert "Beta · 0.1.0" in page().split("<details>")[0] and page().count("Find the new camp near gate 1.")==2
         admin.switch("beta",beta["manifest"],base["manifest"])
-    admin.public_notes=["Town hall <doors> & windows"]
+    admin.public_notes=["Town hall <doors> & windows","Updated 2 configuration files."]
     admin.switch("stable",beta["manifest"],base["manifest"])
     admin.public_notes=[]
     if 'id="changelog"' in public:
@@ -233,7 +247,7 @@ def check(tmp, admin, player, classes):
         assert '<article class="pack">' in promoted
         assert "Stable · 0.2.0" in promoted.split("<details>")[0]
         assert "Town hall &lt;doors&gt; &amp; windows" in promoted
-        assert "Updated 2 configuration files." in promoted
+        assert "Updated 2 configuration files." not in promoted and "pack files" not in promoted
         assert base["manifest"] not in promoted and "config/test" not in promoted
     assert admin.session.put(admin.endpoint+"channels/stable",data=encode(dict(
         manifest=nightly["manifest"],expected=base["manifest"]))).status_code==409
@@ -245,6 +259,7 @@ def check(tmp, admin, player, classes):
     if 'id="changelog"' in public:
         restored=page()
         assert "Stable · 0.1.0" in restored.split("<details>")[0]
+        assert "Find the new camp near gate 1." in restored.split("<details>")[0]
         assert "Restored this release." in restored and "Stable · 0.2.0" in restored.split("<details>")[1]
     # Exercise multiple concurrent batches, including a separate large file.
     multi=tmp/"parallel.mrpack"
@@ -256,7 +271,9 @@ def check(tmp, admin, player, classes):
         out.writestr("overrides/config/large",b"L"*90000)
     with ZipFile(multi) as z:
         grouped=bundle(z,"batch")
+        admin.public_notes=["The north gate now opens at dawn."]
         assert admin.publish(z,grouped,"beta")["new_objects"]==132
+        admin.public_notes=[]
         assert admin.publish(z,grouped,"beta")["new_objects"]==0
         assert admin.rollback("beta")==beta["manifest"]
     if classes:
@@ -269,6 +286,7 @@ def check(tmp, admin, player, classes):
         raw = encode(bad)
         digest = hashlib.sha256(raw).hexdigest()
         admin.call("PUT","manifests/"+digest,raw)
+        admin.public_notes=["The innkeeper now offers a spare map."]
         admin.switch("nightly",digest,nightly["manifest"])
         extra = []
         if len(sys.argv)==4:
@@ -306,6 +324,9 @@ def paired_check(tmp):
             z.writestr("server-overrides/config/large",b"p"*(16<<20))
         with ZipFile(archive) as z:
             build=bundle(z,"Paired preview")
+            record=dict(versionId="0.3.0",items=["Meet the harbor master on the pier."])
+            assert release_items({"entries":[record|{"manifest":"f"*64}]},"0.3.0",build.digest)==[]
+            admin.public_notes=release_items({"entries":[record]},"0.3.0",build.digest)
             admin.publish(z,build,"nightly",paired=True)
             admin.publish(z,build,"nightly",paired=True)
         ptr=json.loads(host.call("GET",route))
@@ -315,7 +336,7 @@ def paired_check(tmp):
         assert set(player.pointer("nightly"))=={"manifest","previous","versionId"}
         before=admin.pointer("nightly")
         public=player.session.get(player.endpoint.removesuffix("/v1/")+"/download").text
-        assert public.count("First release with")==2 and "Nightly · 0.3.0" in public
+        assert public.count("Meet the harbor master on the pier.")==1 and "pack files" not in public and "Nightly · 0.3.0" in public
         assert ptr["sha256"] not in public and "Paired preview" not in public
         for changed,code in [({"expectedHost":None},409),({"host":None},400),
                              ({"host":dict(sha256="c"*64,size=1,parts=["f"*64])},400)]:
@@ -325,10 +346,16 @@ def paired_check(tmp):
         with ZipFile(archive,"a") as z:
             z.writestr("server-overrides/config/second",b"host-only")
         with ZipFile(archive) as z:
+            admin.public_notes=["Boats can dock at the west pier."]
             admin.publish(z,bundle(z,"Next"),"nightly",paired=True)
+            admin.public_notes=[]
         assert host.call("GET","host/"+ptr["file"],absent=True) is None
         assert admin.rollback("nightly")==build.digest
         assert json.loads(host.call("GET",route))==ptr
+        log=player.session.get(player.endpoint.removesuffix("/v1/")+"/changelog").text
+        assert "Meet the harbor master" in log.split("<details>")[0]
+        assert "Boats can dock" in log.split("<details>")[1]
+        assert ptr["sha256"] not in log
         print("PASS paired Nightly, multi-part download, retry, missing part, stale pointer, rollback and role separation")
 
 

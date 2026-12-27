@@ -93,32 +93,14 @@ def bundle(z, label):
     return Bundle(body, objects)
 
 
-def pack_changes(target, previous):
-    """Public, aggregate file counts only. Never publish labels, paths or URLs."""
-    def files(data):
-        entries={row["path"]:row["hashes"]["sha512"] for row in data["files"]}
-        entries.update({path:digest for path,digest,_ in data["overrides"]})
-        return entries
-    after=files(target)
-    if previous is None:
-        return [f"First release with {len(after):,} pack files."]
-    before=files(previous)
-    notes=[]
-    for action,paths in (("Added",after.keys()-before.keys()),
-                         ("Updated",{p for p in after.keys() & before.keys() if before[p]!=after[p]}),
-                         ("Removed",before.keys()-after.keys())):
-        if not paths:
-            continue
-        counts={}
-        for path in paths:
-            folder=path.partition("/")[0]
-            kind={"mods":"mod","resourcepacks":"resource pack","shaderpacks":"shader pack",
-                  "config":"configuration file","defaultconfigs":"configuration file",
-                  "moonlight-global-datapacks":"data pack file"}.get(folder,"other file")
-            counts[kind]=counts.get(kind,0)+1
-        groups=[f"{n:,} {kind}"+("s" if n!=1 else "") for kind,n in sorted(counts.items())]
-        notes.append(action+" "+", ".join(groups)+".")
-    return notes or ["The client files are unchanged."]
+def release_items(history, version, digest):
+    """Only notes explicitly written for this pack. A pinned manifest outranks a version."""
+    entries=[e for e in history["entries"] if e.get("versionId")==version]
+    exact=[e for e in entries if e.get("manifest")==digest]
+    matches=exact or [e for e in entries if not e.get("manifest") and not e.get("archive")]
+    if len(matches)>1:
+        raise ValueError(f"Ambiguous release notes for {version}")
+    return matches[0]["items"] if matches else []
 
 
 class Publisher:
@@ -138,6 +120,8 @@ class Publisher:
         result = self.session.request(verb, self.endpoint + key, data=body, headers=headers, timeout=(180 if body and len(body)>SMALL else 15,180), allow_redirects=False)
         if absent and result.status_code == 404:
             return None
+        if result.status_code==422 and key.startswith("channels/"):
+            raise ValueError("Add player-facing gameplay notes in changes.json or with --note before publishing")
         if result.status_code not in (200,204):
             raise RuntimeError(f"{verb} {key} HTTP {result.status_code}")
         return result.content
@@ -196,13 +180,11 @@ class Publisher:
         # Derive from the target on every switch, including promotion and rollback.
         target=json.loads(raw)
         version=target.get("versionId")
-        previous=None
-        if expected:
-            previous=target if digest==expected else json.loads(self.call("GET","manifests/"+expected))
-        change["publicNotes"]=list(self.public_notes)+pack_changes(target,previous)
+        change["publicNotes"]=list(self.public_notes)
         if (len(change["publicNotes"])>20 or len(encode(change["publicNotes"]))>4500 or
-                any(not item.strip() or len(item)>1000 for item in change["publicNotes"])):
-            raise ValueError("Shorten the public changelog")
+                any(not isinstance(item,str) or not item.strip() or len(item)>1000
+                    for item in change["publicNotes"])):
+            raise ValueError("Expected short, nonempty public changelog items")
         if version is not None:
             change["versionId"] = version
         if host:

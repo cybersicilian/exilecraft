@@ -3,6 +3,29 @@
   "version": "1.1.2",
   "entries": [
     {
+      "name": "Modpack 0.1.0-alpha.20261227.3",
+      "versionId": "0.1.0-alpha.20261227.3",
+      "manifest": "e46986dbba294f501465b60e4cbef11bbeb79147bd5f64252b14b5b889edb06c",
+      "archive": "519f4b07aedc076eec3d22b4ef39462ac38175c11f829c67c6d8de7ee74e6e6a",
+      "date": "27 DEC 2026",
+      "items": [
+        "Exilecraft now sends world data in smaller pieces when you join a server. This addresses a problem that could disconnect you before the world loaded."
+      ]
+    },
+    {
+      "name": "Modpack 0.1.0-alpha.20261227.2",
+      "versionId": "0.1.0-alpha.20261227.2",
+      "manifest": "1f1581fa8ee49e5201df65b8cdcaeb0469afb79562ad2c001c52287d3ae6fa12",
+      "archive": "be4cc69ad3779dc46be28dd1ff9bf38706ea9f5b23125445fb8d26d212965e0d",
+      "date": "27 DEC 2026",
+      "items": [
+        "Builders can now sell a half load of construction supplies.",
+        "Revisit a Delve to see your past discoveries alongside shared findings.",
+        "Loading tips favor things you haven’t discovered yet.",
+        "When all wake pods are full, new arrivals can wake safely in the hall."
+      ]
+    },
+    {
       "name": "Launcher 1.1.2",
       "date": "27 DEC 2026",
       "items": [

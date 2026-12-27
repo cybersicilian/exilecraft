@@ -59,10 +59,18 @@ Use the current operator kit. No separate website deployment is needed for a rel
 - `share` reads the matching `Launcher <version>` entry in the packaged JAR’s `changes.json`.
   Only its player-facing items, version and build go to the website. The ZIP's conditional
   replacement also selects its release history. Native wrappers use the same signed update.
-- `publish` compares the target and previous client manifests. The website displays
-  added, changed and removed file counts by category. For gameplay highlights append
-  `--note "Builders now accept smaller orders."` to the existing publish command.
-  Repeat for more public items. The private release label, file paths and hashes stay off the page.
+- For every new public pack, review the gameplay changes since the previous build.
+  Write one short bullet per player-visible change. Say what players can do, where
+  they will notice it, or which problem the fix addresses. Avoid private labels,
+  filenames, raw commit messages, file totals and claims of unverified outcomes.
+- `publish` automatically reads the matching modpack entry in `launcher/changes.json`
+  by `versionId` and, when pinned, exact `manifest`. Use a unique version for a new
+  release. The standalone operator can supply one or more `--note` arguments instead.
+  Explicit notes replace the matching entry for that publish. The site rejects a
+  new release with missing notes or only generated file counts before switching
+  the channel. Correct the notes and retry the same build.
+- Promotion reuses notes for a matching published manifest. Give server-only
+  changes their own note even when the client is unchanged.
 - Each successful channel switch records the release with the new pointer. Retrying the same
   publication leaves the history unchanged. Rollback selects the prior version and its notes.
   Each channel and the launcher retain up to ten entries on the page. Dates use UTC.
@@ -173,7 +181,7 @@ the VPS quarantines the candidate while Nightly clients may still need to roll b
 ## Publish, verify and roll back
 
 ```sh
-python3 cloud.py --owner "$OWNER" publish nightly /absolute/path/to/full.mrpack "BC27 preview 1"
+python3 cloud.py --owner "$OWNER" publish nightly /absolute/path/to/full.mrpack "BC27 preview 1" --note "Builders can now sell a half load of construction supplies."
 python3 cloud.py --owner "$OWNER" publish beta /absolute/path/to/full.mrpack "BC27 preview 1"
 python3 cloud.py --owner "$OWNER" publish stable /absolute/path/to/full.mrpack "BC27 preview 1"
 python3 cloud.py --owner "$OWNER" rollback stable
