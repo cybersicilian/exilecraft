@@ -82,7 +82,7 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
-**2026-12-27 · Nightly 0.1.0-alpha.20261227.2 · d23d29704** · Paired publish via #3706. Mac profile 1f1581fa8ee4 selected, 14,047 hashes verified. Previous 3791a699670c retained. Java 21 buildMods and Tide passed after Core test classpath fix. 445 client and 395 server jars, 391 shared identical. Loopback boot enabled four data packs, saved and exited 0. Release receipt and logs in 2026-12-27/ple/work. Launcher remains 1.1.2 build 103.
+**2026-12-27 · Nightly 0.1.0-alpha.20261227.3 · 57e5c5dd6** · Paired via #3706. Mac e46986dbba29, 14,047 hashes verified. Retained 1f1581fa8ee4. 63 Core tests passed. 445 client / 395 server JARs, 391 shared identical. Loopback loaded PacketFrameMixin, enabled four packs, saved and exited 0. Receipts in 2026-12-27/ple/work/fix. Use Exilecraft launcher 1.1.2 build 103 for play.
 
 **2026-12-27 · [Field trials](http://exo/office/o-dc77257d808e) · [#3705](https://github.com/cybersicilian/exilecraft/issues/3705).** c594a2d367 adds a priced half load, faded tracks and private Delve recall. It protects a single fork return and the opening shelf allowance. A receipt plus an unseen move can still look alike until a full count. e0956b7ac6 updates 27,093 entries in 531 systems. Maps matched d23d29704. Checked 17 Java files, two language files and bounded models. No build or play. [Prior trials](docs/handoff/current-state-archive.md) · [Shelf rules](docs/economy.md).
 
@@ -96,7 +96,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
 
-**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched be4cc69ad377, rechecked at 13:36 MST and reopened on Java 1.21.1 at 13:42. Public status omits the running SHA. Previous pair a451986a24ee / 3791a699670c. 2,272,320-byte join failed. Core split fix source only ([#3708](https://github.com/cybersicilian/exilecraft/issues/3708)). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
+**2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) Nightly points at 519f4b07aedc. Waiting for idle promotion. Previous be4cc69ad377. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
 **2026-12-27 · [#3706](https://github.com/cybersicilian/exilecraft/issues/3706)** · [Download](https://mc.iancaltabiano.com/download) shows live builds, automatic #changelog and #requirements. See [publishing](launcher/delivery/README.md) and [Java routing](launcher/delivery/DNS.md).
 
@@ -161,7 +161,7 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
-- Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Build the paired fix when requested. Check server split IDs and authenticated join and rejoin.
+- Agents, M, [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) — Confirm the running server and signed-in world entry twice.
 
 - Human, M, [#3705](https://github.com/cybersicilian/exilecraft/issues/3705) — On the next requested build test a full board, faded wheat offer, two returning visitors, moved sacks after restart and a refused Choir summon.
 
@@ -214,7 +214,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · Nightly 20261227.2 failed during configuration (2026-12-27/ple/work/join-evidence.log). Core PacketFrameMixin bounds NeoForge 21.1.267 outbound parts and removes padding. Java 21 standalone tests passed. Verify active SHA (#3707), server “Splitting” IDs and world entry twice on a paired release. No live fix yet.
+- [#3708](https://github.com/cybersicilian/exilecraft/issues/3708) · .2 failed on a 2,272,320-byte frame. .3 splits the reproduction in three with exact reassembly. Verify live entry twice through Exilecraft. h-7ac9c8 owns the check.
 
 - [#3700](https://github.com/cybersicilian/exilecraft/issues/3700) · Check alternate opening routes in the [Survival guide](http://exo/office/o-fe5ba64ffd76) with two players.
 
