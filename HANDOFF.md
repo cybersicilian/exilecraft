@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:42 MST, by codex-mcp-client: 1655f3bd36 adds Esc → API Keys and OpenAI writing alongside Claude and Jev (#3715). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:46 MST, by codex-mcp-client: 93151b74a adds 20 hand-fed machines and 50 optional act goals. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · [Multiblocks](docs/multiblocks.md) · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716)** · 93151b74a gives Acts 0–10 53 formed families including 20 hand-fed machines and adds 50 optional Ledger goals. All 29 advancement tests passed. Cached rules accepted 352 rotated frames and rejected 1,880 gaps. Eight Java files passed offline type analysis. No Gradle build or play.
+
 **2026-12-27 · [Stories & favours](docs/dialogue/favours.md) · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702)** · Legends adds 14 tracked favours, 41 species exchanges and local or parent renown. 19 isolated rule tests, 10 dialogue checks and cached Java type analysis passed. Pack unbuilt.
 
 **2026-12-27 · [#3715](https://github.com/cybersicilian/exilecraft/issues/3715)** · Esc → API Keys for owners and OPs. Test drafts and switch Jev, OpenAI or Claude live. Java 21 source analysis and two staging tests passed. Unbuilt.
@@ -153,6 +155,8 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Human, M, [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) — Verify machine use, plans and Ledger credit on the next requested combined build.
+
 - Blocked, S, [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) — Next requested build, verify owner, OP, denied guest and live key changes.
 
 - Human, S, [#3712](https://github.com/cybersicilian/exilecraft/issues/3712) — Verify the first fork and trophy return on the next requested pack build.
@@ -216,6 +220,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) · Run HandProcessGameTest, GreenhouseLadderGameTest and CloningVatGameTest with Frontier. Verify all acts in Survival, including remote client and rejoin.
 
 - [#3715](https://github.com/cybersicilian/exilecraft/issues/3715) · Run ApiKeysTest and OpenAiWriterTest, then verify model probes, isolation, rotation and writing on integrated and dedicated hosts. See [host settings](docs/exile-ai.md#server-api-keys).
 
@@ -305,6 +311,8 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
+- 2026-12-27 · [#3716](https://github.com/cybersicilian/exilecraft/issues/3716) · Count a formed family once by namespace and group, regardless of size. The minimum is 2 + ceil(act / 2). Credit hand-fed jobs on success and keep their goals optional to preserve existing routes.
+
 - [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Use the existing Brass Compass and gold arrow. The atlas filters find suitable host rock in the right ring. Leave individual veins to prospecting and underground biomes to cave maps.
 
 - [December 23–26 decisions](docs/handoff/decisions-archive.md#december-23-26)
@@ -324,6 +332,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 - **2026-12-27 15:41 MST** · codex-mcp-client · `h-d9ab24` — Stories & favours (#3702) adds 14 tracked quests, species lore for all 41 peoples, personal memories and settlement renown. **Next:** On the next requested build run FavourGameTest.chalkAndCopper and the two-player checks in docs/dialogue/favours.md (#3702).
 - **2026-12-27 15:39 MST** · codex-mcp-client · `h-176afc` — 145 Ledger directions clarified, including Haunt Lantern and all 34 skill checks (#3700). **Next:** On the next authorized build, check the Haunt Lantern hover and the Skills checklist under #3700.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:46 MST** · codex-mcp-client · `h-beed65` — 93151b74a adds 20 hand-fed machines and 50 optional act goals. **Next:** Verify the combined pack on the next requested build (#3716). **Issues:** opened #3716.
 - **2026-12-27 15:34 MST** · codex-mcp-client · `h-38849c` — Advancement text, wiki grids and read-only Ledger recipe examples (#3700). **Next:** Check Eye of Air before discovery and cycle First Spark outputs in the next authorized build.
 - **2026-12-27 15:37 MST** · codex-mcp-client · `main` `5994b08`→`636c970` (11 commits) · `h-d5ab64` — Heartblood Altar 1ec1405bf4 binds 20 boss items. Three offline tests, 21 recipe routes, syntax and model preview checked. No Gradle or game. **Next:** Run HeartbloodAltarGameTest and Survival on the next requested build (#3712). Progression validation also flags existing Fathom depths.csv mechanism values (#3675). **Decided:** Use a six-place Arcana tray and heartbeat at Act 1. Keep Create and oversized recipes at their machines. No health tax. **Issues:** opened #3712.
 - **2026-12-27 15:34 MST** · codex-mcp-client · `h-6ac9f4` — Act 2 Brass Compass gift and ten Overworld bearings. **Next:** Next requested build, run CompassBearingGameTest and paired play checks #3713. **Issues:** opened #3713, #3714.
