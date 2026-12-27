@@ -108,22 +108,25 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         Memory mem = memory(be);
         float[] o = mem.cells(kind, front, size);
 
-        resolveSprites();
-        Matrix4f m = pose.last().pose();
-        if (owned != null && bare != null) {
-            VertexConsumer vc = buffers.getBuffer(Sheets.translucentCullBlockSheet());
-            for (int r = 0; r < size; r++) {
-                for (int c = 0; c < size; c++) {
-                    int i = (r * size + c) * 2;
-                    texturedQuad(vc, pose.last(), 0.5f + o[i], 0.5f + o[i + 1], half, y, be.owns(r, c) ? owned : bare, light);
+        // The altar model supplies its own copper wells and basin. Items and rack ghosts still use the shared centres.
+        if (kind != StationKind.HEARTBLOOD_ALTAR) {
+            resolveSprites();
+            Matrix4f m = pose.last().pose();
+            if (owned != null && bare != null) {
+                VertexConsumer vc = buffers.getBuffer(Sheets.translucentCullBlockSheet());
+                for (int r = 0; r < size; r++) {
+                    for (int c = 0; c < size; c++) {
+                        int i = (r * size + c) * 2;
+                        texturedQuad(vc, pose.last(), 0.5f + o[i], 0.5f + o[i + 1], half, y, be.owns(r, c) ? owned : bare, light);
+                    }
                 }
-            }
-        } else {
-            VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
-            for (int r = 0; r < size; r++) {
-                for (int c = 0; c < size; c++) {
-                    int i = (r * size + c) * 2;
-                    quad(vc, m, 0.5f + o[i], 0.5f + o[i + 1], half, y, be.owns(r, c) ? OWNED : BARE);
+            } else {
+                VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
+                for (int r = 0; r < size; r++) {
+                    for (int c = 0; c < size; c++) {
+                        int i = (r * size + c) * 2;
+                        quad(vc, m, 0.5f + o[i], 0.5f + o[i + 1], half, y, be.owns(r, c) ? OWNED : BARE);
+                    }
                 }
             }
         }

@@ -26,7 +26,7 @@
       "frame": "goal",
       "icon": "exile_frontier:scorchsteel_ingot",
       "title": "Scorchsteel",
-      "description": "The Keeper leaves its cold crucible and scorchsteel. Set the Gearwork Heart in the crucible at a bench, and pick up the scorchsteel where it fell.",
+      "description": "The Keeper leaves its cold crucible and scorchsteel. Bind the Gearwork Heart and Cold Crucible at the Heartblood Altar, and pick up the scorchsteel where it fell.",
       "criteria": [
         {
           "kind": "have",
@@ -372,7 +372,7 @@
       ],
       "icon": "exile_frontier:kindled_crucible",
       "title": "A kindled crucible",
-      "description": "Pack the Keeper's Crucible with magma cream and cobalt for the Kindled Crucible. It wakes the Slag Regent.",
+      "description": "Offer the Keeper's Crucible, four magma cream and a cobalt ingot at the Heartblood Altar. Take the Kindled Crucible and reclaim the vessel. It wakes the Slag Regent.",
       "criteria": [
         {
           "kind": "have",
@@ -419,7 +419,7 @@
       ],
       "icon": "exile_frontier:storm_lens",
       "title": "A storm lens",
-      "description": "Make a Storm Lens: glass in a cobalt frame round a lightning rod. It draws a storm's lightning down to one point.",
+      "description": "Bind crystal glass, three cobalt ingots and a lightning rod into a Storm Lens at the Heartblood Altar. It draws a storm's lightning down to one point.",
       "criteria": [
         {
           "kind": "have",
@@ -692,7 +692,7 @@
       "icon": "exile_frontier:scorchsteel_ingot",
       "title": "Scorchsteel and the Crucible",
       "frame": "task",
-      "description": "The Keeper leaves its cold crucible and scorchsteel. Set the Gearwork Heart in the crucible at a bench, and pick up the scorchsteel where it fell.",
+      "description": "The Keeper leaves its cold crucible and scorchsteel. Bind the Gearwork Heart and Cold Crucible at the Heartblood Altar, and pick up the scorchsteel where it fell.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1128,7 +1128,7 @@
       "icon": "exile_frontier:kindled_crucible",
       "title": "The Kindled Crucible",
       "frame": "task",
-      "description": "Pack the Keeper's Crucible with magma cream and cobalt for the Kindled Crucible. It wakes the Slag Regent.",
+      "description": "Offer the Keeper's Crucible, four magma cream and a cobalt ingot at the Heartblood Altar. Take the Kindled Crucible and reclaim the vessel. It wakes the Slag Regent.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1160,7 +1160,7 @@
       "icon": "exile_frontier:storm_lens",
       "title": "A storm lens",
       "frame": "task",
-      "description": "Make a Storm Lens: glass in a cobalt frame round a lightning rod. It draws a storm's lightning down to one point.",
+      "description": "Bind crystal glass, three cobalt ingots and a lightning rod into a Storm Lens at the Heartblood Altar. It draws a storm's lightning down to one point.",
       "criteria": [
         {
           "kind": "advancement",

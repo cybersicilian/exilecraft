@@ -1,5 +1,12 @@
 # Design calls from the progression ledger
 
+## 2026-12-27 · Heartblood Altar
+
+Bind boss calls, equipment and trophy assemblies on a dedicated Arcana tray. Its copper, stone, dye and
+amethyst are available before the first call. Moving the Sounding Weight here also removes its late bench
+requirement. The heartbeat works the existing ingredients, so an injured party can prepare a rematch.
+Keep the Neo Vitae altar, industrial recipes and material conversions in their existing roles.
+
 > 2026-11-29: L_Ender's Cataclysm left the pack; calls about it below are void.
 
 Every real choice the 15 family audits made that changes the game (not balance numbers). Each has the options, the

@@ -399,7 +399,7 @@
       "required": false,
       "icon": "exile_frontier:keepers_crucible",
       "title": "The Crucible Kindled",
-      "description": "The Keeper leaves its crucible cold. Set the Gearwork Heart in it at a bench and it is the Keeper's Crucible.",
+      "description": "Bind the Cold Crucible to the Gearwork Heart at the Heartblood Altar to make the Keeper's Crucible.",
       "criteria": [
         {
           "kind": "have",

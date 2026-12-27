@@ -558,7 +558,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             else if (all && last != null) Cue.no(player, worldPosition, Why.MISSING);
             return;
         }
-        sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
+        sound(kind == StationKind.HEARTBLOOD_ALTAR ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         crafted(shown);
         com.cybersicilian.exile_core.multiblock.panel.MachineRecord.add(
                 com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost.store(this), made);   // the panel's Record band (#2556)

@@ -175,7 +175,12 @@ public final class CorePages {
                     if (icon != Items.STICK) r.maker(cat, Things.of(icon));
                     return cat;
                 });
-                r.page(new StationPages.Stump(c, Paper.id("/station/" + a.station().getPath() + "/" + path), grid, false, null));
+                ResourceLocation page = Paper.id("/station/" + a.station().getPath() + "/" + path);
+                if (a.station().equals(com.cybersicilian.exile_core.crafting.StationKind.HEARTBLOOD_ALTAR.id())) {
+                    r.page(new StationPages.Tray(c, page, grid, 3, 6, tr("heartblood_altar.work")));
+                } else {
+                    r.page(new StationPages.Stump(c, page, grid, false, null));
+                }
             }
             filed.add(rid);
         }

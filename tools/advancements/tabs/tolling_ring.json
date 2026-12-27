@@ -640,7 +640,7 @@
       ],
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "The Tuning Fork",
-      "description": "On the inlaid stump put copper in both upper corners and both middle sides, brass in the centre and amethyst below. Complete the listed milestones by any route.",
+      "description": "Make a Heartblood Altar on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
       "criteria": [
         {
           "kind": "have",
@@ -2594,7 +2594,7 @@
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "Make the Cracked Tuning Fork",
       "frame": "task",
-      "description": "On the inlaid stump put copper in both upper corners and both middle sides, brass in the centre and amethyst below. Complete the listed milestones by any route.",
+      "description": "Make a Heartblood Altar on an inlaid stump. Lay four copper ingots, one brass ingot and an amethyst shard in three wells. Work the side twice to bind the fork.",
       "criteria": [
         {
           "kind": "advancement",

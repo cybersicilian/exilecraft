@@ -68,6 +68,9 @@ public record StationKind(ResourceLocation id, int cap, float top, float span, V
      */
     public static final StationKind ARCANA_BENCH = add("arcana_bench", 4, 14, 14, BENCH, false, BENCH_SHELF, true);
 
+    /** Six offering wells on the back two rows. The front row is the altar's basin. */
+    public static final StationKind HEARTBLOOD_ALTAR = add("heartblood_altar", 3, 14, 12, BENCH, false, null, true);
+
     /**
      * The textile room's sewing table (#1809), for cloth and leather goods only (not a general station): a parts tray,
      * its places (4 to 12) from the sewing ladder (exile/station_ladders/sewing.json). It owns every recipe whose result

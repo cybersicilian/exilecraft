@@ -95,6 +95,7 @@ public final class CraftingRegistry {
         station(StationKind.ENGINEERING_BENCH, MapColor.METAL, SoundType.COPPER, 3.5f);
         station(StationKind.GRAND_ASSEMBLY_TABLE, MapColor.METAL, SoundType.NETHERITE_BLOCK, 5.0f);
         station(StationKind.ARCANA_BENCH, MapColor.COLOR_BROWN, SoundType.WOOD, 2.5f);
+        station(StationKind.HEARTBLOOD_ALTAR, MapColor.STONE, SoundType.DEEPSLATE, 3.5f);
         station(StationKind.SEWING_TABLE, MapColor.WOOD, SoundType.WOOD, 2.5f);
     }
 

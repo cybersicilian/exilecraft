@@ -148,6 +148,18 @@ yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyG
 | 3 | Bench at a scribe's desk | 5 | Arcana 45 | 9 | Superior | an inscription table, scroll forge or scribe's table (by tag), the workroom | The same block |
 | 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | the formed observatory against the bench (#2303), a ritual brazier (the ritual circle), the open sky over the bench (glass counts), the workroom | Workings at night or under a moon phase (`exile/sky_workings`) |
 
+### Heartblood Altar (Act 1)
+
+On the inlaid stump, set red dye between two copper ingots above an amethyst shard surrounded on the sides
+and below by five stone bricks. The altar trains Arcana. Use its side to see recipe cards. Each of the six
+copper wells holds a stack. Work the side again to draw a crimson ring around the result, three ingredients
+per heartbeat. The last beat gives the item. An empty hand takes an offering back.
+
+For the Tolling Ring, lay four copper ingots in one well, a brass ingot in another and an amethyst shard
+in a third. Two beats make the Cracked Tuning Fork. Use iron in place of brass in packs without Create.
+The altar also works boss trophies such as the Cold Crucible and Gearwork Heart. The Sounding Charge still
+needs a five-wide engineering grid, and Create's pressed, mixed and mechanical summons keep their machinery.
+
 ### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
 
 The vanilla anvils and smithing table are retired (#2410, Ian's cards 2026-12-06): the forge's anvil is the **Anvil**, Tinkers' anvil named for its metal (Ian's card 2026-12-06, [#2558](https://github.com/cybersicilian/exilecraft/issues/2558)): three blocks of one forging metal over seared stone, from Act 1 (iron). It works any metal no harder than its own, so an iron or bronze Anvil is forging tier 1 and a steel or harder one tier 2 (`forge/AnvilMetal`, `anvils.json` `tier_from_metal`); it is also an assembly bench and keeps Tinkers' broad-tool menu. The pack's Iron and Steel Anvils and the Scorched Anvil are cut into it; repair and renaming are Tinkers' own at its tables, which cost no XP (a loot name tag is written on a sign instead: write the name, then sneak-use the tag on it, `world/NameTagWriting`, #2481); trims are Tinkers modifiers at the Tinker Station.

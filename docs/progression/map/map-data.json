@@ -7434,6 +7434,11 @@
      "what": "the engineering bench"
     },
     {
+     "to": "exile_frontier:bosses",
+     "via": "place",
+     "what": "The Heartblood Altar binds boss calls and trophies from Act 1."
+    },
+    {
      "to": "manifold:grid_interface",
      "via": "gate",
      "what": "the engineering bench"
@@ -17827,6 +17832,13 @@
    "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials. Hundredcar pins show two stages of wear apart from exposure and tail length. A fitting preview compares the natural armour slot before a Hollow Star fight (#3078, #3200). The tuning stone holds the Mended Fork only after a successful call. Replacing the occupied stone returns its fork once (#3199).",
    "gap": "",
    "takes": [
+    {
+     "from": "exile_core:stations",
+     "via": "place",
+     "what": "The Heartblood Altar binds boss calls and trophies from Act 1.",
+     "known": true,
+     "optional": false
+    },
     {
      "from": "exile_frontier:foundry",
      "via": "place",
@@ -33604,13 +33616,13 @@
  "stats": {
   "matrix": {
    "subsystems": 531,
-   "links": 1816,
+   "links": 1817,
    "mods": 265
   },
   "ledger": {
-   "rows": 27093,
+   "rows": 27094,
    "byChange": {
-    "keep": 13933,
+    "keep": 13934,
     "loot": 525,
     "cut": 5629,
     "hide": 2651,
@@ -33624,7 +33636,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2814,
+     "keep": 2815,
      "merge": 236,
      "recipe": 440,
      "hide": 459,
@@ -33818,7 +33830,7 @@
      "5": 134,
      "0": 124,
      "3": 121,
-     "1": 121,
+     "1": 122,
      "6": 43,
      "4": 57,
      "8": 52,
