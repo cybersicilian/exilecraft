@@ -755,6 +755,12 @@ def sprite_for(rid: str):
     if im in W.models:
         tx = model_textures(im)
         m = W.models[im]
+        if m.get("loader") == "complicated_bees:bee_model" and "complicated_bees:item/bee" in W.tex:
+            # The custom loader draws the crown over a bee. Name matching
+            # alone finds only the six pixels of the crown on the Apiary tab.
+            bee = "complicated_bees:item/bee"
+            crown = im + "_crown"
+            return {"l": [bee, crown]} if crown in W.tex else {"i": bee}
         if m.get("loader") == "tconstruct:tool" and m.get("parts"):
             parts = sorted(m["parts"], key=lambda p: p.get("index", 0))
             ls = [resolve_ref(tx, tx[p["name"]]) for p in sorted(m["parts"], key=lambda p: -p.get("index", 0)) if p.get("name") in tx]
