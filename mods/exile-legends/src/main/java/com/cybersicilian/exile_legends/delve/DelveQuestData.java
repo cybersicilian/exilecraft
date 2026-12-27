@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -27,6 +28,7 @@ public final class DelveQuestData extends SavedData {
 
     /** One cast instance of {@code restless_dead} for a delve site. */
     public static final class Quest {
+        final UUID recallToken = UUID.randomUUID(); // invalidates old choices after recast, undo or reload
         public final int site;
         public final int thresholdRoom;
         public final int storyRoom;

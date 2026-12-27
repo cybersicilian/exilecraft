@@ -10,7 +10,7 @@ cutter out and becomes a second train. So the group cuts it near the tail, where
 the middle.
 
 **Read the cut (#3078).** Aim below the raised post on a surfaced joint. A crossbar means fewer than twelve cars
-trail it. A plain shaft leaves enough cars for another head. A hit rattles high or low respectively. A clang means
+trail it. Two stacked crossbars mark exactly eleven cars behind the joint: the largest short tail. A plain shaft leaves at least twelve cars behind, enough for another head. A hit rattles high or low respectively. A clang means
 the joint was shut at impact. The post follows the last server tick that had a live coupling box. It cannot promise
 a hit after the train moves. The older amber lamps still show which part of the train to follow.
 

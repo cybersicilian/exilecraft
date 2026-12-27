@@ -69,6 +69,8 @@ public final class HollowFittingsGameTest {
             player.setItemSlot(EquipmentSlot.HEAD, cap.createStack());
             h.assertTrue(FrontierCompat.springBoots(player) && FrontierCompat.heatLining(player),
                     "the smith's work did not reach the boss checks");
+            h.assertTrue(FrontierCompat.protection(player, true, true, false, false),
+                    "inspection did not combine fitted boots and lining with uncovered threats");
             var plain = armour("travelers_helmet").createStack();
             h.assertTrue(FrontierCompat.compare(player, plain, "NONE", "LOSE"), "last lining loss unreported");
             h.assertTrue(FrontierCompat.compare(player, cap.createStack(), "NONE", "KEEP"), "same coverage treated as a gain");
@@ -78,6 +80,8 @@ public final class HollowFittingsGameTest {
             h.assertTrue(FrontierCompat.compare(player, boots.createStack(), "KEEP", "SPARE"), "two linings stacked");
             player.setItemSlot(EquipmentSlot.FEET, boots.createStack());
             h.assertTrue(FrontierCompat.heatLining(player), "both linings disappeared");
+            h.assertTrue(FrontierCompat.protection(player, true, true, false, false),
+                    "duplicate lining changed the inspection");
             h.assertTrue(FrontierCompat.compare(player, plain, "NONE", "KEEP"), "second lining did not preserve cover");
             player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
             h.assertTrue(FrontierCompat.heatLining(player), "the remaining lining stopped working");

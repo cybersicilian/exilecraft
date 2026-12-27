@@ -48,6 +48,11 @@ public final class ReturnFooting {
 
     /** The traveller may occupy the departure pad. Check it before touching the far end. */
     public static boolean safe(ServerLevel level, Vec3 feet, EntityDimensions size, @javax.annotation.Nullable Entity traveller) {
+        return safe(level, feet, size, traveller, true);
+    }
+
+    static boolean safe(ServerLevel level, Vec3 feet, EntityDimensions size, @javax.annotation.Nullable Entity traveller,
+            boolean load) {
         double w = size.width() / 2.0, h = size.height();
         if (!(w > 0 && w <= 8 && h > 0 && h <= 64)) return false;
         AABB body = new AABB(feet.x - w, feet.y, feet.z - w, feet.x + w, feet.y + h, feet.z + w);
@@ -61,7 +66,10 @@ public final class ReturnFooting {
         // Travellers may have been away for days. A real return can reload just its destination chunks.
         for (int x = left >> 4; x <= right >> 4; x++) {
             for (int z = near >> 4; z <= far >> 4; z++) {
-                if (!LoadedBlockGrid.ready(level, x << 4, z << 4)) level.getChunk(x, z);
+                if (!LoadedBlockGrid.ready(level, x << 4, z << 4)) {
+                    if (!load) return false;
+                    level.getChunk(x, z);
+                }
             }
         }
         BlockPos low = new BlockPos(left, Mth.floor(body.minY - CONTACT), near);

@@ -77,6 +77,13 @@ public final class HollowGear {
         return false;
     }
 
+    /** The same gates used by the fight, captured without changing equipment. */
+    public record Protection(boolean draw, boolean heat, boolean arc, boolean glare) {}
+
+    public static Protection protection(Player player) {
+        return new Protection(tensium(player), lined(player), grounded(player), lens(player));
+    }
+
     public enum Change { NONE, GAIN, KEEP, LOSE, SPARE }
 
     public record Comparison(Change draw, Change heat) {

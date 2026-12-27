@@ -46,16 +46,9 @@ public final class ReachTravel {
 
     /** Record the home and spend the plate charge only after the player actually arrives. */
     public static boolean enter(ServerPlayer player, Reach reach) {
+        if (preflight(player, reach, true) != Entry.READY) return false;
         ServerLevel to = player.server.getLevel(reach.dimension);
-        if (to == null) {
-            ExileFrontier.LOG.warn("No level for the Reach {}; is its dimension data loaded?", reach.id);
-            return false;
-        }
-        // A second door cannot overwrite the one way home.
-        if (player.serverLevel() == to || (Reach.of(player.level()).isPresent()
-                && player.getPersistentData().contains(FROM))) return false;
         var body = player.getDimensions(Pose.STANDING);
-        if (!ReturnFooting.safe(player.serverLevel(), player.position(), body, player)) return false;
         ReachLanding.Arrival arrival = ReachLanding.arrive(to, body);
         if (arrival == null) return false;
         BlockPos landing = arrival.marker();
@@ -74,6 +67,26 @@ public final class ReachTravel {
         ExileHints.fire(player, "exile_frontier:reach_guide", "landing",
                 new HintTip.Where(Component.translatable(KEY + "landing", landing.getY()), HintTip.Anchor.block(landing)));
         return true;
+    }
+
+    enum Entry { READY, NO_LEVEL, ALREADY_BOUND, UNSAFE_HOME }
+
+    /** Read-only checks shared by the plate's inspection and the actual crossing. */
+    static Entry preflight(ServerPlayer player, Reach reach, boolean load) {
+        ServerLevel to = player.server.getLevel(reach.dimension);
+        if (to == null) {
+            if (load) {
+                ExileFrontier.LOG.warn("No level for the Reach {}; is its dimension data loaded?", reach.id);
+            }
+            return Entry.NO_LEVEL;
+        }
+        // A second door cannot overwrite the one way home.
+        if (player.serverLevel() == to || (Reach.of(player.level()).isPresent()
+                && player.getPersistentData().contains(FROM))) return Entry.ALREADY_BOUND;
+        if (!ReturnFooting.safe(player.serverLevel(), player.position(), player.getDimensions(Pose.STANDING), player, load)) {
+            return Entry.UNSAFE_HOME;
+        }
+        return Entry.READY;
     }
 
     private static boolean move(ServerPlayer player, ServerLevel to, double x, double y, double z) {

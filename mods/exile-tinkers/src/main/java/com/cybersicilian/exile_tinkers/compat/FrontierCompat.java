@@ -53,6 +53,12 @@ final class FrontierCompat {
         return result.draw().name().equals(draw) && result.heat().name().equals(heat);
     }
 
+    static boolean protection(net.minecraft.world.entity.player.Player player, boolean draw, boolean heat,
+            boolean arc, boolean glare) {
+        var result = com.cybersicilian.exile_frontier.boss.hollowstar.HollowGear.protection(player);
+        return result.draw() == draw && result.heat() == heat && result.arc() == arc && result.glare() == glare;
+    }
+
     static boolean heatLining(net.minecraft.world.entity.player.Player player) {
         return com.cybersicilian.exile_frontier.boss.hollowstar.HollowGear.lined(player);
     }

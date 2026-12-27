@@ -37,6 +37,65 @@ public final class BuildAsksGameTest {
         h.succeed();
     }
 
+    /** Two readers of the final order cannot turn a changed quote into a donation. */
+    @GameTest(template = "empty", batch = "commons_build_orders")
+    public static void finalOrderChangesBeforeTheClick(GameTestHelper h) {
+        var shop = TownShopGameTest.shop(h, "butcher");
+        var town = shop.town();
+        var money = shop.market();
+        var wanted = BuildAsks.wanted;
+        var receiver = BuildAsks.receive;
+        ServerPlayer first = TownShopGameTest.customer(h, 0);
+        ServerPlayer second = MockPlayers.join(h, "final_order_two");
+        int[] missing = {3}, space = {3}, stored = {0};
+        try {
+            BuildAsks.wanted = (level, at) -> at == town ? Map.of(Items.STICK, missing[0]) : wanted.apply(level, at);
+            BuildAsks.receive = (level, at, item, amount, simulate) -> {
+                if (at != town) return receiver.accept(level, at, item, amount, simulate);
+                int accepted = Math.min(amount, Math.min(space[0], missing[0]));
+                if (!simulate) { stored[0] += accepted; space[0] -= accepted; missing[0] -= accepted; }
+                return accepted;
+            };
+            second.moveTo(first.getX(), first.getY(), first.getZ(), 0, 0);
+            first.getInventory().clearContent();
+            second.getInventory().clearContent();
+            first.getInventory().setItem(0, new ItemStack(Items.STICK, 3));
+            second.getInventory().setItem(0, new ItemStack(Items.STICK, 3));
+            money.addTreasury(1_000_000 - money.treasury());
+            var quote = BuildAsks.postings(first, town).getFirst();
+            var other = BuildAsks.postings(second, town).getFirst();
+            check(h, quote.id().equals(other.id()) && quote.handIn() == 3, "readers did not share final quote");
+            long purse = Purse.balance(first), otherPurse = Purse.balance(second);
+            money.addTreasury(quote.each() * 3 - 1 - money.treasury());
+            long reduced = money.treasury();
+            check(h, !BuildAsks.deliver(first, town, quote.id(), true)
+                    && stored[0] == 0 && first.getInventory().countItem(Items.STICK) == 3
+                    && money.treasury() == reduced && Purse.balance(first) == purse, "one coin short accepted old terms");
+            money.addTreasury(quote.each() * 3 - money.treasury());
+            first.getInventory().setItem(0, new ItemStack(Items.STICK, 2));
+            check(h, !BuildAsks.deliver(first, town, quote.id(), true) && stored[0] == 0
+                    && first.getInventory().countItem(Items.STICK) == 2, "smaller stack accepted old terms");
+            first.getInventory().setItem(0, new ItemStack(Items.STICK, 3));
+            space[0] = 0;
+            check(h, !BuildAsks.deliver(first, town, quote.id(), true) && stored[0] == 0
+                    && first.getInventory().countItem(Items.STICK) == 3, "full store accepted old terms");
+            space[0] = 3;
+            check(h, BuildAsks.deliver(first, town, quote.id(), true), "funded final order refused");
+            check(h, !BuildAsks.deliver(second, town, other.id(), true), "second reader sold the completed order");
+            check(h, stored[0] == 3 && missing[0] == 0 && money.treasury() == 0
+                    && first.getInventory().countItem(Items.STICK) == 0
+                    && second.getInventory().countItem(Items.STICK) == 3
+                    && Purse.balance(first) - purse == quote.each() * 3 && Purse.balance(second) == otherPurse,
+                    "final order did not conserve goods and money");
+            h.succeed();
+        } finally {
+            BuildAsks.wanted = wanted;
+            BuildAsks.receive = receiver;
+            first.getInventory().clearContent();
+            MockPlayers.leave(second);
+        }
+    }
+
     @GameTest(template = "empty", batch = "commons_build_orders")
     public static void twoCarriersOneFundedOrder(GameTestHelper h) {
         var shop = TownShopGameTest.shop(h, "butcher");

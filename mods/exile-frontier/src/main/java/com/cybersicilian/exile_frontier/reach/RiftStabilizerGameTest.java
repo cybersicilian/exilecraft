@@ -17,6 +17,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,6 +46,12 @@ public final class RiftStabilizerGameTest {
     private static final ResourceLocation INDUSTRIAL_IRON = ResourceLocation.fromNamespaceAndPath("create", "industrial_iron_block");
 
     private RiftStabilizerGameTest() {}
+
+    private static boolean reports(FormedMasterBlockEntity master, ServerPlayer player, String suffix) {
+        return RiftStabilizer.reading(master, player.serverLevel(), player).stream()
+                .anyMatch(line -> line.getContents() instanceof TranslatableContents words
+                        && words.getKey().equals("exile_frontier.stabilizer." + suffix));
+    }
 
     private static void refused(GameTestHelper h, FormedMasterBlockEntity master, ServerLevel level,
             ServerPlayer player, BlockPos plate, BlockHitResult hit, String cause) {
@@ -233,6 +240,10 @@ public final class RiftStabilizerGameTest {
                 prior.put(cell.above(), to.getBlockState(cell.above()));
                 to.setBlockAndUpdate(cell.above(), Blocks.STONE.defaultBlockState());
             }
+            var beforeMarker = to.getBlockState(marker);
+            h.assertTrue(ReachLanding.inspect(to, player.getDimensions(net.minecraft.world.entity.Pose.STANDING))
+                    == ReachLanding.Inspection.BLOCKED && to.getBlockState(marker).equals(beforeMarker),
+                    "inspection missed the blocked landing or changed the marker");
             h.assertTrue(ReachLanding.arrive(to) == null, "found a destination without headroom");
             FormService.use(h.getLevel(), plate, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
             h.assertTrue(player.serverLevel() == h.getLevel() && !player.getPersistentData().contains(ReachTravel.FROM)
@@ -368,19 +379,38 @@ public final class RiftStabilizerGameTest {
                     "nearby opening diverted the trip");
             overworld.setBlockAndUpdate(window, Blocks.AIR.defaultBlockState());
             refused(h, master, overworld, player, plateAbs, plateHit, "out-of-frame decoy");
+            h.assertTrue(reports(master, player, "window_empty"), "misread out-of-frame decoy");
             overworld.setBlockAndUpdate(window, full.setValue(RiftBlock.BRIEF, true));
             refused(h, master, overworld, player, plateAbs, plateHit, "brief opening");
+            h.assertTrue(reports(master, player, "window_brief"), "misread brief opening");
             overworld.setBlockAndUpdate(window, full);
             overworld.setBlockAndUpdate(spare, other);
             refused(h, master, overworld, player, plateAbs, plateHit, "two destinations");
+            h.assertTrue(reports(master, player, "window_multiple"), "misread two destinations");
             overworld.setBlockAndUpdate(spare, full);
             refused(h, master, overworld, player, plateAbs, plateHit, "two openings into one Reach");
+            h.assertTrue(reports(master, player, "window_multiple"), "misread two openings into one Reach");
             overworld.setBlockAndUpdate(spare, Blocks.AIR.defaultBlockState());
             overworld.setBlockAndUpdate(decoy, Blocks.AIR.defaultBlockState());
+
+            boolean pending = longNoon.getChunkSource().getChunkNow(0, 0) == null;
+            h.assertTrue(reports(master, player, "bound") && !reports(master, player, "charge"),
+                    "a charged crossing did not name its Reach or demanded a second payment");
+            if (pending) h.assertTrue(reports(master, player, "landing_unloaded"),
+                    "pending landing appeared safe or blocked");
+            player.setShiftKeyDown(true);
+            FormService.use(overworld, plateAbs, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, plateHit);
+            h.assertTrue(!pending || longNoon.getChunkSource().getChunkNow(0, 0) == null,
+                    "inspection loaded the origin");
+            player.setShiftKeyDown(false);
+            h.assertTrue(player.level() == overworld && !player.getPersistentData().contains(ReachTravel.FROM)
+                    && BeamCharge.get(master) == RiftStabilizer.CROSS_FE,
+                    "inspection crossed, saved a trip or spent charge");
 
             // A good receiver never makes an unsupported departure safe to record.
             var origin = player.position();
             player.moveTo(origin.add(0, 0.5, 0));
+            h.assertTrue(reports(master, player, "unsafe_home"), "missed unsafe footing at the plate");
             FormService.use(overworld, plateAbs, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, plateHit);
             h.assertTrue(player.level() == overworld && !player.getPersistentData().contains(ReachTravel.FROM)
                     && BeamCharge.get(master) == RiftStabilizer.CROSS_FE, "unsupported departure spent a crossing");
@@ -390,6 +420,9 @@ public final class RiftStabilizerGameTest {
             h.assertTrue(player.level().dimension().equals(Reach.LONG_NOON.dimension),
                     "using the charged plate sends the player to exile_frontier:long_noon, was " + player.level().dimension().location());
             h.assertTrue(BeamCharge.get(master) == 0L, "one crossing spent CROSS_FE from the port");
+            var empty = RiftStabilizer.reading(master, overworld, player);
+            h.assertTrue(empty.stream().anyMatch(line -> line.getContents() instanceof TranslatableContents words
+                    && words.getKey().equals("exile_frontier.stabilizer.charge")), "missed a depleted port");
 
             var arrival = ReachLanding.arrive(longNoon);
             h.assertTrue(arrival != null && player.blockPosition().equals(arrival.feet()), "wrong arrival cell");

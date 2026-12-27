@@ -98,6 +98,8 @@ public final class HundredcarGameTest {
             HundredcarView.PieceView v = HundredcarView.of(boss).iterator().next();
             helper.assertTrue(v.lids.equals(lids) && !v.open(-1) && !v.open(99), "lid or end index " + i);
             helper.assertTrue(!v.amber(87) && v.amber(88), "twelve behind vs eleven");
+            helper.assertTrue(!v.lastShortPin(87) && v.lastShortPin(88) == (i == 0)
+                    && !v.lastShortPin(98) && !v.lastShortPin(99), "eleven-car mark " + i);
             helper.assertTrue(v.open(87) == (i == 0 || i == 4), "dry coupling " + i);
             helper.assertTrue(v.open(88) == (i == 0) && v.open(98) == (i == 0), "buried or stale coupling " + i);
             helper.assertTrue(v.wear(87) == (v.open(87) ? 1 : 0) && v.wear(88) == (i == 0 ? 2 : 0)
@@ -123,6 +125,19 @@ public final class HundredcarGameTest {
         var current = HundredcarView.of(boss).iterator().next();
         helper.assertTrue(current.wear(87) == 1 && !current.open(88) && current.wear(88) == 0 && current.lids.isEmpty(),
                 "whole train did not reappear with the correct bounds");
+        // After shortening and rejoining, the mark follows the current piece length.
+        for (int cars : new int[] {12, 13, 89, 100}) {
+            TrainPath resized = new TrainPath(cars);
+            resized.lay(new TrainPath.Point(0, 64, 0), 1, 0, 0);
+            BitSet all = new BitSet();
+            all.set(0, cars - 1);
+            HundredcarView.accept(new HundredcarView.Sync(boss, List.of(new HundredcarView.PieceState(7, cars,
+                    runs, true, cars, 0, 64, 0, HundredcarView.PieceState.layout(resized), new byte[0],
+                    HundredcarView.indicators(new BitSet(), all)))));
+            var resizedView = HundredcarView.of(boss).iterator().next();
+            helper.assertTrue(resizedView.lastShortPin(cars - 12) && !resizedView.lastShortPin(cars - 11),
+                    "mark did not follow piece length " + cars);
+        }
         HundredcarView.forget(boss);
         helper.succeed();
     }

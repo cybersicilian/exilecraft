@@ -170,10 +170,10 @@ public final class DelveQuestGameTest {
         var commands = new com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>();
         DelveReturn.register(commands);
         for (String kind : new String[]{"personal", "shared"}) {
-            var path = commands.findNode(java.util.List.of("delve_return", "site", kind));
-            var click = DelveReturn.choice(kind, SITE_REST).getStyle().getClickEvent();
+            var path = commands.findNode(java.util.List.of("delve_return", "site", "actor", "token", kind));
+            var click = DelveReturn.choice(kind, pending, a).getStyle().getClickEvent();
             h.assertTrue(path != null && path.getCommand() != null && click != null
-                    && click.getValue().equals("/delve_return " + SITE_REST + " " + kind),
+                    && click.getValue().equals("/delve_return " + SITE_REST + " " + a + " " + pending.recallToken + " " + kind),
                     "a return choice no longer addresses its own command");
             var parsed = commands.parse(click.getValue().substring(1),
                     h.getLevel().getServer().createCommandSourceStack());
@@ -186,10 +186,19 @@ public final class DelveQuestGameTest {
         var shared = DelveReturn.account(pending, SITE_REST, observer, true);
         var alone = DelveReturn.account(pending, SITE_REST, observer, false);
         var learned = DelveReturn.account(pending, SITE_REST, a, false);
-        h.assertTrue(shared.size() == 2 && shared.equals(DelveReturn.account(pending, SITE_REST, a, true))
-                && shared.get(1).equals(net.minecraft.network.chat.Component.translatable(
+        var familiar = DelveReturn.account(pending, SITE_REST, a, true);
+        h.assertTrue(shared.size() == 3 && shared.get(1).equals(net.minecraft.network.chat.Component.translatable(
+                        "exile_legends.delve.return.others_saw"))
+                && familiar.get(1).equals(net.minecraft.network.chat.Component.translatable(
+                        "exile_legends.delve.return.previously_seen"))
+                && shared.get(2).equals(familiar.get(2)), "public familiarity or privacy");
+        h.assertTrue(shared.get(2).equals(net.minecraft.network.chat.Component.translatable(
                         "exile_legends.delve.story.told", pending.keeper, pending.storyLine)),
                 "private evidence entered a public account");
+        h.assertTrue(DelveReturn.validChoice(pending, a, a.toString(), pending.recallToken.toString())
+                && !DelveReturn.validChoice(pending, b, a.toString(), pending.recallToken.toString())
+                && !DelveReturn.validChoice(q, a, a.toString(), pending.recallToken.toString()),
+                "old choice followed another character or site instance");
         h.assertTrue(alone.size() == 2 && alone.get(1).equals(net.minecraft.network.chat.Component.translatable(
                         "exile_legends.delve.return.witness"))
                 && learned.size() == 5 && learned.getLast().equals(net.minecraft.network.chat.Component.translatable(

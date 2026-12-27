@@ -1350,6 +1350,8 @@
   "exile_legends.delve.return.prompt": "You return to %s. What will you recall?",
   "exile_legends.delve.return.shared": "[Shared knowledge]",
   "exile_legends.delve.return.personal": "[My record]",
+  "exile_legends.delve.return.previously_seen": "You have seen this:",
+  "exile_legends.delve.return.others_saw": "Others have seen this:",
   "exile_legends.delve.return.shared_title": "Shared knowledge of %s:",
   "exile_legends.delve.return.personal_title": "Your record of %s:",
   "exile_legends.delve.return.shared_empty": "No shared account has been gathered here yet.",

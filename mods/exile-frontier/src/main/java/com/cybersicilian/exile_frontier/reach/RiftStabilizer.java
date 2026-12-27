@@ -13,7 +13,11 @@ import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -65,6 +69,10 @@ public final class RiftStabilizer implements FormedBehaviour {
         if (!PLATE.equals(part) || hand != InteractionHand.MAIN_HAND) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level) || !(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
         if (sp.isSpectator()) return ItemInteractionResult.CONSUME;
+        if (sp.isShiftKeyDown() && stack.isEmpty() && sp.getOffhandItem().isEmpty()) {
+            Cue.read(sp, reading(m, level, sp));
+            return ItemInteractionResult.CONSUME;
+        }
         Optional<Reach> reach = rift(m, level);
         if (reach.isEmpty()) {
             Cue.no(sp, hit.getBlockPos(), Why.MISSING);
@@ -86,25 +94,58 @@ public final class RiftStabilizer implements FormedBehaviour {
         return ItemInteractionResult.CONSUME;
     }
 
+    /** A deliberate, non-consuming reading; the crossing always resolves the window again. */
+    static List<Component> reading(FormedMachine m, ServerLevel level, ServerPlayer player) {
+        var lines = new ArrayList<Component>();
+        Window window = window(m, level);
+        if (window.reach() == null) {
+            lines.add(Component.translatable("exile_frontier.stabilizer.window_" + window.reason()));
+        } else {
+            Reach destination = window.reach();
+            lines.add(Component.translatable("exile_frontier.stabilizer.bound",
+                    Component.translatable("exile_frontier.stabilizer.reach." + destination.id)));
+            if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CROSS_FE)) {
+                lines.add(Component.translatable("exile_frontier.stabilizer.charge"));
+            }
+            ReachTravel.Entry entry = ReachTravel.preflight(player, destination, false);
+            if (entry != ReachTravel.Entry.READY) {
+                lines.add(Component.translatable("exile_frontier.stabilizer." + entry.name().toLowerCase(java.util.Locale.ROOT)));
+            } else {
+                ServerLevel to = player.server.getLevel(destination.dimension);
+                ReachLanding.Inspection landing = ReachLanding.inspect(to, player.getDimensions(Pose.STANDING));
+                lines.add(Component.translatable("exile_frontier.stabilizer.landing_" + landing.name().toLowerCase(java.util.Locale.ROOT)));
+            }
+        }
+        return List.copyOf(lines);
+    }
+
     /**
      * The loaded, rotated window must contain one stable opening and otherwise air. A pocket elsewhere in
      * the machine or across the wall cannot divert a crossing. Do not guess when a data pack names two Reaches.
      */
+    record Window(Reach reach, String reason) {}
+
     static Optional<Reach> rift(FormedMachine m, ServerLevel level) {
+        return Optional.ofNullable(window(m, level).reach());
+    }
+
+    private static Window window(FormedMachine m, ServerLevel level) {
         Reach found = null;
+        String problem = null;
         for (var cell : m.layout().kept()) {
             if (cell.key() != 'W') continue;
             BlockPos pos = m.worldPos(cell);
-            if (!LoadedBlockGrid.ready(level, pos)) return Optional.empty();
+            if (!LoadedBlockGrid.ready(level, pos)) return new Window(null, "unloaded");
             BlockState state = level.getBlockState(pos);
             if (state.isAir()) continue;
-            if (found != null || state.hasProperty(RiftBlock.BRIEF) && state.getValue(RiftBlock.BRIEF)) {
-                return Optional.empty();
-            }
-            found = Reach.single(state).orElse(null);
-            if (found == null) return Optional.empty();
+            if (found != null) problem = "multiple";
+            if (state.hasProperty(RiftBlock.BRIEF) && state.getValue(RiftBlock.BRIEF)) problem = "brief";
+            Reach next = Reach.single(state).orElse(null);
+            if (next == null) problem = "ambiguous";
+            if (found == null) found = next;
         }
-        return Optional.ofNullable(found);
+        if (problem != null) return new Window(null, problem);
+        return found == null ? new Window(null, "empty") : new Window(found, null);
     }
 
     /** At rest the plate and port read the charge, as crossings left. */

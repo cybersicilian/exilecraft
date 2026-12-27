@@ -83,6 +83,11 @@ public final class HundredcarView {
             return n < path.couplings() && TrainRules.amber(path.cars(), n);
         }
 
+        /** The furthest cut that leaves a rear too short to dig, if this pin is currently hittable. */
+        public boolean lastShortPin(int n) {
+            return open(n) && TrainRules.cut(path.cars(), n).rear() == TrainRules.AMBER;
+        }
+
         /** Whether the coupling behind car {@code n} stands open. */
         public boolean open(int n) {
             return n >= 0 && n < path.couplings() && n + 1 < deepFrom && pins.get(n)
