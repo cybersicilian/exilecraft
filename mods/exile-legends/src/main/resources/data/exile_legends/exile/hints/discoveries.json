@@ -1,0 +1,14 @@
+{
+  "discovery_magma_hearth": {
+    "trigger": "look",
+    "match": "exile_legends:magma_hearth",
+    "text": "exile_legends.hint.discovery_magma_hearth",
+    "tooltip": true
+  },
+  "discovery_carving": {
+    "trigger": "craft",
+    "match": "exile_legends:carving_chisel",
+    "text": "exile_legends.hint.discovery_carving",
+    "tooltip": true
+  }
+}

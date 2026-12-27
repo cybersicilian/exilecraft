@@ -1,0 +1,86 @@
+{
+  "discovery_sculk_tuning_bell": {
+    "trigger": "look",
+    "match": "exile_frontier:sculk_tuning_bell",
+    "text": "exile_frontier.hint.discovery_sculk_tuning_bell",
+    "tooltip": true
+  },
+  "discovery_seal_winch": {
+    "trigger": "look",
+    "match": "exile_frontier:seal_winch",
+    "text": "exile_frontier.hint.discovery_seal_winch",
+    "tooltip": true
+  },
+  "discovery_hangar_lock": {
+    "trigger": "look",
+    "match": "exile_frontier:hangar_lock",
+    "text": "exile_frontier.hint.discovery_hangar_lock",
+    "tooltip": true
+  },
+  "discovery_feed_chute": {
+    "trigger": "look",
+    "match": "exile_frontier:feed_chute",
+    "text": "exile_frontier.hint.discovery_feed_chute",
+    "tooltip": true
+  },
+  "discovery_tally_board": {
+    "trigger": "look",
+    "match": "exile_frontier:tally_board",
+    "text": "exile_frontier.hint.discovery_tally_board",
+    "tooltip": true
+  },
+  "discovery_falconers_post": {
+    "trigger": "look",
+    "match": "exile_frontier:falconers_post",
+    "text": "exile_frontier.hint.discovery_falconers_post",
+    "tooltip": true
+  },
+  "discovery_muster_dais": {
+    "trigger": "look",
+    "match": "exile_frontier:muster_dais",
+    "text": "exile_frontier.hint.discovery_muster_dais",
+    "tooltip": true
+  },
+  "discovery_dial_keyhole": {
+    "trigger": "look",
+    "match": "exile_frontier:dial_keyhole",
+    "text": "exile_frontier.hint.discovery_dial_keyhole",
+    "tooltip": true
+  },
+  "discovery_casting_stone": {
+    "trigger": "look",
+    "match": "exile_frontier:casting_stone",
+    "text": "exile_frontier.hint.discovery_casting_stone",
+    "tooltip": true
+  },
+  "discovery_master_switch": {
+    "trigger": "look",
+    "match": "exile_frontier:master_switch",
+    "text": "exile_frontier.hint.discovery_master_switch",
+    "tooltip": true
+  },
+  "discovery_weighing_altar": {
+    "trigger": "look",
+    "match": "exile_frontier:weighing_altar",
+    "text": "exile_frontier.hint.discovery_weighing_altar",
+    "tooltip": true
+  },
+  "discovery_sextons_lectern": {
+    "trigger": "look",
+    "match": "exile_frontier:sextons_lectern",
+    "text": "exile_frontier.hint.discovery_sextons_lectern",
+    "tooltip": true
+  },
+  "discovery_grave_lid": {
+    "trigger": "look",
+    "match": "exile_frontier:grave_lid",
+    "text": "exile_frontier.hint.discovery_grave_lid",
+    "tooltip": true
+  },
+  "discovery_lich_throne": {
+    "trigger": "look",
+    "match": "exile_frontier:lich_throne",
+    "text": "exile_frontier.hint.discovery_lich_throne",
+    "tooltip": true
+  }
+}

@@ -614,6 +614,8 @@
   "exile_commons.locksmith.greet.1": "Lockpicks, and locks of iron or brass. Steel once the Foundry Keeper is down.",
   "exile_commons.locksmith.greet.2": "Fit a lock yourself: sneak and use it on a door, gate or chest.",
   "exile_commons.locksmith.greet.3": "Brass is harder to pick than iron, and steel is harder still.",
+  "exile_commons.hint.discovery_bunkroom": "A town can put up three workers in a bunkroom. Set three beds together in one room and keep the weapon racks elsewhere.",
+  "exile_commons.hint.discovery_archive": "A town can keep its own Chronicle. Give a room six bookshelves and a bare lectern. Leave beds and stoves out, then use the lectern to read the Archive.",
   "exile_commons.hint.law.owned": "What is in a townsperson's room or a town building is theirs. Whatever you take from it is theft and bears the owner's mark.",
   "exile_commons.hint.law.seen": "Someone saw that. In a minute they report it to the law, unless you talk them out of it first.",
   "exile_commons.hint.law.unseen": "Nobody saw you. The owner will miss it, but can't say who took it.",

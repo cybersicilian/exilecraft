@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 11:46 MST, by codex-mcp-client: Paired player and full-server Nightlies in one conditional R2 update. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 11:48 MST, by codex-mcp-client: Added 50 contextual hints across seven modules. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -81,6 +81,8 @@ Further work and its latest recorded status are in the [2026-12-20 status archiv
 Additional current work is recorded in [the current state archive](docs/handoff/current-state-archive.md).
 
 ## Current state
+
+**2026-12-27 · Hints.** Seven modules add 50 one-time discoveries in `exile/hints/discoveries.json`. HintBook passed 60 subjects and 23 block recalls offline. No missing cards in `tools/pack-audit/howto_coverage.py`. No build or boot.
 
 **2026-12-27 · Private alpha 44f91ba79 · [route guide](http://exo/office/o-fe5ba64ffd76) · [#3700](https://github.com/cybersicilian/exilecraft/issues/3700).** e93aa0947 + 4de722f64 fix alternate credit, machine order, wake and Heart recovery. Expanded optional goals leave 99 route markers in place. Non-route objectives now total 96/88/80/76, including 55 new compound challenges. Run `python3 -B -m unittest discover -s tools/advancements -p 'test_landfall*.py'` (12 passed), then `python3 -B tools/advancements/walk.py --quiet`. Packaged walk reached Act 10. 467 single-action omissions blocked completion. [#3337](https://github.com/cybersicilian/exilecraft/issues/3337) needs two signed-in players from Wake to rejoin.
 
@@ -302,11 +304,11 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 11:48 MST** · codex-mcp-client · `h-475ea5` — Added 50 contextual hints across seven modules. **Next:** Data only.
 - **2026-12-27 11:46 MST** · codex-mcp-client · `h-5cb5fe` — Paired player and full-server Nightlies in one conditional R2 update. **Next:** Keep #3707 for signed-in direct join, off-host restore and real second-build migration/rollback on disposable data.
 - **2026-12-27 11:34 MST** · codex-mcp-client · `h-ee14ec` — Shipped Exilecraft launcher 1.1.0 with signed self-update, compact controls and changelog at the same unlisted link. **Next:** Existing preview users need one new ZIP.
 - **2026-12-27 11:21 MST** · codex-mcp-client · `h-e71bb7` — Hosted the player ZIP on the verified personal Worker. **Next:** Use share to replace the ZIP.
 - **2026-12-27 11:17 MST** · codex-mcp-client · `h-122caf` — Private Alpha a451986a24ee passed both probes and Mac Minecraft status through game-only SSH. **Next:** Keep #3707 open for signed-in play, provider backup coverage, off-host restore and a real two-release rehearsal with disposable data.
-- **2026-12-27 11:06 MST** · codex-mcp-client · `h-0d8dc6` — Deployed launcher-only read access on personal Cloudflare (#3706). **Next:** Test a second approved build with players before promoting stable (#3706) and complete signed-in game acceptance (#3703).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

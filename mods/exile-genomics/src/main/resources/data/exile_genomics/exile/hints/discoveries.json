@@ -1,0 +1,27 @@
+{
+  "discovery_temper": {
+    "trigger": "look_entity",
+    "match": "minecraft:rabbit|minecraft:pig",
+    "text": "exile_genomics.hint.discovery_temper"
+  },
+  "discovery_shelter": {
+    "trigger": "look_entity",
+    "match": "minecraft:sheep",
+    "text": "exile_genomics.hint.discovery_shelter"
+  },
+  "discovery_crossing": {
+    "trigger": "look",
+    "match": "minecraft:wheat",
+    "text": "exile_genomics.hint.discovery_crossing"
+  },
+  "discovery_seed_lines": {
+    "trigger": "pickup",
+    "match": "minecraft:beetroot_seeds|minecraft:wheat_seeds",
+    "text": "exile_genomics.hint.discovery_seed_lines"
+  },
+  "discovery_winter_cross": {
+    "trigger": "look",
+    "match": "minecraft:beetroots",
+    "text": "exile_genomics.hint.discovery_winter_cross"
+  }
+}
