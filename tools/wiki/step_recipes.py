@@ -29,6 +29,14 @@ class StepRecipes:
         for item in self.targets.get(rid, []):
             if rows := self.by_item.get(item):
                 i = min(rows, key=rank)
+                # A conversion can own the bare item ID (e.g. white sail).
+                # Teach the grid from ingredients before swapping a variant.
+                chosen = self.site.w["recipes"][i]
+                if (chosen["ty"] == "minecraft:crafting_shapeless" and len(chosen["in"]) == 1
+                        and chosen["in"][0].get("n", 1) == chosen["out"][0].get("n", 1) == 1):
+                    grids = (j for j in rows if (r := self.site.w["recipes"][j]).get("g")
+                             and len(r["in"]) > 1 and item in r["out"][0].get("o", []))
+                    i = min(grids, key=rank, default=i)
                 if i not in seen:
                     seen.add(i)
                     yield self.site.w["recipes"][i]

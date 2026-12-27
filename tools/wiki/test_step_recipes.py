@@ -37,6 +37,26 @@ class RecipeHelpTests(unittest.TestCase):
             self.assertIn("2 × silver ingots", html)
             self.assertIn("ender pearl", html)
 
+    def test_sail_grid_beats_an_item_named_conversion(self):
+        item = "create:white_sail"
+        rows = []
+        build.add_recipe(item, {"type": "minecraft:crafting_shapeless",
+                         "ingredients": [{"item": "simulated:white_symmetric_sail"}],
+                         "result": {"id": item}}, "simulated", rows)
+        build.add_recipe("create:crafting/kinetics/white_sail", {
+            "type": "minecraft:crafting_shaped", "pattern": ["WS", "SA"],
+            "key": {"W": {"tag": "minecraft:wool"}, "S": {"item": "minecraft:stick"},
+                    "A": {"item": "create:andesite_alloy"}},
+            "result": {"id": item, "count": 2}}, "create", rows)
+        for recipes in (rows, rows[::-1], rows[:1]):
+            guide = StepRecipes(site_with(recipes), {"sails": [item]})
+            recipe, = guide.choices("sails")
+            if len(recipes) == 1:
+                self.assertEqual(recipe["id"], item)
+            else:
+                self.assertEqual(recipe["g"][0][0]["tag"], "minecraft:wool")
+                self.assertEqual(recipe["out"][0]["n"], 2)
+
     def test_process_and_unordered_recipe(self):
         rows = []
         build.add_recipe("test:smelt", {"type": "minecraft:smelting", "ingredient": {"item": "test:ore"},
