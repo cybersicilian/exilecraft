@@ -25,7 +25,7 @@ import java.util.function.Supplier;
  * <p>Pictures are sent as images ({@link JevProtocol}). If System One turns the images down (HTTP 400, 413, 415 or
  * 422) the same question is asked once more as text only, if the budget allows.
  *
- * <p>The key comes from {@code keySource} on every call (in the mod: {@code System.getenv("TYPESAFE_API_KEY")}); it
+ * <p>The key comes from {@code keySource} on every call; it
  * is only ever put in the Authorization header, never logged or stored.
  */
 public final class JevJudge implements JudgeService, AutoCloseable {
@@ -53,11 +53,15 @@ public final class JevJudge implements JudgeService, AutoCloseable {
 
     /** The production judge: system clock, the environment's key, a fresh HTTP client. */
     public static JevJudge fromEnvironment(JevConfig config, Consumer<String> log) {
+        return create(config, () -> System.getenv(JevConfig.KEY_ENV), log);
+    }
+
+    public static JevJudge create(JevConfig config, Supplier<String> key, Consumer<String> log) {
         HttpClient http = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofMillis(config.connectTimeoutMs()))
                 .followRedirects(HttpClient.Redirect.NEVER)
                 .build();
-        return new JevJudge(config, () -> System.getenv(JevConfig.KEY_ENV), http, System::currentTimeMillis, log);
+        return new JevJudge(config, key, http, System::currentTimeMillis, log);
     }
 
     /** True when the environment holds a key (it is not read further). */

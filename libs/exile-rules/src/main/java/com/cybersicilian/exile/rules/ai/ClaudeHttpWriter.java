@@ -26,7 +26,7 @@ import java.util.function.Supplier;
  * is an empty answer, and the {@code Scribe} shows the template. A rate limit, an overloaded API, a server error or a
  * dropped connection is tried again, twice at most and only inside the one whole-call timeout.
  *
- * <p>The key comes from {@code keySource} on every call (in the mod: {@code System.getenv("ANTHROPIC_API_KEY")}); it
+ * <p>The key comes from {@code keySource} on every call; it
  * is only ever put in the {@code x-api-key} header of a request to {@code endpoint}, never logged or stored.
  * Redirects are not followed, so it goes nowhere else. The log gets one line for each answered call (token counts)
  * and one for each failure (a status code and the API's error type); never text, a body or the key.

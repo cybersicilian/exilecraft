@@ -13,10 +13,23 @@ player's act read from the act tabs' roots (`progress/`: `Acts`, `Progress`, `Pr
 `ActCard`). The Ledger's Tree bookmark opens the advancement screen. Guide:
 [docs/progression/advancements.md](../../docs/progression/advancements.md).
 
+## Server API keys
+
+Open **Esc → API Keys** in a world. The local owner can use it without cheats. Multiplayer requires an
+explicit OP entry and an encrypted connection. Only enter keys on a host you trust with them.
+
+- Paste into Jev, OpenAI or Claude. **Test** checks access to the configured model from the host.
+  A blank field checks the current key. A draft never changes the running service until confirmed.
+- **Save** applies Jev. **Save+use** selects a writer and saves its key. **Use** switches to an existing key.
+  **Clear** removes a saved override and restores the corresponding environment key if present.
+  Changes apply to new requests. Existing text stays in the world.
+- Jev checks claims for both writers. Writing also needs `[ai] enabled` and remaining budget.
+  Model access does not guarantee permission or credit for generation. See [Exile AI](../../docs/exile-ai.md#server-api-keys).
+
 ## Jev, the judge (server only)
 
 On server start (dedicated or integrated) Exile Core installs Jev, TypeSafe System One, as `ExileServices.judge()`
-(`jev/JevSetup`, client in `libs/exile-rules` `judge/`). It needs `TYPESAFE_API_KEY` in the server's environment;
+(`jev/JevSetup`, client in `libs/exile-rules` `judge/`). It needs a saved Jev key or `TYPESAFE_API_KEY`;
 without it the judge is off and the rules decide. The key is never in config, logs or the pack. Tunables (endpoint,
 model, timeouts, 50 calls a day, cache) are in `serverconfig/exile_core-server.toml` under `jev`.
 That daily budget is the pack's only one: mods that ask the judge (Commons' room typer) keep no cap of their own (#79).

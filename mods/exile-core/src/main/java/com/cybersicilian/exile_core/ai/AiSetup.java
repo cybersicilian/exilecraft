@@ -7,6 +7,10 @@ import com.cybersicilian.exile.rules.ai.JevClaims;
 import com.cybersicilian.exile.rules.ai.Scribe;
 import com.cybersicilian.exile.rules.ai.Sheet;
 import com.cybersicilian.exile.rules.ai.Writer;
+import com.cybersicilian.exile.rules.ai.ClaudeHttpWriter;
+import com.cybersicilian.exile.rules.ai.OpenAiWriter;
+import com.cybersicilian.exile_core.keys.WorldKeys;
+import com.cybersicilian.exile_core.keys.WorldKeys.Provider;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.AiService;
 import com.cybersicilian.exile_core.api.ExileServices;
@@ -20,30 +24,16 @@ import java.util.List;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
- * Installs the writer service as {@code ExileServices.ai()} when a server starts and removes it when the server stops
- * (docs/exile-ai.md § Phases 2 and § Cost and budgets, #1656), the way {@code JevSetup} does the judge. Tunables are
- * the {@code [ai]} section of {@code serverconfig/exile_core-server.toml}; the section lives in the one server spec
- * JevSetup registers ({@link #define}). The key is read from the server environment ({@code ANTHROPIC_API_KEY}) and
- * is never in config, logs, the pack or the repo.
- *
- * <p>The claim judge is Jev ({@link JevClaims} over {@code ExileServices.judge()}, read on every call), unless
- * {@link #installJudge} puts another in. Exile Core installs no writer of its own: the live one, Claude over the JDK's
- * HTTP client (exile-rules' {@code ClaudeHttpWriter}; Ian, 2026-12-14: plain {@code java.net.http}, no new
- * dependency), is installed here through {@link #installWriter} by Exile Writer ({@code exile_writer}), a host-only
- * jar, as it loads (#3465), so only the machine that runs the world calls the API. Without that jar the
- * writer is off and every text is its template. With a writer and no Jev key no piece passes the second pass, so every
- * text is still its template. The writer's client is closed when the server stops.
- *
- * <p>The world's bible (#3464) is kept in the world's {@link AiStore} by whoever holds the ledger (Exile Legends, through
- * {@link #bibleKeeper}), once, and the writer reads it from there at each call as its cached prefix.
+ * Server writer. Exile Writer enables environment-based startup. An explicit selection in API Keys
+ * also opts the host in, including an integrated server without that optional jar. Both use the
+ * same world budget and Jev claim checks. Only the server supplies credentials.
  */
 public final class AiSetup {
-    public static final String KEY_ENV = "ANTHROPIC_API_KEY";
+    private static ModConfigSpec.ConfigValue<String> OPENAI_MODEL;
+    private static Budget budget;
+    private static Provider active;
 
     private static ModConfigSpec.BooleanValue ENABLED;
     private static ModConfigSpec.ConfigValue<String> MODEL;
@@ -53,14 +43,15 @@ public final class AiSetup {
     private static ModConfigSpec.ConfigValue<String> EFFORT;
     private static final List<String> EFFORTS = List.of("low", "medium", "high", "xhigh", "max");
 
-    /**
-     * What an adapter is given to build its writer. The key is not here: the adapter reads the environment itself.
-     * {@code bible} is the world's bible as the save keeps it, empty until one is kept.
-     */
-    public record Config(String model, String effort, int timeoutMs, Supplier<String> bible) {
+    public record Config(Provider provider, String model, String effort, int timeoutMs, Supplier<String> bible,
+                         Supplier<String> key) {
+        public Writer create() {
+            return provider == Provider.OPENAI ? new OpenAiWriter(model, timeoutMs, bible, key)
+                    : ClaudeHttpWriter.create(model, effort, timeoutMs, bible, key, ExileCore.LOGGER::info);
+        }
     }
 
-    /** No writer until Exile Writer (or a test) installs one. */
+    /** No implicit writer without the host adapter. */
     private static final Function<Config, Writer> NONE = c -> Writer.NONE;
     private static volatile Function<Config, Writer> writers = NONE;
     /** The writer of the running server, closed when it stops. */
@@ -73,9 +64,9 @@ public final class AiSetup {
 
     /** Adds the {@code [ai]} section to the server spec; JevSetup calls it while it builds that spec. */
     public static void define(ModConfigSpec.Builder b) {
-        b.comment("The writer (Claude). The API key is NOT set here: it is read from the server's ANTHROPIC_API_KEY",
-                "environment variable. Without it, or past a cap, every written piece is its template.")
+        b.comment("Choose a writer in Esc > API Keys. Keep credentials out of this synced file.")
                 .push("ai");
+        OPENAI_MODEL = b.comment("OpenAI Responses model with structured outputs.").define("openai_model", "gpt-5-mini");
         ENABLED = b.comment("False turns the writer off whatever the environment holds.").define("enabled", true);
         MODEL = b.comment("Writer model.").define("writer_model", "claude-opus-5-5");
         PER_DAY = b.comment("Writer calls allowed per UTC day; an answer read from the world save is free.")
@@ -88,13 +79,8 @@ public final class AiSetup {
         b.pop();
     }
 
-    public static void init() {
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> start(e.getServer()));
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
-    }
-
     /**
-     * The writer adapter: Exile Writer installs Claude as it loads, a test its own; null leaves none. Takes effect at
+     * The writer adapter: Exile Writer installs the host factory as it loads, a test its own; null leaves none. Takes effect at
      * the next server start.
      */
     public static void installWriter(Function<Config, Writer> factory) {
@@ -131,43 +117,47 @@ public final class AiSetup {
         });
     }
 
-    /** True when the server environment holds a writer key. */
-    public static boolean keyPresent() {
-        String key = System.getenv(KEY_ENV);
-        return key != null && !key.isBlank();
+    public static String model(Provider provider) {
+        return provider == Provider.OPENAI ? OPENAI_MODEL.get() : MODEL.get();
     }
 
-    private static void start(MinecraftServer server) {
-        ExileServices.installAi(AiService.NONE);
-        if (!ENABLED.get()) {
-            ExileCore.LOGGER.info("Writer off: disabled in the [ai] config");
+    public static boolean enabled() { return ENABLED.get(); }
+    public static Provider active() { return active; }
+
+    /** Key rotations need no new client. Switching providers never resets the day or world cap. */
+    public static void refresh(MinecraftServer server, WorldKeys keys) {
+        Provider provider = keys.writer();
+        if (!enabled() || keys.key(provider).isBlank() || (writers == NONE && !keys.selected())) {
+            closeWriter();
             return;
         }
-        if (!keyPresent()) {
-            ExileCore.LOGGER.info("Writer off: no {} in the server environment", KEY_ENV);
-            return;
-        }
+        if (active == provider) return;
+        closeWriter();
+        String model = model(provider);
         AiStore store = AiStore.get(server);
         Writer writer;
         try {
-            writer = writers.apply(new Config(MODEL.get(), EFFORT.get(), TIMEOUT_MS.get(), store::bible));
+            Config config = new Config(provider, model, EFFORT.get(), TIMEOUT_MS.get(), store::bible,
+                    () -> keys.key(provider));
+            writer = writers == NONE ? config.create() : writers.apply(config);
         } catch (RuntimeException | LinkageError e) {
-            ExileCore.LOGGER.info("Writer off: the writer adapter did not start ({})", e.toString());
+            ExileCore.LOGGER.warn("Writer adapter failed to start");
             return;
         }
-        if (writer == null || writer == Writer.NONE) {
-            ExileCore.LOGGER.info("Writer off: no writer adapter installed (Exile Writer is not in this install)");
-            return;
-        }
+        if (writer == null || writer == Writer.NONE) return;
         live = writer;
-        Budget budget = new Budget(PER_DAY.get(), PER_WORLD.get(), store.usage(), System::currentTimeMillis);
-        store.count(budget::snapshot);
+        active = provider;
+        if (budget == null) {
+            budget = new Budget(PER_DAY.get(), PER_WORLD.get(), store.usage(), System::currentTimeMillis);
+            store.count(budget::snapshot);
+        }
+        Budget shared = budget;
         // Persist the debit even when the world closes while an ordinary draft or rewrite is in flight.
         Writer charged = (sheet, brief, notes) -> {
             server.execute(store::setDirty);
             return writer.write(sheet, brief, notes);
         };
-        Scribe scribe = new Scribe(MODEL.get(), charged, claimJudge, budget, store);
+        Scribe scribe = new Scribe(model, charged, claimJudge, shared, store);
         ExileServices.installAi(new AiService() {
             @Override public CompletableFuture<Scribe.Written> write(Sheet sheet, String brief, String template) {
                 var result = scribe.write(sheet, brief, template);
@@ -188,16 +178,20 @@ public final class AiSetup {
 
             @Override public boolean on() { return true; }
 
-            @Override public int usedToday() { return budget.usedToday(); }
+            @Override public int usedToday() { return shared.usedToday(); }
 
-            @Override public int usedInWorld() { return budget.usedInWorld(); }
+            @Override public int usedInWorld() { return shared.usedInWorld(); }
         });
-        ExileCore.LOGGER.info("Writer on ({}, effort {}; {} calls a day, {} a world, {} spent, {} answers kept, bible {})",
-                MODEL.get(), EFFORT.get(), PER_DAY.get(), PER_WORLD.get(), store.calls(), store.size(),
-                store.bible().isEmpty() ? "not yet kept" : store.bible().length() + " characters");
+        ExileCore.LOGGER.info("Writer on ({}, {} calls a day, {} a world)", provider, PER_DAY.get(), PER_WORLD.get());
     }
 
-    private static void stop() {
+    public static void stop() {
+        closeWriter();
+        budget = null;
+    }
+
+    private static void closeWriter() {
+        active = null;
         ExileServices.installAi(AiService.NONE);
         Writer writer = live;
         live = Writer.NONE;
@@ -205,7 +199,7 @@ public final class AiSetup {
             try {
                 closeable.close();
             } catch (Exception e) {
-                ExileCore.LOGGER.debug("Writer client did not close cleanly", e);
+                ExileCore.LOGGER.debug("Writer client did not close cleanly");
             }
         }
     }
