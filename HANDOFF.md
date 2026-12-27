@@ -128,7 +128,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 **2026-12-27 · Checkout maintenance.** Retired 91 clean, integrated Exilecraft checkouts and retained all branches. The 209 remaining linked checkouts include 163 without exact integration and 26 Git locks. Keep local changes and outstanding test assignments intact. See h-4843f9.
 
-2026-12-27 #1733 #3701 · Verified 375 modifiers, 2,973 icons, 41 bodies in dist. Nightly .4 uses Exilecraft Icons.zip until updated. Check live.
+2026-12-27 #1733 #3701 · buildMods passed. Nightly .4 uses Exilecraft Icons.zip. Check live.
 
 [Landfall](http://exo/office/o-1bb1597d7059) · Act 1 reached in simulation only.
 
