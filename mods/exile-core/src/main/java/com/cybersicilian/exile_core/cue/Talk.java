@@ -73,11 +73,20 @@ public final class Talk {
         r.playToClient(Open.TYPE, Open.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onOpen.accept(msg)));
         r.playToServer(Choose.TYPE, Choose.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer player)) return;
+            dispatch(player, msg);
+        }));
+    }
+
+    static void dispatch(ServerPlayer player, Choose msg) {
+        if (!TalkOffers.selected(player, msg.option())) return;
+        try {
             Entity speaker = player.level().getEntity(msg.speaker());
             if (!(speaker instanceof Talker talker) || !speaker.isAlive()) return;
             if (!msg.option().equals(CLOSE) && player.distanceToSqr(speaker) > REACH * REACH) return;
             talker.choose(player, msg.option());
-        }));
+        } finally {
+            TalkOffers.finished(player, msg.option());
+        }
     }
 
     /** Opens (or refreshes) the box: {@code speaker} says {@code line}, with these buttons and then Close. */
@@ -89,6 +98,7 @@ public final class Talk {
     public static void open(ServerPlayer player, Entity speaker, Component line, List<Option> options,
             @org.jetbrains.annotations.Nullable net.minecraft.sounds.SoundEvent voice) {
         List<Option> shown = options.subList(0, Math.min(options.size(), MAX_OPTIONS));
+        TalkOffers.shown(player, shown);
         // Gossip: the first chat of the day with each person (not another player)
         if (!(speaker instanceof net.minecraft.world.entity.player.Player)
                 && com.cybersicilian.exile_core.event.NicheActs.oncePerDay(speaker, "chat:" + player.getUUID())) {

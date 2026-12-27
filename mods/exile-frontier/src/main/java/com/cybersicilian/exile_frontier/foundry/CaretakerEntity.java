@@ -64,6 +64,7 @@ public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.
     /** Client-side, read by the model. */
     public final AnimationState idleAnimation = new AnimationState();
     private int answersAt;
+    private final WakeSpares spares = new WakeSpares();
     /** Made in {@link #registerGoals}, which Mob's constructor calls before this class's fields are set. */
     private Rounds rounds;
     /** The sleeper it was sent to greet, and the game time it was sent; not saved (a greeting is for that wake only). */
@@ -128,7 +129,29 @@ public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.
 
     @Override
     public void choose(ServerPlayer player, String option) {
-        Dialogues.choose(player, this, TALK, this, option);
+        if (!spares.choose(player, this, option)) Dialogues.choose(player, this, TALK, this, option);
+    }
+
+    @Override
+    public List<com.cybersicilian.exile_core.cue.Talk.Option> offers(ServerPlayer player, String node) {
+        return "spares".equals(node) ? spares.buttons(player, this) : List.of();
+    }
+
+    @Override
+    public List<net.minecraft.world.item.ItemStack> answerIcons(ServerPlayer player, String destination) {
+        return "spares".equals(destination) ? spares.icons() : List.of();
+    }
+
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        spares.save(tag, registryAccess());
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        spares.load(tag, registryAccess());
     }
 
     /**
@@ -226,7 +249,8 @@ public class CaretakerEntity extends PathfinderMob implements Talker, Dialogues.
         greet = null;
         getLookControl().setLookAt(sleeper);
         puff();
-        Cue.say(this, Component.translatable(KEYS + "greet"), FrontierRegistries.CARETAKER_CREAK.get());
+        Cue.say(this, Component.translatable(KEYS + (spares.icons().isEmpty() ? "greet" : "greet.spare")),
+                FrontierRegistries.CARETAKER_CREAK.get());
     }
 
     @Override

@@ -70,6 +70,9 @@ public final class Dialogues {
         /** Items displayed on an answer leading to the given node, such as a service fee. */
         default List<ItemStack> answerIcons(ServerPlayer player, String destination) { return List.of(); }
 
+        /** Fresh server offers at a node, evaluated after its actions, such as real objects held for a traveller. */
+        default List<Talk.Option> offers(ServerPlayer player, String node) { return List.of(); }
+
         /** The speaker's own voice for the box and its farewell; null murmurs. */
         @Nullable
         default SoundEvent voice() { return null; }
@@ -140,6 +143,11 @@ public final class Dialogues {
                 .map(o -> new Talk.Option(node + SEP + o.index(), CharacterTags.labelByFacts(player,   // [Soldier] ...
                         o.choice().gate().all(), Component.translatable(o.choice().key())),
                         host.answerIcons(player, o.choice().to()))).toList();
+        List<Talk.Option> extra = host.offers(player, node);
+        if (!extra.isEmpty()) {
+            options = new java.util.ArrayList<>(options);
+            options.addAll(extra);
+        }
         Talk.open(player, speaker, line(player, s.line(), host), options, host.voice());
         s.actions().forEach(a -> host.afterOpen(player, a));
         return true;

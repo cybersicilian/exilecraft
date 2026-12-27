@@ -77,6 +77,19 @@
         {
           "label": ".ask.long",
           "to": "long"
+        },
+        {
+          "label": ".ask.spares",
+          "to": "spares"
+        }
+      ]
+    },
+    "spares": {
+      "line": ".spare.look",
+      "answers": [
+        {
+          "label": ".spare.back",
+          "to": "hello"
         }
       ]
     },
