@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-27 15:20 MST, by codex-mcp-client: Whistle and control hints use power and signals. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-27 15:34 MST, by codex-mcp-client: Act 2 Brass Compass gift and ten Overworld bearings. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,6 +82,8 @@ Additional current work is recorded in [the current state archive](docs/handoff/
 
 ## Current state
 
+**2026-12-27 · Brass Compass [#3713](https://github.com/cybersicilian/exilecraft/issues/3713)** · One at Shards and Steam or next login if missed. Use in open air for five metals or five surface biomes. Seven files type-checked against existing jars, ring data checked on three seeds, Acts 0–10 walked. Unbuilt.
+
 **2026-12-27 · [#3711](https://github.com/cybersicilian/exilecraft/issues/3711)** · Casting grips, pour and anvil cues. 86 rule paths passed. Unbuilt.
 
 **2026-12-27 · Nightly 0.1.0-alpha.20261227.3 · 57e5c5dd6** · Paired via #3706. Mac e46986dbba29, 14,047 hashes verified. Retained 1f1581fa8ee4. 63 Core tests passed. 445 client / 395 server JARs, 391 shared identical. Loopback loaded PacketFrameMixin, enabled four packs, saved and exited 0. Receipts in 2026-12-27/ple/work/fix. Use Exilecraft launcher 1.1.2 build 103 for play.
@@ -155,6 +157,9 @@ Further current-state details: [current state archive](docs/handoff/current-stat
 
 ## Triage
 
+- Human, S, [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) — Next requested build. Follow Lead, Silver and Dissonance with two players and verify private arrows and one gift per player.
+- Agents, M, [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) — Reconcile Fathom ledger and compatibility rows until both progression checks pass.
+
 - Human, M, [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) — Next requested pack. Lift a partial melt, pour and forge a blank unaided. Check aim and heat on two clients.
 
 - Agents, M, [#3710](https://github.com/cybersicilian/exilecraft/issues/3710) — Validate container hover and rejoin on .4 through Exilecraft.
@@ -211,6 +216,9 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Run CompassBearingGameTest and paired Survival checks, including full inventory, rejoin and Waymark.
+- [#3714](https://github.com/cybersicilian/exilecraft/issues/3714) · Separate audit failures in depths.csv and the compatibility matrix. Recheck the current index.
 
 - [#3711](https://github.com/cybersicilian/exilecraft/issues/3711) · Run CrucibleGameTest with Tinkers, CopperCastingGameTest, ForgeGameTest, CastAndFoldGameTest and ForgeHeatGameTest. Check both practice kits, including a cold strike, short pour and mid-draw reheat.
 
@@ -293,14 +301,9 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 ## Decisions
 
-- 2026-12-26 · #3641 keeps the actual return height on the trip. Crouching empty-handed recovers an old or damaged marker at the origin. The server retains the address until transfer succeeds.
+- [#3713](https://github.com/cybersicilian/exilecraft/issues/3713) · Use the existing Brass Compass and gold arrow. The atlas filters find suitable host rock in the right ring. Leave individual veins to prospecting and underground biomes to cave maps.
 
-- 2026-12-26 · [Spares, grazing and freight](docs/progression/DESIGN-CALLS.md#spares-grazing-and-freight-2026-12-26) use existing stock and species data. A displayed action belongs to one conversation. A receipt ends it to prevent duplicate clicks from reversing the transfer.
-
-- 2026-12-26 · Separate paid construction inventory from public or mobile chests. A funded workpiece is consumed when the matching builder succeeds. A hand carrier takes the actual goods and a saved quote. Read the 1.3.16 client data with `python3 tools/progression/route_costs.py` on Python 3.11+. Bulk ethanol doubles the yield at the same 400 recipe ticks.
-**2026-12-23 · [#3573](https://github.com/cybersicilian/exilecraft/issues/3573)**. Core's LocalMobCapMixin reuses the last nearby-player list within a single spawn calculation and skips an intermediate table resize on larger scans. Local javac and tools/perf/SpawnLookupBench passed. In three JVMs the synthetic radius-8, five-category scan made 356 vs 1,145 map calls and used 21–29% less CPU. Smaller one-category scans cost up to 0.56 µs extra. No pack build or in-game measurement yet.
-
-- 2026-12-23 · #3698. A remount can change the device number. Allow this only after reading the same file and matching its saved digest. Keep old markers unchanged and require exact legacy identity with readable gzip before rotation.
+- [December 23–26 decisions](docs/handoff/decisions-archive.md#december-23-26)
 
 - [December 18–20 decisions](docs/handoff/decisions-2026-12-18-20.md) include the earlier mob-cap, settlement, equipment and client choices.
 
@@ -314,6 +317,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:34 MST** · codex-mcp-client · `h-6ac9f4` — Act 2 Brass Compass gift and ten Overworld bearings. **Next:** Next requested build, run CompassBearingGameTest and paired play checks #3713. **Issues:** opened #3713, #3714.
 - **2026-12-27 15:20 MST** · codex-mcp-client · `h-1bfc73` — 1,085 NPC choices in 155 personal stories across 31 roles (#3702). **Next:** Run NeighbourTalkGameTest.personalStories and two-character Survival after the next pack build (#3702).
 - **2026-12-27 15:20 MST** · codex-mcp-client · `h-98f7a0` — Whistle and control hints use power and signals. **Next:** Next normal pack build.
 - **2026-12-27 15:19 MST** · codex-mcp-client · `h-223ca6` — Acts 0–3 casting and forging (#3711). **Next:** Run #3711 in next requested build. **Issues:** opened #3711.

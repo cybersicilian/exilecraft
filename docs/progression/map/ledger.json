@@ -25404,7 +25404,7 @@
 ["vanilla","minecraft:lodestone_compass","Lodestone Compass","item",5,"A compass used on a lodestone","hook","exploration","30","exile:survey_desk","the Ledger map (#51)"],
 ["vanilla","minecraft:map","Empty Map","item",1,"Paper and a compass","hook","exploration","5","exile:survey_desk","the Ledger map (#51)"],
 ["vanilla","minecraft:filled_map","Map","item",1,"A used map","hook","exploration","5","exile:survey_desk","the Ledger map (#51)"],
-["vanilla","exile_core:brass_compass","Brass Compass","item",1,"Brass ingots round an iron needle under a glass pane, at the workbench","keep","exploration","5","exile:workbench",""],
+["vanilla","exile_core:brass_compass","Brass Compass","item",1,"Three brass plates, a screw and a clear glass pane at the workbench, or supplied once at the start of Act 2","keep","exploration","5","exile:workbench",""],
 ["vanilla","exile_core:survey_chain","Survey Chain","item",1,"Eight iron nuggets as links round a brass tally, at the workbench","keep","exploration","5","exile:workbench",""],
 ["vanilla","exile_core:sextant","Sextant","item",3,"A spyglass on a brass frame, a silvered mirror and a bronze arc (bronze faces the sea spray), at the workbench","keep","exploration","15","exile:workbench",""],
 ["vanilla","exile_core:resonance_theodolite","Resonance Theodolite","item",6,"A diamond lens and a resonance cell on a brass mount with electrum contacts, on a wooden tripod, at the engineering bench","keep","exploration","38","exile:engineering_bench",""],

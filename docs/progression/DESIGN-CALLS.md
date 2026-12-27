@@ -16,6 +16,16 @@ ledger and generator. Collected from `families/*.md` on 2026-11-29; the family n
 Ruled by Ian, 2026-11-29: **fission** is Oritech's uranium reactor. New Age's thorium reactor, fuel and thorium ore are cut (create-power ledger), and its heat pipe stays for the solar heating plate. This overrides the create-power and late-tech defaults below.
 Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 
+## Brass Compass at Shards and Steam (#3713, 2026-12-27)
+
+Give a Brass Compass once when Act 2 opens, before the first cupel. Anyone who made one earlier can already
+take a bearing. Use it in open air to choose a metal or biome in one click. The gold arrow lasts twenty minutes
+or until another lead replaces it. A personal waymark stays put.
+
+A single rock can host several ores, and a biome name alone cannot tell you where lead forms. Use the atlas's
+ring and rock filters for rich deposits, show the depth range and let the player search for ore-bearing boulders.
+Check surface biomes at their anchor cells. This keeps cave maps, local scans and the theodolite useful.
+
 ## automata (Modular Golems, Summoning's constructs, #629)
 
 1. **Golem gear is cut (rule 6).** Modular Golems adds golem-only swords, axes, spears, mecha bows, cannons and about

@@ -8,7 +8,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.ToDoubleFunction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 
 /**
@@ -87,6 +89,20 @@ public final class RingLayout extends RingCells {
 
     void setRock(CountryRock rock) {
         this.rock = rock;
+    }
+
+    /** Candidate columns for a named biome. Use the same five probes as RingNiches.cells.
+     * Only a part of an anchor may actually carry its biome, so callers still check the surface. */
+    public List<BlockPos> anchorProbes(ResourceKey<Biome> biome) {
+        List<BlockPos> probes = new ArrayList<>();
+        for (var entry : anchors.entrySet()) {
+            if (!entry.getValue().biome().is(biome)) continue;
+            double[] c = centre(entry.getKey());
+            var mid = new BlockPos((int) c[0], 80, (int) c[1]);
+            int q = cellSize / 4;
+            probes.addAll(List.of(mid, mid.north(q), mid.east(q), mid.south(q), mid.west(q)));
+        }
+        return probes;
     }
 
     /** The rings, centre out (read-only). */

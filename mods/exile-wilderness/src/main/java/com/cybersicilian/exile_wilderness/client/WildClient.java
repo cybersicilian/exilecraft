@@ -32,6 +32,7 @@ public final class WildClient {
     /** The sign atlas needs to know every wood type before it builds its materials. */
     @SubscribeEvent
     static void clientSetup(FMLClientSetupEvent event) {
+        CompassScreen.initEvents();
         event.enqueueWork(() -> WoodSet.all().forEach(w -> Sheets.addWoodType(w.type)));
         event.enqueueWork(() -> com.cybersicilian.exile_core.map.MapLayers.register(new SurveyReadingLayer())); // #1790
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
