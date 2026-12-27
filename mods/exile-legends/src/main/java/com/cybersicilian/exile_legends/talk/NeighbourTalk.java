@@ -12,6 +12,8 @@ import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.cue.TalkOffers;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.progress.Progress;
+import com.cybersicilian.exile_legends.folk.FolkData;
+import com.cybersicilian.exile_legends.folk.PersonalStories;
 import com.cybersicilian.exile_legends.talk.TalkActions.Ctx;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,12 +46,17 @@ final class NeighbourTalk implements Dialogues.Host {
     final Settlement town;
     final String trade;
     final int act;
+    private final UUID listener;
+    private final PersonalStories stories;
+    private boolean later;
     final List<Talk.Option> buttons = new ArrayList<>();
 
     NeighbourTalk(Ctx ctx, TownspersonEntity speaker) {
         this.ctx = ctx;
         this.speaker = speaker;
         player = ctx.player();
+        listener = Characters.id(player);
+        stories = ctx.folk().stories;
         home = ctx.found().town();
         town = home.settlement;
         String job = ctx.person().profession;
@@ -114,6 +121,8 @@ final class NeighbourTalk implements Dialogues.Host {
     private void menu() {
         add(new Script(trade, "start"), trade.equals("local") ? text("settling") :
                 text("work.ask", Component.translatableWithFallback("exile_commons.trade." + trade, trade)));
+        add(new Script(trade, "personal"), text(stories.hasNews(listener, trade, ctx.day())
+                ? "personal.ready" : "personal.ask"));
         if (act <= 3) add(new Script("road_" + act, "start"), text("road." + act));
         add(Page.GROWTH, text("growth.ask", town.population()));
         if (here()) {
@@ -153,19 +162,45 @@ final class NeighbourTalk implements Dialogues.Host {
     private Component script(Script s) {
         boolean job = s.book().equals(trade);
         if (!job && !(act <= 3 && s.book().equals("road_" + act))) return changed();
-        var page = Dialogues.visit(player, book(s.book()), s.node(), this);
+        PersonalStories.Visit visit = null;
+        if (job && PersonalStories.personal(s.node())) {
+            visit = stories.visit(listener, trade, s.node(), ctx.day(), fact(player, "confides")).orElse(null);
+            if (visit == null) return changed();
+            later = visit.later();
+        }
+        var page = Dialogues.visit(player, book(s.book()), visit == null ? s.node() : visit.node(), this);
         if (page.isEmpty()) return changed();
         for (var o : page.get().offers()) {
-            add(new Script(s.book(), o.choice().to()), Component.translatable(o.choice().key()));
+            String to = o.choice().to();
+            Component label = Component.translatable(o.choice().key());
+            if (job && s.node().equals("personal")) {
+                label = switch (stories.stage(listener, trade, to, ctx.day())) {
+                    case NEW -> label;
+                    case WAIT -> text("personal.later", label);
+                    case READY -> text("personal.return", label);
+                    case DONE -> text("personal.done", label);
+                };
+            }
+            add(new Script(s.book(), to), label);
         }
-        if (job) {
+        if (visit != null) {
+            if (visit.commit()) {
+                FolkData.get(ctx.server()).setDirty();
+                if (visit.rapport()) {
+                    ctx.person().feel(listener, Relationship.Event.RAPPORT);
+                    SettlementData.get(ctx.server()).setDirty();
+                }
+            }
+            add(new Script(trade, "personal"), text("personal.ask"));
+        } else if (job) {
             add(Page.WORK, text("work.here"));
             if (TownShop.keeps(player.serverLevel(), speaker.getUUID())) {
                 buttons.add(new Talk.Option("shop", Component.translatable("exile_commons.talk.shop")));
             }
         }
         back();
-        return Component.translatable(page.get().line().key());
+        Component line = Component.translatable(page.get().line().key());
+        return visit != null && visit.waiting() ? text("personal.pause", line) : line;
     }
 
     Component changed() {
@@ -175,7 +210,9 @@ final class NeighbourTalk implements Dialogues.Host {
 
     @Override
     public boolean fact(ServerPlayer p, String name) {
-        if (name.equals("friendly")) return ctx.person().relationship(Characters.id(p)) >= Relationship.Level.FRIENDLY.from;
+        if (name.equals("later")) return later;
+        if (name.equals("confides")) return fact(p, "friendly") || stories.confides(listener, trade);
+        if (name.equals("friendly")) return ctx.person().relationship(listener) >= Relationship.Level.FRIENDLY.from;
         if (!name.startsWith("earned:")) return false;
         ResourceLocation id = ResourceLocation.tryParse(name.substring("earned:".length()));
         return id != null && Progress.has(p, id);

@@ -31,6 +31,10 @@
         {
           "label": ".ask_topic_3",
           "to": "topic_3"
+        },
+        {
+          "label": "exile_legends.neighbours.personal.ask",
+          "to": "personal"
         }
       ]
     },
@@ -75,6 +79,429 @@
     "more_3": {
       "line": ".more_3",
       "answers_from": "start"
+    },
+    "personal": {
+      "line": ".personal",
+      "answers": [
+        {
+          "label": ".ask_story_blank",
+          "to": "story_blank"
+        },
+        {
+          "label": ".ask_story_north",
+          "to": "story_north"
+        },
+        {
+          "label": ".ask_story_ink",
+          "to": "story_ink"
+        },
+        {
+          "label": ".ask_story_fall",
+          "to": "story_fall"
+        },
+        {
+          "label": ".ask_close_home",
+          "to": "close_home",
+          "if": [
+            "confides"
+          ]
+        }
+      ]
+    },
+    "story_blank": {
+      "line": ".story_blank",
+      "answers": [
+        {
+          "label": ".ask_story_blank_a",
+          "to": "story_blank_a"
+        },
+        {
+          "label": ".ask_story_blank_b",
+          "to": "story_blank_b"
+        }
+      ]
+    },
+    "story_blank_a": {
+      "line": [
+        {
+          "line": ".story_blank_a_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".story_blank_a"
+      ],
+      "answers": [
+        {
+          "label": ".ask_story_blank_a_kind",
+          "to": "story_blank_a_kind",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_story_blank_a_plain",
+          "to": "story_blank_a_plain",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "story_blank_a_kind": {
+      "line": ".story_blank_a_kind"
+    },
+    "story_blank_a_plain": {
+      "line": ".story_blank_a_plain"
+    },
+    "story_blank_b": {
+      "line": [
+        {
+          "line": ".story_blank_b_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".story_blank_b"
+      ],
+      "answers": [
+        {
+          "label": ".ask_story_blank_b_plain",
+          "to": "story_blank_b_plain",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_story_blank_b_kind",
+          "to": "story_blank_b_kind",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "story_blank_b_plain": {
+      "line": ".story_blank_b_plain"
+    },
+    "story_blank_b_kind": {
+      "line": ".story_blank_b_kind"
+    },
+    "story_north": {
+      "line": ".story_north",
+      "answers": [
+        {
+          "label": ".ask_story_north_a",
+          "to": "story_north_a"
+        },
+        {
+          "label": ".ask_story_north_b",
+          "to": "story_north_b"
+        }
+      ]
+    },
+    "story_north_a": {
+      "line": [
+        {
+          "line": ".story_north_a_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".story_north_a"
+      ],
+      "answers": [
+        {
+          "label": ".ask_story_north_a_plain",
+          "to": "story_north_a_plain",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_story_north_a_kind",
+          "to": "story_north_a_kind",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "story_north_a_plain": {
+      "line": ".story_north_a_plain"
+    },
+    "story_north_a_kind": {
+      "line": ".story_north_a_kind"
+    },
+    "story_north_b": {
+      "line": [
+        {
+          "line": ".story_north_b_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".story_north_b"
+      ],
+      "answers": [
+        {
+          "label": ".ask_story_north_b_kind",
+          "to": "story_north_b_kind",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_story_north_b_plain",
+          "to": "story_north_b_plain",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "story_north_b_kind": {
+      "line": ".story_north_b_kind"
+    },
+    "story_north_b_plain": {
+      "line": ".story_north_b_plain"
+    },
+    "story_ink": {
+      "line": ".story_ink",
+      "answers": [
+        {
+          "label": ".ask_story_ink_a",
+          "to": "story_ink_a"
+        },
+        {
+          "label": ".ask_story_ink_b",
+          "to": "story_ink_b"
+        }
+      ]
+    },
+    "story_ink_a": {
+      "line": [
+        {
+          "line": ".story_ink_a_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".story_ink_a"
+      ],
+      "answers": [
+        {
+          "label": ".ask_story_ink_a_kind",
+          "to": "story_ink_a_kind",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_story_ink_a_plain",
+          "to": "story_ink_a_plain",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "story_ink_a_kind": {
+      "line": ".story_ink_a_kind"
+    },
+    "story_ink_a_plain": {
+      "line": ".story_ink_a_plain"
+    },
+    "story_ink_b": {
+      "line": [
+        {
+          "line": ".story_ink_b_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".story_ink_b"
+      ],
+      "answers": [
+        {
+          "label": ".ask_story_ink_b_plain",
+          "to": "story_ink_b_plain",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_story_ink_b_kind",
+          "to": "story_ink_b_kind",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "story_ink_b_plain": {
+      "line": ".story_ink_b_plain"
+    },
+    "story_ink_b_kind": {
+      "line": ".story_ink_b_kind"
+    },
+    "story_fall": {
+      "line": ".story_fall",
+      "answers": [
+        {
+          "label": ".ask_story_fall_a",
+          "to": "story_fall_a"
+        },
+        {
+          "label": ".ask_story_fall_b",
+          "to": "story_fall_b"
+        }
+      ]
+    },
+    "story_fall_a": {
+      "line": [
+        {
+          "line": ".story_fall_a_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".story_fall_a"
+      ],
+      "answers": [
+        {
+          "label": ".ask_story_fall_a_kind",
+          "to": "story_fall_a_kind",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_story_fall_a_plain",
+          "to": "story_fall_a_plain",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "story_fall_a_kind": {
+      "line": ".story_fall_a_kind"
+    },
+    "story_fall_a_plain": {
+      "line": ".story_fall_a_plain"
+    },
+    "story_fall_b": {
+      "line": [
+        {
+          "line": ".story_fall_b_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".story_fall_b"
+      ],
+      "answers": [
+        {
+          "label": ".ask_story_fall_b_plain",
+          "to": "story_fall_b_plain",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_story_fall_b_kind",
+          "to": "story_fall_b_kind",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "story_fall_b_plain": {
+      "line": ".story_fall_b_plain"
+    },
+    "story_fall_b_kind": {
+      "line": ".story_fall_b_kind"
+    },
+    "close_home": {
+      "line": ".close_home",
+      "answers": [
+        {
+          "label": ".ask_close_home_a",
+          "to": "close_home_a"
+        },
+        {
+          "label": ".ask_close_home_b",
+          "to": "close_home_b"
+        }
+      ]
+    },
+    "close_home_a": {
+      "line": [
+        {
+          "line": ".close_home_a_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".close_home_a"
+      ],
+      "answers": [
+        {
+          "label": ".ask_close_home_a_kind",
+          "to": "close_home_a_kind",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_close_home_a_plain",
+          "to": "close_home_a_plain",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "close_home_a_kind": {
+      "line": ".close_home_a_kind"
+    },
+    "close_home_a_plain": {
+      "line": ".close_home_a_plain"
+    },
+    "close_home_b": {
+      "line": [
+        {
+          "line": ".close_home_b_later",
+          "if": [
+            "later"
+          ]
+        },
+        ".close_home_b"
+      ],
+      "answers": [
+        {
+          "label": ".ask_close_home_b_plain",
+          "to": "close_home_b_plain",
+          "if": [
+            "later"
+          ]
+        },
+        {
+          "label": ".ask_close_home_b_kind",
+          "to": "close_home_b_kind",
+          "if": [
+            "later"
+          ]
+        }
+      ]
+    },
+    "close_home_b_plain": {
+      "line": ".close_home_b_plain"
+    },
+    "close_home_b_kind": {
+      "line": ".close_home_b_kind"
     }
   }
 }

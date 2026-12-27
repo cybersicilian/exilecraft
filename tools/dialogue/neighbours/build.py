@@ -8,6 +8,7 @@ import re
 import sys
 from pathlib import Path
 
+from personal import extend, read_stories
 from fields import FIELDS, Exchange
 from lessons import LESSONS
 from roads import ROADS
@@ -61,6 +62,8 @@ def scenes(root: Path) -> tuple[dict[Path, str], dict[str, str]]:
     require(len(JOBS) == len(FIELDS) + len(SHOPS) + len(SQUARE), "duplicate job")
     require(roles == JOBS.keys(), f"check conversations for {roles ^ JOBS.keys()}")
     files, trades, roads = {}, {}, {}
+    stories = read_stories()
+    require(stories.keys() == roles, "missing personal stories")
     for name, job in JOBS.items():
         require(len(job.exchanges) >= 3, f"{name} needs three conversations")
         tree, labels = conversation(name, job.exchanges, [
@@ -68,6 +71,7 @@ def scenes(root: Path) -> tuple[dict[Path, str], dict[str, str]]:
             {"line": ".again", "if": ["seen:start"]},
             ".first",
         ])
+        extend(name, stories[name], tree, labels)
         files[DIALOGUE / (name + ".json")] = pretty(tree)
         trades.update(labels)
         for k in ("first", "again", "friend"):

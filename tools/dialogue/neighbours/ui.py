@@ -1,5 +1,11 @@
 """Player questions and the short answers that need live town figures. Kept separate from authored trade scenes."""
 UI = {
+    "personal.ask": "Can we talk about you?",
+    "personal.ready": "Pick up our conversation",
+    "personal.later": "Ask tomorrow · %s",
+    "personal.return": "Follow up · %s",
+    "personal.done": "Recall · %s",
+    "personal.pause": "%s Come back another day and I’ll tell you how it went.",
     "back.town": "Back to town",
     "back.everyday": "Ask about something else",
     "back.reply": "What else did you have in mind?",

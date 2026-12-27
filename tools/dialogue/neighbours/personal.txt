@@ -1,0 +1,1271 @@
+#farmer|I could use a second opinion before I go back to the rows.
+
+seed|Why the blue seed bag?|My best beans. A new hand wants half.
+  Split them.|Even the speckled ones? All right.|The new hand planted a row for me. What do I owe?
+    +A place at harvest.|I'll make room on my cart.
+    Call it even.|I hate owing kindness.
+  Keep your stock.|I'll teach instead.|We sorted beans together. She kept the shrivelled ones.
+    For soup?|For luck, she says.
+    +Did she teach you anything?|How to sit still till supper.
+
+crow|Who dressed that scarecrow?|I did. Crows perch on my good coat.
+  Give it bells.|One on each cuff, then.|Your bells brought every child within earshot.
+    +Let them ring at dusk.|I'll give them the evening watch.
+    Take them down.|My ears will thank you.
+  Give it company.|Another old coat, perhaps.|Now two crows have coats. Happy?
+    +Very distinguished birds.|I knew you'd see it.
+    Try a net.|There goes my shirt money.
+
+furrow|Why does the furrow bend?|There's a stone under it. I broke a tooth there.
+  Mark the spot.|A painted peg should do.|Someone tied a ribbon to our marker.
+    +A memorial for the tooth?|At last, proper respects.
+    Is it a warning?|Possibly to other ploughs.
+  Dig it out.|My back objects already.|It was the lip of an old trough.
+    Worth the sweat?|Ask me after a soak.
+    +You found a birdbath.|Oh, I can see it full of finches.
+
+thaw|Do you trust this soil?|It smells ready. My knees say frost.
+  Listen to your knees.|They've seen more Thaws than I have ploughs.|I waited. My neighbours are a row ahead.
+    Race them.|I haven't the legs.
+    +I'll bet on your knees.|First peas are yours in spirit.
+  Try one row.|A little wager with the earth.|My trial row drew tracks all night.
+    +Who came looking?|A hare with very large feet.
+    Fence it off.|I'd have to fence the sky too.
+
+*empty|Who gets that last sheaf?|I used to carry it home to someone.
+  Tell me about them.|They could whistle through straw.|I tried their whistle again. Just air.
+    +Air's a start.|Stay awhile. I'll try the low note.
+    Keep the straw dry.|They used to say that too.
+  Leave it here.|Under the open sky, then.|I sat with the sheaf until dark.
+    Were you cold?|A bit around the edges.
+    +Want company next time?|Bring a coat big enough for two.
+#fisher|Stay on the bank a moment. I've been thinking.
+
+hook|Why a hook on your hat?|First hook I ever bent. Looks lucky, doesn't it?
+  Wear it proudly.|I'll turn the point in.|Someone offered good money for my hat.
+    +Keep the hook at least.|It'll fit my next hat.
+    Sell the lot.|I could use a dry pair of socks.
+  Retire that hook.|Somewhere soft, I think.|I pinned it above my pillow. Bad idea.
+    Move it higher.|There goes the plaster.
+    +Give it a cork.|You're better at luck than I am.
+
+fog|What scares you afloat?|Fog. Even my oars sound miles away.
+  Sing through it.|I've one good verse.|A voice answered my verse from the bank.
+    Another fisher?|More likely a tired washerwoman.
+    +Did you sing together?|Badly. We met in the middle.
+  Feel for the bank.|With my long pole, yes.|I found mud and lost my pole.
+    +Tell me you kept the boat.|Just. Thanks for asking first.
+    Buy a longer pole.|And a longer arm?
+
+scale|Why save silver scales?|I fancy making a little sky.
+  Put in the Wandering Light.|A bright one, off a big fish.|Where should my one bright scale go?
+    In the water.|Back where it started, eh?
+    +Where you wish it stayed.|High above the Foundry, then.
+  Make a moon.|I could overlap them.|My moon curls as it dries.
+    Flatten it hard.|I've tried a boot.
+    +Let it wane.|A calendar! Clever.
+
+net|Whose net are you mending?|A rival's. I cut it loose in a squall.
+  Tell them why.|I'd hoped the knots would speak.|They asked whether I'd do it again.
+    +Lives before nets.|That's what I needed to hear.
+    Promise you won't.|That would be a lie.
+  Let the knots speak.|I do have a distinctive hitch.|They sent it back with an extra knot.
+    +A reply in your language?|A very rude one. We're friends again.
+    Cut that one out.|It's the strongest one on there.
+
+*deep|Why fish the shallows now?|I once heard the Ring under my boat.
+  What did it sound like?|Like a spoon against my teeth.|I tried to copy that sound at supper.
+    Did anyone laugh?|The whole bench shook.
+    +Did it help to hear it smaller?|I finished a bowl for once.
+  Stay near shore.|There's plenty in the reeds.|I took the little boat out to the first bend.
+    +How did the bend feel?|Like the whole wide sea.
+    Go farther next time.|I'll decide when I'm afloat.
+#smith|Let me set the hammer down. There, that's better.
+
+spark|Why keep that burnt apron?|My first spark went straight through it.
+  Patch it in red.|A little red star, then.|The patch gets more praise than my ironwork.
+    +Wear both with pride.|Perhaps I'll forge a clasp.
+    Hide it inside.|I'm quite fond of it now.
+  Hang it by the forge.|A warning to bare knees.|A visitor thought it was a flag.
+    +What do we stand for?|Long trousers and sound tongs.
+    Take the flag down.|It's nailed up rather well.
+
+hinge|What's wrong with that hinge?|A customer wants their old squeak back.
+  Give it a voice.|One crooked pin coming up.|They knew the squeak from childhood.
+    Too loud for me.|You'd hate their whole house.
+    +Home has a sound.|Mine's the scrape of coal.
+  Ask why first.|Fair. I was going to laugh.|The squeak wakes them when their dog gets out.
+    +Good thing you asked.|You saved me a very red face.
+    Suggest a latch.|They love that dog dearly.
+
+tongs|Which tool would you save?|Tongs. I made them for smaller hands.
+  Keep them small.|Someone will grow into them.|A learner tried my little tongs.
+    Did they drop anything?|Only their dignity.
+    +How did you welcome them?|With a nail of their very own.
+  Draw out the handles.|I could forge a longer grip.|They fit me now. Feels like losing a friend.
+    +Keep the old maker's mark.|It's under my thumb as we speak.
+    Make another pair.|When I have smaller hands again.
+
+bell|Ever wanted to cast bells?|I want to mend one without changing its note.
+  Start with a handbell.|Small enough to ruin privately.|My little bell has two notes now.
+    Pick the higher one.|They come as a set.
+    +Ring them both for me.|You'll hear the seam sing.
+  Ask a musician.|I'll have to admit I can't hear the crack.|The musician felt it through the handle.
+    +Could you feel it too?|Right down to my wrist.
+    Try a thicker handle.|Then I'd miss it entirely.
+
+*mark|Why file away your name?|I stamped it on a blade that failed.
+  Own the mistake.|I dread their face.|They brought me both halves and waited.
+    +What did you say to them?|Sorry. Then I listened.
+    Charge for the metal.|I couldn't bear to.
+  Rest the stamp awhile.|I'll wrap it in the apron.|I miss seeing my name on good work.
+    Use initials.|I'd know whose they were.
+    +Begin again on something kind.|A cradle latch. Yes.
+#cook|Pull a stool up where I can see you over the pots.
+
+heel|Who gets the crust?|Two regulars fight over it.
+  Cut it lengthwise.|Two long boats of gravy.|They want me to judge the bigger half.
+    +Give the cook first bite.|A judge needs evidence.
+    Weigh them.|Scales at supper? Mercy.
+  Bake smaller loaves.|More ends to go round.|Everyone wants a tiny loaf now.
+    Raise the price.|That would cool the rush.
+    +Give them grand names.|The Duke of Crumbs it is.
+
+steam|Why lift the lid so often?|I cook by smell. Lost mine to a cold.
+  Try listening.|A pot does mutter.|The stew turned quiet all at once.
+    Burnt bottom?|Black as a coal cart.
+    +What did silence teach you?|To stir before it whispers.
+  Borrow a nose.|There's a hungry one nearby.|My borrowed nose wants wages.
+    +Pay in tastes.|We've settled on three spoonfuls.
+    Find another nose.|This one's terribly accurate.
+
+feast|What spoils Harvest Home?|Everyone brings pies. Nobody brings spoons.
+  Make edible spoons.|Stiff pastry might hold.|My spoons vanished before the pies.
+    +That's a fine first course.|Soup bowls next, perhaps.
+    Use harder dough.|I'd like to spare their teeth.
+  Serve finger food.|Little folded pies, then.|The folds opened like flowers.
+    Did the filling spill?|All down my front.
+    +Call them Blossom pies.|I'll remember who named them.
+
+salt|Why a separate soup pot?|Someone here misses the taste of the sea.
+  Try a little brine.|Just a tear of it.|They shut their eyes over the bowl.
+    +Let them travel awhile.|I kept the room quiet.
+    Too much salt?|They asked for more.
+  Ask about the shore.|I can spare an afternoon.|Turns out they meant the smell of woodsmoke.
+    Use less firewood.|Wrong direction, friend.
+    +Tell me about their beach.|They cooked on driftwood in the rain.
+
+*hunger|Why count bowls twice?|One Hunger I missed somebody at the door.
+  Leave a bowl outside.|With a lid against the snow.|The bowl came back washed.
+    Find who took it.|I'd hate to scare them off.
+    +Set it out again quietly.|That's just how I'd want it.
+  Stand at the door yourself.|No hiding in the steam.|I recognised a face I hadn't seen in years.
+    +Glad you were there?|Very. My hands shook all supper.
+    Did they pay?|We didn't speak of coin.
+#brewer|The barrel can mind itself for a bit.
+
+foam|Why chalk the rafters?|Record heights for runaway foam.
+  Try for the roof.|I'll cover the good chairs.|I hit the beam and lost a slipper.
+    +A toast to the fallen slipper.|May it float in peace.
+    Scrub the beam.|After I find my footing.
+  Start a smaller batch.|A modest little barrel.|The little barrel sings at night.
+    Tighten the hoops.|Then it might whistle.
+    +What tune does it know?|Something very slow in six.
+
+cup|Why is that cup upside down?|A regular wants their own seat kept.
+  Save it till sunset.|An hourglass of light, then.|Someone sat there just as the sun sank.
+    +Perfect timing, surely.|Both of them thought so.
+    Turn them away.|Too late. They shared.
+  Make it a welcome cup.|First stranger gets it?|The stranger washed every cup in return.
+    Hire them.|They're only passing through.
+    +Save a seat for strangers.|I'll turn two cups over.
+
+press|What makes good cider?|Ugly apples. I can't get anyone to try them.
+  Blind taste it.|I'll tie the cloth myself.|They chose the ugliest apple three times.
+    +Crown the old beauty.|A stem just right for gold.
+    Now show the bruises.|I did. Faces fell.
+  Give the batch a story.|An orchard full of outlaws.|My outlaw cider needs a crime.
+    Apple theft.|Slightly close to home.
+    +Stealing hearts in Cider.|You're on the label committee.
+
+barrel|Whose initials are those?|A cooper I owe an apology.
+  Send a full barrel.|Heavy words on wheels.|Back came an empty barrel with a smile cut in it.
+    Send another load.|I'd like to stay solvent.
+    +Keep the smile facing out.|Right where we can both see it.
+  Go empty-handed.|Nowhere to hide my hands.|We shook hands over the split oak.
+    +How did that sit with you?|Like putting down a full keg.
+    Ask for a discount.|Give us a season.
+
+*toast|Why skip the first toast?|My voice catches on absent names.
+  Write the names down.|On the backs of the mats.|People started adding their own names to remember.
+    +Give them more room.|A whole table, I think.
+    Put the mats away.|When the ink sets.
+  Try a silent toast.|Just lift the cup?|The whole room fell quiet with me.
+    Was it awkward?|My knees knocked at first.
+    +I'll lift mine with you.|I had hoped you would.
+#gardener|Come round the sunny side. There's room to kneel.
+
+weed|Why spare that weed?|A bee sleeps in it.
+  Give it a little fence.|Four twigs and a thread.|Now the bee sleeps on a fence post.
+    +A porch fit for royalty.|I'll plant a hedge for its subjects.
+    Pull the weed now.|I'd miss the purple.
+  Move it with the roots.|A moonlit removal.|The bee found the empty hole.
+    Fill it quickly.|It rather likes the hollow.
+    +Plant a trail to its bed.|A path of little purple flags.
+
+wall|What's climbing your wall?|Two vines. I can't tell which is winning.
+  Race them to the eaves.|I'll tie on finish ribbons.|They twisted into one thick rope.
+    +A tie, by the look of it.|I walked straight into that.
+    Cut them apart.|I'd lose the flowers.
+  Let them shade the door.|A green curtain sounds nice.|I've a curtain full of beetles.
+    Shake them out.|They cling like burrs.
+    +Charge the beetles rent.|One polished leaf apiece.
+
+winter|Do you garden in Frost?|On my windowsill. There's room for one pot.
+  Something fragrant.|Mint would travel through the room.|My sleeves smell of mint now.
+    Wash them twice.|And lose a perfectly good scent?
+    +A walking summer.|Walk beside me when it snows.
+  Something to eat.|A small onion might oblige.|The onion has grown a crooked green neck.
+    +Like a swan in a pond.|I'll draw it a beak.
+    Time to chop it.|Let it stretch a little.
+
+oak|Can you hurry an oak?|Einhar could wait. I'm less patient.
+  Keep a height record.|A scratch for every spring.|The first mark looks awfully low.
+    Move it up.|That defeats the exercise.
+    +Imagine the last mark.|I hope someone needs a ladder.
+  Plant quick peas nearby.|I'll have something to watch.|The peas have buried my sapling.
+    +Give them their own poles.|A little forest for each.
+    Uproot the oak.|I've grown attached already.
+
+*bed|Why leave a bare flowerbed?|Someone asked me to plant their favourite. I forgot which.
+  Ask them again.|I'd hate to seem careless.|They'd forgotten too. We laughed.
+    +Pick a new favourite together.|We've narrowed it to yellow.
+    Leave it bare then.|We've got our spades out now.
+  Choose one yourself.|I remember a blue scarf.|The blue flowers made them cry.
+    Wrong colour?|Quite the opposite.
+    +Stay with them awhile.|We sat till our knees were wet.
+#shepherd|I talk to the flock all day. Your turn to answer.
+
+whistle|Do the sheep know your whistle?|One ewe answers to a cough.
+  Teach the flock to cough.|We'll sound dreadful in Frost.|A ram sneezed and everyone followed.
+    +You've found a deputy.|He wants my hat already.
+    Keep him apart.|He'd only shout louder.
+  Give her a name.|Something short and scratchy.|I called her Thistle. She ate one.
+    +She knows her letters.|Brightest mouth in the meadow.
+    Pick a safer name.|Perhaps Pillow.
+
+wool|Why sort the grey wool first?|People keep asking me to hide it.
+  Weave a storm cloud.|I'll need a streak of white.|The cloud looks like a sleeping wolf.
+    Scares the lambs?|Only when it flaps.
+    +A wolf that keeps you warm.|I'd wrap you in it any day.
+  Keep the colours separate.|A dozen shades of rain.|I ran out of names at seven.
+    +Try smoke after supper.|That's exactly the eighth.
+    Just number them.|Numbers don't keep me warm.
+
+gate|Who keeps opening the pen?|Hoofprints on both sides of the latch.
+  Watch from the hay.|I'll try staying awake.|I woke with a lamb on my chest.
+    +Did it confess?|Under questioning, it bleated.
+    No more naps.|Easy for you to say.
+  Move the latch higher.|Worth a few nail holes.|The gate stays shut. Now I climb it.
+    Bring a stool.|One more thing to carry.
+    +I'll keep your secret.|Especially from the goats, please.
+
+star|Which star guides you home?|I trusted the Wandering Light in old tales.
+  Choose a fixed one.|I'll ask the Starwatch.|They gave me a chart full of pinholes.
+    +Hold it up with me.|There. See the crooked fork?
+    Trust the road instead.|The road wanders too.
+  Follow the flock home.|They know the way to supper.|We ended up in a turnip patch.
+    Pay for the turnips.|Already did, painfully.
+    +Were they good turnips?|Between us, the very best.
+
+*cloak|Why two crooks and one cloak?|My old partner took another road.
+  Carry both for now.|A stick for either hill.|The spare crook caught a slipping lamb.
+    Sell it while it's lucky.|I think it's earned a place.
+    +Tell your partner the story.|I finally have a reason to write.
+  Lend the spare to a beginner.|I'd have to teach the grip.|The beginner walks just like my partner.
+    +Does that feel good or strange?|Both. I'm learning to like it.
+    Get your stick back.|After their first shearing.
+#guard|Keep an eye on the road with me.
+
+watch|Quietest hour on watch?|Just before the bakers stir. Too quiet.
+  Learn the night sounds.|I'll count them on my fingers.|I know six snores and a loose shutter.
+    +Which one would you miss?|The little whistle at the end of six.
+    Wake the snorers.|And lose my bearings?
+  Ask for a different shift.|I'd miss first bread.|I traded for noon. Everything shouts.
+    Trade straight back.|Pride says give it time.
+    +Save some quiet for yourself.|Meet me after the dust settles.
+
+bell|How far does Bellmorn carry?|Three peals to the gate, two beyond. Odd.
+  Time the wind.|I'll watch the pennant.|Wind turns halfway through the ringing.
+    +A flag for the last peal?|A silent third. I like that.
+    Leave the count alone.|It still bothers me.
+  Check the echo.|I'll stand against the wall.|The wall gives back a fourth bell.
+    +Lend it to the road.|If only I could bottle sound.
+    Write up the wall.|For speaking out of turn?
+
+boot|Why polish one boot?|The other belongs to a bet.
+  Tell me the stakes.|A month of opening the gate.|I lost by half a stride.
+    Demand another race.|After the blisters go.
+    +I'll wave on my way through.|Look for the shiny foot.
+  Concede gracefully.|Never my strong suit.|I conceded. They offered a draw.
+    +Take it with both boots.|We're sharing mornings now.
+    You should have run.|My ankles disagree.
+
+seal|Would you guard a sealed door?|The order did. I'd want to hear both sides.
+  Knock before taking watch.|And if someone answers?|I dreamed of a knock coming back.
+    +Did you get to answer it?|You gave me a question worth sleeping on.
+    Dreams mean little.|Tell my pounding heart.
+  Ask who holds the key.|I'd ask who made it too.|I found my old key ring. One key without a door.
+    Try every lock.|That might cost me my post.
+    +Keep a place for mysteries.|Between the brass and the iron.
+
+*mercy|Ever let someone slip by?|Someone hungry. I still hear their footsteps.
+  I'd have opened the gate.|Even under orders?|I thought about what you'd risk for a stranger.
+    +I'd hope for the same mercy.|You'd have it from me.
+    Depends on the stranger.|That's where I stumbled.
+  Rules protect the sleepers.|I know every sleeping face.|I wrote down why I let them pass.
+    Hand it in.|When my nerve holds.
+    +Whatever comes, you saw a person.|That's the line I couldn't write.
+#lamplighter|Walk with me a little. I like company on a round.
+
+moth|Why shade that lamp?|Moths dash themselves silly there.
+  Give them a pale screen.|Something soft and cool.|My screen fills with tiny shadows.
+    +A theatre after dark.|You get the front step.
+    Brush them away.|They take that as applause.
+  Light it later.|I'll wait for deep dusk.|People queued with candles while I waited.
+    Send them home.|They'd only come back.
+    +Did you enjoy the company?|I've never known so many names.
+
+ladder|Do heights bother you?|Only on the way down.
+  Count the rungs aloud.|I'll sound like a schoolroom.|Someone counted along from below.
+    Distracting, surely.|I missed a number, yes.
+    +Want a regular counting partner?|Start at nine and go slowly.
+  Look at the horizon.|Give my eyes a distant job.|I saw the first pink of dawn up there.
+    +Worth the climb back down?|For once I stayed another moment.
+    You were running late.|By a lovely minute.
+
+wick|Why hoard burnt wicks?|They draw better than charcoal if you're careful.
+  Draw the Wake Road.|From memory? Risky.|My road runs off the page.
+    Finish it at the edge.|It deserves a destination.
+    +Here's where another page begins.|We'll need a longer table.
+  Sketch a face you miss.|I've forgotten the mouth.|I remembered a smile crooked as a hook.
+    +Sounds like a good one.|It always caught me too.
+    Leave it unfinished.|Only the ears are left.
+
+window|Why skip a bright window?|Someone lights it for a traveller. Mine would drown it.
+  Leave a dark stretch.|Just one pool of night.|I saw that window from the far bend.
+    +Like a little star of their own.|One we can keep lit.
+    Brighten the bend anyway.|I'll ask before I do.
+  Offer a coloured lantern.|Blue would stand apart.|They chose green for new leaves.
+    Why not blue?|It reminds them of cold water.
+    +Green means coming home now.|I'll think of that every round.
+
+*last|What if the last lamp dies?|I read the survey logs. That's how a post goes quiet.
+  Keep a flame in reserve.|One little covered coal.|I held a coal through a whole watch.
+    +Who kept you warm?|That question did, a little.
+    Sounds exhausting.|Both hands are stiff.
+  Teach a second keeper.|I hate admitting I need sleep.|Someone volunteered for the dark end of the route.
+    Test them first.|I gave them my tallest ladder.
+    +You can rest a little now.|Walk me home before I fall asleep.
+#cartographer|Let's give my drawing hand a rest.
+
+blank|Why leave the middle blank?|Two travellers put different hills there.
+  Draw both accounts.|In different inks, perhaps.|They agree when I turn one map round.
+    +Even experts get turned around.|Especially experts carrying lunch.
+    Charge for the correction.|I'd owe myself a fortune.
+  Walk it yourself.|I'll take a clean sheet.|From below it looks like a single ridge.
+    Climb it next.|My calves just groaned.
+    +Show me where you stood.|Here, at this little bend.
+
+north|Do all maps point north?|Mine used to face the kitchen.
+  Put supper at the top.|A steaming compass rose!|A hungry reader followed the steam symbol.
+    Did they get lost?|Only in the pantry.
+    +Make a whole map of smells.|Bread west, wet wool east.
+  Keep north for strangers.|Straight as a survey post.|A stranger asked which way the sun goes.
+    +Draw the arc for them.|You'd make a patient guide.
+    Point outside.|It was pouring.
+
+ink|What colour is a lost road?|I can't decide between ash and rust.
+  Ash for old hearths.|Soft enough to smudge.|The road fades every time I fold it.
+    +Like a path left untrodden.|You make my mistakes sound wise.
+    Stop folding it.|Then it won't fit the case.
+  Rust for old wheels.|I have iron scrapings.|Rain turned the rust road into a river.
+    Start a clean copy.|The first took all spring.
+    +Save it as a rain map.|A second country in the creases.
+
+fall|Where did the Light land?|The Record says the Foundry. Old charts stop in the sky.
+  Lay the charts together.|Earth against stars?|The Wake Road crosses a string of lights.
+    +Which would you walk first?|The one I can't reach.
+    A trick of scale.|Beautiful all the same.
+  Keep sky and earth apart.|Separate scrolls, separate errors.|My sky scroll won't stay rolled.
+    Tie it tighter.|The edge is brittle.
+    +Maybe the sky wants room.|I'll hang it over my bed.
+
+*home|Could you draw my way home?|I can draw roads. What would tell you you're there?
+  A door left open.|I'll draw just the frame.|People keep asking me what that doorway means.
+    +Let them put their own home there.|I'll leave the inside white.
+    Tell them it's private.|I can keep a confidence.
+  Somebody saying my name.|That's a hard thing to put in ink.|I drew a mouth beside the road.
+    Too many teeth?|Far too many.
+    +Write my name beside it.|I was waiting for permission.
+#scribe|I'll put the pen away. This stays between us.
+
+blot|What did that blot cover?|A very important comma.
+  Make it a full stop.|Bold. Possibly unlawful.|My full stop ended a speech early.
+    +An act of public service.|The benches certainly thought so.
+    Restore the speech.|It fills another roll.
+  Turn it into a bird.|A small, official crow.|The crow now appears on every copy.
+    Demand royalties.|In bread crumbs?
+    +Give it an office.|Keeper of Pauses.
+
+count|Why two columns of years?|Someone still counts from the order's founding.
+  Keep both reckonings.|Even if I can't match them?|A reader brought me an older date still.
+    Throw that one out.|Curiosity forbids it.
+    +Make room for a third column.|I'm glad you like wide books.
+  Use the Fall alone.|A year everyone recognises.|My first page now begins with a disaster.
+    +Leave a leaf for what came before.|Good. Blank isn't the same as gone.
+    A memorable beginning.|Too memorable for some.
+
+census|How do you count the nameless?|The Wake made a mess of tidy lists.
+  Let people name themselves.|In their own hands, too.|One person signed with a drawing of a pear.
+    +I'd remember a pear.|Better than half the names here.
+    Ask for letters.|That would spoil it.
+  Write a description.|Something kinder than height and scars.|I put down the sound of a laugh.
+    How do you spell that?|With many little hooks.
+    +Read it back to me.|Only if you laugh along.
+
+scrap|Who writes in the margins?|I argue with my younger self.
+  Let the younger one win.|On points of spelling, maybe.|Young me knew a word I've lost.
+    Look it up.|My own book is the only source.
+    +Can we puzzle it out together?|Pull the stool up close.
+  Use a different ink.|Red for the elder fool.|Now it looks like two rival historians.
+    +Have them review each other.|A scathing pair of notices coming up.
+    Erase the red.|It's soaked right through.
+
+*names|What won't you copy?|A burial list without checking every name.
+  That's worth the delay.|Some want it by dusk.|I found two names run together.
+    +You gave someone back a line.|I needed to hear it put that way.
+    Send the bill twice.|There are times I can't joke.
+  Ask for another reader.|It's a lonely task.|My reader knew one of the names.
+    Did they finish?|We stopped for tea.
+    +Let them tell you a story.|We've filled the back of the page.
+#miner|I'd rather hear a human voice than my own echo.
+
+knock|Do you answer knocks below?|Three knocks can be timber giving way.
+  Call out first.|My voice cracks down there.|I called. My echo sounded terrified.
+    +Brave enough to answer anyway.|You can have the next shift beside me.
+    Take a louder friend.|Know any?
+  Go back to daylight.|Even with ore in sight?|I came up early and saw the sun set.
+    Missed the silver?|A little, at first.
+    +What colour was the sky?|Copper cooling into violet.
+
+lunch|Why eat with a glove on?|Coal dust makes black bread blacker.
+  Wrap your bread in leaves.|A parcel fit for a lord.|I unwrapped lunch to find a beetle.
+    +An unexpected dinner guest.|He brought his own fork.
+    Stick to gloves.|They taste worse.
+  Try a long fork.|I know a smith who owes me.|The fork won't fit my lunch tin.
+    Snap the handle.|That was the expensive part.
+    +Carry it like a sword.|Defender of Pies, at your service.
+
+prop|What's carved on that prop?|Names of everyone who set it upright.
+  Add the date.|From the Fall, like the Record?|We remembered the month by the hay smell.
+    +Funny what follows you underground.|You'd be amazed how long summer lasts.
+    A date needs a number.|Then we'll leave a space.
+  Leave the wood sound.|Too many cuts, you think?|We started a roll of names above ground.
+    Put it away safely.|It's in a tin.
+    +Read it at shift change.|Nobody goes home uncounted.
+
+nest|Ever see light inside stone?|Through a hairline crack. I wanted to name it.
+  Call it buried dawn.|I can almost hear the birds.|The others want a sunset to match.
+    +Give them the walk home.|You'll make poets of the lot.
+    They can dig for one.|They took me literally.
+  Give it a small name.|Something you could whisper.|I settled on Pip for that tiny glow.
+    Like an apple seed?|Smaller, even.
+    +Pip sounds like company.|Exactly what I wanted down there.
+
+*quiet|Why sleep near a busy street?|I spent too long waiting for a sound under rock.
+  No need to tell me more.|Thanks. Let's hear the carts.|I can tell which cart is coming by its wheels.
+    +Teach me that trick.|Start with the uneven beat.
+    Sounds hard to sleep through.|It's the gaps that wake me.
+  What broke the silence?|A pick, working toward me.|I finally thanked the hand behind that pick.
+    What took so long?|I couldn't get the words out.
+    +I'm glad you both got that moment.|I think we both slept better.
+#collier|Mind where you sit. The dust comes home with you.
+
+smoke|Can you read smoke?|Thin blue says more than my old teacher ever did.
+  Teach me the colours.|First find me a word for grey.|I've collected twelve names for grey smoke.
+    +Which one smells like rain?|Wet pigeon. Don't laugh.
+    Just use numbers.|Smoke won't stand still for arithmetic.
+  What did your teacher say?|Mostly to keep my mouth shut.|I remember one kindness. A dry seat in the rain.
+    Did they share it?|There was barely room for one.
+    +Pass that kindness along.|There's a dry seat here for you.
+
+road|Did charcoal blacken the Wake Road?|Cart wheels carried dust all the way to the furnaces.
+  Look in the ruts.|There might be a trace.|I rubbed a dark streak onto my thumb.
+    +The road signed your hand.|Better than any written receipt.
+    Could just be mud.|It certainly washes like mud.
+  Listen for old cart songs.|I know half of one.|I found a verse about a broken axle.
+    Sing it faster.|The cart comes apart sooner.
+    +I'll take the missing half.|All you need is a convincing creak.
+
+pile|Why circle the mound twice?|Once for leaks, once because I worry.
+  Put a pebble by each leak.|A trail I can see.|I ended up with a little stone necklace.
+    Sell it as jewellery.|Who wants soot on their collar?
+    +One less worry per stone.|I slept an hour longer.
+  Walk the other way round.|Fresh eyes on the same dirt.|I spotted my own boot hole on the second turn.
+    +We've all stepped in our work.|That deserves a place above the hearth.
+    Buy lighter boots.|My feet are large regardless.
+
+round|Fourteen years between cuts?|That's the Grove's old round. I lose count at seven.
+  Use fourteen pegs.|One for every cant.|I've carved my first peg from hazel.
+    +A whole wood in one hand.|It smells alive even now.
+    Don't lose the peg.|That's a fair concern.
+  Think of two sevens.|Two halves of a long wait.|Now I see the wood in pairs of ages.
+    Which half burns best?|Ask me in seven years.
+    +Which half do you love?|The young rods bending in rain.
+
+*cold|Afraid the hearths will go cold?|The Foundry quit buying charcoal once. It could happen again.
+  Who else needs your fire?|Smiths. Kitchens. A frozen traveller.|I asked a cook what size coal they like.
+    Tiny crumbs?|Big as a plum, actually.
+    +Feels good to be asked, doesn't it?|You've made a habit of it.
+  What would you do instead?|I'd like to grow trees.|I put an acorn in my pocket for courage.
+    +What a patient kind of courage.|I learned from the old woodward's tale.
+    Plant it before you sit.|An excellent practical point.
+#woodcutter|There's a good seat on the flat end of that log.
+
+lean|How do you judge a leaning tree?|I watch the birds when the wind changes.
+  Trust the birds.|They have more at stake.|All the birds took off together.
+    Wrong tree?|Wrong gust, I think.
+    +You waited till they cleared it?|Every last feather.
+  Watch the branches too.|Two witnesses are better.|I found a high branch caught in its neighbour.
+    +Good eye. Leave it for now.|Aye. There are easier cuts.
+    Pull it loose.|From up there? No thanks.
+
+stool|That stump looks alive.|A coppice stool. It'll outlast both of us.
+  Save a shoot for baskets.|A long straight one.|My chosen shoot has a perfect crook.
+    Start over.|It took its time growing.
+    +A handle, then.|You see the basket before I do.
+  Let it grow wild.|Nobody counting rods for once.|A bird nested in the tangle.
+    +Somebody needed that mess.|Makes two of us.
+    So much for straight poles.|I've plenty elsewhere.
+
+oak|Would you cut a bell oak?|Two hundred years for a frame. Hard to swing first.
+  Think of the sound.|I'd like to hear that bell.|I tried humming into a hollow trunk.
+    Did anything answer?|A furious squirrel.
+    +Can I try the low part?|Stand opposite. We'll shake the leaves.
+  Plant its successor first.|I could manage that much.|A squirrel took my carefully planted acorn.
+    +Perhaps it'll choose a better spot.|I hereby appoint it woodward.
+    Guard the next one.|Day and night?
+
+haft|Why wrap the axe handle?|My hands remember a narrower one.
+  Shape it to your palm.|I'll shave a little at a time.|Found an old tally under the wrapping.
+    Sand it smooth.|I'd rather keep the marks.
+    +Someone else's days in your hand.|I grip it differently now.
+  Keep the binding.|It does catch the sweat.|I worked a strip of blue cloth into it.
+    +Easy to find in the leaves.|You know me far too well.
+    Blue will show dirt.|Then it'll match the rest of me.
+
+*shade|Why keep that useless tree?|I once waited under it for someone who never came.
+  Wait there with me instead.|Just till the light shifts.|That place feels different with two sets of tracks.
+    +Shall we wear a path?|I was hoping you'd ask.
+    The rain will take them.|I'll know where they were.
+  Give the tree a new purpose.|A seat beneath it, maybe.|Someone scratched a heart into the seat.
+    Cover the scratch.|It's growing on me.
+    +The bench has a story already.|And for once it isn't mine.
+#hunter|Go on. You can speak above a whisper here.
+
+track|Why follow a trail backwards?|I like knowing where things slept.
+  Sketch the bed.|A few bent stems on paper?|My drawing looks like a tangled nest.
+    +I can see the hollow in it.|That's exactly what I wanted you to see.
+    Try sharper lines.|Grass disagrees with straight edges.
+  Leave sleepers alone.|I keep my distance.|I watched from the ridge instead.
+    See any game?|I saw the grass stand up again.
+    +Thank you for giving them space.|Quiet suits me too.
+
+horn|What's that horn for?|Calling a lost companion. My signal sounds like a goose.
+  Make it two geese.|A very distinctive pair.|A whole flock answered my signal.
+    +Did you lead them home?|I led a stirring retreat.
+    Throw the horn away.|It cost three pelts!
+  Use a slow rhythm.|Three long breaths, then.|I can hear the third call across water.
+    Does it scare the fish?|Ask the person with the empty net.
+    +I'd know that call anywhere.|Then I've one more friend in range.
+
+boot|Why put moss in your boots?|Trying to quiet an embarrassing squeal.
+  Walk heel first.|I'll test it near the door.|The floor squeaks in exactly the same key.
+    Replace the boards.|That's a large repair for a small sound.
+    +You've found a duet.|We take requests at dusk.
+  Check the buckle.|The little brass one?|It was a grain of sand under the strap.
+    +Small prey, fine tracking.|My proudest catch this season.
+    Keep the moss anyway.|Soft, if damp.
+
+wolf|What did you see at the fence?|Wolf tracks beside a lamb's. I can't tell which came first.
+  Look where they cross.|A sharp edge would settle it.|A hoof cuts straight through the paw mark.
+    +So the lamb walked away?|Walked right over yesterday's fear.
+    Chase the wolf anyway.|It's long gone.
+  Ask the shepherd.|They know every hoof.|It was the shepherd's dog all along.
+    +Good thing you held your shot.|I'm still taking slow breaths.
+    You owe that dog a bone.|He'd agree.
+
+*winter|Ever come home empty-handed?|One Hunger I lied about it. Blamed thieves.
+  Clear their names.|There were no names, just suspicion.|I told the story straight this time.
+    Who was angry?|The quietest person there.
+    +Harder than any hunt, I bet.|My hands are still cold.
+  What were you afraid of?|Being one more mouth.|I shared a meal I hadn't earned.
+    +You always deserved a place.|Say that again when I forget.
+    Pay it back soon.|I've set my mind on it.
+#armorer|You'll have to come closer. My ears are still ringing.
+
+dent|Why keep a dented breastplate?|A dent tells me where somebody lived.
+  Frame the dent in brass.|Like an eye looking back.|The wearer wants another circle for a narrow escape.
+    Charge by the circle.|I'd sooner they stayed safe.
+    +Let them tell you about it.|We talked until the forge cooled.
+  Smooth the fear away.|That's what the wearer asked.|The metal remembers even under polish.
+    +So might the person inside.|I'll ask how they're sleeping.
+    Try a finer grit.|I can still feel it.
+
+helm|Can you hear inside a helm?|I hear myself chewing louder than a town bell.
+  Try it at Bellmorn.|Breakfast against three peals.|The toast won by a landslide.
+    +A victory for the baker.|I'll deliver the news in person.
+    Skip breakfast next time.|A terrible price for knowledge.
+  Ask a guard to whisper.|I'll need a willing guard.|I heard my name through solid iron.
+    Nothing else?|A rather pointed cough.
+    +A familiar voice gets through.|I'd recognise yours now.
+
+fit|Why measure over a coat?|Winter comes even to heroes.
+  Leave space for wool.|An extra thumb all round.|A customer wore two jumpers to the fitting.
+    Make them choose.|Both were gifts.
+    +Warmth has its own armour.|I like the way you think.
+  Use adjustable straps.|Long enough for Frost.|My straps trail like festival ribbons.
+    +Braid the ends for luck.|A little Harvest Home all year.
+    Trim them close.|That loses the winter length.
+
+rings|How many rings in a sleeve?|Lost count when someone asked me that.
+  I'll count the rows.|Start at the shoulder.|Our counts differ by one.
+    +Look for the little repair.|There it is. You saw my hand in it.
+    Count them all again.|Cruel friend.
+  Weigh a handful instead.|Clever if they're even.|One handful weighs twice the other.
+    Did you mix metals?|A few links of brass crept in.
+    +Show me how you spot them.|Here, angle them toward the light.
+
+*fear|Why stop taking small orders?|The smallest coat came back empty.
+  We can sit without talking.|That would be good.|I worked a whole hour in quiet today.
+    +Did the quiet feel kinder?|With your chair nearby, yes.
+    Back to full orders?|One hour was enough.
+  What do you want to make now?|Something for a homecoming.|I cut a pattern for a travel trunk.
+    Iron seems heavy.|It's only for the corners.
+    +Room for treasures from the road.|And a letter on top.
+#bookbinder|Clean hands first, even for a conversation. Habit.
+
+spine|Why sew with blue thread?|So a reader can find my work in the dark.
+  Does blue glow now?|You caught me. It's vanity.|I tried reading my blue thread by starlight.
+    +I admire the experiment.|You may record the glorious failure.
+    Use a lamp, obviously.|There goes the romance.
+  Give each book a colour.|A rainbow of debts awaits.|I ran out of red halfway through a romance.
+    +Finish it in blushing pink.|You're a born matchmaker.
+    Change the ending.|The lovers would object.
+
+leaf|What fell out of that book?|A pressed leaf and half an address.
+  Find the tree first.|By the veins, maybe.|It's sweet chestnut. Reminds me of the Grove.
+    Look for the exact tree.|That could take years.
+    +Keep a leaf beside the letter.|A reply in the same hand, almost.
+  Protect the page.|A little pocket of paper.|The leaf left a perfect stain.
+    +A second copy for free.|The finest print I've ever seen.
+    Scrape it clean.|I'd tear the words.
+
+index|Why bind a book backwards?|The reader starts with the ending.
+  Hide a surprise at the front.|I'll slip in a little picture.|They found my picture last and laughed.
+    +Exactly the ending they deserved.|I'd like to try that on you.
+    What a contrary reader.|My favourite kind.
+  Ask where they learned to read.|That might be delicate.|They learned by tracing the final signatures.
+    Were they copying names?|Just the shapes of them.
+    +Let them sign the first leaf.|A beginning in their own hand.
+
+record|Would you mend the Founding Record?|I'd dread losing a single winter.
+  Thread through the old holes.|Even the ragged ones?|My practice sheets tore at year sixty.
+    Use stronger cord.|The paper is the weak part.
+    +Give that winter a backing.|You understand fragile things.
+  Bind a copy first.|With spaces for corrections.|Two copies disagree on a blot beside the Ring.
+    +Let both readings stand.|Side by side, with room to wonder.
+    Pick the cleaner one.|Clean ink can lie too.
+
+*blank|What's in your private book?|Pages I never had the nerve to fill.
+  Start with an ordinary day.|Such as this one?|I wrote down our talk, right down to the pauses.
+    Did I sound wise?|Would you like the honest version?
+    +I'm glad I made the first page.|You've made the second too.
+  Keep one thing unfinished.|That's a relief to hear.|I left my book open to a clean spread.
+    +How does possibility look?|Rather bright by morning light.
+    Dust will get in.|It can be the first entry.
+#builder|If you have a moment, I've got a few things on my mind.
+
+door|Why a door on its own?|Learning which way a welcome swings.
+  Toward the guest.|Risky for noses.|My sample door knocked my hat off.
+    +May I offer the hat my regrets?|It accepts, if a little flatly.
+    Build a taller door.|My head follows the hat.
+  Into the house.|Make room for a visitor, yes.|The door now hides the coat pegs.
+    Move the pegs outside.|Rain would move in with the coats.
+    +Put pegs on the door itself.|A welcome that takes your coat!
+
+beam|Who signed the roof beam?|Everyone who lifted it, bar one.
+  Leave room for the last hand.|A thumb's width will do.|They left a print in clay beside the names.
+    +I bet you'd know that thumb.|It held up my end.
+    Have them use ink.|Clay suits a builder.
+  Why did they decline?|They thought carrying water didn't count.|I asked the crew who kept them standing.
+    Did anyone remember?|Every thirsty soul.
+    +Water lifted that beam too.|I'll put that under the names.
+
+room|How small can a home be?|Small enough to hear the kettle from bed.
+  Start with the bed.|Measure from toes to dreams?|I drew a room around a very long sleeper.
+    +And space to stretch on waking?|I added a whole foot for joy.
+    Shorten the sleeper.|You'll have to ask nicely.
+  Start with the kettle.|A warm centre to build around.|Steam keeps finding the one cold pane.
+    Seal the window.|Then how would we see spring?
+    +Leave a spot to draw in it.|I'll draw your face there.
+
+step|Why a shallow first step?|Someone I like struggles with stairs.
+  Make a gentle slope.|It'll need a longer approach.|They came up the slope without my arm.
+    +Wasn't that the hope?|Yes. I still offered tea.
+    Now shorten the path.|It would steepen again.
+  Ask what they'd prefer.|I thought I knew.|They wanted a rail and somewhere to sit.
+    Just a rail would do.|You sound like me yesterday.
+    +Sit beside them sometimes.|We've made a start.
+
+*plan|Which house haunts you?|One I finished just as the owners left.
+  Who might need it now?|A household with more cousins than chairs.|I showed the plan to a crowded family.
+    Did they haggle?|Right down to the hooks.
+    +Did they start choosing rooms?|Before I'd unfolded it fully.
+  What did they leave behind?|A pencil line at a child's height.|I copied that line onto my rule.
+    +A measure worth keeping.|I use it for windowsills.
+    Erase the original.|That's for the next family to decide.
+#butcher|Best stand on the clean side of the block.
+
+knife|Why talk to your knives?|They're better listeners than my customers.
+  I'm listening now.|Then I've a confession about sausages.|I've been naming sausages after weather.
+    +What's in a light drizzle?|Sage and a hint of pepper.
+    Keep that to yourself.|The knives already know.
+  Do they answer back?|One hums against the stone.|I heard a second voice on the whetstone.
+    Time for a rest?|Quite possibly.
+    +Your choir is growing.|I'll save you a place in the back.
+
+bone|Who wants that big bone?|A cook and a dog, equally persuasive.
+  Soup first.|I'll negotiate with the dog.|The dog slept outside the kitchen all day.
+    +An excellent soup guard.|I paid in scraps, boneless ones.
+    Send it away.|It lives there.
+  Ask the cook for scraps.|A little peace offering.|The cook packed a second bag for me.
+    +Someone sees you working hard.|I'd forgotten how that feels.
+    Trade bags with the dog.|I've seen what's in his.
+
+salting|When do you start Salting?|When the air bites my fingers before the knife does.
+  Knit some fingerless gloves.|I know someone with wool.|They gave me mittens with two thumbs each.
+    Wrong pattern?|For wearing either way up.
+    +A spare for emergencies.|My fingers thank you for the laugh.
+  Watch the calendar instead.|Fourteen days to a month, yes?|I marked the first of Salting in grease.
+    +A butcher's honest ink.|It shows through three months.
+    Try charcoal next year.|That gets in the joints.
+
+fair|Which cut goes to the poor?|I hate that I can answer so quickly.
+  Rotate the good pieces.|Keep a list under the block.|I saw someone taste the tender end for the first time.
+    Was it expensive?|Less than I feared.
+    +Tell me about their face.|They went very still, then smiled.
+  Sell mixed parcels.|Same wrapping for everyone.|A wealthy buyer complained about a cheap cut.
+    +What did you tell them?|How to make a magnificent stew.
+    Refund them.|I'd have to refund the street.
+
+*first|Still remember your first kill?|I remember the bucket slipping.
+  Who steadied it?|A hand much smaller than mine.|I found the old bucket in storage.
+    Throw it out.|It's perfectly sound.
+    +Grow something sweet in it.|Strawberries would spill over nicely.
+  Let's speak of something living.|I have a fondness for hens.|One of the hens has started following me.
+    +I suspect she likes your voice.|I sing nonsense to her alone.
+    She probably wants grain.|That makes two of us.
+#cleric|I'd welcome a question I haven't rehearsed.
+
+ring|Whom does the Ring call?|Some say a service no one remembers.
+  What if we listened together?|Just for a breath, then.|In the pause I heard someone sweeping.
+    +There's a service worth remembering.|I shall borrow that thought.
+    Find a quieter place.|Even the woods whisper.
+  Maybe it calls the latecomers.|There would be quite a queue.|I left a space at the back for late arrivals.
+    Did they fill it?|Eventually, as one might expect.
+    +Leave a space beside me too.|Then no one need stand alone.
+
+candle|Why a candle in daylight?|For those afraid of the coming dark.
+  Let them light it.|I've kept the taper too long.|A trembling hand held the taper steady.
+    +You trusted them with fire.|And they trusted me with fear.
+    Save wax till night.|We have other candles.
+  Open the shutters wide.|Room for two kinds of light.|Sunlight made the flame almost disappear.
+    Blow it out now.|Someone is still watching.
+    +Still warm if you come close.|Like a certain friend of mine.
+
+taking|Do you fear the Taking?|I fear what neighbours say about one another at Hearthwatch.
+  Ask what they believe.|Without raising my voice, I hope.|Someone asked whether stars can be stolen.
+    What did you preach?|I tried a question instead.
+    +Did you let them wonder aloud?|Until the fire needed tending.
+  Keep the hearth together.|One log from each household?|Two households sent the same log.
+    +They carried it together?|One at either end, very carefully.
+    Split it equally.|That rather misses the gift.
+
+vow|How long should a vow last?|Someone promised forever before they knew what it cost.
+  Hear them out.|They may need all afternoon.|They spoke mostly of being tired.
+    +Did anyone offer them rest?|I took the evening round.
+    Remind them of duty.|They know it by heart.
+  Give them a day to reconsider.|A quiet day, I think.|They came back with a smaller promise.
+    Ask for the original.|I doubt they could carry it.
+    +Small enough to keep?|Small enough to begin today.
+
+*doubt|Who hears your doubts?|Mostly the floorboards.
+  I can take a turn.|Even if I have no answers?|I worried I'd burdened you with my questions.
+    +We can share a question.|I feel lighter already.
+    Let's change the subject.|Of course. Thank you for saying so.
+  Do the boards offer wisdom?|They complain when I pace.|I sat down to spare the floorboards.
+    Any revelations?|I need a cushion.
+    +I'll sit on the next board.|That was the answer I wanted.
+#dyer|Watch the cuffs. Colour has a way of travelling.
+
+blue|Why are your palms blue?|The gloves were on the wrong hands. Someone else's.
+  Show them off.|I could wave at passing carts.|A child waved back with berry-red hands.
+    +A fellow artist!|We shook on a partnership.
+    That'll stain the cart.|Just a small handprint.
+  Try a pair of your own.|I have one good glove.|Half of me looks respectable now.
+    +Which half feels more like you?|The blue one, of course.
+    Hide the other hand.|In whose pocket?
+
+sun|Do you fight the sun?|It eats my best reds.
+  Let it make a pattern.|Leaves over wet cloth, perhaps.|The leaves left pale little ghosts.
+    Sweep them off.|They're part of the cloth now.
+    +A summer you can fold away.|I'll keep one for Longnight.
+  Dry the reds in shade.|There's a dark corner nearby.|The red took ages, but it held.
+    +Worth waiting for that colour?|Come see it against the light.
+    Sell it fast.|I'd like a day to admire it.
+
+mourning|What colour is grief here?|I get orders for black and requests for yellow.
+  Give them both.|A lining like a field in Blossom.|Someone turned their coat inside out at a funeral.
+    An accident?|Quite deliberate.
+    +Maybe they needed that field.|I was glad I'd sewn it in.
+  Ask about the yellow.|I try to keep my questions gentle.|The one they lost always wore sunflowers.
+    +Can you match a petal?|I saved one to try.
+    Yellow fades quickly.|They know. That's part of it.
+
+river|How do you test a dye?|One rag in clear water. I watch for escapees.
+  Keep a book of samples.|A diary of runaway colours.|The worst failures make beautiful stains.
+    +Give the failures their own page.|They're getting a whole chapter.
+    Cross them out.|I still need the recipe.
+  Test with a white cuff.|A bold sacrifice.|My cuff turned green at supper.
+    Pass it off as fashion.|Someone already asked the price.
+    +I'll wear the matching one.|Two fools make a trend.
+
+*hands|Ever want clean hands again?|Only when holding someone else's fine work.
+  Tell them first.|I'm afraid they'll pull away.|They offered me an unfinished quilt to hold.
+    +What an honour to be asked.|I washed three times for it.
+    Use tongs next time.|That might insult the stitching.
+  Make a clean cloth sling.|A hammock for precious things.|I carried a wedding veil in our sling.
+    Any smudges?|Only on my nose.
+    +I knew they'd trust you.|That makes one of us, at least.
+#fletcher|Sit by the feathers. I'll take the draughty end.
+
+feather|Why keep mismatched feathers?|I can recognise my own arrows by the odd one.
+  Make the odd one bright.|A streak of dawn along the shaft.|A magpie stole my brightest plume.
+    +An expert second opinion.|Very persuasive beak.
+    Lock up the rest.|And miss the visits?
+  Hide a tiny pattern.|Something only I would know?|I put three dots for Bellmorn.
+    +Now I can spot your work too.|I'd hoped you'd notice.
+    Too easy to copy.|It's a signature, friend.
+
+target|Why shoot at a cabbage?|It looked at me funny.
+  Demand an apology.|I'll give it till noon.|The cabbage maintained a stony silence.
+    Make soup of it.|Judgement has been served.
+    +Let me mediate this quarrel.|Please speak slowly. It's dense.
+  Defend the cabbage.|You've chosen a leafy ally.|Your client has gone to seed.
+    +Then the defence rests.|A fine day for garden law.
+    Find a turnip instead.|I have no quarrel with turnips.
+
+flight|Can you hear a crooked arrow?|It buzzes past like an angry bee.
+  Keep one for a warning.|A blunt one for the range.|Nobody mistook the warning for a bee.
+    Too loud?|Loud enough to halt lunch.
+    +Good. Everyone came home safe.|That's the measure I care about.
+  Straighten it over steam.|I'll mind the glue.|The shaft is straight and still it buzzes.
+    +Look closely at the feathers.|There's a split vane. Well seen.
+    Blame an actual bee.|It would have to be very fast.
+
+hazel|Do you know Einhar's round?|I know a straight rod when I see one.
+  A woodward saw fourteen years.|Quite a wait for one arrow.|I started marking the age of each bundle.
+    Does age change the price?|It changes my patience.
+    +What surprised you about them?|The youngest bend back so eagerly.
+  What else could a rod become?|A little whistle, if I'm careful.|I carved a whistle shaped like a dart.
+    +Does it buzz or sing?|Try it and tell me.
+    Keep it away from bows.|Wise. It took all morning.
+
+*miss|Which shot do you regret?|The one I loosed to impress somebody.
+  Were they worth it?|I barely recall their face.|I remember the frightened horse better.
+    +I'm glad you learned from it.|I check beyond the target now.
+    Poor aim, then.|Poor judgement.
+  How do you teach restraint?|I've never thought to teach that.|My pupil lowered the bow without shooting.
+    What a wasted lesson.|I'd call it progress.
+    +Sounds like a fine teacher.|I'm beginning to believe that.
+#glassblower|I'm catching my breath anyway. What's on your mind?
+
+bubble|Is that bubble a flaw?|Depends who's buying the cup.
+  Put a price on the air.|Rare air, caught at Highsun.|A sailor bought my bubble for the voyage.
+    Charge by the breath?|By the story, really.
+    +A little land air at sea.|You could sell glass yourself.
+  Keep it as a tiny world.|I wonder who lives there.|I've decided the bubble holds a sleeping town.
+    +Do they dream of us?|Only when tea goes in.
+    Don't drop the town.|I carry it with both hands.
+
+sand|Which sand makes that green?|That's the question. My labels blew away.
+  Rebuild the piles by touch.|Blindfolded, for dignity.|I recognised one sharp grain by my thumb.
+    +Let me hold the labels this time.|You take the windy side.
+    Try tasting the sand.|My teeth decline.
+  Name it lucky green.|A colour with no recipe.|Someone ordered twelve matching bottles.
+    Can you refuse?|With a great deal of blushing.
+    +Make twelve kinds of luck.|A different wish for every bottle!
+
+pipe|How long can you hold a breath?|Long enough to remember I need one.
+  Count to the shape.|Round on four, narrow on six?|I counted aloud and ruined the whole thing.
+    My mistake.|An entertaining one.
+    +I'll count while you blow.|That's a much better arrangement.
+  Hum before you start.|A low note to settle me.|The tune stuck in my head all shift.
+    +Did it steady your hands?|Even my shoulders dropped.
+    Try a quicker tune.|I like my eyebrows.
+
+watch|Ever made glass for Starwatch?|I've dreamed of grinding a lens.
+  Aim for the moon.|It seems a generous target.|My practice lens gives me two moons.
+    Discard the weaker one.|They're equally stubborn.
+    +One apiece, then.|You take the one on the left.
+  Start with a grain of salt.|A very small mountain.|I saw a square world in that grain.
+    +Imagine a road across it.|It would glitter terribly.
+    Wash it off.|There goes a whole landscape.
+
+*shard|Why treasure broken glass?|I kept the pieces of my first good bowl.
+  Set them in a window.|I'd have to break it further.|There's a spot of blue on my wall at dawn.
+    Does it wake you?|Only when I want it to.
+    +Your bowl holds morning now.|I wish I'd thought of that.
+  Keep them wrapped for now.|They're still sharp to touch.|I unfolded the cloth without wincing.
+    +Take as long as you need.|You always leave me room.
+    Melt the lot down.|Perhaps when I'm ready.
+#local|We can pass a little time together, surely.
+
+seat|Is this seat taken?|I've been saving it for a good story.
+  I woke up without one.|That's a powerful first line.|I've been wondering what the second line was.
+    I stood up.|A brisk little adventure.
+    +Someone saved me a seat.|And you can always have it.
+  I'd rather listen today.|Then settle in for the long version.|I forgot the end of the story I told you.
+    +Maybe we're still in it.|And here comes the interesting bit.
+    Make up an ending.|A sudden rain of frogs, then.
+
+road|What makes a stranger local?|Giving directions using things long gone.
+  Like an old survey post?|Exactly. Turn where the lamp used to be.|I gave those directions and lost a merchant.
+    +Let's draw a better sign.|We'll put the missing lamp on it.
+    That's bad for business.|Especially for the merchant.
+  How about knowing names?|Some of us have trouble there.|I called a neighbour by their goat's name.
+    Did they butt you?|They considered it.
+    +At least you know the goat.|And a very fine neighbour she is.
+
+table|Who sits first at Harvest Home?|Whoever tires of standing politely.
+  I'll volunteer my feet.|Your sacrifice will be remembered.|I tried your trick at supper. Nobody sat with me.
+    You started too early.|The soup was still cold.
+    +Slide over. I'll sit now.|That's the spirit of the feast.
+  Set out fewer chairs.|An invitation to scramble?|We tried a bench instead. Everyone shuffled closer.
+    +Room for one more by the end?|We always manage somehow.
+    I'd prefer an elbow gap.|Then take the end.
+
+gossip|What's the gentlest rumour here?|Someone leaves flowers in muddy boots.
+  Catch them in the act.|I'll need conspicuous mud.|I caught myself hoping for flowers.
+    +You deserve a whole meadow.|You're making my ears go hot.
+    Wash your boots now.|One more night, perhaps.
+  Start a rival custom.|Pebbles painted like eggs?|A boot owner tried to hatch my pebble.
+    Explain the joke.|I think they're teasing me.
+    +You've made a friend there.|I owe them a painted chick.
+
+*wake|Do you envy the woken?|Sometimes I'd trade away one memory.
+  Which one would you keep?|Someone laughing so hard they dropped a pie.|I baked the same kind of pie again.
+    How was the crust?|Much sturdier this time.
+    +Was the laugh still there?|It came back on the first bite.
+  I'd miss knowing myself.|Even the awkward parts?|I tried remembering my most awkward day.
+    +Shall we swap embarrassments?|You first, and spare no detail.
+    Keep it to yourself.|Happily, in this case.
+#mason|Give me a minute to get the grit out of my teeth.
+
+stone|How do you choose a cornerstone?|I tap until the stone rings true.
+  Play me the different notes.|High means something different in slate.|I've lined up seven stones by pitch.
+    Build with them already.|After my recital.
+    +A wall you can play!|Bring two little hammers.
+  Start with a good square edge.|I do like a clean corner.|My square stone sits perfectly and sounds dull.
+    +Save it for a quiet place.|A library step, perhaps.
+    Throw it back.|I carried it all this way.
+
+moss|Why spare moss on the wall?|It makes new work look ancient.
+  Let it tell a tall tale.|A wall from before the Fall?|Someone asked which house raised my ancient wall.
+    Name a great house.|I'd get caught immediately.
+    +Tell them about your own hands.|A surprisingly good tale, it turns out.
+  Keep the joints clear.|A neat green border?|I trimmed the moss into squares.
+    +A garden standing upright.|And no aching knees.
+    It'll grow right back.|Then I'll have circles next.
+
+arch|What holds an arch up?|Each stone leaning on another. Sounds familiar?
+  Like us at the end of a feast.|Some arches sway more than others.|I tried explaining arches with bread rolls.
+    +Did the lesson hold up?|Until somebody ate the middle.
+    Use real stone next time.|Much harder on the table.
+  Like a town in Hunger.|That's when the gaps show.|I checked on someone who usually stands alone.
+    Did they need repairs?|A bit of company, mostly.
+    +You stepped into the gap.|So did you, talking to me.
+
+carve|Who chooses a grave inscription?|Usually the loudest mourner.
+  Ask the quietest one.|I'll have to wait till the others leave.|They gave me four words about a garden.
+    Too short for stone?|Exactly long enough.
+    +Will you carve a flower too?|A little crocus by the date.
+  Leave room to add a line.|Stone is patient enough.|A second hand brought me a verse.
+    +You saved a voice a place.|I hadn't thought of it that way.
+    Do the lines rhyme?|Only if you hurry.
+
+*crack|Does that crack worry you?|It follows my first course of stone.
+  Ask another mason to look.|My pride just winced.|They showed me a trick with a plumb line.
+    +Teach it to me sometime.|Gladly. That's how I'll remember.
+    So they were better?|At this one thing, yes.
+  Take it apart slowly.|I dread what's underneath.|The old footing had settled to one side.
+    Blame the ground.|It can't defend itself.
+    +Now you know where to begin.|At the very bottom, with relief.
+#mechanic|It's good to talk to something without moving parts. Well, fewer.
+
+spring|Why is that spring in a jar?|It escapes when I look away.
+  Offer it better quarters.|A box with a velvet lining?|It sprang straight into the new lid.
+    Use a heavier lid.|And a heavier helmet.
+    +It likes the acoustics.|A tiny drummer with one song.
+  Give it a job.|A latch that closes itself?|The latch shut me out of my own cupboard.
+    +Excellent work, little spring.|I knew you'd take its side.
+    Pry it open.|I'll wait for it to tire.
+
+wheel|Which wheel is the master?|The little one nobody oils.
+  Mark it with a crown.|It deserves a coronation.|The crown got a dab of grease before the axle.
+    +Even royalty needs a wash.|I'll bring a very small towel.
+    Remove the crown.|Abdication by rag.
+  Let everyone turn it.|A lesson in leverage?|Even the smallest hand turned the big wheel.
+    Too easy, surely.|That's the whole trick.
+    +I wish I'd seen their eyes.|Wide as the wheel itself.
+
+log|What do old workshop logs smell like?|Oil, damp, and the last thing someone ate.
+  Look for crumbs.|Research I can get behind.|I found a seed pressed into the binding.
+    Plant the evidence.|It looks rather flat.
+    +Someone had lunch between marvels.|That makes the masters feel closer.
+  Look for fingerprints.|A thumb tells a good story.|There are two sizes of print in the grease.
+    +Do you think they worked together?|I like to think one was learning.
+    One person, two fingers.|A less romantic possibility.
+
+fan|Can a fan sing?|This one whistles whenever I want quiet.
+  Change the pitch.|I'll try another grille.|Now it sounds exactly like the kettle.
+    Any chance of tea?|I've boiled it out of habit.
+    +You've built a reminder to rest.|Stay for a cup, then.
+  Find the draught.|I'll follow a strip of thread.|The thread pointed at a gap by my ear.
+    +Did you finally get some peace?|I can hear my own thoughts again.
+    Plug your ears too.|And miss a loose bearing?
+
+*hands|Why hide your shaking hands?|Small screws make poor witnesses to good work.
+  Make a cradle for the parts.|A groove to hold them still?|I set three screws without dropping one.
+    Time yourself next.|I'd rather enjoy the three.
+    +I'm proud of your invention.|I might put my name on it.
+  Ask for another pair of hands.|I hate needing help.|My helper needed me to read the plans.
+    +Sounds like a fair exchange.|We finish each other's sentences now.
+    Get bigger lettering.|Then the plans need a bigger room.
+#preserver|Let me finish this lid. Now you have my full attention.
+
+jar|Why leave one jar empty?|For the best fruit of the season.
+  Wait for the last plum.|They do turn sweetest late.|A bird got the plum I'd marked.
+    +It had excellent taste.|I hope it savoured every bite.
+    Find another plum.|I was fond of that one.
+  Fill it with the first berries.|An early decision for once.|The jar looks like a little sunrise.
+    Hide it from the light.|I've a dark shelf ready.
+    +Open it on the darkest morning.|Breakfast in Longnight, agreed.
+
+label|Why draw faces on the lids?|Can't read my own handwriting.
+  Give sour ones a squint.|Like this?|A buyer imitated every face in the row.
+    +Which face made you laugh?|Pickled onion. Almost fell over.
+    Were they mocking you?|Only the onions, I think.
+  Ask a scribe for help.|They'll see my terrible letters.|The scribe asked me to illustrate a primer.
+    Too much work?|Possibly, but imagine the faces.
+    +Your pictures taught them something.|I needed that bit of courage.
+
+pear|What reminds you of Blossom?|Pear skins curling under a knife.
+  Save a curl for me.|I'll dry one in a loop.|The loop shrank to fit a tiny finger.
+    +A ring for a mouse wedding.|I'll cater the feast.
+    Just eat the peel.|You have no poetry today.
+  I think of buzzing bees.|I'm less fond of the buzzing.|I listened closely at the orchard edge.
+    Any stings?|One close inspection of my nose.
+    +What did the orchard sound like?|A roomful of people agreeing.
+
+shelf|Who owns the very top shelf?|Things we're saving for a special occasion.
+  Declare a feast for ordinary days.|Today qualifies beautifully.|We opened cherries for no reason at all.
+    Waste of cherries?|Nobody seemed to think so.
+    +That sounds like a reason to me.|I'll put you down for next time.
+  Write down the occasions.|I'll need a short list.|We agreed that safe returns count.
+    +Then welcome me back.|I hoped you'd say that.
+    Save them for weddings.|Some roads are longer than courtships.
+
+*thin|Why dread the month of Hunger?|I can count the days by the gaps in my shelves.
+  Count the meals you've given.|That's a different sort of tally.|I drew a bowl where each jar used to stand.
+    Erase them in spring.|I might keep a few.
+    +Look at all those full tables.|I can almost hear the spoons.
+  Let somebody else count.|I'd have to let them into my pantry.|I gave a neighbour the tally stick.
+    +How was it to share the weight?|I stopped counting in my sleep.
+    Check their sums.|Just once, I promise.
+#salter|I hope you don't mind a bit of a tang in the air.
+
+pinch|How much is a pinch?|Depends whose fingers. Mine are generous.
+  Compare our hands.|Palm to palm, then.|I tried measuring with my smaller fingers.
+    +Do we agree on a pinch yet?|Within a grain or two, friend.
+    Get a measuring spoon.|That feels like surrender.
+  Ask the smallest customer.|A pinch fit for a sparrow.|They used both hands and half the crock.
+    Scold them for waste.|I did say any pinch.
+    +That's your apprentice sorted.|A natural talent for sales.
+
+shore|Does salt make you homesick?|Only when I hear gulls.
+  Tell me about the tide.|It erased our footprints twice a day.|I drew a shoreline in spilled salt.
+    Sweep it back in.|This one's for the floor.
+    +Show me where you walked.|There, along the white curve.
+  What sound helps?|Rain against a roof.|I sat under a dripping eave for an hour.
+    +Did it sound enough like home?|Enough to miss it fondly.
+    You'll catch a chill.|I've a change of socks.
+
+barter|Would you take salt for wages?|In Salting, certainly. In Thaw I'd want boots.
+  Ask for one of each.|One boot and a sack?|Someone actually offered me a left boot.
+    Check the size.|A perfect fit, maddeningly.
+    +I'll watch for a lonely right.|I knew I could rely on you.
+  Stick with coin.|It does keep better in rain.|My first coin went green in my pocket.
+    +Too close to the brine again?|You know my pockets well.
+    Spend it quickly.|The baker wants a clean one.
+
+line|Why a white line by the door?|A neighbour swears by salt wards. I like straight lines.
+  Ask what they're warding off.|Tactfully, I hope.|They said the line helps them sleep.
+    Does it actually work?|They slept till noon.
+    +Leave their comfort intact.|I freshened it before dusk.
+  Make a pattern of it.|Something with corners.|A boot went through my perfect spiral.
+    Start all over.|When the traffic slows.
+    +Now it's a spiral with a story.|You have a gift for ruined things.
+
+*ration|Who taught you to stretch salt?|Someone who took less than their share.
+  Did you ever repay them?|They wouldn't take a grain.|I found something they wanted. An hour off.
+    +You gave them time instead.|And got a smile worth keeping.
+    Just one hour?|It's what I had.
+  Pass the lesson forward.|I could show a whole table.|Someone stayed after to ask for a smaller portion.
+    +Make sure they eat enough too.|I wrapped a parcel for the road.
+    That's thrift for you.|It's a thin line.
+#tailor|Let me park this needle before I wave my hands about.
+
+pocket|What's the strangest pocket request?|One big enough for a sleeping hen.
+  Give her a window.|And a very small shutter?|My customer asked for curtains too.
+    Refuse the curtains.|I've already cut them.
+    +A travelling inn for one.|Breakfast included, with luck.
+  Suggest a satchel.|I can reinforce the base.|The hen prefers the empty sewing basket.
+    +A critic of fine workmanship.|She sat on my best silk.
+    Try a larger bag.|I've run out of canvas.
+
+thread|Why leave that thread loose?|It's a reminder to finish something.
+  Tie a knot for each task.|I may need more thread.|I forgot what the third knot meant.
+    Undo it and forget.|Tempting, dangerously tempting.
+    +Let's retrace your morning.|It started with a missing cuff.
+  Put it behind your ear.|A fashionable reminder?|Three people asked for matching ear threads.
+    +Start a little fashion house.|You'll be my first model.
+    Tell them what it's for.|If only I remembered.
+
+hem|Can a hem tell a story?|Mud, burrs, a little charcoal. Guess where it's been.
+  Up the Wake Road.|A colliery wager, then.|There was a sliver of hazel in the seam.
+    Could be anywhere.|You sound like the owner.
+    +A piece of the Grove came along.|I'll tuck it back for luck.
+  Through a cook fire.|There's a scorch to support you.|The owner admitted dancing over hot coals.
+    +Were they any good?|The first leap was magnificent.
+    Charge extra for burns.|I've added a dancing fee.
+
+coat|Why turn an old coat inside out?|The lining is finer than anything I could sell.
+  Let the lining shine.|Even with the wonky stitches?|The owner recognised every uneven stitch.
+    Did they complain?|They rubbed one with a thumb.
+    +Whose hands did they remember?|Their first teacher's hands.
+  Keep it a private luxury.|A secret against the skin.|I stitched a tiny star inside the collar.
+    +A sky for one person.|You see why I love this work.
+    Won't that itch?|Flat silk. I checked.
+
+*measure|Do you still keep old measurements?|Some names hurt too much to cross out.
+  Keep a separate book.|A little volume of shoulders.|I opened it at a familiar sleeve length.
+    Shut it for today.|I will when I'm ready.
+    +Tell me what those arms carried.|Mostly firewood, sometimes me.
+  Turn the paper into patterns.|I'd be cutting through names.|I traced the outlines on fresh paper instead.
+    +Nothing lost in the making.|That's the kindness I needed.
+    Burn the scraps.|I'll keep the ones with writing.
+#toolsmith|Talk while I work. I can hear you over the file.
+
+handle|What makes a tool yours?|The handle wears a map of your grip.
+  Read my palm like a map.|I see a journey toward blisters.|I made a grip with a rest for the thumb.
+    +You remembered where it hurt.|I listen with my hands.
+    Will it slow me down?|Only if you rush.
+  What if two people share it?|Then I have two maps to read.|I found a handle worn smooth on opposite sides.
+    Guess they disagreed.|Only about which hand to use.
+    +Two hands taking turns resting.|A good reason to share.
+
+file|Why hide your best file?|People borrow it for the oddest jobs.
+  What's the worst so far?|A toenail on a very large hoof.|The owner came back with three more hooves.
+    +Let me guess. A very grateful horse?|The horse was a perfect gentleman.
+    Bar the stable door.|A little late for that.
+  Make a lending copy.|A file with fewer ambitions.|The copy came back sharper than it left.
+    Keep lending it out.|I might never see it again.
+    +Ask the borrower to teach you.|An excellent excuse for a visit.
+
+bell|Can you make a bell from scrap?|I could make something that wakes people.
+  A little Bellmorn bell.|Three peals in a pocket.|My pocket rang every step to market.
+    Wrap it in a sock.|It deserves better acoustics.
+    +A new year with every step.|I aged terribly on that walk.
+  Make a dinner gong.|I have a battered pan.|The gong summoned diners from three streets.
+    +You answered a universal need.|I wish I'd had enough stew.
+    Stop ringing before supper.|Lesson learned the hungry way.
+
+edge|How sharp is sharp enough?|The apprentice wants every edge like a razor.
+  Show them a splitting wedge.|A delightfully blunt lesson.|They split the log in one swing.
+    +Did you see that grin coming?|I wore the same one once.
+    Give them a knotty log.|Tomorrow, you stern teacher.
+  Let them sharpen a spoon.|A dangerous breakfast awaits.|They asked why anyone needs a sharp spoon.
+    Tell them about tough porridge.|My cooking is the usual example.
+    +That's a fine question to earn.|I think the lesson stuck.
+
+*bench|Who inherits your workbench?|I hoped the bench would choose.
+  Look for someone who tidies it.|A rare creature in this shop.|I found the bench spotless and everything missing.
+    +Try looking where things belong.|Ah. That explains the drawers.
+    Call the guard.|Let me check the shelves first.
+  Watch who stays after work.|Someone always lingers by the vice.|They stayed to make a tool for me.
+    What did it cost?|A whole evening of their own.
+    +The bench may have its answer.|I'll carve another name into it.
+#weaponsmith|I'll lay the edge away from us. Go on.
+
+balance|Where should a sword balance?|Depends whether it's for a fight or a parade.
+  Make a parade blade.|Light enough for a long speech.|The bearer asked for a mirror finish.
+    Sounds vain.|Very good for checking buttons.
+    +Let the crowd see themselves.|A town reflected in its guard. Lovely.
+  Make a wooden practice blade.|No edge to worry about.|Two learners traded practice blades mid-bout.
+    +Did they notice the different balance?|Instantly. Both asked for another turn.
+    End the bout.|They were smiling too much.
+
+rust|Why keep a rusty spearhead?|It's been a gate hook longer than a weapon.
+  Polish the working end.|Just where the latch catches?|The hook shines like a star at dusk.
+    Paint over the glare.|I like seeing the gate from afar.
+    +A bright end to a long service.|I think it's found its calling.
+  Give it a wooden mate.|So the gate closes softly.|The gate makes hardly a sound now.
+    +Listen to that peace.|Finest noise I've ever made.
+    Bring back the clang.|I thought we liked quiet.
+
+oath|Do you ask who a blade is for?|Only when I dislike the answer I imagine.
+  Ask everyone equally.|A hard habit to start.|Someone wanted a blade for cutting a wedding cake.
+    How thick was the cake?|Apparently a family secret.
+    +A happy answer for once.|I grinned through the whole order.
+  Trust your unease.|Even when the purse is heavy?|I turned away a customer who wouldn't meet my eye.
+    Lost good coin there.|Quite a bit, actually.
+    +How did you sleep afterward?|Straight through to the morning bell.
+
+pommel|What goes inside a hollow pommel?|Someone asked me to seal a tiny letter in one.
+  Leave a way to open it.|A threaded cap should hold.|They opened it again before leaving.
+    Second thoughts?|One last look at the writing.
+    +A letter worth travelling with.|I hope it sees them safely home.
+  Seal it as requested.|I'll have to turn my back while they fold it.|They thanked me for never asking what it said.
+    +Some things belong to the bearer.|I'm glad you understand.
+    Aren't you curious?|Fiercely. I'll live.
+
+*peace|Would you miss making weapons?|I'd miss the balance. The rest can go.
+  Try making a weathervane.|A blade to turn in the wind.|My little iron bird turns at a breath.
+    Point it north.|The wind has other plans.
+    +Your lightest work yet.|It makes me feel light too.
+  What about a pair of scales?|Two pans and a patient hand.|I balanced a feather against filings.
+    +How many sparks to weigh a feather?|Come count them with me.
+    Sounds slow for a smith.|I'm learning to like slow.

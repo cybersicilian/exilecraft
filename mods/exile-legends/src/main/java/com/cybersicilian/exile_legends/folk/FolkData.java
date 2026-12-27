@@ -98,6 +98,7 @@ public final class FolkData extends SavedData {
             if (f.want != null) t.put("want", saveWant(f.want));
             if (f.wantMetOn >= 0) t.putLong("wantMetOn", f.wantMetOn);
             if (!f.words.isEmpty()) t.put("words", WordHooks.save(f.words));
+            saveStories(f.stories, t);
             list.add(t);
         }
         tag.put("folk", list);
@@ -106,6 +107,30 @@ public final class FolkData extends SavedData {
         tag.put("letters", posted);
         tag.put("tales", com.cybersicilian.exile_legends.tale.TaleCodec.save(tales));
         return tag;
+    }
+
+    static void saveStories(PersonalStories stories, CompoundTag tag) {
+        var memories = stories.entries();
+        if (memories.isEmpty()) return;
+        ListTag rows = new ListTag();
+        memories.forEach((key, m) -> {
+            CompoundTag row = new CompoundTag();
+            row.putUUID("listener", key.listener());
+            row.putString("trade", key.trade());
+            row.putString("topic", key.topic());
+            row.putString("path", m.path());
+            row.putLong("day", m.day());
+            rows.add(row);
+        });
+        tag.put("personalStories", rows);
+    }
+
+    static void loadStories(PersonalStories stories, CompoundTag tag) {
+        for (Tag raw : tag.getList("personalStories", Tag.TAG_COMPOUND)) {
+            CompoundTag row = (CompoundTag) raw;
+            if (row.hasUUID("listener")) stories.restore(row.getUUID("listener"), row.getString("trade"),
+                    row.getString("topic"), row.getString("path"), row.getLong("day"));
+        }
     }
 
     private static CompoundTag saveWant(com.cybersicilian.exile.rules.folk.Wants.Want w) {
@@ -209,6 +234,7 @@ public final class FolkData extends SavedData {
         for (Tag raw : tag.getList("folk", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) raw;
             Folk f = new Folk(t.getUUID("id"), t.hasUUID("town") ? t.getUUID("town") : null, t.getString("name"));
+            loadStories(f.stories, t);
             f.family = t.getString("family");   // "" for folk named before #2516: no family passes from them
             for (Tag s : t.getList("traits", Tag.TAG_STRING)) f.traits.add(s.getAsString());
             CompoundTag l = t.getCompound("likes");

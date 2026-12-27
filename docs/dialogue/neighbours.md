@@ -9,6 +9,24 @@
 * The 28 professions, guard, lamplighter and a fallback resident each have a first greeting, a return greeting and a friendly return, then three questions with one follow-up each. Familiarity is recorded per character and trade. Friendly standing is checked against this individual. The act branch is personal and can only name the current act through First Spark. Neither branch awards a mark.
 * All new scripts use the existing translation keys, dialogue reader and talk stages. There are 465 distinct written replies across 31 role trees, four route trees and the new Caretaker branch. That count excludes labels, random frames, live reports, the 36 practice sentences, tips and all language variants.
 
+## Personal stories · source expansion after the private alpha
+
+Choose **How's the town? → Can we talk about you?** with a willing adult. The same question is available under their trade. When a story is ready, the town shortcut changes to **Pick up our conversation**.
+
+* Each of the 31 roles has four everyday topics and a fifth confidence. Friendly standing or finishing two stories with this individual opens the confidence. Once shared, it remains available if standing drifts. Ordinary refusal and child exclusions still apply.
+* The opening question is reversible until you offer one of two responses. That answer earns one Rapport event and the resident remembers it. Come back on a later world day and choose **Follow up** to hear what came of your suggestion. Each outcome offers two different replies. A supportive one earns another Rapport event. The other finishes the story without a penalty. Rapport uses the usual +3 base and Trade warmth. **Recall** repeats the ending without changing standing.
+* For example, the smith's customer misses the squeak in an old hinge. Restore it and the smith learns about a childhood sound. Ask why first and the customer explains how the squeak alerts them when their dog gets out.
+* The 155 stories add 1,085 distinct player lines (155 questions, 310 suggestions, 620 closing replies). The 1,426 resident lines include 31 introductions, 155 openings, 310 immediate reactions, 310 later reports and 620 endings. Menu labels and existing greetings are excluded. A character sees one path through each story per resident.
+* This is personal dialogue. A conversation about sharing a meal, posting a notice or offering help does not move items, settle a quest or create a historical event. Those actions still use their own gameplay systems.
+
+### Editing and verifying personal stories
+
+Edit `tools/dialogue/neighbours/personal.txt` and run the generator below. A role starts with `#trade|introduction`. Separate each topic with a blank line. Give it a stable name, question and reply separated by pipes. A leading star gates a confidence. Each of the two indented approaches contains player text, immediate reaction and later reaction. Under each, write two player and resident pairs, marking the supportive player line with `+`. Preserve topic IDs, approach order and supportive markers when rewording shipped stories. They determine the saved path. The generator emits the same native nodes and translation keys as the trade questions.
+
+The resident's Folk record stores character, role, topic, branch and day. Older saves with no stories start empty. A job change hides the old role's stories until the resident resumes that job. The usual one-use offers and rechecks apply. Only resolving a valid node can commit a new path.
+
+Run `PersonalStoriesTest` for persistence and replay and the Python tests below for each topic and choice. On the next #3702 game pass run `NeighbourTalkGameTest.personalStories` in `legends_neighbours`. With two Survival characters ask the same farmer about the blue seed bag and give opposite advice. Save and restart. Check that each character hears a different result the following day, that an ending cannot pay twice and that a second farmer has independent memories.
+
 ## Working through a town problem
 
 1. Ask about growth. The count names the next tier and missing features. Ask which blocks count to see examples from the current server’s town feature tags.

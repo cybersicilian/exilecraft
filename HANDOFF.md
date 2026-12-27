@@ -94,7 +94,7 @@ Prior alpha and server ZIP checks in 2026-12-27/break. Keep `refs/rescue/exilecr
 
 [#3573](https://github.com/cybersicilian/exilecraft/issues/3573) · Bundled advancement polling, kiln yard, HUD, Hoplite and wilderness search changes. Offline work counts only. Recheck join, reload, mixed kilns, projectile cover, target changes and matched frame and tick profiles. Check Create Jetpack reload, Curios slot and overlapping item tags on a second boot. Run KilnYardGameTest and the new FathomHeightGameTest (#3692).
 
-**2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open.
+**2026-12-27 · [#3702](https://github.com/cybersicilian/exilecraft/issues/3702) · [Guide](http://exo/office/o-c1b2032003f6) · [NPCs](http://exo/office/o-769f42c51b43).** aefaf894a4 in alpha 44f91ba79 adds 465 replies, 99 personal hints, 36 lessons, town growth advice, reserves and paid deliveries. [Checks](docs/dialogue/neighbours.md) passed including 5 GameTests. Two-player Survival remains open. Local [personal stories](docs/dialogue/neighbours.md) add 1,085 choices across 31 roles with next-day rapport. Offline checks passed. GameTest pending.
 
 **2026-12-27 · [#3707](https://github.com/cybersicilian/exilecraft/issues/3707)** · [Contabo](server/README.md) fetched 519f4b07aedc at 14:30 MST and reopened 14:36. First join 29.34s. Container crash 15:01 (#3710). Live SHA not in status. Previous be4cc69ad377. [#3708](https://github.com/cybersicilian/exilecraft/issues/3708). Pod overflow uses safe hall floor locally. Run WakeArrivalGameTest (#3337). Stopped backup tested. QA 28d61da292c8 unbootable. Rollback simulated.
 
@@ -316,6 +316,7 @@ One line per piece of work lives in the issues; the full open-work list (every i
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-27 15:20 MST** · codex-mcp-client · `h-1bfc73` — 1,085 NPC choices in 155 personal stories across 31 roles (#3702). **Next:** Run NeighbourTalkGameTest.personalStories and two-character Survival after the next pack build (#3702).
 - **2026-12-27 15:20 MST** · codex-mcp-client · `h-98f7a0` — Whistle and control hints use power and signals. **Next:** Next normal pack build.
 - **2026-12-27 15:13 MST** · codex-mcp-client · `h-00a080` — Starfall Wiki player guides describe current play and omit decision history (#3706). **Next:** Verify guide-gear.html and the 1,169 advancement hubs on the next authorized Pages publish.
 - **2026-12-27 15:06 MST** · codex-mcp-client · `h-87d60a` — Published favicon and signed launcher 1.1.3 build 104 with matching desktop icons (75489e8f8, #3703/#3706). **Next:** Keep launcher/icons and cloud.py art paired.

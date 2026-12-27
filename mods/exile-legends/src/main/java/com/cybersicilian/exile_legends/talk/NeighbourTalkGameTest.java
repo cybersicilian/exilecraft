@@ -105,6 +105,34 @@ public final class NeighbourTalkGameTest {
     }
 
     @GameTest(template = "empty", batch = "legends_neighbours")
+    public static void personalStories(GameTestHelper h) {
+        atFarm(h, (p, visitor, home, e, who) -> {
+            UUID me = Characters.id(p);
+            who.relationships.put(me, 0);
+            Box first = menu(p, e).press("personal.ask").press("farmer.ask_story_seed");
+            String id = first.id("farmer.ask_story_seed_a");
+            if (!select(p, e, id).says("personal.pause")) return "missing next-day invitation";
+            int earned = who.relationship(me);
+            if (earned < 3) return "no rapport";
+            select(p, e, id);
+            if (who.relationship(me) != earned) return "replay";
+            if (!menu(visitor, e).press("personal.ask").press("farmer.ask_story_seed")
+                    .says("farmer.story_seed")) return "shared memory";
+            var ctx = TalkActions.ctx(p, e).orElseThrow();
+            if (!ctx.folk().stories.visit(me, "farmer", "story_crow_b", ctx.day() - 1, false)
+                    .orElseThrow().commit()) return "failed to seed yesterday";
+            var later = menu(p, e).press("personal.ready").press("personal.return");
+            if (!later.says("farmer.story_crow_b_later")) return "wrong path";
+            var end = later.press("farmer.ask_story_crow_b_kind");
+            if (who.relationship(me) < earned + 3 || !end.says("farmer.story_crow_b_kind")) return "ending";
+            int total = who.relationship(me);
+            if (!menu(p, e).press("personal.ask").press("personal.done").says("farmer.story_crow_b_kind")
+                    || total != who.relationship(me)) return "recall changed regard";
+            return null;
+        });
+    }
+
+    @GameTest(template = "empty", batch = "legends_neighbours")
     public static void firstVisitFriendAndLanguage(GameTestHelper h) {
         atFarm(h, (p, visitor, home, e, who) -> {
             Box farmer = menu(p, e).press("work.ask");
